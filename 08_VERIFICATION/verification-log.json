@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-F9OE",
-    "timestamp": "2026-12-15T09:11:21.278Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "0fc4e147bb7c8308a4a66cafc26087769e76e8f699ce5574ef38e4e76778282b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-FF90",
-    "timestamp": "2026-12-15T09:11:28.500Z",
-    "repository": "actions/actions-runner-controller",
-    "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "ba1fe35dc0e41ad21e1204ae056fb1a6af858a651f936ed15611b656080c17e9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-5OF5",
     "timestamp": "2026-12-15T09:31:53.441Z",
     "repository": "salvo-rs/salvo",
@@ -7490,6 +7460,36 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-STQQ",
+    "timestamp": "2026-12-17T04:45:18.098Z",
+    "repository": "LoyalAI/Underdog-Woof",
+    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+    "contentHash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-T4YA",
+    "timestamp": "2026-12-17T04:45:32.626Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

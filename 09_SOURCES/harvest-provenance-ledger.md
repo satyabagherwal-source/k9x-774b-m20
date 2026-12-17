@@ -19669,3 +19669,5 @@ Every entry in this ledger must capture:
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0ec3c713` | Multi-dimensional audit evidence | 2026-12-17T04:33:18.919Z |
 | `learn-github-react-metro` | `https://github.com/react/metro` | `8256de36` | Multi-dimensional audit evidence | 2026-12-17T04:33:24.850Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `e2708e88` | Multi-dimensional audit evidence | 2026-12-17T04:33:32.431Z |
+| `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-17T04:45:18.104Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `4df765bc` | Multi-dimensional audit evidence | 2026-12-17T04:45:32.632Z |

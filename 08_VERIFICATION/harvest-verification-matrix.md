@@ -19636,3 +19636,5 @@
 | `CYCLE-20261217-DETE` | `2026-12-17T04:33:18.914Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`0f243d64...`) |
 | `CYCLE-20261217-DJE5` | `2026-12-17T04:33:24.845Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14537` | Yes (`6a255f48...`) |
 | `CYCLE-20261217-DP8P` | `2026-12-17T04:33:32.425Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14538` | Yes (`8f7ec35d...`) |
+| `CYCLE-20261217-STQQ` | `2026-12-17T04:45:18.098Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`65f383a3...`) |
+| `CYCLE-20261217-T4YA` | `2026-12-17T04:45:32.626Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14539` | Yes (`329fbe57...`) |

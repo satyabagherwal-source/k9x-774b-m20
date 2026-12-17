@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T04:33:40.321Z",
+  "last_updated": "2026-12-17T04:45:39.858Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37053,
+  "total_items": 37055,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223073,8 +223073,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "84a2d464",
-      "content_hash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
+      "source_version": "4df765bc",
+      "content_hash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -223172,6 +223172,11 @@
           "number": 14029,
           "title": "Fuse retrieval channels by equal-weight reciprocal rank",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14539,
+          "title": "Empirical Invariant Guard in baseline.py",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223179,7 +223184,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T18:34:11.758Z",
+      "verified_at": "2026-12-17T04:45:32.277Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223221,10 +223226,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "57846864",
-      "content_hash": "cf887decdcada1f9d370f052bba60fdfe1e2b6b07f8d047dfce9da8b8e5c9ca8",
+      "source_version": "4df765bc",
+      "content_hash": "010a90e929036bc963d94d98d7917b8f2126bf930772e9157127c551a40a9748",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T14:17:35.151Z"
+      "persisted_at": "2026-12-17T04:45:33.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -223233,10 +223238,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "84a2d464",
-      "content_hash": "52badcb89c17bbc62187cad184aae254b2454ce0b8a954fd3fd52af5fe6530ac",
+      "source_version": "4df765bc",
+      "content_hash": "578731e18b65e99b3cc5c83a5d39f121f8b785899499f8e5b28dcc685c7faa2a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:34:13.472Z"
+      "persisted_at": "2026-12-17T04:45:33.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -223258,9 +223263,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea5cb2225701c5384463cb87eaa8b5d55c44891ba949422f86c6789fe93afb16",
+      "content_hash": "d04d426a4a31500b08412181c53cc8684c8fcce59b8684bcf8a8c80bfeee71b5",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T14:17:39.702Z"
+      "persisted_at": "2026-12-17T04:45:37.999Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -223270,9 +223275,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c0854f2d78e777d837b095692c8ed13919bf6b14da0cbdb971fe2df1dc1ba0a",
+      "content_hash": "88ebae27e6e453e0b275c0cfcf85442b2635035a9ee8bbe695e4a61b07652cde",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:34:19.801Z"
+      "persisted_at": "2026-12-17T04:45:38.268Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -236061,9 +236066,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7bd7100775359c79132521ae73f19e7ea2716eaa4c323a2214ac3b3d889a9a55",
+      "content_hash": "c43a7e1bbdc07bc91a37103b7d09d38e96d04aa473affa878cb05a387dd41757",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T01:49:26.332Z"
+      "persisted_at": "2026-12-17T04:45:39.576Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -236073,9 +236078,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e80ae079d070f8236d7d617be5e18f62ebfa49594c8a2df0e598f4b100fba34",
+      "content_hash": "3349e8c7d9f21206f29320393532966ee1bac2424b2b2c111b19b34dc1d989d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:49:26.671Z"
+      "persisted_at": "2026-12-17T04:45:39.858Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -266857,7 +266862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConwayResearch/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
+      "content_hash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
       "dossier_path": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md",
       "promoted_rules": [],
@@ -266866,7 +266871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:43:38.330Z",
+      "verified_at": "2026-12-17T04:45:17.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267018,9 +267023,9 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa46857a7f308991e52d9ed319f4e657b29f9125e7dcacb7662bb2922c4be8ac",
+      "content_hash": "796e9feb0c43d8b54f2a2f35b82138b6fbfced4a5ff4a9181471ed2a477f39f3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:43:58.415Z"
+      "persisted_at": "2026-12-17T04:45:36.968Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -394448,9 +394453,9 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "repository": "LoyalAI/Underdog-Woof",
       "source_version": "hf-conwayresearch-underdog-woof",
-      "content_hash": "4aaa3017a68e1f158912751474290871f2f248fd5e97814b144affe9187bcddf",
+      "content_hash": "6155bb9951300f99653ec10e4fd0f5f7caab45c6e58c6cfc66e572655356ef2a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:43:39.276Z"
+      "persisted_at": "2026-12-17T04:45:18.453Z"
     },
     "rule-11240": {
       "learning_id": "rule-11240",
@@ -457759,13 +457764,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-INPC-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TA2H-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2a1738bba11d64014cc38793695bbf7a55a56a446a278909d9b064588673ef0",
+      "content_hash": "83fd09502b12c6734b556828d64cad62ad4ffd41583002ecb80c6dd7add9ac60",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T01:49:26.017Z"
+      "persisted_at": "2026-12-17T04:45:39.257Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -519108,6 +519113,32 @@
       "content_hash": "d2545b10d44352db6db397abe635da5be2ac52dbd9bfad74061fa84af18c0dce",
       "domain_letter": "D",
       "persisted_at": "2026-12-17T04:33:37.470Z"
+    },
+    "rule-14539": {
+      "learning_id": "rule-14539",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14539,
+      "title": "Empirical Invariant Guard in baseline.py",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "4df765bc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:45:32.277Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-baseline-py": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-baseline-py",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T8VQ-empirical-invariant-guard-in-baseline-py.md",
+      "title": "Empirical Invariant Guard in baseline.py",
+      "repository": "ontos-ai-knowhere-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b5ef8a12b800c4ee3ce9ddd4eebf5728f311d9e4ec431a322316fb96c008b10b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T04:45:37.718Z"
     }
   },
   "ai-builder-brain": {

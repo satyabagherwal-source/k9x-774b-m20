@@ -4,24 +4,24 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "57846864",
+  "source_version": "4df765bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-13T14:17:34.843Z",
+  "timestamp": "2026-12-17T04:45:32.977Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `57846864`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-13T14:17:34.843Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `4df765bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:45:32.977Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Ontos-AI/knowhere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T14:17:32.966Z  
+> **Harvest Timestamp**: 2026-12-17T04:45:30.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4321 stars
+- **Stars / Engagement**: 4303 stars
 
 ---
 
@@ -1016,667 +1016,838 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b0022db` (2026-12-13)
-**Commit Message**: Potential fix for pull request finding 'CodeQL / Unused global variable'
+### Incident Patch 1: `4df765bc` (2026-12-17)
+**Commit Message**: Merge pull request #641 from Ontos-AI/fix/wangbinqi/docx-zip-directories
 
-Co-authored-by: Copilot Autofix powered by AI <62310815+github-advanced-security[bot]@users.noreply.github.com>
+Fix progressive DOCX rendering for malformed ZIP directory entries
 
-**File**: `deploy/progressive-e2e/replay-result-archive.py` (modified, +1/-1)
+**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
 ```diff
-@@ -146,4 +146,4 @@ def observe() -> None:
- if __name__ == "__main__":
-     parser = argparse.ArgumentParser()
-     parser.add_argument("--size-mib", type=int, default=96, choices=(96, 1612))
--    arguments = parser.parse_args()
-+    _unused_arguments = parser.parse_args()
-```
-
----
-
-### Incident Patch 2: `57846864` (2026-12-13)
-**Commit Message**: Merge pull request #625 from Ontos-AI/fix/wangbinqi/expired-parse-refund
-
-Protect worker leases, stream result archives and refund expired jobs
-
-**File**: `.github/workflows/pr-ci.yml` (modified, +3/-0)
-```diff
-@@ -119,5 +119,8 @@ jobs:
-       - name: Run API tests
-         run: uv run pytest apps/api/tests -q
+@@ -2,13 +2,16 @@
  
-+      - name: Check parser diagnostics and publication scheduling
-+        run: uv run pytest apps/worker/tests/unit/test_processing_metadata_persist.py packages/shared-python/shared/tests/test_publication_scheduling.py -q
+ from __future__ import annotations
+ 
++import io
+ import json
+ import os
+ import shutil
+ import tempfile
++import zipfile
+ from pathlib import Path
+ 
+ import pandas as pd
++from loguru import logger
+ from pandas import Index
+ 
+ from app.services.document_agent.pdf_text import (
+@@ -41,13 +44,12 @@ def parse_docx_baseline(
+     """
+     os.makedirs(output_dir, exist_ok=True)
+     with open(docx_path, "rb") as handle:
+-        package_bytes = accept_tracked_changes(handle.read())
++        package_bytes: bytes = accept_tracked_changes(handle.read())
+     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
+-        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+-        with open(source_path, "wb") as handle:
+-            handle.write(package_bytes)
++        source_path: Path = Path(source_dir) / Path(docx_path).name
++        _write_render_source(source_path, package_bytes)
+         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
+-            source_path=source_path,
++            source_path=str(source_path),
+             outdir=output_dir,
+             convert_to_arg="pdf:writer_pdf_Export",
+             expected_output_ext="pdf",
+@@ -61,6 +63,37 @@ def parse_docx_baseline(
+     return _build_page_rows(filename=filename, page_texts=page_texts)
+ 
+ 
++def _write_render_source(path: Path, package_bytes: bytes) -> None:
++    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
++    buffer: io.BytesIO = io.BytesIO(package_bytes)
++    if not zipfile.is_zipfile(buffer):
++        path.write_bytes(package_bytes)
++        return
 +
-       - name: Run worker contract tests
-         run: uv run pytest apps/worker/tests/contract -q
-```
-
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +6/-4)
-```diff
-@@ -102,8 +102,9 @@ class RetrievalQueryRequest(BaseModel):
-     include_images: bool = Field(
-         True,
-         description=(
--            "Whether evidence carries image bytes. true (default): each image "
--            "and page image is an image part. false: each keeps its place as "
-+            "Whether evidence carries image bytes. true (default): images are "
-+            "inlined up to 24 MiB of Base64 per result set, with references for "
-+            "remaining images. false: each keeps its place as "
-             "a reference line, [Image: ...] or [Page image: ...], and no image "
-             "is downloaded, for callers that open images on demand."
-         ),
-@@ -148,8 +149,9 @@ class RetrievalQueryResponse(BaseModel):
-         description=(
-             "Grouped evidence blocks. Each group starts with "
-             "[E1] [§ source_file_name / parent_path]. Text and table HTML "
--            "stay as text parts; images stay as image parts at their "
--            "placeholder positions."
-+            "stay as text parts. Images retain their positions as image parts "
-+            "or text references when include_images is false or the response "
-+            "reaches the 24 MiB Base64 budget."
-         ),
-     )
-     evidence_text: str = Field(
-```
-
-**File**: `apps/worker/app/core/tasks/base_task.py` (modified, +3/-1)
-```diff
-@@ -10,6 +10,8 @@
- 
- from shared.core.exceptions.domain_exceptions import (
-     InvalidByokConfigException,
-+    TextParsingException,
-+    ImageParsingException,
-     UnknownException,
- )
- from shared.core.exceptions.knowhere_exception import KnowhereException
-@@ -20,7 +22,7 @@ class DocumentIngestionBaseTask(Task):
-     """Base task class for worker-side Document Ingestion error handling."""
- 
-     finalize_job_on_failure: bool = True
--    throws: tuple[type[Exception], ...] = (InvalidByokConfigException,)
-+    throws: tuple[type[Exception], ...] = (InvalidByokConfigException, TextParsingException, ImageParsingException)
- 
-     def on_success(self, retval, task_id, args, kwargs):
-         """Task success callback."""
-```
-
-**File**: `apps/worker/app/core/tasks/stale_job_sweeper.py` (modified, +39/-13)
-```diff
-@@ -11,7 +11,7 @@
-     sweep_guarded_uploads,
- )
- from loguru import logger
--from sqlalchemy import and_, or_
-+from sqlalchemy import and_, func, or_
- from sqlalchemy import select as sa_select
- 
- from shared.core.celery_app import get_celery_app
-@@ -23,6 +23,8 @@
-     JobStatus,
- )
- from shared.models.database.job import Job
-+from shared.services.jobs.lifecycle.failure_finalizer import SyncJobFailureFinalizer
-+from shared.services.jobs.lifecycle.post_commit_effects import PostCommitEffectPlan, SyncJobPostCommitEffectRunner
- from shared.services.jobs.upload_parse_dispatch import within_upload_parse_dispatch_window
- from shared.services.redis.periodic_task_lock import periodic_task_lock
- from shared.services.retrieval.lexical.settlement import IndexingSettlement
-@@ -75,6 +77,15 @@ def expire_stale_jobs() -> dict:
-             expired_count += guarded_expired
-             skipped_count += guarded_skipped
- 
-+            with get_sync_db_context() as session:
-+                outstanding = session.scalar(sa_select(func.count()).select_from(Job).where(
-+                    Job.status == JobStatus.FAILED.value, Job.billing_status == "charged",
-+                    Job.credits_charged > 0, Job.updated_at >= now - timedelta(hours=1),
-+                ))
-+                if outstanding:
-+                    logger.bind(failed_charged_jobs=outstanding).error(
-+                        "Failed jobs still charged in the last hour"
-+                    )
-             if expired_count > 0:
-                 logger.info(
-                     f"Stale job sweeper completed: expired={expired_count}, "
-@@ -121,18 +132,33 @@ def _expire_other_stale_jobs(
-             .with_for_update(skip_locked=True)
-         ).all()
- 
-+        finalizer = SyncJobFailureFinalizer(state_machine=state_machine)
-+        settled: list[PostCommitEffectPlan] = []
-+        refunded_count = 0
-         for job in expired_jobs:
--            outcome = state_machine.mark_failed_outcome(
--                db,
--                job.job_id,
--                error_message=JOB_EXPIRED_ERROR_MESSAGE,
--                error_code=JOB_EXPIRED_ERROR_CODE,
--                metadata={"sweeper": True, "stale_status": job.status},
--            )
--            if outcome.succeeded:
--                expired_count += 1
--                logger.info(f"Expired stale job {job.job_id} (was {job.status})")
--            else:
-+            job_id = job.job_id
-+            was_charged = job.billing_status == "charged"
-+            try:
-+                # The locked query rechecks eligibility. Isolate failures so one
-+                # broken account cannot prevent unrelated jobs from settling.
-+                with db.begin_nested():
-+                    outcome = finalizer.finalize_expired(
-+                        db, locked_job=job, error_message=JOB_EXPIRED_ERROR_MESSAGE,
-+                        error_code=JOB_EXPIRED_ERROR_CODE,
-+                    )
-+                    if not outcome.succeeded:
-+                        raise RuntimeError("Expiration transition rejected")
-+            except Exception:
-                 skipped_count += 1
--                logger.debug(f"Job {job.job_id} was not expired: reason={outcome.reason}")
-+                logger.exception("Stale job settlement rolled back for {}", job_id)
-+                continue
-+            refunded_count += int(was_charged and job.billing_status == "refunded")
-+            settled.append(outcome.post_commit_effects)
-+            expired_count += 1
++    with zipfile.ZipFile(buffer) as source:
++        # Some writers use backslashes only in the redundant directory entries.
++        # Keep file names intact because OOXML relationships refer to them.
++        omitted: set[zipfile.ZipInfo] = {
++            item
++            for item in source.infolist()
++            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
++        }
++        if not omitted:
++            path.write_bytes(package_bytes)
++            return
 +
-+    runner = SyncJobPostCommitEffectRunner()
-+    for effects in settled:
-+        runner.run(effects)
-+    logger.bind(expired_count=expired_count, refunded_count=refunded_count,
-+                settlement_failures=skipped_count).info("Stale job settlement committed")
-     return expired_count, skipped_count
-```
-
-**File**: `apps/worker/app/services/document_ingestion/chunk_enrichment_service.py` (modified, +35/-40)
-```diff
-@@ -105,9 +105,9 @@
- from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
- from shared.services.retrieval.publication_service import RetrievalPublicationService
- from shared.services.storage.job_file_storage import JobFileStorage
--from shared.services.storage.result_storage import ResultStorage, get_result_storage
-+from shared.services.storage.result_storage import stage_result_uploads, ResultStorage, get_result_storage
- from shared.utils.utc_now import utc_now_naive
--from shared.services.storage.zip_result_service import ZipResultService
-+from app.services.document_ingestion.parse_result_package import generate_package
- 
- 
- @dataclass(frozen=True)
-@@ -219,24 +219,25 @@ def execute_chunk_final_enrichment(
-         is_native: bool = settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
-         if not is_native:
-             publish_final()
--        snapshot, zip_size = _upload_final_package(
--            job_result_id=job_result_id,
--            target=target,
--            chunks=chunks,
--            add_dir=add_dir,
--            workspace_dir=workspace_dir,
--            storage=storage,
--        )
--        if is_native:
--            publish_final(complete=partial(
--                _complete_final_snapshot, target=target, snapshot=snapshot,
--                zip_size=zip_size, claim_token=claim_token,
--            ))
--        else:
--            _commit_final_snapshot(
--                job_result_id=job_result_id, target=target, snapshot=snapshot,
--                zip_size=zip_size, claim_token=claim_token,
-+        with stage_result_uploads(storage, target.job_id) as attempt:
-+            snapshot, zip_size = _upload_final_package(
-+                job_result_id=job_result_id,
-+                target=target,
-+                chunks=chunks,
-+                add_dir=add_dir,
-+                workspace_dir=workspace_dir,
-+                storage=attempt.storage,
-             )
-+            if is_native:
-+                publish_final(complete=partial(
-+                    _complete_final_snapshot, target=target, snapshot=snapshot,
-+                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
-+                ))
-+            else:
-+                _commit_final_snapshot(
-+                    job_result_id=job_result_id, target=target, snapshot=snapshot,
-+                    zip_size=zip_size, claim_token=claim_token, on_commit_start=attempt.keep,
-+                )
-         return {
-             "status": "success",
-             "job_result_id": job_result_id,
-@@ -694,37 +695,25 @@ def _upload_final_package(
-     artifact_refs = collect_referenced_artifact_refs(chunks)
-     if add_dir and os.path.isfile(os.path.join(add_dir, "source.pdf")):
-         artifact_refs.add("source.pdf")
--    zip_path, checksum, _statistics, zip_size = ZipResultService().generate_zip_package(
--        job_id=target.job_id,
--        chunks=chunks,
--        add_dir=add_dir,
-+    snapshot_id = f"snapshot_{uuid4().hex}"
-+    package = generate_package(
-+        storage=storage, storage_id=target.job_id, snapshot_id=snapshot_id,
-+        job_id=target.job_id, chunks=chunks, add_dir=add_dir,
-         source_file_name=target.source_file_name,
-         data_id=JobMetadataHelper.get_data_id(target.job_metadata),
--        job_metadata=target.job_metadata,
--        temp_dir=workspace_dir,
--    )
--    snapshot_id = f"snapshot_{uuid4().hex}"
--    bundle = storage.upload(
--        job_id=target.job_id,
--        result_dir=add_dir,
--        zip_file_path=zip_path,
--        artifact_refs=artifact_refs,
--        snapshot_id=snapshot_id,
--    )
--    checksum_value = (
--        str(checksum.get("value") or "")
--        if isinstance(checksum, dict)
--        else str(checksum or "")
-+        job_metadata=target.job_metadata, temp_dir=workspace_dir,
-     )
-+    bundle = package.upload(storage, job_id=target.job_id, result_dir=add_dir,
-+                            artifact_refs=artifact_refs, snapshot_id=snapshot_id)
-     return StoredSnapshot(
-         snapshot_id=snapshot_id,
-         stage="final",
-         job_id=target.job_id,
-         job_result_id=job_result_id,
-         document_id=target.document_id,
--        checksum=checksum_value,
-+        checksum=package.checksum_value,
-         archive_key=bundle.zip_key,
--    ), zip_size
-+    ), package.zip_size
- 
- 
- def _commit_final_snapshot(
-@@ -734,6 +723,7 @@ def _commit_final_snapshot(
-     snapshot: StoredSnapshot,
-     zip_size: int,
-     claim_token: str,
-+    on_commit_start: Callable[[], None] | None = None,
- ) -> None:
-     with get_sync_db_context() as db:
-         document = db.execute(
-@@ -756,6 +746,7 @@ def _commit_final_snapshot(
-             raise ValueError("Final commit lost the claimed revision")
-         event = _complete_final_snapshot(
-             db, result, target=target, snapshot=snapshot, zip_size=zip_size, claim_token=claim_token,
-+            on_commit_start=on_commit_start,
-         )
-     SyncJobWebho
-```
-
-**File**: `apps/worker/app/services/document_ingestion/parse_result_package.py` (modified, +36/-1)
-```diff
-@@ -9,6 +9,9 @@
- 
- from shared.core.exceptions.domain_exceptions import WorkerHandlingException
- from shared.services.chunks.dataframe_chunk_converter import dataframe_to_chunks
-+from shared.services.storage.result_storage import JobResultStorage, ResultStorage, UploadedResultBundle
-+from shared.services.storage.streaming_archive import StreamedArchive
-+from shared.services.storage.zip_result_service import ZipResultService
- 
- 
- @dataclass(frozen=True)
-@@ -29,10 +32,42 @@ class ParseResultPackage:
- 
- @dataclass(frozen=True)
- class GeneratedResultPackage:
--    zip_file_path: str
-+    zip_file_path: str | None
-     checksum_value: str
-     statistics: dict[str, Any]
-     zip_size: int
-+    streamed: StreamedArchive | None = None
-+
-+    def upload(self, storage: ResultStorage, *, job_id: str, result_dir: str,
-+               artifact_refs: set[str], snapshot_id: str | None) -> UploadedResultBundle:
-+        if self.streamed is not None and isinstance(storage, JobResultStorage):
-+            return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.streamed,
-+                                  artifact_refs=artifact_refs, snapshot_id=snapshot_id)
-+        if self.zip_file_path is None:
-+            raise ValueError("Missing local result archive")
-+        options = {"snapshot_id": snapshot_id} if snapshot_id else {}
-+        return storage.upload(job_id=job_id, result_dir=result_dir, zip_file_path=self.zip_file_path,
-+                              artifact_refs=artifact_refs, **options)
-+
-+
-+def generate_package(
-+    *, storage: ResultStorage, storage_id: str, snapshot_id: str | None,
-+    job_id: str, chunks: list[dict[str, Any]], add_dir: str, source_file_name: str,
-+    data_id: str | None, job_metadata: dict[str, Any], temp_dir: str,
-+) -> GeneratedResultPackage:
-+    service = ZipResultService()
-+    if isinstance(storage, JobResultStorage) and storage.can_stream_archive():
-+        request, statistics = service.prepare(
-+            job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
-+            data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
++        logger.info(
++            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
 +        )
-+        identity = f"{job_id}/snapshots/{snapshot_id}" if snapshot_id else storage_id
-+        archive = storage.stream_archive(request, storage_id=identity)
-+        return GeneratedResultPackage(None, archive.digest, statistics, archive.size, archive)
-+    return build_generated_result_package(*service.generate_zip_package(
-+        job_id=job_id, chunks=chunks, add_dir=add_dir, source_file_name=source_file_name,
-+        data_id=data_id, job_metadata=job_metadata, temp_dir=temp_dir,
-+    ))
- 
- 
- def build_parse_result_package(
++        with zipfile.ZipFile(path, "w") as target:
++            target.comment = source.comment
++            for item in source.infolist():
++                if item in omitted:
++                    continue
++                with source.open(item) as reader, target.open(item, "w") as writer:
++                    shutil.copyfileobj(reader, writer)
++
++
+ def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
+     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
+     payload = {
 ```
 
-**File**: `apps/worker/app/services/document_ingestion/processing_run.py` (modified, +27/-14)
+**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
 ```diff
-@@ -54,6 +54,7 @@
- from shared.services.ai.token_tracking import cleanup_token_tracker, init_token_tracker
- from shared.services.jobs.lifecycle.service import get_sync_job_lifecycle_service
- from shared.services.jobs.parsing import ParsingOwnership
-+from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
- from shared.services.jobs.parsing_error import ParsingOwnerError
- from shared.services.redis.distributed_lock import RedisJobLock
- from shared.services.redis.redis_sync_service import (
-@@ -92,13 +93,14 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
-         try:
-             ownerToken: str = uuid4().hex
-             with RedisJobLock(job_context.redis_service, job_id, ownerToken=ownerToken,
--                             onRenew=lambda: ownership.renew(job_id, ownerToken)):
-+                             onRenew=lambda: ownership.renew(job_id, ownerToken)) as lock:
-                 if not ownership.claim(job_id, ownerToken):
-                     return {"status": "skipped", "job_id": job_id,
-                         "reason": "parsing_already_completed" if ownership.getDisposition(job_id) != "parse" else "job_already_processing"}
-                 job_context = replace(job_context, parsingOwnerToken=ownerToken)
-                 if onParsingClaim is not None:
-                     onParsingClaim(ownerToken)
-+                token = lost_parse_ownership.set(getattr(lock, "ownership_lost", None))
-                 task_workspace: TemporaryParseWorkspace | None = None
-                 try:
-                     task_workspace = TemporaryParseWorkspace.create(job_id)
-@@ -109,6 +111,7 @@ def execute(self, job_id: str, user_id: str | None, *, onParsingClaim: Callable[
-                         task_workspace=task_workspace,
-                     )
-                 finally:
-+                    lost_parse_ownership.reset(token)
-                     if task_workspace is not None:
-                         task_workspace.cleanup()
-                     try:
-@@ -155,8 +158,8 @@ def _run_parse_job(
-     if llm_config is not None:
-         validate_byok_config(llm_config)
-     lifecycle_service.update_progress(job_id, progress=10, message="Parsing document...")
--    token_usage_dict = init_token_tracker()
--    stage_timing_dict = init_stage_tracker()
-+    token_usage = init_token_tracker()
-+    stage_timing = init_stage_tracker()
-     init_llm_overrides(llm_config)
+@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
+     rendered_pdf = tmp_path / "rendered.pdf"
+     rendered_pdf.write_bytes(b"%PDF-1.4")
+     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
++    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr("word/media/", b"")
++        package.writestr("word/media/asset.bin", b"asset")
+     rendered_bodies: list[str] = []
  
-     try:
-@@ -166,6 +169,7 @@ def _run_parse_job(
-             input_dir=task_workspace.input_dir,
-         )
+     def fake_convert(**kwargs: object) -> tuple[str, str]:
+         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
++            assert r"word\theme/" not in package.namelist()
++            assert "word/media/" in package.namelist()
++            assert package.read("word/media/asset.bin") == b"asset"
+             rendered_bodies.append(package.read("word/document.xml").decode())
+         return str(rendered_pdf), rendered_pdf.name
  
-+        check_parse_ownership()
-         workload_estimate = PageEstimator.estimate_workload(prepared_source.local_file_path)
-         page_count = workload_estimate.page_count
-         logger.info(
-@@ -234,6 +238,7 @@ def _run_parse_job(
-             progress=30,
-             message="Parse completed, preparing chunks...",
-         )
-+        check_parse_ownership()
-         result_package = build_parse_result_package(
-             job_id=job_id,
-             filename=prepared_source.source_file_name,
-@@ -249,6 +254,7 @@ def _run_parse_job(
-             f"Chunks prepared: job_id={job_id}, count={len(result_package.chunks)}"
-         )
- 
-+        check_parse_ownership()
-         return finalize_parse_success(
-             result_package=result_package,
-             job_context=job_context,
-@@ -258,22 +264,29 @@ def _run_parse_job(
-             task_workspace_dir=task_workspace.root_dir,
-             result_storage_factory=get_result_storage,
-         )
--    finally:
--        stages = {
--            "timing_ms": dict(stage_timing_dict),
--            "token_usage": dict(token_usage_dict),
--        }
--        job_context.job_metadata["stages"] = stages
-+    except ParsingOwnerError:
-+        raise
-+    except Exception:
-+        # A failed parse may never reach packaging. Keep its diagnostics, but
-+        # never replace the original failure with a telemetry or lease error.
-         try:
-+            check_parse_ownership()
-+            previous_stages = job_context.job_metadata.get("stages")
-             persist_job_metadata_updates(
-                 job_id=job_id,
-                 job_context=job_context,
--                metadata_updates={"stages": stages},
--            )
--        except Exception as exc:
--            logger.warning(
--                f"Failed to persist processing stages: job_id={job_id}, error={exc}"
-+                metadata_updates={"stages": {
-+                    **(previous_stages if isinstance(previous_stages, dict) else {}),
-+                    "timing_ms": dict(stage_timing),
-+                    "token_usage": dict(token_usage),
-+                }},
-             )
-+        except ParsingOwnerError:
-+            pass
-+        except Exception as error:
-+            logger.warning("Failed to record parse diagnostics for {} ({})", job_id, type(error).__name__)
-+        raise
-+    finally:
-         cleanup_llm_overrides()
-         cleanup_token_tracker()
-
-```
-
-**File**: `apps/worker/app/services/document_ingestion/scope_refinement.py` (modified, +74/-83)
-```diff
-@@ -60,8 +60,8 @@
- from shared.services.retrieval.lexical.progressivepublication import ProgressivePublication
- from shared.services.retrieval.publication_scope_content import _invalidate_namespace_after_commit
- from shared.services.retrieval.publication_models import DocumentPublicationScope
--from shared.services.storage.result_storage import ResultStorage
--from shared.services.storage.zip_result_service import ZipResultService
-+from shared.services.storage.result_storage import stage_result_uploads, ResultStorage
-+from app.services.document_ingestion.parse_result_package import generate_package
- from shared.utils.utc_now import utc_now_naive
+@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
+     assert "Rendered page one body" in term_text
  
  
-@@ -453,72 +453,75 @@ def finalize_all_scopes_refined(
-     if state is not None and token is None:
-         return
-     try:
--        snapshot, zip_size = regenerate_and_upload_full_package(
--            job_result_id=job_result_id,
--            target=target,
--            storage=storage,
--            workspace_dir=workspace_dir,
--            snapshot_id=f"snapshot_{uuid4().hex}",
--            package_refs=package_refs,
--        )
--        if snapshot is None:
--            raise ValueError("Final document package contains no chunks")
--        with get_sync_db_context() as db:
--            document = db.execute(
--                select(Document)
--                .where(Document.document_id == target.document_id)
--                .with_for_update()
--            ).scalar_one_or_none()
--            result = db.execute(
--                select(JobResult)
--                .options(noload("*"))
--                .where(JobResult.id == job_result_id)
--                .with_for_update(of=JobResult)
--            ).scalar_one_or_none()
--            if (
--                document is None
--                or result is None
--                or document.status != "active"
--                or document.current_job_result_id != job_result_id
--            ):
--                return
--            if state is not None:
--                current = read_progressive_state(result.document_metadata)
--                if current is None:
--                    return
--                stages: dict[str, EnhancementStage] = dict(current.stages)
--                stage: EnhancementStage = {**stages.get("finalization", {})}
-+        with stage_result_uploads(storage, target.job_id) as attempt:
-+            snapshot, zip_size = regenerate_and_upload_full_package(
-+                job_result_id=job_result_id,
-+                target=target,
-+                storage=attempt.storage,
-+                workspace_dir=workspace_dir,
-+                snapshot_id=f"snapshot_{uuid4().hex}",
-+                package_refs=package_refs,
-+            )
-+            if snapshot is None:
-+                raise ValueError("Final document package contains no chunks")
-+            with get_sync_db_context() as db:
-+                document = db.execute(
-+                    select(Document)
-+                    .where(Document.document_id == target.document_id)
-+                    .with_for_update()
-+                ).scalar_one_or_none()
-+                result = db.execute(
-+                    select(JobResult)
-+                    .options(noload("*"))
-+                    .where(JobResult.id == job_result_id)
-+                    .with_for_update(of=JobResult)
-+                ).scalar_one_or_none()
-                 if (
--                    stage.get("claim_generation") != token
--                    or stage.get("status") != "running"
--                    or current.enhancement.status == "failed"
-+                    document is None
-+                    or result is None
-+                    or document.status != "active"
-+                    or document.current_job_result_id != job_result_id
-                 ):
-                     return
--                stage["status"] = "complete"
--                stages["finalization"] = stage
--                current.stages = stages
--                result.document_metadata = write_progressive_state(
--                    result.document_metadata, current
--                )
--                event = commit_final_completion(
--                    db, job_id=target.job_id, job_result=result, snapshot=snapshot
--                )
--            else:
--                result.result_s3_key = snapshot.archive_key
--                result.inline_payload = {"checksum": snapshot.checksum}
--                result.document_metadata = {
--                    **dict(result.document_metadata or {}),
-+                if state is not None:
-+                    current = read_progressive_state(result.document_metadata)
-+                    if current is None:
-+                        return
-+                    stages: dict[str, EnhancementStage] = dict(current.stages)
-+                    stage: EnhancementStage = {**stages.get("finalization", {})}
-+                    if (
-+                        stage.get("claim_generation") != token
-+                        or stage.get("status") != "running"
++def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
++    from docx import Document
++    from docx.document import Document as WordDocument
++
++    from app.services.document_parser.conversion.legacy_converter import (
++        resolve_libreoffice_binary,
++    )
++    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
++    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
++
++    try:
++        resolve_libreoffice_binary()
++    except LibreOfficeServiceException:
++        pytest.skip("LibreOffice is not installed")
++
++    source: Path = tmp_path / "report.docx"
++    document: WordDocument = Document()
++    document.add_paragraph("Baseline content")
++    document.save(str(source))
++    with zipfile.ZipFile(source, "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr(r"word\_rels/", b"")
++    original: bytes = source.read_bytes()
++
++    pages: pd.DataFrame = parse_docx_baseline(
++        str(source), str(tmp_path / "output"), filename=source.name
++    )
++
++    assert list(pages["content"]) == ["Baseline content"]
++    assert source.read_bytes() == original
++
++
+ def test_chunk_parse_execution_routes_progressive_to_baseline(
+     tmp_path: Path,
+     monkeypatch: pytest.MonkeyPatch,
 ```
 
 ---
 
-### Incident Patch 3: `08fe8f57` (2026-12-12)
-**Commit Message**: Resolve ownership context after the worker contract fixture resets modules
+### Incident Patch 2: `b04f1117` (2026-12-17)
+**Commit Message**: fix(worker): skip malformed empty DOCX directories before rendering
 
-**File**: `apps/worker/tests/contract/test_page_asset_scheduling.py` (modified, +17/-10)
+LibreOffice rejects backslashes in ZIP entry names, even when only redundant directory markers contain them. Omit these empty directories from the temporary progressive rendering copy and keep all actual package parts and the upload intact.
+
+**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
 ```diff
-@@ -6,23 +6,23 @@
- from gevent.event import Event
- from PIL import Image
+@@ -2,13 +2,16 @@
  
--from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
--from app.services.page_memory.page_assets import extract_page_assets_from_renders
--from app.services.page_memory.page_renderer import PageRenderResult
--from app.services.page_memory.phase_a import build_coarse_text_dataframe
--from shared.services.ai.llm_mock import build_mock_chat_completion_response
--from shared.services.jobs.parse_checkpoint import lost_parse_ownership
--from shared.services.jobs.parsing_error import ParsingOwnerError
--
+ from __future__ import annotations
  
- def test_offline_pdf_profile_has_a_valid_route() -> None:
-+    from app.services.document_agent.coarse_profile.prompts import COARSE_PROFILE_INSTRUCTIONS
-+    from shared.services.ai.llm_mock import build_mock_chat_completion_response
++import io
+ import json
+ import os
+ import shutil
+ import tempfile
++import zipfile
+ from pathlib import Path
+ 
+ import pandas as pd
++from loguru import logger
+ from pandas import Index
+ 
+ from app.services.document_agent.pdf_text import (
+@@ -41,13 +44,12 @@ def parse_docx_baseline(
+     """
+     os.makedirs(output_dir, exist_ok=True)
+     with open(docx_path, "rb") as handle:
+-        package_bytes = accept_tracked_changes(handle.read())
++        package_bytes: bytes = accept_tracked_changes(handle.read())
+     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
+-        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+-        with open(source_path, "wb") as handle:
+-            handle.write(package_bytes)
++        source_path: Path = Path(source_dir) / Path(docx_path).name
++        _write_render_source(source_path, package_bytes)
+         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
+-            source_path=source_path,
++            source_path=str(source_path),
+             outdir=output_dir,
+             convert_to_arg="pdf:writer_pdf_Export",
+             expected_output_ext="pdf",
+@@ -61,6 +63,37 @@ def parse_docx_baseline(
+     return _build_page_rows(filename=filename, page_texts=page_texts)
+ 
+ 
++def _write_render_source(path: Path, package_bytes: bytes) -> None:
++    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
++    buffer: io.BytesIO = io.BytesIO(package_bytes)
++    if not zipfile.is_zipfile(buffer):
++        path.write_bytes(package_bytes)
++        return
 +
-     response = build_mock_chat_completion_response(
-         [{"role": "user", "content": COARSE_PROFILE_INSTRUCTIONS}], "offline"
-     )
-     assert json.loads(response)["routing_category"] == "generic"
- 
- 
- def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> None:
-+    from app.services.page_memory.page_assets import extract_page_assets_from_renders
-+    from app.services.page_memory.page_renderer import PageRenderResult
-+    from shared.services.jobs.parse_checkpoint import lost_parse_ownership
-+    from shared.services.jobs.parsing_error import ParsingOwnerError
++    with zipfile.ZipFile(buffer) as source:
++        # Some writers use backslashes only in the redundant directory entries.
++        # Keep file names intact because OOXML relationships refer to them.
++        omitted: set[zipfile.ZipInfo] = {
++            item
++            for item in source.infolist()
++            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
++        }
++        if not omitted:
++            path.write_bytes(package_bytes)
++            return
 +
-     pages = [
-         PageRenderResult(i, str(tmp_path / f"{i}.png"), "", 800, 1200, False)
-         for i in range(1, 142)
-@@ -47,20 +47,24 @@ def test_asset_scan_stops_on_lease_loss_without_network_io(tmp_path: Path) -> No
- def test_lease_loss_during_page_copy_stops_publication(
-     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
- ) -> None:
-+    # The contract runtime reloads app and shared.services.jobs between tests.
-     from app.services.page_memory import asset_copy
--    from shared.services.jobs.parse_checkpoint import check_parse_ownership
-+    from app.services.page_memory.phase_a import build_coarse_text_dataframe
-+    from shared.services.jobs.parse_checkpoint import check_parse_ownership, lost_parse_ownership
-+    from shared.services.jobs.parsing_error import ParsingOwnerError
++        logger.info(
++            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
++        )
++        with zipfile.ZipFile(path, "w") as target:
++            target.comment = source.comment
++            for item in source.infolist():
++                if item in omitted:
++                    continue
++                with source.open(item) as reader, target.open(item, "w") as writer:
++                    shutil.copyfileobj(reader, writer)
++
++
+ def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
+     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
+     payload = {
+```
+
+**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
+```diff
+@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
+     rendered_pdf = tmp_path / "rendered.pdf"
+     rendered_pdf.write_bytes(b"%PDF-1.4")
+     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
++    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr("word/media/", b"")
++        package.writestr("word/media/asset.bin", b"asset")
+     rendered_bodies: list[str] = []
  
-     source = tmp_path / "render.png"
-     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
-     lost = Event()
-     token = lost_parse_ownership.set(lost)
-     target = tmp_path / "page_citation_assets"
-+    observed_sizes: list[int] = []
+     def fake_convert(**kwargs: object) -> tuple[str, str]:
+         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
++            assert r"word\theme/" not in package.namelist()
++            assert "word/media/" in package.namelist()
++            assert package.read("word/media/asset.bin") == b"asset"
+             rendered_bodies.append(package.read("word/document.xml").decode())
+         return str(rendered_pdf), rendered_pdf.name
  
-     def expire_after_first_block() -> None:
-         # Inject on the owning greenlet, once a partial file exists on disk.
-         for partial in target.glob("*.part"):
-             if partial.stat().st_size:
--                assert partial.stat().st_size < source.stat().st_size
-+                observed_sizes.append(partial.stat().st_size)
-                 lost.set()
-         check_parse_ownership()
+@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
+     assert "Rendered page one body" in term_text
  
-@@ -72,12 +76,15 @@ def expire_after_first_block() -> None:
-                 image_path_by_page={1: str(source)}, output_dir=str(tmp_path),
+ 
++def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
++    from docx import Document
++    from docx.document import Document as WordDocument
++
++    from app.services.document_parser.conversion.legacy_converter import (
++        resolve_libreoffice_binary,
++    )
++    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
++    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
++
++    try:
++        resolve_libreoffice_binary()
++    except LibreOfficeServiceException:
++        pytest.skip("LibreOffice is not installed")
++
++    source: Path = tmp_path / "report.docx"
++    document: WordDocument = Document()
++    document.add_paragraph("Baseline content")
++    document.save(str(source))
++    with zipfile.ZipFile(source, "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr(r"word\_rels/", b"")
++    original: bytes = source.read_bytes()
++
++    pages: pd.DataFrame = parse_docx_baseline(
++        str(source), str(tmp_path / "output"), filename=source.name
++    )
++
++    assert list(pages["content"]) == ["Baseline content"]
++    assert source.read_bytes() == original
++
++
+ def test_chunk_parse_execution_routes_progressive_to_baseline(
+     tmp_path: Path,
+     monkeypatch: pytest.MonkeyPatch,
+```
+
+---
+
+### Incident Patch 3: `b0e7acae` (2026-12-16)
+**Commit Message**: Merge pull request #632 from Ontos-AI/fix/wuchengke/scanned-toc-page-vectors
+
+Embed scanned pages before the TOC search that runs before publication
+
+**File**: `apps/worker/app/services/document_agent/coordinator.py` (modified, +24/-0)
+```diff
+@@ -13,6 +13,8 @@
+     probe_page_features,
+ )
+ from app.services.document_agent.manifest import (
++    VISUAL_PAGE_QUERY_BUILDER_SETTING,
++    VISUAL_PAGE_QUERY_SETTING,
+     DocumentProfile,
+     PageAnatomyMap,
+     TocResult,
+@@ -103,9 +105,31 @@ def _run_coarse(self) -> DocumentProfile:
+         if self.ctx.settings.get("stop_after_asset_probe"):
+             # Debug Stage-0: bootstrap → coarse VLM → text scan → asset probe.
+             return profile
++        self._ensure_visual_page_query()
+         self._ensure_toc_profile()
+         return profile
+ 
++    def _ensure_visual_page_query(self) -> None:
++        """Embed page images before TOC search for documents that need vectors.
++
++        Documents without a native text layer are searchable only through
++        page vectors, so their baseline already waits for them. Documents with
++        one never wait for page vectors; theirs are built in the background.
++        """
++        if VISUAL_PAGE_QUERY_SETTING in self.ctx.settings:
++            return
++        build = self.ctx.settings.get(VISUAL_PAGE_QUERY_BUILDER_SETTING)
++        if build is None or self._has_native_text():
++            return
++        with stage_timer(
++            "document_profile.page_vectors",
++            job_id=self.ctx.job_id,
++            page_count=self.blackboard.page_count,
++        ):
++            query = build(int(self.blackboard.page_count or 0))
++        if query is not None:
++            self.ctx.settings[VISUAL_PAGE_QUERY_SETTING] = query
++
+     def _persist_ready_anatomy(self) -> None:
+         persist_result = persist_anatomy_map(self.ctx, {})
+         self.trace.record_step(
+```
+
+**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +16/-3)
+```diff
+@@ -175,10 +175,17 @@ class ToolResult:
+     debug: dict[str, Any] | None = None
+ 
+ # ``ToolContext.settings`` key of the page-image vector search for this document.
+-# Set on the progressive structure stage; the query returns no pages when the
+-# document has no page-image vectors, and tools skip the visual channel when
+-# the key is absent.
++# Set on the progressive structure stage, or from the builder below when the
++# TOC runs before publication; the query returns no pages when the document
++# has no page-image vectors, and tools skip the visual channel when the key is
++# absent.
+ VISUAL_PAGE_QUERY_SETTING = "visual_page_query"
++# ``ToolContext.settings`` key of a builder that embeds this document's page
++# images right before TOC profiling and returns their search. Set when the
++# TOC runs before the document is published, so no stored vectors exist yet;
++# used only for scanned or text-less documents, whose baseline waits for
++# page vectors anyway.
++VISUAL_PAGE_QUERY_BUILDER_SETTING = "visual_page_query_builder"
+ 
+ 
+ class VisualPageQuery(Protocol):
+@@ -193,6 +200,12 @@ def __call__(
+         ...
+ 
+ 
++class VisualPageQueryBuilder(Protocol):
++    def __call__(self, page_count: int) -> VisualPageQuery | None:
++        """Embed the page images; return their search, or None without vectors."""
++        ...
++
++
+ @dataclass
+ class ToolContext:
+     pdf_path: str
+```
+
+**File**: `apps/worker/app/services/document_parser/profiling/doc_profiler.py` (modified, +20/-2)
+```diff
+@@ -8,6 +8,10 @@
+ 
+ from loguru import logger
+ from app.services.document_agent.coordinator import ProfileCoordinator
++from app.services.document_agent.manifest import (
++    VISUAL_PAGE_QUERY_BUILDER_SETTING,
++    VisualPageQueryBuilder,
++)
+ from app.services.document_agent.pdf_text import page_body_content_map, page_content_map
+ from app.services.document_agent.visual import purge_debug_visual_dirs, visual_debug_enabled
+ from app.services.document_parser.profiling.profile_model import (
+@@ -29,6 +33,7 @@ def profile_document(
+     output_dir: str | None = None,
+     stop_after: Literal["native_baseline"] | None = None,
+     presentation_source: bool = False,
++    visual_page_query_builder: VisualPageQueryBuilder | None = None,
+ ) -> ParserDocumentProfile:
+     """
+     Profile a page-memory PDF: coarse classification, then TOC or slide structure.
+@@ -43,6 +48,9 @@ def profile_document(
+             text scan; scanned or empty-text profiles still probe assets.
+         presentation_source: The PDF was converted from a presentation
+             file, so its pages are slides whatever the page images look like.
++        visual_page_query_builder: Embeds the page images right before TOC
++            profiling, so TOC search and title locating can use page vectors
++            before the document is published.
+ 
+     Returns:
+         ParserDocumentProfile
+@@ -59,10 +67,14 @@ def profile_document(
+                 db=db,
+                 stop_after=stop_after,
+                 presentation_source=presentation_source,
++                visual_page_query_builder=visual_page_query_builder,
              )
-         assert lost.is_set()
-+        assert len(observed_sizes) == 1 and 0 < observed_sizes[0] < source.stat().st_size
-         assert not list(target.iterdir())
      finally:
-         lost_parse_ownership.reset(token)
+-        if not visual_debug_enabled():
+-            purge_debug_visual_dirs(output_dir)
++        if not visual_debug_enabled() and output_dir:
++            # Only the profile's own debug visuals: page-memory page images
++            # under ``output_dir`` outlive the profile and are purged by the
++            # page-memory run.
++            purge_debug_visual_dirs(os.path.join(output_dir, "_doc_agent"))
  
  
- def test_page_copy_yields_and_keeps_the_original_bytes(tmp_path: Path) -> None:
-+    from app.services.page_memory.phase_a import build_coarse_text_dataframe
+ def _profile_pdf_with_db(
+@@ -74,6 +86,7 @@ def _profile_pdf_with_db(
+     db: Any | None,
+     stop_after: Literal["native_baseline"] | None,
+     presentation_source: bool,
++    visual_page_query_builder: VisualPageQueryBuilder | None,
+ ) -> ParserDocumentProfile:
+     profile_job_id = job_id or filename
+     agent_output_dir = os.path.join(output_dir, "_doc_agent") if output_dir else None
+@@ -87,6 +100,11 @@ def _profile_pdf_with_db(
+             "stop_after_asset_probe": stop_after is not None,
+             "stop_after_native_baseline": stop_after is not None,
+             "presentation_source": presentation_source,
++            **(
++                {VISUAL_PAGE_QUERY_BUILDER_SETTING: visual_page_query_builder}
++                if visual_page_query_builder is not None
++                else {}
++            ),
+         },
+     )
+     agent_profile = coordinator.run_coarse()
+```
+
+**File**: `apps/worker/app/services/page_memory/memory_service.py` (modified, +72/-8)
+```diff
+@@ -11,6 +11,7 @@
+ 
+ import pandas as pd
+ 
++from app.services.document_agent.manifest import VisualPageQuery
+ from app.services.document_agent.pdf_text import PageTextBands, coerce_page_text_cache
+ from app.services.document_agent.visual import (
+     purge_debug_visual_dirs,
+@@ -21,6 +22,7 @@
+ from app.services.document_parser.support.parser_rows import PARSER_DF_COLUMNS
+ from app.services.document_parser.support.stage_profiler import stage_timer
+ from app.services.page_memory.normalizer import normalize_to_pdf
++from app.services.page_memory.page_vector_query import in_memory_visual_page_query
+ from app.services.page_memory.presentation_media import (
+     PresentationMedia,
+     attach_presentation_media,
+@@ -91,6 +93,49 @@ class _ProgressivePages:
+     embeddings_by_page: dict[int, list[float]] | None
+ 
+ 
++@dataclass
++class _PageVectorsBeforeToc:
++    """Renders and embeds every page when TOC profiling asks, and keeps both.
 +
-     source = tmp_path / "render.png"
-     Image.new("RGB", (1200, 800)).save(source, compress_level=0)
-     heartbeat = gevent.spawn(lambda: True)
++    Images go where the progressive baseline renders them, so the baseline
++    reuses these images and vectors instead of rendering and embedding again.
++    """
++
++    pdf_path: str
++    filename: str
++    output_dir: str
++    image_path_by_page: dict[int, str] = field(default_factory=dict)
++    embeddings_by_page: dict[int, list[float]] = field(default_factory=dict)
++    embedded: bool = False
++
++    def __call__(self, page_count: int) -> VisualPageQuery | None:
++        from app.services.page_memory.page_renderer import render_document_pages
++
++        pages = list(range(1, max(page_count, 0) + 1))
++        if not pages:
++            return None
++        with stage_timer("page_memory.m0_render", filename=self.filename, page_count=len(pages)):
++            rendered = render_document_pages(
++                pdf_path=self.pdf_path,
++                page_count=page_count,
++                output_dir=self.output_dir,
++                scope_id="m0",
++                pages=pages,
++            )
++        self.image_path_by_page = {
++            item.page_index: item.image_path for item in rendered if item.image_path
++        }
++        self.embeddings_by_page = embed_rendered_pages(
++            image_path_by_page=self.image_path_by_page,
++            pages=pages,
++            filename=self.filename,
++        )
++        self.embedded = True
++        if not self.embeddings_by_page:
++            return None
++        return in_memory_visual_page_query(self.embeddings_by_page)
++
++
+ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+     """Run the page-memory track via leaf section nodes (C1-C7 pipeline)."""
+     full_output_dir = _resolve_output_dir(request)
+@@ -114,9 +159,22 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+             is_progressive and request.uses_private_corpus
+             and settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
+         )
+-        visual_m0_enabled = is_progressive and bool(
++        visual_retrieval_enabled = bool(
+             getattr(settings, "VISUAL_RETRIEVAL_ENABLED", True)
+         )
++        visual_m0_enabled = is_progressive and visual_retrieval_enabled
++        toc_before_publication = not is_progressive or publish_coarse
++        # TOC search and title locating query page vectors. When the TOC runs
++        # here, before publication, the pages are embedded just before it.
++        page_vectors: _PageVectorsBeforeToc | None = (
++            _PageVectorsBeforeToc(
++                pdf_path=pdf_path,
++                filename=request.filename,
++                output_dir=full_output_dir,
++            )
++            if toc_before_publication and visual_retrieval_enabled
++            else None
++        )
+         with stage_timer("page_memory.profile", filename=pdf_filename):
+             profile = profile_document(
+                 pdf_path,
+@@ -127,6 +185,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+                     "native_baseline" if is_progressive and not publish_coarse else None
+                 ),
+                 presentation_source=_is_presentation(request),
++                visual_page_query_builder=page_vectors,
+             )
+         trace_recorder = getattr(profile, "trace_recorder", None)
+         page_count = max(int(profile.page_count or 0), 0)
+@@ -143,6 +202,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+                 page_count=page_count,
+                 profile=profile,
+                 include_page_assets=visual_m0_enabled,
++                page_vectors=page_vectors,
+             )
+             if publish_coarse:
+                 phase_a = build_phase_a(
+@@ -289,19 +349,23 @@ def _prepare_progressive_pages(
+     page_count: int,
+     profile: ParserDocumentProfile,
+     include_page_assets: bool,
++    page_vectors: _PageVectorsBeforeToc | None = None,
+ ) -> _ProgressivePages:
+     from app.services.document_agent.tools.ocr_pages import ocr_rendered_pages
+     from app.services.page_memory.page_renderer import render_document_pages
+ 
+     page
+```
+
+**File**: `apps/worker/app/services/page_memory/page_vector_query.py` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++"""Page-image vector search over vectors embedded in the current job.
++
++TOC profiling can run before a document is published, when its page vectors
++exist only in memory. This search mirrors ``query_visual_candidate_pages``,
++which reads the published vectors: the union of each keyword's nearest pages
++by cosine distance, optionally within a page range.
++"""
++
++from __future__ import annotations
++
++from collections.abc import Mapping, Sequence
++
++import numpy as np
++
++from app.services.document_agent.manifest import VisualPageQuery
++from shared.services.ai.embedding import embed_query
++from shared.services.retrieval.page_embedding_index import (
++    TOC_VISUAL_QUERY_USAGE_TASK,
++    VISUAL_CANDIDATES_PER_KEYWORD,
++)
++
++
++def in_memory_visual_page_query(
++    embeddings_by_page: Mapping[int, Sequence[float]],
++) -> VisualPageQuery:
++    """Search ``embeddings_by_page`` the way TOC tools search published vectors."""
++    pages: list[int] = sorted(embeddings_by_page)
++    matrix = np.asarray([embeddings_by_page[page] for page in pages], dtype=np.float32)
++    norms = np.linalg.norm(matrix, axis=1)
++
++    def query(
++        queries: list[str],
++        *,
++        start_page: int | None = None,
++        end_page: int | None = None,
++    ) -> set[int]:
++        in_range = [
++            index
++            for index, page in enumerate(pages)
++            if (start_page is None or page >= start_page)
++            and (end_page is None or page <= end_page)
++        ]
++        if not queries or not in_range:
++            return set()
++        found: set[int] = set()
++        for text in queries:
++            vector = np.asarray(
++                embed_query(text, usage_task=TOC_VISUAL_QUERY_USAGE_TASK),
++                dtype=np.float32,
++            )
++            similarity = (matrix[in_range] @ vector) / (
++                norms[in_range] * np.linalg.norm(vector)
++            )
++            nearest = np.argsort(-similarity, kind="stable")[
++                :VISUAL_CANDIDATES_PER_KEYWORD
++            ]
++            found.update(pages[in_range[int(index)]] for index in nearest)
++        return found
++
++    return query
+```
+
+**File**: `apps/worker/tests/contract/test_page_body_text_preview_contract.py` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ def run_anatomy(self):
+     profile = doc_profiler._profile_pdf_with_db(
+         file_path="unused.pdf", filename="unused.pdf", job_id=None,
+         output_dir=None, db=None, stop_after=None, presentation_source=False,
++        visual_page_query_builder=None,
+     )
+     assert profile.page_full_text_cache[1] == bands.content
+     assert profile.page_body_text_cache == {1: "GLOSSARY OF TERMS\nActual body text", 2: "", 3: ""}
+```
+
+**File**: `apps/worker/tests/contract/test_toc_page_vectors_before_publication_contract.py` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++"""Page vectors reach TOC profiling that runs before publication."""
++
++from __future__ import annotations
++
++import os
++from io import BytesIO
++from pathlib import Path
++from types import SimpleNamespace
++
++os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
++os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
++os.environ.setdefault("S3_BUCKET_NAME", "test-uploads")
++os.environ.setdefault("S3_ACCESS_KEY_ID", "test")
++os.environ.setdefault("S3_SECRET_ACCESS_KEY", "test")
++os.environ.setdefault("S3_TEMP_PATH", "/tmp")
++
++import pymupdf
++import pytest
++from PIL import Image
++
++
++def _write_pdf(path: Path, *, native_text: bool, page_count: int = 3) -> None:
++    image_bytes: BytesIO = BytesIO()
++    Image.new("RGB", (32, 32), "gray").save(image_bytes, format="PNG")
++    with pymupdf.open() as document:
++        for page_number in range(1, page_count + 1):
++            page = document.new_page(width=600, height=800)
++            if native_text:
++                page.insert_text((40, 100), f"Native body text of page {page_number}.")
++            else:
++                page.insert_image(pymupdf.Rect(0, 0, 600, 800), stream=image_bytes.getvalue())
++        document.save(path)
++
++
++def _profile_pdf(
++    tmp_path: Path,
++    monkeypatch: pytest.MonkeyPatch,
++    *,
++    embeddings_by_page: dict[int, list[float]],
++    scanned: bool = True,
++) -> tuple[object, dict[str, object]]:
++    from app.services.document_agent import coordinator as coordinator_module
++    from app.services.document_agent.coordinator import ProfileCoordinator
++    from app.services.document_agent.manifest import (
++        VISUAL_PAGE_QUERY_SETTING,
++        DocumentProfile,
++        TocResult,
++        ToolResult,
++    )
++    from app.services.document_parser.profiling.doc_profiler import profile_document
++    from app.services.page_memory import memory_service, page_vector_query
++
++    source: Path = tmp_path / "document.pdf"
++    _write_pdf(source, native_text=not scanned)
++    classification = DocumentProfile(
++        is_scanned=scanned,
++        category=["04000000"],
++        category_label="Scanned contract book",
++        routing_category="generic",
++        language="en",
++    )
++    monkeypatch.setattr(
++        coordinator_module.CoarseProfiler,
++        "classify",
++        lambda _profiler: (classification, ToolResult(status="ok", payload={})),
++    )
++    monkeypatch.setattr(
++        memory_service,
++        "embed_rendered_pages",
++        lambda *, image_path_by_page, pages, filename: {
++            page: vector
++            for page, vector in embeddings_by_page.items()
++            if page in image_path_by_page
++        },
++    )
++    monkeypatch.setattr(page_vector_query, "embed_query", lambda text, **_: [1.0, 0.0])
++
++    seen: dict[str, object] = {}
++
++    def toc_pipeline(coordinator: ProfileCoordinator) -> None:
++        query = coordinator.ctx.settings.get(VISUAL_PAGE_QUERY_SETTING)
++        seen["toc_pages"] = query(["contents"]) if query is not None else None
++        coordinator.blackboard.toc_result = TocResult(method="none")
++
++    monkeypatch.setattr(ProfileCoordinator, "_run_toc_extraction_pipeline", toc_pipeline)
++    output_dir: Path = tmp_path / "out"
++    output_dir.mkdir()
++    builder = memory_service._PageVectorsBeforeToc(
++        pdf_path=str(source),
++        filename="document.pdf",
++        output_dir=str(output_dir),
++    )
++    profile_document(
++        str(source),
++        output_dir=str(output_dir),
++        visual_page_query_builder=builder,
++    )
++    return builder, seen
++
++
++def test_scanned_toc_searches_page_vectors_embedded_before_it(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(
++        tmp_path,
++        monkeypatch,
++        embeddings_by_page={1: [0.0, 1.0], 2: [1.0, 0.0], 3: [0.7, 0.7]},
++    )
++
++    assert seen["toc_pages"] == {1, 2, 3}
++    assert builder.embedded is True
++    assert set(builder.embeddings_by_page) == {1, 2, 3}
++    # The profile purges only its own debug visuals; the baseline reuses these.
++    assert set(builder.image_path_by_page) == {1, 2, 3}
++    assert all(Path(path).is_file() for path in builder.image_path_by_page.values())
++
++
++def test_toc_without_page_vectors_skips_the_visual_channel(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(tmp_path, monkeypatch, embeddings_by_page={})
++
++    assert seen["toc_pages"] is None
++    assert builder.embedded is True
++    assert builder.embeddings_by_page == {}
++
++
++def test_native_toc_keeps_text_first_without_embedding_before_publication(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(
++        tmp_path,
++        monkeypatch,
++        embeddings_by_page={1: [1.0, 0.0]},
++        scanned=False,
++    )
++
++    assert seen["toc_pages"] is None
++    assert builder.embedded is False
++    assert builder.image_p
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/page_embedding_index.py` (modified, +8/-2)
+```diff
+@@ -395,14 +395,20 @@ def upsert_document_page_embeddings(
+     return repaired
+ 
+ 
++# Nearest pages kept per keyword when TOC profiling searches page images.
++VISUAL_CANDIDATES_PER_KEYWORD = 3
++# Usage label of the query embeddings behind that search.
++TOC_VISUAL_QUERY_USAGE_TASK = "page_memory.toc_visual_query"
++
++
+ def query_visual_candidate_pages(
+     db: Session,
+     *,
+     namespace: str,
+     document_id: str,
+     job_result_id: str,
+     queries: list[str],
+-    per_keyword_top_k: int = 3,
++    per_keyword_top_k: int = VISUAL_CANDIDATES_PER_KEYWORD,
+     start_page: int | None = None,
+     end_page: int | None = None,
+ ) -> set[int]:
+@@ -419,7 +425,7 @@ def query_visual_candidate_pages(
+     embedding_cls = CorpusStorage.resolve_namespace(namespace).DocumentPageEmbedding
+     pages: set[int] = set()
+     for query in queries:
+-        vector = embed_query(query, usage_task="page_memory.toc_visual_query")
++        vector = embed_query(query, usage_task=TOC_VISUAL_QUERY_USAGE_TASK)
+         statement = (
+             select(embedding_cls.page_num)
+             .where(embedding_cls.document_id == document_id)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
-- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
-- **PR #623** (2026-12-11): Bound document worker subprocesses and unblock publication (@suguanYang)
-- **PR #622** (2026-12-10): Batch PDF body text scanning under a shared deadline (@suguanYang)
-- **PR #621** (2026-12-10): Batch PDF text probing under a shared deadline (@suguanYang)
-- **PR #619** (2026-12-10): Recover PDF TOC when extraction rejects the confirmed start (@suguanYang)
+- **PR #641** (2026-12-17): Fix progressive DOCX rendering for malformed ZIP directory entries (@suguanYang)
+- **PR #640** (2026-12-17): Merge main into staging: progressive levels and faster text scan (@EricNGOntos)
+- **PR #639** (2026-12-17): Publish progressive levels and read the text scan without image bytes (@EricNGOntos)
+- **PR #637** (2026-12-16): Add opt-in cursor pagination to corpus.outline (@suguanYang)
+- **PR #634** (2026-12-16): Speed up corpus.outline by deriving visible sections from chunks (@suguanYang)
+- **PR #633** (2026-12-16): chore: promote main to staging (scanned-PDF TOC page vectors) (@EricNGOntos)
 
 ---
 
@@ -1696,31 +1867,64 @@ Protect worker leases, stream result archives and refund expired jobs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Potential fix for pull request finding 'CodeQL / Unused global variable'
+## X. Empirical Invariant Guard in baseline.py
 
 **RULE**:
-When implementing operations in `deploy/progressive-e2e/replay-result-archive.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_parser/formats/docx/baseline.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b0022db`: Potential fix for pull request finding 'CodeQL / Unused global variable'. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4df765bc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/progressive-e2e/replay-result-archive.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/docx/baseline.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    _unused_arguments = parser.parse_args()
+import io
+import zipfile
+from loguru import logger
+        package_bytes: bytes = accept_tracked_changes(handle.read())
+        source_path: Path = Path(source_dir) / Path(docx_path).name
+        _write_render_source(source_path, package_bytes)
+            source_path=str(source_path),
+def _write_render_source(path: Path, package_bytes: bytes) -> None:
+    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
+    buffer: io.BytesIO = io.BytesIO(package_bytes)
+    if not zipfile.is_zipfile(buffer):
+        path.write_bytes(package_bytes)
+        return
+
+    with zipfile.ZipFile(buffer) as source:
+        # Some writers use backslashes only in the redundant directory entries.
+        # Keep file names intact because OOXML relationships refer to them.
+        omitted: set[zipfile.ZipInfo] = {
+            item
+            for item in source.infolist()
+            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
+        }
+        if not omitted:
+            path.write_bytes(package_bytes)
+            return
+
+        logger.info(
+            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
+        )
+        with zipfile.ZipFile
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    arguments = parser.parse_args()
+        package_bytes = accept_tracked_changes(handle.read())
+        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+        with open(source_path, "wb") as handle:
+            handle.write(package_bytes)
+            source_path=source_path,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b0022db` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4df765bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

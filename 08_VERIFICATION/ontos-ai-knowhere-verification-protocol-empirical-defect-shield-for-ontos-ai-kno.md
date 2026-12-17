@@ -4,22 +4,22 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "84a2d464",
+  "source_version": "4df765bc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T18:34:12.650Z",
+  "timestamp": "2026-12-17T04:45:32.977Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `84a2d464`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:34:12.650Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `4df765bc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:45:32.977Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Ontos-AI/knowhere` (Commit: `84a2d464`)
+- **Target Repository**: `Ontos-AI/knowhere` (Commit: `4df765bc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:34:10.014Z  
+> **Harvest Timestamp**: 2026-12-17T04:45:30.972Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4334 stars
+- **Stars / Engagement**: 4303 stars
 
 ---
 
@@ -1013,509 +1013,838 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84a2d464` (2026-12-14)
-**Commit Message**: Fuse retrieval channels by equal-weight reciprocal rank (#628)
+### Incident Patch 1: `4df765bc` (2026-12-17)
+**Commit Message**: Merge pull request #641 from Ontos-AI/fix/wangbinqi/docx-zip-directories
 
-Knowhere merged its retrieval lists with 1 / (60 + rank) and unequal
-weights (path 1, content 2, page image 1.5), and the lexical channel's
-weight 3 reused the path and content weights a second time. A page found
-only by its image scored below the twelfth lexical hit, so it never
-reached Hipo whenever the lexical channel filled its slots.
+Fix progressive DOCX rendering for malformed ZIP directory entries
 
-All three merges now add 1 / rank (rank counted from 1) with every list
-weighted equally, as Memento and Hipo already do: path and content in
-the PostgreSQL map-unit scorer, the same pair in the native lexical
-backend, and the lexical and page-image channels. The constants and the
-NAV_MAP_* / NAV_DISCOVERY_* overrides they fed are removed.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +38/-0)
+**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
 ```diff
-@@ -91,6 +91,44 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
-     assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
+@@ -2,13 +2,16 @@
  
- 
-+@pytest.mark.asyncio
-+async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
-+    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
-+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-+
-+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
-+        ]}, latency_ms=1)
-+
-+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-+        return True
-+
-+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.61},
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.55},
-+        ]}, latency_ms=1)
-+
-+    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
-+    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
-+    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
-+    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
-+    try:
-+        async with AsyncSession(engine) as session:
-+            result = await visual_discovery.hybrid_discovery(session, user_id="user",
-+                namespace="equal-channels", query="a chart", top_k=3)
-+    finally:
-+        await engine.dispose()
-+
-+    rows = result.payload["fused_rows"]
-+    assert [row["chunk_id"] for row in rows] == ["both", "page-only", "words-second"]
-+    assert [row["score"] for row in rows] == pytest.approx([1.5, 1.0, 0.5])
-+
-+
- @pytest.mark.asyncio
- async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
-     from shared.services.ai.embedding import resolve_embedding_model
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/lexical/searchplan.py` (modified, +3/-2)
-```diff
-@@ -111,8 +111,9 @@ def fuseChannels(bodies: tuple[object, object], *, buildIds: tuple[str, ...] | N
-                         native.source.model_dump(exclude={"buildId"})
-                     ),
-                     buildId=native.source.buildId,
--                    score=(previous.score if previous else 0)
--                    + (1 if channelNumber == 0 else 2) / (60 + rank + 1),
-+                    # Reciprocal rank fusion: 1 / rank (rank counted from 1),
-+                    # path and content channels weighted equally.
-+                    score=(previous.score if previous else 0) + 1 / (rank + 1),
-                     pathRank=rank
-                     if channelNumber == 0
-                     else previous.pathRank
-```
-
-**File**: `packages/shared-python/shared/services/retrieval/scoring/knowhere_hybrid.py` (modified, +5/-39)
-```diff
-@@ -9,17 +9,12 @@
  from __future__ import annotations
  
- import math
--import os
- from dataclasses import dataclass
- from collections.abc import Callable, Generator
--from typing import Dict, List, Mapping, Optional, Sequence, Tuple
-+from typing import Dict, List, Mapping, Optional, Sequence
++import io
+ import json
+ import os
+ import shutil
+ import tempfile
++import zipfile
+ from pathlib import Path
  
- from shared.services.retrieval.publication_preparation_cache import PublicationPreparationCache
+ import pandas as pd
++from loguru import logger
+ from pandas import Index
  
--RRF_K = 60
--CHANNEL_WEIGHT_PATH = 1.0
--CHANNEL_WEIGHT_CONTENT = 2.0
--CHANNEL_WEIGHT_VISUAL = 1.5
- # Persisted map-unit token format. Bump when tokenizer semantics change.
- # v1: character-level CJK regex. v2: word-level jieba (text_utils).
- MAP_UNIT_INDEX_FORMAT_VERSION = 2
-@@ -87,29 +82,6 @@ def build_term_search_text(content: str, *, path_text: Optional[str] = None) ->
-     return combined
- 
- 
--def map_channel_weights() -> Tuple[float, float]:
--    """Path and content weights for persisted map scoring."""
--    path_w = float(
--        os.environ.get(
--            "NAV_MAP_CHANNEL_WEIGHT_PATH",
--            os.environ.get(
--                "NAV_DISCOVERY_CHANNEL_WEIGHT_PATH", str(CHANNEL_WEIGHT_PATH)
--            ),
--        ).strip()
--        or CHANNEL_WEIGHT_PATH
--    )
--    content_w = float(
--        os.environ.get(
--            "NAV_MAP_CHANNEL_WEIGHT_CONTENT",
--            os.environ.get(
--                "NAV_DISCOVERY_CHANNEL_WEIGHT_CONTENT", str(CHANNEL_WEIGHT_CONTENT)
--            ),
--        ).strip()
--        or CHANNEL_WEIGHT_CONTENT
--    )
--    return path_w, content_w
--
--
- def _score_streaming_units(
-     units: Sequence["_StreamingManyUnit"],
-     *,
-@@ -138,19 +110,13 @@ def _score_streaming_units(
-     ]
-     path_rows.sort(key=lambda item: (-item[0], item[1]))
-     content_rows.sort(key=lambda item: (-item[0], item[1]))
--    path_weight, content_weight = map_channel_weights()
--    rrf_k = int(
--        os.environ.get(
--            "NAV_MAP_RRF_K",
--            os.environ.get("NAV_DISCOVERY_RRF_K", str(RRF_K)),
--        ).strip()
--        or RRF_K
--    )
-+    # Reciprocal rank fusion: each list adds 1 / rank (rank counted from 1),
-+    # both lists weighted equally.
-     fused: Dict[str, float] = {unit_id: 0.0 for unit_id in unit_ids}
-     for rank, (_score, unit_id) in enumerate(path_rows):
--        fused[unit_id] = fused.get(unit_id, 0.0) + path_weight / (rrf_k + rank + 1)
-+        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
-     for rank, (_score, unit_id) in enumerate(content_rows):
--        fused[unit_id] = fused.get(unit_id, 0.0) + content_weight / (rrf_k + rank + 1)
-+        fused[unit_id] = fused.get(unit_id, 0.0) + 1.0 / (rank + 1)
-     return {unit_id: round(score, 6) for unit_id, score in fused.items()}
+ from app.services.document_agent.pdf_text import (
+@@ -41,13 +44,12 @@ def parse_docx_baseline(
+     """
+     os.makedirs(output_dir, exist_ok=True)
+     with open(docx_path, "rb") as handle:
+-        package_bytes = accept_tracked_changes(handle.read())
++        package_bytes: bytes = accept_tracked_changes(handle.read())
+     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
+-        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+-        with open(source_path, "wb") as handle:
+-            handle.write(package_bytes)
++        source_path: Path = Path(source_dir) / Path(docx_path).name
++        _write_render_source(source_path, package_bytes)
+         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
+-            source_path=source_path,
++            source_path=str(source_path),
+             outdir=output_dir,
+             convert_to_arg="pdf:writer_pdf_Export",
+             expected_output_ext="pdf",
+@@ -61,6 +63,37 @@ def parse_docx_baseline(
+     return _build_page_rows(filename=filename, page_texts=page_texts)
  
  
++def _write_render_source(path: Path, package_bytes: bytes) -> None:
++    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
++    buffer: io.BytesIO = io.BytesIO(package_bytes)
++    if not zipfile.is_zipfile(buffer):
++        path.write_bytes(package_bytes)
++        return
++
++    with zipfile.ZipFile(buffer) as source:
++        # Some writers use backslashes only in the redundant directory entries.
++        # Keep file names intact because OOXML relationships refer to them.
++        omitted: set[zipfile.ZipInfo] = {
++            item
++            for item in source.infolist()
++            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
++        }
++        if not omitted:
++            path.write_bytes(package_bytes)
++            return
++
++        logger.info(
++            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
++        )
++        with zipfile.ZipFile(path, "w") as target:
++            target.comment = source.comment
++            for item in source.infolist():
++                if item in omitted:
++                    continue
++                with source.open(item) as reader, target.open(item, "w") as writer:
++                    shutil.copyfileobj(reader, writer)
++
++
+ def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
+     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
+     payload = {
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +4/-13)
+**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
 ```diff
-@@ -28,12 +28,6 @@
-     normalize_chunk_type,
- )
- from shared.services.retrieval.lexical.scope import LexicalScope
--from shared.services.retrieval.scoring.knowhere_hybrid import (
--    CHANNEL_WEIGHT_CONTENT,
--    CHANNEL_WEIGHT_PATH,
--    CHANNEL_WEIGHT_VISUAL,
--    RRF_K,
--)
- from shared.services.retrieval.search.map_unit_discovery import (
-     DiscoveryResult,
-     _as_metadata_dict,
-@@ -738,16 +732,15 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-         visual_result.has_unhydrated_hits = lexical_result.has_unhydrated_hits
-         return visual_result
+@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
+     rendered_pdf = tmp_path / "rendered.pdf"
+     rendered_pdf.write_bytes(b"%PDF-1.4")
+     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
++    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr("word/media/", b"")
++        package.writestr("word/media/asset.bin", b"asset")
+     rendered_bodies: list[str] = []
  
--    lexical_weight = CHANNEL_WEIGHT_PATH + CHANNEL_WEIGHT_CONTENT
-+    # Reciprocal rank fusion: each channel adds 1 / rank (rank counted from 1),
-+    # the lexical and visual channels weighted equally.
-     rrf_scores: dict[tuple[str, str], float] = {}
-     rows_by_key: dict[tuple[str, str], dict[str, Any]] = {}
+     def fake_convert(**kwargs: object) -> tuple[str, str]:
+         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
++            assert r"word\theme/" not in package.namelist()
++            assert "word/media/" in package.namelist()
++            assert package.read("word/media/asset.bin") == b"asset"
+             rendered_bodies.append(package.read("word/document.xml").decode())
+         return str(rendered_pdf), rendered_pdf.name
  
-     for rank, row in enumerate(lexical_rows):
-         key = _stored_chunk_key(row)
-         rows_by_key[key] = dict(row)
--        rrf_scores[key] = rrf_scores.get(key, 0.0) + lexical_weight / (
--            RRF_K + rank + 1
--        )
-+        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
+@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
+     assert "Rendered page one body" in term_text
  
-     for rank, row in enumerate(visual_rows):
-         key = _stored_chunk_key(row)
-@@ -757,9 +750,7 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-             _copy_matched_page_nums(rows_by_key[key], row)
-             if "page_similarity" in row:
-                 rows_by_key[key]["page_similarity"] = row["page_similarity"]
--        rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
--            RRF_K + rank + 1
--        )
-+        rrf_scores[key] = rrf_scores.get(key, 0.0) + 1.0 / (rank + 1)
  
-     ranked_keys = sorted(
-         rrf_scores,
-```
-
-**File**: `packages/shared-python/shared/tests/test_opensearch_lexical_index.py` (modified, +2/-1)
-```diff
-@@ -55,7 +55,8 @@ def test_written_build_is_search_visible_without_a_manual_refresh() -> None:
-         assert hits[0].unit.unitId == "unit-first"
-         assert hits[0].unit.revisionId == "revision-first"
-         assert hits[0].buildId == "build-first"
--        assert hits[0].score == pytest.approx(3 / 61)
-+        # First in both the path and content channels: 1 / 1 + 1 / 1.
-+        assert hits[0].score == pytest.approx(2.0)
-     finally:
-         response: httpx.Response = httpx.delete(
-             f"{endpoint}/{index.indexName}", timeout=15, trust_env=False
-```
-
-**File**: `packages/shared-python/shared/tests/test_retrieval_rank_fusion.py` (added, +82/-0)
-```diff
-@@ -0,0 +1,82 @@
-+"""Path and content rankings fuse by equal-weight reciprocal rank (1 / rank)."""
++def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
++    from docx import Document
++    from docx.document import Document as WordDocument
 +
-+from __future__ import annotations
++    from app.services.document_parser.conversion.legacy_converter import (
++        resolve_libreoffice_binary,
++    )
++    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
++    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
 +
-+import pytest
++    try:
++        resolve_libreoffice_binary()
++    except LibreOfficeServiceException:
++        pytest.skip("LibreOffice is not installed")
 +
-+from shared.services.retrieval.lexical.searchplan import NativeSearchPlan
-+from shared.services.retrieval.scoring.knowhere_hybrid import (
-+    PersistedBm25Stats,
-+    PersistedScoreCorpus,
-+    PersistedScoreUnit,
-+    score_persisted_corpus_many,
-+)
++    source: Path = tmp_path / "report.docx"
++    document: WordDocument = Document()
++    document.add_paragraph("Baseline content")
++    document.save(str(source))
++    with zipfile.ZipFile(source, "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr(r"word\_rels/", b"")
++    original: bytes = source.read_bytes()
 +
-+
-+def _unit(unit_id: str, *, path: int, content: int) -> PersistedScoreUnit:
-+    return PersistedScoreUnit(
-+        unit_id=unit_id,
-+        path_length=4,
-+        content_length=4,
-+        path_frequencies={"chart": path} if path else {},
-+        content_frequencies={"chart": content} if content else {},
++    pages: pd.DataFrame = parse_docx_baseline(
++        str(source), str(tmp_path / "output"), filename=source.name
 +    )
 +
-+
-+def _stats(document_frequency: int) -> PersistedBm25Stats:
-+    return PersistedBm25Stats(
-+        document_count=5,
-+        total_length=20,
-+        document_frequency={"chart": document_frequency},
-+        average_idf=1.0,
-+    )
++    assert list(pages["content"]) == ["Baseline content"]
++    assert source.read_bytes() == original
 +
 +
-+def test_persisted_scorer_weights_path_and_content_equally() -> None:
-+    corpus = PersistedScoreCorpus(
-+        units=[
-+            _unit("both", path=2, content=2),
-+            _unit("path-only", path=1, content=0),
-+            _unit("content-only", path=0, content=1),
-+            _unit("neither", path=0, content=0),
-+        ],
-+        path_stats=_stats(2),
-+        content_stats=_stats(2),
-+    )
-+
-+    scores = score_persisted_corpus_many(corpus, ["chart"])["chart"]
-+
-+    assert scores == {"both": 2.0, "path-only": 0.5, "content-only": 0.5, "neither": 0.0}
-+
-+
-+def _channel(*unit_ids: str) -> dict[str, object]:
-+    return {
-+        "timed_out": False,
-+        "_shards": {"failed": 0},
-+        "hits": {"hits": [
-+            {
-+                "_id": unit_id,
-+                "_score": 1.0,
-+                "_source": {
-+                    "documentId": "doc",
-+                    "revisionId": "revision",
-+                    "unitId": unit_id,
-+                    "sectionId": f"section-{unit_id}",
-+                    "buildId": "build",
-+                },
-+            }
-+            for unit_id in unit_ids
-+        ]},
-+    }
-+
-+
-+def test_native_channels_weight_path_and_content_equally() -> None:
-+    hits = NativeSearchPlan.fuseChannels(
-+        (_channel("both", "path-only"), _channel("both", "content-only")),
-+        buildIds=("build",),
-+        limit=10,
-+    )
-+
-+    scores = {hit.unit.unitId: hit.score for hit in hits}
-+    assert scores == pytest.approx({"both": 2.0, "path-only": 0.5, "content-only": 0.5})
-+    assert hits[0].unit.unitId == "both"
+ def test_chunk_parse_execution_routes_progressive_to_baseline(
+     tmp_path: Path,
+     monkeypatch: pytest.MonkeyPatch,
 ```
 
 ---
 
-### Incident Patch 2: `d732bafb` (2026-12-13)
-**Commit Message**: Return the page-image similarity with each visual hit (#627)
+### Incident Patch 2: `b04f1117` (2026-12-17)
+**Commit Message**: fix(worker): skip malformed empty DOCX directories before rendering
 
-Retrieval already computed the cosine similarity of the query with each
-page image, but only a rank-based score that is rescaled within one call
-left the service. Keep the similarity of a chunk's best page as
-page_similarity through fusion, ranking and assembly, return it on each
-result, and name the embedding model that produced it once in the
-response as page_embedding_model. Results without a page-image score do
-not carry either field.
+LibreOffice rejects backslashes in ZIP entry names, even when only redundant directory markers contain them. Omit these empty directories from the temporary progressive rendering copy and keep all actual package parts and the upload intact.
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `apps/api/app/api/v1/routes/retrieval.py` (modified, +13/-1)
+**File**: `apps/worker/app/services/document_parser/formats/docx/baseline.py` (modified, +38/-5)
 ```diff
-@@ -179,7 +179,12 @@ class RetrievalQueryResponse(BaseModel):
-     )
-     results: list[dict] = Field(
-         default_factory=list,
--        description="Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence.",
-+        description=(
-+            "Raw path chunks for debug. Content keeps placeholders; composed parts live on evidence. "
-+            "A chunk found by page-image search carries page_similarity: the cosine similarity of "
-+            "the query with its best page image, comparable across calls with the same "
-+            "page_embedding_model. score is rescaled within one call and is not."
-+        ),
-     )
-     stop_reason: str | None = None
-     failure_reason: str | None = None
-@@ -198,6 +203,13 @@ class RetrievalQueryResponse(BaseModel):
-             "tokens_used."
-         ),
-     )
-+    page_embedding_model: str | None = Field(
-+        default=None,
-+        description=(
-+            "Present when a result carries page_similarity: the embedding "
-+            "model that compared the query with the page images."
-+        ),
+@@ -2,13 +2,16 @@
+ 
+ from __future__ import annotations
+ 
++import io
+ import json
+ import os
+ import shutil
+ import tempfile
++import zipfile
+ from pathlib import Path
+ 
+ import pandas as pd
++from loguru import logger
+ from pandas import Index
+ 
+ from app.services.document_agent.pdf_text import (
+@@ -41,13 +44,12 @@ def parse_docx_baseline(
+     """
+     os.makedirs(output_dir, exist_ok=True)
+     with open(docx_path, "rb") as handle:
+-        package_bytes = accept_tracked_changes(handle.read())
++        package_bytes: bytes = accept_tracked_changes(handle.read())
+     with tempfile.TemporaryDirectory(prefix="docx-baseline-") as source_dir:
+-        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+-        with open(source_path, "wb") as handle:
+-            handle.write(package_bytes)
++        source_path: Path = Path(source_dir) / Path(docx_path).name
++        _write_render_source(source_path, package_bytes)
+         rendered_pdf_path, _rendered_name = _convert_with_libreoffice(
+-            source_path=source_path,
++            source_path=str(source_path),
+             outdir=output_dir,
+             convert_to_arg="pdf:writer_pdf_Export",
+             expected_output_ext="pdf",
+@@ -61,6 +63,37 @@ def parse_docx_baseline(
+     return _build_page_rows(filename=filename, page_texts=page_texts)
+ 
+ 
++def _write_render_source(path: Path, package_bytes: bytes) -> None:
++    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
++    buffer: io.BytesIO = io.BytesIO(package_bytes)
++    if not zipfile.is_zipfile(buffer):
++        path.write_bytes(package_bytes)
++        return
++
++    with zipfile.ZipFile(buffer) as source:
++        # Some writers use backslashes only in the redundant directory entries.
++        # Keep file names intact because OOXML relationships refer to them.
++        omitted: set[zipfile.ZipInfo] = {
++            item
++            for item in source.infolist()
++            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
++        }
++        if not omitted:
++            path.write_bytes(package_bytes)
++            return
++
++        logger.info(
++            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
++        )
++        with zipfile.ZipFile(path, "w") as target:
++            target.comment = source.comment
++            for item in source.infolist():
++                if item in omitted:
++                    continue
++                with source.open(item) as reader, target.open(item, "w") as writer:
++                    shutil.copyfileobj(reader, writer)
++
++
+ def write_page_text_cache(output_dir: str, page_texts: dict[int, str]) -> str:
+     cache_path = os.path.join(output_dir, PAGE_TEXT_CACHE_REL)
+     payload = {
+```
+
+**File**: `apps/worker/tests/contract/test_chunk_progressive_contract.py` (modified, +39/-0)
+```diff
+@@ -172,10 +172,17 @@ def test_parse_docx_baseline_emits_page_rows_and_writes_resume_artifacts(
+     rendered_pdf = tmp_path / "rendered.pdf"
+     rendered_pdf.write_bytes(b"%PDF-1.4")
+     _write_docx_with_tracked_deletion(tmp_path / "source.docx")
++    with zipfile.ZipFile(tmp_path / "source.docx", "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr("word/media/", b"")
++        package.writestr("word/media/asset.bin", b"asset")
+     rendered_bodies: list[str] = []
+ 
+     def fake_convert(**kwargs: object) -> tuple[str, str]:
+         with zipfile.ZipFile(str(kwargs["source_path"])) as package:
++            assert r"word\theme/" not in package.namelist()
++            assert "word/media/" in package.namelist()
++            assert package.read("word/media/asset.bin") == b"asset"
+             rendered_bodies.append(package.read("word/document.xml").decode())
+         return str(rendered_pdf), rendered_pdf.name
+ 
+@@ -206,6 +213,38 @@ def fake_convert(**kwargs: object) -> tuple[str, str]:
+     assert "Rendered page one body" in term_text
+ 
+ 
++def test_docx_baseline_renders_mixed_separator_directories(tmp_path: Path) -> None:
++    from docx import Document
++    from docx.document import Document as WordDocument
++
++    from app.services.document_parser.conversion.legacy_converter import (
++        resolve_libreoffice_binary,
 +    )
- 
- 
- async def execute_retrieval_query(
-```
-
-**File**: `apps/api/tests/unit/test_additive_visual_discovery.py` (modified, +69/-0)
-```diff
-@@ -38,3 +38,72 @@ async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.Discove
-             assert [row["chunk_id"] for row in result.payload["fused_rows"]] == ["matching-page"]
-     finally:
-         await engine.dispose()
++    from app.services.document_parser.formats.docx.baseline import parse_docx_baseline
++    from shared.core.exceptions.domain_exceptions import LibreOfficeServiceException
 +
-+
-+class _VisualRow:
-+    def __init__(self, **mapping: object) -> None:
-+        self._mapping = mapping
-+
-+
-+def test_visual_hit_keeps_its_best_page_similarity() -> None:
-+    rows = visual_discovery._aggregate_visual_page_hits([
-+        _VisualRow(document_id="doc", chunk_id="scan", page_num=3, similarity=0.71),
-+        _VisualRow(document_id="doc", chunk_id="scan", page_num=4, similarity=0.52),
-+    ])
-+
-+    assert len(rows) == 1
-+    assert rows[0]["page_similarity"] == 0.71
-+    assert rows[0]["matched_page_nums"] == [3, 4]
-+
-+
-+@pytest.mark.asyncio
-+async def test_fusion_keeps_page_similarity_only_on_visual_hits(monkeypatch: pytest.MonkeyPatch) -> None:
-+    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-+    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
-+
-+    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-+            {"document_id": "doc", "chunk_id": "words-only", "chunk_type": "text"},
-+        ]}, latency_ms=1)
-+
-+    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-+        return True
-+
-+    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-+        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-+            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text", "page_similarity": 0.64},
-+            {"document_id": "doc", "chunk_id": "page-only", "chunk_type": "text", "page_similarity": 0.58},
-+        ]}, latency_ms=1)
-+
-+    monkeypatch.setattr(visual_discovery, "map_unit_discovery", text)
-+    monkeypatch.setattr(visual_discovery, "has_visual_query_embeddings", canSearch)
-+    monkeypatch.setattr(visual_discovery, "visual_page_discovery", visual)
-+    engine = create_async_engine("postgresql+asyncpg://unused:unused@127.0.0.1:1/unused")
 +    try:
-+        async with AsyncSession(engine) as session:
-+            result = await visual_discovery.hybrid_discovery(session, user_id="user",
-+                namespace="similarity", query="a chart", top_k=5)
-+    finally:
-+        await engine.dispose()
++        resolve_libreoffice_binary()
++    except LibreOfficeServiceException:
++        pytest.skip("LibreOffice is not installed")
 +
-+    similarity = {row["chunk_id"]: row.get("page_similarity") for row in result.payload["fused_rows"]}
-+    assert similarity == {"both": 0.64, "words-only": None, "page-only": 0.58}
++    source: Path = tmp_path / "report.docx"
++    document: WordDocument = Document()
++    document.add_paragraph("Baseline content")
++    document.save(str(source))
++    with zipfile.ZipFile(source, "a") as package:
++        package.writestr(r"word\theme/", b"")
++        package.writestr(r"word\_rels/", b"")
++    original: bytes = source.read_bytes()
++
++    pages: pd.DataFrame = parse_docx_baseline(
++        str(source), str(tmp_path / "output"), filename=source.name
++    )
++
++    assert list(pages["content"]) == ["Baseline content"]
++    assert source.read_bytes() == original
 +
 +
-+@pytest.mark.asyncio
-+async def test_public_response_names_the_page_embedding_model_only_with_page_similarity() -> None:
-+    from shared.services.ai.embedding import resolve_embedding_model
-+    from shared.services.retrieval.execution.response_projection import project_public_retrieval_response
-+
-+    scored = await project_public_retrieval_response({"results": [
-+        {"chunk_id": "page", "chunk_type": "text", "content": "x", "page_similarity": 0.6},
-+        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
-+    ]})
-+    unscored = await project_public_retrieval_response({"results": [
-+        {"chunk_id": "words", "chunk_type": "text", "content": "y"},
-+    ]})
-+
-+    assert [row.get("page_similarity") for row in scored["results"]] == [0.6, None]
-+    assert scored["page_embedding_model"] == resolve_embedding_model()
-+    assert "page_embedding_model" not in unscored
+ def test_chunk_parse_execution_routes_progressive_to_baseline(
+     tmp_path: Path,
+     monkeypatch: pytest.MonkeyPatch,
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/execution/response_projection.py` (modified, +4/-0)
+---
+
+### Incident Patch 3: `b0e7acae` (2026-12-16)
+**Commit Message**: Merge pull request #632 from Ontos-AI/fix/wuchengke/scanned-toc-page-vectors
+
+Embed scanned pages before the TOC search that runs before publication
+
+**File**: `apps/worker/app/services/document_agent/coordinator.py` (modified, +24/-0)
 ```diff
-@@ -2,6 +2,7 @@
+@@ -13,6 +13,8 @@
+     probe_page_features,
+ )
+ from app.services.document_agent.manifest import (
++    VISUAL_PAGE_QUERY_BUILDER_SETTING,
++    VISUAL_PAGE_QUERY_SETTING,
+     DocumentProfile,
+     PageAnatomyMap,
+     TocResult,
+@@ -103,9 +105,31 @@ def _run_coarse(self) -> DocumentProfile:
+         if self.ctx.settings.get("stop_after_asset_probe"):
+             # Debug Stage-0: bootstrap → coarse VLM → text scan → asset probe.
+             return profile
++        self._ensure_visual_page_query()
+         self._ensure_toc_profile()
+         return profile
  
- from typing import Any
- 
-+from shared.services.ai.embedding import resolve_embedding_model
- from shared.services.retrieval.hydration.assets import enrich_rows_with_retrieval_asset_url
- from shared.services.retrieval.hydration.row_utils import (
-     PUBLIC_RESULT_FIELDS,
-@@ -60,4 +61,7 @@ async def project_public_retrieval_response(response: dict[str, Any]) -> dict[st
-         public_results.append(public_row)
- 
-     public_response['results'] = public_results
-+    if any('page_similarity' in row for row in public_results):
-+        # Names the embedding model that produced every ``page_similarity``.
-+        public_response['page_embedding_model'] = resolve_embedding_model()
-     return public_response
++    def _ensure_visual_page_query(self) -> None:
++        """Embed page images before TOC search for documents that need vectors.
++
++        Documents without a native text layer are searchable only through
++        page vectors, so their baseline already waits for them. Documents with
++        one never wait for page vectors; theirs are built in the background.
++        """
++        if VISUAL_PAGE_QUERY_SETTING in self.ctx.settings:
++            return
++        build = self.ctx.settings.get(VISUAL_PAGE_QUERY_BUILDER_SETTING)
++        if build is None or self._has_native_text():
++            return
++        with stage_timer(
++            "document_profile.page_vectors",
++            job_id=self.ctx.job_id,
++            page_count=self.blackboard.page_count,
++        ):
++            query = build(int(self.blackboard.page_count or 0))
++        if query is not None:
++            self.ctx.settings[VISUAL_PAGE_QUERY_SETTING] = query
++
+     def _persist_ready_anatomy(self) -> None:
+         persist_result = persist_anatomy_map(self.ctx, {})
+         self.trace.record_step(
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/hydration/row_utils.py` (modified, +1/-0)
+**File**: `apps/worker/app/services/document_agent/manifest.py` (modified, +16/-3)
 ```diff
-@@ -19,6 +19,7 @@
-     'content',
-     'content_source',
-     'score',
-+    'page_similarity',
-     'importance',
-     'asset_url',
-     'source_chunk_path',
+@@ -175,10 +175,17 @@ class ToolResult:
+     debug: dict[str, Any] | None = None
+ 
+ # ``ToolContext.settings`` key of the page-image vector search for this document.
+-# Set on the progressive structure stage; the query returns no pages when the
+-# document has no page-image vectors, and tools skip the visual channel when
+-# the key is absent.
++# Set on the progressive structure stage, or from the builder below when the
++# TOC runs before publication; the query returns no pages when the document
++# has no page-image vectors, and tools skip the visual channel when the key is
++# absent.
+ VISUAL_PAGE_QUERY_SETTING = "visual_page_query"
++# ``ToolContext.settings`` key of a builder that embeds this document's page
++# images right before TOC profiling and returns their search. Set when the
++# TOC runs before the document is published, so no stored vectors exist yet;
++# used only for scanned or text-less documents, whose baseline waits for
++# page vectors anyway.
++VISUAL_PAGE_QUERY_BUILDER_SETTING = "visual_page_query_builder"
+ 
+ 
+ class VisualPageQuery(Protocol):
+@@ -193,6 +200,12 @@ def __call__(
+         ...
+ 
+ 
++class VisualPageQueryBuilder(Protocol):
++    def __call__(self, page_count: int) -> VisualPageQuery | None:
++        """Embed the page images; return their search, or None without vectors."""
++        ...
++
++
+ @dataclass
+ class ToolContext:
+     pdf_path: str
 ```
 
-**File**: `packages/shared-python/shared/services/retrieval/search/visual_discovery.py` (modified, +7/-0)
+**File**: `apps/worker/app/services/document_parser/profiling/doc_profiler.py` (modified, +20/-2)
 ```diff
-@@ -145,6 +145,10 @@ def _aggregate_visual_page_hits(raw_rows: Sequence[Any]) -> list[dict[str, Any]]
-         if existing is None:
-             row["chunk_metadata"] = _as_metadata_dict(row.get("chunk_metadata"))
-             row["score"] = similarity
-+            # Rows arrive nearest first, so the first page of a chunk is its best.
-+            # ``score`` is later rescaled within this call; this keeps the cosine
-+            # similarity itself so callers can compare it across calls.
-+            row["page_similarity"] = similarity
-             row["matched_page_nums"] = list(page_nums)
-             groups[key] = row
-             primaries.append(row)
-@@ -529,6 +533,7 @@ async def visual_page_discovery(
-                 seen_ids.add(key)
-                 item = dict(target)
-                 item["score"] = score
-+                item["page_similarity"] = primary["page_similarity"]
-                 if scope.has_inline_build_pins:
-                     item["visual_build_id"] = primary["build_id"]
-                     item["uses_inline_build"] = True
-@@ -750,6 +755,8 @@ async def runVisual(visualDb: AsyncSession) -> DiscoveryResult:
-             rows_by_key[key] = dict(row)
-         else:
-             _copy_matched_page_nums(rows_by_key[key], row)
-+            if "page_similarity" in row:
-+                rows_by_key[key]["page_similarity"] = row["page_similarity"]
-         rrf_scores[key] = rrf_scores.get(key, 0.0) + CHANNEL_WEIGHT_VISUAL / (
-             RRF_K + rank + 1
+@@ -8,6 +8,10 @@
+ 
+ from loguru import logger
+ from app.services.document_agent.coordinator import ProfileCoordinator
++from app.services.document_agent.manifest import (
++    VISUAL_PAGE_QUERY_BUILDER_SETTING,
++    VisualPageQueryBuilder,
++)
+ from app.services.document_agent.pdf_text import page_body_content_map, page_content_map
+ from app.services.document_agent.visual import purge_debug_visual_dirs, visual_debug_enabled
+ from app.services.document_parser.profiling.profile_model import (
+@@ -29,6 +33,7 @@ def profile_document(
+     output_dir: str | None = None,
+     stop_after: Literal["native_baseline"] | None = None,
+     presentation_source: bool = False,
++    visual_page_query_builder: VisualPageQueryBuilder | None = None,
+ ) -> ParserDocumentProfile:
+     """
+     Profile a page-memory PDF: coarse classification, then TOC or slide structure.
+@@ -43,6 +48,9 @@ def profile_document(
+             text scan; scanned or empty-text profiles still probe assets.
+         presentation_source: The PDF was converted from a presentation
+             file, so its pages are slides whatever the page images look like.
++        visual_page_query_builder: Embeds the page images right before TOC
++            profiling, so TOC search and title locating can use page vectors
++            before the document is published.
+ 
+     Returns:
+         ParserDocumentProfile
+@@ -59,10 +67,14 @@ def profile_document(
+                 db=db,
+                 stop_after=stop_after,
+                 presentation_source=presentation_source,
++                visual_page_query_builder=visual_page_query_builder,
+             )
+     finally:
+-        if not visual_debug_enabled():
+-            purge_debug_visual_dirs(output_dir)
++        if not visual_debug_enabled() and output_dir:
++            # Only the profile's own debug visuals: page-memory page images
++            # under ``output_dir`` outlive the profile and are purged by the
++            # page-memory run.
++            purge_debug_visual_dirs(os.path.join(output_dir, "_doc_agent"))
+ 
+ 
+ def _profile_pdf_with_db(
+@@ -74,6 +86,7 @@ def _profile_pdf_with_db(
+     db: Any | None,
+     stop_after: Literal["native_baseline"] | None,
+     presentation_source: bool,
++    visual_page_query_builder: VisualPageQueryBuilder | None,
+ ) -> ParserDocumentProfile:
+     profile_job_id = job_id or filename
+     agent_output_dir = os.path.join(output_dir, "_doc_agent") if output_dir else None
+@@ -87,6 +100,11 @@ def _profile_pdf_with_db(
+             "stop_after_asset_probe": stop_after is not None,
+             "stop_after_native_baseline": stop_after is not None,
+             "presentation_source": presentation_source,
++            **(
++                {VISUAL_PAGE_QUERY_BUILDER_SETTING: visual_page_query_builder}
++                if visual_page_query_builder is not None
++                else {}
++            ),
+         },
+     )
+     agent_profile = coordinator.run_coarse()
+```
+
+**File**: `apps/worker/app/services/page_memory/memory_service.py` (modified, +72/-8)
+```diff
+@@ -11,6 +11,7 @@
+ 
+ import pandas as pd
+ 
++from app.services.document_agent.manifest import VisualPageQuery
+ from app.services.document_agent.pdf_text import PageTextBands, coerce_page_text_cache
+ from app.services.document_agent.visual import (
+     purge_debug_visual_dirs,
+@@ -21,6 +22,7 @@
+ from app.services.document_parser.support.parser_rows import PARSER_DF_COLUMNS
+ from app.services.document_parser.support.stage_profiler import stage_timer
+ from app.services.page_memory.normalizer import normalize_to_pdf
++from app.services.page_memory.page_vector_query import in_memory_visual_page_query
+ from app.services.page_memory.presentation_media import (
+     PresentationMedia,
+     attach_presentation_media,
+@@ -91,6 +93,49 @@ class _ProgressivePages:
+     embeddings_by_page: dict[int, list[float]] | None
+ 
+ 
++@dataclass
++class _PageVectorsBeforeToc:
++    """Renders and embeds every page when TOC profiling asks, and keeps both.
++
++    Images go where the progressive baseline renders them, so the baseline
++    reuses these images and vectors instead of rendering and embedding again.
++    """
++
++    pdf_path: str
++    filename: str
++    output_dir: str
++    image_path_by_page: dict[int, str] = field(default_factory=dict)
++    embeddings_by_page: dict[int, list[float]] = field(default_factory=dict)
++    embedded: bool = False
++
++    def __call__(self, page_count: int) -> VisualPageQuery | None:
++        from app.services.page_memory.page_renderer import render_document_pages
++
++        pages = list(range(1, max(page_count, 0) + 1))
++        if not pages:
++            return None
++        with stage_timer("page_memory.m0_render", filename=self.filename, page_count=len(pages)):
++            rendered = render_document_pages(
++                pdf_path=self.pdf_path,
++                page_count=page_count,
++                output_dir=self.output_dir,
++                scope_id="m0",
++                pages=pages,
++            )
++        self.image_path_by_page = {
++            item.page_index: item.image_path for item in rendered if item.image_path
++        }
++        self.embeddings_by_page = embed_rendered_pages(
++            image_path_by_page=self.image_path_by_page,
++            pages=pages,
++            filename=self.filename,
++        )
++        self.embedded = True
++        if not self.embeddings_by_page:
++            return None
++        return in_memory_visual_page_query(self.embeddings_by_page)
++
++
+ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+     """Run the page-memory track via leaf section nodes (C1-C7 pipeline)."""
+     full_output_dir = _resolve_output_dir(request)
+@@ -114,9 +159,22 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+             is_progressive and request.uses_private_corpus
+             and settings.KNOWHERE_LEXICAL_BACKEND == "opensearch"
          )
+-        visual_m0_enabled = is_progressive and bool(
++        visual_retrieval_enabled = bool(
+             getattr(settings, "VISUAL_RETRIEVAL_ENABLED", True)
+         )
++        visual_m0_enabled = is_progressive and visual_retrieval_enabled
++        toc_before_publication = not is_progressive or publish_coarse
++        # TOC search and title locating query page vectors. When the TOC runs
++        # here, before publication, the pages are embedded just before it.
++        page_vectors: _PageVectorsBeforeToc | None = (
++            _PageVectorsBeforeToc(
++                pdf_path=pdf_path,
++                filename=request.filename,
++                output_dir=full_output_dir,
++            )
++            if toc_before_publication and visual_retrieval_enabled
++            else None
++        )
+         with stage_timer("page_memory.profile", filename=pdf_filename):
+             profile = profile_document(
+                 pdf_path,
+@@ -127,6 +185,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+                     "native_baseline" if is_progressive and not publish_coarse else None
+                 ),
+                 presentation_source=_is_presentation(request),
++                visual_page_query_builder=page_vectors,
+             )
+         trace_recorder = getattr(profile, "trace_recorder", None)
+         page_count = max(int(profile.page_count or 0), 0)
+@@ -143,6 +202,7 @@ def run(request: PageMemoryInput) -> tuple[str, pd.DataFrame]:
+                 page_count=page_count,
+                 profile=profile,
+                 include_page_assets=visual_m0_enabled,
++                page_vectors=page_vectors,
+             )
+             if publish_coarse:
+                 phase_a = build_phase_a(
+@@ -289,19 +349,23 @@ def _prepare_progressive_pages(
+     page_count: int,
+     profile: ParserDocumentProfile,
+     include_page_assets: bool,
++    page_vectors: _PageVectorsBeforeToc | None = None,
+ ) -> _ProgressivePages:
+     from app.services.document_agent.tools.ocr_pages import ocr_rendered_pages
+     from app.services.page_memory.page_renderer import render_document_pages
+ 
+     page
+```
+
+**File**: `apps/worker/app/services/page_memory/page_vector_query.py` (added, +60/-0)
+```diff
+@@ -0,0 +1,60 @@
++"""Page-image vector search over vectors embedded in the current job.
++
++TOC profiling can run before a document is published, when its page vectors
++exist only in memory. This search mirrors ``query_visual_candidate_pages``,
++which reads the published vectors: the union of each keyword's nearest pages
++by cosine distance, optionally within a page range.
++"""
++
++from __future__ import annotations
++
++from collections.abc import Mapping, Sequence
++
++import numpy as np
++
++from app.services.document_agent.manifest import VisualPageQuery
++from shared.services.ai.embedding import embed_query
++from shared.services.retrieval.page_embedding_index import (
++    TOC_VISUAL_QUERY_USAGE_TASK,
++    VISUAL_CANDIDATES_PER_KEYWORD,
++)
++
++
++def in_memory_visual_page_query(
++    embeddings_by_page: Mapping[int, Sequence[float]],
++) -> VisualPageQuery:
++    """Search ``embeddings_by_page`` the way TOC tools search published vectors."""
++    pages: list[int] = sorted(embeddings_by_page)
++    matrix = np.asarray([embeddings_by_page[page] for page in pages], dtype=np.float32)
++    norms = np.linalg.norm(matrix, axis=1)
++
++    def query(
++        queries: list[str],
++        *,
++        start_page: int | None = None,
++        end_page: int | None = None,
++    ) -> set[int]:
++        in_range = [
++            index
++            for index, page in enumerate(pages)
++            if (start_page is None or page >= start_page)
++            and (end_page is None or page <= end_page)
++        ]
++        if not queries or not in_range:
++            return set()
++        found: set[int] = set()
++        for text in queries:
++            vector = np.asarray(
++                embed_query(text, usage_task=TOC_VISUAL_QUERY_USAGE_TASK),
++                dtype=np.float32,
++            )
++            similarity = (matrix[in_range] @ vector) / (
++                norms[in_range] * np.linalg.norm(vector)
++            )
++            nearest = np.argsort(-similarity, kind="stable")[
++                :VISUAL_CANDIDATES_PER_KEYWORD
++            ]
++            found.update(pages[in_range[int(index)]] for index in nearest)
++        return found
++
++    return query
+```
+
+**File**: `apps/worker/tests/contract/test_page_body_text_preview_contract.py` (modified, +1/-0)
+```diff
+@@ -49,6 +49,7 @@ def run_anatomy(self):
+     profile = doc_profiler._profile_pdf_with_db(
+         file_path="unused.pdf", filename="unused.pdf", job_id=None,
+         output_dir=None, db=None, stop_after=None, presentation_source=False,
++        visual_page_query_builder=None,
+     )
+     assert profile.page_full_text_cache[1] == bands.content
+     assert profile.page_body_text_cache == {1: "GLOSSARY OF TERMS\nActual body text", 2: "", 3: ""}
+```
+
+**File**: `apps/worker/tests/contract/test_toc_page_vectors_before_publication_contract.py` (added, +203/-0)
+```diff
+@@ -0,0 +1,203 @@
++"""Page vectors reach TOC profiling that runs before publication."""
++
++from __future__ import annotations
++
++import os
++from io import BytesIO
++from pathlib import Path
++from types import SimpleNamespace
++
++os.environ.setdefault("DATABASE_URL", "postgresql+asyncpg://test:test@localhost/test")
++os.environ.setdefault("TMP_PATH", "/tmp/knowhere-test")
++os.environ.setdefault("S3_BUCKET_NAME", "test-uploads")
++os.environ.setdefault("S3_ACCESS_KEY_ID", "test")
++os.environ.setdefault("S3_SECRET_ACCESS_KEY", "test")
++os.environ.setdefault("S3_TEMP_PATH", "/tmp")
++
++import pymupdf
++import pytest
++from PIL import Image
++
++
++def _write_pdf(path: Path, *, native_text: bool, page_count: int = 3) -> None:
++    image_bytes: BytesIO = BytesIO()
++    Image.new("RGB", (32, 32), "gray").save(image_bytes, format="PNG")
++    with pymupdf.open() as document:
++        for page_number in range(1, page_count + 1):
++            page = document.new_page(width=600, height=800)
++            if native_text:
++                page.insert_text((40, 100), f"Native body text of page {page_number}.")
++            else:
++                page.insert_image(pymupdf.Rect(0, 0, 600, 800), stream=image_bytes.getvalue())
++        document.save(path)
++
++
++def _profile_pdf(
++    tmp_path: Path,
++    monkeypatch: pytest.MonkeyPatch,
++    *,
++    embeddings_by_page: dict[int, list[float]],
++    scanned: bool = True,
++) -> tuple[object, dict[str, object]]:
++    from app.services.document_agent import coordinator as coordinator_module
++    from app.services.document_agent.coordinator import ProfileCoordinator
++    from app.services.document_agent.manifest import (
++        VISUAL_PAGE_QUERY_SETTING,
++        DocumentProfile,
++        TocResult,
++        ToolResult,
++    )
++    from app.services.document_parser.profiling.doc_profiler import profile_document
++    from app.services.page_memory import memory_service, page_vector_query
++
++    source: Path = tmp_path / "document.pdf"
++    _write_pdf(source, native_text=not scanned)
++    classification = DocumentProfile(
++        is_scanned=scanned,
++        category=["04000000"],
++        category_label="Scanned contract book",
++        routing_category="generic",
++        language="en",
++    )
++    monkeypatch.setattr(
++        coordinator_module.CoarseProfiler,
++        "classify",
++        lambda _profiler: (classification, ToolResult(status="ok", payload={})),
++    )
++    monkeypatch.setattr(
++        memory_service,
++        "embed_rendered_pages",
++        lambda *, image_path_by_page, pages, filename: {
++            page: vector
++            for page, vector in embeddings_by_page.items()
++            if page in image_path_by_page
++        },
++    )
++    monkeypatch.setattr(page_vector_query, "embed_query", lambda text, **_: [1.0, 0.0])
++
++    seen: dict[str, object] = {}
++
++    def toc_pipeline(coordinator: ProfileCoordinator) -> None:
++        query = coordinator.ctx.settings.get(VISUAL_PAGE_QUERY_SETTING)
++        seen["toc_pages"] = query(["contents"]) if query is not None else None
++        coordinator.blackboard.toc_result = TocResult(method="none")
++
++    monkeypatch.setattr(ProfileCoordinator, "_run_toc_extraction_pipeline", toc_pipeline)
++    output_dir: Path = tmp_path / "out"
++    output_dir.mkdir()
++    builder = memory_service._PageVectorsBeforeToc(
++        pdf_path=str(source),
++        filename="document.pdf",
++        output_dir=str(output_dir),
++    )
++    profile_document(
++        str(source),
++        output_dir=str(output_dir),
++        visual_page_query_builder=builder,
++    )
++    return builder, seen
++
++
++def test_scanned_toc_searches_page_vectors_embedded_before_it(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(
++        tmp_path,
++        monkeypatch,
++        embeddings_by_page={1: [0.0, 1.0], 2: [1.0, 0.0], 3: [0.7, 0.7]},
++    )
++
++    assert seen["toc_pages"] == {1, 2, 3}
++    assert builder.embedded is True
++    assert set(builder.embeddings_by_page) == {1, 2, 3}
++    # The profile purges only its own debug visuals; the baseline reuses these.
++    assert set(builder.image_path_by_page) == {1, 2, 3}
++    assert all(Path(path).is_file() for path in builder.image_path_by_page.values())
++
++
++def test_toc_without_page_vectors_skips_the_visual_channel(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(tmp_path, monkeypatch, embeddings_by_page={})
++
++    assert seen["toc_pages"] is None
++    assert builder.embedded is True
++    assert builder.embeddings_by_page == {}
++
++
++def test_native_toc_keeps_text_first_without_embedding_before_publication(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
++) -> None:
++    builder, seen = _profile_pdf(
++        tmp_path,
++        monkeypatch,
++        embeddings_by_page={1: [1.0, 0.0]},
++        scanned=False,
++    )
++
++    assert seen["toc_pages"] is None
++    assert builder.embedded is False
++    assert builder.image_p
+```
+
+**File**: `packages/shared-python/shared/services/retrieval/page_embedding_index.py` (modified, +8/-2)
+```diff
+@@ -395,14 +395,20 @@ def upsert_document_page_embeddings(
+     return repaired
+ 
+ 
++# Nearest pages kept per keyword when TOC profiling searches page images.
++VISUAL_CANDIDATES_PER_KEYWORD = 3
++# Usage label of the query embeddings behind that search.
++TOC_VISUAL_QUERY_USAGE_TASK = "page_memory.toc_visual_query"
++
++
+ def query_visual_candidate_pages(
+     db: Session,
+     *,
+     namespace: str,
+     document_id: str,
+     job_result_id: str,
+     queries: list[str],
+-    per_keyword_top_k: int = 3,
++    per_keyword_top_k: int = VISUAL_CANDIDATES_PER_KEYWORD,
+     start_page: int | None = None,
+     end_page: int | None = None,
+ ) -> set[int]:
+@@ -419,7 +425,7 @@ def query_visual_candidate_pages(
+     embedding_cls = CorpusStorage.resolve_namespace(namespace).DocumentPageEmbedding
+     pages: set[int] = set()
+     for query in queries:
+-        vector = embed_query(query, usage_task="page_memory.toc_visual_query")
++        vector = embed_query(query, usage_task=TOC_VISUAL_QUERY_USAGE_TASK)
+         statement = (
+             select(embedding_cls.page_num)
+             .where(embedding_cls.document_id == document_id)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #629** (2026-12-14): chore: promote main to staging (equal-weight rank fusion, page-first visual ranking) (@EricNGOntos)
-- **PR #628** (2026-12-14): Fuse retrieval channels by equal-weight reciprocal rank (@EricNGOntos)
-- **PR #627** (2026-12-13): Return the page-image similarity with each visual hit (@EricNGOntos)
-- **PR #626** (2026-12-13): Rank page embeddings before reading chunk bodies (@EricNGOntos)
-- **PR #625** (2026-12-13): Protect worker leases, stream result archives and refund expired jobs (@suguanYang)
-- **PR #624** (2026-12-12): Validate BYOK endpoints and retry only transient failures (@suguanYang)
+- **PR #641** (2026-12-17): Fix progressive DOCX rendering for malformed ZIP directory entries (@suguanYang)
+- **PR #640** (2026-12-17): Merge main into staging: progressive levels and faster text scan (@EricNGOntos)
+- **PR #639** (2026-12-17): Publish progressive levels and read the text scan without image bytes (@EricNGOntos)
+- **PR #637** (2026-12-16): Add opt-in cursor pagination to corpus.outline (@suguanYang)
+- **PR #634** (2026-12-16): Speed up corpus.outline by deriving visible sections from chunks (@suguanYang)
+- **PR #633** (2026-12-16): chore: promote main to staging (scanned-PDF TOC page vectors) (@EricNGOntos)
 
 ---
 
@@ -1535,49 +1864,64 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fuse retrieval channels by equal-weight reciprocal rank
+## X. Empirical Invariant Guard in baseline.py
 
 **RULE**:
-When implementing operations in `apps/api/tests/unit/test_additive_visual_discovery.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/worker/app/services/document_parser/formats/docx/baseline.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84a2d464`: Fuse retrieval channels by equal-weight reciprocal rank. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4df765bc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/api/tests/unit/test_additive_visual_discovery.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/worker/app/services/document_parser/formats/docx/baseline.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-@pytest.mark.asyncio
-async def test_page_only_hit_survives_a_full_text_channel(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Text and page channels weigh equally: a page-only first hit outranks lower text hits."""
-    monkeypatch.setattr(visual_discovery.settings, "KNOWHERE_LEXICAL_BACKEND", "opensearch")
-    monkeypatch.setattr(visual_discovery.settings, "VISUAL_RETRIEVAL_ENABLED", True)
+import io
+import zipfile
+from loguru import logger
+        package_bytes: bytes = accept_tracked_changes(handle.read())
+        source_path: Path = Path(source_dir) / Path(docx_path).name
+        _write_render_source(source_path, package_bytes)
+            source_path=str(source_path),
+def _write_render_source(path: Path, package_bytes: bytes) -> None:
+    """Omit empty ZIP directory markers that LibreOffice rejects on import."""
+    buffer: io.BytesIO = io.BytesIO(package_bytes)
+    if not zipfile.is_zipfile(buffer):
+        path.write_bytes(package_bytes)
+        return
 
-    async def text(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-            {"document_id": "doc", "chunk_id": "both", "chunk_type": "text"},
-            {"document_id": "doc", "chunk_id": "words-second", "chunk_type": "text"},
-            {"document_id": "doc", "chunk_id": "words-third", "chunk_type": "text"},
-        ]}, latency_ms=1)
+    with zipfile.ZipFile(buffer) as source:
+        # Some writers use backslashes only in the redundant directory entries.
+        # Keep file names intact because OOXML relationships refer to them.
+        omitted: set[zipfile.ZipInfo] = {
+            item
+            for item in source.infolist()
+            if item.is_dir() and item.file_size == 0 and "\\" in item.filename
+        }
+        if not omitted:
+            path.write_bytes(package_bytes)
+            return
 
-    async def canSearch(db: AsyncSession, **kwargs: object) -> bool:
-        return True
-
-    async def visual(db: AsyncSession, **kwargs: object) -> visual_discovery.DiscoveryResult:
-        return visual_discovery.DiscoveryResult(status="discovery_done", payload={"fused_rows": [
-            {"document_id": "doc", "chunk_id": "page-onl
+        logger.info(
+            "Skipping {} malformed DOCX directories for LibreOffice", len(omitted)
+        )
+        with zipfile.ZipFile
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        package_bytes = accept_tracked_changes(handle.read())
+        source_path = os.path.join(source_dir, os.path.basename(docx_path))
+        with open(source_path, "wb") as handle:
+            handle.write(package_bytes)
+            source_path=source_path,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84a2d464` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4df765bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

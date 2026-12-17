@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:33:32.436Z",
-  "total_cycles_completed": 18476,
-  "total_learnings_persisted": 18476,
-  "total_rules_promoted": 15732,
+  "last_updated": "2026-12-17T04:45:32.638Z",
+  "total_cycles_completed": 18478,
+  "total_learnings_persisted": 18478,
+  "total_rules_promoted": 15733,
   "history": [
-    {
-      "timestamp": "2026-12-16T12:50:41.497Z",
-      "repository": "expo/expo",
-      "learningId": "learn-github-expo-expo",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:50:49.318Z",
-      "repository": "yugabyte/yugabyte-db",
-      "learningId": "learn-github-yugabyte-yugabyte-db",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T13:19:24.807Z",
       "repository": "XHToken/Spark-X2.6-4B-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T04:33:32.436Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:45:18.110Z",
+      "repository": "LoyalAI/Underdog-Woof",
+      "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:45:32.638Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

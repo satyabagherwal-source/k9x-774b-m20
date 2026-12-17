@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T04:33:32.440Z",
+  "last_updated": "2026-12-17T04:45:32.642Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3576,14 +3576,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ontos-ai-knowhere",
-      "content_hash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
-      "verified_at": "2026-12-14T18:34:12.219Z",
+      "content_hash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
+      "verified_at": "2026-12-17T04:45:32.641Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T18:34:12.219Z"
+      "last_updated": "2026-12-17T04:45:32.641Z"
     },
     "Bitterbot-AI/bitterbot-desktop": {
       "repository": "Bitterbot-AI/bitterbot-desktop",
@@ -20646,14 +20646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-woof",
-      "content_hash": "bae4c5b56621f99650a9771241d3272ca6cc7a13c390eb08b4a4b009610ee3b1",
-      "verified_at": "2026-12-09T00:43:38.885Z",
+      "content_hash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
+      "verified_at": "2026-12-17T04:45:18.120Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:43:38.885Z"
+      "last_updated": "2026-12-17T04:45:18.120Z"
     },
     "GeoPortApp/geoport-desktop": {
       "repository": "GeoPortApp/geoport-desktop",

@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T04:33:36.120Z",
-    "lastVerified": "2026-12-17T04:33:36.120Z",
+    "lastChecked": "2026-12-17T04:45:36.360Z",
+    "lastVerified": "2026-12-17T04:45:36.360Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T03:56:53.212Z",
+    "lastChecked": "2026-12-17T04:45:28.674Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T03:56:53.212Z"
+    "lastVerified": "2026-12-17T04:45:28.674Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1574,9 +1574,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-16T22:28:35.603Z",
+    "lastChecked": "2026-12-17T04:45:23.696Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-16T22:28:35.603Z"
+    "lastVerified": "2026-12-17T04:45:23.696Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -2666,22 +2666,21 @@
     "lastVerified": "2026-12-16T21:22:08.371Z"
   },
   "ontos-ai-knowhere": {
-    "name": "knowhere",
+    "name": "Ontos-AI/knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-15T23:35:41.958Z",
-    "lastVerified": "2026-12-15T23:35:41.958Z",
+    "lastChecked": "2026-12-17T04:45:30.972Z",
+    "lastVerified": "2026-12-17T04:45:30.972Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
-    "contentHash": "8118ae9f736b2c9674361f224df97f776fe24e650b40e0d010487548c2e1bbc2",
+    "contentHash": "329fbe57adc4657278b98e4ea356fe23a8ba4dfcb06c3b2e8c41ab54222c0d68",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "84a2d464"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -4664,9 +4663,9 @@
   "openyurtio-openyurt": {
     "name": "openyurt",
     "officialUrl": "https://github.com/openyurtio/openyurt",
-    "lastChecked": "2026-12-16T01:54:07.237Z",
+    "lastChecked": "2026-12-17T04:45:21.550Z",
     "revisionIdentifier": "5ff5a27b",
-    "lastVerified": "2026-12-16T01:54:07.237Z"
+    "lastVerified": "2026-12-17T04:45:21.550Z"
   },
   "cozodb-cozo": {
     "name": "cozo",
@@ -5019,9 +5018,9 @@
   "thecodingmachine-react-native-boilerplate": {
     "name": "react-native-boilerplate",
     "officialUrl": "https://github.com/thecodingmachine/react-native-boilerplate",
-    "lastChecked": "2026-12-13T22:57:19.646Z",
+    "lastChecked": "2026-12-17T04:45:18.877Z",
     "revisionIdentifier": "1a8b1d5b",
-    "lastVerified": "2026-12-13T22:57:19.646Z"
+    "lastVerified": "2026-12-17T04:45:18.877Z"
   },
   "infracost-infracost": {
     "name": "infracost",
@@ -5899,9 +5898,9 @@
   "graykode-abtop": {
     "name": "abtop",
     "officialUrl": "https://github.com/graykode/abtop",
-    "lastChecked": "2026-12-15T15:37:46.533Z",
+    "lastChecked": "2026-12-17T04:45:13.719Z",
     "revisionIdentifier": "4b965686",
-    "lastVerified": "2026-12-15T15:37:46.533Z"
+    "lastVerified": "2026-12-17T04:45:13.719Z"
   },
   "hf-facebookai-xlm-roberta-base": {
     "name": "FacebookAI/xlm-roberta-base",
@@ -13873,6 +13872,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "contentHash": "ac3aa5c01e24da08cbab6f3455ea7e743112e94978a93ef7a6661527f8770e59",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-conwayresearch-underdog-woof": {
+    "name": "LoyalAI/Underdog-Woof",
+    "officialUrl": "https://huggingface.co/ConwayResearch/Underdog-Woof",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T04:45:17.154Z",
+    "lastVerified": "2026-12-17T04:45:17.154Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
+    "contentHash": "65f383a3a6cda43e0d321df01854a49c3eea8498c748620b3bb909e03dfb8381",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

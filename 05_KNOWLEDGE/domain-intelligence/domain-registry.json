@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T04:33:40.054Z",
+  "last_updated": "2026-12-17T04:45:39.576Z",
   "total_records": 4257,
   "domains": {
     "A": {
@@ -13771,8 +13771,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "cf887decdcada1f9d370f052bba60fdfe1e2b6b07f8d047dfce9da8b8e5c9ca8",
-      "created_at": "2026-12-13T14:17:35.151Z"
+      "content_hash": "010a90e929036bc963d94d98d7917b8f2126bf930772e9157127c551a40a9748",
+      "created_at": "2026-12-17T04:45:33.268Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -13837,8 +13837,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "ea5cb2225701c5384463cb87eaa8b5d55c44891ba949422f86c6789fe93afb16",
-      "created_at": "2026-12-13T14:17:39.702Z"
+      "content_hash": "d04d426a4a31500b08412181c53cc8684c8fcce59b8684bcf8a8c80bfeee71b5",
+      "created_at": "2026-12-17T04:45:37.999Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -17048,8 +17048,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "7bd7100775359c79132521ae73f19e7ea2716eaa4c323a2214ac3b3d889a9a55",
-      "created_at": "2026-12-17T01:49:26.332Z"
+      "content_hash": "c43a7e1bbdc07bc91a37103b7d09d38e96d04aa473affa878cb05a387dd41757",
+      "created_at": "2026-12-17T04:45:39.576Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -24652,8 +24652,8 @@
       "title": "Research & Knowledge Intelligence: hf-conwayresearch-underdog-woof-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-learnings-research-knowledge-intelligence-hf-con.md",
       "repository": "hf-conwayresearch-underdog-woof-learnings",
-      "content_hash": "fa46857a7f308991e52d9ed319f4e657b29f9125e7dcacb7662bb2922c4be8ac",
-      "created_at": "2026-12-09T00:43:58.415Z"
+      "content_hash": "796e9feb0c43d8b54f2a2f35b82138b6fbfced4a5ff4a9181471ed2a477f39f3",
+      "created_at": "2026-12-17T04:45:36.968Z"
     },
     "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-fabio-rovai-open-ontologies-learnings-core-invariants",
@@ -51784,8 +51784,8 @@
       "title": "Research & Knowledge Intelligence: LoyalAI/Underdog-Woof Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-conwayresearch-underdog-woof-research-knowledge-intelligence-loyalai-underdog.md",
       "repository": "LoyalAI/Underdog-Woof",
-      "content_hash": "4aaa3017a68e1f158912751474290871f2f248fd5e97814b144affe9187bcddf",
-      "created_at": "2026-12-09T00:43:39.276Z"
+      "content_hash": "6155bb9951300f99653ec10e4fd0f5f7caab45c6e58c6cfc66e572655356ef2a",
+      "created_at": "2026-12-17T04:45:18.453Z"
     },
     "DOM-D-54846C0D": {
       "record_id": "DOM-D-54846C0D",
