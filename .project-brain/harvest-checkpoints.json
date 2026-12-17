@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T06:07:12.429Z",
+  "last_updated": "2026-12-17T06:19:32.507Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
-      "verified_at": "2026-12-16T23:57:30.406Z",
+      "content_hash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
+      "verified_at": "2026-12-17T06:19:32.506Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:57:30.406Z"
+      "last_updated": "2026-12-17T06:19:32.506Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
-      "verified_at": "2026-12-16T03:21:09.747Z",
+      "content_hash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
+      "verified_at": "2026-12-17T06:19:30.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:21:09.747Z"
+      "last_updated": "2026-12-17T06:19:30.503Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -18726,14 +18726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "content_hash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
-      "verified_at": "2026-12-09T02:01:03.790Z",
+      "content_hash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
+      "verified_at": "2026-12-17T06:19:19.520Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:01:03.790Z"
+      "last_updated": "2026-12-17T06:19:19.520Z"
     },
     "tuist/tuist": {
       "repository": "tuist/tuist",

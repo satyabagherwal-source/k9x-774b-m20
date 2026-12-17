@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T06:07:16.096Z",
-    "lastVerified": "2026-12-17T06:07:16.096Z",
+    "lastChecked": "2026-12-17T06:19:36.613Z",
+    "lastVerified": "2026-12-17T06:19:36.613Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T05:26:46.915Z",
-    "lastVerified": "2026-12-17T05:26:46.915Z",
+    "lastChecked": "2026-12-17T06:19:30.827Z",
+    "lastVerified": "2026-12-17T06:19:30.827Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2165,14 +2165,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T23:57:28.200Z",
-    "lastVerified": "2026-12-16T23:57:28.200Z",
+    "lastChecked": "2026-12-17T06:19:30.710Z",
+    "lastVerified": "2026-12-17T06:19:30.710Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
+    "contentHash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3090,9 +3090,9 @@
   "milvus-io-bootcamp": {
     "name": "bootcamp",
     "officialUrl": "https://github.com/milvus-io/bootcamp",
-    "lastChecked": "2026-12-16T01:03:02.976Z",
+    "lastChecked": "2026-12-17T06:19:28.227Z",
     "revisionIdentifier": "b2be8cc8",
-    "lastVerified": "2026-12-16T01:03:02.976Z"
+    "lastVerified": "2026-12-17T06:19:28.227Z"
   },
   "imsnif-bandwhich": {
     "name": "bandwhich",
@@ -5085,12 +5085,12 @@
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T03:21:08.113Z",
-    "lastVerified": "2026-12-16T03:21:08.113Z",
+    "lastChecked": "2026-12-17T06:19:28.635Z",
+    "lastVerified": "2026-12-17T06:19:28.635Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
-    "contentHash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
+    "contentHash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
     "promotedRulesCount": 1,
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
@@ -5467,9 +5467,9 @@
   "rcbyr-keen-slider": {
     "name": "keen-slider",
     "officialUrl": "https://github.com/rcbyr/keen-slider",
-    "lastChecked": "2026-12-14T00:24:37.740Z",
+    "lastChecked": "2026-12-17T06:19:21.034Z",
     "revisionIdentifier": "520c757a",
-    "lastVerified": "2026-12-14T00:24:37.740Z"
+    "lastVerified": "2026-12-17T06:19:21.034Z"
   },
   "aquasecurity-tfsec": {
     "name": "tfsec",
@@ -6286,9 +6286,9 @@
   "dalance-procs": {
     "name": "procs",
     "officialUrl": "https://github.com/dalance/procs",
-    "lastChecked": "2026-12-15T17:55:55.116Z",
+    "lastChecked": "2026-12-17T06:19:15.709Z",
     "revisionIdentifier": "31039376",
-    "lastVerified": "2026-12-15T17:55:55.116Z"
+    "lastVerified": "2026-12-17T06:19:15.709Z"
   },
   "hf-qwen-qwen3-8b": {
     "name": "Qwen/Qwen3-8B",
@@ -14014,6 +14014,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
     "contentHash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-thinkingmachines-inkling-2-small": {
+    "name": "thinkingmachines/Inkling-2-Small",
+    "officialUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T06:19:18.397Z",
+    "lastVerified": "2026-12-17T06:19:18.397Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

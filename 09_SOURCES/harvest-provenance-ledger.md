@@ -19687,3 +19687,6 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `842c9b74` | Multi-dimensional audit evidence | 2026-12-17T05:55:23.863Z |
 | `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-17T06:07:02.239Z |
 | `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `bea3bad3` | Multi-dimensional audit evidence | 2026-12-17T06:07:12.421Z |
+| `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-17T06:19:19.502Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `877d5d33` | Multi-dimensional audit evidence | 2026-12-17T06:19:30.493Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `0d1977ca` | Multi-dimensional audit evidence | 2026-12-17T06:19:32.497Z |

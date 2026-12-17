@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T06:07:19.672Z",
+  "last_updated": "2026-12-17T06:19:40.536Z",
   "total_records": 4259,
   "domains": {
     "A": {
@@ -10137,8 +10137,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "4ad8415bf495a125a55d970296bdb83cbb45ca1984ef1eb94e2e728b523ed5a1",
-      "created_at": "2026-12-16T03:21:10.409Z"
+      "content_hash": "59c3ee45631c6a52b29db57dac590d0a12ac20cbc86b73d89014d0fce0e8edbb",
+      "created_at": "2026-12-17T06:19:31.344Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10146,8 +10146,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "631b2b22d62582731e188707167e10beaa03dfbc19af38dbeca33f437022a733",
-      "created_at": "2026-12-16T02:06:04.880Z"
+      "content_hash": "3c2f1425a8785a5d9d31386539daccf477cc3ff4656c30e9e8452eade593ce3a",
+      "created_at": "2026-12-17T06:19:33.289Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -10224,8 +10224,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "a7f2c8f7662d7f5c62752535bdb0c90da9bda0cbdbe80cee6a973b4bce2a2c94",
-      "created_at": "2026-12-16T03:21:16.695Z"
+      "content_hash": "8efd09c12240b4a1958bba367ad60d0bb98efff6f1faab1d692cbb5154ae41d0",
+      "created_at": "2026-12-17T06:19:38.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -15173,8 +15173,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "444a76fa10712decf280ff61aa66c9a225b8e2c4ca4dbc997ab8b910dc0e6bbf",
-      "created_at": "2026-12-16T02:06:16.055Z"
+      "content_hash": "b68e8ecc502523ec7d5d3a57aba25a7aa1b74cd9aad049ed7d8373aa32bbcfcd",
+      "created_at": "2026-12-17T06:19:40.536Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -30882,8 +30882,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-research-knowledge-intelligence-thinkingmach.md",
       "repository": "thinkingmachines/Inkling-2-Small",
-      "content_hash": "0857c56bb7eac0c5e7c15a87c7dc5f9ccfaaee11abcf30f05511394614801b50",
-      "created_at": "2026-12-09T02:01:04.079Z"
+      "content_hash": "28d32ed223aa240db61b3caafdce8c9bd8d29eab987f82e4d8dd3a3fbc377cc2",
+      "created_at": "2026-12-17T06:19:19.920Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-core-invariants",
@@ -30909,8 +30909,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-small-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
-      "content_hash": "dff5574aec468ed287912d40282ab1a5d2c89b045e57c6d70ae12acdd7041c81",
-      "created_at": "2026-12-09T02:01:15.435Z"
+      "content_hash": "4994d2e746575246737c9422ecb76953d1b2691223b50cec1cd0717584ac9177",
+      "created_at": "2026-12-17T06:19:37.308Z"
     },
     "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tanstack-router-core-invariants",

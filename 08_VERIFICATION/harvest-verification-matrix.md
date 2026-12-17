@@ -19654,3 +19654,6 @@
 | `CYCLE-20261217-AYXC` | `2026-12-17T05:55:23.856Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14545` | Yes (`0adf94d1...`) |
 | `CYCLE-20261217-PXSQ` | `2026-12-17T06:07:02.234Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | Yes (`8b8754c9...`) |
 | `CYCLE-20261217-Q5NJ` | `2026-12-17T06:07:12.415Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14546` | Yes (`8be1f064...`) |
+| `CYCLE-20261217-5QO9` | `2026-12-17T06:19:19.497Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c5d014fc...`) |
+| `CYCLE-20261217-5Z5J` | `2026-12-17T06:19:30.487Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14547` | Yes (`7119b09f...`) |
+| `CYCLE-20261217-60P8` | `2026-12-17T06:19:32.492Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14548` | Yes (`c747e3d9...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "526e6275",
+  "source_version": "877d5d33",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-16T03:21:10.109Z",
+  "timestamp": "2026-12-17T06:19:30.933Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `526e6275`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-16T03:21:10.109Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `877d5d33`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-17T06:19:30.933Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `encoredev/encore` (Commit: `526e6275`)
+- **Target Repository**: `encoredev/encore` (Commit: `877d5d33`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T03:21:08.113Z  
+> **Harvest Timestamp**: 2026-12-17T06:19:28.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12851 stars
+- **Stars / Engagement**: 12855 stars
 
 ---
 
@@ -1717,479 +1717,373 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8aab7f27` (2026-12-15)
-**Commit Message**: parser: skip rebuilding the watch set for unchanged events
+### Incident Patch 1: `4bf069cb` (2026-12-16)
+**Commit Message**: fix(cli): explain empty builds for frontend-only apps (#2737)
 
-Use the database revision for source and embed paths. Compare the full watch sets only when session-managed paths change without a revision change, since those paths can overlap source directories.
+`encore build` reported “no services selected to build” both when Encore
+found nothing to build and when it found static frontends but the
+command skipped them. That left a frontend-only app with no indication
+of whether Encore had recognized it.
 
-**File**: `crates/encore_parser/src/session.rs` (modified, +49/-35)
+The error now points to `encore.frontend.json` and `encore.service.json`
+when neither kind of declaration was found. For a static-only app it
+explains how to enable output for the chosen command. The remedy stays
+on the first error line so it appears in a one-line build summary.
+
+A service filter that matches nothing gets `--services` guidance,
+including when a service hosts a frontend. Selection, build output and
+exit codes are unchanged.
+
+## Verification
+
+- All 187 build and frontend flag tests passed after rebasing on `main`,
+including the four new regression tests and the package-script release
+test from `main`.
+- Ran the compiled CLI against temporary apps. `encore build oci
+--native --frontends-out fe --metadata-out meta` delivered the static
+files and serving rules. Decoded `build_info` contained one frontend,
+zero services and zero images. An unknown service and an inv
+
+**File**: `crates/encore_cli/src/daemon/build/mod.rs` (modified, +131/-11)
 ```diff
-@@ -131,12 +131,11 @@ struct WalkResult {
- }
- 
- /// See [`ParseSession::state`].
--#[derive(PartialEq)]
- struct SessionState {
-     revision: salsa::Revision,
-     warnings: Vec<String>,
-     dep_warnings: Vec<String>,
--    watch_set: WatchSet,
-+    extra_paths: WatchSet,
- }
- 
- /// A long-lived incremental parse session over one app root.
-@@ -765,41 +764,41 @@ impl ParseSession {
-         .with_spec_dirs(self.spec_dirs.iter().cloned().collect())
+@@ -683,7 +683,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+         .map(|name| (name.clone(), parsed.frontends[name].clone()))
+         .collect();
+     if names.is_empty() && frontend_specs.is_empty() {
+-        tx.errline("error: no services selected to build").await;
++        tx.errline(empty_selection_error(&parsed, &target)).await;
+         return 1;
      }
- 
--    /// The watch set from the salsa graph, widened with the spec references
--    /// only the session knows about: referenced-but-missing spec files (so
--    /// creating one triggers a reload) and the referenced spec directories (so
--    /// a `.proto` appearing in one does too). Files already in the workspace
--    /// are covered by [`watched_paths`] itself.
--    fn widened_watch_set(&self) -> WatchSet {
--        let mut ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
--        let mut files: std::collections::BTreeSet<String> = ws.files.drain(..).collect();
--        let mut dirs: std::collections::BTreeSet<String> = ws.dirs.drain(..).collect();
--        for path in &self.spec_files {
--            let s = path.to_string_lossy().into_owned();
-+    /// Paths watched in addition to those derived from the database. Keep
-+    /// these separate so checking a batch for changes doesn't have to copy
-+    /// the paths of every source file.
-+    fn extra_watch_paths(&self) -> WatchSet {
-+        let mut extra = WatchSet::default();
-+        // Referenced specs may not exist yet. The local module manifests
-+        // (e.g. go.work) likewise matter even before they are created.
-+        for path in self.spec_files.iter().chain(&self.local.manifests) {
-             if let Some(parent) = path.parent() {
--                dirs.insert(parent.to_string_lossy().into_owned());
-+                extra.dirs.push(parent.to_string_lossy().into_owned());
-             }
--            files.insert(s);
--        }
--        for dir in &self.spec_dirs {
--            dirs.insert(dir.to_string_lossy().into_owned());
-+            extra.files.push(path.to_string_lossy().into_owned());
-         }
-         for dir in self
--            .embed_dirs
-+            .spec_dirs
-             .iter()
-+            .chain(&self.embed_dirs)
-             .chain(&self.migration_dirs)
-             .chain(&self.config_dirs)
-         {
--            dirs.insert(dir.to_string_lossy().into_owned());
--        }
--        // The files deciding the local modules (a `go.work`), whether or not
--        // they exist yet.
--        for path in &self.local.manifests {
--            if let Some(parent) = path.parent() {
--                dirs.insert(parent.to_string_lossy().into_owned());
--            }
--            files.insert(path.to_string_lossy().into_owned());
-+            extra.dirs.push(dir.to_string_lossy().into_owned());
-         }
-+        extra
-+    }
-+
-+    fn widened_watch_set(&self) -> WatchSet {
-+        self.watch_set_with(self.extra_watch_paths())
-+    }
-+
-+    fn watch_set_with(&self, extra: WatchSet) -> WatchSet {
-+        let ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
-+        let mut files: BTreeSet<String> = ws.files.into_iter().collect();
-+        let mut dirs: BTreeSet<String> = ws.dirs.into_iter().collect();
-+        files.extend(extra.files);
-+        dirs.extend(extra.dirs);
-         // go.sum next to each go.mod: not a workspace file, but a change to it
-         // changes what `go list` resolves (see `refresh_go_deps`).
-         for (path, sf) in &self.files {
-@@ -815,17 +814,32 @@ impl ParseSession {
-         }
-     }
- 
--    /// What the session's output and watch set are made of, to tell whether
--    /// a batch changed any of it: the database, by its revision, which every
--    /// input set anew moves on (each is set only when its value changed), and
--    /// what is kept beside it.
-+    /// The revision covers all database inputs, including the files that
-+    /// determine [`watched_paths`] and the `go.sum` paths. Record only what the
-+    /// session keeps outside the database alongside it.
-     fn state(&self) -> SessionState {
-         SessionState {
-             revision: salsa::plumbing::current_revision(&self.db),
-             warnings: self.warnings.clone(),
-             dep_warnings: self.dep_warnings.clone(),
--            watch_set: self.widened_watch_set(),
-+            extra_paths: self.extra_watch_paths(),
-+        }
-+    }
-+
-+    fn changed_since(&self, before: SessionState) -> bool {
-+        if salsa::plumbing::current_revision(&self.db) != before.revision
-+            || self.warnings != before.warnings
-+            || self.dep_warnings != before.dep_warnings
-+        {
-+            return true;
-         }
-+
-+        // With the same revision, both sets have the same database paths.
-+        // An extra path may already be watched, so compare the full sets
-+        // only if the extra paths differ.
-+        let extra = self.extra_watch_
-```
-
-**File**: `crates/encore_parser/tests/live_reload.rs` (modified, +32/-0)
-```diff
-@@ -1250,6 +1250,38 @@ fn a_new_file_under_an_embedded_directory_joins_what_is_embedded() {
-     assert_ne!(before["web"], after["web"]);
+     for name in names.iter().filter(|n| parsed.bun_locally.contains(*n)) {
+@@ -1102,6 +1102,27 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
+     worst
  }
  
-+/// A literal embed pattern starts watching the directory itself when it
-+/// appears, even if it is empty and no database input changed. A wildcard
-+/// pattern may already be watching that same directory.
-+#[test]
-+fn an_empty_embed_directory_only_changes_the_watch_set_when_new() {
-+    for (patterns, changed) in [("static", true), ("static static/*", false)] {
-+        let dir = tempfile::tempdir().unwrap();
-+        let root = dir.path();
-+        write(
-+            root,
-+            "web/web.go",
-+            &format!("package web\nimport \"embed\"\n//go:embed {patterns}\nvar assets embed.FS\n"),
-+        );
-+        let mut session = ParseSession::seed(root.to_path_buf());
-+        let before = session.output().watch_set;
-+        let assets = root.join("web/static");
-+        fs::create_dir(&assets).unwrap();
-+        assert_eq!(
-+            session.apply_changes(std::slice::from_ref(&assets)),
-+            changed
-+        );
-+        let after = session.output().watch_set;
-+        assert_eq!(before.files, after.files);
-+        assert!(after.dirs.iter().any(|d| Path::new(d) == assets));
-+        assert_eq!(before.dirs != after.dirs, changed);
-+
-+        fs::remove_dir(&assets).unwrap();
-+        assert_eq!(session.rescan(), changed);
-+        assert_eq!(session.output().watch_set, before);
++/// Keep the remedy on the error line since it may be all a deployer shows.
++fn empty_selection_error(app: &ParsedApp, target: &OutputTarget) -> String {
++    // A frontend hosted by a service is built as that service.
++    if !app.services.is_empty() {
++        return "error: no services matched your selection. Change `--services` or omit it \
++                to build all services."
++            .into();
 +    }
++    if app.frontends.is_empty() {
++        return "error: no services or static frontends found. Add `encore.frontend.json` in your \
++                static frontend's directory or `encore.service.json` in your service's directory."
++            .into();
++    }
++    let help = match target {
++        OutputTarget::Dist { .. } => "Remove `--no-frontends` to build them.",
++        OutputTarget::Oci { .. } => "Pass `--frontends-out <DIR>` to build them.",
++        OutputTarget::Docker { .. } => "Use `encore build dist` to build them as files.",
++    };
++    format!("error: this app has only static frontends. {help}")
 +}
 +
- #[test]
- fn dropping_a_directive_stops_tracking_its_files() {
-     let dir = embed_app();
-```
-
----
-
-### Incident Patch 2: `5b195b7e` (2026-12-15)
-**Commit Message**: daemon: reuse resolved request spans when listing traces
-
-Save the root, distinct handler and call span IDs when refreshing a summary. Read those spans directly when listing requests and keep the original lookup for existing summaries.
-
-**File**: `crates/encore_cli/src/daemon/trace/migrations/15_request_spans.down.sql` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+ALTER TABLE trace_summaries DROP COLUMN call_span_id;
-+ALTER TABLE trace_summaries DROP COLUMN handler_span_id;
-+ALTER TABLE trace_summaries DROP COLUMN root_span_id;
-```
-
-**File**: `crates/encore_cli/src/daemon/trace/migrations/15_request_spans.up.sql` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+-- The spans used to display a request. A NULL root marks a summary written
-+-- before these IDs were stored. A NULL handler uses the root itself.
-+ALTER TABLE trace_summaries ADD COLUMN root_span_id BLOB;
-+ALTER TABLE trace_summaries ADD COLUMN handler_span_id BLOB;
-+ALTER TABLE trace_summaries ADD COLUMN call_span_id BLOB;
-```
-
-**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +132/-21)
-```diff
-@@ -1201,25 +1201,37 @@ fn refresh_summary(tx: &Transaction<'_>, trace_id: &TraceId) -> Result<(), Trace
-         workspace,
-         service,
-         handler,
--        ..
-+        call,
-     } = spans;
-     let mut route = span_route(tx, id, &handler)?;
-     if route.is_empty() && handler != root {
-         route = span_route(tx, id, &root)?;
-     }
-     let status_code = span_status_code(tx, id, &root)?;
-     let is_error = failed(tx, id)?;
--    tx.execute(
-+    tx.prepare_cached(
-         "INSERT INTO trace_summaries
-              (trace_id, service_name, root_name, started_at_unix_nanos, duration_nanos,
--              is_error, span_count, workspace, route, status_code)
-+              is_error, span_count, workspace, route, status_code,
-+              root_span_id, handler_span_id, call_span_id)
-          SELECT ?1, ?3, ?4, MIN(s.start_unix_nanos),
-                 MAX(s.end_unix_nanos) - MIN(s.start_unix_nanos),
--                ?2, COUNT(*), ?5, ?6, ?7
-+                ?2, COUNT(*), ?5, ?6, ?7, ?8, NULLIF(?9, ?8), ?10
-          FROM spans s
-          WHERE s.trace_id = ?1",
--        params![id, is_error, service, name, workspace, route, status_code],
--    )?;
-+    )?
-+    .execute(params![
-+        id,
-+        is_error,
-+        service,
-+        name,
-+        workspace,
-+        route,
-+        status_code,
-+        root,
-+        handler,
-+        call,
-+    ])?;
-     Ok(())
- }
- 
-@@ -1250,7 +1262,7 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
-         ))
-     };
-     let root = conn
--        .query_row(
-+        .prepare_cached(
-             "SELECT s.span, s.workspace, r.scope, r.service_name
-              FROM spans s JOIN resources r ON r.id = s.resource_id
-              WHERE s.trace_id = ?1
-@@ -1260,9 +1272,8 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
-                       ),
-                       s.start_unix_nanos, s.span_id
-              LIMIT 1",
--            params![id],
--            columns,
--        )
-+        )?
-+        .query_row(params![id], columns)
-         .optional()?;
-     let Some((span, mut workspace, scope, service)) = root else {
-         return Ok(None);
-@@ -1310,18 +1321,46 @@ fn trace_spans(conn: &Connection, id: &[u8]) -> Result<Option<TraceSpans>, Trace
- /// spans' attributes say (see [`RequestOf`]): read when listed, not stored.
- fn read_request(conn: &Connection, row: &mut TraceSummaryRow) -> Result<(), TraceStoreError> {
-     let id = row.trace_id.0.as_slice();
--    let Some(spans) = trace_spans(conn, id)? else {
--        return Ok(());
--    };
--    let root = span_attributes(conn, id, &spans.root)?;
--    let handler = if spans.handler == spans.root {
--        Vec::new()
-+    // The summary already resolved the request through any gateway hops.
-+    let mut stmt = conn.prepare_cached(
-+        "SELECT r.span, h.span, c.span
-+         FROM trace_summaries t
-+         JOIN spans r ON r.trace_id = t.trace_id AND r.span_id = t.root_span_id
-+         LEFT JOIN spans h ON h.trace_id = t.trace_id AND h.span_id = t.handler_span_id
-+         LEFT JOIN spans c ON c.trace_id = t.trace_id AND c.span_id = t.call_span_id
-+         WHERE t.trace_id = ?1",
-+    )?;
-+    let mut rows = stmt.query([id])?;
-+    let (root, handler, call) = if let Some(spans) = rows.next()? {
-+        let optional = |index| -> Result<_, TraceStoreError> {
-+            let bytes = spans
-+                .get_ref(index)?
-+                .as_blob_or_null()
-+                .map_err(rusqlite::Error::from)?;
-+            Ok(bytes.map(Span::decode).transpose()?.map(|s| s.attributes))
-+        };
-+        let root = spans.get_ref(0)?.as_blob().map_err(rusqlite::Error::from)?;
-+        (
-+            Span::decode(root)?.attributes,
-+            optional(1)?.unwrap_or_default(),
-+            optional(2)?,
-+        )
-     } else {
--        span_attributes(conn, id, &spans.handler)?
--    };
--    let call = match &spans.call {
--        Some(call) => Some(span_attributes(conn, id, call)?),
--        None => None,
-+        // Summaries written before migration 15 lack the span IDs.
-+        let Some(spans) = trace_spans(conn, id)? else {
-+            return Ok(());
-+        };
-+        let root = span_attributes(conn, id, &spans.root)?;
-+        let handler = if spans.handler == spans.root {
-+            Vec::new()
-+        } else {
-+            span_attributes(conn, id, &spans.handler)?
-+        };
-+        let call = match &spans.call {
-+            Some(call) => Some(span_attributes(conn, id, call)?),
-+            None => None,
-+        };
-+        (root, handler, call)
-     };
-     let request = RequestOf::new(&handler, &root);
-     row.kind = request.kind();
-@@ -1741,6 +1780,12 @@ async fn migrate(conn: Arc<Mutex<Connection>>) -> Result<(), MigrateError> {
-             up: include_str!("migrations/14_trace_status_codes.up.sql").to_string(),
-             down: Some(include_str!("migrations/14_trace_status_codes.down.sql").to_strin
-```
-
----
-
-### Incident Patch 3: `aaf78fd7` (2026-12-15)
-**Commit Message**: appconfig: reject union branches missing required fields before descent
-
-Avoid repeatedly validating the same subtree when recursive alternatives share children. Check required fields early only when the caller discards branch diagnostics. Preserve partial layers and the order of reported errors.
-
-**File**: `crates/encore_appconfig/src/validate.rs` (modified, +76/-8)
-```diff
-@@ -78,6 +78,7 @@ impl PatternCache {
-             patterns: self,
-             enums: HashMap::new(),
-             depth: 0,
-+            match_only: false,
-         };
-         v.check(schema, value, "", mode == Mode::Layer);
-         v.errors
-@@ -107,6 +108,8 @@ struct Validator<'a> {
-     // The schema is borrowed and immutable for this validation only.
-     enums: HashMap<*const Value, EnumLookup<'a>>,
-     depth: u32,
-+    // A union branch whose errors will be discarded can fail early.
-+    match_only: bool,
- }
- 
- #[derive(Default)]
-@@ -143,16 +146,20 @@ impl<'a> Validator<'a> {
-         });
-     }
- 
--    /// The errors `check` would report, without reporting them.
-+    /// Collect a branch's errors separately. When only a match matters,
-+    /// the first error is enough to rule the branch out.
-     fn trial(
-         &mut self,
-         schema: &'a Value,
-         value: &Value,
-         at: &str,
-         partial: bool,
-+        match_only: bool,
-     ) -> Vec<ValidationError> {
-+        let previous = std::mem::replace(&mut self.match_only, match_only);
-         let saved = std::mem::take(&mut self.errors);
-         self.check(schema, value, at, partial);
-+        self.match_only = previous;
-         std::mem::replace(&mut self.errors, saved)
-     }
- 
-@@ -267,7 +274,7 @@ impl<'a> Validator<'a> {
-             {
-                 continue;
-             }
--            let errors = self.trial(branch, value, at, partial);
-+            let errors = self.trial(branch, value, at, partial, explain.is_none());
-             if errors.is_empty() {
-                 return;
-             }
-@@ -350,7 +357,7 @@ impl<'a> Validator<'a> {
-         let mut passing = 0;
-         let mut failures = Vec::new();
-         for branch in branches {
--            let errors = self.trial(branch, value, at, partial);
-+            let errors = self.trial(branch, value, at, partial, false);
-             if errors.is_empty() {
-                 passing += 1;
-             } else {
-@@ -537,6 +544,23 @@ impl<'a> Validator<'a> {
-         at: &str,
-         partial: bool,
-     ) {
-+        // A recursive union can share children across several branches.
-+        // Rule out a branch missing a required field before descending into
-+        // those children, but preserve error order when reporting details.
-+        let mut missing = schema
-+            .get("required")
-+            .and_then(Value::as_array)
-+            .into_iter()
-+            .flatten()
-+            .filter_map(Value::as_str)
-+            .filter(|name| !members.contains_key(*name));
-+        if !partial
-+            && self.match_only
-+            && let Some(name) = missing.next()
-+        {
-+            self.error(&pointer::push(at, name), "is required");
-+            return;
-+        }
-         let properties = schema.get("properties").and_then(Value::as_object);
-         let additional = schema.get("additionalProperties");
-         for (key, member) in members {
-@@ -556,11 +580,9 @@ impl<'a> Validator<'a> {
-                 _ => {}
-             }
-         }
--        if !partial && let Some(Value::Array(required)) = schema.get("required") {
--            for name in required.iter().filter_map(Value::as_str) {
--                if !members.contains_key(name) {
--                    self.error(&pointer::push(at, name), "is required");
--                }
-+        if !partial {
-+            for name in missing {
-+                self.error(&pointer::push(at, name), "is required");
-             }
-         }
-     }
-@@ -932,6 +954,52 @@ mod tests {
+ /// Installs the packages of the JavaScript services in `specs` and of the
+ /// `frontends` (see [`install`]), one install after another since they may
+ /// share a `node_modules`, and those of the `stale` services, whose
+@@ -2303,10 +2324,24 @@ mod tests {
          );
      }
  
-+    #[test]
-+    fn any_of_skips_children_when_a_required_field_is_missing() {
-+        let schema = json!({
-+            "anyOf": [{"$ref": "#/$defs/link"}, {
-+                "properties": {"label": {"pattern": "^B"}}, "required": ["title"]
-+            }],
-+            "$defs": {"link": {
-+                "properties": {"label": {"pattern": "^A"}}, "required": ["url"]
-+            }}
-+        });
-+        let mut patterns = PatternCache::default();
-+        let value = json!({"title": "section", "label": "Books"});
-+        assert!(patterns.validate(&schema, &value, Mode::Full).is_empty());
-+        // The rejected branch should never visit label.
-+        let compiled = patterns.compiled.get_mut().unwrap();
-+        assert!(!compiled.contains_key("^A"));
-+        assert!(compiled.contains_key("^B"));
-+
-+        // A layer can supply the missing field later.
-+        let layer = json!({"label": "Articles"});
-+        assert!(validate(&schema, &layer, Mode::Layer).is_empty());
-+        assert_eq!(
-+            messages(&validate(&schema, &layer, Mode::Full)),
-+            ["does not match any allowed type"]
-+        );
++    fn frontend_only_app() -> tempfile::TempDir {
++        let dir = tempfile::tempdir().unwrap();
++        let web = dir.path().join("web");
++        std::fs::create_dir(&web).unwrap();
++        std::fs::write(
++            web.join("encore.frontend.json"),
++            r#"{ "name": "web", "lang": "typescript",
++                "build": { "output": "out",
++                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
++        )
++        .unwrap();
++        dir
 +    }
 +
-+    #[test]
-+    fn any_of_restores_full_diagnostics_after_a_trial() {
-+        let schema = json!({
-+            "properties": {
-+                "choice": {"anyOf": [{"type": "boolean"}, {"type": "string"}]},
-+                "details": {"properties": {"active": {"const": true}},
+     /// An app with a service and two static frontends, one built by a
+     /// custom command writing into `out`.
+     fn app_with_frontends() -> tempfile::TempDir {
+-        let dir = tempfile::tempdir().unwrap();
++        let dir = frontend_only_app();
+         let users = dir.path().join("users");
+         std::fs::create_dir(&users).unwrap();
+         std::fs::write(users.join("svc.ts"), "export const hello = 1;\n").unwrap();
+@@ -2316,15 +2351,6 @@ mod tests {
+                 "build": { "cmd": ["sh", "-c", "echo built > \"$ENCORE_OUTPUT_DIR/artifact\""] } }"#,
+         )
+         .unwrap();
+-        let web = dir.path().join("web");
+-        std::fs::create_dir(&web).unwrap();
+-        std::fs::write(
+-            web.join("encore.frontend.json"),
+-            r#"{ "name": "web", "lang": "typescript",
+-                "build": { "output": "out",
+-                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
+-        )
+-        .unwrap();
+         // Files as they are: nothing to run.
+         let docs = dir.path().join("docs");
+         std::fs::create_dir_all(docs.join("dist")).unwrap();
+@@ -2357,6 +2383,100 @@ mod tests {
+         }
+     }
+ 
++    fn oci() -> OutputTarget {
++        OutputTarget::Oci {
++            output_dir: None,
++            tag: None,
++            native: true,
++        }
++    }
++
++    async fn build_error(build: StartParams) -> String {
++        let (output, code) = drain(start(build, CancellationToken::new())).await;
++        assert_eq!(code, Some(1), "{output}");
++        output
++            .lines()
++            .find(|line| line.starts_with("error: "))
++            .unwrap_or_else(|| panic!("missing error line: {output}"))
++            .to_string()
++    }
++
++    #[tokio::test]
++    async fn empty_app_explains_how_to_declare_services_and_static_frontends() {
++        let dir = tempfile::tempdir().unwrap();
++        std::fs::write(dir.path().join("encore.app.json"), "{}").unwrap();
++        let mut build = params(dir.path(), oci(), FrontendsParams::default());
++        build.frontends.out = Some(dir.path().join("fe"));
++        let error = build_error(build).await;
++        assert!(error.contains("no services or static frontends"), "{error}");
++        assert!(error.contains("encore.frontend.json"), "{error}");
++        assert!(error.contains("encore.service.json"), "{error}");
++        assert!(!error
+```
+
+---
+
+### Incident Patch 2: `8072bcb1` (2026-12-16)
+**Commit Message**: daemon: stop reading trace summaries at the time cutoff
+
+System tests query the most recent traces three times, often finding just one trace. Stop stepping the SQLite statement after the first older row so the caller can keep its existing pagination rules without loading the rest of the batch.
+
+**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +80/-54)
+```diff
+@@ -866,60 +866,57 @@ fn summaries(
+          ORDER BY started_at_unix_nanos DESC, t.trace_id DESC
+          LIMIT ?1",
+     )?;
+-    let rows = stmt
+-        .query_map(
+-            params![
+-                limit,
+-                query.workspace,
+-                before.map(|c| c.started_at_unix_nanos as i64),
+-                before.map(|c| c.trace_id.0.to_vec()),
+-                filter.service,
+-                (!filter.routes.is_empty())
+-                    .then(|| serde_json::Value::from(filter.routes.clone()).to_string()),
+-                filter.errors_only,
+-                filter
+-                    .min_duration_nanos
+-                    .map(|d| i64::try_from(d).unwrap_or(i64::MAX)),
+-                filter.trace_id,
+-                counted,
+-            ],
+-            |row| {
+-                Ok((
+-                    row.get::<_, Vec<u8>>(0)?,
+-                    TraceSummaryRow {
+-                        trace_id: TraceId([0; 16]),
+-                        service_name: row.get(1)?,
+-                        root_name: row.get(2)?,
+-                        started_at_unix_nanos: row.get::<_, i64>(3)? as u64,
+-                        duration_nanos: row.get::<_, i64>(4)? as u64,
+-                        is_error: row.get::<_, i64>(5)? != 0,
+-                        span_count: row.get::<_, i64>(6)? as u64,
+-                        log_count: row.get::<_, Option<i64>>(7)?.unwrap_or_default() as u64,
+-                        payload_count: row.get::<_, Option<i64>>(9)?.unwrap_or_default() as u64,
+-                        status_code: row.get::<_, i64>(10)? as u32,
+-                        route: row.get(8)?,
+-                        // Read from its spans once listed (see `read_request`).
+-                        kind: TraceKind::Unspecified,
+-                        method: String::new(),
+-                        path: String::new(),
+-                        grpc_status_code: None,
+-                        graphql: None,
+-                        gateway: String::new(),
+-                        caller: None,
+-                    },
+-                ))
+-            },
+-        )?
+-        .collect::<Result<Vec<_>, _>>()?;
+-    Ok(rows
+-        .into_iter()
+-        .filter_map(|(id, row)| {
+-            Some(TraceSummaryRow {
+-                trace_id: TraceId::from_slice(&id)?,
+-                ..row
+-            })
+-        })
+-        .collect())
++    let mut rows = stmt.query(params![
++        limit,
++        query.workspace,
++        before.map(|c| c.started_at_unix_nanos as i64),
++        before.map(|c| c.trace_id.0.to_vec()),
++        filter.service,
++        (!filter.routes.is_empty())
++            .then(|| serde_json::Value::from(filter.routes.clone()).to_string()),
++        filter.errors_only,
++        filter
++            .min_duration_nanos
++            .map(|d| i64::try_from(d).unwrap_or(i64::MAX)),
++        filter.trace_id,
++        counted,
++    ])?;
++    let since = filter.since_unix_nanos.unwrap_or(0);
++    let mut page = Vec::new();
++    while let Some(row) = rows.next()? {
++        let id = row.get_ref(0)?.as_blob().map_err(rusqlite::Error::from)?;
++        let Some(trace_id) = TraceId::from_slice(id) else {
++            continue;
++        };
++        let started_at_unix_nanos = row.get::<_, i64>(3)? as u64;
++        page.push(TraceSummaryRow {
++            trace_id,
++            service_name: row.get(1)?,
++            root_name: row.get(2)?,
++            started_at_unix_nanos,
++            duration_nanos: row.get::<_, i64>(4)? as u64,
++            is_error: row.get::<_, i64>(5)? != 0,
++            span_count: row.get::<_, i64>(6)? as u64,
++            log_count: row.get::<_, Option<i64>>(7)?.unwrap_or_default() as u64,
++            payload_count: row.get::<_, Option<i64>>(9)?.unwrap_or_default() as u64,
++            status_code: row.get::<_, i64>(10)? as u32,
++            route: row.get(8)?,
++            // Read from its spans once listed (see `read_request`).
++            kind: TraceKind::Unspecified,
++            method: String::new(),
++            path: String::new(),
++            grpc_status_code: None,
++            graphql: None,
++            gateway: String::new(),
++            caller: None,
++        });
++        // Newest first. Keep the first older row for list_traces to decide
++        // the next cursor, but don't read the rest of the batch.
++        if started_at_unix_nanos < since {
++            break;
++        }
++    }
++    Ok(page)
+ }
+ 
+ /// How many lines were logged in the trace `trace_id`, and how many payload
+@@ -2885,6 +2882,35 @@ mod tests {
+         assert_eq!(since(3_000, route()), (vec![4, 3], None));
+         assert_eq!(since(4_001, route()), (vec![], None));
+         assert_eq!(since(0, route()).0, [4, 3, 2, 1]);
++
++        // A full attribute page leaves a cursor if another candidate
++        // follows, even when that candidate is outside the window.
++        let mut query = TraceQuery {
++            limit: 2,
++            filter: TraceFilter
+```
+
+---
+
+### Incident Patch 3: `75da909b` (2026-12-16)
+**Commit Message**: daemon: check recent trace resource references before scanning history
+
+**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +55/-6)
+```diff
+@@ -1078,12 +1078,20 @@ fn line_scope(name: &str) -> Vec<u8> {
+ 
+ /// Deletes the resource rows no span or payload event refers to.
+ fn delete_unused_resources(tx: &Transaction<'_>) -> Result<(), TraceStoreError> {
+-    tx.execute(
+-        "DELETE FROM resources WHERE id NOT IN (
+-             SELECT resource_id FROM spans UNION SELECT resource_id FROM payload_events
+-         )",
+-        [],
+-    )?;
++    // Resources are shared across many traces. If the last few inserts
++    // account for them all, SQLite can skip building the full set of IDs.
++    // Always check the full history before deleting a resource absent from
++    // those recent rows. Both resource_id columns are NOT NULL.
++    const RECENT_ROWS: i64 = 256;
++    tx.prepare_cached(
++        "DELETE FROM resources
++         WHERE id NOT IN (SELECT resource_id FROM spans ORDER BY rowid DESC LIMIT ?1)
++           AND id NOT IN (SELECT resource_id FROM payload_events ORDER BY id DESC LIMIT ?1)
++           AND id NOT IN (
++               SELECT resource_id FROM spans UNION ALL SELECT resource_id FROM payload_events
++           )",
++    )?
++    .execute([RECENT_ROWS])?;
+     Ok(())
+ }
+ 
+@@ -3177,6 +3185,47 @@ mod tests {
+         assert_eq!(scopes, [Some("billing")]);
+     }
+ 
++    #[tokio::test]
++    async fn gc_keeps_resources_used_only_by_older_spans_or_payloads() {
++        let store = TraceStore::in_memory().await.unwrap();
++        let busy = origin("busy");
++        let mut items = vec![
++            item(&origin("span"), S::default()),
++            payload(&origin("payload"), 1, 1, 100, "old"),
++        ];
++        // Push both references beyond the recent rows checked first.
++        for trace in 2..=3 {
++            for span in 1..=150 {
++                items.push(item(
++                    &busy,
++                    S {
++                        trace,
++                        span,
++                        ..S::default()
++                    },
++                ));
++                items.push(payload(&busy, trace, span, 200, "new"));
++            }
++        }
++        store.insert(&items).unwrap();
++        // The span already exists. Its duplicate's resource is unreferenced.
++        store
++            .insert(&[item(&origin("unused"), S::default())])
++            .unwrap();
++        store.gc().unwrap();
++
++        let conn = store.conn();
++        let mut stmt = conn
++            .prepare("SELECT service_name FROM resources ORDER BY service_name")
++            .unwrap();
++        let names = stmt
++            .query_map([], |row| row.get::<_, String>(0))
++            .unwrap()
++            .collect::<Result<Vec<_>, _>>()
++            .unwrap();
++        assert_eq!(names, ["busy", "payload", "span"]);
++    }
++
+     #[tokio::test]
+     async fn gc_drops_payload_events_with_their_trace() {
+         let store = TraceStore::in_memory().await.unwrap();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2803** (2026-12-15): parser: walk small app trees on the calling thread (@eandre)
-- **PR #2802** (2026-12-15): sdk/go: reuse service connections across HTTP/1.1 bursts (@eandre)
-- **PR #2800** (2026-12-15): sdk/go: resolve HTTP server span redaction in one native call (@eandre)
-- **PR #2799** (2026-12-15): sdk/py: skip metric attributes and span lookup without an exporter (@eandre)
-- **PR #2798** (2026-12-15): parser: expand each Go package once per service dependency walk (@eandre)
-- **PR #2797** (2026-12-15): sdk/go: encode ClickHouse struct batches directly (@eandre)
+- **PR #2841** (2026-12-16): cli: make Ctrl+C stop a foreground `encore run` when safe (@eandre)
+- **PR #2840** (2026-12-16): xtask: preserve npm export condition order (@eandre)
+- **PR #2839** (2026-12-16): parser: index GraphQL query paths per consumer (@eandre)
+- **PR #2838** (2026-12-16): daemon: stop reading trace summaries at the time cutoff (@eandre)
+- **PR #2837** (2026-12-16): parser: reuse parsed Rust types for Request Context fields (@eandre)
+- **PR #2836** (2026-12-16): sdk/ts: count distinct span attributes as they are recorded (@eandre)
 
 ---
 
@@ -2209,77 +2103,65 @@ Avoid repeatedly validating the same subtree when recursive alternatives share c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. parser: skip rebuilding the watch set for unchanged events
+## X. cli): explain empty builds for frontend-only apps
 
 **RULE**:
-When implementing operations in `crates/encore_parser/src/session.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/daemon/build/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8aab7f27`: parser: skip rebuilding the watch set for unchanged events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4bf069cb`: cli): explain empty builds for frontend-only apps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_parser/src/session.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/build/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    extra_paths: WatchSet,
-    /// Paths watched in addition to those derived from the database. Keep
-    /// these separate so checking a batch for changes doesn't have to copy
-    /// the paths of every source file.
-    fn extra_watch_paths(&self) -> WatchSet {
-        let mut extra = WatchSet::default();
-        // Referenced specs may not exist yet. The local module manifests
-        // (e.g. go.work) likewise matter even before they are created.
-        for path in self.spec_files.iter().chain(&self.local.manifests) {
-                extra.dirs.push(parent.to_string_lossy().into_owned());
-            extra.files.push(path.to_string_lossy().into_owned());
-            .spec_dirs
-            .chain(&self.embed_dirs)
-            extra.dirs.push(dir.to_string_lossy().into_owned());
-        extra
+        tx.errline(empty_selection_error(&parsed, &target)).await;
+/// Keep the remedy on the error line since it may be all a deployer shows.
+fn empty_selection_error(app: &ParsedApp, target: &OutputTarget) -> String {
+    // A frontend hosted by a service is built as that service.
+    if !app.services.is_empty() {
+        return "error: no services matched your selection. Change `--services` or omit it \
+                to build all services."
+            .into();
     }
-
-    fn widened_watch_set(&self) -> WatchSet {
-        self.watch_set_with(self.extra_watch_paths())
+    if app.frontends.is_empty() {
+        return "error: no services or static frontends found. Add `encore.frontend.json` in your \
+                static frontend's directory or `encore.service.json` in your service's directory."
+            .into();
     }
+    let help = match target {
+        OutputTarget::Dist { .. } => "Remove `--no-frontends` to build them.",
+        OutputTarget::Oci { .. } => "Pass `--frontends-out <DIR>` to build them.",
+        OutputTarget::Docker { .. } => "Use `encore build dist` to build them as files.",
+    };
+    format!("error: this app has only static frontends. {help}")
+}
 
-    fn watch_set_with(&self, extra: WatchSet) -> WatchSet {
-        let ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
-        let mut files: BTreeSet<String> = ws.files.into_iter().collect();
-        let mut dirs: BTreeSet<String> = ws.dirs.into_iter().collect(
+    fn frontend_only_app() -> tempfile::TempDir {
+        let dir = tempfile::tempdir().unwrap();
+        l
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-#[derive(PartialEq)]
-    watch_set: WatchSet,
-    /// The watch set from the salsa graph, widened with the spec references
-    /// only the session knows about: referenced-but-missing spec files (so
-    /// creating one triggers a reload) and the referenced spec directories (so
-    /// a `.proto` appearing in one does too). Files already in the workspace
-    /// are covered by [`watched_paths`] itself.
-    fn widened_watch_set(&self) -> WatchSet {
-        let mut ws = watched_paths(&self.db, self.ws, self.rules, self.embeds);
-        let mut files: std::collections::BTreeSet<String> = ws.files.drain(..).collect();
-        let mut dirs: std::collections::BTreeSet<String> = ws.dirs.drain(..).collect();
-        for path in &self.spec_files {
-            let s = path.to_string_lossy().into_owned();
-                dirs.insert(parent.to_string_lossy().into_owned());
-            files.insert(s);
-        }
-        for dir in &self.spec_dirs {
-            dirs.insert(dir.to_string_lossy().into_owned());
-            .embed_dirs
-            dirs.insert(dir.to_string_lossy().into_owned());
-        }
-        // The files deciding the local modules (a `go.work`), whether or not
-        // they 
+        tx.errline("error: no services selected to build").await;
+        let dir = tempfile::tempdir().unwrap();
+        let web = dir.path().join("web");
+        std::fs::create_dir(&web).unwrap();
+        std::fs::write(
+            web.join("encore.frontend.json"),
+            r#"{ "name": "web", "lang": "typescript",
+                "build": { "output": "out",
+                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
+        )
+        .unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8aab7f27` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4bf069cb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

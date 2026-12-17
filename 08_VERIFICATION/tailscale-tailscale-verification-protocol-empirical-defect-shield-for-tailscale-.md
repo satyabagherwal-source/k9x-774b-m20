@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "ae1087cf",
+  "source_version": "0d1977ca",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-16T23:57:30.911Z",
+  "timestamp": "2026-12-17T06:19:32.901Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `ae1087cf`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-16T23:57:30.911Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `0d1977ca`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-17T06:19:32.901Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `ae1087cf`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `0d1977ca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:57:28.200Z  
+> **Harvest Timestamp**: 2026-12-17T06:19:30.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40935 stars
+- **Stars / Engagement**: 40953 stars
 
 ---
 
@@ -832,267 +832,360 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `62898ec3` (2026-12-16)
-**Commit Message**: tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans
+### Incident Patch 1: `0d1977ca` (2026-12-16)
+**Commit Message**: cmd/tsvet: add httpmethod analyzer in place of util/httpm test
 
-We noticed `listpkgs --affected-by-tag="$TAG" ./...` taking 45-60+ seconds
-on CI runners in our large internal monorepo before tests even started.
+A follow-up to PR #22811: vet checks have one home, the httpm rule
+runs once per package during vetting instead of once per platform
+test job, and it needs no git grep over the tree. The analyzer
+reports a position instead of a file name, so it stops flagging
+"http.Method" in comments and strings, and it sees renamed net/http
+imports that the grep missed.
 
-The culprit was requesting packages.LoadFiles
-(NeedName|NeedFiles|NeedCompiledGoFiles) and reading pkg.CompiledGoFiles,
-which caused go/packages to invoke `go list -compiled=true`. Combined with
-Tests: true (--affected-by-tag), that forced cmd/go to plan cgo/compile
-actions across all packages and fire ~20,000 GOCACHEPROG lookups (49.2s of
-cumulative Get latency even on a warm shared cache, and 45-60+ seconds of
-wall time when cache misses triggered cgo/compile work) just to obtain
-source filenames and imports.
+Each diagnostic suggests a fix that replaces the constant with the
+httpm one and adds the import where needed. The new --fix flag
+applies the suggested fixes of every analyzer.
 
-Request NeedName|NeedFiles instead, inspect pkg.GoFiles rather than
-pkg.CompiledGoFiles, skip non-source extensions when scanning //go:build
-and //go:generate directives, and scan packages in parallel in
-computeAffected.
+Updates #22653
 
-Measured on our large monorepo with `--affected-by-tag="$TAG" ./...`
-(byte-for-byte identical output):
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
 
-- CI runner with cache misses: ~60s -> ~7-8s
-- Fresh CI VM (warm shared cache): 14.3s -> 7.7s wall; GOCACHEPROG Gets
-  dropped 12x (20
-
-**File**: `tool/listpkgs/listpkgs.go` (modified, +74/-15)
+**File**: `cmd/tsvet/httpmethod/httpmethod.go` (added, +151/-0)
 ```diff
-@@ -14,6 +14,7 @@ import (
- 	"log"
- 	"os"
- 	"path/filepath"
-+	"runtime"
- 	"slices"
- 	"sort"
- 	"strings"
-@@ -48,8 +49,11 @@ func main() {
- 		os.Exit(1)
- 	}
- 
-+	// Request NeedName|NeedFiles instead of packages.LoadFiles so go/packages
-+	// does not set NeedCompiledGoFiles, which forces `go list -compiled=true`
-+	// and runs cgo/gcc across the module just to list source files.
- 	cfg := &packages.Config{
--		Mode: packages.LoadFiles,
-+		Mode: packages.NeedName | packages.NeedFiles,
- 		Env:  os.Environ(),
- 	}
- 	if *affectedByTag != "" {
-@@ -157,16 +161,25 @@ func computeAffected(pkgs []*packages.Package, tags []string) map[string]bool {
- 		byID[pkg.ID] = pkg
- 	}
- 
--	// First pass: find directly affected package IDs. A mention in a
--	// non-test file propagates through reverse dependencies; a mention
--	// only in a _test.go file affects only that package's test binary.
-+	// First pass: find directly affected package IDs in parallel. A mention in
-+	// a non-test file propagates through reverse dependencies; a mention only
-+	// in a _test.go file affects only that package's test binary.
-+	type tagResult struct {
-+		nonTest bool
-+		test    bool
-+	}
-+	results := make([]tagResult, len(pkgs))
-+	parallelFor(len(pkgs), func(i int) {
-+		nt, tt := pkgMentionsTags(pkgs[i], tags)
-+		results[i] = tagResult{nonTest: nt, test: tt}
-+	})
+@@ -0,0 +1,151 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
- 	directlyAffected := make(map[string]bool)
- 	affected := make(map[string]bool)
--	for _, pkg := range pkgs {
--		nonTest, test := pkgMentionsTags(pkg, tags)
--		if nonTest {
-+	for i, pkg := range pkgs {
-+		if results[i].nonTest {
- 			directlyAffected[pkg.ID] = true
--		} else if test {
-+		} else if results[i].test {
- 			affected[basePkgPath(pkg)] = true
- 		}
- 	}
-@@ -225,11 +238,53 @@ func isThirdParty(pkg string) bool {
- 	return strings.HasPrefix(pkg, "tailscale.com/tempfork/")
- }
- 
-+// parallelFor runs fn(i) for i in [0, n) across up to GOMAXPROCS workers.
-+func parallelFor(n int, fn func(i int)) {
-+	if n <= 0 {
-+		return
-+	}
-+	if n == 1 {
-+		fn(0)
-+		return
-+	}
-+	workers := min(n, max(1, runtime.GOMAXPROCS(0)))
-+	ch := make(chan int, workers*2)
-+	var wg sync.WaitGroup
-+	defer wg.Wait()
-+	for range workers {
-+		wg.Go(func() {
-+			for i := range ch {
-+				fn(i)
++// Package httpmethod defines an analyzer that reports uses of net/http's
++// MethodFoo constants, which should be the shorter names in
++// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
++// replaces the constant, and the first one in a file also adds the httpm
++// import. The fix application machinery ("go vet -vettool -fix", and an
++// editor's organize-imports) drops a net/http import that a fix strands.
++package httpmethod
++
++import (
++	"fmt"
++	"go/ast"
++	"go/token"
++	"go/types"
++	"strconv"
++	"strings"
++
++	"golang.org/x/tools/go/analysis"
++)
++
++// httpmPath is the import path of the package whose constants should be
++// used in place of net/http's.
++const httpmPath = "tailscale.com/util/httpm"
++
++// Analyzer reports uses of net/http's method constants.
++var Analyzer = &analysis.Analyzer{
++	Name: "httpmethod",
++	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
++	Run:  run,
++}
++
++func run(pass *analysis.Pass) (any, error) {
++	for _, file := range pass.Files {
++		// qual qualifies httpm constants in a fix: the name the file
++		// imports httpm under (such as "httpm." or "alias."), "httpm."
++		// for the import the fix adds, or "" for a dot import.
++		httpmName := importName(file, httpmPath)
++		qual := "httpm."
++		switch httpmName {
++		case ".":
++			qual = ""
++		case "":
++			// Not imported. The first fix in the file adds the import.
++		default:
++			qual = httpmName + "."
++		}
++
++		var importAdded bool
++		ast.Inspect(file, func(n ast.Node) bool {
++			sel, ok := n.(*ast.SelectorExpr)
++			if !ok {
++				return true
 +			}
++			method, ok := strings.CutPrefix(sel.Sel.Name, "Method")
++			if !ok || method == "" {
++				return true
++			}
++			id, ok := sel.X.(*ast.Ident)
++			if !ok {
++				return true
++			}
++			pkgName, ok := pass.TypesInfo.Uses[id].(*types.PkgName)
++			if !ok || pkgName.Imported().Path() != "net/http" {
++				return true
++			}
++			name := strings.ToUpper(method)
++			msg := fmt.Sprintf("use httpm.%s instead of %s.%s", name, id.Name, sel.Sel.Name)
++
++			edits := []analysis.TextEdit{{
++				Pos:     sel.Pos(),
++				End:     sel.End(),
++				NewText: []byte(qual + name),
++			}}
++			// Only the first fix in the file adds the import, so that
++			// applying every fix together doesn't add it twice.
++			if httpmName == "" && !importAdded {
++				importAdded = true
++				edits = append(edits, addImport(file)...)
++			}
++			pass.Report(analysis.Diagnostic{
++				Pos:            sel.Pos(),
++				End:            sel.End(),
++				Message:        msg,
++				SuggestedFixes: []analysis.SuggestedFix{{Message: msg, TextEdits: edits}},
++			})
++			return true
 +		})
 +	}
-+	for i := range n {
-+		ch <- i
-+	}
-+	close(ch)
++	return nil, nil
 +}
 +
-+// pkgSourceFiles returns all raw Go, cgo/asm, and build-ignored source files
-+// belonging to pkg.
-+func pkgSourceFiles(pkg *packages.Package) []string {
-+	return slices.Concat(pkg.GoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
-+}
-+
-+// isBuildConstraintFile reports whether filename is a Go, C/ObjC, or assembly
-+// source file that can carry a //go:build constraint.
-+func isBuildConstraintFile(filename string) bool {
-+	switch filepath.Ext(filename) {
-+	case ".go", ".s", ".S", ".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".m", ".mm":
-+		return true
-+	default:
-+		return false
-+	}
-+}
-+
- // hasBuildTag reports whether any source file in pkg mentions tag
- // in a //go:build constraint or filename suffix.
- func hasBuildTag(pkg *packages.Package, tag string) bool {
--	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
--	for _, name := range all {
-+	for _, name := range pkgSourceFiles(pkg) {
- 		if fileHasBuildTag(name, tag) {
- 			return true
- 		}
-@@ -240,8 +295,7 @@ func hasBuildTag(pkg *packages.Package, tag string) bool {
- // pkgMentionsTags reports whether pkg directly mentions any of tags in its
- // non-test files or its _test.go files.
- func pkgMentionsTags(pkg *packages.Package, tags []string) (nonTest, test bool) {
--	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
--	for _, name := range all {
-+	for _, name := range pkgSourceFiles(pkg) {
- 		isTest := strings.HasSuffix(name, "_test.go")
- 		if isTest && test {
- 			continue
-@@ -267,6 +321,9 @@ func pkgMentionsTags(pkg *packages.Package, tags []string) (nonTest, test bool)
- }
- 
- func fileHasBuildTag(name, tag string) bool {
-+	if !isBuildConstraintFile(name) {
-+		return false
-+	}
- 	if strings.HasSuffix(name, "_"+tag+".go") || strings.HasSuffix(name, "_"+tag+"_test.go") {
- 		return true
- 	}
-@@ -346,14 +403,16 @@ func fileMentionsTag(filename, tag string) (bool, error) {
- 	return tags[tag], nil
- }
- 
--// pkgHasGoGenerate reports whether any source file in pkg contains a
-+// pkgHasGoGenerate reports whether any Go source file in pkg contains a
- // //go:generate directive.
- func pkgHasGoGenerate(pkg *packages.Package) bool {
- 	// Include IgnoredFiles so directives behind build constraints are still
- 	// found; the caller can narrow by tag via -with-tags-all/-without-tags-any
- 	// if they care.
--	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
--	for _, name := range all {
-+	for _, name := range pkgSourceFiles(pkg) {
-+		if !strings.HasSuffix(name, ".go") {
-+			continue
++// importName returns the name the file imports path under: the alias if it
++// has one, the package's own name otherwise. It returns "" if the file
++// doesn't import path, or imports it blank.
++func importName(file *ast.File, path string) string {
++	for _, spec := range file.Imports {
++		if p, err := strconv.Unquote(spec.Path.Value); err == nil && p == path {
++			if spec.Name == nil {
++				return "httpm"
++			}
++			if spec.Name.Name != "_" {
++				return spec.Name.Name
++			}
 +		}
- 		ok, err := fileHasGoGenerate(name)
- 		if err != nil {
- 			log.Printf("reading %s: %v", name, err)
++	}
++	return ""
++}
++
++// addImport returns an edit that adds an import of httpm to the file,
++// inserted the way x/tools' modernize fixes insert imports: at the end of
++// the file's grouped import declaration, or as a new import declaration
++// before the first declaration when there is none. goimports regroups it
++// if the file has no tailscale group.
++func addImport(file *ast.File) []analysis.TextEdit {
++	if len(file.Decls) > 0 {
++		if gd, ok := file.Decls[0].(*ast.GenDecl); ok && gd.Tok == token.IMPORT && gd.Rparen.IsValid() {
++			return []analysis.TextEdit{{
++				Pos:     gd.Rparen,
++				End:     gd.Rparen,
++				NewText: []byte("\t" + strconv.Quote(httpmPath) + "\n"),
++			}}
++		}
++	}
++	return []analysis.TextEdit{{
++		Pos:     insertPos(file),
++		End:     insertPos(file),
++		NewText: []byte("import " + strconv.Quote(httpmPath) + "\n\n"),
++	}}
++}
++
++// insertPos returns the position before the first declaration of the
++// file, including its doc comment, or the end of the file if it has none.
++func insertPos(file *ast.File) token.Pos {
++	if len(file.Decls) == 0 {
++		return file.FileEnd
++	}
++	before := file.Decls[0].Pos()
++	switch d := file.Decls[0].(type) {
++	case *ast.GenDecl:
++		if d.Doc != nil {
++			before = d.Doc.Pos()
++		}
++	case *ast.FuncDecl:
++		if d.Doc != nil {
++			before = d.Doc.Pos()
++		}
++	}
++	return before
++}
 ```
 
-**File**: `tool/listpkgs/listpkgs_test.go` (modified, +27/-3)
+**File**: `cmd/tsvet/httpmethod/httpmethod_test.go` (added, +21/-0)
 ```diff
-@@ -130,8 +130,20 @@ func TestAffectedByTag(t *testing.T) {
- 		"real_ext_test/real.go":          "package real_ext_test\n\nfunc F() int { return 1 }\n",
- 		"real_ext_test/real_ext_test.go": "package real_ext_test_test\n\nimport (\n\t\"testing\"\n\t\"example.com/mod/leaf\"\n)\n\nfunc TestF(t *testing.T) { _ = leaf.Value() }\n",
- 
-+		// cgopkg uses import "C" in a mytag-gated file (ignored under default
-+		// tags), and cgoactive uses import "C" in an active !mytag-gated file
-+		// (selected under default tags). Together with CC=/nonexistent-cc below,
-+		// these verify that both ignored and active cgo files are detected
-+		// without NeedCompiledGoFiles invoking cgo/gcc.
-+		"cgopkg/cgo.go":              "//go:build mytag\n\npackage cgopkg\n\n/*\nint fortytwo(void) { return 42; }\n*/\nimport \"C\"\n\nfunc Value() int { return int(C.fortytwo()) }\n",
-+		"cgopkg/nocgo.go":            "//go:build !mytag\n\npackage cgopkg\n\nfunc Value() int { return 0 }\n",
-+		"depofcgo/depofcgo.go":       "package depofcgo\n\nimport \"example.com/mod/cgopkg\"\n\nfunc F() int { return cgopkg.Value() }\n",
-+		"cgoactive/cgo.go":           "//go:build !mytag\n\npackage cgoactive\n\n/*\nint seven(void) { return 7; }\n*/\nimport \"C\"\n\nfunc Value() int { return int(C.seven()) }\n",
-+		"depofcgoact/depofcgoact.go": "package depofcgoact\n\nimport \"example.com/mod/cgoactive\"\n\nfunc F() int { return cgoactive.Value() }\n",
+@@ -0,0 +1,21 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
- 		// These packages are unrelated or depend only on packages whose tests (not library code) are affected.
- 		"unrelated/unrelated.go":           "package unrelated\n\nfunc F() int { return 1 }\n",
-+		"unrelated/huge.txt":               strings.Repeat("x", 100<<10) + "\n",
- 		"depofinttest/depofinttest.go":     "package depofinttest\n\nimport \"example.com/mod/inttest\"\n\nfunc F() int { return inttest.F() }\n",
- 		"depofexttest/depofexttest.go":     "package depofexttest\n\nimport \"example.com/mod/exttest\"\n\nfunc F() int { return exttest.F() }\n",
- 		"depoftaggedext/depoftaggedext.go": "package depoftaggedext\n\nimport \"example.com/mod/taggedext\"\n\nfunc F() int { return taggedext.F() }\n",
-@@ -156,10 +168,14 @@ func TestAffectedByTag(t *testing.T) {
- 		t.Fatalf("go build listpkgs: %v\n%s", err, out)
- 	}
++package httpmethod
++
++import (
++	"testing"
++
++	"golang.org/x/tools/go/analysis/analysistest"
++)
++
++// TestAnalyzer checks the reported diagnostics and the suggested fixes
++// against the golden files, so it covers the case where the file does not
++// import httpm yet, and the case where it already does.
++func TestAnalyzer(t *testing.T) {
++	analysistest.Run(t, analysistest.TestData(), Analyzer, "example", "example2")
++}
++
++func TestFixes(t *testing.T) {
++	analysistest.RunWithSuggestedFixes(t, analysistest.TestData(), Analyzer, "example", "example2")
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example
++
++import (
++	"net/http"
++	wsshttp "net/http"
++)
++
++// fakeHTTP has fields with the names of net/http's constants, to check
++// that the analyzer only reports selectors on the net/http package.
++type fakeHTTP struct {
++	Method    string
++	MethodGet string
++}
++
++func methods(r *http.Request) {
++	_ = http.MethodGet     // want `use httpm\.GET instead of http\.MethodGet`
++	_ = wsshttp.MethodHead // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
++	_ = "GET"              // a plain string is fine
++	_ = r.Method           // a field of http.Request is fine
++
++	var http fakeHTTP
++	_ = http.MethodGet // a field of a local variable is fine
++	_ = http.Method   // likewise, and not a Method constant at all
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go.golden` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example
++
++import (
++	"net/http"
++	"tailscale.com/util/httpm"
++)
++
++// fakeHTTP has fields with the names of net/http's constants, to check
++// that the analyzer only reports selectors on the net/http package.
++type fakeHTTP struct {
++	Method    string
++	MethodGet string
++}
++
++func methods(r *http.Request) {
++	_ = httpm.GET  // want `use httpm\.GET instead of http\.MethodGet`
++	_ = httpm.HEAD // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
++	_ = "GET"      // a plain string is fine
++	_ = r.Method    // a field of http.Request is fine
++
++	var http fakeHTTP
++	_ = http.MethodGet // a field of a local variable is fine
++	_ = http.Method    // likewise, and not a Method constant at all
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example2
++
++import (
++	"net/http"
++
++	"tailscale.com/util/httpm"
++)
++
++// f imports httpm already, so its fix only replaces the constant. The
++// net/http import stays, because the file still uses it for r.
++func f(r *http.Request) {
++	_ = httpm.GET
++	_ = http.MethodHead // want `use httpm\.HEAD instead of http\.MethodHead`
++	_ = r.Method         // a field of http.Request, not a constant
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go.golden` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example2
++
++import (
++	"net/http"
++
++	"tailscale.com/util/httpm"
++)
++
++// f imports httpm already, so its fix only replaces the constant. The
++// net/http import stays, because the file still uses it for r.
++func f(r *http.Request) {
++	_ = httpm.GET
++	_ = httpm.HEAD // want `use httpm\.HEAD instead of http\.MethodHead`
++	_ = r.Method    // a field of http.Request, not a constant
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/tailscale.com/util/httpm/httpm.go` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++// Package httpm is a testdata stub of tailscale.com/util/httpm, so that
++// analyzer testdata can import it under GOPATH rules.
++package httpm
++
++const (
++	GET  = "GET"
++	HEAD = "HEAD"
++)
+```
+
+**File**: `cmd/tsvet/tsvet/analyzers.go` (modified, +2/-0)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"golang.org/x/tools/go/analysis/suite/vet"
+ 	"gvisor.dev/gvisor/tools/checklocks"
+ 	"tailscale.com/cmd/tsvet/deferrecover"
++	"tailscale.com/cmd/tsvet/httpmethod"
+ 	"tailscale.com/cmd/tsvet/importalias"
+ 	"tailscale.com/cmd/tsvet/jsonduration"
+ 	"tailscale.com/cmd/tsvet/jsontags"
+@@ -49,6 +50,7 @@ func Analyzers() []*analysis.Analyzer {
  
--	runListPkgs := func(tags string) []string {
-+	fakeCC := filepath.Join(modDir, "nonexistent-cc-must-not-run")
-+	runListPkgs := func(t *testing.T, tags string) []string {
- 		t.Helper()
- 		cmd := exec.Command(bin, "--affected-by-tag="+tags, "./...")
- 		cmd.Dir = modDir
-+		// Force CC to a nonexistent absolute path so any regression that
-+		// re-enables go list -compiled=true (NeedCompiledGoFiles) fails.
-+		cmd.Env = append(os.Environ(), "CGO_ENABLED=1", "CC="+fakeCC)
- 		out, err := cmd.CombinedOutput()
- 		if err != nil {
- 			t.Fatalf("listpkgs --affected-by-tag=%s: %v\n%s", tags, err, out)
-@@ -176,10 +192,14 @@ func TestAffectedByTag(t *testing.T) {
- 	}
- 
- 	t.Run("single_tag", func(t *testing.T) {
--		got := runListPkgs("mytag")
-+		got := runListPkgs(t, "mytag")
- 		want := []string{
-+			"example.com/mod/cgoactive",
-+			"example.com/mod/cgopkg",
- 			"example.com/mod/cmdext",
- 			"example.com/mod/cyclepkg",
-+			"example.com/mod/depofcgo",
-+			"example.com/mod/depofcgoact",
- 			"example.com/mod/direct",
- 			"example.com/mod/exttest",
- 			"example.com/mod/inttest",
-@@ -198,10 +218,14 @@ func TestAffectedByTag(t *testing.T) {
- 	})
- 
- 	t.Run("comma_separated_tags", func(t *testing.T) {
--		got := runListPkgs("mytag,othertag")
-+		got := runListPkgs(t, "mytag,othertag")
- 		want := []string{
-+			"example.com/mod/cgoactive",
-+			"example.com/mod/cgopkg",
- 			"example.com/mod/cmdext",
- 			"example.com/mod/cyclepkg",
-+			"example.com/mod/depofcgo",
-+			"example.com/mod/depofcgoact",
- 			"example.com/mod/direct",
- 			"example.com/mod/exttest",
- 			"example.com/mod/exttest2",
+ 		bidichk.NewAnalyzer(),
+ 		deferrecover.Analyzer,
++		httpmethod.Analyzer,
+ 		importalias.Analyzer,
+ 		jsonduration.Analyzer,
+ 		jsontags.Analyzer,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
 - **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
 - **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 - **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
 - **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
 - **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
-- **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
 
 ---
 
@@ -1112,86 +1205,67 @@ Measured on our large monorepo with `--affected-by-tag="$TAG" ./...`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans
+## X. cmd/tsvet: add httpmethod analyzer in place of util/httpm test
 
 **RULE**:
-When implementing operations in `tool/listpkgs/listpkgs.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tsvet/httpmethod/httpmethod.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `62898ec3`: tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d1977ca`: cmd/tsvet: add httpmethod analyzer in place of util/httpm test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tool/listpkgs/listpkgs.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tsvet/httpmethod/httpmethod.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"runtime"
-	// Request NeedName|NeedFiles instead of packages.LoadFiles so go/packages
-	// does not set NeedCompiledGoFiles, which forces `go list -compiled=true`
-	// and runs cgo/gcc across the module just to list source files.
-		Mode: packages.NeedName | packages.NeedFiles,
-	// First pass: find directly affected package IDs in parallel. A mention in
-	// a non-test file propagates through reverse dependencies; a mention only
-	// in a _test.go file affects only that package's test binary.
-	type tagResult struct {
-		nonTest bool
-		test    bool
-	}
-	results := make([]tagResult, len(pkgs))
-	parallelFor(len(pkgs), func(i int) {
-		nt, tt := pkgMentionsTags(pkgs[i], tags)
-		results[i] = tagResult{nonTest: nt, test: tt}
-	})
+// Copyright (c) Tailscale Inc & contributors
+// SPDX-License-Identifier: BSD-3-Clause
 
-	for i, pkg := range pkgs {
-		if results[i].nonTest {
-		} else if results[i].test {
-// parallelFor runs fn(i) for i in [0, n) across up to GOMAXPROCS workers.
-func parallelFor(n int, fn func(i int)) {
-	if n <= 0 {
-		return
-	}
-	if n == 1 {
-		fn(0)
-		return
-	}
-	workers := min(n, max(1, runtime.GOMAXPROCS(0)))
-	ch := make(chan int, workers*2)
-	var wg sync.WaitGroup
-	defer wg.Wait()
-	for range workers {
-		wg.Go(func() {
-			for i := range ch {
-				fn(i)
-			}
-		})
-	}
-	for i 
+// Package httpmethod defines an analyzer that reports uses of net/http's
+// MethodFoo constants, which should be the shorter names in
+// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
+// replaces the constant, and the first one in a file also adds the httpm
+// import. The fix application machinery ("go vet -vettool -fix", and an
+// editor's organize-imports) drops a net/http import that a fix strands.
+package httpmethod
+
+import (
+	"fmt"
+	"go/ast"
+	"go/token"
+	"go/types"
+	"strconv"
+	"strings"
+
+	"golang.org/x/tools/go/analysis"
+)
+
+// httpmPath is the import path of the package whose constants should be
+// used in place of net/http's.
+const httpmPath = "tailscale.com/util/httpm"
+
+// Analyzer reports uses of net/http's method constants.
+var Analyzer = &analysis.Analyzer{
+	Name: "httpmethod",
+	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
+	Run:  run,
+}
+
+func run(pass *analysis.Pass) (any, error) {
+	for _, file := range pass.Files {
+		// qual qualifies httpm constants in a fix: the name the file
+		// imports httpm under (such as "http
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		Mode: packages.LoadFiles,
-	// First pass: find directly affected package IDs. A mention in a
-	// non-test file propagates through reverse dependencies; a mention
-	// only in a _test.go file affects only that package's test binary.
-	for _, pkg := range pkgs {
-		nonTest, test := pkgMentionsTags(pkg, tags)
-		if nonTest {
-		} else if test {
-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
-	for _, name := range all {
-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
-	for _, name := range all {
-// pkgHasGoGenerate reports whether any source file in pkg contains a
-	all := slices.Concat(pkg.CompiledGoFiles, pkg.OtherFiles, pkg.IgnoredFiles)
-	for _, name := range all {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `62898ec3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d1977ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

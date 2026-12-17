@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-A5JM",
-    "timestamp": "2026-12-15T10:59:21.106Z",
-    "repository": "duongductrong/Snapzy",
-    "learningId": "learn-github-duongductrong-snapzy",
-    "contentHash": "bc15dfc16fc92728bedaea82da78a33fe1512f1b239dcd5683e87e22a0220d67",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-4I7U",
-    "timestamp": "2026-12-15T11:22:57.210Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "0b7fc4791a5d44f5558dbdec3446d1f44a9208afe2eb144edad400827c2b2fff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-4MI4",
-    "timestamp": "2026-12-15T11:23:02.764Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "6dc78cb854357db15b83e66e2dd2d9167667689db2698d225a02d62c233f0ca7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-RLGR",
     "timestamp": "2026-12-15T11:40:54.507Z",
     "repository": "lxml/lxml",
@@ -7490,6 +7445,51 @@
     "repository": "infracost/infracost",
     "learningId": "learn-github-infracost-infracost",
     "contentHash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-5QO9",
+    "timestamp": "2026-12-17T06:19:19.497Z",
+    "repository": "thinkingmachines/Inkling-2-Small",
+    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
+    "contentHash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-5Z5J",
+    "timestamp": "2026-12-17T06:19:30.487Z",
+    "repository": "encoredev/encore",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-60P8",
+    "timestamp": "2026-12-17T06:19:32.492Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

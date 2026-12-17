@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T06:07:19.935Z",
+  "last_updated": "2026-12-17T06:19:40.849Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37071,
+  "total_items": 37076,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "526e6275",
-      "content_hash": "4ad8415bf495a125a55d970296bdb83cbb45ca1984ef1eb94e2e728b523ed5a1",
+      "source_version": "877d5d33",
+      "content_hash": "59c3ee45631c6a52b29db57dac590d0a12ac20cbc86b73d89014d0fce0e8edbb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:21:10.409Z"
+      "persisted_at": "2026-12-17T06:19:31.344Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112418,10 +112418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "60bedf42",
-      "content_hash": "631b2b22d62582731e188707167e10beaa03dfbc19af38dbeca33f437022a733",
+      "source_version": "0d1977ca",
+      "content_hash": "3c2f1425a8785a5d9d31386539daccf477cc3ff4656c30e9e8452eade593ce3a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T02:06:04.880Z"
+      "persisted_at": "2026-12-17T06:19:33.289Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112430,10 +112430,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "ae1087cf",
-      "content_hash": "286d3725b3de7ec6bdd07aa0648f974c49c948457a2b4cbdd0ed06055662aad1",
+      "source_version": "0d1977ca",
+      "content_hash": "2afc0670bd53485bbebd237a3e46b4822c4346cc6612737dcd1bc32e21e4649f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:57:31.836Z"
+      "persisted_at": "2026-12-17T06:19:33.798Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7f2c8f7662d7f5c62752535bdb0c90da9bda0cbdbe80cee6a973b4bce2a2c94",
+      "content_hash": "8efd09c12240b4a1958bba367ad60d0bb98efff6f1faab1d692cbb5154ae41d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T03:21:16.695Z"
+      "persisted_at": "2026-12-17T06:19:38.761Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "6449171473aeaab5425a3e9d640aefd94bff49893b9a8b208b49779ac43bb0e5",
+      "content_hash": "a38bbea1e41909dfde1d537f5ad202a0f60f6665d9b726d7db3b7fc0f9cc47d1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:21:16.986Z"
+      "persisted_at": "2026-12-17T06:19:39.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -229038,8 +229038,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "ae1087cf",
-      "content_hash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
+      "source_version": "0d1977ca",
+      "content_hash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -229477,6 +229477,11 @@
           "number": 14503,
           "title": "tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14548,
+          "title": "cmd/tsvet: add httpmethod analyzer in place of util/httpm test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229484,7 +229489,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:57:29.911Z",
+      "verified_at": "2026-12-17T06:19:32.110Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229575,9 +229580,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "444a76fa10712decf280ff61aa66c9a225b8e2c4ca4dbc997ab8b910dc0e6bbf",
+      "content_hash": "b68e8ecc502523ec7d5d3a57aba25a7aa1b74cd9aad049ed7d8373aa32bbcfcd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T02:06:16.055Z"
+      "persisted_at": "2026-12-17T06:19:40.536Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -229587,9 +229592,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0972ad07a74909e94e15957ca7197567a6e3e82cf8817b0ffc079d9c0033b146",
+      "content_hash": "d3c4382bf64a3f22958ebe9fcbe570aabc9685beacb4a0c60e0c90fe087579c1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:06:16.341Z"
+      "persisted_at": "2026-12-17T06:19:40.849Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -299477,7 +299482,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
+      "content_hash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md",
       "promoted_rules": [],
@@ -299486,7 +299491,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:01:03.417Z",
+      "verified_at": "2026-12-17T06:19:19.052Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -299503,9 +299508,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Small Core Invariants",
       "repository": "thinkingmachines/Inkling-2-Small",
       "source_version": "hf-thinkingmachines-inkling-2-small",
-      "content_hash": "0857c56bb7eac0c5e7c15a87c7dc5f9ccfaaee11abcf30f05511394614801b50",
+      "content_hash": "28d32ed223aa240db61b3caafdce8c9bd8d29eab987f82e4d8dd3a3fbc377cc2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:01:04.079Z"
+      "persisted_at": "2026-12-17T06:19:19.920Z"
     },
     "rule-9046": {
       "learning_id": "rule-9046",
@@ -299617,9 +299622,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-small-learnings Core Invariants",
       "repository": "hf-thinkingmachines-inkling-2-small-learnings",
       "source_version": "HEAD",
-      "content_hash": "dff5574aec468ed287912d40282ab1a5d2c89b045e57c6d70ae12acdd7041c81",
+      "content_hash": "4994d2e746575246737c9422ecb76953d1b2691223b50cec1cd0717584ac9177",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:01:15.435Z"
+      "persisted_at": "2026-12-17T06:19:37.308Z"
     },
     "rule-9049": {
       "learning_id": "rule-9049",
@@ -354268,8 +354273,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "526e6275",
-      "content_hash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
+      "source_version": "877d5d33",
+      "content_hash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -354342,6 +354347,11 @@
           "number": 14295,
           "title": "skip rebuilding the watch set for unchanged events",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14547,
+          "title": "explain empty builds for frontend-only apps",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -354349,7 +354359,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T03:21:09.386Z",
+      "verified_at": "2026-12-17T06:19:29.997Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -519373,6 +519383,70 @@
       "content_hash": "c0cdd8dfed4c2d4cb2e53a4d3c31a5e8141df15282820bdabe3fa0f7efca2e02",
       "domain_letter": "C",
       "persisted_at": "2026-12-17T06:07:17.678Z"
+    },
+    "rule-14547": {
+      "learning_id": "rule-14547",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14547,
+      "title": "explain empty builds for frontend-only apps",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "877d5d33",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T06:19:29.997Z"
+    },
+    "candidate_directive-explain-empty-builds-for-frontend-only-apps": {
+      "item_id": "candidate_directive-explain-empty-builds-for-frontend-only-apps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5ZHW-explain-empty-builds-for-frontend-only-apps.md",
+      "title": "explain empty builds for frontend-only apps",
+      "repository": "encoredev/encore",
+      "source_version": "877d5d33",
+      "content_hash": "1e04e08baf9fe56485b2c95c8154a93c7de89eabc0037aefc6becca055853a26",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T06:19:30.934Z"
+    },
+    "rule-14548": {
+      "learning_id": "rule-14548",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14548,
+      "title": "cmd/tsvet: add httpmethod analyzer in place of util/httpm test",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "0d1977ca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T06:19:32.110Z"
+    },
+    "candidate_directive-cmd-tsvet-add-httpmethod-analyzer-in-place-of-util-httpm-test": {
+      "item_id": "candidate_directive-cmd-tsvet-add-httpmethod-analyzer-in-place-of-util-httpm-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-66LG-cmd-tsvet-add-httpmethod-analyzer-in-place-of-util-httpm-test.md",
+      "title": "cmd/tsvet: add httpmethod analyzer in place of util/httpm test",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ae704c6189b0bc6fd42545586dac2d4c1d80d0de67d8d16634a2b008e17bfa4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T06:19:40.133Z"
+    },
+    "candidate_directive-cli-explain-empty-builds-for-frontend-only-apps": {
+      "item_id": "candidate_directive-cli-explain-empty-builds-for-frontend-only-apps",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-658M-cli-explain-empty-builds-for-frontend-only-apps.md",
+      "title": "cli): explain empty builds for frontend-only apps",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe57c1c4916c12f5c4ce280075f9e81f427011a4c695c5780c93dfe060f6cbc1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T06:19:38.375Z"
     }
   },
   "ai-builder-brain": {

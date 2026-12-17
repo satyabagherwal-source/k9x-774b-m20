@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T06:07:19.385Z",
+  "last_updated": "2026-12-17T06:19:40.133Z",
   "directives": [
     {
       "id": "CD-001",
@@ -155703,14 +155703,14 @@
     },
     {
       "id": "CD-658M",
-      "directive_title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
-      "source_repo": "hmbown-codewhale-learnings",
+      "directive_title": "cli): explain empty builds for frontend-only apps",
+      "source_repo": "encoredev-encore-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-658M-path-splitting-over-formatted-user-text-must-pin-delimiters-via-structural-prece.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-658M-cli-explain-empty-builds-for-frontend-only-apps.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
-      "domain_letter": "A"
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
     },
     {
       "id": "CD-658M",
@@ -159297,6 +159297,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-722CAE-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-5ZHW",
+      "directive_title": "explain empty builds for frontend-only apps",
+      "source_repo": "encoredev/encore",
+      "source_commit": "877d5d33",
+      "staged_file": "11_INBOX/candidate-directives/CD-5ZHW-explain-empty-builds-for-frontend-only-apps.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-66LG",
+      "directive_title": "cmd/tsvet: add httpmethod analyzer in place of util/httpm test",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-66LG-cmd-tsvet-add-httpmethod-analyzer-in-place-of-util-httpm-test.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-946D5C",
+      "directive_title": "cli): explain empty builds for frontend-only apps",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "encoredev-encore",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-946D5C-cli-explain-empty-builds-for-frontend-on.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-263133",
+      "directive_title": "cmd/tsvet: add httpmethod analyzer in place of util/httpm test",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-263133-cmd-tsvet-add-httpmethod-analyzer-in-pla.md",
       "staged_date": "2026-12-17"
     }
   ]

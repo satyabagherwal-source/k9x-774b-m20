@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "ae1087cf",
+    "sourceVersion": "0d1977ca",
     "license": "BSD-3-Clause",
-    "contentHash": "d9e519f02e7a6f1179fbc676eb8a777548599168b3acee33ac485413e381926a",
-    "lastHarvestedAt": "2026-12-16T23:57:30.393Z",
+    "contentHash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
+    "lastHarvestedAt": "2026-12-17T06:19:32.497Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "526e6275",
+    "sourceVersion": "877d5d33",
     "license": "MPL-2.0",
-    "contentHash": "d74a67fbbc9b08a656b4b1979a26c3250524cf0549555872a94dc68d490a0fef",
-    "lastHarvestedAt": "2026-12-16T03:21:09.738Z",
+    "contentHash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
+    "lastHarvestedAt": "2026-12-17T06:19:30.493Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {
@@ -12445,8 +12445,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
     "sourceVersion": "hf-thinkingmachines-inkling-2-small",
     "license": "Open-Source",
-    "contentHash": "9ba557ba18a60a4091bb153ef6968a3222246384fa08954b496bb82b30da1339",
-    "lastHarvestedAt": "2026-12-09T02:01:03.781Z",
+    "contentHash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
+    "lastHarvestedAt": "2026-12-17T06:19:19.502Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small"
   },
   "tuist-tuist": {

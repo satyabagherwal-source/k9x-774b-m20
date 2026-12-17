@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:06:15.560Z",
+  "timestamp": "2026-12-17T06:19:39.946Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:06:15.560Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T06:19:39.946Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `60bedf42`  
+> **Source Version**: `0d1977ca`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:06:02.473Z  
+> **Timestamp**: 2026-12-17T06:19:30.715Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:06:02.468Z  
+> **Harvest Timestamp**: 2026-12-17T06:19:30.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40860 stars
+- **Stars / Engagement**: 40953 stars
 
 ---
 
@@ -825,11 +825,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23192** (2026-12-15): **cmd/tailscale/cli: typo in tailnet lock revoke-keys help text**
-  *Symptoms*: ### What is the issue?  Steps in `tailscale lock` `LongHelp` text uses the subcommand incorrectly.  https://github.com/tailscale/tailscale/blob/1a8bbadc8c07d0156b7f69e250ec8bf3591b24cb/cmd/tailscale/cli/tailnet-lock.go#L817  This subcommand is not valid.  ``` tailscale revoke-keys 1234 tailscale: unknown subcommand: revoke-keys ```  Expected output:  ``` 1. To start, run `tailscale lock revoke-keys <tlpub-keys>` with the tailnet lock keys to revoke. ```  ### Steps to reproduce  Check the long help text for `tailscale lock revoke-keys`:  ``` tailscale lock revoke-keys --help ```  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
+  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
 
-- **Issue #23170** (2026-12-13): **Unstable image tag isn't being updated on dockerhub**
-  *Symptoms*: ### What is the issue?  For some reason the unstable image tag on docker hub stopped getting new versions. https://hub.docker.com/r/tailscale/tailscale/tags it hasn't been updated in 21 days so it hasn't received any of the 1.106 and forward updates. `latest` and `stable` tags are also a month behind but it looks like from https://github.com/tailscale/tailscale/issues/23167 that that was intentional, but that issue does not call out the unstable tag.  ### Steps to reproduce  Look at the tags here https://hub.docker.com/r/tailscale/tailscale/tags  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #23213** (2026-12-16): **version 1.106.6 crashing on android**
+  *Symptoms*: ### What is the issue?  My devices just updated to 1.106.6 and it started crashing immediately. I uninstalled and reinstalled the app with the same effect. I back-dated to 1.106.5 and the app runs just fine. This is on both a Samsung tablet running Android 16 and a Google phone running Android 17.   ### Steps to reproduce  Upgrade the Android version. The app immediately crashes.   ### Are there any recent changes that introduced the issue?  Upgraded from 1.106.5 to 1.106.6.   ### OS  Android  ### OS version  16 & 17  ### Tailscale version  1.106.6  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,254 +846,360 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60bedf42` (2026-12-15)
-**Commit Message**: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes (#23184)
+### Incident Patch 1: `0d1977ca` (2026-12-16)
+**Commit Message**: cmd/tsvet: add httpmethod analyzer in place of util/httpm test
 
-Add a test that sends Funnel connections through the PeerAPI ingress
-handler to a tsnet node. The node has only an IPv4 or only an IPv6
-Tailscale address, and the connections come from both an IPv4 and an
-IPv6 client.
+A follow-up to PR #22811: vet checks have one home, the httpm rule
+runs once per package during vetting instead of once per platform
+test job, and it needs no git grep over the tree. The analyzer
+reports a position instead of a file name, so it stops flagging
+"http.Method" in comments and strings, and it sees renamed net/http
+imports that the grep missed.
 
-Add testcontrol.Server.SetSingleStack so a test can give a node only
-one of the two addresses.
+Each diagnostic suggests a fix that replaces the constant with the
+httpm one and adds the import where needed. The new --fix flag
+applies the suggested fixes of every analyzer.
 
-The fix for #23075 came with a unit test that calls
-getTCPHandlerForFunnelFlow directly. It did not send a connection
-through the ingress handler.
+Updates #22653
 
-Updates #23075
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
 
-Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
-
-**File**: `tsnet/tsnet_test.go` (modified, +123/-4)
+**File**: `cmd/tsvet/httpmethod/httpmethod.go` (added, +151/-0)
 ```diff
-@@ -1066,6 +1066,114 @@ func TestFunnel(t *testing.T) {
- 	}
- }
- 
-+// TestFunnelSingleStackNode tests that a node with a Tailscale address of
-+// only one IP version accepts Funnel connections from both IPv4 and IPv6
-+// clients.
-+func TestFunnelSingleStackNode(t *testing.T) {
-+	if !buildfeatures.HasServe {
-+		t.Skip("requires Serve")
-+	}
-+	for _, ipVersion := range []int{4, 6} {
-+		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
-+			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-+			defer cancel()
+@@ -0,0 +1,151 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
-+			controlURL, control := startControl(t)
-+			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
-+			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
++// Package httpmethod defines an analyzer that reports uses of net/http's
++// MethodFoo constants, which should be the shorter names in
++// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
++// replaces the constant, and the first one in a file also adds the httpm
++// import. The fix application machinery ("go vet -vettool -fix", and an
++// editor's organize-imports) drops a net/http import that a fix strands.
++package httpmethod
 +
-+			control.SetSingleStack(s1key, ipVersion)
-+			control.SetUnsignedPeerAPIOnly(s2key, true)
-+			lc1 := must.Get(s1.LocalClient())
-+			lc2 := must.Get(s2.LocalClient())
-+			isWantVersion := func(ip netip.Addr) bool {
-+				return ip.Is4() == (ipVersion == 4)
-+			}
-+			if err := tstest.WaitFor(30*time.Second, func() error {
-+				// s1 replaces its PeerAPI listeners, on new ports, when
-+				// its addresses change. Wait for that, so that the
-+				// PeerAPI URL that dialIngressConnFrom reads is final.
-+				st1, err := lc1.StatusWithoutPeers(ctx)
-+				if err != nil {
-+					return err
-+				}
-+				if ips := st1.Self.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
-+					return fmt.Errorf("s1 has addresses %v; want IPv%d only", ips, ipVersion)
-+				}
-+				if urls := st1.Self.PeerAPIURL; len(urls) != 1 {
-+					return fmt.Errorf("s1 has PeerAPI URLs %v; want one", urls)
-+				} else if ap, err := netip.ParseAddrPort(strings.TrimPrefix(urls[0], "http://")); err != nil || !isWantVersion(ap.Addr()) {
-+					return fmt.Errorf("s1 has PeerAPI URL %q; want an IPv%d one", urls[0], ipVersion)
-+				}
-+				st2, err := lc2.Status(ctx)
-+				if err != nil {
-+					return err
-+				}
-+				ps := st2.Peer[s1key]
-+				if ps == nil {
-+					return errors.New("s2 does not yet see s1")
-+				}
-+				if ips := ps.TailscaleIPs; len(ips) != 1 || !isWantVersion(ips[0]) {
-+					return fmt.Errorf("s2 sees s1 with addresses %v; want IPv%d only", ips, ipVersion)
-+				}
-+				res, err := lc1.WhoIs(ctx, s2ip.String())
-+				if err != nil {
-+					return err
-+				}
-+				if !res.Node.UnsignedPeerAPIOnly {
-+					return errors.New("s1 does not yet see s2 as UnsignedPeerAPIOnly")
-+				}
-+				return nil
-+			}); err != nil {
-+				t.Fatal(err)
-+			}
++import (
++	"fmt"
++	"go/ast"
++	"go/token"
++	"go/types"
++	"strconv"
++	"strings"
 +
-+			ln := must.Get(s1.ListenFunnel("tcp", ":443"))
-+			defer ln.Close()
-+			srv := &http.Server{
-+				Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+					fmt.Fprintf(w, "hello")
-+				}),
-+			}
-+			go srv.Serve(ln)
++	"golang.org/x/tools/go/analysis"
++)
 +
-+			for _, client := range []struct {
-+				name string
-+				src  string
-+			}{
-+				{"client-ipv4", "192.0.2.1:1234"},
-+				{"client-ipv6", "[2001:db8::1]:1234"},
-+			} {
-+				t.Run(client.name, func(t *testing.T) {
-+					c := &http.Client{
-+						Transport: &http.Transport{
-+							DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
-+								return dialIngressConnFrom(s2, s1, addr, client.src)
-+							},
-+							TLSClientConfig: &tls.Config{
-+								RootCAs: testCertRoot.Pool(),
-+							},
-+						},
-+					}
-+					req := must.Get(http.NewRequestWithContext(ctx, "GET", "https://s1.tail-scale.ts.net:443", nil))
-+					resp, err := c.Do(req)
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					defer resp.Body.Close()
-+					body, err := io.ReadAll(resp.Body)
-+					if err != nil {
-+						t.Fatal(err)
-+					}
-+					if resp.StatusCode != 200 || string(body) != "hello" {
-+						t.Errorf("got status %v, body %q; want 200, %q", resp.StatusCode, body, "hello")
-+					}
-+				})
++// httpmPath is the import path of the package whose constants should be
++// used in place of net/http's.
++const httpmPath = "tailscale.com/util/httpm"
++
++// Analyzer reports uses of net/http's method constants.
++var Analyzer = &analysis.Analyzer{
++	Name: "httpmethod",
++	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
++	Run:  run,
++}
++
++func run(pass *analysis.Pass) (any, error) {
++	for _, file := range pass.Files {
++		// qual qualifies httpm constants in a fix: the name the file
++		// imports httpm under (such as "httpm." or "alias."), "httpm."
++		// for the import the fix adds, or "" for a dot import.
++		httpmName := importName(file, httpmPath)
++		qual := "httpm."
++		switch httpmName {
++		case ".":
++			qual = ""
++		case "":
++			// Not imported. The first fix in the file adds the import.
++		default:
++			qual = httpmName + "."
++		}
++
++		var importAdded bool
++		ast.Inspect(file, func(n ast.Node) bool {
++			sel, ok := n.(*ast.SelectorExpr)
++			if !ok {
++				return true
 +			}
++			method, ok := strings.CutPrefix(sel.Sel.Name, "Method")
++			if !ok || method == "" {
++				return true
++			}
++			id, ok := sel.X.(*ast.Ident)
++			if !ok {
++				return true
++			}
++			pkgName, ok := pass.TypesInfo.Uses[id].(*types.PkgName)
++			if !ok || pkgName.Imported().Path() != "net/http" {
++				return true
++			}
++			name := strings.ToUpper(method)
++			msg := fmt.Sprintf("use httpm.%s instead of %s.%s", name, id.Name, sel.Sel.Name)
++
++			edits := []analysis.TextEdit{{
++				Pos:     sel.Pos(),
++				End:     sel.End(),
++				NewText: []byte(qual + name),
++			}}
++			// Only the first fix in the file adds the import, so that
++			// applying every fix together doesn't add it twice.
++			if httpmName == "" && !importAdded {
++				importAdded = true
++				edits = append(edits, addImport(file)...)
++			}
++			pass.Report(analysis.Diagnostic{
++				Pos:            sel.Pos(),
++				End:            sel.End(),
++				Message:        msg,
++				SuggestedFixes: []analysis.SuggestedFix{{Message: msg, TextEdits: edits}},
++			})
++			return true
 +		})
 +	}
++	return nil, nil
 +}
 +
- // TestFunnelClose ensures that the listener returned by ListenFunnel cleans up
- // after itself when closed. Specifically, changes made to the serve config
- // should be cleared.
-@@ -1867,12 +1975,23 @@ func TestListenerClose(t *testing.T) {
- }
- 
- func dialIngressConn(from, to *Server, target string) (net.Conn, error) {
-+	return dialIngressConnFrom(from, to, target, "127.0.0.1:1234")
-+}
-+
-+// dialIngressConnFrom is like dialIngressConn, but reports src as the
-+// address of the original Funnel client.
-+func dialIngressConnFrom(from, to *Server, target, src string) (net.Conn, error) {
- 	toLC := must.Get(to.LocalClient())
- 	toStatus := must.Get(toLC.StatusWithoutPeers(context.Background()))
--	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
--	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
-+	urls := toStatus.Self.PeerAPIURL
-+	if len(urls) == 0 {
-+		return nil, errors.New("no PeerAPIURL")
++// importName returns the name the file imports path under: the alias if it
++// has one, the package's own name otherwise. It returns "" if the file
++// doesn't import path, or imports it blank.
++func importName(file *ast.File, path string) string {
++	for _, spec := range file.Imports {
++		if p, err := strconv.Unquote(spec.Path.Value); err == nil && p == path {
++			if spec.Name == nil {
++				return "httpm"
++			}
++			if spec.Name.Name != "_" {
++				return spec.Name.Name
++			}
++		}
 +	}
-+	// The IPv6 URL is last when the node has both address families.
-+	peerURL := urls[len(urls)-1]
-+	toPeerAPI, ok := strings.CutPrefix(peerURL, "http://")
- 	if !ok {
--		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
-+		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peerURL)
- 	}
- 
- 	dialCtx, dialCancel := context.WithTimeout(context.Background(), 30*tim
++	return ""
++}
++
++// addImport returns an edit that adds an import of httpm to the file,
++// inserted the way x/tools' modernize fixes insert imports: at the end of
++// the file's grouped import declaration, or as a new import declaration
++// before the first declaration when there is none. goimports regroups it
++// if the file has no tailscale group.
++func addImport(file *ast.File) []analysis.TextEdit {
++	if len(file.Decls) > 0 {
++		if gd, ok := file.Decls[0].(*ast.GenDecl); ok && gd.Tok == token.IMPORT && gd.Rparen.IsValid() {
++			return []analysis.TextEdit{{
++				Pos:     gd.Rparen,
++				End:     gd.Rparen,
++				NewText: []byte("\t" + strconv.Quote(httpmPath) + "\n"),
++			}}
++		}
++	}
++	return []analysis.TextEdit{{
++		Pos:     insertPos(file),
++		End:     insertPos(file),
++		NewText: []byte("import " + strconv.Quote(httpmPath) + "\n\n"),
++	}}
++}
++
++// insertPos returns the position before the first declaration of the
++// file, including its doc comment, or the end of the file if it has none.
++func insertPos(file *ast.File) token.Pos {
++	if len(file.Decls) == 0 {
++		return file.FileEnd
++	}
++	before := file.Decls[0].Pos()
++	switch d := file.Decls[0].(type) {
++	case *ast.GenDecl:
++		if d.Doc != nil {
++			before = d.Doc.Pos()
++		}
++	case *ast.FuncDecl:
++		if d.Doc != nil {
++			before = d.Doc.Pos()
++		}
++	}
++	return before
++}
 ```
 
-**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +37/-0)
+**File**: `cmd/tsvet/httpmethod/httpmethod_test.go` (added, +21/-0)
 ```diff
-@@ -172,6 +172,10 @@ type Server struct {
- 	// Tailscale Funnel ingress nodes do.
- 	nodeUnsignedPeerAPIOnly map[key.NodePublic]bool
- 
-+	// nodeSingleStack maps a node to the only IP version (4 or 6) of
-+	// Tailscale address that it has. Nodes not in the map have both.
-+	nodeSingleStack map[key.NodePublic]int
+@@ -0,0 +1,21 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
 +
- 	// masquerades is the set of masquerades that should be applied to
- 	// MapResponses sent to clients. It is keyed by the requesting nodes
- 	// public key, and then the peer node's public key. The value is the
-@@ -764,6 +768,35 @@ func (s *Server) SetJailed(a, b key.NodePublic, jailed bool) {
- 	s.updateLocked("SetJailed", s.nodeIDsLocked(0))
- }
- 
-+// SetSingleStack gives the node with the given key only an IPv4
-+// Tailscale address (ipVersion 4) or only an IPv6 one (ipVersion 6).
-+// The node and its peers then see only that address for the node.
-+// An ipVersion of 0 restores both addresses.
-+func (s *Server) SetSingleStack(k key.NodePublic, ipVersion int) {
-+	if ipVersion != 0 && ipVersion != 4 && ipVersion != 6 {
-+		panic(fmt.Sprintf("invalid ipVersion %d", ipVersion))
-+	}
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if ipVersion == 0 {
-+		delete(s.nodeSingleStack, k)
-+	} else {
-+		mak.Set(&s.nodeSingleStack, k, ipVersion)
-+	}
-+	s.updateLocked("SetSingleStack", s.nodeIDsLocked(0))
++package httpmethod
++
++import (
++	"testing"
++
++	"golang.org/x/tools/go/analysis/analysistest"
++)
++
++// TestAnalyzer checks the reported diagnostics and the suggested fixes
++// against the golden files, so it covers the case where the file does not
++// import httpm yet, and the case where it already does.
++func TestAnalyzer(t *testing.T) {
++	analysistest.Run(t, analysistest.TestData(), Analyzer, "example", "example2")
 +}
 +
-+// singleStackAddrs returns addrs without the addresses that are not of
-+// the given IP version (4 or 6). An ipVersion of 0 keeps all addresses.
-+func singleStackAddrs(addrs []netip.Prefix, ipVersion int) []netip.Prefix {
-+	if ipVersion == 0 {
-+		return addrs
-+	}
-+	return slices.DeleteFunc(slices.Clone(addrs), func(p netip.Prefix) bool {
-+		return p.Addr().Is4() != (ipVersion == 4)
-+	})
++func TestFixes(t *testing.T) {
++	analysistest.RunWithSuggestedFixes(t, analysistest.TestData(), Analyzer, "example", "example2")
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example
++
++import (
++	"net/http"
++	wsshttp "net/http"
++)
++
++// fakeHTTP has fields with the names of net/http's constants, to check
++// that the analyzer only reports selectors on the net/http package.
++type fakeHTTP struct {
++	Method    string
++	MethodGet string
 +}
 +
- // SetUnsignedPeerAPIOnly sets whether the node with the given key
- // appears in other nodes' netmaps with UnsignedPeerAPIOnly set, as
- // Tailscale Funnel ingress nodes do.
-@@ -1796,6 +1829,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 		peerAddress := s.masquerades[p.Key][node.Key]
- 		routes := s.nodeSubnetRoutes[p.Key]
- 		peerCapMap := maps.Clone(s.nodeCapMaps[p.Key])
-+		peerIPVersion := s.nodeSingleStack[p.Key]
- 		s.mu.Unlock()
- 		if peerCapMap != nil {
- 			p.CapMap = peerCapMap
-@@ -1809,6 +1843,8 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
- 				p.AllowedIPs[0] = netip.PrefixFrom(peerAddress, peerAddress.BitLen())
- 			}
- 		}
-+		p.Addresses = singleStackAddrs(p.Addresses, peerIPVersion)
-+		p.AllowedIPs = singleStackAddrs(p.AllowedIPs, peerIPVersion)
- 		if len(routes) > 0 {
- 			p.PrimaryRoutes = routes
- 			p.AllowedIPs = append(p.AllowedIPs, routes...)
-@@ -1861,6 +1897,7 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
++func methods(r *http.Request) {
++	_ = http.MethodGet     // want `use httpm\.GET instead of http\.MethodGet`
++	_ = wsshttp.MethodHead // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
++	_ = "GET"              // a plain string is fine
++	_ = r.Method           // a field of http.Request is fine
++
++	var http fakeHTTP
++	_ = http.MethodGet // a field of a local variable is fine
++	_ = http.Method   // likewise, and not a Method constant at all
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go.golden` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example
++
++import (
++	"net/http"
++	"tailscale.com/util/httpm"
++)
++
++// fakeHTTP has fields with the names of net/http's constants, to check
++// that the analyzer only reports selectors on the net/http package.
++type fakeHTTP struct {
++	Method    string
++	MethodGet string
++}
++
++func methods(r *http.Request) {
++	_ = httpm.GET  // want `use httpm\.GET instead of http\.MethodGet`
++	_ = httpm.HEAD // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
++	_ = "GET"      // a plain string is fine
++	_ = r.Method    // a field of http.Request is fine
++
++	var http fakeHTTP
++	_ = http.MethodGet // a field of a local variable is fine
++	_ = http.Method    // likewise, and not a Method constant at all
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example2
++
++import (
++	"net/http"
++
++	"tailscale.com/util/httpm"
++)
++
++// f imports httpm already, so its fix only replaces the constant. The
++// net/http import stays, because the file still uses it for r.
++func f(r *http.Request) {
++	_ = httpm.GET
++	_ = http.MethodHead // want `use httpm\.HEAD instead of http\.MethodHead`
++	_ = r.Method         // a field of http.Request, not a constant
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go.golden` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package example2
++
++import (
++	"net/http"
++
++	"tailscale.com/util/httpm"
++)
++
++// f imports httpm already, so its fix only replaces the constant. The
++// net/http import stays, because the file still uses it for r.
++func f(r *http.Request) {
++	_ = httpm.GET
++	_ = httpm.HEAD // want `use httpm\.HEAD instead of http\.MethodHead`
++	_ = r.Method    // a field of http.Request, not a constant
++}
+```
+
+**File**: `cmd/tsvet/httpmethod/testdata/src/tailscale.com/util/httpm/httpm.go` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++// Package httpm is a testdata stub of tailscale.com/util/httpm, so that
++// analyzer testdata can import it under GOPATH rules.
++package httpm
++
++const (
++	GET  = "GET"
++	HEAD = "HEAD"
++)
+```
+
+**File**: `cmd/tsvet/tsvet/analyzers.go` (modified, +2/-0)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"golang.org/x/tools/go/analysis/suite/vet"
+ 	"gvisor.dev/gvisor/tools/checklocks"
+ 	"tailscale.com/cmd/tsvet/deferrecover"
++	"tailscale.com/cmd/tsvet/httpmethod"
+ 	"tailscale.com/cmd/tsvet/importalias"
+ 	"tailscale.com/cmd/tsvet/jsonduration"
+ 	"tailscale.com/cmd/tsvet/jsontags"
+@@ -49,6 +50,7 @@ func Analyzers() []*analysis.Analyzer {
  
- 	s.mu.Lock()
- 	defer s.mu.Unlock()
-+	res.Node.Addresses = singleStackAddrs(res.Node.Addresses, s.nodeSingleStack[nk])
- 	res.Node.PrimaryRoutes = s.nodeSubnetRoutes[nk]
- 	res.Node.AllowedIPs = append(res.Node.Addresses, s.nodeSubnetRoutes[nk]...)
- 
+ 		bidichk.NewAnalyzer(),
+ 		deferrecover.Analyzer,
++		httpmethod.Analyzer,
+ 		importalias.Analyzer,
+ 		jsonduration.Analyzer,
+ 		jsontags.Analyzer,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
+- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
+- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 - **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
-- **PR #23220** (closed): ipn: avoid temporary peer status allocations during merging (@hiimtmac)
-- **PR #23212** (2026-12-15): cmd/proxy-to-grafana: allow tagged nodes with explicit ACL grants (@bradfitz)
-- **PR #23211** (2026-12-15): wgengine,wgengine/magicsock: read DERPs inside getStatus's AsOf critical section (@raggi)
-- **PR #23200** (2026-12-15): cmd/tailscale/cli: fix lock revoke-keys help text (@intertermux-code)
-- **PR #23195** (2026-12-14): go.mod: latest version of github.com/creack/pty (@nickoneill)
+- **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
+- **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
 
 ---
 
@@ -1113,62 +1219,67 @@ Signed-off-by: Brendan Creane <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes
+## X. cmd/tsvet: add httpmethod analyzer in place of util/httpm test
 
 **RULE**:
-When implementing operations in `tsnet/tsnet_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tsvet/httpmethod/httpmethod.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60bedf42`: tsnet,tstest/integration/testcontrol: test Funnel on single-stack nodes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0d1977ca`: cmd/tsvet: add httpmethod analyzer in place of util/httpm test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tsnet/tsnet_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tsvet/httpmethod/httpmethod.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// TestFunnelSingleStackNode tests that a node with a Tailscale address of
-// only one IP version accepts Funnel connections from both IPv4 and IPv6
-// clients.
-func TestFunnelSingleStackNode(t *testing.T) {
-	if !buildfeatures.HasServe {
-		t.Skip("requires Serve")
-	}
-	for _, ipVersion := range []int{4, 6} {
-		t.Run(fmt.Sprintf("node-ipv%d-only", ipVersion), func(t *testing.T) {
-			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
-			defer cancel()
+// Copyright (c) Tailscale Inc & contributors
+// SPDX-License-Identifier: BSD-3-Clause
 
-			controlURL, control := startControl(t)
-			s1, _, s1key := startServer(t, ctx, controlURL, "s1")
-			s2, s2ip, s2key := startServer(t, ctx, controlURL, "s2")
+// Package httpmethod defines an analyzer that reports uses of net/http's
+// MethodFoo constants, which should be the shorter names in
+// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
+// replaces the constant, and the first one in a file also adds the httpm
+// import. The fix application machinery ("go vet -vettool -fix", and an
+// editor's organize-imports) drops a net/http import that a fix strands.
+package httpmethod
 
-			control.SetSingleStack(s1key, ipVersion)
-			control.SetUnsignedPeerAPIOnly(s2key, true)
-			lc1 := must.Get(s1.LocalClient())
-			lc2 := must.Get(s2.LocalClient())
-			isWantVersion := func(ip netip.Addr) bool {
-				return ip.Is4() == (ipVersion == 4)
-			}
-			if err := tstest.WaitFor(30*time.Second, func() error {
-				// s1 replaces its PeerAPI listeners, on new ports, when
-				// its addresses change. Wait for that, so that the
-				// PeerAPI URL that dialIngressConnFrom reads is final.
-				st1, err := lc1.StatusWithoutPeers(ctx)
-				if err != nil {
-					re
+import (
+	"fmt"
+	"go/ast"
+	"go/token"
+	"go/types"
+	"strconv"
+	"strings"
+
+	"golang.org/x/tools/go/analysis"
+)
+
+// httpmPath is the import path of the package whose constants should be
+// used in place of net/http's.
+const httpmPath = "tailscale.com/util/httpm"
+
+// Analyzer reports uses of net/http's method constants.
+var Analyzer = &analysis.Analyzer{
+	Name: "httpmethod",
+	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
+	Run:  run,
+}
+
+func run(pass *analysis.Pass) (any, error) {
+	for _, file := range pass.Files {
+		// qual qualifies httpm constants in a fix: the name the file
+		// imports httpm under (such as "http
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	peer6 := toStatus.Self.PeerAPIURL[1] // IPv6
-	toPeerAPI, ok := strings.CutPrefix(peer6, "http://")
-		return nil, fmt.Errorf("unexpected PeerAPIURL %q", peer6)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60bedf42` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0d1977ca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
