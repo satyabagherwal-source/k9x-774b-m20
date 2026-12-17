@@ -19786,3 +19786,8 @@
 | `CYCLE-20261217-HR76` | `2026-12-17T17:40:30.834Z` | `AngelSlim/Hy4-flash-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md` | Yes (`67fca86b...`) |
 | `CYCLE-20261217-HY42` | `2026-12-17T17:40:39.794Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14633` | Yes (`f65012c4...`) |
 | `CYCLE-20261217-I2E4` | `2026-12-17T17:40:45.340Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14634` | Yes (`3069f9eb...`) |
+| `CYCLE-20261217-ZSDA` | `2026-12-17T17:54:32.158Z` | `apple/DepthPro2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-depthpro2-learnings.md` | Yes (`314f827e...`) |
+| `CYCLE-20261217-ZWLE` | `2026-12-17T17:54:37.634Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14635` | Yes (`022b3df2...`) |
+| `CYCLE-20261217-ZZPU` | `2026-12-17T17:54:41.682Z` | `CrossPaste/crosspaste-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14636` | Yes (`4fea7392...`) |
+| `CYCLE-20261217-04E9` | `2026-12-17T17:54:47.745Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14637` | Yes (`6bc14170...`) |
+| `CYCLE-20261217-06CC` | `2026-12-17T17:54:50.268Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14638` | Yes (`843284eb...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T17:40:45.359Z",
+  "last_updated": "2026-12-17T17:54:50.286Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2691,14 +2691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-pake",
-      "content_hash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
-      "verified_at": "2026-12-16T02:30:04.028Z",
+      "content_hash": "022b3df29051ea4f10656d94a8fd39f3c46e829b457ea88ce549a02730b94776",
+      "verified_at": "2026-12-17T17:54:37.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:30:04.028Z"
+      "last_updated": "2026-12-17T17:54:37.658Z"
     },
     "datalab-to/indra-ocr": {
       "repository": "datalab-to/indra-ocr",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
-      "verified_at": "2026-12-17T12:17:30.781Z",
+      "content_hash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
+      "verified_at": "2026-12-17T17:54:50.285Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:17:30.781Z"
+      "last_updated": "2026-12-17T17:54:50.285Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
-      "verified_at": "2026-12-16T10:43:30.415Z",
+      "content_hash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
+      "verified_at": "2026-12-17T17:54:47.763Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:43:30.415Z"
+      "last_updated": "2026-12-17T17:54:47.763Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",
@@ -11451,14 +11451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
-      "content_hash": "ef9e5051a3c6aff117010ec3e81d985499fb588437f52a113bb60d9aab9148e1",
-      "verified_at": "2026-12-14T09:04:04.437Z",
+      "content_hash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
+      "verified_at": "2026-12-17T17:54:41.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T09:04:04.437Z"
+      "last_updated": "2026-12-17T17:54:41.700Z"
     },
     "infiniflow/infinity": {
       "repository": "infiniflow/infinity",
@@ -19716,14 +19716,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-depthpro2",
-      "content_hash": "ce0ad87594cc03b250fb819ccba2546602ad32aa78a2beabb9ce84ff9c4ae70f",
-      "verified_at": "2026-12-09T12:15:12.797Z",
+      "content_hash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
+      "verified_at": "2026-12-17T17:54:32.185Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:15:12.797Z"
+      "last_updated": "2026-12-17T17:54:32.185Z"
     },
     "OVHaiLLM/Olala-v1.0-mini-7A1B": {
       "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T17:40:54.322Z",
+  "last_updated": "2026-12-17T17:54:59.208Z",
   "total_records": 4311,
   "domains": {
     "A": {
@@ -14368,8 +14368,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "d336c04e7ba78a7492ba482bc6b993fd6a730f1335393b5ac5f957de3246e99c",
-      "created_at": "2026-12-17T12:17:31.565Z"
+      "content_hash": "e762ee6c9cb689b4664366a2ab816353326b8119dae498ccc661f00c88c9204a",
+      "created_at": "2026-12-17T17:54:51.183Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -18335,8 +18335,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "ef58208af4d2cfd7f147863136acfb32a4983d75aa0fc9f827db8c4e8bf1d6ea",
-      "created_at": "2026-12-16T10:43:31.031Z"
+      "content_hash": "45434ece0990a00c34c74273ccfb4e761c8d3e078dc31cb6ef84182ba7f43b09",
+      "created_at": "2026-12-17T17:54:48.681Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -19664,8 +19664,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "90d65eb85a483eb6fb2e2bad34a716838f750a7a323c88b96e3c128d2fdda38f",
-      "created_at": "2026-12-16T02:30:04.857Z"
+      "content_hash": "3699aef95d0a130c0eb855bd5aff10b0c91be9bcf9f0d89484c969f5f819c8cc",
+      "created_at": "2026-12-17T17:54:38.588Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -19682,8 +19682,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "df131633dcbb8e8ab1c18dbde252eb9cfd93bdb2d2029f906aafe48fb4a09249",
-      "created_at": "2026-12-16T02:30:18.745Z"
+      "content_hash": "b2623e02f48aaaba67d7cc70a1a1740ac289cc95b801337e5d516b208971dad8",
+      "created_at": "2026-12-17T17:54:56.511Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -32555,8 +32555,8 @@
       "title": "Architecture Intelligence: CrossPaste/crosspaste-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-architecture-intelligence-crosspaste-crosspaste-de.md",
       "repository": "CrossPaste/crosspaste-desktop",
-      "content_hash": "361f92660e67be245810b6b2bf4f1013681c98cc420130e6cb46f137c726439f",
-      "created_at": "2026-12-14T09:04:05.895Z"
+      "content_hash": "02ff3ddd140b52a47d5e0cceb48a33751d9371c3ce2346f587dc060c65232ae1",
+      "created_at": "2026-12-17T17:54:42.613Z"
     },
     "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-baai-bge-m3-core-invariants",
@@ -32718,8 +32718,8 @@
       "title": "Architecture Intelligence: crosspaste-crosspaste-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crosspaste-crosspaste-desktop-learnings-architecture-intelligence-crosspaste-cro.md",
       "repository": "crosspaste-crosspaste-desktop-learnings",
-      "content_hash": "a22d761226de130c02d6f05ffa6553493a770f96d1d3c756559c2a078a04f699",
-      "created_at": "2026-12-14T09:05:36.841Z"
+      "content_hash": "eaf745093ae7df68c9cb8a96223df4a11d4cd08b9ed3002f4c274a2c5f1db062",
+      "created_at": "2026-12-17T17:54:59.208Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen3-0-6b-core-invariants",
@@ -38362,8 +38362,8 @@
       "title": "Research & Knowledge Intelligence: apple/DepthPro2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-research-knowledge-intelligence-apple-depthpro2-core-invarian.md",
       "repository": "apple/DepthPro2",
-      "content_hash": "34911f7ab981870b7329ba69b6faa45c44919fb13dba97375bd8c4d03024c202",
-      "created_at": "2026-12-09T12:15:13.216Z"
+      "content_hash": "11d78bc9602d59b1a3858122b6b162a813a2553e1f6775250ccd885cb2cc9efc",
+      "created_at": "2026-12-17T17:54:32.671Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ovhaillm-olala-v1-0-mini-7a1b-core-invariants",
@@ -38422,8 +38422,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-depthpro2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-depthpro2-learnings-research-knowledge-intelligence-hf-apple-depthpro2-.md",
       "repository": "hf-apple-depthpro2-learnings",
-      "content_hash": "b2f2ccb4c29c582d466687343630dd560999829a1fe1d93f67843f578aca05fc",
-      "created_at": "2026-12-09T12:15:27.394Z"
+      "content_hash": "802e7e53f549fe6fed8c5253c43d2362690039867b16912511426a7a3c029894",
+      "created_at": "2026-12-17T17:54:57.811Z"
     },
     "DOM-D-FE8131E1": {
       "record_id": "DOM-D-FE8131E1",

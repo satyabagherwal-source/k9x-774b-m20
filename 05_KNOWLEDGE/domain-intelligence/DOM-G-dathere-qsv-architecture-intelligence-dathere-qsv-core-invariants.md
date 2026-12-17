@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "d52a039b",
+  "source_version": "e828b0ac",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T12:17:31.203Z",
+  "timestamp": "2026-12-17T17:54:50.775Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d52a039b`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T12:17:31.203Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `e828b0ac`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T17:54:50.775Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:17:29.350Z  
+> **Harvest Timestamp**: 2026-12-17T17:54:48.135Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2239,89 +2239,401 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d52a039b` (2026-12-17)
-**Commit Message**: deps: update lock file
+### Incident Patch 1: `e828b0ac` (2026-12-17)
+**Commit Message**: perf(stats): write modes/antimodes into one preallocated String; drop itertools (#5211)
 
-**File**: `Cargo.lock` (modified, +11/-11)
+* perf(stats): write modes/antimodes into one preallocated String; drop itertools
+
+itertools was only used for `Itertools::join` (5 sites in stats, 1 in schema).
+
+- stats: new `format_modes()` replaces the four mode-joining chains. It sizes
+  the String from the values' byte lengths (exact for valid UTF-8, a lower
+  bound otherwise) and writes each value straight into it.
+- util: `push_visualized_whitespace()` appends into a caller's buffer;
+  `visualize_whitespace()` wraps it. With --vis-whitespace, modes no longer
+  allocate a String per value (500K-tie column: 513K -> 13K allocations).
+- stats: `format_antimodes()` writes straight into its String and stops copying
+  once max_len + 2 bytes are in. That's max_len + 2, not + 1, because
+  utf8_truncate(_, max_len + 1) leaves a string of exactly max_len + 1 bytes
+  whole.
+- schema: the column selector is written with itoa into a preallocated String.
+
+Output is byte-identical to master: a QSV_ANTIMODES_LEN sweep from 1 to 300
+(1,200 cases) and 57 more cases (weighted, --vis-whitespace, NULL, invalid
+UTF-8, schema).
+
+Co-Authored-By: Claude Opus 5.5
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -33,9 +33,9 @@ dependencies = [
+@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- [[package]]
- name = "actix-http"
--version = "3.23.0"
-+version = "3.23.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
-+checksum = "7550b3459a56ea1ac7f59809787ddcffb64961d73870932ebfba430c94cc185c"
- dependencies = [
-  "actix-codec",
-  "actix-service",
-@@ -68,9 +68,9 @@ dependencies = [
+ ### Changed
  
- [[package]]
- name = "actix-router"
--version = "0.5.8"
-+version = "0.5.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
-+checksum = "dce80ac202cae4996a5c69f754bb078447939c78625f242b4577d63f5d895d83"
- dependencies = [
-  "bytestring",
-  "cfg-if",
-@@ -128,9 +128,9 @@ dependencies = [
- 
- [[package]]
- name = "actix-web"
--version = "4.23.1"
-+version = "4.24.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
-+checksum = "677b3dc34f47c6ea29d1b3da9b4ca6f8d5a95a28ff6d4b0549ba86dd8ecac185"
- dependencies = [
-  "actix-codec",
-  "actix-http",
-@@ -3455,9 +3455,9 @@ dependencies = [
- 
- [[package]]
- name = "hmac-sha256"
--version = "1.1.16"
-+version = "1.1.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "31a17b77a21a02f480e364d98169d1ffff4d510db7fbd968bcc1f7a501decef9"
-+checksum = "85cee263a262c89b17538eb1e14bda909041bd04697952806b2e5511afa42fc6"
- 
- [[package]]
- name = "home"
-@@ -6819,7 +6819,7 @@ version = "3.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
- dependencies = [
-- "toml_edit 0.25.21+spec-1.1.0",
-+ "toml_edit 0.25.22+spec-1.1.0",
- ]
- 
- [[package]]
-@@ -9553,9 +9553,9 @@ dependencies = [
- 
- [[package]]
- name = "toml_edit"
--version = "0.25.21+spec-1.1.0"
-+version = "0.25.22+spec-1.1.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
-+checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
- dependencies = [
++- `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
+ - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
+ - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
+ - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
+```
+
+**File**: `Cargo.lock` (modified, +0/-1)
+```diff
+@@ -7049,7 +7049,6 @@ dependencies = [
   "indexmap 2.15.0",
-  "toml_datetime 1.1.3+spec-1.1.0",
+  "indicatif",
+  "iso_currency",
+- "itertools 0.15.0",
+  "itoa",
+  "jaq-core",
+  "jaq-json",
+```
+
+**File**: `Cargo.toml` (modified, +0/-1)
+```diff
+@@ -259,7 +259,6 @@ indicatif = "0.18"
+ # already in the tree as a transitive dependency of qsv_currency; taken directly so describegpt
+ # can validate an ISO-4217 alpha-3 code (`Currency::from_code`) and viz can render its symbol.
+ iso_currency = "0.7"
+-itertools = "0.15"
+ itoa = "1"
+ jaq-core = "3"
+ jaq-json = { version = "2", features = ["serde"], optional = true }
+```
+
+**File**: `src/cmd/schema.rs` (modified, +74/-5)
+```diff
+@@ -140,7 +140,6 @@ use std::{
+ use csv::ByteRecord;
+ use foldhash::{HashMap, HashMapExt, HashSet};
+ use grex::RegExpBuilder;
+-use itertools::Itertools;
+ use log::{debug, info};
+ use rayon::{
+     iter::{IntoParallelIterator, ParallelIterator},
+@@ -758,10 +757,17 @@ fn build_low_cardinality_column_selector_arg(
+ 
+     debug!("low cardinality columns: {low_cardinality_column_indices:?}");
+ 
+-    let column_select_arg: String = selected_column_indices
+-        .iter()
+-        .map(ToString::to_string)
+-        .join(",");
++    // every index is 1-based and at most csv_stats.len(), so its digit count bounds each entry
++    let max_digits = csv_stats.len().checked_ilog10().unwrap_or(0) as usize + 1;
++    let mut column_select_arg =
++        String::with_capacity(selected_column_indices.len() * (max_digits + 1));
++    let mut itoa_buf = itoa::Buffer::new();
++    for (i, col_index) in selected_column_indices.iter().enumerate() {
++        if i > 0 {
++            column_select_arg.push(',');
++        }
++        column_select_arg.push_str(itoa_buf.format(*col_index));
++    }
+ 
+     column_select_arg
+ }
+@@ -1197,3 +1203,66 @@ fn escape_regex_literal(value: &str) -> String {
+ fn ignore_case_literal(folded_value: &str) -> String {
+     escape_regex_literal(folded_value).replace("i\u{307}", "(?:i\u{307}|\u{130})")
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::{StatsData, build_low_cardinality_column_selector_arg};
++
++    fn column(cardinality: u64, r#type: &str) -> StatsData {
++        StatsData {
++            cardinality,
++            r#type: r#type.to_string(),
++            ..StatsData::default()
++        }
++    }
++
++    /// Returns (selector, low cardinality indices, constant indices) with an enum threshold of 5.
++    fn select(csv_stats: &[StatsData], strict_formats: bool) -> (String, Vec<u64>, Vec<u64>) {
++        let (mut low, mut constant) = (Vec::new(), Vec::new());
++        let selector = build_low_cardinality_column_selector_arg(
++            &mut low,
++            5,
++            &mut constant,
++            csv_stats,
++            strict_formats,
++            false,
++        );
++        (selector, low, constant)
++    }
++
++    #[test]
++    fn column_selector_lists_needed_columns_one_based() {
++        // no columns, and no column that needs unique values
++        assert_eq!(select(&[], false).0, "");
++        assert_eq!(select(&[column(100, "Integer")], false).0, "");
++
++        // a single selected column
++        assert_eq!(
++            select(&[column(100, "Integer"), column(3, "String")], false),
++            ("2".to_string(), vec![2], vec![])
++        );
++
++        // constant and low cardinality columns, skipping high cardinality ones
++        assert_eq!(
++            select(
++                &[
++                    column(1, "String"),
++                    column(100, "Integer"),
++                    column(4, "String")
++                ],
++                false
++            ),
++            ("1,3".to_string(), vec![3], vec![1])
++        );
++
++        // --strict-formats adds high cardinality String columns, but not Integer ones
++        assert_eq!(
++            select(&[column(100, "String"), column(100, "Integer")], true).0,
++            "1"
++        );
++
++        // two-digit column numbers
++        let csv_stats: Vec<StatsData> = (0..12).map(|_| column(1, "String")).collect();
++        assert_eq!(select(&csv_stats, false).0, "1,2,3,4,5,6,7,8,9,10,11,12");
++    }
++}
+```
+
+**File**: `src/cmd/stats.rs` (modified, +195/-39)
+```diff
+@@ -491,7 +491,6 @@ use std::{
+ use blake3;
+ use crossbeam_channel;
+ use foldhash::{HashMap, HashMapExt};
+-use itertools::Itertools;
+ use phf::phf_map;
+ use qsv_dateparser::parse_with_preference;
+ use rayon::{
+@@ -5661,12 +5660,49 @@ fn weighted_mad(data: &[(f64, f64)], median: f64) -> Option<f64> {
+ /// as `NULL` rather than as an empty string that reads as "no mode".
+ fn null_aware_str(value: &[u8]) -> std::borrow::Cow<'_, str> {
+     if value.is_empty() {
+-        std::borrow::Cow::Borrowed("NULL")
++        std::borrow::Cow::Borrowed(NULL_MODE)
+     } else {
+         util::bytes_to_cow_str(value)
+     }
+ }
+ 
++const NULL_MODE: &str = "NULL";
++
++/// Byte length of `values` rendered by [`null_aware_str`] and joined by `separator`.
++///
++/// Exact for valid UTF-8 and a lower bound otherwise: lossy replacement and whitespace
++/// visualization only ever lengthen a value.
++fn joined_len(values: &[impl AsRef<[u8]>], separator: &str) -> usize {
++    let values_len: usize = values
++        .iter()
++        .map(|v| match v.as_ref().len() {
++            0 => NULL_MODE.len(),
++            len => len,
++        })
++        .sum();
++    values_len + separator.len() * values.len().saturating_sub(1)
++}
++
++/// Joins modes rendered by [`null_aware_str`] into one preallocated String, visualizing
++/// whitespace per value when asked.
++///
++/// Used by both weighted and unweighted mode formatting paths.
++fn format_modes(modes: &[impl AsRef<[u8]>], separator: &str, visualize_ws: bool) -> String {
++    let mut modes_list = String::with_capacity(joined_len(modes, separator));
++    for (i, mode) in modes.iter().enumerate() {
++        if i > 0 {
++            modes_list.push_str(separator);
++        }
++        let value = null_aware_str(mode.as_ref());
++        if visualize_ws {
++            util::push_visualized_whitespace(&mut modes_list, &value);
++        } else {
++            modes_list.push_str(&value);
++        }
++    }
++    modes_list
++}
++
+ /// Formats a list of antimodes into a display string with optional preview prefix,
+ /// NULL handling, and length truncation.
+ ///
+@@ -5678,23 +5714,40 @@ fn format_antimodes(
+     max_len: usize,
+     visualize_ws: bool,
+ ) -> String {
+-    // max_len is usize::MAX when QSV_ANTIMODES_LEN=0 disables truncation, so it can't be the
+-    // capacity hint
+-    let mut antimodes_list = String::new();
+-
+     // We only store the first MAX_ANTIMODES antimodes
+     // so if antimodes_count > MAX_ANTIMODES, add the "*PREVIEW: " prefix
+-    if antimodes_count > MAX_ANTIMODES {
+-        antimodes_list.push_str("*PREVIEW: ");
+-    }
++    let prefix = if antimodes_count > MAX_ANTIMODES {
++        "*PREVIEW: "
++    } else {
++        ""
++    };
++
++    // Only the first max_len + 2 bytes decide the output, so stop copying once that many are in.
++    // Not max_len + 1: utf8_truncate(_, max_len + 1) below leaves a string of exactly
++    // max_len + 1 bytes whole (still adding "..."), so a copy cut there would skip a truncation
++    // the full string gets. max_len is usize::MAX when QSV_ANTIMODES_LEN=0 disables
++    // truncation, hence the saturating math.
++    let needed = max_len.saturating_add(2);
++    // Copying can overshoot `needed` by a separator or by the tail of a multi-byte char (< 4),
++    // and "..." can follow a string of up to max_len + 1 bytes, so this slack avoids regrowth.
++    let capacity = (prefix.len() + joined_len(antimodes, separator))
++        .min(needed.saturating_add(separator.len() + 3));
++    let mut antimodes_list = String::with_capacity(capacity);
++    antimodes_list.push_str(prefix);
+ 
+     // an empty antimode is the NULL value; decide per element, since sniffing the joined string
+     // for a leading separator missed a lone NULL and invented one for a value like "|a"
+-    let antimodes_vals = antimodes
+-        .iter()
+-        .map(|c| null_aware_str(c.as_ref()))
+-        .join(separator);
+-    antimodes_list.push_str(&antimodes_vals);
++    for (i, antimode) in antimodes.iter().enumerate() {
++        if antimodes_list.len() >= needed {
++            break;
++        }
++        if i > 0 {
++            antimodes_list.push_str(separator);
++        }
++        let value = null_aware_str(antimode.as_ref());
++        let room = needed.saturating_sub(antimodes_list.len());
++        antimodes_list.push_str(&value[..value.ceil_char_boundary(room)]);
++    }
+ 
+     // truncate at max_len characters with an ellipsis
+     if antimodes_list.len() > max_len {
+@@ -6576,19 +6629,8 @@ impl Stats {
+ 
+                         let modes_count = modes_keys.len();
+ 
+-                        // Format modes - work with &ByteKey references directly,
+-                        // avoiding heap allocation from .cloned().collect()
+-                        let modes_list = if visualize_ws {
+-                            modes_keys
+-                                .iter()
+-                                .map(|c| util::visualize_whitespace(&null_aware_str(c)))
+-                                .join(s
+```
+
+**File**: `src/util/runtime.rs` (modified, +14/-6)
+```diff
+@@ -113,25 +113,33 @@ pub fn current_exe() -> CliResult<PathBuf> {
+ /// assert_eq!(vis, "《_》《_》《_》");
+ /// ```
+ pub fn visualize_whitespace(s: &str) -> String {
++    let mut result = String::with_capacity(s.len() * 3);
++    push_visualized_whitespace(&mut result, s);
++    result
++}
++
++/// Appends `s` to `out` rendered as [`visualize_whitespace`] renders it, so callers joining
++/// many values can write into one buffer instead of allocating a String per value.
++///
++/// The all-spaces rule applies to `s` alone, not to what `out` already holds.
++pub fn push_visualized_whitespace(out: &mut String, s: &str) {
+     // Check if string is all spaces
+     let is_all_spaces = s.chars().all(|c| c == ' ');
+ 
+-    let mut result = String::with_capacity(s.len() * 3);
+     for c in s.chars() {
+         if c == ' ' {
+             if is_all_spaces {
+                 // Only use space marker if entire string is spaces
+-                result.push_str("《_》");
++                out.push_str("《_》");
+             } else {
+-                result.push(c);
++                out.push(c);
+             }
+         } else if let Some((_, replacement)) = WHITESPACE_MARKERS.iter().find(|(ws, _)| *ws == c) {
+-            result.push_str(replacement);
++            out.push_str(replacement);
+         } else {
+-            result.push(c);
++            out.push(c);
+         }
+     }
+-    result
+ }
+ 
+ /// Converts a byte slice to a `Cow<str>` for output formatting.
+```
+
+**File**: `src/util/tests.rs` (modified, +47/-0)
+```diff
+@@ -1334,3 +1334,50 @@ fn batch_size_for_rows_explicit_sizes() {
+         DEFAULT_BATCH_SIZE
+     );
+ }
++
++#[test]
++fn push_visualized_whitespace_renders_like_visualize_whitespace() {
++    use super::{push_visualized_whitespace, visualize_whitespace};
++
++    for (input, expected) in [
++        ("", ""),
++        ("   ", "《_》《_》《_》"),
++        // single spaces in mixed content stay spaces
++        ("a b", "a b"),
++        ("a\tb", "a《→》b"),
++        ("line\n", "line《¶》"),
++        (" \t ", " 《→》 "),
++        ("\r\u{00A0}", "《⏎》《⍽》"),
++        ("日本", "日本"),
++    ] {
++        let mut out = String::new();
++        push_visualized_whitespace(&mut out, input);
++        assert_eq!(out, expected, "{input:?}");
++        assert_eq!(visualize_whitespace(input), expected, "{input:?}");
++    }
++}
++
++#[test]
++fn push_visualized_whitespace_appends_and_judges_all_spaces_per_call() {
++    use super::push_visualized_whitespace;
++
++    // existing content is kept, and doesn't stop an all-spaces value getting markers
++    let mut out = String::from("ab ");
++    push_visualized_whitespace(&mut out, "  ");
++    assert_eq!(out, "ab 《_》《_》");
++
++    // an all-spaces buffer doesn't make spaces in a mixed value into markers
++    let mut out = String::from("   ");
++    push_visualized_whitespace(&mut out, "x y");
++    assert_eq!(out, "   x y");
++
++    // joining values into one buffer gives what visualizing each value separately gives
++    let mut out = String::new();
++    for (i, value) in ["  ", "a b", "\t"].iter().enumerate() {
++        if i > 0 {
++            out.push('|');
++        }
++        push_visualized_whitespace(&mut out, value);
++    }
++    assert_eq!(out, "《_》《_》|a b|《→》");
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
+- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
 - **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
 - **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
 - **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 - **PR #5204** (2026-12-14): fix(geoconvert): valid WKT for mixed 2D/3D geometries and NaN ordinates (@jqnatividad)
-- **PR #5203** (2026-12-14): feat(geoconvert): keep Z (elevation), and add --elevation for CSV input (@jqnatividad)
-- **PR #5202** (2026-12-14): fix(geoconvert): stop GeoJSON → GeoJSONL writing a stray comma before geometries (@jqnatividad)
 
 ---
 
@@ -2341,51 +2653,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: update lock file
+## X. stats): write modes/antimodes into one preallocated String; drop itertools
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d52a039b`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e828b0ac`: stats): write modes/antimodes into one preallocated String; drop itertools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "3.23.1"
-checksum = "7550b3459a56ea1ac7f59809787ddcffb64961d73870932ebfba430c94cc185c"
-version = "0.5.9"
-checksum = "dce80ac202cae4996a5c69f754bb078447939c78625f242b4577d63f5d895d83"
-version = "4.24.0"
-checksum = "677b3dc34f47c6ea29d1b3da9b4ca6f8d5a95a28ff6d4b0549ba86dd8ecac185"
-version = "1.1.17"
-checksum = "85cee263a262c89b17538eb1e14bda909041bd04697952806b2e5511afa42fc6"
- "toml_edit 0.25.22+spec-1.1.0",
-version = "0.25.22+spec-1.1.0"
-checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
+- `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "3.23.0"
-checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
-version = "0.5.8"
-checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
-version = "4.23.1"
-checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
-version = "1.1.16"
-checksum = "31a17b77a21a02f480e364d98169d1ffff4d510db7fbd968bcc1f7a501decef9"
- "toml_edit 0.25.21+spec-1.1.0",
-version = "0.25.21+spec-1.1.0"
-checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d52a039b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e828b0ac` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

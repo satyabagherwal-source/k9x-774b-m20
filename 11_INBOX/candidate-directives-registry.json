@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:40:53.913Z",
+  "last_updated": "2026-12-17T17:54:58.807Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161037,6 +161037,70 @@
       "source_repo": "gravitl-netmaker",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CC8FEE-empirical-invariant-guard-in-http-client.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-ZX0A",
+      "directive_title": "shrink unused embedded default icon in macOS builds",
+      "source_repo": "tw93/Pake",
+      "source_commit": "cbcfd80f",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZX0A-shrink-unused-embedded-default-icon-in-macos-builds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0CXI",
+      "directive_title": ":bug: Fix paired peer reconnection and Pairing v3 sync when discovery is off",
+      "source_repo": "crosspaste-crosspaste-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0CXI-bug-fix-paired-peer-reconnection-and-pairing-v3-sync-when-discovery-is-off.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-04S9",
+      "directive_title": "Rebuild cluster health monitor inputs lazily",
+      "source_repo": "apple/foundationdb",
+      "source_commit": "196a943a",
+      "staged_file": "11_INBOX/candidate-directives/CD-04S9-rebuild-cluster-health-monitor-inputs-lazily.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-06QF",
+      "directive_title": "write modes/antimodes into one preallocated String; drop itertools",
+      "source_repo": "dathere/qsv",
+      "source_commit": "e828b0ac",
+      "staged_file": "11_INBOX/candidate-directives/CD-06QF-write-modes-antimodes-into-one-preallocated-string-drop-itertools.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-0AUE",
+      "directive_title": "macos): shrink unused embedded default icon in macOS builds",
+      "source_repo": "tw93-pake-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0AUE-macos-shrink-unused-embedded-default-icon-in-macos-builds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C8D25E",
+      "directive_title": ":bug: Fix paired peer reconnection and Pairing v3 sync when discovery is off",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crosspaste-crosspaste-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C8D25E--bug-fix-paired-peer-reconnection-and-pa.md",
       "staged_date": "2026-12-17"
     }
   ]

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-QE8D",
-    "timestamp": "2026-12-15T23:47:48.493Z",
-    "repository": "webdriverio/webdriverio",
-    "learningId": "learn-github-webdriverio-webdriverio",
-    "contentHash": "4c5c818050b5346d5a2038acd60685233367c8a2ed9588a9496c73ac28874e8e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-QKBS",
-    "timestamp": "2026-12-15T23:47:56.392Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "364cf3fd8d49e39cb1df836063a9df4496d62f8bd0877a34789614a36163120b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-63W7",
-    "timestamp": "2026-12-16T00:00:01.591Z",
-    "repository": "biomejs/biome",
-    "learningId": "learn-github-biomejs-biome",
-    "contentHash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-66TN",
-    "timestamp": "2026-12-16T00:00:05.387Z",
-    "repository": "Planetable/Planet",
-    "learningId": "learn-github-planetable-planet",
-    "contentHash": "80d2b9bb20fa1545d9be3ca829cf370956ccd66545f2574f6cf21a1bfbeac573",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-L497",
-    "timestamp": "2026-12-16T00:11:41.899Z",
-    "repository": "oxc-project/oxc",
-    "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-L4R9",
     "timestamp": "2026-12-16T00:11:42.549Z",
     "repository": "mswjs/msw",
@@ -7490,6 +7415,81 @@
     "repository": "gravitl/netmaker",
     "learningId": "learn-github-gravitl-netmaker",
     "contentHash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZSDA",
+    "timestamp": "2026-12-17T17:54:32.158Z",
+    "repository": "apple/DepthPro2",
+    "learningId": "learn-huggingface-apple-depthpro2",
+    "contentHash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZWLE",
+    "timestamp": "2026-12-17T17:54:37.634Z",
+    "repository": "tw93/Pake",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "022b3df29051ea4f10656d94a8fd39f3c46e829b457ea88ce549a02730b94776",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZZPU",
+    "timestamp": "2026-12-17T17:54:41.682Z",
+    "repository": "CrossPaste/crosspaste-desktop",
+    "learningId": "learn-github-crosspaste-crosspaste-desktop",
+    "contentHash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-04E9",
+    "timestamp": "2026-12-17T17:54:47.745Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-06CC",
+    "timestamp": "2026-12-17T17:54:50.268Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

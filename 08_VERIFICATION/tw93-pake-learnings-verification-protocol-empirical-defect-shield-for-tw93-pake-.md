@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:30:18.115Z",
+  "timestamp": "2026-12-17T17:54:55.876Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-pake-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-pake-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:30:18.115Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T17:54:55.876Z`  
 > **Learning ID**: `LEARN-EVO-tw93-pake-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `5bbee0a7`  
+> **Source Version**: `cbcfd80f`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:30:02.278Z  
+> **Timestamp**: 2026-12-17T17:54:35.429Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:30:02.185Z  
+> **Harvest Timestamp**: 2026-12-17T17:54:35.418Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64487 stars
+- **Stars / Engagement**: 64537 stars
 
 ---
 
@@ -962,58 +962,475 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5bbee0a7` (2026-12-14)
-**Commit Message**: fix(cli): build every format in an arm64 --targets list (#1466)
+### Incident Patch 1: `defda2a0` (2026-12-16)
+**Commit Message**: perf(macos): shrink unused embedded default icon in macOS builds (#1471)
 
-Strip all -arm64 suffixes from multi-target Linux build lists instead of only the first entry.\n\nThanks @NotAFlightRisk!
+Stage a 1x1 transparent PNG in the private build workspace when the tray is disabled or uses a custom icon, removing ~1 MiB of unused RGBA data from packaged macOS executables while keeping the default tray and standalone binary fallbacks unchanged.
 
-**File**: `bin/builders/LinuxBuilder.ts` (modified, +1/-1)
+**File**: `bin/builders/MacBuilder.ts` (modified, +19/-0)
 ```diff
-@@ -25,7 +25,7 @@ export default class LinuxBuilder extends BaseBuilder {
+@@ -1,6 +1,7 @@
+ import path from 'path';
+ import { PakeAppOptions } from '@/types';
+ import BaseBuilder from './BaseBuilder';
++import { npmDirectory } from '@/utils/dir';
+ import type { ShellCommand } from '@/utils/shell';
  
-     const target = options.targets || 'deb';
-     if (target.includes('-arm64')) {
--      this.buildFormat = target.replace('-arm64', '');
-+      this.buildFormat = target.replace(/-arm64/g, '');
-       this.buildArch = 'arm64';
-     } else {
-       this.buildFormat = target;
+ export default class MacBuilder extends BaseBuilder {
+@@ -65,6 +66,24 @@ export default class MacBuilder extends BaseBuilder {
+     return this.resolveTargetArch(this.buildArch);
+   }
+ 
++  protected async prepareBuild(url: string) {
++    await super.prepareBuild(url);
++
++    const { bundle, keepBinary, showSystemTray, systemTrayIcon } = this.options;
++    if (bundle === false || keepBinary || (showSystemTray && !systemTrayIcon)) {
++      return;
++    }
++
++    // Tauri uses this PNG for the window icon when the bundle icon is an
++    // ICNS or Icon Composer asset. Only change the private build copy.
++    const { default: sharp } = await import('sharp');
++    await sharp({
++      create: { width: 1, height: 1, channels: 4, background: 'transparent' },
++    })
++      .png()
++      .toFile(path.join(npmDirectory, 'src-tauri', 'icons', 'icon.png'));
++  }
++
+   protected getBuildCommand(packageManager: string = 'pnpm'): ShellCommand {
+     const configPath = path.join('src-tauri', '.pake', 'tauri.conf.json');
+     const actualArch = this.getActualArch();
 ```
 
-**File**: `dist/cli.js` (modified, +1/-1)
+**File**: `dist/cli.js` (modified, +15/-0)
 ```diff
-@@ -2665,7 +2665,7 @@ class LinuxBuilder extends BaseBuilder {
-         this.compiled = false;
-         const target = options.targets || 'deb';
-         if (target.includes('-arm64')) {
--            this.buildFormat = target.replace('-arm64', '');
-+            this.buildFormat = target.replace(/-arm64/g, '');
-             this.buildArch = 'arm64';
+@@ -2571,6 +2571,21 @@ class MacBuilder extends BaseBuilder {
          }
-         else {
+         return this.resolveTargetArch(this.buildArch);
+     }
++    async prepareBuild(url) {
++        await super.prepareBuild(url);
++        const { bundle, keepBinary, showSystemTray, systemTrayIcon } = this.options;
++        if (bundle === false || keepBinary || (showSystemTray && !systemTrayIcon)) {
++            return;
++        }
++        // Tauri uses this PNG for the window icon when the bundle icon is an
++        // ICNS or Icon Composer asset. Only change the private build copy.
++        const { default: sharp } = await import('sharp');
++        await sharp({
++            create: { width: 1, height: 1, channels: 4, background: 'transparent' },
++        })
++            .png()
++            .toFile(path.join(npmDirectory, 'src-tauri', 'icons', 'icon.png'));
++    }
+     getBuildCommand(packageManager = 'pnpm') {
+         const configPath = path.join('src-tauri', '.pake', 'tauri.conf.json');
+         const actualArch = this.getActualArch();
 ```
 
-**File**: `tests/unit/linux-multi-target.test.ts` (modified, +5/-0)
+**File**: `tests/unit/mac-builder-targets.test.ts` (modified, +66/-0)
 ```diff
-@@ -107,4 +107,9 @@ describe('Linux compile once and independent bundles', () => {
-     expect(vi.mocked(shellExec).mock.calls[0][0].args).toContain('build:debug');
-     expect(vi.mocked(shellExec).mock.calls[1][0].args).toContain('--debug');
+@@ -8,7 +8,14 @@ vi.mock('@/utils/dir', () => ({
+   tauriConfigDirectory: path.join(process.cwd(), 'src-tauri', '.pake'),
+ }));
+ 
++const writeIcon = vi.hoisted(() => vi.fn().mockResolvedValue(undefined));
++vi.mock('sharp', () => ({
++  default: () => ({ png: () => ({ toFile: writeIcon }) }),
++}));
++vi.mock('@/helpers/merge', () => ({ mergeConfig: vi.fn() }));
++
+ import MacBuilder from '@/builders/MacBuilder';
++import { DEFAULT_PAKE_OPTIONS } from '@/defaults';
+ import { PakeAppOptions } from '@/types';
+ 
+ const makeBuilder = (targets?: string) =>
+@@ -47,3 +54,62 @@ describe('MacBuilder target selection', () => {
+     expect(makeBuilder('universal').getFileName()).toMatch(/_universal$/);
    });
-+  it('builds every format when each target carries the -arm64 suffix', async () => {
-+    const { b, copy } = fixture('deb-arm64,appimage-arm64');
-+    await b.build('https://example.com');
-+    expect(copy.mock.calls.map((c) => c[0])).toEqual(['deb', 'appimage']);
-+  });
  });
++
++describe('macOS default window icon staging', () => {
++  class TestMacBuilder extends MacBuilder {
++    prepare() {
++      return this.prepareBuild('https://example.com');
++    }
++  }
++
++  beforeEach(() => {
++    writeIcon.mockClear();
++  });
++
++  it.each([
++    {
++      label: 'tray disabled',
++      options: { showSystemTray: false },
++      replace: true,
++    },
++    {
++      label: 'custom tray icon',
++      options: { showSystemTray: true, systemTrayIcon: 'tray.png' },
++      replace: true,
++    },
++    {
++      label: 'default tray icon',
++      options: { showSystemTray: true },
++      replace: false,
++    },
++    {
++      label: 'kept binary',
++      options: {
++        showSystemTray: true,
++        systemTrayIcon: 'tray.png',
++        keepBinary: true,
++      },
++      replace: false,
++    },
++    { label: 'unbundled binary', options: { bundle: false }, replace: false },
++  ])(
++    'stages the fallback PNG for $label only when eligible',
++    async ({ options, replace }) => {
++      const builder = new TestMacBuilder({
++        ...DEFAULT_PAKE_OPTIONS,
++        ...options,
++        name: 'Demo',
++        identifier: 'com.pake.demo',
++      });
++      await builder.prepare();
++
++      if (replace) {
++        expect(writeIcon).toHaveBeenCalledExactlyOnceWith(
++          path.join(process.cwd(), 'src-tauri', 'icons', 'icon.png'),
++        );
++      } else {
++        expect(writeIcon).not.toHaveBeenCalled();
++      }
++    },
++  );
++});
+```
+
+---
+
+### Incident Patch 2: `52aa7c6a` (2026-12-17)
+**Commit Message**: perf(macos): hide Rust-mangled symbol exports in macOS CLI release builds (#1472)
+
+Pass -unexported_symbols_list with __R* in macOS CLI release builds to keep Rust-mangled names out of the Mach-O export trie while retaining native and Objective-C exports.
+
+**File**: `src-tauri/build.rs` (modified, +13/-0)
+```diff
+@@ -1,6 +1,19 @@
+ fn main() {
+     println!("cargo:rerun-if-changed=.pake/pake.json");
+     println!("cargo:rerun-if-changed=.pake/tauri.conf.json");
++    if cfg!(feature = "cli-build")
++        && std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("macos")
++        && std::env::var("PROFILE").as_deref() == Ok("release")
++    {
++        // Keep Rust-mangled names out of the CLI executable's export trie.
++        // The linker still exports native symbols used by the macOS runtime.
++        let list = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("hide-rust-exports.txt");
++        println!("cargo:rerun-if-changed={}", list.display());
++        println!("cargo:rustc-link-arg-bin=pake=-Wl,-unexported_symbols_list");
++        println!("cargo:rustc-link-arg-bin=pake=-Xlinker");
++        println!("cargo:rustc-link-arg-bin=pake={}", list.display());
++    }
++
+     #[cfg(all(target_os = "macos", feature = "cli-build"))]
+     validate_macos_tray_icon();
+ 
+```
+
+**File**: `src-tauri/hide-rust-exports.txt` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++__R*
+```
+
+---
+
+### Incident Patch 3: `18c50d2f` (2026-12-16)
+**Commit Message**: fix(macos): package and validate custom system tray icons (#1470)
+
+Validate PNG/ICO custom tray icons during macOS CLI builds, bundle them under Contents/Resources when the tray is enabled, and resolve the bundled resource from the executable path at runtime.
+
+**File**: `bin/helpers/merge.ts` (modified, +56/-10)
+```diff
+@@ -380,6 +380,53 @@ export async function resolveSystemTrayIconPath(
+   }
+ }
+ 
++async function mergeMacOSTrayIcon(
++  options: PakeAppOptions,
++  tauriConf: PakeTauriConfig,
++): Promise<void> {
++  // The packaged app's default uses Tauri's built-in icon.
++  tauriConf.pake.system_tray_path = '';
++  delete tauriConf.pake.system_tray_resource;
++
++  const manifestPath = path.join(tauriConfigDirectory, 'tray-icon.json');
++  const source = options.systemTrayIcon;
++  if (!source) {
++    await fsExtra.outputJSON(manifestPath, null);
++    return;
++  }
++
++  const extension = path.extname(source).toLowerCase();
++  if (extension !== '.png' && extension !== '.ico') {
++    throw new PakeError(
++      `System tray icon "${source}" must be a PNG or ICO file.`,
++      { code: 'INVALID_INPUT' },
++    );
++  }
++
++  const resource = `png/pake-tray-icon/tray${extension}`;
++  const staged = path.join(npmDirectory, 'src-tauri', resource);
++  try {
++    if (!(await fsExtra.stat(source)).isFile()) {
++      throw new Error('expected a regular file');
++    }
++    await fsExtra.ensureDir(path.dirname(staged));
++    await fsExtra.copyFile(source, staged);
++  } catch (error) {
++    throw new PakeError(
++      `Could not read system tray icon "${source}": ${error instanceof Error ? error.message : String(error)}`,
++      { code: 'INVALID_INPUT' },
++    );
++  }
++
++  // Cargo decodes the exact bytes staged for the bundler. The manifest stays
++  // in the build workspace, including the original path used in diagnostics.
++  await fsExtra.outputJSON(manifestPath, { source, resource });
++  if (options.showSystemTray) {
++    (tauriConf.bundle.resources ??= []).push(resource);
++    tauriConf.pake.system_tray_resource = resource;
++  }
++}
++
+ export async function mergeIcons(
+   options: PakeAppOptions,
+   name: string,
+@@ -485,16 +532,15 @@ export async function mergeIcons(
+     tauriConf.bundle.icon = [iconInfo.defaultIcon];
+   }
+ 
+-  // Set tray icon path.
+-  const defaultTrayIconPath =
+-    platform === 'darwin' ? 'png/icon_512.png' : tauriConf.bundle.icon![0];
+-  const trayIconPath = await resolveSystemTrayIconPath(
+-    options.systemTrayIcon,
+-    defaultTrayIconPath,
+-    safeAppName,
+-  );
+-
+-  tauriConf.pake.system_tray_path = trayIconPath;
++  if (platform === 'darwin') {
++    await mergeMacOSTrayIcon(options, tauriConf);
++  } else {
++    tauriConf.pake.system_tray_path = await resolveSystemTrayIconPath(
++      options.systemTrayIcon,
++      tauriConf.bundle.icon![0],
++      safeAppName,
++    );
++  }
+   delete tauriConf.app.trayIcon;
+ }
+ 
+```
+
+**File**: `bin/types.ts` (modified, +1/-0)
+```diff
+@@ -222,6 +222,7 @@ export interface PakeConfig {
+   user_agent: PlatformSpecific<string>;
+   system_tray: PlatformSpecific<boolean>;
+   system_tray_path: string;
++  system_tray_resource?: string;
+   proxy_url: string;
+   download_dir: string;
+   basic_auth: boolean;
+```
+
+**File**: `dist/cli.js` (modified, +41/-4)
+```diff
+@@ -1579,6 +1579,41 @@ async function resolveSystemTrayIconPath(systemTrayIcon, defaultTrayIconPath, sa
+         return defaultTrayIconPath;
+     }
+ }
++async function mergeMacOSTrayIcon(options, tauriConf) {
++    var _a;
++    // The packaged app's default uses Tauri's built-in icon.
++    tauriConf.pake.system_tray_path = '';
++    delete tauriConf.pake.system_tray_resource;
++    const manifestPath = path.join(tauriConfigDirectory, 'tray-icon.json');
++    const source = options.systemTrayIcon;
++    if (!source) {
++        await fsExtra.outputJSON(manifestPath, null);
++        return;
++    }
++    const extension = path.extname(source).toLowerCase();
++    if (extension !== '.png' && extension !== '.ico') {
++        throw new PakeError(`System tray icon "${source}" must be a PNG or ICO file.`, { code: 'INVALID_INPUT' });
++    }
++    const resource = `png/pake-tray-icon/tray${extension}`;
++    const staged = path.join(npmDirectory, 'src-tauri', resource);
++    try {
++        if (!(await fsExtra.stat(source)).isFile()) {
++            throw new Error('expected a regular file');
++        }
++        await fsExtra.ensureDir(path.dirname(staged));
++        await fsExtra.copyFile(source, staged);
++    }
++    catch (error) {
++        throw new PakeError(`Could not read system tray icon "${source}": ${error instanceof Error ? error.message : String(error)}`, { code: 'INVALID_INPUT' });
++    }
++    // Cargo decodes the exact bytes staged for the bundler. The manifest stays
++    // in the build workspace, including the original path used in diagnostics.
++    await fsExtra.outputJSON(manifestPath, { source, resource });
++    if (options.showSystemTray) {
++        ((_a = tauriConf.bundle).resources ?? (_a.resources = [])).push(resource);
++        tauriConf.pake.system_tray_resource = resource;
++    }
++}
+ async function mergeIcons(options, name, tauriConf, platform, safeAppName) {
+     const platformIconMap = {
+         win32: {
+@@ -1665,10 +1700,12 @@ async function mergeIcons(options, name, tauriConf, platform, safeAppName) {
+         logger.warn('✼ Custom icon path may be invalid, default icon will be used instead.');
+         tauriConf.bundle.icon = [iconInfo.defaultIcon];
+     }
+-    // Set tray icon path.
+-    const defaultTrayIconPath = platform === 'darwin' ? 'png/icon_512.png' : tauriConf.bundle.icon[0];
+-    const trayIconPath = await resolveSystemTrayIconPath(options.systemTrayIcon, defaultTrayIconPath, safeAppName);
+-    tauriConf.pake.system_tray_path = trayIconPath;
++    if (platform === 'darwin') {
++        await mergeMacOSTrayIcon(options, tauriConf);
++    }
++    else {
++        tauriConf.pake.system_tray_path = await resolveSystemTrayIconPath(options.systemTrayIcon, tauriConf.bundle.icon[0], safeAppName);
++    }
+     delete tauriConf.app.trayIcon;
+ }
+ async function injectCustomCode(options, tauriConf) {
+```
+
+**File**: `docs/cli-usage.md` (modified, +2/-0)
+```diff
+@@ -416,6 +416,8 @@ Display the application in system tray. Default is `false`.
+ 
+ Specify the system tray icon. This is only effective when the system tray is enabled. The icon must be in `.ico` or `.png` format and should be an image with dimensions ranging from 32x32 to 256x256 pixels.
+ 
++On macOS, Pake validates an explicit icon during the build and reports missing, unreadable, unsupported, or corrupt images as errors. A custom icon is included in the app bundle when the system tray is enabled. An executable run outside its app bundle uses the default tray icon.
++
+ ```shell
+ --system-tray-icon <path>
+ ```
+```
+
+**File**: `docs/incidents.md` (modified, +1/-0)
+```diff
+@@ -54,3 +54,4 @@ When a review skill, its prompt or the model running it changes, rerun it on the
+ | I-31 | 2026-12-05 | Packaging an apex domain that redirects to `www.` (such as `https://facebook.com` to `https://www.facebook.com`) rejected injected IPC calls because `remote_capability` granted only the literal configured host (#1457)                                      | unknown    | c9e72c70 | unit   | `remote_ipc_pairs_icann_apex_and_www_origins_only`                                                                                                                                                                                |
+ | I-32 | 2026-12-06 | On macOS 26/27, dragging a transparent title-bar window back and forth across displays caused cumulative pointer drift because AppKit fired `performWindowDragWithEvent:` on top of WindowServer's server-side title-bar drag (#1454)                          | unknown    | 722342ed | native | `skips_redundant_perform_drag_only_in_transparent_non_overlay_title_bar`, `perform_drag_encoding_matches_one_object_argument`                                                                                                     |
+ | I-33 | 2026-12-10 | Excalidraw on macOS kept a `#121212` dark title bar over a white light-mode canvas because `excalidraw.com` ships a static dark `theme-color` meta tag while leaving `html`, `body`, and `.excalidraw-container` transparent in light mode (#1461)             | unknown    | 8008f8b5 | native | `paints excalidraw's theme background so the transparent title bar matches light mode`                                                                                                                                            |
++| I-34 | 2026-12-16 | The macOS CLI omitted the custom tray icon from finished app bundles, causing startup to fall back to the built-in window icon when launched from another directory                                                                                            | unknown    | 09d18fd5 | unit   | `registers the staged custom tray icon as a macOS bundle resource`, `tests/integration/macos-system-tray-icon.mjs`                                                                                                                |
+```
+
+**File**: `src-tauri/Cargo.lock` (modified, +1/-0)
+```diff
+@@ -2863,6 +2863,7 @@ dependencies = [
+  "dispatch",
+  "flate2",
+  "gtk",
++ "image",
+  "objc2",
+  "objc2-app-kit",
+  "objc2-foundation",
+```
+
+**File**: `src-tauri/Cargo.toml` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ crate-type = ["staticlib", "cdylib", "lib"]
+ [build-dependencies]
+ tauri-build = { version = "2.7.6", features = [] }
+ 
++[target.'cfg(target_os = "macos")'.build-dependencies]
++image = { version = "0.25", default-features = false, features = ["png", "ico"] }
++serde_json = "1.0.154"
++
+ [dependencies]
+ serde_json = "1.0.154"
+ serde = { version = "1.0.229", features = ["derive"] }
+```
+
+**File**: `src-tauri/build.rs` (modified, +45/-0)
+```diff
+@@ -1,6 +1,9 @@
+ fn main() {
+     println!("cargo:rerun-if-changed=.pake/pake.json");
+     println!("cargo:rerun-if-changed=.pake/tauri.conf.json");
++    #[cfg(all(target_os = "macos", feature = "cli-build"))]
++    validate_macos_tray_icon();
++
+     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
+         tauri_build::AppManifest::new().commands(&[
+             "download_file",
+@@ -21,3 +24,45 @@ fn main() {
+     ))
+     .expect("Failed to build Pake permissions")
+ }
++
++#[cfg(all(target_os = "macos", feature = "cli-build"))]
++fn validate_macos_tray_icon() {
++    use std::{fs, io, path::Path};
++
++    const MANIFEST: &str = ".pake/tray-icon.json";
++    let contents = match fs::read_to_string(MANIFEST) {
++        Ok(contents) => contents,
++        Err(error) if error.kind() == io::ErrorKind::NotFound => {
++            // Older generated workspaces only contain the app configuration.
++            println!("cargo:rerun-if-changed=.pake");
++            return;
++        }
++        Err(error) => panic!("Could not read tray icon build manifest: {error}"),
++    };
++    println!("cargo:rerun-if-changed={MANIFEST}");
++    let manifest: serde_json::Value =
++        serde_json::from_str(&contents).expect("Invalid tray icon build manifest");
++    if manifest.is_null() {
++        return;
++    }
++    let source = manifest["source"]
++        .as_str()
++        .expect("Missing source path in tray icon build manifest");
++    let resource = Path::new(
++        manifest["resource"]
++            .as_str()
++            .expect("Missing resource path in tray icon build manifest"),
++    );
++    println!("cargo:rerun-if-changed={}", resource.display());
++
++    let decode = || -> image::ImageResult<()> {
++        let format = image::ImageFormat::from_path(resource)?;
++        image::ImageReader::with_format(io::BufReader::new(fs::File::open(resource)?), format)
++            .decode()?;
++        Ok(())
++    };
++    if let Err(error) = decode() {
++        eprintln!("Invalid system tray icon {source:?}: {error}");
++        std::process::exit(1);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1473** (closed): 111 (@lixiao0618)
+- **PR #1472** (2026-12-17): Reduce Rust symbol exports in macOS CLI release builds (@uniQta)
+- **PR #1471** (2026-12-16): Reduce the embedded macOS default icon when unused (@uniQta)
+- **PR #1470** (2026-12-16): Fix custom tray icon packaging on macOS (@uniQta)
+- **PR #1469** (closed): docs: add Hungarian README (@robot2006)
 - **PR #1466** (2026-12-14): fix(cli): build every format in an arm64 --targets list (@NotAFlightRisk)
-- **PR #1464** (closed): Sync probe (@zjlovezxy)
-- **PR #1463** (closed): Sync fork zjlovezxy/Pake main to upstream (353 commits) (@zjlovezxy)
-- **PR #1459** (closed): sync (@prathamesh-2007)
-- **PR #1453** (2026-12-06): fix(deps): resolve npm and Rust security advisories (@jakero)
-- **PR #1450** (2026-12-04): ci: add Windows ARM64 (windows-11-arm) build and test coverage (@MugundanMCW)
 
 ---
 
@@ -1033,31 +1450,49 @@ Strip all -arm64 suffixes from multi-target Linux build lists instead of only th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): build every format in an arm64 --targets list
+## X. macos): shrink unused embedded default icon in macOS builds
 
 **RULE**:
-When implementing operations in `bin/builders/LinuxBuilder.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/builders/MacBuilder.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5bbee0a7`: cli): build every format in an arm64 --targets list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `defda2a0`: macos): shrink unused embedded default icon in macOS builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/builders/LinuxBuilder.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/builders/MacBuilder.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      this.buildFormat = target.replace(/-arm64/g, '');
+import { npmDirectory } from '@/utils/dir';
+  protected async prepareBuild(url: string) {
+    await super.prepareBuild(url);
+
+    const { bundle, keepBinary, showSystemTray, systemTrayIcon } = this.options;
+    if (bundle === false || keepBinary || (showSystemTray && !systemTrayIcon)) {
+      return;
+    }
+
+    // Tauri uses this PNG for the window icon when the bundle icon is an
+    // ICNS or Icon Composer asset. Only change the private build copy.
+    const { default: sharp } = await import('sharp');
+    await sharp({
+      create: { width: 1, height: 1, channels: 4, background: 'transparent' },
+    })
+      .png()
+      .toFile(path.join(npmDirectory, 'src-tauri', 'icons', 'icon.png'));
+  }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      this.buildFormat = target.replace('-arm64', '');
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5bbee0a7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `defda2a0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

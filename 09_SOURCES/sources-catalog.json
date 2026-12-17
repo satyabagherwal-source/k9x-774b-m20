@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "5bbee0a7",
+    "sourceVersion": "cbcfd80f",
     "license": "GPL-3.0",
-    "contentHash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
-    "lastHarvestedAt": "2026-12-16T02:30:04.018Z",
+    "contentHash": "022b3df29051ea4f10656d94a8fd39f3c46e829b457ea88ce549a02730b94776",
+    "lastHarvestedAt": "2026-12-17T17:54:37.642Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "d52a039b",
+    "sourceVersion": "e828b0ac",
     "license": "NOASSERTION",
-    "contentHash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
-    "lastHarvestedAt": "2026-12-17T12:17:30.771Z",
+    "contentHash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
+    "lastHarvestedAt": "2026-12-17T17:54:50.274Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -4973,10 +4973,10 @@
     "repository": "apple/foundationdb",
     "platform": "github",
     "sourceUrl": "https://github.com/apple/foundationdb",
-    "sourceVersion": "9de7bf5c",
+    "sourceVersion": "196a943a",
     "license": "Apache-2.0",
-    "contentHash": "c299a260be44a8105eb55ae3e35d5ba02cce63ee416b207deab45706aeda82b1",
-    "lastHarvestedAt": "2026-12-16T10:43:30.407Z",
+    "contentHash": "6bc14170e874419b4a5742c1bb0bccef48c3c0cee0765023f93b149b0db6b3a2",
+    "lastHarvestedAt": "2026-12-17T17:54:47.751Z",
     "learningId": "learn-github-apple-foundationdb"
   },
   "kucherenko-jscpd": {
@@ -7603,10 +7603,10 @@
     "repository": "CrossPaste/crosspaste-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/CrossPaste/crosspaste-desktop",
-    "sourceVersion": "e5bdf252",
+    "sourceVersion": "8ce08a76",
     "license": "AGPL-3.0",
-    "contentHash": "ef9e5051a3c6aff117010ec3e81d985499fb588437f52a113bb60d9aab9148e1",
-    "lastHarvestedAt": "2026-12-14T09:04:04.427Z",
+    "contentHash": "4fea7392f2a78141fbdfabf403a1df2851abbab6d449813614a1203dbc25f155",
+    "lastHarvestedAt": "2026-12-17T17:54:41.688Z",
     "learningId": "learn-github-crosspaste-crosspaste-desktop"
   },
   "infiniflow-infinity": {
@@ -13085,8 +13085,8 @@
     "sourceUrl": "https://huggingface.co/apple/DepthPro2",
     "sourceVersion": "hf-apple-depthpro2",
     "license": "Open-Source",
-    "contentHash": "ce0ad87594cc03b250fb819ccba2546602ad32aa78a2beabb9ce84ff9c4ae70f",
-    "lastHarvestedAt": "2026-12-09T12:15:12.786Z",
+    "contentHash": "314f827eda2f6c5c9490838404a5bb0b15580da325178a33b0682b396f9bb8b9",
+    "lastHarvestedAt": "2026-12-17T17:54:32.164Z",
     "learningId": "learn-huggingface-apple-depthpro2"
   },
   "hf-ovhaillm-olala-v1.0-mini-7a1b": {

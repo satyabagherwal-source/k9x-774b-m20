@@ -19819,3 +19819,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-17T17:40:30.841Z |
 | `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `e3eeabde` | Multi-dimensional audit evidence | 2026-12-17T17:40:39.800Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `4d63d9a6` | Multi-dimensional audit evidence | 2026-12-17T17:40:45.347Z |
+| `learn-huggingface-apple-depthpro2` | `https://huggingface.co/apple/DepthPro2` | `hf-apple-d` | Multi-dimensional audit evidence | 2026-12-17T17:54:32.164Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `cbcfd80f` | Multi-dimensional audit evidence | 2026-12-17T17:54:37.642Z |
+| `learn-github-crosspaste-crosspaste-desktop` | `https://github.com/CrossPaste/crosspaste-desktop` | `8ce08a76` | Multi-dimensional audit evidence | 2026-12-17T17:54:41.688Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `196a943a` | Multi-dimensional audit evidence | 2026-12-17T17:54:47.751Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e828b0ac` | Multi-dimensional audit evidence | 2026-12-17T17:54:50.274Z |

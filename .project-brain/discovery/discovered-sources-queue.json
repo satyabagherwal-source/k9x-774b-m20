@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T17:24:47.479Z",
+  "updated_at": "2026-12-17T17:54:55.459Z",
   "stats": {
-    "total_discovered": 19768,
-    "approved_pending_harvest": 18807,
+    "total_discovered": 19770,
+    "approved_pending_harvest": 18809,
     "harvested_count": 0,
     "rejected_count": 961,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18763,
+      "COMMUNITY_AND_EXPERT": 18765,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -428199,6 +428199,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oblador-react-native-vector-icons-learnings.md",
         "fileName": "oblador-react-native-vector-icons-learnings.md"
+      }
+    },
+    "SRC-92F9967B45D2": {
+      "id": "SRC-92F9967B45D2",
+      "url": "https://facebook.com`/",
+      "title": "https://facebook.com`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:54:55.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
+      }
+    },
+    "SRC-AFBCBDC6842F": {
+      "id": "SRC-AFBCBDC6842F",
+      "url": "https://www.facebook.com`/",
+      "title": "https://www.facebook.com`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T17:54:55.459Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-pake-learnings.md",
+        "fileName": "tw93-pake-learnings.md"
       }
     }
   }
