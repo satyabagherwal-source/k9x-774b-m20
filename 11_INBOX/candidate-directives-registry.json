@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:45:39.257Z",
+  "last_updated": "2026-12-17T04:59:32.131Z",
   "directives": [
     {
       "id": "CD-001",
@@ -152775,11 +152775,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-5S91",
+      "id": "CD-B43U",
       "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5S91-immediate-deserialization-buffer-release-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-B43U-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -152912,11 +152912,11 @@
       "staged_date": "2026-12-15"
     },
     {
-      "id": "CD-5S91",
+      "id": "CD-B43T",
       "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5S91-static-native-c-runtime-dependency-isolation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-B43T-static-native-c-runtime-dependency-isolation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -158398,11 +158398,11 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-5S90",
+      "id": "CD-B43S",
       "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5S90-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-B43S-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159124,6 +159124,26 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-46D9D8-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-B2P5",
+      "directive_title": "Draft NUC 223 Interactive File Loading",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B2P5-draft-nuc-223-interactive-file-loading.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-DC2C4D",
+      "directive_title": "Draft NUC 223 Interactive File Loading",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DC2C4D-draft-nuc-223-interactive-file-loading.md",
       "staged_date": "2026-12-17"
     }
   ]

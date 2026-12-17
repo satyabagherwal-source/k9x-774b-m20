@@ -19638,3 +19638,5 @@
 | `CYCLE-20261217-DP8P` | `2026-12-17T04:33:32.425Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14538` | Yes (`8f7ec35d...`) |
 | `CYCLE-20261217-STQQ` | `2026-12-17T04:45:18.098Z` | `LoyalAI/Underdog-Woof` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-woof-learnings.md` | Yes (`65f383a3...`) |
 | `CYCLE-20261217-T4YA` | `2026-12-17T04:45:32.626Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14539` | Yes (`329fbe57...`) |
+| `CYCLE-20261217-AKBJ` | `2026-12-17T04:59:05.695Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`0e12949c...`) |
+| `CYCLE-20261217-AXCY` | `2026-12-17T04:59:22.594Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14540` | Yes (`652b6aee...`) |

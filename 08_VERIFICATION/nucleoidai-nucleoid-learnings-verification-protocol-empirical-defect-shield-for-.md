@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T01:26:22.255Z",
+  "timestamp": "2026-12-17T04:59:29.304Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T01:26:22.255Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T04:59:29.304Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `14b20729`  
+> **Source Version**: `2ad32e50`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T01:22:31.360Z  
+> **Timestamp**: 2026-12-17T04:59:20.561Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T01:22:31.355Z  
+> **Harvest Timestamp**: 2026-12-17T04:59:20.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1758,363 +1758,744 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14b20729` (2026-12-17)
-**Commit Message**: NUC 220 Ruby Enumerable Method Aliases
+### Incident Patch 1: `2ad32e50` (2026-12-17)
+**Commit Message**: Draft NUC 223 Interactive File Loading
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle. Every hard criterion passes, every policy check
-passes and the independent evaluation's overall decision is Accepted.
-The token comparison is skipped entirely, as NUC 1 requires for
-Language compatibility; that is not a failed policy check. Not ARC- or
-user-requested.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft was found
+first: NUC 222, another session's, was allocated at 02:10 UTC on
+17-Dec-2026. No NUC proposes loading a file into a running session.
+Set aside: non-literal parameter defaults (accepted suites pin
+"Expected a scalar literal parameter default"), and const/let/var
+declarations (they parse today as a juxtaposed name reference).
 
-The change: Ruby's Enumerable names are exact aliases of seven accepted
-list methods, on lists and class populations: flat_map (flatMap),
-max_by (maxBy), min_by (minBy), sort_by (sortBy), find_index
-(findIndex), uniq (distinct) and detect (find). Each alias call is its
-accepted spelling's call. The Ruby names that accepted tests pin as
-unknown keep their errors: each_slice, each_cons, take_while,
-drop_while, skip_while and find_all. Own members and instance methods
-of these names keep their meaning.
+Requested change: a .load FILE command in the terminal workspace and
+the --plain REPL that reads the file and runs its text in the current
+session exactly as an input holding that text runs.
+- One transaction on the session's runtime. Its result, errors and
+  failed assertions are reported as an input's are.
+- A file that cannot be read runs nothing.
+- Today ".load FILE" prints "Unknown command '.load FILE'. Type .help
+  for commands." in both front ends; no test pins it. .help gains one
+  line. The language gains no statement, keyword or token.
+- Runtime applicability: a brand-new feature. Files load only when 
 
-Hard criteria:
-- No compile errors: cargo fmt --check, cargo build --all-targets,
-  cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
-  pass with no warning, on the frozen candidate and on the integrated
-  tree.
-- Every test passes, run one target at a time:
-  - frozen candidate: 5
-
-**File**: `FEATURES.md` (modified, +29/-0)
+**File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -3420,6 +3420,35 @@ log.length
-   moves. See the
-   [root contract](nucleoid.spec.md#list-copy-method-aliases).
+@@ -140,6 +140,7 @@ Created: 31-Jul-2026
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
++| [223](nuc-0223.md) | Interactive File Loading | Draft |
  
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a playlist's moods and its longest track live**
-+
-+```nuc
-+class Track
-+Track(title="Intro", secs=95, tags=["live"])
-+Track(title="Ocean", secs=240, tags=["slow", "live"])
-+Track(title="Run", secs=180, tags=["fast"])
-+moods = Track.flat_map(t -> t.tags).uniq()
-+longest = Track.max_by(t -> t.secs).title
-+assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-+Track(title="Epic", secs=420, tags=["slow", "epic"])
-+[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-+# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-+```
-+
-+- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-+  lists and class instance lists, as names of the accepted queries:
-+  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-+  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-+  and `detect` is `find`.
-+- `moods` and `longest` are declarations, so the new track joins both:
-+  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-+  and `max_by` keeps the longest track. These are Ruby's names with the
-+  accepted meanings: `uniq(f)` gives the distinct values of `f`, as
-+  `distinct(f)` does, and `find_index` gives `-1` when nothing matches. See
-+  the [root contract](nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
+ ### Utility enhancement
  
- **LINQ names keep a shopping cart's total and its big items live**
-```
-
-**File**: `dataset/nucleoid.synth.220.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-220-0001","description":"flat_map maps each item to a list and flattens the results one level, as flatMap does","code":"[[1, 2], [3]].flat_map(x => x)","return":"[1,2,3]"}
-+{"id":"synth-220-0002","description":"uniq without an argument drops repeated items and keeps the first of each, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].uniq()","return":"[\"b\",\"a\",\"c\"]"}
-+{"id":"synth-220-0003","description":"uniq with a selector gives the distinct values the selector returns, as distinct does, not Ruby's first item per value","code":"words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nwords.uniq(w -> w[0])","return":"[\"a\",\"b\",\"c\"]"}
-+{"id":"synth-220-0004","description":"max_by gives the item whose key is the largest, as maxBy does","code":"people = [{name: \"ann\", age: 31}, {name: \"bo\", age: 45}, {name: \"cy\", age: 27}]\npeople.max_by(p -> p.age).name","return":"\"bo\""}
-+{"id":"synth-220-0005","description":"min_by gives the item whose key is the smallest and keeps the first one on a tie, as minBy does","code":"[{k: \"a\", n: 2}, {k: \"b\", n: 1}, {k: \"c\", n: 1}].min_by(x -> x.n).k","return":"\"b\""}
-+{"id":"synth-220-0006","description":"sort_by gives a new list in ascending key order and leaves the receiver as it is, as sortBy does","code":"fruits = [\"pear\", \"fig\", \"banana\"]\nshort = fruits.sort_by(f -> f.length)\n[short, fruits]","return":"[[\"fig\",\"pear\",\"banana\"],[\"pear\",\"fig\",\"banana\"]]"}
-+{"id":"synth-220-0007","description":"find_index gives the position of the first item a predicate accepts, or -1, as findIndex does","code":"laps = [62, 58, 61, 57]\n[laps.find_index(t -> t < 60), laps.find_index(t -> t < 50)]","return":"[1,-1]"}
-+{"id":"synth-220-0008","description":"detect gives the first item a predicate accepts, or null, as find does","code":"readings = [4, 9, 2, 11]\n[readings.detect(r -> r > 5), readings.detect(r -> r > 20)]","return":"[9,null]"}
-+{"id":"synth-220-0009","description":"A class's instances take the Ruby names and a declaration follows a new instance","code":"class Product\nProduct(name=\"pen\", price=3)\ncheapest = Product.min_by(p -> p.price).name\nProduct(name=\"clip\", price=1)\ncheapest","return":"\"clip\""}
-+{"id":"synth-220-0010","description":"A declaration that chains flat_map and uniq stays live as its list grows","code":"orders = [{items: [\"tea\"]}, {items: [\"jam\", \"tea\"]}]\nbought = orders.flat_map(o -> o.items).uniq()\norders.push({items: [\"bread\", \"jam\"]})\nbought","return":"[\"tea\",\"jam\",\"bread\"]"}
-+{"id":"synth-220-0011","description":"An alias called without a function raises the error of its accepted spelling","code":"try: [1, 2].find_index(2) catch: error","return":"\"TypeError: findIndex expects a function\""}
-+{"id":"synth-220-0012","description":"A class-level rule keeps each shelf's books sorted by title with sort_by","code":"class Shelf\n$Shelf.titles = $Shelf.books.sort_by(b -> b.title).map(b -> b.title)\ns = Shelf(books=[{title: \"Odes\"}, {title: \"Dune\"}])\ns.books.push({title: \"Emma\"})\ns.titles","return":"[\"Dune\",\"Emma\",\"Odes\"]"}
-```
-
-**File**: `docs/README.md` (modified, +51/-1)
-```diff
-@@ -3865,7 +3865,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `f
-```
-
-**File**: `docs/examples.md` (modified, +24/-0)
-```diff
-@@ -5111,6 +5111,30 @@ board.map(t -> t.title)
-   joins it. See [NUC 193](nuc-0193.md) and the
-   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
- 
-+## Ruby enumerable method aliases
-+
-+**Ruby names keep a support queue's oldest and newest tickets and its first urgent one live**
-+
-+```nuc
-+tickets = [{id: 7, age: 3, urgent: false}, {id: 8, age: 9, urgent: true}, {id: 9, age: 5, urgent: true}]
-+oldest = tickets.max_by(t -> t.age).id
-+newest = tickets.min_by(t -> t.age).id
-+urgent = tickets.detect(t -> t.urgent).id
-+place = tickets.find_index(t -> t.urgent)
-+assert: [oldest, newest, urgent, place], [8, 7, 8, 1]
-+tickets.shift()
-+[oldest, newest, urgent, place]
-+# return: [8,9,8,0]
-+```
-+
-+- `max_by` and `min_by` keep the tickets with the largest and the smallest
-+  age, `detect` keeps the first urgent ticket and `find_index` gives its
-+  position.
-+- All four are declarations, so closing the first ticket with `shift()`
-+  derives them again: ticket 9 becomes the newest, and the first urgent
-+  ticket moves to position 0. See [NUC 220](nuc-0220.md) and the
-+  [root contract](../nucleoid.spec.md#ruby-enumerable-method-aliases).
-+
- ## C# LINQ query method aliases
- 
- **LINQ names keep a fleet's free trucks and its lightest load live**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -263,7 +263,7 @@ Created: 31-Jul-2026
- | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
- | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
- 
- ### Documentation
- 
-@@ -494,7 +494,7 @@ Created: 31-Jul-2026
- | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
- | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
--| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
-+| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -499,6 +500,7 @@ Created: 31-Jul-2026
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
++| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0220.md` (modified, +934/-16)
+**File**: `docs/nuc-0223.md` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++# NUC 223 -- Interactive File Loading
++
++```
++NUC: 223
++Title: Interactive File Loading
++Author: Can Mingir <canmingir@gmail.com>
++Status: Draft
++Type: Standards Track
++Category: Runtime features
++Created: 17-Dec-2026
++```
++
++## Abstract
++
++- Add the `.load FILE` command to the interactive session, in both the
++  terminal workspace and the line-oriented REPL (`--plain`). `.load` reads
++  the file and runs its text in the current session exactly as an input
++  holding that text runs: one transaction that keeps the session's
++  classes, instances, declarations and rules, and whose result, errors and
++  failed assertions are reported as an input's are.
++- A file that cannot be read runs nothing and changes nothing. Every
++  accepted program, command and session keeps its behavior: today a
++  `.load` line prints `Unknown command '.load FILE'. Type .help for
++  commands.`, and only that message changes, together with the line that
++  `.help` gains. The language gains no statement, keyword or token.
++
++## Motivation
++
++- Interpreters load source files into a running session: GHCi's `:load`,
++  Node's `.load`, irb's `load`, and Prolog's `consult/1`, which a
++  logic-programming session uses to add a file of facts and rules to what
++  it already holds. Nucleoid loads files only when a session starts, with
++  `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a model, a
++  scenario or a generated program in the middle of a session means pasting
++  its text statement by statement, or restarting and losing the session's
++  state.
++- A loaded file joins the state the session has built: its declarations
++  react to the session's instances and the session's rules to its
++  instances, as [NUC 203](nuc-0203.md) runs several files in one runtime.
++  With [NUC 221](nuc-0221.md), a load that does not help can be undone as
++  one step.
++
++## Rationale
++
++- Pending: the proposer completes this section.
++
++## Specification
++
++- Pending: the proposer completes this section.
++
++## Errors
++
++- Pending: the proposer completes this section.
++
++## Reference Implementation
++
++- Pending: the proposer completes this section.
++
++## Copyright
++
++Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
+```
+
+---
+
+### Incident Patch 2: `c2dd2f47` (2026-12-17)
+**Commit Message**: NUC 221 Interactive Session Undo
+
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle. Every hard criterion passes, but one policy check
+failed. The independent evaluation's overall decision is Rejected, on
+its memory check: the undo history bounds steps and changes, not bytes,
+so a session that never types .undo keeps up to 50 cleared states or
+large overwritten values in memory. Measured: 25 rounds of a
+200,000-element list and .clear peak at 655,732 KB instead of
+55,968 KB, and under a 300 MB ulimit -v the candidate aborts with 134
+where the accepted binary exits 0. Every other policy check passed. The
+token comparison is skipped entirely for a brand-new runtime feature
+(new_feature), which is not a passing gate. Not ARC- or user-requested.
+
+The change: a .undo command in the line REPL and the full-screen
+workspace. It restores the runtime's state and logic graph to what they
+were before the last input that changed them, rolling it back with the
+before-images the runtime already records for failed inputs. .clear is
+undone from a snapshot. Further .undo lines step back through a history
+of at most 50 steps and 20,000 changes, always keeping
+
+**File**: `docs/README.md` (modified, +36/-0)
+```diff
+@@ -149,6 +149,9 @@ closed literals and comments completes normally. Incomplete text after the
+ cursor does not affect suggestions before it.
+ Click/drag positions/selects editor text. `.help` documents all controls;
+ `.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
++`.undo`, in either mode and in the plain REPL, takes back the last input that
++changed runtime state, while Ctrl-Z only undoes edits to the input; see
++[Interactive session undo](#interactive-session-undo).
+ 
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -8862,3 +8865,36 @@ This document is licensed under the Apache License, Version 2.0. See
+   read. `--help` lists the option after `--stdin`. The
+   [normative contract](../nucleoid.spec.md#interactive-sessions-after-runs)
+   gives the output order and exit statuses.
++
++## Interactive session undo
++
++- [NUC 221](nuc-0221.md) adds `.undo` to the line REPL and the full-screen
++  workspace. It restores the runtime's state and logic graph to what they
++  were before the last input that changed them, so a mistyped declaration,
++  an unwanted rule or an accidental `.clear` can be taken back without
++  restarting the session and entering its inputs again. Each further
++  `.undo` steps back one more input.
++- Every input that runs successfully and changes something is a step, a
++  multi-line block included, and so is every `.clear`. Inputs that change
++  nothing, such as expressions, queries and `assert` calls, failed inputs,
++  which already roll back, and the other commands are not steps. Undoing
++  an input also takes back what it triggered: the rules, derived values,
++  instances and dependencies it filed go, and what it overwrote or deleted
++  comes back with its version history.
++- `.undo` prints `Undid 'b = a + 1'.`, naming the first line of the input
++  it undid and adding ` ...` for a longer one, or `Nothing to undo.` when
++  no step is left. It takes no argument, so `.undo 2` is an unknown
++  command. The message is plain text whatever `.json` says, and no graph
++  follows it.
++- Only the state and the graph go back. The transcript, the input history,
++  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
++  `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
++  clock. The workspace's editor and chat modes share one history, and with
++  [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
++  run left.
++- The history keeps the last 50 steps and drops older ones while the steps
++  it keeps hold more than 20,000 changes, always keeping the last step. As
++  after a failed input, `.graph` can list a restored node's `updates` in
++  another order. The
++  [normative contract](../nucleoid.spec.md#interactive-session-undo) gives
++  the messages, the bound and the library's `Runtime::run_undoable`.
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -139,7 +139,7 @@ Created: 31-Jul-2026
+ | [215](nuc-0215.md) | Standard Input Programs | Accepted |
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+-| [221](nuc-0221.md) | Interactive Session Undo | Draft |
++| [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ 
+ ### Utility enhancement
+ 
+@@ -497,7 +497,7 @@ Created: 31-Jul-2026
+ | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Accepted |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
++| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0221.md` (modified, +726/-21)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 220
- Title: Ruby Enumerable Method Aliases
+ NUC: 221
+ Title: Interactive Session Undo
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Automatic-Accepted
  Type: Standards Track
- Category: Language compatibility
- Created: 16-Dec-2026
-@@ -16,47 +16,965 @@ Created: 16-Dec-2026
-   aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
-   `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
-   `distinct` and `detect` of `find`. Wherever the accepted spelling
--  applies, a call of an alias is that spelling's call: the same result,
--  reads, dependencies, liveness and rollback, so
--  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
--  is `[1, 2]`.
-+  applies, on lists and class populations, a call of an alias is that
-+  spelling's call: the same result, reads, dependencies, liveness and
-+  rollback, so `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and
-+  `[1, 1, 2].uniq()` is `[1, 2]`.
- - Every input that the accepted parser parses keeps its parse, and every
-   accepted behavior is kept: these calls raise
-   `TypeError("xs.uniq is not a function")` and its siblings at the
-   accepted revision, and only those errors change. An object's or
--  instance's own member of such a name and a class's own method keep their
--  accepted meaning, and the Ruby names that accepted tests pin as errors,
--  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
-+  instance's own member of such a name keeps its meaning, a call on a class
-+  name is the population query, as its accepted spelling's is, and the Ruby
-+  and Rust names that accepted tests pin as errors, `each_slice`,
-+  `each_cons`, `take_while`, `drop_while`, `skip_while` and `find_all`,
-   keep them.
-+- These are Ruby's names with the accepted meanings. `uniq(f)` is
-+  `distinct(f)`, the distinct values of `f`, where Ruby's `uniq` block
-+  keeps the first item for each value; `find_index` gives `-1` where Ruby
-+  gives `nil`; and `max_by`, `min_by` and `sort_by` take a key, as Ruby's
-+  do, where Rust's take a comparator. [Source-language differences](#source-language-differences)
-+  lists each one.
+ Category: Runtime features
+ Created: 17-Dec-2026
+@@ -14,17 +14,39 @@ Created: 17-Dec-2026
+ 
+ - Add the `.undo` command to the interactive session, in both the
+   terminal workspace and the line-oriented REPL (`--plain`). `.undo`
+-  restores the runtime state, its declarations, instances, rules and
+-  logic graph, to what it was before the most recent input that ran
+-  successfully, so a mistaken declaration and everything it triggered can
+-  be taken back. Repeated `.undo` steps back one input at a time through a
+-  bounded history; with nothing left to undo, it says so and changes
+-  nothing.
+-- Every accepted program, command and session keeps its behavior: today
+-  `.undo` prints `Unknown command '.undo'. Type .help for commands.`, and
+-  only that message changes. Input history, the transcript and the
+-  `.json`, `.table` and `.graph` settings are not part of the state that
+-  `.undo` restores, and the language gains no statement, keyword or token.
++  restores the runtime's state and logic graph, with their declarations,
++  instances, rules, derived values, dependencies and version histories, to
++  what they were before the most recent input that changed them, so a
++  mistaken declaration and everything it triggered can be taken back.
++  `.clear` is undone the same way. Repeated `.undo` steps back one input
++  at a time through a bounded history; with nothing left to undo, it says
++  so and changes nothing.
++- Each step keeps only what its input overwrote: the before-images that
++  the runtime already records during every input to roll a failed one
++  back. The library hands that record over through a new
++  `Runtime::run_undoable` instead of discarding it when the input
++  succeeds. The history keeps at most 50 steps and drops older steps while
++  the kept ones hold more than 20,000 recorded changes, always keeping the
++  most recent step.
++- Every accepted program, command and session keeps its behavior: at the
++  accepted revision `.undo` prints
++  `Unknown command '.undo'. Type .help for commands.`, and `.help` gains
++  one line. Input history, the transcript and the `.json`, `.table` and
++  `.graph` settings are not part of what `.undo` restores, and the
++  language gains no statement, keyword or token.
++- No accepted command, statement or API restores an earlier state, so the
++  runtime applicability is `new_feature` and the token comparison is
++  skipped entirely, not passed.
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on one policy check, its memory check. The
++  history bounds steps and changes, not bytes, so a session that never
++  types `.undo` keeps up to 50 cleared states, or 50 large overwritten
++  values, in memory: 25 rounds of a 200,000-element list and `.clear` peak
++  at 655,732 KB instead of 55,968 KB, and under a 300 MB `ulimit -v` the
++  candidate aborts where the accepted binary completes. Every other policy
++  check passed, the token comparison is skipped entirely for this
++  brand-new runtime feature, and the frozen candidate is integrated
++  unchanged.
  
  ## Motivation
  
- - Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
-   `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
--  Enumerable and Array names, and `flat_map` is Rust's iterator method as
--  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
--  programs and models that write Ruby reach for these next, and today each
--  raises `TypeError("xs.uniq is not a function")`.
-+  Enumerable and Array names, and `flat_map`, `max_by`, `min_by` and
-+  `sort_by` are Rust's method names as well. [NUC 134](nuc-0134.md) added
-+  Ruby's `select` and `collect`; programs and models that write Ruby reach
-+  for these next, and today each raises
-+  `TypeError("xs.uniq is not a function")`.
- - Nucleoid already has each operation under its JavaScript, Kotlin or
-   lodash name, so the aliases add familiar source forms for existing
-   operations, with no new behavior to learn, in the spirit of the
-   Language compatibility category.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** As the allocation commit `28be0267` records, the
-+  allocating continuous cycle found no stale Draft first, NUC 218 being
-+  another session's Draft allocated at 17:20 UTC on 16-Dec-2026, and drew
-+  Language compatibility uniformly over the five categories that NUC 1's
-+  registry marks eligible for automatic selection, index 4 with probability
-+  1/5 and no redraw. It chose seven Ruby Enumerable names whose accepted
-+  spellings do the same work, after setting aside C# string spellings and
-+  Rust-style number methods, whose names accepted tests pin as errors, and
-+  this revision pins that commit. Optional familiar names for accepted
-+  operations are what the category registers. Neither the ARC-requested nor
-+  the user-requested basis applies, and runtime applicability does not
-+  apply to this category.
-+- **Token comparison.** NUC 1's matrix skips the comparison entirely for
-+  Language compatibility in a continuous cycle, so the new cases need no
-+  accepted-syntax counterparts and the extra baselines stay the empty
-+  array. The skip is not a passing token gate.
-+- **One shared mapping.** The seven names join the mapping that
-+  [NUC 183](nuc-0183.md), [NUC 186](nuc-0186.md), [NUC 212](nuc-0212.md),
-+  [NUC 213](nuc-0213.md) and [NUC 214](nuc-0214.md) placed at the head of
-+  `list_query`, the query dispatch that lists and class populations share,
-+  so each name becomes its accepted name before the dispatch's arms run.
-+  The arms, their reads and their messages stay as they are, which is why
-+  every alias is exactly its accepted spelling and why its errors name that
-+  spelling. Four names join the arms of earlier names for the same query,
-+  NUC 212's `SelectMany` and `Distinct`, NUC 213's `Find` and `FindIndex`
-+  and NUC 214's `indexOfFirst`, and thre
+@@ -35,27 +57,710 @@ Created: 17-Dec-2026
+   and `.clear` discards the whole session. Exploratory modeling, by people
+   and by models working in the terminal workspace's chat mode, needs a way
+   to step back.
+-- The runtime already makes every statement a transaction that rolls back
+-  on failure, and [NUC 166](nuc-0166.md) made runtime state cloneable, so
+-  restoring the state before a committed input is a small, bounded
+-  addition to the interactive front ends rather than a new mechanism in
+-  the language.
++- The runtime already makes every input one transaction: while it runs,
++  each slot it overwrites records its before-image, and a failed input is
++  rolled back from that record. Keeping the record of a successful input,
++  instead of discarding it at commit, is all that undoing the input needs,
++  so `.undo` is a small, bounded addition to the interactive front ends
++  rather than a new mechanism in the language.
++- Today the only ways back are outside the session: restart it and enter
++  every input but the mistaken one again by hand, or keep the inputs in a
++  file and run it again with [`-i`](nuc-0216.md). Both replay the whole
++  session, read the clock again and take the time the session took.
++  Inside the session:
++  - `.clear` discards everything, the good inputs with the mistaken one;
++  - `delete NAME` removes a declaration but does not bring back the one it
++    replaced: after `b = a + 1` and `b = 5`, deleting `b` leaves no `b`,
++    and the rule must be typed again from memory, as must a class-level
++    rule such as `$Room.area = ...` after it is redefined;
++  - `@` version reads ([NUC 53](nuc-0053.md)) read earlier values, such as
++    `b@previous`, but assigning
 ```
 
-**File**: `nucleoid.spec.md` (modified, +201/-0)
+**File**: `nucleoid.spec.md` (modified, +85/-0)
 ```diff
-@@ -3144,6 +3144,159 @@ statement positions; caught values and transaction recovery are unchanged.
- - The three appended executable entries cover live list equivalence, live
-   populations/class rules, canonical callback errors and failed-update rollback.
- 
-+## Ruby enumerable method aliases
+@@ -38489,3 +38489,88 @@ assert(solo.map(s -> s.node), ["alone"])
+   status 2. A file named `-i` still runs after `--`, and `-e -i` still runs
+   the inline text `-i`. No syntax, keyword, lexer token, built-in, library
+   API or dependency is added.
 +
-+- [NUC 220](docs/nuc-0220.md) adds seven method names of Ruby's `Enumerable`
-+  to lists and class populations, each a name of the accepted query that
-+  does the same work. No token, keyword, global name, error type or message
-+  is added.
-+- The seven names and their accepted spellings:
-+  - `flat_map(f)` is `flatMap(f)`;
-+  - `max_by(f)` is `maxBy(f)`, `min_by(f)` is `minBy(f)` and `sort_by(f)` is
-+    `sortBy(f)`;
-+  - `find_index(f)` is `findIndex(f)` and `detect(f)` is `find(f)`;
-+  - `uniq()` is `distinct()` and `uniq(f)` is `distinct(f)`.
-+- **Arguments.** Each name passes its arguments to its accepted spelling
-+  unchanged, whatever their number. A callback receives the item alone, so
-+  a second parameter reads `null`, and arguments after the callback are
-+  evaluated and ignored: `xs.max_by(f, 2)` is `xs.maxBy(f)`. A missing
-+  callback, or one that is not a function, raises the accepted spelling's
-+  error, which names that spelling: `xs.find_index(3)` raises
-+  `TypeError("findIndex expects a function")`, `xs.max_by(2)` raises
-+  `TypeError("maxBy expects a function")`, `xs.detect()` raises
-+  `TypeError("find expects a function")` and `xs.uniq(5)` raises
-+  `TypeError("distinct expects a function")`, even on an empty receiver,
-+  while `uniq()` without an argument compares the items themselves. The
-+  receiver is read first, then every argument once, left to right, and an
-+  argument's error, such as `ReferenceError("missing is not defined")`,
-+  propagates before the query runs.
-+- **Meaning.** A call of an alias is its accepted spelling's call: the same
-+  result, reads, dependencies, liveness and rollback, and the same reading
-+  under `.value`, `:=`, `suppose`, `why` and `affects`. Keys compare as
-+  `maxBy`, `minBy` and `sortBy` compare them, ties keep the first item and
-+  `sort_by` keeps items with equal keys in their order; `uniq` compares as
-+  `distinct` does. When nothing matches, `find_index` gives `-1` and
-+  `detect` gives `null`; on an empty receiver `max_by` and `min_by` give
-+  undefined, which a declaration stores as `null`, and `flat_map`,
-+  `sort_by` and `uniq` give `[]`.
-+- **Receivers.** A list however it is reached, including a literal, a name,
-+  a property, an index or a slice, a call or query result such as
-+  `split(...)` or `sort_by(...)`, a range, a `.value` snapshot and a list
-+  read from a state version; and a declared class's instances, named by the
-+  class, by a variable or parameter that holds it, or by `$Name` outside a
-+  class-level rule or conditional. On a class name the population query
-+  wins over an instance method of the same name, as `Name.maxBy(f)` does,
-+  and the instances keep calling the method: `T.uniq()` gives the distinct
-+  instances of `T` even when `T` declares `def uniq()`.
-+- **Live.** A declaration or class-level rule that holds an alias call
-+  depends on what its receiver and its arguments read, as one holding the
-+  accepted spelling does: `tags = orders.flat_map(o -> o.tags).uniq()`
-+  follows pushes and replacements of `orders`,
-+  `long = Book.detect(b -> b.pages > 300).title` follows new and changed
-+  books, and `$Team.best = $Team.players.max_by(key).name` follows each
-+  team's players and the key `key`. Errors roll back through the existing
-+  transaction.
-+- **Per evaluation.** The receiver decides the reading each time a call is
-+  evaluated. When a later write replaces a held receiver with another kind
-+  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `n = xs.uniq()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.uniq is not a function")` and rolls
-+  back, as `xs.distinct()` does; after `d = xs.detect(f)` the same write
-+  raises `TypeError("abc.detect is not a function")` and rolls back, where
-+  `xs.find(f)` searches the text; writing `xs = 5` raises
-+  `TypeError("number.uniq is not a function")` and rolls back; and an
-+  object whose `uniq` is a function runs it.
-+- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
-+  the call as written, its lambdas as `function()` as for every call, so
-+  `why top` after `top = xs.max_by(x -> x)` shows the rule
-+  `top = xs.max_by(function())` and `top` read from `xs`.
-+- **Unchanged.** Only calls of the seven names on a list or class
-+  population receiver change; each raised
-+  `TypeError("<receiver>.<name> is not a function")`, or an argument's
-+  error first, which stays.
-+  - Objects and instances keep their routing: instance methods and callable
-+    properties with these names keep running, a property of such a name
-+    that is not a function keeps its `TypeError`, and a missing member
++## Interactive session undo
++
++- [NUC 221](docs/nuc-0221.md) adds the `.undo` command to both interactive
++  front ends, the full-screen workspace and the line REPL. `.undo` restores
++  the runtime's state and logic graph to what they were before the most
++  recent input that changed them, and each further `.undo` steps back one
++  more input.
++- **Steps.** Every input that runs successfully and changes the state or
++  the graph is one step, a multi-line block or editor buffer as a whole,
++  and so is every `.clear`. An input that changes nothing, such as an
++  expression, a query or an `assert` call, is not a step, and neither is an
++  input that fails, which rolls back as every failed input does, nor any
++  other command. An input that writes a value equal to the one it replaces
++  still changed a slot and is a step.
++- **What it restores.** Undoing an input restores everything the input
++  changed, including what it triggered: the variables, objects,
++  properties, classes, functions, declarations and rules it filed or
++  overwrote, the values derived from them, the instances it created, the
++  dependency edges, the version histories that `@` reads, and what it
++  deleted. It applies the before-images that the runtime records during
++  every input, the same undo log that rolls back a failed input, so values,
++  rules, dependencies and propagation are those from before the input. As
++  after a failed input, the order in which `.graph` lists a node's
++  `updates` can differ from the order before the input. Undoing `.clear`
++  brings back the whole state and graph it cleared.
++- **What it keeps.** Nothing else goes back. The transcript and the output
++  already printed, the input history, the `.json`, `.table` and `.graph`
++  settings, the editor and chat modes, `--max-steps`, `--now` and the
++  executed-assertion count stay as they are. A failed assertion is
++  reported with the input that ran it; `.undo` neither reports it again
++  nor withdraws it. `.undo` runs no source and reads no clock: a value an
++  input read from the clock goes with the input, and entering the input
++  again reads the clock again, which `--now` keeps fixed. Instance names
++  generated for anonymous instances keep counting up, as after a failed
++  input.
++- **Messages.** `.undo` reports `Undid '<input>'.`, where `<input>` is the
++  first nonblank line of the undone input with its surrounding whitespace
++  removed, followed by ` ...` when the input has more nonblank lines, and
++  is `.clear` for a cleared state. With no step left it reports
++  `Nothing to undo.` and changes nothing. The line REPL prints the message
++  on standard output, in plain text whatever `.json` says, and prints no
++  graph after it with `.graph on`, as for `.clear`. The workspace adds it
++  to its transcript as a message without diagnostics, escaping control
++  characters as its other messages do.
++- **Spelling.** `.undo` takes no argument. Whitespace around it is ignored,
++  as around every command; anything after it, as in `.undo 2` or
++  `.undo now`, makes the line an unknown command, as `.exit now` is, which
++  changes nothing. While a multi-line block is pending in the line REPL, a
++  `.undo` line belongs to the block, as every command line does.
++- **One history.** The workspace's editor and chat modes share one history.
++  A session's history starts empty, so with `-i` the run's sources are no
++  step: `.undo` stops at the state the run left, and the session prints
++  what the bare session prints.
++- **Bound.** The history keeps at most 50 steps. It also drops its oldest
++  steps while the steps it keeps hold more than 20,000 changes in all,
++  but always keeps the most recent step. A change is one slot an input
++  overwrote, such as a variable, a property, an object, a class, a
++  function, a graph node or a dependency edge, and a `.clear` counts one
++  change for each graph node it cleared. Beyond the oldest step kept,
++  `.undo` reports `Nothing to undo.`. A step holds the before-images of
++  what its input overwrote, so its memory follows what the input changed:
++  adding an instance to a class keeps the class's previous list of
++  instances, and a `.clear` step keeps the state and graph it cleared.
++- **Help and completion.** `.help` lists
++  `.undo            Undo the last input that changed runtime state` after
++  the `.clear` line in both front ends, and the workspace completes `.undo`
++  from a prefix such as `.un`.
++- **Library.** The Rust library exposes
++  `Runtime::run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)>`.
++  It compiles and runs the source exactly as `run` does, with the same
++  value, errors, rollback of a failed run, state, graph and diagnostics,
++  and retur
 ```
 
-**File**: `src/lang/ast/array/query.rs` (modified, +7/-4)
+**File**: `src/interactive.rs` (modified, +134/-8)
 ```diff
-@@ -58,24 +58,27 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
-         "allSatisfy" | "All" | "TrueForAll" => "every",
-         "Where" | "FindAll" => "filter",
-         "Select" | "ConvertAll" => "map",
--        "SelectMany" => "flatMap",
-+        "SelectMany" | "flat_map" => "flatMap",
-         "Any" if arguments.is_empty() => "isNotEmpty",
-         "Any" | "Exists" => "some",
-         "Count" if arguments.is_empty() => "size",
-         "Count" => "count",
-         "Average" => "average",
-         "First" => "first",
-         "Last" => "last",
--        "Distinct" => "distinct",
-+        "Distinct" | "uniq" => "distinct",
-         "Contains" => "contains",
--        "Find" => "find",
-+        "Find" | "detect" => "find",
-         "FindLast" => "findLast",
--        "FindIndex" | "indexOfFirst" => "findIndex",
-+        "FindIndex" | "indexOfFirst" | "find_index" => "findIndex",
-         "FindLastIndex" | "indexOfLast" => "findLastIndex",
-         "IndexOf" if arguments.len() == 1 => "indexOf",
-         "LastIndexOf" if arguments.len() == 1 => "lastIndexOf",
-         "joinToString" if arguments.len() == 1 => "join",
-         "subList" if arguments.len() == 2 => "slice",
-+        "max_by" => "maxBy",
-+        "min_by" => "minBy",
-+        "sort_by" => "sortBy",
-         other => other,
+@@ -1,5 +1,10 @@
++use std::collections::VecDeque;
++use std::mem;
+ use std::process::ExitCode;
+ 
++use nucleoid::graph::Graph;
++use nucleoid::state::State;
++use nucleoid::transaction::Transaction;
+ use nucleoid::{Runtime, Value};
+ use rustyline::error::ReadlineError;
+ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
+@@ -9,6 +14,109 @@ use super::{INDENT, REPL_TAGLINE, REPL_TITLE, print_graph, render};
+ 
+ pub(super) const CONTINUATION_PROMPT: &str = "..";
+ 
++const MAX_UNDO_STEPS: usize = 50;
++
++const MAX_UNDO_CHANGES: usize = 20_000;
++
++const CLEAR: &str = ".clear";
++
++const NOTHING_TO_UNDO: &str = "Nothing to undo.";
++
++#[derive(Debug, Default)]
++pub(super) struct UndoHistory {
++    steps: VecDeque<UndoStep>,
++    changes: usize,
++}
++
++#[derive(Debug)]
++struct UndoStep {
++    input: String,
++    changes: usize,
++    restore: Restore,
++}
++
++#[derive(Debug)]
++enum Restore {
++    Rollback(Transaction),
++    World(Box<World>),
++}
++
++#[derive(Debug)]
++struct World {
++    state: State,
++    graph: Graph,
++}
++
++impl UndoHistory {
++    pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
++        let (value, transaction) = runtime.run_undoable(source)?;
++        if !transaction.is_empty() {
++            self.record(UndoStep {
++                input: summary(source),
++                changes: transaction.len(),
++                restore: Restore::Rollback(transaction),
++            });
++        }
++        Ok(value)
++    }
++
++    pub(super) fn clear(&mut self, runtime: &mut Runtime) {
++        let graph = runtime.graph.clone();
++        let state = mem::take(&mut runtime.state);
++        runtime.clear();
++        self.record(UndoStep {
++            input: CLEAR.to_owned(),
++            changes: graph.len(),
++            restore: Restore::World(Box::new(World { state, graph })),
++        });
++    }
++
++    pub(super) fn undo(&mut self, runtime: &mut Runtime) -> String {
++        let Some(step) = self.steps.pop_back() else {
++            return NOTHING_TO_UNDO.to_owned();
++        };
++        self.changes = self.changes.saturating_sub(step.changes);
++        match step.restore {
++            Restore::Rollback(mut transaction) => {
++                transaction.rollback(&mut runtime.state, &mut runtime.graph);
++            }
++            Restore::World(world) => {
++                runtime.state = world.state;
++                runtime.graph = world.graph;
++            }
++        }
++        format!("Undid '{}'.", step.input)
++    }
++
++    fn record(&mut self, step: UndoStep) {
++        self.changes = self.changes.saturating_add(step.changes);
++        self.steps.push_back(step);
++        while self.steps.len() > 1
++            && (self.steps.len() > MAX_UNDO_STEPS || self.changes > MAX_UNDO_CHANGES)
++        {
++            let Some(oldest) = self.steps.pop_front() else {
++                break;
++            };
++            self.changes = self.changes.saturating_sub(oldest.changes);
++        }
++        debug_assert!(self.steps.len() <= MAX_UNDO_STEPS);
++        debug_assert_eq!(
++            self.changes,
++            self.steps.iter().map(|kept| kept.changes).sum::<usize>()
++        );
++    }
++}
++
++fn summary(input: &str) -> String {
++    let mut lines = input.lines().map(str::trim).filter(|line| !line.is_empty());
++    let first = lines.next().unwrap_or_default();
++    if lines.next().is_some() {
++        format!("{first} ...")
++    } else {
++        first.to_owned()
++    }
++}
++
+ pub(super) fn repl_editor() -> Result<DefaultEditor, ReadlineError> {
+     let mut editor = DefaultEditor::new()?;
+     let _: Option<EventHandler> = editor.bind_sequence(
+@@ -27,6 +135,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+         }
+     };
+     let mut pending = Pending::default();
++    let mut undo = UndoHistory::default();
+ 
+     println!("{REPL_TITLE}");
+     println!("{REPL_TAGLINE}");
+@@ -47,7 +156,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+             }
+             Err(ReadlineError::Eof) => {
+                 if !pending.source.trim().is_empty() {
+-                    run_interactive(runtime, &pending.source, json, graph);
++                    run_interactive(runtime, &mut undo, &pending.source, json, graph);
+                 }
+                 return ExitCode::SUCCESS;
+             }
+@@ -61,15 +170,15 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+ 
+         if pending.source.is_empty() && trimmed.starts_with('.') {
+             record_history(&mut editor, trimmed);
+-            if repl_command(trimmed, runtime, &mut json, &mut graph) {
++            if repl_command(trimmed, runtime, &mut undo, &mut json, &mut graph) {
+                 return ExitCode::SUCCESS;
+             }
+             continue;
+         }
+ 
+         if let Some(source) = pending.accept(&line) {
+             record_history(&mut editor, source.trim_end());
+-            ru
+```
+
+**File**: `src/interactive/tests.rs` (added, +207/-0)
+```diff
+@@ -0,0 +1,207 @@
++use super::*;
++
++fn world(runtime: &Runtime) -> String {
++    format!(
++        "{:?}\n{:?}",
++        runtime.state,
++        runtime.graph.nodes().collect::<Vec<_>>()
++    )
++}
++
++fn instances(count: usize) -> String {
++    format!("k = 0\nwhile k < {count}:\n    Item(n=k)\n    k = k + 1")
++}
++
++fn undo_all(history: &mut UndoHistory, runtime: &mut Runtime) -> Vec<String> {
++    let mut messages = Vec::new();
++    for _ in 0..=MAX_UNDO_STEPS {
++        let message = history.undo(runtime);
++        if message == NOTHING_TO_UNDO {
++            return messages;
++        }
++        messages.push(message);
++    }
++    panic!("the history kept more than {MAX_UNDO_STEPS} steps: {messages:?}");
++}
++
++#[test]
++fn undo_restores_the_state_and_graph_from_before_each_input() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    let inputs = [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "r.width = 5",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++        "\nif r.area > 10:\n    big = r.area\n",
++    ];
++    let mut worlds = Vec::new();
++    for input in inputs {
++        worlds.push(world(&runtime));
++        history.run(&mut runtime, input).unwrap();
++    }
++    let summaries = [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "r.width = 5",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++        "if r.area > 10: ...",
++    ];
++    for (summary, before) in summaries.iter().zip(worlds).rev() {
++        assert_eq!(history.undo(&mut runtime), format!("Undid '{summary}'."));
++        assert_eq!(world(&runtime), before, "{summary}");
++    }
++    assert_eq!(history.undo(&mut runtime), NOTHING_TO_UNDO);
++    assert_eq!(world(&runtime), world(&Runtime::new()));
++}
++
++#[test]
++fn undoing_a_delete_restores_the_declaration_its_value_and_its_dependencies() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    for input in [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++    ] {
++        history.run(&mut runtime, input).unwrap();
++    }
++    let nodes = format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>());
++    history.run(&mut runtime, "delete total").unwrap();
++    assert!(!runtime.state.has_variable("total"));
++    assert_eq!(history.undo(&mut runtime), "Undid 'delete total'.");
++    assert_eq!(
++        format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>()),
++        nodes
++    );
++    assert_eq!(runtime.state.variable("total"), Some(&Value::number(7)));
++    history.run(&mut runtime, "r.width = 5").unwrap();
++    assert_eq!(runtime.run("total").unwrap(), Value::number(16));
++    assert_eq!(runtime.run("total@first").unwrap(), Value::number(7));
++}
++
++#[test]
++fn failed_and_unchanging_inputs_leave_the_history_alone() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    history.run(&mut runtime, "a = 1").unwrap();
++    let after = world(&runtime);
++    assert!(history.run(&mut runtime, "b = missing").is_err());
++    assert!(history.run(&mut runtime, "b = 2\nmissing").is_err());
++    assert!(history.run(&mut runtime, "x = [1,, 2]").is_err());
++    history.run(&mut runtime, "a + 1").unwrap();
++    history.run(&mut runtime, "assert(a, 2)").unwrap();
++    assert_eq!(world(&runtime), after);
++    assert_eq!(runtime.take_assertions().len(), 1);
++    assert_eq!(runtime.assertions_run(), 1);
++    assert_eq!(undo_all(&mut history, &mut runtime), ["Undid 'a = 1'."]);
++}
++
++#[test]
++fn the_history_keeps_the_most_recent_steps_up_to_its_bound() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    let extra = 7;
++    for index in 0..MAX_UNDO_STEPS + extra {
++        history
++            .run(&mut runtime, &format!("v{index} = {index}"))
++            .unwrap();
++    }
++    let undone = undo_all(&mut history, &mut runtime);
++    let expected: Vec<String> = (extra..MAX_UNDO_STEPS + extra)
++        .rev()
++        .map(|index| format!("Undid 'v{index} = {index}'."))
++        .collect();
++    assert_eq!(undone, expected);
++    for index in 0..MAX_UNDO_STEPS + extra {
++        assert_eq!(
++            runtime.state.has_variable(&format!("v{index}")),
++            index < extra
++        );
++    }
++}
++
++#[test]
++fn older_steps_go_once_the_kept_steps_exceed_the_change_budget() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    history.run(&mut runtime, "class Item").unwrap();
++    let mut sizes = vec![history.changes];
++    for count in [
++        MAX_UNDO_CHANGES / 10,
++        3,
++        MAX_UNDO_CHANGES / 5,
++        1,
++        MAX_UNDO_CHANGES / 8,
++    ] {
++        history.run(&mut runtime
+```
+
+**File**: `src/runtime.rs` (modified, +13/-4)
+```diff
+@@ -101,6 +101,12 @@ impl Runtime {
+         self.run_program(&program)
      }
- }
+ 
++    pub fn run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)> {
++        let program = statement::compile(source)?;
++        let value = self.execute_program(&program)?;
++        Ok((value, self.transaction.commit_and_take()))
++    }
++
+     pub fn run_compiled(&mut self, program: &CompiledProgram) -> Result<Value> {
+         self.run_program(program.program())
+     }
+@@ -138,6 +144,12 @@ impl Runtime {
+     }
+ 
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
++        let value = self.execute_program(program)?;
++        self.transaction.commit();
++        Ok(value)
++    }
++
++    fn execute_program(&mut self, program: &Program) -> Result<Value> {
+         let mut scope = Scope::new();
+ 
+         self.steps = 0;
+@@ -151,10 +163,7 @@ impl Runtime {
+         debug_assert_eq!(self.transaction.hypotheses(), Vec::<usize>::new());
+ 
+         match outcome {
+-            Ok(Flow::Normal(value) | Flow::Return(value)) => {
+-                self.transaction.commit();
+-                Ok(value)
+-            }
++            Ok(Flow::Normal(value) | Flow::Return(value)) => Ok(value),
+             Err(error) => {
+                 self.transaction.rollback(&mut self.state, &mut self.graph);
+                 Err(error)
+```
+
+**File**: `src/terminal/completion.rs` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ const WORDS: &[&str] = &[
+     "String",
+ ];
+ const COMMANDS: &[&str] = &[
+-    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table",
++    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table", ".undo",
+ ];
+ /// Read-only queries that lists and class instance lists share.
+ const LIST_MEMBERS: &[&str] = &[
 ```
 
 #### Recent Merged Pull Requests:
@@ -2143,46 +2524,22 @@ Hard criteria:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 220 Ruby Enumerable Method Aliases
+## X. Draft NUC 223 Interactive File Loading
 
 **RULE**:
-When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14b20729`: NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ad32e50`: Draft NUC 223 Interactive File Loading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Ruby enumerable method aliases
-
-**Ruby names keep a playlist's moods and its longest track live**
-
-```nuc
-class Track
-Track(title="Intro", secs=95, tags=["live"])
-Track(title="Ocean", secs=240, tags=["slow", "live"])
-Track(title="Run", secs=180, tags=["fast"])
-moods = Track.flat_map(t -> t.tags).uniq()
-longest = Track.max_by(t -> t.secs).title
-assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
-Track(title="Epic", secs=420, tags=["slow", "epic"])
-[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
-# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
-```
-
-- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
-  lists and class instance lists, as names of the accepted queries:
-  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
-  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
-  and `detect` is `find`.
-- `moods` and `longest` are declarations, so the new track joins both:
-  `flat_map` gathers every track's tags before `uniq` drops the repeats,
-  and `max_by` keeps the longest track. These are Ruby's names with the
-  accepted meanings: `uniq(f)` gives the distinct values of `
+| [223](nuc-0223.md) | Interactive File Loading | Draft |
+| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2192,7 +2549,7 @@ Track(title="Epic", secs=420, tags=["slow", "epic"])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14b20729` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ad32e50` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

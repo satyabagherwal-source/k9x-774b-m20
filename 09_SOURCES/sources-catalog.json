@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d9aa1d6a",
+    "sourceVersion": "2ad32e50",
     "license": "Apache-2.0",
-    "contentHash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
-    "lastHarvestedAt": "2026-12-17T02:18:45.409Z",
+    "contentHash": "652b6aee1ffac49d7db9a4cc1d72afb59e46ef4d0c80567c11eb100c83c26be7",
+    "lastHarvestedAt": "2026-12-17T04:59:22.600Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -12335,8 +12335,8 @@
     "sourceUrl": "https://huggingface.co/Cactus-Compute/mirage",
     "sourceVersion": "hf-cactus-compute-mirage",
     "license": "Open-Source",
-    "contentHash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
-    "lastHarvestedAt": "2026-12-09T00:56:25.833Z",
+    "contentHash": "0e12949cdd1fbc4bff99bc3fe116aea0444b95e76cb8e88bc70cc5d054952316",
+    "lastHarvestedAt": "2026-12-17T04:59:05.701Z",
     "learningId": "learn-huggingface-cactus-compute-mirage"
   },
   "hf-conwayresearch-underdog-woof": {

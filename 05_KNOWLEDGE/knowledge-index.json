@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T04:45:39.858Z",
+  "last_updated": "2026-12-17T04:59:33.228Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37055,
+  "total_items": 37057,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "30bd0a6ab9bcb98e940be690aa00c27393e1e8273ff5eefab984021d5ef2e63f",
+      "content_hash": "de4ff8b841e1ddb35d4217cabec0e1d7dc477525b72117f56cf123ff378ae486",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:35:26.014Z"
+      "persisted_at": "2026-12-17T04:59:32.525Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c34b63413f7c767934554a0b0d41534a98f4ee4e6696d2aefa4ccc3f3e01a672",
+      "content_hash": "703be50d7f7c6e18c5d8fc01d2dcbd805af4be1db1895005726c5e706c60bae5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:35:26.463Z"
+      "persisted_at": "2026-12-17T04:59:32.898Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fb98c4726261d1051cd1295e4f13b930361128b4bbdb19ae961f26b0c19d901",
+      "content_hash": "875e23eaeb6c0dfbc120d85fc52b580639e20e0992f74558566d4cf412726795",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:35:26.865Z"
+      "persisted_at": "2026-12-17T04:59:33.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -237387,8 +237387,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "d9aa1d6a",
-      "content_hash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
+      "source_version": "2ad32e50",
+      "content_hash": "652b6aee1ffac49d7db9a4cc1d72afb59e46ef4d0c80567c11eb100c83c26be7",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238016,6 +238016,11 @@
           "number": 14518,
           "title": "Draft NUC 222 Conditional List Items and Object Entries",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14540,
+          "title": "Draft NUC 223 Interactive File Loading",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238023,7 +238028,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T02:18:44.949Z",
+      "verified_at": "2026-12-17T04:59:22.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238077,10 +238082,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d9aa1d6a",
-      "content_hash": "ad4396a911c25f528cc1613e2b873b5b4100f7d8a9d6a05d7ca2ce5fccece1c8",
+      "source_version": "2ad32e50",
+      "content_hash": "cc6679e9e86c797b480f5c67e2e109cf78f62e4ae6c11c492702a1926f778cb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:18:46.789Z"
+      "persisted_at": "2026-12-17T04:59:23.946Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239605,9 +239610,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9c0f706abd9cca1d29c65d8410bb1fa0d90b12e6b7806c46e9190edfd6bd789",
+      "content_hash": "ade83286a772d6b2652112ec51feacdd8e3d7dc158d1510a30a2cc7b0a650926",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:26:23.391Z"
+      "persisted_at": "2026-12-17T04:59:30.279Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -240176,10 +240181,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "d9aa1d6a",
-      "content_hash": "e76d4636f17873f5dd62c3f57290171688d6332bfce879e4f9e9c7b0fc80c92c",
+      "source_version": "2ad32e50",
+      "content_hash": "1b9ebd2d70ddac720a919f06cc4cb424838267ef95c2b4374ac82b9b3ce33772",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:18:46.314Z"
+      "persisted_at": "2026-12-17T04:59:23.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -240201,9 +240206,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b18a8df34a2b02408682d131fdb92f238423e13638e683933babd803cab89190",
+      "content_hash": "e398701e4232a8b0e15745e9627f6331e3babcc80830f024071fe232e4dac62d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:41:08.923Z"
+      "persisted_at": "2026-12-17T04:59:29.908Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -267060,7 +267065,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
+      "content_hash": "0e12949cdd1fbc4bff99bc3fe116aea0444b95e76cb8e88bc70cc5d054952316",
       "dossier_path": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md",
       "promoted_rules": [],
@@ -267069,7 +267074,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:56:25.353Z",
+      "verified_at": "2026-12-17T04:59:05.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267086,9 +267091,9 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "repository": "Cactus-Compute/mirage",
       "source_version": "hf-cactus-compute-mirage",
-      "content_hash": "ed95e58a58734bad17514fc6b9291c69cd314feac79ea1e27db4383efb6b0ac5",
+      "content_hash": "845ba1a072756377c70f0f49b47f57b192257942813d6ddcffc6dab76cd5810b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:56:26.237Z"
+      "persisted_at": "2026-12-17T04:59:06.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -267098,9 +267103,9 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "repository": "hf-cactus-compute-mirage-learnings",
       "source_version": "HEAD",
-      "content_hash": "a90ed18cccf6a90089807365c7592ddc09431e1d21621564a354a391f44d2f84",
+      "content_hash": "991a3176bd6575ddd667ce12e71f69f68611f661ed3e4f0120b278785fa57a2e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:56:47.395Z"
+      "persisted_at": "2026-12-17T04:59:27.662Z"
     },
     "learn-github-dicklesworthstone-destructive_command_guard": {
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
@@ -507698,37 +507703,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5S90-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B43S-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f77ab74a75ebe677513c651d6affa3d2c97c49ae4c514d9775045e45095c7571",
+      "content_hash": "0f746fa8d743ccbb9fe4c630b8251343dcd231406605ae16e1c0bb71ae825e22",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T02:35:24.614Z"
+      "persisted_at": "2026-12-17T04:59:31.338Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5S91-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B43T-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "48d4433cde97a2c6b33fda1005dcad696414d44403d1b62c58c364076d615525",
+      "content_hash": "ca8d1c099f339776f14da31518decbde854c8cfef2fd73fe3bd578289587ae51",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:35:25.122Z"
+      "persisted_at": "2026-12-17T04:59:31.740Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5S91-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B43U-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f5e423521d0cc58dcf11df67a8b93a895a49ae8d9f97d6f4b7b4e8616d6a268",
+      "content_hash": "7000dc27e34c37c28776a0b94bb14a80e185fdb0daf9572dc61760b22347aa45",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:35:25.571Z"
+      "persisted_at": "2026-12-17T04:59:32.131Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -519139,6 +519144,32 @@
       "content_hash": "b5ef8a12b800c4ee3ce9ddd4eebf5728f311d9e4ec431a322316fb96c008b10b",
       "domain_letter": "D",
       "persisted_at": "2026-12-17T04:45:37.718Z"
+    },
+    "rule-14540": {
+      "learning_id": "rule-14540",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14540,
+      "title": "Draft NUC 223 Interactive File Loading",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "2ad32e50",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:59:22.149Z"
+    },
+    "candidate_directive-draft-nuc-223-interactive-file-loading": {
+      "item_id": "candidate_directive-draft-nuc-223-interactive-file-loading",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B2P5-draft-nuc-223-interactive-file-loading.md",
+      "title": "Draft NUC 223 Interactive File Loading",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7f6c512e1172375ea93db7221bc5925d1f38fdcb4fcb1f0594174f8d1d7ad04b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T04:59:29.518Z"
     }
   },
   "ai-builder-brain": {

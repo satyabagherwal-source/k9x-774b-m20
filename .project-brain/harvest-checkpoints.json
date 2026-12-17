@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T04:45:32.642Z",
+  "last_updated": "2026-12-17T04:59:22.613Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "713e1759c99c1865ef26fadfd54ad7af353c4a41a17cf6ebd76397f97ef6eebd",
-      "verified_at": "2026-12-17T02:18:45.420Z",
+      "content_hash": "652b6aee1ffac49d7db9a4cc1d72afb59e46ef4d0c80567c11eb100c83c26be7",
+      "verified_at": "2026-12-17T04:59:22.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T02:18:45.420Z"
+      "last_updated": "2026-12-17T04:59:22.612Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -18561,14 +18561,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cactus-compute-mirage",
-      "content_hash": "c2225460bdc2858a949cfc560ec05e5c105488971f437ba944c3c641b5119586",
-      "verified_at": "2026-12-09T00:56:25.845Z",
+      "content_hash": "0e12949cdd1fbc4bff99bc3fe116aea0444b95e76cb8e88bc70cc5d054952316",
+      "verified_at": "2026-12-17T04:59:05.720Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:56:25.845Z"
+      "last_updated": "2026-12-17T04:59:05.720Z"
     },
     "ConwayResearch/Underdog-Woof": {
       "repository": "ConwayResearch/Underdog-Woof",

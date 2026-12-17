@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T04:45:39.576Z",
+  "last_updated": "2026-12-17T04:59:32.525Z",
   "total_records": 4257,
   "domains": {
     "A": {
@@ -10027,8 +10027,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "30bd0a6ab9bcb98e940be690aa00c27393e1e8273ff5eefab984021d5ef2e63f",
-      "created_at": "2026-12-17T02:35:26.014Z"
+      "content_hash": "de4ff8b841e1ddb35d4217cabec0e1d7dc477525b72117f56cf123ff378ae486",
+      "created_at": "2026-12-17T04:59:32.525Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -18020,8 +18020,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "e76d4636f17873f5dd62c3f57290171688d6332bfce879e4f9e9c7b0fc80c92c",
-      "created_at": "2026-12-17T02:18:46.314Z"
+      "content_hash": "1b9ebd2d70ddac720a919f06cc4cb424838267ef95c2b4374ac82b9b3ce33772",
+      "created_at": "2026-12-17T04:59:23.484Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18080,8 +18080,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "b18a8df34a2b02408682d131fdb92f238423e13638e683933babd803cab89190",
-      "created_at": "2026-12-16T22:41:08.923Z"
+      "content_hash": "e398701e4232a8b0e15745e9627f6331e3babcc80830f024071fe232e4dac62d",
+      "created_at": "2026-12-17T04:59:29.908Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -24670,8 +24670,8 @@
       "title": "Research & Knowledge Intelligence: Cactus-Compute/mirage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-research-knowledge-intelligence-cactus-compute-mirage-c.md",
       "repository": "Cactus-Compute/mirage",
-      "content_hash": "ed95e58a58734bad17514fc6b9291c69cd314feac79ea1e27db4383efb6b0ac5",
-      "created_at": "2026-12-09T00:56:26.237Z"
+      "content_hash": "845ba1a072756377c70f0f49b47f57b192257942813d6ddcffc6dab76cd5810b",
+      "created_at": "2026-12-17T04:59:06.205Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-mirage-learnings-core-invarian",
@@ -24679,8 +24679,8 @@
       "title": "Research & Knowledge Intelligence: hf-cactus-compute-mirage-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cactus-compute-mirage-learnings-research-knowledge-intelligence-hf-cactus-com.md",
       "repository": "hf-cactus-compute-mirage-learnings",
-      "content_hash": "a90ed18cccf6a90089807365c7592ddc09431e1d21621564a354a391f44d2f84",
-      "created_at": "2026-12-09T00:56:47.395Z"
+      "content_hash": "991a3176bd6575ddd667ce12e71f69f68611f661ed3e4f0120b278785fa57a2e",
+      "created_at": "2026-12-17T04:59:27.662Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-core-invar",

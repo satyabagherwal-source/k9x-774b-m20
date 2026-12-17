@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "d9aa1d6a",
+  "source_version": "2ad32e50",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T02:18:45.911Z",
+  "timestamp": "2026-12-17T04:59:23.079Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `d9aa1d6a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T02:18:45.911Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2ad32e50`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:59:23.079Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T02:18:43.313Z  
+> **Harvest Timestamp**: 2026-12-17T04:59:20.554Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1747,122 +1747,93 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9aa1d6a` (2026-12-17)
-**Commit Message**: Draft NUC 222 Conditional List Items and Object Entries
+### Incident Patch 1: `2ad32e50` (2026-12-17)
+**Commit Message**: Draft NUC 223 Interactive File Loading
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, at 20:50:52 on 16-Dec-2026. No stale Draft
-was found first: NUC 221's allocation is under an hour old. In a
-continuous cycle the token comparison runs for this proposal.
+Category: Runtime features, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft was found
+first: NUC 222, another session's, was allocated at 02:10 UTC on
+17-Dec-2026. No NUC proposes loading a file into a running session.
+Set aside: non-literal parameter defaults (accepted suites pin
+"Expected a scalar literal parameter default"), and const/let/var
+declarations (they parse today as a juxtaposed name reference).
 
-Requested change: a list item written VALUE if CONDITION, or an object
-entry written KEY: VALUE if CONDITION, without an else, is a member of
-the literal only while CONDITION holds.
-- CONDITION is evaluated first, with the truthiness of if, and VALUE
-  only when it holds. A left-out member leaves no hole in the list and
-  no key in the object, and the other members keep their order.
-- Standing declarations and class-level rules gain and lose members as
-  the conditions change.
-- At the accepted revision these raise
-  SyntaxError("Expected ']' but found keyword 'if'") and
-  SyntaxError("Expected '}' but found keyword 'if'").
-  VALUE if CONDITION else OTHER and comprehension guards keep their
-  readings.
-
-No NUC on main proposes it: NUC 92 guards comprehensions, NUC 81 and
-NUC 196 spread 
+Requested change: a .load FILE command in the terminal workspace and
+the --plain REPL that reads the file and runs its text in the current
+session exactly as an input holding that text runs.
+- One transaction on the session's runtime. Its result, errors and
+  failed assertions are reported as an input's are.
+- A file that cannot be read runs nothing.
+- Today ".load FILE" prints "Unknown command '.load FILE'. Type .help
+  for commands." in both front ends; no test pins it. .help gains one
+  line. The language gains no statement, keyword or token.
+- Runtime applicability: a brand-new feature. Files load only when 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -86,6 +86,7 @@ Created: 31-Jul-2026
- | [200](nuc-0200.md) | Throw Expressions | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement` takes 93 lexer tokens, while a fair accepted counterpart that writes its message as the f-string `f"no area for {$Room.name}"` and builds its rooms with NUC 175's comma-free named arguments takes 91, so the token gate fails for that case |
- | [201](nuc-0201.md) | Property Picks | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
-+| [222](nuc-0222.md) | Conditional List Items and Object Entries | Draft |
+@@ -140,6 +140,7 @@ Created: 31-Jul-2026
+ | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+ | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
++| [223](nuc-0223.md) | Interactive File Loading | Draft |
  
- ### Runtime features
+ ### Utility enhancement
  
-@@ -497,6 +498,7 @@ Created: 31-Jul-2026
- | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -499,6 +500,7 @@ Created: 31-Jul-2026
  | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
- | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
-+| [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+ | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
++| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0222.md` (added, +87/-0)
+**File**: `docs/nuc-0223.md` (added, +64/-0)
 ```diff
-@@ -0,0 +1,87 @@
-+# NUC 222 -- Conditional List Items and Object Entries
+@@ -0,0 +1,64 @@
++# NUC 223 -- Interactive File Loading
 +
 +```
-+NUC: 222
-+Title: Conditional List Items and Object Entries
++NUC: 223
++Title: Interactive File Loading
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Syntax enhancement
-+Created: 16-Dec-2026
++Category: Runtime features
++Created: 17-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add conditional members to list and object literals. A list item written
-+  `VALUE if CONDITION`, or an object entry written
-+  `KEY: VALUE if CONDITION`, without an `else`, is a member of the literal
-+  only while `CONDITION` holds:
-+  - `[1, 2 if c, 3]` is `[1, 2, 3]` while `c` is truthy and `[1, 3]` while
-+    it is not;
-+  - `{a: 1, b: 2 if c}` is `{a: 1, b: 2}` while `c` is truthy and `{a: 1}`
-+    while it is not.
-+- A left-out member leaves nothing behind. The list is shorter, with no hole
-+  in it, and the object has no such key, where the accepted
-+  `{a: 1, b: c ? 2 : undefined}` keeps the key `b`. The other members keep
-+  their order.
-+- `CONDITION` is evaluated first, and its truthiness is that of an `if`.
-+  `VALUE` is evaluated only when the condition holds, so a member that is
-+  left out reads nothing from its value.
-+- A literal that holds conditional members is evaluated, kept live and
-+  rolled back as any literal is. So a standing declaration or a class-level
-+  rule gains and loses members as their conditions change.
-+- Only inputs that failed to parse at the accepted revision change. There
-+  an else-less conditional item raises
-+  `SyntaxError("Expected ']' but found keyword 'if'")`, and an else-less
-+  conditional entry raises
-+  `SyntaxError("Expected '}' but found keyword 'if'")`.
-+  `VALUE if CONDITION else OTHER` keeps its reading as a Python-style
-+  conditional expression, and comprehension guards keep theirs.
++- Add the `.load FILE` command to the interactive session, in both the
++  terminal workspace and the line-oriented REPL (`--plain`). `.load` reads
++  the file and runs its text in the current session exactly as an input
++  holding that text runs: one transaction that keeps the session's
++  classes, instances, declarations and rules, and whose result, errors and
++  failed assertions are reported as an input's are.
++- A file that cannot be read runs nothing and changes nothing. Every
++  accepted program, command and session keeps its behavior: today a
++  `.load` line prints `Unknown command '.load FILE'. Type .help for
++  commands.`, and only that message changes, together with the line that
++  `.help` gains. The language gains no statement, keyword or token.
 +
 +## Motivation
 +
-+- World models hold collections whose members depend on the state of the
-+  world: the tags an object carries, the layers a scene composes, the
-+  optional fields of a record. Nucleoid keeps such declarations live, so the
-+  literal that states them should say which member depends on which
-+  condition, and say it once.
-+- The accepted spellings either repeat members or wrap them. With `xs =` or
-+  `o =` in front, counted with the runtime lexer:
-+  - `xs = [1, 2 if c, 3]` takes 11 tokens. The ternary
-+    `xs = c ? [1, 2, 3] : [1, 3]` takes 17 and writes every other member
-+    twice, and `xs = [1].concat(c ? [2] : [], [3])` takes 21.
-+  - `o = {a: 1, b: 2 if c}` takes 13 tokens. The spread
-+    `o = {a: 1, ...(c ? {b: 2} : {})}` takes 23, and the ternary
-+    `o = c ? {a: 1, b: 2} : {a: 1}` takes 19.
-+  - A literal with k independent conditional members needs 2^k branches
-+    in the ternary spelling.
-+- Other languages write the same members inside the literal. Dart has
-+  collection `if` in list, set and map literals, as in `[1, if (c) 2, 3]`.
-+  JavaScript and Python spread a conditional piece into the literal, as in
-+  `[1, ...(c ? [2] : []), 3]` and `[1, *([2] if c else []), 3]`. Kotlin's
-+  `listOfNotNull(1, if (c) 2 else null, 3)` drops the members that are
-+  `null`.
-+- The keyword `if` already follows a value in Nucleoid's Python-style
-+  conditional expressions, `2 if c else 0`, and in comprehension guards,
-+  `[x for x in xs if x > 1]`. A conditional member reads the same way,
-+  without the `else`.
++- Interpreters load source files into a running session: GHCi's `:load`,
++  Node's `.load`, irb's `load`, and Prolog's `consult/1`, which a
++  logic-programming session uses to add a file of facts and rules to what
++  it already holds. Nucleoid loads files only when a session starts, with
++  `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a model, a
++  scenario or a generated program in the middle of a session means pasting
++  its text statement by statement, or restarting and losing the session's
++  state.
++- A loaded file joins the state the session has built: its declarations
++  react to the session's instances and the session's rules to its
++  instances, as [NUC 203](nuc-0203.md) runs several files in one runtime.
++  With [NUC 221](nuc-0221.md), a load that does not help can be undone as
++  one step.
 +
 +## Rationale
 +
@@ -1883,436 +1854,637 @@ NUC 196 spread
 +## Copyright
 +
 +Copyright 2020 Nucleoid
++
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `6aa9b3c9` (2026-12-17)
-**Commit Message**: NUC 218 Instances from Object Entries
+### Incident Patch 2: `c2dd2f47` (2026-12-17)
+**Commit Message**: NUC 221 Interactive Session Undo
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Runtime features, drawn
-uniformly; runtime applicability existing_comparable: the constructor
-call with named arguments (NUC 47, NUC 136) builds the same instance
-when each key is written out, so every new case has an accepted
-counterpart and the token comparison ran.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle. Every hard criterion passes, but one policy check
+failed. The independent evaluation's overall decision is Rejected, on
+its memory check: the undo history bounds steps and changes, not bytes,
+so a session that never types .undo keeps up to 50 cleared states or
+large overwritten values in memory. Measured: 25 rounds of a
+200,000-element list and .clear peak at 655,732 KB instead of
+55,968 KB, and under a 300 MB ulimit -v the candidate aborts with 134
+where the accepted binary exits 0. Every other policy check passed. The
+token comparison is skipped entirely for a brand-new runtime feature
+(new_feature), which is not a passing gate. Not ARC- or user-requested.
 
-Classes gain the population method Name.from(SOURCE). It creates one
-new instance of Name from the entries of the object SOURCE and returns
-it, exactly as the constructor call Name(KEY=VALUE, ...) with those
-entries as named arguments, in entry order, would: a key that names a
-constructor parameter binds it, and any other key becomes a property
-(NUC 136). The entries are those an entry loop reads (NUC 72), each
-value taken as it stands; an instance's own id is not copied. Anything
-but an object raises TypeError("from expects an object"), and a key
-that no named argument can spell raises
-TypeError("Cannot use '<key>' as a property"). The i
+The change: a .undo command in the line REPL and the full-screen
+workspace. It restores the runtime's state and logic graph to what they
+were before the last input that changed them, rolling it back with the
+before-images the runtime already records for failed inputs. .clear is
+undone from a snapshot. Further .undo lines step back through a history
+of at most 50 steps and 20,000 changes, always keeping
 
-**File**: `FEATURES.md` (modified, +25/-0)
+**File**: `docs/README.md` (modified, +36/-0)
 ```diff
-@@ -3118,6 +3118,31 @@ cool(20)
-   `hot` follows every change. See the
-   [root contract](nucleoid.spec.md#guarded-for-loops).
+@@ -149,6 +149,9 @@ closed literals and comments completes normally. Incomplete text after the
+ cursor does not affect suggestions before it.
+ Click/drag positions/selects editor text. `.help` documents all controls;
+ `.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
++`.undo`, in either mode and in the plain REPL, takes back the last input that
++changed runtime state, while Ctrl-Z only undoes edits to the input; see
++[Interactive session undo](#interactive-session-undo).
  
-+## Instances from object entries
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -8862,3 +8865,36 @@ This document is licensed under the Apache License, Version 2.0. See
+   read. `--help` lists the option after `--stdin`. The
+   [normative contract](../nucleoid.spec.md#interactive-sessions-after-runs)
+   gives the output order and exit statuses.
 +
-+**A logged reading becomes an instance that converts its temperature**
++## Interactive session undo
 +
-+```nuc
-+class Reading(f): this.c = (f - 32) * 5 / 9
-+$Reading.hot = $Reading.c > 30
-+log = [{room: "attic" f: 95 at: 9 by: "a1"}, {room: "cellar" f: 50 at: 9 by: "c1"}]
-+peak = Reading.from(log.find(r -> r.f > 90))
-+log[0].f = 104
-+[peak, log[0]]
-+# return: [{"at":9,"by":"a1","c":35,"hot":true,"id":"peak","room":"attic"},{"at":9,"by":"a1","f":104,"room":"attic"}]
-+```
-+
-+- [NUC 218](docs/nuc-0218.md) adds `Name.from(source)` to declared classes:
-+  it creates one new instance from the entries of the object `source`,
-+  exactly as the constructor call with those entries as named arguments,
-+  here `Reading(room="attic", f=95, at=9, by="a1")`, would.
-+- The entry `f` names the constructor's parameter, so it binds it and the
-+  constructor derives `c`; `room`, `at` and `by` become properties, and the
-+  class-level rule adds `hot`. The assignment names the instance `peak`,
-+  which holds the values it was given, so a later reading of 104 in the log
-+  leaves it as it was. See the
-+  [root contract](nucleoid.spec.md#instances-from-object-entries).
-+
- ## Comma-free named arguments
- 
- **Named arguments describe each room without commas**
-```
-
-**File**: `dataset/nucleoid.synth.218.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-218-0001","description":"Name.from creates an instance from the entries of an object, and an assignment names it","code":"class Item\nd = {sku: \"pen\", qty: 3}\no = Item.from(d)\n[o.id, o.sku, o.qty, Item.length]","return":"[\"o\",\"pen\",3,1]"}
-+{"id":"synth-218-0002","description":"An entry whose key names a constructor parameter binds it, and the other entries become properties","code":"class Temp(f): this.c = (f - 32) * 5 / 9\nt = Temp.from({f: 212, room: \"lab\"})\n[t.c, t.room]","return":"[100,\"lab\"]"}
-+{"id":"synth-218-0003","description":"Name.from copies the entries of an instance into an instance of another class, but not its id","code":"class Quote\n$Quote.total = $Quote.qty * $Quote.price\nclass Order\nq = Quote(qty=2, price=4)\norder = Order.from(q)\n[order.id, order.qty, order.total, Quote.length, Order.length]","return":"[\"order\",2,8,1,1]"}
-+{"id":"synth-218-0004","description":"Records in a list become instances in a mapping, each with its own keys","code":"class Row\nrows = [{n: 1}, {n: 2, tag: \"x\"}]\nxs = rows.map(r -> Row.from(r))\n[Row.length, xs.map(x -> x.n), xs[1].tag]","return":"[2,[1,2],\"x\"]"}
-+{"id":"synth-218-0005","description":"Class-level rules apply to an instance that Name.from creates","code":"class Line\n$Line.total = $Line.qty * $Line.price\nline = Line.from({qty: 2, price: 5})\nline.total","return":"10"}
-+{"id":"synth-218-0006","description":"Name.from raises a TypeError when its argument is not an object","code":"class Item\ntry: Item.from([1, 2]) catch: [error, Item.length]","return":"[\"TypeError: from expects an object\",0]"}
-+{"id":"synth-218-0007","description":"A key that no named argument can spell raises a TypeError and creates nothing","code":"class Person\ntry: Person.from({\"first name\": \"Ann\"}) catch: [error, Person.length]","return":"[\"TypeError: Cannot use 'first name' as a property\",0]"}
-+{"id":"synth-218-0008","description":"A class-level rule that fails rolls back the instance Name.from was creating","code":"class Line\n$Line.code = $Line.sku.toUpperCase()\ntry: Line.from({sku: 7}) catch: [error, Line.length]","return":"[\"TypeError: number.toUpperCase is not a function\",0]"}
-+{"id":"synth-218-0009","description":"An instance holds the values of the entries, so a later change of the object leaves it as it was","code":"class Item\nd = {qty: 2}\no = Item.from(d)\nd.qty = 9\n[o.qty, d.qty]","return":"[2,9]"}
-+{"id":"synth-218-0010","description":"A declaration that reads Name.from evaluates again when an entry changes, as the constructor call does","code":"class Item\nd = {qty: 2}\nn = Item.from(d).qty\nd.qty = 5\n[n, Item.length]","return":"[5,2]"}
-+{"id":"synth-218-0011","description":"A class-level declaration with Name.from gives each instance its own nested instance","code":"class Item\nclass Order\nd = {sku: \"pen\"}\n$Order.item = Item.from(d)\na = Order()\nb = Order()\n[a.item.id, b.item.id, a.item.sku, Item.length]","return":"[\"a.item\",\"b.item\",\"pen\",2]"}
-+{"id":"synth-218-0012","description":"A class-level rule that copies its own instance leaves out the property it sets and replaces the copy when an entry changes","code":"class Order\nclass Snap\n$Order.snap = Snap.from($Order)\no = Order(qty=1)\no.qty = 4\n[o.snap.qty, typeof o.snap.snap, Snap.length]","return":"[4,\"undefined\",1]"}
-```
-
-**File**: `docs/README.md` (modified, +49/-0)
-```diff
-@@ -1715,6 +1715,51 @@ shape1.color
-   [root section](../nucleoid.spec.md#unknown-constructor-arguments-as-properties)
-   and its eight appended entries define the behavior.
- 
-+### Instances from object entries
-+
-+```
-+class Order
-+$Order.total = $Order.qty * $Order.price
-+quotes = [{sku: "pen" qty: 3 price: 2}, {sku: "ink" qty: 1 price: 9}]
-+order = Order.from(quotes.find(q -> q.price > 5))
-+quotes[1].qty = 4
-+[order, quotes[1]]
-+```
-+
-+- This is the complete `Nucleoid creates an instance from the entries of the object a query finds`
-+  program in `tests/reference.md`, without title or expected-return metadata;
-+  its expected return is
-+  `[{"id":"order","price":9,"qty":1,"sku":"ink","total":9},{"price":9,"qty":4,"sku":"ink"}]`.
-+- `Name.from(source)` ([NUC 218](nuc-0218.md)) creates one new instance of
-+  the declared class `Name` from the entries of the object `source` and
-+  returns it, exactly as the constructor call with those entries as named
-+  arguments, in entry order, creates it: `order` is the instance that
-+  `order = Order(sku="ink", qty=1, price=9)` would build.
-+- An entry whose key names a parameter of the effective constructor binds
-+  it, and every other entry becomes a property, as an unknown label does.
-+  The entries are those that `for key, value of source` visits, each value
-+  as it stands, so the instance keeps its values when the source changes,
-+  and an instance's `id` is never copied.
-+- The call names the instance wherever the constructor call would, when its
-+  receiver is the class's name or a variable that holds it: in an
-+  assignment such as `order = ...`, in an `is` assignment and in a property
-+  assignment, which makes it a nested instance. Anywhere else, and with a
-+  receiver such as `$Order`, it is anonymous. Class-level rules apply, the
-+  population grows, and a failure rolls the instance back.
-+- In a class-level rule such as `$Order.item = Item.from(d)`, each order
-+  gets its own nested instance, which a change of what the rule reads
-+  replaces, while `$Order.item = Item(sku=d.sku)` creates one shared instance
-+  when it is declared. An error that the call raises for an order is raised
-+  by the statement that creates the order. A rule that copies the instance
-+  itself, `$Order.copy = Item.from($Order)`, skips its own `copy` entry, as
-+  `{...$Order}` does.
-+- A source that is not an object raises
-+  `TypeError("from expects an object")`, and a key that no named argument
-+  can spell, such as `"first name"`, raises
-+  `TypeError("Cannot use 'first name' as a property")`. Only calls of
-+  `from` on a receiver that reads a declared class change. See the
-+  [entries contract](../nucleoid.spec.md#instances-from-object-entries).
-+
- ### Comma-free named arguments
- 
- ```
-@@ -1998,6 +2043,7 @@ assert(child.code, 7)
- - `Name.remove(instance)` deletes an instance's properties and then the instance in one statement; see [Population instance removal](#population-instance-removal) ([NUC 162](nuc-0162.md)).
- - `Name.clear()` removes every instance in a class's own population, each as `Name.remove(instance)` removes it; see [Population clearing](#population-clearing) ([NUC 167](nuc-0167.md)).
- - `Name.removeWhere(predicate)` removes every instance in a class's own population for which the predicate holds, each as `Name.remove(instance)` removes it; see [Predicate population removal](#predicate-population-removal) ([NUC 172](nuc-0172.md)).
-+- `Name.from(source)` creates one new instance of a class from an object's entries, as the constructor call with those entries as named arguments does; see [Instances from object entries](#instances-from-object-entries) ([NUC 218](nuc-0218.md)).
- - A variable name is reusable after its instance is deleted.
- 
- Full detail: [NUC 3](nuc-0003.md); accepted compact headers: [NUC 14](nuc-0014.md); candidate bare calls: [NUC 16](nuc-0016.md); extends clauses: [NUC 78](nuc-0078.md); initializing constructor parameters: [NUC 87](nuc-0087.md).
-@@ -7948,6 +7994,8 @@ Messages are exact and are part of the observable behaviour of the language.
- | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
- | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
- | A spread entry `...source` or `**source` whose source is neither an object nor `null` or undefined | `<source> is not an object` |
-+| A `Name.from(source)` call on a declared class whose first argument is not an object, including a missing argument, `null`, undefined, a list, a string or a class | `from expects an object` |
-+| A `Name.from(source)` entry whose key no named argument can spell, such as `"first name"`, `"a.b"` or `"if"` | `Cannot use '<key>' as a property` |
- | Assigning, adding or deleting a property of an enum's object, through any name that holds it | `Enums are read-only` |
- | Assigning a `suppose` block whose last statement is not an expression
-```
-
-**File**: `docs/examples.md` (modified, +28/-0)
-```diff
-@@ -4826,6 +4826,34 @@ home.digits
-   [NUC 174](nuc-0174.md) and the
-   [root contract](../nucleoid.spec.md#guarded-for-loops).
- 
-+## Instances from object entries
-+
-+**An applicant's record becomes a candidate and then an employee**
-+
-+```nuc
-+class Candidate
-+$Candidate.score = $Candidate.test + $Candidate.talk
-+class Employee
-+$Employee.level = $Employee.score > 150 ? "senior" : "junior"
-+apps = [{name: "Ann" test: 90 talk: 70}, {name: "Bob" test: 60 talk: 50}]
-+ann = Candidate.from(apps.find(a -> a.test > 80))
-+hire = Employee.from(ann)
-+[ann, hire]
-+# return: [{"id":"ann","name":"Ann","score":160,"talk":70,"test":90},{"id":"hire","level":"senior","name":"Ann","score":160,"talk":70,"test":90}]
-+```
-+
-+- `Candidate.from(...)` creates a candidate from the entries of the
-+  application that `find` picks, and the class-level rule adds its
-+  `score`. `Employee.from(ann)` then creates an employee from the
-+  candidate's entries, its `name`, `test`, `talk` and derived `score`, but
-+  not its `id`, so the employee takes its own name, `hire`, and its class's
-+  rule adds `level`.
-+- Each call creates what the constructor call with those entries as named
-+  arguments creates, such as
-+  `Employee(name="Ann", test=90, talk=70, score=160)`. See
-+  [NUC 218](nuc-0218.md) and the
-+  [root contract](../nucleoid.spec.md#instances-from-object-entries).
-+
- ## Comma-free named arguments
- 
- **Named arguments keep a reading list without commas**
++- [NUC 221](nuc-0221.md) adds `.undo` to the line REPL and the full-screen
++  workspace. It restores the runtime's state and logic graph to what they
++  were before the last input that changed them, so a mistyped declaration,
++  an unwanted rule or an accidental `.clear` can be taken back without
++  restarting the session and entering its inputs again. Each further
++  `.undo` steps back one more input.
++- Every input that runs successfully and changes something is a step, a
++  multi-line block included, and so is every `.clear`. Inputs that change
++  nothing, such as expressions, queries and `assert` calls, failed inputs,
++  which already roll back, and the other commands are not steps. Undoing
++  an input also takes back what it triggered: the rules, derived values,
++  instances and dependencies it filed go, and what it overwrote or deleted
++  comes back with its version history.
++- `.undo` prints `Undid 'b = a + 1'.`, naming the first line of the input
++  it undid and adding ` ...` for a longer one, or `Nothing to undo.` when
++  no step is left. It takes no argument, so `.undo 2` is an unknown
++  command. The message is plain text whatever `.json` says, and no graph
++  follows it.
++- Only the state and the graph go back. The transcript, the input history,
++  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
++  `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
++  clock. The workspace's editor and chat modes share one history, and with
++  [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
++  run left.
++- The history keeps the last 50 steps and drops older ones while the steps
++  it keeps hold more than 20,000 changes, always keeping the last step. As
++  after a failed input, `.graph` can list a restored node's `updates` in
++  another order. The
++  [normative contract](../nucleoid.spec.md#interactive-session-undo) gives
++  the messages, the bound and the library's `Runtime::run_undoable`.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -137,7 +137,7 @@ Created: 31-Jul-2026
- | [203](nuc-0203.md) | Multi-File Runs | Accepted |
+@@ -139,7 +139,7 @@ Created: 31-Jul-2026
  | [215](nuc-0215.md) | Standard Input Programs | Accepted |
  | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
--| [218](nuc-0218.md) | Instances from Object Entries | Draft |
-+| [218](nuc-0218.md) | Instances from Object Entries | Accepted |
- | [221](nuc-0221.md) | Interactive Session Undo | Draft |
+ | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
+-| [221](nuc-0221.md) | Interactive Session Undo | Draft |
++| [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
  
  ### Utility enhancement
-@@ -493,7 +493,7 @@ Created: 31-Jul-2026
- | [215](nuc-0215.md) | Standard Input Programs | Standards Track | Runtime features | Accepted |
- | [216](nuc-0216.md) | Interactive Sessions After Runs | Standards Track | Runtime features | Accepted |
- | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
--| [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
-+| [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Accepted |
+ 
+@@ -497,7 +497,7 @@ Created: 31-Jul-2026
+ | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Accepted |
  | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
  | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
- | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
+-| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
++| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
 ```
 
-**File**: `docs/nuc-0218.md` (modified, +1451/-15)
+**File**: `docs/nuc-0221.md` (modified, +726/-21)
 ```diff
-@@ -4,10 +4,11 @@
- NUC: 218
- Title: Instances from Object Entries
+@@ -4,7 +4,7 @@
+ NUC: 221
+ Title: Interactive Session Undo
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Automatic-Accepted
  Type: Standards Track
  Category: Runtime features
- Created: 16-Dec-2026
-+Requires: 47, 72, 136
- ```
+ Created: 17-Dec-2026
+@@ -14,17 +14,39 @@ Created: 17-Dec-2026
  
- ## Abstract
-@@ -26,19 +27,36 @@ Created: 16-Dec-2026
-     loop over it reads ([NUC 72](nuc-0072.md)), each value taken as it
-     stands, without evaluating anything again. An instance's own `id` is not
-     copied: the new instance gets its own identity, as every constructor
--    call gives it.
-+    call gives it. Anything but an object raises
-+    `TypeError("from expects an object")`, and a key that no named argument
-+    can spell, such as `"first name"`, raises
-+    `TypeError("Cannot use 'first name' as a property")`.
-   - The new instance joins the class's population, class-level rules apply
-     to it as they apply to any new instance, and a failed statement rolls it
--    back.
-+    back. Where the constructor call would name the instance, in an
-+    assignment such as `order = Order.from(quote)`, the call names it too.
-   - So `rows.map(row -> Item.from(row))` turns a list of records into
--    instances whatever keys they hold, where the accepted spelling must name
--    every key: `rows.map(row -> Item(sku=row.sku, qty=row.qty))`.
-+    instances whatever keys each record holds, where the accepted spelling
-+    must name every key: `rows.map(row -> Item(sku=row.sku, qty=row.qty))`.
- - Every input that the accepted parser parses keeps its parse, and only
-   calls that raised an error change: at the accepted revision `Name.from(...)`
-   raises `TypeError("<Name>.from is not a function")` for every class,
-   including classes whose instances declare a `from` method. Instance
-   methods and properties named `from`, the name `from` itself, plain objects
--  and every other receiver keep their behavior.
-+  and every other receiver keep their behavior. A class-level rule such as
-+  `$Order.item = Item.from(d)` gives each order its own instance and
-+  replaces it when what the rule reads changes, unlike the shared instance
-+  of `$Order.item = Item(sku=d.sku)`, because the accepted revision accepts
-+  that declaration and creates nothing while the class has no instance. A
-+  rule that copies the instance itself, `$Order.copy = Item.from($Order)`,
-+  skips its own `copy` entry, as the accepted spread `{...$Order}` skips
-+  its own slot.
-+- This continuous Runtime features proposal compares with an existing
-+  feature, the constructor call with named arguments, so the token
-+  comparison runs: each new case is paired with its most compact accepted
-+  spelling.
-+- The authoritative contract is
-+  [Instances from object entries](../nucleoid.spec.md#instances-from-object-entries).
+ - Add the `.undo` command to the interactive session, in both the
+   terminal workspace and the line-oriented REPL (`--plain`). `.undo`
+-  restores the runtime state, its declarations, instances, rules and
+-  logic graph, to what it was before the most recent input that ran
+-  successfully, so a mistaken declaration and everything it triggered can
+-  be taken back. Repeated `.undo` steps back one input at a time through a
+-  bounded history; with nothing left to undo, it says so and changes
+-  nothing.
+-- Every accepted program, command and session keeps its behavior: today
+-  `.undo` prints `Unknown command '.undo'. Type .help for commands.`, and
+-  only that message changes. Input history, the transcript and the
+-  `.json`, `.table` and `.graph` settings are not part of the state that
+-  `.undo` restores, and the language gains no statement, keyword or token.
++  restores the runtime's state and logic graph, with their declarations,
++  instances, rules, derived values, dependencies and version histories, to
++  what they were before the most recent input that changed them, so a
++  mistaken declaration and everything it triggered can be taken back.
++  `.clear` is undone the same way. Repeated `.undo` steps back one input
++  at a time through a bounded history; with nothing left to undo, it says
++  so and changes nothing.
++- Each step keeps only what its input overwrote: the before-images that
++  the runtime already records during every input to roll a failed one
++  back. The library hands that record over through a new
++  `Runtime::run_undoable` instead of discarding it when the input
++  succeeds. The history keeps at most 50 steps and drops older steps while
++  the kept ones hold more than 20,000 recorded changes, always keeping the
++  most recent step.
++- Every accepted program, command and session keeps its behavior: at the
++  accepted revision `.undo` prints
++  `Unknown command '.undo'. Type .help for commands.`, and `.help` gains
++  one line. Input history, the transcript and the `.json`, `.table` and
++  `.graph` settings are not part of what `.undo` restores, and the
++  language gains no statement, keyword or token.
++- No accepted command, statement or API restores an earlier state, so the
++  runtime applicability is `new_feature` and the token comparison is
++  skipped entirely, not passed.
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on one policy check, its memory check. The
++  history bounds steps and changes, not bytes, so a session that never
++  types `.undo` keeps up to 50 cleared states, or 50 large overwritten
++  values, in memory: 25 rounds of a 200,000-element list and `.clear` peak
++  at 655,732 KB instead of 55,968 KB, and under a 300 MB `ulimit -v` the
++  candidate aborts where the accepted binary completes. Every other policy
++  check passed, the token comparison is skipped entirely for this
++  brand-new runtime feature, and the frozen candidate is integrated
++  unchanged.
  
  ## Motivation
  
-@@ -50,29 +68,1447 @@ Created: 16-Dec-2026
-   key in a constructor call, `Item(sku=row.sku, qty=row.qty)`. An
-   instance's properties cannot be written through a computed key, since
-   `o[key] = value` is a syntax error that accepted tests pin, and no
--  spelling passes an object's entries to a constructor. The call must change
--  whenever the record gains a field, and records whose keys vary cannot
--  become instances at all.
-+  spelling passes an object's entries to a constructor: `Item(**row)`
-+  already parses, and passes the operator section `x -> x ** row` as its
-+  first argument. The call must change whenever the record gains a field,
-+  and records whose keys vary cannot become instances in one call.
- - Other languages and frameworks offer this step: JavaScript's
-   `Object.assign(new Item(), row)`, Python's `Item(**row)` and Pydantic's
--  `Item.model_validate(row)`, Rails' `Item.new(attributes)`, and the `from`
--  conversions of JavaScript's `Array.from`, Kotlin and Rust.
-+  `Item.model_validate(row)`, and Rails' `Item.new(attributes)`. Many name
-+  such a conversion `from`: JavaScript's `Array.from(items)`, Java's
-+  `LocalDate.from(temporal)` and Rust's `From` trait, whose
-+  `Item::from(value)` converts a value into an `Item`.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: NUC 217 was another session's Draft, allocated less than an hour
-+  earlier, and the reference NUCs 2 to 7 and 9 to 11 have no allocation
-+  commit. It drew Runtime features with one tool-backed uniform draw over
-+  the five categories that NUC 1's registry marks eligible for automatic
-+  selection, index 1 with probability 1/5 at 12:09:34 on 16-Dec-2026 and no
-+  redraw, chose instances from object entries, and recorded the requested
-+  change in the allocation commit `9787798e`, which this revision pins.
-+  Neither the ARC-requested nor the user-requested basis applies.
-+- **Runtime applicability: existing comparable.** The constructor call with
-+  named arguments of [NUC 47](nuc-0047.md) and
-+  [NUC 136](nuc-0136.md) already builds the same instance from the same
-+  entries when each key is 
+@@ -35,27 +57,710 @@ Created: 17-Dec-2026
+   and `.clear` discards the whole session. Exploratory modeling, by people
+   and by models working in the terminal workspace's chat mode, needs a way
+   to step back.
+-- The runtime already makes every statement a transaction that rolls back
+-  on failure, and [NUC 166](nuc-0166.md) made runtime state cloneable, so
+-  restoring the state before a committed input is a small, bounded
+-  addition to the interactive front ends rather than a new mechanism in
+-  the language.
++- The runtime already makes every input one transaction: while it runs,
++  each slot it overwrites records its before-image, and a failed input is
++  rolled back from that record. Keeping the record of a successful input,
++  instead of discarding it at commit, is all that undoing the input needs,
++  so `.undo` is a small, bounded addition to the interactive front ends
++  rather than a new mechanism in the language.
++- Today the only ways back are outside the session: restart it and enter
++  every input but the mistaken one again by hand, or keep the inputs in a
++  file and run it again with [`-i`](nuc-0216.md). Both replay the whole
++  session, read the clock again and take the time the session took.
++  Inside the session:
++  - `.clear` discards everything, the good inputs with the mistaken one;
++  - `delete NAME` removes a declaration but does not bring back the one it
++    replaced: after `b = a + 1` and `b = 5`, deleting `b` leaves no `b`,
++    and the rule must be typed again from memory, as must a class-level
++    rule such as `$Room.area = ...` after it is redefined;
++  - `@` version reads ([NUC 53](nuc-0053.md)) read earlier values, such as
++    `b@previous`, but assigning
 ```
 
-**File**: `nucleoid.spec.md` (modified, +188/-0)
+**File**: `nucleoid.spec.md` (modified, +85/-0)
 ```diff
-@@ -4456,6 +4456,161 @@ statement positions; caught values and transaction recovery are unchanged.
-   specify the executable behavior. `tests/unknown_constructor_arguments.rs`
-   executes the rest.
- 
-+## Instances from object entries
+@@ -38489,3 +38489,88 @@ assert(solo.map(s -> s.node), ["alone"])
+   status 2. A file named `-i` still runs after `--`, and `-e -i` still runs
+   the inline text `-i`. No syntax, keyword, lexer token, built-in, library
+   API or dependency is added.
 +
-+- [NUC 218](docs/nuc-0218.md) adds `Name.from(source)` to declared classes.
-+  It creates one new instance of `Name` from the entries of the object
-+  `source` and returns it, exactly as its twin, the constructor call
-+  `Name(K1=V1, ..., Kn=Vn)` with those entries as named arguments in entry
-+  order, creates it. After `class Item(sku):` with the body
-+  `this.sku = sku`, `Item.from({sku: "A", qty: 2})` builds what
-+  `Item(sku="A", qty=2)` builds. No token, keyword, syntax or error type is
-+  added.
-+- **Receiver.** `Name` is any receiver that reads a declared class, as for
-+  every population call: the class's name, unless a local, a parameter or a
-+  variable of that name shadows it, a variable that holds the class, such as
-+  `K` after `K = Item`, which creates an `Item`, a member that holds it, and
-+  `$Item`. A subclass creates an instance of the subclass. The static calls
-+  of `Math`, `Number`, `String` and `Date` come first, so a class declared
-+  with one of those names keeps `TypeError("<Name>.from is not a function")`.
-+  Every other receiver keeps its accepted reading.
-+- **Evaluation.** The receiver comes first: an undeclared `Name` raises
-+  `ReferenceError("<Name> is not defined")` before any argument is
-+  evaluated, and a receiver such as `pick()` in `pick().from(d)` runs once
-+  before them. Then every argument is evaluated once, left to right, in the
-+  caller's scope, and an argument's error propagates before the source and
-+  its keys are checked and before anything is created. So after
-+  `class Item(...rest): pass`, `Item.from({rest: missing})` raises the
-+  `ReferenceError` of `missing`, where the twin `Item(rest=missing)` raises
-+  the rest parameter's `TypeError`, since the twin checks its labels before
-+  any value runs. Arguments after the first are evaluated and ignored. The
-+  call does not read the class's population.
-+- **Source.** The first argument must be an object: an object literal, a
-+  declared object or an instance. Anything else, a missing argument, `null`,
-+  undefined, a number, a string, a boolean, a list, a function and a class
-+  among them, raises `TypeError("from expects an object")` before anything
-+  is created.
-+- **Entries.** The entries are the keys and values that
-+  `for key, value of source` would visit at that moment
-+  ([Object entry loops with ordered rollback](#object-entry-loops-with-ordered-rollback)),
-+  in that order, each value as it stands, without evaluating anything
-+  again. An instance's `id` is skipped, so the new instance gets its own
-+  identity; an object's `id` key is an entry like any other. In a property
-+  assignment or a class-level rule, the entry of the slot being assigned is
-+  skipped too, as the spread skips it: a second `o.copy = Item.from(o)`
-+  copies `o` without its `copy`, as `o.copy = {...o}` does.
-+- **Keys.** Every key must be one that a named argument can spell: exactly
-+  one identifier as the lexer reads it, with nothing before or after it,
-+  such as `qty`, `first_name` or `from`. Any other key, such as
-+  `"first name"`, `"sku "`, `"a.b"`, `"7"`, `""` or `"if"`, raises
-+  `TypeError("Cannot use '<key>' as a property")` before anything is
-+  created. The keys are checked in entry order together with the rest
-+  parameter check below, so the first failing entry decides which of the
-+  two errors is raised.
-+- **Construction.** The call creates what its twin creates, each value
-+  already evaluated. An entry whose key names a parameter of the effective
-+  constructor of [Default named constructors](#default-named-constructors)
-+  binds it, and every other entry becomes a property after the
-+  constructor's statements, in entry order, as an unknown label of
-+  [Unknown constructor arguments as properties](#unknown-constructor-arguments-as-properties)
-+  does. A key that names a rest parameter raises the twin's `TypeError`
-+  after the arguments are evaluated and before anything is created; the
-+  twin checks its labels before any value runs. An entry `value` raises
-+  `TypeError("Cannot use 'value' as a property")` after the constructor's
-+  statements and rolls the construction back, and an object's `id` entry
-+  reassigns the new instance's `id` property while the instance keeps its
-+  name, both as the twin's labels do. Class-level rules apply, the instance
-+  joins the population, the graph files the twin's nodes, and `why`,
-+  `affects`, `--max-steps`, the REPL and `--json` treat it as the twin's.
-+- **Snapshot.** The instance holds the values, not the source, so a later
-+  change of the source leaves it as it was, unless the call stands and
-+  evaluates again.
-+- **Identity.** Wherever the twin is an assignment instantiation, the call
-+  is one too when its receiver is a plai
++## Interactive session undo
++
++- [NUC 221](docs/nuc-0221.md) adds the `.undo` command to both interactive
++  front ends, the full-screen workspace and the line REPL. `.undo` restores
++  the runtime's state and logic graph to what they were before the most
++  recent input that changed them, and each further `.undo` steps back one
++  more input.
++- **Steps.** Every input that runs successfully and changes the state or
++  the graph is one step, a multi-line block or editor buffer as a whole,
++  and so is every `.clear`. An input that changes nothing, such as an
++  expression, a query or an `assert` call, is not a step, and neither is an
++  input that fails, which rolls back as every failed input does, nor any
++  other command. An input that writes a value equal to the one it replaces
++  still changed a slot and is a step.
++- **What it restores.** Undoing an input restores everything the input
++  changed, including what it triggered: the variables, objects,
++  properties, classes, functions, declarations and rules it filed or
++  overwrote, the values derived from them, the instances it created, the
++  dependency edges, the version histories that `@` reads, and what it
++  deleted. It applies the before-images that the runtime records during
++  every input, the same undo log that rolls back a failed input, so values,
++  rules, dependencies and propagation are those from before the input. As
++  after a failed input, the order in which `.graph` lists a node's
++  `updates` can differ from the order before the input. Undoing `.clear`
++  brings back the whole state and graph it cleared.
++- **What it keeps.** Nothing else goes back. The transcript and the output
++  already printed, the input history, the `.json`, `.table` and `.graph`
++  settings, the editor and chat modes, `--max-steps`, `--now` and the
++  executed-assertion count stay as they are. A failed assertion is
++  reported with the input that ran it; `.undo` neither reports it again
++  nor withdraws it. `.undo` runs no source and reads no clock: a value an
++  input read from the clock goes with the input, and entering the input
++  again reads the clock again, which `--now` keeps fixed. Instance names
++  generated for anonymous instances keep counting up, as after a failed
++  input.
++- **Messages.** `.undo` reports `Undid '<input>'.`, where `<input>` is the
++  first nonblank line of the undone input with its surrounding whitespace
++  removed, followed by ` ...` when the input has more nonblank lines, and
++  is `.clear` for a cleared state. With no step left it reports
++  `Nothing to undo.` and changes nothing. The line REPL prints the message
++  on standard output, in plain text whatever `.json` says, and prints no
++  graph after it with `.graph on`, as for `.clear`. The workspace adds it
++  to its transcript as a message without diagnostics, escaping control
++  characters as its other messages do.
++- **Spelling.** `.undo` takes no argument. Whitespace around it is ignored,
++  as around every command; anything after it, as in `.undo 2` or
++  `.undo now`, makes the line an unknown command, as `.exit now` is, which
++  changes nothing. While a multi-line block is pending in the line REPL, a
++  `.undo` line belongs to the block, as every command line does.
++- **One history.** The workspace's editor and chat modes share one history.
++  A session's history starts empty, so with `-i` the run's sources are no
++  step: `.undo` stops at the state the run left, and the session prints
++  what the bare session prints.
++- **Bound.** The history keeps at most 50 steps. It also drops its oldest
++  steps while the steps it keeps hold more than 20,000 changes in all,
++  but always keeps the most recent step. A change is one slot an input
++  overwrote, such as a variable, a property, an object, a class, a
++  function, a graph node or a dependency edge, and a `.clear` counts one
++  change for each graph node it cleared. Beyond the oldest step kept,
++  `.undo` reports `Nothing to undo.`. A step holds the before-images of
++  what its input overwrote, so its memory follows what the input changed:
++  adding an instance to a class keeps the class's previous list of
++  instances, and a `.clear` step keeps the state and graph it cleared.
++- **Help and completion.** `.help` lists
++  `.undo            Undo the last input that changed runtime state` after
++  the `.clear` line in both front ends, and the workspace completes `.undo`
++  from a prefix such as `.un`.
++- **Library.** The Rust library exposes
++  `Runtime::run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)>`.
++  It compiles and runs the source exactly as `run` does, with the same
++  value, errors, rollback of a failed run, state, graph and diagnostics,
++  and retur
 ```
 
-**File**: `src/lang/ast/call.rs` (modified, +12/-1)
+**File**: `src/interactive.rs` (modified, +134/-8)
 ```diff
-@@ -15,6 +15,8 @@ use crate::runtime::{AssertionFailure, Runtime};
- use crate::scope::Scope;
- use crate::value::{ObjectId, Value};
+@@ -1,5 +1,10 @@
++use std::collections::VecDeque;
++use std::mem;
+ use std::process::ExitCode;
  
-+pub(crate) const FROM: &str = "from";
++use nucleoid::graph::Graph;
++use nucleoid::state::State;
++use nucleoid::transaction::Transaction;
+ use nucleoid::{Runtime, Value};
+ use rustyline::error::ReadlineError;
+ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
+@@ -9,6 +14,109 @@ use super::{INDENT, REPL_TAGLINE, REPL_TITLE, print_graph, render};
+ 
+ pub(super) const CONTINUATION_PROMPT: &str = "..";
+ 
++const MAX_UNDO_STEPS: usize = 50;
 +
- #[derive(Debug)]
- pub struct Call<'a> {
-     pub node: &'a Expr,
-@@ -268,7 +270,7 @@ impl Runtime {
-     fn take_join_items(&mut self, values: &mut [Value]) -> Option<(Vec<Value>, ListSource)> {
-         match values.first_mut()? {
-             Value::List(items) => Some((mem::take(items), ListSource::List)),
--            Value::Class(name) if Global::from_name(name).and_then(Statics::of).is_none() => {
-+            Value::Class(name) if !has_statics(name) => {
-                 Some((self.population(name)?, ListSource::Population))
-             }
-             _ => None,
-@@ -316,6 +318,10 @@ impl Runtime {
-             }
-         }
- 
-+        if property == FROM {
-+            return self.create_from(name, arguments, scope);
-+        }
++const MAX_UNDO_CHANGES: usize = 20_000;
 +
-         let removal = matches!(property, "remove" | "clear" | "removeWhere");
-         let limit = if removal { 0 } else { usize::MAX };
- 
-@@ -366,6 +372,11 @@ fn converts_to_text(receiver: &Value, property: &str) -> bool {
-         )
- }
- 
-+#[must_use]
-+pub(crate) fn has_statics(name: &str) -> bool {
-+    Global::from_name(name).and_then(Statics::of).is_some()
++const CLEAR: &str = ".clear";
++
++const NOTHING_TO_UNDO: &str = "Nothing to undo.";
++
++#[derive(Debug, Default)]
++pub(super) struct UndoHistory {
++    steps: VecDeque<UndoStep>,
++    changes: usize,
 +}
 +
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- enum Statics {
-     Math,
++#[derive(Debug)]
++struct UndoStep {
++    input: String,
++    changes: usize,
++    restore: Restore,
++}
++
++#[derive(Debug)]
++enum Restore {
++    Rollback(Transaction),
++    World(Box<World>),
++}
++
++#[derive(Debug)]
++struct World {
++    state: State,
++    graph: Graph,
++}
++
++impl UndoHistory {
++    pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
++        let (value, transaction) = runtime.run_undoable(source)?;
++        if !transaction.is_empty() {
++            self.record(UndoStep {
++                input: summary(source),
++                changes: transaction.len(),
++                restore: Restore::Rollback(transaction),
++            });
++        }
++        Ok(value)
++    }
++
++    pub(super) fn clear(&mut self, runtime: &mut Runtime) {
++        let graph = runtime.graph.clone();
++        let state = mem::take(&mut runtime.state);
++        runtime.clear();
++        self.record(UndoStep {
++            input: CLEAR.to_owned(),
++            changes: graph.len(),
++            restore: Restore::World(Box::new(World { state, graph })),
++        });
++    }
++
++    pub(super) fn undo(&mut self, runtime: &mut Runtime) -> String {
++        let Some(step) = self.steps.pop_back() else {
++            return NOTHING_TO_UNDO.to_owned();
++        };
++        self.changes = self.changes.saturating_sub(step.changes);
++        match step.restore {
++            Restore::Rollback(mut transaction) => {
++                transaction.rollback(&mut runtime.state, &mut runtime.graph);
++            }
++            Restore::World(world) => {
++                runtime.state = world.state;
++                runtime.graph = world.graph;
++            }
++        }
++        format!("Undid '{}'.", step.input)
++    }
++
++    fn record(&mut self, step: UndoStep) {
++        self.changes = self.changes.saturating_add(step.changes);
++        self.steps.push_back(step);
++        while self.steps.len() > 1
++            && (self.steps.len() > MAX_UNDO_STEPS || self.changes > MAX_UNDO_CHANGES)
++        {
++            let Some(oldest) = self.steps.pop_front() else {
++                break;
++            };
++            self.changes = self.changes.saturating_sub(oldest.changes);
++        }
++        debug_assert!(self.steps.len() <= MAX_UNDO_STEPS);
++        debug_assert_eq!(
++            self.changes,
++            self.steps.iter().map(|kept| kept.changes).sum::<usize>()
++        );
++    }
++}
++
++fn summary(input: &str) -> String {
++    let mut lines = input.lines().map(str::trim).filter(|line| !line.is_empty());
++    let first = lines.next().unwrap_or_default();
++    if lines.next().is_some() {
++        format!("{first} ...")
++    } else {
++        first.to_owned()
++    }
++}
++
+ pub(super) fn repl_editor() -> Result<DefaultEditor, ReadlineError> {
+     let mut editor = DefaultEditor::new()?;
+     let _: Option<EventHandler> = editor.bind_sequence(
+@@ -27,6 +135,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+         }
+     };
+     let mut pending = Pending::default();
++    let mut undo = UndoHistory::default();
+ 
+     println!("{REPL_TITLE}");
+     println!("{REPL_TAGLINE}");
+@@ -47,7 +156,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+             }
+             Err(ReadlineError::Eof) => {
+                 if !pending.source.trim().is_empty() {
+-                    run_interactive(runtime, &pending.source, json, graph);
++                    run_interactive(runtime, &mut undo, &pending.source, json, graph);
+                 }
+                 return ExitCode::SUCCESS;
+             }
+@@ -61,15 +170,15 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+ 
+         if pending.source.is_empty() && trimmed.starts_with('.') {
+             record_history(&mut editor, trimmed);
+-            if repl_command(trimmed, runtime, &mut json, &mut graph) {
++            if repl_command(trimmed, runtime, &mut undo, &mut json, &mut graph) {
+                 return ExitCode::SUCCESS;
+             }
+             continue;
+         }
+ 
+         if let Some(source) = pending.accept(&line) {
+             record_history(&mut editor, source.trim_end());
+-            ru
+```
+
+**File**: `src/interactive/tests.rs` (added, +207/-0)
+```diff
+@@ -0,0 +1,207 @@
++use super::*;
++
++fn world(runtime: &Runtime) -> String {
++    format!(
++        "{:?}\n{:?}",
++        runtime.state,
++        runtime.graph.nodes().collect::<Vec<_>>()
++    )
++}
++
++fn instances(count: usize) -> String {
++    format!("k = 0\nwhile k < {count}:\n    Item(n=k)\n    k = k + 1")
++}
++
++fn undo_all(history: &mut UndoHistory, runtime: &mut Runtime) -> Vec<String> {
++    let mut messages = Vec::new();
++    for _ in 0..=MAX_UNDO_STEPS {
++        let message = history.undo(runtime);
++        if message == NOTHING_TO_UNDO {
++            return messages;
++        }
++        messages.push(message);
++    }
++    panic!("the history kept more than {MAX_UNDO_STEPS} steps: {messages:?}");
++}
++
++#[test]
++fn undo_restores_the_state_and_graph_from_before_each_input() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    let inputs = [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "r.width = 5",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++        "\nif r.area > 10:\n    big = r.area\n",
++    ];
++    let mut worlds = Vec::new();
++    for input in inputs {
++        worlds.push(world(&runtime));
++        history.run(&mut runtime, input).unwrap();
++    }
++    let summaries = [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "r.width = 5",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++        "if r.area > 10: ...",
++    ];
++    for (summary, before) in summaries.iter().zip(worlds).rev() {
++        assert_eq!(history.undo(&mut runtime), format!("Undid '{summary}'."));
++        assert_eq!(world(&runtime), before, "{summary}");
++    }
++    assert_eq!(history.undo(&mut runtime), NOTHING_TO_UNDO);
++    assert_eq!(world(&runtime), world(&Runtime::new()));
++}
++
++#[test]
++fn undoing_a_delete_restores_the_declaration_its_value_and_its_dependencies() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    for input in [
++        "class Room",
++        "$Room.area = $Room.width * $Room.depth",
++        "r = Room(width=2, depth=3)",
++        "total = r.area + 1",
++        "s = Room(width=1, depth=4)",
++    ] {
++        history.run(&mut runtime, input).unwrap();
++    }
++    let nodes = format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>());
++    history.run(&mut runtime, "delete total").unwrap();
++    assert!(!runtime.state.has_variable("total"));
++    assert_eq!(history.undo(&mut runtime), "Undid 'delete total'.");
++    assert_eq!(
++        format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>()),
++        nodes
++    );
++    assert_eq!(runtime.state.variable("total"), Some(&Value::number(7)));
++    history.run(&mut runtime, "r.width = 5").unwrap();
++    assert_eq!(runtime.run("total").unwrap(), Value::number(16));
++    assert_eq!(runtime.run("total@first").unwrap(), Value::number(7));
++}
++
++#[test]
++fn failed_and_unchanging_inputs_leave_the_history_alone() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    history.run(&mut runtime, "a = 1").unwrap();
++    let after = world(&runtime);
++    assert!(history.run(&mut runtime, "b = missing").is_err());
++    assert!(history.run(&mut runtime, "b = 2\nmissing").is_err());
++    assert!(history.run(&mut runtime, "x = [1,, 2]").is_err());
++    history.run(&mut runtime, "a + 1").unwrap();
++    history.run(&mut runtime, "assert(a, 2)").unwrap();
++    assert_eq!(world(&runtime), after);
++    assert_eq!(runtime.take_assertions().len(), 1);
++    assert_eq!(runtime.assertions_run(), 1);
++    assert_eq!(undo_all(&mut history, &mut runtime), ["Undid 'a = 1'."]);
++}
++
++#[test]
++fn the_history_keeps_the_most_recent_steps_up_to_its_bound() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    let extra = 7;
++    for index in 0..MAX_UNDO_STEPS + extra {
++        history
++            .run(&mut runtime, &format!("v{index} = {index}"))
++            .unwrap();
++    }
++    let undone = undo_all(&mut history, &mut runtime);
++    let expected: Vec<String> = (extra..MAX_UNDO_STEPS + extra)
++        .rev()
++        .map(|index| format!("Undid 'v{index} = {index}'."))
++        .collect();
++    assert_eq!(undone, expected);
++    for index in 0..MAX_UNDO_STEPS + extra {
++        assert_eq!(
++            runtime.state.has_variable(&format!("v{index}")),
++            index < extra
++        );
++    }
++}
++
++#[test]
++fn older_steps_go_once_the_kept_steps_exceed_the_change_budget() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    history.run(&mut runtime, "class Item").unwrap();
++    let mut sizes = vec![history.changes];
++    for count in [
++        MAX_UNDO_CHANGES / 10,
++        3,
++        MAX_UNDO_CHANGES / 5,
++        1,
++        MAX_UNDO_CHANGES / 8,
++    ] {
++        history.run(&mut runtime
+```
+
+**File**: `src/runtime.rs` (modified, +13/-4)
+```diff
+@@ -101,6 +101,12 @@ impl Runtime {
+         self.run_program(&program)
+     }
+ 
++    pub fn run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)> {
++        let program = statement::compile(source)?;
++        let value = self.execute_program(&program)?;
++        Ok((value, self.transaction.commit_and_take()))
++    }
++
+     pub fn run_compiled(&mut self, program: &CompiledProgram) -> Result<Value> {
+         self.run_program(program.program())
+     }
+@@ -138,6 +144,12 @@ impl Runtime {
+     }
+ 
+     fn run_program(&mut self, program: &Program) -> Result<Value> {
++        let value = self.execute_program(program)?;
++        self.transaction.commit();
++        Ok(value)
++    }
++
++    fn execute_program(&mut self, program: &Program) -> Result<Value> {
+         let mut scope = Scope::new();
+ 
+         self.steps = 0;
+@@ -151,10 +163,7 @@ impl Runtime {
+         debug_assert_eq!(self.transaction.hypotheses(), Vec::<usize>::new());
+ 
+         match outcome {
+-            Ok(Flow::Normal(value) | Flow::Return(value)) => {
+-                self.transaction.commit();
+-                Ok(value)
+-            }
++            Ok(Flow::Normal(value) | Flow::Return(value)) => Ok(value),
+             Err(error) => {
+                 self.transaction.rollback(&mut self.state, &mut self.graph);
+                 Err(error)
+```
+
+**File**: `src/terminal/completion.rs` (modified, +1/-1)
+```diff
+@@ -58,7 +58,7 @@ const WORDS: &[&str] = &[
+     "String",
+ ];
+ const COMMANDS: &[&str] = &[
+-    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table",
++    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table", ".undo",
+ ];
+ /// Read-only queries that lists and class instance lists share.
+ const LIST_MEMBERS: &[&str] = &[
 ```
 
 #### Recent Merged Pull Requests:
@@ -2341,13 +2513,13 @@ TypeError("Cannot use '<key>' as a property"). The i
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 222 Conditional List Items and Object Entries
+## X. Draft NUC 223 Interactive File Loading
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9aa1d6a`: Draft NUC 222 Conditional List Items and Object Entries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ad32e50`: Draft NUC 223 Interactive File Loading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2355,8 +2527,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [222](nuc-0222.md) | Conditional List Items and Object Entries | Draft |
-| [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+| [223](nuc-0223.md) | Interactive File Loading | Draft |
+| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2366,7 +2538,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9aa1d6a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ad32e50` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

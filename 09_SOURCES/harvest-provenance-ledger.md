@@ -19671,3 +19671,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `e2708e88` | Multi-dimensional audit evidence | 2026-12-17T04:33:32.431Z |
 | `learn-huggingface-conwayresearch-underdog-woof` | `https://huggingface.co/ConwayResearch/Underdog-Woof` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-17T04:45:18.104Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `4df765bc` | Multi-dimensional audit evidence | 2026-12-17T04:45:32.632Z |
+| `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-17T04:59:05.701Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2ad32e50` | Multi-dimensional audit evidence | 2026-12-17T04:59:22.600Z |

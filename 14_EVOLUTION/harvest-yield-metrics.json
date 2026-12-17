@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:45:32.638Z",
-  "total_cycles_completed": 18478,
-  "total_learnings_persisted": 18478,
-  "total_rules_promoted": 15733,
+  "last_updated": "2026-12-17T04:59:22.608Z",
+  "total_cycles_completed": 18480,
+  "total_learnings_persisted": 18480,
+  "total_rules_promoted": 15734,
   "history": [
-    {
-      "timestamp": "2026-12-16T13:19:24.807Z",
-      "repository": "XHToken/Spark-X2.6-4B-GGUF",
-      "learningId": "learn-huggingface-xhtoken-spark-x2-6-4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T13:19:29.364Z",
-      "repository": "flox/flox",
-      "learningId": "learn-github-flox-flox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T13:19:32.978Z",
       "repository": "dkhamsing/open-source-ios-apps",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T04:45:32.638Z",
       "repository": "Ontos-AI/knowhere",
       "learningId": "learn-github-ontos-ai-knowhere",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:59:05.709Z",
+      "repository": "Cactus-Compute/mirage",
+      "learningId": "learn-huggingface-cactus-compute-mirage",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:59:22.608Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
