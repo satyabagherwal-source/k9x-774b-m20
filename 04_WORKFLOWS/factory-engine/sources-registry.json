@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T05:26:49.309Z",
-    "lastVerified": "2026-12-17T05:26:49.309Z",
+    "lastChecked": "2026-12-17T05:42:03.118Z",
+    "lastVerified": "2026-12-17T05:42:03.118Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T04:45:28.674Z",
+    "lastChecked": "2026-12-17T05:41:57.181Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T04:45:28.674Z"
+    "lastVerified": "2026-12-17T05:41:57.181Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1927,14 +1927,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T23:18:25.993Z",
-    "lastVerified": "2026-12-16T23:18:25.993Z",
+    "lastChecked": "2026-12-17T05:41:57.222Z",
+    "lastVerified": "2026-12-17T05:41:57.222Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
+    "contentHash": "dc015339aa4b031f9f7d99c64325851a775053465b2b32bcb38d1285770dc88d",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2922,9 +2922,9 @@
   "pingcap-autoflow": {
     "name": "autoflow",
     "officialUrl": "https://github.com/pingcap/autoflow",
-    "lastChecked": "2026-12-16T00:25:26.084Z",
+    "lastChecked": "2026-12-17T05:41:54.722Z",
     "revisionIdentifier": "bea6675e",
-    "lastVerified": "2026-12-16T00:25:26.084Z"
+    "lastVerified": "2026-12-17T05:41:54.722Z"
   },
   "orf-gping": {
     "name": "gping",
@@ -4916,9 +4916,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-16T02:42:35.402Z",
+    "lastChecked": "2026-12-17T05:41:49.870Z",
     "revisionIdentifier": "e25996f4",
-    "lastVerified": "2026-12-16T02:42:35.402Z"
+    "lastVerified": "2026-12-17T05:41:49.870Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -5259,9 +5259,9 @@
   "benoitvallon-react-native-nw-react-calculator": {
     "name": "react-native-nw-react-calculator",
     "officialUrl": "https://github.com/benoitvallon/react-native-nw-react-calculator",
-    "lastChecked": "2026-12-13T23:47:10.921Z",
+    "lastChecked": "2026-12-17T05:41:47.374Z",
     "revisionIdentifier": "4f9628fa",
-    "lastVerified": "2026-12-13T23:47:10.921Z"
+    "lastVerified": "2026-12-17T05:41:47.374Z"
   },
   "bridgecrewio-checkov": {
     "name": "checkov",
@@ -6129,9 +6129,9 @@
   "graphprotocol-graph-node": {
     "name": "graph-node",
     "officialUrl": "https://github.com/graphprotocol/graph-node",
-    "lastChecked": "2026-12-15T16:53:41.145Z",
+    "lastChecked": "2026-12-17T05:41:42.282Z",
     "revisionIdentifier": "b87b4c0c",
-    "lastVerified": "2026-12-15T16:53:41.145Z"
+    "lastVerified": "2026-12-17T05:41:42.282Z"
   },
   "hf-google-gemma-4-26b-a4b-it": {
     "name": "google/gemma-4-26B-A4B-it",
@@ -13951,6 +13951,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-zyphra-zonos3-mini",
     "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-dinov3-vitl16-pretrain-lvd1689m": {
+    "name": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "officialUrl": "https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T05:41:44.847Z",
+    "lastVerified": "2026-12-17T05:41:44.847Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+    "contentHash": "68cef39e9997552f4916d833ad82f3a25d400bd6b876e74a371b6aea823320f6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

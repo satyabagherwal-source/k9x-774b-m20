@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T05:26:55.020Z",
+  "last_updated": "2026-12-17T05:42:07.889Z",
   "total_records": 4259,
   "domains": {
     "A": {
@@ -10002,8 +10002,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "0af10f13babfc93e27245d8351be26fdf16a09951ec9cd590ad61737e47e0b1e",
-      "created_at": "2026-12-16T23:18:27.810Z"
+      "content_hash": "0a41e28ec8b6b70a70e1fae6cedd9082c58b37cd1718334ce0f60c0f377264f5",
+      "created_at": "2026-12-17T05:41:59.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10020,8 +10020,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "906f8711e743c7bb9126bb9d0e4cf1e7694e12cae46376dd4dede63a07dab8fe",
-      "created_at": "2026-12-16T23:18:36.593Z"
+      "content_hash": "ac4ed089b13e2fbea1260152323a607050a6b78b0f74ffbf89f105c45271fc53",
+      "created_at": "2026-12-17T05:42:06.282Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -13650,8 +13650,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "bab77e1353c572627f7eb03c7a3c42084d08779f45001cb404dc7344fa0e60c7",
-      "created_at": "2026-12-17T05:26:55.020Z"
+      "content_hash": "b87588c7ac787aa4778144e3ad35076a763ed5c499772b1d454475e90a61a919",
+      "created_at": "2026-12-17T05:42:07.889Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -26892,8 +26892,8 @@
       "title": "Research & Knowledge Intelligence: facebook/dinov3-vitl16-pretrain-lvd1689m Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-research-knowledge-intelligence-face.md",
       "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "7aa2b686c7538e2e60946c5f4a1063f8baac60de45a9122c974af4f20bf9f005",
-      "created_at": "2026-12-09T01:29:24.587Z"
+      "content_hash": "9c8aa530e0b344cb1e225ed45bf1e796f587d7988f22262ef037727525bbb429",
+      "created_at": "2026-12-17T05:41:46.324Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-core-invariants",
@@ -26937,8 +26937,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings-research-knowledge-intelli.md",
       "repository": "hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings",
-      "content_hash": "57c136e4e42679dcee3cde8aa4dba5067e6f8c8bbc0cc346abc820bb85c03bdc",
-      "created_at": "2026-12-09T01:29:43.590Z"
+      "content_hash": "6664b736ec93dd1327902133dad42431db0c4434b832d0f586573cd7f07ab26d",
+      "created_at": "2026-12-17T05:42:03.791Z"
     },
     "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iplug2-iplug2-learnings-core-invariants",

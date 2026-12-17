@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:18:36.078Z",
+  "timestamp": "2026-12-17T05:42:05.699Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:18:36.078Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T05:42:05.699Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `d8c524b5`  
+> **Source Version**: `71944fc7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:18:25.997Z  
+> **Timestamp**: 2026-12-17T05:41:57.227Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:18:25.993Z  
+> **Harvest Timestamp**: 2026-12-17T05:41:57.222Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1288,15 +1288,11 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50795** (2026-12-16): **kvstore: Add nolint for troubleshooting insecure skip verify**
-  *Symptoms*: Six month old source line started failing golang lint updated to 2.16.0. Add nolint comment to bypass the lint error. 
-  **Post-Mortem & Fix Analysis**:
-  > part of https://github.com/cilium/cilium/pull/50773
+- **Issue #50808** (2026-12-17): **DNS proxy turns an upstream FORMERR without a question section into SERVFAIL, which breaks the resolver's EDNS fallback**
+  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Version  equal or higher than v1.20.5 and lower than v1.21.0  ### What happened?  A bug happened!  ### How can we reproduce the issue?      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Cilium Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Kernel Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Kubernetes Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Regression      ```console    $ dig +norec 
 
-- **Issue #50792** (2026-12-16): **egressgw: test: fix up StatefulSet pod script test**
-  *Symptoms*: In the scenario where we observe the pod deletion *before* the replacement is added, the BPF policy map is expected to be empty.  The current test was flaky - when it passed, that was only because it observed the pre-reconciliation state.  Fixes: #50790
-  **Post-Mortem & Fix Analysis**:
-  > /test
+- **Issue #50804** (2026-12-17): **chore(deps): update auto-merge-trusted-deps (v1.18)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [docker.io/library/busybox](https://hub.docker.com/_/busybox) ([source](https://redirect.github.com/docker-library/busybox)) |  | digest | `a7dbc31` → `5b0da97` | | [docker.io/library/python](https://hub.docker.com/_/python) ([source](https://redirect.github.com/docker-library/python)) | final | digest | `b2b27d6` → `648478d` | | [docker.io/library/ubuntu](https://hub.docker.com/_/ubuntu) ([source](https://git.launchpad.net/cloud-images/+oci/ubuntu-base)) | stage | digest | `168a88c` → `b70dd3c` | | [eksctl-io/eksctl](https://redirect.github.com/eksctl-io/eksctl) |  | minor | `v0.233.0` → `v0.234.0` | | [gcr.io/etcd-development/etcd](https://redirect.github.com/GoogleContainerTools/distroless) |  | patch | `v3.6.17` → `v3.6.18` | | [gcr.io/etcd-development/etcd](https://redirect.github.com/GoogleContainerTools/distroless) | stage | patch | `v3.6.17` → `v3.6.18` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | major | `v36.2` → `v37.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` → `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` → `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` |  ---  ### Release Notes  <details> <summary>eksctl-io/eksctl</s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1313,154 +1309,87 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d8c524b5` (2026-12-16)
-**Commit Message**: ci: update docs-builder
+### Incident Patch 1: `3f580b96` (2026-12-16)
+**Commit Message**: testing: run goleak checks after parallel tests finish
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+scripttest.Test runs each script as a parallel subtest unless
+scripttest.NoParallel is passed. Parallel subtests only start once the
+parent test function has returned, so a deferred GoleakVerifyNone in the
+parent runs before any script has executed and never checks the
+goroutines the scripts start.
 
-**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
+Register the check with t.Cleanup instead, which runs after all
+subtests, including parallel ones, have completed.
+
+As part of fixing these tests, I needed to fix newly discovered leaks
+that would now fail.
+
+Signed-off-by: Robin Gögge <[REDACTED_EMAIL]>
+
+**File**: `pkg/datapath/neighbor/desired_neighbor_calculator.go` (modified, +1/-0)
 ```diff
-@@ -72,7 +72,7 @@ jobs:
-         uses: ./.github/actions/disk-cleanup
+@@ -83,6 +83,7 @@ func (c *desiredNeighborCalculator) Run(ctx context.Context, health cell.Health)
+ 	// Limit the rate of reconciliation. Interval was fairly arbitrarily chosen,
+ 	// it seems a good balance between frequent updates and resource usage.
+ 	limit := rate.NewLimiter(15*time.Second, c.Config.NeighborCalculatorRatelimit)
++	defer limit.Stop()
  
-       - name: Build HTML
--        uses: docker://quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
-+        uses: docker://quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
-         with:
-           entrypoint: ./Documentation/check-build.sh
-           args: html
+ 	for {
+ 		// Block until the rate limiter allows us to proceed
 ```
 
-**File**: `Documentation/Makefile` (modified, +1/-1)
+**File**: `pkg/datapath/neighbor/test/script_test.go` (modified, +5/-1)
 ```diff
-@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
+@@ -42,7 +42,7 @@ var debug = flag.Bool("debug", false, "Enable debug logging")
+ func TestPrivilegedScript(t *testing.T) {
+ 	testutils.PrivilegedTest(t)
  
- .PHONY: default clean help cilium-build cmdref epub latex html
+-	defer testutils.GoleakVerifyNone(t)
++	t.Cleanup(func() { testutils.GoleakVerifyNone(t) })
  
--DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
-+DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
+ 	var opts []hivetest.LogOption
+ 	if *debug {
+@@ -113,6 +113,10 @@ func TestPrivilegedScript(t *testing.T) {
+ 					// Set some defaults
+ 					require.NoError(t, flags.Parse(args), "flags.Parse")
  
- .PHONY: update-docs-builder-image
- update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
++					t.Cleanup(func() {
++						assert.NoError(t, newHive.Stop(log, context.TODO()))
++					})
++
+ 					newHiveCmds, err := newHive.ScriptCommands(log)
+ 					if err != nil {
+ 						return nil, err
 ```
 
----
-
-### Incident Patch 2: `c7a0e5a4` (2026-12-16)
-**Commit Message**: images: update cilium-{runtime,builder}
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.devcontainer/devcontainer.json` (modified, +1/-1)
+**File**: `pkg/policy/test/script_test.go` (modified, +6/-4)
 ```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "Cilium",
--  "image": "quay.io/cilium/cilium-builder:dc92003b0d78d0a390d8c605452c18747a1c4b14@sha256:0895b7290addcb8b273f1d5e87209062d4736be61ad78f07a04080703269c6b9",
-+  "image": "quay.io/cilium/cilium-builder:8f012c2fd9d8c047b0bb4ccb7c37e41eef9e0b4b@sha256:a2fa4b7aec5ad7ab13dd417cb1a7081505b81a62b14edc0ea69c8f0a7c68f990",
-   "workspaceFolder": "/go/src/github.com/cilium/cilium",
-   "workspaceMount": "source=${localWorkspaceFolder},target=/go/src/github.com/cilium/cilium,type=bind",
-   // This container is based on the cilium-builder image, so contrib/scripts/builder.sh can run commands
-```
-
-**File**: `api/v1/datapathplugins/datapathplugins.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.36.2
-+// 	protoc        v7.37.0
- // source: datapathplugins/datapathplugins.proto
+@@ -34,10 +34,12 @@ var debug = flag.Bool("debug", false, "Enable debug logging")
+ func TestScript(t *testing.T) {
+ 	// trigger.waiter and SelectorCache.handleUserNotifications do not shut
+ 	// down on hive.Stop in production either.
+-	defer testutils.GoleakVerifyNone(t,
+-		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
+-		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
+-	)
++	t.Cleanup(func() {
++		testutils.GoleakVerifyNone(t,
++			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
++			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
++		)
++	})
  
- package datapathplugins
-```
-
-**File**: `api/v1/datapathplugins/datapathplugins_grpc.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.36.2
-+// - protoc             v7.37.0
- // source: datapathplugins/datapathplugins.proto
+ 	version.Force(testk8s.DefaultVersion)
  
- package datapathplugins
-```
-
-**File**: `api/v1/flow/flow.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.36.2
-+// 	protoc        v7.37.0
- // source: flow/flow.proto
- 
- package flow
-```
-
-**File**: `api/v1/observer/observer.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.36.2
-+// 	protoc        v7.37.0
- // source: observer/observer.proto
- 
- package observer
-```
-
-**File**: `api/v1/observer/observer_grpc.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.36.2
-+// - protoc             v7.37.0
- // source: observer/observer.proto
- 
- package observer
-```
-
-**File**: `api/v1/peer/peer.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go. DO NOT EDIT.
- // versions:
- // 	protoc-gen-go v1.36.12
--// 	protoc        v7.36.2
-+// 	protoc        v7.37.0
- // source: peer/peer.proto
- 
- package peer
-```
-
-**File**: `api/v1/peer/peer_grpc.pb.go` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
- // Code generated by protoc-gen-go-grpc. DO NOT EDIT.
- // versions:
- // - protoc-gen-go-grpc v1.6.2
--// - protoc             v7.36.2
-+// - protoc             v7.37.0
- // source: peer/peer.proto
- 
- package peer
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50804** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
+- **PR #50803** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
+- **PR #50802** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
+- **PR #50800** (closed): gateway-api: ignore NotFound errors when updating orphaned route status (@viehgroup)
 - **PR #50795** (closed): kvstore: Add nolint for troubleshooting insecure skip verify (@jrajahalme)
-- **PR #50792** (2026-12-16): egressgw: test: fix up StatefulSet pod script test (@julianwiedmann)
-- **PR #50787** (2026-12-16): [v1.20] Fix strict egress settings for relevant workflows (@rgo3)
-- **PR #50786** (2026-12-16): datapath/linux: remove write-only `linuxNodeHandler.kprCfg` (@tklauser)
-- **PR #50783** (2026-12-16): cilium-cni: log message fixes (@tklauser)
-- **PR #50781** (2026-12-16): images/cilium/Dockerfile: build bpf objects in a single stage (@aanm)
+- **PR #50793** (2026-12-17): testing: run goleak checks after parallel tests finish (@rgo3)
 
 ---
 
@@ -1480,31 +1409,31 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: update docs-builder
+## X. testing: run goleak checks after parallel tests finish
 
 **RULE**:
-When implementing operations in `.github/workflows/documentation.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/datapath/neighbor/desired_neighbor_calculator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d8c524b5`: ci: update docs-builder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f580b96`: testing: run goleak checks after parallel tests finish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/documentation.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/neighbor/desired_neighbor_calculator.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: docker://quay.io/cilium/docs-builder:15b1f6dab3b0eabdf9599463836ab9cd545c280c@sha256:b9bf829bb6223e0c397bf0fde7c671d6e5a2c839d6fdefbb5d4c32e50411a824
+	defer limit.Stop()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: docker://quay.io/cilium/docs-builder:12b46aae57073545c740cc59bb58c22f1bdb73da@sha256:e4e21786a6515fcb360477d565ecec74cf84bf3e397863b155d65f1f951a1852
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d8c524b5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f580b96` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

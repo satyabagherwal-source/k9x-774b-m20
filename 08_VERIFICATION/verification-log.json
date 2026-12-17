@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-J3SI",
-    "timestamp": "2026-12-15T10:10:19.506Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "cbc9138832bfcb0c148b2dd8eca32e2df360ce8895c8b110106d90cf202a0c89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-NBIS",
-    "timestamp": "2026-12-15T10:13:36.148Z",
-    "repository": "webrecorder/pywb",
-    "learningId": "learn-github-webrecorder-pywb",
-    "contentHash": "2e51a62f8293e2a6dfba6d6de336d088ac7b1a4d2d4d74155619df22cd4363f6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-FZFH",
     "timestamp": "2026-12-15T10:35:53.501Z",
     "repository": "webrecorder/browsertrix-crawler",
@@ -7490,6 +7460,36 @@
     "repository": "pulumi/pulumi",
     "learningId": "learn-github-pulumi-pulumi",
     "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-TFT7",
+    "timestamp": "2026-12-17T05:41:45.931Z",
+    "repository": "facebook/dinov3-vitl16-pretrain-lvd1689m",
+    "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
+    "contentHash": "68cef39e9997552f4916d833ad82f3a25d400bd6b876e74a371b6aea823320f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-TPYA",
+    "timestamp": "2026-12-17T05:41:59.074Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "dc015339aa4b031f9f7d99c64325851a775053465b2b32bcb38d1285770dc88d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

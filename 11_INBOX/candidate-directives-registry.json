@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T05:26:54.626Z",
+  "last_updated": "2026-12-17T05:42:07.562Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-AC2Q",
+      "id": "CD-TWI2",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AC2Q-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWI2-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159184,6 +159184,37 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BD2315-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-TQ9G",
+      "directive_title": "run goleak checks after parallel tests finish",
+      "source_repo": "cilium/cilium",
+      "source_commit": "71944fc7",
+      "staged_file": "11_INBOX/candidate-directives/CD-TQ9G-run-goleak-checks-after-parallel-tests-finish.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-TV7I",
+      "directive_title": "testing: run goleak checks after parallel tests finish",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TV7I-testing-run-goleak-checks-after-parallel-tests-finish.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-REV-35002A",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-35002A-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-17"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T05:26:45.080Z",
+  "last_updated": "2026-12-17T05:41:59.090Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "6d9295bbd044b888f194a604c1fc4dd49b7fada19435118746dbd1b2665a1aca",
-      "verified_at": "2026-12-16T23:18:27.189Z",
+      "content_hash": "dc015339aa4b031f9f7d99c64325851a775053465b2b32bcb38d1285770dc88d",
+      "verified_at": "2026-12-17T05:41:59.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:18:27.189Z"
+      "last_updated": "2026-12-17T05:41:59.089Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -18651,14 +18651,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
-      "content_hash": "f65cf7e23ff73995242ff1d898f098c1e39e1cfa96eae9ec308a02b4c7641afc",
-      "verified_at": "2026-12-09T01:29:24.281Z",
+      "content_hash": "68cef39e9997552f4916d833ad82f3a25d400bd6b876e74a371b6aea823320f6",
+      "verified_at": "2026-12-17T05:41:45.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:29:24.281Z"
+      "last_updated": "2026-12-17T05:41:45.956Z"
     },
     "tonhowtf/omniget": {
       "repository": "tonhowtf/omniget",

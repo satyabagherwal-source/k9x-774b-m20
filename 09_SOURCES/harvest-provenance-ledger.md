@@ -19680,3 +19680,5 @@ Every entry in this ledger must capture:
 | `learn-dom-h-284e6e9b` | `project://aquasecurity-trivy` | `cad0835b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-17T05:12:35.354Z |
 | `learn-huggingface-zyphra-zonos3-mini` | `https://huggingface.co/Zyphra/ZONOS3-Mini` | `hf-zyphra-` | Multi-dimensional audit evidence | 2026-12-17T05:26:35.258Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `61cf8955` | Multi-dimensional audit evidence | 2026-12-17T05:26:45.067Z |
+| `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-17T05:41:45.936Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `71944fc7` | Multi-dimensional audit evidence | 2026-12-17T05:41:59.080Z |
