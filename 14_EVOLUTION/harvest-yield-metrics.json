@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T15:27:22.205Z",
-  "total_cycles_completed": 18580,
-  "total_learnings_persisted": 18580,
-  "total_rules_promoted": 15819,
+  "last_updated": "2026-12-17T15:42:17.637Z",
+  "total_cycles_completed": 18582,
+  "total_learnings_persisted": 18582,
+  "total_rules_promoted": 15820,
   "history": [
-    {
-      "timestamp": "2026-12-16T21:01:16.522Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T21:11:47.081Z",
-      "repository": "SulphurAI/Sulphur-3",
-      "learningId": "learn-huggingface-fusioncow-sulphur-3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T21:12:01.965Z",
       "repository": "ShayanAbbas1/dbdelve",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T15:27:22.205Z",
       "repository": "k3s-io/k3s",
       "learningId": "learn-github-k3s-io-k3s",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:42:03.716Z",
+      "repository": "Reson8/Rumble-2-Flash",
+      "learningId": "learn-huggingface-reson8-rumble-2-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T15:42:17.637Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

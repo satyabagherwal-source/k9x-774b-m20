@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T11:13:54.966Z",
+  "timestamp": "2026-12-17T15:42:23.944Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-prometheus-prometheus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [prometheus-prometheus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T11:13:54.966Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T15:42:23.944Z`  
 > **Learning ID**: `LEARN-EVO-prometheus-prometheus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source**: github ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
-> **Source Version**: `6b30228e`  
+> **Source Version**: `978434c6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T11:13:05.974Z  
+> **Timestamp**: 2026-12-17T15:42:16.281Z  
 > **Learning ID**: `learn-github-prometheus-prometheus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T11:13:05.969Z  
+> **Harvest Timestamp**: 2026-12-17T15:42:16.275Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68389 stars
+- **Stars / Engagement**: 68414 stars
 
 ---
 
@@ -1807,11 +1807,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20879** (2026-12-16): **web/api/v1: compile search in parseSearchParams**
-  *Symptoms*: Addresses https://github.com/prometheus/prometheus/pull/20460#issuecomment-7010901337: `NOT go` passes `Parse` and only fails in `Compile` in `newSearchRequest`.  - `parseSearchParams` now parses and compiles `search`. `searchParams` keeps the compiled filter in place of the parsed expression, and `newSearchRequest` no longer compiles. - The compile step runs after `threshold`, `algorithm` and `case_sensitive`, because the filter needs them. The parse step stays where it was, so parse errors keep their order relative to the other parameter errors. - A compile error now comes before the errors for `include_score`, `sort_by`, `sort_dir`, `limit` and `batch_size`. - A cursor whose search does not compile now gets the `invalid cursor: ` prefix, the same as a cursor whose search does not parse.  ```release-notes NONE ``` 
+- **Issue #20906** (2026-12-17): **scripts: fix file removal in sync_repo_files.sh**
+  *Symptoms*: Follow-up to [#20863](https://github.com/prometheus/prometheus/pull/20863) and [#20873](https://github.com/prometheus/prometheus/pull/20873). File removal in [scripts/sync_repo_files.sh](https://github.com/prometheus/prometheus/blob/main/scripts/sync_repo_files.sh) still missed removals across synced repositories (for example, [prometheus-community/prometheus.rs#29](https://github.com/prometheus-community/prometheus.rs/pull/29) updated `approve-workflows.yml` without deleting `zizmor.yml`).  This PR fixes three bugs in `REMOVE_FILES` handling:  - Check file existence against `https://raw.githubusercontent.com/${org_repo}/${default_branch}/${remove_file}` instead of `[[ -f "${remove_file}" ]]`, which ran before cloning the target repo and inspected whichever directory was active from the previous loop iteration. Also honor `no_prometheus_repo_sync` on removed files, matching `SYNC_FILES`. - Remove the duplicate `in` in `for remove_file in in "${needs_remove[@]}"` that caused `fatal: pathspec 'in' did not match any files`. - Append removed files to `synced_paths` and stage changes (`git add .`) before running `git diff --cached --quiet FETCH_HEAD -- "${synced_paths[@]}"`, so open bot-only PRs get force-updated when files are removed or newly added.  ```release-notes NONE ```
 
-- **Issue #20874** (2026-12-16): **chore: Update linting**
-  *Symptoms*: * Bump promu to latest relesae. * Bump golangci-lint to latest release. * Remove global exception for package name vars in favor of a single nolint.  <!--     - Please give your PR a title in the form "area: short description".  For example "tsdb: reduce disk usage by 95%"      - Please sign CNCF's Developer Certificate of Origin and sign-off your commits by adding the -s / --signoff flag to `git commit`. See https://github.com/apps/dco for more information.      - If the PR adds or changes a behaviour or fixes a bug of an exported API it would need a unit/e2e test.      - Where possible use only exported APIs for tests to simplify the review and make it as close as possible to an actual library usage.      - Performance improvements would need a benchmark test to prove it.      - All exposed objects should have a comment.      - All comments should start with a capital letter and end with a full stop.  -->  #### Which issue(s) does the PR fix:  Fixes: https://github.com/prometheus/prometheus/issues/17766  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  <!-- Write NONE only if there is no user-facing change.  Otherwise use one of: [FEATURE] [ENHANCEMENT] [PERF] [BUGFIX] [SECURITY] [CHANGE] Following the pattern `[TYPE] Component: description.`  Example: [FEATURE] API: Add `/api/v1/features` endpoint.  Refer to the existing CHANGELOG for inspiration:  https://github.com/pr
+- **Issue #20897** (2026-12-17): **storage/remote/googleiam: support all Google credential types in credentials_file**
+  *Symptoms*: Commit `0ede19e2e` replaced `google.CredentialsFromJSON` with `option.WithAuthCredentialsFile(option.ServiceAccount, cfg.CredentialsFile)`, which rejects any credentials file whose JSON `type` is not `service_account` (such as Workload Identity Federation `external_account`, `authorized_user`, and `impersonated_service_account` configurations).  This reads the JSON `type` field from `credentials_file`, validates it against the four supported `option.CredentialsType` values, and passes the bytes to `option.WithAuthCredentialsJSON` without using deprecated APIs.  #### Release notes for end users  ```release-notes [BUGFIX] Remote write: Restore support for non-`service_account` Google credential types (including Workload Identity Federation `external_account`) in `google_iam.credentials_file`. ```
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1828,242 +1828,477 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f4ab19d` (2026-12-08)
-**Commit Message**: config: reject a zero remote_timeout in remote write and remote read
+### Incident Patch 1: `dd1907f3` (2026-12-17)
+**Commit Message**: Merge pull request #20657 from AynSiddiqui/scrape-inherited-timeout-relabel
 
-With remote_timeout set to 0s, the configuration loads and promtool check
-config passes, but every remote write and remote read request starts with
-an already expired context and fails with "context deadline exceeded".
-Remote write retries these as recoverable errors, so no samples are ever
-sent.
+scrape: apply inherited global timeout to discovered intervals
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Signed-off-by: Prakash Kantumutchu <[REDACTED_EMAIL]>
-
-**File**: `config/config.go` (modified, +6/-0)
+**File**: `config/config.go` (modified, +21/-0)
 ```diff
-@@ -1566,6 +1566,9 @@ func (c *RemoteWriteConfig) UnmarshalYAML(unmarshal func(any) error) error {
- 	if c.URL == nil {
- 		return errors.New("url for remote_write is empty")
+@@ -813,6 +813,11 @@ type ScrapeConfig struct {
+ 	ScrapeInterval model.Duration `yaml:"scrape_interval,omitempty"`
+ 	// The timeout for scraping targets of this config.
+ 	ScrapeTimeout model.Duration `yaml:"scrape_timeout,omitempty"`
++
++	// globalScrapeTimeout keeps the uncapped global timeout when ScrapeTimeout
++	// was inherited. ScrapeTimeout itself remains capped for configuration
++	// output and jobs whose targets do not override the interval.
++	globalScrapeTimeout model.Duration
+ 	// The protocols to negotiate during a scrape. It tells clients what
+ 	// protocol are accepted by Prometheus and with what preference (most wanted is first).
+ 	// Supported values (case sensitive): PrometheusProto, OpenMetricsText0.0.1,
+@@ -948,6 +953,7 @@ func (c *ScrapeConfig) Validate(globalConfig GlobalConfig) error {
+ 		return fmt.Errorf("scrape timeout greater than scrape interval for scrape config with job name %q", c.JobName)
  	}
-+	if c.RemoteTimeout <= 0 {
-+		return errors.New("remote_timeout for remote_write must be positive")
+ 	if c.ScrapeTimeout == 0 {
++		c.globalScrapeTimeout = globalConfig.ScrapeTimeout
+ 		c.ScrapeTimeout = min(globalConfig.ScrapeTimeout, c.ScrapeInterval)
+ 	}
+ 	if c.BodySizeLimit == 0 {
+@@ -1089,6 +1095,21 @@ func (c *ScrapeConfig) Validate(globalConfig GlobalConfig) error {
+ 	return nil
+ }
+ 
++// ScrapeTimeoutForInterval returns the timeout for a target interval.
++// An inherited global timeout is resolved against an interval overridden per target.
++func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.Duration {
++	if c.globalScrapeTimeout > 0 && interval > 0 {
++		return min(c.globalScrapeTimeout, interval)
 +	}
- 	for _, rlcfg := range c.WriteRelabelConfigs {
- 		if rlcfg == nil {
- 			return errors.New("empty or null relabeling rule in remote write config")
-@@ -1806,6 +1809,9 @@ func (c *RemoteReadConfig) UnmarshalYAML(unmarshal func(any) error) error {
- 	if c.URL == nil {
- 		return errors.New("url for remote_read is empty")
- 	}
-+	if c.RemoteTimeout <= 0 {
-+		return errors.New("remote_timeout for remote_read must be positive")
++	return c.ScrapeTimeout
++}
++
++// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
++func (c *ScrapeConfig) ClearScrapeTimeout() {
++	c.ScrapeTimeout = 0
++	c.globalScrapeTimeout = 0
++}
++
+ // MarshalYAML implements the yaml.Marshaler interface.
+ func (c *ScrapeConfig) MarshalYAML() (any, error) {
+ 	return discovery.MarshalYAMLWithInlineConfigs(c)
+```
+
+**File**: `config/config_test.go` (modified, +29/-0)
+```diff
+@@ -1856,6 +1856,25 @@ func TestYAMLNotLongerSupportedAMApi(t *testing.T) {
+ 	require.Error(t, err)
+ }
+ 
++func TestScrapeTimeoutForInterval(t *testing.T) {
++	for _, tc := range []struct {
++		name     string
++		cfg      ScrapeConfig
++		interval model.Duration
++		want     model.Duration
++	}{
++		{"zero interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 0, 40},
++		{"negative interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, -1, 40},
++		{"shorter interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 30, 30},
++		{"longer interval", ScrapeConfig{ScrapeTimeout: 40, globalScrapeTimeout: 60}, 90, 60},
++		{"explicit timeout", ScrapeConfig{ScrapeTimeout: 40}, 30, 40},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			require.Equal(t, tc.want, tc.cfg.ScrapeTimeoutForInterval(tc.interval))
++		})
 +	}
- 	if err := validateHeaders(c.Headers); err != nil {
- 		return err
++}
++
+ func TestYAMLRoundtrip(t *testing.T) {
+ 	want, err := LoadFile("testdata/roundtrip.good.yml", false, promslog.NewNopLogger())
+ 	require.NoError(t, err)
+@@ -1866,6 +1885,12 @@ func TestYAMLRoundtrip(t *testing.T) {
+ 	got, err := Load(string(out), promslog.NewNopLogger())
+ 	require.NoError(t, err)
+ 
++	for _, cfg := range got.ScrapeConfigs {
++		require.Zero(t, cfg.globalScrapeTimeout)
++	}
++	for _, cfg := range want.ScrapeConfigs {
++		cfg.globalScrapeTimeout = 0
++	}
+ 	require.Equal(t, want, got)
+ }
+ 
+@@ -2297,6 +2322,7 @@ func TestLoadConfig(t *testing.T) {
+ 		cmpopts.IgnoreUnexported(regexp.Regexp{}),
+ 		cmpopts.IgnoreUnexported(hetzner.SDConfig{}),
+ 		cmpopts.IgnoreUnexported(Config{}),
++		cmpopts.IgnoreUnexported(ScrapeConfig{}),
+ 	})
+ }
+ 
+@@ -3483,6 +3509,9 @@ func TestGetScrapeConfigs(t *testing.T) {
+ 			if tc.expectedError != "" {
+ 				require.ErrorContains(t, err, tc.expectedError)
+ 			}
++			for _, cfg := range scfgs {
++				cfg.globalScrapeTimeout = 0
++			}
+ 			require.Equal(t, tc.expectedResult, scfgs)
+ 		})
  	}
 ```
 
-**File**: `config/config_test.go` (modified, +8/-0)
+**File**: `docs/configuration/configuration.md` (modified, +6/-1)
 ```diff
-@@ -2596,6 +2596,10 @@ var expectedErrors = []struct {
- 		filename: "remote_read_url_missing.bad.yml",
- 		errMsg:   `url for remote_read is empty`,
- 	},
-+	{
-+		filename: "remote_read_timeout_zero.bad.yml",
-+		errMsg:   `remote_timeout for remote_read must be positive`,
-+	},
- 	{
- 		filename: "remote_write_header.bad.yml",
- 		errMsg:   `x-prometheus-remote-write-version is a reserved header. It must not be changed`,
-@@ -2616,6 +2620,10 @@ var expectedErrors = []struct {
- 		filename: "remote_write_url_missing.bad.yml",
- 		errMsg:   `url for remote_write is empty`,
- 	},
-+	{
-+		filename: "remote_write_timeout_zero.bad.yml",
-+		errMsg:   `remote_timeout for remote_write must be positive`,
-+	},
- 	{
- 		filename: "remote_write_dup.bad.yml",
- 		errMsg:   `found multiple remote write configs with job name "queue1"`,
+@@ -3784,7 +3784,12 @@ The `__param_<name>`
+ label is set to the value of the first passed URL parameter called `<name>`, as defined in `scrape_config`.
+ 
+ The `__scrape_interval__` and `__scrape_timeout__` labels are set to the target's
+-interval and timeout, as specified in `scrape_config`.
++interval and timeout, as specified in `scrape_config`. Service discovery integrations
++that override `__scrape_interval__` should also override `__scrape_timeout__` to keep
++the settings consistent. If a scrape config has no `scrape_timeout` and service discovery
++has not set `__scrape_timeout__`, the global timeout is capped by an interval supplied
++by service discovery, before relabeling. Relabeling `__scrape_interval__` does not
++recalculate `__scrape_timeout__`.
+ 
+ The `__convert_classic_histograms_to_nhcb__` label is set to the target's
+ `convert_classic_histograms_to_nhcb` value, as specified in `scrape_config`
 ```
 
-**File**: `config/testdata/remote_read_timeout_zero.bad.yml` (added, +3/-0)
+**File**: `scrape/manager_test.go` (modified, +134/-0)
 ```diff
-@@ -0,0 +1,3 @@
-+remote_read:
-+  - url: http://localhost:9090/api/v1/read
-+    remote_timeout: 0s
+@@ -623,6 +623,140 @@ func TestPopulateLabels(t *testing.T) {
+ 	}
+ }
+ 
++func TestInheritedGlobalScrapeTimeoutWithDiscoveredInterval(t *testing.T) {
++	for _, tc := range []struct {
++		name                  string
++		jobInterval           string
++		jobTimeout            string
++		targetInterval        model.LabelValue
++		targetTimeout         model.LabelValue
++		wantTimeout           string
++		relabelTimeout        bool
++		groupInterval         bool
++		relabelInterval       string
++		wantDiscoveredTimeout string
++		wantErr               string
++	}{
++		{name: "group interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "30s", groupInterval: true, wantTimeout: "30s"},
++		{name: "zero interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "0s", wantDiscoveredTimeout: "40s", wantErr: "scrape interval cannot be 0"},
++		{name: "invalid interval", jobInterval: "    scrape_interval: 40s\n", targetInterval: "invalid", wantDiscoveredTimeout: "40s", wantErr: "error parsing scrape interval"},
++		{name: "relabel shorter interval", targetInterval: "5m", relabelInterval: "30s", wantDiscoveredTimeout: "1m", wantErr: "scrape timeout cannot be greater than scrape interval"},
++		{name: "relabel longer interval", targetInterval: "30s", relabelInterval: "5m", wantTimeout: "30s"},
++		{name: "explicit timeout exceeds discovered interval", jobInterval: "    scrape_interval: 40s\n", jobTimeout: "    scrape_timeout: 30s\n", targetInterval: "20s", wantDiscoveredTimeout: "30s", wantErr: "scrape timeout cannot be greater than scrape interval"},
++		{
++			name:           "global timeout applies to longer discovered interval",
++			jobInterval:    "    scrape_interval: 40s\n",
++			targetInterval: "5m",
++			wantTimeout:    "1m",
++		},
++		{
++			name:           "global timeout is capped to shorter discovered interval",
++			jobInterval:    "    scrape_interval: 40s\n",
++			targetInterval: "30s",
++			wantTimeout:    "30s",
++		},
++		{
++			name:           "discovered timeout takes precedence",
++			jobInterval:    "    scrape_interval: 40s\n",
++			targetInterval: "5m",
++			targetTimeout:  "2m",
++			wantTimeout:    "2m",
++		},
++		{
++			name:           "discovered timeout equal to job default takes precedence",
++			jobInterval:    "    scrape_interval: 40s\n",
++			targetInterval: "5m",
++			targetTimeout:  "40s",
++			wantTimeout:    "40s",
++		},
++		{
++			name:           "relabeled timeout equal to job default takes precedence",
++			jobInterval:    "    scrape_interval: 40s\n",
++			targetInterval: "5m",
++			relabelTimeout: true,
++			wantTimeout:    "40s",
++		},
++		{
++			name:           "inherited job interval with shorter discovered interval",
++			targetInterval: "30s",
++			wantTimeout:    "30s",
++		},
++		{
++			name:           "explicit job timeout is preserved",
++			jobInterval:    "    scrape_interval: 40s\n",
++			jobTimeout:     "    scrape_timeout: 30s\n",
++			targetInterval: "5m",
++			wantTimeout:    "30s",
++		},
++		{
++			name:        "job defaults are unchanged without a discovered interval",
++			jobInterval: "    scrape_interval: 40s\n",
++			wantTimeout: "40s",
++		},
++		{
++			name:           "inherited job interval is unchanged",
++			targetInterval: "5m",
++			wantTimeout:    "1m",
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			relabelConfig := ""
++			if tc.relabelTimeout {
++				relabelConfig = "    relabel_configs:\n      - target_label: __scrape_timeout__\n        replacement: 40s\n"
++			}
++			if tc.relabelInterval != "" {
++				relabelConfig = "    relabel_configs:\n      - target_label: __scrape_interval__\n        replacement: " + tc.relabelInterval + "\n"
++			}
++			cfg := loadConfiguration(t, fmt.Sprintf(`
++global:
++  scrape_interval: 1m
++  scrape_timeout: 1m
++scrape_configs:
++  - job_name: example
++%s%s%s    static_configs:
++      - targets: ["target.example:9100"]
++`, tc.jobInterval, tc.jobTimeout, relabelConfig))
++			sc := cfg.ScrapeConfigs[0]
++
++			if tc.name == "global timeout applies to longer discovered interval" {
++				b, err := yaml.Marshal(sc)
++				require.NoError(t, err)
++				require.Contains(t, string(b), "scrape_timeout: 40s", "marshaled configuration must keep showing the job-level capped timeout")
++			}
++
++			targetLabels := model.LabelSet{model.AddressLabel: "target.example:9100"}
++			if tc.targetInterval != "" {
++				targetLabels[model.ScrapeIntervalLabel] = tc.targetInterval
++			}
++			if tc.targetTimeout != "" {
++				targetLabels[model.ScrapeTimeoutLabel] = tc.targetTimeout
++			}
++			groupLabels := model.LabelSet{}
++			if tc.groupInterval {
++				groupLabels[model.ScrapeIntervalLabel] = targetLabels[model.ScrapeIntervalLabel]
++				delete(targetLabels, model.ScrapeIntervalLabel)
++			}
++			lb := labels.NewBuilder(labels.EmptyLabels())
++			PopulateDiscoveredLabels(lb, sc, targetLabels, groupLabels)
++			wantDiscovered := tc.wantDiscoveredTimeout
++			if wantDiscovered == "" {
++				wantDiscovered = tc.wantTimeout
++			}
++			if tc.relabelTimeout {
++				wantDiscovered = "1m"
++			}
++			require.Equ
 ```
 
-**File**: `config/testdata/remote_write_timeout_zero.bad.yml` (added, +3/-0)
+**File**: `scrape/scrape.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,3 @@
-+remote_write:
-+  - url: http://localhost:9090/api/v1/write
-+    remote_timeout: 0s
+@@ -3165,7 +3165,7 @@ func zeroConfig(c *config.ScrapeConfig) *config.ScrapeConfig {
+ 	z := *c
+ 	// We zero out the fields that for sure don't affect scrape.
+ 	z.ScrapeInterval = 0
+-	z.ScrapeTimeout = 0
++	z.ClearScrapeTimeout()
+ 	z.SampleLimit = 0
+ 	z.HTTPClientConfig = config_util.HTTPClientConfig{}
+ 	return &z
 ```
 
-**File**: `docs/configuration/configuration.md` (modified, +2/-2)
+**File**: `scrape/scrape_test.go` (modified, +17/-0)
 ```diff
-@@ -4164,7 +4164,7 @@ url: <string>
- # Read more on https://prometheus.io/docs/specs/prw/remote_write_spec_2_0/#modes
- [ mode: <none | stateless | stateless-st> | default = none ]
+@@ -7766,6 +7766,23 @@ func TestReusableConfig(t *testing.T) {
+ 	}
+ }
  
--# Timeout for requests to the remote write endpoint.
-+# Timeout for requests to the remote write endpoint. Must be greater than 0s.
- [ remote_timeout: <duration> | default = 30s ]
++func TestReusableConfigInheritedTimeout(t *testing.T) {
++	load := func(globalTimeout string) *config.ScrapeConfig {
++		cfg, err := config.Load(fmt.Sprintf(`
++global:
++  scrape_interval: 1m
++  scrape_timeout: %s
++scrape_configs:
++  - job_name: test
++`, globalTimeout), promslog.NewNopLogger())
++		require.NoError(t, err)
++		scfgs, err := cfg.GetScrapeConfigs()
++		require.NoError(t, err)
++		return scfgs[0]
++	}
++	require.True(t, reusableCache(load("20s"), load("30s")))
++}
++
+ func TestReuseScrapeCache(t *testing.T) {
+ 	foreachAppendable(t, func(t *testing.T, appV2 bool) {
+ 		testReuseScrapeCache(t, appV2)
+```
+
+**File**: `scrape/target.go` (modified, +9/-1)
+```diff
+@@ -617,11 +617,19 @@ func PopulateDiscoveredLabels(lb *labels.Builder, cfg *config.ScrapeConfig, tLab
+ 		}
+ 	}
  
- # Custom HTTP headers to be sent along with each remote write request.
-@@ -4398,7 +4398,7 @@ url: <string>
- required_matchers:
-   [ <labelname>: <labelvalue> ... ]
- 
--# Timeout for requests to the remote read endpoint.
-+# Timeout for requests to the remote read endpoint. Must be greater than 0s.
- [ remote_timeout: <duration> | default = 1m ]
- 
- # Custom HTTP headers to be sent along with each remote read request.
++	// Resolve the inherited timeout against the discovered interval before relabeling.
++	timeout := cfg.ScrapeTimeout
++	if value := lb.Get(model.ScrapeIntervalLabel); value != "" {
++		if interval, err := model.ParseDuration(value); err == nil && interval > 0 {
++			timeout = cfg.ScrapeTimeoutForInterval(interval)
++		}
++	}
++
+ 	// Copy labels into the labelset for the target if they are not set already.
+ 	scrapeLabels := []labels.Label{
+ 		{Name: model.JobLabel, Value: cfg.JobName},
+ 		{Name: model.ScrapeIntervalLabel, Value: cfg.ScrapeInterval.String()},
+-		{Name: model.ScrapeTimeoutLabel, Value: cfg.ScrapeTimeout.String()},
++		{Name: model.ScrapeTimeoutLabel, Value: timeout.String()},
+ 		{Name: model.MetricsPathLabel, Value: cfg.MetricsPath},
+ 		{Name: model.SchemeLabel, Value: cfg.Scheme},
+ 		{Name: convertClassicHistogramsToNHCBLabel, Value: strconv.FormatBool(cfg.ConvertClassicHistogramsToNHCBEnabled())},
 ```
 
 ---
 
-### Incident Patch 2: `2d35696a` (2026-12-16)
-**Commit Message**: Merge pull request #20872 from roidelapluie/roidelapluie/search-api-20855-followup
+### Incident Patch 2: `300f81cb` (2026-12-17)
+**Commit Message**: scripts: fix file removal in sync_repo_files.sh (#20906)
 
-web/api/v1, docs: tidy search API comments, docs, and cursor tests
+Fixes three bugs in REMOVE_FILES handling in scripts/sync_repo_files.sh:
 
-**File**: `docs/querying/api.md` (modified, +2/-1)
+- Check file presence against the target repository on GitHub (and honor no_prometheus_repo_sync) instead of checking the local working directory before cloning.
+- Fix the duplicate 'in' in the removal loop that passed 'in' to git rm.
+- Track removed paths in synced_paths and stage changes before comparing against FETCH_HEAD, so stale open bot PRs get force-updated when files are added or removed.
+
+Signed-off-by: Bartek Plotka <[REDACTED_EMAIL]>
+
+**File**: `scripts/sync_repo_files.sh` (modified, +13/-6)
 ```diff
-@@ -871,7 +871,8 @@ Common URL query parameters:
- - `cursor=<string>`: The `next_cursor` of the previous page. Optional. It must
-   not be combined with any other search parameter, including `label`.
- 
--Prometheus ignores a parameter that this section does not list. The first
-+Prometheus ignores any parameter not listed for the search endpoints
-+(either above or in the endpoint-specific parameter lists below). The first
- batch line then has a warning that names each such parameter, for example
- `ignored unknown parameters: "search_expr"`. If Prometheus rejects the
- request with HTTP 400, the error message ends with the same text, after `; `.
-```
-
-**File**: `web/api/v1/search.go` (modified, +7/-6)
-```diff
-@@ -33,10 +33,11 @@ package v1
- //
- // Pagination: when "has_more" is true, the trailer carries a "next_cursor".
- // The client sends it back as the "cursor" parameter, without the other search
--// parameters, to get the next page. Like the other endpoints, the search
--// endpoints ignore unknown parameters. The cursor holds every parameter of the
--// search that produced it, so it is only valid for that search. It is unsigned: the server parses every field
--// again with the same validation as a fresh request. For sort_by=score, the
-+// parameters, to get the next page. Unknown parameters are ignored with a
-+// warning in the first batch (or appended to HTTP 400 errors). The cursor holds
-+// every parameter of the search that produced it, so it is only valid for that
-+// search. It is unsigned: the server parses every field again with the same
-+// validation as a fresh request. For sort_by=score, the
- // cursor also holds the score of the last result. The trailer carries a
- // warning instead of a cursor when the cursor would exceed
- // maxSearchCursorBytes, holds invalid UTF-8, or would resume after an empty
-@@ -99,8 +100,8 @@ const maxSearchCursorBytes = 16 << 10
- 
- // searchRequestParams lists every parameter that the search endpoints read. A
- // cursor stands for all of them, so a cursor request must not carry any of
--// them. Like the other endpoints, a cursor request ignores any other
--// parameter.
-+// them. Any other parameter is ignored with a warning in the first batch (or
-+// appended to HTTP 400 errors).
- var searchRequestParams = []string{
- 	"start",
- 	"end",
-```
-
-**File**: `web/api/v1/search_test.go` (modified, +3/-1)
-```diff
-@@ -47,11 +47,11 @@ import (
- 	"github.com/prometheus/prometheus/util/searchexpr"
- )
- 
--// newSearchTestAPI creates a minimal API suitable for search endpoint testing.
- // searchAll matches every metric name and every label name of the test data.
- // The metric_names and label_names endpoints require a search.
- const searchAll = "_ OR up OR instance OR job"
- 
-+// newSearchTestAPI creates a minimal API suitable for search endpoint testing.
- func newSearchTestAPI(t *testing.T) *API {
- 	t.Helper()
- 
-@@ -2651,6 +2651,8 @@ func TestSearchCursorRejected(t *testing.T) {
- 		{"invalid search", "/search/label_values", url.Values{"cursor": {with(func(c *searchCursor) { c.Search = "go AND" })}}, "invalid cursor: invalid search"},
- 		{"matcher", "/search/label_values", url.Values{"cursor": {with(func(c *searchCursor) { c.Match = []string{`{job=~".*"}`} })}}, "invalid cursor: match[] must contain at least one non-empty matcher"},
- 		{"inverted time range", "/search/label_values", url.Values{"cursor": {with(func(c *searchCursor) { c.Start, c.End = int64Ptr(2), int64Ptr(1) })}}, "invalid cursor: end timestamp must not be before start timestamp"},
-+		{"missing search on metric_names", "/search/metric_names", url.Values{"cursor": {with(func(c *searchCursor) { c.Endpoint = "metric_names"; c.Label = ""; c.Search = "" })}}, `invalid cursor: missing required parameter \"search\"`},
-+		{"missing search on label_names", "/search/label_names", url.Values{"cursor": {with(func(c *searchCursor) { c.Endpoint = "label_names"; c.Label = ""; c.Search = "" })}}, `invalid cursor: missing required parameter \"search\"`},
- 		{"missing label", "/search/label_values", url.Values{"cursor": {with(func(c *searchCursor) { c.Label = "" })}}, `missing required parameter \"label\"`},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
-```
-
----
-
-### Incident Patch 3: `7d84b5cf` (2026-12-16)
-**Commit Message**: chore: Fix sync file removal (#20873)
-
-Make the remove list separate from the update list to avoid
-the second phase of update from including those files.
-
-Signed-off-by: SuperQ <[REDACTED_EMAIL]>
-
-**File**: `scripts/sync_repo_files.sh` (modified, +9/-3)
-```diff
-@@ -213,6 +213,7 @@ process_repo() {
-   repo_log "Default branch: ${default_branch}"
- 
-   local needs_update=()
-+  local needs_remove=()
-   for source_file in ${SYNC_FILES}; do
-     source_checksum="$(sha256sum "${source_dir}/${source_file}" | cut -d' ' -f1)"
-     if ! check_go "${org_repo}" "${default_branch}" ; then
-@@ -272,13 +273,12 @@ process_repo() {
- 
-   for remove_file in ${REMOVE_FILES}; do
-     if [[ -f "${remove_file}" ]] ; then
--      git rm "${remove_file}"
-       repo_log_yellow "${remove_file} needs removing."
--      needs_update+=("${remove_file}")
-+      needs_remove+=("${remove_file}")
-     fi
+@@ -272,10 +272,15 @@ process_repo() {
    done
  
--  if [[ "${#needs_update[@]}" -eq 0 ]] ; then
-+  if [[ "${#needs_update[@]}" -eq 0 ]] && [[ "${#needs_remove[@]}" -eq 0 ]] ; then
-     repo_log_green "No files need sync."
-     return
-   fi
-@@ -309,6 +309,12 @@ process_repo() {
+   for remove_file in ${REMOVE_FILES}; do
+-    if [[ -f "${remove_file}" ]] ; then
+-      repo_log_yellow "${remove_file} needs removing."
+-      needs_remove+=("${remove_file}")
++    if ! target_file="$(curl -sL --fail "https://raw.githubusercontent.com/${org_repo}/${default_branch}/${remove_file}")"; then
++      continue
++    fi
++    if check_no_sync "${target_file}" ; then
++      repo_log "${remove_file} is marked as do not sync, skipping removal."
++      continue
+     fi
++    repo_log_yellow "${remove_file} needs removing."
++    needs_remove+=("${remove_file}")
+   done
+ 
+   if [[ "${#needs_update[@]}" -eq 0 ]] && [[ "${#needs_remove[@]}" -eq 0 ]] ; then
+@@ -309,8 +314,9 @@ process_repo() {
  
    repo_log "File sync complete"
  
-+  for remove_file in in "${needs_remove[@]}"; do
-+    git rm "${remove_file}"
-+  done
-+
-+  repo_log "File remove complete"
-+
-   if [[ -n "$(git status --porcelain)" ]]; then
+-  for remove_file in in "${needs_remove[@]}"; do
++  for remove_file in "${needs_remove[@]}"; do
+     git rm "${remove_file}"
++    synced_paths+=("${remove_file}")
+   done
+ 
+   repo_log "File remove complete"
+@@ -319,6 +325,8 @@ process_repo() {
      git config user.email "${git_mail}"
      git config user.name "${git_user}"
+ 
++    git add .
++
+     if [[ -n "${force_fork}" ]]; then
+       # An open, bot-only PR already exists. The branch is rebuilt from the
+       # default branch above so it stays current with the base; only force-push
+@@ -328,14 +336,13 @@ process_repo() {
+         repo_log_red "Can't fetch '${branch}' from fork ${force_fork}."
+         return 1
+       fi
+-      if git diff --quiet FETCH_HEAD -- "${synced_paths[@]}"; then
++      if git diff --cached --quiet FETCH_HEAD -- "${synced_paths[@]}"; then
+         repo_log_green "Open PR is already up to date, not force-pushing."
+         return
+       fi
+       repo_log_yellow "Open PR is stale, force-updating the branch."
+     fi
+ 
+-    git add .
+     git commit -s -m "${commit_msg}"
+     repo_log "Commit created"
+     local fork_org_repo
+```
+
+---
+
+### Incident Patch 3: `2c49b4e2` (2026-12-17)
+**Commit Message**: scrape: ignore inherited timeout when comparing configs for cache reuse
+
+Signed-off-by: Ayaan <[REDACTED_EMAIL]>
+
+**File**: `config/config.go` (modified, +6/-0)
+```diff
+@@ -1104,6 +1104,12 @@ func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.D
+ 	return c.ScrapeTimeout
+ }
+ 
++// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
++func (c *ScrapeConfig) ClearScrapeTimeout() {
++	c.ScrapeTimeout = 0
++	c.globalScrapeTimeout = 0
++}
++
+ // MarshalYAML implements the yaml.Marshaler interface.
+ func (c *ScrapeConfig) MarshalYAML() (any, error) {
+ 	return discovery.MarshalYAMLWithInlineConfigs(c)
+```
+
+**File**: `scrape/scrape.go` (modified, +1/-1)
+```diff
+@@ -3165,7 +3165,7 @@ func zeroConfig(c *config.ScrapeConfig) *config.ScrapeConfig {
+ 	z := *c
+ 	// We zero out the fields that for sure don't affect scrape.
+ 	z.ScrapeInterval = 0
+-	z.ScrapeTimeout = 0
++	z.ClearScrapeTimeout()
+ 	z.SampleLimit = 0
+ 	z.HTTPClientConfig = config_util.HTTPClientConfig{}
+ 	return &z
+```
+
+**File**: `scrape/scrape_test.go` (modified, +17/-0)
+```diff
+@@ -7766,6 +7766,23 @@ func TestReusableConfig(t *testing.T) {
+ 	}
+ }
+ 
++func TestReusableConfigInheritedTimeout(t *testing.T) {
++	load := func(globalTimeout string) *config.ScrapeConfig {
++		cfg, err := config.Load(fmt.Sprintf(`
++global:
++  scrape_interval: 1m
++  scrape_timeout: %s
++scrape_configs:
++  - job_name: test
++`, globalTimeout), promslog.NewNopLogger())
++		require.NoError(t, err)
++		scfgs, err := cfg.GetScrapeConfigs()
++		require.NoError(t, err)
++		return scfgs[0]
++	}
++	require.True(t, reusableCache(load("20s"), load("30s")))
++}
++
+ func TestReuseScrapeCache(t *testing.T) {
+ 	foreachAppendable(t, func(t *testing.T, appV2 bool) {
+ 		testReuseScrapeCache(t, appV2)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20906** (2026-12-17): scripts: fix file removal in sync_repo_files.sh (@bwplotka)
+- **PR #20897** (2026-12-17): storage/remote/googleiam: support all Google credential types in credentials_file (@bwplotka)
+- **PR #20894** (2026-12-16): test(tsdb/index): expand V4 postings page corruption coverage (@roidelapluie)
+- **PR #20892** (2026-12-16): chore: only mention authors needing action in pr-triage-board (@bwplotka)
+- **PR #20886** (2026-12-16): docs: improve contributing guide (@SoloJacobs)
 - **PR #20879** (2026-12-16): web/api/v1: compile search in parseSearchParams (@tcp13equals2)
-- **PR #20874** (2026-12-16): chore: Update linting (@SuperQ)
-- **PR #20873** (2026-12-16): chore: Fix sync file removal (@SuperQ)
-- **PR #20872** (2026-12-16): web/api/v1, docs: tidy search API comments, docs, and cursor tests (@roidelapluie)
-- **PR #20869** (closed): DO NOT MERGE: bug scrub triage output for open PRs (2026-12-15) (@krajorama)
-- **PR #20863** (2026-12-14): chore: Remove zizmor (@SuperQ)
 
 ---
 
@@ -2083,13 +2318,13 @@ Signed-off-by: SuperQ <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config: reject a zero remote_timeout in remote write and remote read
+## X. Empirical Invariant Guard in config.go
 
 **RULE**:
 When implementing operations in `config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f4ab19d`: config: reject a zero remote_timeout in remote write and remote read. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dd1907f3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.go`.
@@ -2097,12 +2332,27 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if c.RemoteTimeout <= 0 {
-		return errors.New("remote_timeout for remote_write must be positive")
+
+	// globalScrapeTimeout keeps the uncapped global timeout when ScrapeTimeout
+	// was inherited. ScrapeTimeout itself remains capped for configuration
+	// output and jobs whose targets do not override the interval.
+	globalScrapeTimeout model.Duration
+		c.globalScrapeTimeout = globalConfig.ScrapeTimeout
+// ScrapeTimeoutForInterval returns the timeout for a target interval.
+// An inherited global timeout is resolved against an interval overridden per target.
+func (c *ScrapeConfig) ScrapeTimeoutForInterval(interval model.Duration) model.Duration {
+	if c.globalScrapeTimeout > 0 && interval > 0 {
+		return min(c.globalScrapeTimeout, interval)
 	}
-	if c.RemoteTimeout <= 0 {
-		return errors.New("remote_timeout for remote_read must be positive")
-	}
+	return c.ScrapeTimeout
+}
+
+// ClearScrapeTimeout unsets the timeout, including one inherited from the global config.
+func (c *ScrapeConfig) ClearScrapeTimeout() {
+	c.ScrapeTimeout = 0
+	c.globalScrapeTimeout = 0
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2112,7 +2362,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f4ab19d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dd1907f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

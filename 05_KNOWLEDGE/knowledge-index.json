@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T15:27:35.007Z",
+  "last_updated": "2026-12-17T15:42:27.039Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff841d0401a9ad50cdc955f97a68a24a92b258f4ebb15b17418155915a03902a",
+      "content_hash": "625bdc41611804dd3a62fda56218eea8cbf19a0081d4086b28a27098ace72cf6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:53:02.807Z"
+      "persisted_at": "2026-12-17T15:42:27.039Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -219315,8 +219315,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "6b30228e",
-      "content_hash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
+      "source_version": "978434c6",
+      "content_hash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -219364,6 +219364,11 @@
           "number": 10084,
           "title": "Empirical Invariant Guard in head.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 10154,
+          "title": "Empirical Invariant Guard in config.go",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10264,
@@ -219451,7 +219456,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T11:13:07.310Z",
+      "verified_at": "2026-12-17T15:42:17.137Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219493,10 +219498,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "6b30228e",
-      "content_hash": "531ef1a069db138b49d4d5bc50d98a88c7b2fff55659a29e19d0eb82a8e3e2d8",
+      "source_version": "978434c6",
+      "content_hash": "53ec6cb936341d6ded3123b1617941c678065d7ff89f4cda4d082ffa5e30e670",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T11:13:08.325Z"
+      "persisted_at": "2026-12-17T15:42:18.407Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -219505,10 +219510,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "6b30228e",
-      "content_hash": "b3caa59f38dcac2f7a5d1888af28d037e8182b160dd8610fcc591623eacc40da",
+      "source_version": "978434c6",
+      "content_hash": "76d68bb5509e03b18d6d2d56ae35d63e9622affab52d9d6b7261f0240a12617e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:13:08.657Z"
+      "persisted_at": "2026-12-17T15:42:18.745Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -276570,9 +276575,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "32d503d8d7a9801d8ed80627cba09787b9e95899c7a79b41565170f57cf48f87",
+      "content_hash": "76f90561139c8910e882b0b21d34e415df5f9133f09b09c0238792fec7d441cd",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T11:13:55.491Z"
+      "persisted_at": "2026-12-17T15:42:24.510Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -276582,9 +276587,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "9d23ce5b3a2297e364efb2be22c13cda3b91c600251f8077b084404f9ea09875",
+      "content_hash": "9d7db972aac1af47e7d411d4b2dba7de70922fe340bc9353ff71b7c38156139f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:13:55.805Z"
+      "persisted_at": "2026-12-17T15:42:24.883Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -316228,7 +316233,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
+      "content_hash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
       "dossier_path": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-reson8-rumble-2-flash-learnings.md",
       "promoted_rules": [],
@@ -316237,7 +316242,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:56:29.099Z",
+      "verified_at": "2026-12-17T15:42:03.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -316254,9 +316259,9 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "repository": "Reson8/Rumble-2-Flash",
       "source_version": "hf-reson8-rumble-2-flash",
-      "content_hash": "210828a6fef9225d9ed4cd57787216651058682931599141b10ac3695a4e3cb6",
+      "content_hash": "ef838c6d8b7bf8a69746fa455ae6dc83c2304036db1d8aefec23d1befb04939a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:56:29.714Z"
+      "persisted_at": "2026-12-17T15:42:04.128Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-reson8-rumble-2-flash-learnings-core-invarian",
@@ -316266,9 +316271,9 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "repository": "hf-reson8-rumble-2-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0320f1073f5220fefda2e338e23c38c2eaa065c42075f97d4d8ac2fde768ab27",
+      "content_hash": "90dcb510961bcc4202593eec3b360b52a71b0ca530f00d76e5f5dfd08b1b14ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:56:42.835Z"
+      "persisted_at": "2026-12-17T15:42:22.310Z"
     },
     "rule-9346": {
       "learning_id": "rule-9346",
@@ -352013,26 +352018,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 10154,
       "title": "Empirical Invariant Guard in config.go",
-      "source_url": "https://github.com/weaviate/weaviate",
-      "source_version": "5852883d",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "978434c6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-24T00:31:50.978Z"
+      "verified_at": "2026-12-17T15:42:17.137Z"
     },
     "candidate_directive-empirical-invariant-guard-in-config-go": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-config-go",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MAV5-empirical-invariant-guard-in-config-go.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9V1V-empirical-invariant-guard-in-config-go.md",
       "title": "Empirical Invariant Guard in config.go",
-      "repository": "weaviate/weaviate",
-      "source_version": "5852883d",
-      "content_hash": "0d8bceb656f5468d2695e90138d8f57220ca97222a31298143ea4256e134df71",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6556b7535c89652b7f6f177dffe06810f1e9ebee1cc94f4d7844b4666ea8ccbc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-24T00:31:51.429Z"
+      "persisted_at": "2026-12-17T15:42:24.116Z"
     },
     "domain_intelligence-quality-verification-intelligence-sweetpad-dev-sweetpad-learnings-core-invariant": {
       "item_id": "domain_intelligence-quality-verification-intelligence-sweetpad-dev-sweetpad-learnings-core-invariant",
@@ -519059,13 +519064,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-81XU-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9WQ7-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2fa6ced42c0ec24c20edac148d55f07c7bedc1f7d2658010b22967c4d7a82609",
+      "content_hash": "c7450eb20aa96dc7fe5505f93cab151f2bb428325ff2728b7d80e73fe88ecd79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:53:02.035Z"
+      "persisted_at": "2026-12-17T15:42:26.288Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519075,9 +519080,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b31ccc926d96e8ad35ea39ab170ce4a303cda9e35ff2aa4e4098075efb8e83c4",
+      "content_hash": "0be50fdb5a3d01ee0298a430486256bde33782ba6fabe7642d86b0eac887b3b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:53:02.434Z"
+      "persisted_at": "2026-12-17T15:42:26.729Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",

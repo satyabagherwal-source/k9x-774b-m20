@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "6b30228e",
+    "sourceVersion": "978434c6",
     "license": "Apache-2.0",
-    "contentHash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
-    "lastHarvestedAt": "2026-12-16T11:13:07.681Z",
+    "contentHash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
+    "lastHarvestedAt": "2026-12-17T15:42:17.631Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {
@@ -12945,8 +12945,8 @@
     "sourceUrl": "https://huggingface.co/Reson8/Rumble-2-Flash",
     "sourceVersion": "hf-reson8-rumble-2-flash",
     "license": "Open-Source",
-    "contentHash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
-    "lastHarvestedAt": "2026-12-09T07:56:29.422Z",
+    "contentHash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
+    "lastHarvestedAt": "2026-12-17T15:42:03.708Z",
     "learningId": "learn-huggingface-reson8-rumble-2-flash"
   },
   "vcaesar-riot": {

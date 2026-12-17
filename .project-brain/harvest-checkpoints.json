@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T15:27:22.209Z",
+  "last_updated": "2026-12-17T15:42:17.641Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9711,14 +9711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-prometheus-prometheus",
-      "content_hash": "7f7a41ce628e865f3b3d7a4d70bb3fcd0e38182c443dd9713a9c0c0f5a15f2ab",
-      "verified_at": "2026-12-16T11:13:07.690Z",
+      "content_hash": "ef6f1f260ca6615b2568b3b172d23228730327b8cf1d713bcca17f610cb12085",
+      "verified_at": "2026-12-17T15:42:17.640Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:13:07.690Z"
+      "last_updated": "2026-12-17T15:42:17.640Z"
     },
     "meilisearch/meilisearch": {
       "repository": "meilisearch/meilisearch",
@@ -19506,14 +19506,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-reson8-rumble-2-flash",
-      "content_hash": "b9a42b9024ec99ff670fc29efbfdb1bc37f051d3748bed2074ed620747cb6ec6",
-      "verified_at": "2026-12-09T07:56:29.431Z",
+      "content_hash": "c2106ff5c6f42b36c65e22bcc0ae017766588526298b8e05bce6cde1abb5b20e",
+      "verified_at": "2026-12-17T15:42:03.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:56:29.431Z"
+      "last_updated": "2026-12-17T15:42:03.727Z"
     },
     "vcaesar/riot": {
       "repository": "vcaesar/riot",

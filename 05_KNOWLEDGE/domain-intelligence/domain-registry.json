@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T15:27:34.672Z",
+  "last_updated": "2026-12-17T15:42:26.729Z",
   "total_records": 4305,
   "domains": {
     "A": {
@@ -13051,8 +13051,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "531ef1a069db138b49d4d5bc50d98a88c7b2fff55659a29e19d0eb82a8e3e2d8",
-      "created_at": "2026-12-16T11:13:08.325Z"
+      "content_hash": "53ec6cb936341d6ded3123b1617941c678065d7ff89f4cda4d082ffa5e30e670",
+      "created_at": "2026-12-17T15:42:18.407Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -26368,8 +26368,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "32d503d8d7a9801d8ed80627cba09787b9e95899c7a79b41565170f57cf48f87",
-      "created_at": "2026-12-16T11:13:55.491Z"
+      "content_hash": "76f90561139c8910e882b0b21d34e415df5f9133f09b09c0238792fec7d441cd",
+      "created_at": "2026-12-17T15:42:24.510Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",
@@ -35100,8 +35100,8 @@
       "title": "Research & Knowledge Intelligence: Reson8/Rumble-2-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-research-knowledge-intelligence-reson8-rumble-2-flash-c.md",
       "repository": "Reson8/Rumble-2-Flash",
-      "content_hash": "210828a6fef9225d9ed4cd57787216651058682931599141b10ac3695a4e3cb6",
-      "created_at": "2026-12-09T07:56:29.714Z"
+      "content_hash": "ef838c6d8b7bf8a69746fa455ae6dc83c2304036db1d8aefec23d1befb04939a",
+      "created_at": "2026-12-17T15:42:04.128Z"
     },
     "DOM-D-28CD838B": {
       "record_id": "DOM-D-28CD838B",
@@ -35151,8 +35151,8 @@
       "title": "Research & Knowledge Intelligence: hf-reson8-rumble-2-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-reson8-rumble-2-flash-learnings-research-knowledge-intelligence-hf-reson8-rum.md",
       "repository": "hf-reson8-rumble-2-flash-learnings",
-      "content_hash": "0320f1073f5220fefda2e338e23c38c2eaa065c42075f97d4d8ac2fde768ab27",
-      "created_at": "2026-12-09T07:56:42.835Z"
+      "content_hash": "90dcb510961bcc4202593eec3b360b52a71b0ca530f00d76e5f5dfd08b1b14ab",
+      "created_at": "2026-12-17T15:42:22.310Z"
     },
     "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-tickernelz-opencode-mem-core-invariants",
@@ -76089,8 +76089,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b31ccc926d96e8ad35ea39ab170ce4a303cda9e35ff2aa4e4098075efb8e83c4",
-      "created_at": "2026-12-17T12:53:02.434Z"
+      "content_hash": "0be50fdb5a3d01ee0298a430486256bde33782ba6fabe7642d86b0eac887b3b4",
+      "created_at": "2026-12-17T15:42:26.729Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

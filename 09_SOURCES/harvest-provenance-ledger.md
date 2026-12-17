@@ -19789,3 +19789,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-17T15:27:11.160Z |
 | `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `63e79f09` | Multi-dimensional audit evidence | 2026-12-17T15:27:14.697Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `5ef734f1` | Multi-dimensional audit evidence | 2026-12-17T15:27:22.197Z |
+| `learn-huggingface-reson8-rumble-2-flash` | `https://huggingface.co/Reson8/Rumble-2-Flash` | `hf-reson8-` | Multi-dimensional audit evidence | 2026-12-17T15:42:03.708Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `978434c6` | Multi-dimensional audit evidence | 2026-12-17T15:42:17.631Z |
