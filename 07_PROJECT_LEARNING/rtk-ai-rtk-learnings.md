@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `2219b26b`  
+> **Source Version**: `a73d9bb7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T05:44:32.519Z  
+> **Timestamp**: 2026-12-17T22:18:01.232Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:44:32.512Z  
+> **Harvest Timestamp**: 2026-12-17T22:18:01.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 90029 stars
+- **Stars / Engagement**: 90200 stars
 
 ---
 
@@ -1743,974 +1743,73 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14828989` (2026-12-15)
-**Commit Message**: feat(init): guided setup with agent and pipeline menus
+### Incident Patch 1: `6527617c` (2026-12-17)
+**Commit Message**: build(proxy): add a release profile (LTO, one codegen unit, strip)
 
-Part 1 of #5315.
+proxy/ is its own workspace root, so the root crate's [profile.release] never
+reached it: the daemon shipped with 16 codegen units, no LTO and a symbol
+table. Release rtk-proxy goes from 21.7 MB to 15.3 MB (-29.8%) and the hot
+path gets 5-10% faster. panic stays 'unwind': tower-http's CatchPanicLayer
+needs it.
 
-- Guided setup: in a terminal, `rtk init` asks which agents to set up and
-  which pipeline to use, from the reviewed catalog pinned at the commit
-  rtk-ai reviewed. Without a terminal, in CI or with flags, init behaves
-  as before.
-- rtk-proxy download: `rtk init -g` downloads the rtk-proxy of rtk's own
-  version, checked against the release checksums, only after a yes to the
-  daemon question.
-- Pipeline dependencies: a pipeline may declare a local service in
-  `[dependency.<name>]` (exact npm package, sha512, full lockfile, shipped
-  files, command, loopback address). Only `rtk init` installs it, in a
-  terminal, after a yes; it runs as a user service (launchd, systemd
-  --user) and `rtk init -g --uninstall` removes the service and the key
-  init set, keeping the files. New diagnostics E021 and W026.
-- Project setup and uninstall: project init records what it set up so the
-  global uninstall can undo it; uninstall removes only rtk's entries.
-- Docs updated to match init's questions.
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `proxy/Cargo.toml` (modified, +11/-0)
 ```diff
-@@ -1974,6 +1974,7 @@ dependencies = [
-  "rtk-plugin",
-  "rtk-text",
-  "rusqlite",
-+ "rustix",
-  "serde",
-  "serde_json",
-  "sha2 0.11.1",
-```
-
-**File**: `Cargo.toml` (modified, +4/-0)
-```diff
-@@ -92,6 +92,7 @@ crossterm = "0.29"
- 
- [target.'cfg(unix)'.dependencies]
- libc = "0.2"
-+rustix = { version = "1.1", features = ["process", "termios"] }
- 
- [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.61", features = [
-@@ -120,6 +121,9 @@ toml = "1.2"
- # previous value on completion or panic and serializes callers internally.
+@@ -84,6 +84,17 @@ http-body-util = "0.1"
+ tempfile = "3"
  temp-env = "0.3"
  
-+[target.'cfg(unix)'.dev-dependencies]
-+rustix = { version = "1.1", features = ["pty", "termios"] }
++# `proxy/` is its own workspace root, so the root crate's `[profile.release]`
++# does not reach it: without this the daemon shipped with 16 codegen units, no
++# LTO and a symbol table (21.7 MB; 15.3 MB with this profile). NOT
++# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
++# panic into a 500 and needs unwinding.
++[profile.release]
++opt-level = 3
++lto = true
++codegen-units = 1
++strip = true
 +
- [profile.release]
- opt-level = 3
- lto = true
-```
-
-**File**: `INSTALL.md` (modified, +39/-21)
-```diff
-@@ -84,43 +84,54 @@ cargo install --git https://github.com/rtk-ai/rtk rtk --no-default-features
- 
- Release assets are named `rtk-oss-<target>`, plus `rtk-oss_amd64.deb`,
- `rtk-oss_arm64.deb`, `rtk-oss.x86_64.rpm` and `rtk-oss.aarch64.rpm`. It does not include `rtk pipeline`, PostToolUse
--compression, or delegation tasks.
-+compression, delegation tasks, or the pipeline and daemon questions of `rtk init` (its agent menu stays).
- 
- ## Project Initialization
- 
- ### Which mode to choose?
- 
- ```
--  Do you want RTK active across ALL Claude Code projects?
-+  Do you want RTK active in ALL your projects?
-   │
-   ├─ YES → rtk init -g              (recommended)
--  │         Hook + RTK.md (~10 tokens in context)
-+  │         Menu: tick your agents, then pick a pipeline
-+  │         Claude Code: hook + RTK.md (~10 tokens in context)
-   │         Commands auto-rewritten transparently
-   │
-   ├─ YES, minimal → rtk init -g --hook-only
-   │         Hook only, nothing added to CLAUDE.md
-   │         Zero tokens in context
-   │
-   └─ NO, single project → rtk init
--            RTK block in ./CLAUDE.md + .rtk/filters.toml template
-+            Menu of the agents a project supports
-+            Claude Code: RTK block in ./CLAUDE.md + .rtk/filters.toml template
-             No hook, no global effect
- ```
- 
-+In a terminal, `rtk init` without an agent shows these menus. Name the agent (`--agent claude`,
-+`--gemini`, `--codex`, …) to skip them; scripts and CI jobs, which have no terminal, set up Claude
-+Code when no agent is named. Every agent's line is in
-+[Supported Agents](docs/guide/getting-started/supported-agents.md).
-+
- ### Recommended: Global Hook-First Setup
- 
- **Best for: All projects, automatic RTK usage**
- 
- ```bash
- rtk init -g
--# → Registers the native `rtk hook claude` PreToolUse hook
--# → Creates ~/.claude/RTK.md (short awareness file)
--# → Adds @RTK.md reference to ~/.claude/CLAUDE.md
--# → Prompts: "Patch settings.json? [y/N]"
--# → If yes: patches + creates backup (~/.claude/settings.json.bak)
--
--# Automated alternatives:
--rtk init -g --auto-patch    # Patch without prompting
--rtk init -g --no-patch      # Print manual instructions instead
-+# → Menu: which agents to set up (the ones found on this computer are ticked)
-+# → Menu: which reviewed pipeline to run (default-bash-compress, RTK's default, installs nothing)
-+# → For Claude Code:
-+#   → Creates ~/.claude/RTK.md (short awareness file)
-+#   → Adds @RTK.md reference to ~/.claude/CLAUDE.md
-+#   → Registers the native `rtk hook claude` PreToolUse hook in ~/.claude/settings.json (ticking Claude Code is the yes) + creates a backup (~/.claude/settings.json.bak)
-+#   → If rtk-proxy is installed: offers the RTK daemon (see docs/guide/proxy/overview.md)
-+#   → Asks once whether to enable anonymous telemetry
-+
-+# Naming the agent instead of using the menu:
-+rtk init -g --agent claude                 # asks before patching settings.json (Yes pre-selected in a terminal)
-+rtk init -g --agent claude --auto-patch    # Patch without prompting
-+rtk init -g --agent claude --no-patch      # Print manual instructions instead
- 
- # Verify installation
- rtk init --show  # Check the hook is registered
-@@ -162,7 +173,8 @@ cp ~/.claude/settings.json.bak ~/.claude/settings.json
- 
- ```bash
- cd /path/to/your/project
--rtk init  # Adds the RTK block to ./CLAUDE.md and a .rtk/filters.toml template
-+rtk init                  # in a terminal: menu of the agents a project supports
-+rtk init --agent claude   # Claude Code: RTK block in ./CLAUDE.md + a .rtk/filters.toml template
- ```
- 
- **Context cost**: instructions loaded only for this project
-@@ -201,7 +213,8 @@ rtk gain  # Verify (must show the savings dashboard)
- 
- # 2. Setup with prompts
- rtk init -g
--# → Answer 'y' when prompted to patch settings.json
-+# → Tick your agents, then pick a pipeline (keep default-bash-compress if unsure)
-+# → Answer Yes when asked to patch settings.json
- # → Creates backup automatically
- 
- # 3. Restart Claude Code
-@@ -210,8 +223,11 @@ rtk init -g
- 
- ### CI/CD or Automation
- ```bash
--# Non-interactive setup (no prompts)
--rtk init -g --auto-patch
-+# Non-interactive setup (no prompts, no menu)
-+rtk init -g --agent claude --auto-patch
-+
-+# Also install a reviewed pipeline, pinned to its reviewed commit
-+rtk init -g --agent claude --auto-patch --pipeline <name>
- 
- # Verify in scripts
- rtk init --show | grep "Hook:"
-@@ -230,7 +246,7 @@ rtk init -g --no-patch
- ### Temporary Trial
- ```bash
- # Install hook
--rtk init -g --auto-patch
-+rtk init -g --agent claude --auto-patch
- 
- # Later: remove everything
- rtk init -g --uninstall
-@@ -264,10 +280,12 @@ rtk vitest
- rtk init -g --uninstall
- 
- # What gets removed:
--#   - Hook: the `rtk hook claude` entry (and any legacy ~/.claude/hooks/rtk-rewrite.sh)
-+#   - Hook: the `rtk hook claude` entries (and any legacy ~/.claude/hooks/rtk-rewrite.sh)
- #   - Context: ~/.claude/RTK.md
- #   - Reference: @RTK.md line from ~/.claude/CLAUDE.md
--#   - Registration: RTK hook entry from settings.jso
-```
-
-**File**: `README.md` (modified, +8/-5)
-```diff
-@@ -89,7 +89,8 @@ curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/instal
- **Then plug it into your agent**
- 
- ```bash
--rtk init -g                      # Claude Code; every other agent: see "Works in your agent"
-+rtk init -g                      # a menu: tick your agents, then pick a pipeline
-+rtk init -g --agent claude       # or set up one agent directly, no menu (see "Works in your agent")
- ```
- 
- Restart your agent. That's it: when it runs `git status`, RTK runs `rtk git status` and the agent reads a 3-line summary instead of 40 lines. Nothing to learn, nothing to call, and upgrading RTK never changes this.
-@@ -188,15 +189,15 @@ A pipeline can rewrite commands and send content to the models it declares, so r
- 
- ### RTK Proxy (optional)
- 
--The `rtk-proxy` daemon runs the same pipeline on your agent's **provider-API traffic**: it strips bytes no model ever needed without breaking the prompt cache, and carries the calls your pipeline routes to cheaper models on the credential your agent already sends, so they show up in `rtk gain`. `rtk init -g` offers to set it up; `rtk claude` starts it and launches Claude through it with no configuration at all.
-+The `rtk-proxy` daemon runs the same pipeline on your agent's **provider-API traffic**: it strips bytes no model ever needed without breaking the prompt cache, and carries the calls your pipeline routes to cheaper models on the credential your agent already sends, so they show up in `rtk gain`. `rtk init -g` offers to set it up, and downloads `rtk-proxy` if it is not installed yet; `rtk claude` starts it and launches Claude through it with no configuration at all.
- 
- ```bash
- rtk claude              # start the daemon if needed, then launch Claude through it
- rtk llm-proxy status    # is it up
- rtk gain                # savings, command filtering and proxy side by side
- ```
- 
--Separate binary, separate licence (BUSL-1.1), its own `rtk-proxy-<target>` archive: `rtk` never links it. Not the same thing as `rtk bypass`, which runs one local command unfiltered.
-+Separate binary, separate licence (BUSL-1.1), its own `rtk-proxy-<target>` archive: `rtk` never links it, and `rtk init -g` downloads the one of your rtk's version, checksum-verified, when you answer Yes to the daemon. Not the same thing as `rtk bypass`, which runs one local command unfiltered.
- 
- > Setup and subcommands: **[RTK Proxy](https://www.rtk-ai.app/docs/proxy/overview/)** · what it compresses: **[What the Proxy Compresses](https://www.rtk-ai.app/docs/proxy/compression/)** · settings and endpoints: **[Proxy Configuration](https://www.rtk-ai.app/docs/proxy/configuration/)**
- 
-@@ -238,9 +239,11 @@ Nothing changes for the developer. No secret value ever leaves the machine. The
- 
- RTK supports 18 AI coding tools. With a **hook** or **plugin**, `rtk init` installs it and compression is automatic. With a **rules file**, RTK asks the model to prefer `rtk` commands instead.
- 
-+In a terminal, `rtk init -g` shows a menu of the agents it can set up for your user account, with the ones on your computer already ticked, so you can set up several at once. Each line below sets up one agent directly, which is also what scripts and CI jobs use.
-+
- | Tool | Install | How |
- |------|---------|-----|
--| **Claude Code** | `rtk init -g` | hook |
-+| **Claude Code** | `rtk init -g --agent claude` | hook |
- | **GitHub Copilot** (VS Code, CLI) | `rtk init -g --copilot` | hook |
- | **Cursor** | `rtk init -g --agent cursor` | hook |
- | **Gemini CLI** | `rtk init -g --gemini` | hook |
-@@ -295,7 +298,7 @@ RTK ships as three downloads. The two `rtk` editions install a binary with the *
- |---|---|---|
- | `rtk-<target>` | Apache-2.0 + BUSL-1.1 | Hook core, every command filter, **and** the pipeline engine |
- | `rtk-oss-<target>` | Apache-2.0 only | Hook core and every command filter. No engine. |
--| `rtk-proxy-<target>` | BUSL-1.1 | The RTK Proxy daemon. Never bundled with either `rtk`. |
-+| `rtk-proxy-<target>` | BUSL-1.1 | The RTK Proxy daemon. Never bundled with either `rtk`; `rtk init -g` downloads it when you set the daemon up. |
- 
- **Production use is free**, engine and daemon included. What the BUSL grant does not cover is offering RTK or a derivative to third parties as a commercial product or service — for that, contact **contact@rtk-ai.app**.
- 
-```
-
-**File**: `README_es.md` (modified, +4/-4)
-```diff
-@@ -105,17 +105,17 @@ cargo install --git https://github.com/rtk-ai/rtk rtk --no-default-features
- ### Verificacion
- 
- ```bash
--rtk --version   # Debe mostrar "rtk 0.27.x"
-+rtk --version   # Debe mostrar "rtk x.y.z"
- rtk gain        # Debe mostrar estadisticas de ahorro
- ```
- 
- ## Inicio rapido
- 
- ```bash
- # 1. Instalar el hook para la herramienta de IA correspondiente
--rtk init --global               # Claude Code (predeterminado)
--rtk init --agent trae           # Trae (proyecto)
--rtk init --global --agent trae  # Trae (global)
-+rtk init --global               # Menú: elegir los agentes y el pipeline
-+rtk init --global --agent claude  # Claude Code directamente, sin menú
-+# Otros agentes (Cursor, Gemini, Codex, Copilot...): ver https://www.rtk-ai.app/docs/getting-started/supported-agents/
- 
- # 2. Reiniciar la herramienta de IA correspondiente, luego probar
- git status  # Automaticamente reescrito a rtk git status
-```
-
-**File**: `README_fr.md` (modified, +4/-4)
-```diff
-@@ -105,7 +105,7 @@ cargo install --git https://github.com/rtk-ai/rtk rtk --no-default-features
- ### Verification
- 
- ```bash
--rtk --version   # Doit afficher "rtk 0.27.x"
-+rtk --version   # Doit afficher "rtk x.y.z"
- rtk gain        # Doit afficher les statistiques d'economies
- ```
- 
-@@ -115,10 +115,10 @@ rtk gain        # Doit afficher les statistiques d'economies
- 
- ```bash
- # 1. Installer le hook pour l'outil d'IA correspondant
--rtk init --global               # Claude Code (par defaut)
-+rtk init --global               # Menu : choisir les agents et le pipeline
-+rtk init --global --agent claude  # Claude Code directement, sans menu
- # Suivre les instructions pour enregistrer dans ~/.claude/settings.json
--rtk init --agent trae           # Trae (projet)
--rtk init --global --agent trae  # Trae (global)
-+# Autres agents (Cursor, Gemini, Codex, Copilot...) : voir https://www.rtk-ai.app/docs/getting-started/supported-agents/
- 
- # 2. Redemarrer l'outil d'IA correspondant, puis tester
- git status  # Automatiquement reecrit en rtk git status
-```
-
-**File**: `README_ja.md` (modified, +4/-4)
-```diff
-@@ -105,17 +105,17 @@ cargo install --git https://github.com/rtk-ai/rtk rtk --no-default-features
- ### 確認
- 
- ```bash
--rtk --version   # "rtk 0.27.x" と表示されるはず
-+rtk --version   # "rtk x.y.z" と表示されるはず
- rtk gain        # トークン節約統計が表示されるはず
- ```
- 
- ## クイックスタート
- 
- ```bash
- # 1. 対応する AI ツール用のフックをインストール
--rtk init --global               # Claude Code（デフォルト）
--rtk init --agent trae           # Trae（プロジェクト）
--rtk init --global --agent trae  # Trae（グローバル）
-+rtk init --global               # メニュー：エージェントとパイプラインを選択
-+rtk init --global --agent claude  # Claude Code を直接設定（メニューなし）
-+# その他のエージェント（Cursor、Gemini、Codex、Copilot など）：https://www.rtk-ai.app/docs/getting-started/supported-agents/ を参照
- 
- # 2. 対応する AI ツールを再起動してテスト
- git status  # 自動的に rtk git status に書き換え
-```
-
-**File**: `README_ko.md` (modified, +4/-4)
-```diff
-@@ -105,17 +105,17 @@ cargo install --git https://github.com/rtk-ai/rtk rtk --no-default-features
- ### 확인
- 
- ```bash
--rtk --version   # "rtk 0.27.x" 표시되어야 함
-+rtk --version   # "rtk x.y.z" 표시되어야 함
- rtk gain        # 토큰 절약 통계 표시되어야 함
- ```
- 
- ## 빠른 시작
- 
- ```bash
- # 1. 해당 AI 도구용 hook 설치
--rtk init --global               # Claude Code (기본값)
--rtk init --agent trae           # Trae (프로젝트)
--rtk init --global --agent trae  # Trae (전역)
-+rtk init --global               # 메뉴: 에이전트와 파이프라인 선택
-+rtk init --global --agent claude  # Claude Code 직접 설정 (메뉴 없음)
-+# 다른 에이전트 (Cursor, Gemini, Codex, Copilot 등): https://www.rtk-ai.app/docs/getting-started/supported-agents/ 참고
- 
- # 2. 해당 AI 도구를 재시작한 후 테스트
- git status  # 자동으로 rtk git status로 재작성
+ [lints.rust]
+ unsafe_code = "deny"
+ warnings = "deny"
 ```
 
 ---
 
-### Incident Patch 2: `1be91307` (2026-12-14)
-**Commit Message**: Merge pull request #5497 from rtk-ai/fix/telemetry-consent-keep-config
+### Incident Patch 2: `a73d9bb7` (2026-12-17)
+**Commit Message**: Merge pull request #5534 from yacineb/build/proxy-release-profile
 
-fix(telemetry): change only the telemetry keys when saving a consent answer
+build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary
 
-**File**: `docs/TELEMETRY.md` (modified, +1/-1)
+**File**: `proxy/Cargo.toml` (modified, +11/-0)
 ```diff
-@@ -163,7 +163,7 @@ This data directly drives our roadmap. For example, if telemetry shows that 40%
+@@ -84,6 +84,17 @@ http-body-util = "0.1"
+ tempfile = "3"
+ temp-env = "0.3"
  
- ## Consent
- 
--Telemetry requires explicit opt-in consent (GDPR Art. 6, 7). Consent is requested during `rtk init` or via `rtk telemetry enable`. Without consent, no data is sent. Someone who agreed with an earlier version, when the ping held fewer fields, keeps that choice and it covers the fields listed here; the next `rtk init` run in a terminal asks once more (`consent_version` in `config.toml` records which question was answered), and that answer replaces the earlier one. That second question takes only an explicit `y` or `n`: Enter alone is asked again, and input that ends without an answer leaves the earlier choice in place.
-+Telemetry requires explicit opt-in consent (GDPR Art. 6, 7). Consent is requested during `rtk init` or via `rtk telemetry enable`. Without consent, no data is sent. Someone who agreed with an earlier version, when the ping held fewer fields, keeps that choice and it covers the fields listed here; the next `rtk init` run in a terminal asks once more (`consent_version` in `config.toml` records which question was answered), and that answer replaces the earlier one. That second question takes only an explicit `y` or `n`: Enter alone is asked again, and input that ends without an answer leaves the earlier choice in place. An answer changes only the `[telemetry]` keys of `config.toml`: the rest of the file, comments included, stays as written. A `config.toml` that is not valid TOML is never overwritten: `rtk telemetry enable` and `disable` stop with the parse error, `rtk telemetry forget` still deletes the local data and asks for erasure, and `rtk init` skips the question and says why, as it does for any `config.toml` rtk cannot load.
- 
- ```bash
- rtk telemetry status     # Check current consent state
-```
-
-**File**: `src/core/config.rs` (modified, +129/-0)
-```diff
-@@ -525,6 +525,49 @@ fn toml_integer(v: usize) -> Result<i64> {
-     i64::try_from(v).with_context(|| format!("{v} does not fit in a TOML integer"))
- }
- 
-+pub fn config_path() -> Result<PathBuf> {
-+    get_config_path()
-+}
++# `proxy/` is its own workspace root, so the root crate's `[profile.release]`, same as root
++# does not reach it: without this the daemon shipped with 16 codegen units, no
++# LTO and a symbol table. NOT
++# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
++# panic into a 500 and needs unwinding.
++[profile.release]
++opt-level = 3
++lto = true
++codegen-units = 1
++strip = true
 +
-+pub fn apply_telemetry_consent(content: &str, accepted: bool, date: &str) -> Result<String> {
-+    let mut doc: toml_edit::DocumentMut = content
-+        .parse()
-+        .map_err(|e| anyhow::anyhow!("config.toml is not valid TOML: {e}"))?;
-+    if doc.get("telemetry").is_none() {
-+        doc["telemetry"] = toml_edit::Item::Table(toml_edit::Table::new());
-+    }
-+    let telemetry = doc["telemetry"]
-+        .as_table_like_mut()
-+        .context("config.toml: `telemetry` must be a table")?;
-+    set_keeping_comments(telemetry, "enabled", accepted.into());
-+    set_keeping_comments(telemetry, "consent_given", accepted.into());
-+    set_keeping_comments(telemetry, "consent_date", date.into());
-+    set_keeping_comments(
-+        telemetry,
-+        "consent_version",
-+        i64::from(TELEMETRY_CONSENT_VERSION).into(),
-+    );
-+    Ok(doc.to_string())
-+}
-+
-+fn set_keeping_comments(
-+    table: &mut dyn toml_edit::TableLike,
-+    key: &str,
-+    mut value: toml_edit::Value,
-+) {
-+    match table.get_mut(key) {
-+        Some(item) => {
-+            if let Some(old) = item.as_value() {
-+                *value.decor_mut() = old.decor().clone();
-+            }
-+            *item = toml_edit::Item::Value(value);
-+        }
-+        None => {
-+            table.insert(key, toml_edit::Item::Value(value));
-+        }
-+    }
-+}
-+
- pub fn set_recall_mode(mode: crate::core::retriever::RecoveryMode) -> Result<PathBuf> {
-     let path = get_config_path()?;
-     let content = if path.exists() {
-@@ -851,6 +894,92 @@ enabled = true
-         assert!(!never_asked.contains("consent_version"), "{never_asked}");
-     }
- 
-+    const CONSENT_DATE: &str = "2026-12-14T10:00:00+00:00";
-+
-+    fn consent_keys(accepted: bool) -> String {
-+        format!(
-+            "enabled = {accepted}\nconsent_given = {accepted}\nconsent_date = \"{CONSENT_DATE}\"\nconsent_version = {TELEMETRY_CONSENT_VERSION}\n"
-+        )
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_changes_only_the_telemetry_keys() {
-+        let before = "# my rtk settings\n[display]\ncolors = false # no colours in CI logs\nemoji = true\nmax_width = 120\n\n[telemetry]\n# opted in on purpose\nenabled = true # yes\nconsent_given = true\n\n[hooks]\nexclude_commands = [\"curl\"]\n";
-+        let after = apply_telemetry_consent(before, false, CONSENT_DATE).expect("edit");
-+        assert_eq!(
-+            after,
-+            format!(
-+                "# my rtk settings\n[display]\ncolors = false # no colours in CI logs\nemoji = true\nmax_width = 120\n\n[telemetry]\n# opted in on purpose\nenabled = false # yes\nconsent_given = false\nconsent_date = \"{CONSENT_DATE}\"\nconsent_version = {TELEMETRY_CONSENT_VERSION}\n\n[hooks]\nexclude_commands = [\"curl\"]\n"
-+            )
-+        );
-+        let config = Config::from_toml(&after).expect("still a valid config");
-+        assert!(!config.display.colors);
-+        assert_eq!(config.hooks.exclude_commands, vec!["curl".to_string()]);
-+        assert_eq!(
-+            config.telemetry.consent_question(),
-+            ConsentQuestion::NotNeeded
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_in_a_new_file_writes_only_the_telemetry_table() {
-+        let after = apply_telemetry_consent("", true, CONSENT_DATE).expect("edit");
-+        assert_eq!(after, format!("[telemetry]\n{}", consent_keys(true)));
-+        let config = Config::from_toml(&after).expect("valid config");
-+        assert!(config.telemetry.enabled);
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_refuses_a_file_that_is_not_toml() {
-+        let broken = "# keep me\n[display]\ncolors = false\n[telemetry\nenabled = true\n";
-+        let err = apply_telemetry_consent(broken, false, CONSENT_DATE).expect_err("refused");
-+        assert!(
-+            format!("{err:#}").contains("config.toml is not valid TOML"),
-+            "{err:#}"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_keeps_settings_rtk_cannot_load() {
-+        let before = "# keep me\n[display]\ncolors = false\n\n[telemetry]\nenabled = true\nconsent_given = true\nconsent_version = \"abc\"\n";
-+        assert!(Config::from_toml(before).is_err());
-+        let after = apply_telemetry_consent(before, true, CONSENT_DATE).expect("edit");
-+        assert_eq!(
-+            after,
-+            format!(
-+                "# keep me\n[display]\ncolors = false\n\n[telemetry]\nenabled = true\nconsent_given = true\nconsent_version = {TELEMETRY_CONSENT_VERSION}\nconsent_date = \"{CONSENT_DATE}\"\n"
-+            )
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_keeps_dotted_and_inline_forms() {
-+        let dotted = "telemetry.enabled = true\ntelemetry.consent_given = true\n";
-+        let after = apply_telemetry_consent(dotted, false, CONSENT_DAT
-```
-
-**File**: `src/core/telemetry_cmd.rs` (modified, +25/-1)
-```diff
-@@ -209,7 +209,10 @@ fn run_disable() -> Result<()> {
- }
- 
- fn run_forget() -> Result<()> {
--    crate::hooks::init::save_telemetry_consent(false)?;
-+    if let Err(e) = crate::hooks::init::save_telemetry_consent(false) {
-+        eprintln!("rtk: {e:#}");
-+        eprintln!("  Fix config.toml, then run `rtk telemetry disable` to record the opt-out.");
-+    }
- 
-     let salt_path = super::telemetry::salt_file_path();
-     let marker_path = super::telemetry::telemetry_marker_path();
-@@ -315,6 +318,27 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn test_forget_still_erases_when_the_config_cannot_be_saved() {
-+        use crate::core::test_isolation;
-+
-+        let tmp = test_isolation::tempdir();
-+        test_isolation::with_root(tmp.path(), || {
-+            let path = crate::core::config::config_path().expect("config path");
-+            std::fs::create_dir_all(path.parent().expect("parent")).expect("config dir");
-+            let broken = "[telemetry\nenabled = true\n";
-+            std::fs::write(&path, broken).expect("seed config");
-+            let marker = super::super::telemetry::telemetry_marker_path();
-+            std::fs::create_dir_all(marker.parent().expect("parent")).expect("data dir");
-+            std::fs::write(&marker, b"").expect("seed marker");
-+
-+            run_forget().expect("forget goes on");
-+
-+            assert!(!marker.exists());
-+            assert_eq!(std::fs::read_to_string(&path).expect("read config"), broken);
-+        });
-+    }
-+
-     // A canned 64-hex-char hash for deterministic `device_hash_line` assertions.
-     const SAMPLE_HASH: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
- 
-```
-
-**File**: `src/hooks/init/mod.rs` (modified, +123/-30)
-```diff
-@@ -1443,14 +1443,20 @@ pub(super) fn prompt_user_consent(settings_path: &Path) -> Result<bool> {
- }
- 
- pub fn save_telemetry_consent(accepted: bool) -> Result<()> {
--    let mut config = crate::core::config::Config::load().unwrap_or_default();
--    config.telemetry.consent_given = Some(accepted);
--    config.telemetry.enabled = accepted;
--    config.telemetry.consent_date = Some(chrono::Utc::now().to_rfc3339());
--    config.telemetry.consent_version = Some(crate::core::config::TELEMETRY_CONSENT_VERSION);
--    config
--        .save()
--        .context("Failed to save telemetry consent to config.toml")
-+    let path = crate::core::config::config_path()?;
-+    let failed = || format!("Failed to save telemetry consent to {}", path.display());
-+    let content = match fs::read_to_string(&path) {
-+        Ok(content) => content,
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
-+        Err(e) => return Err(e).with_context(failed),
-+    };
-+    let date = chrono::Utc::now().to_rfc3339();
-+    let updated = crate::core::config::apply_telemetry_consent(&content, accepted, &date)
-+        .with_context(failed)?;
-+    if let Some(parent) = path.parent() {
-+        fs::create_dir_all(parent).with_context(failed)?;
-+    }
-+    fs::write(&path, updated).with_context(failed)
- }
- 
- fn explicit_consent_answer(line: &str) -> Option<bool> {
-@@ -1481,14 +1487,40 @@ fn read_consent_answer(
-     }
- }
- 
-+fn print_consent_question(question: crate::core::config::ConsentQuestion) {
-+    use crate::core::config::ConsentQuestion;
-+
-+    if question == ConsentQuestion::Again {
-+        eprintln!("You enabled telemetry earlier. It now reports more usage counts,");
-+        eprintln!("so RTK asks once more.");
-+        eprintln!();
-+    }
-+    eprintln!("RTK collects anonymous usage metrics once per day to improve filters.");
-+    eprintln!();
-+    crate::core::telemetry_cmd::print_what_is_collected();
-+    eprintln!("  Why:     prioritize filter development for the most-used commands");
-+    eprintln!("  Who:     RTK AI Labs, contact@rtk-ai.app");
-+    eprintln!("  Rights:  disable anytime with `rtk telemetry disable`,");
-+    eprintln!("           request erasure with `rtk telemetry forget`");
-+    eprintln!("  Details: https://github.com/rtk-ai/rtk/blob/master/docs/TELEMETRY.md");
-+    eprintln!();
-+    if question == ConsentQuestion::Again {
-+        eprint!("Enable anonymous telemetry? [y/n] ");
-+    } else {
-+        eprint!("Enable anonymous telemetry? [y/N] ");
-+    }
-+}
-+
- fn prompt_telemetry_consent() -> Result<()> {
-     use std::io::{self, IsTerminal};
- 
-     use crate::core::config::ConsentQuestion;
- 
--    let config = crate::core::config::Config::load().unwrap_or_default();
--    let question = config.telemetry.consent_question();
--    if question == ConsentQuestion::NotNeeded {
-+    let loaded = crate::core::config::Config::load();
-+    if loaded
-+        .as_ref()
-+        .is_ok_and(|config| config.telemetry.consent_question() == ConsentQuestion::NotNeeded)
-+    {
-         return Ok(());
-     }
- 
-@@ -1508,25 +1540,15 @@ fn prompt_telemetry_consent() -> Result<()> {
- 
-     eprintln!();
-     eprintln!("--- Telemetry ---");
--    if question == ConsentQuestion::Again {
--        eprintln!("You enabled telemetry earlier. It now reports more usage counts,");
--        eprintln!("so RTK asks once more.");
--        eprintln!();
--    }
--    eprintln!("RTK collects anonymous usage metrics once per day to improve filters.");
--    eprintln!();
--    crate::core::telemetry_cmd::print_what_is_collected();
--    eprintln!("  Why:     prioritize filter development for the most-used commands");
--    eprintln!("  Who:     RTK AI Labs, contact@rtk-ai.app");
--    eprintln!("  Rights:  disable anytime with `rtk telemetry disable`,");
--    eprintln!("           request erasure with `rtk telemetry forget`");
--    eprintln!("  Details: https://github.com/rtk-ai/rtk/blob/master/docs/TELEMETRY.md");
--    eprintln!();
--    if question == ConsentQuestion::Again {
--        eprint!("Enable anonymous telemetry? [y/n] ");
--    } else {
--        eprint!("Enable anonymous telemetry? [y/N] ");
--    }
-+    let question = match loaded {
-+        Ok(config) => config.telemetry.consent_question(),
-+        Err(e) => {
-+            eprintln!("  config.toml could not be read: {e:#}");
-+            eprintln!("  Telemetry question skipped: fix the file, then run `rtk init` again.");
-+            return Ok(());
-+        }
-+    };
-+    print_consent_question(question);
- 
-     let Some(accepted) = read_consent_answer(&mut io::stdin().lock(), question)? else {
-         eprintln!();
-@@ -3632,6 +3654,77 @@ level = "high"
-         });
-     }
- 
-+    #[test]
-+    fn test_saved_consent_keeps_the_rest_of_the_user_config() {
-+        use crate::core::config::{Config, ConsentQuestion, config_path};
-+        use crate::core::test_isolation;
-+
-+        let tmp = test_isolation::tempdir();
-+        test_isolation::with_root(tmp.path(), || {
-+            
-```
-
----
-
-### Incident Patch 3: `ce110fc3` (2026-12-14)
-**Commit Message**: fix(telemetry): change only the telemetry keys when saving a consent answer
-
-Saving a consent answer loaded the whole config, fell back to the defaults
-when it could not, and wrote everything back. Comments were lost, every
-default setting was written in, and a config.toml rtk could not load was
-replaced by defaults. Since the consent question is asked again after an
-earlier yes, every opted-in user hit this on their next `rtk init`.
-
-The answer now edits the four [telemetry] keys in place and leaves the rest
-of the file as written, comments included. A file that is not valid TOML
-is never overwritten: `rtk telemetry enable` and `disable` stop with the
-parse error, `rtk telemetry forget` still deletes local data and asks for
-erasure, and `rtk init` skips the question and says why when rtk cannot
-load the file. A read-only config.toml is still refused.
-
-**File**: `docs/TELEMETRY.md` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ This data directly drives our roadmap. For example, if telemetry shows that 40%
- 
- ## Consent
- 
--Telemetry requires explicit opt-in consent (GDPR Art. 6, 7). Consent is requested during `rtk init` or via `rtk telemetry enable`. Without consent, no data is sent. Someone who agreed with an earlier version, when the ping held fewer fields, keeps that choice and it covers the fields listed here; the next `rtk init` run in a terminal asks once more (`consent_version` in `config.toml` records which question was answered), and that answer replaces the earlier one. That second question takes only an explicit `y` or `n`: Enter alone is asked again, and input that ends without an answer leaves the earlier choice in place.
-+Telemetry requires explicit opt-in consent (GDPR Art. 6, 7). Consent is requested during `rtk init` or via `rtk telemetry enable`. Without consent, no data is sent. Someone who agreed with an earlier version, when the ping held fewer fields, keeps that choice and it covers the fields listed here; the next `rtk init` run in a terminal asks once more (`consent_version` in `config.toml` records which question was answered), and that answer replaces the earlier one. That second question takes only an explicit `y` or `n`: Enter alone is asked again, and input that ends without an answer leaves the earlier choice in place. An answer changes only the `[telemetry]` keys of `config.toml`: the rest of the file, comments included, stays as written. A `config.toml` that is not valid TOML is never overwritten: `rtk telemetry enable` and `disable` stop with the parse error, `rtk telemetry forget` still deletes the local data and asks for erasure, and `rtk init` skips the question and says why, as it does for any `config.toml` rtk cannot load.
- 
- ```bash
- rtk telemetry status     # Check current consent state
-```
-
-**File**: `src/core/config.rs` (modified, +129/-0)
-```diff
-@@ -525,6 +525,49 @@ fn toml_integer(v: usize) -> Result<i64> {
-     i64::try_from(v).with_context(|| format!("{v} does not fit in a TOML integer"))
- }
- 
-+pub fn config_path() -> Result<PathBuf> {
-+    get_config_path()
-+}
-+
-+pub fn apply_telemetry_consent(content: &str, accepted: bool, date: &str) -> Result<String> {
-+    let mut doc: toml_edit::DocumentMut = content
-+        .parse()
-+        .map_err(|e| anyhow::anyhow!("config.toml is not valid TOML: {e}"))?;
-+    if doc.get("telemetry").is_none() {
-+        doc["telemetry"] = toml_edit::Item::Table(toml_edit::Table::new());
-+    }
-+    let telemetry = doc["telemetry"]
-+        .as_table_like_mut()
-+        .context("config.toml: `telemetry` must be a table")?;
-+    set_keeping_comments(telemetry, "enabled", accepted.into());
-+    set_keeping_comments(telemetry, "consent_given", accepted.into());
-+    set_keeping_comments(telemetry, "consent_date", date.into());
-+    set_keeping_comments(
-+        telemetry,
-+        "consent_version",
-+        i64::from(TELEMETRY_CONSENT_VERSION).into(),
-+    );
-+    Ok(doc.to_string())
-+}
-+
-+fn set_keeping_comments(
-+    table: &mut dyn toml_edit::TableLike,
-+    key: &str,
-+    mut value: toml_edit::Value,
-+) {
-+    match table.get_mut(key) {
-+        Some(item) => {
-+            if let Some(old) = item.as_value() {
-+                *value.decor_mut() = old.decor().clone();
-+            }
-+            *item = toml_edit::Item::Value(value);
-+        }
-+        None => {
-+            table.insert(key, toml_edit::Item::Value(value));
-+        }
-+    }
-+}
-+
- pub fn set_recall_mode(mode: crate::core::retriever::RecoveryMode) -> Result<PathBuf> {
-     let path = get_config_path()?;
-     let content = if path.exists() {
-@@ -851,6 +894,92 @@ enabled = true
-         assert!(!never_asked.contains("consent_version"), "{never_asked}");
-     }
- 
-+    const CONSENT_DATE: &str = "2026-12-14T10:00:00+00:00";
-+
-+    fn consent_keys(accepted: bool) -> String {
-+        format!(
-+            "enabled = {accepted}\nconsent_given = {accepted}\nconsent_date = \"{CONSENT_DATE}\"\nconsent_version = {TELEMETRY_CONSENT_VERSION}\n"
-+        )
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_changes_only_the_telemetry_keys() {
-+        let before = "# my rtk settings\n[display]\ncolors = false # no colours in CI logs\nemoji = true\nmax_width = 120\n\n[telemetry]\n# opted in on purpose\nenabled = true # yes\nconsent_given = true\n\n[hooks]\nexclude_commands = [\"curl\"]\n";
-+        let after = apply_telemetry_consent(before, false, CONSENT_DATE).expect("edit");
-+        assert_eq!(
-+            after,
-+            format!(
-+                "# my rtk settings\n[display]\ncolors = false # no colours in CI logs\nemoji = true\nmax_width = 120\n\n[telemetry]\n# opted in on purpose\nenabled = false # yes\nconsent_given = false\nconsent_date = \"{CONSENT_DATE}\"\nconsent_version = {TELEMETRY_CONSENT_VERSION}\n\n[hooks]\nexclude_commands = [\"curl\"]\n"
-+            )
-+        );
-+        let config = Config::from_toml(&after).expect("still a valid config");
-+        assert!(!config.display.colors);
-+        assert_eq!(config.hooks.exclude_commands, vec!["curl".to_string()]);
-+        assert_eq!(
-+            config.telemetry.consent_question(),
-+            ConsentQuestion::NotNeeded
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_in_a_new_file_writes_only_the_telemetry_table() {
-+        let after = apply_telemetry_consent("", true, CONSENT_DATE).expect("edit");
-+        assert_eq!(after, format!("[telemetry]\n{}", consent_keys(true)));
-+        let config = Config::from_toml(&after).expect("valid config");
-+        assert!(config.telemetry.enabled);
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_refuses_a_file_that_is_not_toml() {
-+        let broken = "# keep me\n[display]\ncolors = false\n[telemetry\nenabled = true\n";
-+        let err = apply_telemetry_consent(broken, false, CONSENT_DATE).expect_err("refused");
-+        assert!(
-+            format!("{err:#}").contains("config.toml is not valid TOML"),
-+            "{err:#}"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_keeps_settings_rtk_cannot_load() {
-+        let before = "# keep me\n[display]\ncolors = false\n\n[telemetry]\nenabled = true\nconsent_given = true\nconsent_version = \"abc\"\n";
-+        assert!(Config::from_toml(before).is_err());
-+        let after = apply_telemetry_consent(before, true, CONSENT_DATE).expect("edit");
-+        assert_eq!(
-+            after,
-+            format!(
-+                "# keep me\n[display]\ncolors = false\n\n[telemetry]\nenabled = true\nconsent_given = true\nconsent_version = {TELEMETRY_CONSENT_VERSION}\nconsent_date = \"{CONSENT_DATE}\"\n"
-+            )
-+        );
-+    }
-+
-+    #[test]
-+    fn test_telemetry_consent_keeps_dotted_and_inline_forms() {
-+        let dotted = "telemetry.enabled = true\ntelemetry.consent_given = true\n";
-+        let after = apply_telemetry_consent(dotted, false, CONSENT_DAT
-```
-
-**File**: `src/core/telemetry_cmd.rs` (modified, +25/-1)
-```diff
-@@ -209,7 +209,10 @@ fn run_disable() -> Result<()> {
- }
- 
- fn run_forget() -> Result<()> {
--    crate::hooks::init::save_telemetry_consent(false)?;
-+    if let Err(e) = crate::hooks::init::save_telemetry_consent(false) {
-+        eprintln!("rtk: {e:#}");
-+        eprintln!("  Fix config.toml, then run `rtk telemetry disable` to record the opt-out.");
-+    }
- 
-     let salt_path = super::telemetry::salt_file_path();
-     let marker_path = super::telemetry::telemetry_marker_path();
-@@ -315,6 +318,27 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn test_forget_still_erases_when_the_config_cannot_be_saved() {
-+        use crate::core::test_isolation;
-+
-+        let tmp = test_isolation::tempdir();
-+        test_isolation::with_root(tmp.path(), || {
-+            let path = crate::core::config::config_path().expect("config path");
-+            std::fs::create_dir_all(path.parent().expect("parent")).expect("config dir");
-+            let broken = "[telemetry\nenabled = true\n";
-+            std::fs::write(&path, broken).expect("seed config");
-+            let marker = super::super::telemetry::telemetry_marker_path();
-+            std::fs::create_dir_all(marker.parent().expect("parent")).expect("data dir");
-+            std::fs::write(&marker, b"").expect("seed marker");
-+
-+            run_forget().expect("forget goes on");
-+
-+            assert!(!marker.exists());
-+            assert_eq!(std::fs::read_to_string(&path).expect("read config"), broken);
-+        });
-+    }
-+
-     // A canned 64-hex-char hash for deterministic `device_hash_line` assertions.
-     const SAMPLE_HASH: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
- 
-```
-
-**File**: `src/hooks/init/mod.rs` (modified, +98/-11)
-```diff
-@@ -1443,14 +1443,20 @@ pub(super) fn prompt_user_consent(settings_path: &Path) -> Result<bool> {
- }
- 
- pub fn save_telemetry_consent(accepted: bool) -> Result<()> {
--    let mut config = crate::core::config::Config::load().unwrap_or_default();
--    config.telemetry.consent_given = Some(accepted);
--    config.telemetry.enabled = accepted;
--    config.telemetry.consent_date = Some(chrono::Utc::now().to_rfc3339());
--    config.telemetry.consent_version = Some(crate::core::config::TELEMETRY_CONSENT_VERSION);
--    config
--        .save()
--        .context("Failed to save telemetry consent to config.toml")
-+    let path = crate::core::config::config_path()?;
-+    let failed = || format!("Failed to save telemetry consent to {}", path.display());
-+    let content = match fs::read_to_string(&path) {
-+        Ok(content) => content,
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => String::new(),
-+        Err(e) => return Err(e).with_context(failed),
-+    };
-+    let date = chrono::Utc::now().to_rfc3339();
-+    let updated = crate::core::config::apply_telemetry_consent(&content, accepted, &date)
-+        .with_context(failed)?;
-+    if let Some(parent) = path.parent() {
-+        fs::create_dir_all(parent).with_context(failed)?;
-+    }
-+    fs::write(&path, updated).with_context(failed)
- }
- 
- fn explicit_consent_answer(line: &str) -> Option<bool> {
-@@ -1486,9 +1492,11 @@ fn prompt_telemetry_consent() -> Result<()> {
- 
-     use crate::core::config::ConsentQuestion;
- 
--    let config = crate::core::config::Config::load().unwrap_or_default();
--    let question = config.telemetry.consent_question();
--    if question == ConsentQuestion::NotNeeded {
-+    let loaded = crate::core::config::Config::load();
-+    if loaded
-+        .as_ref()
-+        .is_ok_and(|config| config.telemetry.consent_question() == ConsentQuestion::NotNeeded)
-+    {
-         return Ok(());
-     }
- 
-@@ -1508,6 +1516,14 @@ fn prompt_telemetry_consent() -> Result<()> {
- 
-     eprintln!();
-     eprintln!("--- Telemetry ---");
-+    let question = match loaded {
-+        Ok(config) => config.telemetry.consent_question(),
-+        Err(e) => {
-+            eprintln!("  config.toml could not be read: {e:#}");
-+            eprintln!("  Telemetry question skipped: fix the file, then run `rtk init` again.");
-+            return Ok(());
-+        }
-+    };
-     if question == ConsentQuestion::Again {
-         eprintln!("You enabled telemetry earlier. It now reports more usage counts,");
-         eprintln!("so RTK asks once more.");
-@@ -3632,6 +3648,77 @@ level = "high"
-         });
-     }
- 
-+    #[test]
-+    fn test_saved_consent_keeps_the_rest_of_the_user_config() {
-+        use crate::core::config::{Config, ConsentQuestion, config_path};
-+        use crate::core::test_isolation;
-+
-+        let tmp = test_isolation::tempdir();
-+        test_isolation::with_root(tmp.path(), || {
-+            let path = config_path().expect("config path");
-+            fs::create_dir_all(path.parent().expect("parent")).expect("config dir");
-+            let user = "# my rtk settings\n[display]\ncolors = false # no colours in CI logs\nemoji = true\nmax_width = 120\n\n[telemetry]\nenabled = true\nconsent_given = true\n";
-+            fs::write(&path, user).expect("seed config");
-+            let earlier = Config::load().expect("load the earlier consent");
-+            assert_eq!(earlier.telemetry.consent_question(), ConsentQuestion::Again);
-+
-+            save_telemetry_consent(true).expect("save the consent");
-+
-+            let saved = fs::read_to_string(&path).expect("read config");
-+            assert!(saved.starts_with(user), "{saved}");
-+            assert!(!saved.contains("[tracking]"), "{saved}");
-+            let agreed = Config::load().expect("load the saved config");
-+            assert!(!agreed.display.colors);
-+            assert_eq!(
-+                agreed.telemetry.consent_question(),
-+                ConsentQuestion::NotNeeded
-+            );
-+        });
-+    }
-+
-+    #[test]
-+    fn test_saved_consent_leaves_a_broken_config_untouched() {
-+        use crate::core::config::config_path;
-+        use crate::core::test_isolation;
-+
-+        let tmp = test_isolation::tempdir();
-+        test_isolation::with_root(tmp.path(), || {
-+            let path = config_path().expect("config path");
-+            fs::create_dir_all(path.parent().expect("parent")).expect("config dir");
-+            let broken = "# keep me\n[display]\ncolors = false\n[telemetry\nenabled = true\n";
-+            fs::write(&path, broken).expect("seed config");
-+
-+            let err = save_telemetry_consent(false).expect_err("refused");
-+
-+            assert!(format!("{err:#}").contains("not valid TOML"), "{err:#}");
-+            assert_eq!(fs::read_to_string(&path).expect("read config"), broken);
-+        });
-+    }
-+
-+    #[cfg(unix)]
-+    #[test]
-+    fn test_saved_consent_respects_a_read_only_config() {
-+        use crate::core::config::config_path;
-+        use crate::core::test_isolatio
+ [lints.rust]
+ unsafe_code = "deny"
+ warnings = "deny"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5497** (2026-12-14): fix(telemetry): change only the telemetry keys when saving a consent answer (@aeppling)
-- **PR #5492** (2026-12-14): fix(vitest): keep the user's report file, coverage table and readable stacks (@aeppling)
-- **PR #5489** (2026-12-15): feat(init): guided setup with agent and pipeline menus (@aeppling)
-- **PR #5486** (2026-12-13): chore(ci): install unzip on the Windows test jobs when the image has none (@aeppling)
-- **PR #5467** (closed): Use native commands in repository agent harnesses (@billburton78-cyber)
-- **PR #5465** (2026-12-09): fix(pipeline): report a configuration that does not load in pipeline status (@aeppling)
+- **PR #5534** (2026-12-17): build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary (@yacineb)
+- **PR #5528** (2026-12-16): chore(pipeline): refresh the shipped catalog from the live index (@aeppling)
+- **PR #5525** (closed): fix(copilot): add applyTo front matter and align VS Code output (@fjrryjq)
+- **PR #5524** (2026-12-16): chore(master): release 1.4.0 (@rtk-release-bot[bot])
+- **PR #5520** (2026-12-17): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.6 (@dependabot[bot])
+- **PR #5519** (2026-12-17): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
 
 ---
 
@@ -2730,21 +1829,31 @@ load the file. A read-only config.toml is still refused.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. init): guided setup with agent and pipeline menus
+## X. build(proxy): add a release profile (LTO, one codegen unit, strip)
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `proxy/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14828989`: init): guided setup with agent and pipeline menus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6527617c`: build(proxy): add a release profile (LTO, one codegen unit, strip). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "rustix",
+# `proxy/` is its own workspace root, so the root crate's `[profile.release]`
+# does not reach it: without this the daemon shipped with 16 codegen units, no
+# LTO and a symbol table (21.7 MB; 15.3 MB with this profile). NOT
+# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
+# panic into a 500 and needs unwinding.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2754,4 +1863,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14828989` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6527617c` are properly handled with clean fallback behavior.

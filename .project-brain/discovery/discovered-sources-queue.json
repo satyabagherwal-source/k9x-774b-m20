@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T21:47:19.272Z",
+  "updated_at": "2026-12-17T22:18:21.674Z",
   "stats": {
-    "total_discovered": 19843,
+    "total_discovered": 19845,
     "approved_pending_harvest": 18881,
     "harvested_count": 0,
-    "rejected_count": 962,
+    "rejected_count": 964,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18837,
+      "COMMUNITY_AND_EXPERT": 18839,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -429842,6 +429842,36 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-3AEEFCB36348": {
+      "id": "SRC-3AEEFCB36348",
+      "url": "http://[invalid",
+      "title": "http://[invalid",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T22:18:21.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fission-fission-learnings.md",
+        "fileName": "fission-fission-learnings.md"
+      }
+    },
+    "SRC-16BC6DCFB324": {
+      "id": "SRC-16BC6DCFB324",
+      "url": "http://tracker.invalid/",
+      "title": "http://tracker.invalid/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T22:18:21.674Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fission-fission-learnings.md",
+        "fileName": "fission-fission-learnings.md"
       }
     }
   }

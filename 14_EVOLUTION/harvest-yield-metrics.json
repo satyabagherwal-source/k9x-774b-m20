@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:02:57.486Z",
-  "total_cycles_completed": 18678,
-  "total_learnings_persisted": 18678,
-  "total_rules_promoted": 15884,
+  "last_updated": "2026-12-17T22:18:13.600Z",
+  "total_cycles_completed": 18682,
+  "total_learnings_persisted": 18682,
+  "total_rules_promoted": 15887,
   "history": [
-    {
-      "timestamp": "2026-12-17T04:59:05.709Z",
-      "repository": "Cactus-Compute/mirage",
-      "learningId": "learn-huggingface-cactus-compute-mirage",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:59:22.608Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T05:11:07.936Z",
-      "repository": "Comfy-Org/RelayVSR",
-      "learningId": "learn-huggingface-comfy-org-relayvsr",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T05:11:14.820Z",
-      "repository": "lingodotdev/lingo.dev",
-      "learningId": "learn-github-lingodotdev-lingo-dev",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T05:11:18.526Z",
       "repository": "aquasecurity/trivy",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-17T22:02:57.486Z",
       "repository": "vespa-engine/vespa",
       "learningId": "learn-github-vespa-engine-vespa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:18:00.964Z",
+      "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+      "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:18:03.436Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:18:11.918Z",
+      "repository": "fission/fission",
+      "learningId": "learn-github-fission-fission",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T22:18:13.600Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

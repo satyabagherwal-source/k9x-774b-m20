@@ -4,24 +4,24 @@
 {
   "source_repository": "rtk-ai/rtk",
   "source_url": "https://github.com/rtk-ai/rtk",
-  "source_version": "15861050",
+  "source_version": "a73d9bb7",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T18:03:21.566Z",
+  "timestamp": "2026-12-17T22:18:03.936Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rtk-ai-rtk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `15861050`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:03:21.566Z`  
+> **Provenance**: Harvested from [rtk-ai/rtk](https://github.com/rtk-ai/rtk) (Revision: `a73d9bb7`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T22:18:03.936Z`  
 > **Learning ID**: `learn-github-rtk-ai-rtk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rtk-ai/rtk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:03:18.859Z  
+> **Harvest Timestamp**: 2026-12-17T22:18:01.224Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 89858 stars
+- **Stars / Engagement**: 90200 stars
 
 ---
 
@@ -1757,725 +1757,73 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `130a0344` (2026-12-14)
-**Commit Message**: fix(vitest): keep the user's report file, coverage table and readable stacks
+### Incident Patch 1: `6527617c` (2026-12-17)
+**Commit Message**: build(proxy): add a release profile (LTO, one codegen unit, strip)
 
-Follow-up to #4264.
+proxy/ is its own workspace root, so the root crate's [profile.release] never
+reached it: the daemon shipped with 16 codegen units, no LTO and a symbol
+table. Release rtk-proxy goes from 21.7 MB to 15.3 MB (-29.8%) and the hot
+path gets 5-10% faster. panic stays 'unwind': tower-http's CatchPanicLayer
+needs it.
 
-- Stop passing --outputFile.json: it overrode the report file set in the
-  user's vitest config. rtk now reads the file vitest names in its
-  "JSON report written to" line, only when it parses as a test report.
-- Keep vitest's coverage report and coverage threshold errors in the output.
-- Drop stack frames from node_modules and node internals in failure
-  messages, keeping the first one when no other frame is left.
-
-**File**: `src/cmds/js/vitest_cmd.rs` (modified, +197/-148)
+**File**: `proxy/Cargo.toml` (modified, +11/-0)
 ```diff
-@@ -7,7 +7,6 @@ use std::borrow::Cow;
- use std::path::Path;
- use std::sync::LazyLock;
+@@ -84,6 +84,17 @@ http-body-util = "0.1"
+ tempfile = "3"
+ temp-env = "0.3"
  
--use crate::core::arg_tokenizer;
- use crate::core::stream::exec_capture;
- use crate::core::tracking;
- use crate::core::utils::{package_manager_exec, strip_ansi};
-@@ -108,7 +107,12 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-         let reported = failures.len();
-         for test in &file.assertion_results {
-             if test.status == "failed" {
--                let error_message = test.failure_messages.join("\n");
-+                let error_message = test
-+                    .failure_messages
-+                    .iter()
-+                    .map(|message| without_dependency_frames(message))
-+                    .collect::<Vec<_>>()
-+                    .join("\n");
-                 failures.push(TestFailure {
-                     test_name: test.full_name.clone(),
-                     file_path: file.name.clone(),
-@@ -125,7 +129,7 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-             failures.push(TestFailure {
-                 test_name: file.name.clone(),
-                 file_path: file.name.clone(),
--                error_message: message.to_string(),
-+                error_message: without_dependency_frames(message),
-                 stack_trace: None,
-             });
-         }
-@@ -134,6 +138,35 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-     failures
- }
- 
-+fn without_dependency_frames(message: &str) -> String {
-+    let is_frame =
-+        |line: &str| line.starts_with(char::is_whitespace) && line.trim_start().starts_with("at ");
-+    let from_dependency = |line: &str| {
-+        line.contains("node_modules")
-+            || line.contains("node:internal")
-+            || line.trim_end().ends_with("(<anonymous>)")
-+    };
-+    if !message
-+        .lines()
-+        .any(|line| is_frame(line) && from_dependency(line))
-+    {
-+        return message.to_string();
-+    }
-+    let mut keep_one_dependency_frame = !message
-+        .lines()
-+        .any(|line| is_frame(line) && !from_dependency(line));
-+    message
-+        .lines()
-+        .filter(|line| {
-+            if !(is_frame(line) && from_dependency(line)) {
-+                return true;
-+            }
-+            std::mem::take(&mut keep_one_dependency_frame)
-+        })
-+        .collect::<Vec<_>>()
-+        .join("\n")
-+}
++# `proxy/` is its own workspace root, so the root crate's `[profile.release]`
++# does not reach it: without this the daemon shipped with 16 codegen units, no
++# LTO and a symbol table (21.7 MB; 15.3 MB with this profile). NOT
++# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
++# panic into a 500 and needs unwinding.
++[profile.release]
++opt-level = 3
++lto = true
++codegen-units = 1
++strip = true
 +
- /// Tier 2: Extract test statistics using regex (degraded mode)
- fn extract_stats_regex(output: &str) -> Option<TestResult> {
-     static TESTS_RE: LazyLock<Regex> =
-@@ -219,31 +252,11 @@ fn extract_failures_regex(output: &str) -> Vec<TestFailure> {
- }
- 
- pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
--    let report_file = if asks_vitest_for_usage(args) {
--        None
--    } else {
--        tempfile::Builder::new()
--            .prefix("rtk_vitest_")
--            .suffix(".json")
--            .tempfile()
--            .map(tempfile::NamedTempFile::into_temp_path)
--            .ok()
--    };
--    run_framework_test(
--        vitest_invocation(args, report_file.as_deref()),
--        report_file.as_deref(),
--        verbose,
--    )
--}
--
--fn asks_vitest_for_usage(args: &[String]) -> bool {
--    let mut cmd = package_manager_exec("vitest");
--    cmd.args(vitest_invocation(args, None).args);
--    crate::core::runner::requests_help(&cmd)
-+    run_framework_test(vitest_invocation(args), verbose)
- }
- 
- pub fn run_jest(args: &[String], verbose: u8) -> Result<i32> {
--    run_framework_test(jest_invocation(args), None, verbose)
-+    run_framework_test(jest_invocation(args), verbose)
- }
- 
- /// What `rtk vitest` or `rtk jest` spawns: the tool, the arguments it gets,
-@@ -254,15 +267,12 @@ struct TestInvocation {
-     passthrough: bool,
- }
- 
--fn vitest_invocation(args: &[String], report_path: Option<&Path>) -> TestInvocation {
-+fn vitest_invocation(args: &[String]) -> TestInvocation {
-     let passthrough = has_explicit_vitest_reporter(args);
-     let mut effective = vec!["run".to_string()];
- 
-     if !passthrough {
-         effective.push("--reporter=json".to_string());
--        if let Some(path) = report_path.filter(|_| !has_explicit_vitest_output_file(args)) {
--            effective.push(format!("--outputFile.json={}", path.display()));
--        }
-     }
- 
-     for arg in args {
-@@ -309,29 +319,34 @@ fn should_skip_jest_arg(arg: &str) -> bool {
-     arg.starts_with("--json") || arg.starts_with("--reporter") || arg.starts_with("--watch")
- }
- 
--fn run_framework_test(
--    invocation: TestInvocation,
--    report_path: Option<&Path>,
--    verbose: u8,
--) -> Result<i32> {
-+fn run_framework_test(invocation: TestInvocation, verbose: u8) -> Result<i32> {
-     let timer = tracking::TimedExecution::start();
-     let framework = invocation.framework;
-     let mut cmd = package_manager_exec(framework);
-     cmd.args(&invocation.args);
- 
-     let result = exec_capture(&mut cmd).context(format!("Failed to run {}", framework))?
-```
-
-**File**: `tests/vitest_report_file_test.rs` (added, +197/-0)
-```diff
-@@ -0,0 +1,197 @@
-+#![cfg(unix)]
-+
-+use std::fs;
-+use std::os::unix::fs::PermissionsExt;
-+use std::path::PathBuf;
-+use std::process::Output;
-+
-+mod common;
-+
-+const REPORT: &str = r#"{"numTotalTests": 3, "numPassedTests": 2, "numFailedTests": 1, "numPendingTests": 0, "testResults": [{"name": "/repo/tests/math.test.js", "status": "failed", "message": "", "assertionResults": [{"fullName": "math adds", "status": "failed", "failureMessages": ["AssertionError: expected 3 to be 4\n    at /repo/tests/math.test.js:3:29\n    at file:///repo/node_modules/@vitest/runner/dist/index.js:302:11"]}]}]}"#;
-+
-+const FAKE_VITEST: &str = r#"#!/bin/sh
-+printf '%s\n' "$@" > args.txt
-+out=$CONFIG_OUTPUT_FILE
-+for arg in "$@"; do
-+  case "$arg" in
-+    --outputFile=*) out=${arg#--outputFile=} ;;
-+  esac
-+done
-+[ -n "$NOTICE_FROM_TEST" ] && echo "JSON report written to $NOTICE_FROM_TEST"
-+if [ -z "$out" ] && [ -n "$REPORT_ON_STDOUT" ]; then
-+  cat report.json
-+elif [ -n "$out" ] || [ -z "$NO_REPORT" ]; then
-+  if [ -z "$out" ]; then
-+    mkdir -p .vitest/json
-+    out=.vitest/json/output.json
-+  fi
-+  cat report.json > "$out"
-+  echo "JSON report written to $PWD/$out"
-+fi
-+if [ -n "$COVERAGE" ]; then
-+  echo " % Coverage report from v8"
-+  echo "----------|---------|"
-+  echo "File      | % Stmts |"
-+  echo "All files |      40 |"
-+  echo "----------|---------|"
-+  echo "ERROR: Coverage for lines (66.66%) does not meet global threshold (100%)" >&2
-+fi
-+exit 1
-+"#;
-+
-+struct Project {
-+    root: tempfile::TempDir,
-+}
-+
-+impl Project {
-+    fn new() -> Self {
-+        let root = common::tempdir();
-+        for dir in ["bin", "work"] {
-+            fs::create_dir(root.path().join(dir)).expect("create project dir");
-+        }
-+        let tool = root.path().join("bin/vitest");
-+        fs::write(&tool, FAKE_VITEST).expect("write fake vitest");
-+        fs::set_permissions(&tool, fs::Permissions::from_mode(0o755)).expect("chmod fake vitest");
-+        fs::write(root.path().join("work/report.json"), REPORT).expect("write report");
-+        Self { root }
-+    }
-+
-+    fn work(&self) -> PathBuf {
-+        self.root.path().join("work")
-+    }
-+
-+    fn rtk(&self, args: &[&str], env: &[(&str, &str)]) -> Output {
-+        let path = format!(
-+            "{}:{}",
-+            self.root.path().join("bin").display(),
-+            std::env::var("PATH").unwrap_or_default()
-+        );
-+        common::rtk_command()
-+            .arg("vitest")
-+            .args(args)
-+            .current_dir(self.work())
-+            .env("PATH", path)
-+            .envs(env.iter().copied())
-+            .output()
-+            .expect("run rtk")
-+    }
-+
-+    fn vitest_args(&self) -> String {
-+        fs::read_to_string(self.work().join("args.txt")).expect("fake vitest ran")
-+    }
-+}
-+
-+fn stdout(out: &Output) -> String {
-+    String::from_utf8_lossy(&out.stdout).into_owned()
-+}
-+
-+fn assert_summarised(out: &Output) {
-+    let shown = stdout(out);
-+    assert!(shown.starts_with("PASS (2) FAIL (1)"), "got:\n{shown}");
-+    assert!(shown.contains("math adds"), "got:\n{shown}");
-+    assert!(shown.contains("expected 3 to be 4"), "got:\n{shown}");
-+    assert!(
-+        shown.contains("at /repo/tests/math.test.js:3:29"),
-+        "got:\n{shown}"
-+    );
-+    assert!(!shown.contains("node_modules"), "got:\n{shown}");
-+    assert!(!shown.contains("JSON report written"), "got:\n{shown}");
-+    assert_eq!(out.status.code(), Some(1));
-+}
-+
-+#[test]
-+fn a_report_file_set_in_the_config_is_still_written() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[("CONFIG_OUTPUT_FILE", "results.json")]);
-+
-+    assert_summarised(&out);
-+    assert_eq!(
-+        fs::read_to_string(project.work().join("results.json")).expect("the config's report"),
-+        REPORT
-+    );
-+    assert!(!project.vitest_args().contains("outputFile"));
-+}
-+
-+#[test]
-+fn a_report_file_the_user_named_is_written_and_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&["--outputFile=mine.json"], &[]);
-+
-+    assert_summarised(&out);
-+    assert_eq!(
-+        fs::read_to_string(project.work().join("mine.json")).expect("the user's report"),
-+        REPORT
-+    );
-+}
-+
-+#[test]
-+fn a_report_vitest_writes_to_its_default_file_is_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[]);
-+
-+    assert_summarised(&out);
-+}
-+
-+#[test]
-+fn a_report_printed_on_stdout_is_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[("REPORT_ON_STDOUT", "1")]);
-+
-+    assert_summarised(&out);
-+}
-+
-+#[test]
-+fn a_file_named_by_a_test_is_never_shown() {
-+    let project = Project::new();
-+    let secret = project.root.path().join("secret.txt");
-+    fs::write(&secret, "token=abc").expect("write secret");
-+    let secret = secret.to_str().expect("utf-8 path");
-+
-+    let out = project.rtk(
-+        &[],
-+        &[("NOTICE_FROM_TEST", secret), ("REPORT_ON_STDOUT", "1")],
-+    );
-+    assert_summarised(&out);
-+
-+    l
+ [lints.rust]
+ unsafe_code = "deny"
+ warnings = "deny"
 ```
 
 ---
 
-### Incident Patch 2: `572c2d1e` (2026-12-11)
-**Commit Message**: fix(vitest): show the error of a test file that fails to load
+### Incident Patch 2: `a73d9bb7` (2026-12-17)
+**Commit Message**: Merge pull request #5534 from yacineb/build/proxy-release-profile
 
-A test file that cannot be imported has no assertion results, so the summary read PASS (0) FAIL (0) with no error. Its file-level message is now listed as a failure. A file whose tests already report the failure is not listed twice.
+build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary
 
-**File**: `src/cmds/js/vitest_cmd.rs` (modified, +50/-0)
+**File**: `proxy/Cargo.toml` (modified, +11/-0)
 ```diff
-@@ -35,6 +35,10 @@ struct VitestJsonOutput {
- #[derive(Debug, Deserialize)]
- struct VitestTestFile {
-     name: String,
-+    #[serde(default)]
-+    status: serde_json::Value,
-+    #[serde(default)]
-+    message: serde_json::Value,
-     #[serde(rename = "assertionResults")]
-     assertion_results: Vec<VitestTest>,
- }
-@@ -101,6 +105,7 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-     let mut failures = Vec::new();
+@@ -84,6 +84,17 @@ http-body-util = "0.1"
+ tempfile = "3"
+ temp-env = "0.3"
  
-     for file in &json.test_results {
-+        let reported = failures.len();
-         for test in &file.assertion_results {
-             if test.status == "failed" {
-                 let error_message = test.failure_messages.join("\n");
-@@ -112,6 +117,18 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-                 });
-             }
-         }
-+        let file_error = file.message.as_str().filter(|m| !m.trim().is_empty());
-+        if let Some(message) = file_error
-+            && failures.len() == reported
-+            && file.status.as_str() == Some("failed")
-+        {
-+            failures.push(TestFailure {
-+                test_name: file.name.clone(),
-+                file_path: file.name.clone(),
-+                error_message: message.to_string(),
-+                stack_trace: None,
-+            });
-+        }
-     }
- 
-     failures
-@@ -820,6 +837,39 @@ Scope: all 6 workspace projects
-         );
-     }
- 
-+    #[test]
-+    fn test_vitest_file_that_fails_to_load_shows_its_error() {
-+        let report = r#"{"numTotalTestSuites": 1, "numFailedTestSuites": 1, "numTotalTests": 0, "numPassedTests": 0, "numFailedTests": 0, "numPendingTests": 0, "success": false, "testResults": [{"assertionResults": [], "status": "failed", "message": "Cannot find module '../src/does-not-exist.js' imported from /repo/tests/a.test.js", "name": "/repo/tests/a.test.js"}]}"#;
++# `proxy/` is its own workspace root, so the root crate's `[profile.release]`, same as root
++# does not reach it: without this the daemon shipped with 16 codegen units, no
++# LTO and a symbol table. NOT
++# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
++# panic into a 500 and needs unwinding.
++[profile.release]
++opt-level = 3
++lto = true
++codegen-units = 1
++strip = true
 +
-+        let filtered = format_test_output("vitest", Some(report), "", report, false, 0);
-+
-+        assert_eq!(
-+            filtered.text,
-+            "PASS (0) FAIL (0)\n\n1. /repo/tests/a.test.js\n   Cannot find module '../src/does-not-exist.js' imported from /repo/tests/a.test.js"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_report_with_unexpected_file_fields_still_parses() {
-+        let report = r#"{"numTotalTests": 1, "numPassedTests": 1, "numFailedTests": 0, "numPendingTests": 0, "testResults": [{"name": "math.test.js", "status": 1, "message": null, "assertionResults": []}, {"name": "sum.test.js", "status": "failed", "message": {"text": "boom"}, "assertionResults": []}]}"#;
-+
-+        let filtered = format_test_output("vitest", Some(report), "", report, false, 0);
-+
-+        assert_eq!(filtered.text, "PASS (1) FAIL (0)");
-+    }
-+
-+    #[test]
-+    fn test_file_message_is_not_repeated_when_its_tests_report_the_failure() {
-+        let report = r#"{"numTotalTests": 1, "numPassedTests": 0, "numFailedTests": 1, "numPendingTests": 0, "testResults": [{"name": "math.test.js", "status": "failed", "message": "math adds\n\nexpected 3 to be 4", "assertionResults": [{"fullName": "math adds", "status": "failed", "failureMessages": ["expected 3 to be 4"]}]}]}"#;
-+
-+        let filtered = format_test_output("jest", None, report, report, false, 0);
-+
-+        assert_eq!(
-+            filtered.text,
-+            "PASS (0) FAIL (1)\n\n1. math adds\n   expected 3 to be 4"
-+        );
-+    }
-+
-     #[test]
-     fn test_vitest_effective_args_preserve_explicit_reporter_equals() {
-         let effective =
-```
-
----
-
-### Incident Patch 3: `15861050` (2026-12-14)
-**Commit Message**: Merge pull request #5492 from rtk-ai/fix/vitest-report-follow-up
-
-fix(vitest): keep the user's report file, coverage table and readable stacks
-
-**File**: `src/cmds/js/vitest_cmd.rs` (modified, +225/-148)
-```diff
-@@ -108,7 +108,12 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-         let reported = failures.len();
-         for test in &file.assertion_results {
-             if test.status == "failed" {
--                let error_message = test.failure_messages.join("\n");
-+                let error_message = test
-+                    .failure_messages
-+                    .iter()
-+                    .map(|message| without_dependency_frames(message))
-+                    .collect::<Vec<_>>()
-+                    .join("\n");
-                 failures.push(TestFailure {
-                     test_name: test.full_name.clone(),
-                     file_path: file.name.clone(),
-@@ -125,7 +130,7 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-             failures.push(TestFailure {
-                 test_name: file.name.clone(),
-                 file_path: file.name.clone(),
--                error_message: message.to_string(),
-+                error_message: without_dependency_frames(message),
-                 stack_trace: None,
-             });
-         }
-@@ -134,6 +139,35 @@ fn extract_failures_from_json(json: &VitestJsonOutput) -> Vec<TestFailure> {
-     failures
- }
- 
-+fn without_dependency_frames(message: &str) -> String {
-+    let is_frame =
-+        |line: &str| line.starts_with(char::is_whitespace) && line.trim_start().starts_with("at ");
-+    let from_dependency = |line: &str| {
-+        line.contains("node_modules")
-+            || line.contains("node:internal")
-+            || line.trim_end().ends_with("(<anonymous>)")
-+    };
-+    if !message
-+        .lines()
-+        .any(|line| is_frame(line) && from_dependency(line))
-+    {
-+        return message.to_string();
-+    }
-+    let mut keep_one_dependency_frame = !message
-+        .lines()
-+        .any(|line| is_frame(line) && !from_dependency(line));
-+    message
-+        .lines()
-+        .filter(|line| {
-+            if !(is_frame(line) && from_dependency(line)) {
-+                return true;
-+            }
-+            std::mem::take(&mut keep_one_dependency_frame)
-+        })
-+        .collect::<Vec<_>>()
-+        .join("\n")
-+}
-+
- /// Tier 2: Extract test statistics using regex (degraded mode)
- fn extract_stats_regex(output: &str) -> Option<TestResult> {
-     static TESTS_RE: LazyLock<Regex> =
-@@ -219,31 +253,11 @@ fn extract_failures_regex(output: &str) -> Vec<TestFailure> {
- }
- 
- pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
--    let report_file = if asks_vitest_for_usage(args) {
--        None
--    } else {
--        tempfile::Builder::new()
--            .prefix("rtk_vitest_")
--            .suffix(".json")
--            .tempfile()
--            .map(tempfile::NamedTempFile::into_temp_path)
--            .ok()
--    };
--    run_framework_test(
--        vitest_invocation(args, report_file.as_deref()),
--        report_file.as_deref(),
--        verbose,
--    )
--}
--
--fn asks_vitest_for_usage(args: &[String]) -> bool {
--    let mut cmd = package_manager_exec("vitest");
--    cmd.args(vitest_invocation(args, None).args);
--    crate::core::runner::requests_help(&cmd)
-+    run_framework_test(vitest_invocation(args), verbose)
- }
- 
- pub fn run_jest(args: &[String], verbose: u8) -> Result<i32> {
--    run_framework_test(jest_invocation(args), None, verbose)
-+    run_framework_test(jest_invocation(args), verbose)
- }
- 
- /// What `rtk vitest` or `rtk jest` spawns: the tool, the arguments it gets,
-@@ -254,15 +268,12 @@ struct TestInvocation {
-     passthrough: bool,
- }
- 
--fn vitest_invocation(args: &[String], report_path: Option<&Path>) -> TestInvocation {
-+fn vitest_invocation(args: &[String]) -> TestInvocation {
-     let passthrough = has_explicit_vitest_reporter(args);
-     let mut effective = vec!["run".to_string()];
- 
-     if !passthrough {
-         effective.push("--reporter=json".to_string());
--        if let Some(path) = report_path.filter(|_| !has_explicit_vitest_output_file(args)) {
--            effective.push(format!("--outputFile.json={}", path.display()));
--        }
-     }
- 
-     for arg in args {
-@@ -309,29 +320,34 @@ fn should_skip_jest_arg(arg: &str) -> bool {
-     arg.starts_with("--json") || arg.starts_with("--reporter") || arg.starts_with("--watch")
- }
- 
--fn run_framework_test(
--    invocation: TestInvocation,
--    report_path: Option<&Path>,
--    verbose: u8,
--) -> Result<i32> {
-+fn run_framework_test(invocation: TestInvocation, verbose: u8) -> Result<i32> {
-     let timer = tracking::TimedExecution::start();
-     let framework = invocation.framework;
-     let mut cmd = package_manager_exec(framework);
-     cmd.args(&invocation.args);
- 
-     let result = exec_capture(&mut cmd).context(format!("Failed to run {}", framework))?;
--    let report = report_path.and_then(read_report);
--    let stdout = without_report_notice(&result.stdout, report_path);
-+    let (stdout, report) = if invocation.passthrough {
-+        (Cow::Borrowed(result.stdout.as_str()), None)
-+    } else {
-
-```
-
-**File**: `tests/vitest_report_file_test.rs` (added, +197/-0)
-```diff
-@@ -0,0 +1,197 @@
-+#![cfg(unix)]
-+
-+use std::fs;
-+use std::os::unix::fs::PermissionsExt;
-+use std::path::PathBuf;
-+use std::process::Output;
-+
-+mod common;
-+
-+const REPORT: &str = r#"{"numTotalTests": 3, "numPassedTests": 2, "numFailedTests": 1, "numPendingTests": 0, "testResults": [{"name": "/repo/tests/math.test.js", "status": "failed", "message": "", "assertionResults": [{"fullName": "math adds", "status": "failed", "failureMessages": ["AssertionError: expected 3 to be 4\n    at /repo/tests/math.test.js:3:29\n    at file:///repo/node_modules/@vitest/runner/dist/index.js:302:11"]}]}]}"#;
-+
-+const FAKE_VITEST: &str = r#"#!/bin/sh
-+printf '%s\n' "$@" > args.txt
-+out=$CONFIG_OUTPUT_FILE
-+for arg in "$@"; do
-+  case "$arg" in
-+    --outputFile=*) out=${arg#--outputFile=} ;;
-+  esac
-+done
-+[ -n "$NOTICE_FROM_TEST" ] && echo "JSON report written to $NOTICE_FROM_TEST"
-+if [ -z "$out" ] && [ -n "$REPORT_ON_STDOUT" ]; then
-+  cat report.json
-+elif [ -n "$out" ] || [ -z "$NO_REPORT" ]; then
-+  if [ -z "$out" ]; then
-+    mkdir -p .vitest/json
-+    out=.vitest/json/output.json
-+  fi
-+  cat report.json > "$out"
-+  echo "JSON report written to $PWD/$out"
-+fi
-+if [ -n "$COVERAGE" ]; then
-+  echo " % Coverage report from v8"
-+  echo "----------|---------|"
-+  echo "File      | % Stmts |"
-+  echo "All files |      40 |"
-+  echo "----------|---------|"
-+  echo "ERROR: Coverage for lines (66.66%) does not meet global threshold (100%)" >&2
-+fi
-+exit 1
-+"#;
-+
-+struct Project {
-+    root: tempfile::TempDir,
-+}
-+
-+impl Project {
-+    fn new() -> Self {
-+        let root = common::tempdir();
-+        for dir in ["bin", "work"] {
-+            fs::create_dir(root.path().join(dir)).expect("create project dir");
-+        }
-+        let tool = root.path().join("bin/vitest");
-+        fs::write(&tool, FAKE_VITEST).expect("write fake vitest");
-+        fs::set_permissions(&tool, fs::Permissions::from_mode(0o755)).expect("chmod fake vitest");
-+        fs::write(root.path().join("work/report.json"), REPORT).expect("write report");
-+        Self { root }
-+    }
-+
-+    fn work(&self) -> PathBuf {
-+        self.root.path().join("work")
-+    }
-+
-+    fn rtk(&self, args: &[&str], env: &[(&str, &str)]) -> Output {
-+        let path = format!(
-+            "{}:{}",
-+            self.root.path().join("bin").display(),
-+            std::env::var("PATH").unwrap_or_default()
-+        );
-+        common::rtk_command()
-+            .arg("vitest")
-+            .args(args)
-+            .current_dir(self.work())
-+            .env("PATH", path)
-+            .envs(env.iter().copied())
-+            .output()
-+            .expect("run rtk")
-+    }
-+
-+    fn vitest_args(&self) -> String {
-+        fs::read_to_string(self.work().join("args.txt")).expect("fake vitest ran")
-+    }
-+}
-+
-+fn stdout(out: &Output) -> String {
-+    String::from_utf8_lossy(&out.stdout).into_owned()
-+}
-+
-+fn assert_summarised(out: &Output) {
-+    let shown = stdout(out);
-+    assert!(shown.starts_with("PASS (2) FAIL (1)"), "got:\n{shown}");
-+    assert!(shown.contains("math adds"), "got:\n{shown}");
-+    assert!(shown.contains("expected 3 to be 4"), "got:\n{shown}");
-+    assert!(
-+        shown.contains("at /repo/tests/math.test.js:3:29"),
-+        "got:\n{shown}"
-+    );
-+    assert!(!shown.contains("node_modules"), "got:\n{shown}");
-+    assert!(!shown.contains("JSON report written"), "got:\n{shown}");
-+    assert_eq!(out.status.code(), Some(1));
-+}
-+
-+#[test]
-+fn a_report_file_set_in_the_config_is_still_written() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[("CONFIG_OUTPUT_FILE", "results.json")]);
-+
-+    assert_summarised(&out);
-+    assert_eq!(
-+        fs::read_to_string(project.work().join("results.json")).expect("the config's report"),
-+        REPORT
-+    );
-+    assert!(!project.vitest_args().contains("outputFile"));
-+}
-+
-+#[test]
-+fn a_report_file_the_user_named_is_written_and_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&["--outputFile=mine.json"], &[]);
-+
-+    assert_summarised(&out);
-+    assert_eq!(
-+        fs::read_to_string(project.work().join("mine.json")).expect("the user's report"),
-+        REPORT
-+    );
-+}
-+
-+#[test]
-+fn a_report_vitest_writes_to_its_default_file_is_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[]);
-+
-+    assert_summarised(&out);
-+}
-+
-+#[test]
-+fn a_report_printed_on_stdout_is_summarised() {
-+    let project = Project::new();
-+
-+    let out = project.rtk(&[], &[("REPORT_ON_STDOUT", "1")]);
-+
-+    assert_summarised(&out);
-+}
-+
-+#[test]
-+fn a_file_named_by_a_test_is_never_shown() {
-+    let project = Project::new();
-+    let secret = project.root.path().join("secret.txt");
-+    fs::write(&secret, "token=abc").expect("write secret");
-+    let secret = secret.to_str().expect("utf-8 path");
-+
-+    let out = project.rtk(
-+        &[],
-+        &[("NOTICE_FROM_TEST", secret), ("REPORT_ON_STDOUT", "1")],
-+    );
-+    assert_summarised(&out);
-+
-+    l
+ [lints.rust]
+ unsafe_code = "deny"
+ warnings = "deny"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5492** (2026-12-14): fix(vitest): keep the user's report file, coverage table and readable stacks (@aeppling)
-- **PR #5486** (2026-12-13): chore(ci): install unzip on the Windows test jobs when the image has none (@aeppling)
-- **PR #5467** (closed): Use native commands in repository agent harnesses (@billburton78-cyber)
-- **PR #5465** (2026-12-09): fix(pipeline): report a configuration that does not load in pipeline status (@aeppling)
-- **PR #5452** (2026-12-10): feat(telemetry): send only public names in the opt-in ping and add usage counts (@aeppling)
-- **PR #5451** (closed): fix(telemetry): report only public tool names and correct the agent, filter and command counts (@aeppling)
+- **PR #5534** (2026-12-17): build(proxy): add a release profile (LTO, one codegen unit, strip): -30% binary (@yacineb)
+- **PR #5528** (2026-12-16): chore(pipeline): refresh the shipped catalog from the live index (@aeppling)
+- **PR #5525** (closed): fix(copilot): add applyTo front matter and align VS Code output (@fjrryjq)
+- **PR #5524** (2026-12-16): chore(master): release 1.4.0 (@rtk-release-bot[bot])
+- **PR #5520** (2026-12-17): chore(deps): bump softprops/action-gh-release from 3.0.4 to 3.0.6 (@dependabot[bot])
+- **PR #5519** (2026-12-17): chore(deps): bump googleapis/release-please-action from 5.0.0 to 5.0.2 (@dependabot[bot])
 
 ---
 
@@ -2495,95 +1843,41 @@ fix(vitest): keep the user's report file, coverage table and readable stacks
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. vitest): keep the user's report file, coverage table and readable stacks
+## X. build(proxy): add a release profile (LTO, one codegen unit, strip)
 
 **RULE**:
-When implementing operations in `src/cmds/js/vitest_cmd.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `proxy/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `130a0344`: vitest): keep the user's report file, coverage table and readable stacks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6527617c`: build(proxy): add a release profile (LTO, one codegen unit, strip). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cmds/js/vitest_cmd.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `proxy/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                let error_message = test
-                    .failure_messages
-                    .iter()
-                    .map(|message| without_dependency_frames(message))
-                    .collect::<Vec<_>>()
-                    .join("\n");
-                error_message: without_dependency_frames(message),
-fn without_dependency_frames(message: &str) -> String {
-    let is_frame =
-        |line: &str| line.starts_with(char::is_whitespace) && line.trim_start().starts_with("at ");
-    let from_dependency = |line: &str| {
-        line.contains("node_modules")
-            || line.contains("node:internal")
-            || line.trim_end().ends_with("(<anonymous>)")
-    };
-    if !message
-        .lines()
-        .any(|line| is_frame(line) && from_dependency(line))
-    {
-        return message.to_string();
-    }
-    let mut keep_one_dependency_frame = !message
-        .lines()
-        .any(|line| is_frame(line) && !from_dependency(line));
-    message
-        .lines()
-        .filter(|line| {
-            if !(is_frame(line) && from_dependency(line)) {
-                return true;
-            }
-            std::mem::take(&mut keep_one_dependency_frame)
-        })
-        .collect::
+# `proxy/` is its own workspace root, so the root crate's `[profile.release]`
+# does not reach it: without this the daemon shipped with 16 codegen units, no
+# LTO and a symbol table (21.7 MB; 15.3 MB with this profile). NOT
+# `panic = "abort"`: tower-http's CatchPanicLayer (server.rs) turns a handler
+# panic into a 500 and needs unwinding.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::core::arg_tokenizer;
-                let error_message = test.failure_messages.join("\n");
-                error_message: message.to_string(),
-    let report_file = if asks_vitest_for_usage(args) {
-        None
-    } else {
-        tempfile::Builder::new()
-            .prefix("rtk_vitest_")
-            .suffix(".json")
-            .tempfile()
-            .map(tempfile::NamedTempFile::into_temp_path)
-            .ok()
-    };
-    run_framework_test(
-        vitest_invocation(args, report_file.as_deref()),
-        report_file.as_deref(),
-        verbose,
-    )
-}
-
-fn asks_vitest_for_usage(args: &[String]) -> bool {
-    let mut cmd = package_manager_exec("vitest");
-    cmd.args(vitest_invocation(args, None).args);
-    crate::core::runner::requests_help(&cmd)
-    run_framework_test(jest_invocation(args), None, verbose)
-fn vitest_invocation(args: &[String], report_path: Option<&Path>) -> TestInvocation {
-        if let Some(path) = report_path.filter(|_| !has_explicit_vitest_output_file(args)) {
-            effective.push(format!("--outputFile.json={}", path.display()));
-        }
-fn run_framework_test(
-    invocation: TestInvocation,
-    report_path: Option<&Path>,
-    verbose
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `130a0344` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6527617c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

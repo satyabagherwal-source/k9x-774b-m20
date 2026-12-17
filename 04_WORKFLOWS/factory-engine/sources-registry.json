@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T22:03:02.487Z",
-    "lastVerified": "2026-12-17T22:03:02.487Z",
+    "lastChecked": "2026-12-17T22:18:17.850Z",
+    "lastVerified": "2026-12-17T22:18:17.850Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -51,14 +51,14 @@
     "officialUrl": "https://github.com/rtk-ai/rtk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:44:32.512Z",
-    "lastVerified": "2026-12-16T05:44:32.512Z",
+    "lastChecked": "2026-12-17T22:18:01.224Z",
+    "lastVerified": "2026-12-17T22:18:01.224Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rtk-ai-rtk",
-    "contentHash": "80be20c12fcfba2032df013a9f76a7cda07e797a3060db65bdc29889bdca451f",
+    "contentHash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T21:19:35.508Z",
-    "lastVerified": "2026-12-17T21:19:35.508Z",
+    "lastChecked": "2026-12-17T22:18:12.488Z",
+    "lastVerified": "2026-12-17T22:18:12.488Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2080,11 +2080,21 @@
     "lastVerified": "2026-12-16T18:14:05.632Z"
   },
   "fission-fission": {
-    "name": "fission",
+    "name": "fission/fission",
     "officialUrl": "https://github.com/fission/fission",
-    "lastChecked": "2026-12-16T19:32:29.957Z",
-    "revisionIdentifier": "8152c961",
-    "lastVerified": "2026-12-16T19:32:29.957Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-17T22:18:09.752Z",
+    "lastVerified": "2026-12-17T22:18:09.752Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-fission-fission",
+    "contentHash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "trufflesecurity-trufflehog": {
     "name": "trufflehog",
@@ -2326,22 +2336,21 @@
     "revisionIdentifier": "2b748185"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T15:27:17.047Z",
-    "lastVerified": "2026-12-17T15:27:17.047Z",
+    "lastChecked": "2026-12-17T22:18:11.949Z",
+    "lastVerified": "2026-12-17T22:18:11.949Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
+    "contentHash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d85ca18d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -6712,9 +6721,9 @@
   "postgresml-postgresml": {
     "name": "postgresml",
     "officialUrl": "https://github.com/postgresml/postgresml",
-    "lastChecked": "2026-12-16T16:54:01.071Z",
+    "lastChecked": "2026-12-17T22:18:09.683Z",
     "revisionIdentifier": "caf2b6cc",
-    "lastVerified": "2026-12-16T16:54:01.071Z"
+    "lastVerified": "2026-12-17T22:18:09.683Z"
   },
   "medialab-xan": {
     "name": "medialab/xan",
@@ -8787,9 +8796,9 @@
   "swiftuix-swiftuix": {
     "name": "SwiftUIX",
     "officialUrl": "https://github.com/SwiftUIX/SwiftUIX",
-    "lastChecked": "2026-12-14T14:45:40.863Z",
+    "lastChecked": "2026-12-17T22:18:02.723Z",
     "revisionIdentifier": "3a99044b",
-    "lastVerified": "2026-12-14T14:45:40.863Z"
+    "lastVerified": "2026-12-17T22:18:02.723Z"
   },
   "tuist-tuist": {
     "name": "tuist/tuist",
@@ -15285,6 +15294,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
     "contentHash": "812797bca8e99d650edd675c7eafded30fb7b89afe08731152ce3a2abd4b46b9",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-inkling-2-mini-abliterated-gguf": {
+    "name": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T22:17:59.763Z",
+    "lastVerified": "2026-12-17T22:17:59.763Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
+    "contentHash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

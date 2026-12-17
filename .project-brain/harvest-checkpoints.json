@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T22:02:57.492Z",
+  "last_updated": "2026-12-17T22:18:13.606Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "967dd2556e2f4df1a6e74ae9c844fe2f134b97fb04e669cf0baef77ad642fbe6",
-      "verified_at": "2026-12-17T18:57:33.197Z",
+      "content_hash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
+      "verified_at": "2026-12-17T22:18:13.605Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:57:33.197Z"
+      "last_updated": "2026-12-17T22:18:13.605Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3546,14 +3546,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fission-fission",
-      "content_hash": "051fdbd2d5f80888e2df0cd26e1dfdd1235bbe538c738a96766db4f00d0a33d2",
-      "verified_at": "2026-11-11T19:15:26.232Z",
+      "content_hash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
+      "verified_at": "2026-12-17T22:18:11.924Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-11T19:15:26.232Z"
+      "last_updated": "2026-12-17T22:18:11.924Z"
     },
     "smallstep/cli": {
       "repository": "smallstep/cli",
@@ -11796,14 +11796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rtk-ai-rtk",
-      "content_hash": "80be20c12fcfba2032df013a9f76a7cda07e797a3060db65bdc29889bdca451f",
-      "verified_at": "2026-12-16T05:44:34.554Z",
+      "content_hash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
+      "verified_at": "2026-12-17T22:18:03.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:44:34.554Z"
+      "last_updated": "2026-12-17T22:18:03.440Z"
     },
     "gao-sun/eul": {
       "repository": "gao-sun/eul",
@@ -20211,14 +20211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
-      "verified_at": "2026-12-09T16:26:44.303Z",
+      "content_hash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
+      "verified_at": "2026-12-17T22:18:00.977Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T16:26:44.303Z"
+      "last_updated": "2026-12-17T22:18:00.977Z"
     },
     "dembrandt/dembrandt": {
       "repository": "dembrandt/dembrandt",

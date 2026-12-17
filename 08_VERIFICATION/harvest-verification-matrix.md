@@ -19858,3 +19858,7 @@
 | `CYCLE-20261217-AZ4Z` | `2026-12-17T21:47:11.075Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14677` | Yes (`7962d250...`) |
 | `CYCLE-20261217-UW7O` | `2026-12-17T22:02:40.404Z` | `AtomicChat/Inkling-2-Mini-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-gguf-learnings.md` | Yes (`812797bc...`) |
 | `CYCLE-20261217-V9DP` | `2026-12-17T22:02:57.469Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14678` | Yes (`8163f945...`) |
+| `CYCLE-20261217-EMID` | `2026-12-17T22:18:00.949Z` | `orcarouter/Inkling-2-Mini-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md` | Yes (`ed90f9fb...`) |
+| `CYCLE-20261217-EOF2` | `2026-12-17T22:18:03.422Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14679` | Yes (`3b7ccf88...`) |
+| `CYCLE-20261217-EUYM` | `2026-12-17T22:18:11.902Z` | `fission/fission` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14680` | Yes (`63f552a5...`) |
+| `CYCLE-20261217-EW9C` | `2026-12-17T22:18:13.584Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`60b845eb...`) |

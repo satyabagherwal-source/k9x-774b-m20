@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "d85ca18d",
+    "sourceVersion": "25b224ee",
     "license": "Apache-2.0",
-    "contentHash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
-    "lastHarvestedAt": "2026-12-17T06:43:50.184Z",
+    "contentHash": "60b845eb294eac47b16d5bf6fc7f77c8e9e8d37253d027cfac27975f51724f33",
+    "lastHarvestedAt": "2026-12-17T22:18:13.591Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -2273,10 +2273,10 @@
     "repository": "fission/fission",
     "platform": "github",
     "sourceUrl": "https://github.com/fission/fission",
-    "sourceVersion": "8152c961",
+    "sourceVersion": "7d7ce340",
     "license": "Apache-2.0",
-    "contentHash": "051fdbd2d5f80888e2df0cd26e1dfdd1235bbe538c738a96766db4f00d0a33d2",
-    "lastHarvestedAt": "2026-11-11T19:15:26.207Z",
+    "contentHash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
+    "lastHarvestedAt": "2026-12-17T22:18:11.909Z",
     "learningId": "learn-github-fission-fission"
   },
   "smallstep-cli": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "2219b26b",
+    "sourceVersion": "a73d9bb7",
     "license": "Apache-2.0",
-    "contentHash": "80be20c12fcfba2032df013a9f76a7cda07e797a3060db65bdc29889bdca451f",
-    "lastHarvestedAt": "2026-12-16T05:44:34.540Z",
+    "contentHash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
+    "lastHarvestedAt": "2026-12-17T22:18:03.428Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -13395,8 +13395,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
     "sourceVersion": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
-    "lastHarvestedAt": "2026-12-09T16:26:44.291Z",
+    "contentHash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
+    "lastHarvestedAt": "2026-12-17T22:18:00.955Z",
     "learningId": "learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf"
   },
   "dembrandt-dembrandt": {

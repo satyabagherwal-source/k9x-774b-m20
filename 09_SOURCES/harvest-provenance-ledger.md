@@ -19891,3 +19891,7 @@ Every entry in this ledger must capture:
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `c3c5be12` | Multi-dimensional audit evidence | 2026-12-17T21:47:11.079Z |
 | `learn-huggingface-atomicchat-inkling-2-mini-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-17T22:02:40.411Z |
 | `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `23b99435` | Multi-dimensional audit evidence | 2026-12-17T22:02:57.477Z |
+| `learn-huggingface-orcarouter-inkling-2-mini-abliterated-gguf` | `https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-17T22:18:00.955Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `a73d9bb7` | Multi-dimensional audit evidence | 2026-12-17T22:18:03.428Z |
+| `learn-github-fission-fission` | `https://github.com/fission/fission` | `7d7ce340` | Multi-dimensional audit evidence | 2026-12-17T22:18:11.909Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `25b224ee` | Multi-dimensional audit evidence | 2026-12-17T22:18:13.591Z |

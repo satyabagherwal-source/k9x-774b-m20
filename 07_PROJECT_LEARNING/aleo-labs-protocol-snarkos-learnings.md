@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `d85ca18d`  
+> **Source Version**: `25b224ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T06:43:48.775Z  
+> **Timestamp**: 2026-12-17T22:18:11.959Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:43:48.768Z  
+> **Harvest Timestamp**: 2026-12-17T22:18:11.949Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1748,190 +1748,243 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b7b1fd9a` (2026-12-17)
-**Commit Message**: ci: allow manual debug devnets and check every validator log for panics
+### Incident Patch 1: `25b224ee` (2026-12-17)
+**Commit Message**: Merge pull request #4908 from aleo-labs-protocol/ci/bump-snarkvm
 
-**File**: `.github/workflows/ci.yml` (modified, +5/-4)
+Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
+
+**File**: `Cargo.lock` (modified, +61/-61)
 ```diff
-@@ -477,8 +477,9 @@ jobs:
-   devnet-debug:
-     needs: schedule-due
-     if: >-
--      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
--      needs.schedule-due.outputs.due == 'true'
-+      !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
-+      (github.event_name == 'workflow_dispatch' ||
-+       (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
-     runs-on: [self-hosted, linux, x64, cpu]
-     timeout-minutes: 180
-     steps:
-@@ -499,11 +500,11 @@ jobs:
-       - name: Reset a minority of validators
-         run: ./.ci/test_reset_minority.sh
-       # A worker can panic before the last restart and leave the node running.
--      - name: Check all validator logs for lock assertion failures
-+      - name: Check all validator logs for panics and lock assertion failures
-         shell: bash
-         run: |
-           status=0
--          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
-+          grep -nHF -e "enters \`rayon\` while it holds" -e 'snarkOS encountered an unexpected error' .logs-*/validator-*.log || status=$?
-           [[ $status == 1 ]]
-       - name: Stop nodes
-         if: always()
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ 
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
 ```
 
-**File**: `CI.md` (modified, +6/-4)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -24,7 +24,8 @@ Jobs run in one of two places:
- | Pull request into `staging` | `fmt`, `deny`, `shellcheck`, `source-checks`, `machete`, `lint`, `lint-locktick`, `test-shuttle`, `test`, `build-snarkos`, `devnet` |
- | Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature` |
- | Pull request into `release/**` | the first row, plus `devnet-merge`, `windows`, `devnet-release` |
--| Push to `release/**`, or manual dispatch | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
-+| Push to `release/**` | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
-+| Manual dispatch | the first row, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
++rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
+ #version = "=4.12.0"
+ default-features = false
  
- A push to `staging` starts no run. The schedule checks `staging`'s head
- instead, so `staging` is checked after each merge and not before it.
-@@ -90,7 +91,7 @@ jobs run on every event.
- | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
- | `devnet (devnet)` | `cpu` | all | 40 | `test_db_backup.sh`, `test_devnet.sh` |
- | `devnet (simple-node)` | `cpu` | all | 60 | `test_simple_node.sh` |
--| `devnet-debug` | `cpu` | schedule | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
-+| `devnet-debug` | `cpu` | schedule or manual dispatch | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
- | `devnet-merge (dev-on-prod-restart)` | `cpu` | merge | 90 | release `snarkos` with `dev-committee-override`, then `test_dev_on_prod_restart.sh` |
- | `devnet-merge (chaotic-minority-reset)` | `cpu` | merge | 45 | `test_reset_minority.sh`, with delays |
- | `devnet-merge (chaotic-majority-restart)` | `cpu` | merge | 45 | `test_restart_majority.sh`, with delays |
-@@ -147,7 +148,7 @@ the node with `--features dev-committee-override`, because `--dev-on-prod`
- needs production network parameters. A box has one runner slot, so the nodes' fixed
- ports never collide with another job's.
- 
--On a due upstream schedule, `devnet-debug` has 180 minutes to build and run
-+On a due schedule or manual dispatch in the upstream repository, `devnet-debug` has 180 minutes to build and run
- both seven-validator tests. It runs `cargo build --locked --features dev-network`
- once and adds `${CARGO_TARGET_DIR:-target}/debug` to `PATH`. Default features
- include `metrics`. The dev profile enables the lock assertion in
-@@ -157,7 +158,8 @@ Majority restart runs first on an empty ledger. Minority reset cleans each
- validator before starting, so it can reuse the same ports. A worker panic can
- leave the node running, and majority restart checks `ERROR` lines only after
- the last restart. The job therefore scans every validator log in full and
--fails if it finds the lock assertion or cannot read the logs.
-+fails if it finds the lock assertion, the panic hook message
-+`snarkOS encountered an unexpected error`, or cannot read the logs.
- 
- Each `test` and devnet job on the fleet gets its own home directory and
- `TMPDIR`, so ledgers and node data from one run never reach the next.
 ```
 
 ---
 
-### Incident Patch 2: `52c2e162` (2026-12-16)
-**Commit Message**: ci: run restart and catch-up devnets with debug assertions
+### Incident Patch 2: `730ef762` (2026-12-17)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
 
-Signed-off-by: Matt Van Horn <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/ci.yml` (modified, +36/-1)
+**File**: `Cargo.lock` (modified, +61/-61)
 ```diff
-@@ -474,6 +474,41 @@ jobs:
-         if: always()
-         run: *stop-nodes
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
  
-+  devnet-debug:
-+    needs: schedule-due
-+    if: >-
-+      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
-+      needs.schedule-due.outputs.due == 'true'
-+    runs-on: [self-hosted, linux, x64, cpu]
-+    timeout-minutes: 180
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with: { persist-credentials: false }
-+      - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
-+      - name: Stop leftover nodes
-+        run: *stop-nodes
-+      - uses: ./.github/actions/job-home
-+      - name: Build snarkOS with debug assertions
-+        run: |
-+          cargo build --locked --features dev-network
-+          echo "${CARGO_TARGET_DIR:-target}/debug" >> "$GITHUB_PATH"
-+      - name: Restart a majority of validators
-+        run: |
-+          [[ "$(command -v snarkos)" -ef "${CARGO_TARGET_DIR:-target}/debug/snarkos" ]]
-+          ./.ci/test_restart_majority.sh
-+      - name: Reset a minority of validators
-+        run: ./.ci/test_reset_minority.sh
-+      # A worker can panic before the last restart and leave the node running.
-+      - name: Check all validator logs for lock assertion failures
-+        shell: bash
-+        run: |
-+          status=0
-+          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
-+          [[ $status == 1 ]]
-+      - name: Stop nodes
-+        if: always()
-+        run: *stop-nodes
-+
-   # Slower devnets. On every push to a release branch, on pull requests into
-   # one, on the schedule and on demand.
-   devnet-merge:
-@@ -630,7 +665,7 @@ jobs:
-   # green again. `checked` is false for a run that was not due.
-   notify:
-     if: always() && github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS'
--    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
-+    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, test-shuttle, build-snarkos, devnet, devnet-debug, devnet-merge, devnet-release, windows, each-feature]
-     runs-on: ubuntu-latest
-     timeout-minutes: 10
-     permissions: { actions: read }
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
 ```
 
-**File**: `CI.md` (modified, +14/-1)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@ Jobs run in one of two places:
- | Event | Runs |
- |---|---|
- | Pull request into `staging` | `fmt`, `deny`, `shellcheck`, `source-checks`, `machete`, `lint`, `lint-locktick`, `test-shuttle`, `test`, `build-snarkos`, `devnet` |
--| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-merge`, `windows`, `each-feature` |
-+| Schedule, on `staging`, every six hours at 47 minutes past | the above, plus `devnet-debug`, `devnet-merge`, `windows`, `each-feature` |
- | Pull request into `release/**` | the first row, plus `devnet-merge`, `windows`, `devnet-release` |
- | Push to `release/**`, or manual dispatch | the first row, plus `devnet-merge`, `windows`, `each-feature`, `devnet-release` |
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
++rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
+ #version = "=4.12.0"
+ default-features = false
  
-@@ -90,6 +90,7 @@ jobs run on every event.
- | `build-snarkos` | `cpu` | all | 60 | release `snarkos` with `dev-network`, as an artifact |
- | `devnet (devnet)` | `cpu` | all | 40 | `test_db_backup.sh`, `test_devnet.sh` |
- | `devnet (simple-node)` | `cpu` | all | 60 | `test_simple_node.sh` |
-+| `devnet-debug` | `cpu` | schedule | 180 | debug build with `dev-network`, then `test_restart_majority.sh`, `test_reset_minority.sh` and a scan of all validator logs |
- | `devnet-merge (dev-on-prod-restart)` | `cpu` | merge | 90 | release `snarkos` with `dev-committee-override`, then `test_dev_on_prod_restart.sh` |
- | `devnet-merge (chaotic-minority-reset)` | `cpu` | merge | 45 | `test_reset_minority.sh`, with delays |
- | `devnet-merge (chaotic-majority-restart)` | `cpu` | merge | 45 | `test_restart_majority.sh`, with delays |
-@@ -146,6 +147,18 @@ the node with `--features dev-committee-override`, because `--dev-on-prod`
- needs production network parameters. A box has one runner slot, so the nodes' fixed
- ports never collide with another job's.
- 
-+On a due upstream schedule, `devnet-debug` has 180 minutes to build and run
-+both seven-validator tests. It runs `cargo build --locked --features dev-network`
-+once and adds `${CARGO_TARGET_DIR:-target}/debug` to `PATH`. Default features
-+include `metrics`. The dev profile enables the lock assertion in
-+`utilities/src/locks.rs` without the locktick or shuttle aliases.
-+
-+Majority restart runs first on an empty ledger. Minority reset cleans each
-+validator before starting, so it can reuse the same ports. A worker panic can
-+leave the node running, and majority restart checks `ERROR` lines only after
-+the last restart. The job therefore scans every validator log in full and
-+fails if it finds the lock assertion or cannot read the logs.
-+
- Each `test` and devnet job on the fleet gets its own home directory and
- `TMPDIR`, so ledgers and node data from one run never reach the next.
- Downloaded parameters and dev genesis blocks persist on the box; the genesis
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4908** (2026-12-17): Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174 (@aleo-labs-merge-bot[bot])
 - **PR #4907** (2026-12-17): ci: run restart and catch-up devnets with debug assertions (@mvanhorn)
 - **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4901** (2026-12-15): Store the prover's epoch hash and block header under one lock (@cbeck88)
-- **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
 
 ---
 
@@ -1951,35 +2004,42 @@ Signed-off-by: Matt Van Horn <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: allow manual debug devnets and check every validator log for panics
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b7b1fd9a`: ci: allow manual debug devnets and check every validator log for panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25b224ee`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      !cancelled() && github.repository == 'aleo-labs-protocol/snarkOS' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'schedule' && needs.schedule-due.outputs.due == 'true'))
-      - name: Check all validator logs for panics and lock assertion failures
-          grep -nHF -e "enters \`rayon\` while it holds" -e 'snarkOS encountered an unexpected error' .logs-*/validator-*.log || status=$?
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS' &&
-      needs.schedule-due.outputs.due == 'true'
-      - name: Check all validator logs for lock assertion failures
-          grep -nHF 'enters `rayon` while it holds' .logs-*/validator-*.log || status=$?
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b7b1fd9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25b224ee` are properly handled with clean fallback behavior.

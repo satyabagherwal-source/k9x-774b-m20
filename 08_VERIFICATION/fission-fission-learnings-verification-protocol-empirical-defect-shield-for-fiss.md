@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:35:50.617Z",
+  "timestamp": "2026-12-17T22:18:22.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-fission-fission-learnings",
+  "learning_id": "LEARN-EVO-fission-fission-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fission-fission-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:35:50.617Z`  
-> **Learning ID**: `LEARN-REEXTRACT-fission-fission-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-17T22:18:22.049Z`  
+> **Learning ID**: `LEARN-EVO-fission-fission-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source**: github ([https://github.com/fission/fission](https://github.com/fission/fission))  
-> **Source Version**: `8152c961`  
+> **Source Version**: `7d7ce340`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-11T19:15:13.178Z  
+> **Timestamp**: 2026-12-17T22:18:09.758Z  
 > **Learning ID**: `learn-github-fission-fission`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fission-fission-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fission/fission](https://github.com/fission/fission))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-11T19:15:13.172Z  
+> **Harvest Timestamp**: 2026-12-17T22:18:09.752Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast and Simple Serverless Functions for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8945 stars
+- **Stars / Engagement**: 8958 stars
 
 ---
 
@@ -1065,289 +1065,811 @@ func FunctionOwnerRef(fn *Function) metav1.OwnerReference {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8152c961` (2026-11-11)
-**Commit Message**: chore(deps): bump golang.org/x/sync (#3751)
+### Incident Patch 1: `4a8c463a` (2026-12-17)
+**Commit Message**: fix(error): preserve timeout, cancellation and unavailable HTTP statuses (#3765)
 
-Bumps the go-dependencies group with 1 update: [golang.org/x/sync](https://github.com/golang/sync).
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
+**File**: `pkg/error/httperror.go` (modified, +18/-0)
+```diff
+@@ -47,6 +47,10 @@ func MakeErrorFromHTTP(resp *http.Response) error {
+ 		errCode = ErrorNameExists
+ 	case http.StatusRequestTimeout:
+ 		errCode = ErrorRequestTimeout
++	case http.StatusServiceUnavailable:
++		errCode = ErrorServiceUnavailable
++	case statusClientClosedRequest:
++		errCode = ErrorClientClosedRequest
+ 	case http.StatusTooManyRequests:
+ 		errCode = ErrorTooManyRequests
+ 	case http.StatusUnauthorized:
+@@ -76,6 +80,12 @@ func (err Error) HTTPStatus() int {
+ 		code = http.StatusNotFound
+ 	case ErrorNameExists:
+ 		code = http.StatusConflict
++	case ErrorRequestTimeout:
++		code = http.StatusRequestTimeout
++	case ErrorServiceUnavailable:
++		code = http.StatusServiceUnavailable
++	case ErrorClientClosedRequest:
++		code = statusClientClosedRequest
+ 	case ErrorTooManyRequests:
+ 		code = http.StatusTooManyRequests
+ 	default:
+@@ -125,6 +135,9 @@ func IsTooManyRequests(err error) bool {
+ 	return fe.Code == ErrorTooManyRequests
+ }
+ 
++// Nonstandard status used when the caller cancels the request.
++const statusClientClosedRequest = 499
++
+ const (
+ 	ErrorInternal = iota
+ 
+@@ -138,6 +151,8 @@ const (
+ 	ErrorSizeLimitExceeded
+ 	ErrorRequestTimeout
+ 	ErrorTooManyRequests
++	ErrorServiceUnavailable
++	ErrorClientClosedRequest
+ )
+ 
+ // must match order and len of the above const
+@@ -152,4 +167,7 @@ var errorDescriptions = []string{
+ 	"Checksum verification failed",
+ 	"Size limit exceeded",
+ 	"Request time limit exceeded",
++	"Too many requests",
++	"Service unavailable",
++	"Client closed request",
+ }
+```
 
-Updates `golang.org/x/sync` from 0.24.0 to 0.25.0
-- [Commits](https://github.com/golang/sync/compare/v0.24.0...v0.25.0)
+**File**: `pkg/error/httperror_test.go` (modified, +15/-0)
+```diff
+@@ -38,3 +38,18 @@ func TestGetHTTPError(t *testing.T) {
+ 		require.Equal(t, want, code)
+ 	}
+ }
++
++func TestHTTPStatusRoundTrip(t *testing.T) {
++	t.Parallel()
++	for _, status := range []int{http.StatusRequestTimeout, http.StatusTooManyRequests, http.StatusServiceUnavailable, 499} {
++		t.Run(fmt.Sprint(status), func(t *testing.T) {
++			t.Parallel()
++			err := MakeErrorFromHTTP(&http.Response{StatusCode: status, Body: http.NoBody})
++			var fe Error
++			require.ErrorAs(t, err, &fe)
++			require.NotEmpty(t, fe.Description())
++			got, _ := GetHTTPError(err)
++			require.Equal(t, status, got)
++		})
++	}
++}
+```
 
 ---
-updated-dependencies:
-- dependency-name: golang.org/x/sync
-  dependency-version: 0.25.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: go-dependencies
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+### Incident Patch 2: `b7938843` (2026-12-17)
+**Commit Message**: Release idle cache and throttler resources and close failed tracker responses (#3767)
 
-**File**: `go.mod` (modified, +1/-1)
+* tracker: handle malformed URLs and close failed responses
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* cache: exclude expired entries and stop scheduling sweeps when empty
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+* throttler: expire leaders on demand without a permanent ticker
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `pkg/cache/cache.go` (modified, +39/-29)
 ```diff
-@@ -58,7 +58,7 @@ require (
- 	go.uber.org/goleak v1.3.0
- 	go.uber.org/zap v1.28.0
- 	golang.org/x/net v0.62.0
--	golang.org/x/sync v0.24.0
-+	golang.org/x/sync v0.25.0
- 	golang.org/x/term v0.47.0
- 	google.golang.org/grpc v1.85.0
- 	k8s.io/api v0.37.2
+@@ -24,19 +24,17 @@ type (
+ 		ctimeExpiry         time.Duration
+ 		atimeExpiry         time.Duration
+ 		expiryCheckInterval time.Duration
++		sweepPending        bool
+ 	}
+ )
+ 
+ func (c *Cache[K, V]) IsOld(v *Value[V]) bool {
+-	if (c.ctimeExpiry != time.Duration(0)) && (time.Since(v.ctime) > c.ctimeExpiry) {
+-		return true
+-	}
+-
+-	if (c.atimeExpiry != time.Duration(0)) && (time.Since(v.atime) > c.atimeExpiry) {
+-		return true
+-	}
++	return c.expiredAt(v, time.Now())
++}
+ 
+-	return false
++func (c *Cache[K, V]) expiredAt(v *Value[V], now time.Time) bool {
++	return (c.ctimeExpiry != 0 && now.Sub(v.ctime) > c.ctimeExpiry) ||
++		(c.atimeExpiry != 0 && now.Sub(v.atime) > c.atimeExpiry)
+ }
+ 
+ func MakeCache[K comparable, V any](ctimeExpiry, atimeExpiry time.Duration) *Cache[K, V] {
+@@ -52,16 +50,12 @@ func MakeCache[K comparable, V any](ctimeExpiry, atimeExpiry time.Duration) *Cac
+ 		interval = 100 * time.Millisecond
+ 	}
+ 
+-	c := &Cache[K, V]{
++	return &Cache[K, V]{
+ 		cache:               make(map[K]*Value[V]),
+ 		ctimeExpiry:         ctimeExpiry,
+ 		atimeExpiry:         atimeExpiry,
+ 		expiryCheckInterval: interval,
+ 	}
+-	if ctimeExpiry != time.Duration(0) || atimeExpiry != time.Duration(0) {
+-		go c.expiryService()
+-	}
+-	return c
+ }
+ 
+ func (c *Cache[K, V]) Get(key K) (V, error) {
+@@ -74,27 +68,28 @@ func (c *Cache[K, V]) Get(key K) (V, error) {
+ 		return zero, ferror.MakeError(ferror.ErrorNotFound,
+ 			fmt.Sprintf("key '%v' not found", key))
+ 	}
+-	if c.IsOld(val) {
++	now := time.Now()
++	if c.expiredAt(val, now) {
+ 		delete(c.cache, key)
+ 		return zero, ferror.MakeError(ferror.ErrorNotFound,
+ 			fmt.Sprintf("key '%v' expired (atime %v)", key, val.atime))
+ 	}
+ 	// update atime
+-	val.atime = time.Now()
++	val.atime = now
+ 	return val.value, nil
+ }
+ 
+-// if key exists in the cache, the new value is NOT set; instead an
+-// error and the old value are returned
++// Set inserts a missing or expired key. A live key returns its value and an error.
+ func (c *Cache[K, V]) Set(key K, value V) (V, error) {
+ 	c.lock.Lock()
+ 	defer c.lock.Unlock()
+ 
+ 	now := time.Now()
+-	if val, ok := c.cache[key]; ok {
++	if val, ok := c.cache[key]; ok && !c.expiredAt(val, now) {
+ 		val.atime = now
+ 		return val.value, ferror.MakeError(ferror.ErrorNameExists, "key already exists")
+ 	}
++	c.scheduleSweep()
+ 	c.cache[key] = &Value[V]{
+ 		value: value,
+ 		ctime: now,
+@@ -109,6 +104,7 @@ func (c *Cache[K, V]) Upsert(key K, value V) {
+ 	defer c.lock.Unlock()
+ 
+ 	now := time.Now()
++	c.scheduleSweep()
+ 	c.cache[key] = &Value[V]{
+ 		value: value,
+ 		ctime: now,
+@@ -127,23 +123,37 @@ func (c *Cache[K, V]) Copy() map[K]V {
+ 	c.lock.RLock()
+ 	defer c.lock.RUnlock()
+ 
++	now := time.Now()
+ 	mapCopy := make(map[K]V, len(c.cache))
+ 	for k, v := range c.cache {
+-		mapCopy[k] = v.value
++		if !c.expiredAt(v, now) {
++			mapCopy[k] = v.value
++		}
+ 	}
+ 	return mapCopy
+ }
+ 
+-func (c *Cache[K, V]) expiryService() {
+-	ticker := time.NewTicker(c.expiryCheckInterval)
+-	defer ticker.Stop()
+-	for range ticker.C {
+-		c.lock.Lock()
+-		for k, v := range c.cache {
+-			if c.IsOld(v) {
+-				delete(c.cache, k)
+-			}
++// scheduleSweep runs under the write lock. Keep at most one timer pending
++// and release the cache after its last entry expires.
++func (c *Cache[K, V]) scheduleSweep() {
++	if c.sweepPending || (c.ctimeExpiry == 0 && c.atimeExpiry == 0) {
++		return
++	}
++	c.sweepPending = true
++	time.AfterFunc(c.expiryCheckInterval, c.sweep)
++}
++
++func (c *Cache[K, V]) sweep() {
++	c.lock.Lock()
++	defer c.lock.Unlock()
++	c.sweepPending = false
++	now := time.Now()
++	for k, v := range c.cache {
++		if c.expiredAt(v, now) {
++			delete(c.cache, k)
+ 		}
+-		c.lock.Unlock()
++	}
++	if len(c.cache) != 0 {
++		c.scheduleSweep()
+ 	}
+ }
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+**File**: `pkg/cache/cache_test.go` (modified, +41/-11)
 ```diff
-@@ -691,8 +691,8 @@ golang.org/x/sync v0.0.0-20190227155943-e225da77a7e6/go.mod h1:RxMgew5VJxzue5/jJ
- golang.org/x/sync v0.0.0-20190423024810-112230192c58/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20190911185100-cd5d95a43a6e/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
- golang.org/x/sync v0.0.0-20220722155255-886fb9371eb4/go.mod h1:RxMgew5VJxzue5/jJTE5uejpjVlOe/izrB70Jof72aM=
--golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
--golang.org/x/sync v0.24.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
-+golang.org/x/sync v0.25.0 h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=
-+golang.org/x/sync v0.25.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
- golang.org/x/sys v0.0.0-20180830151530-49385e6e1522/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190215142949-d0b11bdaac8a/go.mod h1:STP8DvDyc/dI5b8T5hshtkjS+E42TnysNCUPdjciGhY=
- golang.org/x/sys v0.0.0-20190312061237-fead79001313/go.mod h1:h1NjWce9XRLGQEsW7wpKNCjG9DtNlClVuFLEZdDNbEs=
+@@ -8,8 +8,10 @@ import (
+ 	"fmt"
+ 	"sync"
+ 	"testing"
++	"testing/synctest"
+ 	"time"
+ 
++	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	ferror "github.com/fission/fission/pkg/error"
+@@ -105,16 +107,44 @@ func TestCacheConcurrentAccess(t *testing.T) {
+ }
+ 
+ func TestCacheExpiryService(t *testing.T) {
+-	// expiry 200ms. interval should be 200ms (clamped to 100ms min).
+-	c := MakeCache[string, string](200*time.Millisecond, 0)
+-	_, err := c.Set("key", "val")
+-	require.NoError(t, err)
+-
+-	// Sleep enough for expiry service to run.
+-	// Interval is 200ms. Sleep 500ms.
+-	time.Sleep(500 * time.Millisecond)
++	t.Parallel()
++	synctest.Test(t, func(t *testing.T) {
++		c := MakeCache[string, string](200*time.Millisecond, 0)
++		for range 2 {
++			_, err := c.Set("key", "val")
++			require.NoError(t, err)
++			time.Sleep(500 * time.Millisecond)
++			synctest.Wait()
++			// Copy filters expired keys. Inspect storage to verify physical removal.
++			assert.Empty(t, c.cache)
++			assert.False(t, c.sweepPending)
++		}
++	})
++}
+ 
+-	// Use Copy to check if item is still there without triggering lazy expiry
+-	m := c.Copy()
+-	require.Len(t, m, 0)
++func TestCacheExpiryBeforeSweep(t *testing.T) {
++	for _, tc := range []struct {
++		name              string
++		created, accessed time.Duration
++	}{
++		{name: "creation", created: 10 * time.Millisecond},
++		{name: "access", accessed: 10 * time.Millisecond},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			t.Parallel()
++			synctest.Test(t, func(t *testing.T) {
++				// Expiry is shorter than the 100 ms minimum sweep interval.
++				c := MakeCache[string, string](tc.created, tc.accessed)
++				c.Upsert("fn", "old")
++				time.Sleep(11 * time.Millisecond)
++				assert.Empty(t, c.Copy())
++				prev, err := c.Set("fn", "new")
++				assert.NoError(t, err)
++				assert.Empty(t, prev)
++				got, err := c.Get("fn")
++				assert.NoError(t, err)
++				assert.Equal(t, "new", got)
++			})
++		})
++	}
+ }
+```
+
+**File**: `pkg/cache/main_test.go` (modified, +1/-5)
+```diff
+@@ -11,9 +11,5 @@ import (
+ )
+ 
+ func TestMain(m *testing.M) {
+-	goleak.VerifyTestMain(m,
+-		// expiryService runs for the lifetime of a Cache configured with an
+-		// expiry, with no shutdown hook (tracked as a Phase 2 backlog item).
+-		goleak.IgnoreTopFunction("github.com/fission/fission/pkg/cache.(*Cache[...]).expiryService"),
+-	)
++	goleak.VerifyTestMain(m)
+ }
+```
+
+**File**: `pkg/throttler/main_test.go` (modified, +1/-4)
+```diff
+@@ -11,8 +11,5 @@ import (
+ )
+ 
+ func TestMain(m *testing.M) {
+-	goleak.VerifyTestMain(m,
+-		// expiryService runs for the lifetime of a Throttler with no shutdown hook.
+-		goleak.IgnoreTopFunction("github.com/fission/fission/pkg/throttler.(*Throttler).expiryService"),
+-	)
++	goleak.VerifyTestMain(m)
+ }
+```
+
+**File**: `pkg/throttler/throttler.go` (modified, +3/-20)
+```diff
+@@ -26,15 +26,13 @@ type (
+ 	}
+ )
+ 
+-// MakeThrottler returns a throttler that able to limit total amounts of goroutines from
+-// doing the same thing at the same time.
++// MakeThrottler coalesces calls per key until the leader finishes or its TTL expires.
++// RunOnce checks expiry on arrival and removes its own entry on return.
+ func MakeThrottler(timeExpiry time.Duration) *Throttler {
+-	t := &Throttler{
++	return &Throttler{
+ 		locks: make(map[string]*entry),
+ 		ttl:   timeExpiry,
+ 	}
+-	go t.expiryService()
+-	return t
+ }
+ 
+ // RunOnce coalesces concurrent callers on resourceKey.
+@@ -99,18 +97,3 @@ func (t *Throttler) RunOnce[T any](resourceKey string, callbackFunc func(bool) (
+ 
+ 	return callbackFunc(true)
+ }
+-
+-// expiryService periodically expires time-out locks.
+-func (t *Throttler) expiryService() {
+-	ticker := time.NewTicker(time.Minute)
+-	defer ticker.Stop()
+-	for range ticker.C {
+-		t.mu.Lock()
+-		for k, v := range t.locks {
+-			if time.Since(v.createdAt) > t.ttl {
+-				delete(t.locks, k)
+-			}
+-		}
+-		t.mu.Unlock()
+-	}
+-}
+```
+
+**File**: `pkg/throttler/throttler_test.go` (modified, +2/-5)
+```diff
+@@ -164,13 +164,10 @@ func TestThrottler_Stress(t *testing.T) {
+ 
+ // TestThrottler_RunOnce_FollowerTimeout pins the follower path: a caller that
+ // arrives while the leader's entry is live and outwaits the TTL gets the zero
+-// value and an error, and never runs its callback. Runs in a synctest bubble
+-// (no wall-clock sleeps), so the Throttler is built directly: MakeThrottler
+-// would start expiryService on a minute ticker, a durably-blocked goroutine
+-// that the bubble refuses to leave behind.
++// value and an error, and never runs its callback.
+ func TestThrottler_RunOnce_FollowerTimeout(t *testing.T) {
+ 	synctest.Test(t, func(t *testing.T) {
+-		th := &Throttler{locks: make(map[string]*entry), ttl: time.Second}
++		th := MakeThrottler(time.Second)
+ 
+ 		leaderStarted := make(chan struct{})
+ 		leaderRelease := make(chan struct{})
+```
+
+**File**: `pkg/tracker/tracker.go` (modified, +4/-4)
+```diff
+@@ -82,11 +82,11 @@ func (t *Tracker) SendEvent(ctx context.Context, e Event) error {
+ 
+ 	buf := bytes.NewBufferString(v.Encode())
+ 	req, err := http.NewRequestWithContext(ctx, "POST", t.gaAPIURL, buf)
+-	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
+-	req.Header.Add("User-Agent", "ga-tracker/1.0")
+ 	if err != nil {
+ 		return err
+ 	}
++	req.Header.Add("Content-Type", "application/x-www-form-urlencoded")
++	req.Header.Add("User-Agent", "ga-tracker/1.0")
+ 	ctx, cancel := context.WithTimeoutCause(req.Context(), HTTP_TIMEOUT, fmt.Errorf("tracker request timeout (%f)s exceeded", HTTP_TIMEOUT.Seconds()))
+ 	defer cancel()
+ 
+@@ -97,9 +97,9 @@ func (t *Tracker) SendEvent(ctx context.Context, e Event) error {
+ 	if err != nil {
+ 		return err
+ 	}
++	defer resp.Body.Close()
+ 	if resp.StatusCode != http.StatusOK {
+ 		return errors.New("tracker.SendEvent: analytics response status not ok")
+ 	}
+-	defer resp.Body.Close()
+-	return err
++	return nil
+ }
+```
+
+**File**: `pkg/tracker/tracker_test.go` (modified, +50/-35)
+```diff
+@@ -7,53 +7,34 @@ package tracker
+ import (
+ 	"encoding/json"
+ 	"errors"
++	"io"
+ 	"log"
+ 	"net/http"
+ 	"net/http/httptest"
+-	"os"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestTracker(t *testing.T) {
+ 	ctx := t.Context()
+-	t.Run("NewTracker", func(test *testing.T) {
+-		for _, test := range []struct {
+-			name     string
+-			gaAPIURl string
+-			expected error
+-		}{
+-			{
+-				name:     "GA Tracking ID should not be empty",
+-				gaAPIURl: "",
+-				expected: errors.New("tracker.NewTracker: GA_TRACKING_ID env not set"),
+-			},
+-			{
+-				name:     "Tracker should initialize properly",
+-				gaAPIURl: "/",
+-				expected: nil,
+-			},
+-		} {
+-			t.Run(test.name, func(testing *testing.T) {
+-				if test.expected == nil {
+-					os.Setenv(GA_TRACKING_ID, "UA-000000-2")
+-					t, err := NewTracker()
+-					require.Nil(testing, err)
+-					require.NotNil(testing, t)
+-				} else {
+-					t, err := NewTracker()
+-					require.Nil(testing, t)
+-					require.NotNil(testing, err)
+-					require.Equal(testing, err.Error(), test.expected.Error())
+-				}
+-			})
+-		}
++	t.Run("NewTracker", func(t *testing.T) {
++		t.Run("missing tracking ID", func(t *testing.T) {
++			t.Setenv(GA_TRACKING_ID, "")
++			tr, err := NewTracker()
++			require.Nil(t, tr)
++			require.EqualError(t, err, "tracker.NewTracker: GA_TRACKING_ID env not set")
++		})
++		t.Run("configured tracking ID", func(t *testing.T) {
++			t.Setenv(GA_TRACKING_ID, "UA-000000-2")
++			tr, err := NewTracker()
++			require.NoError(t, err)
++			require.NotNil(t, tr)
++		})
+ 	})
+ 
+-	t.Run("SendEvent", func(test *testing.T) {
+-
+-		os.Setenv(GA_TRACKING_ID, "UA-000000-2")
++	t.Run("SendEvent", func(t *testing.T) {
++		t.Setenv(GA_TRACKING_ID, "UA-000000-2")
+ 		tr, err := NewTracker()
+ 		require.NoError(t, err)
+ 		for _, test := range []struct {
+@@ -127,3 +108,37 @@ func mockHTTPServer(status int, body string) *httptest.Server {
+ 	}
+ 	return httptest.NewServer(http.HandlerFunc(f))
+ }
++
++func TestSendEventMalformedURL(t *testing.T) {
++	t.Parallel()
++	tr := &Tracker{gaAPIURL: "http://[invalid"}
++	err := tr.SendEvent(t.Context(), Event{Category: "cli", Action: "create"})
++	require.Error(t, err)
++}
++
++type failedResponse struct {
++	closed bool
++}
++
++func (r *failedResponse) Read([]byte) (int, error) { return 0, io.EOF }
++
++func (r *failedResponse) Close() error {
++	r.closed = true
++	return nil
++}
++
++func (r *failedResponse) RoundTrip(*http.Request) (*http.Response, error) {
++	return &http.Response{StatusCode: http.StatusServiceUnavailable, Body: r}, nil
++}
++
++func TestSendEventClosesFailedResponse(t *testing.T) {
++	// This test replaces the process-wide client and must run serially.
++	body := &failedResponse{}
++	original := http.DefaultClient
++	t.Cleanup(func() { http.DefaultClient = original })
++	http.DefaultClient = &http.Client{Transport: body}
++	tr := &Tracker{gaAPIURL: "http://tracker.invalid"}
++	err := tr.SendEvent(t.Context(), Event{Category: "cli", Action: "create"})
++	require.ErrorContains(t, err, "response status not ok")
++	require.True(t, body.closed)
++}
 ```
 
 ---
 
-### Incident Patch 2: `f8309a5a` (2026-11-11)
-**Commit Message**: chore(deps): bump the github-actions group across 1 directory with 8 updates (#3752)
+### Incident Patch 3: `7d7ce340` (2026-12-17)
+**Commit Message**: integration: stabilize cold Go builds and remove the public proxy dependency (#3769)
 
-Bumps the github-actions group with 8 updates in the / directory:
+* integration: allow five minutes for cold Go plugin builds
 
-| Package | From | To |
-| --- | --- | --- |
-| [step-security/harden-runner](https://github.com/step-security/harden-runner) | `2.22.1` | `2.22.4` |
-| [helm/kind-action](https://github.com/helm/kind-action) | `1.15.1` | `1.15.2` |
-| [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.0` | `4.39.3` |
-| [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.0` | `4.39.3` |
-| [docker/login-action](https://github.com/docker/login-action) | `4.6.0` | `4.8.0` |
-| [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) | `4.1.2` | `4.1.3` |
-| [github/codeql-action/upload-sarif](https://github.com/github/codeql-action) | `4.39.0` | `4.39.3` |
-| [actions/setup-java](https://github.com/actions/setup-java) | `6.1.0` | `6.2.0` |
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
+* integration: serve the Go fixture dependency from a local module proxy
 
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
 
-Updates `step-security/harden-runner` from 2.22.1 to 2.22.4
-- [Release notes](https://github.com/step-security/harden-runner/releases)
-- [Commits](https://github.com/step-security/harden-runner/compare/ccd8616d44fd3846e67624a50d5aad6d37bf2d25...1d883
+---------
 
-**File**: `.github/workflows/benchmark.yaml` (modified, +3/-3)
+Signed-off-by: Sanket Sudake <[REDACTED_EMAIL]>
+
+**File**: `test/integration/framework/package.go` (modified, +2/-2)
 ```diff
-@@ -91,7 +91,7 @@ jobs:
-       versions: ${{ steps.versions.outputs.list }}
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
-       - id: versions
-@@ -127,7 +127,7 @@ jobs:
-         fission_version: ${{ fromJSON(needs.setup.outputs.versions) }}
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
- 
-@@ -152,7 +152,7 @@ jobs:
-           version: ${{ env.HELM_VERSION }}
- 
-       - name: Kind Cluster
--        uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
-+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
-         with:
-           node_image: kindest/node:${{ env.BENCH_K8S }}
-           version: ${{ env.KIND_VERSION }}
+@@ -165,12 +165,12 @@ func (ns *TestNamespace) PackageBuildTimestamp(t *testing.T, ctx context.Context
+ // and re-runs the build, advancing LastUpdateTimestamp on success. This
+ // helper is race-free: it ignores any "succeeded" status that was already
+ // present from the prior build.
+-func (ns *TestNamespace) WaitForPackageRebuiltSince(t *testing.T, ctx context.Context, pkgName string, since metav1.Time) {
++func (ns *TestNamespace) WaitForPackageRebuiltSince(t *testing.T, ctx context.Context, pkgName string, since metav1.Time, timeout time.Duration) {
+ 	t.Helper()
+ 	var lastStatus fv1.BuildStatus
+ 	var lastTs metav1.Time
+ 	var lastLog string
+-	err := wait.PollUntilContextTimeout(ctx, 1*time.Second, 3*time.Minute, true, func(c context.Context) (bool, error) {
++	err := wait.PollUntilContextTimeout(ctx, 1*time.Second, timeout, true, func(c context.Context) (bool, error) {
+ 		p, err := ns.f.fissionClient.CoreV1().Packages(ns.Name).Get(c, pkgName, metav1.GetOptions{})
+ 		if apierrors.IsNotFound(err) {
+ 			return false, nil
 ```
 
-**File**: `.github/workflows/codeql.yaml` (modified, +3/-3)
+**File**: `test/integration/suites/common/buildermgr_test.go` (modified, +1/-1)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-     if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-ci') }}
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
+@@ -78,7 +78,7 @@ func TestBuilderMgr(t *testing.T) {
+ 		prevBuildTs := ns.PackageBuildTimestamp(t, ctx, pkgName)
+ 		ns.CLI(t, ctx, "fn", "update", "--name", fnName, "--src", srcZip)
  
-@@ -42,9 +42,9 @@ jobs:
-           cache: true
+-		ns.WaitForPackageRebuiltSince(t, ctx, pkgName, prevBuildTs)
++		ns.WaitForPackageRebuiltSince(t, ctx, pkgName, prevBuildTs, 3*time.Minute)
  
-       - name: Initialize CodeQL
--        uses: github/codeql-action/init@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
-+        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-         with:
-           languages: go
- 
-       - name: Perform CodeQL Analysis
--        uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
-+        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+ 		body := f.Router(t).GetEventually(t, ctx, routePath, framework.BodyContains("a: 1"))
+ 		require.Contains(t, body, "a: 1", "router response should still contain rendered yaml after rebuild")
 ```
 
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
+**File**: `test/integration/suites/common/go_env_test.go` (modified, +40/-33)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-     runs-on: ubuntu-24.04
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
+@@ -9,27 +9,30 @@ package common_test
+ import (
+ 	"archive/zip"
+ 	"context"
+-	"io/fs"
+ 	"os"
+ 	"path/filepath"
+-	"strings"
+ 	"testing"
+ 	"time"
  
+ 	"github.com/stretchr/testify/require"
+ 
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
+ 	"github.com/fission/fission/test/integration/framework"
+ 	"github.com/fission/fission/test/integration/testdata"
+ )
+ 
++// A fresh Go builder compiles the standard library for plugin mode.
++// Concurrent cold builds on CI runners can exceed the default three minutes.
++const coldGoBuildTimeout = 5 * time.Minute
++
+ // TestGoEnv is the Go port of test/tests/test_environments/test_go_env.sh.
+ // Two scenarios share one Environment + builder:
+ //
+ //  1. Single-file source: hello.go returns "Hello, world!". Build it,
+ //     wire up both a poolmgr fn and a newdeploy fn pointing at the same
+ //     package, hit each via HTTP and assert "Hello".
+ //  2. Multi-file Go module: zip up module-example/ (main.go + go.mod +
+-//     go.sum, depending on golang.org/x/example), build it, swap both
++//     go.sum and a file proxy for example.org/stringutil), build it, swap both
+ //     fns to the new package via `fn update --pkg`, and assert "Vendor".
+ //
+ // Two consecutive package builds + a go-mod download in CI; budget the
+@@ -61,7 +64,7 @@ func TestGoEnv(t *testing.T) {
+ 	ns.CreatePackage(t, ctx, framework.PackageOptions{
+ 		Name: pkgV1, Env: envName, Src: helloPath,
+ 	})
+-	ns.WaitForPackageBuildSucceeded(t, ctx, pkgV1)
++	ns.WaitForPackageBuildStatus(t, ctx, pkgV1, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
+ 
+ 	ns.CreateFunction(t, ctx, framework.FunctionOptions{
+ 		Name: fnPM, Env: envName, Pkg: pkgV1, Entrypoint: "Handler",
+@@ -78,17 +81,12 @@ func TestGoEnv(t *testing.T) {
+ 	bodyND := f.Router(t).GetEventually(t, ctx, "/"+fnND, framework.BodyContains("Hello"))
+ 	require.Contains(t, bodyND, "Hello")
+ 
+-	// Phase 2 — multi-file go module. main.go + go.mod + go.sum at the
+-	// archive root (no top-level dir; mirrors `cd module-example && zip -r out *`).
+-	//
+-	// The vendored fixtures are stored as go.mod.txt / go.sum.txt because
+-	// Go's //go:embed excludes files from a nested module — a literal
+-	// `go.mod` would make `module_example/` look like a separate module
+-	// and the entire directory would be skipped on embed.
++	// Phase 2 exercises the normal Go builder with a local module proxy.
++	// The package still requires a module download and checksum validation.
+ 	pkgV2 := "go-pkg-v2-" + ns.ID
+ 	modZip := zipModuleExample(t)
+ 	ns.CreatePackage(t, ctx, framework.PackageOptions{
+-		Name: pkgV2, Env: envName, Src: modZip,
++		Name: pkgV2, Env: envName, Src: modZip, BuildCmd: "sh build.sh",
+ 	})
+ 	ns.WaitForPackageBuildSucceeded(t, ctx, pkgV2)
+ 
+@@ -101,34 +99,43 @@ func TestGoEnv(t *testing.T) {
+ 	require.Contains(t, bodyND, "Vendor")
+ }
+ 
+-// zipModuleExample packs testdata/go/module_example/* into a flat zip,
+-// stripping the `.txt` suffix from go.mod.txt / go.sum.txt so the builder
+-// sees a real Go module on disk.
++// zipModuleExample includes a one-version file proxy so the builder needs
++// no external DNS or network access. Store module files with a .txt suffix
++// because go:embed skips nested modules.
+ func zipModuleExample(t *testing.T) string {
+ 	t.Helper()
+ 	dst := filepath.Join(t.TempDir(), "module.zip")
+ 	out, err := os.Create(dst)
+ 	require.NoError(t, err)
+ 	defer out.Close()
+ 	zw := zip.NewWriter(out)
+-	require.NoError(t, fs.WalkDir(testdata.FS, "go/module_example", func(p string, d fs.DirEntry, err error) error {
+-		if err != nil || d.IsDir() {
+-			return err
+-		}
+-		b, err := testdata.FS.ReadFile(p)
+-		if err != nil {
+-			return err
+-		}
+-		name := strings.TrimSuffix(filepath.Base(p), ".txt")
+-		fh := &zip.FileHeader{Name: name, Method: zip.Deflate}
+-		fh.SetMode(0o644)
+-		w, err := zw.CreateHeader(fh)
+-		if err != nil {
+-			return err
+-		}
+-		_, err = w.Write(b)
+-		return err
+-	}))
++	add := func(z *zip.Writer, name string, data []byte) {
++		t.Helper()
++		w, err := z.Create(name)
++		require.NoError(t, err)
++		_, err = w.Write(data)
++		require.NoError(t, err)
++	}
++	read := func(name string) []byte {
++		t.Helper()
++		data, err := testdata.FS.ReadFile("go/module_example/" + name)
++		require.NoError(t, err)
++		return data
++	}
++	add(zw, "main.go", read("main.go"))
++	add(zw, "go.mod", read("go.mod.txt"))
++	add(zw, "go.sum", read("go.sum.txt"))
++	add(zw, "build.sh", read("build.sh"))
++	const prefix = "proxy/example.org/stringutil/@v/v1.0.0"
++	mod := read("dependency/go.mod.txt")
++	add(zw, prefix+".mod", mod)
++	add(zw, prefix+".info", []byte(`{"Version":"v1.0.0","Time":"2026-01-01T00:00:00Z"}`))
++	archive, err := zw.Create(prefix + ".zip")
++	require.NoError(t, err)
++	module := zip.NewWriter(archive)
++	add(module, "example.org/stringutil@v1.0.0/go.mod", mod)
++	add(module, "example.org/stringutil@v1.0.0/reverse.go", read("dependency/reverse.go.txt"))
++	require.NoError(t, module.Close())
+ 	require.NoError(t, zw.Close())
+ 	return dst
+ }
 ```
 
-**File**: `.github/workflows/lint-dashboards.yaml` (modified, +1/-1)
+**File**: `test/integration/suites/common/huge_response_test.go` (modified, +2/-1)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-     if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-ci') }}
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
+@@ -13,6 +13,7 @@ import (
  
+ 	"github.com/stretchr/testify/require"
+ 
++	fv1 "github.com/fission/fission/pkg/apis/core/v1"
+ 	"github.com/fission/fission/test/integration/framework"
+ 	"github.com/fission/fission/test/integration/testdata"
+ )
+@@ -54,7 +55,7 @@ func TestHugeResponse(t *testing.T) {
+ 		Entrypoint: "Handler",
+ 	})
+ 	pkgName := ns.FunctionPackageName(t, ctx, fnName)
+-	ns.WaitForPackageBuildSucceeded(t, ctx, pkgName)
++	ns.WaitForPackageBuildStatus(t, ctx, pkgName, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
+ 
+ 	ns.CreateRoute(t, ctx, framework.RouteOptions{
+ 		Function: fnName,
 ```
 
-**File**: `.github/workflows/lint.yaml` (modified, +1/-1)
+**File**: `test/integration/suites/common/kubectl_test.go` (modified, +2/-1)
 ```diff
-@@ -46,7 +46,7 @@ jobs:
-     # if: ${{ !contains(github.event.pull_request.labels.*.name, 'skip-ci') }}
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
+@@ -114,7 +114,8 @@ func TestKubectlApply(t *testing.T) {
+ 		return uerr
+ 	}), "reset package %q build status to pending", pkgName)
  
+-	ns.WaitForPackageRebuiltSince(t, ctx, pkgName, since)
++	// The invalid URL failed before compilation, so the Go build cache is still cold.
++	ns.WaitForPackageRebuiltSince(t, ctx, pkgName, since, coldGoBuildTimeout)
+ 
+ 	// Phase 3 — wire up a Function pointing at the fixed package, no
+ 	// HTTPTrigger needed: the router exposes /fission-function/<fn>
 ```
 
-**File**: `.github/workflows/push_pr.yaml` (modified, +2/-2)
+**File**: `test/integration/suites/common/oci_test.go` (modified, +1/-1)
 ```diff
-@@ -53,7 +53,7 @@ jobs:
-         os: [ubuntu-24.04]
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
+@@ -369,7 +369,7 @@ func TestOCIPackageGoCompiled(t *testing.T) {
+ 	ns.CreatePackage(t, ctx, framework.PackageOptions{
+ 		Name: srcPkg, Env: envName, Src: helloPath,
+ 	})
+-	ns.WaitForPackageBuildSucceeded(t, ctx, srcPkg)
++	ns.WaitForPackageBuildStatus(t, ctx, srcPkg, fv1.BuildStatusSucceeded, coldGoBuildTimeout)
  
-@@ -84,7 +84,7 @@ jobs:
-           version: ${{ env.HELM_VERSION }}
- 
-       - name: Kind Cluster
--        uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
-+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
-         with:
-           node_image: kindest/node:${{ matrix.kindversion }}
-           version: ${{ env.KIND_VERSION }}
+ 	// Download the built deploy artifact. The image must hold what an
+ 	// EXTRACTED deploy archive holds, so a zip artifact (the Go builder
 ```
 
-**File**: `.github/workflows/release.yaml` (modified, +7/-7)
+**File**: `test/integration/testdata/go/module_example/build.sh` (added, +8/-0)
 ```diff
-@@ -28,7 +28,7 @@ jobs:
-     runs-on: ubuntu-24.04
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
- 
-@@ -54,7 +54,7 @@ jobs:
-           version: "~> v2"
- 
-       - name: Kind Cluster
--        uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
-+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
-         with:
-           node_image: kindest/node:${{ env.KIND_NODE_IMAGE_TAG }}
-           version: ${{ env.KIND_VERSION }}
-@@ -68,14 +68,14 @@ jobs:
-         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
- 
-       - name: Login to ghcr.io
--        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-         with:
-           registry: ghcr.io
-           username: ${{ github.repository_owner }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
-       - name: Install Cosign
--        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
-+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
-         with:
-           cosign-release: ${{ env.COSIGN_VERSION }}
- 
-@@ -145,7 +145,7 @@ jobs:
-         with:
-           persist-credentials: false
-       - name: Login to GitHub Container Registry
--        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-         with:
-           registry: ghcr.io
-           username: ${{ github.actor }}
-@@ -180,14 +180,14 @@ jobs:
-     permissions: read-all
-     steps:
-       - name: Login
--        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-         with:
-           registry: ghcr.io
-           username: ${{ github.actor }}
-           password: ${{ secrets.GITHUB_TOKEN }}
- 
-       - name: Install Cosign
--        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
-+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
-         with:
-           cosign-release: ${{ env.COSIGN_VERSION }}
- 
+@@ -0,0 +1,8 @@
++#!/bin/sh
++# SPDX-FileCopyrightText: The Fission Authors
++#
++# SPDX-License-Identifier: Apache-2.0
++
++set -eu
++export GOPROXY="file://$PWD/proxy"
++exec build
 ```
 
-**File**: `.github/workflows/scorecard.yml` (modified, +2/-2)
+**File**: `test/integration/testdata/go/module_example/dependency/go.mod.txt` (added, +3/-0)
 ```diff
-@@ -32,7 +32,7 @@ jobs:
- 
-     steps:
-       - name: Harden Runner
--        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
-+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
-         with:
-           egress-policy: audit
- 
-@@ -73,6 +73,6 @@ jobs:
-       # Upload the results to GitHub's code scanning dashboard (optional).
-       # Commenting out will disable upload of results to your repo's Code Scanning dashboard
-       - name: "Upload to code-scanning"
--        uses: github/codeql-action/upload-sarif@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
-+        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
-         with:
-           sarif_file: results.sarif
+@@ -0,0 +1,3 @@
++module example.org/stringutil
++
++go 1.16
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3752** (2026-11-11): chore(deps): bump the github-actions group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #3751** (2026-11-11): chore(deps): bump golang.org/x/sync from 0.24.0 to 0.25.0 in the go-dependencies group (@dependabot[bot])
-- **PR #3750** (2026-11-09): chore(release): prepare 1.28 (@sanketsudake)
-- **PR #3749** (2026-11-09): CI tool refresh 2026-11-09: helm v4.3.1, kind v0.33.0, Envoy Gateway v1.10.0, cosign v3.1.4, golangci-lint v2.15.0 (@sanketsudake)
-- **PR #3748** (2026-11-09): Dependency security sweep 2026-11-09: k8s v0.37.2, x/net v0.62.0, brotli/klauspost CVE fixes (@sanketsudake)
-- **PR #3747** (closed): chore(deps): bump the go-dependencies group with 13 updates (@dependabot[bot])
+- **PR #3769** (2026-12-17): integration: stabilize cold Go builds and remove the public proxy dependency (@sanketsudake)
+- **PR #3768** (2026-12-17): Align benchmark dependencies and check both Go modules in CI (@sanketsudake)
+- **PR #3767** (2026-12-17): Release idle cache and throttler resources and close failed tracker responses (@sanketsudake)
+- **PR #3766** (2026-12-17): Stop the envtest control plane after the preupgrade client test (@sanketsudake)
+- **PR #3765** (2026-12-17): Preserve HTTP 408, 499, and 503 when converting Fission errors (@sanketsudake)
+- **PR #3764** (2026-12-17): Keep CLI environment overrides out of integration test logs (@sanketsudake)
 
 ---
 
@@ -1367,31 +1889,48 @@ Updates `step-security/harden-runner` from 2.22.1 to 2.22.4
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump golang.org/x/sync (#3751)
+## X. error): preserve timeout, cancellation and unavailable HTTP statuses
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/error/httperror.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fission/fission. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8152c961`: deps): bump golang.org/x/sync (#3751). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4a8c463a`: error): preserve timeout, cancellation and unavailable HTTP statuses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/error/httperror.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	golang.org/x/sync v0.25.0
+	case http.StatusServiceUnavailable:
+		errCode = ErrorServiceUnavailable
+	case statusClientClosedRequest:
+		errCode = ErrorClientClosedRequest
+	case ErrorRequestTimeout:
+		code = http.StatusRequestTimeout
+	case ErrorServiceUnavailable:
+		code = http.StatusServiceUnavailable
+	case ErrorClientClosedRequest:
+		code = statusClientClosedRequest
+// Nonstandard status used when the caller cancels the request.
+const statusClientClosedRequest = 499
+
+	ErrorServiceUnavailable
+	ErrorClientClosedRequest
+	"Too many requests",
+	"Service unavailable",
+	"Client closed request",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-	golang.org/x/sync v0.24.0
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8152c961` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4a8c463a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T22:03:08.484Z",
-  "total_records": 4330,
+  "last_updated": "2026-12-17T22:18:22.678Z",
+  "total_records": 4332,
   "domains": {
     "A": {
       "total": 47,
@@ -3959,7 +3959,7 @@
       ]
     },
     "K": {
-      "total": 351,
+      "total": 353,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4311,7 +4311,9 @@
         "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
         "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag",
         "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants"
       ]
     },
     "L": {
@@ -10434,10 +10436,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "fc21502933b3372e93d8968d9c9d268b6f522f2a3eb8032ad1ef5867fcfd5493",
-      "created_at": "2026-12-17T18:57:33.865Z"
+      "content_hash": "86f7c77d2f0fee49f6fb4042f528ce2856428bb09833af07ce15ecd1fc3d0165",
+      "created_at": "2026-12-17T22:18:14.537Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -26447,8 +26449,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "b1a15e005fd77dfecc90e7428d0d42cce634d34255ffb1117c8e981d93e626a6",
-      "created_at": "2026-12-14T18:03:21.966Z"
+      "content_hash": "72b89c37c17b923c113e9c9cf5e7977e7d33795e5cfd51c36a6248eae11ae93a",
+      "created_at": "2026-12-17T22:18:04.356Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -26456,8 +26458,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "a11aa33785b7360a72e1d4b182c53f8bedb5e7b0a3ba127e03bf2caeffcd7aa5",
-      "created_at": "2026-12-14T18:03:31.018Z"
+      "content_hash": "d4ffa967c6bfaaa960556a63d83f27e45d4991370db6ad903bba4c65683b5ff2",
+      "created_at": "2026-12-17T22:18:19.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -44910,8 +44912,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-research-knowledge-intelligence-or.md",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
-      "content_hash": "52d28a82de2367f4dba50de682a54d9d2506a993c652c91adb48f831be47ce88",
-      "created_at": "2026-12-09T16:26:44.734Z"
+      "content_hash": "b062633616078016253ff617a2171b2f605fe92bfb4191763d9cdb27011a8bd8",
+      "created_at": "2026-12-17T22:18:01.468Z"
     },
     "DOM-D-3B305647": {
       "record_id": "DOM-D-3B305647",
@@ -44961,8 +44963,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings-research-knowledge-intel.md",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
-      "content_hash": "2780761f08822a5b2c3ed9db7bb0a5db1f73e4bb7b9dbb818d026454f3886b4e",
-      "created_at": "2026-12-09T16:27:41.289Z"
+      "content_hash": "b82f5fdbf2b90cd8985e212c618cad960c9e9a5249e224a9f5824bc661d39aae",
+      "created_at": "2026-12-17T22:18:20.613Z"
     },
     "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dembrandt-dembrandt-core-invariants",
@@ -77403,6 +77405,24 @@
       "repository": "neuralnomadsai-codenomad-learnings",
       "content_hash": "ec8a7e44f8f728ea239170357169947c29cf3fa7db3f1944dc61cdc90555fdad",
       "created_at": "2026-12-17T21:36:24.105Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: fission/fission Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-quality-verification-intelligence-fission-fission-core-invariant.md",
+      "repository": "fission/fission",
+      "content_hash": "94de23bb4ef9bc227f07a86381e3b8f62057e0e590f93dc00b376049e8c3fd42",
+      "created_at": "2026-12-17T22:18:12.969Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: fission-fission-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-learnings-quality-verification-intelligence-fission-fission-lear.md",
+      "repository": "fission-fission-learnings",
+      "content_hash": "07e5b84d65713c9f76c2ae55bb11ab3d13fb76a3ecf055593cf76a6266452b42",
+      "created_at": "2026-12-17T22:18:22.678Z"
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T22:03:08.988Z",
-  "total_verified_learnings": 9349,
+  "last_updated": "2026-12-17T22:18:23.061Z",
+  "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37477,
+  "total_items": 37487,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112823,25 +112823,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "25b224ee",
-      "content_hash": "fc21502933b3372e93d8968d9c9d268b6f522f2a3eb8032ad1ef5867fcfd5493",
+      "content_hash": "86f7c77d2f0fee49f6fb4042f528ce2856428bb09833af07ce15ecd1fc3d0165",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T18:57:33.865Z"
+      "persisted_at": "2026-12-17T22:18:14.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "25b224ee",
-      "content_hash": "de51f207aa4aa1b64bc3c5f24c053d935c4cf5be6d14264d7cd50fa1cb489a1c",
+      "content_hash": "fe658e93801dadeec25be70ec3169ddbbc16223ee36de6ba287a104228b344f3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:57:34.156Z"
+      "persisted_at": "2026-12-17T22:18:14.929Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -218316,13 +218316,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-91K8-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-EWO3-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
-      "repository": "provablehq-snarkos-learnings",
-      "source_version": "HEAD",
-      "content_hash": "cc698e3eda1cc0d0afe6071427f48b7b37cd7ac8665680d825bb4af4c3ed28fc",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "25b224ee",
+      "content_hash": "34acb5c0902cd7d27dc63bfcfb582907e1db5f32bb00a9a442bdfee645c6049d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T18:57:43.209Z"
+      "persisted_at": "2026-12-17T22:18:14.117Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -277057,8 +277057,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "2219b26b",
-      "content_hash": "80be20c12fcfba2032df013a9f76a7cda07e797a3060db65bdc29889bdca451f",
+      "source_version": "a73d9bb7",
+      "content_hash": "3b7ccf889251a185978b875003c440369d47a6b732e5ebe2aa902c43d4b37407",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -277171,6 +277171,11 @@
           "number": 14322,
           "title": "guided setup with agent and pipeline menus",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14679,
+          "title": "build(proxy): add a release profile (LTO, one codegen unit, strip)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277178,7 +277183,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:44:34.028Z",
+      "verified_at": "2026-12-17T22:18:02.969Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277220,10 +277225,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "15861050",
-      "content_hash": "b1a15e005fd77dfecc90e7428d0d42cce634d34255ffb1117c8e981d93e626a6",
+      "source_version": "a73d9bb7",
+      "content_hash": "72b89c37c17b923c113e9c9cf5e7977e7d33795e5cfd51c36a6248eae11ae93a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:21.966Z"
+      "persisted_at": "2026-12-17T22:18:04.356Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -277232,10 +277237,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "2219b26b",
-      "content_hash": "1d80a1ad8949c660f321c5efe37c722e3dbea32807ea6d2da8a463da9b5cce8a",
+      "source_version": "a73d9bb7",
+      "content_hash": "9b052e0b6d4763f50245ae190626b2f1a02b7e16ef4ba88ecc1038f48bd6e827",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:44:35.766Z"
+      "persisted_at": "2026-12-17T22:18:04.879Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -277271,9 +277276,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "a11aa33785b7360a72e1d4b182c53f8bedb5e7b0a3ba127e03bf2caeffcd7aa5",
+      "content_hash": "d4ffa967c6bfaaa960556a63d83f27e45d4991370db6ad903bba4c65683b5ff2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T18:03:31.018Z"
+      "persisted_at": "2026-12-17T22:18:19.299Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -277283,9 +277288,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac2e29c67a767969289e35b6623309efa1ccf45425ae5847dabf06b20f310f36",
+      "content_hash": "41e94256c92c87cdca29fcd2a81df7c60a908feeeb18824da7c38e8dad7c9ce4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:44:51.785Z"
+      "persisted_at": "2026-12-17T22:18:19.682Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -360187,7 +360192,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "eca0c8659ec2a872bbd95b7b19358654e1deab19d07e2e113ad924a1597fbc4c",
+      "content_hash": "ed90f9fb26b320aab295fad025e561f1c0248f98c3f35b813620e0f084820071",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings.md",
       "promoted_rules": [],
@@ -360196,7 +360201,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T16:26:43.890Z",
+      "verified_at": "2026-12-17T22:18:00.500Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -360213,9 +360218,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Inkling-2-Mini-abliterated-GGUF Core Invariants",
       "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
       "source_version": "hf-orcarouter-inkling-2-mini-abliterated-gguf",
-      "content_hash": "52d28a82de2367f4dba50de682a54d9d2506a993c652c91adb48f831be47ce88",
+      "content_hash": "b062633616078016253ff617a2171b2f605fe92bfb4191763d9cdb27011a8bd8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:26:44.734Z"
+      "persisted_at": "2026-12-17T22:18:01.468Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-inkling-2-mini-abliterated-gguf-le",
@@ -360225,9 +360230,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-inkling-2-mini-abliterated-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "2780761f08822a5b2c3ed9db7bb0a5db1f73e4bb7b9dbb818d026454f3886b4e",
+      "content_hash": "b82f5fdbf2b90cd8985e212c618cad960c9e9a5249e224a9f5824bc661d39aae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T16:27:41.289Z"
+      "persisted_at": "2026-12-17T22:18:20.613Z"
     },
     "learn-github-dembrandt-dembrandt": {
       "learning_id": "learn-github-dembrandt-dembrandt",
@@ -525351,6 +525356,151 @@
       "content_hash": "0540d73b735bca8044109e1eff2539cdd8fffda9401f5ed6fe8fc5c6ca825728",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T22:03:04.783Z"
+    },
+    "rule-14679": {
+      "learning_id": "rule-14679",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14679,
+      "title": "build(proxy): add a release profile (LTO, one codegen unit, strip)",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "a73d9bb7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:18:02.969Z"
+    },
+    "candidate_directive-build-proxy-add-a-release-profile-lto-one-codegen-unit-strip": {
+      "item_id": "candidate_directive-build-proxy-add-a-release-profile-lto-one-codegen-unit-strip",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F0C2-build-proxy-add-a-release-profile-lto-one-codegen-unit-strip.md",
+      "title": "build(proxy): add a release profile (LTO, one codegen unit, strip)",
+      "repository": "rtk-ai-rtk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc0a5d6855d513b88573d90b6a1a14ed666ea3c844f833d9baf2d333c9d25ae3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:18.867Z"
+    },
+    "learn-github-fission-fission": {
+      "learning_id": "learn-github-fission-fission",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "fission/fission",
+      "repository": "fission/fission",
+      "slug": "fission-fission",
+      "platform": "github",
+      "source_url": "https://github.com/fission/fission",
+      "source_version": "7d7ce340",
+      "content_hash": "63f552a525d5a24bb86f491055319f7a3cf30b7dc281e7cd664a3b8d1129f10c",
+      "dossier_path": "07_PROJECT_LEARNING/fission-fission-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/fission-fission-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14680,
+          "title": "preserve timeout, cancellation and unavailable HTTP statuses",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T22:18:11.417Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14680": {
+      "learning_id": "rule-14680",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14680,
+      "title": "preserve timeout, cancellation and unavailable HTTP statuses",
+      "source_url": "https://github.com/fission/fission",
+      "source_version": "7d7ce340",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T22:18:11.417Z"
+    },
+    "candidate_directive-preserve-timeout-cancellation-and-unavailable-http-statuses": {
+      "item_id": "candidate_directive-preserve-timeout-cancellation-and-unavailable-http-statuses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EVGC-preserve-timeout-cancellation-and-unavailable-http-statuses.md",
+      "title": "preserve timeout, cancellation and unavailable HTTP statuses",
+      "repository": "fission/fission",
+      "source_version": "7d7ce340",
+      "content_hash": "06b0f001fc2b0b220fd94251eaedaa2eee04a776a95bfebf36593ec99d8b7e28",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:12.542Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-fission-fission-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-quality-verification-intelligence-fission-fission-core-invariant.md",
+      "title": "Quality & Verification Intelligence: fission/fission Core Invariants",
+      "repository": "fission/fission",
+      "source_version": "7d7ce340",
+      "content_hash": "94de23bb4ef9bc227f07a86381e3b8f62057e0e590f93dc00b376049e8c3fd42",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:12.969Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fission-fission": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fission-fission",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fission-fission-verification-protocol-empirical-defect-shield-for-fission-fissio.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fission/fission",
+      "repository": "fission/fission",
+      "source_version": "7d7ce340",
+      "content_hash": "a8ea7268b918e9b159c5a10937e9c0812bfe3581bb4d24960f8babbfd1f84ea4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:13.473Z"
+    },
+    "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses": {
+      "item_id": "candidate_directive-error-preserve-timeout-cancellation-and-unavailable-http-statuses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F2Y2-error-preserve-timeout-cancellation-and-unavailable-http-statuses.md",
+      "title": "error): preserve timeout, cancellation and unavailable HTTP statuses",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c8e47156a251b9812d3a7dd1f472e32ec2436f4f82f2f86dcd03574ed6780695",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:22.251Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-fission-fission-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fission-fission-learnings-quality-verification-intelligence-fission-fission-lear.md",
+      "title": "Quality & Verification Intelligence: fission-fission-learnings Core Invariants",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "07e5b84d65713c9f76c2ae55bb11ab3d13fb76a3ecf055593cf76a6266452b42",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:22.678Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-fission-fission-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fission-fission-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/fission-fission-learnings-verification-protocol-empirical-defect-shield-for-fiss.md",
+      "title": "Verification Protocol: Empirical Defect Shield for fission-fission-learnings",
+      "repository": "fission-fission-learnings",
+      "source_version": "HEAD",
+      "content_hash": "956398f30d7eb966fadcc65463e48276947f5517d3d37cc56abcf42873d6f409",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T22:18:23.061Z"
     }
   },
   "ai-builder-brain": {
