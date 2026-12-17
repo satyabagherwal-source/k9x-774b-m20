@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T10:28:01.117Z",
-  "total_records": 4290,
+  "last_updated": "2026-12-17T10:48:33.191Z",
+  "total_records": 4292,
   "domains": {
     "A": {
       "total": 46,
@@ -3571,7 +3571,7 @@
       ]
     },
     "I": {
-      "total": 249,
+      "total": 251,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3821,7 +3821,9 @@
         "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
         "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants",
-        "DOM-I-9FF34626"
+        "DOM-I-9FF34626",
+        "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
+        "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants"
       ]
     },
     "J": {
@@ -24199,8 +24201,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "89d2a07e27e4ae252c9569fce8ad0e820f950a3497a84450c05e8718489ccc26",
-      "created_at": "2026-12-14T23:34:09.687Z"
+      "content_hash": "28a9374d0d5009e899087fe0a9c2a5db988a77930f4169237c67389b75be1fb0",
+      "created_at": "2026-12-17T10:48:17.252Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -24208,8 +24210,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "f81bb5f7fe3d2d93c2bd829b15a1e31c4e2964e3d414cbebf16bc7ff0a3976ba",
-      "created_at": "2026-12-14T23:34:17.670Z"
+      "content_hash": "912f4a07a9d5f9f93fd05f132e6c6ed0b901831eb4e6d2d08169d2e0a79d70dc",
+      "created_at": "2026-12-17T10:48:33.191Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -29295,8 +29297,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-Video-Avatar-1.6 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-research-knowledge-intelligence-meit.md",
       "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-      "content_hash": "d174464f1aecfe88154d423d569124a6b9cc10457c232180f91bba94175f4241",
-      "created_at": "2026-12-09T04:55:25.163Z"
+      "content_hash": "65688de97c2cde0f7d9c23098e4823d459136b2de465df57c63aa3e875f93e95",
+      "created_at": "2026-12-17T10:48:02.577Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nex-agi-nex-n2-6-core-invariants",
@@ -29364,8 +29366,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-video-avatar-1.6-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-video-avatar-1-6-learnings-research-knowledge-intelli.md",
       "repository": "hf-meituan-longcat-longcat-video-avatar-1.6-learnings",
-      "content_hash": "f9a0226a3de4ae19757c797369094d9c2d288f3e8ffb678df0a65c54bf9babe7",
-      "created_at": "2026-12-09T04:55:46.306Z"
+      "content_hash": "b88ea0317e33486e7b16fce2c89e90b6706aaa2390da0a50afe35d3170f3c867",
+      "created_at": "2026-12-17T10:48:21.922Z"
     },
     "DOM-D-1453C5CA": {
       "record_id": "DOM-D-1453C5CA",
@@ -76788,6 +76790,24 @@
       "repository": "ouch-org-ouch-learnings",
       "content_hash": "ea0f4ea7b3043452ae85576e8508623b5f323b46c420a8356ce421cbde02ae2a",
       "created_at": "2026-12-17T10:27:58.856Z"
+    },
+    "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: lysine-dev/okio Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lysine-dev-okio-content-information-intelligence-lysine-dev-okio-core-invariants.md",
+      "repository": "lysine-dev/okio",
+      "content_hash": "ab838e49138590085049af2af6eb35b71f9a7ee0e762eccddb638ac0f8ea14d7",
+      "created_at": "2026-12-17T10:48:08.951Z"
+    },
+    "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: lysine-dev-okio-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lysine-dev-okio-learnings-content-information-intelligence-lysine-dev-okio-learn.md",
+      "repository": "lysine-dev-okio-learnings",
+      "content_hash": "b7400585457dd20579a82973cf747e8bd39e24b8af365a2150536c0135565283",
+      "created_at": "2026-12-17T10:48:27.484Z"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T10:28:00.852Z",
+  "last_updated": "2026-12-17T10:48:32.796Z",
   "directives": [
     {
       "id": "CD-001",
@@ -114237,15 +114237,15 @@
       "domain_letter": "F"
     },
     {
-      "id": "CD-TY8U",
+      "id": "CD-RU9B",
       "directive_title": "Update dependency com.android.tools.build:gradle to v9.5.3",
-      "source_repo": "pubkey-rxdb-learnings",
+      "source_repo": "lysine-dev-okio-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TY8U-update-dependency-com-android-tools-build-gradle-to-v9-5-3.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-RU9B-update-dependency-com-android-tools-build-gradle-to-v9-5-3.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-06",
-      "domain_letter": "H"
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
     },
     {
       "id": "CD-TRPN",
@@ -159968,6 +159968,35 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-97BFD6-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-RYMY",
+      "directive_title": "Rewrite the README around use cases and step-by-step examples",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYMY-rewrite-the-readme-around-use-cases-and-step-by-step-examples.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-D4D2D5",
+      "directive_title": "Update dependency com.android.tools.build:gradle to v9.5.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lysine-dev-okio",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D4D2D5-update-dependency-com-android-tools-buil.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-93C98E",
+      "directive_title": "Rewrite the README around use cases and step-by-step examples",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-93C98E-rewrite-the-readme-around-use-cases-and-.md",
       "staged_date": "2026-12-17"
     }
   ]

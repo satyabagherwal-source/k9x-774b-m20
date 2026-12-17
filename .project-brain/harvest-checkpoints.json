@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T10:27:51.032Z",
+  "last_updated": "2026-12-17T10:48:16.419Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "be69c2898e15350fb0385143aed7454b624941fe8735ffcb62265622aa980aca",
-      "verified_at": "2026-12-14T23:34:09.030Z",
+      "content_hash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
+      "verified_at": "2026-12-17T10:48:16.418Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T23:34:09.030Z"
+      "last_updated": "2026-12-17T10:48:16.418Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",
@@ -10041,14 +10041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lysine-dev-okio",
-      "content_hash": "ff47fce6181ac4aee833384e24e3b6a792ff8d307876fc046baff21a76a9c779",
-      "verified_at": "2026-11-07T20:02:07.023Z",
+      "content_hash": "8223cb66850096ddf5baf1f39cc01deacd103debcc25e5a3a8f148f89b16eeda",
+      "verified_at": "2026-12-17T10:48:08.110Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-07T20:02:07.023Z"
+      "last_updated": "2026-12-17T10:48:08.110Z"
     },
     "nginx/kubernetes-ingress": {
       "repository": "nginx/kubernetes-ingress",
@@ -19206,14 +19206,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-      "content_hash": "1549350d71678a238559ef4c531f07338f307a634d14c78cf591cb22d686f1a7",
-      "verified_at": "2026-12-09T04:55:24.854Z",
+      "content_hash": "7b34ff7eb88a4eef032164200351060c87bac77996b0495d1af05da3beff72bd",
+      "verified_at": "2026-12-17T10:48:02.150Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:55:24.854Z"
+      "last_updated": "2026-12-17T10:48:02.150Z"
     },
     "nex-agi/Nex-N2.6": {
       "repository": "nex-agi/Nex-N2.6",

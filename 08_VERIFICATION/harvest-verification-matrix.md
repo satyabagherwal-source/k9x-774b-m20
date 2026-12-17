@@ -19703,3 +19703,6 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T10:10:18.566Z` | `amir1376-ab-download-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-9FF34626` [Domain I] | Yes (`411051d4...`) |
 | `CYCLE-20261217-1BHL` | `2026-12-17T10:27:49.737Z` | `ouch-org/ouch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14586` | Yes (`0b51a94e...`) |
 | `CYCLE-20261217-1CH3` | `2026-12-17T10:27:51.015Z` | `n4ze3m/tiny-voca` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-n4ze3m-tiny-voca-learnings.md` | Yes (`7a0a6d8e...`) |
+| `CYCLE-20261217-RAZ2` | `2026-12-17T10:48:02.126Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`7b34ff7e...`) |
+| `CYCLE-20261217-RFKV` | `2026-12-17T10:48:08.095Z` | `lysine-dev/okio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12625` | Yes (`8223cb66...`) |
+| `CYCLE-20261217-RLWS` | `2026-12-17T10:48:16.300Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md` | Yes (`f3d178e1...`) |

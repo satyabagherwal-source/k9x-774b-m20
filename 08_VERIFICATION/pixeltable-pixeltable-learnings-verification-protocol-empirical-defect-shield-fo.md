@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T23:34:17.147Z",
+  "timestamp": "2026-12-17T10:48:32.605Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T23:34:17.147Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T10:48:32.605Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `20fcdf8e`  
+> **Source Version**: `98f067e7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T23:34:07.324Z  
+> **Timestamp**: 2026-12-17T10:48:15.337Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:34:07.318Z  
+> **Harvest Timestamp**: 2026-12-17T10:48:15.332Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1671 stars
+- **Stars / Engagement**: 1672 stars
 
 ---
 
@@ -1178,16 +1178,13 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2132** (2026-12-16): **Rewrite the README around use cases and step-by-step examples**
+  *Symptoms*: Changes to the README based on user interviews. 
+
 - **Issue #2128** (2026-12-12): **Risk assessment: choose team PRs by write access**
   *Symptoms*: The hourly risk assessment skipped almost every team PR. The plan job picked team PRs by `author_association`, but `GITHUB_TOKEN` sees a member whose organization membership is private as `CONTRIBUTOR`. Only one member's membership is public, so the hourly run after #2127 merged chose one PR, and all team PRs come from forks, so the branch-in-this-repo rule did not catch them either.  The plan job now looks up whether the PR author has write access to the repository (`repos/{repo}/collaborators/{login}/permission`), the same check that `plan_claude_review.py` and `label-external-prs.yml` already make with `GITHUB_TOKEN`. PRs from branches in this repository, such as Claude's, still count as team PRs without a lookup. Lookups are cached per author.  Verified with a dry run from the upstream branch `risk-assessment-test` at this commit: [run 48909536146](https://github.com/pixeltable/pixeltable/actions/runs/48909536146). Its plan job considered all 10 open non-draft team PRs (#1622, #2043, #2018, #1786, #1871, #2061, #2126, #2122, #2042, #2101), chose the 4 without an assessment, and assessed them. On `main`, the same selection considers only #1786.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
   **Post-Mortem & Fix Analysis**:
   > agent review
-
-- **Issue #2127** (2026-12-12): **Risk assessment improvements**
-  *Symptoms*: 1. The report is posted as a pr check rather than as a comment. At most one per commit. 2. Risk assessment is enabled for all team members 3. The report is shorter 4. Critical components updated based on the feedback from risk assessments 5. Increased parallelism of the hour job 6. Configured a dedicated anthropic api key 7. Other UX improvements
-  **Post-Mortem & Fix Analysis**:
-  > agent review
-  > <!-- pxt-risk-assessment --> <!-- pxt-risk-assessed dd3a2d83312031487c256dfe944b6d3791448811 --> ## Risk assessment: 2 humans required  Assessed [`dd3a2d8331`](https://github.com/pixeltable/pixeltable/commit/dd3a2d83312031487c256dfe944b6d3791448811).  The PR reworks the risk-assessment automation: the scheduled job now picks every team PR instead of only sergey-mkhitaryan's, the verdict is published as a check run instead of a PR comment, the job permissions and API key secret change, and the PR rewrites the `pxt-risk` command and the critical components register. It touches PROCESS-0 and PROCESS-1.  ### Why 2 humans  - **[PROCESS-1](https://github.com/pixeltable/pixeltable/blob/HEAD/docs/design/critical-components.md#process-1)**: The PR edits the risk-assessment check and its review policy. It rewrites `.claude/commands/pxt-risk.md`: it changes the rule for diagnostic-only changes, makes 'any edit to CI and automation' a 'Breaks when' case and removes the `affected` output field. It 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1204,183 +1201,396 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `466f2970` (2026-12-14)
-**Commit Message**: Preserve nulls in fixed-shape array parquet exports (#2069)
+### Incident Patch 1: `98f067e7` (2026-12-16)
+**Commit Message**: Rewrite the README around use cases and step-by-step examples (#2132)
 
-Fixes #2063
+Changes to the README based on user interviews.
 
-`export_parquet()` used `np.stack()` for every fixed-shape array column,
-so one null row crashed with `ValueError: all input arrays must have the
-same shape`.
-
-PyArrow 26 can store nulls in a fixed-shape tensor. This uses that path
-when nulls are present. Older PyArrow versions raise a clear
-`RequestError` with the column name and the upgrade/filter options.
-
-The regression test exports and imports an array with a null row.
-Non-null exports keep the existing path.
-
-Checks:
-- Non-cloud Parquet, LanceDB, and PyTorch cache tests: 18 passed, 25
-skipped.
-- Ruff 0.14.14 passed on the changed files.
-- Mypy passed on `pixeltable/io/parquet.py` and
-`pixeltable/utils/arrow.py`.
-- Synced with current `main` (`ed807f49`) to resolve branch conflicts.
-
----------
-
-Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
-
-**File**: `pixeltable/io/parquet.py` (modified, +3/-1)
+**File**: `README.md` (modified, +699/-93)
 ```diff
-@@ -39,7 +39,7 @@ def export_parquet(
-     - Image: binary (when `inline_images=True`)
-     - Audio, Video, Document: string (file paths)
-     - Array (requires shape to be known):
--        - fixed_shape_tensor for fixed-shape arrays
-+        - fixed_shape_tensor for fixed-shape arrays (null elements require PyArrow 26 or later)
-         - list for ragged arrays (one or more dimensions are None)
-     - Json: struct
+@@ -3,15 +3,7 @@
+   <img alt="Pixeltable" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/logo-light.svg" width="40%">
+ </picture>
  
-@@ -163,6 +163,8 @@ def import_parquet(
- ) -> pxt.Table:
-     """Creates a new base table from a Parquet file or set of files. Requires pyarrow to be installed.
+-# The backend agents build with
+-
+-### Multimodal database, orchestration, and serving in one file
+-
+-Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
+-
+-```bash
+-pip install -U 'pixeltable[serve]'
+-```
++# Pixeltable: a database and orchestration system for generative AI and ML
  
-+    Reading fixed-shape tensor columns that contain null values requires PyArrow 26 or later.
+ [**Quickstart**](https://docs.pixeltable.com/overview/quick-start) |
+ [**Documentation**](https://docs.pixeltable.com/) |
+@@ -27,146 +19,760 @@ pip install -U 'pixeltable[serve]'
+ [![PyPI Package](https://img.shields.io/pypi/v/pixeltable?color=4D148C)](https://pypi.org/project/pixeltable/)
+ [![Python](https://img.shields.io/pypi/pyversions/pixeltable)](https://pypi.org/project/pixeltable/)
+ 
++Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
++runs them as data arrives, stores the results and serves them over HTTP.
 +
-     Args:
-         table: Fully qualified name of the table to import the data into.
-         parquet_path: Path to an individual Parquet file or directory of Parquet files.
++Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
++own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
++hosted service.
++
++## What can I do with Pixeltable
++
++**Backends for generative AI apps**\
++[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
++[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
++video generation, structured data from PDFs and scans, each served over HTTP from one Python file
++
++**Dataset curation and evals for ML**\
++model and prompt evals with LLM judges, golden sets from production traces,
++synthetic fine-tuning data,
++[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
++
++## What is Pixeltable
++
+ <picture>
+-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
+-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
+-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
+-  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one by one. With Pixeltable, they live in one app.py, with its videos table and the APIs the other jobs use.">
++  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-images/what-is-pixeltable-dark.svg">
++  <img alt="What is Pixeltable. Multi-user, transactional database management system: tables, transactions, atomicity and queries, just like Postgres (the Videos class). Media and document column types: video, audio, images, documents and arrays; Pixeltable handles the files, locally or in S3 (the video column). Complex orchestration logic via computed columns and views: model inference and media transformations are part of your data schema (the first_frame and summary columns). Fully extensible with custom logic: add any transformation or API call as a user-defined function, aggregate or iterator (the summarize UDF)." src="docs/readme-images/what-is-pixeltable-light.svg">
+ </picture>
+ 
+-You declare tables, computed columns and HTTP routes in `app.py`. Insert a row and Pixeltable runs the computations, stores the results and updates the indexes.
+ 
+-You can also use Pixeltable directly from Python or a notebook without an HTTP server. Start with the [10-minute tour](https://docs.pixeltable.com/overview/ten-minute-tour).
++## What's included
++
++**Integrations for all popular inference providers and Hugging Face models**\
++Pixeltable comes pre-packaged with integrations for [Anthropic](https://docs.pixeltable.com/sdk/latest/anthropic),
++[OpenAI](https://docs.pixeltable.com/sdk/latest/openai),
++[Together.ai](https://docs.pixeltable.com/sdk/latest/together), [FAL](https://docs.pixeltable.com/sdk/latest/fal),
++... ([and 21 more](https://docs.pixeltable.com/integrations/frameworks)) as well as a large number of
++[Hugging Face model classes](https://docs.pixeltable.com/sdk/latest/huggingface).
++
++**Comprehensive functionality for images, videos, audio, and documents**\
++Pixeltable includes integrations of the most popular Python packages for media-related functionality
++([PIL](https://docs.pixeltable.com/sdk/latest/image), [ffmpe
 ```
 
-**File**: `pixeltable/utils/arrow.py` (modified, +23/-5)
+**File**: `docs/readme-examples/image_app.py` (added, +66/-0)
 ```diff
-@@ -6,6 +6,7 @@
- import numpy as np
- import PIL.Image
- import pyarrow as pa
-+import pyarrow.compute as pc
- 
- import pixeltable.exceptions as excs
- import pixeltable.type_system as ts
-@@ -162,8 +163,18 @@ def _to_record_batch(
-                     f'schema_overrides type {field.type} does not fit the data for column {field.name!r}: {e}',
-                 ) from e
-         elif isinstance(field.type, pa.FixedShapeTensorType):
--            stacked_arr = np.stack(column_vals[field.name])
--            pa_arrays.append(pa.FixedShapeTensorArray.from_numpy_ndarray(stacked_arr))
-+            values = column_vals[field.name]
-+            if any(value is None for value in values):
-+                if int(pa.__version__.split('.')[0]) < 26:
-+                    raise excs.RequestError(
-+                        excs.ErrorCode.UNSUPPORTED_OPERATION,
-+                        f'Cannot export fixed-shape array column {field.name!r} with null values using '
-+                        f'PyArrow {pa.__version__}; upgrade to PyArrow 26 or later, or filter out null rows.',
-+                    )
-+                pa_arrays.append(pa.array(values, type=field.type))
-+            else:
-+                stacked_arr = np.stack(values)
-+                pa_arrays.append(pa.FixedShapeTensorArray.from_numpy_ndarray(stacked_arr))
-         elif pxt_type.is_array_type() and isinstance(field.type, pa.ListType):
-             # convert ragged arrays to nested lists
-             list_col_vals = [val.tolist() if val is not None else None for val in column_vals[field.name]]
-@@ -344,19 +355,26 @@ def walk(arrow_type: pa.DataType, path: str) -> None:
-     return paths
- 
- 
--def to_pydict(batch: pa.Table | pa.RecordBatch) -> dict[str, list | np.ndarray]:
-+def to_pydict(batch: pa.Table | pa.RecordBatch) -> dict[str, list[Any] | np.ndarray]:
-     """Convert a RecordBatch to a dictionary of lists
- 
-     FixedShapeTensor columns are converted to numpy arrays with the correct shape.
-     """
--    out: dict[str, list | np.ndarray] = {}
-+    out: dict[str, list[Any] | np.ndarray] = {}
-     for k, name in enumerate(batch.schema.names):
-         col = batch.column(k)
-         if isinstance(col.type, pa.FixedShapeTensorType):
-             # we want a list of ndarrays of the correct shape
-             if isinstance(col, pa.ChunkedArray):
-                 col = col.combine_chunks()
--            out[name] = list(cast(pa.FixedShapeTensorArray, col).to_numpy_ndarray())
-+            tensor_array = cast(pa.FixedShapeTensorArray, col)
-+            if tensor_array.null_count:
-+                # to_numpy_ndarray() rejects nulls; convert non-null values and reinsert None.
-+                null_mask = tensor_array.is_null()
-+                values = iter(tensor_array.filter(pc.invert(null_mask)).to_numpy_ndarray())
-+                out[name] = [None if is_null else next(values) for is_null in null_mask.to_pylist()]
-+            else:
-+                out[name] = list(tensor_array.to_numpy_ndarray())
-         else:
-             # for the rest, use pydict to preserve python types
-             out[name] = col.to_pylist()
+@@ -0,0 +1,66 @@
++import pixeltable as pxt
++from fastapi import FastAPI
++from pixeltable.functions.huggingface import clip, image_captioning
++from pixeltable.functions.image import tile_iterator
++from pixeltable.functions.uuid import uuid7
++from pixeltable.serving import FastAPIRouter
++
++# Step 1: Caption and index images
++
++# CLIP embeds text and images in one vector space, so a text query finds images
++clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++
++TableModel = pxt.model_base()
++
++
++class Images(TableModel, name='images'):
++    # an auto-generated id as primary key
++    id = pxt.Column(value=uuid7(), primary_key=True)
++
++    # input column
++    image: pxt.Image
++
++    # output column
++    caption = image_captioning(image, model_id='Salesforce/blip-image-captioning-base')
++
++    # we're adding an embedding index on the 'image' column
++    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
++
++
++# Step 2: Index tiles
++
++
++class Tiles(
++    TableModel,
++    name='tiles',
++    base=Images,
++    # tile_iterator() adds the columns Tiles.tile, Tiles.tile_coord, and Tiles.tile_box
++    iterator=tile_iterator(Images.image, tile_size=(512, 512), overlap=(64, 64)),
++):
++    # we're adding an embedding index on the 'tile' column
++    __indexes__ = [pxt.EmbeddingIndex(tile, embedding=clip_embed)]
++
++
++# Step 3: Serve uploads and search
++
++api = FastAPIRouter()
++
++# POST /images stores the upload and returns a job URL; Pixeltable computes the rest in the background
++api.add_insert_route(Images, path='/images', uploadfile_inputs=[Images.image], outputs=[Images.id], background=True)
++
++app = FastAPI()
++app.include_router(api)
++
++
++# GET /search?query=... merges the 5 closest images and the 5 closest tiles, most similar first
++@app.get('/search')
++def search_text(query: str) -> list[dict]:
++    i_sim = Images.image.similarity(string=query)
++    images = Images.order_by(i_sim, asc=False).limit(5).select(Images.id, Images.caption, sim=i_sim).collect()
++    t_sim = Tiles.tile.similarity(string=query)
++    # Tiles.caption is the 'caption' column of the 'Images' base table
++    tiles = (
++        Tiles.order_by(t_sim, asc=False).limit(5).select(Tiles.id, Tiles.caption, Tiles.tile_box, sim=t_sim).collect()
++    )
++    # both lists score text against images, so their similarities are comparable
++    return sorted(list(images) + list(tiles), key=lambda row: row['sim'], reverse=True)
 ```
 
-**File**: `tests/io/test_parquet.py` (modified, +24/-2)
+**File**: `docs/readme-examples/load_photos.py` (added, +5/-0)
 ```diff
-@@ -1,6 +1,6 @@
- import datetime
- import pathlib
--from typing import Literal
-+from typing import Any, Literal
- 
- import numpy as np
- import pandas as pd
-@@ -28,7 +28,7 @@
- )
- 
- 
--def validate_parquet_files(path: pathlib.Path, rows: list[dict]) -> None:
-+def validate_parquet_files(path: pathlib.Path, rows: list[dict[str, Any]]) -> None:
-     """Validate that the parquet files in the directory match the rows."""
-     pq_table = pa_parquet.read_table(str(path))
-     assert pq_table.num_rows == len(rows)
-@@ -48,6 +48,8 @@ def validate_parquet_files(path: pathlib.Path, rows: list[dict]) -> None:
-                 else:
-                     assert isinstance(actual, list)
-                     array_val = np.array(actual)
-+                if array_val.shape != expected.shape:
-+                    array_val = array_val.reshape(expected.shape)
-                 assert np.array_equal(array_val, expected), f'Row {i}, column {col_name}: arrays differ'
-             else:
-                 assert actual == expected, f'Row {i}, column {col_name}: {actual} != {expected}'
-@@ -624,6 +626,26 @@ def test_export_array(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> No
-         pxt.io.export_parquet(t.order_by(t.idx), export_path)
-         validate_parquet_files(export_path, rows)
- 
-+    def test_export_null_fixed_shape_array(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
-+        p = db_root.make_catalog_path
-+        t = pxt.create_table(p('test_null_array'), {'idx': pxt.Int | None, 'a1': pxt.Array[(2, 2), np.int64] | None})
-+        rows: list[dict[str, Any]] = [{'idx': 0, 'a1': np.ones((2, 2), dtype=np.int64)}, {'idx': 1, 'a1': None}]
-+        validate_update_status(t.insert(rows), expected_rows=len(rows))
+@@ -0,0 +1,5 @@
++from photos import Photos, TableModel
 +
-+        export_path = tmp_path / 'export.pq'
-+        if int(pa.__version__.split('.')[0]) < 26:
-+            with pxt_raises(pxt.ErrorCode.UNSUPPORTED_OPERATION, match='PyArrow 26'):
-+                pxt.io.export_parquet(t.order_by(t.idx), export_path)
-+            return
++TableModel.bind_all('photos')
++# photos.csv has the columns image (an image URL, such as an s3:// URL) and label (an integer from 0 to 9)
++Photos.insert('photos.csv', source_format='csv')
+```
+
+**File**: `docs/readme-examples/pdf_app.py` (added, +71/-0)
+```diff
+@@ -0,0 +1,71 @@
++import pixeltable as pxt
++from fastapi import FastAPI
++from pixeltable.functions.document import document_splitter
++from pixeltable.functions.huggingface import clip
++from pixeltable.functions.uuid import uuid7
++from pixeltable.serving import FastAPIRouter
 +
-+        pxt.io.export_parquet(t.order_by(t.idx), export_path)
-+        validate_parquet_files(export_path, rows)
++TableModel = pxt.model_base()
 +
-+        imported = pxt.io.import_parquet(p('imported_null_array'), parquet_path=export_path)
-+        imported_rows = imported.order_by(imported.idx).collect()
-+        assert np.array_equal(imported_rows[0]['a1'], rows[0]['a1'])
-+        assert imported_rows[1]['a1'] is None
 +
-     def test_export_float_precision(self, db_root: DatabaseRoot, tmp_path: pathlib.Path) -> None:
-         p = db_root.make_catalog_path
-         skip_test_if_not_installed('pyarrow')
++# Step 1: Split PDFs into sentences and pages
++
++
++class Documents(TableModel, name='documents'):
++    # an auto-generated id as primary key
++    id = pxt.Column(value=uuid7(), primary_key=True)
++
++    # input column
++    doc: pxt.Document
++
++
++# CLIP embeds text and images in one vector space, so a text query finds pages too
++clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++
++
++class Chunks(
++    TableModel,
++    name='chunks',
++    base=Documents,
++    # document_splitter() adds the columns Chunks.text and Chunks.page;
++    # we want to split on sentences because CLIP reads only the first 77 tokens of a text
++    iterator=document_splitter(Documents.doc, separators='page,sentence', metadata='page'),
++):
++    # we're adding an embedding index on the 'text' column
++    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
++
++
++class Pages(
++    TableModel,
++    name='pages',
++    base=Documents,
++    # with elements=['image'], document_splitter() adds the columns Pages.image and Pages.page
++    iterator=document_splitter(Documents.doc, separators='page', elements=['image'], metadata='page'),
++):
++    # we're adding an embedding index on the 'image' column
++    __indexes__ = [pxt.EmbeddingIndex(image, embedding=clip_embed)]
++
++
++# Step 2: Serve uploads and search
++
++api = FastAPIRouter()
++
++# POST /documents stores the upload and returns a job URL; Pixeltable computes the rest in the background
++api.add_insert_route(
++    Documents, path='/documents', uploadfile_inputs=[Documents.doc], outputs=[Documents.id], background=True
++)
++
++app = FastAPI()
++app.include_router(api)
++
++
++# GET /search?query=... returns the 5 closest sentences and the 5 closest pages
++@app.get('/search')
++def search_text(query: str) -> dict[str, list[dict]]:
++    c_sim = Chunks.text.similarity(string=query)
++    # this query returns Chunks.id, which is the 'id' column of the Documents table (the base of Chunks)
++    sentences = Chunks.order_by(c_sim, asc=False).limit(5).select(Chunks.id, Chunks.page, sim=c_sim).collect()
++    p_sim = Pages.image.similarity(string=query)
++    pages = Pages.order_by(p_sim, asc=False).limit(5).select(Pages.id, Pages.page, sim=p_sim).collect()
++    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
++    return {'sentences': list(sentences), 'pages': list(pages)}
+```
+
+**File**: `docs/readme-examples/photos.py` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++import PIL.Image
++import pixeltable as pxt
++import torch
++from pixeltable.func import Batch
++from torchvision.transforms.functional import to_tensor
++
++model = torch.load('/models/quality.pt', weights_only=False).eval()  # your own PyTorch model
++
++
++@pxt.udf(batch_size=32)
++def rate_quality(images: Batch[PIL.Image.Image]) -> Batch[float]:
++    batch = torch.stack([to_tensor(img) for img in images])
++    return model(batch).squeeze(1).tolist()
++
++
++TableModel = pxt.model_base()
++
++
++class Photos(TableModel, name='photos'):
++    image: pxt.Image
++    label: pxt.Int  # class index
++    quality = rate_quality(image.convert('RGB').resize((224, 224)))
+```
+
+**File**: `docs/readme-examples/ruff.toml` (added, +6/-0)
+```diff
+@@ -0,0 +1,6 @@
++extend = "../../pyproject.toml"
++
++# in these user-code examples, pixeltable is a third-party package
++[lint.isort]
++known-first-party = []
++known-third-party = ["pixeltable"]
+```
+
+**File**: `docs/readme-examples/train_classifier.py` (added, +27/-0)
+```diff
+@@ -0,0 +1,27 @@
++import torch
++import torchvision
++from torch.utils.data import DataLoader
++
++from photos import Photos, TableModel
++
++NUM_CLASSES = 10
++
++TableModel.bind_all('photos')
++good_images = Photos.where(Photos.quality > 0.8).select(
++    Photos.label, image=Photos.image.convert('RGB').resize((224, 224))
++)
++dataset = good_images.to_pytorch_dataset()
++
++# simplified training loop example
++net = torchvision.models.resnet18(weights='DEFAULT')
++net.fc = torch.nn.Linear(net.fc.in_features, NUM_CLASSES)
++optimizer = torch.optim.AdamW(net.parameters(), lr=1e-4)
++loader = DataLoader(dataset, batch_size=64)
++for epoch in range(10):
++    for batch in loader:
++        images, labels = batch['image'], batch['label']  # shapes (N, 3, 224, 224) and (N,), with N <= 64
++        loss = torch.nn.functional.cross_entropy(net(images), labels)
++        optimizer.zero_grad()
++        loss.backward()
++        optimizer.step()
++torch.save(net.state_dict(), 'classifier.pt')
+```
+
+**File**: `docs/readme-examples/video_app.py` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++import pixeltable as pxt
++from fastapi import FastAPI
++
++# Pixeltable comes with a large library of built-in model inference and media-related functions
++from pixeltable.functions import whisper
++from pixeltable.functions.huggingface import clip
++
++# string_splitter and frame_iterator are used to create views;
++# users can also create custom iterators for complex structure transformations ("chunking")
++from pixeltable.functions.string import string_splitter
++from pixeltable.functions.uuid import uuid7
++from pixeltable.functions.video import extract_audio, frame_iterator
++from pixeltable.serving import FastAPIRouter
++
++TableModel = pxt.model_base()
++
++
++# Step 1: Transcribe videos
++
++
++class Videos(TableModel, name='videos'):
++    # an auto-generated id as primary key
++    id = pxt.Column(value=uuid7(), primary_key=True)
++
++    # input column
++    video: pxt.Video
++
++    # output columns
++    audio = extract_audio(video, format='mp3')
++    transcript = whisper.transcribe(audio, model='base.en')
++
++
++# Step 2: Index sentences and frames
++
++# CLIP embeds text and images in one vector space, so a text query finds frames too
++clip_embed = clip.using(model_id='openai/clip-vit-base-patch32')
++
++
++class Sentences(
++    TableModel,
++    name='sentences',
++    base=Videos,
++    # string_splitter() adds a column named Sentences.text
++    iterator=string_splitter(Videos.transcript.text, separators='sentence'),
++):
++    # we're adding an embedding index on the 'text' column
++    __indexes__ = [pxt.EmbeddingIndex(text, embedding=clip_embed)]
++
++
++# frame_iterator() adds columns Frames.frame and Frames.frame_attrs
++class Frames(TableModel, name='frames', base=Videos, iterator=frame_iterator(Videos.video, fps=1)):
++    # we're adding an embedding index on the 'frame' column
++    __indexes__ = [pxt.EmbeddingIndex(frame, embedding=clip_embed)]
++
++
++# Step 3: Serve uploads and search
++
++api = FastAPIRouter()
++
++# POST /videos stores the upload and returns a job URL; Pixeltable computes the rest in the background
++api.add_insert_route(Videos, path='/videos', uploadfile_inputs=[Videos.video], outputs=[Videos.id], background=True)
++
++app = FastAPI()
++app.include_router(api)
++
++
++# GET /search?query=... returns the 5 closest sentences and the 5 closest frames
++@app.get('/search')
++def search_text(query: str) -> dict[str, list[dict]]:
++    s_sim = Sentences.text.similarity(string=query)
++    # this query returns Sentences.id, which is the 'id' column of the Videos table (the base of Sentences)
++    sentences = Sentences.order_by(s_sim, asc=False).limit(5).select(Sentences.id, sim=s_sim).collect()
++    f_sim = Frames.frame.similarity(string=query)
++    frames = Frames.order_by(f_sim, asc=False).limit(5).select(Frames.id, sim=f_sim).collect()
++    # CLIP scores text against text higher than text against images: a merged list would rank all sentences first
++    return {'sentences': list(sentences), 'frames': list(frames)}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2132** (2026-12-16): Rewrite the README around use cases and step-by-step examples (@mkornacker)
 - **PR #2128** (2026-12-12): Risk assessment: choose team PRs by write access (@sergey-mkhitaryan)
 - **PR #2127** (2026-12-12): Risk assessment improvements (@sergey-mkhitaryan)
 - **PR #2125** (closed): Base the risk verdict on the invariants a PR touches, not on its correctness (@sergey-mkhitaryan)
 - **PR #2124** (2026-12-11): risk assessment fixes (@sergey-mkhitaryan)
 - **PR #2123** (closed): docs: add cetra observability page (@sebastiencs)
-- **PR #2121** (2026-12-10): Allow the merge queue actor and add a manual retry of failed risk assessments (@sergey-mkhitaryan)
 
 ---
 
@@ -1400,33 +1610,65 @@ Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preserve nulls in fixed-shape array parquet exports
+## X. Rewrite the README around use cases and step-by-step examples
 
 **RULE**:
-When implementing operations in `pixeltable/io/parquet.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `466f2970`: Preserve nulls in fixed-shape array parquet exports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `98f067e7`: Rewrite the README around use cases and step-by-step examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/io/parquet.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        - fixed_shape_tensor for fixed-shape arrays (null elements require PyArrow 26 or later)
-    Reading fixed-shape tensor columns that contain null values requires PyArrow 26 or later.
+# Pixeltable: a database and orchestration system for generative AI and ML
+Declare your tables as Python classes, with model calls and media transformations as computed columns. Pixeltable
+runs them as data arrives, stores the results and serves them over HTTP.
 
+Pixeltable is open source, built by the co-creators of Apache Parquet and Apache Impala. It runs locally on its
+own PostgreSQL instance, and [Pixeltable Cloud](https://docs.pixeltable.com/cloud) runs the same code as a
+hosted service.
+
+## What can I do with Pixeltable
+
+**Backends for generative AI apps**\
+[chat with your videos and documents](https://docs.pixeltable.com/use-cases/multimodal-backend),
+[agents with tools and memory](https://docs.pixeltable.com/use-cases/agentic-workflows), AI image and
+video generation, structured data from PDFs and scans, each served over HTTP from one Python file
+
+**Dataset curation and evals for ML**\
+model and prompt evals with LLM judges, golden sets from production traces,
+synthetic fine-tuning data,
+[versioned training sets for PyTorch](https://docs.pixeltable.com/use-cases/media-processing)
+
+## What is Pixeltable
+
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme-imag
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-        - fixed_shape_tensor for fixed-shape arrays
+# The backend agents build with
+
+### Multimodal database, orchestration, and serving in one file
+
+Pixeltable is an open-source multimodal database you use from Python. Build AI apps on video, images, audio and documents without writing scripts to keep files, model outputs and search indexes in sync.
+
+```bash
+pip install -U 'pixeltable[serve]'
+```
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-dark.svg">
+  <img width="100%" src="https://raw.githubusercontent.com/pixeltable/pixeltable/main/docs/_hero/stack-slider-light.svg" alt="Animation: a handle sweeps between two drawings of the same 13 jobs a request needs. Usually, they run across 12 systems (a bucket, a metadata database, queues and workers, a vector database, an API service and more) that your app talks to one 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `466f2970` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `98f067e7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

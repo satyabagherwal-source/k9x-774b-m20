@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T10:28:01.602Z",
+  "last_updated": "2026-12-17T10:48:34.527Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -1523,7 +1523,7 @@
       "staged_for_review": 0
     },
     "pixeltable-pixeltable-learnings.md": {
-      "processed_at": "2026-12-14T23:34:16.685Z",
+      "processed_at": "2026-12-17T10:48:28.153Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3278,7 +3278,7 @@
       "staged_for_review": 1
     },
     "hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md": {
-      "processed_at": "2026-12-09T04:55:45.934Z",
+      "processed_at": "2026-12-17T10:48:21.423Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4976,9 +4976,14 @@
       "processed_at": "2026-12-17T10:27:57.657Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "lysine-dev-okio-learnings.md": {
+      "processed_at": "2026-12-17T10:48:22.421Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11559,
+  "total_dossiers_evaluated": 11562,
   "total_canonical_promoted": 1040,
-  "total_staged_for_review": 8590
+  "total_staged_for_review": 8592
 }

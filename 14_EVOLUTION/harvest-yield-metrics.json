@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T10:27:51.028Z",
-  "total_cycles_completed": 18530,
-  "total_learnings_persisted": 18530,
-  "total_rules_promoted": 15783,
+  "last_updated": "2026-12-17T10:48:16.415Z",
+  "total_cycles_completed": 18533,
+  "total_learnings_persisted": 18533,
+  "total_rules_promoted": 15784,
   "history": [
-    {
-      "timestamp": "2026-12-16T17:43:20.037Z",
-      "repository": "Diffuspace/Clover-35B-A3B-Preview",
-      "learningId": "learn-huggingface-diffuspace-clover-35b-a3b-preview",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T17:43:20.926Z",
-      "repository": "future-agi/omega",
-      "learningId": "learn-github-future-agi-omega",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T17:43:28.239Z",
-      "repository": "streetwriters/notesnook",
-      "learningId": "learn-github-streetwriters-notesnook",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T17:43:30.252Z",
       "repository": "goharbor/harbor",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T10:27:51.028Z",
       "repository": "n4ze3m/tiny-voca",
       "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:48:02.139Z",
+      "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:48:08.107Z",
+      "repository": "lysine-dev/okio",
+      "learningId": "learn-github-lysine-dev-okio",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:48:16.415Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

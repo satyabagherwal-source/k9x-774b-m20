@@ -19736,3 +19736,6 @@ Every entry in this ledger must capture:
 | `learn-dom-i-9ff34626` | `project://amir1376-ab-download-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md` | 2026-12-17T10:10:18.566Z |
 | `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `d2eda8ce` | Multi-dimensional audit evidence | 2026-12-17T10:27:49.743Z |
 | `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-17T10:27:51.021Z |
+| `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-17T10:48:02.132Z |
+| `learn-github-lysine-dev-okio` | `https://github.com/lysine-dev/okio` | `73e3bffa` | Multi-dimensional audit evidence | 2026-12-17T10:48:08.100Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `98f067e7` | Multi-dimensional audit evidence | 2026-12-17T10:48:16.306Z |
