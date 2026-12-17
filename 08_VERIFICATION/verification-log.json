@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-G7T6",
-    "timestamp": "2026-12-15T10:36:04.362Z",
-    "repository": "ClickHouse/ClickHouse",
-    "learningId": "learn-github-clickhouse-clickhouse",
-    "contentHash": "5b4c2510f808af48483f9093b8886c071ce530d6dc6f5e4b8b5947a1c48b2f47",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-A3YS",
-    "timestamp": "2026-12-15T10:59:19.060Z",
-    "repository": "ArchiveBox/ArchiveBox",
-    "learningId": "learn-github-archivebox-archivebox",
-    "contentHash": "4542b6996fcb6ebb6eb9ff915c2263e0ad5e5e308b6687a18fc55651ab29ed83",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-A5JM",
     "timestamp": "2026-12-15T10:59:21.106Z",
     "repository": "duongductrong/Snapzy",
@@ -7490,6 +7460,36 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-PXSQ",
+    "timestamp": "2026-12-17T06:07:02.234Z",
+    "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+    "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+    "contentHash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-Q5NJ",
+    "timestamp": "2026-12-17T06:07:12.415Z",
+    "repository": "infracost/infracost",
+    "learningId": "learn-github-infracost-infracost",
+    "contentHash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -19685,3 +19685,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-17T05:55:11.349Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `183dd184` | Multi-dimensional audit evidence | 2026-12-17T05:55:22.450Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `842c9b74` | Multi-dimensional audit evidence | 2026-12-17T05:55:23.863Z |
+| `learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf` | `https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | `hf-huihui-` | Multi-dimensional audit evidence | 2026-12-17T06:07:02.239Z |
+| `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `bea3bad3` | Multi-dimensional audit evidence | 2026-12-17T06:07:12.421Z |

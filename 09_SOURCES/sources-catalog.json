@@ -4863,10 +4863,10 @@
     "repository": "infracost/infracost",
     "platform": "github",
     "sourceUrl": "https://github.com/infracost/infracost",
-    "sourceVersion": "05ef0994",
+    "sourceVersion": "bea3bad3",
     "license": "Apache-2.0",
-    "contentHash": "76184258cac1515f066e1a4bbb3c763078fa53742e667f23a2e5704ee6908742",
-    "lastHarvestedAt": "2026-12-03T13:17:42.127Z",
+    "contentHash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
+    "lastHarvestedAt": "2026-12-17T06:07:12.421Z",
     "learningId": "learn-github-infracost-infracost"
   },
   "apache-shardingsphere": {
@@ -12435,8 +12435,8 @@
     "sourceUrl": "https://huggingface.co/huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
     "sourceVersion": "hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "f11975df582848ea12cb531e77d774389526f6ea03ed773ec3f84b541d446255",
-    "lastHarvestedAt": "2026-12-09T01:49:46.948Z",
+    "contentHash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
+    "lastHarvestedAt": "2026-12-17T06:07:02.239Z",
     "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf"
   },
   "hf-thinkingmachines-inkling-2-small": {

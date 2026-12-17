@@ -19652,3 +19652,5 @@
 | `CYCLE-20261217-AP9R` | `2026-12-17T05:55:11.343Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`41437150...`) |
 | `CYCLE-20261217-AXU4` | `2026-12-17T05:55:22.444Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14544` | Yes (`215cc722...`) |
 | `CYCLE-20261217-AYXC` | `2026-12-17T05:55:23.856Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14545` | Yes (`0adf94d1...`) |
+| `CYCLE-20261217-PXSQ` | `2026-12-17T06:07:02.234Z` | `huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huihui-ai-huihui-qwen3.8-27b-abliterated-gguf-learnings.md` | Yes (`8b8754c9...`) |
+| `CYCLE-20261217-Q5NJ` | `2026-12-17T06:07:12.415Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14546` | Yes (`8be1f064...`) |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T05:55:23.870Z",
-  "total_cycles_completed": 18490,
-  "total_learnings_persisted": 18490,
-  "total_rules_promoted": 15739,
+  "last_updated": "2026-12-17T06:07:12.426Z",
+  "total_cycles_completed": 18492,
+  "total_learnings_persisted": 18492,
+  "total_rules_promoted": 15740,
   "history": [
-    {
-      "timestamp": "2026-12-16T14:20:59.235Z",
-      "repository": "baidu/Unlimited-OCR-2",
-      "learningId": "learn-huggingface-baidu-unlimited-ocr-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T14:21:07.706Z",
-      "repository": "mattermost/mattermost",
-      "learningId": "learn-github-mattermost-mattermost",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T14:21:09.823Z",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T05:55:23.870Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T06:07:02.245Z",
+      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
+      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T06:07:12.426Z",
+      "repository": "infracost/infracost",
+      "learningId": "learn-github-infracost-infracost",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

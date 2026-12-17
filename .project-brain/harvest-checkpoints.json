@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T05:55:23.873Z",
+  "last_updated": "2026-12-17T06:07:12.429Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7416,14 +7416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infracost-infracost",
-      "content_hash": "76184258cac1515f066e1a4bbb3c763078fa53742e667f23a2e5704ee6908742",
-      "verified_at": "2026-12-03T13:17:42.136Z",
+      "content_hash": "8be1f06423a39ec99212c7919942f67b489b98a421fce03676500ae23e37bc66",
+      "verified_at": "2026-12-17T06:07:12.429Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-03T13:17:42.136Z"
+      "last_updated": "2026-12-17T06:07:12.429Z"
     },
     "apache/shardingsphere": {
       "repository": "apache/shardingsphere",
@@ -18711,14 +18711,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "content_hash": "f11975df582848ea12cb531e77d774389526f6ea03ed773ec3f84b541d446255",
-      "verified_at": "2026-12-09T01:49:46.957Z",
+      "content_hash": "8b8754c92c9f094d379f7af9d62a586217c9c68986bafd5a941108980d3fa462",
+      "verified_at": "2026-12-17T06:07:02.254Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:49:46.957Z"
+      "last_updated": "2026-12-17T06:07:02.254Z"
     },
     "thinkingmachines/Inkling-2-Small": {
       "repository": "thinkingmachines/Inkling-2-Small",

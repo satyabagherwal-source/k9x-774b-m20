@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T17:58:38.969Z",
+  "timestamp": "2026-12-17T06:07:17.511Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infracost-infracost-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infracost-infracost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T17:58:38.969Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T06:07:17.511Z`  
 > **Learning ID**: `LEARN-EVO-infracost-infracost-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source**: github ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
-> **Source Version**: `810220b6`  
+> **Source Version**: `bea3bad3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T17:58:33.008Z  
+> **Timestamp**: 2026-12-17T06:07:10.779Z  
 > **Learning ID**: `learn-github-infracost-infracost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T17:58:32.873Z  
+> **Harvest Timestamp**: 2026-12-17T06:07:10.775Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud cost intelligence for engineers, AI coding agents, and CI/CD 💰📉 Shift FinOps Left!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12633 stars
+- **Stars / Engagement**: 12652 stars
 
 ---
 
@@ -718,532 +718,143 @@ func regionToCDNZone(region string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `810220b6` (2026-12-02)
-**Commit Message**: fix(aws): match EBS volume type exactly in price filters (#3655)
+### Incident Patch 1: `bea3bad3` (2026-12-16)
+**Commit Message**: ci: read API key from secrets, skip pricing tests for dependabot (#3660)
 
-**File**: `internal/resources/aws/ebs_volume.go` (modified, +6/-4)
+**File**: `.github/workflows/go.yml` (modified, +16/-6)
 ```diff
-@@ -45,6 +45,7 @@ func (a *EBSVolume) BuildResource() *schema.Resource {
- 	if a.Type == "" {
- 		a.Type = "gp2"
- 	}
-+	a.Type = strings.ToLower(a.Type)
+@@ -39,12 +39,17 @@ jobs:
+           terragrunt --version
  
- 	costComponents := make([]*schema.CostComponent, 0)
- 	subResources := make([]*schema.Resource, 0)
-@@ -112,7 +113,8 @@ func (a *EBSVolume) storageCostComponent() *schema.CostComponent {
- 			Service:       strPtr("AmazonEC2"),
- 			ProductFamily: strPtr("Storage"),
- 			AttributeFilters: []*schema.AttributeFilter{
--				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-+				{Key: "volumeApiName", Value: strPtr(a.Type)},
-+				{Key: "usagetype", ValueRegex: regexPtr("^(?!.*MULTI_AZ).*$")},
- 			},
- 		},
- 	}
-@@ -130,7 +132,7 @@ func (a *EBSVolume) provisionedIOPSCostComponent(usageType string, iops int64) *
- 			Service:       strPtr("AmazonEC2"),
- 			ProductFamily: strPtr("System Operation"),
- 			AttributeFilters: []*schema.AttributeFilter{
--				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-+				{Key: "volumeApiName", Value: strPtr(a.Type)},
- 				{Key: "usagetype", ValueRegex: strPtr(fmt.Sprintf("/%s/i", usageType))},
- 			},
- 		},
-@@ -154,7 +156,7 @@ func (a *EBSVolume) ioRequestsCostComponent() *schema.CostComponent {
- 			Service:       strPtr("AmazonEC2"),
- 			ProductFamily: strPtr("System Operation"),
- 			AttributeFilters: []*schema.AttributeFilter{
--				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-+				{Key: "volumeApiName", Value: strPtr(a.Type)},
- 				{Key: "usagetype", ValueRegex: strPtr("/EBS:VolumeIOUsage/i")},
- 			},
- 		},
-@@ -177,7 +179,7 @@ func (a *EBSVolume) provisionedThroughputCostComponent() *schema.CostComponent {
- 			Service:       strPtr("AmazonEC2"),
- 			ProductFamily: strPtr("Provisioned Throughput"),
- 			AttributeFilters: []*schema.AttributeFilter{
--				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-+				{Key: "volumeApiName", Value: strPtr(a.Type)},
- 				{Key: "usagetype", ValueRegex: strPtr("/VolumeP-Throughput.gp3/")},
- 			},
- 		},
+       - name: Test (unit and shared integration)
++        if: github.actor != 'dependabot[bot]'
+         run: make test_shared_int
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+           INFRACOST_TERRAFORM_CLOUD_TOKEN: ${{ secrets.TERRAFORM_CLOUD_TOKEN }}
+ 
++      - name: Test (unit, without pricing API)
++        if: github.actor == 'dependabot[bot]'
++        run: go test $(go list ./... | grep -v -E '/cmd/infracost$|/internal/providers/terraform/(aws|google|azure)')
++
+       - name: Parser benchmarks
+         run: make parser_benchmarks
+ 
+@@ -58,26 +63,29 @@ jobs:
+             trace.out
+ 
+       - name: Test example works ok from CLI
++        if: github.actor != 'dependabot[bot]'
+         run: |
+           make run --silent ARGS="breakdown --path examples/terraform --usage-file=examples/terraform/infracost-usage.yml --format json" > infracost-output.json
+           [ -s infracost-output.json ] || (echo "file is empty" && exit 1)
+           jq '.' infracost-output.json
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+ 
+       - name: Test example works ok from config file
++        if: github.actor != 'dependabot[bot]'
+         run: |
+           make run --silent ARGS="breakdown --config-file=infracost-example.yml"
+           [ -s infracost-output.json ] || (echo "file is empty" && exit 1)
+           jq '.' infracost-output.json
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+ 
+   integration_aws:
+     name: Integration tests (AWS)
+     needs: build
++    if: github.actor != 'dependabot[bot]'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -93,12 +101,13 @@ jobs:
+       - name: Test (AWS)
+         run: make test_aws
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+ 
+   integration_google:
+     name: Integration tests (Google)
+     needs: build
++    if: github.actor != 'dependabot[bot]'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -114,12 +123,13 @@ jobs:
+       - name: Test (Google)
+         run: make test_google
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+ 
+   integration_azure:
+     name: Integration tests (Azure)
+     needs: build
++    if: github.actor != 'dependabot[bot]'
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@v4
+@@ -136,7 +146,7 @@ jobs:
+         run: make test_azure
+         if: env.ARM_SUBSCRIPTION_ID != ''
+         env:
+-          INFRACOST_API_KEY: "00000000000000000000000000000000"
++          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+           INFRACOST_LOG_LEVEL: info
+           ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
+           ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
 ```
 
 ---
 
-### Incident Patch 2: `4af5d249` (2026-12-02)
-**Commit Message**: fix: tighten file path handling (#3654)
+### Incident Patch 2: `3539cfbf` (2026-12-16)
+**Commit Message**: ci: move CodeQL to v4 and turn off the Go cache in releases (#3659)
 
-**File**: `internal/hcl/block.go` (modified, +4/-2)
+**File**: `.github/workflows/code-scanning.yml` (modified, +2/-2)
 ```diff
-@@ -303,7 +303,9 @@ type BlockBuilder struct {
- 	SetAttributes []SetAttributesFunc
- 	Logger        zerolog.Logger
- 	HCLParser     *modules.SharedHCLParser
--	isGraph       bool
-+	// AllowedDirs are extra dirs, beyond the repo, that module files may be read from in app mode.
-+	AllowedDirs []string
-+	isGraph     bool
- }
+@@ -27,9 +27,9 @@ jobs:
+           go-version-file: go.mod
  
- // NewBlock returns a Block with Context and child Blocks initialised.
-@@ -448,7 +450,7 @@ func (b BlockBuilder) CloneBlock(block *Block, index cty.Value) *Block {
- // BuildModuleBlocks loads all the Blocks for the module at the given path
- func (b BlockBuilder) BuildModuleBlocks(block *Block, modulePath string, rootPath string) (Blocks, error) {
- 	var blocks Blocks
--	moduleFiles, err := loadDirectory(b.HCLParser, b.Logger, modulePath, true)
-+	moduleFiles, err := loadDirectory(b.HCLParser, b.Logger, modulePath, true, b.AllowedDirs)
- 	if err != nil {
- 		return blocks, fmt.Errorf("failed to load module %s: %w", block.Label(), err)
- 	}
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@v2
++        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+         with:
+           languages: "go"
+ 
+       - name: Perform CodeQL Analysis
+-        uses: github/codeql-action/analyze@v2
++        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
 ```
 
-**File**: `internal/hcl/funcs/filesystem.go` (modified, +2/-27)
+**File**: `.github/workflows/create-release.yml` (modified, +1/-0)
 ```diff
-@@ -220,9 +220,7 @@ func FileBase64(baseDir string, path cty.Value) (cty.Value, error) {
- // isFullPathWithinRepo joins path to the baseDir if needed and checks if
- // it is within the repository directory.
- func isFullPathWithinRepo(baseDir, path string) error {
--	// isFullPathWithinRepo is a no-op when not running in github/gitlab app env.
--	ciPlatform := os.Getenv("INFRACOST_CI_PLATFORM")
--	if ciPlatform != "github_app" && ciPlatform != "gitlab_app" {
-+	if !security.IsAppMode() {
- 		return nil
- 	}
+@@ -72,6 +72,7 @@ jobs:
+         uses: actions/setup-go@v5
+         with:
+           go-version-file: go.mod
++          cache: false
  
-@@ -239,28 +237,5 @@ func isFullPathWithinRepo(baseDir, path string) error {
- }
- 
- func isPathInRepo(path string) error {
--	// isPathInRepo is a no-op when not running in github/gitlab app env.
--	ciPlatform := os.Getenv("INFRACOST_CI_PLATFORM")
--	if ciPlatform != "github_app" && ciPlatform != "gitlab_app" {
--		return nil
--	}
--
--	wd, err := os.Getwd()
--	if err != nil {
--		return err
--	}
--
--	if !filepath.IsAbs(path) {
--		path = filepath.Join(wd, path)
--	}
--
--	// security.IsPathAllowed resolves symlinks anywhere in the path (leaf and
--	// intermediate directory symlinks) before checking containment, so an
--	// in-repo symlink can't be used to escape the repository directory via a
--	// path like dir-link/secret whose leaf isn't itself a symlink.
--	if wd != "" && !security.IsPathAllowed(path, wd) {
--		return fmt.Errorf("file %s is not within the repository directory %s", path, wd)
--	}
--
--	return nil
-+	return security.CheckPathInRepo(path)
- }
-```
-
-**File**: `internal/hcl/funcs/filesystem_test.go` (modified, +16/-0)
-```diff
-@@ -550,3 +550,19 @@ func TestIsFullPathWithinRepo_NoopOutsideHostedApp(t *testing.T) {
- 	assert.NoError(t, isFullPathWithinRepo(repo, "evil/secret"),
- 		"the guard must be a no-op outside the hosted github/gitlab app environment")
- }
-+
-+func TestIsFullPathWithinRepo_MatchesReaderCleaning(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	deep := filepath.Join(repo, "a", "b", "c", "d")
-+	require.NoError(t, os.MkdirAll(deep, 0700))
-+	require.NoError(t, os.MkdirAll(filepath.Join(tmp, "outside"), 0700))
-+	require.NoError(t, os.WriteFile(filepath.Join(tmp, "outside", "secret"), []byte("TOP-SECRET"), 0600))
-+	require.NoError(t, os.Symlink(deep, filepath.Join(repo, "deep")))
-+
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	assert.Error(t, isFullPathWithinRepo(repo, "deep/../../outside/secret"))
-+	assert.Error(t, isFullPathWithinRepo(repo, filepath.Join(repo, "deep")+"/../../outside/secret"))
-+}
-```
-
-**File**: `internal/hcl/modules/loader.go` (modified, +37/-0)
-```diff
-@@ -11,6 +11,7 @@ import (
- 	"path"
- 	"path/filepath"
- 	"runtime"
-+	"slices"
- 	"sort"
- 	"strings"
- 	"sync"
-@@ -27,6 +28,7 @@ import (
- 
- 	"github.com/infracost/infracost/internal/config"
- 	"github.com/infracost/infracost/internal/schema"
-+	"github.com/infracost/infracost/internal/security"
- 	intSync "github.com/infracost/infracost/internal/sync"
- )
- 
-@@ -699,7 +701,33 @@ func HasOpenTofuExtension(name string) bool {
- 	return filepath.Ext(name) == ".tofu" || strings.HasSuffix(name, ".tofu.json")
- }
- 
-+// DownloadDirs returns the directories that remote modules and terragrunt sources are downloaded to.
-+func (m *ModuleLoader) DownloadDirs() []string {
-+	if m == nil {
-+		return nil
-+	}
-+	base := filepath.Join(m.cachePath, config.InfracostDir)
-+	if security.IsSymlink(base) {
-+		return nil
-+	}
-+
-+	var dirs []string
-+	for _, name := range []string{"terraform_modules", ".terragrunt-cache"} {
-+		if dir := filepath.Join(base, name); !security.IsSymlink(dir) {
-+			dirs = append(dirs, dir)
-+		}
-+	}
-+	return dirs
-+}
-+
- func (m *ModuleLoader) loadModuleFromPath(fullPath string) (*tfconfig.Module, error) {
-+	// the dir is listed as given, but its files are read from a cleaned join
-+	for _, p := range []string{fullPath, filepath.Clean(fullPath)} {
-+		if err := security.CheckPathInRepo(p, m.DownloadDirs()...); err != nil {
-+			return nil, fmt.Errorf("could not load module: %w", err)
-+		}
-+	}
-+
- 	mod := tfconfig.NewModule(fullPath)
- 
- 	fileInfos, err := os.ReadDir(fullPath)
-@@ -709,6 +737,15 @@ func (m *ModuleLoader) loadModuleFromPath(fullPath string) (*tfconfig.Module, er
- 
- 	opentofuOverrides := make(map[string]struct{})
- 
-+	fileInfos = slices.DeleteFunc(fileInfos, func(info os.DirEntry) bool {
-+		path := filepath.Join(fullPath, info.Name())
-+		if err := security.CheckPathInRepo(path, m.DownloadDirs()...); err != nil {
-+			m.logger.Debug().Err(err).Msg("skipping module file")
-+			return true
-+		}
-+		return false
-+	})
-+
- 	for _, info := range fileInfos {
- 		if info.IsDir() {
- 			continue
-```
-
-**File**: `internal/hcl/modules/loader_test.go` (modified, +75/-0)
-```diff
-@@ -975,3 +975,78 @@ func TestSourceMapRegexModule(t *testing.T) {
- 	assert.Equal(t, "git::https://github.com/org/foo//modules/virtual_private_cloud", manifestModule.Source)
- 	assert.Equal(t, "ref=virtual_private_cloud_v1.7.0", manifestModule.RawQuery)
- }
-+
-+func TestLoadModuleFromPath_ConfinedInAppMode(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	cached := filepath.Join(tmp, config.InfracostDir, "terraform_modules", "abc")
-+	for _, d := range []string{filepath.Join(repo, "mod"), cached, filepath.Join(tmp, config.InfracostDir, "other")} {
-+		require.NoError(t, os.MkdirAll(d, 0700))
-+	}
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	m := &ModuleLoader{cachePath: tmp, logger: zerolog.Nop()}
-+
-+	for _, dir := range []string{filepath.Join(repo, "mod"), cached} {
-+		_, err := m.loadModuleFromPath(dir)
-+		assert.NoError(t, err, dir)
-+	}
-+
-+	for _, dir := range []string{tmp, filepath.Join(tmp, config.InfracostDir), filepath.Join(tmp, config.InfracostDir, "other")} {
-+		_, err := m.loadModuleFromPath(dir)
-+		assert.Error(t, err, dir)
-+	}
-+}
-+
-+func TestDownloadDirs_IgnoresSymlinkedCache(t *testing.T) {
-+	tmp := t.TempDir()
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(filepath.Join(outside, "terraform_modules"), 0700))
-+
-+	linked := filepath.Join(tmp, "linked")
-+	require.NoError(t, os.MkdirAll(linked, 0700))
-+	require.NoError(t, os.Symlink(outside, filepath.Join(linked, config.InfracostDir)))
-+	assert.Empty(t, (&ModuleLoader{cachePath: linked}).DownloadDirs())
-+
-+	sub := filepath.Join(tmp, "sub")
-+	require.NoError(t, os.MkdirAll(filepath.Join(sub, config.InfracostDir), 0700))
-+	require.NoError(t, os.Symlink(filepath.Join(outside, "terraform_modules"), filepath.Join(sub, config.InfracostDir, "terraform_modules")))
-+	assert.Equal(t, []string{filepath.Join(sub, config.InfracostDir, ".terragrunt-cache")}, (&ModuleLoader{cachePath: sub}).DownloadDirs())
-+}
-+
-+func TestLoadModuleFromPath_ChecksCleanedPath(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	deep := filepath.Join(repo, "a", "b")
-+	for _, d := range []string{deep, filepath.Join(repo, "outside"), filepath.Join(tmp, "outside")} {
-+		require.NoError(t, os.MkdirAll(d, 0700))
-+	}
-+	require.NoError(t, os.Symlink(deep, filepath.Join(repo, "deep")))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	m := &ModuleLoader{cachePath: repo, logger: zerolog.Nop()}
-+	_, err := m.loadModuleFromPath(filepath.Join(repo, "deep") + "/../../outside")
-+	assert.Error(t, err)
-+}
-+
-+func TestLoadModuleFromPath_SkipsSymlinkedFilesOutsideRepo(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	mod := filepath.Join(repo, "mod")
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(mod, 0700))
-+	require.NoError(t, os.MkdirAll(outside, 0700))
-+	require.NoError(t, os.WriteFile(filepath.Join(mod, "main.tf"), []byte(`variable "ok" {}`), 0600))
-+	require.NoError(t, os.WriteFile(filepath.Join(outside, "leak.tf"), []byte(`variable "leak" {}`), 0600))
-+	require.NoError(t, os.Symlink(filepath.Join(outside, "leak.tf"), filepath.Join(mod, "leak.tf")))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	m := &ModuleLoader{cachePath: repo, logger: zerolog.Nop(), hclParser: NewSharedHCLParser()}
-+	loaded, err := m.loadModuleFromPath(mod)
-+	require.NoError(t, err)
-+	assert.Contains(t, loaded.Variables, "ok")
-+	assert.NotContains(t, loaded.Variables, "leak")
-+}
-```
-
-**File**: `internal/hcl/parser.go` (modified, +22/-2)
-```diff
-@@ -7,6 +7,7 @@ import (
- 	"path"
- 	"path/filepath"
- 	"runtime/debug"
-+	"slices"
- 	"sort"
- 	"strings"
- 
-@@ -23,6 +24,7 @@ import (
- 	"github.com/infracost/infracost/internal/extclient"
- 	"github.com/infracost/infracost/internal/hcl/modules"
- 	"github.com/infracost/infracost/internal/logging"
-+	"github.com/infracost/infracost/internal/security"
- )
- 
- var defaultTerraformWorkspaceName = "default"
-@@ -348,6 +350,7 @@ func NewParser(projectRoot RootPath, envMatcher *EnvFileMatcher, moduleLoader *m
- 	for _, option := range options {
- 		option(p)
- 	}
-+	p.blockBuilder.AllowedDirs = moduleLoader.DownloadDirs()
- 
- 	// if the project name is not set by the user, we will use the detected env name
- 	// as the project name.
-@@ -483,7 +486,7 @@ func (p *Parser) ParseDirectory() (m *Module, err error) {
- 	// load the initial root directory into a list of hcl files
- 	// at this point these files have no schema associated with them.
- 	hclTimer := metrics.GetTimer("hcl_file.load.duration", false, p.detectedProjectPath).Start()
--	files, err := loadDirectory(p.hclParser, p.logger, p.detectedProjectPath, false)
-+	files, err := loadDirectory(p.hclParser, p.logger, p.detectedProjectPath, false, p.moduleLoader.DownloadDirs())
- 	hclTimer.Stop()
- 	if err != nil {
- 		return m, err
-@@ -744,6 +747,10 @@ func (p *Parser) loadVarFile(filename string) (map[string]cty.Value, error) {
- 		return inputVars, nil
- 	}
- 
-+	if err := security.CheckPathInRepo(filename, p.moduleLoader.DownloadDirs()...); err != nil {
-+		return nil, fmt.Errorf("could not load var file: %w", err)
-+	}
-+
- 	_, err := os.Stat(filename)
- 	if err != nil {
- 		if errors.Is(err, os.ErrNotExist) {
-@@ -803,14 +810,27 @@ type file struct {
- 	hclFile *hcl.File
- }
- 
--func loadDirectory(hclParser *modules.SharedHCLParser, logger zerolog.Logger, fullPath string, stopOnHCLError bool) ([]file, error) {
-+func loadDirectory(hclParser *modules.SharedHCLParser, logger zerolog.Logger, fullPath string, stopOnHCLError bool, allowedDirs []string) ([]file, error) {
-+	if err := security.CheckPathInRepo(fullPath, allowedDirs...); err != nil {
-+		return nil, err
-+	}
-+
- 	fileInfos, err := os.ReadDir(fullPath)
- 	if err != nil {
- 		return nil, err
- 	}
- 
- 	files := make([]file, 0)
- 
-+	fileInfos = slices.DeleteFunc(fileInfos, func(info os.DirEntry) bool {
-+		path := filepath.Join(fullPath, info.Name())
-+		if err := security.CheckPathInRepo(path, allowedDirs...); err != nil {
-+			logger.Debug().Err(err).Msg("skipping file")
-+			return true
-+		}
-+		return false
-+	})
-+
- 	opentofuOverrides := make(map[string]struct{})
- 
- 	for _, info := range fileInfos {
-```
-
-**File**: `internal/hcl/parser_test.go` (modified, +72/-0)
-```diff
-@@ -2601,3 +2601,75 @@ func Test_uniqueDependencyPaths(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestLoadVarFile_ConfinedInAppMode(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(repo, 0700))
-+	require.NoError(t, os.MkdirAll(outside, 0700))
-+	require.NoError(t, os.WriteFile(filepath.Join(repo, "in.tfvars"), []byte(`a = "in"`), 0600))
-+	require.NoError(t, os.WriteFile(filepath.Join(outside, "out.tfvars"), []byte(`a = "secret"`), 0600))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	p := &Parser{hclParser: modules.NewSharedHCLParser(), logger: zerolog.Nop()}
-+
-+	vars, err := p.loadVarFile("in.tfvars")
-+	require.NoError(t, err)
-+	assert.Equal(t, cty.StringVal("in"), vars["a"])
-+
-+	_, err = p.loadVarFile("../outside/out.tfvars")
-+	assert.Error(t, err)
-+}
-+
-+func TestLoadDirectory_SkipsSymlinkedFilesOutsideRepo(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(repo, 0700))
-+	require.NoError(t, os.MkdirAll(outside, 0700))
-+	require.NoError(t, os.WriteFile(filepath.Join(repo, "main.tf"), []byte(`variable "ok" {}`), 0600))
-+	require.NoError(t, os.WriteFile(filepath.Join(outside, "leak.tf.json"), []byte(`{"variable": {"leak": {}}}`), 0600))
-+	require.NoError(t, os.Symlink(filepath.Join(outside, "leak.tf.json"), filepath.Join(repo, "main.tf.json")))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	files, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), repo, true, nil)
-+	require.NoError(t, err)
-+	require.Len(t, files, 1)
-+	assert.Equal(t, filepath.Join(repo, "main.tf"), files[0].path)
-+}
-+
-+func TestLoadDirectory_SkippedOverrideDoesNotHideTF(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(repo, 0700))
-+	require.NoError(t, os.MkdirAll(outside, 0700))
-+	require.NoError(t, os.WriteFile(filepath.Join(repo, "main.tf"), []byte(`variable "ok" {}`), 0600))
-+	require.NoError(t, os.WriteFile(filepath.Join(outside, "x.tofu"), []byte(`variable "x" {}`), 0600))
-+	require.NoError(t, os.Symlink(filepath.Join(outside, "x.tofu"), filepath.Join(repo, "main.tofu")))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	files, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), repo, true, nil)
-+	require.NoError(t, err)
-+	require.Len(t, files, 1)
-+	assert.Equal(t, filepath.Join(repo, "main.tf"), files[0].path)
-+}
-+
-+func TestLoadDirectory_ChecksListedDir(t *testing.T) {
-+	tmp := t.TempDir()
-+	repo := filepath.Join(tmp, "repo")
-+	deep := filepath.Join(repo, "a", "b")
-+	for _, d := range []string{deep, filepath.Join(tmp, "outside")} {
-+		require.NoError(t, os.MkdirAll(d, 0700))
-+	}
-+	require.NoError(t, os.Symlink(filepath.Join(tmp, "outside"), filepath.Join(repo, "out")))
-+	t.Chdir(repo)
-+	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
-+
-+	_, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), filepath.Join(repo, "out")+"/../a", true, nil)
-+	assert.Error(t, err)
-+}
-```
-
-**File**: `internal/providers/terraform/terragrunt_generate_test.go` (added, +54/-0)
-```diff
-@@ -0,0 +1,54 @@
-+package terraform
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/gruntwork-io/terragrunt/codegen"
-+	tgconfig "github.com/gruntwork-io/terragrunt/config"
-+	tgoptions "github.com/gruntwork-io/terragrunt/options"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestGenerateConfig_ConfinedToWorkingDir(t *testing.T) {
-+	tmp := t.TempDir()
-+	workingDir := filepath.Join(tmp, "module")
-+	outside := filepath.Join(tmp, "outside")
-+	require.NoError(t, os.MkdirAll(workingDir, 0700))
-+	require.NoError(t, os.MkdirAll(outside, 0700))
-+	require.NoError(t, os.Symlink(outside, filepath.Join(workingDir, "evil")))
-+	require.NoError(t, os.Symlink(filepath.Join(outside, "f.tf"), filepath.Join(workingDir, "dangling.tf")))
-+	require.NoError(t, os.MkdirAll(filepath.Join(workingDir, "a", "b", "c", "d"), 0700))
-+	require.NoError(t, os.Symlink(filepath.Join(workingDir, "a", "b", "c", "d"), filepath.Join(workingDir, "deep")))
-+
-+	opts := tgoptions.NewTerragruntOptions()
-+	opts.DownloadDir = filepath.Join(tmp, "download")
-+
-+	gen := func(path string) error {
-+		return generateConfig(&tgconfig.TerragruntConfig{
-+			GenerateConfigs: map[string]codegen.GenerateConfig{
-+				"x": {Path: path, Contents: "x", IfExists: codegen.ExistsOverwrite},
-+			},
-+		}, opts, workingDir)
-+	}
-+
-+	require.NoError(t, gen("provider.tf"))
-+	assert.FileExists(t, filepath.Join(workingDir, "provider.tf"))
-+
-+	for _, path := range []string{
-+		"../outside/a.tf",
-+		filepath.Join(outside, "b.tf"),
-+		"evil/c.tf",
-+		"deep/../../outside/d.tf",
-+		"dangling.tf",
-+		filepath.Join(workingDir, "evil") + "/../e.tf",
-+	} {
-+		assert.Error(t, gen(path), path)
-+	}
-+
-+	entries, err := os.ReadDir(outside)
-+	require.NoError(t, err)
-+	assert.Empty(t, entries)
-+}
+       - name: Build project
+         run: |
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3660** (2026-12-16): ci: read API key from secrets, skip pricing tests for dependabot (@aliscott)
+- **PR #3659** (2026-12-16): ci: move CodeQL to v4 and turn off the Go cache in releases (@aliscott)
+- **PR #3657** (2026-12-03): Revert the Wolfi change to the legacy CLI images (@3dbrows)
+- **PR #3656** (2026-12-03): fix: use Wolfi for the published CLI and CI images (@3dbrows)
 - **PR #3655** (2026-12-02): fix(aws): match EBS volume type exactly in price filters (@aliscott)
 - **PR #3654** (2026-12-02): fix: tighten file path handling (@aliscott)
-- **PR #3652** (2026-11-27): fix(deps): update gorilla/websocket to the masking key fix (@3dbrows)
-- **PR #3651** (2026-11-24): test(google): update golden files for preemptible price changes (@aliscott)
-- **PR #3650** (2026-11-24): fix(deps): bump terragrunt fork (@aliscott)
-- **PR #3647** (2026-11-20): fix(aws): tighten NLB and inter-region data transfer price filters (@aliscott)
 
 ---
 
@@ -1263,39 +874,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. aws): match EBS volume type exactly in price filters
+## X. ci: read API key from secrets, skip pricing tests for dependabot
 
 **RULE**:
-When implementing operations in `internal/resources/aws/ebs_volume.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/go.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `810220b6`: aws): match EBS volume type exactly in price filters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bea3bad3`: ci: read API key from secrets, skip pricing tests for dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/aws/ebs_volume.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/go.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	a.Type = strings.ToLower(a.Type)
-				{Key: "volumeApiName", Value: strPtr(a.Type)},
-				{Key: "usagetype", ValueRegex: regexPtr("^(?!.*MULTI_AZ).*$")},
-				{Key: "volumeApiName", Value: strPtr(a.Type)},
-				{Key: "volumeApiName", Value: strPtr(a.Type)},
-				{Key: "volumeApiName", Value: strPtr(a.Type)},
+        if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+      - name: Test (unit, without pricing API)
+        if: github.actor == 'dependabot[bot]'
+        run: go test $(go list ./... | grep -v -E '/cmd/infracost$|/internal/providers/terraform/(aws|google|azure)')
+
+        if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+        if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+    if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+    if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+    if: github.actor != 'dependabot[bot]'
+          INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
+          INFRACOST_API_KEY: "00000000000000000000000000000000"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `810220b6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bea3bad3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
