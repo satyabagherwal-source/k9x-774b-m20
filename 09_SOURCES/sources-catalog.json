@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "a57b0337",
+    "sourceVersion": "5d4b1dc8",
     "license": "Apache-2.0",
-    "contentHash": "6531ace617e320725b1b79781f685faa380b8c6192bbc3c92ac5c7307eef9d4f",
-    "lastHarvestedAt": "2026-12-17T17:24:37.835Z",
+    "contentHash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
+    "lastHarvestedAt": "2026-12-17T23:15:56.038Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "35876b53",
+    "sourceVersion": "d036a892",
     "license": "Apache-2.0",
-    "contentHash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
-    "lastHarvestedAt": "2026-12-16T20:31:48.273Z",
+    "contentHash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
+    "lastHarvestedAt": "2026-12-17T23:15:48.545Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "1695f815",
+    "sourceVersion": "084bb611",
     "license": "MIT",
-    "contentHash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
-    "lastHarvestedAt": "2026-12-16T18:01:28.909Z",
+    "contentHash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
+    "lastHarvestedAt": "2026-12-17T23:15:54.693Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -13455,8 +13455,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
     "sourceVersion": "hf-thinkingmachines-tml-d24-varloop-research",
     "license": "Open-Source",
-    "contentHash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
-    "lastHarvestedAt": "2026-12-09T17:19:16.417Z",
+    "contentHash": "b27faf47559d75359eddcd7f0074060f9c78232a6eac7e9f9865bbc86f2e7fcd",
+    "lastHarvestedAt": "2026-12-17T23:15:39.462Z",
     "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research"
   },
   "withcoral-coral": {

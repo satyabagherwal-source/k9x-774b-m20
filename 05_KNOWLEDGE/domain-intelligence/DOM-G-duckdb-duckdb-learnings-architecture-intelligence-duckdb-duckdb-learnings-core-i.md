@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T10:14:47.827Z",
+  "timestamp": "2026-12-17T23:16:02.791Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T10:14:47.827Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:16:02.791Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `4c173439`  
+> **Source Version**: `084bb611`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T10:10:17.844Z  
+> **Timestamp**: 2026-12-17T23:15:53.178Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T10:10:17.671Z  
+> **Harvest Timestamp**: 2026-12-17T23:15:53.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43965 stars
+- **Stars / Engagement**: 44072 stars
 
 ---
 
@@ -1697,9 +1697,14 @@ struct MedianAbsoluteDeviationOperation : QuantileOperation {
 #include "duckdb/common/operator/comparison_operators.hpp"
 #include "duckdb/common/owning_string_map.hpp"
 #include "duckdb/common/smaller_binary.hpp"
+#include "duckdb/common/type_visitor.hpp"
 #include "duckdb/common/types/column/column_data_collection.hpp"
 #include "duckdb/common/types/sql_value_map.hpp"
+#include "duckdb/common/vector/array_vector.hpp"
+#include "duckdb/common/vector/list_vector.hpp"
+#include "duckdb/common/vector/struct_vector.hpp"
 #include "duckdb/common/vector/vector_iterator.hpp"
+#include "duckdb/common/vector_operations/vector_operations.hpp"
 #include "duckdb/common/uhugeint.hpp"
 #include "duckdb/function/aggregate/sort_key_helpers.hpp"
 #include "duckdb/function/create_sort_key.hpp"
@@ -1960,14 +1965,7 @@ struct ModeState {
 
 	void ModeAdd(idx_t row, AggregateInputData &aggr_input_data) {
 		const auto &key = GetCell(row);
-		auto &attr = TYPE_OP::GetOrCreate(*frequency_map, key, *window_arena);
-		auto new_count = (attr.count += 1);
-		nonzero += size_t(new_count == 1);
-		if (new_count > count) {
-			valid = true;
-			count = new_count;
-			Update(key, aggr_input_data);
-		} else if (new_coun
+		auto &attr =
 ```
 
 
@@ -1976,11 +1974,14 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30388** (2026-12-15): **Honor collations in DISTINCT window aggregates**
-  *Symptoms*: ## Summary  `list(DISTINCT s) OVER ()` returned two values for `'A'` and `'a'` under `COLLATE NOCASE`, while the grouped aggregate returned one. Windowed DISTINCT now compares collation keys and keeps the original value in the result. The self-join rewrite keeps these aggregates in the window executor when they need separate comparison keys.  Fixes #30322.  ## Verification  The regression failed before the fix and passed after rebuilding on Windows. Ten targeted SQL test suites passed, including the window DISTINCT, streaming, collation, and self-join tests. Local verification used base commit `bdceff3c`. 
+- **Issue #30513** (2026-12-17): **Report a failed allocation while writing JSON as out of memory**
+  *Symptoms*: Report a failed allocation while writing JSON as out of memory, not as `Serialization Error: Failed to write JSON string: memory allocation failed`.  <details><summary>Details</summary>  - Every exception message is built with `JSONWriter` (`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap runs out, the `OutOfMemoryException` being constructed can fail to allocate its own JSON. `JSONWriter::ToString` then threw a `SerializationException`, which replaced the out-of-memory error. - `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc` when yyjson fails to allocate, as `JSONValue::ToString` and `JSONDocument::TryParse` already do. `ErrorData` reports `std::bad_alloc` as `Out of Memory Error: Allocation failure`. - yyjson's builders return null when an allocation fails and its add functions then do nothing, so a failed allocation could also silently drop keys from the message. The builders now check for null too. - Seen in `Linux Release (musl, arm64)` on #30396 and #30447: `tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT 42]` exited with that Serialization Error instead of `Out of Memory`. - Testing: there is no new deterministic test, because a failure inside the JSON writer depends on the allocator (it reproduces with musl's malloc under `RLIMIT_AS`, not on glibc here). `test_address_space_limit.py` is the coverage. The file compiles with `-Werror`.  </details> 
 
-- **Issue #30386** (2026-12-15): **Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max**
-  *Symptoms*: Fixes #28551 (rebased follow-up to #28554, which was closed by the stale bot, updated for the `CollationType` signature in `MinMaxUsesCollation`).  ### Problem `MinMaxUsesCollation` in `src/function/aggregate/distributive/minmax.cpp` unconditionally returned `true` for all `STRUCT`, `LIST`, and `ARRAY` types regardless of whether their child types actually use collation. As a result, `BindMinMax` and `MinMaxNBind` called `arguments[0]->Copy()` even on uncollated nested expressions containing a subquery (e.g., `SELECT min((SELECT [1]))` or `SELECT max((SELECT {'k': x}))`), throwing `INTERNAL Error: Cannot copy BoundSubqueryExpression`.  ### Solution - Make `MinMaxUsesCollation` recursively inspect child types of unaliased `STRUCT`, `TUPLE`, `LIST`, and `ARRAY` types (preserving `CollationType` propagation) so uncollated nested types return `false` without cloning the bound argument. - Add regression tests in `test/sql/aggregate/aggregates/test_minmax_subquery_collation.test`.
+- **Issue #30504** (2026-12-17): **C API v2: logical_type_get_alias**
+  *Symptoms*: logical_type_get_name returns the alias of a type when it has one and the canonical name of its id otherwise, so a reader cannot tell an aliased type from a plain one: INTEGER and an alias spelled INTEGER give the same answer, and for parameterised types the name alone does not say which of the two it is. Anything that treats aliased types differently, as the box renderer does for the header of a column and for JSON, had to guess.  logical_type_get_alias borrows the alias, and gives the empty view for a type without one.  Alternative: an extra out-parameter on logical_type_get_name saying whether the returned name is an alias, unsure what's preferred (like extra function vs churn)
+  **Post-Mortem & Fix Analysis**:
+  > I dont think we want this - we want to move towards all types being qualified/having a canonical name, so you cant alias a type as INTEGER, as there is already a INTEGER defined in the system catalog (the built in type).
+  > The need behind this is the box renderer, once it reads results through the C API. It treats a column differently when its type is an alias: the header shows the alias in lower case, and a JSON column (an alias over VARCHAR) gets JSON highlighting and pretty-printing where a plain VARCHAR does not. logical_type_get_name returns "JSON" for one and "VARCHAR" for the other, so that case can be told apart by comparing with the id's name. But that stops working for types whose name does not follow from the id alone, and it is a guess rather than an answer.  I agree an alias spelled like a built-in name should not exist; that test case is a bit random and can go.  If the direction is canonical, qualified type names, what would be the intended way for a C API client to ask "is this a user or extension type on top of a built-in one, and what is it called"? That is the inverse direction: not from a name to a type, but from a type back to whether it was named, and as what.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1997,801 +1998,527 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8d5ba44c` (2026-12-14)
-**Commit Message**: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER (#30269)
+### Incident Patch 1: `c56b6edb` (2026-12-17)
+**Commit Message**: Fix use-after-free when a checkpoint task fails while packing partial blocks (#28847)
 
-Hi team, in the current implementation,
-[`DependencyManager::AlterObject`](https://github.com/duckdb/duckdb/blob/3b0e3274be8ab4a2d651664a90259d6ec9644765/src/catalog/dependency_manager.cpp#L738-L837)
-treats every `ALTER` like a rename, unconditionally scanning and
-rebuilding all incoming dependent edges even when the object's identity
-(`old_info == new_info`) has not changed. This makes in-place `ALTER`s
-(e.g., `COMMENT ON`, `SET DEFAULT`, `ADD COLUMN`) $O(D)$ in the number
-of dependents, and turns creating or dropping $N$ foreign-key child
-tables on the same parent into $O(N^2)$ catalog work.
+Fixes: #28387
 
-In this PR, we add a fast path for in-place alters (`old_info ==
-new_info`): we skip `ScanDependents` when dependents are allowed, return
-in $O(1)$ if outgoing dependencies are unchanged, and otherwise replace
-only outgoing non-ownership edges while leaving incoming and `OWNED BY`
-edges untouched.
+## Root cause and fix
 
-Background
+A failed `CHECKPOINT` on an in-memory database crashed in
+`PartialBlock::Flush` instead of reporting the out of memory error. The
+shared `PartialBlockManager`keeps bare references
+(reference<BlockPackable>) to the segments still pending in partially
+filled blocks. When a task fails (here: out of memory while packing a
+segment) it unwinds and destroys its ColumnCheckpointState, which frees
+the segments it had already written, but the references stay in the
+manager, so another task that flushes one of those partial blocks later
+calls `Finalize` on freed memory.
+The fix drops the pending partial blocks in `~ColumnCheckpointState`
+when an exception is unwinding, so a freed segment is never still
+referenced by a pending block. This clears the whole checkpoint's
+pending blocks — other tasks', and other tables' — which is sound
+because a failed checkpoint discards all of its output. ClearBlocks now
+takes partial_block_lock: it may run concurrently with Write, but not
+with FlushPartialBlocks or Merge.
 
-**Before (`main`, `3b0e3274be8`)**
+`FlushSegmentInternal()` hands the segment to the result column b
 
-```
-DependencyManager::AlterObject(old_obj, new_obj, alter_info)   [old_info == new_info, D incoming dependents]
-  -> ScanDependents(old_info)       
-
-**File**: `src/catalog/dependency_manager.cpp` (modified, +62/-55)
+**File**: `src/include/duckdb/storage/partial_block_manager.hpp` (modified, +1/-0)
 ```diff
-@@ -735,6 +735,26 @@ void DependencyManager::ReorderEntries(catalog_entry_vector_t &entries, CatalogT
- 	entries = reordered;
+@@ -45,6 +45,7 @@ class PartialBlockManager {
+ 
+ public:
+ 	//! Discard pending blocks without writing or finalizing; already flushed blocks are unaffected.
++	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
+ 	void ClearBlocks();
+ 
+ 	//! Absorb other's pending blocks, leaving it empty on success; may flush and finalize packables.
+```
+
+**File**: `src/storage/partial_block_manager.cpp` (modified, +1/-0)
+```diff
+@@ -295,6 +295,7 @@ void PartialBlockManager::Merge(Context &context, PartialBlockManager &other) {
  }
  
-+// Returns whether this alter is permitted when other catalog entries depend on the target object.
-+static bool AlterAllowsDependents(const AlterInfo &alter_info) {
-+	switch (alter_info.type) {
-+	case AlterType::ALTER_TABLE:
-+		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
-+		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
-+		case AlterTableType::ADD_COLUMN:
-+		case AlterTableType::SET_DEFAULT:
-+			return true;
-+		default:
-+			return false;
-+		}
-+	case AlterType::SET_COLUMN_COMMENT:
-+	case AlterType::SET_COMMENT:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry &old_obj, CatalogEntry &new_obj,
-                                     AlterInfo &alter_info) {
- 	if (IsSystemEntry(new_obj)) {
-@@ -745,64 +765,55 @@ void DependencyManager::AlterObject(CatalogTransaction transaction, CatalogEntry
+ void PartialBlockManager::ClearBlocks() {
++	unique_lock<mutex> lock(partial_block_lock);
+ 	partially_filled_blocks.clear();
+ }
  
- 	const auto old_info = GetLookupProperties(old_obj);
- 	const auto new_info = GetLookupProperties(new_obj);
-+	const bool identity_changed = !(old_info == new_info);
-+	const bool allows_dependents = AlterAllowsDependents(alter_info);
- 
- 	vector<DependencyInfo> dependencies;
--	// Other entries that depend on us
--	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
--		// It makes no sense to have a schema depend on anything
--		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
--
--		bool disallow_alter = true;
--		switch (alter_info.type) {
--		case AlterType::ALTER_TABLE: {
--			auto &alter_table = alter_info.Cast<AlterTableInfo>();
--			switch (alter_table.alter_table_type) {
--			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
--				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
--				// present either adding or removing a reference to the referenced primary key table
--				disallow_alter = false;
--				break;
--			}
--			case AlterTableType::ADD_COLUMN:
--			case AlterTableType::SET_DEFAULT: {
--				disallow_alter = false;
--				break;
--			}
--			default:
--				break;
--			}
--			break;
--		}
--		case AlterType::SET_COLUMN_COMMENT:
--		case AlterType::SET_COMMENT: {
--			disallow_alter = false;
--			break;
--		}
--		default:
--			break;
--		}
-+	if (identity_changed || !allows_dependents) {
-+		const bool renames_owning_table =
-+		    alter_info.type == AlterType::ALTER_TABLE &&
-+		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-+		// Other entries that depend on us
-+		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-+			// It makes no sense to have a schema depend on anything
-+			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
- 
--		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
--		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
--		if (dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY && !dep.Dependent().flags.IsAlterBlocking() &&
--		    !renames_owning_table) {
- 			// a trigger does not prevent altering the table it is defined on unless its body reads from it too
- 			// or the table is being renamed (its stored identity is keyed on the table's name)
--			disallow_alter = false;
--		}
--		if (disallow_alter) {
--			throw DependencyException("Cannot alter entry %s because there are entries that "
--			                          "depend on it.",
--			                          old_obj.name);
--		}
-+			const bool exempt_trigger = dep.EntryInfo().type == CatalogType::TRIGGER_ENTRY &&
-+			                            !dep.Dependent().flags.IsAlterBlocking() && !renames_owning_table;
-+			if (!allows_dependents && !exempt_trigger) {
-+				throw DependencyException("Cannot alter entry %s because there are entries that "
-+				                          "depend on it.",
-+				                          old_obj.name);
-+			}
-+			if (identity_changed) {
-+				auto dep_info = DependencyInfo::FromDependent(dep);
-+				dep_info.subject.entry = new_info;
-+				dependencies.emplace_back(dep_info);
-+			}
-+		});
-+	}
- 
--		auto dep_info = DependencyInfo::FromDependent(dep);
--		dep_info.subject.entry = new_info;
--		dependencies.emplace_back(dep_info);
--	});
-+	bool has_new_dependencies = alter_info.new_dependencies.get();
-+	if (!identity_changed) {
-+		if (has_new_dependencies) {
-+			// Only outgoing non-ownership dependencies changed; keep incoming and ownership edges intact
-+			vector<DependencyInfo> to_remove;
-+			ScanSubjects(transaction, old_info, [&](DependencyEntry &dep) {
-+				if (!dep.Subject().flags.IsOwnership()) {
-+					to_remove.push_back(DependencyInfo::FromSubject(dep));
-+				}
-+			});
-+			for (auto &dep : to_remove) {
-+				RemoveDependency(transaction, dep);
-+			}
-+			CreateDependencies(transaction, new_obj, *alter_info.new_dependencies);
-+		}
-+		return;
-+	}
- 
- 	// Keep old dependencies
--	bool has_new_dependencies = alte
 ```
 
-**File**: `test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test` (added, +212/-0)
+**File**: `src/storage/table/column_checkpoint_state.cpp` (modified, +20/-13)
 ```diff
-@@ -0,0 +1,212 @@
-+# name: test/sql/catalog/dependencies/alter_in_place_preserves_dependencies.test
-+# description: In-place ALTERs preserve incoming dependencies while updating outgoing dependencies
-+# group: [dependencies]
+@@ -1,4 +1,5 @@
+ #include "duckdb/storage/block.hpp"
++#include "duckdb/common/exception.hpp"
+ #include "duckdb/storage/table/column_data.hpp"
+ #include "duckdb/storage/table/column_checkpoint_state.hpp"
+ #include "duckdb/storage/table/column_segment.hpp"
+@@ -14,6 +15,10 @@ ColumnCheckpointState::ColumnCheckpointState(const RowGroup &row_group, ColumnDa
+ }
+ 
+ ColumnCheckpointState::~ColumnCheckpointState() {
++	if (Exception::UncaughtException()) {
++		// a failed checkpoint or optimistic write discards all output, so this drops every pending block
++		partial_block_manager.ClearBlocks();
++	}
+ }
+ 
+ unique_ptr<BaseStatistics> ColumnCheckpointState::GetStatistics() {
+@@ -58,50 +63,52 @@ void ColumnCheckpointState::FlushSegmentInternal(unique_ptr<ColumnSegment> segme
+ 		return;
+ 	} // LCOV_EXCL_STOP
+ 	auto byte_size = NumericCast<uint32_t>(segment_size);
+-	segment->SetByteSize(byte_size);
++
++	// the result column owns the segment before a pending partial block can refer to it
++	auto &result_segment = *segment;
++	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
++	result_segment.SetByteSize(byte_size);
+ 
+ 	// Merge the segment statistics into the global statistics.
+-	global_stats->Merge(segment->GetStats());
++	global_stats->Merge(result_segment.GetStats());
+ 
+ 	BlockPointer block_ptr;
+ 
+-	if (segment->GetStats().IsConstant()) {
++	if (result_segment.GetStats().IsConstant()) {
+ 		// Constant block.
+-		segment->ConvertToPersistentConstant();
++		result_segment.ConvertToPersistentConstant();
+ 	} else if (segment_size != 0) {
+ 		// Non-constant block with data that has to go to disk.
+ 		auto &db = original_column.GetDatabase();
+ 		auto &buffer_manager = BufferManager::GetBufferManager(db);
+-		auto source = buffer_manager.Pin(segment->GetBlockHandle());
++		auto source = buffer_manager.Pin(result_segment.GetBlockHandle());
+ 
+-		if (auto new_block_ptr = partial_block_manager.Write(context, *segment, std::move(source), byte_size)) {
++		if (auto new_block_ptr = partial_block_manager.Write(context, result_segment, std::move(source), byte_size)) {
+ 			block_ptr = *new_block_ptr;
+ 		};
+ 	} else {
+ 		// Empty segment, which does not have to go to disk.
+ 		// We still need to change its type to persistent, because we need to write its metadata.
+-		segment->SetSegmentType(ColumnSegmentType::PERSISTENT);
+-		segment->GetBlockHandle().reset();
++		result_segment.SetSegmentType(ColumnSegmentType::PERSISTENT);
++		result_segment.GetBlockHandle().reset();
+ 	}
+ 
+ 	// construct the data pointer
+-	DataPointer data_pointer(segment->GetStats().Copy());
++	DataPointer data_pointer(result_segment.GetStats().Copy());
+ 	data_pointer.block_pointer = block_ptr;
+ 	data_pointer.row_start = 0;
+ 	if (!data_pointers.empty()) {
+ 		auto &last_pointer = data_pointers.back();
+ 		data_pointer.row_start = last_pointer.row_start + last_pointer.tuple_count;
+ 	}
+ 	data_pointer.tuple_count = tuple_count;
+-	auto &compression_function = segment->GetCompressionFunction();
++	auto &compression_function = result_segment.GetCompressionFunction();
+ 	data_pointer.compression_type = compression_function.type;
+ 	data_pointer.byte_size = byte_size;
+ 	if (compression_function.serialize_state) {
+-		data_pointer.segment_state = compression_function.serialize_state(*segment);
++		data_pointer.segment_state = compression_function.serialize_state(result_segment);
+ 	}
+ 
+-	// append the segment to the new segment tree
+-	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
+ 	data_pointers.push_back(std::move(data_pointer));
+ }
+ 
+```
+
+**File**: `test/configs/encryption.json` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@
+     {
+       "reason": "Requires in-memory storage: persistent blocks can be evicted without a temporary directory.",
+       "paths": [
++        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test",
+         "test/sql/storage/evict_unpinned_without_temp_directory.test",
+         "test/sql/transactions/test_commit_cleanup_oom.test",
+         "test/sql/transactions/test_commit_cleanup_oom_index_retry.test"
+```
+
+**File**: `test/configs/one_schema_per_test.json` (modified, +6/-0)
+```diff
+@@ -142,6 +142,12 @@
+         "test/optimizer/filter_pushdown/existing_scan_filters.test",
+         "test/sql/unnest/unnest_constant_reference_types.test"
+       ]
++    },
++    {
++      "reason": "Requires in-memory storage: this config attaches a persistent database, whose blocks are evicted instead of running out of memory",
++      "paths": [
++        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test"
++      ]
+     }
+   ]
+ }
+```
+
+**File**: `test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++# name: test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test
++# description: An in-memory checkpoint that runs out of memory reports the error instead of crashing
++# group: [checkpoint]
 +
 +require skip_reload
 +
++# a persistent database can evict blocks instead of running out of memory
++require noforcestorage
++
++# parallel checkpoint tasks share one partial block manager
 +statement ok
-+SET enable_view_dependencies = true;
++SET threads = 16
 +
 +statement ok
-+CREATE SCHEMA s;
++SET temp_directory = ''
++
++# avoid automatic checkpoints while inserting (the test harness defaults checkpoint_wal_size to 0)
++statement ok
++SET checkpoint_threshold = '1TB'
 +
 +statement ok
-+CREATE SEQUENCE s.seq1;
++SET memory_limit = '49MB'
 +
 +statement ok
-+CREATE SEQUENCE s.seq2;
++CREATE TABLE t (id BIGINT, s VARCHAR)
++
++# 260k rows / 3 row groups: several checkpoint tasks run in parallel
++loop i 0 13
 +
 +statement ok
-+CREATE SEQUENCE s.seq3;
++INSERT INTO t SELECT range, md5(range::VARCHAR) || repeat('y', 100) FROM range(20000)
 +
-+statement ok
-+CREATE TABLE s.parent (id INTEGER PRIMARY KEY, v INTEGER DEFAULT nextval('s.seq1'));
++endloop
 +
-+statement ok
-+CREATE TABLE s.c1 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+CREATE TABLE s.c2 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+CREATE VIEW s.v AS SELECT id, v FROM s.parent;
-+
-+# COMMENT ON TABLE (no new_dependencies) and COMMENT ON COLUMN (new_dependencies) preserve all edges
-+statement ok
-+COMMENT ON TABLE s.parent IS 'parent table';
-+
-+statement ok
-+COMMENT ON COLUMN s.parent.v IS 'value column';
-+
-+statement error
-+ALTER TABLE s.parent RENAME TO parent_renamed;
++query I
++SELECT count(*) FROM t
 +----
-+Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
++260000
 +
++# under memory pressure either a block or a buffer allocation fails first
 +statement error
-+DROP SEQUENCE s.seq1;
++CHECKPOINT
 +----
-+Cannot drop entry "seq1" because there are entries that depend on it.
-+
-+# SET DEFAULT, ADD COLUMN, and FK create/drop update outgoing edges without disturbing incoming edges
-+statement ok
-+ALTER TABLE s.parent ALTER COLUMN v SET DEFAULT nextval('s.seq2');
-+
-+statement ok
-+DROP SEQUENCE s.seq1;
-+
-+statement ok
-+ALTER TABLE s.parent ADD COLUMN extra INTEGER DEFAULT nextval('s.seq3');
-+
-+statement ok
-+CREATE TABLE s.c3 (pid INTEGER, FOREIGN KEY (pid) REFERENCES s.parent(id));
-+
-+statement ok
-+DROP TABLE s.c1;
-+
-+# Rolling back an in-place ALTER restores removed outgoing edges and keeps incoming edges
-+statement ok
-+BEGIN TRANSACTION;
-+
-+statement ok
-+ALTER TABLE s.parent ALTER COLUMN v DROP DEFAULT;
-+
-+statement ok
-+DROP SEQUENCE s.seq2;
-+
-+statement ok
-+ROLLBACK;
-+
-+statement error
-+DROP SEQUENCE s.seq2;
-+----
-+Cannot drop entry "seq2" because there are entries that depend on it.
-+
-+statement error
-+DROP SEQUENCE s.seq3;
-+----
-+Cannot drop entry "seq3" because there are entries that depend on it.
-+
-+# Dropping FK children leaves the view dependency blocking DROP and RENAME
-+statement ok
-+DROP TABLE s.c2;
-+
-+statement ok
-+DROP TABLE s.c3;
-+
-+statement error
-+DROP TABLE s.parent;
-+----
-+Dependency Error: Cannot drop entry "parent" because there are entries that depend on it.
-+
-+statement error
-+ALTER TABLE s.parent RENAME TO parent_renamed;
-+----
-+Dependency Error: Cannot alter entry "parent" because there are entries that depend on it.
-+
-+# Once all dependents are dropped, RENAME TABLE re-links outgoing dependencies to the new name
-+statement ok
-+DROP VIEW s.v;
-+
-+statement ok
-+ALTER TABLE s.parent RENAME TO parent_renamed;
-+
-+statement error
-+DROP SEQUENCE s.seq2;
-+----
-+table "parent_renamed" depends on sequence "seq2".
-+
-+statement error
-+DROP SEQUENCE s.seq3;
-+----
-+table "parent_renamed" depends on sequence "seq3".
-+
-+statement error
-+DROP SCHEMA s;
-+----
-+Cannot drop entry "s" because there are entries that depend on it.
-+
-+statement ok
-+DROP TABLE s.parent_renamed;
-+
-+statement ok
-+DROP SEQUENCE s.seq2;
-+
-+statement ok
-+DROP SEQUENCE s.seq3;
-+
-+statement ok
-+DROP SCHEMA s;
-+
-+# Concurrent in-place ALTER does not conflict with dropping a dependent view
-+statement ok
-+CREATE TABLE conc_t (i INTEGER);
-+
-+statement ok
-+CREATE VIEW conc_v AS SELECT i FROM conc_t;
-+
-+statement ok con1
-+BEGIN;
-+
-+statement ok con2
-+BEGIN;
-+
-+statement ok con1
-+COMMENT ON TABLE conc_t IS 'x';
-+
-+statement ok con2
-+DROP VIEW conc_v;
-+
-+statement ok con1
-+COMMIT;
-+
-+statement ok con2
-+COMMIT;
-+
-+statement ok
-+DROP TABLE conc_t;
-+
-+# Concurrent in-place ALTER with outgoing-edge replacement does not conflict with dropping a dependent view
-+statement ok
-+CREATE SEQUENCE conc_old_seq;
-+
-+statement ok
-+CREATE SEQUENCE conc_new_seq;
-+
-+statement ok
-+CREATE TABLE conc_t2 (i INTEGER DEFAULT nextval('conc_old_seq'));
-+
-+statement ok
-+CREATE VIEW conc_v2 AS SELECT i FROM conc_t2;
-+
-+statement ok con1
-+BEGIN;
-+
-+statement ok con2
-+BEGIN;
-+
-+statement ok con1
-+ALTER TABLE conc_t2 ALTER COLUMN i SET DEFAULT nextval('conc_new_seq');
-+
-+statement ok con2
-+DROP VIEW conc_v2;
-+
-+statement ok con1
-+COMMIT;
-+
-+statement ok con2
-+COMMIT;
-+
-+statement ok
-+DROP SEQUENCE conc_old_seq;
-+
-+statement error
-+DROP SEQUENCE conc_new_seq;
-+----
-+table "conc_t2" depends on sequence "conc_new_seq".
-+
-+statement ok
-+DROP TABLE conc_t2;
-+
-+statement ok
-+DROP SEQUENCE conc_new_seq;
-```
-
-**File**: `test/sql/catalog/dependencies/test_alter_dependency_ownership.test` (modified, +49/-0)
-```diff
-@@ -536,3 +536,52 @@ statement error
- SELECT nextval('sequence4');
- ----
- Catalog Error: Sequence with name sequence4 does not exist!
-+
-+##TEST: In-place ALTERs preserve ownership and incoming edges while updating outgoing dependencies
-+statement ok
-+CREATE SEQUENCE sequence1;
-+
-+statement ok
-+CREATE SEQUENCE sequence2;
-+
-+statement ok
-+CREATE TABLE tablename (id integer PRIMARY KEY, colname integer DEFAULT nextval('sequence2'));
-+
-+statement ok
-+ALTER SEQUENCE sequence1 OWNED BY tablename;
-+
-+statement ok
-+CREATE TABLE child_table (pid integer, FOREIGN KEY (pid) REFERENCES tablename(id));
-+
-+statement ok
-+COMMENT ON TABLE tablename IS 'owned table';
-+
-+statement ok
-+COMMENT ON COLUMN tablename.colname IS 'owned col';
-+
-+statement ok
-+ALTER TABLE tablename ALTER COLUMN colname DROP DEFAULT;
-+
-+statement ok
-+DROP SEQUENCE sequence2;
-+
-+statement error
-+DROP SEQUENCE sequence1;
-+----
-+table "tablename" depends on sequence "sequence1".
-+
-+statement error
-+ALTER TABLE tablename RENAME TO other_tablename;
-+----
-+Cannot alter entry "tablename" because there are entries that depend on it.
-+
-+statement ok
-+DROP TABLE child_table;
-+
-+statement ok
-+DROP TABLE tablename;
-+
-+statement error
-+SELECT nextval('sequence1');
-+----
-+Catalog Error: Sequence with name sequence1 does not exist!
++<REGEX>:.*(could not allocate block of size 256|failed to allocate data).*
 ```
 
 ---
 
-### Incident Patch 2: `4c173439` (2026-12-15)
-**Commit Message**: Upgrade ccache and fix regression cleanup (#30363)
+### Incident Patch 2: `084bb611` (2026-12-17)
+**Commit Message**: Report a failed allocation while writing JSON as out of memory (#30513)
 
-Upgrade ccache-action from v1.2.22 to v1.2.28 and remove the Windows
-unzip shim. The new release includes
-https://github.com/hendrikmuhs/ccache-action/pull/488, which extracts
-Windows packages with the built-in `tar.exe`, handling Git for Windows
-installations that no longer ship `unzip`.
+Report a failed allocation while writing JSON as out of memory, not as
+`Serialization Error: Failed to write JSON string: memory allocation
+failed`.
 
-The regression job runs a copy of the ccache wrapper from
-`.cache/actions`, keeping its definition stable when the workspace
-switches to the base revision. This prevents post-job cleanup from
-reloading a different composite step layout.
+<details><summary>Details</summary>
 
-Validation: actionlint passed. A checkout reproduction using the exact
-failing PR/base revisions confirmed the copied action survives `make
-clean` and the base checkout unchanged, while the base source tree stays
-clean.
+- Every exception message is built with `JSONWriter`
+(`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap
+runs out, the `OutOfMemoryException` being constructed can fail to
+allocate its own JSON. `JSONWriter::ToString` then threw a
+`SerializationException`, which replaced the out-of-memory error.
+- `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc`
+when yyjson fails to allocate, as `JSONValue::ToString` and
+`JSONDocument::TryParse` already do. `ErrorData` reports
+`std::bad_alloc` as `Out of Memory Error: Allocation failure`.
+- yyjson's builders return null when an allocation fails and its add
+functions then do nothing, so a failed allocation could also silently
+drop keys from the message. The builders now check for null too.
+- Seen in `Linux Release (musl, arm64)` on #30396 and #30447:
+`tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT
+42]` exited with that 
 
-**File**: `.github/actions/ccache-action/action.yml` (modified, +1/-26)
+**File**: `src/common/json_document.cpp` (modified, +34/-15)
 ```diff
-@@ -27,36 +27,11 @@ runs:
-          fi
-          echo "key=duckdb-${release_line}-${CACHE_KEY}" >> "$GITHUB_OUTPUT"
- 
--     # ccache-action extracts its Windows binary with `unzip`, which Git for Windows 2.56.1 no longer ships
--     # (hendrikmuhs/ccache-action#487); provide one backed by the bsdtar that ships with Windows.
--     - name: Provide unzip on Windows
--       if: ${{ github.workflow != 'NightlyTests' && runner.os == 'Windows' }}
--       shell: bash
--       run: |
--         set -euo pipefail
--         if command -v unzip >/dev/null 2>&1; then
--           exit 0
--         fi
--         shim_dir="$RUNNER_TEMP/unzip-shim"
--         mkdir -p "$shim_dir"
--         cat > "$shim_dir/unzip" <<'EOF'
--         #!/bin/sh
--         set -e
--         if [ "$#" -ne 3 ] || [ "$2" != "-d" ]; then
--           echo "unzip shim: only 'unzip ARCHIVE -d DIR' is supported, got: $*" >&2
--           exit 2
--         fi
--         mkdir -p "$3"
--         exec "$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe" -xf "$1" -C "$3"
--         EOF
--         chmod +x "$shim_dir/unzip"
--         echo "$shim_dir" >> "$GITHUB_PATH"
--
-      # Without ccache on PATH, CMake finds no compiler launcher and the build runs uncached
-      - name: Setup Ccache
-        if: ${{ github.workflow != 'NightlyTests' }}
-        continue-on-error: true
--       uses: hendrikmuhs/ccache-action@v1.2.22
-+       uses: hendrikmuhs/ccache-action@v1.2.28
-        with:
-          key: ${{ steps.cache-key.outputs.key }}
-          restore-keys: ${{ steps.cache-key.outputs.key }}
-```
-
-**File**: `.github/workflows/Regression.yml` (modified, +7/-1)
-```diff
-@@ -59,7 +59,13 @@ jobs:
-           fetch_depth: 0
-           ref: ${{ env.GIT_REF }}
- 
--      - uses: ./.github/actions/ccache-action
-+      # Keep the action definition stable across the base checkout for post-job cleanup.
-+      - name: Copy ccache action
-+        run: |
-+          mkdir -p .cache/actions
-+          cp -R .github/actions/ccache-action .cache/actions/
-+
-+      - uses: ./.cache/actions/ccache-action
- 
-       - name: Build current release
-         if: ${{ inputs.build_current_release }}
-```
-
----
-
-### Incident Patch 3: `fccbedd5` (2026-12-15)
-**Commit Message**: Return singleton non-NULL dictionary matches as constants in Parquet and native scans (#30361)
-
-Both Parquet and native DICT_FSST scans evaluate cacheable predicates
-over dictionary entries. When a pure predicate selects exactly one
-non-NULL entry, every surviving row has the same value. Publish that
-value as a constant, keeping the selection in input-row coordinates
-until the scan compacts its output. The validity check happens once when
-the cache is built. NULL matches keep their dictionary representation.
-Adaptive predicates and multiple matching entries follow the dictionary
-path.
-
-Plain native dictionaries can borrow out-of-line string bytes from their
-storage block. Attach a block pin to the dictionary when those bytes can
-be referenced by a result. The pin is shared through the existing
-string-heap ownership mechanism and released with the final reference.
-
-On Graviton3, Clang 15 Release, one thread, warm TPC-H SF1, `WHERE
-l_returnflag='N'`, elapsed time for `sum(length(l_returnflag))` changed
-by -35.5% on native storage, -23.8% on uncompressed Parquet v1, and
--24.5% on uncompressed Parquet v2. For `any_value(l_returnflag)` the
-changes were -10.4%, -6.7% and -7.3%. The spars
-
-**File**: `benchmark/parquet/dictionary_filter_single_match.benchmark` (added, +15/-0)
-```diff
-@@ -0,0 +1,15 @@
-+# name: benchmark/parquet/dictionary_filter_single_match.benchmark
-+# description: Aggregate a filtered string with one matching Parquet dictionary entry
-+# group: [parquet]
-+
-+require parquet
-+
-+load
-+COPY (SELECT CASE WHEN i % 2 = 0 THEN 'retained' ELSE 'other' END AS flag FROM range(4000000) t(i))
-+TO '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' (FORMAT parquet, COMPRESSION uncompressed);
-+
-+run
-+SELECT sum(length(flag)) FROM '${BENCHMARK_DIR}/dictionary_filter_single_match.parquet' WHERE flag = 'retained';
-+
-+result I
-+16000000
-```
-
-**File**: `extension/parquet/decoder/dictionary_decoder.cpp` (modified, +9/-6)
-```diff
-@@ -115,7 +115,7 @@ idx_t DictionaryDecoder::GetValidValues(uint8_t *defines, idx_t read_count, idx_
- 	return valid_count;
- }
- 
--idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
-+idx_t DictionaryDecoder::ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset) {
- 	if (!dictionary) {
- 		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
- 	}
-@@ -141,6 +141,11 @@ idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result
- #ifdef DEBUG
- 	dictionary_selection_vector.Verify(read_count, dictionary_size + can_have_nulls);
- #endif
-+	return valid_count;
-+}
-+
-+idx_t DictionaryDecoder::Read(uint8_t *defines, idx_t read_count, Vector &result, idx_t result_offset) {
-+	auto valid_count = ReadIndices(defines, read_count, result_offset);
- 	if (result_offset == 0) {
- 		result.Dictionary(dictionary, dictionary_selection_vector, read_count);
- 		D_ASSERT(result.GetVectorType() == VectorType::DICTIONARY_VECTOR);
-@@ -195,12 +200,10 @@ bool DictionaryDecoder::HasFilter(TableFilterState &state) {
- 
- void DictionaryDecoder::Filter(uint8_t *defines, const idx_t read_count, Vector &result, SelectionVector &sel,
-                                idx_t &approved_tuple_count) {
--	if (!dictionary) {
--		throw std::runtime_error("Parquet file is likely corrupted, missing dictionary");
--	}
-+	ReadIndices(defines, read_count, 0);
- 	D_ASSERT(filter_cache);
--	Read(defines, read_count, result, 0);
--	filter_cache->Filter(dictionary_selection_vector, sel, approved_tuple_count);
-+	filter_cache->FilterDictionary(dictionary, dictionary_selection_vector, read_count, result, sel,
-+	                               approved_tuple_count);
- }
- 
- } // namespace duckdb
-```
-
-**File**: `extension/parquet/include/decoder/dictionary_decoder.hpp` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ class DictionaryDecoder {
- 
- private:
- 	void CreateFilterCache(TableFilterState &state);
-+	idx_t ReadIndices(uint8_t *defines, idx_t read_count, idx_t result_offset);
- 	idx_t GetValidValues(uint8_t *defines, idx_t read_count, idx_t result_offset);
- 	void ConvertDictToSelVec(uint32_t *offsets, const SelectionVector &rows, idx_t count);
- 
-```
-
-**File**: `src/include/duckdb/planner/table_filter_state.hpp` (modified, +7/-0)
-```diff
-@@ -12,6 +12,7 @@
- #include "duckdb/execution/expression_executor.hpp"
- #include "duckdb/common/shared_ptr.hpp"
- #include "duckdb/common/optional.hpp"
-+#include "duckdb/common/optional_idx.hpp"
+@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
  
  namespace duckdb {
  
-@@ -29,6 +30,10 @@ class TableFilterCache {
- 
- 	bool IsValidFor(const TableFilterState &state) const;
- 	void Filter(const SelectionVector &value_indices, SelectionVector &sel, idx_t &count);
-+	//! Apply a cache built on dictionary->data. On a nonempty result, sel indexes the original input rows.
-+	//! Only those positions may be read. With zero surviving rows, result is untouched.
-+	void FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary, const SelectionVector &value_indices,
-+	                      idx_t input_row_count, Vector &result, SelectionVector &sel, idx_t &selected_count);
- 	void FilterConstant(idx_t value_index, idx_t &count);
- 	//! Selection indexes runs; row_counts supplies the logical row weight of each run.
- 	void FilterRuns(const SelectionVector &value_indices, array_ptr<const idx_t> row_counts, SelectionVector &sel,
-@@ -56,6 +61,8 @@ class TableFilterCache {
- 
- private:
- 	friend struct TableFilterState;
-+	//! Set only when an immutable predicate selects exactly one dictionary entry and that entry is non-NULL.
-+	optional_idx single_matching_value_index;
- 	shared_ptr<TableFilterCacheIdentity> identity;
- };
- 
-```
-
-**File**: `src/planner/table_filter_state.cpp` (modified, +25/-0)
-```diff
-@@ -130,6 +130,24 @@ void TableFilterCache::Filter(const SelectionVector &values, SelectionVector &se
- 	FilterInternal(values, sel, count);
- }
- 
-+void TableFilterCache::FilterDictionary(const buffer_ptr<DictionaryEntry> &dictionary,
-+                                        const SelectionVector &value_indices, idx_t input_row_count, Vector &result,
-+                                        SelectionVector &sel, idx_t &selected_count) {
-+	D_ASSERT(selected_count <= input_row_count);
-+	D_ASSERT(result.GetType() == dictionary->data.GetType());
-+	Filter(value_indices, sel, selected_count);
-+	if (selected_count == 0) {
-+		return;
++//! yyjson reports a failed allocation as a null result
++template <class T>
++static T *CheckAllocation(T *result) {
++	if (!result) {
++		throw std::bad_alloc();
 +	}
-+	if (single_matching_value_index.IsValid()) {
-+		auto &values = dictionary->data;
-+		ConstantVector::Reference(result, count_t(input_row_count), values, single_matching_value_index.GetIndex(),
-+		                          values.size());
-+	} else {
-+		result.Dictionary(dictionary, value_indices, input_row_count);
-+	}
++	return result;
 +}
 +
- void TableFilterCache::FilterConstant(idx_t value_index, idx_t &count) {
- 	if (identity && !identity->valid) {
- 		throw InternalException("Filter cache outlived its filter state");
-@@ -158,6 +176,13 @@ unique_ptr<TableFilterCache> TableFilterState::CreateCache(Vector &values, idx_t
- 		auto selected_count = count;
- 		ColumnSegment::FilterSelection(selected, values, *this, count, selected_count);
- 		result = make_uniq<BooleanFilterCache>(selected, selected_count, count);
-+		// Both storage readers supply flat dictionary entries. A NULL match has no value payload to propagate.
-+		if (selected_count == 1 && values.GetVectorType() == VectorType::FLAT_VECTOR) {
-+			auto index = selected.get_index(0);
-+			if (!FlatVector::IsNull(values, index)) {
-+				result->single_matching_value_index = index;
-+			}
-+		}
- 	} else {
- 		result = state.fast_executor->CreateCache(values, count);
- 	}
-```
-
-**File**: `src/storage/compression/dict_fsst.cpp` (modified, +2/-2)
-```diff
-@@ -236,8 +236,8 @@ static void DictFSSTFilter(ColumnSegment &segment, ColumnScanState &state, idx_t
- 			    filter_state.CreateCache(scan_state.dictionary->data, scan_state.layout.dict_count);
- 		}
- 		const auto &dict_sel = scan_state.GetSelVec(start, vector_count);
--		scan_state.filter_cache->Filter(dict_sel, sel, sel_count);
--		result.Dictionary(scan_state.dictionary, dict_sel, vector_count);
-+		scan_state.filter_cache->FilterDictionary(scan_state.dictionary, dict_sel, vector_count, result, sel,
-+		                                          sel_count);
- 		return;
- 	}
- 	// fallback: scan + filter
-```
-
-**File**: `src/storage/compression/dict_fsst/decompression.cpp` (modified, +6/-0)
-```diff
-@@ -4,6 +4,7 @@
- #include "duckdb/common/vector/dictionary_vector.hpp"
- #include "duckdb/common/vector/flat_vector.hpp"
- #include "duckdb/common/vector/string_vector.hpp"
-+#include "duckdb/storage/buffer_manager.hpp"
- #include "duckdb/storage/table/column_segment.hpp"
- #include "fsst.h"
+ //===--------------------------------------------------------------------===//
+ // Flag translation
+ //===--------------------------------------------------------------------===//
+@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
  
-@@ -245,6 +246,11 @@ bool CompressedStringScanState::EnsureDictionary() {
- 	LoadStringLengths();
- 	dictionary = DictionaryVector::CreateReusableDictionary(segment.GetType(), layout.dict_count);
- 	auto &dict_data = dictionary->data;
-+	if (layout.mode == DictFSSTMode::DICTIONARY && !all_values_inlined) {
-+		// Out-of-line plain strings borrow bytes from the block, and the dictionary can outlive this scan.
-+		auto &buffer_manager = BufferManager::GetBufferManager(segment.GetDatabase());
-+		StringVector::AddHandle(dict_data, buffer_manager.Pin(segment.GetBlockHandle()));
-+	}
- 	auto dict_child_data = FlatVector::GetDataMutable<string_t>(dict_data);
- 	auto &validity = FlatVector::ValidityMutable(dict_data);
- 	D_ASSERT(layout.dict_count >= 1);
-```
-
-**File**: `test/api/test_compression_select.cpp` (modified, +49/-0)
-```diff
-@@ -98,6 +98,55 @@ TEST_CASE("Sparse DICT_FSST filtering retains strings from an already decoded di
- 	con.Commit();
+ string JSONDocument::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+-	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
++	yyjson_write_err write_error;
++	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
+ 	if (!json) {
++		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string");
+ 	}
+ 	string result(json, len);
+@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
  }
  
-+TEST_CASE("A singleton filter result keeps a plain native dictionary block pinned",
-+          "[storage][compression][dict_fsst]") {
-+	auto path = TestCreatePath("dict_fsst_single_match_block.db");
-+	DeleteDatabase(path);
-+	DuckDB db(path);
-+	Connection con(db);
-+	REQUIRE_NO_FAIL(con.Query("SET threads=1"));
-+	REQUIRE_NO_FAIL(con.Query("SET force_compression='dict_fsst'"));
-+	const string prefix = "a long dictionary value ";
-+	const auto rows = MaxValue<idx_t>(16384, STANDARD_VECTOR_SIZE);
-+	REQUIRE_NO_FAIL(con.Query("CREATE TABLE data AS SELECT '" + prefix + "' || (i % 4)::VARCHAR AS v FROM range(" +
-+	                          std::to_string(rows) + ") t(i)"));
-+	REQUIRE_NO_FAIL(con.Query("CHECKPOINT"));
-+	con.BeginTransaction();
-+	auto &table =
-+	    Catalog::GetEntry<TableCatalogEntry>(*con.context, QualifiedName(INVALID_CATALOG, DEFAULT_SCHEMA, "data"))
-+	        .Cast<DuckTableEntry>();
-+	auto &column = table.GetStorage().GetRowGroupCollection()->GetRowGroup(0)->GetRawColumnData(0);
-+	auto node = column.GetSegmentTree().GetRootSegment();
-+	REQUIRE(node);
-+	auto &segment = node->GetNode();
-+	auto &memory = segment.GetBlockHandle()->GetMemory();
-+	auto readers_before = memory.GetReaders();
-+	const Value expected(prefix + "0");
-+	{
-+		Vector result(LogicalType::VARCHAR);
-+		{
-+			ColumnScanState state(nullptr, *con.context);
-+			state.current = node;
-+			state.offset_in_column = node->GetRowStart();
-+			segment.InitializeScan(state);
-+			auto &scan = state.scan_state->Cast<dict_fsst::CompressedStringScanState>();
-+			REQUIRE(scan.layout.mode == dict_fsst::DictFSSTMode::DICTIONARY);
-+			auto filter = ExpressionFilter::CreateComparisonFilter(ExpressionType::COMPARE_EQUAL, expected);
-+			auto filter_state = TableFilterState::Initialize(*con.context, *filter);
-+			SelectionVector sel;
-+			idx_t count = STANDARD_VECTOR_SIZE;
-+			segment.Filter(state, STANDARD_VECTOR_SIZE, result, sel, count, *filter, *filter_state);
-+			REQUIRE(count > 0);
-+			REQUIRE(result.GetVectorType() == VectorType::CONSTANT_VECTOR);
-+			result.Slice(sel, count);
-+		}
-+		REQUIRE(memory.GetReaders() == readers_before + 1);
-+		REQUIRE(result.GetValue(0) == expected);
+ void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
+ 	yyjson_mut_obj_add(val, key_val, value.val);
+ }
+ 
+ void JSONMutableValue::AddString(const string &key, const string &value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_obj_add(val, key_val, value_val);
+ }
+ 
+@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
+ }
+ 
+ void JSONMutableValue::AppendString(const string &value) {
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_arr_append(val, value_val);
+ }
+ 
+ //===--------------------------------------------------------------------===//
+ // JSONWriter
+ //===--------------------------------------------------------------------===//
+-JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
++JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
+ }
+ 
+ JSONWriter::~JSONWriter() {
+@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
+ }
+ 
+ JSONMutableValue JSONWriter::CreateObject() {
+-	return JSONMutableValue(doc, yyjson_mut_obj(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateArray() {
+-	return JSONMutableValue(doc, yyjson_mut_arr(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateString(const string &value) {
+-	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateNull() {
+-	return JSONMutableValue(doc, yyjson_mut_null(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateBoolean(bool value) {
+-	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateDouble(double value) {
+-	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
+-	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
++	if (!value.val) {
++		return JSONMutableValue(doc, nullptr);
 +	}
-+	REQUIRE(memory.GetReaders() == readers_before);
-+	con.Commit();
++	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
+ }
+ 
+ void JSONWriter::SetRoot(JSONMutableValue value) {
+@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+ 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
+ 	if (!json) {
++		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string: %s", err.msg);
+ 	}
+ 	string result(json, len);
+```
+
+---
+
+### Incident Patch 3: `64d9a010` (2026-12-17)
+**Commit Message**: Report a failed allocation while writing JSON as out of memory
+
+Every exception message is built with JSONWriter. When the heap was exhausted,
+a failed yyjson allocation there threw a SerializationException ("Failed to
+write JSON string: memory allocation failed"), which replaced the
+OutOfMemoryException being constructed. JSONWriter and JSONDocument now throw
+std::bad_alloc for a failed allocation, as JSONValue::ToString and
+JSONDocument::TryParse already do, so the error is reported as out of memory.
+
+**File**: `src/common/json_document.cpp` (modified, +34/-15)
+```diff
+@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
+ 
+ namespace duckdb {
+ 
++//! yyjson reports a failed allocation as a null result
++template <class T>
++static T *CheckAllocation(T *result) {
++	if (!result) {
++		throw std::bad_alloc();
++	}
++	return result;
 +}
 +
- static unique_ptr<ColumnSegment> MakeRLETestSegment(DuckDB &db, const CompressionFunction &function,
-                                                     const vector<uint16_t> &counts, idx_t row_count) {
- 	auto &buffers = BufferManager::GetBufferManager(*db.instance);
+ //===--------------------------------------------------------------------===//
+ // Flag translation
+ //===--------------------------------------------------------------------===//
+@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
+ 
+ string JSONDocument::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+-	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
++	yyjson_write_err write_error;
++	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
+ 	if (!json) {
++		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string");
+ 	}
+ 	string result(json, len);
+@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
+ }
+ 
+ void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
+ 	yyjson_mut_obj_add(val, key_val, value.val);
+ }
+ 
+ void JSONMutableValue::AddString(const string &key, const string &value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_obj_add(val, key_val, value_val);
+ }
+ 
+@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
+ }
+ 
+ void JSONMutableValue::AppendString(const string &value) {
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_arr_append(val, value_val);
+ }
+ 
+ //===--------------------------------------------------------------------===//
+ // JSONWriter
+ //===--------------------------------------------------------------------===//
+-JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
++JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
+ }
+ 
+ JSONWriter::~JSONWriter() {
+@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
+ }
+ 
+ JSONMutableValue JSONWriter::CreateObject() {
+-	return JSONMutableValue(doc, yyjson_mut_obj(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateArray() {
+-	return JSONMutableValue(doc, yyjson_mut_arr(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateString(const string &value) {
+-	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateNull() {
+-	return JSONMutableValue(doc, yyjson_mut_null(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateBoolean(bool value) {
+-	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateDouble(double value) {
+-	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
+-	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
++	if (!value.val) {
++		return JSONMutableValue(doc, nullptr);
++	}
++	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
+ }
+ 
+ void JSONWriter::SetRoot(JSONMutableValue value) {
+@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+ 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
+ 	if (!json) {
++		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string: %s", err.msg);
+ 	}
+ 	string result(json, len);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30388** (closed): Honor collations in DISTINCT window aggregates (@mkhlz)
-- **PR #30386** (2026-12-15): Fix #28551: Avoid unnecessary collation copy on uncollated nested types in min/max (@zaidrain06)
-- **PR #30379** (2026-12-15): Avoid spurious `WAITING` on FetchBlocking first chunk (@dentiny)
-- **PR #30376** (2026-12-15): Skip runtime filter row-count assertions at small vector sizes (@Robinho-MR)
-- **PR #30371** (2026-12-15): fix(stacktrace): demangle symbols when the path contains underscores (@gishor)
-- **PR #30369** (2026-12-15): Evaluate comparisons between columns during Parquet scans (@lnkuiper)
+- **PR #30513** (2026-12-17): Report a failed allocation while writing JSON as out of memory (@Robinho-MR)
+- **PR #30504** (closed): C API v2: logical_type_get_alias (@carlopi)
+- **PR #30502** (2026-12-17): Batch filter loops and select bitpacking kernels at compile time (@lnkuiper)
+- **PR #30497** (closed): Shell: remove shell_history(), .history reads the line editor directly (@carlopi)
+- **PR #30494** (2026-12-17): Hand out the alternative of a choice rule that only forwards it (@JelteF)
+- **PR #30492** (2026-12-17): Optimize storage lock (@dentiny)
 
 ---
 
@@ -2811,97 +2538,31 @@ changes were -10.4%, -6.7% and -7.3%. The spars
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-p
+## X. use-after-free when a checkpoint task fails while packing partial blocks
 
 **RULE**:
-When implementing operations in `src/catalog/dependency_manager.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/include/duckdb/storage/partial_block_manager.hpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8d5ba44c`: Avoid rebuilding incoming dependencies in DependencyManager::AlterObject on in-place ALTER. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c56b6edb`: use-after-free when a checkpoint task fails while packing partial blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/catalog/dependency_manager.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/include/duckdb/storage/partial_block_manager.hpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-// Returns whether this alter is permitted when other catalog entries depend on the target object.
-static bool AlterAllowsDependents(const AlterInfo &alter_info) {
-	switch (alter_info.type) {
-	case AlterType::ALTER_TABLE:
-		switch (alter_info.Cast<AlterTableInfo>().alter_table_type) {
-		case AlterTableType::FOREIGN_KEY_CONSTRAINT:
-		case AlterTableType::ADD_COLUMN:
-		case AlterTableType::SET_DEFAULT:
-			return true;
-		default:
-			return false;
-		}
-	case AlterType::SET_COLUMN_COMMENT:
-	case AlterType::SET_COMMENT:
-		return true;
-	default:
-		return false;
-	}
-}
-
-	const bool identity_changed = !(old_info == new_info);
-	const bool allows_dependents = AlterAllowsDependents(alter_info);
-	if (identity_changed || !allows_dependents) {
-		const bool renames_owning_table =
-		    alter_info.type == AlterType::ALTER_TABLE &&
-		    alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-		// Other entries that depend on us
-		ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-			// It makes no sense to have a schema depend on anything
-			D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
-			const bool exempt_trigger = dep.EntryInfo().type == Cat
+	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	// Other entries that depend on us
-	ScanDependents(transaction, old_info, [&](DependencyEntry &dep) {
-		// It makes no sense to have a schema depend on anything
-		D_ASSERT(dep.EntryInfo().type != CatalogType::SCHEMA_ENTRY);
-
-		bool disallow_alter = true;
-		switch (alter_info.type) {
-		case AlterType::ALTER_TABLE: {
-			auto &alter_table = alter_info.Cast<AlterTableInfo>();
-			switch (alter_table.alter_table_type) {
-			case AlterTableType::FOREIGN_KEY_CONSTRAINT: {
-				// These alters are made as part of a CREATE or DROP table statement when a foreign key column is
-				// present either adding or removing a reference to the referenced primary key table
-				disallow_alter = false;
-				break;
-			}
-			case AlterTableType::ADD_COLUMN:
-			case AlterTableType::SET_DEFAULT: {
-				disallow_alter = false;
-				break;
-			}
-			default:
-				break;
-			}
-			break;
-		}
-		case AlterType::SET_COLUMN_COMMENT:
-		case AlterType::SET_COMMENT: {
-			disallow_alter = false;
-			break;
-		}
-		default:
-			break;
-		}
-		bool renames_owning_table = alter_info.type == AlterType::ALTER_TABLE &&
-		                            alter_info.Cast<AlterTableInfo>().alter_table_type == AlterTableType::RENAME_TABLE;
-		if (dep
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8d5ba44c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c56b6edb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

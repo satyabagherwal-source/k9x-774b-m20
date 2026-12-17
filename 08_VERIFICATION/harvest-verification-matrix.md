@@ -19873,3 +19873,7 @@
 | `CYCLE-20261217-TN53` | `2026-12-17T22:57:41.223Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14687` | Yes (`294e932d...`) |
 | `CYCLE-20261217-V5JU` | `2026-12-17T22:58:51.738Z` | `inclusionAI/LingSante-3.1-air-VL` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14688, Rule 14689, Rule 14690` | Yes (`e090a9b7...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T22:59:26.903Z` | `hf-inclusionai-lingsante-3.1-air-vl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-B2512E73` [Domain F] | Yes (`10b5c01e...`) |
+| `CYCLE-20261217-GR42` | `2026-12-17T23:15:39.458Z` | `thinkingmachines/TML-d24-varloop-research` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md` | Yes (`b27faf47...`) |
+| `CYCLE-20261217-GY4D` | `2026-12-17T23:15:48.541Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14691` | Yes (`b09755b2...`) |
+| `CYCLE-20261217-H2V5` | `2026-12-17T23:15:54.689Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14692` | Yes (`653ea3f0...`) |
+| `CYCLE-20261217-H3WI` | `2026-12-17T23:15:56.034Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`aa9b1522...`) |

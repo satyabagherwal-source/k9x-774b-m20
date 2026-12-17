@@ -4,24 +4,24 @@
 {
   "source_repository": "duckdb/duckdb",
   "source_url": "https://github.com/duckdb/duckdb",
-  "source_version": "1695f815",
+  "source_version": "084bb611",
   "license": "MIT",
-  "timestamp": "2026-12-16T18:01:29.256Z",
+  "timestamp": "2026-12-17T23:15:55.025Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-duckdb-duckdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `1695f815`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T18:01:29.256Z`  
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `084bb611`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T23:15:55.025Z`  
 > **Learning ID**: `learn-github-duckdb-duckdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from duckdb/duckdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:01:27.181Z  
+> **Harvest Timestamp**: 2026-12-17T23:15:53.174Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 44024 stars
+- **Stars / Engagement**: 44072 stars
 
 ---
 
@@ -1960,13 +1960,14 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30455** (2026-12-16): **Avoid opening cached files for Parquet prefetch estimates**
-  *Symptoms*: A repeated Parquet scan with `validate_external_file_cache = false` logged seven cache hits and one file open. The prefetcher asks for a throughput estimate to decide which column reads to combine. `CachingFileHandle::TryGetNetworkThroughput` calls `GetFileHandle()` for that estimate, opening the underlying file even when the cache can satisfy every read. On S3, that open can cost a `HEAD` request.  Use the underlying file handle for the estimate only if it is already open. Otherwise, use the caching handle's existing read samples. Cache validation and reads of uncached blocks open the file when needed.
-  **Post-Mortem & Fix Analysis**:
-  > Thanks!
+- **Issue #30513** (2026-12-17): **Report a failed allocation while writing JSON as out of memory**
+  *Symptoms*: Report a failed allocation while writing JSON as out of memory, not as `Serialization Error: Failed to write JSON string: memory allocation failed`.  <details><summary>Details</summary>  - Every exception message is built with `JSONWriter` (`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap runs out, the `OutOfMemoryException` being constructed can fail to allocate its own JSON. `JSONWriter::ToString` then threw a `SerializationException`, which replaced the out-of-memory error. - `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc` when yyjson fails to allocate, as `JSONValue::ToString` and `JSONDocument::TryParse` already do. `ErrorData` reports `std::bad_alloc` as `Out of Memory Error: Allocation failure`. - yyjson's builders return null when an allocation fails and its add functions then do nothing, so a failed allocation could also silently drop keys from the message. The builders now check for null too. - Seen in `Linux Release (musl, arm64)` on #30396 and #30447: `tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT 42]` exited with that Serialization Error instead of `Out of Memory`. - Testing: there is no new deterministic test, because a failure inside the JSON writer depends on the allocator (it reproduces with musl's malloc under `RLIMIT_AS`, not on glibc here). `test_address_space_limit.py` is the coverage. The file compiles with `-Werror`.  </details> 
 
-- **Issue #30453** (2026-12-16): **Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement)**
-  *Symptoms*: ## Summary Fixes #30436.  `QueryProfiler::RenderProfilingNodeTree` (`src/main/query_profiler.cpp:470`) guarded rendering with `if (query_metrics.query_sql.empty() || !root) { return; }`. When profiling a `LogicalPlanStatement` (deserialized logical plan with empty `query_sql` but a valid `root`), `html`, `graphviz`, `mermaid`, `yaml`, and `compact` profiling outputs were empty while `text` and `json` rendered the full operator tree.  ## Changes - **`src/main/query_profiler.cpp`**: Check `if (!root)` in `QueryProfiler::RenderProfilingNodeTree` (matching `RenderQueryTree` and `ToResultTree`) so operator trees render even when `query_metrics.query_sql` is empty.
+- **Issue #30504** (2026-12-17): **C API v2: logical_type_get_alias**
+  *Symptoms*: logical_type_get_name returns the alias of a type when it has one and the canonical name of its id otherwise, so a reader cannot tell an aliased type from a plain one: INTEGER and an alias spelled INTEGER give the same answer, and for parameterised types the name alone does not say which of the two it is. Anything that treats aliased types differently, as the box renderer does for the header of a column and for JSON, had to guess.  logical_type_get_alias borrows the alias, and gives the empty view for a type without one.  Alternative: an extra out-parameter on logical_type_get_name saying whether the returned name is an alias, unsure what's preferred (like extra function vs churn)
+  **Post-Mortem & Fix Analysis**:
+  > I dont think we want this - we want to move towards all types being qualified/having a canonical name, so you cant alias a type as INTEGER, as there is already a INTEGER defined in the system catalog (the built in type).
+  > The need behind this is the box renderer, once it reads results through the C API. It treats a column differently when its type is an alias: the header shows the alias in lower case, and a JSON column (an alias over VARCHAR) gets JSON highlighting and pretty-printing where a plain VARCHAR does not. logical_type_get_name returns "JSON" for one and "VARCHAR" for the other, so that case can be told apart by comparing with the id's name. But that stops working for types whose name does not follow from the id alone, and it is a guess rather than an answer.  I agree an alias spelled like a built-in name should not exist; that test case is a bit random and can go.  If the direction is canonical, qualified type names, what would be the intended way for a C API client to ask "is this a user or extension type on top of a built-in one, and what is it called"? That is the inverse direction: not from a name to a type, but from a type back to whether it was named, and as what.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1983,429 +1984,527 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68a56fdc` (2026-12-16)
-**Commit Message**: [VARIANT] Build the fields of shredded objects on first use (#30451)
+### Incident Patch 1: `c56b6edb` (2026-12-17)
+**Commit Message**: Fix use-after-free when a checkpoint task fails while packing partial blocks (#28847)
 
-Closes https://github.com/duckdblabs/duckdb-internal/issues/12422
+Fixes: #28387
 
-### Context
+## Root cause and fix
 
-`ShreddedVariantIterator::Build` built the whole shredded tree for every
-vector: a `ToUnifiedFormat`, a `LogicalType` copy and a vector of
-children per layer, about 3 layers per field, plus a sort of the field
-names for every STRUCT layer. A query that reads one path still built
-every layer.
+A failed `CHECKPOINT` on an in-memory database crashed in
+`PartialBlock::Flush` instead of reporting the out of memory error. The
+shared `PartialBlockManager`keeps bare references
+(reference<BlockPackable>) to the segments still pending in partially
+filled blocks. When a task fails (here: out of memory while packing a
+segment) it unwinds and destroys its ColumnCheckpointState, which frees
+the segments it had already written, but the references stay in the
+manager, so another task that flushes one of those partial blocks later
+calls `Finalize` on freed memory.
+The fix drops the pending partial blocks in `~ColumnCheckpointState`
+when an exception is unwinding, so a freed segment is never still
+referenced by a pending block. This clears the whole checkpoint's
+pending blocks — other tasks', and other tables' — which is sound
+because a failed checkpoint discards all of its output. ClearBlocks now
+takes partial_block_lock: it may run concurrently with Write, but not
+with FlushPartialBlocks or Merge.
 
-### Changes
+`FlushSegmentInternal()` hands the segment to the result column b
 
-- The fields of a shredded object are built on first use: on the typed
-path of a path function or once for all fields when a
-`VariantObjectIterator` is created for the object
-- A wrapper and a LIST/ARRAY still build their children up front so
-`ResolveShredded` and the per-row accessors have no lazy check. A
-per-access check there cost up to 6% more instructions
-- `sorted_fields` is sorted on first use, as only ordered iteration
-needs it
-
-### Benchmarks
-
-Shredded, single thread, before = main:
-
-| Scenario | before | after | speedup |
-|---|---|---|---|
-| `variant_exists`, mixed (`id`) | 75 ms | **73 ms** | 1.03x |
-| `variant_exists`, nested (`v`) | 60 ms | **58 ms** | 1.03x |
-| `variant_value`, nested (`v`) | 68 ms | **65 ms** | 1.05x 
-
-**File**: `src/common/types/variant/variant_iterator.cpp` (modified, +52/-20)
+**File**: `src/include/duckdb/storage/partial_block_manager.hpp` (modified, +1/-0)
 ```diff
-@@ -126,12 +126,16 @@ VariantIterator::VariantIterator(const Vector &unshredded_vec, const Vector &shr
- //===--------------------------------------------------------------------===//
- // ShreddedVariantIterator
- //===--------------------------------------------------------------------===//
--void ShreddedVariantIterator::Build(const Vector &vec) {
-+void ShreddedVariantIterator::Build(const Vector &vec, bool is_wrapper) {
-+	source = vec;
- 	vec.ToUnifiedFormat(unified);
- 	logical_type = vec.GetType();
- 	type_size = GetTypeIdSize(unified.physical_type);
- 	type_id = ResolveShreddedTypeId(logical_type, has_fixed_type_id);
+@@ -45,6 +45,7 @@ class PartialBlockManager {
  
-+	children.clear();
-+	sorted_fields.clear();
-+	fields_built = true;
- 	switch (vec.GetType().InternalType()) {
- 	case PhysicalType::LIST:
- 		children.resize(1);
-@@ -142,26 +146,53 @@ void ShreddedVariantIterator::Build(const Vector &vec) {
- 		children[0].Build(ArrayVector::GetChild(vec));
- 		break;
- 	case PhysicalType::STRUCT: {
--		auto &entries = StructVector::GetEntries(vec);
- 		auto &fields = StructType::GetChildTypes(logical_type);
--		children.resize(entries.size());
--		field_names.resize(entries.size());
--		sorted_fields.resize(entries.size());
--		for (idx_t i = 0; i < entries.size(); i++) {
--			children[i].Build(entries[i]);
-+		children.resize(fields.size());
-+		field_names.resize(fields.size());
-+		for (idx_t i = 0; i < fields.size(); i++) {
- 			auto &name = fields[i].first;
- 			field_names[i] = string_t(name.c_str(), NumericCast<uint32_t>(name.size()));
--			sorted_fields[i] = i;
- 		}
--		std::sort(sorted_fields.begin(), sorted_fields.end(),
--		          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
-+		if (is_wrapper) {
-+			//! typed_value and untyped_value_index are read for every value of the wrapper
-+			auto &entries = StructVector::GetEntries(vec);
-+			for (idx_t i = 0; i < entries.size(); i++) {
-+				children[i].Build(entries[i], false);
-+			}
-+		} else {
-+			fields_built = children.empty();
-+		}
- 		break;
- 	}
- 	default:
- 		break;
- 	}
- }
+ public:
+ 	//! Discard pending blocks without writing or finalizing; already flushed blocks are unaffected.
++	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
+ 	void ClearBlocks();
  
-+void ShreddedVariantIterator::BuildField(idx_t field_idx) const {
-+	D_ASSERT(source && source->GetType().InternalType() == PhysicalType::STRUCT);
-+	//! Every field of an object is a wrapper
-+	children[field_idx].Build(StructVector::GetEntries(*source)[field_idx]);
-+}
-+
-+void ShreddedVariantIterator::BuildAllFields() const {
-+	for (idx_t field_idx = 0; field_idx < children.size(); field_idx++) {
-+		if (!children[field_idx].source) {
-+			BuildField(field_idx);
-+		}
-+	}
-+	fields_built = true;
-+}
-+
-+void ShreddedVariantIterator::SortFields() const {
-+	sorted_fields.resize(field_names.size());
-+	for (idx_t i = 0; i < sorted_fields.size(); i++) {
-+		sorted_fields[i] = i;
-+	}
-+	std::sort(sorted_fields.begin(), sorted_fields.end(),
-+	          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
-+}
-+
- //===--------------------------------------------------------------------===//
- // UnshreddedVariantIterator
- //===--------------------------------------------------------------------===//
-@@ -224,10 +255,10 @@ VariantTypedPath VariantIterator::ResolveTypedPath(const vector<VariantPathCompo
- 	for (auto &component : path) {
- 		auto &object = layer.get();
- 		if (component.lookup_mode != VariantChildLookupMode::BY_KEY ||
--		    object.logical_type.id() != LogicalTypeId::STRUCT || object.children.empty()) {
-+		    object.logical_type.id() != LogicalTypeId::STRUCT || object.ChildCount() == 0) {
- 			return VariantTypedPath();
- 		}
--		auto &typed_value = object.children[TYPED_VALUE_INDEX];
-+		auto &typed_value = object.GetChild(TYPED_VALUE_INDEX);
- 		if (typed_value.logical_type.id() != LogicalTypeId::STRUCT) {
- 			return VariantTypedPath();
- 		}
-@@ -238,7 +269,7 @@ VariantTypedPath VariantIterator::ResolveTypedPath(const vector<VariantPathCompo
- 		}
- 		//! The fields of an object that is not typed in a row are in the unshredded component
- 		CombineShreddedValidity(result.typed_rows, typed_value, count);
--		layer = typed_value.children[field.GetIndex()];
-+		layer = typed_value.GetField(field.GetIndex());
- 	}
- 	result.target = layer.get();
- 	return result;
-@@ -300,8 +331,8 @@ VariantNode VariantNode::ResolveShredded(const VariantIterator &state, const Shr
- 	}
- 
- 	//! A "STRUCT(typed_value, [untyped_value_index])" wrapper
--	auto &typed_value = node.children[TYPED_VALUE_INDEX];
--	const bool has_overlay = node.children.size() > 1;
-+	auto &typed_value = node.GetChild(TYPED_VALUE_INDEX);
-+	const bool has_overlay = node.ChildCount() > 1;
- 
- 	if (ShreddedIsValid(typed_value, index)) {
- 		//! The value is (at least partially) shredded. The untyped_value_index (overlay) is only relevant
-@@ -311,7 +342,7 @@ VariantNode VariantNode::ResolveShredded(const VariantIterator &state, const Shr
- 			return MakeShredded(state, typed_value, index, row, 0);
- 		}
- 		//! OBJECT: read the overlay - either NULL (fully shredded) or a 1-based index to the leftover object
--		auto &untyped = node.children[UNTYPED_VALUE_INDEX];
-+		auto &untyped = node.GetChild
+ 	//! Absorb other's pending blocks, leaving it empty on success; may flush and finalize packables.
 ```
 
-**File**: `src/include/duckdb/common/types/variant_iterator.hpp` (modified, +48/-7)
+**File**: `src/storage/partial_block_manager.cpp` (modified, +1/-0)
 ```diff
-@@ -109,8 +109,38 @@ class UnshreddedVariantIterator {
- //! A recursive, self-similar view over the typed ("shredded") component of a variant
- struct ShreddedVariantIterator {
- public:
--	//! Recursively populates this node (and its children) from a shredded variant Vector
--	void Build(const Vector &vec);
-+	//! Populates this layer from a shredded variant Vector. A wrapper (typed_value, untyped_value_index) and a
-+	//! LIST/ARRAY build their children up front, the fields of an object are built on first access.
-+	void Build(const Vector &vec, bool is_wrapper = true);
-+	//! The child of a wrapper, or the element of a LIST/ARRAY
-+	const ShreddedVariantIterator &GetChild(idx_t child_idx) const {
-+		D_ASSERT(children[child_idx].source);
-+		return children[child_idx];
-+	}
-+	//! The field of an object, built on first access
-+	const ShreddedVariantIterator &GetField(idx_t field_idx) const {
-+		auto &field = children[field_idx];
-+		if (!field.source) {
-+			BuildField(field_idx);
-+		}
-+		return field;
-+	}
-+	//! Builds every field of an object, after which GetChild returns them without a check
-+	void BuildFields() const {
-+		if (!fields_built) {
-+			BuildAllFields();
-+		}
-+	}
-+	idx_t ChildCount() const {
-+		return children.size();
-+	}
-+	//! STRUCT: the field indexes sorted by field name
-+	const vector<idx_t> &GetSortedFields() const {
-+		if (sorted_fields.size() != field_names.size()) {
-+			SortFields();
-+		}
-+		return sorted_fields;
-+	}
- 	//! STRUCT: the index of the field named 'key', if any
- 	optional_idx FindField(const string_t &key) const {
- 		for (idx_t field_idx = 0; field_idx < field_names.size(); field_idx++) {
-@@ -124,8 +154,6 @@ struct ShreddedVariantIterator {
- public:
- 	//! The unified format of this layer
- 	UnifiedVectorFormat unified;
--	//! The children layers (list/array element, or struct fields)
--	vector<ShreddedVariantIterator> children;
- 	//! The logical type of this layer
- 	LogicalType logical_type;
- 	//! The type_id shared by all values of this layer, valid only if has_fixed_type_id is set
-@@ -136,8 +164,21 @@ struct ShreddedVariantIterator {
- 	idx_t type_size = 0;
- 	//! STRUCT: the field names
- 	vector<string_t> field_names;
--	//! STRUCT: the field indexes sorted by field name
--	vector<idx_t> sorted_fields;
-+
-+private:
-+	void BuildField(idx_t field_idx) const;
-+	void BuildAllFields() const;
-+	void SortFields() const;
-+
-+private:
-+	//! The vector of this layer, null until the layer is built
-+	optional_ptr<const Vector> source;
-+	//! The children layers (list/array element, or struct fields). Object fields are built on first access.
-+	mutable vector<ShreddedVariantIterator> children;
-+	//! STRUCT: the field indexes sorted by field name, sorted on first use
-+	mutable vector<idx_t> sorted_fields;
-+	//! Whether every child is built
-+	mutable bool fields_built = false;
- };
- 
- class VariantNode;
-@@ -481,7 +522,7 @@ class VariantObjectIterator {
- inline VariantNode VariantObjectIterator::TypedFieldValue(idx_t field) const {
- 	D_ASSERT(IsTypedField(field));
- 	//! Struct fields share the index of their parent
--	return VariantNode::ResolveShredded(state.get(), content->children[field], shredded_index, row);
-+	return VariantNode::ResolveShredded(state.get(), content->GetChild(field), shredded_index, row);
+@@ -295,6 +295,7 @@ void PartialBlockManager::Merge(Context &context, PartialBlockManager &other) {
  }
  
- inline string_t VariantObjectIterator::RawKey(idx_t raw_pos) const {
+ void PartialBlockManager::ClearBlocks() {
++	unique_lock<mutex> lock(partial_block_lock);
+ 	partially_filled_blocks.clear();
+ }
+ 
 ```
 
----
-
-### Incident Patch 2: `d921c807` (2026-12-16)
-**Commit Message**: Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement) (#30453)
-
-## Summary
-Fixes #30436.
-
-`QueryProfiler::RenderProfilingNodeTree`
-(`src/main/query_profiler.cpp:470`) guarded rendering with `if
-(query_metrics.query_sql.empty() || !root) { return; }`. When profiling
-a `LogicalPlanStatement` (deserialized logical plan with empty
-`query_sql` but a valid `root`), `html`, `graphviz`, `mermaid`, `yaml`,
-and `compact` profiling outputs were empty while `text` and `json`
-rendered the full operator tree.
-
-## Changes
-- **`src/main/query_profiler.cpp`**: Check `if (!root)` in
-`QueryProfiler::RenderProfilingNodeTree` (matching `RenderQueryTree` and
-`ToResultTree`) so operator trees render even when
-`query_metrics.query_sql` is empty.
-
-**File**: `src/main/query_profiler.cpp` (modified, +2/-3)
+**File**: `src/storage/table/column_checkpoint_state.cpp` (modified, +20/-13)
 ```diff
-@@ -465,9 +465,8 @@ void QueryProfiler::PrintProfilerOutput(optional_ptr<TreeRenderer> renderer, con
+@@ -1,4 +1,5 @@
+ #include "duckdb/storage/block.hpp"
++#include "duckdb/common/exception.hpp"
+ #include "duckdb/storage/table/column_data.hpp"
+ #include "duckdb/storage/table/column_checkpoint_state.hpp"
+ #include "duckdb/storage/table/column_segment.hpp"
+@@ -14,6 +15,10 @@ ColumnCheckpointState::ColumnCheckpointState(const RowGroup &row_group, ColumnDa
+ }
  
- void QueryProfiler::RenderProfilingNodeTree(TreeRenderer &renderer, BaseTreeRenderer &ss) const {
- 	lock_guard<std::mutex> guard(lock);
--	// checking the tree to ensure the query is really empty
--	// the query string is empty when a logical plan is deserialized
--	if (query_metrics.query_sql.empty() || !root) {
-+	// the query string is empty when a logical plan is deserialized, so only return early when there is no tree
-+	if (!root) {
+ ColumnCheckpointState::~ColumnCheckpointState() {
++	if (Exception::UncaughtException()) {
++		// a failed checkpoint or optimistic write discards all output, so this drops every pending block
++		partial_block_manager.ClearBlocks();
++	}
+ }
+ 
+ unique_ptr<BaseStatistics> ColumnCheckpointState::GetStatistics() {
+@@ -58,50 +63,52 @@ void ColumnCheckpointState::FlushSegmentInternal(unique_ptr<ColumnSegment> segme
  		return;
+ 	} // LCOV_EXCL_STOP
+ 	auto byte_size = NumericCast<uint32_t>(segment_size);
+-	segment->SetByteSize(byte_size);
++
++	// the result column owns the segment before a pending partial block can refer to it
++	auto &result_segment = *segment;
++	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
++	result_segment.SetByteSize(byte_size);
+ 
+ 	// Merge the segment statistics into the global statistics.
+-	global_stats->Merge(segment->GetStats());
++	global_stats->Merge(result_segment.GetStats());
+ 
+ 	BlockPointer block_ptr;
+ 
+-	if (segment->GetStats().IsConstant()) {
++	if (result_segment.GetStats().IsConstant()) {
+ 		// Constant block.
+-		segment->ConvertToPersistentConstant();
++		result_segment.ConvertToPersistentConstant();
+ 	} else if (segment_size != 0) {
+ 		// Non-constant block with data that has to go to disk.
+ 		auto &db = original_column.GetDatabase();
+ 		auto &buffer_manager = BufferManager::GetBufferManager(db);
+-		auto source = buffer_manager.Pin(segment->GetBlockHandle());
++		auto source = buffer_manager.Pin(result_segment.GetBlockHandle());
+ 
+-		if (auto new_block_ptr = partial_block_manager.Write(context, *segment, std::move(source), byte_size)) {
++		if (auto new_block_ptr = partial_block_manager.Write(context, result_segment, std::move(source), byte_size)) {
+ 			block_ptr = *new_block_ptr;
+ 		};
+ 	} else {
+ 		// Empty segment, which does not have to go to disk.
+ 		// We still need to change its type to persistent, because we need to write its metadata.
+-		segment->SetSegmentType(ColumnSegmentType::PERSISTENT);
+-		segment->GetBlockHandle().reset();
++		result_segment.SetSegmentType(ColumnSegmentType::PERSISTENT);
++		result_segment.GetBlockHandle().reset();
  	}
- 	renderer.Render(*root, ss);
+ 
+ 	// construct the data pointer
+-	DataPointer data_pointer(segment->GetStats().Copy());
++	DataPointer data_pointer(result_segment.GetStats().Copy());
+ 	data_pointer.block_pointer = block_ptr;
+ 	data_pointer.row_start = 0;
+ 	if (!data_pointers.empty()) {
+ 		auto &last_pointer = data_pointers.back();
+ 		data_pointer.row_start = last_pointer.row_start + last_pointer.tuple_count;
+ 	}
+ 	data_pointer.tuple_count = tuple_count;
+-	auto &compression_function = segment->GetCompressionFunction();
++	auto &compression_function = result_segment.GetCompressionFunction();
+ 	data_pointer.compression_type = compression_function.type;
+ 	data_pointer.byte_size = byte_size;
+ 	if (compression_function.serialize_state) {
+-		data_pointer.segment_state = compression_function.serialize_state(*segment);
++		data_pointer.segment_state = compression_function.serialize_state(result_segment);
+ 	}
+ 
+-	// append the segment to the new segment tree
+-	GetResultColumn().GetSegmentTree().AppendSegment(std::move(segment));
+ 	data_pointers.push_back(std::move(data_pointer));
+ }
+ 
+```
+
+**File**: `test/configs/encryption.json` (modified, +1/-0)
+```diff
+@@ -48,6 +48,7 @@
+     {
+       "reason": "Requires in-memory storage: persistent blocks can be evicted without a temporary directory.",
+       "paths": [
++        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test",
+         "test/sql/storage/evict_unpinned_without_temp_directory.test",
+         "test/sql/transactions/test_commit_cleanup_oom.test",
+         "test/sql/transactions/test_commit_cleanup_oom_index_retry.test"
+```
+
+**File**: `test/configs/one_schema_per_test.json` (modified, +6/-0)
+```diff
+@@ -142,6 +142,12 @@
+         "test/optimizer/filter_pushdown/existing_scan_filters.test",
+         "test/sql/unnest/unnest_constant_reference_types.test"
+       ]
++    },
++    {
++      "reason": "Requires in-memory storage: this config attaches a persistent database, whose blocks are evicted instead of running out of memory",
++      "paths": [
++        "test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test"
++      ]
+     }
+   ]
+ }
+```
+
+**File**: `test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++# name: test/sql/storage/checkpoint/in_memory_checkpoint_out_of_memory.test
++# description: An in-memory checkpoint that runs out of memory reports the error instead of crashing
++# group: [checkpoint]
++
++require skip_reload
++
++# a persistent database can evict blocks instead of running out of memory
++require noforcestorage
++
++# parallel checkpoint tasks share one partial block manager
++statement ok
++SET threads = 16
++
++statement ok
++SET temp_directory = ''
++
++# avoid automatic checkpoints while inserting (the test harness defaults checkpoint_wal_size to 0)
++statement ok
++SET checkpoint_threshold = '1TB'
++
++statement ok
++SET memory_limit = '49MB'
++
++statement ok
++CREATE TABLE t (id BIGINT, s VARCHAR)
++
++# 260k rows / 3 row groups: several checkpoint tasks run in parallel
++loop i 0 13
++
++statement ok
++INSERT INTO t SELECT range, md5(range::VARCHAR) || repeat('y', 100) FROM range(20000)
++
++endloop
++
++query I
++SELECT count(*) FROM t
++----
++260000
++
++# under memory pressure either a block or a buffer allocation fails first
++statement error
++CHECKPOINT
++----
++<REGEX>:.*(could not allocate block of size 256|failed to allocate data).*
 ```
 
 ---
 
-### Incident Patch 3: `4949555c` (2026-12-16)
-**Commit Message**: Upstream reviewed duckdb-bot C API cast fix (#30441)
+### Incident Patch 2: `084bb611` (2026-12-17)
+**Commit Message**: Report a failed allocation while writing JSON as out of memory (#30513)
 
-Upstreams reviewed and approved duckdb-bot PRs, as one commit per PR in
-bot PR order, on `main` at `2376665bc04`.
+Report a failed allocation while writing JSON as out of memory, not as
+`Serialization Error: Failed to write JSON string: memory allocation
+failed`.
 
-| Bot PR | Change |
-| --- | --- |
-| duckdb-bot/duckdb#568 | Mark casts registered through the V1 C API as
-fallible |
+<details><summary>Details</summary>
 
-**File**: `src/main/capi/v1/cast_function-c.cpp` (modified, +2/-0)
+- Every exception message is built with `JSONWriter`
+(`Exception::ToJSON` → `StringUtil::ExceptionToJSONMap`). When the heap
+runs out, the `OutOfMemoryException` being constructed can fail to
+allocate its own JSON. `JSONWriter::ToString` then threw a
+`SerializationException`, which replaced the out-of-memory error.
+- `JSONWriter` and `JSONDocument::ToString` now throw `std::bad_alloc`
+when yyjson fails to allocate, as `JSONValue::ToString` and
+`JSONDocument::TryParse` already do. `ErrorData` reports
+`std::bad_alloc` as `Out of Memory Error: Allocation failure`.
+- yyjson's builders return null when an allocation fails and its add
+functions then do nothing, so a failed allocation could also silently
+drop keys from the message. The builders now check for null too.
+- Seen in `Linux Release (musl, arm64)` on #30396 and #30447:
+`tools/shell/tests/test_address_space_limit.py::test_address_space_limit[256-SELECT
+42]` exited with that 
+
+**File**: `src/common/json_document.cpp` (modified, +34/-15)
 ```diff
-@@ -192,6 +192,8 @@ duckdb_state duckdb_register_cast_function(duckdb_connection connection, duckdb_
- 			    duckdb::make_shared_ptr<duckdb::CCastFunctionUserData>(cast.extra_info, cast.delete_callback);
- 			auto cast_data = duckdb::make_uniq<duckdb::CCastFunctionData>(cast.function, std::move(extra_info));
- 			duckdb::BoundCastInfo cast_info(duckdb::CAPICastFunction, std::move(cast_data));
-+			// the callback can report an error whatever the types are
-+			cast_info.SetFallible();
- 			casts.RegisterCastFunction(source_type, target_type, std::move(cast_info), cast.implicit_cast_cost);
- 		});
- 	} catch (...) {
+@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
+ 
+ namespace duckdb {
+ 
++//! yyjson reports a failed allocation as a null result
++template <class T>
++static T *CheckAllocation(T *result) {
++	if (!result) {
++		throw std::bad_alloc();
++	}
++	return result;
++}
++
+ //===--------------------------------------------------------------------===//
+ // Flag translation
+ //===--------------------------------------------------------------------===//
+@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
+ 
+ string JSONDocument::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+-	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
++	yyjson_write_err write_error;
++	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
+ 	if (!json) {
++		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string");
+ 	}
+ 	string result(json, len);
+@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
+ }
+ 
+ void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
+ 	yyjson_mut_obj_add(val, key_val, value.val);
+ }
+ 
+ void JSONMutableValue::AddString(const string &key, const string &value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_obj_add(val, key_val, value_val);
+ }
+ 
+@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
+ }
+ 
+ void JSONMutableValue::AppendString(const string &value) {
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_arr_append(val, value_val);
+ }
+ 
+ //===--------------------------------------------------------------------===//
+ // JSONWriter
+ //===--------------------------------------------------------------------===//
+-JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
++JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
+ }
+ 
+ JSONWriter::~JSONWriter() {
+@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
+ }
+ 
+ JSONMutableValue JSONWriter::CreateObject() {
+-	return JSONMutableValue(doc, yyjson_mut_obj(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateArray() {
+-	return JSONMutableValue(doc, yyjson_mut_arr(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateString(const string &value) {
+-	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateNull() {
+-	return JSONMutableValue(doc, yyjson_mut_null(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateBoolean(bool value) {
+-	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateDouble(double value) {
+-	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
+-	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
++	if (!value.val) {
++		return JSONMutableValue(doc, nullptr);
++	}
++	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
+ }
+ 
+ void JSONWriter::SetRoot(JSONMutableValue value) {
+@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+ 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
+ 	if (!json) {
++		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string: %s", err.msg);
+ 	}
+ 	string result(json, len);
 ```
 
-**File**: `test/api/capi/v1/capi_custom_type.cpp` (modified, +127/-0)
+---
+
+### Incident Patch 3: `64d9a010` (2026-12-17)
+**Commit Message**: Report a failed allocation while writing JSON as out of memory
+
+Every exception message is built with JSONWriter. When the heap was exhausted,
+a failed yyjson allocation there threw a SerializationException ("Failed to
+write JSON string: memory allocation failed"), which replaced the
+OutOfMemoryException being constructed. JSONWriter and JSONDocument now throw
+std::bad_alloc for a failed allocation, as JSONValue::ToString and
+JSONDocument::TryParse already do, so the error is reported as out of memory.
+
+**File**: `src/common/json_document.cpp` (modified, +34/-15)
 ```diff
-@@ -329,3 +329,130 @@ TEST_CASE("Test optimizer rewrites with registered casts", "[capi]") {
- 	REQUIRE_NO_FAIL(*result);
- 	REQUIRE(result->Fetch<int64_t>(0, 0) == 2);
+@@ -8,6 +8,15 @@ using namespace duckdb_yyjson; // NOLINT
+ 
+ namespace duckdb {
+ 
++//! yyjson reports a failed allocation as a null result
++template <class T>
++static T *CheckAllocation(T *result) {
++	if (!result) {
++		throw std::bad_alloc();
++	}
++	return result;
++}
++
+ //===--------------------------------------------------------------------===//
+ // Flag translation
+ //===--------------------------------------------------------------------===//
+@@ -232,8 +241,12 @@ JSONValue JSONDocument::GetRoot() const {
+ 
+ string JSONDocument::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+-	auto json = yyjson_write(doc, TranslateWriteFlags(flags), &len);
++	yyjson_write_err write_error;
++	auto json = yyjson_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &write_error);
+ 	if (!json) {
++		if (write_error.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
++		}
+ 		throw SerializationException("Failed to write JSON string");
+ 	}
+ 	string result(json, len);
+@@ -255,13 +268,13 @@ bool JSONMutableValue::IsValid() const {
  }
-+
-+// Converts INTEGER to BIGINT and refuses negative values with an error for the row
-+static bool IntegerToBigintRefuseNegative(duckdb_function_info info, idx_t count, duckdb_vector input,
-+                                          duckdb_vector output) {
-+	const auto cast_mode = duckdb_cast_function_get_cast_mode(info);
-+	auto input_data = static_cast<int32_t *>(duckdb_vector_get_data(input));
-+	auto output_data = static_cast<int64_t *>(duckdb_vector_get_data(output));
-+	bool success = true;
-+	for (idx_t i = 0; i < count; i++) {
-+		if (input_data[i] >= 0) {
-+			output_data[i] = input_data[i];
-+			continue;
-+		}
-+		duckdb_cast_function_set_row_error(info, "the registered cast refuses a negative value", i, output);
-+		if (cast_mode != DUCKDB_CAST_TRY) {
-+			return false;
-+		}
-+		success = false;
+ 
+ void JSONMutableValue::Add(const string &key, JSONMutableValue value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
+ 	yyjson_mut_obj_add(val, key_val, value.val);
+ }
+ 
+ void JSONMutableValue::AddString(const string &key, const string &value) {
+-	auto key_val = yyjson_mut_strncpy(doc, key.c_str(), key.size());
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto key_val = CheckAllocation(yyjson_mut_strncpy(doc, key.c_str(), key.size()));
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_obj_add(val, key_val, value_val);
+ }
+ 
+@@ -270,14 +283,14 @@ void JSONMutableValue::Append(JSONMutableValue value) {
+ }
+ 
+ void JSONMutableValue::AppendString(const string &value) {
+-	auto value_val = yyjson_mut_strncpy(doc, value.c_str(), value.size());
++	auto value_val = CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size()));
+ 	yyjson_mut_arr_append(val, value_val);
+ }
+ 
+ //===--------------------------------------------------------------------===//
+ // JSONWriter
+ //===--------------------------------------------------------------------===//
+-JSONWriter::JSONWriter() : doc(yyjson_mut_doc_new(nullptr)) {
++JSONWriter::JSONWriter() : doc(CheckAllocation(yyjson_mut_doc_new(nullptr))) {
+ }
+ 
+ JSONWriter::~JSONWriter() {
+@@ -296,39 +309,42 @@ JSONWriter &JSONWriter::operator=(JSONWriter &&other) noexcept {
+ }
+ 
+ JSONMutableValue JSONWriter::CreateObject() {
+-	return JSONMutableValue(doc, yyjson_mut_obj(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_obj(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateArray() {
+-	return JSONMutableValue(doc, yyjson_mut_arr(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_arr(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateString(const string &value) {
+-	return JSONMutableValue(doc, yyjson_mut_strncpy(doc, value.c_str(), value.size()));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_strncpy(doc, value.c_str(), value.size())));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateNull() {
+-	return JSONMutableValue(doc, yyjson_mut_null(doc));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_null(doc)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateBoolean(bool value) {
+-	return JSONMutableValue(doc, yyjson_mut_bool(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_bool(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateUnsignedInteger(uint64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_uint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_uint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateSignedInteger(int64_t value) {
+-	return JSONMutableValue(doc, yyjson_mut_sint(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_sint(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateDouble(double value) {
+-	return JSONMutableValue(doc, yyjson_mut_real(doc, value));
++	return JSONMutableValue(doc, CheckAllocation(yyjson_mut_real(doc, value)));
+ }
+ 
+ JSONMutableValue JSONWriter::CreateCopy(const JSONValue &value) {
+-	return JSONMutableValue(doc, yyjson_val_mut_copy(doc, value.val));
++	if (!value.val) {
++		return JSONMutableValue(doc, nullptr);
 +	}
-+	return success;
-+}
-+
-+// Converts INTEGER to VARCHAR and refuses negative values with an error for the whole chunk
-+static bool IntegerToVarcharRefuseNegative(duckdb_function_info info, idx_t count, duckdb_vector input,
-+                                           duckdb_vector output) {
-+	auto input_data = static_cast<int32_t *>(duckdb_vector_get_data(input));
-+	for (idx_t i = 0; i < count; i++) {
-+		if (input_data[i] < 0) {
-+			duckdb_cast_function_set_error(info, "the registered cast refuses a negative value");
-+			return false;
++	return JSONMutableValue(doc, CheckAllocation(yyjson_val_mut_copy(doc, value.val)));
+ }
+ 
+ void JSONWriter::SetRoot(JSONMutableValue value) {
+@@ -340,6 +356,9 @@ string JSONWriter::ToString(JSONWriteFlags flags) const {
+ 	size_t len;
+ 	auto json = yyjson_mut_write_opts(doc, TranslateWriteFlags(flags), nullptr, &len, &err);
+ 	if (!json) {
++		if (err.code == YYJSON_WRITE_ERROR_MEMORY_ALLOCATION) {
++			throw std::bad_alloc();
 +		}
-+		const auto text = std::to_string(input_data[i]);
-+		duckdb_vector_assign_string_element_len(output, i, text.c_str(), text.size());
-+	}
-+	return true;
-+}
-+
-+static void RequireRefusedConversion(duckdb::unique_ptr<CAPIResult> result) {
-+	REQUIRE_FAIL(result);
-+	REQUIRE(result->ErrorType() == DUCKDB_ERROR_CONVERSION);
-+	REQUIRE_THAT(result->ErrorMessage(),
-+	             Catch::Matchers::StartsWith("Conversion Error: the registered cast refuses a negative value"));
-+}
-+
-+TEST_CASE("Test the error of a registered cast between plain types", "[capi]") {
-+	CAPITester tester;
-+	duckdb::unique_ptr<CAPIResult> result;
-+	REQUIRE(tester.OpenDatabase(nullptr));
-+
-+	// the built-in casts between these types cannot fail, the registered ones can
-+	auto integer_type = duckdb_create_logical_type(DUCKDB_TYPE_INTEGER);
-+	auto bigint_type = duckdb_create_logical_type(DUCKDB_TYPE_BIGINT);
-+	auto varchar_type = duckdb_create_logical_type(DUCKDB_TYPE_VARCHAR);
-+	auto to_bigint = duckdb_create_cast_function();
-+	duckdb_cast_function_set_implicit_cast_cost(to_bigint, 1);
-+	duckdb_cast_function_set_source_type(to_bigint, integer_type);
-+	duckdb_cast_function_set_target_type(to_bigint, bigint_type);
-+	duckdb_cast_function_set_function(to_bigint, IntegerToBigintRefuseNegative);
-+	REQUIRE(duckdb_register_cast_function(tester.connection, to_bigint) == DuckDBSuccess);
-+	duckdb_destroy_cast_function(&to_bigint);
-+	RegisterCast(tester.connection, integer_type, varchar_type, IntegerToVarcharRefuseNegative);
-+	duckdb_destroy_logical_type(&integer_type);
-+	duckdb_destroy_logical_type(&bigint_type);
-+	duckdb_destroy_logical_type(&varchar_type);
-+
-+	REQUIRE_NO_FAIL(tester.Query("CREATE TABLE input(value INTEGER)"));
-+	REQUIRE_NO_FAIL(tester.Query("INSERT INTO input VALUES (1), (-2), (3)"));
-+	REQUIRE_NO_FAIL(tester.Query("CREATE TABLE target(value BIGINT)"));
-+
-+	RequireRefusedConversion(tester.Query("SELECT CAST(value AS BIGINT) FROM input"));
-+	RequireRefusedConversion(tester.Query("SELECT CAST(value AS VARCHAR) FROM input"));
-+	// as the cast of the elements of a list, and as the implicit cast of an insert and of a function argument
-+	RequireRefusedConversion(tester.Query("SELECT CAST([value] AS BIGINT[]) FROM input"));
-+	RequireRefusedConversion(tester.Query("INSERT INTO target SELECT value FROM input"));
-+	RequireRefusedConversion(tester.Query("SELECT make_timestamp(value) FROM input"));
-+
-+	// the database stays usable, and the values that the casts accept are converted
-+	result =
-+	    tester.Query("SELECT CAST(value AS BIGINT), CAST(value AS VARCHAR) FROM input WHERE value > 0 ORDER BY value");
-+	REQUIRE_NO_FAIL(*result);
-+	REQUIRE(result->row_count() == 2);
-+	REQUIRE(result->Fetch<int64_t>(0, 0) == 1);
-+	REQUIRE(result->Fetch<int64_t>(0, 1) == 3);
-+	REQUIRE(result->Fetch<string>(1, 0) == "1");
-+	REQUIRE(result->Fetch<string>(1, 1) == "3");
-+	result = tester.Query("SELECT count(*) FROM target");
-+	REQUIRE_NO_FAIL(*result);
-+	REQUIRE(result->Fetch<int64_t>(0, 0) == 0);
-+
-+	// TRY_CAST gives NULL for the value that the cast refuses
-+	result = tester.Query("SELECT TRY_CAST(value AS BIGINT) FROM input ORDER BY rowid");
-+	REQUIRE_NO_FAIL(*result);
-+	REQUIRE(result->row_count() == 3);
-+	REQUIRE(result->Fetch<int64_t>(0, 0) == 1);
-+	REQUIRE(result->IsNull(0, 1));
-+	REQUIRE(result->Fetch<int64_t>(0, 2) == 3);
-+
-+	// TRY gives NULL for the refused value too, and has_error marks its row
-+	result = tester.Query("SELECT TRY(CAST(value AS BIGINT)), TR
+ 		throw SerializationException("Failed to write JSON string: %s", err.msg);
+ 	}
+ 	string result(json, len);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30455** (2026-12-16): Avoid opening cached files for Parquet prefetch estimates (@RecurseAndDesist)
-- **PR #30453** (2026-12-16): Profiler: render profiling node tree when query_sql is empty (LogicalPlanStatement) (@tang-ontheway)
-- **PR #30452** (2026-12-16): Stop relying on slice internals in streaming window aggregates (@DinosL)
-- **PR #30451** (2026-12-16): [VARIANT] Build the fields of shredded objects on first use (@xproblematique)
-- **PR #30450** (2026-12-16): Run the deep Parquet schema test on the main thread (@Robinho-MR)
-- **PR #30445** (2026-12-16): Bind CHECK constraint expressions as BOOLEAN instead of INTEGER (@dentiny)
+- **PR #30513** (2026-12-17): Report a failed allocation while writing JSON as out of memory (@Robinho-MR)
+- **PR #30504** (closed): C API v2: logical_type_get_alias (@carlopi)
+- **PR #30502** (2026-12-17): Batch filter loops and select bitpacking kernels at compile time (@lnkuiper)
+- **PR #30497** (closed): Shell: remove shell_history(), .history reads the line editor directly (@carlopi)
+- **PR #30494** (2026-12-17): Hand out the alternative of a choice rule that only forwards it (@JelteF)
+- **PR #30492** (2026-12-17): Optimize storage lock (@dentiny)
 
 ---
 
@@ -2425,80 +2524,31 @@ fallible |
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [VARIANT] Build the fields of shredded objects on first use
+## X. use-after-free when a checkpoint task fails while packing partial blocks
 
 **RULE**:
-When implementing operations in `src/common/types/variant/variant_iterator.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/include/duckdb/storage/partial_block_manager.hpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68a56fdc`: [VARIANT] Build the fields of shredded objects on first use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c56b6edb`: use-after-free when a checkpoint task fails while packing partial blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/common/types/variant/variant_iterator.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/include/duckdb/storage/partial_block_manager.hpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-void ShreddedVariantIterator::Build(const Vector &vec, bool is_wrapper) {
-	source = vec;
-	children.clear();
-	sorted_fields.clear();
-	fields_built = true;
-		children.resize(fields.size());
-		field_names.resize(fields.size());
-		for (idx_t i = 0; i < fields.size(); i++) {
-		if (is_wrapper) {
-			//! typed_value and untyped_value_index are read for every value of the wrapper
-			auto &entries = StructVector::GetEntries(vec);
-			for (idx_t i = 0; i < entries.size(); i++) {
-				children[i].Build(entries[i], false);
-			}
-		} else {
-			fields_built = children.empty();
-		}
-void ShreddedVariantIterator::BuildField(idx_t field_idx) const {
-	D_ASSERT(source && source->GetType().InternalType() == PhysicalType::STRUCT);
-	//! Every field of an object is a wrapper
-	children[field_idx].Build(StructVector::GetEntries(*source)[field_idx]);
-}
-
-void ShreddedVariantIterator::BuildAllFields() const {
-	for (idx_t field_idx = 0; field_idx < children.size(); field_idx++) {
-		if (!children[field_idx].source) {
-			BuildField(field_idx);
-		}
-	}
-	fields_built = true;
-}
-
-void ShreddedVariantIterator::SortFields() const {
-	sorted_fields.resize(field_names.size());
-	for (idx_t i = 0; i < sorted_fields.size(); i++) 
+	//! May run concurrently with Write, but not with FlushPartialBlocks or Merge.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-void ShreddedVariantIterator::Build(const Vector &vec) {
-		auto &entries = StructVector::GetEntries(vec);
-		children.resize(entries.size());
-		field_names.resize(entries.size());
-		sorted_fields.resize(entries.size());
-		for (idx_t i = 0; i < entries.size(); i++) {
-			children[i].Build(entries[i]);
-			sorted_fields[i] = i;
-		std::sort(sorted_fields.begin(), sorted_fields.end(),
-		          [&](idx_t a, idx_t b) { return field_names[a] < field_names[b]; });
-		    object.logical_type.id() != LogicalTypeId::STRUCT || object.children.empty()) {
-		auto &typed_value = object.children[TYPED_VALUE_INDEX];
-		layer = typed_value.children[field.GetIndex()];
-	auto &typed_value = node.children[TYPED_VALUE_INDEX];
-	const bool has_overlay = node.children.size() > 1;
-		auto &untyped = node.children[UNTYPED_VALUE_INDEX];
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68a56fdc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c56b6edb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

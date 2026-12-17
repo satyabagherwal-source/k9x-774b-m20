@@ -4,24 +4,24 @@
 {
   "source_repository": "authzed/spicedb",
   "source_url": "https://github.com/authzed/spicedb",
-  "source_version": "35876b53",
+  "source_version": "d036a892",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T20:31:48.761Z",
+  "timestamp": "2026-12-17T23:15:48.895Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-authzed-spicedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `35876b53`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T20:31:48.761Z`  
+> **Provenance**: Harvested from [authzed/spicedb](https://github.com/authzed/spicedb) (Revision: `d036a892`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T23:15:48.895Z`  
 > **Learning ID**: `learn-github-authzed-spicedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 90%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from authzed/spicedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T20:31:46.229Z  
+> **Harvest Timestamp**: 2026-12-17T23:15:47.113Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1159,13 +1159,11 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3584** (2026-12-15): **test: don't fail the GC tests when a fresh revision goes stale on a slow machine**
-  *Symptoms*: ## Description On a sufficiently slow test runner, the GC tests would fail because the revision would age out of the GC window and become invalid. This both relaxes the time constraint and lets the test retry for up to 30s, which should prevent these flakes.  ## Changes * add `requireFreshRevision` helper * Use that helper * Relax the time constraints on the tests ## Testing Review.
-  **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3584?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
+- **Issue #3590** (2026-12-16): **fix: check a ZedToken's datastore ID before parsing its revision**
+  *Symptoms*: ## Problem  `--mismatch-zed-token-behavior` says what SpiceDB does with a ZedToken that another datastore instance minted: treat the request as full consistency (the default), as minimize latency, or fail it. But the setting only applies when this datastore can parse the token's revision.  `zedtoken.DecodeRevision` parses the revision first and compares the datastore ID afterwards. Datastores use different revision formats: transaction IDs, timestamps, HLC decimals. So a token from a datastore with another format, for example a CockroachDB token sent to a SpiceDB on Postgres, fails to parse and the request gets `InvalidArgument`. The configured behavior never runs, even on the default `full-consistency`.  ## Change  `DecodeRevision` still parses the revision first, but it now checks the datastore ID before it acts on a parse error:  - Datastore ID prefix differs from this datastore's: `StatusMismatchedDatastoreID`. If the revision did not parse, the result's revision is `datastore.NoRevision`. No caller reads the revision of a mismatched token: the consistency middleware uses head or optimized revisions, and Watch and `at_exact_snapshot` reject mismatched tokens. - Datastore ID matches, or the token is a legacy one with no datastore ID: a parse error is still a decode error, as before.  Mismatched tokens whose revision this datastore can parse behave the same as before.  ## Tests  - `pkg/zedtoken`: an HLC token decoded by a transaction-ID datastore gives `StatusMismatchedData
 
-- **Issue #3583** (2026-12-15): **fix: LookupResources no longer fails on self under intersection or exclusion**
-  *Symptoms*: Fixes #3581  ## Description  When a permission uses `self` under an intersection or exclusion (for example `self & settings->can` reached through an arrow, or `self - blocked`), LookupResources builds a check hint for each candidate. `HintForEntrypoint` treated the `SELF_ENTRYPOINT` kind as a bug, so LookupResources failed with `cannot call HintForEntrypoint for kind SELF_ENTRYPOINT`. Check on the same permission worked.  Self entrypoints have no hint form. `HintForEntrypoint` now returns a nil hint for them, and the LR2/LR3 callers skip nil hints. The check still runs on the full permission and evaluates `self` directly.
+- **Issue #3589** (2026-12-17): **chore(deps): bump Go to 1.27.5 and grpc_health_probe to v0.4.64 for CVE-2026-97044 et al.**
+  *Symptoms*: The Trivy image scan ("Analyze Code and Docker Image with Trivvy") fails on every PR based on main. All 7 HIGH findings are in the bundled `grpc_health_probe` binary; the `spicedb` binary has none.  - Go stdlib 1.27.4: CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97053 (fixed in 1.27.5) - `golang.org/x/net` v0.62.0: CVE-2026-97044, CVE-2026-97047 (fixed in v0.64.0)  Changes: - `grpc_health_probe` v0.4.63 → v0.4.64 (built with Go 1.27.5) in `Dockerfile` and `Dockerfile.release` - Go 1.27.4 → 1.27.5 in `go.mod`, `magefiles/go.mod`, `e2e/go.mod`, `tools/analyzers/go.mod`, `tools/analyzers/go.work` and the `golang` builder image in `Dockerfile`  `golang.org/x/net` is already v0.64.0 in every SpiceDB module (#3573).  - `.trivyignore.yaml`: ignores the two remaining `x/net` CVEs, only for `usr/local/bin/grpc_health_probe`, until 2027-01-31. The release-image scan in `security.yaml` now mounts it via `--ignorefile`.  v0.4.64 still bundles `x/net` v0.62.0, and no `grpc_health_probe` release has v0.64.0 yet. The upstream fix is grpc-ecosystem/grpc-health-probe#369. Once it is released, bump the probe and delete `.trivyignore.yaml`. The `spicedb` binary is still scanned without exceptions. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1182,476 +1180,572 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2da5d936` (2026-12-14)
-**Commit Message**: fix: LookupResources no longer fails on self under intersection or exclusion
+### Incident Patch 1: `d036a892` (2026-12-15)
+**Commit Message**: fix: handle self consistently across lookups and schema operations
 
-**File**: `internal/dispatch/graph/lookupresources2_test.go` (modified, +170/-0)
+Run self fixtures through the shared consistency suite and cover both lookup directions in steelthread tests. Restrict wildcard reachability to concrete subjects.
+
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -741,6 +741,176 @@ func TestLookupResources2OverSchemaWithCursors(t *testing.T) {
+@@ -5,6 +5,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ 
+ ## [Unreleased]
+ ### Fixed
++- Permissions using `self` now respect the requested subject type and relation in lookups. Schema diffs and subject type discovery also handle `self` correctly.
++- LookupResources no longer considers wildcard relationships when looking up a subject set of the same type.
+ - LookupResources no longer fails with `cannot call HintForEntrypoint for kind SELF_ENTRYPOINT` when `self` appears under an intersection or exclusion, for example `self & settings->can` reached through an arrow, or `self - blocked`. CheckPermission was not affected. (https://github.com/authzed/spicedb/issues/3581)
+ - API: a ZedToken from another datastore instance whose revision uses a different format, for example a CockroachDB token sent to a SpiceDB on Postgres, now follows `--mismatch-zed-token-behavior` instead of always failing with `InvalidArgument`. The token's datastore ID is now checked before its revision is parsed. Tokens from this datastore with a revision it cannot parse still fail, and Watch and `at_exact_snapshot` still reject tokens from another datastore. (https://github.com/authzed/spicedb/pull/3590)
+ 
+```
+
+**File**: `internal/dispatch/graph/lookupresources2_test.go` (modified, +17/-0)
+```diff
+@@ -741,6 +741,23 @@ func TestLookupResources2OverSchemaWithCursors(t *testing.T) {
  			genResourceIds("document", 2450),
  			nil,
  		},
 +		{
-+			"self in intersection reached through an arrow",
++			"self in union with a direct relation",
 +			`use self
 +
 +			definition user {
-+				relation settings: settings
-+				permission as_participant = self & settings->can
-+			}
-+
-+			definition role {
-+				relation user_assignee: user
-+			}
-+
-+			definition settings {
-+				relation enabled: role
-+				permission can = enabled->user_assignee
-+			}
-+
-+			definition meeting {
-+				relation participant: user
-+				permission edit = participant->as_participant
++				relation related: user
++				permission me_or_related = related + self
 +			}`,
 +			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#settings@settings:s1"),
-+				tuple.MustParse("user:fred#settings@settings:s1"),
-+				tuple.MustParse("settings:s1#enabled@role:r1"),
-+				tuple.MustParse("role:r1#user_assignee@user:tom"),
-+				tuple.MustParse("meeting:m1#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:fred"),
-+				tuple.MustParse("meeting:m3#participant@user:fred"),
++				tuple.MustParse("user:bob#related@user:alice"),
 +			},
-+			RR("meeting", "edit"),
-+			ONR("user", "tom", "..."),
++			RR("user", "me_or_related"),
++			ONR("user", "alice", "..."),
 +			nil,
-+			[]string{"m1", "m2"},
++			[]string{"alice", "bob"},
 +			nil,
 +		},
-+		{
-+			"self in intersection reached through an arrow, subject without the role",
-+			`use self
-+
-+			definition user {
-+				relation settings: settings
-+				permission as_participant = self & settings->can
-+			}
-+
-+			definition role {
-+				relation user_assignee: user
-+			}
-+
-+			definition settings {
-+				relation enabled: role
-+				permission can = enabled->user_assignee
-+			}
-+
-+			definition meeting {
-+				relation participant: user
-+				permission edit = participant->as_participant
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#settings@settings:s1"),
-+				tuple.MustParse("user:fred#settings@settings:s1"),
-+				tuple.MustParse("settings:s1#enabled@role:r1"),
-+				tuple.MustParse("role:r1#user_assignee@user:tom"),
-+				tuple.MustParse("meeting:m1#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:fred"),
-+				tuple.MustParse("meeting:m3#participant@user:fred"),
-+			},
-+			RR("meeting", "edit"),
-+			ONR("user", "fred", "..."),
-+			nil,
-+			nil,
-+			nil,
-+		},
-+		{
-+			"self in exclusion",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			nil,
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion, subject excluded",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "fred", "..."),
-+			nil,
-+			nil,
-+			nil,
-+		},
-+		{
-+			"self in exclusion reached through a computed userset",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+				permission view = eligible
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "view"),
-+			ONR("user", "tom", "..."),
-+			nil,
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion with caveated exclusion",
-+			`use self
-+
-+			caveat somecaveat(somevalue int) {
-+				somevalue == 42
-+			}
-+
-+			definition user {
-+				relation blocked: user with somecaveat
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#blocked@user:tom[somecaveat]"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			map[string]any{"somevalue": 41},
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion with caveated exclusion that applies",
-+			`use self
-+
-+			caveat somecaveat(somevalue int) {
-+				somevalue == 42
-+			}
-+
-+			definition user {
-+				relation blocked: user with somecaveat
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#blocked@user:tom[somecaveat]"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			map[string]any{"somevalue": 42},
-+			nil,
-+			nil,
-+		},
- 	}
- 
- 	for _, tc := range testCases {
+ 		{
+ 			"self in intersection reached through an arrow",
+ 			`use self
 ```
 
-**File**: `internal/dispatch/graph/lookupresources3_test.go` (modified, +170/-0)
+**File**: `internal/dispatch/graph/lookupsubjects_test.go` (modified, +25/-0)
 ```diff
-@@ -719,6 +719,176 @@ func TestLookupResources3OverSchemaWithCursors(t *testing.T) {
- 			genResourceIds("document", 2450),
- 			nil,
- 		},
+@@ -337,6 +337,31 @@ func TestLookupSubjectsOverSchema(t *testing.T) {
+ 		target        tuple.RelationReference
+ 		expected      []*v1.FoundSubject
+ 	}{
 +		{
-+			"self in intersection reached through an arrow",
++			"self does not match another subject type",
 +			`use self
-+
-+			definition user {
-+				relation settings: settings
-+				permission as_participant = self & settings->can
-+			}
-+
-+			definition role {
-+				relation user_assignee: user
-+			}
-+
-+			definition settings {
-+				relation enabled: role
-+				permission can = enabled->user_assignee
-+			}
-+
-+			definition meeting {
-+				relation participant: user
-+				permission edit = participant->as_participant
++			definition user {}
++			definition group {
++				permission identity = self
 +			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#settings@settings:s1"),
-+				tuple.MustParse("user:fred#settings@settings:s1"),
-+				tuple.MustParse("settings:s1#enabled@role:r1"),
-+				tuple.MustParse("role:r1#user_assignee@user:tom"),
-+				tuple.MustParse("meeting:m1#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:fred"),
-+				tuple.MustParse("meeting:m3#participant@user:fred"),
-+			},
-+			RR("meeting", "edit"),
-+			ONR("user", "tom", "..."),
 +			nil,
-+			[]string{"m1", "m2"},
++			ONR("group", "eng", "identity"),
++			RR("user", tuple.Ellipsis),
 +			nil,
 +		},
 +		{
-+			"self in intersection reached through an arrow, subject without the role",
++			"self does not match a subject set",
 +			`use self
-+
-+			definition user {
-+				relation settings: settings
-+				permission as_participant = self & settings->can
-+			}
-+
-+			definition role {
-+				relation user_assignee: user
-+			}
-+
-+			definition settings {
-+				relation enabled: role
-+				permission can = enabled->user_assignee
-+			}
-+
-+			definition meeting {
-+				relation participant: user
-+				permission edit = participant->as_participant
++			definition user {}
++			definition group {
++				relation member: user
++				permission identity = self
 +			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#settings@settings:s1"),
-+				tuple.MustParse("user:fred#settings@settings:s1"),
-+				tuple.MustParse("settings:s1#enabled@role:r1"),
-+				tuple.MustParse("role:r1#user_assignee@user:tom"),
-+				tuple.MustParse("meeting:m1#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:tom"),
-+				tuple.MustParse("meeting:m2#participant@user:fred"),
-+				tuple.MustParse("meeting:m3#participant@user:fred"),
-+			},
-+			RR("meeting", "edit"),
-+			ONR("user", "fred", "..."),
 +			nil,
-+			nil,
++			ONR("group", "eng", "identity"),
++			RR("group", "member"),
 +			nil,
 +		},
-+		{
-+			"self in exclusion",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			nil,
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion, subject excluded",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "fred", "..."),
-+			nil,
-+			nil,
-+			nil,
-+		},
-+		{
-+			"self in exclusion reached through a computed userset",
-+			`use self
-+
-+			definition user {
-+				relation blocked: user
-+				permission eligible = self - blocked
-+				permission view = eligible
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:fred#blocked@user:fred"),
-+			},
-+			RR("user", "view"),
-+			ONR("user", "tom", "..."),
-+			nil,
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion with caveated exclusion",
-+			`use self
-+
-+			caveat somecaveat(somevalue int) {
-+				somevalue == 42
-+			}
-+
-+			definition user {
-+				relation blocked: user with somecaveat
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#blocked@user:tom[somecaveat]"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			map[string]any{"somevalue": 41},
-+			[]string{"tom"},
-+			nil,
-+		},
-+		{
-+			"self in exclusion with caveated exclusion that applies",
-+			`use self
-+
-+			caveat somecaveat(somevalue int) {
-+				somevalue == 42
-+			}
-+
-+			definition user {
-+				relation blocked: user with somecaveat
-+				permission eligible = self - blocked
-+			}`,
-+			[]tuple.Relationship{
-+				tuple.MustParse("user:tom#blocked@user:tom[somecaveat]"),
-+			},
-+			RR("user", "eligible"),
-+			ONR("user", "tom", "..."),
-+			map[string]any{"somevalue": 42},
-+			nil,
-+			nil,
-+		},
- 	}
- 
- 	for _, tc := range testCases {
+ 		{
+ 			"basic caveated",
+ 			`definition user {}
 ```
 
-**File**: `internal/graph/hints/checkhints.go` (modified, +5/-1)
+**File**: `internal/graph/lookupsubjects.go` (modified, +4/-11)
 ```diff
-@@ -62,9 +62,13 @@ func AsCheckHintForArrow(checkHint *v1.CheckHint, resourceType string, tuplesetR
+@@ -574,20 +574,13 @@ func (cl *ConcurrentLookupSubjects) lookupSetOperation(
+ 			continue
+ 
+ 		case *core.SetOperation_Child_XSelf:
+-			// Return the current resource(s) as the found subject(s).
+-			foundResources := map[string]*v1.FoundSubjects{}
+-			for _, resourceID := range req.ResourceIds {
+-				foundResources[resourceID] = &v1.FoundSubjects{
+-					FoundSubjects: []*v1.FoundSubject{
+-						{
+-							SubjectId: resourceID,
+-						},
+-					},
+-				}
++			// self denotes the resource object, never a subject set or another type.
++			if req.SubjectRelation.Namespace != req.ResourceRelation.Namespace || req.SubjectRelation.Relation != tuple.Ellipsis {
++				continue
+ 			}
+ 
+ 			err := stream.Publish(&v1.DispatchLookupSubjectsResponse{
+-				FoundSubjectsByResourceId: foundResources,
++				FoundSubjectsByResourceId: subjectsForConcreteIds(req.ResourceIds),
+ 				Metadata:                  emptyMetadata,
+ 			})
+ 			if err != nil {
+```
+
+**File**: `internal/namespace/canonicalization_test.go` (modified, +14/-0)
+```diff
+@@ -549,6 +549,8 @@ func TestCanonicalization(t *testing.T) {
  }
  
- // HintForEntrypoint returns a CheckHint for the given reachability graph entrypoint and associated subject and result.
-+// Self entrypoints have no hint form, so nil is returned for them and the check computes the self branch directly.
- func HintForEntrypoint(re schema.ReachabilityEntrypoint, resourceID string, subject tuple.ObjectAndRelation, result *v1.ResourceCheckResult) (*v1.CheckHint, error) {
- 	switch re.EntrypointKind() {
--	case core.ReachabilityEntrypoint_RELATION_ENTRYPOINT, core.ReachabilityEntrypoint_SELF_ENTRYPOINT:
-+	case core.ReachabilityEntrypoint_SELF_ENTRYPOINT:
-+		return nil, nil
+ const comparisonSchemaTemplate = `
++use self
 +
-+	case core.ReachabilityEntrypoint_RELATION_ENTRYPOINT:
- 		return nil, spiceerrors.MustBugf("cannot call HintForEntrypoint for kind %v", re.EntrypointKind())
- 
- 	case core.ReachabilityEntrypoint_TUPLESET_TO_USERSET_ENTRYPOINT:
+ definition document {
+ 	relation viewer: document
+ 	relation editor: document
+@@ -566,6 +568,18 @@ func TestCanonicalizationComparison(t *testing.T) {
+ 		second       string
+ 		expectedSame bool
+ 	}{
++		{
++			"self and nil are distinct",
++			"viewer + self",
++			"viewer + nil",
++			false,
++		},
++		{
++			"self union order",
++			"viewer + self",
++			"self + viewer",
++			true,
++		},
+ 		{
+ 			"same relation",
+ 			"viewer",
 ```
 
-**File**: `internal/graph/hints/checkhints_test.go` (modified, +23/-0)
+**File**: `internal/services/integrationtesting/consistency_memdb_test.go` (modified, +3/-0)
 ```diff
-@@ -90,6 +90,29 @@ func TestHintForEntrypoint(t *testing.T) {
- 	}
+@@ -4,6 +4,7 @@ package integrationtesting_test
+ 
+ import (
+ 	"testing"
++	"time"
+ 
+ 	"github.com/authzed/spicedb/internal/datastore/dsfortesting"
+ 	"github.com/authzed/spicedb/internal/datastore/memdb"
+@@ -12,6 +13,8 @@ import (
+ 	dstest "github.com/authzed/spicedb/pkg/datastore/test"
+ )
+ 
++const testTimedelta = time.Second
++
+ // TestConsistencyMemDB runs the consistency suite against memdb.
+ // It needs no Docker, so it runs in the normal integration test job.
+ func TestConsistencyMemDB(t *testing.T) {
+```
+
+**File**: `internal/services/integrationtesting/consistency_test.go` (removed, +0/-204)
+```diff
+@@ -1,204 +0,0 @@
+-//go:build integration || datastoreconsistency
+-
+-package integrationtesting_test
+-
+-import (
+-	"testing"
+-	"time"
+-
+-	"github.com/stretchr/testify/require"
+-
+-	"github.com/authzed/spicedb/internal/datastore/dsfortesting"
+-	"github.com/authzed/spicedb/internal/datastore/memdb"
+-	"github.com/authzed/spicedb/internal/services/integrationtesting/consistencytestutil"
+-	"github.com/authzed/spicedb/internal/testserver"
+-	"github.com/authzed/spicedb/pkg/caveats/types"
+-	"github.com/authzed/spicedb/pkg/cmd/server"
+-	"github.com/authzed/spicedb/pkg/datalayer"
+-	"github.com/authzed/spicedb/pkg/development"
+-	"github.com/authzed/spicedb/pkg/schema"
+-	"github.com/authzed/spicedb/pkg/tuple"
+-	"github.com/authzed/spicedb/pkg/validationfile"
+-)
+-
+-const testTimedelta = 1 * time.Second
+-
+-type selfKeywordLookupResources struct {
+-	resourceRelation    tuple.RelationReference
+-	subjectID           string
+-	expectedResourceIDs []string
+-}
+-
+-type selfKeywordLookupSubjects struct {
+-	resource           tuple.ObjectAndRelation
+-	expectedSubjectIDs []string
+-}
+-
+-// TestConsistencyWithSelfKeyword exercises schemas using the `self` keyword, which
+-// cannot flow through the generic consistency suite (TestConsistencyPerDatastore)
+-// because the integration test harness can't deal with logic that doesn't have a
+-// concrete relation associated with it as of time of writing. It runs against the
+-// in-memory datastore only, as the behavior under test is engine-independent.
+-// TODO: remove this test and rename the self*.yaml.skip files to drop the .skip suffix
+-func TestConsistencyWithSelfKeyword(t *testing.T) {
+-	testCases := []struct {
+-		file            string
+-		lookupResources []selfKeywordLookupResources
+-		lookupSubjects  []selfKeywordLookupSubjects
+-	}{
+-		{
+-			file: "testconfigs/self.yaml.skip",
+-			lookupResources: []selfKeywordLookupResources{
+-				// alice is related to herself and to bob
+-				{tuple.RelationReference{ObjectType: "user", Relation: "me_or_related"}, "alice", []string{"alice", "bob"}},
+-				// bob is related only to himself
+-				{tuple.RelationReference{ObjectType: "user", Relation: "me_or_related"}, "bob", []string{"bob"}},
+-			},
+-			lookupSubjects: []selfKeywordLookupSubjects{
+-				{tuple.ONR("user", "alice", "me_or_related"), []string{"alice"}},
+-				{tuple.ONR("user", "bob", "me_or_related"), []string{"bob", "alice"}},
+-			},
+-		},
+-		{
+-			file: "testconfigs/selfsetoperations.yaml.skip",
+-			lookupResources: []selfKeywordLookupResources{
+-				// self in an intersection, reached through an arrow: only tom has the role
+-				{tuple.RelationReference{ObjectType: "meeting", Relation: "edit"}, "tom", []string{"m1", "m2"}},
+-				{tuple.RelationReference{ObjectType: "meeting", Relation: "edit"}, "fred", []string{}},
+-				{tuple.RelationReference{ObjectType: "user", Relation: "as_participant"}, "tom", []string{"tom"}},
+-				{tuple.RelationReference{ObjectType: "user", Relation: "as_participant"}, "fred", []string{}},
+-				// self in an exclusion: fred is blocked
+-				{tuple.RelationReference{ObjectType: "user", Relation: "eligible"}, "tom", []string{"tom"}},
+-				{tuple.RelationReference{ObjectType: "user", Relation: "eligible"}, "fred", []string{}},
+-			},
+-			lookupSubjects: []selfKeywordLookupSubjects{
+-				{tuple.ONR("meeting", "m2", "edit"), []string{"tom"}},
+-				{tuple.ONR("meeting", "m3", "edit"), []string{}},
+-				{tuple.ONR("user", "tom", "as_participant"), []string{"tom"}},
+-				{tuple.ONR("user", "tom", "eligible"), []string{"tom"}},
+-				{tuple.ONR("user", "fred", "eligible"), []string{}},
+-			},
+-		},
+-	}
+-
+-	for _, tc := range testCases {
+-		for _, lrVersion := range []string{"lr2", "lr3"} {
+-			t.Run(tc.file+"/"+lrVersion, func(t *testing.T) {
+-				runSelfKeywordConsistency(t, tc.file, lrVersion, tc.lookupResources, tc.lookupSubjects)
+-			})
+-		}
+-	}
+-}
+-
+-func runSelfKeywordConsistency(t *testing.T, file string, lrVersion string, lookupResources []selfKeywordLookupResources, lookupSubjects []selfKeywordLookupSubjects) {
+-	options := []server.ConfigOption{
+-		server.WithDispatchChunkSize(5),
+-		server.WithEnableExperimentalLookupResources(true),
+-		server.WithExperimentalLookupResourcesVersion(lrVersion),
+-	}
+-
+-	ds, err := dsfortesting.NewMemDBDatastoreForTesting(t, 0, testTimedelta, memdb.DisableGC)
+-	require.NoError(t, err)
+-
+-	dl := datalayer.NewDataLayer(ds)
+-	dsCtx := datalayer.ContextWithHandle(t.Context())
+-	require.NoError(t, datalayer.SetInContext(dsCtx, dl))
+-
+-	populated, _, err := validationfile.PopulateFromFiles(t.Context(), dl, types.Default.TypeSet, []string{file})
+-	require.NoError(t, err)
+-
+-	connections := testserver.TestClusterWithDispatch(t, 1, ds, options...)
+-
+-	cad := consistencytestutil.ConsistencyClusterAndData{
+-		Conn:      connections[0],
+-		DataStore: ds,
+-		Ctx:       dsCtx,
+-		Populated: populated,
+-	}
+-
+-	// Validate the type system for each namespace.
+-	headRevisionResult, err := ds.HeadRevision(cad.Ctx)
+-	require.NoError(t, err)
+-	headRev
+```
+
+**File**: `internal/services/integrationtesting/consistencytestutil/accessibilityset.go` (modified, +52/-1)
+```diff
+@@ -16,6 +16,8 @@ import (
+ 	"github.com/authzed/spicedb/pkg/datalayer"
+ 	"github.com/authzed/spicedb/pkg/datastore"
+ 	"github.com/authzed/spicedb/pkg/genutil/mapz"
++	graphutil "github.com/authzed/spicedb/pkg/graph"
++	core "github.com/authzed/spicedb/pkg/proto/core/v1"
+ 	dispatchv1 "github.com/authzed/spicedb/pkg/proto/dispatch/v1"
+ 	"github.com/authzed/spicedb/pkg/tuple"
+ 	"github.com/authzed/spicedb/pkg/validationfile"
+@@ -79,6 +81,53 @@ type AccessibilitySet struct {
+ 	AccessibilityByRelationship map[string]Accessibility
  }
  
-+func TestHintForSelfEntrypoint(t *testing.T) {
-+	rg := buildReachabilityGraph(t, `use self
++// addSelfCandidates includes objects on either side of a relationship as both
++// resources and terminal subjects for types using self. Check still determines
++// membership, including under intersections and exclusions.
++func addSelfCandidates(t *testing.T, definitions []*core.NamespaceDefinition, resourcesByNamespace, subjectsByNamespace *mapz.MultiMap[string, tuple.ObjectAndRelation]) {
++	t.Helper()
 +
-+	definition resource {
-+		permission view = self
-+	}`)
++	for _, ns := range definitions {
++		for _, relation := range ns.Relation {
++			self, err := graphutil.WalkRewrite(relation.UsersetRewrite, func(child *core.SetOperation_Child) (any, error) {
++				if _, ok := child.ChildType.(*core.SetOperation_Child_XSelf); ok {
++					return true, nil
++				}
++				return nil, nil
++			})
++			require.NoError(t, err)
++			if self == nil {
++				continue
++			}
 +
-+	entrypoints, err := rg.FirstEntrypointsForSubjectToResource(t.Context(), &core.RelationReference{
-+		Namespace: "resource",
-+		Relation:  "...",
-+	}, &core.RelationReference{
-+		Namespace: "resource",
-+		Relation:  "view",
-+	})
-+	require.NoError(t, err)
-+	require.Len(t, entrypoints, 1)
-+	require.Equal(t, core.ReachabilityEntrypoint_SELF_ENTRYPOINT, entrypoints[0].EntrypointKind())
-+
-+	hint, err := HintForEntrypoint(entrypoints[0], "someid", tuple.MustParseSubjectONR("resource:someid"), &v1.ResourceCheckResult{})
-+	require.NoError(t, err)
-+	require.Nil(t, hint)
++			resources, _ := resourcesByNamespace.Get(ns.Name)
++			subjects, _ := subjectsByNamespace.Get(ns.Name)
++			resourceIDs := mapz.NewSet[string]()
++			terminalIDs := mapz.NewSet[string]()
++			for _, resource := range resources {
++				resourceIDs.Add(resource.ObjectID)
++			}
++			for _, subject := range subjects {
++				if subject.ObjectID == tuple.PublicWildcard {
++					continue
++				}
++				if subject.Relation == tuple.Ellipsis {
++					terminalIDs.Add(subject.ObjectID)
++				}
++				if resourceIDs.Add(subject.ObjectID) {
++					resourcesByNamespace.Add(ns.Name, subject.WithRelation(relation.Name))
++				}
++			}
++			for _, id := range resourceIDs.AsSlice() {
++				if !terminalIDs.Has(id) {
++					subjectsByNamespace.Add(ns.Name, tuple.ONR(ns.Name, id, tuple.Ellipsis))
++				}
++			}
++			break
++		}
++	}
 +}
 +
- func buildReachabilityGraph(t *testing.T, schemaStr string) *schema.DefinitionReachability {
+ // BuildAccessibilitySet builds and returns an accessibility set for the given consistency
+ // cluster and data. Note that this function does *a lot* of checks, and should not be used
+ // outside of testing.
+@@ -100,12 +149,14 @@ func BuildAccessibilitySet(t *testing.T, ctx context.Context, populated *validat
+ 		}
+ 	}
+ 
++	addSelfCandidates(t, populated.NamespaceDefinitions, resourcesByNamespace, subjectsByNamespace)
++
+ 	// Run a *dispatched* check for each {resource+permission, defined subject} pair and
+ 	// record the results. Note that we use a dispatched check to ensure that we
+ 	// find caveated subjects. We then run a fully caveated-processed check on the
+ 	// caveated results to see if they are static.
+ 	//
+-	// NOTE: We only conduct checks here for the *defined* subjects from the relationships,
++	// NOTE: We only conduct checks here for subjects identified above,
+ 	// rather than every possible subject, as the latter would make the consistency test suite
+ 	// VERY slow, due to the combinatorial size of all possible subjects.
+ 	headRevisionResult, err := ds.HeadRevision(ctx)
+```
+
+---
+
+### Incident Patch 2: `3513d45b` (2026-12-16)
+**Commit Message**: fix: check a ZedToken's datastore ID before parsing its revision
+
+A ZedToken from another datastore instance can hold a revision in a
+format this datastore does not use, such as an HLC revision sent to a
+datastore with transaction ID revisions. DecodeRevision parsed the
+revision first, so the request failed with InvalidArgument and
+--mismatch-zed-token-behavior never applied.
+
+DecodeRevision now reports StatusMismatchedDatastoreID for such a token,
+with datastore.NoRevision as its revision. A token from this datastore
+whose revision cannot be parsed still fails.
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+ ## [Unreleased]
+ ### Fixed
+ - LookupResources no longer fails with `cannot call HintForEntrypoint for kind SELF_ENTRYPOINT` when `self` appears under an intersection or exclusion, for example `self & settings->can` reached through an arrow, or `self - blocked`. CheckPermission was not affected. (https://github.com/authzed/spicedb/issues/3581)
++- API: a ZedToken from another datastore instance whose revision uses a different format, for example a CockroachDB token sent to a SpiceDB on Postgres, now follows `--mismatch-zed-token-behavior` instead of always failing with `InvalidArgument`. The token's datastore ID is now checked before its revision is parsed. Tokens from this datastore with a revision it cannot parse still fail, and Watch and `at_exact_snapshot` still reject tokens from another datastore.
+ 
+ ## [1.58.0] - 2026-12-14
+ ### Added
+```
+
+**File**: `pkg/middleware/consistency/consistency_test.go` (modified, +55/-0)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"errors"
+ 	"slices"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"google.golang.org/grpc/codes"
+@@ -478,6 +479,60 @@ func TestAtLeastAsFreshWithMismatchedTokenExpectFullConsistency(t *testing.T) {
+ 	ds.AssertExpectations(t)
+ }
+ 
++func TestAtLeastAsFreshWithMismatchedTokenOfAnotherRevisionKind(t *testing.T) {
++	foreign := revisions.NewHLCForTime(time.Unix(1693540940, 0))
++
++	for _, tc := range []struct {
++		name        string
++		option      MismatchingTokenOption
++		expected    datastore.Revision
++		expectedErr string
++	}{
++		{name: "full consistency", option: TreatMismatchingTokensAsFullConsistency, expected: head},
++		{name: "min latency", option: TreatMismatchingTokensAsMinLatency, expected: optimized},
++		{name: "error", option: TreatMismatchingTokensAsError, expectedErr: "references a different datastore instance"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			require := require.New(t)
++
++			ds := &proxy_test.MockDatastore{}
++			if tc.option == TreatMismatchingTokensAsFullConsistency {
++				ds.On("HeadRevision").Return(headWithHash, nil).Once()
++			}
++			ds.On("OptimizedRevision").Return(datastore.RevisionWithSchemaHashAndValidity{Revision: optimizedWithHash.Revision, SchemaHash: optimizedWithHash.SchemaHash}, nil).Once()
++			ds.On("RevisionFromString", foreign.String()).Return(datastore.NoRevision, errors.New("not a transaction ID")).Once()
++			dl := datalayer.NewDataLayer(ds)
++
++			updated := ContextWithHandle(t.Context())
++			updated = datalayer.ContextWithDataLayer(updated, dl)
++
++			// mint a token from another datastore instance whose revisions this one cannot parse.
++			ds.CurrentUniqueID = "foo"
++			zedToken, err := zedtoken.NewFromRevision(t.Context(), foreign, datalayer.NoSchemaHashInLegacyZedToken, dl)
++			require.NoError(err)
++
++			ds.CurrentUniqueID = "bar"
++			err = AddRevisionToContext(updated, &v1.LookupResourcesRequest{
++				Consistency: &v1.Consistency{
++					Requirement: &v1.Consistency_AtLeastAsFresh{
++						AtLeastAsFresh: zedToken,
++					},
++				},
++			}, dl, "somelabel", tc.option)
++			if tc.expectedErr != "" {
++				require.ErrorContains(err, tc.expectedErr)
++				return
++			}
++			require.NoError(err)
++
++			rev, _, _, err := RevisionFromContext(updated)
++			require.NoError(err)
++			require.True(tc.expected.Equal(rev))
++			ds.AssertExpectations(t)
++		})
++	}
++}
++
+ func TestAddRevisionToContextAtExactSnapshotPropagatesSchemaHash(t *testing.T) {
  	require := require.New(t)
  
 ```
 
-**File**: `internal/graph/lookupresources2.go` (modified, +3/-1)
+**File**: `pkg/zedtoken/zedtoken.go` (modified, +16/-5)
 ```diff
-@@ -594,7 +594,9 @@ func (crr *CursoredLookupResources2) redispatchOrReport(
- 							if err != nil {
- 								return err
- 							}
--							checkHints = append(checkHints, checkHint)
-+							if checkHint != nil {
-+								checkHints = append(checkHints, checkHint)
-+							}
- 						}
+@@ -43,7 +43,8 @@ const (
  
- 						resultsByResourceID, checkMetadata, _, err := computed.ComputeBulkCheck(ctx, crr.dc, crr.caveatTypeSet, computed.CheckParameters{
+ 	// StatusMismatchedDatastoreID indicates that the zedtoken is valid, but the
+ 	// datastore ID does not match the current datastore, indicating that the
+-	// token was generated by a different datastore instance.
++	// token was generated by a different datastore instance. The revision is
++	// datastore.NoRevision if this datastore cannot parse the token's revision.
+ 	StatusMismatchedDatastoreID
+ )
+ 
+@@ -175,12 +176,12 @@ func DecodeRevision(encoded *v1.ZedToken, ds RevisionHolder) (DecodedRevision, e
+ 		}, nil
+ 
+ 	case *zedtoken.DecodedZedToken_V1:
+-		parsed, err := ds.RevisionFromString(ver.V1.Revision)
+-		if err != nil {
+-			return legacyResult, fmt.Errorf(errDecodeError, err)
+-		}
++		parsed, parseErr := ds.RevisionFromString(ver.V1.Revision)
+ 
+ 		if ver.V1.DatastoreUniqueIdPrefix == legacyEmptyDatastoreID {
++			if parseErr != nil {
++				return legacyResult, fmt.Errorf(errDecodeError, parseErr)
++			}
+ 			return DecodedRevision{
+ 				Revision:   parsed,
+ 				SchemaHash: datalayer.NoSchemaHashInLegacyZedToken,
+@@ -197,13 +198,23 @@ func DecodeRevision(encoded *v1.ZedToken, ds RevisionHolder) (DecodedRevision, e
+ 			datastoreUniqueIDPrefix = datastoreUniqueIDPrefix[0:uniqueIDPrefixLength]
+ 		}
+ 		if ver.V1.DatastoreUniqueIdPrefix != datastoreUniqueIDPrefix {
++			// A token from another datastore can hold a revision in a format this
++			// datastore does not use. Report the mismatch, not a decode error, so
++			// that the caller's mismatched-token behavior applies.
++			if parseErr != nil {
++				parsed = datastore.NoRevision
++			}
+ 			return DecodedRevision{
+ 				Revision:   parsed,
+ 				SchemaHash: datalayer.NoSchemaHashInLegacyZedToken,
+ 				Status:     StatusMismatchedDatastoreID,
+ 			}, nil
+ 		}
+ 
++		if parseErr != nil {
++			return legacyResult, fmt.Errorf(errDecodeError, parseErr)
++		}
++
+ 		schemaHash := datalayer.NoSchemaHashInLegacyZedToken
+ 		if len(ver.V1.SchemaHash) > 0 {
+ 			schemaHash = datalayer.SchemaHash(ver.V1.SchemaHash)
 ```
 
-**File**: `internal/graph/lookupresources3.go` (modified, +3/-1)
+**File**: `pkg/zedtoken/zedtoken_test.go` (modified, +19/-0)
 ```diff
-@@ -1074,7 +1074,9 @@ func (crr *CursoredLookupResources3) filterSubjectsByCheck(
- 		if err != nil {
- 			return nil, err
- 		}
--		checkHints = append(checkHints, checkHint)
-+		if checkHint != nil {
-+			checkHints = append(checkHints, checkHint)
-+		}
- 	}
+@@ -155,6 +155,25 @@ var decodeTests = []struct {
+ 		expectedStatus:    StatusMismatchedDatastoreID,
+ 		expectError:       false,
+ 	},
++	{ //nolint:gosec  // this is a test file and test logic
++		format:            "V1 ZedToken with an HLC revision and mismatched datastore unique ID",
++		token:             "GioKHjE2OTM1NDA5NDAzNzMwNDU3MjcuMDAwMDAwMDAwMRIINjM0OWFhZjI=",
++		datastoreUniqueID: "anotheruniqueid",
++		expectedRevision:  datastore.NoRevision,
++		expectedStatus:    StatusMismatchedDatastoreID,
++		expectError:       false,
++	},
++	{ //nolint:gosec  // this is a test file and test logic
++		format:            "V1 ZedToken with an HLC revision and matching datastore unique ID",
++		token:             "GioKHjE2OTM1NDA5NDAzNzMwNDU3MjcuMDAwMDAwMDAwMRIINjM0OWFhZjI=",
++		datastoreUniqueID: "6349aaf2-37cd-47b9-84e8-fe5fa6e2dead",
++		expectError:       true,
++	},
++	{ //nolint:gosec  // this is a test file and test logic
++		format:      "V1 ZedToken with an HLC revision and no datastore unique ID",
++		token:       "GiAKHjE2OTM1NDA5NDAzNzMwNDU3MjcuMDAwMDAwMDAwMQ==",
++		expectError: true,
++	},
+ }
  
- 	// NOTE: we are checking the containing permission here, *not* the target relation, as
-```
-
-**File**: `internal/graph/lr2streams.go` (modified, +3/-1)
-```diff
-@@ -128,7 +128,9 @@ func (rdc *checkAndDispatchRunner) runChecker(ctx context.Context, startingIndex
- 		if err != nil {
- 			return err
- 		}
--		checkHints = append(checkHints, checkHint)
-+		if checkHint != nil {
-+			checkHints = append(checkHints, checkHint)
-+		}
- 	}
- 
- 	// NOTE: we are checking the containing permission here, *not* the target relation, as
+ func TestDecode(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3590** (2026-12-16): fix: check a ZedToken's datastore ID before parsing its revision (@ecordell)
+- **PR #3589** (2026-12-17): chore(deps): bump Go to 1.27.5 and grpc_health_probe to v0.4.64 for CVE-2026-97044 et al. (@vroldanbet)
+- **PR #3588** (2026-12-17): fix: handle self consistently across lookups and schema operations (@josephschorr)
+- **PR #3587** (2026-12-17): feat(datastore): expose the revision quantization boundaries (@vroldanbet)
 - **PR #3584** (2026-12-15): test: don't fail the GC tests when a fresh revision goes stale on a slow machine (@tstirrat15)
 - **PR #3583** (2026-12-15): fix: LookupResources no longer fails on self under intersection or exclusion (@ivanauth)
-- **PR #3582** (2026-12-14): chore: roll changelog (@tstirrat15)
-- **PR #3579** (2026-12-14): fix: prevent PostgreSQL watch and pool regressions (@josephschorr)
-- **PR #3578** (2026-12-14): chore: use new buf action (@tstirrat15)
-- **PR #3576** (2026-12-14): chore: 1.57.2 mergeback (@tstirrat15)
 
 ---
 
@@ -1671,65 +1765,22 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. LookupResources no longer fails on self under intersection or exclusion
+## X. handle self consistently across lookups and schema operations
 
 **RULE**:
-When implementing operations in `internal/dispatch/graph/lookupresources2_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2da5d936`: LookupResources no longer fails on self under intersection or exclusion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d036a892`: handle self consistently across lookups and schema operations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/dispatch/graph/lookupresources2_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		{
-			"self in intersection reached through an arrow",
-			`use self
-
-			definition user {
-				relation settings: settings
-				permission as_participant = self & settings->can
-			}
-
-			definition role {
-				relation user_assignee: user
-			}
-
-			definition settings {
-				relation enabled: role
-				permission can = enabled->user_assignee
-			}
-
-			definition meeting {
-				relation participant: user
-				permission edit = participant->as_participant
-			}`,
-			[]tuple.Relationship{
-				tuple.MustParse("user:tom#settings@settings:s1"),
-				tuple.MustParse("user:fred#settings@settings:s1"),
-				tuple.MustParse("settings:s1#enabled@role:r1"),
-				tuple.MustParse("role:r1#user_assignee@user:tom"),
-				tuple.MustParse("meeting:m1#participant@user:tom"),
-				tuple.MustParse("meeting:m2#participant@user:tom"),
-				tuple.MustParse("meeting:m2#participant@user:fred"),
-				tuple.MustParse("meeting:m3#participant@user:fred"),
-			},
-			RR("meeting", "edit"),
-			ONR("user", "tom", "..."),
-			nil,
-			[]string{"m1", "m2"},
-			nil,
-		},
-		{
-			"self in intersection reached through an arrow, subject without the role",
-			`use self
-
-			definition user {
-				relation settings: settings
-				permission as_pa
+- Permissions using `self` now respect the requested subject type and relation in lookups. Schema diffs and subject type discovery also handle `self` correctly.
+- LookupResources no longer considers wildcard relationships when looking up a subject set of the same type.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1739,7 +1790,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2da5d936` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d036a892` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

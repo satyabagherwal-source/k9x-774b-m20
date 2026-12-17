@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T22:59:31.355Z",
+  "last_updated": "2026-12-17T23:16:03.465Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37516,
+  "total_items": 37521,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112454,10 +112454,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "1695f815",
-      "content_hash": "a95f4ea60e0cd0f875474cb019deae7e65a8246e569c9bb73fa1e38a81499209",
+      "source_version": "084bb611",
+      "content_hash": "ba0bbdbaf25aee02e3f0c48c76c5850cc00b137cc8002e3ca5fb411b1e4b2a56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:01:29.574Z"
+      "persisted_at": "2026-12-17T23:15:55.286Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -231623,8 +231623,8 @@
       "slug": "authzed-spicedb",
       "platform": "github",
       "source_url": "https://github.com/authzed/spicedb",
-      "source_version": "35876b53",
-      "content_hash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
+      "source_version": "d036a892",
+      "content_hash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
       "dossier_path": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
       "promoted_rules": [
@@ -231742,6 +231742,11 @@
           "number": 14477,
           "title": "LookupResources no longer fails on self under intersection or exclusion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14691,
+          "title": "handle self consistently across lookups and schema operations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231749,7 +231754,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T20:31:47.826Z",
+      "verified_at": "2026-12-17T23:15:48.184Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231867,10 +231872,10 @@
       "relative_path": "08_VERIFICATION/authzed-spicedb-verification-protocol-empirical-defect-shield-for-authzed-spiced.md",
       "title": "Verification Protocol: Empirical Defect Shield for authzed/spicedb",
       "repository": "authzed/spicedb",
-      "source_version": "35876b53",
-      "content_hash": "33361cf4ff89bc510e188ef62901aa5b5f5564a03ebcdd7f8bbdca553fa0556c",
+      "source_version": "d036a892",
+      "content_hash": "59c41c9f1626ff33caa5b9f6847b308a6b3ebb6ecf8f54083ab9e911a33e65b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:31:49.628Z"
+      "persisted_at": "2026-12-17T23:15:49.408Z"
     },
     "learn-github-restatedev-restate": {
       "learning_id": "learn-github-restatedev-restate",
@@ -237592,8 +237597,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "a57b0337",
-      "content_hash": "6531ace617e320725b1b79781f685faa380b8c6192bbc3c92ac5c7307eef9d4f",
+      "source_version": "5d4b1dc8",
+      "content_hash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238248,7 +238253,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T17:24:37.322Z",
+      "verified_at": "2026-12-17T23:15:55.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238290,10 +238295,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a57b0337",
-      "content_hash": "639ef3ce8a68a5649f5a2859a69351c372ba90df7094bb86ea287f02ec92a73c",
+      "source_version": "5d4b1dc8",
+      "content_hash": "f350fc5ab0c8e62092ad17ea853f939b945d0b6a4bd9ee050352453f6025f919",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T17:24:38.689Z"
+      "persisted_at": "2026-12-17T23:15:56.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238302,10 +238307,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "a57b0337",
-      "content_hash": "67416c68c6483e72fddb082403b8386af88256beec1b6d18db6d4d39281ce630",
+      "source_version": "5d4b1dc8",
+      "content_hash": "dec9a71609269c736be5a63786da4cdcf89a4e4b5fc146c66d484be7e158c8db",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T17:24:39.198Z"
+      "persisted_at": "2026-12-17T23:15:57.001Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -251850,8 +251855,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "1695f815",
-      "content_hash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
+      "source_version": "084bb611",
+      "content_hash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -251989,6 +251994,11 @@
           "number": 14460,
           "title": "[VARIANT] Build the fields of shredded objects on first use",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14692,
+          "title": "use-after-free when a checkpoint task fails while packing partial blocks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251996,7 +252006,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:01:28.538Z",
+      "verified_at": "2026-12-17T23:15:54.243Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252087,9 +252097,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e12a6bbae3ed809e99b7264bd1a6caace507934af8aeeb5213e2b30e879dd21",
+      "content_hash": "2d555d1802b8e3302814f52e9df87b92adf26a747e4d2b1781e4af0bb54d848b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T10:14:48.357Z"
+      "persisted_at": "2026-12-17T23:16:03.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -252099,9 +252109,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "ade220455c692401f2a78f39dd5fe87d16d3e4206e34bf35b943aa7dd027150d",
+      "content_hash": "009290d2fdc7061e1f34030abae5d662b83d7368fd7a0f36c90ba753b368c0b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:14:48.710Z"
+      "persisted_at": "2026-12-17T23:16:03.465Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -282855,9 +282865,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for authzed-spicedb-learnings",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b8977b7f25e81566c80056c5b3e6ded68b0915dc5d66526426e7aa1f21c91871",
+      "content_hash": "b64386912e6d3b3c3335bf52c40c6822a4ffd7347910476b9869107f560afd8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T20:32:35.452Z"
+      "persisted_at": "2026-12-17T23:16:02.243Z"
     },
     "rule-8823": {
       "learning_id": "rule-8823",
@@ -367397,7 +367407,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/thinkingmachines/TML-d24-varloop-research",
       "source_version": "hf-thinkingmachines-tml-d24-varloop-research",
-      "content_hash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
+      "content_hash": "b27faf47559d75359eddcd7f0074060f9c78232a6eac7e9f9865bbc86f2e7fcd",
       "dossier_path": "07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-thinkingmachines-tml-d24-varloop-research-learnings.md",
       "promoted_rules": [],
@@ -367406,7 +367416,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:19:15.968Z",
+      "verified_at": "2026-12-17T23:15:39.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -367423,9 +367433,9 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "repository": "thinkingmachines/TML-d24-varloop-research",
       "source_version": "hf-thinkingmachines-tml-d24-varloop-research",
-      "content_hash": "992cb41c050d3e7ba7e823c52da6edf9e2c4afc0028737a84a9e73cb15d0ecba",
+      "content_hash": "5ed982c5c9dd0da54c3d835a059b3d1ab8ec378e6f7fb5438c373c65b4c78022",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:19:16.771Z"
+      "persisted_at": "2026-12-17T23:15:39.795Z"
     },
     "candidate_directive-update-mpvui": {
       "item_id": "candidate_directive-update-mpvui",
@@ -367499,9 +367509,9 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f9b4366d5fbcc2d65f8037f3e3e6a008e56320c91eb56f85a96521ae41a4e93",
+      "content_hash": "d0f246fce1624ac662f5bc081ce32cabb77bcaca79cb6d390c395feb8a7456ec",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:19:32.911Z"
+      "persisted_at": "2026-12-17T23:16:00.306Z"
     },
     "rule-10520": {
       "learning_id": "rule-10520",
@@ -507397,10 +507407,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-human-need-intelligence-authzed-spicedb-core-invariants.md",
       "title": "Human & Need Intelligence: authzed/spicedb Core Invariants",
       "repository": "authzed/spicedb",
-      "source_version": "35876b53",
-      "content_hash": "cb7291ced9bf779e0f63607670ee891667f42a01153f540d8a2a947f809aa678",
+      "source_version": "d036a892",
+      "content_hash": "54f6688b2d548c2edad4c0c35e807634bebd7ff8b8bac752725c5995722fff96",
       "domain_letter": "A",
-      "persisted_at": "2026-12-16T20:31:49.160Z"
+      "persisted_at": "2026-12-17T23:15:49.169Z"
     },
     "rule-14198": {
       "learning_id": "rule-14198",
@@ -507562,9 +507572,9 @@
       "title": "Human & Need Intelligence: authzed-spicedb-learnings Core Invariants",
       "repository": "authzed-spicedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ad81d691bd447b7d0125a5532bd5d5214529e0939db21d8d26497e216aea8bf",
+      "content_hash": "b81e089fb0378eba5432bc25691dc6b61fa9d736e7e7554d55dce24fce2cbce5",
       "domain_letter": "A",
-      "persisted_at": "2026-12-16T20:32:35.053Z"
+      "persisted_at": "2026-12-17T23:16:01.933Z"
     },
     "candidate_directive-build-version-0-8-13-whose-extract-docs-name-page-extract-2-as-the-default-m": {
       "item_id": "candidate_directive-build-version-0-8-13-whose-extract-docs-name-page-extract-2-as-the-default-m",
@@ -525920,6 +525930,70 @@
       "content_hash": "45c8a1a5d753db00aaf42ac092797cc9b104bed9dcdc24197a8933f7fb2c93b9",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T22:59:28.641Z"
+    },
+    "rule-14691": {
+      "learning_id": "rule-14691",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14691,
+      "title": "handle self consistently across lookups and schema operations",
+      "source_url": "https://github.com/authzed/spicedb",
+      "source_version": "d036a892",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T23:15:48.184Z"
+    },
+    "candidate_directive-handle-self-consistently-across-lookups-and-schema-operations": {
+      "item_id": "candidate_directive-handle-self-consistently-across-lookups-and-schema-operations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H88U-handle-self-consistently-across-lookups-and-schema-operations.md",
+      "title": "handle self consistently across lookups and schema operations",
+      "repository": "authzed-spicedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c40915e0838032fb886de65902acc1e361066111f564b97052b47c63ca8c8f48",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T23:16:01.663Z"
+    },
+    "rule-14692": {
+      "learning_id": "rule-14692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14692,
+      "title": "use-after-free when a checkpoint task fails while packing partial blocks",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "084bb611",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T23:15:54.243Z"
+    },
+    "candidate_directive-use-after-free-when-a-checkpoint-task-fails-while-packing-partial-blocks": {
+      "item_id": "candidate_directive-use-after-free-when-a-checkpoint-task-fails-while-packing-partial-blocks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H982-use-after-free-when-a-checkpoint-task-fails-while-packing-partial-blocks.md",
+      "title": "use-after-free when a checkpoint task fails while packing partial blocks",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cec0296fd08d15e0dd8842fc02b2f57b6355295842c2c695c50a04a941e2e992",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:16:02.930Z"
+    },
+    "candidate_directive-nuc-226-multi-property-transitive-paths": {
+      "item_id": "candidate_directive-nuc-226-multi-property-transitive-paths",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H48F-nuc-226-multi-property-transitive-paths.md",
+      "title": "NUC 226 Multi-Property Transitive Paths",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "5d4b1dc8",
+      "content_hash": "922d108f5668f516d530b7832b83275cd34761e117c2e45978ae5edf099e7409",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:15:56.464Z"
     }
   },
   "ai-builder-brain": {

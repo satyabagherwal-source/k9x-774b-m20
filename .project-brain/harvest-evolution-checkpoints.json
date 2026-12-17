@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:59:31.622Z",
+  "last_updated": "2026-12-17T23:16:03.691Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T22:44:56.578Z",
@@ -578,7 +578,7 @@
       "staged_for_review": 1
     },
     "authzed-spicedb-learnings.md": {
-      "processed_at": "2026-12-16T20:32:33.611Z",
+      "processed_at": "2026-12-17T23:16:00.709Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2773,7 +2773,7 @@
       "staged_for_review": 1
     },
     "duckdb-duckdb-learnings.md": {
-      "processed_at": "2026-12-15T10:14:47.158Z",
+      "processed_at": "2026-12-17T23:16:02.500Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3923,7 +3923,7 @@
       "staged_for_review": 1
     },
     "hf-thinkingmachines-tml-d24-varloop-research-learnings.md": {
-      "processed_at": "2026-12-09T17:19:32.501Z",
+      "processed_at": "2026-12-17T23:15:59.938Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11700,
+  "total_dossiers_evaluated": 11703,
   "total_canonical_promoted": 1048,
-  "total_staged_for_review": 8680
+  "total_staged_for_review": 8682
 }

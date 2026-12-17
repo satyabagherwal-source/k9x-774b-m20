@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T22:59:31.053Z",
+  "last_updated": "2026-12-17T23:16:03.211Z",
   "total_records": 4340,
   "domains": {
     "A": {
@@ -10236,8 +10236,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "a95f4ea60e0cd0f875474cb019deae7e65a8246e569c9bb73fa1e38a81499209",
-      "created_at": "2026-12-16T18:01:29.574Z"
+      "content_hash": "ba0bbdbaf25aee02e3f0c48c76c5850cc00b137cc8002e3ca5fb411b1e4b2a56",
+      "created_at": "2026-12-17T23:15:55.286Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -17419,8 +17419,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "639ef3ce8a68a5649f5a2859a69351c372ba90df7094bb86ea287f02ec92a73c",
-      "created_at": "2026-12-17T17:24:38.689Z"
+      "content_hash": "f350fc5ab0c8e62092ad17ea853f939b945d0b6a4bd9ee050352453f6025f919",
+      "created_at": "2026-12-17T23:15:56.760Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -20513,8 +20513,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "1e12a6bbae3ed809e99b7264bd1a6caace507934af8aeeb5213e2b30e879dd21",
-      "created_at": "2026-12-15T10:14:48.357Z"
+      "content_hash": "2d555d1802b8e3302814f52e9df87b92adf26a747e4d2b1781e4af0bb54d848b",
+      "created_at": "2026-12-17T23:16:03.211Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",
@@ -46514,8 +46514,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/TML-d24-varloop-research Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-research-knowledge-intelligence-thi.md",
       "repository": "thinkingmachines/TML-d24-varloop-research",
-      "content_hash": "992cb41c050d3e7ba7e823c52da6edf9e2c4afc0028737a84a9e73cb15d0ecba",
-      "created_at": "2026-12-09T17:19:16.771Z"
+      "content_hash": "5ed982c5c9dd0da54c3d835a059b3d1ab8ec378e6f7fb5438c373c65b4c78022",
+      "created_at": "2026-12-17T23:15:39.795Z"
     },
     "DOM-D-18CF46EE": {
       "record_id": "DOM-D-18CF46EE",
@@ -46565,8 +46565,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-tml-d24-varloop-research-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-tml-d24-varloop-research-learnings-research-knowledge-intell.md",
       "repository": "hf-thinkingmachines-tml-d24-varloop-research-learnings",
-      "content_hash": "4f9b4366d5fbcc2d65f8037f3e3e6a008e56320c91eb56f85a96521ae41a4e93",
-      "created_at": "2026-12-09T17:19:32.911Z"
+      "content_hash": "d0f246fce1624ac662f5bc081ce32cabb77bcaca79cb6d390c395feb8a7456ec",
+      "created_at": "2026-12-17T23:16:00.306Z"
     },
     "DOM-H-64682323": {
       "record_id": "DOM-H-64682323",
@@ -73656,8 +73656,8 @@
       "title": "Human & Need Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-human-need-intelligence-authzed-spicedb-core-invariants.md",
       "repository": "authzed/spicedb",
-      "content_hash": "cb7291ced9bf779e0f63607670ee891667f42a01153f540d8a2a947f809aa678",
-      "created_at": "2026-12-16T20:31:49.160Z"
+      "content_hash": "54f6688b2d548c2edad4c0c35e807634bebd7ff8b8bac752725c5995722fff96",
+      "created_at": "2026-12-17T23:15:49.169Z"
     },
     "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aio-libs-aiohttp-core-invariants",
@@ -73717,8 +73717,8 @@
       "title": "Human & Need Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-authzed-spicedb-learnings-human-need-intelligence-authzed-spicedb-learnings-core.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "7ad81d691bd447b7d0125a5532bd5d5214529e0939db21d8d26497e216aea8bf",
-      "created_at": "2026-12-16T20:32:35.053Z"
+      "content_hash": "b81e089fb0378eba5432bc25691dc6b61fa9d736e7e7554d55dce24fce2cbce5",
+      "created_at": "2026-12-17T23:16:01.933Z"
     },
     "DOM-H-5AEC24F8": {
       "record_id": "DOM-H-5AEC24F8",

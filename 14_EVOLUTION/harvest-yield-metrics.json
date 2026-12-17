@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T22:58:51.750Z",
-  "total_cycles_completed": 18692,
-  "total_learnings_persisted": 18692,
-  "total_rules_promoted": 15897,
+  "last_updated": "2026-12-17T23:15:56.122Z",
+  "total_cycles_completed": 18696,
+  "total_learnings_persisted": 18696,
+  "total_rules_promoted": 15899,
   "history": [
-    {
-      "timestamp": "2026-12-17T06:19:19.509Z",
-      "repository": "thinkingmachines/Inkling-2-Small",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:19:30.499Z",
-      "repository": "encoredev/encore",
-      "learningId": "learn-github-encoredev-encore",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:19:32.503Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:31:18.774Z",
-      "repository": "meituan-longcat/LongCat-2.5",
-      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T06:31:28.161Z",
       "repository": "crossplane/crossplane",
@@ -1403,6 +1375,34 @@
       "repository": "inclusionAI/LingSante-3.1-air-VL",
       "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:15:39.467Z",
+      "repository": "thinkingmachines/TML-d24-varloop-research",
+      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:15:48.551Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:15:54.698Z",
+      "repository": "duckdb/duckdb",
+      "learningId": "learn-github-duckdb-duckdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:15:56.122Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

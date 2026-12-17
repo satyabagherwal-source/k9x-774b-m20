@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T22:58:51.754Z",
+  "last_updated": "2026-12-17T23:15:56.126Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6531ace617e320725b1b79781f685faa380b8c6192bbc3c92ac5c7307eef9d4f",
-      "verified_at": "2026-12-17T17:24:37.847Z",
+      "content_hash": "aa9b15222edad54b5a2e7e1c149f1ad1dd8422eff9742e73301eb9fa9d7bc670",
+      "verified_at": "2026-12-17T23:15:56.125Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:24:37.847Z"
+      "last_updated": "2026-12-17T23:15:56.125Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3891,14 +3891,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-authzed-spicedb",
-      "content_hash": "520f37ef30f8118151f9b3e61c602cc2f9341a615cf6c3f60b71836299f7b9fe",
-      "verified_at": "2026-12-16T20:31:48.284Z",
+      "content_hash": "b09755b2e35ecc6d18e95f2de5bdbc5de5e0d5b55e3164acc69405c4ae65229c",
+      "verified_at": "2026-12-17T23:15:48.555Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T20:31:48.284Z"
+      "last_updated": "2026-12-17T23:15:48.555Z"
     },
     "hashicorp/boundary": {
       "repository": "hashicorp/boundary",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "f5df0bddd25ca955c4fe6b294429c070ac436d99174662d6f278572eb9a8b41a",
-      "verified_at": "2026-12-16T18:01:28.918Z",
+      "content_hash": "653ea3f028dfed242c4fa93b55c8b40d9070762770e7444fe9aa6dc0d0f37664",
+      "verified_at": "2026-12-17T23:15:54.701Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:01:28.918Z"
+      "last_updated": "2026-12-17T23:15:54.701Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -20301,14 +20301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "content_hash": "5ed3b21b9ef515a97b1989d565cd973f69da5fc3f51c631bdbadf361a51d27e2",
-      "verified_at": "2026-12-09T17:19:16.427Z",
+      "content_hash": "b27faf47559d75359eddcd7f0074060f9c78232a6eac7e9f9865bbc86f2e7fcd",
+      "verified_at": "2026-12-17T23:15:39.476Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:19:16.427Z"
+      "last_updated": "2026-12-17T23:15:39.476Z"
     },
     "withcoral/coral": {
       "repository": "withcoral/coral",

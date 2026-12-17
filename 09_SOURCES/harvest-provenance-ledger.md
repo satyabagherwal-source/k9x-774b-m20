@@ -19906,3 +19906,7 @@ Every entry in this ledger must capture:
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `36773a14` | Multi-dimensional audit evidence | 2026-12-17T22:57:41.228Z |
 | `learn-huggingface-inclusionai-lingsante-3-1-air-vl` | `https://huggingface.co/inclusionAI/LingSante-3.1-air-VL` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-17T22:58:51.744Z |
 | `learn-dom-f-b2512e73` | `project://hf-inclusionai-lingsante-3.1-air-vl` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-air-vl-learnings.md` | 2026-12-17T22:59:26.903Z |
+| `learn-huggingface-thinkingmachines-tml-d24-varloop-research` | `https://huggingface.co/thinkingmachines/TML-d24-varloop-research` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-17T23:15:39.462Z |
+| `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `d036a892` | Multi-dimensional audit evidence | 2026-12-17T23:15:48.545Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `084bb611` | Multi-dimensional audit evidence | 2026-12-17T23:15:54.693Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5d4b1dc8` | Multi-dimensional audit evidence | 2026-12-17T23:15:56.038Z |
