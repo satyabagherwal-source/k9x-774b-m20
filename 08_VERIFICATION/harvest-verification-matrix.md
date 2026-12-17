@@ -19683,3 +19683,7 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:07:22.700Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E620AA7B` [Domain H] | Yes (`cba9b451...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:08:11.948Z` | `hf-higurashi-ai-haru-4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-51F59368` [Domain F] | Yes (`f8aad56c...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:09:11.973Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3E7CE3BA` [Domain H] | Yes (`57204e54...`) |
+| `CYCLE-20261217-XUOC` | `2026-12-17T08:33:09.516Z` | `ConceptCountry/qwen-concept-27b` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14565, Rule 14566` | Yes (`73d02081...`) |
+| `CYCLE-20261217-YZTO` | `2026-12-17T08:34:02.844Z` | `komi-store/komi-store` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14567, Rule 14568, Rule 14569` | Yes (`2991e004...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:34:39.052Z` | `hf-conceptcountry-qwen-concept-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-E6D96751` [Domain J] | Yes (`13975cbf...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:35:21.491Z` | `komi-store-komi-store` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-J-9E511092` [Domain J] | Yes (`9f76faa2...`) |

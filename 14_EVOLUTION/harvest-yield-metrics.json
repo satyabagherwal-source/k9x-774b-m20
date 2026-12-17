@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T08:06:39.961Z",
-  "total_cycles_completed": 18516,
-  "total_learnings_persisted": 18516,
-  "total_rules_promoted": 15761,
+  "last_updated": "2026-12-17T08:34:02.857Z",
+  "total_cycles_completed": 18518,
+  "total_learnings_persisted": 18518,
+  "total_rules_promoted": 15766,
   "history": [
-    {
-      "timestamp": "2026-12-16T16:38:18.544Z",
-      "repository": "react-navigation/react-navigation",
-      "learningId": "learn-github-react-navigation-react-navigation",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:38:30.724Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T16:53:52.673Z",
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T08:06:39.961Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:33:09.529Z",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:34:02.857Z",
+      "repository": "komi-store/komi-store",
+      "learningId": "learn-github-komi-store-komi-store",
       "promotedRulesCount": 3,
       "status": "PROMOTED"
     }

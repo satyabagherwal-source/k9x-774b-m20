@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T08:09:11.966Z",
+  "updated_at": "2026-12-17T08:35:21.485Z",
   "statistics": {
-    "total_nodes": 1047,
+    "total_nodes": 1049,
     "total_edges": 377,
     "domain_distribution": {
       "D": 515,
       "M": 1,
       "H": 277,
-      "J": 31,
+      "J": 33,
       "K": 91,
       "L": 28,
       "G": 1,
@@ -23339,6 +23339,50 @@
       ],
       "created_at": "2026-12-17T08:09:11.966Z",
       "updated_at": "2026-12-17T08:09:11.966Z"
+    },
+    "DOM-J-E6D96751": {
+      "id": "DOM-J-E6D96751",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Compound Quantization Collapse in Down-Projection Layers (BUG-QWEN-01)",
+      "summary": "The edited 9 down-projection matrices contain sparse, low-magnitude rank updates. An intermediate Q8_0 conversion introduces rounding step n -> Sub-byte and integer quantizations must always branch from the high-precision canonical origin; intermediate integer steps act as lossy low-",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-conceptcountry-qwen-concept-27b/hf-conceptcountry-qwen-concept-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:34:07.570Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-conceptcountry-qwen-concept-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-17T08:34:39.047Z",
+      "updated_at": "2026-12-17T08:34:39.047Z"
+    },
+    "DOM-J-9E511092": {
+      "id": "DOM-J-9E511092",
+      "domain": "J",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Multi-Forge Federated Search Failure on Codeberg/Forgejo (BUG-KOMI-02)",
+      "summary": "The search engine passed GitHub-specific query syntax (e.g., qualifiers like `topic:android`, `sort:stars`) directly to Forgejo/Codeberg sea -> Search abstraction layers interfacing with multiple forges must compile abstract queries into target-specific ASTs rather than leaking the s",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://komi-store-komi-store/komi-store-komi-store-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:34:42.342Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (komi-store-komi-store)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "J",
+        "Search & Distribution Intelligence"
+      ],
+      "created_at": "2026-12-17T08:35:21.485Z",
+      "updated_at": "2026-12-17T08:35:21.485Z"
     }
   },
   "edges": [

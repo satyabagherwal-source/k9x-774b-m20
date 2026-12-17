@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T07:35:06.327Z",
+  "updated_at": "2026-12-17T08:35:21.588Z",
   "stats": {
-    "total_discovered": 19609,
-    "approved_pending_harvest": 18654,
+    "total_discovered": 19611,
+    "approved_pending_harvest": 18656,
     "harvested_count": 0,
     "rejected_count": 955,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18620,
+      "COMMUNITY_AND_EXPERT": 18622,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -424743,6 +424743,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
         "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-B7A7B93A623F": {
+      "id": "SRC-B7A7B93A623F",
+      "url": "https://models.concept.country`/",
+      "title": "https://models.concept.country`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T08:34:39.223Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
+        "fileName": "hf-conceptcountry-qwen-concept-27b-learnings.md"
+      }
+    },
+    "SRC-A4E9D979E377": {
+      "id": "SRC-A4E9D979E377",
+      "url": "https://github.com/komi-store/komi-store",
+      "title": "https://github.com/komi-store/komi-store",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T08:35:21.588Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+        "fileName": "komi-store-komi-store-learnings.md"
       }
     }
   }

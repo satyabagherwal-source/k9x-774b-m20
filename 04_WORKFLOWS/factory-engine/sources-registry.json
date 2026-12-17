@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T08:06:45.298Z",
-    "lastVerified": "2026-12-17T08:06:45.298Z",
+    "lastChecked": "2026-12-17T08:34:07.343Z",
+    "lastVerified": "2026-12-17T08:34:07.343Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T07:20:42.896Z",
+    "lastChecked": "2026-12-17T08:31:31.828Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T07:20:42.896Z"
+    "lastVerified": "2026-12-17T08:31:31.828Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -667,9 +667,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-17T02:04:52.823Z",
+    "lastChecked": "2026-12-17T08:31:26.814Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-17T02:04:52.823Z"
+    "lastVerified": "2026-12-17T08:31:26.814Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -3650,8 +3650,8 @@
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T02:54:30.285Z",
-    "lastVerified": "2026-12-16T02:54:30.285Z",
+    "lastChecked": "2026-12-17T08:31:29.313Z",
+    "lastVerified": "2026-12-17T08:31:29.313Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seekstorm-seekstorm",
@@ -5679,9 +5679,9 @@
   "decodingai-magazine-llm-twin-course": {
     "name": "llm-twin-course",
     "officialUrl": "https://github.com/decodingai-magazine/llm-twin-course",
-    "lastChecked": "2026-12-16T05:17:25.029Z",
+    "lastChecked": "2026-12-17T08:31:24.337Z",
     "revisionIdentifier": "04e12f37",
-    "lastVerified": "2026-12-16T05:17:25.029Z"
+    "lastVerified": "2026-12-17T08:31:24.337Z"
   },
   "trinodb-trino": {
     "name": "trinodb/trino",
@@ -6063,11 +6063,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "komi-store-komi-store": {
-    "name": "komi-store",
+    "name": "komi-store/komi-store",
     "officialUrl": "https://github.com/komi-store/komi-store",
-    "lastChecked": "2026-12-14T02:13:55.005Z",
-    "revisionIdentifier": "19eb7447",
-    "lastVerified": "2026-12-14T02:13:55.005Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-17T08:31:24.982Z",
+    "lastVerified": "2026-12-17T08:31:24.982Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-komi-store-komi-store",
+    "contentHash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pytest-dev-pytest-testinfra": {
     "name": "pytest-testinfra",
@@ -6820,9 +6830,9 @@
   "jhspetersson-fselect": {
     "name": "fselect",
     "officialUrl": "https://github.com/jhspetersson/fselect",
-    "lastChecked": "2026-12-15T20:10:40.176Z",
+    "lastChecked": "2026-12-17T08:31:16.837Z",
     "revisionIdentifier": "633018cd",
-    "lastVerified": "2026-12-15T20:10:40.176Z"
+    "lastVerified": "2026-12-17T08:31:16.837Z"
   },
   "hf-zai-org-glm-5.3": {
     "name": "zai-org/GLM-5.3",
@@ -14195,6 +14205,23 @@
     "learningId": "learn-huggingface-higurashi-ai-haru-4b",
     "contentHash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-conceptcountry-qwen-concept-27b": {
+    "name": "ConceptCountry/qwen-concept-27b",
+    "officialUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T08:31:19.390Z",
+    "lastVerified": "2026-12-17T08:31:19.390Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
+    "promotedRulesCount": 2,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

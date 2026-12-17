@@ -19716,3 +19716,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-e620aa7b` | `project://restatedev-restate` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-17T08:07:22.700Z |
 | `learn-dom-f-51f59368` | `project://hf-higurashi-ai-haru-4b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | 2026-12-17T08:08:11.948Z |
 | `learn-dom-h-3e7ce3ba` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-17T08:09:11.973Z |
+| `learn-huggingface-conceptcountry-qwen-concept-27b` | `https://huggingface.co/ConceptCountry/qwen-concept-27b` | `hf-concept` | Multi-dimensional audit evidence | 2026-12-17T08:33:09.522Z |
+| `learn-github-komi-store-komi-store` | `https://github.com/komi-store/komi-store` | `efda5302` | Multi-dimensional audit evidence | 2026-12-17T08:34:02.851Z |
+| `learn-dom-j-e6d96751` | `project://hf-conceptcountry-qwen-concept-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md` | 2026-12-17T08:34:39.052Z |
+| `learn-dom-j-9e511092` | `project://komi-store-komi-store` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/komi-store-komi-store-learnings.md` | 2026-12-17T08:35:21.491Z |

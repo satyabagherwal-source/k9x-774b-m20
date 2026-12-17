@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T08:09:14.913Z",
-  "total_verified_learnings": 9338,
+  "last_updated": "2026-12-17T08:35:25.867Z",
+  "total_verified_learnings": 9339,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37123,
+  "total_items": 37142,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222465,9 +222465,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b87588c7ac787aa4778144e3ad35076a763ed5c499772b1d454475e90a61a919",
+      "content_hash": "ab24ce3d8edb27ee537370a705a04b0380a3d955410e90ebc7ab360c68779f07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T05:42:07.889Z"
+      "persisted_at": "2026-12-17T08:35:25.500Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222477,9 +222477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7b5bffcd0b6bcacc1daf64d0420c3ce638daac0db813f8c185ef5954a911707",
+      "content_hash": "b7566561679e3a6932ad064ed8d2aaa487e6275014fea435ce782390348d700e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T05:42:08.189Z"
+      "persisted_at": "2026-12-17T08:35:25.867Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -253040,16 +253040,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
       "source_version": "hf-conceptcountry-qwen-concept-27b",
-      "content_hash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
+      "content_hash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
       "dossier_path": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-conceptcountry-qwen-concept-27b-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14565,
+          "title": "Single-Hop Quantization Derivation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14566,
+          "title": "Norm-Matched Directional Control Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T03:46:00.972Z",
+      "verified_at": "2026-12-17T08:33:09.017Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -479506,13 +479517,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TWI2-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0RA2-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5425059c91d32612d4cb333c674651e17314341343808cf04583e65541ea1a5",
+      "content_hash": "6005a683677e9c61a111cb8ee6842c6d6b0cb3d6c3d766f2bb8e629c37b7113d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T05:42:07.562Z"
+      "persisted_at": "2026-12-17T08:35:25.082Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -520139,6 +520150,275 @@
       "content_hash": "2c6600242e60ed3400e54b70380a0a88121462eabe79dcc659a4b31aa67ff58e",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T08:08:14.509Z"
+    },
+    "rule-14565": {
+      "learning_id": "rule-14565",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14565,
+      "title": "Single-Hop Quantization Derivation Invariant",
+      "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+      "source_version": "hf-conceptcountry-qwen-concept-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T08:33:09.017Z"
+    },
+    "rule-14566": {
+      "learning_id": "rule-14566",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14566,
+      "title": "Norm-Matched Directional Control Invariant",
+      "source_url": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
+      "source_version": "hf-conceptcountry-qwen-concept-27b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T08:33:09.017Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conceptcountry-qwen-concept-27b-technical-construction-intelligence-conceptco.md",
+      "title": "Technical Construction Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "source_version": "hf-conceptcountry-qwen-concept-27b",
+      "content_hash": "83879c9f31de5424aa8b6b3ff6625b5fbc48b496dc267d5548c07e3d20a8c64e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T08:33:10.177Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-conceptcountry-qwen-concept-27": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-conceptcountry-qwen-concept-27",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-conceptcountry-qwen-concept-27b-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ConceptCountry/qwen-concept-27b",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "source_version": "hf-conceptcountry-qwen-concept-27b",
+      "content_hash": "1586ef17ba8626f993c21382a1e6c34932389a35da97ecd1e532cb1989e4a2e4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:33:10.618Z"
+    },
+    "learn-github-komi-store-komi-store": {
+      "learning_id": "learn-github-komi-store-komi-store",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "komi-store/komi-store",
+      "repository": "komi-store/komi-store",
+      "slug": "komi-store-komi-store",
+      "platform": "github",
+      "source_url": "https://github.com/komi-store/komi-store",
+      "source_version": "efda5302",
+      "content_hash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
+      "dossier_path": "07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/komi-store-komi-store-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14567,
+          "title": "Hardware Attribute Mutation Validation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14568,
+          "title": "Bounded Graphic Asset Allocation with Target-Density Subsampling for Untrusted Manifests",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14569,
+          "title": "Monomorphic Deep-Link Channel Consumption with Re-entrant State Preservation",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T08:34:02.397Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14567": {
+      "learning_id": "rule-14567",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14567,
+      "title": "Hardware Attribute Mutation Validation Invariant",
+      "source_url": "https://github.com/komi-store/komi-store",
+      "source_version": "efda5302",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T08:34:02.397Z"
+    },
+    "rule-14568": {
+      "learning_id": "rule-14568",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14568,
+      "title": "Bounded Graphic Asset Allocation with Target-Density Subsampling for Untrusted Manifests",
+      "source_url": "https://github.com/komi-store/komi-store",
+      "source_version": "efda5302",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T08:34:02.397Z"
+    },
+    "rule-14569": {
+      "learning_id": "rule-14569",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14569,
+      "title": "Monomorphic Deep-Link Channel Consumption with Re-entrant State Preservation",
+      "source_url": "https://github.com/komi-store/komi-store",
+      "source_version": "efda5302",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T08:34:02.397Z"
+    },
+    "candidate_directive-hardware-attribute-mutation-validation-invariant": {
+      "item_id": "candidate_directive-hardware-attribute-mutation-validation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0P3D-hardware-attribute-mutation-validation-invariant.md",
+      "title": "Hardware Attribute Mutation Validation Invariant",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "55224084c96b98849e56dcd57a349e2c1ac0a4f2d3e0da20deef5e749fefbbdf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:35:22.251Z"
+    },
+    "candidate_directive-bounded-graphic-asset-allocation-with-target-density-subsampling-for-untrusted-m": {
+      "item_id": "candidate_directive-bounded-graphic-asset-allocation-with-target-density-subsampling-for-untrusted-m",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0P3E-bounded-graphic-asset-allocation-with-target-density-subsampling-for-untrusted-m.md",
+      "title": "Bounded Graphic Asset Allocation with Target-Density Subsampling for Untrusted Manifests",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7b2cc61ea214dcd8630f62ba314a6a3de18ead6dcacc5ade5e9aeeb198aab127",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T08:35:22.720Z"
+    },
+    "candidate_directive-monomorphic-deep-link-channel-consumption-with-re-entrant-state-preservation": {
+      "item_id": "candidate_directive-monomorphic-deep-link-channel-consumption-with-re-entrant-state-preservation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0P3F-monomorphic-deep-link-channel-consumption-with-re-entrant-state-preservation.md",
+      "title": "Monomorphic Deep-Link Channel Consumption with Re-entrant State Preservation",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3932501cfa40136d01960578a69b46ed812330bbe16bb8b6e658df85284e3df3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T08:35:23.092Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-komi-store-komi-store-technical-construction-intelligence-komi-store-komi-store-.md",
+      "title": "Technical Construction Intelligence: komi-store/komi-store Core Invariants",
+      "repository": "komi-store/komi-store",
+      "source_version": "efda5302",
+      "content_hash": "5d4f8ba36e03f36de3885a28998a13acc306581a75e067a4f37b64034725d7e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T08:34:04.213Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-komi-store-komi-store": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-komi-store-komi-store",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/komi-store-komi-store-verification-protocol-empirical-defect-shield-for-komi-sto.md",
+      "title": "Verification Protocol: Empirical Defect Shield for komi-store/komi-store",
+      "repository": "komi-store/komi-store",
+      "source_version": "efda5302",
+      "content_hash": "48ba307f5bf178ac9f36178bb3a37bd822efed047c7c418a47ffd0bb1dd0ce9a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:34:04.548Z"
+    },
+    "candidate_directive-single-hop-quantization-derivation-invariant": {
+      "item_id": "candidate_directive-single-hop-quantization-derivation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSDJ-single-hop-quantization-derivation-invariant.md",
+      "title": "Single-Hop Quantization Derivation Invariant",
+      "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5c703d934fcb5fd0a053fd78200188d9775f4151e4e72b7d52554eec18a56e02",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:34:39.848Z"
+    },
+    "candidate_directive-norm-matched-directional-control-invariant": {
+      "item_id": "candidate_directive-norm-matched-directional-control-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZSDJ-norm-matched-directional-control-invariant.md",
+      "title": "Norm-Matched Directional Control Invariant",
+      "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b26883fa9aff294ec8c1cfed2d8c39dadd150a9ce25068274fe866c03b89360a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:34:41.293Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conceptcountry-qwen-concept-27b-learnings-technical-construction-intelligence.md",
+      "title": "Technical Construction Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
+      "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd0fc7e2ee22a43069d9fd66a1dd11e44f6fcb1069462f5d6f9eae2ffa529074",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T08:34:41.699Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-conceptcountry-qwen-concept": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-conceptcountry-qwen-concept",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-conceptcountry-qwen-concept-27b-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-conceptcountry-qwen-concept-27b-learnings",
+      "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8fc88f6003438a41d025611b2ac07a3006434496b8401b494c86863dd5f121fb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:34:42.037Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-komi-store-komi-store-learnings-technical-construction-intelligence-komi-store-k.md",
+      "title": "Technical Construction Intelligence: komi-store-komi-store-learnings Core Invariants",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1ec701486d7579ed68caa532f4b0bb9dc74afe6f6417c824f270e92ae6bd07d1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T08:35:23.462Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-komi-store-komi-store-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-komi-store-komi-store-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/komi-store-komi-store-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for komi-store-komi-store-learnings",
+      "repository": "komi-store-komi-store-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4acd13f6cf02730a89c1f8b2a03297d5d8846189d185601c8298f431decd4b26",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T08:35:23.866Z"
     }
   },
   "ai-builder-brain": {

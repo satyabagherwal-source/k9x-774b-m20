@@ -6353,10 +6353,10 @@
     "repository": "komi-store/komi-store",
     "platform": "github",
     "sourceUrl": "https://github.com/komi-store/komi-store",
-    "sourceVersion": "19eb7447",
+    "sourceVersion": "efda5302",
     "license": "Apache-2.0",
-    "contentHash": "ad10acc605a3ce37ea7eee84b5823b6167ad161cea9741d6186059df724d06a9",
-    "lastHarvestedAt": "2026-10-27T21:45:06.954Z",
+    "contentHash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
+    "lastHarvestedAt": "2026-12-17T08:34:02.851Z",
     "learningId": "learn-github-komi-store-komi-store"
   },
   "opentofu-opentofu": {
@@ -12595,8 +12595,8 @@
     "sourceUrl": "https://huggingface.co/ConceptCountry/qwen-concept-27b",
     "sourceVersion": "hf-conceptcountry-qwen-concept-27b",
     "license": "Open-Source",
-    "contentHash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
-    "lastHarvestedAt": "2026-12-09T03:46:01.420Z",
+    "contentHash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
+    "lastHarvestedAt": "2026-12-17T08:33:09.522Z",
     "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b"
   },
   "hf-abiray-minimax-h3-image-gguf": {

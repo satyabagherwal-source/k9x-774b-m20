@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T08:06:39.965Z",
+  "last_updated": "2026-12-17T08:34:02.861Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9621,14 +9621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-komi-store-komi-store",
-      "content_hash": "ad10acc605a3ce37ea7eee84b5823b6167ad161cea9741d6186059df724d06a9",
-      "verified_at": "2026-10-27T21:45:06.963Z",
+      "content_hash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
+      "verified_at": "2026-12-17T08:34:02.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-27T21:45:06.963Z"
+      "last_updated": "2026-12-17T08:34:02.860Z"
     },
     "opentofu/opentofu": {
       "repository": "opentofu/opentofu",
@@ -18981,14 +18981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conceptcountry-qwen-concept-27b",
-      "content_hash": "81c54a95b5b7bf44f6911a5c835b702be5346410336828655ad5824bac18d054",
-      "verified_at": "2026-12-09T03:46:01.432Z",
+      "content_hash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
+      "verified_at": "2026-12-17T08:33:09.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:46:01.432Z"
+      "last_updated": "2026-12-17T08:33:09.532Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B-NVFP4": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",

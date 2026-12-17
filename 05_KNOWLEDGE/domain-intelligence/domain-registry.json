@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T08:09:14.070Z",
-  "total_records": 4270,
+  "last_updated": "2026-12-17T08:35:25.500Z",
+  "total_records": 4276,
   "domains": {
     "A": {
       "total": 46,
@@ -2402,7 +2402,7 @@
       ]
     },
     "H": {
-      "total": 1151,
+      "total": 1155,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3554,7 +3554,11 @@
         "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
         "DOM-H-284E6E9B",
         "DOM-H-E620AA7B",
-        "DOM-H-3E7CE3BA"
+        "DOM-H-3E7CE3BA",
+        "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings",
+        "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria"
       ]
     },
     "I": {
@@ -3811,7 +3815,7 @@
       ]
     },
     "J": {
-      "total": 90,
+      "total": 92,
       "record_ids": [
         "DOM-J-C14FC2D6",
         "DOM-J-B305372A",
@@ -3902,7 +3906,9 @@
         "domain_intelligence-search-distribution-intelligence-melbahja-seo-learnings-core-invariants",
         "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-core-invariants",
         "domain_intelligence-search-distribution-intelligence-tmolavi-siteprobe-learnings-core-invariants",
-        "DOM-J-9B235A89"
+        "DOM-J-9B235A89",
+        "DOM-J-E6D96751",
+        "DOM-J-9E511092"
       ]
     },
     "K": {
@@ -13661,8 +13667,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "b87588c7ac787aa4778144e3ad35076a763ed5c499772b1d454475e90a61a919",
-      "created_at": "2026-12-17T05:42:07.889Z"
+      "content_hash": "ab24ce3d8edb27ee537370a705a04b0380a3d955410e90ebc7ab360c68779f07",
+      "created_at": "2026-12-17T08:35:25.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -76430,6 +76436,110 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T08:09:11.889Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-conceptcountry-qwen-concept-27b-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: ConceptCountry/qwen-concept-27b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conceptcountry-qwen-concept-27b-technical-construction-intelligence-conceptco.md",
+      "repository": "ConceptCountry/qwen-concept-27b",
+      "content_hash": "83879c9f31de5424aa8b6b3ff6625b5fbc48b496dc267d5548c07e3d20a8c64e",
+      "created_at": "2026-12-17T08:33:10.177Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: komi-store/komi-store Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-komi-store-komi-store-technical-construction-intelligence-komi-store-komi-store-.md",
+      "repository": "komi-store/komi-store",
+      "content_hash": "5d4f8ba36e03f36de3885a28998a13acc306581a75e067a4f37b64034725d7e6",
+      "created_at": "2026-12-17T08:34:04.213Z"
+    },
+    "DOM-J-E6D96751": {
+      "record_id": "DOM-J-E6D96751",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Compound Quantization Collapse in Down-Projection Layers (BUG-QWEN-01)",
+      "content": "Sub-byte and integer quantizations must always branch from the high-precision canonical origin; intermediate integer steps act as lossy low-pass filters that erase low-rank weight edits.",
+      "content_hash": "13975cbf35ab61443806d385f40a2262ec2068ffeafd925082bb23fa5527e385",
+      "summary": "The edited 9 down-projection matrices contain sparse, low-magnitude rank updates. An intermediate Q8_0 conversion introduces rounding step n -> Sub-byte and integer quantizations must always branch from the high-precision canonical origin; intermediate integer steps act as lossy low-",
+      "provenance": {
+        "source_uri": "project://hf-conceptcountry-qwen-concept-27b/hf-conceptcountry-qwen-concept-27b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:34:07.570Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-conceptcountry-qwen-concept-27b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md` notes explicit constraint:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:34:38.973Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-conceptcountry-qwen-concept-27b-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-conceptcountry-qwen-concept-27b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-conceptcountry-qwen-concept-27b-learnings-technical-construction-intelligence.md",
+      "repository": "hf-conceptcountry-qwen-concept-27b-learnings",
+      "content_hash": "dd0fc7e2ee22a43069d9fd66a1dd11e44f6fcb1069462f5d6f9eae2ffa529074",
+      "created_at": "2026-12-17T08:34:41.699Z"
+    },
+    "DOM-J-9E511092": {
+      "record_id": "DOM-J-9E511092",
+      "domain_letter": "J",
+      "domain_id": "search_distribution",
+      "domain_name": "Search & Distribution Intelligence",
+      "secondary_domains": [],
+      "title": "Multi-Forge Federated Search Failure on Codeberg/Forgejo (BUG-KOMI-02)",
+      "content": "Search abstraction layers interfacing with multiple forges must compile abstract queries into target-specific ASTs rather than leaking the syntax of a single provider.",
+      "content_hash": "9f76faa20d26a9fa7a9da03e1a61e1f64717f2093fa696376806be921ca74a12",
+      "summary": "The search engine passed GitHub-specific query syntax (e.g., qualifiers like `topic:android`, `sort:stars`) directly to Forgejo/Codeberg sea -> Search abstraction layers interfacing with multiple forges must compile abstract queries into target-specific ASTs rather than leaking the s",
+      "provenance": {
+        "source_uri": "project://komi-store-komi-store/komi-store-komi-store-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:34:42.342Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (komi-store-komi-store)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #1318 (\"bug: Search engine Failed to find Comaps (and other apps)\"), closed on 2026-12-16."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:35:21.404Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-komi-store-komi-store-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: komi-store-komi-store-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-komi-store-komi-store-learnings-technical-construction-intelligence-komi-store-k.md",
+      "repository": "komi-store-komi-store-learnings",
+      "content_hash": "1ec701486d7579ed68caa532f4b0bb9dc74afe6f6417c824f270e92ae6bd07d1",
+      "created_at": "2026-12-17T08:35:23.462Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-0K6T",
-    "timestamp": "2026-12-15T14:35:50.453Z",
-    "repository": "walidboulanouar/freefall",
-    "learningId": "learn-github-walidboulanouar-freefall",
-    "contentHash": "9bc43ded585da0cd449290ca8086167b2f3768dd15aea0f57ca27e8f0662ab74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-0N6L",
-    "timestamp": "2026-12-15T14:35:54.333Z",
-    "repository": "hmlongco/Factory",
-    "learningId": "learn-github-hmlongco-factory",
-    "contentHash": "59cac8ffa0222fc911e655e3f49490024331b1beda642c404bd41faad3e6cf23",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-0QQ4",
     "timestamp": "2026-12-15T14:35:58.924Z",
     "repository": "nats-io/nats-server",
@@ -7490,6 +7460,36 @@
     "repository": "doobidoo/mcp-memory-service",
     "learningId": "learn-github-doobidoo-mcp-memory-service",
     "contentHash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XUOC",
+    "timestamp": "2026-12-17T08:33:09.516Z",
+    "repository": "ConceptCountry/qwen-concept-27b",
+    "learningId": "learn-huggingface-conceptcountry-qwen-concept-27b",
+    "contentHash": "73d0208143c76ddd0e15636e683257ec2bbeb2023e3077221c0200e54cdf9675",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-YZTO",
+    "timestamp": "2026-12-17T08:34:02.844Z",
+    "repository": "komi-store/komi-store",
+    "learningId": "learn-github-komi-store-komi-store",
+    "contentHash": "2991e00433546900e690277121c2029084b2e34073907c47860add720a5cc451",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
     "barriers": {
