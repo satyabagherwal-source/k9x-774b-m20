@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "44c669d5",
+    "sourceVersion": "88b7b695",
     "license": "MIT",
-    "contentHash": "2f64e993e3d22d830be20ea90da7bd130fcac76d4f7d7c174687cc89429bb0ed",
-    "lastHarvestedAt": "2026-12-16T17:30:53.280Z",
+    "contentHash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
+    "lastHarvestedAt": "2026-12-17T20:12:48.509Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
@@ -7773,10 +7773,10 @@
     "repository": "SimonSchubert/LinuxCommandLibrary",
     "platform": "github",
     "sourceUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "sourceVersion": "341da706",
+    "sourceVersion": "1924380e",
     "license": "Apache-2.0",
-    "contentHash": "7b14e464a56633326aabfd91f97dfaabd96c2aec57bded5bbcfdb34de93c6bad",
-    "lastHarvestedAt": "2026-12-12T15:31:57.365Z",
+    "contentHash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
+    "lastHarvestedAt": "2026-12-17T20:12:44.451Z",
     "learningId": "learn-github-simonschubert-linuxcommandlibrary"
   },
   "zed-industries-zed": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "82b64aba",
+    "sourceVersion": "a9c6930c",
     "license": "MIT",
-    "contentHash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
-    "lastHarvestedAt": "2026-12-16T04:04:30.959Z",
+    "contentHash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
+    "lastHarvestedAt": "2026-12-17T20:12:39.142Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {
@@ -13255,8 +13255,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
     "sourceVersion": "hf-inclusionai-lingsante-3.1-flash",
     "license": "Open-Source",
-    "contentHash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
-    "lastHarvestedAt": "2026-12-09T14:09:31.718Z",
+    "contentHash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
+    "lastHarvestedAt": "2026-12-17T20:12:37.420Z",
     "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash"
   },
   "fei-craft-ds-bot": {

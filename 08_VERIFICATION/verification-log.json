@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-3IMD",
-    "timestamp": "2026-12-16T02:17:58.789Z",
-    "repository": "aquasecurity/trivy",
-    "learningId": "learn-github-aquasecurity-trivy",
-    "contentHash": "1edaaf1dbd6f8069f5fc73d090255a1eeecc56aba7d0e6958ce7afb1fa09ae89",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-3KIC",
-    "timestamp": "2026-12-16T02:18:01.236Z",
-    "repository": "mitmproxy/mitmproxy",
-    "learningId": "learn-github-mitmproxy-mitmproxy",
-    "contentHash": "94e2f778e7f55c3d1ca58a1d7ce40762083f90dc2dc22158e3d95981e312faa1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-3OKW",
-    "timestamp": "2026-12-16T02:18:06.512Z",
-    "repository": "matrixorigin/matrixone",
-    "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "181d4226356b938e00f817264da09713d679e194c2b93d7813f88c96adab047f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-J27H",
-    "timestamp": "2026-12-16T02:30:04.013Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "97f028dbe7d3363f7f471782bbae073fdda2dab2ce864c6bd0cb702e1953e6ad",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-J74U",
     "timestamp": "2026-12-16T02:30:10.398Z",
     "repository": "gauthierpiarrette/highball",
@@ -7490,6 +7430,66 @@
     "repository": "ydb-platform/ydb",
     "learningId": "learn-github-ydb-platform-ydb",
     "contentHash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XDBA",
+    "timestamp": "2026-12-17T20:12:37.414Z",
+    "repository": "inclusionAI/LingSante-3.1-flash",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+    "contentHash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XEN1",
+    "timestamp": "2026-12-17T20:12:39.133Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XIQK",
+    "timestamp": "2026-12-17T20:12:44.444Z",
+    "repository": "SimonSchubert/LinuxCommandLibrary",
+    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+    "contentHash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XLVB",
+    "timestamp": "2026-12-17T20:12:48.503Z",
+    "repository": "zeromicro/go-zero",
+    "learningId": "learn-github-zeromicro-go-zero",
+    "contentHash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

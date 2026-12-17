@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T19:58:40.022Z",
+  "last_updated": "2026-12-17T20:12:57.373Z",
   "total_records": 4322,
   "domains": {
     "A": {
@@ -14475,8 +14475,8 @@
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "repository": "zeromicro/go-zero",
-      "content_hash": "6629a9245e0d44448e60646602484c86a786ecaa2898883e0b3ec47e43768a5e",
-      "created_at": "2026-12-15T13:27:38.052Z"
+      "content_hash": "edb23bad0c4ecf0126401d4a4d04c5965dee14e7861603185ed07d89346242de",
+      "created_at": "2026-12-17T20:12:49.460Z"
     },
     "DOM-D-79605CEE": {
       "record_id": "DOM-D-79605CEE",
@@ -35620,8 +35620,8 @@
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "content_hash": "5c93d893c8f3dc77df8c753a852e4d28a0c678dad26f288de78ab6b28446ac79",
-      "created_at": "2026-12-12T15:31:58.198Z"
+      "content_hash": "feb151800d6aa66426bb47634edf7ff8fcb68c984399288b6a35ce3c797cf993",
+      "created_at": "2026-12-17T20:12:45.373Z"
     },
     "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-simonschubert-linuxcommandlibrary-learnings-",
@@ -35629,8 +35629,8 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-learnings-technical-construction-intelligence-.md",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
-      "content_hash": "81379b996bd2fec85c296b209de29a2dc07e36870d586bb2944bc2a07a6a989b",
-      "created_at": "2026-12-12T15:32:13.313Z"
+      "content_hash": "b4922143b9ea98d3c77e15e9e0ca1e3154ce2bb5b964d44e34c41d71876de6e7",
+      "created_at": "2026-12-17T20:12:57.373Z"
     },
     "domain_intelligence-design-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-biomejs-biome-core-invariants",
@@ -42203,8 +42203,8 @@
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "c86c7d55523bb0bed17738237da239959322b42d6c37301e9336edfa981fe891",
-      "created_at": "2026-12-12T19:26:47.340Z"
+      "content_hash": "91e8462915a7b0227f4ff41c8f80ce15a9ca5fc315459d58d7c686ebf19bacc3",
+      "created_at": "2026-12-17T20:12:40.371Z"
     },
     "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-erkamyaman-rust-anything-learnings-core-invariants",
@@ -42212,8 +42212,8 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-learnings-architecture-intelligence-erkamyaman-rust-any.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "5c6217fded00b99f95b6648ee1a23a52621e03d0e0701ac9c0827d56bcbc7f01",
-      "created_at": "2026-12-12T19:27:04.707Z"
+      "content_hash": "33238e95c0d62fc699cadc03f33149dce8a770b18bd16bfbb1ea2ed21937bb30",
+      "created_at": "2026-12-17T20:12:54.072Z"
     },
     "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xerj-org-xerj-core-invariants",
@@ -42440,8 +42440,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/LingSante-3.1-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-research-knowledge-intelligence-inclusionai-l.md",
       "repository": "inclusionAI/LingSante-3.1-flash",
-      "content_hash": "ceb29a79939aeb027846dbff5154e78f99412577a0a04ee2c58257b97537dd3f",
-      "created_at": "2026-12-09T14:09:32.004Z"
+      "content_hash": "523f6c011c2ae22f59ce80a6a1e96b0fb6a27e8a98a3bae29dfdffb8e07dedfb",
+      "created_at": "2026-12-17T20:12:38.019Z"
     },
     "DOM-D-ED1762B4": {
       "record_id": "DOM-D-ED1762B4",
@@ -42491,8 +42491,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-lingsante-3-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
-      "content_hash": "a64d3278414724787ec14d30a8be0eead141388a497aa65e8b501722a93b67a4",
-      "created_at": "2026-12-09T14:09:54.335Z"
+      "content_hash": "d63b824b6b3764f40af7e31817b4ee21d1a7a5daab370dae92a38a79a42f22e5",
+      "created_at": "2026-12-17T20:12:55.393Z"
     },
     "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-daveebbelaar-bama-learnings-core-invariants",

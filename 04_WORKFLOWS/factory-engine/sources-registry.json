@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T19:58:35.247Z",
-    "lastVerified": "2026-12-17T19:58:35.247Z",
+    "lastChecked": "2026-12-17T20:12:52.762Z",
+    "lastVerified": "2026-12-17T20:12:52.762Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T19:13:57.569Z",
+    "lastChecked": "2026-12-17T20:12:48.838Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T19:13:57.569Z"
+    "lastVerified": "2026-12-17T20:12:48.838Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1324,14 +1324,14 @@
     "officialUrl": "https://github.com/zeromicro/go-zero",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T17:30:51.125Z",
-    "lastVerified": "2026-12-16T17:30:51.125Z",
+    "lastChecked": "2026-12-17T20:12:46.294Z",
+    "lastVerified": "2026-12-17T20:12:46.294Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "2f64e993e3d22d830be20ea90da7bd130fcac76d4f7d7c174687cc89429bb0ed",
+    "contentHash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1586,9 +1586,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-17T12:29:38.575Z",
+    "lastChecked": "2026-12-17T20:12:43.617Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-17T12:29:38.575Z"
+    "lastVerified": "2026-12-17T20:12:43.617Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -6157,9 +6157,9 @@
   "netflix-dynomite": {
     "name": "dynomite",
     "officialUrl": "https://github.com/Netflix/dynomite",
-    "lastChecked": "2026-12-16T14:07:14.320Z",
+    "lastChecked": "2026-12-17T20:12:46.744Z",
     "revisionIdentifier": "2046b05e",
-    "lastVerified": "2026-12-16T14:07:14.320Z"
+    "lastVerified": "2026-12-17T20:12:46.744Z"
   },
   "graphprotocol-graph-node": {
     "name": "graph-node",
@@ -8398,11 +8398,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "simonschubert-linuxcommandlibrary": {
-    "name": "LinuxCommandLibrary",
+    "name": "SimonSchubert/LinuxCommandLibrary",
     "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-    "lastChecked": "2026-12-14T11:48:16.667Z",
-    "revisionIdentifier": "341da706",
-    "lastVerified": "2026-12-14T11:48:16.667Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-17T20:12:42.934Z",
+    "lastVerified": "2026-12-17T20:12:42.934Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+    "contentHash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "facebook-folly": {
     "name": "meta/folly",
@@ -8851,14 +8861,14 @@
     "officialUrl": "https://github.com/erkamyaman/rust-anything",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T04:04:29.027Z",
-    "lastVerified": "2026-12-16T04:04:29.027Z",
+    "lastChecked": "2026-12-17T20:12:37.114Z",
+    "lastVerified": "2026-12-17T20:12:37.114Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
+    "contentHash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15101,6 +15111,23 @@
     "promotedRulesCount": 1,
     "recentFixesCount": 8,
     "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-inclusionai-lingsante-3.1-flash": {
+    "name": "inclusionAI/LingSante-3.1-flash",
+    "officialUrl": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T20:12:36.188Z",
+    "lastVerified": "2026-12-17T20:12:36.188Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+    "contentHash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

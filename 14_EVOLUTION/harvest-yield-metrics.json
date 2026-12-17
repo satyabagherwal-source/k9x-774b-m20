@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T19:58:31.458Z",
-  "total_cycles_completed": 18644,
-  "total_learnings_persisted": 18644,
-  "total_rules_promoted": 15861,
+  "last_updated": "2026-12-17T20:12:48.518Z",
+  "total_cycles_completed": 18648,
+  "total_learnings_persisted": 18648,
+  "total_rules_promoted": 15864,
   "history": [
-    {
-      "timestamp": "2026-12-17T02:35:09.453Z",
-      "repository": "Viggle/Viggle-Remake",
-      "learningId": "learn-huggingface-viggle-viggle-remake",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T02:49:16.476Z",
-      "repository": "audio-cpp/audio.cpp-gguf",
-      "learningId": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T02:49:19.725Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T02:49:26.192Z",
-      "repository": "software-mansion/react-native-gesture-handler",
-      "learningId": "learn-github-software-mansion-react-native-gesture-handler",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T02:49:28.200Z",
       "repository": "Agent-Field/agentfield",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-17T19:58:31.458Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:12:37.430Z",
+      "repository": "inclusionAI/LingSante-3.1-flash",
+      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:12:39.335Z",
+      "repository": "erkamyaman/rust-anything",
+      "learningId": "learn-github-erkamyaman-rust-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:12:44.459Z",
+      "repository": "SimonSchubert/LinuxCommandLibrary",
+      "learningId": "learn-github-simonschubert-linuxcommandlibrary",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:12:48.518Z",
+      "repository": "zeromicro/go-zero",
+      "learningId": "learn-github-zeromicro-go-zero",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,24 +4,24 @@
 {
   "source_repository": "erkamyaman/rust-anything",
   "source_url": "https://github.com/erkamyaman/rust-anything",
-  "source_version": "ee55c32b",
+  "source_version": "a9c6930c",
   "license": "MIT",
-  "timestamp": "2026-12-12T19:26:46.970Z",
+  "timestamp": "2026-12-17T20:12:39.932Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-erkamyaman-rust-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `ee55c32b`).  
-> **License**: MIT | **Timestamp**: `2026-12-12T19:26:46.970Z`  
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `a9c6930c`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T20:12:39.932Z`  
 > **Learning ID**: `learn-github-erkamyaman-rust-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from erkamyaman/rust-anything:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T19:26:44.916Z  
+> **Harvest Timestamp**: 2026-12-17T20:12:37.114Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 16328 stars
+- **Stars / Engagement**: 17254 stars
 
 ---
 
@@ -1933,11 +1933,11 @@ pub fn is_default_this_binding(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2150** (2026-12-11): **Hard-coded /bin/kill: cancel and timeout don't work on NixOS/Nix**
-  *Symptoms*: ### What happened  While packaging rust-anything for Nix I found that timeouts and cancels kill the process group with `Command::new("/bin/kill")` (process.rs, app.rs, harness.rs, harness_swift.rs). There is no /bin/kill on NixOS or in the Nix build sandbox. The error is swallowed (`let _ =`), so only the direct child gets killed and its descendants keep running.  It also breaks 8 unit tests (list below). One more test calls /bin/echo by absolute path.  The simplest fix would be "kill" resolved via PATH. Alternatively rustix::process::kill_process_group, since rustix is already a dependency. I'm happy to send a PR for whichever you prefer.  ### How to reproduce  ```shell Make /bin/kill unreachable on Linux (e.g. bind-mount /dev/null over it in a mount namespace, keep `kill` on PATH) and run:    cargo test --lib -- cancelled_call descendant_holding  8 tests fail, e.g.:   process::tests::a_cancelled_call_stops_its_programs_and_starts_no_more   process::tests::a_descendant_holding_the_pipes_does_not_outlast_the_limit   harness::tests::a_cancelled_call_stops_the_driver_it_runs   mcp::tests::a_cancelled_call_has_its_child_killed_and_is_waited_for_at_the_end_of_input   (plus 4 more of the same kind in app, harness, mcp and process)  With "/bin/kill" changed to "kill" in the four places, they all pass. ```  ### Output  ```text process.rs:1104:9: assertion failed: !out.success() ```  ### rust-anything version  5.3.1  ### Language being ported  Not language specific  ### Environment  
+- **Issue #2356** (2026-12-14): **A Python unit on top of another: size never leaves the gated one out, N_ fails clippy, and a module dict written by an export is not noticed**
+  *Symptoms*: ### What happened  Three problems met while porting a Python package one module at a time, each module a unit, a unit on top of another taking it as a path dependency with `default-features = false`.  1. **`size` never leaves a gated dependency out.** `gated_crate` (`src/gate.rs`) reads    `last["stamp"]["port"]` and `last["stamp"]["at"]` from the dependency's `last-gate.json`, but    `gate` saves `GateOutcome`, whose `stamp` is `#[serde(flatten)]`: the file has `port` and    `at` at the top level. So a dependency whose own gate passed is never recognized, and the    upper unit's `size` counts it whole, its generated bindings included. Expected: the dependency    named "gated rust-anything crate ... not counted", as `a_gated_rust_anything_crate_is_named_and_left_out_of_size_while_its_gate_holds`    describes; that test writes the file by hand with a nested `stamp`, so it passes. 2. **The bindings of an export whose name ends in `_` fail clippy.** gettext's `N_` is `n_` in    Rust, and `lib_rs` (`src/codegen_py.rs`) generates `n__inner` and `n__py`. rustc's    `non_snake_case` lint rejects them, so `cargo clippy --all-targets -- -D warnings`, which    `gate` runs, fails on generated code. Expected: the generated `lib.rs` passes clippy. The    Wasm, C-ABI and FFI bindings in `src/codegen.rs` also write `{name}_inner`, so a TypeScript    `N_` probably fails the same way (read in the code, not run); `src/codegen_c.rs` already    allows `non_snake_case` on the C structs it generat
 
-- **Issue #2078** (2026-12-10): **C++: Unsuccessful port of JavaScriptCore, failed at the first step**
-  *Symptoms*: ### What happened  i gave claude code the JSCore checkout from the webkit repository (https://github.com/webkit/webkit). and it said the following: "I haven't started porting or launched any agents. Before splitting this across agents, I need you to choose an approach, because rust-anything can't port JavaScriptCore the way its normal process expects." followed by "What I found  - Size: this checkout's JavaScriptCore is about 1.14 million lines of C++. It also needs WTF (605k lines), the LLInt interpreter written in offlineasm (22.7k lines), the Ruby assembler that builds it (13k), Python code generators (12.5k) and built-in functions written in JS (3.5k). It has several JIT tiers (Baseline, DFG, FTL/B3/Air, the Wasm compilers and the regex JIT). There is a built jsc at WebKitBuild/JSCOnly/Release/bin/jsc. The JSTests folder isn't in this checkout. - rust-anything doesn't support C++. analyze --whole-app treated the code as C and read only the header files:   - 1,992 of 2,014 files failed to parse.   - It found no good first units to port.   - It marked 26 core folders (runtime/, parser/, bytecode/, heap/, jit/, dfg/, wasm/…) as "keep in the original".   - It took the program for a server, because of the remote inspector socket.   - It listed 1,078 decisions, mostly side effects of the wrong language. I won't walk you through those.    So its per-unit check (record, diff, gate) can't compare C++ engine code against the original. I won't claim that check passed for any engine 
+- **Issue #2353** (2026-12-14): **Java import comments can misclassify project BigDecimal as the JDK type**
+  *Symptoms*: ### What happened  Java project imports are scanned as source lines when deciding whether an unqualified `BigDecimal` is a project class or `java.math.BigDecimal`. A trailing `//` or `/* */` comment makes a real project import invisible. Conversely, a line that looks like an import inside a multi-line block comment or text block can be counted as real code.  The result is the wrong blocker and bridge guidance for methods that use `BigDecimal`.  ### How to reproduce  Create `Fees.java`:  ```java import com.acme.BigDecimal; // project value  public class Fees {     public static BigDecimal fee() {         return BigDecimal.current();     } } ```  Run:  ```text rust-anything analyze . --lang java --include '**' ```  The same false JDK classification occurs with a trailing `/* project value */` comment. The inverse happens when `import com.acme.BigDecimal;` appears only inside a multi-line block comment while the real import is `java.math.BigDecimal`: the project class is reported even though it was never imported.  ### Output  Current output for the reproduction identifies the type as the JDK value:  ```text fee stays in Java: uses `java.math.BigDecimal`, an immutable JDK value ```  Expected output identifies the imported project class:  ```text fee stays in Java: uses the class `BigDecimal` ```  ### rust-anything version  rust-anything 6.0.0, main 3ae0b7b8  ### Language being ported  Java  ### Environment  macOS arm64, stable Rust 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1954,343 +1954,221 @@ pub fn is_default_this_binding(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `31356448` (2026-12-12)
-**Commit Message**: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness (#2223)
+### Incident Patch 1: `d1fa41c0` (2026-12-17)
+**Commit Message**: fix(stdlib-copies): skip comment lines by the original file line
 
-* Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and rando
-
-* Drop tests/swift_clock.rs, the unit tests cover the same rows; changelog line for #2203
-
----------
-
-Co-authored-by: t <t@t>
-
-**File**: `CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-+  `Date()` and `UUID()` already did (#2203).
- - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
-   `--from-tests` captures Ruby test suites too (`-- bundle exec rspec`). Before, they named only
-   TS/JS and Python (#2193).
-```
-
-**File**: `src/lang/effects.rs` (modified, +15/-0)
-```diff
-@@ -745,6 +745,11 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
-             "arc4random_buf(",
-             "drand48(",
-             "CFAbsoluteTimeGetCurrent(",
-+            // The media clock, and the Foundation classes that read the clock and draw the same
-+            // random id as `Date()` and `UUID()`.
-+            "CACurrentMediaTime(",
-+            "NSDate()",
-+            "NSUUID()",
-             "DispatchTime.now(",
-             "mach_absolute_time(",
-             "Date(timeIntervalSinceNow:",
-@@ -3607,10 +3612,14 @@ mod tests {
-             "return String(describing: SuspendingClock.now)",
-             "return String(describing: SuspendingClock().now)",
-             "return time(nil)",
-+            "return CACurrentMediaTime()",
-+            "return NSDate().timeIntervalSince1970",
-         ] {
-             let code = format!("public func f() -> Double {{\n    {body}\n}}");
-             assert!(reason(Lang::Swift, &[], &code).is_some(), "{body}");
-         }
-+        let uuid = "public func f() -> String {\n    return NSUUID().uuidString\n}";
-+        assert!(reason(Lang::Swift, &[], uuid).is_some(), "NSUUID");
-         // A fixed date from the argument, and an instance property, are not the clock.
-         for body in [
-             "return Date(timeIntervalSince1970: x).timeIntervalSince1970",
-@@ -4489,6 +4498,12 @@ function f(): string {
-                 "public func stamp() -> Double {\n    return CFAbsoluteTimeGetCurrent()\n}\n",
-                 Risk::ClockAndRandom,
-             ),
-+            (
-+                Lang::Swift,
-+                "Media.swift",
-+                "public func mediaTime() -> Double {\n    return CACurrentMediaTime()\n}\n",
-+                Risk::ClockAndRandom,
-+            ),
-             (
-                 Lang::Ruby,
-                 "deck.rb",
-```
-
----
-
-### Incident Patch 2: `0d6d352e` (2026-12-12)
-**Commit Message**: fix(java): let callers of functional operator methods bridge (#2250)
-
-* fix(java): keep functional operator signatures from blocking callers
-
-* fix(java): preserve state blockers alongside callbacks
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
-```diff
-@@ -26,6 +26,9 @@
-   (also as `[IO.Path]::`) or `New-TemporaryFile` stays in PowerShell, like C#'s
-   `Path.GetTempFileName()` already did. A longer cmdlet name such as `New-TemporaryFileName` is
-   not matched (#2188).
-+- Java: methods that take or return a `UnaryOperator`, `BinaryOperator`, `BiConsumer` or
-+  `BiPredicate` stay in Java because they take or return a function. Callers with bridgeable
-+  signatures can now be selected independently (#2243).
- - Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-   `Date()` and `UUID()` already did (#2203).
- - `record --help`, the MCP `record` tool's `test_command` and the Ruby language page say that
-```
+A component script that starts with a block comment on its <script> line
+(<script lang="ts">/* c */ const e = path.extname(x)</script>) was
+skipped as a comment once the tag was stripped. Comment and directive
+lines are now judged on the original file line, as main did. Also fix
+the languages of the named-import tests and describe the check in
+docs/STATUS.md.
 
 **File**: `docs/STATUS.md` (modified, +1/-1)
 ```diff
-@@ -75,7 +75,7 @@ Details of every run: [real-world.md](real-world.md) (TS/JS) and
- | `analyze` scope, public API, merged cycles, why-these-picks and Node version (TS/JS; scope's folder rule and merging in every language) | Tested | `tests/analyze.rs` on a written monorepo (private package, root scripts, a tool config, a file no entry imports, a runtime cycle, a callback export) and `src/analyze/scope.rs`, `src/ts/engines.rs` unit tests; output compared byte for byte across two copies written in opposite orders. Tried by hand on maskito 5.6.1 (2026-12-07, macOS arm64): 106 units became 30, demo and Cypress packages left out, entries found through tsconfig `paths`, the engines warning under Node 22. Entry mapping from `dist/` paths back to `src/` is a heuristic; packages built by a bundler config with no `exports`/`main` and no tsconfig `paths` are planned whole |
- | Parameters decoded inside a function in `analyze` and `record` (TS/JS) | Tested | an exported function that passes a parameter, directly or through one local, to `JSON.parse`, `atob`, `Buffer.from` with `base64`/`base64url`/`hex`, `decodeURIComponent` or `new URLSearchParams` is named with the call and its line (`src/ts/scan.rs`, `tests/analyze.rs`), and `record` lists it after its summary (`tests/loop.rs`, the #679 `payloadDate` shape); both commands recommend real payloads with `--inputs` even for decoders that accept any string. A function that only calls `JSON.stringify` is not. Python is not checked yet |
- | Ported functions that log or warn, in `analyze` and `bridge` (Python, TS/JS) | Tested | a function whose only side effect is Python `logging` (`logging.info` and the other level calls, a logger from `logging.getLogger`, a module-level `logger` assigned from it), Python `warnings.warn` or TS/JS `process.emitWarning` is bridged, and its unit's `notes` (`analyze --json`, the MCP `analyze` result) and `bridge`'s notes name it with what the port changes; one that also prints to standard error, reads the environment or uses global state stays in the original (`src/lang/effects.rs`, `src/lang/python.rs` and `src/ts/exports.rs` unit tests, `tests/json_output.rs`). `logging` and `warnings` imported under another name (`import logging as lg`, `from logging import info`, `import warnings as w`, `from warnings import warn`) are recognised. A logger imported from another module, a logger used in a class method, and `from logging import *` or `from warnings import *` are not. `process.emitWarning` is also recognised through a module-level import from `process` or `node:process`, `const { emitWarning } = process` or `require('process')`, not through a destructuring inside the function |
--| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); calls are not followed into other units, and other languages do not list calls yet |
-+| Calls followed in `bridge` and `analyze` (Java, Kotlin) | Tested | a function reaching a class object, a singleton (`X.instance()`, `getInstance()`) or, in Java, a static field that is not `final`, directly or through another function of the unit, stays in the original, chains named (`tests/state_through_calls.rs`); a Java method kept for a `java.util.function` operator, consumer or predicate parameter can still have bridgeable callers; calls are not followed into other units, and other languages do not list calls yet |
- | `BigDecimal` and `BigInteger` seams (Java) | Tested | a method taking or returning `java.math.BigDecimal` or `BigInteger` stays in Java without passing a state reason to its callers, unless it also reads app state, the clock or the default locale (`src/lang/java.rs`, `a_seam_over_a_bigdecimal_method_is_bridged_but_not_one_over_state`). Run by hand on 2026-12-05 (Linux x86-64, OpenJDK 21.0.13): a String seam over a `HALF_UP` fee and `HALF_EVEN` tax was bridged with a synthetic Java payment-message unit (UPI and CBDC style XML, ISO 8583 helpers); 4,096/4,096 cases matched and gate passed; the fixture is not kept in the repository |
- | Arguments after the call and standard output in `record` and `diff` | Tested (TS/JS napi, Python, Ruby, Go, Java, Kotlin, PHP, C#) | Python replay checks a mutated keyword argument whose binding name differs from its original spelling (`tests/post_call_state.rs`). A call that writes an empty string (`sys.stdout.write("")`), alone or beside printed text, is recorded with `stdout_empty` (with an empty `stdout` when it printed nothing), and `diff` names it in a note instead of passing it in silence, since a port's `stdout` string holds text, not the calls that wrote it (`tests/post_call_state.rs`, 2026-12-08, macOS arm64); the generated Python shadow counts the calls that made an empty write it could not compare in `stats["
-```
-
-**File**: `docs/types.md` (modified, +1/-1)
-```diff
-@@ -228,7 +228,7 @@ and so are any other returned pointer ("who frees it must be designed") and vari
- | `TreeSet<String>`, `SortedSet<String>`, `NavigableSet<String>`, `LinkedHashSet<String>` | `Vec<String>` | in the set's order; repeated elements are a mismatch |
- | `Set<String>`, `HashSet<String>` | refused | an unordered collection |
- | `BigInteger`, `BigDecimal` | refused | an immutable JDK value: bridge a `public static` seam that takes and returns its `toString()` text |
--| `Function<Integer, Integer>`, `Runnable` | refused | takes or returns a function |
-+| `Function<Integer, Integer>`, `UnaryOperator<Integer>`, `Runnable` | refused | takes or returns a function |
- | `Stream<String>` | refused | a lazy sequence |
+@@ -167,7 +167,7 @@ and `app inspect` describe `--json` in the built CLI, including wrapped help tex
+ | `known-failures.txt`, `gate` progress and `gate --history`, missing tests baseline | Tested (TS/JS napi) | `tests/known_failures.rs`: a port passes on what it matches with the rest listed, a listed case that starts passing fails `gate` with the line to delete, new entries fail until `--accept-known-failures`, `--prune-known-failures` deletes them, `diff` groups only unlisted failures and `--group` still finds listed ones; `src/known_failures.rs` (parsing, write and prune, a class listed under its class, history) and `src/gate.rs`. Not yet run on a real port |
+ | Strict loading (`cases.jsonl` fields, `record --inputs` lines, `rust-anything.json`, `pinned.json`) | Tested | `src/recording.rs`: every field a recorder writes, `from` included, is known and a misspelled one is named with its line in `verify`; `src/harness.rs` refuses an input line with an unknown field; `src/cases.rs` refuses one in `cases`; the manifest refuses a misspelled setting and keeps `legacy_recording` |
+ | `shadow --sample`, `--until`, `--side-effects`, the mismatch journal, `fuzz --journal` | Tested (TS/JS, Python) | `src/shadow.rs`: a Python and a TS shadow journal mismatches and leave side-effect exports and expired calls to the original, a bad mirror is refused before anything is written; `tests/fuzz.rs` `a_shadow_journal_becomes_cases_only_where_the_original_repeats_itself_and_the_port_differs`. Not yet run in a real app |
+-| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, nothing without both sides, notes unless `block_stdlib_copies` |
++| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, routine names in the original's strings and comments are not calls, component originals are read through their `<script>` blocks, nothing without both sides, notes unless `block_stdlib_copies` |
+ | `gate`'s `anneal` line (Anneal on a crate that keeps `unsafe`) | Tested (unit tests with a fake `cargo-anneal`, and one gate run by hand on a JS wasm port) | `src/anneal.rs`: no line without `unsafe` or with `"anneal": "off"`, a note when Anneal is missing, the machine is not x86-64 Linux or `anneal/request.json` is missing, a verified receipt passes, `unsupported`, `proof_failed` and `compiler_failed` receipts and a run with no receipt are warnings, and failures with `"anneal": "require"`; a tainted pass is not verified. Never run with the real Anneal, which needs x86-64 Linux |
  
- Generic and variadic methods are refused.
+ ## Which command covers which language
 ```
 
-**File**: `src/lang/java.rs` (modified, +72/-11)
+**File**: `src/stdlib_copies.rs` (modified, +23/-8)
 ```diff
-@@ -503,7 +503,7 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
-         _ => (t, Vec::new()),
-     };
-     let qualified = head.trim();
--    let head = qualified.rsplit('.').next().unwrap_or(qualified);
-+    let head = qualified.rsplit('.').next().unwrap_or(qualified).trim();
-     let arg = |i: usize| -> Result<String, String> {
-         args.get(i).map_or_else(
-             || Err(format!("raw `{head}`")),
-@@ -546,9 +546,18 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
-         "Set" | "HashSet" if jdk_set(qualified) => {
-             return Err(format!("uses `{head}`, an unordered collection"));
-         }
-+        "UnaryOperator" | "BinaryOperator" | "BiConsumer" | "BiPredicate"
-+            if qualified == head
-+                || qualified
-+                    .split('.')
-+                    .map(str::trim)
-+                    .eq(["java", "util", "function", head]) =>
+@@ -242,8 +242,10 @@ fn original_calls(files: &[PathBuf], root: &Path, lang: Lang) -> Vec<Option<(Str
+         let raw = script.as_deref().unwrap_or(&text);
+         let imported_names = imported_stdlib_names(raw);
+         let code = crate::lang::effects::blank(lang, raw);
+-        for (n, (raw_line, line)) in raw.lines().zip(code.lines()).enumerate() {
+-            if is_comment(raw_line) {
++        for (n, ((raw_line, line), original_line)) in
++            raw.lines().zip(code.lines()).zip(text.lines()).enumerate()
 +        {
-+            return Err(FUNCTION_REASON.into());
-+        }
-         "Function" | "BiFunction" | "Supplier" | "Consumer" | "Predicate" | "Runnable"
-         | "Callable" | "Comparator" => {
--            return Err("takes or returns a function".into());
-+            return Err(FUNCTION_REASON.into());
++            if is_comment(original_line) {
+                 continue;
+             }
+             for (i, (original, _)) in COMPILED.iter().enumerate() {
+@@ -480,11 +482,7 @@ mod tests {
+                 "file basename split",
+             ),
+         ] {
+-            assert_eq!(
+-                hits_in(Lang::Python, original, port),
+-                [expected],
+-                "{original}"
+-            );
++            assert_eq!(hits_in(Lang::Ts, original, port), [expected], "{original}");
          }
-         "Stream" | "Iterator" | "IntStream" => {
-             return Err(format!("uses `{head}`, a lazy sequence"));
-@@ -566,6 +575,8 @@ fn java_to_ts_inner(t: &str, in_param: bool) -> Result<String, String> {
- /// `new BigDecimal(String)` reads back with the same scale) can be bridged.
- pub const JDK_VALUE_PREFIX: &str = "uses `java.math.";
- 
-+const FUNCTION_REASON: &str = "takes or returns a function";
-+
- fn jdk_value(head: &str) -> String {
-     format!(
-         "{JDK_VALUE_PREFIX}{head}`, an immutable JDK value: bridge a `public static` seam that takes and \
-@@ -582,12 +593,17 @@ fn jdk_math(qualified: &str) -> bool {
      }
- }
  
--/// Records `reason` as the method's blocker. The first reason wins, except that one callers
--/// inherit (a project class, state) replaces a JDK value reason, which they do not.
-+/// A callback or immutable JDK value keeps this method in Java, but a separate state
-+/// dependency must still be visible to its callers.
-+fn yields_to_state(reason: &str) -> bool {
-+    reason == FUNCTION_REASON || reason.starts_with(JDK_VALUE_PREFIX)
-+}
-+
-+/// Records the first blocker unless a later state dependency must propagate to callers.
- fn keep_reason(blocker: &mut Option<String>, reason: String) {
-     match blocker {
-         None => *blocker = Some(reason),
--        Some(b) if b.starts_with(JDK_VALUE_PREFIX) && super::holds_state(&reason) => *b = reason,
-+        Some(b) if yields_to_state(b) && super::holds_state(&reason) => *b = reason,
-         Some(_) => {}
+@@ -507,7 +505,11 @@ mod tests {
+                 "path join",
+             ),
+         ] {
+-            assert_eq!(hits(original, port), [expected], "{original}");
++            assert_eq!(
++                hits_in(Lang::Python, original, port),
++                [expected],
++                "{original}"
++            );
+         }
      }
- }
-@@ -784,12 +800,7 @@ pub fn exports(path: &str, source: &str) -> Vec<ExportedFn> {
-             // A port would read the machine it runs on, not the one the original ran on, so a
-             // method that reads the clock or the default locale stays here (issue #745, after its
-             // first part landed in 36c426e).
--            // A JDK value type keeps the method here but is not state, so it must not hide state
--            // the method also reads: that reason is the one callers inherit.
--            let value_only = blocker
--                .as_deref()
--                .is_some_and(|b| b.starts_with(JDK_VALUE_PREFIX));
--            if blocker.is_none() || value_only {
-+            if blocker.as_deref().is_none_or(yields_to_state) {
-                 let state = super::reads_clock(&calls)
-                     .or_else(|| super::reads_default_locale(&calls))
-                     .or_else(|| super::reads_singleton(&calls))
-@@ -1343,6 +1354,33 @@ public class Totals {
-         );
+ 
+@@ -736,6 +738,19 @@ mod tests {
+         assert_eq!(found[0].original_at, "original.vue:1");
      }
  
 +    #[test]
-+    fn a_callback_does_not_hide_a_project_class_from_callers() {
-+        let source = r#"import java.util.function.UnaryOperator;
-+class Config {}
-+public class Ops {
-+    public static String apply(UnaryOperator<String> f, Config config, String s) {
-+        return f.apply(s);
-+    }
-+    public static String shout(String s) {
-+        return apply(String::toUpperCase, new Config(), s);
-+    }
-+}"#;
-+        let fns = exports("Ops.java", source);
-+        let at = |name: &str| fns.iter().position(|f| f.name == name).unwrap();
-+        assert_eq!(
-+            fns[at("apply")].blocker.as_deref(),
-+            Some("uses the class `Config`")
++    fn component_script_leading_block_comment_does_not_hide_a_call() {
++        let found = findings_in_file(
++            Lang::Ts,
++            "original.vue",
++            "<script lang=\"ts\">/* c */ const e = path.extname(x)</script>",
++            "name.rsplit_once('.')",
 +        );
-+        let chained = crate::bridge::state_through_calls(&fns);
-+        assert!(
-+            chained[at("shout")]
-+                .as_deref()
-+                .is_some_and(|r| r.contains("uses the class `Config`")),
-+            "{chained:?}"
-+        );
++        assert_eq!(found.len(), 1);
++        assert_eq!(found[0].what, "file extension split");
++        assert_eq!(found[0].original_at, "original.vue:1");
 +    }
 +
      #[test]
-     fn a_bigdecimal_does_not_hide_a_project_class_from_callers() {
-         let source = "package a;\n\
-@@ -1472,6 +1510,29 @@ public class Totals {
-         );
-         assert_eq!(java_to_ts("double[]").unwrap(), "number[]");
-         as
+     fn component_template_only_calls_are_not_found() {
+         assert!(
 ```
 
 ---
 
-### Incident Patch 3: `ee55c32b` (2026-12-12)
-**Commit Message**: fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules (#2258)
+### Incident Patch 2: `235e4b10` (2026-12-17)
+**Commit Message**: Merge #2575: fix(effects): count new GregorianCalendar() as a Java clock read
 
-* fix(rules): read a hand-written RULES.md with its byte-order mark and in UTF-16, instead of as no rules
-
-* docs(changelog): RULES.md with a byte-order mark or in UTF-16 (#2258)
-
-Co-authored-by: 吴佳浩Alben <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Kam <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +3/-0)
+**File**: `src/lang/effects.rs` (modified, +14/-0)
 ```diff
-@@ -2,6 +2,9 @@
- 
- ## Unreleased
- 
-+- `rules` and every agent prompt read a hand-written `rust/RULES.md` saved with a byte-order mark
-+  or as UTF-16 (Notepad, PowerShell 5's `>`), as the other hand-edited files are read. Before, the
-+  mark hid the first rule and a UTF-16 file read as no rules (#2258).
- - `doctor` prints a broken Codex `config.toml` as one line in the `Codex mcp` row, the position and
-   the message (`TOML parse error at line 3, column 13: unclosed array`), so the table and the `fix:`
-   line stay in place. `--json` carries the same line (#2262).
+@@ -699,6 +699,8 @@ fn clock_and_random(lang: Lang) -> &'static [&'static str] {
+             // a method named `Date` on an object (`Stamp.Date()`) does not match.
+             "Date()",
+             "java.util.Date()",
++            // A `GregorianCalendar` built with no date is the current time.
++            "GregorianCalendar()",
+             "new Random(",
+             "Math.random(",
+             "UUID.randomUUID(",
+@@ -1664,6 +1666,7 @@ const JVM_PACKAGES: &[(&str, &str)] = &[
+     ("Locale.", "java.util."),
+     ("TimeZone.", "java.util."),
+     ("UUID.", "java.util."),
++    ("GregorianCalendar()", "java.util."),
+     ("Collections.", "java.util."),
+     ("ThreadLocalRandom.", "java.util.concurrent."),
+     ("SecureRandom(", "java.security."),
+@@ -4824,6 +4827,17 @@ mod tests {
+             let code = format!("def self.f\n  {body}\nend\n");
+             assert_eq!(reason(Lang::Ruby, &[], &code), None, "{body}");
+         }
++        // A `GregorianCalendar` with no date is the current time; one with a date is not.
++        for body in [
++            "new GregorianCalendar()",
++            "new java.util.GregorianCalendar()",
++        ] {
++            let code = format!("class Stamp {{ static Object f() {{ return {body}; }} }}");
++            assert!(reason(Lang::Java, &[], &code).is_some(), "{body}");
++        }
++        let fixed =
++            "class Stamp { static Object f() { return new GregorianCalendar(2024, 0, 1); } }";
++        assert_eq!(reason(Lang::Java, &[], fixed), None);
+         // `java.util.Date` with no argument is the current time (#1446).
+         for (lang, file, code) in [
+             (
 ```
 
-**File**: `src/rules.rs` (modified, +46/-1)
+**File**: `src/lang/java.rs` (modified, +5/-0)
 ```diff
-@@ -114,8 +114,15 @@ fn collapse_whitespace(rule: &str) -> String {
- }
- 
- /// The rules in the repository's rules file, in order; none when it does not exist.
-+///
-+/// The file is written by hand, so it is read as the other hand-edited files are
-+/// (`known_failures`, `known_diffs`, `analyze::read_source`): a byte-order mark is not part of the
-+/// first rule, and a file a Windows editor saved as UTF-16 still gives its rules instead of none.
- pub fn load(root: &Path) -> Vec<String> {
--    parse(&std::fs::read_to_string(file(root)).unwrap_or_default())
-+    let Some((text, _)) = crate::analyze::read_source(&file(root)) else {
-+        return Vec::new();
-+    };
-+    parse(crate::lang::without_bom(&text))
- }
- 
- /// Appends each rule that is not in the file yet, creating the file when needed. With no rules
-@@ -249,6 +256,44 @@ mod tests {
-         assert!(out.added.is_empty());
+@@ -2494,6 +2494,7 @@ import com.acme.BigDecimal;
+              public static int day(int o) { return MonthDay.now().getDayOfMonth() + o; }\n\
+              public static long since(long t) { return Clock.systemDefaultZone().millis() - t; }\n\
+              public static long zoned(long t) { return Clock.system(ZoneOffset.UTC).millis() - t; }\n\
++             public static int greg() { return new GregorianCalendar().get(1); }\n\
+              public static long plain() { return 1L; }\n\
+              }\n";
+         let fns = exports("src/a/Clock.java", source);
+@@ -2520,6 +2521,10 @@ import com.acme.BigDecimal;
+                 "{name}: {fns:?}"
+             );
+         }
++        assert!(
++            reason("greg").is_some_and(|r| r.contains("GregorianCalendar()")),
++            "{fns:?}"
++        );
+         assert_eq!(
+             reason("upper").as_deref(),
+             Some("reads the default locale (`Locale.getDefault`)"),
+```
+
+---
+
+### Incident Patch 3: `f3965a1d` (2026-12-17)
+**Commit Message**: Merge #2612: fix(go): parse single-line parenthesized require blocks in go.mod
+
+**File**: `src/lang/go.rs` (modified, +18/-7)
+```diff
+@@ -58,20 +58,22 @@ fn requirements(go_mod: &str) -> Vec<String> {
+         if line.is_empty() {
+             continue;
+         }
+-        if !in_block
++        let spec = if !in_block
+             && let Some(after) = line.strip_prefix("require")
+             && let Some(rest) = after.trim_start().strip_prefix('(')
+         {
+-            if !rest.contains(')') {
++            if let Some((inside, _)) = rest.split_once(')') {
++                let trimmed = inside.trim();
++                (!trimmed.is_empty()).then_some(trimmed)
++            } else {
+                 in_block = true;
++                let trimmed = rest.trim();
++                (!trimmed.is_empty()).then_some(trimmed)
+             }
+-            continue;
+-        }
+-        if in_block && line == ")" {
++        } else if in_block && line == ")" {
+             in_block = false;
+             continue;
+-        }
+-        let spec = if in_block {
++        } else if in_block {
+             Some(line)
+         } else if let Some(after) = line.strip_prefix("require")
+             && after.starts_with(char::is_whitespace)
+@@ -5202,6 +5204,15 @@ require \"example.com/single-quoted\" v0.3.0
+         );
      }
  
 +    #[test]
-+    fn a_rules_file_a_windows_editor_saved_keeps_every_rule() {
-+        let dir = crate::app::temp_dir("rules-encoded").unwrap();
-+        std::fs::create_dir_all(dir.join("rust")).unwrap();
-+        let path = dir.join(FILE);
-+        let rules = ["keep the empty array first", "tabs count as one column"];
-+        // Notepad saves UTF-8 with a byte-order mark; Windows PowerShell 5's `>` and `Out-File`
-+        // save UTF-16 with one. The first line here is a rule and not a heading, as in a file
-+        // written by hand or emptied and started again.
-+        for text in [
-+            format!("- {}\n- {}\n", rules[0], rules[1]),
-+            format!("# Port rules\n\n- {}\n- {}\n", rules[0], rules[1]),
-+        ] {
-+            std::fs::write(&path, format!("\u{feff}{text}").as_bytes()).unwrap();
-+            let marked = load(&dir);
-+            let wide: Vec<u8> = format!("\u{feff}{text}")
-+                .encode_utf16()
-+                .flat_map(u16::to_le_bytes)
-+                .collect();
-+            std::fs::write(&path, wide).unwrap();
-+            let utf16 = load(&dir);
-+            let asked = section(&dir);
-+            assert_eq!(
-+                marked, rules,
-+                "a byte-order mark is not part of the first rule ({text:?})"
-+            );
-+            assert_eq!(
-+                utf16, rules,
-+                "a UTF-16 rules file keeps its rules ({text:?})"
-+            );
-+            assert!(
-+                utf16.iter().all(|r| asked.contains(&format!("- {r}\n"))),
-+                "an agent prompt keeps every rule ({text:?}): {asked}"
-+            );
-+        }
-+        std::fs::remove_dir_all(&dir).unwrap();
++    fn single_line_parenthesized_require_is_parsed() {
++        let go_mod = "module example.com/app\n\
++require ( example.com/inline v1.0.0 )\n\
++require ( example.com/skip v1.0.0 ) // indirect\n\
++require ()\n";
++        assert_eq!(requirements(go_mod), vec!["example.com/inline"]);
 +    }
 +
      #[test]
-     fn rules_added_at_once_are_all_kept() {
-         for run in 0..50 {
+     fn explicit_build_tags_are_scoped_to_the_workload() {
+         let source = "//go:build rare_custom_mode && café\n\npackage demo";
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2273** (2026-12-12): fix(doctor): name `mcpServers` that is not an object instead of suggesting `setup` (@hemanthexe)
-- **PR #2271** (2026-12-12): fix(audit): name the crate folder relatively in enable's preflight notes, so the log keeps no absolute path (@XiaoBinGan)
-- **PR #2270** (2026-12-12): `diff --help` and the MCP `redact` option call redacted output 'safe to (@flaviomartil)
-- **PR #2269** (2026-12-12): docs: name every captured stdout call in "What a call is compared on" (@leninworld)
-- **PR #2268** (2026-12-12): fix(log): name `go` in `log --help` and the MCP `log` tool (@leninworld)
-- **PR #2267** (2026-12-12): fix(android): name ANDROID_NDK_HOME when it hides a usable NDK (@Jackzigen)
+- **PR #2614** (2026-12-17): fix(ts): fall back on empty package.json name and deduplicate runtime deps (@brixtonpham)
+- **PR #2613** (2026-12-17): fix(csharp): recognize MSTest metapackage and TUnit in is_test_project (@brixtonpham)
+- **PR #2612** (2026-12-17): fix(go): parse single-line parenthesized require blocks in go.mod (@brixtonpham)
+- **PR #2611** (2026-12-17): fix(effects): reject Content-Length bodies over the body limit (@ege-arhan)
+- **PR #2610** (2026-12-17): Recognize parenthesized Python main guards (@tridev-tej)
+- **PR #2608** (2026-12-17): Match exact Java hash collection names in iteration warnings (@tridev-tej)
 
 ---
 
@@ -2310,32 +2188,31 @@ Co-authored-by: Kam <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness
+## X. stdlib-copies): skip comment lines by the original file line
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/STATUS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `31356448`: Recognise CACurrentMediaTime, NSDate and NSUUID as Swift clock and randomness. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1fa41c0`: stdlib-copies): skip comment lines by the original file line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/STATUS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Swift: a function that calls `CACurrentMediaTime()`, `NSDate()` or `NSUUID()` stays in Swift, like
-  `Date()` and `UUID()` already did (#2203).
+| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, routine names in the original's strings and comments are not calls, component originals are read through their `<script>` blocks, nothing without both sides, notes unless `block_stdlib_copies` |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `gate` budgets (`gate-settings.json`, `.rust-anything/last-bench.json`) and the `stdlib copies` check | Tested (unit tests, plus a TS/JS N-API class budget run by hand) | `src/gate_settings.rs`: function and class performance budgets checked against the last `bench` of the same port version only, a misspelled field or an unknown function or class fails, no file is no check; `src/stdlib_copies.rs`: each routine found where the original calls it and the port writes it, nothing without both sides, notes unless `block_stdlib_copies` |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `31356448` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1fa41c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

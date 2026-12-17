@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T19:58:39.736Z",
+  "last_updated": "2026-12-17T20:12:56.957Z",
   "directives": [
     {
       "id": "CD-001",
@@ -7226,15 +7226,15 @@
       "staged_date": "2026-11-12"
     },
     {
-      "id": "CD-XHQT",
+      "id": "CD-XSE5",
       "directive_title": "Upgrade dependencies",
-      "source_repo": "simonschubert-kai-learnings",
+      "source_repo": "simonschubert-linuxcommandlibrary-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-XHQT-upgrade-dependencies.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-XSE5-upgrade-dependencies.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-02",
-      "domain_letter": "F"
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-EA66FB",
@@ -161459,6 +161459,48 @@
       "source_repo": "mrkai77-loop",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-815578--add-close-window-action-separate-keypad.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-XF98",
+      "directive_title": "skip comment lines by the original file line",
+      "source_repo": "erkamyaman/rust-anything",
+      "source_commit": "a9c6930c",
+      "staged_file": "11_INBOX/candidate-directives/CD-XF98-skip-comment-lines-by-the-original-file-line.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<script>\"",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-XMA8",
+      "directive_title": "fix benchmark iteration counts and modernize Go tests",
+      "source_repo": "zeromicro/go-zero",
+      "source_commit": "88b7b695",
+      "staged_file": "11_INBOX/candidate-directives/CD-XMA8-fix-benchmark-iteration-counts-and-modernize-go-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-XPTQ",
+      "directive_title": "stdlib-copies): skip comment lines by the original file line",
+      "source_repo": "erkamyaman-rust-anything-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XPTQ-stdlib-copies-skip-comment-lines-by-the-original-file-line.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<script>\"",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-63B6E2",
+      "directive_title": "Upgrade dependencies",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "simonschubert-linuxcommandlibrary",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-63B6E2-upgrade-dependencies.md",
       "staged_date": "2026-12-17"
     }
   ]

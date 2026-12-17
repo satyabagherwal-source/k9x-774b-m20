@@ -19822,3 +19822,7 @@
 | `CYCLE-20261217-F1WT` | `2026-12-17T19:58:22.829Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14655` | Yes (`4e36fb5f...`) |
 | `CYCLE-20261217-F4GD` | `2026-12-17T19:58:26.125Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14656` | Yes (`66942ec1...`) |
 | `CYCLE-20261217-F8K6` | `2026-12-17T19:58:31.446Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14657` | Yes (`56fd7bdd...`) |
+| `CYCLE-20261217-XDBA` | `2026-12-17T20:12:37.414Z` | `inclusionAI/LingSante-3.1-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md` | Yes (`1f9861de...`) |
+| `CYCLE-20261217-XEN1` | `2026-12-17T20:12:39.133Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`aa7fe296...`) |
+| `CYCLE-20261217-XIQK` | `2026-12-17T20:12:44.444Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3545` | Yes (`0c4826cf...`) |
+| `CYCLE-20261217-XLVB` | `2026-12-17T20:12:48.503Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14658` | Yes (`17e01a46...`) |

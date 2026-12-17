@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `44c669d5`  
+> **Source Version**: `88b7b695`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T17:30:51.135Z  
+> **Timestamp**: 2026-12-17T20:12:46.302Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:30:51.125Z  
+> **Harvest Timestamp**: 2026-12-17T20:12:46.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33473 stars
+- **Stars / Engagement**: 33478 stars
 
 ---
 
@@ -1305,893 +1305,209 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fcfcb611` (2026-12-15)
-**Commit Message**: fix(rest): keep the handler's status code when it flushes under TimeoutHandler (#5938)
+### Incident Patch 1: `8745d5b7` (2026-12-17)
+**Commit Message**: test: fix benchmark iteration counts and modernize Go tests (#5965)
 
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-Co-authored-by: kevin <[REDACTED_EMAIL]>
-
-**File**: `rest/handler/timeouthandler.go` (modified, +28/-2)
+**File**: `core/breaker/breaker_test.go` (modified, +1/-1)
 ```diff
-@@ -99,13 +99,20 @@ func (h *timeoutHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+@@ -426,7 +426,7 @@ func TestPromiseWithReason(t *testing.T) {
  
- 		// We don't need to write header 200, because it's written by default.
- 		// If we write it again, it will cause a warning: `http: superfluous response.WriteHeader call`.
--		if tw.code != http.StatusOK {
-+		// If the handler flushed, Flush has already sent the status code.
-+		if tw.code != http.StatusOK && !tw.flushed {
- 			w.WriteHeader(tw.code)
- 		}
- 		w.Write(tw.wbuf.Bytes())
- 	case <-ctx.Done():
- 		tw.mu.Lock()
- 		defer tw.mu.Unlock()
-+		tw.timedOut = true
-+		// Flush already committed the response. A timeout body would corrupt the stream.
-+		if tw.flushed {
-+			return
-+		}
-+
- 		// there isn't any user-defined middleware before TimeoutHandler,
- 		// so we can guarantee that cancellation in biz related code won't come here.
- 		httpx.ErrorCtx(r.Context(), w, ctx.Err(), func(w http.ResponseWriter, err error) {
-@@ -116,7 +123,6 @@ func (h *timeoutHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
- 			}
- 			_, _ = io.WriteString(w, h.errorBody())
+ func BenchmarkGoogleBreaker(b *testing.B) {
+ 	br := NewBreaker()
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		_ = br.Do(func() error {
+ 			return nil
  		})
--		tw.timedOut = true
- 	}
- }
- 
-@@ -129,6 +135,7 @@ type timeoutWriter struct {
- 	mu          sync.Mutex
- 	timedOut    bool
- 	wroteHeader bool
-+	flushed     bool
- 	code        int
- }
- 
-@@ -141,11 +148,30 @@ func (tw *timeoutWriter) Flush() {
- 		return
- 	}
- 
-+	tw.mu.Lock()
-+	defer tw.mu.Unlock()
-+
-+	// The timeout response has been written, nothing more may go out.
-+	if tw.timedOut {
-+		return
-+	}
-+
- 	header := tw.w.Header()
- 	for k, v := range tw.h {
- 		header[k] = v
- 	}
- 
-+	// The first flush sends the response header, so the buffered status code
-+	// has to go out before the body. Otherwise the underlying writer answers
-+	// 200 no matter what the handler passed to WriteHeader.
-+	if !tw.flushed {
-+		tw.flushed = true
-+		tw.wroteHeader = true
-+		if tw.code != http.StatusOK {
-+			tw.w.WriteHeader(tw.code)
-+		}
-+	}
-+
- 	tw.w.Write(tw.wbuf.Bytes())
- 	tw.wbuf.Reset()
- 	flusher.Flush()
 ```
 
-**File**: `rest/handler/timeouthandler_test.go` (modified, +172/-0)
+**File**: `core/breaker/googlebreaker_test.go` (modified, +2/-4)
 ```diff
-@@ -4,11 +4,15 @@ import (
- 	"bufio"
- 	"context"
- 	"fmt"
-+	"io"
- 	"net/http"
- 	"net/http/httptest"
-+	"net/http/httputil"
-+	"net/url"
- 	"strconv"
- 	"strings"
- 	"testing"
-+	"testing/synctest"
- 	"time"
+@@ -290,8 +290,7 @@ func TestGoogleBreakerHistory(t *testing.T) {
  
- 	"github.com/stretchr/testify/assert"
-@@ -271,6 +275,174 @@ func TestTimeoutFlush(t *testing.T) {
- 	assert.Equal(t, http.StatusOK, resp.Code)
- }
+ func BenchmarkGoogleBreakerAllow(b *testing.B) {
+ 	breaker := getGoogleBreaker()
+-	b.ResetTimer()
+-	for i := 0; i <= b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		_ = breaker.accept()
+ 		if i%2 == 0 {
+ 			breaker.markSuccess()
+@@ -303,8 +302,7 @@ func BenchmarkGoogleBreakerAllow(b *testing.B) {
  
-+func TestTimeoutFlushKeepsStatusCode(t *testing.T) {
-+	tests := []struct {
-+		name    string
-+		handler http.HandlerFunc
-+		code    int
-+		body    string
-+	}{
-+		{
-+			name: "status then flush",
-+			handler: func(w http.ResponseWriter, r *http.Request) {
-+				w.WriteHeader(http.StatusNotFound)
-+				_, _ = w.Write([]byte("not found"))
-+				w.(http.Flusher).Flush()
-+			},
-+			code: http.StatusNotFound,
-+			body: "not found",
-+		},
-+		{
-+			name: "status, flush, then more body",
-+			handler: func(w http.ResponseWriter, r *http.Request) {
-+				w.WriteHeader(http.StatusBadGateway)
-+				_, _ = w.Write([]byte("a"))
-+				w.(http.Flusher).Flush()
-+				_, _ = w.Write([]byte("b"))
-+				w.(http.Flusher).Flush()
-+				_, _ = w.Write([]byte("c"))
-+			},
-+			code: http.StatusBadGateway,
-+			body: "abc",
-+		},
-+		{
-+			name: "flush without explicit status",
-+			handler: func(w http.ResponseWriter, r *http.Request) {
-+				_, _ = w.Write([]byte("ok"))
-+				w.(http.Flusher).Flush()
-+			},
-+			code: http.StatusOK,
-+			body: "ok",
-+		},
-+		{
-+			name: "status set after the first flush is too late",
-+			handler: func(w http.ResponseWriter, r *http.Request) {
-+				w.(http.Flusher).Flush()
-+				w.WriteHeader(http.StatusInternalServerError)
-+				_, _ = w.Write([]byte("late"))
-+			},
-+			code: http.StatusOK,
-+			body: "late",
-+		},
-+	}
-+
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			handler := TimeoutHandler(time.Minute)(test.handler)
-+			req := httptest.NewRequest(http.MethodGet, "http://localhost", http.NoBody)
-+			resp := httptest.NewRecorder()
-+			handler.ServeHTTP(resp, req)
-+			assert.Equal(t, test.code, resp.Code)
-+			assert.Equal(t, test.body, resp.Body.String())
-+		})
-+	}
-+}
-+
-+func TestTimeoutFlushKeepsStatusCodeOnRealServer(t *testing.T) {
-+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		w.WriteHeader(http.StatusBadGateway)
-+		_, _ = w.Write([]byte("upstream failed"))
-+		w.(http.Flusher).Flush()
-+	}))
-+	defer upstream.Close()
-+	target, err := url.Parse(upstream.URL)
-+	assert.NoError(t, err)
-+
-+	mux := http.NewServeMux()
-+	mux.HandleFunc("/flush", func(w http.ResponseWriter, r *http.Request) {
-+		w.WriteHeader(http.StatusNotFound)
-+		_, _ = w.Write([]byte("not found"))
-+		w.(http.Flusher).Flush()
-+	})
-+	mux.Handle("/proxy", httputil.NewSingleHostReverseProxy(target))
-+	server := httptest.NewServer(TimeoutHandler(time.Minute)(mux))
-+	defer server.Close()
-+
-+	tests := []struct {
-+		path string
-+		code int
-+		body string
-+	}{
-+		{path: "/flush", code: http.StatusNotFound, body: "not found"},
-+		{path: "/proxy", code: http.StatusBadGateway, body: "upstream failed"},
-+	}
-+	for _, test := range tests {
-+		t.Run(test.path, func(t *testing.T) {
-+			resp, err := http.Get(server.URL + test.path)
-+			assert.NoError(t, err)
-+			defer resp.Body.Close()
-+			body, err := io.ReadAll(resp.Body)
-+			assert.NoError(t, err)
-+			assert.Equal(t, test.code, resp.StatusCode)
-+			assert.Equal(t, test.body, string(body))
-+		})
-+	}
-+}
-+
-+func TestTimeoutFlushAfterTimeout(t *testing.T) {
-+	returned := make(chan struct{})
-+	flushed := make(chan struct{})
-+	handler := TimeoutHandler(time.Millisecond)(http.HandlerFunc(
-+		func(w http.ResponseWriter, r *http.Request) {
-+			defer close(flushed)
-+			<-returned
-+			w.WriteHeader(http.StatusNotFound)
-+			_, _ = w.Write([]byte("late"))
-+			w.(http.Flusher).Flush()
-+		}))
-+	req := httptest.NewRequest(http.MethodGet, "http://localhost", http.NoBody)
-+	resp := httptest.NewRecorder()
-+	handler.ServeHTTP(resp, req)
-+	close(returned)
-+	<-flushed
-+	assert.Equal(t, http.StatusServiceUnavailable, resp.Code)
-+	assert.Equal(t, reason, resp.Body.String())
-+	assert.False(t, resp.Flushed)
-+}
-+
-+func TestTimeoutAfterFlush(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		returned := make(chan struct{})
-+		handler := TimeoutHandler(time.Second)(http.HandlerFunc(
-+			func(w http.ResponseWriter, r *http.Request) {
-+				w.WriteHeader(http.StatusPartialContent)
-+				_, _ = w.Write([]byte("partial"))
-+				w.(http.Flusher).Flush()
-+				<-returned
-+				_, err := w.Write([]byte("late"))
-+				assert.ErrorIs(t, err, http.ErrHandlerTimeout)
-+				w.(http.Flusher).Flush()
-+			}))
-+		req := httptest.NewRequest(http.MethodGet, "/", http.NoBody)
-+		resp := httptest.NewRecorder()
-+		handler.ServeHTTP(resp, req)
-+		close(returned)
-+		synctest.Wait()
-+		assert.Equal(t, http.StatusPartialContent, resp.Code)
-+		assert.Equal(t, "partial", resp.Body.String())
-+	})
-+}
-+
-+func TestTimeoutFlushRacesWithTimeout(t *testing.T) {
-+	for i := 0; i < 50; i++ {
-+		finished := make(chan struct{})
-+		handler := TimeoutHandler(tim
+ func BenchmarkGoogleBreakerDoReq(b *testing.B) {
+ 	breaker := getGoogleBreaker()
+-	b.ResetTimer()
+-	for i := 0; i <= b.N; i++ {
++	for b.Loop() {
+ 		_ = breaker.doReq(func() error {
+ 			return nil
+ 		}, nil, defaultAcceptable)
 ```
 
----
-
-### Incident Patch 2: `c2073993` (2026-12-15)
-**Commit Message**: fix(fx): cancel fn's ctx when the DoWithRetryCtx timeout passes (#5940)
-
-Co-authored-by: Murali K <[REDACTED_EMAIL]>
-Co-authored-by: kevin <[REDACTED_EMAIL]>
-
-**File**: `core/fx/retry.go` (modified, +7/-7)
+**File**: `core/collection/fifo_test.go` (modified, +2/-4)
 ```diff
-@@ -27,8 +27,8 @@ type (
- // and performs modification operations, it is best to lock them,
- // otherwise there may be data race issues
- func DoWithRetry(fn func() error, opts ...RetryOption) error {
--	return retry(context.Background(), func(errChan chan error, retryCount int) {
--		errChan <- fn()
-+	return retry(context.Background(), func(context.Context, int) error {
-+		return fn()
- 	}, opts...)
- }
+@@ -200,8 +200,7 @@ func BenchmarkQueueGrowth(b *testing.B) {
+ 			}
  
-@@ -39,12 +39,10 @@ func DoWithRetry(fn func() error, opts ...RetryOption) error {
- // otherwise there may be data race issues
- func DoWithRetryCtx(ctx context.Context, fn func(ctx context.Context, retryCount int) error,
- 	opts ...RetryOption) error {
--	return retry(ctx, func(errChan chan error, retryCount int) {
--		errChan <- fn(ctx, retryCount)
--	}, opts...)
-+	return retry(ctx, fn, opts...)
- }
+ 			b.ReportAllocs()
+-			b.ResetTimer()
+-			for i := 0; i < b.N; i++ {
++			for b.Loop() {
+ 				queue := NewQueue(test.size)
+ 				for _, element := range elements {
+ 					queue.Put(element)
+@@ -238,8 +237,7 @@ func BenchmarkQueueWrappedGrowth(b *testing.B) {
+ 			}
  
--func retry(ctx context.Context, fn func(errChan chan error, retryCount int), opts ...RetryOption) error {
-+func retry(ctx context.Context, fn func(context.Context, int) error, opts ...RetryOption) error {
- 	options := newRetryOptions()
- 	for _, opt := range opts {
- 		opt(options)
-@@ -59,7 +57,9 @@ func retry(ctx context.Context, fn func(errChan chan error, retryCount int), opt
- 
- 	errChan := make(chan error, 1)
- 	for i := 0; i < options.times; i++ {
--		go fn(errChan, i)
-+		go func() {
-+			errChan <- fn(ctx, i)
-+		}()
- 
- 		select {
- 		case err := <-errChan:
+ 			b.ReportAllocs()
+-			b.ResetTimer()
+-			for i := 0; i < b.N; i++ {
++			for b.Loop() {
+ 				queue := NewQueue(test.size)
+ 				for _, element := range elements {
+ 					queue.Put(element)
 ```
 
-**File**: `core/fx/retry_test.go` (modified, +16/-0)
+**File**: `core/collection/ring_test.go` (modified, +1/-3)
 ```diff
-@@ -134,6 +134,22 @@ func TestRetryCtx(t *testing.T) {
- 		}, WithTimeout(time.Millisecond*250), WithInterval(time.Millisecond*150)))
- 	})
- 
-+	t.Run("timeout cancels the ctx passed to fn", func(t *testing.T) {
-+		canceled := make(chan bool, 1)
-+		err := DoWithRetryCtx(context.Background(), func(ctx context.Context, retryCount int) error {
-+			select {
-+			case <-ctx.Done():
-+				canceled <- true
-+				return ctx.Err()
-+			case <-time.After(time.Second):
-+				canceled <- false
-+				return errors.New("any")
-+			}
-+		}, WithTimeout(time.Millisecond*50))
-+		assert.ErrorIs(t, err, context.DeadlineExceeded)
-+		assert.True(t, <-canceled, "fn should see its ctx canceled when the retry timeout passes")
-+	})
-+
- 	t.Run("with deadline exceeded", func(t *testing.T) {
- 		ctx, cancel := context.WithDeadline(context.Background(), time.Now().Add(time.Millisecond*250))
- 		defer cancel()
-```
-
----
-
-### Incident Patch 3: `d6512bf4` (2026-12-16)
-**Commit Message**: test: speed up Redis, etcd and RPC tests and fix cache benchmark (#5955)
-
-**File**: `core/bloom/bloom_test.go` (modified, +11/-8)
-```diff
-@@ -4,8 +4,9 @@ import (
- 	"context"
- 	"testing"
- 
-+	"github.com/alicebob/miniredis/v2"
- 	"github.com/stretchr/testify/assert"
--	"github.com/zeromicro/go-zero/core/logx"
-+	"github.com/zeromicro/go-zero/core/stores/redis"
- 	"github.com/zeromicro/go-zero/core/stores/redis/redistest"
- )
- 
-@@ -54,20 +55,22 @@ func TestRedisBitSet_Add(t *testing.T) {
- }
- 
- func TestFilter_Exists(t *testing.T) {
--	store, clean := redistest.CreateRedisWithClean(t)
-+	s := miniredis.RunT(t)
-+	store := redis.New(s.Addr())
- 
- 	rbs := New(store, "test", 64)
- 	_, err := rbs.Exists([]byte{0, 1, 2})
- 	assert.NoError(t, err)
- 
--	clean()
-+	s.SetError("ERR unavailable")
- 	rbs = New(store, "test", 64)
- 	_, err = rbs.Exists([]byte{0, 1, 2})
- 	assert.Error(t, err)
- }
- 
- func TestRedisBitSet_check(t *testing.T) {
--	store, clean := redistest.CreateRedisWithClean(t)
-+	s := miniredis.RunT(t)
-+	store := redis.New(s.Addr())
- 	ctx := context.Background()
- 
- 	rbs := newRedisBitSet(store, "test", 0)
-@@ -79,15 +82,15 @@ func TestRedisBitSet_check(t *testing.T) {
- 	_, err = rbs.check(ctx, []uint{0, 1, 2})
- 	assert.NoError(t, err)
- 
--	clean()
-+	s.SetError("ERR unavailable")
- 	rbs = newRedisBitSet(store, "test", 64)
- 	_, err = rbs.check(ctx, []uint{0, 1, 2})
- 	assert.Error(t, err)
- }
- 
- func TestRedisBitSet_set(t *testing.T) {
--	logx.Disable()
--	store, clean := redistest.CreateRedisWithClean(t)
-+	s := miniredis.RunT(t)
-+	store := redis.New(s.Addr())
- 	ctx := context.Background()
- 
- 	rbs := newRedisBitSet(store, "test", 0)
-@@ -96,7 +99,7 @@ func TestRedisBitSet_set(t *testing.T) {
- 	rbs = newRedisBitSet(store, "test", 64)
- 	assert.NoError(t, rbs.set(ctx, []uint{0, 1, 2}))
- 
--	clean()
-+	s.SetError("ERR unavailable")
- 	rbs = newRedisBitSet(store, "test", 64)
- 	assert.Error(t, rbs.set(ctx, []uint{0, 1, 2}))
- }
-```
-
-**File**: `core/collection/cache_test.go` (modified, +16/-14)
-```diff
-@@ -253,28 +253,30 @@ func TestCacheWithLruDel(t *testing.T) {
- }
- 
- func BenchmarkCache(b *testing.B) {
--	cache, err := NewCache(time.Second*5, WithLimit(100000))
-+	const size = 10000
-+	cache, err := NewCache(time.Hour, WithLimit(size))
- 	if err != nil {
- 		b.Fatal(err)
- 	}
-+	b.Cleanup(cache.timingWheel.Stop)
- 
--	for i := 0; i < 10000; i++ {
--		for j := 0; j < 10; j++ {
--			index := strconv.Itoa(i*10000 + j)
--			cache.Set("key:"+index, "value:"+index)
--		}
-+	keys := make([]string, size)
-+	for i := range keys {
-+		keys[i] = "key:" + strconv.Itoa(i)
-+		cache.Set(keys[i], i)
- 	}
- 
--	time.Sleep(time.Second * 5)
--
-+	// Measure one cache hit per iteration, updating every hundredth entry.
-+	b.ReportAllocs()
-+	b.ResetTimer()
+@@ -51,9 +51,7 @@ func BenchmarkRingAdd(b *testing.B) {
+ 	ring := NewRing(500)
  	b.RunParallel(func(pb *testing.PB) {
-+		i := 0
  		for pb.Next() {
 -			for i := 0; i < b.N; i++ {
--				index := strconv.Itoa(i % 10000)
--				cache.Get("key:" + index)
--				if i%100 == 0 {
--					cache.Set("key1:"+index, "value1:"+index)
--				}
-+			key := keys[i%size]
-+			cache.Get(key)
-+			i++
-+			if i%100 == 0 {
-+				cache.Set(key, i)
- 			}
+-				ring.Add(i)
+-			}
++			ring.Add(1)
  		}
  	})
+ }
 ```
 
-**File**: `core/discov/internal/registry_test.go` (modified, +36/-56)
+**File**: `core/collection/set_test.go` (modified, +3/-3)
 ```diff
-@@ -5,13 +5,13 @@ import (
- 	"os"
- 	"sync"
- 	"testing"
-+	"testing/synctest"
- 	"time"
- 
- 	"github.com/stretchr/testify/assert"
- 	"github.com/zeromicro/go-zero/core/contextx"
- 	"github.com/zeromicro/go-zero/core/lang"
- 	"github.com/zeromicro/go-zero/core/logx"
--	"github.com/zeromicro/go-zero/core/stringx"
- 	"github.com/zeromicro/go-zero/core/threading"
- 	"go.etcd.io/etcd/api/v3/etcdserverpb"
- 	"go.etcd.io/etcd/api/v3/mvccpb"
-@@ -234,39 +234,41 @@ func TestCluster_Watch(t *testing.T) {
+@@ -96,15 +96,15 @@ func TestTypedSetMultipleTypes(t *testing.T) {
+ // Set benchmarks
+ func BenchmarkTypedIntSet(b *testing.B) {
+ 	s := NewSet[int]()
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		s.Add(i)
+ 		_ = s.Contains(i)
  	}
  }
  
--func TestClusterWatch_RespFailures(t *testing.T) {
--	resps := []clientv3.WatchResponse{
--		{
--			Canceled: true,
--		},
--		{
--			// cause resp.Err() != nil
--			CompactRevision: 1,
--		},
--	}
--
--	for _, resp := range resps {
--		t.Run(stringx.Rand(), func(t *testing.T) {
--			ctrl := gomock.NewController(t)
--			defer ctrl.Finish()
--			cli := NewMockEtcdClient(ctrl)
--			restore := setMockClient(cli)
--			defer restore()
--			ch := make(chan clientv3.WatchResponse)
--			cli.EXPECT().Watch(gomock.Any(), "any/", gomock.Any()).Return(ch).AnyTimes()
--			cli.EXPECT().Ctx().Return(context.Background()).AnyTimes()
--			c := &cluster{
--				watchers: make(map[watchKey]*watchValue),
--			}
--			c.done = make(chan lang.PlaceholderType)
--			go func() {
--				ch <- resp
--				close(c.done)
--			}()
--			key := watchKey{
--				key: "any",
--			}
--			c.watch(cli, key, 0)
-+func TestClusterWatch_Retry(t *testing.T) {
-+	for _, tt := range []struct {
-+		name string
-+		resp *clientv3.WatchResponse
-+	}{
-+		{name: "canceled", resp: &clientv3.WatchResponse{Canceled: true}},
-+		{name: "compacted", resp: &clientv3.WatchResponse{CompactRevision: 1}},
-+		{name: "closed"},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			synctest.Test(t, func(t *testing.T) {
-+				cli := NewMockEtcdClient(gomock.NewController(t))
-+				cli.EXPECT().Ctx().Return(context.Background()).AnyTimes()
-+				c := &cluster{
-+					watchers: make(map[watchKey]*watchValue),
-+					done:     make(chan lang.PlaceholderType),
-+				}
-+				first := make(chan clientv3.WatchResponse, 1)
-+				if tt.resp == nil {
-+					close(first)
-+				} else {
-+					first <- *tt.resp
-+				}
-+
-+				// Stop only after a retry, with no competing event on the new stream.
-+				cli.EXPECT().Watch(gomock.Any(), "any/", gomock.Any()).Return(first)
-+				cli.EXPECT().Watch(gomock.Any(), "any/", gomock.Any()).DoAndReturn(
-+					func(context.Context, string, ...clientv3.OpOption) clientv3.WatchChan {
-+						close(c.done)
-+						return nil
-+					})
-+				start := time.Now()
-+				c.watch(cli, watchKey{key: "any"}, 0)
-+				assert.Positive(t, time.Since(start))
-+			})
- 		})
+ func BenchmarkTypedStringSet(b *testing.B) {
+ 	s := NewSet[string]()
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		s.Add(string(rune(i)))
+ 		_ = s.Contains(string(rune(i)))
  	}
- }
-@@ -360,28 +362,6 @@ func TestCluster_reload(t *testing.T) {
+@@ -113,7 +113,7 @@ func BenchmarkTypedStringSet(b *testing.B) {
+ // Legacy tests remain unchanged for backward compatibility
+ func BenchmarkRawSet(b *testing.B) {
+ 	m := make(map[any]struct{})
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		m[i] = struct{}{}
+ 		_ = m[i]
+ 	}
+```
+
+**File**: `core/errorx/atomicerror_test.go` (modified, +10/-18)
+```diff
+@@ -37,45 +37,37 @@ func BenchmarkAtomicError(b *testing.B) {
+ 
+ 	b.Run("Load", func(b *testing.B) {
+ 		var done uint32
+-		go func() {
++		wg.Go(func() {
+ 			for {
+ 				if atomic.LoadUint32(&done) != 0 {
+ 					break
+ 				}
+-				wg.Add(1)
+-				go func() {
++				wg.Go(func() {
+ 					aerr.Set(errDummy)
+-					wg.Done()
+-				}()
++				})
+ 			}
+-		}()
+-		b.ResetTimer()
+-		for i := 0; i < b.N; i++ {
++		})
++		for b.Loop() {
+ 			_ = aerr.Load()
+ 		}
+-		b.StopTimer()
+ 		atomic.StoreUint32(&done, 1)
+ 		wg.Wait()
  	})
- }
- 
--func TestClusterWatch_CloseChan(t *testing.T) {
--	ctrl := gomock.NewController(t)
--	defer ctrl.Finish()
--	cli := NewMockEtcdClient(ctrl)
--	restore := setMockClient(cli)
--	defer restore()
--	ch := make(chan clientv3.WatchResponse)
--	cli.EXPECT().Watch(gomock.Any(), "any/", gomock.Any()).Return(ch).AnyTimes()
--	cli.EXPECT().Ctx().Return(context.Background()).AnyTimes()
--	c := &cluster{
--		watchers: make(map[watchKey]*watchValue),
--	}
--	c.done = make(chan lang.PlaceholderType)
--	go func() {
--		close(ch)
--		close(c.done)
--	}()
--	c.watch(cli, watchKey{
--		key: "any",
--	}, 0)
--}
--
- func TestValueOnlyContext(t *testing.T) {
- 	ctx := contextx.ValueOnlyFrom(context.Background())
- 	ctx.Done()
+ 	b.Run("Set", func(b *testing.B) {
+ 		var done uint32
+-		go func() {
++		wg.Go(func() {
+ 			for {
+ 				if atomic.LoadUint32(&done) != 0 {
+ 					break
+ 				}
+-				wg.Add(1)
+-				go func() {
++				wg.Go(func() {
+ 					_ = aerr.Load()
+-					wg.Done()
+-				}()
++				})
+ 			}
+-		}()
+-		b.ResetTimer()
+-		for i := 0; i < b.N; i++ {
++		})
++		for b.Loop() {
+ 			aerr.Set(errDummy)
+ 		}
+-		b.StopTimer()
+ 		atomic.StoreUint32(&done, 1)
+ 		wg.Wait()
+ 	})
 ```
 
-**File**: `core/limit/periodlimit_test.go` (modified, +3/-5)
+**File**: `core/executors/bulkexecutor_test.go` (modified, +1/-1)
 ```diff
-@@ -18,15 +18,14 @@ func TestPeriodLimit_TakeWithAlign(t *testing.T) {
- }
- 
- func TestPeriodLimit_RedisUnavailable(t *testing.T) {
--	s, err := miniredis.Run()
--	assert.Nil(t, err)
-+	s := miniredis.RunT(t)
- 
- 	const (
- 		seconds = 1
- 		quota   = 5
- 	)
- 	l := NewPeriodLimit(seconds, quota, redis.New(s.Addr()), "periodlimit")
--	s.Close()
-+	s.SetError("ERR unavailable")
- 	val, err := l.Take("first")
- 	assert.NotNil(t, err)
- 	assert.Equal(t, 0, val)
-@@ -65,8 +64,7 @@ func testPeriodLimit(t *testing.T, opts ...PeriodOption) {
- }
- 
- func TestQuotaFull(t *testing.T) {
--	s, err := miniredis.Run()
--	assert.Nil(t, err)
-+	s := miniredis.RunT(t)
- 
- 	l := NewPeriodLimit(1, 1, redis.New(s.Addr()), "periodlimit")
- 	val, err := l.Take("first")
+@@ -95,7 +95,7 @@ func BenchmarkBulkExecutor(b *testing.B) {
+ 	be := NewBulkExecutor(func(tasks []any) {
+ 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
+ 	})
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		time.Sleep(time.Microsecond * 200)
+ 		be.Add(1)
+ 	}
 ```
 
-**File**: `core/limit/tokenlimit_test.go` (modified, +4/-8)
+**File**: `core/executors/chunkexecutor_test.go` (modified, +1/-1)
 ```diff
-@@ -19,16 +19,14 @@ func init() {
- }
- 
- func TestTokenLimit_WithCtx(t *testing.T) {
--	s, err := miniredis.Run()
--	assert.Nil(t, err)
-+	s := miniredis.RunT(t)
- 
- 	const (
- 		total = 100
- 		rate  = 5
- 		burst = 10
- 	)
- 	l := NewTokenLimiter(rate, burst, redis.New(s.Addr()), "tokenlimit")
--	defer s.Close()
- 
- 	ctx, cancel := context.WithCancel(context.Background())
- 	ok := l.AllowCtx(ctx)
-@@ -43,12 +41,11 @@ func TestTokenLimit_WithCtx(t *testing.T) {
- }
- 
- func TestTokenLimit_Rescue(t *testing.T) {
--	s, err := miniredis.Run()
--	assert.Nil(t, err)
-+	s := miniredis.RunT(t)
- 
- 	const rate, burst = 5, 10
- 	l := NewTokenLimiter(rate, burst, redis.New(s.Addr()), "tokenlimit")
--	s.Close()
-+	s.SetError("ERR unavailable")
- 
- 	// Consume the local burst and verify refill while Redis is unavailable.
- 	now := time.Now()
-@@ -58,8 +55,7 @@ func TestTokenLimit_Rescue(t *testing.T) {
- 	assert.True(t, l.AllowN(now.Add(time.Second), rate))
- 	assert.False(t, l.AllowN(now.Add(time.Second), 1))
- 
--	require.NoError(t, s.Restart())
--	defer s.Close()
-+	s.SetError("")
- 	require.Eventually(t, func() bool {
- 		return atomic.LoadUint32(&l.redisAlive) == 1
- 	}, 3*time.Second, 10*time.Millisecond)
-```
-
-**File**: `core/stores/redis/metrics_test.go` (modified, +21/-30)
-```diff
-@@ -1,53 +1,44 @@
- package redis
- 
- import (
--	"io"
- 	"net/http"
-+	"net/http/httptest"
- 	"strings"
- 	"testing"
--	"time"
- 
- 	"github.com/prometheus/client_golang/prometheus"
-+	"github.com/prometheus/client_golang/prometheus/promhttp"
- 	"github.com/prometheus/client_golang/prometheus/testutil"
- 	red "github.com/redis/go-redis/v9"
- 	"github.com/stretchr/testify/assert"
--	"github.com/zeromicro/go-zero/core/conf"
--	"github.com/zeromicro/go-zero/internal/devserver"
-+	zprom "github.com/zeromicro/go-zero/core/prometheus"
-+	"github.com/zeromicro/go-zero/core/stringx"
- )
- 
- func TestRedisMetric(t *testing.T) {
--	cfg := devserver.Config{}
--	_ = conf.FillDefault(&cfg)
--	server := devserver.NewServer(cfg)
--	server.StartAsync(cfg)
-+	zprom.Enable()
-+	// Each run needs a fresh label because the vectors are process-wide.
-+	cmd := "test-" + stringx.Rand()
-+	metricReqDur.Observe(8, cmd)
-+	metricReqErr.Inc(cmd, "internal-error")
-+	metricSlowCount.Inc(cmd)
- 
--	metricReqDur.Observe(8, "test-cmd")
--	metricReqErr.Inc("test-cmd", "internal-error")
--	metricSlowCount.Inc("test-cmd")
--
--	url := "http://127.0.0.1:6060/metrics"
--	client := &http.Client{Timeout: time.Second}
--	assert.EventuallyWithT(t, func(c *assert.CollectT) {
--		resp, err := client.Get(url)
--		if !assert.NoError(c, err) {
--			return
--		}
--		defer resp.Body.Close()
--		s, err := io.ReadAll(resp.Body)
--		if !assert.NoError(c, err) {
--			return
--		}
--		content := string(s)
--		assert.Contains(c, content, "redis_client_requests_duration_ms_sum{command=\"test-cmd\"} 8\n")
--		assert.Contains(c, content, "redis_client_requests_duration_ms_count{command=\"test-cmd\"} 1\n")
--		assert.Contains(c, content, "redis_client_requests_error_total{command=\"test-cmd\",error=\"internal-error\"} 1\n")
--		assert.Contains(c, content, "redis_client_requests_slow_total{command=\"test-cmd\"} 1\n")
--	}, 2*time.Second, 10*time.Millisecond)
-+	rec := httptest.NewRecorder()
-+	req := httptest.NewRequest(http.MethodGet, "/metrics", nil)
-+	promhttp.HandlerFor(prometheus.DefaultGatherer, promhttp.HandlerOpts{}).ServeHTTP(rec, req)
-+	assert.Equal(t, http.StatusOK, rec.Code)
-+	content := rec.Body.String()
-+	assert.Contains(t, content, "redis_client_requests_duration_ms_sum{command=\""+cmd+"\"} 8\n")
-+	assert.Contains(t, content, "redis_client_requests_duration_ms_count{command=\""+cmd+"\"} 1\n")
-+	assert.Contains(t, content, "redis_client_requests_error_total{command=\""+cmd+"\",error=\"internal-error\"} 1\n")
-+	assert.Contains(t, content, "redis_client_requests_slow_total{command=\""+cmd+"\"} 1\n")
- }
- 
- func Test_newCollector(t *testing.T) {
- 	prometheus.Unregister(connCollector)
-+	defer prometheus.MustRegister(connCollector)
- 	c := newCollector()
-+	defer prometheus.Unregister(c)
- 	c.registerClient(&statGetter{
- 		clientType: "node",
- 		key:        "test1",
-```
-
-**File**: `core/stores/redis/redis_test.go` (modified, +31/-34)
-```diff
-@@ -4,7 +4,6 @@ import (
- 	"context"
- 	"crypto/tls"
- 	"errors"
--	"io"
- 	"strconv"
- 	"testing"
- 	"time"
-@@ -13,6 +12,7 @@ import (
- 	red "github.com/redis/go-redis/v9"
- 	"github.com/redis/go-redis/v9/maintnotifications"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
- 	"github.com/zeromicro/go-zero/core/breaker"
- 	"github.com/zeromicro/go-zero/core/logx"
- 	"github.com/zeromicro/go-zero/core/stringx"
-@@ -296,17 +296,36 @@ func TestRedis_Exists(t *testing.T) {
- }
- 
- func TestRedisTLS_Exists(t *testing.T) {
--	runOnRedisTLS(t, func(client *Redis) {
--		_, err := newRedis(client.Addr, badType()).Exists("a")
--		assert.NotNil(t, err)
--		ok, err := client.Exists("a")
--		assert.NotNil(t, err)
--		assert.False(t, ok)
--		assert.NotNil(t, client.Set("a", "b"))
--		ok, err = client.Exists("a")
--		assert.NotNil(t, err)
--		assert.False(t, ok)
--	})
-+	// An empty certificate makes the server reject the TLS handshake.
-+	s, err := miniredis.RunTLS(&tls.Config{Certificates: []tls.Certificate{{}}})
-+	require.NoError(t, err)
-+	defer s.Close()
-+
-+	client := newRedis(s.Addr(), WithTLS())
-+	original, err := getClient(client)
-+	require.NoError(t, err)
-+	defer original.Close()
-+
-+	// Keep the client's TLS configuration but attempt each command only once.
-+	opts := *original.Options()
-+	require.NotNil(t, opts.TLSConfig)
-+	opts.DialerRetries = 1
-+	opts.MaxRetries = -1
-+	opts.MinIdleConns = 0
-+	singleAttempt := red.NewClient(&opts)
-+	defer singleAttempt.Close()
-+	clientManager.Inject(client.Addr, singleAttempt)
-+	defer clientManager.Inject(client.Addr, original)
-+
-+	_, err = newRedis(client.Addr, badType()).Exists("a")
-+	assert.Error(t, err)
-+	ok, err := client.Exists("a")
-+	assert.ErrorContains(t, err, "tls:")
-+	assert.False(t, ok)
-+	assert.ErrorContains(t, client.Set("a", "b"), "tls:")
-+	ok, err = client.Exists("a")
-+	assert.ErrorContains(t, err, "tls:")
-+	assert.False(t, ok)
- }
- 
- func TestRedis_ExistsMany(t *testing.T) {
-@@ -2242,28 +2261,6 @@ func runOnRedisWithError(t *testing.T, fn func(client *Redis)) {
- 	fn(newRedis(s.Addr()))
- }
- 
--func runOnRedisTLS(t *testing.T, fn func(client *Redis)) {
--	logx.Disable()
--
--	s, err := miniredis.RunTLS(&tls.Config{
--		Certificates:       make([]tls.Certificate, 1),
--		InsecureSkipVerify: true,
--	})
--	assert.Nil(t, err)
--	defer func() {
--		client, err := clientManager.GetResource(s.Addr(), func() (io.Closer, error) {
--			return nil, errors.New("should already exist")
--		})
--		if err != nil {
--			t.Error(err)
--		}
--		if client != nil {
--			_ = client.Close()
--		}
--	}()
--	fn(newRedis(s.Addr(), WithTLS()))
--}
--
- func badType() Option {
- 	return func(r *Redis) {
- 		r.Type = "bad"
-```
-
-**File**: `core/stores/sqlc/cachedsql_test.go` (modified, +9/-10)
-```diff
-@@ -6,9 +6,6 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
--	"io"
--	"log"
--	"os"
- 	"runtime"
- 	"sync"
- 	"sync/atomic"
-@@ -275,10 +272,9 @@ func TestCachedConn_QueryRowIndex_HasWrongCache(t *testing.T) {
- 
- func TestStatCacheFails(t *testing.T) {
- 	resetStats()
--	log.SetOutput(io.Discard)
--	defer log.SetOutput(os.Stdout)
--
--	r := redis.New("localhost:59999")
-+	s := miniredis.RunT(t)
-+	s.SetError("ERR unavailable")
-+	r := redis.New(s.Addr())
- 	c := NewNodeConn(dummySqlConn{}, r, cache.WithExpiry(time.Second*10))
- 
- 	for i := 0; i < 20; i++ {
-@@ -526,13 +522,16 @@ func TestCachedConn_SetCacheWithExpire(t *testing.T) {
- func TestCachedConnExecDropCacheFailed(t *testing.T) {
- 	const key = "user"
- 	var conn trackedConn
--	r := redis.New("anyredis:8888")
-+	s := miniredis.RunT(t)
-+	s.SetError("ERR unavailable")
-+	r := redis.New(s.Addr())
- 	c := NewNodeConn(&conn, r, cache.WithExpiry(time.Second*10))
- 	_, err := c.Exec(func(conn sqlx.SqlConn) (result sql.Result, e error) {
- 		return conn.Exec("delete from user_table where id='kevin'")
- 	}, key)
--	// async background clean, retry logic
--	assert.Nil(t, err)
-+	// A cache deletion failure must not mask a successful database write.
-+	assert.NoError(t, err)
-+	assert.True(t, conn.execValue)
- }
- 
- func TestCachedConnQueryRows(t *testing.T) {
+@@ -73,7 +73,7 @@ func BenchmarkChunkExecutor(b *testing.B) {
+ 	be := NewChunkExecutor(func(tasks []any) {
+ 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
+ 	})
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		time.Sleep(time.Microsecond * 200)
+ 		be.Add(1, 1)
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5956** (2026-12-16): ci: reduce redundant PR runs and cache CodeQL dependencies (@kevwan)
-- **PR #5955** (2026-12-16): test: speed up Redis, etcd and RPC tests and fix cache benchmark (@kevwan)
-- **PR #5953** (2026-12-16): test: use synctest for timer, deadline and concurrency tests (@kevwan)
-- **PR #5952** (2026-12-16): test: replace fixed sleeps with virtual time and explicit synchronization (@kevwan)
-- **PR #5951** (2026-12-16): chore(deps): bump go.mongodb.org/mongo-driver/v2 from 2.10.1 to 2.11.0 (@dependabot[bot])
-- **PR #5950** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5969** (2026-12-17): ci: run CodeQL scans for the root module and goctl in parallel (@kevwan)
+- **PR #5967** (2026-12-17): feat(goctl): add --no-x-date to goctl api swagger (@iamurali)
+- **PR #5965** (2026-12-17): test: fix benchmark iteration counts and modernize Go tests (@kevwan)
+- **PR #5963** (2026-12-17): chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.9.0 to 1.9.1 (@dependabot[bot])
+- **PR #5962** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.3 in /tools/goctl (@dependabot[bot])
+- **PR #5961** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.48.0 (@dependabot[bot])
 
 ---
 
@@ -2211,56 +1527,28 @@ Co-authored-by: kevin <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rest): keep the handler's status code when it flushes under TimeoutHandler
+## X. test: fix benchmark iteration counts and modernize Go tests
 
 **RULE**:
-When implementing operations in `rest/handler/timeouthandler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/breaker/breaker_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fcfcb611`: rest): keep the handler's status code when it flushes under TimeoutHandler. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8745d5b7`: test: fix benchmark iteration counts and modernize Go tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `rest/handler/timeouthandler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/breaker/breaker_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// If the handler flushed, Flush has already sent the status code.
-		if tw.code != http.StatusOK && !tw.flushed {
-		tw.timedOut = true
-		// Flush already committed the response. A timeout body would corrupt the stream.
-		if tw.flushed {
-			return
-		}
-
-	flushed     bool
-	tw.mu.Lock()
-	defer tw.mu.Unlock()
-
-	// The timeout response has been written, nothing more may go out.
-	if tw.timedOut {
-		return
-	}
-
-	// The first flush sends the response header, so the buffered status code
-	// has to go out before the body. Otherwise the underlying writer answers
-	// 200 no matter what the handler passed to WriteHeader.
-	if !tw.flushed {
-		tw.flushed = true
-		tw.wroteHeader = true
-		if tw.code != http.StatusOK {
-			tw.w.WriteHeader(tw.code)
-		}
-	}
-
+	for b.Loop() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if tw.code != http.StatusOK {
-		tw.timedOut = true
+	for i := 0; i < b.N; i++ {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fcfcb611` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8745d5b7` are properly handled with clean fallback behavior.

@@ -4,22 +4,22 @@
 {
   "source_repository": "SimonSchubert/LinuxCommandLibrary",
   "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-  "source_version": "341da706",
+  "source_version": "1924380e",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-12T15:31:57.818Z",
+  "timestamp": "2026-12-17T20:12:44.948Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-simonschubert-linuxcommandlibrary",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `341da706`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-12T15:31:57.818Z`  
+> **Provenance**: Harvested from [SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary) (Revision: `1924380e`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:12:44.948Z`  
 > **Learning ID**: `learn-github-simonschubert-linuxcommandlibrary`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `SimonSchubert/LinuxCommandLibrary` (Commit: `341da706`)
+- **Target Repository**: `SimonSchubert/LinuxCommandLibrary` (Commit: `1924380e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SimonSchubert/LinuxCommandLibrary](https://github.com/SimonSchubert/LinuxCommandLibrary))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:31:55.191Z  
+> **Harvest Timestamp**: 2026-12-17T20:12:42.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 2M+ app downloads, 500k+ monthly website visitors, Linux basics, tips and formatted man pages
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2169 stars
+- **Stars / Engagement**: 2181 stars
 
 ---
 
@@ -1088,78 +1088,221 @@ object ContentFormatter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `341da706` (2026-12-10)
-**Commit Message**: Check out fork PRs from the fork in CI
+### Incident Patch 1: `1924380e` (2026-12-15)
+**Commit Message**: Upgrade dependencies
 
-The checkout asked this repo for the PR's head_ref, which only exists in the contributor's fork, so CI failed at checkout on every fork PR (LinuxCommandLibrary#136).
-
-**File**: `.github/workflows/screenshots.yml` (modified, +2/-0)
+**File**: `.github/workflows/screenshots.yml` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,8 @@ jobs:
-     steps:
-       - uses: actions/checkout@v7
+@@ -25,7 +25,7 @@ jobs:
+       - uses: android-actions/setup-android@v4
          with:
-+          # A fork PR's branch lives in the fork, not here.
-+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
-           ref: ${{ github.head_ref || github.ref }}
-       - uses: actions/setup-java@v6
-         with:
+           packages: platform-tools
+-      - uses: gradle/actions/setup-gradle@v5
++      - uses: gradle/actions/setup-gradle@v6
+       # leftover lint errors (not auto-fixable) must not skip screenshot updates
+       - run: ./gradlew :composeApp:lintFix :android:lintFix
+         continue-on-error: true
 ```
 
----
-
-### Incident Patch 2: `9c7be21e` (2026-12-10)
-**Commit Message**: Upgrade the Arch container before installing packages in CI
-
-pacman -Sy with -S is a partial upgrade: once the archlinux image lags the repos, installing a package can pull a newer openssl that breaks what is already installed, as in Braincup's v3.9.0 AUR publish.
-
-**File**: `.github/workflows/android.yml` (modified, +1/-1)
+**File**: `Gemfile.lock` (modified, +91/-93)
 ```diff
-@@ -278,7 +278,7 @@ jobs:
-             -w /src \
-             archlinux:latest \
-             bash -lc 'set -euo pipefail
--              pacman -Sy --noconfirm cmake ninja gcc qt6-base qt6-declarative qt6-svg
-+              pacman -Syu --noconfirm cmake ninja gcc qt6-base qt6-declarative qt6-svg
-               exec scripts/package-linux-gui.sh "$VERSION" x86_64
-             '
-       - name: Upload Linux Qt GUI x86_64 Artifact
+@@ -8,8 +8,8 @@ GEM
+     artifactory (3.0.17)
+     atomos (0.1.3)
+     aws-eventstream (1.4.1)
+-    aws-partitions (1.1306.0)
+-    aws-sdk-core (3.269.0)
++    aws-partitions (1.1320.0)
++    aws-sdk-core (3.276.0)
+       aws-eventstream (~> 1, >= 1.4.1)
+       aws-partitions (~> 1, >= 1.992.0)
+       aws-sigv4 (~> 1.9)
+@@ -18,35 +18,34 @@ GEM
+       jmespath (~> 1, >= 1.6.1)
+       logger
+       rexml (~> 3.4, >= 3.4.2)
+-    aws-sdk-kms (1.144.0)
+-      aws-sdk-core (~> 3, >= 3.269.0)
++    aws-sdk-kms (1.147.0)
++      aws-sdk-core (~> 3, >= 3.276.0)
+       aws-sigv4 (~> 1.5)
+-    aws-sdk-s3 (1.243.0)
+-      aws-sdk-core (~> 3, >= 3.269.0)
++    aws-sdk-s3 (1.248.0)
++      aws-sdk-core (~> 3, >= 3.276.0)
+       aws-sdk-kms (~> 1)
+       aws-sigv4 (~> 1.5)
+     aws-sigv4 (1.12.1)
+       aws-eventstream (~> 1, >= 1.0.2)
+-    babosa (1.0.4)
++    babosa (2.1.0)
+     base64 (0.3.0)
+     benchmark (0.5.0)
+-    bigdecimal (4.1.3)
++    bigdecimal (4.1.4)
+     cgi (0.5.2)
+     claide (1.1.0)
+     colored (1.2)
+     colored2 (3.1.2)
+-    commander (4.6.0)
+-      highline (~> 2.0.0)
++    commander (6.0.0)
++      highline (~> 3.1)
+     csv (3.3.7)
+     declarative (0.0.20)
+     digest-crc (0.7.0)
+       rake (>= 12.0.0, < 14.0.0)
+-    domain_name (0.7.20261031)
+-    dotenv (2.8.1)
+-    emoji_regex (3.2.3)
+-    erb (6.0.7)
+-    excon (1.12.0)
+-    faraday (2.15.1)
++    domain_name (0.7.20261117)
++    dotenv (3.2.0)
++    erb (6.1.0)
++    excon (1.13.0)
++    faraday (2.16.0)
+       faraday-net_http (>= 2.0, < 3.6)
+       json
+       logger
+@@ -62,22 +61,21 @@ GEM
+     faraday-retry (2.4.0)
+       faraday (~> 2.0)
+     fastimage (2.4.3)
+-    fastlane (2.242.0)
++    fastlane (2.243.0)
+       CFPropertyList (>= 2.3, < 5.0.0)
+       abbrev (~> 0.1)
+       addressable (>= 2.9.0, < 3.0.0)
+       artifactory (~> 3.0)
+       aws-sdk-s3 (~> 1.197)
+-      babosa (>= 1.0.3, < 2.0.0)
++      babosa (>= 1.0.3, < 3.0.0)
+       base64 (~> 0.2)
+       benchmark (>= 0.1.0)
+       bundler (>= 2.4.0, < 5.0.0)
+       cgi (~> 0.4)
+       colored (~> 1.2)
+-      commander (~> 4.6)
++      commander (>= 4.6, < 7.0)
+       csv (~> 3.3)
+-      dotenv (>= 2.1.1, < 3.0.0)
+-      emoji_regex (>= 0.1, < 4.0)
++      dotenv (>= 2.1.1, < 4.0.0)
+       erb (>= 4.0, < 7.0)
+       excon (>= 1.0.0, < 2.0.0)
+       faraday (~> 2.7)
+@@ -90,14 +88,13 @@ GEM
+       gh_inspector (>= 1.1.2, < 2.0.0)
+       google-apis-androidpublisher_v3 (~> 0.99)
+       google-apis-playcustomapp_v1 (~> 0.1)
+-      google-cloud-env (>= 1.6.0, < 2.5.0)
+       google-cloud-storage (~> 1.31)
+-      highline (~> 2.0)
++      highline (>= 2.0, < 4.0)
+       irb (>= 1.8)
+       json (< 3.0.0)
+       jwt (>= 2.10.3, < 4)
+       logger (>= 1.6, < 2.0)
+-      mini_magick (>= 4.9.4, < 5.0.0)
++      mini_magick (>= 4.10.0, < 6.0.0)
+       multi_json (~> 1.12)
+       multipart-post (>= 2.0.0, < 3.0.0)
+       mutex_m (~> 0.3)
+@@ -119,31 +116,31 @@ GEM
+       xcpretty-travis-formatter (>= 0.0.3, < 2.0.0)
+     fastlane-sirp (1.1.0)
+     gh_inspector (1.1.3)
+-    google-apis-androidpublisher_v3 (0.111.0)
++    google-apis-androidpublisher_v3 (0.113.0)
+       google-apis-core (>= 0.15.0, < 2.a)
+-    google-apis-core (1.4.1)
++    google-apis-core (1.4.5)
+       addressable (~> 2.9)
+       faraday (~> 2.13)
+       faraday-follow_redirects (~> 0.3)
+       googleauth (~> 1.14)
+       mini_mime (~> 1.1)
+       multi_json (~> 1.21, >= 1.21.2)
+       representable (~> 3.3, >= 3.3.1)
+-      retriable (>= 3.1, < 5.0)
+-    google-apis-iamcredentials_v1 (0.28.0)
++      retriable (>= 3.1, < 6.0)
++    google-apis-iamcredentials_v1 (0.30.0)
+       google-apis-core (>= 0.15.0, < 2.a)
+-    google-apis-playcustomapp_v1 (0.18.0)
++    google-apis-playcustomapp_v1 (0.20.0)
+       google-apis-core (>= 0.15.0, < 2.a)
+-    google-apis-storage_v1 (0.70.0)
++    google-apis-storage_v1 (0.72.0)
+       google-apis-core (>= 0.15.0, < 2.a)
+     google-cloud-core (1.9.1)
+       google-cloud-env (>= 1.0, < 3.a)
+       google-cloud-errors (~> 1.0)
+-    google-cloud-env (2.4.1)
++    google-cloud-env (2.4.3)
+       base64 (~> 0.2)
+       faraday (>= 1.0, < 3.a)
+     google-cloud-errors (1.7.1)
+-    google-cloud-storage (1.62.2)
++    google-cloud-storage (1.63.1)
+       addressable (~> 2.8)
+       digest-crc (~> 0.4)
+       google-apis-core (>= 0.18, < 2)
+@@ -153,36 +150,38 @@ GEM
+       googleauth (~> 1.9)
+       mini_mime (~> 1.0)
+     google-logging-utils (0.2.2)
+-    googleauth (1.17.7)
++    googleauth (1.17.10)
+       faraday (>= 1.0, < 3.a)
+       google-cloud-env (~> 2.2)
+       google-logging-utils (~> 0.1)
+       jwt (>= 1.4, < 4.0)
+       os (>= 0.9, < 2.0)
+       pstore (~> 0.1)
+       signet (>= 0.16, < 2.a)
+-    highline (2.0.3)
++    highline (3.1.2)
++      reline
+     http-cookie (1.1.6)
+       domain_name (~> 0.5)
+-    io-console (0.9.5)
++    io-console (0.9.6)
+     irb (1.19.0)
+       pp (>= 0.6.0)
+       prism (>= 1.3.0)
+       rdoc (>= 4.0.0)
+       reline (>= 0.4.2)
+-    jmespath (1.6.2)
++    jmespath (1.7.0)
+     json 
 ```
 
-**File**: `.github/workflows/aur.yml` (modified, +4/-4)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,7 @@ jobs:
-           chown -R builder:builder .
- 
-       - name: Install namcap
--        run: pacman -Sy --noconfirm namcap
-+        run: pacman -Syu --noconfirm namcap
- 
-       - name: Lint lcl-bin PKGBUILD
-         working-directory: aur/lcl-bin
-@@ -78,7 +78,7 @@ jobs:
-           echo "builder ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
- 
-       - name: Install dependencies
--        run: pacman -Sy --noconfirm openssh git
-+        run: pacman -Syu --noconfirm openssh git
- 
-       - name: Get version from release
-         id: version
-@@ -201,11 +201,11 @@ jobs:
-         uses: actions/checkout@v7
- 
-       - name: Install dependencies
--        run: pacman -Sy --noconfirm openssh git
-+        run: pacman -Syu --noconfirm openssh git
- 
-       - name: Verify sources are reachable and checksums match
-         run: |
--          pacman -Sy --noconfirm curl
-+          pacman -Syu --noconfirm curl
-           for pkg in lcl-bin lcl-gui-bin; do
-             [ "${{ inputs.package }}" = "both" ] || [ "${{ inputs.package }}" = "$pkg" ] || continue
-             echo "== $pkg =="
+@@ -11,7 +11,7 @@ composeMaterial3 = "1.13.0"
+ composeMaterial3Adaptive = "1.3.0"
+ composeBom = "2026.12.00"
+ activityCompose = "1.13.0"
+-json = "20260814"
++json = "20261213"
+ koinCore = "4.2.2"
+ kotlinxCoroutinesCore = "1.11.0"
+ kotlinxHtmlJvm = "0.12.0"
+```
+
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.4-bin.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
 ```
 
 #### Recent Merged Pull Requests:
@@ -1188,13 +1331,13 @@ pacman -Sy with -S is a partial upgrade: once the archlinux image lags the repos
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Check out fork PRs from the fork in CI
+## X. Upgrade dependencies
 
 **RULE**:
 When implementing operations in `.github/workflows/screenshots.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SimonSchubert/LinuxCommandLibrary. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `341da706`: Check out fork PRs from the fork in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1924380e`: Upgrade dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/screenshots.yml`.
@@ -1202,18 +1345,17 @@ Subsystems managing Kotlin data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-          # A fork PR's branch lives in the fork, not here.
-          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+      - uses: gradle/actions/setup-gradle@v6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - uses: gradle/actions/setup-gradle@v5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `341da706` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1924380e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

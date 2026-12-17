@@ -19855,3 +19855,7 @@ Every entry in this ledger must capture:
 | `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `7f514407` | Multi-dimensional audit evidence | 2026-12-17T19:58:22.835Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `e237fccc` | Multi-dimensional audit evidence | 2026-12-17T19:58:26.131Z |
 | `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `fecc4fa6` | Multi-dimensional audit evidence | 2026-12-17T19:58:31.452Z |
+| `learn-huggingface-inclusionai-lingsante-3-1-flash` | `https://huggingface.co/inclusionAI/LingSante-3.1-flash` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-17T20:12:37.420Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `a9c6930c` | Multi-dimensional audit evidence | 2026-12-17T20:12:39.142Z |
+| `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `1924380e` | Multi-dimensional audit evidence | 2026-12-17T20:12:44.451Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `88b7b695` | Multi-dimensional audit evidence | 2026-12-17T20:12:48.509Z |

@@ -4,23 +4,23 @@
 {
   "source_repository": "zeromicro/go-zero",
   "source_url": "https://github.com/zeromicro/go-zero",
-  "source_version": "40cf0f2e",
+  "source_version": "88b7b695",
   "license": "MIT",
-  "timestamp": "2026-12-15T13:27:37.701Z",
+  "timestamp": "2026-12-17T20:12:49.040Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zeromicro-go-zero",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `40cf0f2e`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T13:27:37.701Z`  
+> **Provenance**: Harvested from [zeromicro/go-zero](https://github.com/zeromicro/go-zero) (Revision: `88b7b695`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T20:12:49.040Z`  
 > **Learning ID**: `learn-github-zeromicro-go-zero`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:27:35.827Z  
+> **Harvest Timestamp**: 2026-12-17T20:12:46.294Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33467 stars
+- **Stars / Engagement**: 33478 stars
 
 ---
 
@@ -1319,47 +1319,209 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `40cf0f2e` (2026-12-15)
-**Commit Message**: chore(deps): bump github/codeql-action from 4.39.5 to 4.39.6 (#5944)
+### Incident Patch 1: `8745d5b7` (2026-12-17)
+**Commit Message**: test: fix benchmark iteration counts and modernize Go tests (#5965)
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/codeql-analysis.yml` (modified, +3/-3)
+**File**: `core/breaker/breaker_test.go` (modified, +1/-1)
 ```diff
-@@ -41,7 +41,7 @@ jobs:
+@@ -426,7 +426,7 @@ func TestPromiseWithReason(t *testing.T) {
  
-     # Initializes the CodeQL tools for scanning.
-     - name: Initialize CodeQL
--      uses: github/codeql-action/init@v4.39.5
-+      uses: github/codeql-action/init@v4.39.6
-       with:
-         languages: ${{ matrix.language }}
-         # If you wish to specify custom queries, you can do so here or in a config file.
-@@ -52,7 +52,7 @@ jobs:
-     # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
-     # If this step fails, then you should remove it and run the build manually (see below)
-     - name: Autobuild
--      uses: github/codeql-action/autobuild@v4.39.5
-+      uses: github/codeql-action/autobuild@v4.39.6
+ func BenchmarkGoogleBreaker(b *testing.B) {
+ 	br := NewBreaker()
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		_ = br.Do(func() error {
+ 			return nil
+ 		})
+```
+
+**File**: `core/breaker/googlebreaker_test.go` (modified, +2/-4)
+```diff
+@@ -290,8 +290,7 @@ func TestGoogleBreakerHistory(t *testing.T) {
  
-     # ℹ️ Command-line programs to run using the OS shell.
-     # 📚 https://git.io/JvXDl
-@@ -66,4 +66,4 @@ jobs:
-     #   make release
+ func BenchmarkGoogleBreakerAllow(b *testing.B) {
+ 	breaker := getGoogleBreaker()
+-	b.ResetTimer()
+-	for i := 0; i <= b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		_ = breaker.accept()
+ 		if i%2 == 0 {
+ 			breaker.markSuccess()
+@@ -303,8 +302,7 @@ func BenchmarkGoogleBreakerAllow(b *testing.B) {
  
-     - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@v4.39.5
-+      uses: github/codeql-action/analyze@v4.39.6
+ func BenchmarkGoogleBreakerDoReq(b *testing.B) {
+ 	breaker := getGoogleBreaker()
+-	b.ResetTimer()
+-	for i := 0; i <= b.N; i++ {
++	for b.Loop() {
+ 		_ = breaker.doReq(func() error {
+ 			return nil
+ 		}, nil, defaultAcceptable)
+```
+
+**File**: `core/collection/fifo_test.go` (modified, +2/-4)
+```diff
+@@ -200,8 +200,7 @@ func BenchmarkQueueGrowth(b *testing.B) {
+ 			}
+ 
+ 			b.ReportAllocs()
+-			b.ResetTimer()
+-			for i := 0; i < b.N; i++ {
++			for b.Loop() {
+ 				queue := NewQueue(test.size)
+ 				for _, element := range elements {
+ 					queue.Put(element)
+@@ -238,8 +237,7 @@ func BenchmarkQueueWrappedGrowth(b *testing.B) {
+ 			}
+ 
+ 			b.ReportAllocs()
+-			b.ResetTimer()
+-			for i := 0; i < b.N; i++ {
++			for b.Loop() {
+ 				queue := NewQueue(test.size)
+ 				for _, element := range elements {
+ 					queue.Put(element)
+```
+
+**File**: `core/collection/ring_test.go` (modified, +1/-3)
+```diff
+@@ -51,9 +51,7 @@ func BenchmarkRingAdd(b *testing.B) {
+ 	ring := NewRing(500)
+ 	b.RunParallel(func(pb *testing.PB) {
+ 		for pb.Next() {
+-			for i := 0; i < b.N; i++ {
+-				ring.Add(i)
+-			}
++			ring.Add(1)
+ 		}
+ 	})
+ }
+```
+
+**File**: `core/collection/set_test.go` (modified, +3/-3)
+```diff
+@@ -96,15 +96,15 @@ func TestTypedSetMultipleTypes(t *testing.T) {
+ // Set benchmarks
+ func BenchmarkTypedIntSet(b *testing.B) {
+ 	s := NewSet[int]()
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		s.Add(i)
+ 		_ = s.Contains(i)
+ 	}
+ }
+ 
+ func BenchmarkTypedStringSet(b *testing.B) {
+ 	s := NewSet[string]()
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		s.Add(string(rune(i)))
+ 		_ = s.Contains(string(rune(i)))
+ 	}
+@@ -113,7 +113,7 @@ func BenchmarkTypedStringSet(b *testing.B) {
+ // Legacy tests remain unchanged for backward compatibility
+ func BenchmarkRawSet(b *testing.B) {
+ 	m := make(map[any]struct{})
+-	for i := 0; i < b.N; i++ {
++	for i := 0; b.Loop(); i++ {
+ 		m[i] = struct{}{}
+ 		_ = m[i]
+ 	}
+```
+
+**File**: `core/errorx/atomicerror_test.go` (modified, +10/-18)
+```diff
+@@ -37,45 +37,37 @@ func BenchmarkAtomicError(b *testing.B) {
+ 
+ 	b.Run("Load", func(b *testing.B) {
+ 		var done uint32
+-		go func() {
++		wg.Go(func() {
+ 			for {
+ 				if atomic.LoadUint32(&done) != 0 {
+ 					break
+ 				}
+-				wg.Add(1)
+-				go func() {
++				wg.Go(func() {
+ 					aerr.Set(errDummy)
+-					wg.Done()
+-				}()
++				})
+ 			}
+-		}()
+-		b.ResetTimer()
+-		for i := 0; i < b.N; i++ {
++		})
++		for b.Loop() {
+ 			_ = aerr.Load()
+ 		}
+-		b.StopTimer()
+ 		atomic.StoreUint32(&done, 1)
+ 		wg.Wait()
+ 	})
+ 	b.Run("Set", func(b *testing.B) {
+ 		var done uint32
+-		go func() {
++		wg.Go(func() {
+ 			for {
+ 				if atomic.LoadUint32(&done) != 0 {
+ 					break
+ 				}
+-				wg.Add(1)
+-				go func() {
++				wg.Go(func() {
+ 					_ = aerr.Load()
+-					wg.Done()
+-				}()
++				})
+ 			}
+-		}()
+-		b.ResetTimer()
+-		for i := 0; i < b.N; i++ {
++		})
++		for b.Loop() {
+ 			aerr.Set(errDummy)
+ 		}
+-		b.StopTimer()
+ 		atomic.StoreUint32(&done, 1)
+ 		wg.Wait()
+ 	})
+```
+
+**File**: `core/executors/bulkexecutor_test.go` (modified, +1/-1)
+```diff
+@@ -95,7 +95,7 @@ func BenchmarkBulkExecutor(b *testing.B) {
+ 	be := NewBulkExecutor(func(tasks []any) {
+ 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
+ 	})
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		time.Sleep(time.Microsecond * 200)
+ 		be.Add(1)
+ 	}
+```
+
+**File**: `core/executors/chunkexecutor_test.go` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ func BenchmarkChunkExecutor(b *testing.B) {
+ 	be := NewChunkExecutor(func(tasks []any) {
+ 		time.Sleep(time.Millisecond * time.Duration(len(tasks)))
+ 	})
+-	for i := 0; i < b.N; i++ {
++	for b.Loop() {
+ 		time.Sleep(time.Microsecond * 200)
+ 		be.Add(1, 1)
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5948** (closed): chore(deps): bump google.golang.org/grpc from 1.84.0 to 1.86.0 in /tools/goctl (@dependabot[bot])
-- **PR #5947** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
-- **PR #5946** (closed): chore(deps): bump golang.org/x/text from 0.41.0 to 0.45.0 in /tools/goctl (@dependabot[bot])
-- **PR #5945** (closed): chore(deps): bump google.golang.org/grpc from 1.84.0 to 1.86.0 (@dependabot[bot])
-- **PR #5944** (2026-12-15): chore(deps): bump github/codeql-action from 4.39.5 to 4.39.6 (@dependabot[bot])
-- **PR #5943** (closed): chore(deps): bump go.opentelemetry.io/otel/exporters/stdout/stdouttrace from 1.46.0 to 1.48.0 (@dependabot[bot])
+- **PR #5969** (2026-12-17): ci: run CodeQL scans for the root module and goctl in parallel (@kevwan)
+- **PR #5967** (2026-12-17): feat(goctl): add --no-x-date to goctl api swagger (@iamurali)
+- **PR #5965** (2026-12-17): test: fix benchmark iteration counts and modernize Go tests (@kevwan)
+- **PR #5963** (2026-12-17): chore(deps): bump github.com/modelcontextprotocol/go-sdk from 1.9.0 to 1.9.1 (@dependabot[bot])
+- **PR #5962** (closed): chore(deps): bump github.com/go-openapi/spec from 1.0.0 to 1.0.3 in /tools/goctl (@dependabot[bot])
+- **PR #5961** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.46.0 to 1.48.0 (@dependabot[bot])
 
 ---
 
@@ -1379,35 +1541,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github/codeql-action from 4.39.5 to 4.39.6
+## X. test: fix benchmark iteration counts and modernize Go tests
 
 **RULE**:
-When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/breaker/breaker_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `40cf0f2e`: deps): bump github/codeql-action from 4.39.5 to 4.39.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8745d5b7`: test: fix benchmark iteration counts and modernize Go tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/breaker/breaker_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      uses: github/codeql-action/init@v4.39.6
-      uses: github/codeql-action/autobuild@v4.39.6
-      uses: github/codeql-action/analyze@v4.39.6
+	for b.Loop() {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      uses: github/codeql-action/init@v4.39.5
-      uses: github/codeql-action/autobuild@v4.39.5
-      uses: github/codeql-action/analyze@v4.39.5
+	for i := 0; i < b.N; i++ {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `40cf0f2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8745d5b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

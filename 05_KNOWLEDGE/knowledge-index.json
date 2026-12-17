@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T19:58:40.299Z",
+  "last_updated": "2026-12-17T20:12:57.752Z",
   "total_verified_learnings": 9348,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37421,
+  "total_items": 37425,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -59948,14 +59948,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3545,
       "title": "Upgrade dependencies",
-      "source_url": "https://github.com/SimonSchubert/Kai",
-      "source_version": "ca2fee59",
+      "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+      "source_version": "1924380e",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T20:57:25.759Z"
+      "verified_at": "2026-12-17T20:12:43.973Z"
     },
     "rule-3546": {
       "learning_id": "rule-3546",
@@ -226237,8 +226237,8 @@
       "slug": "zeromicro-go-zero",
       "platform": "github",
       "source_url": "https://github.com/zeromicro/go-zero",
-      "source_version": "44c669d5",
-      "content_hash": "2f64e993e3d22d830be20ea90da7bd130fcac76d4f7d7c174687cc89429bb0ed",
+      "source_version": "88b7b695",
+      "content_hash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
       "dossier_path": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md",
       "promoted_rules": [
@@ -226291,6 +226291,11 @@
           "number": 14452,
           "title": "keep the handler's status code when it flushes under TimeoutHandler",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14658,
+          "title": "fix benchmark iteration counts and modernize Go tests",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226298,7 +226303,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:30:52.802Z",
+      "verified_at": "2026-12-17T20:12:47.953Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226340,10 +226345,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeromicro-go-zero-architecture-intelligence-zeromicro-go-zero-core-invariants.md",
       "title": "Architecture Intelligence: zeromicro/go-zero Core Invariants",
       "repository": "zeromicro/go-zero",
-      "source_version": "40cf0f2e",
-      "content_hash": "6629a9245e0d44448e60646602484c86a786ecaa2898883e0b3ec47e43768a5e",
+      "source_version": "88b7b695",
+      "content_hash": "edb23bad0c4ecf0126401d4a4d04c5965dee14e7861603185ed07d89346242de",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T13:27:38.052Z"
+      "persisted_at": "2026-12-17T20:12:49.460Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zeromicro-go-zero",
@@ -226352,10 +226357,10 @@
       "relative_path": "08_VERIFICATION/zeromicro-go-zero-verification-protocol-empirical-defect-shield-for-zeromicro-go.md",
       "title": "Verification Protocol: Empirical Defect Shield for zeromicro/go-zero",
       "repository": "zeromicro/go-zero",
-      "source_version": "40cf0f2e",
-      "content_hash": "8ea724a2d2c733ddf336f1b73fa379c12ca8c82e4aa9b87264ae27227a7d4c7a",
+      "source_version": "88b7b695",
+      "content_hash": "e0ac1379e12e20a235b134032e6487b12864c5f9955b575baf8355e81eb1b089",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:27:38.417Z"
+      "persisted_at": "2026-12-17T20:12:49.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-8-flash-next-learnings-core-invari",
@@ -260496,11 +260501,16 @@
       "slug": "simonschubert-linuxcommandlibrary",
       "platform": "github",
       "source_url": "https://github.com/SimonSchubert/LinuxCommandLibrary",
-      "source_version": "341da706",
-      "content_hash": "7b14e464a56633326aabfd91f97dfaabd96c2aec57bded5bbcfdb34de93c6bad",
+      "source_version": "1924380e",
+      "content_hash": "0c4826cf8f111064a30024cbf3d211edf298894a22f8c934579cce879e4365f7",
       "dossier_path": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md",
       "promoted_rules": [
+        {
+          "number": 3545,
+          "title": "Upgrade dependencies",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8593,
           "title": "Adaptive Multi-Pane Navigation Stack Invariant",
@@ -260552,7 +260562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T15:31:56.921Z",
+      "verified_at": "2026-12-17T20:12:43.973Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260671,9 +260681,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for simonschubert-linuxcommandlibrary-learnings",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "a778afcc541fd18088ff3dfdd998dbe0c2a098af3027343bdaf832fbdc0a68ae",
+      "content_hash": "3fc4d5c977daf85c3f4c125b22aac9b9028a2b7c0415d84ce8bc94ff8d99f293",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:32:13.672Z"
+      "persisted_at": "2026-12-17T20:12:57.752Z"
     },
     "candidate_directive-server-add-mcp-tools-to-explore-pulse-metrics-logs-and-traces": {
       "item_id": "candidate_directive-server-add-mcp-tools-to-explore-pulse-metrics-logs-and-traces",
@@ -312804,11 +312814,16 @@
       "slug": "erkamyaman-rust-anything",
       "platform": "github",
       "source_url": "https://github.com/erkamyaman/rust-anything",
-      "source_version": "82b64aba",
-      "content_hash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
+      "source_version": "a9c6930c",
+      "content_hash": "aa7fe2964c95c2a6179f9c3eaab8331be0609ee32502947689fc3e4ad92c88d4",
       "dossier_path": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "skip comment lines by the original file line",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 9272,
           "title": "Deep-dive lessons: doctor, MCP labels/progress/prompts, gate fixes, stall detect",
@@ -312915,7 +312930,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:04:30.518Z",
+      "verified_at": "2026-12-17T20:12:38.440Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312969,10 +312984,10 @@
       "relative_path": "08_VERIFICATION/erkamyaman-rust-anything-verification-protocol-empirical-defect-shield-for-erkam.md",
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman/rust-anything",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "82b64aba",
-      "content_hash": "ec8ca8071709942a8008a691dfab6bddeeb321c07098555c72aff6970eaeef88",
+      "source_version": "a9c6930c",
+      "content_hash": "17ad8dfe915c3b75bf4c59d8aa9409c9ee801650199dc77ba66ac4c4fe062aa3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:04:32.147Z"
+      "persisted_at": "2026-12-17T20:12:40.788Z"
     },
     "rule-9273": {
       "learning_id": "rule-9273",
@@ -313020,9 +313035,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for erkamyaman-rust-anything-learnings",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "92104589b5e2d664016ee4b8cc45c23c83a944d6ffdff4c7621eb835feff24d4",
+      "content_hash": "14c4e596e786410a5923a6cf94955249bee6bc86a6fe5e3b2fa2903177183d86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:04:42.605Z"
+      "persisted_at": "2026-12-17T20:12:54.457Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-compvis-stable-diffusion-v1-4-learnings-core-",
@@ -318518,10 +318533,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-simonschubert-linuxcommandlibrary-technical-construction-intelligence-simonschub.md",
       "title": "Technical Construction Intelligence: SimonSchubert/LinuxCommandLibrary Core Invariants",
       "repository": "SimonSchubert/LinuxCommandLibrary",
-      "source_version": "341da706",
-      "content_hash": "5c93d893c8f3dc77df8c753a852e4d28a0c678dad26f288de78ab6b28446ac79",
+      "source_version": "1924380e",
+      "content_hash": "feb151800d6aa66426bb47634edf7ff8fcb68c984399288b6a35ce3c797cf993",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:31:58.198Z"
+      "persisted_at": "2026-12-17T20:12:45.373Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-autonomous-specialist-persona",
@@ -318595,9 +318610,9 @@
       "title": "Technical Construction Intelligence: simonschubert-linuxcommandlibrary-learnings Core Invariants",
       "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "81379b996bd2fec85c296b209de29a2dc07e36870d586bb2944bc2a07a6a989b",
+      "content_hash": "b4922143b9ea98d3c77e15e9e0ca1e3154ce2bb5b964d44e34c41d71876de6e7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T15:32:13.313Z"
+      "persisted_at": "2026-12-17T20:12:57.373Z"
     },
     "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist": {
       "item_id": "agent_contract-agent-contract-simonschubert-linuxcommandlibrary-learnings-autonomous-specialist",
@@ -324185,13 +324200,13 @@
       "item_id": "candidate_directive-upgrade-dependencies",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XHQT-upgrade-dependencies.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XSE5-upgrade-dependencies.md",
       "title": "Upgrade dependencies",
-      "repository": "simonschubert-kai-learnings",
+      "repository": "simonschubert-linuxcommandlibrary-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2c4371aa8a1a6c97cab2eac0e4673598805625100b8b7221735eb15108d5f8e",
-      "domain_letter": "F",
-      "persisted_at": "2026-12-02T20:57:38.837Z"
+      "content_hash": "812d6b79eec42599e138dde7f2b3addf8a34fad9261f49e43435f36bd4568f6d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:12:56.957Z"
     },
     "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-simonschubert-kai-core-invariants",
@@ -346841,10 +346856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-erkamyaman-rust-anything-architecture-intelligence-erkamyaman-rust-anything-core.md",
       "title": "Architecture Intelligence: erkamyaman/rust-anything Core Invariants",
       "repository": "erkamyaman/rust-anything",
-      "source_version": "ee55c32b",
-      "content_hash": "c86c7d55523bb0bed17738237da239959322b42d6c37301e9336edfa981fe891",
+      "source_version": "a9c6930c",
+      "content_hash": "91e8462915a7b0227f4ff41c8f80ce15a9ca5fc315459d58d7c686ebf19bacc3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:26:47.340Z"
+      "persisted_at": "2026-12-17T20:12:40.371Z"
     },
     "rule-10031": {
       "learning_id": "rule-10031",
@@ -346918,9 +346933,9 @@
       "title": "Architecture Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "repository": "erkamyaman-rust-anything-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c6217fded00b99f95b6648ee1a23a52621e03d0e0701ac9c0827d56bcbc7f01",
+      "content_hash": "33238e95c0d62fc699cadc03f33149dce8a770b18bd16bfbb1ea2ed21937bb30",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T19:27:04.707Z"
+      "persisted_at": "2026-12-17T20:12:54.072Z"
     },
     "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7": {
       "item_id": "candidate_directive-deps-bump-github-com-containerd-containerd-v2-from-2-3-6-to-2-3-7",
@@ -347819,7 +347834,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash",
       "source_version": "hf-inclusionai-lingsante-3.1-flash",
-      "content_hash": "b2681327b9bdd6e3043a5f8e1d9d3a3d215d56b6a505e5dd960aa95a2d69e903",
+      "content_hash": "1f9861de838fe8cc97dc868be572f02a87a635f77204ce4cc0b23c300e22a38c",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-lingsante-3.1-flash-learnings.md",
       "promoted_rules": [],
@@ -347828,7 +347843,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:09:31.419Z",
+      "verified_at": "2026-12-17T20:12:36.948Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -347857,9 +347872,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-lingsante-3.1-flash-learnings Core Invariants",
       "repository": "hf-inclusionai-lingsante-3.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a64d3278414724787ec14d30a8be0eead141388a497aa65e8b501722a93b67a4",
+      "content_hash": "d63b824b6b3764f40af7e31817b4ee21d1a7a5daab370dae92a38a79a42f22e5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:09:54.335Z"
+      "persisted_at": "2026-12-17T20:12:55.393Z"
     },
     "candidate_directive-merge-stop-build-sh-when-the-swift-build-fails": {
       "item_id": "candidate_directive-merge-stop-build-sh-when-the-swift-build-fails",
@@ -524528,6 +524543,56 @@
       "content_hash": "618de64a15cd9d8f0ba598035e020a91600686e9b1f38c864be7d4fa99ec5770",
       "domain_letter": "I",
       "persisted_at": "2026-12-17T19:58:40.022Z"
+    },
+    "candidate_directive-skip-comment-lines-by-the-original-file-line": {
+      "item_id": "candidate_directive-skip-comment-lines-by-the-original-file-line",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XF98-skip-comment-lines-by-the-original-file-line.md",
+      "title": "skip comment lines by the original file line",
+      "repository": "erkamyaman/rust-anything",
+      "source_version": "a9c6930c",
+      "content_hash": "463aedd4a6b06e5881447cd7ff8c32cc822c67c8057dd40f061bfbfe8322aa54",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T20:12:39.934Z"
+    },
+    "rule-14658": {
+      "learning_id": "rule-14658",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14658,
+      "title": "fix benchmark iteration counts and modernize Go tests",
+      "source_url": "https://github.com/zeromicro/go-zero",
+      "source_version": "88b7b695",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:12:47.953Z"
+    },
+    "candidate_directive-fix-benchmark-iteration-counts-and-modernize-go-tests": {
+      "item_id": "candidate_directive-fix-benchmark-iteration-counts-and-modernize-go-tests",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XMA8-fix-benchmark-iteration-counts-and-modernize-go-tests.md",
+      "title": "fix benchmark iteration counts and modernize Go tests",
+      "repository": "zeromicro/go-zero",
+      "source_version": "88b7b695",
+      "content_hash": "e1ecd8a3e969e95bed991f6564ecac85b37f440e7e123ae44bbe591879fdfa4b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T20:12:49.041Z"
+    },
+    "candidate_directive-stdlib-copies-skip-comment-lines-by-the-original-file-line": {
+      "item_id": "candidate_directive-stdlib-copies-skip-comment-lines-by-the-original-file-line",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XPTQ-stdlib-copies-skip-comment-lines-by-the-original-file-line.md",
+      "title": "stdlib-copies): skip comment lines by the original file line",
+      "repository": "erkamyaman-rust-anything-learnings",
+      "source_version": "HEAD",
+      "content_hash": "013514780be776644d553fdee1c98bae0a060a00ae64f47e07bdeb30c7814eef",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T20:12:53.632Z"
     }
   },
   "ai-builder-brain": {

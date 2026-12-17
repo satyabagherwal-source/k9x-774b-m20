@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T19:58:40.546Z",
+  "last_updated": "2026-12-17T20:12:58.090Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -563,7 +563,7 @@
       "staged_for_review": 1
     },
     "simonschubert-linuxcommandlibrary-learnings.md": {
-      "processed_at": "2026-12-12T15:32:11.875Z",
+      "processed_at": "2026-12-17T20:12:55.883Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3458,7 +3458,7 @@
       "staged_for_review": 0
     },
     "erkamyaman-rust-anything-learnings.md": {
-      "processed_at": "2026-12-16T04:04:41.388Z",
+      "processed_at": "2026-12-17T20:12:53.074Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3753,7 +3753,7 @@
       "staged_for_review": 1
     },
     "hf-inclusionai-lingsante-3.1-flash-learnings.md": {
-      "processed_at": "2026-12-09T14:09:53.987Z",
+      "processed_at": "2026-12-17T20:12:54.833Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5018,7 +5018,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11661,
+  "total_dossiers_evaluated": 11664,
   "total_canonical_promoted": 1045,
-  "total_staged_for_review": 8655
+  "total_staged_for_review": 8657
 }
