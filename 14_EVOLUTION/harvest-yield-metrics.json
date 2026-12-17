@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T14:11:47.046Z",
-  "total_cycles_completed": 18565,
-  "total_learnings_persisted": 18565,
-  "total_rules_promoted": 15806,
+  "last_updated": "2026-12-17T14:33:23.066Z",
+  "total_cycles_completed": 18569,
+  "total_learnings_persisted": 18569,
+  "total_rules_promoted": 15809,
   "history": [
-    {
-      "timestamp": "2026-12-16T19:59:30.043Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:59:38.190Z",
-      "repository": "invertase/react-native-firebase",
-      "learningId": "learn-github-invertase-react-native-firebase",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:59:42.429Z",
-      "repository": "DefGuard/defguard",
-      "learningId": "learn-github-defguard-defguard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:15:31.126Z",
-      "repository": "burner22/numbat",
-      "learningId": "learn-huggingface-burner22-numbat",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T20:15:46.926Z",
       "repository": "kividbio/kividb",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-17T14:11:47.046Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:33:13.514Z",
+      "repository": "briaai/RMBG-3.0",
+      "learningId": "learn-huggingface-briaai-rmbg-3-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:33:16.510Z",
+      "repository": "biomejs/biome",
+      "learningId": "learn-github-biomejs-biome",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:33:21.455Z",
+      "repository": "react/react-native-web",
+      "learningId": "learn-github-react-react-native-web",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:33:23.066Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

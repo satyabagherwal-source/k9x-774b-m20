@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T14:11:57.417Z",
+  "last_updated": "2026-12-17T14:33:31.405Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37272,
+  "total_items": 37278,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216908,8 +216908,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "b606da9f",
-      "content_hash": "9d7fbffc1ccfb186b4a8f9db0f16b903e5a670a70aed304be42e0b490a794fdf",
+      "source_version": "c621f44b",
+      "content_hash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -217022,6 +217022,11 @@
           "number": 14382,
           "title": "panic in move error reporting",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14610,
+          "title": "A FIXME about early eval filesystem functions",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217029,7 +217034,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T09:47:08.665Z",
+      "verified_at": "2026-12-17T14:33:22.733Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217071,10 +217076,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "b606da9f",
-      "content_hash": "3b6fe32e6dd275fcd1cc1557f4f5435bfb5153c0862853aa59279f7e688b4ca3",
+      "source_version": "c621f44b",
+      "content_hash": "976ed641728714d316b3c85bde512ab8431998ac20e3a45bbcf941bdede1a6fc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T09:47:09.692Z"
+      "persisted_at": "2026-12-17T14:33:23.702Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -217083,10 +217088,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "b606da9f",
-      "content_hash": "16420b9710783151a83219464c33716c40dc23e5940b049f1c3748032b00e45b",
+      "source_version": "c621f44b",
+      "content_hash": "65189b167339bf344495a0b19f1caac8fdd4f22ccec8e56f2afe2066a91ae4c4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T09:47:10.035Z"
+      "persisted_at": "2026-12-17T14:33:24.023Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -241328,8 +241333,8 @@
       "slug": "biomejs-biome",
       "platform": "github",
       "source_url": "https://github.com/biomejs/biome",
-      "source_version": "f634a7c6",
-      "content_hash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
+      "source_version": "4f46ea94",
+      "content_hash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
       "dossier_path": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/biomejs-biome-learnings.md",
       "promoted_rules": [
@@ -241467,6 +241472,11 @@
           "number": 14257,
           "title": "fix release job failing on main",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14608,
+          "title": "add useGithubActionsWorkflowName",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241474,7 +241484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T00:00:01.253Z",
+      "verified_at": "2026-12-17T14:33:16.200Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241516,10 +241526,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "repository": "biomejs/biome",
-      "source_version": "f634a7c6",
-      "content_hash": "98ddbb2d2f23f68aab46f31c67320fec6ff001e2c6ca4b5e9f91bc34bae3858e",
+      "source_version": "4f46ea94",
+      "content_hash": "48754c5d29196b3459f9ee7e679520f8f81b69ee25c846cb5fe35f952e8c8eac",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:00:02.237Z"
+      "persisted_at": "2026-12-17T14:33:17.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome",
@@ -241528,10 +241538,10 @@
       "relative_path": "08_VERIFICATION/biomejs-biome-verification-protocol-empirical-defect-shield-for-biomejs-biome.md",
       "title": "Verification Protocol: Empirical Defect Shield for biomejs/biome",
       "repository": "biomejs/biome",
-      "source_version": "f634a7c6",
-      "content_hash": "24a7d108b52bcb4df3380011409e49cf19d6a6f3fdcf20032678ec8c1c887b70",
+      "source_version": "4f46ea94",
+      "content_hash": "647d8f19250552f3d4a84bfec46f0a01ee633fa6d540beab1697967f0586a663",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:00:02.512Z"
+      "persisted_at": "2026-12-17T14:33:17.525Z"
     },
     "rule-8497": {
       "learning_id": "rule-8497",
@@ -241762,9 +241772,9 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cae8b1dc77f7885e28514b2002e0c26b1b8150e0fd373bcffa419ae2ab8e357",
+      "content_hash": "13a1829e1e23ad572ceb84d2f1fef4c10f5e03576ac0bde6b6424c8c0566df49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T00:00:12.411Z"
+      "persisted_at": "2026-12-17T14:33:28.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-biomejs-biome-learnings",
@@ -241774,9 +241784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for biomejs-biome-learnings",
       "repository": "biomejs-biome-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e98646ebcdbc94832dbb62271d1f168fda59720be8fa9d32bd511d5cd771d82",
+      "content_hash": "2d532ecb318728ec7591584e4db9384698b5731a55c14b377548c13122b37588",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:00:12.685Z"
+      "persisted_at": "2026-12-17T14:33:29.188Z"
     },
     "candidate_directive-deps-bump-aiohttp": {
       "item_id": "candidate_directive-deps-bump-aiohttp",
@@ -254156,9 +254166,9 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "a8da7a7b85f66c5dcbd148fd2a1a12adf57d903b52ee5641f5ed76da785422b1",
+      "content_hash": "625b5afc242f1cd23e1ca9dea3f2eefc44e42c31d1a5b81dffb6725612125189",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T10:15:57.849Z"
+      "persisted_at": "2026-12-17T14:33:31.037Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-necolas-react-native-web-learn",
@@ -254168,9 +254178,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for necolas-react-native-web-learnings",
       "repository": "necolas-react-native-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "abb8cb99da3ff46a64d54a4c72e26bb867abd1a5f16cf22ce4ef83f0f746460e",
+      "content_hash": "908625e2dffd798caf52659e3935719ef659794f8497a7f32b74f158da2838a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T10:15:58.232Z"
+      "persisted_at": "2026-12-17T14:33:31.405Z"
     },
     "learn-huggingface-autotrust-jev-35b-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
@@ -311742,7 +311752,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
+      "content_hash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
       "dossier_path": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md",
       "promoted_rules": [],
@@ -311751,7 +311761,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:11:09.542Z",
+      "verified_at": "2026-12-17T14:33:13.148Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311768,9 +311778,9 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "repository": "briaai/RMBG-3.0",
       "source_version": "hf-briaai-rmbg-3.0",
-      "content_hash": "3dacdc72f8ee3c331b29df7e8845c2b312f876b8a11c222ad5df51d434dce547",
+      "content_hash": "dcaf6833867ff825af6aac90fa26849bf7d440f0ee29e68ea554937872dd1354",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:11:10.189Z"
+      "persisted_at": "2026-12-17T14:33:13.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-briaai-rmbg-3-0-learnings-core-invariants",
@@ -311780,9 +311790,9 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "repository": "hf-briaai-rmbg-3.0-learnings",
       "source_version": "HEAD",
-      "content_hash": "d6494ad5abe3e0ceb42b7faee7107064215eae280976942b7a5a9e983faa0ea3",
+      "content_hash": "e3cc155e0d6cdc914bc40db2b737c83b91ed162fc64978857bb05cde0b3264bf",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:11:29.650Z"
+      "persisted_at": "2026-12-17T14:33:29.822Z"
     },
     "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race": {
       "item_id": "candidate_directive-hosting-bound-per-neighbor-hosting-adverts-and-close-disconnect-race",
@@ -471611,8 +471621,8 @@
       "slug": "necolas-react-native-web",
       "platform": "github",
       "source_url": "https://github.com/necolas/react-native-web",
-      "source_version": "80872567",
-      "content_hash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
+      "source_version": "60fdb546",
+      "content_hash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
       "dossier_path": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/necolas-react-native-web-learnings.md",
       "promoted_rules": [
@@ -471630,6 +471640,11 @@
           "number": 13663,
           "title": "Stop linting JS files and fix template literal types",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14609,
+          "title": "Add pnpm signoff to sign off each commit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -471637,7 +471652,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T10:10:17.711Z",
+      "verified_at": "2026-12-17T14:33:21.075Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -471653,10 +471668,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "repository": "react/react-native-web",
-      "source_version": "80872567",
-      "content_hash": "5be5ebefa049ae65bdd392802627a57ee9e25629dd88f7f13c60812466536eb6",
+      "source_version": "60fdb546",
+      "content_hash": "49bcbfc8c2dca2a38ee7e2aceabf91ad03c3a3c2452b0f114ada9fba936de991",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T10:10:19.070Z"
+      "persisted_at": "2026-12-17T14:33:22.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-web",
@@ -522302,6 +522317,84 @@
       "content_hash": "11973893347448df5e11bacb7e25de9bab6d67d55f3822f2929563d8efaedb1a",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T14:11:56.519Z"
+    },
+    "rule-14608": {
+      "learning_id": "rule-14608",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14608,
+      "title": "add useGithubActionsWorkflowName",
+      "source_url": "https://github.com/biomejs/biome",
+      "source_version": "4f46ea94",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:33:16.200Z"
+    },
+    "candidate_directive-add-usegithubactionsworkflowname": {
+      "item_id": "candidate_directive-add-usegithubactionsworkflowname",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T83Z-add-usegithubactionsworkflowname.md",
+      "title": "add useGithubActionsWorkflowName",
+      "repository": "biomejs-biome-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00b9b579cb037be2c1ee507af5de08ccae3207e888688f7a8e06dcd4e371265c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T14:33:28.656Z"
+    },
+    "rule-14609": {
+      "learning_id": "rule-14609",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14609,
+      "title": "Add pnpm signoff to sign off each commit",
+      "source_url": "https://github.com/necolas/react-native-web",
+      "source_version": "60fdb546",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:33:21.075Z"
+    },
+    "candidate_directive-add-pnpm-signoff-to-sign-off-each-commit": {
+      "item_id": "candidate_directive-add-pnpm-signoff-to-sign-off-each-commit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T9QW-add-pnpm-signoff-to-sign-off-each-commit.md",
+      "title": "Add pnpm signoff to sign off each commit",
+      "repository": "necolas-react-native-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b2c13b4d0c038ada70ae3897b295a5c75edcde52e23e16be8a9a9395705dd744",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T14:33:30.777Z"
+    },
+    "rule-14610": {
+      "learning_id": "rule-14610",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14610,
+      "title": "A FIXME about early eval filesystem functions",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "c621f44b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:33:22.733Z"
+    },
+    "candidate_directive-a-fixme-about-early-eval-filesystem-functions": {
+      "item_id": "candidate_directive-a-fixme-about-early-eval-filesystem-functions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T41I-a-fixme-about-early-eval-filesystem-functions.md",
+      "title": "A FIXME about early eval filesystem functions",
+      "repository": "opentofu/opentofu",
+      "source_version": "c621f44b",
+      "content_hash": "da7e5f64580e779e0104adaee2a7a00728ba16043dcdd89d1270f892a0f67a7c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T14:33:23.383Z"
     }
   },
   "ai-builder-brain": {

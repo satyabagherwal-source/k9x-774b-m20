@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-ZXKV",
-    "timestamp": "2026-12-15T19:43:16.927Z",
-    "repository": "beclab/Olares",
-    "learningId": "learn-github-beclab-olares",
-    "contentHash": "3cd3ab19fb841336aa607ed82380f5f1185d02735f2db8f2dd527e4bdee3f247",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-ETHO",
-    "timestamp": "2026-12-15T19:54:51.468Z",
-    "repository": "restatedev/restate",
-    "learningId": "learn-github-restatedev-restate",
-    "contentHash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-EWQK",
-    "timestamp": "2026-12-15T19:54:55.677Z",
-    "repository": "sozercan/kaset",
-    "learningId": "learn-github-sozercan-kaset",
-    "contentHash": "b3b305e9503ab2b28b7af354287cc42ccbbd57f15f08c085dc7c79d3ce438491",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-F0RP",
-    "timestamp": "2026-12-15T19:55:00.901Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "9ed0fdca9a5e0113c750558f45c65cbade4d66f9abe526156637ecaa257b2ae8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-F3KI",
     "timestamp": "2026-12-15T19:55:04.530Z",
     "repository": "t8y2/dbx",
@@ -7490,6 +7430,66 @@
     "repository": "projectdiscovery/nuclei",
     "learningId": "learn-github-projectdiscovery-nuclei",
     "contentHash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-SWF4",
+    "timestamp": "2026-12-17T14:33:13.504Z",
+    "repository": "briaai/RMBG-3.0",
+    "learningId": "learn-huggingface-briaai-rmbg-3-0",
+    "contentHash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-SYQC",
+    "timestamp": "2026-12-17T14:33:16.500Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-T2JP",
+    "timestamp": "2026-12-17T14:33:21.445Z",
+    "repository": "react/react-native-web",
+    "learningId": "learn-github-react-react-native-web",
+    "contentHash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-T3SF",
+    "timestamp": "2026-12-17T14:33:23.055Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

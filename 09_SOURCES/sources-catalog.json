@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "b606da9f",
+    "sourceVersion": "c621f44b",
     "license": "MPL-2.0",
-    "contentHash": "9d7fbffc1ccfb186b4a8f9db0f16b903e5a670a70aed304be42e0b490a794fdf",
-    "lastHarvestedAt": "2026-12-16T09:47:09.035Z",
+    "contentHash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
+    "lastHarvestedAt": "2026-12-17T14:33:23.059Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -7123,10 +7123,10 @@
     "repository": "react/react-native-web",
     "platform": "github",
     "sourceUrl": "https://github.com/necolas/react-native-web",
-    "sourceVersion": "80872567",
+    "sourceVersion": "60fdb546",
     "license": "MIT",
-    "contentHash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
-    "lastHarvestedAt": "2026-12-12T10:10:18.149Z",
+    "contentHash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
+    "lastHarvestedAt": "2026-12-17T14:33:21.449Z",
     "learningId": "learn-github-react-react-native-web"
   },
   "zvec-ai-zvec-grep": {
@@ -7643,10 +7643,10 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "f634a7c6",
+    "sourceVersion": "4f46ea94",
     "license": "Apache-2.0",
-    "contentHash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
-    "lastHarvestedAt": "2026-12-16T00:00:01.597Z",
+    "contentHash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
+    "lastHarvestedAt": "2026-12-17T14:33:16.505Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
@@ -12895,8 +12895,8 @@
     "sourceUrl": "https://huggingface.co/briaai/RMBG-3.0",
     "sourceVersion": "hf-briaai-rmbg-3.0",
     "license": "Open-Source",
-    "contentHash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
-    "lastHarvestedAt": "2026-12-09T07:11:09.889Z",
+    "contentHash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+    "lastHarvestedAt": "2026-12-17T14:33:13.508Z",
     "learningId": "learn-huggingface-briaai-rmbg-3-0"
   },
   "hf-huggingfacetb-smolvlm2-256m-video-instruct": {

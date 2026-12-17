@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T14:11:56.980Z",
+  "last_updated": "2026-12-17T14:33:31.037Z",
   "total_records": 4300,
   "domains": {
     "A": {
@@ -12611,8 +12611,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "3b6fe32e6dd275fcd1cc1557f4f5435bfb5153c0862853aa59279f7e688b4ca3",
-      "created_at": "2026-12-16T09:47:09.692Z"
+      "content_hash": "976ed641728714d316b3c85bde512ab8431998ac20e3a45bbcf941bdede1a6fc",
+      "created_at": "2026-12-17T14:33:23.702Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -18315,8 +18315,8 @@
       "title": "Architecture Intelligence: biomejs/biome Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-architecture-intelligence-biomejs-biome-core-invariants.md",
       "repository": "biomejs/biome",
-      "content_hash": "98ddbb2d2f23f68aab46f31c67320fec6ff001e2c6ca4b5e9f91bc34bae3858e",
-      "created_at": "2026-12-16T00:00:02.237Z"
+      "content_hash": "48754c5d29196b3459f9ee7e679520f8f81b69ee25c846cb5fe35f952e8c8eac",
+      "created_at": "2026-12-17T14:33:17.167Z"
     },
     "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apple-foundationdb-core-invariants",
@@ -18375,8 +18375,8 @@
       "title": "Architecture Intelligence: biomejs-biome-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-biomejs-biome-learnings-architecture-intelligence-biomejs-biome-learnings-core-i.md",
       "repository": "biomejs-biome-learnings",
-      "content_hash": "3cae8b1dc77f7885e28514b2002e0c26b1b8150e0fd373bcffa419ae2ab8e357",
-      "created_at": "2026-12-16T00:00:12.411Z"
+      "content_hash": "13a1829e1e23ad572ceb84d2f1fef4c10f5e03576ac0bde6b6424c8c0566df49",
+      "created_at": "2026-12-17T14:33:28.937Z"
     },
     "DOM-L-817D65B4": {
       "record_id": "DOM-L-817D65B4",
@@ -21028,8 +21028,8 @@
       "title": "Technical Construction Intelligence: necolas-react-native-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-learnings-technical-construction-intelligence-necolas-r.md",
       "repository": "necolas-react-native-web-learnings",
-      "content_hash": "a8da7a7b85f66c5dcbd148fd2a1a12adf57d903b52ee5641f5ed76da785422b1",
-      "created_at": "2026-12-12T10:15:57.849Z"
+      "content_hash": "625b5afc242f1cd23e1ca9dea3f2eefc44e42c31d1a5b81dffb6725612125189",
+      "created_at": "2026-12-17T14:33:31.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-35b-nvfp4-core-i",
@@ -33762,8 +33762,8 @@
       "title": "Research & Knowledge Intelligence: briaai/RMBG-3.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-research-knowledge-intelligence-briaai-rmbg-3-0-core-invarian.md",
       "repository": "briaai/RMBG-3.0",
-      "content_hash": "3dacdc72f8ee3c331b29df7e8845c2b312f876b8a11c222ad5df51d434dce547",
-      "created_at": "2026-12-09T07:11:10.189Z"
+      "content_hash": "dcaf6833867ff825af6aac90fa26849bf7d440f0ee29e68ea554937872dd1354",
+      "created_at": "2026-12-17T14:33:13.905Z"
     },
     "DOM-D-EE4276B2": {
       "record_id": "DOM-D-EE4276B2",
@@ -33813,8 +33813,8 @@
       "title": "Research & Knowledge Intelligence: hf-briaai-rmbg-3.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-briaai-rmbg-3-0-learnings-research-knowledge-intelligence-hf-briaai-rmbg-3-0-.md",
       "repository": "hf-briaai-rmbg-3.0-learnings",
-      "content_hash": "d6494ad5abe3e0ceb42b7faee7107064215eae280976942b7a5a9e983faa0ea3",
-      "created_at": "2026-12-09T07:11:29.650Z"
+      "content_hash": "e3cc155e0d6cdc914bc40db2b737c83b91ed162fc64978857bb05cde0b3264bf",
+      "created_at": "2026-12-17T14:33:29.822Z"
     },
     "DOM-L-902F756C": {
       "record_id": "DOM-L-902F756C",
@@ -66341,8 +66341,8 @@
       "title": "Technical Construction Intelligence: react/react-native-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-necolas-react-native-web-technical-construction-intelligence-react-react-native-.md",
       "repository": "react/react-native-web",
-      "content_hash": "5be5ebefa049ae65bdd392802627a57ee9e25629dd88f7f13c60812466536eb6",
-      "created_at": "2026-12-12T10:10:19.070Z"
+      "content_hash": "49bcbfc8c2dca2a38ee7e2aceabf91ad03c3a3c2452b0f114ada9fba936de991",
+      "created_at": "2026-12-17T14:33:22.056Z"
     },
     "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-insertkoinio-koin-core-invariants",

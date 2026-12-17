@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T14:11:47.052Z",
+  "last_updated": "2026-12-17T14:33:23.070Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "9d7fbffc1ccfb186b4a8f9db0f16b903e5a670a70aed304be42e0b490a794fdf",
-      "verified_at": "2026-12-16T09:47:09.044Z",
+      "content_hash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
+      "verified_at": "2026-12-17T14:33:23.069Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:47:09.044Z"
+      "last_updated": "2026-12-17T14:33:23.069Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "b94a12fee8284d2089978c6074377b4e40b552f44ecc33cff62671aa951c40a9",
-      "verified_at": "2026-12-16T00:00:01.606Z",
+      "content_hash": "ca20780a92f10cab4ecc1e04114cd2baefd8f0c94f130c682a15f195c41c018e",
+      "verified_at": "2026-12-17T14:33:16.513Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:00:01.606Z"
+      "last_updated": "2026-12-17T14:33:16.513Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -19431,14 +19431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-briaai-rmbg-3-0",
-      "content_hash": "c44d9e713208f97d4f20efc29374a2c62a80c571d11828432e32fe01795ceed7",
-      "verified_at": "2026-12-09T07:11:09.899Z",
+      "content_hash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+      "verified_at": "2026-12-17T14:33:13.525Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:11:09.899Z"
+      "last_updated": "2026-12-17T14:33:13.525Z"
     },
     "HuggingFaceTB/SmolVLM2-256M-Video-Instruct": {
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
@@ -22086,14 +22086,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native-web",
-      "content_hash": "f5c879029033d718f4e580cf80ef66565e883f519c802a5135ac3a8d9a7e26f2",
-      "verified_at": "2026-12-12T10:10:18.163Z",
+      "content_hash": "b53729ce690d3f46303ff403da56497f7b434e37dc0427eb7e9d533296dbdc4a",
+      "verified_at": "2026-12-17T14:33:21.457Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:10:18.163Z"
+      "last_updated": "2026-12-17T14:33:21.457Z"
     },
     "1Password/typeshare": {
       "repository": "1Password/typeshare",

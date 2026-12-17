@@ -19773,3 +19773,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-17T14:11:34.624Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `f8fdcac4` | Multi-dimensional audit evidence | 2026-12-17T14:11:37.354Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `9af48519` | Multi-dimensional audit evidence | 2026-12-17T14:11:47.038Z |
+| `learn-huggingface-briaai-rmbg-3-0` | `https://huggingface.co/briaai/RMBG-3.0` | `hf-briaai-` | Multi-dimensional audit evidence | 2026-12-17T14:33:13.508Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `4f46ea94` | Multi-dimensional audit evidence | 2026-12-17T14:33:16.505Z |
+| `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `60fdb546` | Multi-dimensional audit evidence | 2026-12-17T14:33:21.449Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `c621f44b` | Multi-dimensional audit evidence | 2026-12-17T14:33:23.059Z |

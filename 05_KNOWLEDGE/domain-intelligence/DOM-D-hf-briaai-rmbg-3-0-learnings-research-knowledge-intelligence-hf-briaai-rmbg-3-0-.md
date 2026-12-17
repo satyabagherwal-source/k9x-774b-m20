@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T07:11:29.496Z",
+  "timestamp": "2026-12-17T14:33:29.681Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-briaai-rmbg-3.0-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-briaai-rmbg-3.0-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T07:11:29.496Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T14:33:29.681Z`  
 > **Learning ID**: `LEARN-EVO-hf-briaai-rmbg-3.0-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-briaai-rm`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T07:11:09.150Z  
+> **Timestamp**: 2026-12-17T14:33:12.751Z  
 > **Learning ID**: `learn-huggingface-briaai-rmbg-3-0`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/briaai/RMBG-3.0](https://huggingface.co/briaai/RMBG-3.0))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T07:11:09.040Z  
+> **Harvest Timestamp**: 2026-12-17T14:33:12.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-segmentation
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 884 downloads | 230 likes
+- **Stars / Engagement**: 1035 downloads | 241 likes
 
 ---
 

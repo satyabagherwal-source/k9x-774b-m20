@@ -19740,3 +19740,7 @@
 | `CYCLE-20261217-126X` | `2026-12-17T14:11:34.617Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`764fd887...`) |
 | `CYCLE-20261217-14AQ` | `2026-12-17T14:11:37.346Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14606` | Yes (`6093f193...`) |
 | `CYCLE-20261217-1BRR` | `2026-12-17T14:11:47.031Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14607` | Yes (`78c53cd7...`) |
+| `CYCLE-20261217-SWF4` | `2026-12-17T14:33:13.504Z` | `briaai/RMBG-3.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-briaai-rmbg-3.0-learnings.md` | Yes (`06cdd81f...`) |
+| `CYCLE-20261217-SYQC` | `2026-12-17T14:33:16.500Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14608` | Yes (`ca20780a...`) |
+| `CYCLE-20261217-T2JP` | `2026-12-17T14:33:21.445Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14609` | Yes (`b53729ce...`) |
+| `CYCLE-20261217-T3SF` | `2026-12-17T14:33:23.055Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14610` | Yes (`a87d5eb3...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T14:11:57.798Z",
+  "last_updated": "2026-12-17T14:33:31.669Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -308,7 +308,7 @@
       "staged_for_review": 1
     },
     "necolas-react-native-web-learnings.md": {
-      "processed_at": "2026-12-12T10:15:56.737Z",
+      "processed_at": "2026-12-17T14:33:30.168Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1423,7 +1423,7 @@
       "staged_for_review": 0
     },
     "biomejs-biome-learnings.md": {
-      "processed_at": "2026-12-16T00:00:09.419Z",
+      "processed_at": "2026-12-17T14:33:26.966Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3443,7 +3443,7 @@
       "staged_for_review": 1
     },
     "hf-briaai-rmbg-3.0-learnings.md": {
-      "processed_at": "2026-12-09T07:11:29.302Z",
+      "processed_at": "2026-12-17T14:33:29.443Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4988,7 +4988,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11595,
+  "total_dossiers_evaluated": 11598,
   "total_canonical_promoted": 1042,
-  "total_staged_for_review": 8613
+  "total_staged_for_review": 8615
 }

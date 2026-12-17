@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source**: github ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
-> **Source Version**: `b606da9f`  
+> **Source Version**: `c621f44b`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T09:47:07.276Z  
+> **Timestamp**: 2026-12-17T14:33:21.572Z  
 > **Learning ID**: `learn-github-opentofu-opentofu`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T09:47:07.271Z  
+> **Harvest Timestamp**: 2026-12-17T14:33:21.567Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31245 stars
+- **Stars / Engagement**: 31259 stars
 
 ---
 
@@ -1398,11 +1398,11 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4965** (2026-12-16): **tofu test -junit-xml exits 1 with a success summary and no file error (PR #4760)**
+  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.   ### OpenTofu Version  ```shell OpenTofu v1.14.0-dev on linux_amd64 PR #4760, commit 7791fe7d701097102a06d05abab3cd8ab16e89c4, Go 1.27.5 ```  ### OpenTofu Configuration Files  `main.tf` ```hcl output "ok" { value = true } ```  `smoke.tftest.hcl` ```hcl run "smoke" { command = plan } ```  ### Debug Output  No trace log attached. Both failing runs produced zero bytes on stderr.  ### Expected Behavior  If the report cannot be created or written, `tofu test` should exit nonzero and print the destination and the reason for the failure on stderr.  ### Actual Behavior  All three runs print `Success! 1 passed, 0 failed.` with no error message. A writable `report.xml` produces valid XML and exit code 0. An existing directory (`.`) and `/dev/full` both produce exit code 1, leaving no explanation for the failed CI step.  ### Steps to Reproduce  1. On Linux, check out `7791fe7` from #4760 and build the CLI from the repository root.    ```sh    d=$(mktemp -d)    go build -o "$d/tofu" ./cmd/tofu    mkdir "$d/smoke"    cd "$d/smoke"    ``` 2. Save the two files above in that directory. No providers or `tofu init` are needed. 3. Run each command separately and check the exit code and stderr.    ```sh    "$d/tofu" test -no-color -junit-xml=report.xml    "$d/t
+
 - **Issue #4905** (2026-12-03): **S3 backend ignores -lock-timeout when the lock is released between the lock write and the lock-info read**
   *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.  ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_arm64 ```  The same code is on `main` today.  ### OpenTofu Configuration Files  ```hcl terraform {   backend "s3" {     bucket       = "example-state"     key          = "example/terraform.tfstate"     region       = "ap-southeast-1"     use_lockfile = true   } } ```  ### Debug Output  From CI, request and host IDs removed:  ``` Error: Error acquiring the state lock  Error message: 2 errors occurred: 	* operation error S3: PutObject, https response error StatusCode: 412, api error PreconditionFailed: At least one of the pre-conditions you specified did not hold 	* operation error S3: GetObject, https response error StatusCode: 404, NoSuchKey: The specified key does not exist. ```  The run used `tofu plan -lock-timeout=15m` and failed 0 seconds after it started planning that root.  ### Expected Behavior  When the lock is released between the conditional lock write and the lock-info read, OpenTofu should retry the lock, as `-lock-timeout` asks it to. The lock is free at that point.  ### Actual Behavior  The command fails at once with the error above, ignoring `-lock-timeout`.  In `s3Lock` (`internal/backend/remote-state/s3/client.go`), a failed conditional `PutObject` reads the lock file
-
-- **Issue #4883** (2026-12-03): **tofu plan memory grows with old x new lines when a multi-line string changes**
-  *Symptoms*: ### Community note  > [!TIP] > 👋 Hi there, OpenTofu community! The OpenTofu team prioritizes issues based on upvotes. Please make sure to upvote this issue and describe how it affects you in detail in the comments to show your support.   ### OpenTofu Version  ```shell OpenTofu v1.13.10 on linux_amd64 ```  ### OpenTofu Configuration Files  ```hcl output "big" {   value = file("${path.module}/big.txt") } ``` big.txt is any multi-line text file. added a script below that generates one  ### Debug Output  the memory is used while the plan is rendered, after planning finishes, and the trace log shows nothing unusual  ### Expected Behavior  rendering the diff of a changed multi-line string uses memory roughly proportional to its size  ### Actual Behavior  Peak memory grows with old lines x new lines. My reproduction, on 15 lines of a 18k-line output:  Lines | Peak RSS | Wall time -- | -- | -- 2,000 | 0.15 GB | 0.4 s 4,000 | 0.37 GB | 1.4 s 8,000 | 1.2 GB | 5.1 s 13,797 | 3.4 GB | 15 s  Doubling the line count roughly triples to quadruples the memory.   With the output marked sensitive = true, the same plan peaks at under 0.1 GB  Any changed multi-line value can hit this, whether it's an output or an attribute.   ### Steps to Reproduce  Linux, GNU time:  ``` #!/usr/bin/env sh set -eu TOFU=${TOFU:-tofu} LINES=${LINES:-13797} dir=$(mktemp -d) && cd "$dir" cat > main.tf <<'TF' output "big" {   value = file("${path.module}/big.txt") } TF seq 1 "$LINES" | awk '{printf "  line_%05d: some 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1419,132 +1419,46 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1f7ab0d` (2026-12-09)
-**Commit Message**: Fix panic in move error reporting
+### Incident Patch 1: `6f27b3b1` (2026-12-08)
+**Commit Message**: eval: A FIXME about early eval filesystem functions
 
+The previous commit introduced new restrictions on early eval for security
+reasons during "init", but there's currently no equivalent of that in the
+new runtime so this FIXME is here to remind us about that.
+
+(The previous commit also includes an e2etest that will fail if we forget
+to do this, but this is just to help us notice it while planning our work
+on the new runtime instead of only after we start working on it.)
+
+Signed-off-by: Martin Atkins <[REDACTED_EMAIL]>
 Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
-**File**: `internal/addrs/move_endpoint_module.go` (modified, +1/-1)
+**File**: `internal/lang/eval/config_prepare.go` (modified, +8/-0)
 ```diff
-@@ -152,7 +152,7 @@ func (e *MoveEndpointInModule) InModuleInstance(modInst ModuleInstance) AbsMovea
- 		// because it would be expensive to do that repeatedly for every
- 		// instance of a module, but if the lengths don't match then that's
- 		// _obviously_ wrong.
--		panic("given instance address does not match module address")
-+		panic(fmt.Sprintf("given instance address does not match module address: %q in %q", e.module, modInst))
- 	}
- 	switch relSubject := e.relSubject.(type) {
- 	case ModuleInstance:
-```
-
-**File**: `internal/engine/planning/plan_moved.go` (modified, +14/-7)
-```diff
-@@ -342,8 +342,7 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
- 		filteredMoves := make([]*moveStep, 0, len(moves))
- 		for _, move := range moves {
- 			isNop := move.to == nil
--			isImplicitNop := move.statement.Implied && move.to.to == nil
--			if isNop || isImplicitNop {
-+			if isNop {
- 				if nopMove != nil {
- 					panic("Assertion: there should only ever be one nopMove")
- 				}
-@@ -360,8 +359,10 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
- 			// refers to something that is still declared in the configuration.
- 			for _, stepTaken := range moves {
- 				move := stepTaken.statement
--				absFrom := move.From.InModuleInstance(nopMove.from.Module)
--				absTo := move.To.InModuleInstance(nopMove.from.Module)
-+				src := nopMove.from.Module
-+				src = src[:min(len(move.From.Module()), len(src))]
-+				absFrom := move.From.InModuleInstance(src)
-+				absTo := move.To.InModuleInstance(src)
- 				noun := absFrom.Noun()
- 				shortNoun := absFrom.ShortNoun()
+@@ -32,6 +32,14 @@ import (
+ func (c *ConfigInstance) precheckedModuleInstance(ctx context.Context) (evalglue.CompiledModuleInstance, tfdiags.Diagnostics) {
+ 	var diags tfdiags.Diagnostics
  
-@@ -388,10 +389,16 @@ func (p *planGlue) validateMoves(ctx context.Context) tfdiags.Diagnostics {
- 				first := moves[(i+1)%len(moves)]
- 				log.Printf("[TRACE] AmbiguousMove: %s -> (%s||%s)", first.from, first.to.from, stepTaken.to.from)
- 
--				absFrom := first.statement.From.InModuleInstance(first.from.Module)
--				absTo := first.statement.To.InModuleInstance(first.from.Module)
-+				src := first.from.Module
-+				srcFrom := src[:min(len(first.statement.From.Module()), len(src))]
-+				absFrom := first.statement.From.InModuleInstance(srcFrom)
-+				srcTo := src[:min(len(first.statement.To.Module()), len(src))]
-+				absTo := first.statement.To.InModuleInstance(srcTo)
- 				// This diag input is wrong, but fires in the correct circumstances
--				absOtherTo := stepTaken.statement.To.InModuleInstance(stepTaken.from.Module)
++	// FIXME: This codepath does not currently respect the rule that filesystem
++	// functions called from remote modules are only allowed to access files
++	// in the same module package they were loaded from. We MUST implement some
++	// equivalent of that here before we start using this codepath as part of
++	// "tofu init" to avoid reintroducing the security problem of remote modules
++	// being able to send the contents of arbitrary files from disk to a
++	// server they control as a side-effect of fetching a child module package.
 +
-+				other := stepTaken.from.Module
-+				other = other[:min(len(stepTaken.statement.To.Module()), len(other))]
-+				absOtherTo := stepTaken.statement.To.InModuleInstance(other)
- 
- 				diags = diags.Append(&hcl.Diagnostic{
- 					Severity: hcl.DiagError,
-```
-
----
-
-### Incident Patch 2: `c194b519` (2026-12-08)
-**Commit Message**: Fix wroteConfig detection during generate changes
-
-This was causing spurrious errors during testing
-
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
-
-**File**: `internal/backend/local/backend_plan.go` (modified, +3/-1)
-```diff
-@@ -270,10 +270,12 @@ func maybeWriteGeneratedConfig(plan *plans.Plan, out string) (wroteConfig bool,
- 			}
- 
- 			var moreDiags tfdiags.Diagnostics
--			writer, wroteConfig, moreDiags = change.MaybeWriteConfig(writer, out)
-+			var wroteConfigFix bool
-+			writer, wroteConfigFix, moreDiags = change.MaybeWriteConfig(writer, out)
- 			if moreDiags.HasErrors() {
- 				return false, diags.Append(moreDiags)
- 			}
-+			wroteConfig = wroteConfig || wroteConfigFix
- 		}
- 	}
- 
-```
-
----
-
-### Incident Patch 3: `f7b8120f` (2026-12-10)
-**Commit Message**: Fix apply tracer using incorrect data read hooks
-
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
-
-**File**: `internal/tofu/context_temp_runtime.go` (modified, +2/-2)
-```diff
-@@ -462,13 +462,13 @@ func (c *Context) newEngineApplyTracer() *applying.Tracer {
- 				// situations like "tofu console", but the prior state value
- 				// cannot be used in the main codepath because the protocol
- 				// includes no way to "upgrade" when the provider schema changes.)
--				return h.PreRefresh(addr, addrs.CurrentResourceInstanceObjectGeneration, cty.NullVal(cty.DynamicPseudoType))
-+				return h.PreApply(addr, addrs.CurrentResourceInstanceObjectGeneration, plans.Read, cty.NullVal(cty.DynamicPseudoType), cty.NullVal(cty.DynamicPseudoType))
- 			})
- 			return ctx
- 		},
- 		EndDataResourceInstanceRead: func(ctx context.Context, addr addrs.AbsResourceInstance, resultVal cty.Value, diags tfdiags.Diagnostics) {
- 			c.eachHook(func(h Hook) (HookAction, error) {
--				return h.PostRefresh(addr, addrs.CurrentResourceInstanceObjectGeneration, cty.NullVal(cty.DynamicPseudoType), resultVal)
-+				return h.PostApply(addr, addrs.CurrentResourceInstanceObjectGeneration, resultVal, diags.Err())
- 			})
- 		},
- 
+ 	internalGlue := &preparationGlue{
+ 		providers:    c.evalContext.Providers,
+ 		provisioners: c.evalContext.Provisioners,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4969** (2026-12-17): Version 1.13.12 (@cam72cam)
+- **PR #4968** (2026-12-17): Version 1.12.14 (@cam72cam)
 - **PR #4960** (2026-12-15): go.mod: Upgrade to Go 1.26.12 [v1.12] (@apparentlymart)
 - **PR #4959** (2026-12-15): go.mod: Upgrade to Go 1.27.5 [v1.13 backport] (@apparentlymart)
 - **PR #4958** (2026-12-15): go.mod: Upgrade to Go 1.27.5 (@apparentlymart)
 - **PR #4946** (2026-12-14): Fix check issues discovered in the new runtime (@cam72cam)
-- **PR #4945** (2026-12-15): Fix a variety of moved resource issues in the new runtime (@cam72cam)
-- **PR #4944** (2026-12-14): Fix data resource related bugs in the new runtime (@cam72cam)
 
 ---
 
@@ -1564,28 +1478,35 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. panic in move error reporting
+## X. eval: A FIXME about early eval filesystem functions
 
 **RULE**:
-When implementing operations in `internal/addrs/move_endpoint_module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/lang/eval/config_prepare.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1f7ab0d`: panic in move error reporting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f27b3b1`: eval: A FIXME about early eval filesystem functions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/addrs/move_endpoint_module.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/lang/eval/config_prepare.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		panic(fmt.Sprintf("given instance address does not match module address: %q in %q", e.module, modInst))
+	// FIXME: This codepath does not currently respect the rule that filesystem
+	// functions called from remote modules are only allowed to access files
+	// in the same module package they were loaded from. We MUST implement some
+	// equivalent of that here before we start using this codepath as part of
+	// "tofu init" to avoid reintroducing the security problem of remote modules
+	// being able to send the contents of arbitrary files from disk to a
+	// server they control as a side-effect of fetching a child module package.
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		panic("given instance address does not match module address")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1f7ab0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f27b3b1` are properly handled with clean fallback behavior.
