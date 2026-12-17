@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-02DS",
-    "timestamp": "2026-12-15T06:11:34.288Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "6dc4bea77f186da4ce2ffc48204fc26d738bd53c0ef454f72101c0bcd2116bd1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-GRQI",
     "timestamp": "2026-12-15T06:24:33.642Z",
     "repository": "ydb-platform/ydb",
@@ -7492,6 +7477,21 @@
     "contentHash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-NGCN",
+    "timestamp": "2026-12-17T03:17:08.615Z",
+    "repository": "Scantist/GLM-5.3-SLIM-GGUF",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

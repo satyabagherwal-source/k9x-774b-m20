@@ -12215,8 +12215,8 @@
     "sourceUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
     "sourceVersion": "hf-scantist-glm-5.3-slim-gguf",
     "license": "Open-Source",
-    "contentHash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
-    "lastHarvestedAt": "2026-12-08T23:06:10.391Z",
+    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
+    "lastHarvestedAt": "2026-12-17T03:17:08.621Z",
     "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf"
   },
   "wquguru-cicada": {

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T03:05:34.173Z",
-    "lastVerified": "2026-12-17T03:05:34.173Z",
+    "lastChecked": "2026-12-17T03:17:20.162Z",
+    "lastVerified": "2026-12-17T03:17:20.162Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T02:18:43.313Z",
-    "lastVerified": "2026-12-17T02:18:43.313Z",
+    "lastChecked": "2026-12-17T03:17:20.155Z",
+    "lastVerified": "2026-12-17T03:17:20.155Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d9aa1d6a"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -988,8 +989,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T21:01:04.228Z",
-    "lastVerified": "2026-12-16T21:01:04.228Z",
+    "lastChecked": "2026-12-17T03:17:15.192Z",
+    "lastVerified": "2026-12-17T03:17:15.192Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -2178,9 +2179,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-15T22:03:41.155Z",
+    "lastChecked": "2026-12-17T03:17:17.688Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-15T22:03:41.155Z"
+    "lastVerified": "2026-12-17T03:17:17.688Z"
   },
   "tach-org-tach": {
     "name": "tach",
@@ -4227,9 +4228,9 @@
   "kubeshop-botkube": {
     "name": "botkube",
     "officialUrl": "https://github.com/kubeshop/botkube",
-    "lastChecked": "2026-12-16T00:25:21.043Z",
+    "lastChecked": "2026-12-17T03:17:12.662Z",
     "revisionIdentifier": "ee94e191",
-    "lastVerified": "2026-12-16T00:25:21.043Z"
+    "lastVerified": "2026-12-17T03:17:12.662Z"
   },
   "materializeinc-materialize": {
     "name": "MaterializeInc/materialize",
@@ -4602,9 +4603,9 @@
   "ivpusic-react-native-image-crop-picker": {
     "name": "react-native-image-crop-picker",
     "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
-    "lastChecked": "2026-12-13T21:35:18.952Z",
+    "lastChecked": "2026-12-17T03:17:10.320Z",
     "revisionIdentifier": "a18a50d4",
-    "lastVerified": "2026-12-13T21:35:18.952Z"
+    "lastVerified": "2026-12-17T03:17:10.320Z"
   },
   "vinceanalytics-vince": {
     "name": "vince",
@@ -5421,9 +5422,9 @@
   "gotham-rs-gotham": {
     "name": "gotham",
     "officialUrl": "https://github.com/gotham-rs/gotham",
-    "lastChecked": "2026-12-15T12:41:56.298Z",
+    "lastChecked": "2026-12-17T03:17:05.177Z",
     "revisionIdentifier": "53fe844b",
-    "lastVerified": "2026-12-15T12:41:56.298Z"
+    "lastVerified": "2026-12-17T03:17:05.177Z"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
     "name": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -13735,6 +13736,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
     "contentHash": "000dfdbd343c218c844290c8b47b45eb65b714572c75e1dc6d49c687f11ee802",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-scantist-glm-5.3-slim-gguf": {
+    "name": "Scantist/GLM-5.3-SLIM-GGUF",
+    "officialUrl": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T03:17:07.710Z",
+    "lastVerified": "2026-12-17T03:17:07.710Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
+    "contentHash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

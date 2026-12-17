@@ -19612,3 +19612,4 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T02:50:24.472Z` | `software-mansion-react-native-gesture-handler` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-18B574FD` [Domain H] | Yes (`f5882795...`) |
 | `CYCLE-20261217-8C5J` | `2026-12-17T03:05:23.335Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`000dfdbd...`) |
 | `CYCLE-20261217-8E35` | `2026-12-17T03:05:25.841Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14522` | Yes (`89f5e370...`) |
+| `CYCLE-20261217-NGCN` | `2026-12-17T03:17:08.615Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`3e03f13a...`) |

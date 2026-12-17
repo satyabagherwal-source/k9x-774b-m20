@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T03:05:38.497Z",
+  "last_updated": "2026-12-17T03:17:23.865Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "12d95397e8a0122a0750eb93d70fb62a7ef12282c3562a6f09fe38ef4f2cdcf4",
+      "content_hash": "51e97250e6ac56ac56d3846543db5c96c4b02c2b951865e348b67d01fc51bc3e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:05:38.497Z"
+      "persisted_at": "2026-12-17T03:17:23.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113727,9 +113727,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "85cf0f30d26ea6948d4157df2ed7cc94a1cc32620e328ec7971468ccb2d6dad4",
+      "content_hash": "57308394226af847a8c76ca425209db5f6b69dc0a31db7d2393521640ba898e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T01:37:30.854Z"
+      "persisted_at": "2026-12-17T03:17:22.126Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2ea29f55e1ff2ac412c26043c826f3b9b87dce5052449a75523f6be2d409f92",
+      "content_hash": "64fbabe45db1ddba42d8edfaf2f5792369d55ea2159c99fa13b84431581186da",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T01:37:31.199Z"
+      "persisted_at": "2026-12-17T03:17:22.447Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -225465,7 +225465,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "8375a4e75ebc6bdabff8144121e9f8a08fc79ee9bcfe5f106cf8508d3646f3fd",
+      "content_hash": "3e03f13acacbd739b004f5668fcea46c9ffd7fec58cc8ed26d9c40c18c53a243",
       "dossier_path": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md",
       "promoted_rules": [],
@@ -225474,7 +225474,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:06:10.048Z",
+      "verified_at": "2026-12-17T03:17:08.273Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225491,9 +225491,9 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "source_version": "hf-scantist-glm-5.3-slim-gguf",
-      "content_hash": "918b0d6c1e189704acbdf9cf16a2e0ddfeae01a6cc27e8643dace9a7829efdc3",
+      "content_hash": "722cdf8ad870bb1fe6bd3857f6de214b7e3f616afc7313801d773d4d9baed7b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:06:10.693Z"
+      "persisted_at": "2026-12-17T03:17:08.950Z"
     },
     "rule-8413": {
       "learning_id": "rule-8413",
@@ -225529,9 +225529,9 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ff6ed6d34aa66fdef44ed70da146e32fe7050f3a4c8cc3ebc0be62950f66191",
+      "content_hash": "d5ab093f9f9e8f882da37cc276282f80f51ea77615fe7b7ffcba8fcf0b7da9aa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:06:24.177Z"
+      "persisted_at": "2026-12-17T03:17:20.753Z"
     },
     "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-build-tooling-group-across-1-directory-with-2-updates",
@@ -309698,9 +309698,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9808fe9733200169fd8697ae06f0e4c6fddf8608af09e008d32f5e3bd151e4e4",
+      "content_hash": "97cc6245866d5dfabec194f588d0ecce2071f879a5cf885d776fd997b1549da2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T03:05:38.187Z"
+      "persisted_at": "2026-12-17T03:17:23.588Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -495239,13 +495239,13 @@
       "item_id": "candidate_directive-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3BLI-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQJU-deps-pin-vendor-jian-8430e18-for-large-document-render-fixes.md",
       "title": "deps): pin vendor/jian@8430e18 for large-document render fixes",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7615a1fa1b15d804962bed542fbcbeba820c9602672b9a3a5455238c41f912b3",
+      "content_hash": "f10775f698140d658a3a1e25f093b0e11888dab93be2b543c1fab88a83ba5e41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T01:37:30.487Z"
+      "persisted_at": "2026-12-17T03:17:21.834Z"
     },
     "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux": {
       "item_id": "candidate_directive-multiplex-peer-connections-over-a-single-udp-socket-udpmux",
@@ -515405,13 +515405,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8NAD-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NROB-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "66a3fcebe0749411e7ebdc11c7b3970b44928bdd8062e6ad14e80e80b63c53ed",
+      "content_hash": "73fd938624f4fd945d9ce56dc11f7ec79302f13c68f6647bd4b6872597f77069",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T03:05:37.765Z"
+      "persisted_at": "2026-12-17T03:17:23.291Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",

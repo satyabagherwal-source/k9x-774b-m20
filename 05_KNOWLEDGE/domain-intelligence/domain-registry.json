@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T03:05:38.187Z",
+  "last_updated": "2026-12-17T03:17:23.588Z",
   "total_records": 4251,
   "domains": {
     "A": {
@@ -10984,8 +10984,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "85cf0f30d26ea6948d4157df2ed7cc94a1cc32620e328ec7971468ccb2d6dad4",
-      "created_at": "2026-12-17T01:37:30.854Z"
+      "content_hash": "57308394226af847a8c76ca425209db5f6b69dc0a31db7d2393521640ba898e2",
+      "created_at": "2026-12-17T03:17:22.126Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14230,8 +14230,8 @@
       "title": "Research & Knowledge Intelligence: Scantist/GLM-5.3-SLIM-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-research-knowledge-intelligence-scantist-glm-5-3-s.md",
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
-      "content_hash": "918b0d6c1e189704acbdf9cf16a2e0ddfeae01a6cc27e8643dace9a7829efdc3",
-      "created_at": "2026-12-08T23:06:10.693Z"
+      "content_hash": "722cdf8ad870bb1fe6bd3857f6de214b7e3f616afc7313801d773d4d9baed7b3",
+      "created_at": "2026-12-17T03:17:08.950Z"
     },
     "DOM-D-0C0C2CB4": {
       "record_id": "DOM-D-0C0C2CB4",
@@ -14281,8 +14281,8 @@
       "title": "Research & Knowledge Intelligence: hf-scantist-glm-5.3-slim-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-scantist-glm-5-3-slim-gguf-learnings-research-knowledge-intelligence-hf-scant.md",
       "repository": "hf-scantist-glm-5.3-slim-gguf-learnings",
-      "content_hash": "6ff6ed6d34aa66fdef44ed70da146e32fe7050f3a4c8cc3ebc0be62950f66191",
-      "created_at": "2026-12-08T23:06:24.177Z"
+      "content_hash": "d5ab093f9f9e8f882da37cc276282f80f51ea77615fe7b7ffcba8fcf0b7da9aa",
+      "created_at": "2026-12-17T03:17:20.753Z"
     },
     "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-minimaxai-minimax-h3-core-invariants",
@@ -33347,8 +33347,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9808fe9733200169fd8697ae06f0e4c6fddf8608af09e008d32f5e3bd151e4e4",
-      "created_at": "2026-12-17T03:05:38.187Z"
+      "content_hash": "97cc6245866d5dfabec194f588d0ecce2071f879a5cf885d776fd997b1549da2",
+      "created_at": "2026-12-17T03:17:23.588Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
