@@ -19786,3 +19786,6 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `3320937d` | Multi-dimensional audit evidence | 2026-12-17T15:08:00.748Z |
 | `learn-huggingface-akhaliq-minimax-h3-image-character-swap` | `https://huggingface.co/akhaliq/MiniMax-H3-Image-Character-Swap` | `hf-akhaliq` | Multi-dimensional audit evidence | 2026-12-17T15:10:08.768Z |
 | `learn-dom-b-485e4449` | `project://hf-akhaliq-minimax-h3-image-character-swap` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-akhaliq-minimax-h3-image-character-swap-learnings.md` | 2026-12-17T15:10:52.531Z |
+| `learn-huggingface-inworld-voice-isolator` | `https://huggingface.co/inworld/voice-isolator` | `hf-inworld` | Multi-dimensional audit evidence | 2026-12-17T15:27:11.160Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `63e79f09` | Multi-dimensional audit evidence | 2026-12-17T15:27:14.697Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `5ef734f1` | Multi-dimensional audit evidence | 2026-12-17T15:27:22.197Z |

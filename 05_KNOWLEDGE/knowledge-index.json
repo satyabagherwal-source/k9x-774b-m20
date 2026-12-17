@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T15:10:58.468Z",
+  "last_updated": "2026-12-17T15:27:35.007Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37301,
+  "total_items": 37307,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218772,8 +218772,8 @@
       "slug": "k3s-io-k3s",
       "platform": "github",
       "source_url": "https://github.com/k3s-io/k3s",
-      "source_version": "ba784a6f",
-      "content_hash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
+      "source_version": "5ef734f1",
+      "content_hash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
       "dossier_path": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
       "promoted_rules": [
@@ -218841,6 +218841,11 @@
           "number": 14396,
           "title": "fix grammar typos in ADRs and release notes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14619,
+          "title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218848,7 +218853,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:58:50.423Z",
+      "verified_at": "2026-12-17T15:27:21.723Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218902,10 +218907,10 @@
       "relative_path": "08_VERIFICATION/k3s-io-k3s-verification-protocol-empirical-defect-shield-for-k3s-io-k3s.md",
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io/k3s",
       "repository": "k3s-io/k3s",
-      "source_version": "ba784a6f",
-      "content_hash": "60990078911b67a8a5ea78e4655322bf997822cb497ff72c333ddf21d72b3f65",
+      "source_version": "5ef734f1",
+      "content_hash": "6eba9fa59df4c3c4a60f6ed2e6a1f70b0a85e2eb0fdc4f33c8d0e1dc8b4de894",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:58:52.075Z"
+      "persisted_at": "2026-12-17T15:27:23.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-bert-bert-base-uncased-learnings-core-",
@@ -218987,9 +218992,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for k3s-io-k3s-learnings",
       "repository": "k3s-io-k3s-learnings",
       "source_version": "HEAD",
-      "content_hash": "d17407c866da35a943c5bf47bfe958400fd8fd4d9bc94416db479c8eedd94136",
+      "content_hash": "81b32b241f1d7fe53475f87c9f67bbfc5bb4632e0b60dcf65672ada27fafbcc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:59:44.888Z"
+      "persisted_at": "2026-12-17T15:27:35.007Z"
     },
     "learn-huggingface-baai-bge-m3": {
       "learning_id": "learn-huggingface-baai-bge-m3",
@@ -243299,8 +243304,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "b3347b3b",
-      "content_hash": "0b0512793e4192e65bb6307fa0cf4783215c20c90e615a0f88dccd4b76cc77b0",
+      "source_version": "63e79f09",
+      "content_hash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -243403,6 +243408,11 @@
           "number": 14262,
           "title": "Use GitHub OIDC for PR security reviews",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14618,
+          "title": "unresolved deltas in PR security review checkouts",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243410,7 +243420,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T00:38:49.237Z",
+      "verified_at": "2026-12-17T15:27:14.231Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243464,10 +243474,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "b3347b3b",
-      "content_hash": "3079f57e064ea39966f9f0feebe2912f0745b84f96cfe972dd7a49d6d008d09e",
+      "source_version": "63e79f09",
+      "content_hash": "301c962d7887e69f59ed3dc2ec3a9a6ecd115df73895668064d48090d858699e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:38:51.053Z"
+      "persisted_at": "2026-12-17T15:27:15.970Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -243582,9 +243592,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "028a82b49233cb3d15498119a216a38d1074bc46945da9dae49e628007380c90",
+      "content_hash": "89d82507cd92778f6b222f2fb389ac70c4882672b5be6fdb4774c322cdbc850f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:39:00.097Z"
+      "persisted_at": "2026-12-17T15:27:30.239Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -274082,10 +274092,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "b3347b3b",
-      "content_hash": "5daf4172719bf5d6da278b5a9749bf15f6f913d56d74e77dff117e8b88abd6fa",
+      "source_version": "63e79f09",
+      "content_hash": "613572544d27e3f400a6ff1fcbeeef85f6c1bf1e6d26098a68f19dc3a1e8c3f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:38:50.681Z"
+      "persisted_at": "2026-12-17T15:27:15.561Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -274095,9 +274105,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1ba30f10a17de1b0c51794f00631f90f9771fbde355c413cd4b6700245bc37c",
+      "content_hash": "5f2cd8e2afcaf164cca1fd03183cd84b307a7a52261b2046f776e01dac1840ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:38:59.736Z"
+      "persisted_at": "2026-12-17T15:27:29.909Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -315445,7 +315455,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
+      "content_hash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
       "dossier_path": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md",
       "promoted_rules": [],
@@ -315454,7 +315464,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:45:54.902Z",
+      "verified_at": "2026-12-17T15:27:10.646Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -315471,9 +315481,9 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "repository": "inworld/voice-isolator",
       "source_version": "hf-inworld-voice-isolator",
-      "content_hash": "6f503c3806997bfb459976a9e66622d8c6d3ec9d2df64a43f3a600b9b38071cb",
+      "content_hash": "51d95d8df06c71ca8e90d7fc097115d227a1286a76005f57876d4a00c88a1bbd",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:45:55.516Z"
+      "persisted_at": "2026-12-17T15:27:11.605Z"
     },
     "rule-9327": {
       "learning_id": "rule-9327",
@@ -315535,9 +315545,9 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "repository": "hf-inworld-voice-isolator-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c7787b27e5ff72e4d358c69b8c4b20c065f9eb8ea606a8ba0c7c75fd579d663",
+      "content_hash": "e5e1519c28e769e6287f60ca79e3f265a005b277d3830570e50c046e475ec1f6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:46:12.156Z"
+      "persisted_at": "2026-12-17T15:27:31.023Z"
     },
     "candidate_directive-fix-typos": {
       "item_id": "candidate_directive-fix-typos",
@@ -522719,6 +522729,82 @@
       "content_hash": "e8b172b7abc69bb736b2e400a2faf5cfa197c0053c783ff0621b8d6045d6b761",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T15:10:57.654Z"
+    },
+    "rule-14618": {
+      "learning_id": "rule-14618",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14618,
+      "title": "unresolved deltas in PR security review checkouts",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "63e79f09",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:27:14.231Z"
+    },
+    "candidate_directive-unresolved-deltas-in-pr-security-review-checkouts": {
+      "item_id": "candidate_directive-unresolved-deltas-in-pr-security-review-checkouts",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QOS5-unresolved-deltas-in-pr-security-review-checkouts.md",
+      "title": "unresolved deltas in PR security review checkouts",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "783ac191134bd5b85fcd36c5663dd71f48ee84c8294eb26ddb3ee3b6384d3624",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T15:27:29.527Z"
+    },
+    "rule-14619": {
+      "learning_id": "rule-14619",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14619,
+      "title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
+      "source_url": "https://github.com/k3s-io/k3s",
+      "source_version": "5ef734f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T15:27:21.723Z"
+    },
+    "candidate_directive-build-deps-bump-the-action-deps-group-across-1-directory-with-12-updates": {
+      "item_id": "candidate_directive-build-deps-bump-the-action-deps-group-across-1-directory-with-12-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSFD-build-deps-bump-the-action-deps-group-across-1-directory-with-12-updates.md",
+      "title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c58d6022f57331b541c16541dac2dcd78adf1764e0145459af456a0117c62cd",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-17T15:27:34.250Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-k3s-io-k3s-deployment-operations-intelligence-k3s-io-k3s-core-invariants.md",
+      "title": "Deployment & Operations Intelligence: k3s-io/k3s Core Invariants",
+      "repository": "k3s-io/k3s",
+      "source_version": "5ef734f1",
+      "content_hash": "bdc201c7704be48a0fa31e20fdf6d0006507dffbae8966afadbeac6fb7c1119f",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-17T15:27:23.037Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants": {
+      "item_id": "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-k3s-io-k3s-learnings-deployment-operations-intelligence-k3s-io-k3s-learnings-cor.md",
+      "title": "Deployment & Operations Intelligence: k3s-io-k3s-learnings Core Invariants",
+      "repository": "k3s-io-k3s-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2ae7d73985d46fe1276852128f7d9a5a0e9d5a8a565d4d82edc09fad6431962a",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-17T15:27:34.672Z"
     }
   },
   "ai-builder-brain": {

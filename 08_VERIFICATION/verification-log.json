@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-FXKI",
-    "timestamp": "2026-12-15T20:51:42.642Z",
-    "repository": "mikelikesdesign/SwiftUI-experiments",
-    "learningId": "learn-github-mikelikesdesign-swiftui-experiments",
-    "contentHash": "0ad901a461c270ef03a3d0644b80d95b81016613242b44baab3f592fef344bd1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-FZ46",
-    "timestamp": "2026-12-15T20:51:44.646Z",
-    "repository": "kumahq/kuma",
-    "learningId": "learn-github-kumahq-kuma",
-    "contentHash": "4ea960f76440103becdfea7b48ae47ab8e16f4243a105469c48483f0a090fbca",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-G2WL",
-    "timestamp": "2026-12-15T20:51:49.557Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "85948e28cfbe0911016951d48df51d2a74a9c4421df05f44c7ee35e3dd282b5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-JNUT",
     "timestamp": "2026-12-15T20:54:36.677Z",
     "repository": "zvec-ai/zvec-grep",
@@ -7492,6 +7447,51 @@
     "contentHash": "173f7215d1efc124d505e4b71f77e2f9990c4672ae4c8cfdb2b2db8b941cbfcb",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-QALU",
+    "timestamp": "2026-12-17T15:27:11.154Z",
+    "repository": "inworld/voice-isolator",
+    "learningId": "learn-huggingface-inworld-voice-isolator",
+    "contentHash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-QDC3",
+    "timestamp": "2026-12-17T15:27:14.691Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-QJ4G",
+    "timestamp": "2026-12-17T15:27:22.192Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

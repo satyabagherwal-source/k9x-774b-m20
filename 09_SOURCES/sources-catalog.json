@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "ba784a6f",
+    "sourceVersion": "5ef734f1",
     "license": "Apache-2.0",
-    "contentHash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
-    "lastHarvestedAt": "2026-12-16T10:58:50.839Z",
+    "contentHash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
+    "lastHarvestedAt": "2026-12-17T15:27:22.197Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "b3347b3b",
+    "sourceVersion": "63e79f09",
     "license": "MIT",
-    "contentHash": "0b0512793e4192e65bb6307fa0cf4783215c20c90e615a0f88dccd4b76cc77b0",
-    "lastHarvestedAt": "2026-12-16T00:38:49.777Z",
+    "contentHash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
+    "lastHarvestedAt": "2026-12-17T15:27:14.697Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -12935,8 +12935,8 @@
     "sourceUrl": "https://huggingface.co/inworld/voice-isolator",
     "sourceVersion": "hf-inworld-voice-isolator",
     "license": "Open-Source",
-    "contentHash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
-    "lastHarvestedAt": "2026-12-09T07:45:55.234Z",
+    "contentHash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
+    "lastHarvestedAt": "2026-12-17T15:27:11.160Z",
     "learningId": "learn-huggingface-inworld-voice-isolator"
   },
   "hf-reson8-rumble-2-flash": {

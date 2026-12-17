@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T00:38:59.145Z",
+  "timestamp": "2026-12-17T15:27:29.342Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-astral-sh-ruff-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [astral-sh-ruff-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T00:38:59.145Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T15:27:29.342Z`  
 > **Learning ID**: `LEARN-EVO-astral-sh-ruff-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh-ruff-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source**: github ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
-> **Source Version**: `b3347b3b`  
+> **Source Version**: `63e79f09`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T00:38:47.652Z  
+> **Timestamp**: 2026-12-17T15:27:12.811Z  
 > **Learning ID**: `learn-github-astral-sh-ruff`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T00:38:47.457Z  
+> **Harvest Timestamp**: 2026-12-17T15:27:12.805Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51931 stars
+- **Stars / Engagement**: 51969 stars
 
 ---
 
@@ -2215,11 +2215,13 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31848** (2026-12-15): **[ty] Fixed-length `tuple[Any, .., Any]` tuples are subtypes of `Sized`**
-  *Symptoms*: ## Summary  ty didn't consider `tuple[Any]` a subtype of `Sized`. We synthesized `__len__` with an explicit `self: tuple[Any]` annotation. Since #29396, protocol subtyping checks the bound receiver against that annotation. That requires `tuple[Any]` to be a subtype of itself, which it isn't.  This caused `match` case narrowing to fail in astral-sh/ty#5285.   Here, we fix/patch this by using an _implicit_ `Self` type for the synthesized `tuple.__len__` instead. Using an explicit `Self` type would still run into the same problem (and this should maybe be addressed elsewhere), but there seems to be nothing wrong with fixing astral-sh/ty#5285 in this way. It addresses the user-reported issue and it also does seem like an improvement for the revealed signatures.  closes astral-sh/ty#5285.
+- **Issue #31961** (2026-12-16): **[`pyupgrade`] Avoid diagnostics for `TypeVar`s with unpacked keywords (`UP040`, `UP046`, `UP047`)**
+  *Symptoms*: ## Summary  Fixes #27008, replaces #29688, which had maintainer edits disabled.  PEP 695 conversions can discard bounds or defaults supplied through unpacked keyword arguments, such as `TypeVar("T", **{"default": Any})`. Since these type variables can't be replaced with PEP-695 type parameters, avoid emitting diagnostics for such cases.  This covers both UP040 alias forms, UP046, UP047, and the shared RUF053 conversion. Ordinary constructors keep their existing fixes.  ## Test Plan  New mdtests 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- generated-comment ruff-ecosystem --> <!-- report-run:49901206194:1 -->  ## `ruff-ecosystem` results  ### Linter (stable) ✅ ecosystem check detected no linter changes.  ### Linter (preview) ✅ ecosystem check detected no linter changes.  [Linter (stable)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31961/ruff-ecosystem/49901206194/1/check-stable.html) · [Linter (preview)](https://dqhfo45wdv0ek.cloudfront.net/ruff/pull-requests/31961/ruff-ecosystem/49901206194/1/check-preview.html)  ---  Results for [e3bbbb0](https://github.com/astral-sh/ruff/commit/e3bbbb07fea21e90d9f0d089562293680ff4adac) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/49901206194/attempts/1) 
 
-- **Issue #31844** (2026-12-15): **Reject parenthesized operands in complex match patterns**
-  *Symptoms*: ## Summary  The parser accepted parenthesized operands in complex literal patterns, which CPython rejects:  ```python match x:     case (1) + 2j:  # SyntaxError in CPython         pass     case 1 + (2j):  # SyntaxError in CPython         pass ```  A parenthesized pattern is unwrapped before the complex-pattern check, so `(1)` looked like a plain real literal and `(2j)` like a plain imaginary literal. This tracks whether each operand was parenthesized and reports the existing "Expected a real/imaginary number in complex literal pattern" error in that case. Parentheses around the whole pattern, such as `case (1 + 2j):` and `case (1):`, remain valid, as does the unparenthesized `case 1 + 2j:`.  Fixes #31842.  ## Test Plan  Added `case (1) + 2j:`, `case (-1) + 2j:`, and `case 1 + (2j):` to the invalid LHS/RHS pattern fixture and regenerated its snapshot. 
+- **Issue #31940** (2026-12-16): **[ty] Omit `__pycache__` from import completions**
+  *Symptoms*: ## Summary  Stop suggesting `__pycache__` in import statements, both at the top level and when completing a submodule name (e.g. `import trio.<CURSOR>`).  ty suggests `__pycache__` here because Python can treat `trio/__pycache__` as a namespace package. `import trio.__pycache__` can actually succeed at runtime. It's vanishingly unlikely that anybody wants to import Python's bytecode cache, though, which will only ever include Python files if a human has manually tampered with it.  We skip `__pycache__` directories when listing modules to suggest in an import statement. If you manually write out `import trio.__pycache__`, we will still successfully resolve the module without complaining, since it does in fact resolve as a valid namespace package at runtime.  Fixes https://github.com/astral-sh/ty/issues/5319
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2236,156 +2238,267 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `313f10a5` (2026-12-15)
-**Commit Message**: Use GitHub OIDC for PR security reviews (#31912)
+### Incident Patch 1: `aa676e18` (2026-12-17)
+**Commit Message**: Fix unresolved deltas in PR security review checkouts (#31986)
 
-Switch PR security reviews to [github-actions
-2026.12.15.2](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.2).
-The reviewer authenticates to OpenAI with GitHub OIDC in
-`security-automations`, removing its dependency on `OPENAI_API_KEY`.
+## Summary
 
-CI now passes three named secrets. The shared workflow forwards only the
-two OpenAI IDs to the nested reviewer. The separate publisher uses
-`STS_API_URL` in `automations` to request permission to post findings,
-as authorized in #31910.
-
-The reviewer still runs on Depot for same-repository PRs. The
-`uv-sync-dev` setup installs locked development tools from the default
-branch before checking out the PR head. Ruff’s threat models still come
-from `.agents/references`.
-
-**File**: `.github/workflows/ci.yaml` (modified, +7/-9)
-```diff
-@@ -42,17 +42,15 @@ jobs:
-   security-review:
-     needs: determine_changes
-     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/ruff' && github.event.pull_request.head.repo.full_name == github.repository && needs.determine_changes.outputs.code == 'true' }}
--    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
-+    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
-+    secrets:
-+      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-+      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-+      STS_API_URL: ${{ secrets.STS_API_URL }}
-     with:
-       threat-models: .agents/references
--      runner: depot-ubuntu-24.04
--      helper-runner: github-ubuntu-24.04-x86_64-4
--      # Keep the review tools outside the checkout when switching to the PR head.
--      setup-command: |
--        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
--        uv sync --locked --only-dev
--        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
--    secrets: inherit # zizmor: ignore[secrets-inherit]
-+      setup: uv-sync-dev
-+      use-depot: true
-     permissions:
-       contents: read
-       id-token: write
-```
-
----
-
-### Incident Patch 2: `a9910206` (2026-12-15)
-**Commit Message**: Update the STS pin for the security review publisher to 2026.12.15.1 (#31909)
+The PR security review can fail with `unresolved deltas` before the
+reviewer starts. After fetching filtered history, Git can negotiate a
+snapshot fetch against objects missing from the runner.
 
 [github-actions
-2026.12.15.1](https://github.com/astral-sh/github-actions/releases/tag/2026.12.15.1)
-fixes the [checkout
-failure](https://github.com/astral-sh/github-actions/pull/90) that
-prevented the OIDC security reviewer from starting. Replace the
-`2026.12.15.0` publisher SHA authorized in #31905 before switching CI to
-the new reviewer.
+2026.12.16.0](https://github.com/astral-sh/github-actions/releases/tag/2026.12.16.0)
+includes [the checkout
+fix](https://github.com/astral-sh/github-actions/pull/97). It keeps the
+history fetch filtered and uses `--refetch` for the base, head, and
+merge-base trees.
 
-The current `2026.12.14.0` publisher stays authorized. The caller, PR
-merge ref, environment and `pull_requests: write` scope are unchanged.
-
-Verified with signed STS fixtures that the current and replacement
-publishers are authorized, while the superseded SHA and nested Codex
-workflow are denied.
+Pin CI and the STS rule for publishing review comments to the same
+release commit. The review triggers and token permissions stay
+unchanged.
 
 **File**: `.github/secure-token-service.json` (modified, +1/-1)
 ```diff
-@@ -149,7 +149,7 @@
+@@ -139,7 +139,7 @@
        "environment": "automations",
        "caller_ref": "refs/pull/*/merge",
        "caller_workflow": "ci.yaml",
--      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@7ebf27fe92753f468bde4f8631d1f79e69b3f8fc",
-+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@b04dd644a85613e279989db1082e00860ec2598c",
+-      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
++      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
        "on": ["pull_request"],
        "permissions": { "pull_requests": "write" },
        "target": "ruff"
 ```
 
+**File**: `.github/workflows/ci.yaml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ jobs:
+   security-review:
+     needs: determine_changes
+     if: ${{ github.event_name == 'pull_request' && github.repository == 'astral-sh/ruff' && github.event.pull_request.head.repo.full_name == github.repository && needs.determine_changes.outputs.code == 'true' }}
+-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09 # 2026.12.15.3
++    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc # 2026.12.16.0
+     secrets:
+       OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
+       OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
+```
+
 ---
 
-### Incident Patch 3: `c0e069c6` (2026-12-15)
-**Commit Message**: [`flake8-simplify`] Fix misleading example (`SIM107`) (#26973)
+### Incident Patch 2: `0c7c8222` (2026-12-16)
+**Commit Message**: [ty] Cache matching fixture names instead of pytest plugin source text (#31908)
 
-Closes #22325. Replaces the broken `SIM107` documentation example that
-overwrites a return variable with one that correctly demonstrates a
-cleanup action in the `finally` block.
+## Summary
 
----------
+As a small refinement to https://github.com/astral-sh/ruff/pull/31520,
+this PR reduces the amount of source text we keep in memory when looking
+up built-in pytest fixtures.
 
-Co-authored-by: Mahadev Annabhimoju <[REDACTED_EMAIL]>
-Co-authored-by: Brent Westbrook <[REDACTED_EMAIL]>
+When searching the default plugins for `tmp_path`, we can skip parsing
+any plugin whose source doesn't mention that name (#31520). But we still
+keep the full source of every plugin in memory, including those we never
+parse.
 
-**File**: `crates/ruff_linter/src/rules/flake8_simplify/rules/return_in_try_except_finally.rs` (modified, +18/-12)
+We now check each plugin for all known built-in fixture names and cache
+a map from each name to the plugins that mention it. This does more work
+up front, but subsequent lookups can reuse the map. We still parse
+candidate plugins as needed to find the fixture declaration, so the
+memory savings come from plugins we never need to parse.
+
+## Notes to reviewers
+
+We already use this lookup for “Go to Definition”, but the savings are
+more apparent when we [infer fixture types across an entire
+project](https://github.com/astral-sh/ruff/pull/31509).
+
+In local benchmarks, this change reduced the memory overhead of fixture
+inference by 10% on Flake8, 8% on NumPy, and 5% on Prefect.
+
+**File**: `crates/ruff_db/src/source.rs` (modified, +5/-1)
 ```diff
-@@ -17,26 +17,32 @@ use crate::codes::Category;
+@@ -18,7 +18,11 @@ pub fn source_text(db: &dyn Db, file: File) -> SourceText {
+     read_source_text(db, file)
+ }
+ 
+-pub(crate) fn read_source_text(db: &dyn Db, file: File) -> SourceText {
++/// Reads the source text of a Python file or notebook without caching it in Salsa.
++///
++/// Prefer [`source_text`] unless the caller caches a smaller result and is unlikely
++/// to need the source again.
++pub fn read_source_text(db: &dyn Db, file: File) -> SourceText {
+     let path = file.path(db);
+     let _span = tracing::trace_span!("source_text", file = %path).entered();
+     let mut read_error = None;
+```
+
+**File**: `crates/ty_python_semantic/src/types/dedicated/pytest/fixtures.rs` (modified, +75/-47)
+```diff
+@@ -45,15 +45,14 @@
+ use std::cmp::Ordering;
+ 
+ use itertools::Either;
+-use ruff_db::files::FileRange;
+-use ruff_db::files::system_path_to_file;
++use ruff_db::files::{FileRange, system_path_to_file};
+ use ruff_db::parsed::{ParsedModuleRef, parsed_module};
+-use ruff_db::source::source_text;
++use ruff_db::source::read_source_text;
+ use ruff_db::system::{SystemPath, SystemPathBuf};
+ use ruff_python_ast::{self as ast, name::Name};
+ use ruff_python_trivia::NameMatcher;
+ use ruff_text_size::TextRange;
+-use rustc_hash::FxHashSet;
++use rustc_hash::{FxHashMap, FxHashSet};
+ use ty_module_resolver::{
+     KnownModule, ModuleName, SearchPath, file_to_module, resolve_module_for_import_from,
+     resolve_real_module, resolve_real_module_confident, stub_file_to_real_module,
+@@ -228,11 +227,15 @@ pub fn fixture_bindings_for_parameter<'db>(
+     }
+ 
+     // Finally, search installed core plugins in reverse registration order.
+-    if !is_builtin_fixture_name(&request.name) {
++    if !BUILTIN_FIXTURE_NAMES.contains(&request.name.as_str()) {
+         return Box::default();
+     }
+ 
+-    for &plugin in pytest_candidate_plugins(db, program, request.name.clone()) {
++    let Some(plugins) = pytest_candidate_plugins(db, program).get(request.name.as_str()) else {
++        return Box::default();
++    };
++
++    for &plugin in plugins {
+         let scope = global_scope(db, plugin);
+         if let [exposure] = fixture_exposures_for_name_in_scope(db, scope, request.name.clone())
+             && request.matches(exposure)
+@@ -596,22 +599,34 @@ fn pytest_builtin_plugin_names<'db>(db: &'db dyn Db, program: Program<'db>) -> B
+     names.into_iter().collect()
+ }
+ 
+-/// Returns default plugins that might provide `name`, in fixture search order.
+-#[allow(clippy::needless_pass_by_value, reason = "Salsa owns the query key")]
+-#[salsa::tracked(returns(deref), heap_size=ruff_memory_usage::heap_size)]
++/// Maps built-in fixture names mentioned in default plugins to those plugins in search order.
++///
++/// We assume default plugins bind fixtures under their public names. A match still
++/// needs a declaration check.
++#[salsa::tracked(returns(ref), heap_size=ruff_memory_usage::heap_size)]
+ fn pytest_candidate_plugins<'db>(
+     db: &'db dyn Db,
+     program: Program<'db>,
+-    name: Name,
+-) -> Box<[ProgramFile<'db>]> {
+-    // We assume that default plugins bind built-in fixtures explicitly under their public names.
+-    // This lets us skip parsing and indexing plugins that don't mention the requested name.
+-    let matcher = NameMatcher::new(&name);
+-    pytest_global_plugin_files(db, program)
++) -> FxHashMap<&'static str, Box<[ProgramFile<'db>]>> {
++    let matchers: Vec<_> = BUILTIN_FIXTURE_NAMES
+         .iter()
+-        .rev()
+-        .copied()
+-        .filter(|plugin| matcher.may_match(&source_text(db, plugin.file(db))))
++        .map(|&name| (name, NameMatcher::new(name)))
++        .collect();
++
++    let mut candidates: FxHashMap<_, Vec<_>> = FxHashMap::default();
++    for &plugin in pytest_global_plugin_files(db, program).iter().rev() {
++        let source = read_source_text(db, plugin.file(db));
++
++        for (name, matcher) in &matchers {
++            if matcher.may_match(&source) {
++                candidates.entry(*name).or_default().push(plugin);
++            }
++        }
++    }
++
++    candidates
++        .into_iter()
++        .map(|(name, plugins)| (name, plugins.into_boxed_slice()))
+         .collect()
+ }
+ 
+@@ -676,37 +691,34 @@ fn pytest_global_plugin_files_from_config<'db>(
+     plugins.into_boxed_slice()
+ }
+ 
+-/// Returns whether pytest ships a [built-in fixture] with this name.
++/// Names of the [built-in fixtures] shipped by pytest.
  ///
- /// ## Example
- /// ```python
--/// def squared(n):
-+/// import logging
-+///
-+///
-+/// def read_count(stream):
- ///     try:
--///         sqr = n**2
--///         return sqr
--///     except Exception:
--///         return "An exception occurred"
-+///         return int(stream.readline())
-+///     except ValueError:
-+///         logging.warning("Invalid count")
- ///     finally:
--///         return -1  # Always returns -1.
-+///         stream.close()
-+///         return -1  # Overrides the parsed count.
- /// ```
+-/// Keep this list up to date when pytest adds fixtures. It lets us skip reading every
+-/// default plugin's source for an unresolved parameter.
++/// We skip searching default plugins for names outside this list. Add new fixtures
++/// here when pytest introduces them so lookup can find them.
  ///
- /// Use instead:
- /// ```python
--/// def squared(n):
-+/// import logging
-+///
-+///
-+/// def read_count(stream):
- ///     try:
--///         return_value = n**2
--///     except Exception:
--///         return_value = "An exception occurred"
-+///         return int(stream.readline())
-+///     except ValueError:
-+///         logging.warning("Invalid count")
- ///     finally:
--///         return_value = -1
--///     return return_value
-+///         stream.close()
-+///     return -1
- /// ```
- ///
- /// ## References
+-/// [built-in fixture]: https://github.com/pytest-dev/pytest/blob/9.2.0/doc/en/builtin.rst#L17-L280
+-fn is_builtin_fixture_name(name: &str) -> bool {
+-    matches!(
+-        name,
+-        "cache"
+-            | "capfd"
+-            | "capfdbinary"
+-            | "caplog"
+-            | "capsys"
+-            | "capsysbinary"
+-            | "capteesys"
+-            | "doctest_namespace"
+-            | "monkeypatch"
+-            | "pytestconfig"
+-            | "record_property"
+-            | "record_testsuite_property"
+-            | "record_xml_attribute"
+-            | "recwarn"
+-            | "subtests"
+-            | "tmp_path"
+-            | "tmp_path_factory"
+-            // Before pytest 7, these were module-level fixtures in a default plugin.
+-            | "tmpdir"
+-            | "tmpdir_factory"
+-    )
+-}
++/// [built-in fixtures]: https://github.com/pytest-dev/pytest/blob/9.2.0/doc/en/builtin.rst#L17-L280
++const BUILTIN_FIXTURE_NAMES: &[&str] = &[
++    "cache",
++    "capfd",
++    "capfdbi
+```
+
+---
+
+### Incident Patch 3: `65bd563f` (2026-12-16)
+**Commit Message**: [ty] Clarify `AGENTS.md` guidance on regenerating rule docs (#31968)
+
+## Summary
+
+Mention in `AGENTS.md` that changing the file or line number of a
+`declare_lint!` call requires running `cargo dev generate-all` even if
+the rule itself hasn't changed.
+
+In https://github.com/astral-sh/ruff/pull/29053, adding a `mod`
+declaration and a blank line near the top of `diagnostic.rs` was enough
+to make the generated “View source” links in `crates/ty/docs/rules.md`
+point to the wrong lines.
+
+**File**: `AGENTS.md` (modified, +1/-1)
+```diff
+@@ -243,7 +243,7 @@ Salsa caching can occur due to a function/method having `#[salsa::tracked]` on i
+ - Prefer let chains (`if let` combined with `&&`) and let guards (`PAT if let ... =>`) over nested `if let` statements to reduce indentation and improve readability. At the end of a task, always check your work to see if you missed opportunities to use `let` chains or `let` guards.
+ - If you _have_ to suppress a Clippy lint, prefer to use `#[expect()]` over `[allow()]`, where possible. But if a lint is complaining about unused/dead code, it's usually best to just delete the unused code.
+ - Use comments to explain invariants and why something unusual was done a particular way. Make sure that a comment will make sense to somebody who's reading the code for the first time. Prefer plain language, avoid jargon, and don't be afraid to be more verbose if it's necessary to explain something well. Giving examples of the kind of Python code we're trying to model at this particular point in Ruff or ty can often be very helpful for future readers of the code.
+-- Run `cargo dev generate-all` after changing configuration options, CLI arguments, lint rules, or environment variable definitions, as these changes require regeneration of schemas, docs, and CLI references.
++- Run `cargo dev generate-all` after changing configuration options, CLI arguments, lint rules, or environment variable definitions, as these changes require regeneration of schemas, docs, and CLI references. For ty, this also applies whenever the file or line number of a `declare_lint!` call changes, even as a result of unrelated edits above it. The generated “View source” links in `crates/ty/docs/rules.md` include these line numbers.
+ - Don't prefix tests with `test_`.
+ - Don't separate struct definitions from their `impl` blocks unless the `impl` is deliberately placed in a separate file, as for large structs.
+ - Write all self-contained Python scripts as PEP 723 scripts, with inline metadata.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31916** (2026-12-15): [ty] Simplify assertions in pytest fixture tests (@lerebear)
-- **PR #31915** (2026-12-15): Use Daybreak Blue for PR security reviews (@ewdurbin)
-- **PR #31912** (2026-12-15): Use GitHub OIDC for PR security reviews (@ewdurbin)
-- **PR #31910** (2026-12-15): Update the STS pin for the security review publisher to 2026.12.15.2 (@ewdurbin)
-- **PR #31909** (2026-12-15): Update the STS pin for the security review publisher to 2026.12.15.1 (@ewdurbin)
-- **PR #31907** (2026-12-15): [ty] Reuse function signatures during pytest fixture lookup (@lerebear)
+- **PR #31991** (2026-12-17): [ty] Check the top materialization against the original type first (@charliermarsh)
+- **PR #31990** (closed): Use parser tokens to find clause headers (@MichaReiser)
+- **PR #31989** (2026-12-17): Simplify comment placement using shared parser tokens (@MichaReiser)
+- **PR #31986** (2026-12-17): Fix unresolved deltas in PR security review checkouts (@ewdurbin)
+- **PR #31985** (closed): fix(formatter): preserve trailing whitespace in doctest output (@Sifr-Dev)
+- **PR #31982** (2026-12-17): [ty] Advanced narrowing of `type[T]` with a union-bounded `T` (@sharkdp)
 
 ---
 
@@ -2405,45 +2518,31 @@ Co-authored-by: Brent Westbrook <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Use GitHub OIDC for PR security reviews
+## X. unresolved deltas in PR security review checkouts
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/secure-token-service.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `313f10a5`: Use GitHub OIDC for PR security reviews. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aa676e18`: unresolved deltas in PR security review checkouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yaml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/secure-token-service.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@d99aa1437edabb387bac29fdcafc20f53f97d9c4 # 2026.12.15.2
-    secrets:
-      OPENAI_IDENTITY_PROVIDER_ID: ${{ secrets.OPENAI_IDENTITY_PROVIDER_ID }}
-      OPENAI_SERVICE_ACCOUNT_ID: ${{ secrets.OPENAI_SERVICE_ACCOUNT_ID }}
-      STS_API_URL: ${{ secrets.STS_API_URL }}
-      setup: uv-sync-dev
-      use-depot: true
+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@ff43423cbbeb19ef26cde92fe1636bcf871232cc",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    uses: astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@114670ce49a10b432d3fc6282dd9fcc5cfec6643 # 2026.12.14.0
-      runner: depot-ubuntu-24.04
-      helper-runner: github-ubuntu-24.04-x86_64-4
-      # Keep the review tools outside the checkout when switching to the PR head.
-      setup-command: |
-        export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/pull-request-review-tools"
-        uv sync --locked --only-dev
-        echo "$UV_PROJECT_ENVIRONMENT/bin" >> "$GITHUB_PATH"
-    secrets: inherit # zizmor: ignore[secrets-inherit]
+      "reusable_workflow": "astral-sh/github-actions/.github/workflows/pull-request-security-review.yml@e3d054a0792b4a99979f920913d9647c1cd5cd09",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `313f10a5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aa676e18` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

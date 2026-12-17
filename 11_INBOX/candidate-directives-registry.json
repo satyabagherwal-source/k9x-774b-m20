@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T15:10:57.654Z",
+  "last_updated": "2026-12-17T15:27:34.250Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160635,6 +160635,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-QOS5",
+      "directive_title": "unresolved deltas in PR security review checkouts",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QOS5-unresolved-deltas-in-pr-security-review-checkouts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-QSFD",
+      "directive_title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
+      "source_repo": "k3s-io-k3s-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QSFD-build-deps-bump-the-action-deps-group-across-1-directory-with-12-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-38986C",
+      "directive_title": "unresolved deltas in PR security review checkouts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-38986C-unresolved-deltas-in-pr-security-review-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-6B097B",
+      "directive_title": "build(deps): bump the action-deps group across 1 directory with 12 updates",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "k3s-io-k3s",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6B097B-build-deps-bump-the-action-deps-group-ac.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

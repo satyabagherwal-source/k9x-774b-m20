@@ -19753,3 +19753,6 @@
 | `CYCLE-20261217-1MXZ` | `2026-12-17T15:08:00.743Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`4de4c586...`) |
 | `CYCLE-20261217-4DQ3` | `2026-12-17T15:10:08.763Z` | `akhaliq/MiniMax-H3-Image-Character-Swap` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14616, Rule 14617` | Yes (`173f7215...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T15:10:52.531Z` | `hf-akhaliq-minimax-h3-image-character-swap` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-B-485E4449` [Domain B] | Yes (`b0a8c114...`) |
+| `CYCLE-20261217-QALU` | `2026-12-17T15:27:11.154Z` | `inworld/voice-isolator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inworld-voice-isolator-learnings.md` | Yes (`bc508acd...`) |
+| `CYCLE-20261217-QDC3` | `2026-12-17T15:27:14.691Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14618` | Yes (`11e75316...`) |
+| `CYCLE-20261217-QJ4G` | `2026-12-17T15:27:22.192Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14619` | Yes (`fd571d47...`) |

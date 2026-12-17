@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T15:10:58.114Z",
-  "total_records": 4303,
+  "last_updated": "2026-12-17T15:27:34.672Z",
+  "total_records": 4305,
   "domains": {
     "A": {
       "total": 46,
@@ -4291,7 +4291,7 @@
       ]
     },
     "L": {
-      "total": 71,
+      "total": 73,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4363,7 +4363,9 @@
         "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
         "DOM-L-91B822D3",
         "DOM-L-A5DBB6B6",
-        "DOM-L-FBA709ED"
+        "DOM-L-FBA709ED",
+        "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants",
+        "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants"
       ]
     },
     "M": {
@@ -26002,8 +26004,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "5daf4172719bf5d6da278b5a9749bf15f6f913d56d74e77dff117e8b88abd6fa",
-      "created_at": "2026-12-16T00:38:50.681Z"
+      "content_hash": "613572544d27e3f400a6ff1fcbeeef85f6c1bf1e6d26098a68f19dc3a1e8c3f6",
+      "created_at": "2026-12-17T15:27:15.561Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -26011,8 +26013,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "b1ba30f10a17de1b0c51794f00631f90f9771fbde355c413cd4b6700245bc37c",
-      "created_at": "2026-12-16T00:38:59.736Z"
+      "content_hash": "5f2cd8e2afcaf164cca1fd03183cd84b307a7a52261b2046f776e01dac1840ee",
+      "created_at": "2026-12-17T15:27:29.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -34866,8 +34868,8 @@
       "title": "Research & Knowledge Intelligence: inworld/voice-isolator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-research-knowledge-intelligence-inworld-voice-isolator.md",
       "repository": "inworld/voice-isolator",
-      "content_hash": "6f503c3806997bfb459976a9e66622d8c6d3ec9d2df64a43f3a600b9b38071cb",
-      "created_at": "2026-12-09T07:45:55.516Z"
+      "content_hash": "51d95d8df06c71ca8e90d7fc097115d227a1286a76005f57876d4a00c88a1bbd",
+      "created_at": "2026-12-17T15:27:11.605Z"
     },
     "DOM-E-DB6AB3E1": {
       "record_id": "DOM-E-DB6AB3E1",
@@ -34923,8 +34925,8 @@
       "title": "Research & Knowledge Intelligence: hf-inworld-voice-isolator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inworld-voice-isolator-learnings-research-knowledge-intelligence-hf-inworld-v.md",
       "repository": "hf-inworld-voice-isolator-learnings",
-      "content_hash": "9c7787b27e5ff72e4d358c69b8c4b20c065f9eb8ea606a8ba0c7c75fd579d663",
-      "created_at": "2026-12-09T07:46:12.156Z"
+      "content_hash": "e5e1519c28e769e6287f60ca79e3f265a005b277d3830570e50c046e475ec1f6",
+      "created_at": "2026-12-17T15:27:31.023Z"
     },
     "DOM-D-7AF79394": {
       "record_id": "DOM-D-7AF79394",
@@ -77001,6 +77003,24 @@
       "repository": "hf-akhaliq-minimax-h3-image-character-swap-learnings",
       "content_hash": "46d4c7bd5bee3ac072e4c1db70dd0a7fa05d994633bb0e5f05a06904ee39d151",
       "created_at": "2026-12-17T15:10:54.095Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: k3s-io/k3s Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-k3s-io-k3s-deployment-operations-intelligence-k3s-io-k3s-core-invariants.md",
+      "repository": "k3s-io/k3s",
+      "content_hash": "bdc201c7704be48a0fa31e20fdf6d0006507dffbae8966afadbeac6fb7c1119f",
+      "created_at": "2026-12-17T15:27:23.037Z"
+    },
+    "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants": {
+      "record_id": "domain_intelligence-deployment-operations-intelligence-k3s-io-k3s-learnings-core-invariants",
+      "domain_letter": "L",
+      "title": "Deployment & Operations Intelligence: k3s-io-k3s-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-k3s-io-k3s-learnings-deployment-operations-intelligence-k3s-io-k3s-learnings-cor.md",
+      "repository": "k3s-io-k3s-learnings",
+      "content_hash": "2ae7d73985d46fe1276852128f7d9a5a0e9d5a8a565d4d82edc09fad6431962a",
+      "created_at": "2026-12-17T15:27:34.672Z"
     }
   }
 }

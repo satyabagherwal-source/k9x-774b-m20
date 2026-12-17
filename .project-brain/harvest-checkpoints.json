@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T15:10:08.780Z",
+  "last_updated": "2026-12-17T15:27:22.209Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9591,14 +9591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-k3s-io-k3s",
-      "content_hash": "94cd03afc2b3fbbd130b8680c7fcd051a707bd38829940c1535535e7ee4a2608",
-      "verified_at": "2026-12-16T10:58:50.850Z",
+      "content_hash": "fd571d47cdafe6da79ccc8ee9096be7a8b35f00d3a3a748012e87697a6238616",
+      "verified_at": "2026-12-17T15:27:22.208Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:58:50.850Z"
+      "last_updated": "2026-12-17T15:27:22.208Z"
     },
     "Ataraxy-Labs/sem": {
       "repository": "Ataraxy-Labs/sem",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "0b0512793e4192e65bb6307fa0cf4783215c20c90e615a0f88dccd4b76cc77b0",
-      "verified_at": "2026-12-16T00:38:49.788Z",
+      "content_hash": "11e75316acabd9298ed3cdbd450dc731afe30f85768ea86e536915b8fb48bb76",
+      "verified_at": "2026-12-17T15:27:14.709Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:38:49.788Z"
+      "last_updated": "2026-12-17T15:27:14.709Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -19491,14 +19491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inworld-voice-isolator",
-      "content_hash": "1619ef6ff65d8102916acdda5a3b8f6450a24a4598576120a47733d5c3d72664",
-      "verified_at": "2026-12-09T07:45:55.243Z",
+      "content_hash": "bc508acd9c8f05afa011f18ca8d142b05d91d9b7b4926b8d50750a698e1f060f",
+      "verified_at": "2026-12-17T15:27:11.180Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:45:55.243Z"
+      "last_updated": "2026-12-17T15:27:11.180Z"
     },
     "Reson8/Rumble-2-Flash": {
       "repository": "Reson8/Rumble-2-Flash",
