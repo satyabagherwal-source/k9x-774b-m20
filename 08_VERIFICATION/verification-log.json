@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-8XA3",
-    "timestamp": "2026-12-16T04:42:09.147Z",
-    "repository": "wquguru/cicada",
-    "learningId": "learn-github-wquguru-cicada",
-    "contentHash": "16ab2818bd74569316f745f91f3f26b2c649a20d356f9b269e32b3f14fab5be7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-NQBB",
-    "timestamp": "2026-12-16T04:53:39.959Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-NSQ1",
-    "timestamp": "2026-12-16T04:53:43.081Z",
-    "repository": "meta/docusaurus",
-    "learningId": "learn-github-meta-docusaurus",
-    "contentHash": "3c55b93b0c8f9b5f1f826ca8d1bff3b618e8e42acce2000e4984616f59c4a88c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-NTY6",
     "timestamp": "2026-12-16T04:53:44.670Z",
     "repository": "sceneview/sceneview",
@@ -7490,6 +7445,51 @@
     "repository": "siderolabs/talos",
     "learningId": "learn-github-siderolabs-talos",
     "contentHash": "4c4940a5142ed8d7cf4991c147be119ea2753c0fbdb938c0405007be7926ed9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-AP1J",
+    "timestamp": "2026-12-17T21:46:57.991Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Preview",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+    "contentHash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-AYGD",
+    "timestamp": "2026-12-17T21:47:10.189Z",
+    "repository": "moby/buildkit",
+    "learningId": "learn-github-moby-buildkit",
+    "contentHash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-AZ4Z",
+    "timestamp": "2026-12-17T21:47:11.075Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

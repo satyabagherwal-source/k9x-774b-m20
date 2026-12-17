@@ -19886,3 +19886,6 @@ Every entry in this ledger must capture:
 | `learn-github-darrylmorley-whatcable` | `https://github.com/darrylmorley/whatcable` | `02b42083` | Multi-dimensional audit evidence | 2026-12-17T21:35:34.358Z |
 | `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c0f65e43` | Multi-dimensional audit evidence | 2026-12-17T21:35:37.081Z |
 | `learn-dom-h-accbd432` | `project://neuralnomadsai-codenomad` | `3cbb85d1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuralnomadsai-codenomad-learnings.md` | 2026-12-17T21:36:22.799Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-preview` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-17T21:46:57.995Z |
+| `learn-github-moby-buildkit` | `https://github.com/moby/buildkit` | `7c4d1d28` | Multi-dimensional audit evidence | 2026-12-17T21:47:10.193Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `c3c5be12` | Multi-dimensional audit evidence | 2026-12-17T21:47:11.079Z |

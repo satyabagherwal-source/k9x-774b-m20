@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T21:35:37.093Z",
+  "last_updated": "2026-12-17T21:47:11.088Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3306,14 +3306,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-moby-buildkit",
-      "content_hash": "b5eb226c7ae463206283b75b9d34264d9741d155699a0c9a945fda8c2b62a03d",
-      "verified_at": "2026-12-16T19:09:36.542Z",
+      "content_hash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
+      "verified_at": "2026-12-17T21:47:10.201Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T19:09:36.542Z"
+      "last_updated": "2026-12-17T21:47:10.201Z"
     },
     "microsoft/agent-governance-toolkit": {
       "repository": "microsoft/agent-governance-toolkit",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
-      "verified_at": "2026-12-17T06:19:32.506Z",
+      "content_hash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
+      "verified_at": "2026-12-17T21:47:11.088Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:19:32.506Z"
+      "last_updated": "2026-12-17T21:47:11.088Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -20181,14 +20181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baidu-ernie-5-5-flash-preview",
-      "content_hash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
-      "verified_at": "2026-12-09T15:45:50.256Z",
+      "content_hash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
+      "verified_at": "2026-12-17T21:46:58.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T15:45:50.256Z"
+      "last_updated": "2026-12-17T21:46:58.012Z"
     },
     "AtomicChat/Inkling-2-Mini-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-GGUF",

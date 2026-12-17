@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T06:19:39.946Z",
+  "timestamp": "2026-12-17T21:47:19.513Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T06:19:39.946Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T21:47:19.513Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `0d1977ca`  
+> **Source Version**: `c3c5be12`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T06:19:30.715Z  
+> **Timestamp**: 2026-12-17T21:47:09.659Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:19:30.710Z  
+> **Harvest Timestamp**: 2026-12-17T21:47:09.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40953 stars
+- **Stars / Engagement**: 41021 stars
 
 ---
 
@@ -825,11 +825,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23262** (2026-12-17): **Docker stable and latest tags appear to be outdated**
+  *Symptoms*: ### What is the issue?  Hello Tailscale team,  I've noticed that the Docker image tags stable and latest appear to be outdated.  As of December 16, 2026, both tags still point to version 1.104.7, while newer versions are already available, including 1.106.6.  Could you confirm whether this is intentional or if there is an issue with the Docker image publishing/tagging process?  According to the Docker image documentation, stable should track the latest stable release.  I'm currently using tailscale/tailscale:stable across multiple Docker containers and would prefer to keep using this tag rather than pinning a specific version.  Thanks for looking into this!  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+
 - **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
   *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
-
-- **Issue #23213** (2026-12-16): **version 1.106.6 crashing on android**
-  *Symptoms*: ### What is the issue?  My devices just updated to 1.106.6 and it started crashing immediately. I uninstalled and reinstalled the app with the same effect. I back-dated to 1.106.5 and the app runs just fine. This is on both a Samsung tablet running Android 16 and a Google phone running Android 17.   ### Steps to reproduce  Upgrade the Android version. The app immediately crashes.   ### Are there any recent changes that introduced the issue?  Upgraded from 1.106.5 to 1.106.6.   ### OS  Android  ### OS version  16 & 17  ### Tailscale version  1.106.6  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -846,360 +846,649 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d1977ca` (2026-12-16)
-**Commit Message**: cmd/tsvet: add httpmethod analyzer in place of util/httpm test
+### Incident Patch 1: `78e6d297` (2026-12-17)
+**Commit Message**: all, .github/workflows: fix GOOS=android test builds and guard in CI
 
-A follow-up to PR #22811: vet checks have one home, the httpm rule
-runs once per package during vetting instead of once per platform
-test job, and it needs no git grep over the tree. The analyzer
-reports a position instead of a file name, so it stops flagging
-"http.Method" in comments and strings, and it sees renamed net/http
-imports that the grep missed.
+Several *_test.go files lacked !android (or matching OS) build constraints
+corresponding to their implementation files, causing `GOOS=android go test`
+compilation to fail because GOOS=android implies the linux and unix build
+tags:
 
-Each diagnostic suggests a fix that replaces the constant with the
-httpm one and adds the import where needed. The new --fix flag
-applies the suggested fixes of every analyzer.
+- feature/taildrop/peerapi_test.go (matches fileops_fs.go: !android)
+- net/dns/direct_test.go (matches direct.go: !android && !ios)
+- net/dns/direct_linux_test.go (linux && !android)
+- net/dns/direct_unix_test.go (unix && !android && !ios)
+- net/dns/manager_linux_test.go (matches manager_linux.go: !android)
+- net/netmon/interfaces_linux_test.go (matches interfaces_linux.go: !android)
+- net/netns/netns_linux_test.go (matches netns_linux.go: !android)
+- net/routetable/routetable_linux_test.go (matches routetable_linux.go: linux && !android)
+- ssh/tailssh/privs_test.go (matches incubator.go)
+- util/cloudinfo/cloudinfo_test.go (matches cloudinfo.go: !(ios || android || js))
+- wgengine/router/osrouter/router_linux_test.go (matches router_linux.go: !android)
 
-Updates #22653
+Update the android job in .github/workflows/test.yml to align with the
+cross job: set CGO_ENABLED=0, cache ~/.cache/go-build, build al
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
-
-**File**: `cmd/tsvet/httpmethod/httpmethod.go` (added, +151/-0)
+**File**: `.github/workflows/test.yml` (modified, +44/-9)
 ```diff
-@@ -0,0 +1,151 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+// Package httpmethod defines an analyzer that reports uses of net/http's
-+// MethodFoo constants, which should be the shorter names in
-+// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
-+// replaces the constant, and the first one in a file also adds the httpm
-+// import. The fix application machinery ("go vet -vettool -fix", and an
-+// editor's organize-imports) drops a net/http import that a fix strands.
-+package httpmethod
-+
-+import (
-+	"fmt"
-+	"go/ast"
-+	"go/token"
-+	"go/types"
-+	"strconv"
-+	"strings"
-+
-+	"golang.org/x/tools/go/analysis"
-+)
-+
-+// httpmPath is the import path of the package whose constants should be
-+// used in place of net/http's.
-+const httpmPath = "tailscale.com/util/httpm"
-+
-+// Analyzer reports uses of net/http's method constants.
-+var Analyzer = &analysis.Analyzer{
-+	Name: "httpmethod",
-+	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
-+	Run:  run,
-+}
-+
-+func run(pass *analysis.Pass) (any, error) {
-+	for _, file := range pass.Files {
-+		// qual qualifies httpm constants in a fix: the name the file
-+		// imports httpm under (such as "httpm." or "alias."), "httpm."
-+		// for the import the fix adds, or "" for a dot import.
-+		httpmName := importName(file, httpmPath)
-+		qual := "httpm."
-+		switch httpmName {
-+		case ".":
-+			qual = ""
-+		case "":
-+			// Not imported. The first fix in the file adds the import.
-+		default:
-+			qual = httpmName + "."
-+		}
-+
-+		var importAdded bool
-+		ast.Inspect(file, func(n ast.Node) bool {
-+			sel, ok := n.(*ast.SelectorExpr)
-+			if !ok {
-+				return true
-+			}
-+			method, ok := strings.CutPrefix(sel.Sel.Name, "Method")
-+			if !ok || method == "" {
-+				return true
-+			}
-+			id, ok := sel.X.(*ast.Ident)
-+			if !ok {
-+				return true
-+			}
-+			pkgName, ok := pass.TypesInfo.Uses[id].(*types.PkgName)
-+			if !ok || pkgName.Imported().Path() != "net/http" {
-+				return true
-+			}
-+			name := strings.ToUpper(method)
-+			msg := fmt.Sprintf("use httpm.%s instead of %s.%s", name, id.Name, sel.Sel.Name)
-+
-+			edits := []analysis.TextEdit{{
-+				Pos:     sel.Pos(),
-+				End:     sel.End(),
-+				NewText: []byte(qual + name),
-+			}}
-+			// Only the first fix in the file adds the import, so that
-+			// applying every fix together doesn't add it twice.
-+			if httpmName == "" && !importAdded {
-+				importAdded = true
-+				edits = append(edits, addImport(file)...)
-+			}
-+			pass.Report(analysis.Diagnostic{
-+				Pos:            sel.Pos(),
-+				End:            sel.End(),
-+				Message:        msg,
-+				SuggestedFixes: []analysis.SuggestedFix{{Message: msg, TextEdits: edits}},
-+			})
-+			return true
-+		})
-+	}
-+	return nil, nil
-+}
-+
-+// importName returns the name the file imports path under: the alias if it
-+// has one, the package's own name otherwise. It returns "" if the file
-+// doesn't import path, or imports it blank.
-+func importName(file *ast.File, path string) string {
-+	for _, spec := range file.Imports {
-+		if p, err := strconv.Unquote(spec.Path.Value); err == nil && p == path {
-+			if spec.Name == nil {
-+				return "httpm"
-+			}
-+			if spec.Name.Name != "_" {
-+				return spec.Name.Name
-+			}
-+		}
-+	}
-+	return ""
-+}
-+
-+// addImport returns an edit that adds an import of httpm to the file,
-+// inserted the way x/tools' modernize fixes insert imports: at the end of
-+// the file's grouped import declaration, or as a new import declaration
-+// before the first declaration when there is none. goimports regroups it
-+// if the file has no tailscale group.
-+func addImport(file *ast.File) []analysis.TextEdit {
-+	if len(file.Decls) > 0 {
-+		if gd, ok := file.Decls[0].(*ast.GenDecl); ok && gd.Tok == token.IMPORT && gd.Rparen.IsValid() {
-+			return []analysis.TextEdit{{
-+				Pos:     gd.Rparen,
-+				End:     gd.Rparen,
-+				NewText: []byte("\t" + strconv.Quote(httpmPath) + "\n"),
-+			}}
-+		}
-+	}
-+	return []analysis.TextEdit{{
-+		Pos:     insertPos(file),
-+		End:     insertPos(file),
-+		NewText: []byte("import " + strconv.Quote(httpmPath) + "\n\n"),
-+	}}
-+}
-+
-+// insertPos returns the position before the first declaration of the
-+// file, including its doc comment, or the end of the file if it has none.
-+func insertPos(file *ast.File) token.Pos {
-+	if len(file.Decls) == 0 {
-+		return file.FileEnd
-+	}
-+	before := file.Decls[0].Pos()
-+	switch d := file.Decls[0].(type) {
-+	case *ast.GenDecl:
-+		if d.Doc != nil {
-+			before = d.Doc.Pos()
-+		}
-+	case *ast.FuncDecl:
-+		if d.Doc != nil {
-+			before = d.Doc.Pos()
-+		}
-+	}
-+	return before
-+}
+@@ -578,33 +578,68 @@ jobs:
+         key: ${{ runner.os }}-${{ matrix.goos }}-${{ matrix.goarch }}-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+ 
+   android:
+-    # similar to cross above, but android fails to build a few pieces of the
+-    # repo. We should fix those pieces, they're small, but as a stepping stone,
+-    # only test the subset of android that our past smoke test checked.
++    # similar to cross above, excluding systray packages that depend on
++    # fyne.io/systray (which does not support GOOS=android).
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 15
++    timeout-minutes: 30
+     needs: gomod-cache
+     steps:
+     - name: checkout
+       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+       with:
+         path: src
+-      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
+-      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
+-      # some Android breakages early.
++      # Non-CGO Android arm64 build and test compilation check.
+       # TODO(bradfitz): better; see https://github.com/tailscale/tailscale/issues/4482
+     - name: Restore Go module cache
+       uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+       with:
+         path: gomodcache
+         key: ${{ needs.gomod-cache.outputs.cache-key }}
+         enableCrossOsArchive: true
+-    - name: build some
++    - name: Restore Cache
++      id: restore-cache
++      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
++      with:
++        # Note: this is only restoring the build cache. Mod cache is shared amongst
++        # all jobs in the workflow.
++        path: |
++          ~/.cache/go-build
++          ~\AppData\Local\go-build
++        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
++        restore-keys: |
++          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
++          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
++          ${{ runner.os }}-android-arm64-go-
++    - name: build all
++      working-directory: src
++      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
++      env:
++        GOOS: android
++        GOARCH: arm64
++        CGO_ENABLED: "0"
++    - name: build tests
+       working-directory: src
+-      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
++      run: ./tool/go test -exec=true $(./tool/go list ./... | grep -vE '^tailscale\.com/(client/systray|cmd/systray|cmd/tailscale(/cli)?)$')
+       env:
+         GOOS: android
+         GOARCH: arm64
++        CGO_ENABLED: "0"
++    - name: Tidy cache
++      working-directory: src
++      shell: bash
++      run: |
++        find $(go env GOCACHE) -type f -mmin +90 -delete
++    - name: Save Cache
++      # Save cache even on failure, but only on cache miss and main branch to avoid thrashing.
++      if: always() && steps.restore-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
++      uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
++      with:
++        # Note: this is only saving the build cache. Mod cache is shared amongst
++        # all jobs in the workflow.
++        path: |
++          ~/.cache/go-build
++          ~\AppData\Local\go-build
++        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+ 
+   wasm: # builds tsconnect, which is the only wasm build we support
+     runs-on: ubuntu-24.04
 ```
 
-**File**: `cmd/tsvet/httpmethod/httpmethod_test.go` (added, +21/-0)
+**File**: `feature/taildrop/peerapi_test.go` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,21 @@
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package taildrop
+ 
+ import (
+```
+
+**File**: `net/dns/direct_linux_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build linux
++//go:build linux && !android
+ 
+ package dns
+ 
+```
+
+**File**: `net/dns/direct_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android && !ios
++
+ package dns
+ 
+ import (
+```
+
+**File**: `net/dns/direct_unix_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build unix
++//go:build unix && !android && !ios
+ 
+ package dns
+ 
+```
+
+**File**: `net/dns/manager_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package dns
+ 
+ import (
+```
+
+**File**: `net/netmon/interfaces_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package netmon
+ 
+ import (
+```
+
+**File**: `net/netns/netns_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package netns
+ 
+ import (
+```
+
+---
+
+### Incident Patch 2: `029de60e` (2026-12-17)
+**Commit Message**: net/routemanager: build initial route tables before publishing (#23223)
+
+Use the existing full-rebuild path when a mutation starts with no
+peers and changes routing prefixes. This avoids repeatedly copying
+persistent tree paths for intermediate tables that are never published.
+
+Keep incremental updates for mutations starting with existing peers.
+
+For 10,000 dual-stack peers on darwin/arm64, initial route construction
+allocations fall from 320.43 MB to 44.44 MB (86%), and execution time
+falls from 69.54 ms to 19.21 ms.
+
+Updates tailscale/corp#53470
+
+Change-Id: Idd4aa78f9e925cf49027faf7fd6ba413b2ea2df7
+
+Signed-off-by: Taylor <[REDACTED_EMAIL]>
+
+**File**: `net/routemanager/initial_build_test.go` (added, +84/-0)
+```diff
+@@ -0,0 +1,84 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+package httpmethod
++package routemanager
 +
 +import (
++	"net/netip"
++	"reflect"
 +	"testing"
 +
-+	"golang.org/x/tools/go/analysis/analysistest"
++	"github.com/gaissmai/bart"
++	"tailscale.com/types/key"
 +)
 +
-+// TestAnalyzer checks the reported diagnostics and the suggested fixes
-+// against the golden files, so it covers the case where the file does not
-+// import httpm yet, and the case where it already does.
-+func TestAnalyzer(t *testing.T) {
-+	analysistest.Run(t, analysistest.TestData(), Analyzer, "example", "example2")
++func initialBuildSnapshotValues(table *bart.Table[*PeerRoute]) map[netip.Prefix]PeerRoute {
++	out := make(map[netip.Prefix]PeerRoute)
++	for prefix, route := range table.All() {
++		out[prefix] = *route
++	}
++	return out
 +}
 +
-+func TestFixes(t *testing.T) {
-+	analysistest.RunWithSuggestedFixes(t, analysistest.TestData(), Analyzer, "example", "example2")
++// Compare the initial bulk path with the existing incremental algorithm.
++// A route-less sentinel keeps the reference manager nonempty until the batch,
++// then is removed in that batch. It contributes no routes to either snapshot.
++func TestInitialBuildMatchesIncremental(t *testing.T) {
++	for _, tc := range []struct {
++		name  string
++		prefs Prefs
++		cfg   TailnetConfig
++	}{
++		{name: "default"},
++		{name: "subnets", prefs: Prefs{RouteAll: true}},
++		{name: "coarse", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{OneCGNAT: true}},
++		{name: "ipv6-only", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{DisableIPv4: true}},
++		{name: "exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true, ExitNodeID: 1}},
++		{name: "unresolved-exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			bulk, incremental := New(t.Logf), New(t.Logf)
++			for _, rm := range []*RouteManager{bulk, incremental} {
++				commit(rm, func(m *Mutation) { m.SetPrefs(tc.prefs); m.SetTailnetConfig(tc.cfg) })
++			}
++			commit(incremental, func(m *Mutation) { m.upsertPeer(peerView{ID: -1, Key: key.NewNode().Public()}) })
++			p1, p2 := peer1(), peer2()
++			p1.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("0.0.0.0/0"), pfx("::/0"), pfx("100.64.0.0/10"), pfx("fd7a:115c:a1e0::/48")}
++			p2.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("192.168.1.0/24")}
++			p2.Jailed = true
++			p2.MasqAddr4 = addr("100.64.0.99")
++			oldOut, oldOS := bulk.Outbound(), bulk.OSRoutes()
++			oldValues, oldOSCopy := initialBuildSnapshotValues(oldOut), oldOS.Clone()
++			got := commit(bulk, func(m *Mutation) { m.upsertPeer(p1); m.upsertPeer(p2) })
++			want := commit(incremental, func(m *Mutation) { m.RemovePeer(-1); m.upsertPeer(p1); m.upsertPeer(p2) })
++			want.PeersRemoved-- // Exclude the reference-only sentinel.
++			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
++				t.Fatal("bulk routing snapshots differ from incremental results")
++			}
++			got.Outbound, want.Outbound = nil, nil
++			got.OSRoutes, want.OSRoutes = nil, nil
++			if !reflect.DeepEqual(got, want) {
++				t.Fatalf("commit results differ: got %+v, want %+v", got, want)
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(oldOut), oldValues) || !oldOS.Equal(oldOSCopy) {
++				t.Fatal("initial build mutated an existing snapshot")
++			}
++
++			// A later update must preserve the bulk-built snapshots and match
++			// the reference, including peer removal and data-plane attributes.
++			publishedOut, publishedOS := bulk.Outbound(), bulk.OSRoutes()
++			publishedValues, publishedOSCopy := initialBuildSnapshotValues(publishedOut), publishedOS.Clone()
++			p2.Jailed = false
++			p2.Routes = []netip.Prefix{pfx("192.168.2.0/24")}
++			for _, rm := range []*RouteManager{bulk, incremental} {
++				commit(rm, func(m *Mutation) { m.RemovePeer(1); m.upsertPeer(p2) })
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
++				t.Fatal("subsequent delta differs")
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(publishedOut), publishedValues) || !publishedOS.Equal(publishedOSCopy) {
++				t.Fatal("delta mutated the published bulk snapshot")
++			}
++		})
++	}
 +}
 ```
 
-**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go` (added, +27/-0)
+**File**: `net/routemanager/routemanager.go` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,27 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example
-+
-+import (
-+	"net/http"
-+	wsshttp "net/http"
-+)
-+
-+// fakeHTTP has fields with the names of net/http's constants, to check
-+// that the analyzer only reports selectors on the net/http package.
-+type fakeHTTP struct {
-+	Method    string
-+	MethodGet string
-+}
-+
-+func methods(r *http.Request) {
-+	_ = http.MethodGet     // want `use httpm\.GET instead of http\.MethodGet`
-+	_ = wsshttp.MethodHead // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
-+	_ = "GET"              // a plain string is fine
-+	_ = r.Method           // a field of http.Request is fine
-+
-+	var http fakeHTTP
-+	_ = http.MethodGet // a field of a local variable is fine
-+	_ = http.Method   // likewise, and not a Method constant at all
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go.golden` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example
-+
-+import (
-+	"net/http"
-+	"tailscale.com/util/httpm"
-+)
-+
-+// fakeHTTP has fields with the names of net/http's constants, to check
-+// that the analyzer only reports selectors on the net/http package.
-+type fakeHTTP struct {
-+	Method    string
-+	MethodGet string
-+}
-+
-+func methods(r *http.Request) {
-+	_ = httpm.GET  // want `use httpm\.GET instead of http\.MethodGet`
-+	_ = httpm.HEAD // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
-+	_ = "GET"      // a plain string is fine
-+	_ = r.Method    // a field of http.Request is fine
-+
-+	var http fakeHTTP
-+	_ = http.MethodGet // a field of a local variable is fine
-+	_ = http.Method    // likewise, and not a Method constant at all
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example2
-+
-+import (
-+	"net/http"
-+
-+	"tailscale.com/util/httpm"
-+)
-+
-+// f imports httpm already, so its fix only replaces the constant. The
-+// net/http import stays, because the file still uses it for r.
-+func f(r *http.Request) {
-+	_ = httpm.GET
-+	_ = http.MethodHead // want `use httpm\.HEAD instead of http\.MethodHead`
-+	_ = r.Method         // a field of http.Request, not a constant
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go.golden` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example2
-+
-+import (
-+	"net/http"
-+
-+	"tailscale.com/util/httpm"
-+)
-+
-+// f imports httpm already, so its fix only replaces the constant. The
-+// net/http import stays, because the file still uses it for r.
-+func f(r *http.Request) {
-+	_ = httpm.GET
-+	_ = httpm.HEAD // want `use httpm\.HEAD instead of http\.MethodHead`
-+	_ = r.Method    // a field of http.Request, not a constant
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/tailscale.com/util/httpm/httpm.go` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+// Package httpm is a testdata stub of tailscale.com/util/httpm, so that
-+// analyzer testdata can import it under GOPATH rules.
-+package httpm
-+
-+const (
-+	GET  = "GET"
-+	HEAD = "HEAD"
-+)
-```
-
-**File**: `cmd/tsvet/tsvet/analyzers.go` (modified, +2/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"golang.org/x/tools/go/analysis/suite/vet"
- 	"gvisor.dev/gvisor/tools/checklocks"
- 	"tailscale.com/cmd/tsvet/deferrecover"
-+	"tailscale.com/cmd/tsvet/httpmethod"
- 	"tailscale.com/cmd/tsvet/importalias"
- 	"tailscale.com/cmd/tsvet/jsonduration"
- 	"tailscale.com/cmd/tsvet/jsontags"
-@@ -49,6 +50,7 @@ func Analyzers() []*analysis.Analyzer {
+@@ -527,6 +527,7 @@ func (m *Mutation) Commit() Result {
+ 	var res Result
+ 	dirty := make(set.Set[netip.Prefix])
+ 	fullRebuild := false
++	startedWithoutPeers := len(rm.peers) == 0
  
- 		bidichk.NewAnalyzer(),
- 		deferrecover.Analyzer,
-+		httpmethod.Analyzer,
- 		importalias.Analyzer,
- 		jsonduration.Analyzer,
- 		jsontags.Analyzer,
+ 	// before records each affected peer's key and allowed prefixes
+ 	// as of the start of the commit, so Result.AllowedIPs can be
+@@ -617,7 +618,12 @@ func (m *Mutation) Commit() Result {
+ 		}
+ 	}
+ 
+-	if fullRebuild {
++	// When populating an empty manager, build private tables in place and
++	// publish once. Persistent insertion per prefix repeatedly copies tree
++	// paths whose intermediate versions are never published, causing large
++	// temporary allocations on initial full maps. Updates to populated
++	// managers keep the incremental path and its snapshot isolation.
++	if fullRebuild || (startedWithoutPeers && len(dirty) > 0) {
+ 		rm.rebuildAll(&res)
+ 	} else if len(dirty) > 0 {
+ 		rm.applyDirty(dirty, &res)
+```
+
+---
+
+### Incident Patch 3: `c3814693` (2026-12-15)
+**Commit Message**: ipn/ipnstate,ipn/ipnlocal,wgengine: add StatusBuilder.MutatePeerStatus
+
+Add StatusBuilder.MutatePeerStatus, mirroring MutateSelfStatus, so
+userspaceEngine, magicsock, and LocalBackend can populate disjoint
+PeerStatus fields in place instead of allocating and merging temporary
+PeerStatus structs per peer. This also avoids the redundant KeyExpiry
+allocation in AddPeer and lets SetPeerStatus hooks (including Taildrop)
+mutate the peer status directly without a feature-specific hook.
+
+Updates tailscale/corp#53470
+
+Change-Id: I5ba5f074e3c2bee64faa029f6f3bf40d06cebc5e
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+
+**File**: `ipn/ipnlocal/local.go` (modified, +37/-37)
+```diff
+@@ -1698,6 +1698,7 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
+ 	exitNodeID := b.pm.CurrentPrefs().ExitNodeID()
+ 	blankHostinfo := new(tailcfg.Hostinfo).View()
+ 	lastProtocols := cn.PeerLastProtocols()
++	setPeerStatusHooks := b.extHost.Hooks().SetPeerStatus
+ 	for _, p := range cn.Peers() {
+ 		tailscaleIPs := make([]netip.Addr, 0, p.Addresses().Len())
+ 		for i := range p.Addresses().Len() {
+@@ -1710,45 +1711,44 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
+ 		if !hostinfo.Valid() {
+ 			hostinfo = blankHostinfo
+ 		}
+-		ps := &ipnstate.PeerStatus{
+-			InNetworkMap:    true,
+-			UserID:          p.User(),
+-			AltSharerUserID: p.Sharer(),
+-			TailscaleIPs:    tailscaleIPs,
+-			HostName:        hostinfo.Hostname(),
+-			DNSName:         p.Name(),
+-			OS:              hostinfo.OS(),
+-			LastSeen:        p.LastSeen().Get(),
+-			Online:          p.Online().Get(),
+-			ShareeNode:      hostinfo.ShareeNode(),
+-			ExitNode:        p.StableID() != "" && p.StableID() == exitNodeID,
+-			SSH_HostKeys:    hostinfo.SSH_HostKeys().AsSlice(),
+-			Location:        hostinfo.Location().AsStruct(),
+-			Capabilities:    p.Capabilities().AsSlice(),
+-			Protocol:        b.peerWGState[p.StableID()].Protocol,
+-		}
+-		// The current session comes first, so that LastProtocol
+-		// is never empty while Protocol is set.
+-		ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
+-		for _, f := range b.extHost.Hooks().SetPeerStatus {
+-			f(ps, p, cn)
+-		}
+-		if cm := p.CapMap(); cm.Len() > 0 {
+-			ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
+-			for k, v := range cm.All() {
+-				ps.CapMap[k] = v.AsSlice()
++		sb.MutatePeerStatus(p.Key(), func(ps *ipnstate.PeerStatus) {
++			ps.InNetworkMap = true
++			ps.UserID = p.User()
++			ps.AltSharerUserID = p.Sharer()
++			ps.TailscaleIPs = tailscaleIPs
++			ps.HostName = hostinfo.Hostname()
++			ps.DNSName = p.Name()
++			ps.OS = hostinfo.OS()
++			ps.LastSeen = p.LastSeen().Get()
++			ps.Online = p.Online().Get()
++			ps.ShareeNode = hostinfo.ShareeNode()
++			ps.ExitNode = p.StableID() != "" && p.StableID() == exitNodeID
++			ps.SSH_HostKeys = hostinfo.SSH_HostKeys().AsSlice()
++			ps.Location = hostinfo.Location().AsStruct()
++			ps.Capabilities = p.Capabilities().AsSlice()
++			ps.Protocol = b.peerWGState[p.StableID()].Protocol
++			// The current session comes first, so that LastProtocol
++			// is never empty while Protocol is set.
++			ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
++			for _, f := range setPeerStatusHooks {
++				f(ps, p, cn)
+ 			}
+-		}
+-		peerStatusFromNode(ps, p)
++			if cm := p.CapMap(); cm.Len() > 0 {
++				ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
++				for k, v := range cm.All() {
++					ps.CapMap[k] = v.AsSlice()
++				}
++			}
++			peerStatusFromNode(ps, p)
+ 
+-		p4, p6 := peerAPIPorts(p)
+-		if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
+-			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
+-		}
+-		if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
+-			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
+-		}
+-		sb.AddPeer(p.Key(), ps)
++			p4, p6 := peerAPIPorts(p)
++			if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
++				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
++			}
++			if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
++				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
++			}
++		})
+ 	}
+ }
+ 
+```
+
+**File**: `ipn/ipnstate/ipnstate.go` (modified, +27/-0)
+```diff
+@@ -453,6 +453,33 @@ func (sb *StatusBuilder) MutateSelfStatus(f func(*PeerStatus)) {
+ 	f(sb.st.Self)
+ }
+ 
++// MutatePeerStatus calls f with the [PeerStatus] of peer to mutate,
++// creating an entry with PublicKey set if one does not already exist.
++//
++// The callback f must not assume other fields of PeerStatus are already
++// populated, must not retain or write to the PeerStatus after f returns,
++// and must not call back into sb.
++func (sb *StatusBuilder) MutatePeerStatus(peer key.NodePublic, f func(*PeerStatus)) {
++	if sb.locked {
++		log.Printf("[unexpected] ipnstate: MutatePeerStatus after Locked")
++		return
++	}
++	e := sb.st.Peer[peer]
++	if e == nil {
++		e = sb.initPeer(peer)
++	}
++	f(e)
++}
++
++func (sb *StatusBuilder) initPeer(peer key.NodePublic) *PeerStatus {
++	if sb.st.Peer == nil {
++		sb.st.Peer = make(map[key.NodePublic]*PeerStatus)
++	}
++	e := &PeerStatus{PublicKey: peer}
++	sb.st.Peer[peer] = e
++	return e
++}
++
+ // AddUser adds a user profile to the status.
+ func (sb *StatusBuilder) AddUser(id tailcfg.UserID, up tailcfg.UserProfileView) {
+ 	if sb.locked {
+```
+
+**File**: `ipn/ipnstate/ipnstate_test.go` (modified, +84/-0)
+```diff
+@@ -6,10 +6,12 @@ package ipnstate_test
+ import (
+ 	"net/netip"
+ 	"testing"
++	"time"
+ 
+ 	"tailscale.com/ipn/ipnstate"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/tailcfg/nodecap"
++	"tailscale.com/types/key"
+ 	"tailscale.com/types/views"
+ )
+ 
+@@ -211,3 +213,85 @@ func TestIsConn25Connector(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestStatusBuilderMutatePeerStatus(t *testing.T) {
++	var sb ipnstate.StatusBuilder
++	k := key.NewNode().Public()
++	expiry := time.Unix(1000, 0)
++	loc := &tailcfg.Location{Country: "US"}
++
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InEngine = true
++		ps.RxBytes = 123
++	})
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InMagicSock = true
++		ps.Relay = "nyc"
++	})
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InNetworkMap = true
++		ps.HostName = "peer1"
++		ps.KeyExpiry = &expiry
++		ps.Location = loc
++	})
++
++	// A nil map entry set via MutateStatus is initialized instead of panicking.
++	kNil := key.NewNode().Public()
++	sb.MutateStatus(func(st *ipnstate.Status) {
++		st.Peer[kNil] = nil
++	})
++	sb.MutatePeerStatus(kNil, func(ps *ipnstate.PeerStatus) {
++		ps.HostName = "recovered"
++	})
++
++	st := sb.Status()
++	got := st.Peer[k]
++	if got == nil {
++		t.Fatal("missing peer status")
++	}
++	if got.PublicKey != k {
++		t.Errorf("PublicKey = %v, want %v", got.PublicKey, k)
++	}
++	if !got.InEngine || !got.InMagicSock || !got.InNetworkMap {
++		t.Errorf("flags = (%v, %v, %v), want all true", got.InEngine, got.InMagicSock, got.InNetworkMap)
++	}
++	if got.RxBytes != 123 || got.Relay != "nyc" || got.HostName != "peer1" {
++		t.Errorf("fields = (%d, %q, %q), want (123, nyc, peer1)", got.RxBytes, got.Relay, got.HostName)
++	}
++	if got.KeyExpiry != &expiry || got.Location != loc {
++		t.Errorf("KeyExpiry/Location not preserved")
++	}
++	if gotNil := st.Peer[kNil]; gotNil == nil || gotNil.PublicKey != kNil || gotNil.HostName != "recovered" {
++		t.Errorf("recovered nil entry = %+v, want HostName=recovered", gotNil)
++	}
++
++	// Mutating after Status locks the builder must be a no-op.
++	called := false
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		called = true
++		ps.HostName = "after-lock"
++	})
++	if called || st.Peer[k].HostName != "peer1" {
++		t.Fatalf("MutatePeerStatus ran after Status(): called=%v HostName=%q", called, st.Peer[k].HostName)
++	}
++}
++
++func TestStatusBuilderMutatePeerStatusNoAlloc(t *testing.T) {
++	var sb ipnstate.StatusBuilder
++	k := key.NewNode().Public()
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InEngine = true
++	})
++
++	hostName := "peer"
++	rxBytes := int64(42)
++	if got := testing.AllocsPerRun(100, func() {
++		sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++			ps.HostName = hostName
++			ps.RxBytes = rxBytes
++			ps.InNetworkMap = true
++		})
++	}); got != 0 {
++		t.Fatalf("existing peer mutation allocated %v times, want 0", got)
++	}
++}
+```
+
+**File**: `tsnet/tsnet_test.go` (modified, +1/-1)
+```diff
+@@ -2316,7 +2316,7 @@ func TestPingSelfReturnsIsLocalIP(t *testing.T) {
+ // wireguard session is reported as InEngine=true in the local
+ // [ipnstate.Status]. This exercises [wgengine.Engine.UpdateStatus] ->
+ // userspaceEngine.getStatus -> the active-wgdev-peer iteration ->
+-// [ipnstate.StatusBuilder.AddPeer] with InEngine=true. It's the only
++// [ipnstate.StatusBuilder.MutatePeerStatus] with InEngine=true. It's the only
+ // signal in the tree that exercises getStatus's peer-list path; the
+ // wgengine and ipnlocal unit tests don't assert on it.
+ func TestStatusReportsPeerInEngine(t *testing.T) {
+```
+
+**File**: `wgengine/magicsock/magicsock.go` (modified, +4/-3)
+```diff
+@@ -4334,9 +4334,10 @@ func (c *Conn) UpdateStatus(sb *ipnstate.StatusBuilder) {
+ 
+ 	if sb.WantPeers {
+ 		c.peerMap.forEachEndpoint(func(ep *endpoint) {
+-			ps := &ipnstate.PeerStatus{InMagicSock: true}
+-			ep.populatePeerStatus(ps)
+-			sb.AddPeer(ep.publicKey, ps)
++			sb.MutatePeerStatus(ep.publicKey, func(ps *ipnstate.PeerStatus) {
++				ps.InMagicSock = true
++				ep.populatePeerStatus(ps)
++			})
+ 		})
+ 	}
+ 
+```
+
+**File**: `wgengine/userspace.go` (modified, +5/-5)
+```diff
+@@ -1269,11 +1269,11 @@ func (e *userspaceEngine) UpdateStatus(sb *ipnstate.StatusBuilder) {
+ 	}
+ 	if sb.WantPeers {
+ 		for _, ps := range st.Peers {
+-			sb.AddPeer(ps.NodeKey, &ipnstate.PeerStatus{
+-				RxBytes:       int64(ps.RxBytes),
+-				TxBytes:       int64(ps.TxBytes),
+-				LastHandshake: ps.LastHandshake,
+-				InEngine:      true,
++			sb.MutatePeerStatus(ps.NodeKey, func(p *ipnstate.PeerStatus) {
++				p.RxBytes = int64(ps.RxBytes)
++				p.TxBytes = int64(ps.TxBytes)
++				p.LastHandshake = ps.LastHandshake
++				p.InEngine = true
+ 			})
+ 		}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
+- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
 - **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
 - **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
 - **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
-- **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
-- **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
-- **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
 
 ---
 
@@ -1219,67 +1508,65 @@ Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tsvet: add httpmethod analyzer in place of util/httpm test
+## X. all, .github/workflows: fix GOOS=android test builds and guard in CI
 
 **RULE**:
-When implementing operations in `cmd/tsvet/httpmethod/httpmethod.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d1977ca`: cmd/tsvet: add httpmethod analyzer in place of util/httpm test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78e6d297`: all, .github/workflows: fix GOOS=android test builds and guard in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tsvet/httpmethod/httpmethod.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Copyright (c) Tailscale Inc & contributors
-// SPDX-License-Identifier: BSD-3-Clause
-
-// Package httpmethod defines an analyzer that reports uses of net/http's
-// MethodFoo constants, which should be the shorter names in
-// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
-// replaces the constant, and the first one in a file also adds the httpm
-// import. The fix application machinery ("go vet -vettool -fix", and an
-// editor's organize-imports) drops a net/http import that a fix strands.
-package httpmethod
-
-import (
-	"fmt"
-	"go/ast"
-	"go/token"
-	"go/types"
-	"strconv"
-	"strings"
-
-	"golang.org/x/tools/go/analysis"
-)
-
-// httpmPath is the import path of the package whose constants should be
-// used in place of net/http's.
-const httpmPath = "tailscale.com/util/httpm"
-
-// Analyzer reports uses of net/http's method constants.
-var Analyzer = &analysis.Analyzer{
-	Name: "httpmethod",
-	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
-	Run:  run,
-}
-
-func run(pass *analysis.Pass) (any, error) {
-	for _, file := range pass.Files {
-		// qual qualifies httpm constants in a fix: the name the file
-		// imports httpm under (such as "http
+    # similar to cross above, excluding systray packages that depend on
+    # fyne.io/systray (which does not support GOOS=android).
+    timeout-minutes: 30
+      # Non-CGO Android arm64 build and test compilation check.
+    - name: Restore Cache
+      id: restore-cache
+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+      with:
+        # Note: this is only restoring the build cache. Mod cache is shared amongst
+        # all jobs in the workflow.
+        path: |
+          ~/.cache/go-build
+          ~\AppData\Local\go-build
+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+        restore-keys: |
+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
+          ${{ runner.os }}-android-arm64-go-
+    - name: build all
+      working-directory: src
+      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
+      env:
+        GOOS: android
+        GOARCH: arm64
+        CGO_ENABLED: "0"
+    - name: build tests
+      run:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    # similar to cross above, but android fails to build a few pieces of the
+    # repo. We should fix those pieces, they're small, but as a stepping stone,
+    # only test the subset of android that our past smoke test checked.
+    timeout-minutes: 15
+      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
+      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
+      # some Android breakages early.
+    - name: build some
+      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d1977ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78e6d297` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

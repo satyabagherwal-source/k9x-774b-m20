@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:36:27.100Z",
+  "last_updated": "2026-12-17T21:47:19.654Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161810,6 +161810,46 @@
       "source_repo": "darrylmorley-whatcable",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-89DEB8-mirror-from-private-324ec11a-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-B4N5",
+      "directive_title": "Empirical Invariant Guard in source_test.go",
+      "source_repo": "moby-buildkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B4N5-empirical-invariant-guard-in-source_test-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-B5R9",
+      "directive_title": "all, .github/workflows: fix GOOS=android test builds and guard in CI",
+      "source_repo": "tailscale-tailscale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-B5R9-all-github-workflows-fix-goos-android-test-builds-and-guard-in-ci.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-A57261",
+      "directive_title": "Empirical Invariant Guard in source_test.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "moby-buildkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A57261-empirical-invariant-guard-in-source-test.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-01EF70",
+      "directive_title": "all, .github/workflows: fix GOOS=android test builds and guard in CI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tailscale-tailscale",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-01EF70-all-github-workflows-fix-goos-android-te.md",
       "staged_date": "2026-12-17"
     }
   ]

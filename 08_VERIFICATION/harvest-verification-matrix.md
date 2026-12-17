@@ -19853,3 +19853,6 @@
 | `CYCLE-20261217-W1JK` | `2026-12-17T21:35:34.352Z` | `darrylmorley/whatcable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14674` | Yes (`4834998f...`) |
 | `CYCLE-20261217-W3N6` | `2026-12-17T21:35:37.074Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14675` | Yes (`4c4940a5...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T21:36:22.799Z` | `neuralnomadsai-codenomad` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-ACCBD432` [Domain H] | Yes (`e16194f1...`) |
+| `CYCLE-20261217-AP1J` | `2026-12-17T21:46:57.991Z` | `baidu/ERNIE-5.5-Flash-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-preview-learnings.md` | Yes (`0401722e...`) |
+| `CYCLE-20261217-AYGD` | `2026-12-17T21:47:10.189Z` | `moby/buildkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14676` | Yes (`4a79a52a...`) |
+| `CYCLE-20261217-AZ4Z` | `2026-12-17T21:47:11.075Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14677` | Yes (`7962d250...`) |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:35:37.089Z",
-  "total_cycles_completed": 18673,
-  "total_learnings_persisted": 18673,
-  "total_rules_promoted": 15881,
+  "last_updated": "2026-12-17T21:47:11.085Z",
+  "total_cycles_completed": 18676,
+  "total_learnings_persisted": 18676,
+  "total_rules_promoted": 15883,
   "history": [
-    {
-      "timestamp": "2026-12-17T04:33:19.024Z",
-      "repository": "yvgude/lean-ctx",
-      "learningId": "learn-github-yvgude-lean-ctx",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:33:24.856Z",
-      "repository": "react/metro",
-      "learningId": "learn-github-react-metro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T04:33:32.436Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T04:45:18.110Z",
       "repository": "LoyalAI/Underdog-Woof",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T21:35:37.089Z",
       "repository": "siderolabs/talos",
       "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:46:58.001Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Preview",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:47:10.199Z",
+      "repository": "moby/buildkit",
+      "learningId": "learn-github-moby-buildkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T21:47:11.085Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

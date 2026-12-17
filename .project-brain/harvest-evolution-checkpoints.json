@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T21:36:28.368Z",
+  "last_updated": "2026-12-17T21:47:20.486Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -118,7 +118,7 @@
       "staged_for_review": 1
     },
     "tailscale-tailscale-learnings.md": {
-      "processed_at": "2026-12-17T06:19:39.403Z",
+      "processed_at": "2026-12-17T21:47:19.036Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -493,7 +493,7 @@
       "staged_for_review": 1
     },
     "moby-buildkit-learnings.md": {
-      "processed_at": "2026-12-16T19:09:45.842Z",
+      "processed_at": "2026-12-17T21:47:15.640Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3843,7 +3843,7 @@
       "staged_for_review": 0
     },
     "hf-baidu-ernie-5.5-flash-preview-learnings.md": {
-      "processed_at": "2026-12-09T15:46:09.854Z",
+      "processed_at": "2026-12-17T21:47:14.955Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11682,
+  "total_dossiers_evaluated": 11685,
   "total_canonical_promoted": 1047,
-  "total_staged_for_review": 8667
+  "total_staged_for_review": 8669
 }

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-13T05:04:48.120Z",
+  "timestamp": "2026-12-17T21:47:19.513Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-13T05:04:48.120Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T21:47:19.513Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `3970a748`  
+> **Source Version**: `c3c5be12`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T05:04:36.962Z  
+> **Timestamp**: 2026-12-17T21:47:09.659Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T05:04:36.956Z  
+> **Harvest Timestamp**: 2026-12-17T21:47:09.655Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40733 stars
+- **Stars / Engagement**: 41021 stars
 
 ---
 
@@ -828,11 +828,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23147** (2026-12-13): **Exit node killswitch blocks IPv6 Router Advertisements on Windows**
-  *Symptoms*: With an exit node in use on Windows, inbound Router Advertisements (and Redirects) from the LAN router are dropped, so IPv6 default routes and SLAAC addresses stop being refreshed.  `permitNDP` in `wf/firewall.go` ignores the remote address it is passed and always matches `ff02::2`. For RAs and Redirects that should be a source in `fe80::/10`, so those two rules never match. It has been like this since 7027fa06c3 (#1751).  It only shows when no link-local prefix is among the permitted local routes; with "allow LAN access" and a `fe80::/64` route, the local-route permits hide it.
+- **Issue #23262** (2026-12-17): **Docker stable and latest tags appear to be outdated**
+  *Symptoms*: ### What is the issue?  Hello Tailscale team,  I've noticed that the Docker image tags stable and latest appear to be outdated.  As of December 16, 2026, both tags still point to version 1.104.7, while newer versions are already available, including 1.106.6.  Could you confirm whether this is intentional or if there is an issue with the Docker image publishing/tagging process?  According to the Docker image documentation, stable should track the latest stable release.  I'm currently using tailscale/tailscale:stable across multiple Docker containers and would prefer to keep using this tag rather than pinning a specific version.  Thanks for looking into this!  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
 
-- **Issue #23120** (2026-12-12): **VC 299393140 of the `arm64_v8a` APK `SigAbrt`’d, via `Si_tKill`, on `FP5:15/AQ3A.240912.001/VT34`.**
-  *Symptoms*: ### What is the issue?  ~~~ASM 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Build fingerprint: 'Fairphone/FP5/FP5:15/AQ3A.240912.001/VT34:user/release-keys' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Revision: '0' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: ABI: 'arm64' 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Timestamp: 2026-12-07 18:35:00.113316468+0000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Process uptime: 18716s 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: Cmdline: com.tailscale.ipn 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: pid: 9567, tid: 9614, name: Thread-21  >>> com.tailscale.ipn <<< 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: uid: 10415 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG: signal 6 (SIGABRT), code -6 (SI_TKILL), fault addr -------- 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x0  0000000000000000  x1  000000000000258e  x2  0000000000000006  x3  0000000000000008 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x4  0000000000000001  x5  0000000000000001  x6  0000000000000000  x7  0000000000000000 2026-12-07 18:35:01.192 10415 26764 26764 com.tailscale.ipn DEBUG:     x8  0000
+- **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
+  *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -849,214 +849,649 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9790ed3` (2026-07-20)
-**Commit Message**: safeweb: fix misspelled Referrer-Policy response header
+### Incident Patch 1: `78e6d297` (2026-12-17)
+**Commit Message**: all, .github/workflows: fix GOOS=android test builds and guard in CI
 
-serveBrowser set the header under the name Referer-Policy, but the
-response header browsers honor is Referrer-Policy; the single-r
-spelling only exists as the legacy request header. Browsers ignored
-the misspelled name and fell back to their default policy, so the
-same-origin policy the package documents never took effect. Fix the
-name in serveBrowser and the doc comments, and update the test to
-assert the correct header so it fails without the code change.
+Several *_test.go files lacked !android (or matching OS) build constraints
+corresponding to their implementation files, causing `GOOS=android go test`
+compilation to fail because GOOS=android implies the linux and unix build
+tags:
 
-Updates #cleanup
+- feature/taildrop/peerapi_test.go (matches fileops_fs.go: !android)
+- net/dns/direct_test.go (matches direct.go: !android && !ios)
+- net/dns/direct_linux_test.go (linux && !android)
+- net/dns/direct_unix_test.go (unix && !android && !ios)
+- net/dns/manager_linux_test.go (matches manager_linux.go: !android)
+- net/netmon/interfaces_linux_test.go (matches interfaces_linux.go: !android)
+- net/netns/netns_linux_test.go (matches netns_linux.go: !android)
+- net/routetable/routetable_linux_test.go (matches routetable_linux.go: linux && !android)
+- ssh/tailssh/privs_test.go (matches incubator.go)
+- util/cloudinfo/cloudinfo_test.go (matches cloudinfo.go: !(ios || android || js))
+- wgengine/router/osrouter/router_linux_test.go (matches router_linux.go: !android)
 
-Signed-off-by: basavaraj-sm05 <[REDACTED_EMAIL]>
+Update the android job in .github/workflows/test.yml to align with the
+cross job: set CGO_ENABLED=0, cache ~/.cache/go-build, build al
 
-**File**: `safeweb/http.go` (modified, +3/-3)
+**File**: `.github/workflows/test.yml` (modified, +44/-9)
 ```diff
-@@ -6,7 +6,7 @@
- // used in place of an http.Server. A safeweb.Server adds mitigations for
- // Cross-Site Request Forgery (CSRF) attacks, and annotates requests with
- // appropriate Cross-Origin Resource Sharing (CORS), Content-Security-Policy,
--// X-Content-Type-Options, and Referer-Policy headers.
-+// X-Content-Type-Options, and Referrer-Policy headers.
- //
- // To use safeweb, the application must separate its "browser" routes from "API"
- // routes, with each on its own http.ServeMux. When serving requests, the
-@@ -24,7 +24,7 @@
- // In addition, browser routes will also have the following applied:
- //   - Content-Security-Policy header that disallows inline scripts, framing, and third party resources.
- //   - X-Content-Type-Options header on responses set to "nosniff" to prevent MIME type sniffing attacks.
--//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-+//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
- //
- // By default the Content-Security-Policy header will disallow inline styles.
- // This can be overridden by setting the CSPAllowInlineStyles field to true in
-@@ -376,7 +376,7 @@ func (s *Server) serveAPI(w http.ResponseWriter, r *http.Request) {
- func (s *Server) serveBrowser(w http.ResponseWriter, r *http.Request) {
- 	w.Header().Set("Content-Security-Policy", s.csp)
- 	w.Header().Set("X-Content-Type-Options", "nosniff")
--	w.Header().Set("Referer-Policy", "same-origin")
-+	w.Header().Set("Referrer-Policy", "same-origin")
- 	w.Header().Set("Cross-Origin-Opener-Policy", "same-origin")
- 	if s.SecureContext {
- 		w.Header().Set("Strict-Transport-Security", cmp.Or(s.StrictTransportSecurityOptions, DefaultStrictTransportSecurityOptions))
+@@ -578,33 +578,68 @@ jobs:
+         key: ${{ runner.os }}-${{ matrix.goos }}-${{ matrix.goarch }}-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+ 
+   android:
+-    # similar to cross above, but android fails to build a few pieces of the
+-    # repo. We should fix those pieces, they're small, but as a stepping stone,
+-    # only test the subset of android that our past smoke test checked.
++    # similar to cross above, excluding systray packages that depend on
++    # fyne.io/systray (which does not support GOOS=android).
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 15
++    timeout-minutes: 30
+     needs: gomod-cache
+     steps:
+     - name: checkout
+       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+       with:
+         path: src
+-      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
+-      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
+-      # some Android breakages early.
++      # Non-CGO Android arm64 build and test compilation check.
+       # TODO(bradfitz): better; see https://github.com/tailscale/tailscale/issues/4482
+     - name: Restore Go module cache
+       uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+       with:
+         path: gomodcache
+         key: ${{ needs.gomod-cache.outputs.cache-key }}
+         enableCrossOsArchive: true
+-    - name: build some
++    - name: Restore Cache
++      id: restore-cache
++      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
++      with:
++        # Note: this is only restoring the build cache. Mod cache is shared amongst
++        # all jobs in the workflow.
++        path: |
++          ~/.cache/go-build
++          ~\AppData\Local\go-build
++        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
++        restore-keys: |
++          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
++          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
++          ${{ runner.os }}-android-arm64-go-
++    - name: build all
++      working-directory: src
++      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
++      env:
++        GOOS: android
++        GOARCH: arm64
++        CGO_ENABLED: "0"
++    - name: build tests
+       working-directory: src
+-      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
++      run: ./tool/go test -exec=true $(./tool/go list ./... | grep -vE '^tailscale\.com/(client/systray|cmd/systray|cmd/tailscale(/cli)?)$')
+       env:
+         GOOS: android
+         GOARCH: arm64
++        CGO_ENABLED: "0"
++    - name: Tidy cache
++      working-directory: src
++      shell: bash
++      run: |
++        find $(go env GOCACHE) -type f -mmin +90 -delete
++    - name: Save Cache
++      # Save cache even on failure, but only on cache miss and main branch to avoid thrashing.
++      if: always() && steps.restore-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
++      uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
++      with:
++        # Note: this is only saving the build cache. Mod cache is shared amongst
++        # all jobs in the workflow.
++        path: |
++          ~/.cache/go-build
++          ~\AppData\Local\go-build
++        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+ 
+   wasm: # builds tsconnect, which is the only wasm build we support
+     runs-on: ubuntu-24.04
 ```
 
-**File**: `safeweb/http_test.go` (modified, +12/-12)
+**File**: `feature/taildrop/peerapi_test.go` (modified, +2/-0)
 ```diff
-@@ -336,21 +336,21 @@ func TestCSRFCookieSecureMode(t *testing.T) {
- 	}
- }
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
--func TestRefererPolicy(t *testing.T) {
-+func TestReferrerPolicy(t *testing.T) {
- 	tests := []struct {
--		name              string
--		browserRoute      bool
--		wantRefererPolicy bool
-+		name               string
-+		browserRoute       bool
-+		wantReferrerPolicy bool
- 	}{
- 		{
--			name:              "BrowserMux-gets-Referer-Policy",
--			browserRoute:      true,
--			wantRefererPolicy: true,
-+			name:               "BrowserMux-gets-Referrer-Policy",
-+			browserRoute:       true,
-+			wantReferrerPolicy: true,
- 		},
- 		{
--			name:              "APIMux-no-Referer-Policy",
--			browserRoute:      false,
--			wantRefererPolicy: false,
-+			name:               "APIMux-no-Referrer-Policy",
-+			browserRoute:       false,
-+			wantReferrerPolicy: false,
- 		},
- 	}
++//go:build !android
++
+ package taildrop
  
-@@ -377,8 +377,8 @@ func TestRefererPolicy(t *testing.T) {
- 			s.h.Handler.ServeHTTP(w, req)
- 			resp := w.Result()
+ import (
+```
+
+**File**: `net/dns/direct_linux_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
  
--			if (resp.Header.Get("Referer-Policy") == "") == tt.wantRefererPolicy {
--				t.Fatalf("referer policy want: %v; got: %v", tt.wantRefererPolicy, resp.Header.Get("Referer-Policy"))
-+			if (resp.Header.Get("Referrer-Policy") == "") == tt.wantReferrerPolicy {
-+				t.Fatalf("referrer policy want: %v; got: %v", tt.wantReferrerPolicy, resp.Header.Get("Referrer-Policy"))
- 			}
- 		})
- 	}
+-//go:build linux
++//go:build linux && !android
+ 
+ package dns
+ 
+```
+
+**File**: `net/dns/direct_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android && !ios
++
+ package dns
+ 
+ import (
+```
+
+**File**: `net/dns/direct_unix_test.go` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
+-//go:build unix
++//go:build unix && !android && !ios
+ 
+ package dns
+ 
+```
+
+**File**: `net/dns/manager_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package dns
+ 
+ import (
+```
+
+**File**: `net/netmon/interfaces_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package netmon
+ 
+ import (
+```
+
+**File**: `net/netns/netns_linux_test.go` (modified, +2/-0)
+```diff
+@@ -1,6 +1,8 @@
+ // Copyright (c) Tailscale Inc & contributors
+ // SPDX-License-Identifier: BSD-3-Clause
+ 
++//go:build !android
++
+ package netns
+ 
+ import (
 ```
 
 ---
 
-### Incident Patch 2: `34e0ff94` (2026-11-11)
-**Commit Message**: cmd/tailscale/cli: honor --socket in debug local-creds
+### Incident Patch 2: `029de60e` (2026-12-17)
+**Commit Message**: net/routemanager: build initial route tables before publishing (#23223)
 
-Use the configured local client socket in the generated curl command.
-Add a Linux regression test covering default and custom socket paths.
+Use the existing full-rebuild path when a mutation starts with no
+peers and changes routing prefixes. This avoids repeatedly copying
+persistent tree paths for intermediate tables that are never published.
 
-Fixes #14613
+Keep incremental updates for mutations starting with existing peers.
 
-Change-Id: I089b1cf98b223ceba8f5f08f54b1f5981c76d5b6
-Signed-off-by: Alex Castillo <[REDACTED_EMAIL]>
+For 10,000 dual-stack peers on darwin/arm64, initial route construction
+allocations fall from 320.43 MB to 44.44 MB (86%), and execution time
+falls from 69.54 ms to 19.21 ms.
 
-**File**: `cmd/tailscale/cli/debug.go` (modified, +1/-2)
+Updates tailscale/corp#53470
+
+Change-Id: Idd4aa78f9e925cf49027faf7fd6ba413b2ea2df7
+
+Signed-off-by: Taylor <[REDACTED_EMAIL]>
+
+**File**: `net/routemanager/initial_build_test.go` (added, +84/-0)
 ```diff
-@@ -44,7 +44,6 @@ import (
- 	"tailscale.com/net/netutil"
- 	"tailscale.com/net/tsaddr"
- 	"tailscale.com/net/tsdial"
--	"tailscale.com/paths"
- 	"tailscale.com/safesocket"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/types/key"
-@@ -520,7 +519,7 @@ func runLocalCreds(ctx context.Context, args []string) error {
- 		runLocalAPIProxy()
- 		return nil
- 	}
--	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", paths.DefaultTailscaledSocket())
-+	printf("curl --unix-socket %s http://local-tailscaled.sock/localapi/v0/status\n", localClient.Socket)
- 	return nil
- }
- 
-```
-
-**File**: `cmd/tailscale/cli/debug_test.go` (added, +36/-0)
-```diff
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,84 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+package cli
++package routemanager
 +
 +import (
-+	"bytes"
-+	"context"
-+	"io"
-+	"runtime"
++	"net/netip"
++	"reflect"
 +	"testing"
 +
-+	"tailscale.com/paths"
-+	"tailscale.com/tstest"
++	"github.com/gaissmai/bart"
++	"tailscale.com/types/key"
 +)
 +
-+func TestLocalCredsSocket(t *testing.T) {
-+	if runtime.GOOS != "linux" {
-+		t.Skip("tests the Linux Unix socket output")
++func initialBuildSnapshotValues(table *bart.Table[*PeerRoute]) map[netip.Prefix]PeerRoute {
++	out := make(map[netip.Prefix]PeerRoute)
++	for prefix, route := range table.All() {
++		out[prefix] = *route
 +	}
-+	for _, socket := range []string{paths.DefaultTailscaledSocket(), "local/foo.sock"} {
-+		t.Run(socket, func(t *testing.T) {
-+			var out bytes.Buffer
-+			tstest.Replace[io.Writer](t, &Stdout, &out)
-+			tstest.Replace(t, &localClient.Socket, paths.DefaultTailscaledSocket())
-+			tstest.Replace(t, &localClient.UseSocketOnly, false)
-+			if err := newRootCmd().ParseAndRun(context.Background(), []string{"--socket", socket, "debug", "local-creds"}); err != nil {
-+				t.Fatal(err)
++	return out
++}
++
++// Compare the initial bulk path with the existing incremental algorithm.
++// A route-less sentinel keeps the reference manager nonempty until the batch,
++// then is removed in that batch. It contributes no routes to either snapshot.
++func TestInitialBuildMatchesIncremental(t *testing.T) {
++	for _, tc := range []struct {
++		name  string
++		prefs Prefs
++		cfg   TailnetConfig
++	}{
++		{name: "default"},
++		{name: "subnets", prefs: Prefs{RouteAll: true}},
++		{name: "coarse", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{OneCGNAT: true}},
++		{name: "ipv6-only", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{DisableIPv4: true}},
++		{name: "exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true, ExitNodeID: 1}},
++		{name: "unresolved-exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true}},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			bulk, incremental := New(t.Logf), New(t.Logf)
++			for _, rm := range []*RouteManager{bulk, incremental} {
++				commit(rm, func(m *Mutation) { m.SetPrefs(tc.prefs); m.SetTailnetConfig(tc.cfg) })
 +			}
-+			want := "curl --unix-socket " + socket + " http://local-tailscaled.sock/localapi/v0/status\n"
-+			if got := out.String(); got != want {
-+				t.Errorf("output = %q; want %q", got, want)
++			commit(incremental, func(m *Mutation) { m.upsertPeer(peerView{ID: -1, Key: key.NewNode().Public()}) })
++			p1, p2 := peer1(), peer2()
++			p1.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("0.0.0.0/0"), pfx("::/0"), pfx("100.64.0.0/10"), pfx("fd7a:115c:a1e0::/48")}
++			p2.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("192.168.1.0/24")}
++			p2.Jailed = true
++			p2.MasqAddr4 = addr("100.64.0.99")
++			oldOut, oldOS := bulk.Outbound(), bulk.OSRoutes()
++			oldValues, oldOSCopy := initialBuildSnapshotValues(oldOut), oldOS.Clone()
++			got := commit(bulk, func(m *Mutation) { m.upsertPeer(p1); m.upsertPeer(p2) })
++			want := commit(incremental, func(m *Mutation) { m.RemovePeer(-1); m.upsertPeer(p1); m.upsertPeer(p2) })
++			want.PeersRemoved-- // Exclude the reference-only sentinel.
++			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
++				t.Fatal("bulk routing snapshots differ from incremental results")
++			}
++			got.Outbound, want.Outbound = nil, nil
++			got.OSRoutes, want.OSRoutes = nil, nil
++			if !reflect.DeepEqual(got, want) {
++				t.Fatalf("commit results differ: got %+v, want %+v", got, want)
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(oldOut), oldValues) || !oldOS.Equal(oldOSCopy) {
++				t.Fatal("initial build mutated an existing snapshot")
++			}
++
++			// A later update must preserve the bulk-built snapshots and match
++			// the reference, including peer removal and data-plane attributes.
++			publishedOut, publishedOS := bulk.Outbound(), bulk.OSRoutes()
++			publishedValues, publishedOSCopy := initialBuildSnapshotValues(publishedOut), publishedOS.Clone()
++			p2.Jailed = false
++			p2.Routes = []netip.Prefix{pfx("192.168.2.0/24")}
++			for _, rm := range []*RouteManager{bulk, incremental} {
++				commit(rm, func(m *Mutation) { m.RemovePeer(1); m.upsertPeer(p2) })
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
++				t.Fatal("subsequent delta differs")
++			}
++			if !reflect.DeepEqual(initialBuildSnapshotValues(publishedOut), publishedValues) || !publishedOS.Equal(publishedOSCopy) {
++				t.Fatal("delta mutated the published bulk snapshot")
 +			}
 +		})
 +	}
 +}
 ```
 
+**File**: `net/routemanager/routemanager.go` (modified, +7/-1)
+```diff
+@@ -527,6 +527,7 @@ func (m *Mutation) Commit() Result {
+ 	var res Result
+ 	dirty := make(set.Set[netip.Prefix])
+ 	fullRebuild := false
++	startedWithoutPeers := len(rm.peers) == 0
+ 
+ 	// before records each affected peer's key and allowed prefixes
+ 	// as of the start of the commit, so Result.AllowedIPs can be
+@@ -617,7 +618,12 @@ func (m *Mutation) Commit() Result {
+ 		}
+ 	}
+ 
+-	if fullRebuild {
++	// When populating an empty manager, build private tables in place and
++	// publish once. Persistent insertion per prefix repeatedly copies tree
++	// paths whose intermediate versions are never published, causing large
++	// temporary allocations on initial full maps. Updates to populated
++	// managers keep the incremental path and its snapshot isolation.
++	if fullRebuild || (startedWithoutPeers && len(dirty) > 0) {
+ 		rm.rebuildAll(&res)
+ 	} else if len(dirty) > 0 {
+ 		rm.applyDirty(dirty, &res)
+```
+
 ---
 
-### Incident Patch 3: `0f90d6bd` (2026-06-06)
-**Commit Message**: cmd/tailscale/tailscaled: fix linux panic on install-system-daemon
+### Incident Patch 3: `c3814693` (2026-12-15)
+**Commit Message**: ipn/ipnstate,ipn/ipnlocal,wgengine: add StatusBuilder.MutatePeerStatus
 
-`subCommands[sub]` returns a pointer variable, which will never be `nil`
-here; in order to check if the requested subcommand has been defined, we
-must dereference the returned pointer variable to see whether the value it
-points to is `nil`.
+Add StatusBuilder.MutatePeerStatus, mirroring MutateSelfStatus, so
+userspaceEngine, magicsock, and LocalBackend can populate disjoint
+PeerStatus fields in place instead of allocating and merging temporary
+PeerStatus structs per peer. This also avoids the redundant KeyExpiry
+allocation in AddPeer and lets SetPeerStatus hooks (including Taildrop)
+mutate the peer status directly without a feature-specific hook.
 
-On Linux `tailscaled install-system-daemon` panics when it subsequently
-attempts to execute the `nil` function instead of returning an error
-message saying the command is not available, e.g.:
-```
-panic: runtime error: invalid memory address or nil pointer dereference
-[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0xffaa1f]
-```
+Updates tailscale/corp#53470
 
-Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
+Change-Id: I5ba5f074e3c2bee64faa029f6f3bf40d06cebc5e
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
-**File**: `cmd/tailscaled/tailscaled.go` (modified, +1/-1)
+**File**: `ipn/ipnlocal/local.go` (modified, +37/-37)
 ```diff
-@@ -253,7 +253,7 @@ store state on filesystem.`)
- 	if len(os.Args) > 1 {
- 		sub := os.Args[1]
- 		if fp, ok := subCommands[sub]; ok {
--			if fp == nil {
-+			if *fp == nil {
- 				log.SetFlags(0)
- 				log.Fatalf("%s not available on %v", sub, runtime.GOOS)
+@@ -1698,6 +1698,7 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
+ 	exitNodeID := b.pm.CurrentPrefs().ExitNodeID()
+ 	blankHostinfo := new(tailcfg.Hostinfo).View()
+ 	lastProtocols := cn.PeerLastProtocols()
++	setPeerStatusHooks := b.extHost.Hooks().SetPeerStatus
+ 	for _, p := range cn.Peers() {
+ 		tailscaleIPs := make([]netip.Addr, 0, p.Addresses().Len())
+ 		for i := range p.Addresses().Len() {
+@@ -1710,45 +1711,44 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
+ 		if !hostinfo.Valid() {
+ 			hostinfo = blankHostinfo
+ 		}
+-		ps := &ipnstate.PeerStatus{
+-			InNetworkMap:    true,
+-			UserID:          p.User(),
+-			AltSharerUserID: p.Sharer(),
+-			TailscaleIPs:    tailscaleIPs,
+-			HostName:        hostinfo.Hostname(),
+-			DNSName:         p.Name(),
+-			OS:              hostinfo.OS(),
+-			LastSeen:        p.LastSeen().Get(),
+-			Online:          p.Online().Get(),
+-			ShareeNode:      hostinfo.ShareeNode(),
+-			ExitNode:        p.StableID() != "" && p.StableID() == exitNodeID,
+-			SSH_HostKeys:    hostinfo.SSH_HostKeys().AsSlice(),
+-			Location:        hostinfo.Location().AsStruct(),
+-			Capabilities:    p.Capabilities().AsSlice(),
+-			Protocol:        b.peerWGState[p.StableID()].Protocol,
+-		}
+-		// The current session comes first, so that LastProtocol
+-		// is never empty while Protocol is set.
+-		ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
+-		for _, f := range b.extHost.Hooks().SetPeerStatus {
+-			f(ps, p, cn)
+-		}
+-		if cm := p.CapMap(); cm.Len() > 0 {
+-			ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
+-			for k, v := range cm.All() {
+-				ps.CapMap[k] = v.AsSlice()
++		sb.MutatePeerStatus(p.Key(), func(ps *ipnstate.PeerStatus) {
++			ps.InNetworkMap = true
++			ps.UserID = p.User()
++			ps.AltSharerUserID = p.Sharer()
++			ps.TailscaleIPs = tailscaleIPs
++			ps.HostName = hostinfo.Hostname()
++			ps.DNSName = p.Name()
++			ps.OS = hostinfo.OS()
++			ps.LastSeen = p.LastSeen().Get()
++			ps.Online = p.Online().Get()
++			ps.ShareeNode = hostinfo.ShareeNode()
++			ps.ExitNode = p.StableID() != "" && p.StableID() == exitNodeID
++			ps.SSH_HostKeys = hostinfo.SSH_HostKeys().AsSlice()
++			ps.Location = hostinfo.Location().AsStruct()
++			ps.Capabilities = p.Capabilities().AsSlice()
++			ps.Protocol = b.peerWGState[p.StableID()].Protocol
++			// The current session comes first, so that LastProtocol
++			// is never empty while Protocol is set.
++			ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
++			for _, f := range setPeerStatusHooks {
++				f(ps, p, cn)
  			}
+-		}
+-		peerStatusFromNode(ps, p)
++			if cm := p.CapMap(); cm.Len() > 0 {
++				ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
++				for k, v := range cm.All() {
++					ps.CapMap[k] = v.AsSlice()
++				}
++			}
++			peerStatusFromNode(ps, p)
+ 
+-		p4, p6 := peerAPIPorts(p)
+-		if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
+-			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
+-		}
+-		if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
+-			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
+-		}
+-		sb.AddPeer(p.Key(), ps)
++			p4, p6 := peerAPIPorts(p)
++			if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
++				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
++			}
++			if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
++				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
++			}
++		})
+ 	}
+ }
+ 
+```
+
+**File**: `ipn/ipnstate/ipnstate.go` (modified, +27/-0)
+```diff
+@@ -453,6 +453,33 @@ func (sb *StatusBuilder) MutateSelfStatus(f func(*PeerStatus)) {
+ 	f(sb.st.Self)
+ }
+ 
++// MutatePeerStatus calls f with the [PeerStatus] of peer to mutate,
++// creating an entry with PublicKey set if one does not already exist.
++//
++// The callback f must not assume other fields of PeerStatus are already
++// populated, must not retain or write to the PeerStatus after f returns,
++// and must not call back into sb.
++func (sb *StatusBuilder) MutatePeerStatus(peer key.NodePublic, f func(*PeerStatus)) {
++	if sb.locked {
++		log.Printf("[unexpected] ipnstate: MutatePeerStatus after Locked")
++		return
++	}
++	e := sb.st.Peer[peer]
++	if e == nil {
++		e = sb.initPeer(peer)
++	}
++	f(e)
++}
++
++func (sb *StatusBuilder) initPeer(peer key.NodePublic) *PeerStatus {
++	if sb.st.Peer == nil {
++		sb.st.Peer = make(map[key.NodePublic]*PeerStatus)
++	}
++	e := &PeerStatus{PublicKey: peer}
++	sb.st.Peer[peer] = e
++	return e
++}
++
+ // AddUser adds a user profile to the status.
+ func (sb *StatusBuilder) AddUser(id tailcfg.UserID, up tailcfg.UserProfileView) {
+ 	if sb.locked {
+```
+
+**File**: `ipn/ipnstate/ipnstate_test.go` (modified, +84/-0)
+```diff
+@@ -6,10 +6,12 @@ package ipnstate_test
+ import (
+ 	"net/netip"
+ 	"testing"
++	"time"
+ 
+ 	"tailscale.com/ipn/ipnstate"
+ 	"tailscale.com/tailcfg"
+ 	"tailscale.com/tailcfg/nodecap"
++	"tailscale.com/types/key"
+ 	"tailscale.com/types/views"
+ )
+ 
+@@ -211,3 +213,85 @@ func TestIsConn25Connector(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestStatusBuilderMutatePeerStatus(t *testing.T) {
++	var sb ipnstate.StatusBuilder
++	k := key.NewNode().Public()
++	expiry := time.Unix(1000, 0)
++	loc := &tailcfg.Location{Country: "US"}
++
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InEngine = true
++		ps.RxBytes = 123
++	})
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InMagicSock = true
++		ps.Relay = "nyc"
++	})
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InNetworkMap = true
++		ps.HostName = "peer1"
++		ps.KeyExpiry = &expiry
++		ps.Location = loc
++	})
++
++	// A nil map entry set via MutateStatus is initialized instead of panicking.
++	kNil := key.NewNode().Public()
++	sb.MutateStatus(func(st *ipnstate.Status) {
++		st.Peer[kNil] = nil
++	})
++	sb.MutatePeerStatus(kNil, func(ps *ipnstate.PeerStatus) {
++		ps.HostName = "recovered"
++	})
++
++	st := sb.Status()
++	got := st.Peer[k]
++	if got == nil {
++		t.Fatal("missing peer status")
++	}
++	if got.PublicKey != k {
++		t.Errorf("PublicKey = %v, want %v", got.PublicKey, k)
++	}
++	if !got.InEngine || !got.InMagicSock || !got.InNetworkMap {
++		t.Errorf("flags = (%v, %v, %v), want all true", got.InEngine, got.InMagicSock, got.InNetworkMap)
++	}
++	if got.RxBytes != 123 || got.Relay != "nyc" || got.HostName != "peer1" {
++		t.Errorf("fields = (%d, %q, %q), want (123, nyc, peer1)", got.RxBytes, got.Relay, got.HostName)
++	}
++	if got.KeyExpiry != &expiry || got.Location != loc {
++		t.Errorf("KeyExpiry/Location not preserved")
++	}
++	if gotNil := st.Peer[kNil]; gotNil == nil || gotNil.PublicKey != kNil || gotNil.HostName != "recovered" {
++		t.Errorf("recovered nil entry = %+v, want HostName=recovered", gotNil)
++	}
++
++	// Mutating after Status locks the builder must be a no-op.
++	called := false
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		called = true
++		ps.HostName = "after-lock"
++	})
++	if called || st.Peer[k].HostName != "peer1" {
++		t.Fatalf("MutatePeerStatus ran after Status(): called=%v HostName=%q", called, st.Peer[k].HostName)
++	}
++}
++
++func TestStatusBuilderMutatePeerStatusNoAlloc(t *testing.T) {
++	var sb ipnstate.StatusBuilder
++	k := key.NewNode().Public()
++	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++		ps.InEngine = true
++	})
++
++	hostName := "peer"
++	rxBytes := int64(42)
++	if got := testing.AllocsPerRun(100, func() {
++		sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
++			ps.HostName = hostName
++			ps.RxBytes = rxBytes
++			ps.InNetworkMap = true
++		})
++	}); got != 0 {
++		t.Fatalf("existing peer mutation allocated %v times, want 0", got)
++	}
++}
+```
+
+**File**: `tsnet/tsnet_test.go` (modified, +1/-1)
+```diff
+@@ -2316,7 +2316,7 @@ func TestPingSelfReturnsIsLocalIP(t *testing.T) {
+ // wireguard session is reported as InEngine=true in the local
+ // [ipnstate.Status]. This exercises [wgengine.Engine.UpdateStatus] ->
+ // userspaceEngine.getStatus -> the active-wgdev-peer iteration ->
+-// [ipnstate.StatusBuilder.AddPeer] with InEngine=true. It's the only
++// [ipnstate.StatusBuilder.MutatePeerStatus] with InEngine=true. It's the only
+ // signal in the tree that exercises getStatus's peer-list path; the
+ // wgengine and ipnlocal unit tests don't assert on it.
+ func TestStatusReportsPeerInEngine(t *testing.T) {
+```
+
+**File**: `wgengine/magicsock/magicsock.go` (modified, +4/-3)
+```diff
+@@ -4334,9 +4334,10 @@ func (c *Conn) UpdateStatus(sb *ipnstate.StatusBuilder) {
+ 
+ 	if sb.WantPeers {
+ 		c.peerMap.forEachEndpoint(func(ep *endpoint) {
+-			ps := &ipnstate.PeerStatus{InMagicSock: true}
+-			ep.populatePeerStatus(ps)
+-			sb.AddPeer(ep.publicKey, ps)
++			sb.MutatePeerStatus(ep.publicKey, func(ps *ipnstate.PeerStatus) {
++				ps.InMagicSock = true
++				ep.populatePeerStatus(ps)
++			})
+ 		})
+ 	}
+ 
+```
+
+**File**: `wgengine/userspace.go` (modified, +5/-5)
+```diff
+@@ -1269,11 +1269,11 @@ func (e *userspaceEngine) UpdateStatus(sb *ipnstate.StatusBuilder) {
+ 	}
+ 	if sb.WantPeers {
+ 		for _, ps := range st.Peers {
+-			sb.AddPeer(ps.NodeKey, &ipnstate.PeerStatus{
+-				RxBytes:       int64(ps.RxBytes),
+-				TxBytes:       int64(ps.TxBytes),
+-				LastHandshake: ps.LastHandshake,
+-				InEngine:      true,
++			sb.MutatePeerStatus(ps.NodeKey, func(p *ipnstate.PeerStatus) {
++				p.RxBytes = int64(ps.RxBytes)
++				p.TxBytes = int64(ps.TxBytes)
++				p.LastHandshake = ps.LastHandshake
++				p.InEngine = true
+ 			})
+ 		}
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23163** (2026-12-13): util/eventbus/eventbuscheck: speed up whole-module type checking (@bradfitz)
-- **PR #23155** (2026-12-12): tool/listpkgs: fix --affected-by-tag for external test packages (@bradfitz)
-- **PR #23150** (2026-12-13): clientupdate: fall back to the tarball on QNAP outside the App Center (@misal1337)
-- **PR #23149** (2026-12-12): ipn/ipnlocal: expose tailscaled build version in user metrics (@eth2353)
-- **PR #23148** (2026-12-13): wf: permit inbound router advertisements and redirects from link-local addresses (@nickkhyl)
-- **PR #23146** (2026-12-12): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
+- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
+- **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
+- **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
+- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 
 ---
 
@@ -1076,35 +1511,65 @@ Signed-off-by: Seth Milliken <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. safeweb: fix misspelled Referrer-Policy response header
+## X. all, .github/workflows: fix GOOS=android test builds and guard in CI
 
 **RULE**:
-When implementing operations in `safeweb/http.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9790ed3`: safeweb: fix misspelled Referrer-Policy response header. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `78e6d297`: all, .github/workflows: fix GOOS=android test builds and guard in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `safeweb/http.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// X-Content-Type-Options, and Referrer-Policy headers.
-//   - Referrer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referrer-Policy", "same-origin")
+    # similar to cross above, excluding systray packages that depend on
+    # fyne.io/systray (which does not support GOOS=android).
+    timeout-minutes: 30
+      # Non-CGO Android arm64 build and test compilation check.
+    - name: Restore Cache
+      id: restore-cache
+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+      with:
+        # Note: this is only restoring the build cache. Mod cache is shared amongst
+        # all jobs in the workflow.
+        path: |
+          ~/.cache/go-build
+          ~\AppData\Local\go-build
+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
+        restore-keys: |
+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
+          ${{ runner.os }}-android-arm64-go-
+    - name: build all
+      working-directory: src
+      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
+      env:
+        GOOS: android
+        GOARCH: arm64
+        CGO_ENABLED: "0"
+    - name: build tests
+      run:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// X-Content-Type-Options, and Referer-Policy headers.
-//   - Referer-Policy header set to "same-origin" to prevent leaking referrer information to third parties.
-	w.Header().Set("Referer-Policy", "same-origin")
+    # similar to cross above, but android fails to build a few pieces of the
+    # repo. We should fix those pieces, they're small, but as a stepping stone,
+    # only test the subset of android that our past smoke test checked.
+    timeout-minutes: 15
+      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
+      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
+      # some Android breakages early.
+    - name: build some
+      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9790ed3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `78e6d297` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

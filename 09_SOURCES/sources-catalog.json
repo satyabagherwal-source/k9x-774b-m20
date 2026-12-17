@@ -2113,10 +2113,10 @@
     "repository": "moby/buildkit",
     "platform": "github",
     "sourceUrl": "https://github.com/moby/buildkit",
-    "sourceVersion": "6dd4487d",
+    "sourceVersion": "7c4d1d28",
     "license": "Apache-2.0",
-    "contentHash": "b5eb226c7ae463206283b75b9d34264d9741d155699a0c9a945fda8c2b62a03d",
-    "lastHarvestedAt": "2026-12-16T19:09:36.535Z",
+    "contentHash": "4a79a52a54241a2bd4ba79e97b8fe87fe9d54d5f860de69e917e53c78a1cb892",
+    "lastHarvestedAt": "2026-12-17T21:47:10.193Z",
     "learningId": "learn-github-moby-buildkit"
   },
   "microsoft-agent-governance-toolkit": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "0d1977ca",
+    "sourceVersion": "c3c5be12",
     "license": "BSD-3-Clause",
-    "contentHash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
-    "lastHarvestedAt": "2026-12-17T06:19:32.497Z",
+    "contentHash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
+    "lastHarvestedAt": "2026-12-17T21:47:11.079Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -13375,8 +13375,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-preview",
     "license": "Open-Source",
-    "contentHash": "afcecb1709cae18ffd5e239ce2a542af72caaf1c09ca2fe7183e7d30670beeb4",
-    "lastHarvestedAt": "2026-12-09T15:45:50.247Z",
+    "contentHash": "0401722e0ae264b3f6e1600322e9472e8e2026db4142b4f80e0e74bf8f16298a",
+    "lastHarvestedAt": "2026-12-17T21:46:57.995Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-preview"
   },
   "hf-atomicchat-inkling-2-mini-gguf": {
