@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T03:44:42.005Z",
-  "total_cycles_completed": 18463,
-  "total_learnings_persisted": 18463,
-  "total_rules_promoted": 15724,
+  "last_updated": "2026-12-17T03:56:44.500Z",
+  "total_cycles_completed": 18465,
+  "total_learnings_persisted": 18465,
+  "total_rules_promoted": 15725,
   "history": [
-    {
-      "timestamp": "2026-12-16T11:36:49.691Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T11:38:13.183Z",
-      "repository": "orcarouter/DeepSeek-V4.1-Flash-1017-abliterated-GGUF",
-      "learningId": "learn-huggingface-orcarouter-deepseek-v4-1-flash-1017-abliterated-gguf",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T11:38:25.600Z",
       "repository": "metalbear-co/mirrord",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T03:44:42.005Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:56:41.992Z",
+      "repository": "VideoRebirthAI/hyperflow-h3-flash",
+      "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:56:44.500Z",
+      "repository": "kubearmor/KubeArmor",
+      "learningId": "learn-github-kubearmor-kubearmor",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

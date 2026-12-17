@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T03:44:52.302Z",
+  "last_updated": "2026-12-17T03:56:59.206Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37031,
+  "total_items": 37033,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e129e1aa017c0369b43eea240bfe17967b02386c998b9fa296f604cf821e65a8",
+      "content_hash": "24bd1351f0f1742f9b0d08d183d839c929e3aa0040341569818aed49cd6f84dd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:29:11.723Z"
+      "persisted_at": "2026-12-17T03:56:59.206Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -265680,7 +265680,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "ecce4a2068e6eaa69c2a0d2195c7b1787427559ca5a461d8a1558119a103f763",
+      "content_hash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
       "dossier_path": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md",
       "promoted_rules": [],
@@ -265689,7 +265689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:53:56.435Z",
+      "verified_at": "2026-12-17T03:56:41.492Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265706,9 +265706,9 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
       "source_version": "hf-videorebirthai-hyperflow-h3-flash",
-      "content_hash": "dd6fc75131f3f3a7de9ee66d376774d43fd016429fd9b8e604bad8023a18479c",
+      "content_hash": "d2aaca47e83009d5f9225e8cf72dd5fbdfc8561a8c61192946cd6710ddb88b89",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:53:57.109Z"
+      "persisted_at": "2026-12-17T03:56:42.406Z"
     },
     "learn-github-nsh07-tomato": {
       "learning_id": "learn-github-nsh07-tomato",
@@ -265816,9 +265816,9 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "39141c7c65cf0b5122b4ac2e442dd3deee23260b5d2d0b9d0e01648c4be256aa",
+      "content_hash": "3cc3cd34c078987dc16c5f2d6b32e2fcf49240c15eb72871f7b51bd9cc8fbf3c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:54:11.048Z"
+      "persisted_at": "2026-12-17T03:56:57.025Z"
     },
     "candidate_directive-concurrency-remove-state-read-on-io-thread": {
       "item_id": "candidate_directive-concurrency-remove-state-read-on-io-thread",
@@ -314572,8 +314572,8 @@
       "slug": "kubearmor-kubearmor",
       "platform": "github",
       "source_url": "https://github.com/kubearmor/KubeArmor",
-      "source_version": "3e4f7afe",
-      "content_hash": "0b636371aafd260fd9507be6fa96a7cff50e106903451c744f3e4b50ecbe5eec",
+      "source_version": "4e12112d",
+      "content_hash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
       "dossier_path": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubearmor-kubearmor-learnings.md",
       "promoted_rules": [
@@ -314606,6 +314606,11 @@
           "number": 13616,
           "title": "restore tcp_connect and tcp_accept events",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14531,
+          "title": "Empirical Invariant Guard in Chart.yaml",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314613,7 +314618,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T05:36:52.113Z",
+      "verified_at": "2026-12-17T03:56:44.055Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314655,10 +314660,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "3e4f7afe",
-      "content_hash": "fd4f0af28795a19a14a2b3f825ab367ed8a2e0843eb79d823c4f70f20f38dca7",
+      "source_version": "4e12112d",
+      "content_hash": "fab1590f17a7e524e4697565f751d73c8cb1272f48dfbe8c0ca0055f2effa2ff",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:36:53.098Z"
+      "persisted_at": "2026-12-17T03:56:45.318Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor",
@@ -314667,10 +314672,10 @@
       "relative_path": "12_DECISIONS/ADR-kubearmor-kubearmor-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubea.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "3e4f7afe",
-      "content_hash": "e305781451d7ac27eed4f98cbb4a00d6d69d24746883e6cdb76774b53a8e9e40",
+      "source_version": "4e12112d",
+      "content_hash": "6287539b4ece8767e0e688bbc04ea676f6238ade06b54f1adfaeb631907d6420",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:36:53.373Z"
+      "persisted_at": "2026-12-17T03:56:45.730Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-autonomous-specialist-persona",
@@ -314679,10 +314684,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/kubearmor-kubearmor-agent-contract-kubearmor-kubearmor-autonomous-specialist-per.md",
       "title": "Agent Contract: kubearmor/KubeArmor Autonomous Specialist Persona",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "3e4f7afe",
-      "content_hash": "df23604bd5485b0c7fab492d27336ab587ed284854b2a51342cee007f5364928",
+      "source_version": "4e12112d",
+      "content_hash": "d945a0f6ea21259d52eb45b9bf15e37313ae3ab5d502bc04a45fa1d1180e5fc8",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:36:53.604Z"
+      "persisted_at": "2026-12-17T03:56:46.011Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor",
@@ -314691,10 +314696,10 @@
       "relative_path": "08_VERIFICATION/kubearmor-kubearmor-verification-protocol-empirical-defect-shield-for-kubearmor-.md",
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor/KubeArmor",
       "repository": "kubearmor/KubeArmor",
-      "source_version": "3e4f7afe",
-      "content_hash": "de3befa396dd9c0b003587b4a89f9b77770173d7405b8730e9d82b46a7a1c23c",
+      "source_version": "4e12112d",
+      "content_hash": "8e7acd2f4586e11b1610aca3129dc47518fee0f4703d6367f45d2ddd7d194f9a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:36:53.841Z"
+      "persisted_at": "2026-12-17T03:56:46.291Z"
     },
     "rule-9319": {
       "learning_id": "rule-9319",
@@ -314756,9 +314761,9 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "beeeaa83e7a78ab18410ee1ccb54a9714010d413b73656142f8e3a0c588cd092",
+      "content_hash": "290c317f1887a8439282ac7d4b77da935400bcdc42c8cf4172e6c74660003a5f",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:37:11.087Z"
+      "persisted_at": "2026-12-17T03:56:55.103Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-kubearmor-kubearmor-learnings",
@@ -314768,9 +314773,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "da6cb597eae0ed9fced898d7c3fd11f916db2f9ef362fd019915a240dbf7dd33",
+      "content_hash": "1f1b7a37076e103b36202c7a6c7162a99b39033af5860e0846ed5bc2133251be",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:37:11.351Z"
+      "persisted_at": "2026-12-17T03:56:55.531Z"
     },
     "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-kubearmor-kubearmor-learnings-autonomous-specialist-persona",
@@ -314780,9 +314785,9 @@
       "title": "Agent Contract: kubearmor-kubearmor-learnings Autonomous Specialist Persona",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e0c092bb52d4ee4e3c6f0f367ed9f83412eccca59ed5f902453d2bf67af5a3b",
+      "content_hash": "e065f91c684a8b7a6dd8540741e926875ac198a1359eb32e28b9e2b4f7a1e476",
       "domain_letter": "L",
-      "persisted_at": "2026-12-12T05:37:11.579Z"
+      "persisted_at": "2026-12-17T03:56:55.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubearmor-kubearmor-learnings",
@@ -314792,9 +314797,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubearmor-kubearmor-learnings",
       "repository": "kubearmor-kubearmor-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b1f491b93b8f6da006729e22c867a1176711bdd4128a23101c20a2129277b5b",
+      "content_hash": "41aac1c321da71713b546c222bec3d533b4c44ad9d62b962c94110087b8a11ab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:37:11.817Z"
+      "persisted_at": "2026-12-17T03:56:56.174Z"
     },
     "candidate_directive-desktop-hotspot-base64-intrinsic": {
       "item_id": "candidate_directive-desktop-hotspot-base64-intrinsic",
@@ -518639,13 +518644,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2XU7-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OBW-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "88448f3cc2a8ad8815792d70281bc40f353b4f4380eddabe197f395566aaf2a3",
+      "content_hash": "f6b4d831c341bb7fb340589c35cac97e4a1272ca773e87806e050b597140c46f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:29:11.119Z"
+      "persisted_at": "2026-12-17T03:56:58.413Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -518655,9 +518660,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a81c44c3d799150ab322080393e9a1092cbb4d9f646c6d9ba57c29487c752782",
+      "content_hash": "727aab4be70a38b6d74264319497750aa36e0c519fdc96b039ebf2b3e4067d05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T03:29:11.439Z"
+      "persisted_at": "2026-12-17T03:56:58.798Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -518788,6 +518793,32 @@
       "content_hash": "1cf4e079a459b5045551a5d57c5d4923ab0471f3302da86c3bf3ad050e92110c",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T03:44:48.362Z"
+    },
+    "rule-14531": {
+      "learning_id": "rule-14531",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14531,
+      "title": "Empirical Invariant Guard in Chart.yaml",
+      "source_url": "https://github.com/kubearmor/KubeArmor",
+      "source_version": "4e12112d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T03:56:44.055Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-chart-yaml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-chart-yaml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2LI9-empirical-invariant-guard-in-chart-yaml.md",
+      "title": "Empirical Invariant Guard in Chart.yaml",
+      "repository": "kubearmor-kubearmor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9fb69e2fe84762c98a623dfa597557f48b4d1848e1cd78924b87c125cdd692bf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T03:56:54.757Z"
     }
   },
   "ai-builder-brain": {

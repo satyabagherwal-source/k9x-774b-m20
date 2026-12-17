@@ -19656,3 +19656,5 @@ Every entry in this ledger must capture:
 | `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `bc4e5080` | Multi-dimensional audit evidence | 2026-12-17T03:44:38.380Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d85ca18d` | Multi-dimensional audit evidence | 2026-12-17T03:44:40.885Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `91f732a5` | Multi-dimensional audit evidence | 2026-12-17T03:44:41.995Z |
+| `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-17T03:56:41.986Z |
+| `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `4e12112d` | Multi-dimensional audit evidence | 2026-12-17T03:56:44.494Z |

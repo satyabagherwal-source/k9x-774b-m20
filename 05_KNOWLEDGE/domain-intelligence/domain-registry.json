@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T03:44:51.870Z",
+  "last_updated": "2026-12-17T03:56:58.798Z",
   "total_records": 4253,
   "domains": {
     "A": {
@@ -24207,8 +24207,8 @@
       "title": "Research & Knowledge Intelligence: VideoRebirthAI/hyperflow-h3-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-research-knowledge-intelligence-videorebirt.md",
       "repository": "VideoRebirthAI/hyperflow-h3-flash",
-      "content_hash": "dd6fc75131f3f3a7de9ee66d376774d43fd016429fd9b8e604bad8023a18479c",
-      "created_at": "2026-12-08T23:53:57.109Z"
+      "content_hash": "d2aaca47e83009d5f9225e8cf72dd5fbdfc8561a8c61192946cd6710ddb88b89",
+      "created_at": "2026-12-17T03:56:42.406Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-core-invariants",
@@ -24267,8 +24267,8 @@
       "title": "Research & Knowledge Intelligence: hf-videorebirthai-hyperflow-h3-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-videorebirthai-hyperflow-h3-flash-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-videorebirthai-hyperflow-h3-flash-learnings",
-      "content_hash": "39141c7c65cf0b5122b4ac2e442dd3deee23260b5d2d0b9d0e01648c4be256aa",
-      "created_at": "2026-12-08T23:54:11.048Z"
+      "content_hash": "3cc3cd34c078987dc16c5f2d6b32e2fcf49240c15eb72871f7b51bd9cc8fbf3c",
+      "created_at": "2026-12-17T03:56:57.025Z"
     },
     "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nsh07-tomato-learnings-core-invariants",
@@ -34720,8 +34720,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor/KubeArmor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-deployment-operations-intelligence-kubearmor-kubearmor-core-.md",
       "repository": "kubearmor/KubeArmor",
-      "content_hash": "fd4f0af28795a19a14a2b3f825ab367ed8a2e0843eb79d823c4f70f20f38dca7",
-      "created_at": "2026-12-12T05:36:53.098Z"
+      "content_hash": "fab1590f17a7e524e4697565f751d73c8cb1272f48dfbe8c0ca0055f2effa2ff",
+      "created_at": "2026-12-17T03:56:45.318Z"
     },
     "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-kubearmor-kubearmor-learnings-core-invariants",
@@ -34729,8 +34729,8 @@
       "title": "Deployment & Operations Intelligence: kubearmor-kubearmor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-kubearmor-kubearmor-learnings-deployment-operations-intelligence-kubearmor-kubea.md",
       "repository": "kubearmor-kubearmor-learnings",
-      "content_hash": "beeeaa83e7a78ab18410ee1ccb54a9714010d413b73656142f8e3a0c588cd092",
-      "created_at": "2026-12-12T05:37:11.087Z"
+      "content_hash": "290c317f1887a8439282ac7d4b77da935400bcdc42c8cf4172e6c74660003a5f",
+      "created_at": "2026-12-17T03:56:55.103Z"
     },
     "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-akhaliq-minimax-h3-image-character-swap-core-inv",
@@ -76037,8 +76037,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a81c44c3d799150ab322080393e9a1092cbb4d9f646c6d9ba57c29487c752782",
-      "created_at": "2026-12-17T03:29:11.439Z"
+      "content_hash": "727aab4be70a38b6d74264319497750aa36e0c519fdc96b039ebf2b3e4067d05",
+      "created_at": "2026-12-17T03:56:58.798Z"
     }
   }
 }

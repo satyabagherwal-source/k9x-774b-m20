@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T03:44:46.322Z",
-    "lastVerified": "2026-12-17T03:44:46.322Z",
+    "lastChecked": "2026-12-17T03:56:53.222Z",
+    "lastVerified": "2026-12-17T03:56:53.222Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T03:05:34.163Z",
+    "lastChecked": "2026-12-17T03:56:53.212Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T03:05:34.163Z"
+    "lastVerified": "2026-12-17T03:56:53.212Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1237,8 +1237,8 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T21:34:37.185Z",
-    "lastVerified": "2026-12-16T21:34:37.185Z",
+    "lastChecked": "2026-12-17T03:56:48.459Z",
+    "lastVerified": "2026-12-17T03:56:48.459Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -2418,9 +2418,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-15T22:41:50.606Z",
+    "lastChecked": "2026-12-17T03:56:50.747Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-15T22:41:50.606Z"
+    "lastVerified": "2026-12-17T03:56:50.747Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -4414,9 +4414,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-16T01:02:57.933Z",
+    "lastChecked": "2026-12-17T03:56:45.960Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-16T01:02:57.933Z"
+    "lastVerified": "2026-12-17T03:56:45.960Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -4768,9 +4768,9 @@
   "jpush-aurora-imui": {
     "name": "aurora-imui",
     "officialUrl": "https://github.com/jpush/aurora-imui",
-    "lastChecked": "2026-12-13T22:13:14.531Z",
+    "lastChecked": "2026-12-17T03:56:43.475Z",
     "revisionIdentifier": "fb74b792",
-    "lastVerified": "2026-12-13T22:13:14.531Z"
+    "lastVerified": "2026-12-17T03:56:43.475Z"
   },
   "aquasecurity-trivy": {
     "name": "aquasecurity/trivy",
@@ -5615,11 +5615,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubearmor-kubearmor": {
-    "name": "KubeArmor",
+    "name": "kubearmor/KubeArmor",
     "officialUrl": "https://github.com/kubearmor/KubeArmor",
-    "lastChecked": "2026-12-15T13:50:15.351Z",
-    "revisionIdentifier": "3e4f7afe",
-    "lastVerified": "2026-12-15T13:50:15.351Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-17T03:56:42.691Z",
+    "lastVerified": "2026-12-17T03:56:42.691Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-openai-clip-vit-base-patch32": {
     "name": "openai/clip-vit-base-patch32",
@@ -13795,6 +13805,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
     "contentHash": "8b0d561a969c1b866655b5004906244269ed2a438278d5507194c5ec2f30e38c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-videorebirthai-hyperflow-h3-flash": {
+    "name": "VideoRebirthAI/hyperflow-h3-flash",
+    "officialUrl": "https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T03:56:40.871Z",
+    "lastVerified": "2026-12-17T03:56:40.871Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+    "contentHash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

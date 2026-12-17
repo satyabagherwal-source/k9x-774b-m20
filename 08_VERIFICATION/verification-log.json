@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-3EP5",
-    "timestamp": "2026-12-15T07:10:09.449Z",
-    "repository": "touchlab/Kermit",
-    "learningId": "learn-github-touchlab-kermit",
-    "contentHash": "427f0dcd07d29cdaf88ae2e5dc316388ea23b4cacafe51cb79da34e516833dc9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-3N8Z",
-    "timestamp": "2026-12-15T07:10:20.531Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "c763d1927c5ca71506c5c3592762cf042888cc7f82b274477ff76240c6c9bc74",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-OSV8",
     "timestamp": "2026-12-15T07:26:47.588Z",
     "repository": "prometheus/prometheus",
@@ -7490,6 +7460,36 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "a19774965b52df9205afaf60ee01bf8ce6a15bd049bf047a02c79a7821d60a49",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2BNG",
+    "timestamp": "2026-12-17T03:56:41.980Z",
+    "repository": "VideoRebirthAI/hyperflow-h3-flash",
+    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
+    "contentHash": "ed3c9f38545e0a58403b0784184baaf70f0f0e8a47a5a1d1ec6cf4c9ddc7b7b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2DL4",
+    "timestamp": "2026-12-17T03:56:44.488Z",
+    "repository": "kubearmor/KubeArmor",
+    "learningId": "learn-github-kubearmor-kubearmor",
+    "contentHash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

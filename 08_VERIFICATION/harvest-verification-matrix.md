@@ -19623,3 +19623,5 @@
 | `CYCLE-20261217-MTB9` | `2026-12-17T03:44:38.373Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14528` | Yes (`30fa29cc...`) |
 | `CYCLE-20261217-MV8S` | `2026-12-17T03:44:40.876Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14529` | Yes (`84535be9...`) |
 | `CYCLE-20261217-MW3N` | `2026-12-17T03:44:41.987Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14530` | Yes (`a1977496...`) |
+| `CYCLE-20261217-2BNG` | `2026-12-17T03:56:41.980Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`ed3c9f38...`) |
+| `CYCLE-20261217-2DL4` | `2026-12-17T03:56:44.488Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14531` | Yes (`39e60bbe...`) |
