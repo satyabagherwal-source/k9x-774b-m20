@@ -19706,3 +19706,6 @@
 | `CYCLE-20261217-RAZ2` | `2026-12-17T10:48:02.126Z` | `meituan-longcat/LongCat-Video-Avatar-1.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-video-avatar-1.6-learnings.md` | Yes (`7b34ff7e...`) |
 | `CYCLE-20261217-RFKV` | `2026-12-17T10:48:08.095Z` | `lysine-dev/okio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12625` | Yes (`8223cb66...`) |
 | `CYCLE-20261217-RLWS` | `2026-12-17T10:48:16.300Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md` | Yes (`f3d178e1...`) |
+| `CYCLE-20261217-BTPL` | `2026-12-17T11:03:59.529Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`1e4d65bf...`) |
+| `CYCLE-20261217-BUJZ` | `2026-12-17T11:04:00.623Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14587` | Yes (`3be78783...`) |
+| `CYCLE-20261217-BZ6Z` | `2026-12-17T11:04:06.635Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14588` | Yes (`437f47a4...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T10:48:16.419Z",
+  "last_updated": "2026-12-17T11:04:06.652Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5781,14 +5781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-risingwavelabs-risingwave",
-      "content_hash": "b39f6815003ab84870d7d271013850f2b4f532e07cfdbe5c539ebba1053e731a",
-      "verified_at": "2026-12-16T04:28:39.407Z",
+      "content_hash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
+      "verified_at": "2026-12-17T11:04:06.651Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:28:39.407Z"
+      "last_updated": "2026-12-17T11:04:06.651Z"
     },
     "mertJF/tailblocks": {
       "repository": "mertJF/tailblocks",
@@ -10101,14 +10101,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sqldelight-sqldelight",
-      "content_hash": "a51a42f9744370526533ce80abcddcbeba14d5c0c3b8d519a459a91741e1ef22",
-      "verified_at": "2026-11-19T03:39:14.582Z",
+      "content_hash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
+      "verified_at": "2026-12-17T11:04:00.639Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-19T03:39:14.582Z"
+      "last_updated": "2026-12-17T11:04:00.639Z"
     },
     "kubernetes-sigs/aws-load-balancer-controller": {
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
@@ -19221,14 +19221,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nex-agi-nex-n2-6",
-      "content_hash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
-      "verified_at": "2026-12-09T05:06:15.044Z",
+      "content_hash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
+      "verified_at": "2026-12-17T11:03:59.569Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:06:15.044Z"
+      "last_updated": "2026-12-17T11:03:59.569Z"
     },
     "maxwell-model/Maxwell-V1-Flash": {
       "repository": "maxwell-model/Maxwell-V1-Flash",

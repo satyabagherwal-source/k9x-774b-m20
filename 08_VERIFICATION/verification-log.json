@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-7FSZ",
-    "timestamp": "2026-12-15T16:05:10.211Z",
-    "repository": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-    "learningId": "learn-huggingface-openuncensored-deepseek-v4-1-flash-1214-uncensored",
-    "contentHash": "a723a0f8e8d6a46d0b7348c0f3335d5da1aa82d6904a095178d3cc0b383b3c85",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-7LPP",
-    "timestamp": "2026-12-15T16:05:17.869Z",
-    "repository": "axios/axios",
-    "learningId": "learn-github-axios-axios",
-    "contentHash": "c9aed5242999e39d5e5c42b34cd8b0e06fb382d94e2f3c0b28f32807244f5d3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-7RM5",
-    "timestamp": "2026-12-15T16:05:25.517Z",
-    "repository": "rustls/rustls",
-    "learningId": "learn-github-rustls-rustls",
-    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-7USS",
     "timestamp": "2026-12-15T16:05:29.644Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7447,51 @@
     "contentHash": "f3d178e196e66c1e6f5a213141252aa2176dd7fa6fb7f275e78b9f46f167eaf5",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BTPL",
+    "timestamp": "2026-12-17T11:03:59.529Z",
+    "repository": "nex-agi/Nex-N2.6",
+    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
+    "contentHash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BUJZ",
+    "timestamp": "2026-12-17T11:04:00.623Z",
+    "repository": "sqldelight/sqldelight",
+    "learningId": "learn-github-sqldelight-sqldelight",
+    "contentHash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BZ6Z",
+    "timestamp": "2026-12-17T11:04:06.635Z",
+    "repository": "risingwavelabs/risingwave",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

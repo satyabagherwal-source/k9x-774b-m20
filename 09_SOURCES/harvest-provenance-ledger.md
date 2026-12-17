@@ -19739,3 +19739,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meituan-longcat-longcat-video-avatar-1-6` | `https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-17T10:48:02.132Z |
 | `learn-github-lysine-dev-okio` | `https://github.com/lysine-dev/okio` | `73e3bffa` | Multi-dimensional audit evidence | 2026-12-17T10:48:08.100Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `98f067e7` | Multi-dimensional audit evidence | 2026-12-17T10:48:16.306Z |
+| `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-17T11:03:59.535Z |
+| `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `f0ff90c1` | Multi-dimensional audit evidence | 2026-12-17T11:04:00.629Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `42c6c5f4` | Multi-dimensional audit evidence | 2026-12-17T11:04:06.640Z |

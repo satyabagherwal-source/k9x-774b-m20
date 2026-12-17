@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source**: github ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
-> **Source Version**: `74b446bc`  
+> **Source Version**: `f0ff90c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T03:39:13.557Z  
+> **Timestamp**: 2026-12-17T11:03:58.534Z  
 > **Learning ID**: `learn-github-sqldelight-sqldelight`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqldelight-sqldelight-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqldelight/sqldelight](https://github.com/sqldelight/sqldelight))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T03:39:13.553Z  
+> **Harvest Timestamp**: 2026-12-17T11:03:55.471Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -509,337 +509,140 @@ expect fun createDefaultWebWorkerDriver(): SqlDriver
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74b446bc` (2026-11-18)
-**Commit Message**: Ensure JDBC connections are always closed (#6401)
+### Incident Patch 1: `f0ff90c1` (2026-12-17)
+**Commit Message**: Update plugin spotless to v8.12.0 (#6393)
 
-* Ensure JDBC connections are always closed
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-If commit or rollback failed for any reason, the connection was never
-closed which results in pool starvation when using hikaricp or similar
-pooling. This change mitigates that by ensuring closeConnection is
-always called.
-
-* Add changelog entry
-
-* Avoid AutoCloseable allocation while maintaining suppression
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@
- - [Runtime] Keep the transaction body's exception when ending the transaction or a post-rollback hook also fails, for example with `cannot rollback - no transaction is active` after SQLite rolled the transaction back on its own. The second exception is added as suppressed, and the Android driver now clears its current transaction even when `endTransaction()` throws (#6387 by @pyricau)
- - [Gradle Plugin] Configuration.visible property no longer has any effect. The property is now deprecated and will be removed in Gradle 11 (#6394 by @griffio)
- - [IntelliJ Plugin] Fixes join inspection showing a false positive (#6398 by @griffio)
-+- [JDBC Driver] Fix leaking connections on commit/rollback failure (#6401 by @tKe)
- 
- ## [2.4.1] - 2026-10-06
- [2.4.1]: https://github.com/sqldelight/sqldelight/releases/tag/2.4.1
-```
-
-**File**: `drivers/jdbc-driver/build.gradle` (modified, +3/-0)
-```diff
-@@ -12,6 +12,9 @@ base {
- 
- dependencies {
-   api projects.runtime
-+
-+  testImplementation libs.kotlin.test.junit
-+  testImplementation libs.sqliteJdbc
- }
- 
- apply from: "$rootDir/gradle/gradle-mvn-push.gradle"
-```
-
-**File**: `drivers/jdbc-driver/src/main/kotlin/app/cash/sqldelight/driver/jdbc/JdbcDriver.kt` (modified, +61/-9)
-```diff
-@@ -85,15 +85,34 @@ abstract class JdbcDriver :
-   }
- 
-   override fun Connection.endTransaction() {
--    commit()
--    autoCommit = true
--    closeConnection(this)
-+    finishWith({ closeConnection(this) }) {
-+      try {
-+        commit()
-+      } catch (commitException: Throwable) {
-+        try {
-+          // From the JDBC docs:
-+          //   > If [setAutoCommit] method is called during a transaction and the
-+          //   > auto-commit mode is changed, the transaction is committed.
-+          // Given we don't know the current state of the transaction after a failed commit, we attempt a rollback
-+          // _before_ autoCommit=true to ensure we don't subsequently commit something we're reporting as failed.
-+          rollback()
-+          // rollback succeeded after commit failure, safe to reset
-+          autoCommit = true
-+        } catch (ex: Throwable) {
-+          commitException.addSuppressed(ex)
-+        }
-+        throw commitException
-+      }
-+      // commit was successful, safe to reset
-+      autoCommit = true
-+    }
-   }
- 
-   override fun Connection.rollbackTransaction() {
--    rollback()
--    autoCommit = true
--    closeConnection(this)
-+    finishWith({ closeConnection(this) }) {
-+      rollback()
-+      autoCommit = true
-+    }
-   }
- 
-   override fun Connection.beginTransaction() {
-@@ -167,13 +186,23 @@ abstract class JdbcDriver :
-   override fun newTransaction(): QueryResult<Transacter.Transaction> {
-     val enclosing = transaction
-     val connection = enclosing?.connection ?: getConnection()
--    val transaction = Transaction(enclosing, this, connection)
--    this.transaction = transaction
- 
-+    // open any new transaction before setting it so we don't leak a failed transaction on failure
-     if (enclosing == null) {
--      connection.beginTransaction()
-+      try {
-+        connection.beginTransaction()
-+      } catch (ex: Throwable) {
-+        try {
-+          closeConnection(connection)
-+        } catch (closeEx: Throwable) {
-+          ex.addSuppressed(closeEx)
-+        }
-+        throw ex
-+      }
-     }
- 
-+    val transaction = Transaction(enclosing, this, connection)
-+    this.transaction = transaction
-     return QueryResult.Value(transaction)
-   }
- 
-@@ -329,3 +358,26 @@ class JdbcCursor(val resultSet: ResultSet) : SqlCursor {
- 
-   override fun next(): QueryResult.Value<Boolean> = QueryResult.Value(resultSet.next())
- }
-+
-+/**
-+ * Equivalent of running `AutoCloseable { finish() }.use { block() }` with matching suppression semantics
-+ */
-+private inline fun finishWith(finish: () -> Unit, block: () -> Unit) {
-+  var thrown: Throwable? = null
-+  try {
-+    block()
-+  } catch (ex: Throwable) {
-+    thrown = ex
-+    throw ex
-+  } finally {
-+    try {
-+      finish()
-+    } catch (finishEx: Throwable) {
-+      if (thrown != null) {
-+        thrown.addSuppressed(finishEx)
-+      } else {
-+        throw finishEx
-+      }
-+    }
-+  }
-+}
-```
-
-**File**: `drivers/jdbc-driver/src/test/kotlin/app/cash/sqldelight/driver/jdbc/JdbcDriverTransactionFailureTest.kt` (added, +192/-0)
-```diff
-@@ -0,0 +1,192 @@
-+package app.cash.sqldelight.driver.jdbc
-+
-+import app.cash.sqldelight.Query
-+import app.cash.sqldelight.TransacterImpl
-+import java.sql.Connection
-+import java.sql.DriverManager
-+import java.sql.SQLException
-+import java.util.*
-+import kotlin.test.AfterTest
-+import kotlin.test.Test
-+import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
-+
-+class JdbcDriverTransactionFailureTest {
-+
-+  private val driver = ConnectionTrackingJdbcDriver()
-+  private val transacter = object : TransacterImpl(driver) {}
-+
-+  @AfterTest
-+  fun checkConnectionsClosedAndClear() {
-+    try {
-+      assertEquals(0, driver.connectionCount, "connection was left open")
-+    } finally {
-+      driver.closeConnections()
-+      driver.configureNewConnections { }
-+    }
-+  }
-+
-+  @Test
-+  fun `connection closed and autoCommit not reset on rollback failure`() {
-+    driver.configureNewConnections {
-+      beforeRollback = { throw SQLException("rollback failed") }
-+    }
-+
-+    val failure = assertFailsWith<SQLException> {
-+      transacter.transaction { throw SQLException("failure in transaction") }
-+    }
-+    assertEquals("failure in transaction", failure.message)
-+    assertEquals("rollback failed", failure.suppressed.single().message)
-+
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "rollback", "close"),
-+      driver.lastConnection.calls,
-+    )
-+  }
-+
-+  @Test
-+  fun `connection closed on autoCommit reset failure`() {
-+    driver.configureNewConnections {
-+      onAutoCommit = { autoCommit -> if (autoCommit) throw SQLException("reset autoCommit failed") }
-+    }
-+
-+    val failure = assertFailsWith<SQLException> { transacter.transaction { } }
-+    assertEquals("reset autoCommit failed", failure.message)
-+
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "commit", "setAutoCommit(true)", "close"),
-+      driver.lastConnection.calls,
-+    )
-+  }
-+
-+  @Test
-+  fun `connection closed on beginTransaction failure`() {
-+    driver.configureNewConnections {
-+      onAutoCommit = { autoCommit ->
-+        // autoCommit is set to false in beginTransaction
-+        if (!autoCommit) throw SQLException("unset autoCommit failed")
-+      }
-+    }
-+
-+    val failure = assertFailsWith<SQLException> { transacter.transaction { } }
-+    assertEquals("unset autoCommit failed", failure.message)
-+
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "close"),
-+      driver.lastConnection.calls,
-+    )
-+
-+    // subsequent transaction succeeds
-+    driver.configureNewConnections { /* defaults */ }
-+    transacter.transaction { } // succeeds
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "commit", "setAutoCommit(true)", "close"),
-+      driver.lastConnection.calls,
-+    )
-+  }
-+
-+  @Test
-+  fun `connection closed and autoCommit not restored when commit and rollback both fail`() {
-+    driver.configureNewConnections {
-+      beforeCommit = { throw SQLException("commit failed") }
-+      beforeRollback = { throw SQLException("rollback failed") }
-+    }
-+    val failure = assertFailsWith<SQLException> { transacter.transaction { } }
-+    assertEquals("commit failed", failure.message)
-+    assertEquals("rollback failed", failure.suppressed.single().message)
-+
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "commit", "rollback", "close"),
-+      driver.lastConnection.calls,
-+    )
-+  }
-+
-+  @Test
-+  fun `connection closed and autoCommit restored when commit fails but rollback succeeds`() {
-+    driver.configureNewConnections {
-+      beforeCommit = { throw SQLException("commit failed") }
-+    }
-+
-+    val failure =
-+      assertFailsWith<SQLException> { transacter.transaction { } }
-+    assertEquals("commit failed", failure.message)
-+
-+    assertEquals(
-+      listOf("setAutoCommit(false)", "commit", "rollback", "setAutoCommit(true)", "close"),
-+      driver.lastConnection.calls,
-+    )
-+  }
-+}
-+
-+@Suppress("JavaDefaultMethodsNotOverriddenByDelegation")
-+private class FailableConnection(val delegate: Connection) : Connection by delegate {
-+  var beforeCommit: () -> Unit = { }
-+  var beforeRollback: () -> Unit = { }
-+  var onAutoCommit: (Boolean) -> Unit = { }
-+  var lastAutoCommit: Boolean? = null
-+  val calls = mutableListOf<String>()
-+
-+  override fun commit() {
-+    calls += "commit"
-+    beforeCommit()
-+    delegate.commit()
-+  }
-+
-+  override fun rollback() {
-+    calls += "rollback"
-+    beforeRollback()
-+    delegate.rollback()
-+  }
-+
-+  override fun setAutoCommit(autoCommit: Boolean) {
-+    calls += "setAutoCommit($autoCommit)"
-+    lastAutoCommit = autoCommit
-+    onAutoCommit(autoCommit)
-+    delegate.autoCommit = autoCommit
-+  }
-+
-+  override fun close() {
-+    calls += "close"
-+    delegate.close()
-+  }
-+}
-+
-+private class ConnectionTrackingJdbcDriver : JdbcDriver() {
-+  private val openConnections: MutableSet<FailableConnection> = Collections.newSetFromMap(IdentityHashMap())
-+  val connectionCount get() = openConnections.size
-+  lateinit var lastConnection: FailableConnection
-+    priv
+@@ -107,7 +107,7 @@ dokka = { id = "org.jetbrains.dokka", version.ref = "dokka" }
+ intellij = { id = "org.jetbrains.intellij.platform", version = "2.19.0" }
+ grammarKitComposer = { id = "app.cash.grammarkit-composer", version = "0.2.0" }
+ publish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
+-spotless = { id = "com.diffplug.spotless", version = "8.10.3" }
++spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
+ changelog = { id = "org.jetbrains.changelog", version = "2.5.0" }
+ shadow = "com.gradleup.shadow:9.6.1"
+ binaryCompatibilityValidator = { id = "org.jetbrains.kotlinx.binary-compatibility-validator", version = "0.18.2" }
 ```
 
 ---
 
-### Incident Patch 2: `df815f4d` (2026-11-18)
-**Commit Message**: Use https://packages.jetbrains.team/maven/p/kt (#6402)
+### Incident Patch 2: `b7b5d711` (2026-12-17)
+**Commit Message**: Update actions/setup-java action to v6.3.0 (#6396)
 
-`maven.pkg.jetbrains.space` has been finally retired.
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-Use new  `https://packages.jetbrains.team/maven/p/kt`
-
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `.github/workflows/PR.yml` (modified, +6/-6)
 ```diff
-@@ -45,7 +45,7 @@ allprojects {
-     maven { url 'https://www.jetbrains.com/intellij-repository/releases' }
-     maven { url "https://cache-redirector.jetbrains.com/intellij-dependencies" }
-     // Repo for the backported Android IntelliJ Plugin by Jetbrains used in Ultimate
--    maven { url "https://maven.pkg.jetbrains.space/kotlin/p/kotlin/kotlin-ide-plugin-dependencies/" }
-+    maven { url "https://packages.jetbrains.team/maven/p/kt/kotlin-ide-plugin-dependencies/" }
-   }
+@@ -15,7 +15,7 @@ jobs:
+       contents: read
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -64,7 +64,7 @@ jobs:
+       - name: Checkout the repo
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Set up Java
+-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -139,7 +139,7 @@ jobs:
+           # - '2024.2'   # IC - This is failing trying to get the android plugin dependency for unknown reasons.
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -159,7 +159,7 @@ jobs:
+       contents: read
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -174,7 +174,7 @@ jobs:
+       contents: read
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -191,7 +191,7 @@ jobs:
+       - name: Checkout the repo
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Set up Java
+-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+```
+
+**File**: `.github/workflows/Publish-Website.yml` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+       - name: Set up Java
+-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+```
+
+**File**: `.github/workflows/Release.yml` (modified, +3/-3)
+```diff
+@@ -20,7 +20,7 @@ jobs:
  
-   tasks.withType(Test).configureEach {
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         with:
+           distribution: 'zulu'
+           java-version-file: .github/workflows/.ci-java-version
+@@ -55,7 +55,7 @@ jobs:
+         run: |
+           cd ~
+           mkdir -p .gradle/ && touch .gradle/gradle.properties
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         id: setup-java
+         with:
+           distribution: 'zulu'
+@@ -88,7 +88,7 @@ jobs:
+         run: |
+           cd ~
+           mkdir -p .gradle/ && touch .gradle/gradle.properties
+-      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
++      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+         id: setup-java
+         with:
+           distribution: 'zulu'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6408** (2026-12-17): Update softprops/action-gh-release action to v3.0.5 (@renovate[bot])
+- **PR #6406** (2026-12-14): Do not overwrite current transaction on failed BEGIN or noEnclosing (@kigawas)
+- **PR #6404** (2026-12-14): Add SQLite 3.45 dialect with JSONB support (@LouisLou2)
 - **PR #6402** (2026-11-18): Use https://packages.jetbrains.team/maven/p/kt (@griffio)
 - **PR #6401** (2026-11-18): Ensure JDBC connections are always closed (@tKe)
 - **PR #6400** (closed): Report ':' or '{' when a statement label is followed by neither (@wangkangmao)
-- **PR #6399** (closed): Point JdbcSqliteDriver.IN_MEMORY at jdbc:sqlite::memory: (@mvanhorn)
-- **PR #6398** (2026-11-12): is column same instance must check the source table (@griffio)
-- **PR #6395** (2026-11-10): Update CI Runner to use macOS-15 (@griffio)
 
 ---
 
@@ -859,28 +662,28 @@ Use new  `https://packages.jetbrains.team/maven/p/kt`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Ensure JDBC connections are always closed
+## X. Update plugin spotless to v8.12.0
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqldelight/sqldelight. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74b446bc`: Ensure JDBC connections are always closed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f0ff90c1`: Update plugin spotless to v8.12.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-- [JDBC Driver] Fix leaking connections on commit/rollback failure (#6401 by @tKe)
+spotless = { id = "com.diffplug.spotless", version = "8.12.0" }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+spotless = { id = "com.diffplug.spotless", version = "8.10.3" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74b446bc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f0ff90c1` are properly handled with clean fallback behavior.

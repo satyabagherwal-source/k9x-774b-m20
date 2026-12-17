@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "50817c24",
+    "sourceVersion": "42c6c5f4",
     "license": "Apache-2.0",
-    "contentHash": "b39f6815003ab84870d7d271013850f2b4f532e07cfdbe5c539ebba1053e731a",
-    "lastHarvestedAt": "2026-12-16T04:28:39.397Z",
+    "contentHash": "437f47a43daa31dcb1814c7cf8f13305a69aaa3c9ae51317d2c6bfbe6234d73f",
+    "lastHarvestedAt": "2026-12-17T11:04:06.640Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -6693,10 +6693,10 @@
     "repository": "sqldelight/sqldelight",
     "platform": "github",
     "sourceUrl": "https://github.com/sqldelight/sqldelight",
-    "sourceVersion": "74b446bc",
+    "sourceVersion": "f0ff90c1",
     "license": "Apache-2.0",
-    "contentHash": "a51a42f9744370526533ce80abcddcbeba14d5c0c3b8d519a459a91741e1ef22",
-    "lastHarvestedAt": "2026-11-19T03:39:14.573Z",
+    "contentHash": "3be78783dd7a6d11cf7d57d71ea21404dd6df47129fd30e12c90e1461171bb0c",
+    "lastHarvestedAt": "2026-12-17T11:04:00.629Z",
     "learningId": "learn-github-sqldelight-sqldelight"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
@@ -12755,8 +12755,8 @@
     "sourceUrl": "https://huggingface.co/nex-agi/Nex-N2.6",
     "sourceVersion": "hf-nex-agi-nex-n2.6",
     "license": "Open-Source",
-    "contentHash": "5eeda5ba88d49194c13446dc3a60a5f4da2ea9b23ed004f296ed518f63064fee",
-    "lastHarvestedAt": "2026-12-09T05:06:15.036Z",
+    "contentHash": "1e4d65bff4a6e19ca226f83847fca1d27c0a4464fb1aeaf181fb9e6a2ab1ad48",
+    "lastHarvestedAt": "2026-12-17T11:03:59.535Z",
     "learningId": "learn-huggingface-nex-agi-nex-n2-6"
   },
   "hf-maxwell-model-maxwell-v1-flash": {
