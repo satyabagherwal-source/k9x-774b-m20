@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:08:49.956Z",
+  "last_updated": "2026-12-17T04:19:05.725Z",
   "directives": [
     {
       "id": "CD-001",
@@ -134382,11 +134382,11 @@
       "domain_letter": "I"
     },
     {
-      "id": "CD-IOX4",
+      "id": "CD-V4HP",
       "directive_title": "docs: fix typos in README",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-IOX4-docs-fix-typos-in-readme.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-V4HP-docs-fix-typos-in-readme.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159006,6 +159006,35 @@
       "source_repo": "clastix-kamaji",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-114994-crypto-format-actual-key-type-on-error.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-V3ES",
+      "directive_title": "Harden chat recovery, surface memory and task follow-up, and test the desktop UI",
+      "source_repo": "bitterbot-ai-bitterbot-desktop-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V3ES-harden-chat-recovery-surface-memory-and-task-follow-up-and-test-the-desktop-ui.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-812374",
+      "directive_title": "Harden chat recovery, surface memory and task follow-up, and test the desktop UI",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "bitterbot-ai-bitterbot-desktop",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-812374-harden-chat-recovery-surface-memory-and-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-194758",
+      "directive_title": "docs: fix typos in README",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-194758-docs-fix-typos-in-readme.md",
       "staged_date": "2026-12-17"
     }
   ]

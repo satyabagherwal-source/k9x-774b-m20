@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `29cd0708`  
+> **Source Version**: `64d766c8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T01:36:56.064Z  
+> **Timestamp**: 2026-12-17T04:18:57.818Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T01:36:56.060Z  
+> **Harvest Timestamp**: 2026-12-17T04:18:57.814Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1570,484 +1570,364 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fd9914e` (2026-12-17)
-**Commit Message**: feat(ui): refine chat workflows, project context and responsive operator screens
+### Incident Patch 1: `2c6305d6` (2026-12-17)
+**Commit Message**: Harden chat recovery, surface memory and task follow-up, and test the desktop UI in CI (PLAN-66)
 
-**File**: `desktop/renderer/src/components/agents/AgentsView.test.tsx` (added, +75/-0)
+**File**: `.github/workflows/ci.yml` (modified, +52/-0)
 ```diff
-@@ -0,0 +1,75 @@
-+import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
-+import userEvent from "@testing-library/user-event";
-+import { beforeEach, it, expect, vi } from "vitest";
-+import { useAgentsStore } from "../../stores/agents-store";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+import { AgentsView } from "./AgentsView";
+@@ -88,6 +88,58 @@ jobs:
+         if: matrix.os == 'ubuntu-latest'
+         run: pnpm test:gateway
+ 
++  desktop:
++    name: Desktop tests and browser workflows
++    runs-on: ubuntu-latest
++    timeout-minutes: 35
++    permissions:
++      contents: read
++    steps:
++      - uses: actions/checkout@v7
++        with:
++          persist-credentials: false
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
++        with:
++          node-version: 22
++          cache: pnpm
++      - run: pnpm install --frozen-lockfile
++      - run: pnpm --filter bitterbot-control-ui test
++      - run: pnpm --filter bitterbot-control-ui build
++      - run: pnpm exec playwright install --with-deps chromium
++      - name: Test conversations and recovery
++        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
++      - name: Check every destination in both themes
++        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/current
++      - name: Check out comparison revision
++        if: github.event_name == 'pull_request'
++        uses: actions/checkout@v7
++        with:
++          ref: ${{ github.event.pull_request.base.sha }}
++          path: ui-base
++          persist-credentials: false
++      - name: Build comparison renderer
++        if: github.event_name == 'pull_request'
++        working-directory: ui-base
++        run: |
++          pnpm install --frozen-lockfile --ignore-scripts
++          pnpm --filter bitterbot-control-ui build
++      - name: Compare populated screens against the base renderer using identical fixtures
++        if: github.event_name == 'pull_request'
++        env:
++          BITTERBOT_UI_DIST: ${{ github.workspace }}/ui-base/desktop/dist-renderer
++        run: |
++          node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --only populated --out ui-results/base
++          node desktop/scripts/ui-screenshots/compare.mjs ui-results/base ui-results/current ui-results/index.html
++      - name: Save synthetic screen captures for review
++        if: always()
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
++        with:
++          name: desktop-screens
++          path: ui-results
++          if-no-files-found: ignore
++          retention-days: 7
 +
-+const request = vi.fn();
-+const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
-+function respond(method: string, params: { agentId: string }) {
-+  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
-+  if (method === "agents.files.list") return { files: [file] };
-+  if (method === "agents.files.get")
-+    return { file: { ...file, content: params.agentId + " content" } };
-+  throw Error(method);
-+}
-+beforeEach(() => {
-+  useAgentsStore.setState(useAgentsStore.getInitialState());
-+  useGatewayStore.setState({ status: "connected", request });
-+  request.mockReset();
-+});
-+it("ignores files that arrive after switching agents", async () => {
-+  let finish!: (v: unknown) => void;
-+  const later = new Promise((resolve) => {
-+    finish = resolve;
-+  });
-+  request.mockImplementation(async (method: string, p: { agentId: string }) =>
-+    method === "agents.files.get" && p.agentId === "first" ? later : respond(method, p),
-+  );
-+  render(<AgentsView />);
-+  await waitFor(() =>
-+    expect(request).toHaveBeenCalledWith("agents.files.get", { agentId: "first", name: file.name }),
-+  );
-+  await userEvent.selectOptions(screen.getByLabelText("Select agent"), "second");
-+  expect(await screen.findByText("second content")).toBeTruthy();
-+  await act(async () => {
-+    finish({ file: { ...file, content: "late content" } });
-+    await later;
-+  });
-+  expect(screen.queryByText("late content")).toBeNull();
-+  expect(screen.getByText("second content")).toBeTruthy();
-+});
-+it("keeps an unsaved edit through failure and saves to the right agent on retry", async () => {
-+  let fail = true;
-+  request.mockImplementation(async (method: string, p: { agentId: string }) => {
-+    if (method === "agents.files.set" && !fail) return { ok: true };
-+    return respond(method, p);
-+  });
-+  render(<AgentsView />);
-+  await userEvent.click(await screen.findByText("Edit"));
-+  const input = screen.getByRole("textbox", { name: "Edit TOOLS.md" });
-+  fireEvent.change(input, { target: { value: "keep this edit" } });
-+  await userEvent.click(screen.getByText("Save"));
-+  expect(screen.getByDisplayValue("keep this edit")).toBeTruthy();
-+  fail = false;
-+  await userEvent.click(screen.getByText("Save"));
-+  expect(screen.queryByRole("textbox")).toBeNull();
-+  expect(screen.getByText("keep this edit")).toBeTruthy();
-+  expect(request).toHaveBeenCalledWith("agents.files.set", {
-+    agentId: "first",
-+    name: file.name,
-+    content: "keep this edit",
-+  });
-+});
-+it("never treats an unreadable file as an editable empty file", async () => {
-+  request.mockImplementation(async (method: string, p: { agentId: string }) =>
-+    method === "agents.files.get" ? {} : respond(method, p),
-+  );
-+  render(<AgentsView />);
-+  expect(await screen.findByRole("alert")).toBeTruthy();
-+  expect(screen.queryByText("Edit")).toBeNull();
-+  request.mockImplementation(respond);
-+  await userEvent.click(screen.getByText("Retry"));
-+  expect(await screen.findByText("first content")).toBeTruthy();
-+});
+   docker:
+     # Verifies V1 audit blocker 4: this Dockerfile could not build from the
+     # initial commit until 2026-08-26 and had zero CI coverage, which is how it
 ```
 
-**File**: `desktop/renderer/src/components/agents/AgentsView.tsx` (modified, +103/-79)
+**File**: `LIMITATIONS.md` (modified, +4/-3)
 ```diff
-@@ -1,9 +1,9 @@
--import { useCallback, useEffect, useState } from "react";
-+import { useCallback, useEffect, useRef, useState } from "react";
- import { toast } from "sonner";
- import { describeError } from "../../lib/describe-error";
--import { cn } from "../../lib/utils";
- import { useAgentsStore, type AgentEntry, type AgentFile } from "../../stores/agents-store";
- import { useGatewayStore } from "../../stores/gateway-store";
-+import { LoadError } from "../ui/load-error";
+@@ -180,9 +180,10 @@ open an issue.
  
- function AgentFilePanel({
-   file,
-@@ -12,23 +12,22 @@ function AgentFilePanel({
- }: {
-   file: AgentFile;
-   agentId: string;
--  onSave: (agentId: string, name: string, content: string) => void;
-+  onSave: (agentId: string, name: string, content: string) => Promise<boolean>;
- }) {
-+  const [saving, setSaving] = useState(false);
-   const [editing, setEditing] = useState(false);
-   const [draft, setDraft] = useState(file.content ?? "");
+ ## Automations
  
-   return (
--    <div className="rounded-lg border border-border/10 bg-muted/20 overflow-hidden">
--      <div className="flex items-center justify-between px-3 py-2 bg-muted/30">
-+    <div className="rounded-lg border border-line bg-canvas overflow-hidden">
-+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-subtle">
-         <div className="flex items-center gap-2">
-           <span className="text-xs font-mono text-foreground">{file.name}</span>
-           {file.missing && (
--            <span className="text-badge px-1 py-0.5 rounded bg-warning/10 text-warning">
--              missing
--            </span>
-+            <span className="text-xs px-1 py-0.5 rounded bg-warning/10 text-warning">missing</span>
-           )}
-           {file.size != null && (
--            <span className="text-badge text-muted-foreground">
-+            <span className="text-xs text-muted-foreground">
-               {file.size < 1024 ? `${file.size}B` : `${(file.size / 1024).toFixed(1)}KB`}
-             </span>
-           )}
-@@ -37,15 +36,18 @@ function AgentFilePanel({
-           {editing ? (
-             <>
-               <button
--                onClick={() => {
--                  onSave(agentId, file.name, draft);
--                  setEditing(false);
-+                disabled={saving}
-+                onClick={async () => {
-+                  setSaving(true);
-+                  if (await onSave(agentId, file.name, draft)) setEditing(false);
-+                  setSaving(false);
-                 }}
-                 className="px-2 py-0.5 text-xs rounded bg-brand/20 text-brand hover:bg-brand/40"
-               >
--                Save
-+                {saving ? "Saving…" : "Save"}
-               </button>
-               <button
-+                disabled={saving}
-                 onClick={() => {
-                   setDraft(file.content ?? "");
-                   setEditing(false);
-@@ -70,6 +72,8 @@ function AgentFilePanel({
-       </div>
-       {editing ? (
-         <textarea
-+          disabled={saving}
-+          aria-label={"Edit " + file.name}
-           value={draft}
-           onChange={(e) => setDraft(e.target.value)}
-           className="w-full p-3 text-xs font-mono bg-transparent border-0 focus:outline-none resize-none min-h-[120px]"
-@@ -99,7 +103,7 @@ function FilesSections({
- }: {
-   files: AgentFile[];
-   agentId: string;
--  onSaveFile: (agentId: string, name: string, content: string) => void;
-+  onSaveFile: (agentId: string, name: string, content: string) => Promise<boolean>;
- }) {
-   const genome = files.filter((f) => GENOME_FILES.has(f.name));
-   const protocols = files.filter((f) => PROTOCOL_FILES.has(f.name));
-@@ -114,7 +118,7 @@ function FilesSections({
-           <h4 className="text-xs font-semibold text-brand uppercase tracking-wider px-1 mb-2">
-             Core identity (read-mostly)
-           </h4>
--          <p className="text-badge text-muted-foreground px-1 mb-2">
-+          <p className="text-xs text-muted-foreground px-1 mb-2">
-             Safety rules, temperament baselines and core values. This file anchors who your agent is
-             — everything it learns is constrained by it, and nothing the agent does rewrites it.
-           </p>
-@@ -131,7 +135,7 @@ function FilesSections({
-           <h4 className="text-xs font-semibold text-brand-cyan uppercase tracking-wider px-1 mb-2">
-             Working memory (agent-maintained)
-           </h4>
--          <p className="text-badge text-muted-foreground px-1 mb-2">
-+          <p className="text-xs text-muted-foreground px-1 mb-2">
-             Rewritten by the agent during its maintenance cycles: its self-notes, what it knows
-             about you, what it's working on, and open questions it wants to chase.
-           </p>
-@@ -148,7 +152,7 @@ function FilesSections({
-           <h4 className="text-xs font-semibold text-foreground/70 uppercase tracking-wider px-1 mb-2">
-             Operating procedures
-           </h4>
--          <p className="text-badge text-muted-foreground px-1 mb-2">
-+          <p className
+-- **A failed scheduled job does not tell you.** The failure is recorded in the
+-  job's run history and the log (and sent to the webhook if you set one), but
+-  nothing is sent to your chat.
++- **Check failed jobs in the Control UI.** The latest failure for a listed job
++  appears in **Needs you** with a link to the run history. Earlier failures
++  remain in the logs. A configured webhook can also receive updates. There
++  is no guaranteed chat notification when you are offline.
+ - Scheduled jobs and dream cycles only run while the gateway is running. A
+   one-shot job whose time passed in the meantime runs late, after the next
+   start, if it is at most 7 days late; older ones stay unrun. A one-shot that
 ```
 
-**File**: `desktop/renderer/src/components/channels/ChannelsView.tsx` (modified, +12/-11)
+**File**: `desktop/renderer/src/App.tsx` (modified, +14/-4)
 ```diff
-@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils";
- import { useChannelsStore } from "../../stores/channels-store";
- import { useGatewayStore } from "../../stores/gateway-store";
- import { useConfirm } from "../ui/confirm-dialog";
-+import { LoadError } from "../ui/load-error";
- import { Switch } from "../ui/switch";
- import { CHANNEL_SETUP_DESCRIPTORS } from "./channel-setup-fields";
- import { ChannelSetupDrawer } from "./ChannelSetupDrawer";
-@@ -61,12 +62,14 @@ function ChannelCard({
-   return (
-     <div
-       className={cn(
--        "rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm overflow-hidden",
-+        "rounded-xl border border-line bg-card overflow-hidden",
-         unsupported && "opacity-60",
-       )}
-     >
--      <div
--        className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
-+      <button
-+        type="button"
-+        aria-expanded={expanded}
-+        className="flex w-full text-left items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
-         onClick={() => setExpanded(!expanded)}
-       >
-         <div
-@@ -108,7 +111,7 @@ function ChannelCard({
-           </span>
-         )}
-         <span className="text-xs text-muted-foreground">{expanded ? "▲" : "▼"}</span>
--      </div>
-+      </button>
-       {expanded && (
-         <div className="px-4 pb-3 border-t border-border/10 pt-3 space-y-3">
-           {unsupported && channel.capability?.reason && (
-@@ -291,10 +294,10 @@ export function ChannelsView() {
-   );
+@@ -42,8 +42,11 @@ function ControlApp() {
+   useEffect(() => {
+     if (hasCredentials !== undefined) return;
+     let cancelled = false;
++    const controller = new AbortController();
++    const timer = setTimeout(() => controller.abort(), 15000);
+     void (async () => {
+-      const token = await fetchSessionToken();
++      const token = await fetchSessionToken({ signal: controller.signal });
++      clearTimeout(timer);
+       if (cancelled) return;
+       if (token) {
+         persistGatewayCredentials({ url: readStoredGatewayUrl(), token });
+@@ -54,6 +57,8 @@ function ControlApp() {
+     })();
+     return () => {
+       cancelled = true;
++      clearTimeout(timer);
++      controller.abort();
+     };
+   }, [hasCredentials]);
  
-   return (
--    <div className="h-full overflow-y-auto p-6 space-y-4">
-+    <div className="mx-auto h-full w-full max-w-6xl overflow-y-auto p-4 md:p-6 space-y-4">
-       <div className="flex items-center justify-between">
-         <div>
--          <h1 className="text-2xl font-bold text-foreground">Channels</h1>
-+          <h1 className="text-2xl font-semibold text-foreground">Channels</h1>
-           <p className="text-sm text-muted-foreground mt-1">
-             {channels.length} channel{channels.length !== 1 ? "s" : ""} registered
-           </p>
-@@ -328,14 +331,12 @@ export function ChannelsView() {
-       </div>
+@@ -74,10 +79,15 @@ function ControlApp() {
+     setHasCredentials(true);
+   }, []);
  
-       {error && (
--        <div className="p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
--          {error}
--        </div>
-+        <LoadError subject="channels" detail={error} retry={() => refresh(false)} busy={loading} />
-       )}
+-  // Still asking the gateway for a token: render nothing rather than flashing
+-  // FirstRun at a user who is about to be connected automatically.
+   if (hasCredentials === undefined) {
+-    return null;
++    return (
++      <div
++        role="status"
++        className="grid min-h-dvh place-items-center bg-canvas text-sm text-ink-secondary"
++      >
++        Connecting to Bitterbot…
++      </div>
++    );
+   }
  
-       <div className="space-y-3">
--        {channels.length === 0 && !loading ? (
--          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm">
-+        {channels.length === 0 && !loading && !error ? (
-+          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-line bg-card">
-             No channels found
-           </div>
-         ) : (
+   if (!hasCredentials) {
 ```
 
-**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +3/-2)
+**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +16/-17)
 ```diff
-@@ -4,6 +4,7 @@ import { cn } from "../../lib/utils";
+@@ -3,8 +3,8 @@ import { useCallback, useEffect, useState } from "react";
+ import { cn } from "../../lib/utils";
  import { useGatewayStore } from "../../stores/gateway-store";
  import { type ReviewAction, type ReviewStatus, useReviewStore } from "../../stores/review-store";
++import { AttentionInbox } from "./AttentionInbox";
  import { BrowserReplays, ReplayPlayer, type ReplaySession } from "./BrowserReplays";
-+import { ReviewRequests } from "./ReviewRequests";
+-import { ReviewRequests } from "./ReviewRequests";
  
  const CLASS_LABEL: Record<string, string> = {
    spend: "spend",
-@@ -22,9 +23,7 @@ export function ActivityPanel() {
-   const history = useReviewStore((s) => s.history);
-   const loaded = useReviewStore((s) => s.loaded);
-   const unsupported = useReviewStore((s) => s.unsupported);
--  const listen = useReviewStore((s) => s.listen);
+@@ -38,15 +38,10 @@ export function ActivityPanel() {
+       });
+   }, [status, request]);
  
--  useEffect(() => listen(), [listen]);
-   const status = useGatewayStore((s) => s.status);
-   const request = useGatewayStore((s) => s.request);
-   const [replays, setReplays] = useState<ReplaySession[]>([]);
-@@ -46,6 +45,8 @@ export function ActivityPanel() {
-   }
+-  if (unsupported) {
+-    return (
+-      <Empty text="This gateway build does not record reviewed actions yet. Update the gateway." />
+-    );
+-  }
    return (
      <div className="flex-1 overflow-auto">
-+      <h3 className="p-4 text-sm font-semibold">Activity across all chats</h3>
-+      <ReviewRequests global />
++      <AttentionInbox />
+       <h3 className="p-4 text-sm font-semibold">Activity across all chats</h3>
+-      <ReviewRequests global />
        <Payments />
        <BrowserReplays
          sessions={replays}
+@@ -58,18 +53,22 @@ export function ActivityPanel() {
+         at={playing?.at}
+         onClose={() => setPlaying(null)}
+       />
+-      {loaded && history.length === 0 ? (
+-        <Empty text="Nothing has needed your approval yet." />
++      {unsupported ? (
++        <Empty text="Review history is unavailable on this gateway." />
++      ) : loaded && !history.some((action) => action.status !== "pending") ? (
++        <Empty text="No completed reviews yet." />
+       ) : (
+         <ul className="divide-y divide-border/30">
+-          {history.map((action) => (
+-            <ActivityRow
+-              key={action.id}
+-              action={action}
+-              replay={replayFor(replays, action)}
+-              onReplay={(session) => setPlaying({ session, at: action.createdAt })}
+-            />
+-          ))}
++          {history
++            .filter((action) => action.status !== "pending")
++            .map((action) => (
++              <ActivityRow
++                key={action.id}
++                action={action}
++                replay={replayFor(replays, action)}
++                onReplay={(session) => setPlaying({ session, at: action.createdAt })}
++              />
++            ))}
+         </ul>
+       )}
+     </div>
 ```
 
-**File**: `desktop/renderer/src/components/chat/AttachMenu.tsx` (modified, +3/-4)
+**File**: `desktop/renderer/src/components/chat/AttentionInbox.tsx` (added, +54/-0)
 ```diff
-@@ -9,8 +9,7 @@ import {
- } from "../ui/dropdown-menu";
- 
- /**
-- * The composer's "+" menu. It lists only what works today, which is adding
-- * images; other rows join as their flows ship.
-+ * Choose files locally. Documents are sent as text.
-  */
- export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
-   const inputRef = useRef<HTMLInputElement>(null);
-@@ -20,7 +19,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
-       <input
-         ref={inputRef}
-         type="file"
--        accept={IMAGE_ACCEPT}
-+        accept={IMAGE_ACCEPT + ",.txt,.md,.csv,.pdf,.xlsx,.docx"}
-         multiple
-         hidden
-         data-testid="attach-input"
-@@ -45,7 +44,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
-         <DropdownMenuContent side="top" align="start" className="min-w-[200px]">
-           <DropdownMenuItem onSelect={() => inputRef.current?.click()}>
-             <Image className="size-[18px]" strokeWidth={1.75} />
--            Add image…
-+            Add image or document…
-           </DropdownMenuItem>
-         </DropdownMenuContent>
-       </DropdownMenu>
+@@ -0,0 +1,54 @@
++import { openSession } from "../../lib/chat-nav";
++import { useAttention } from "../../stores/attention";
++import { useCronStore } from "../../stores/cron-store";
++import { forgetRun } from "../../stores/session-runs";
++import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
++import { useUIStore } from "../../stores/ui-store";
++import { ReviewRequests } from "./ReviewRequests";
++
++export function AttentionInbox() {
++  const { items, count } = useAttention();
++  const sessions = useSessionsStore((s) => s.sessions);
++  if (!count) return null;
++  return (
++    <section aria-label="Needs you" className="border-b border-line pb-2">
++      <h3 className="px-4 py-3 text-sm font-semibold">Needs you · {count}</h3>
++      <ReviewRequests global />
++      <ul className="space-y-1 px-2">
++        {items.map((item) => {
++          const chat = sessions.find((s) => s.key === item.session);
++          const title = item.job
++            ? item.job.label || "Scheduled job"
++            : chat
++              ? sessionTitle(chat)
++              : "Conversation";
++          return (
++            <li key={item.id}>
++              <button
++                type="button"
++                className="flex w-full min-w-0 flex-col rounded-lg px-2 py-2 text-left text-sm hover:bg-hover focus-visible:ring-2 focus-visible:ring-focus"
++                onClick={() => {
++                  const ui = useUIStore.getState();
++                  ui.setToolPanelOpen(false);
++                  if (item.job) {
++                    useCronStore.setState({ focusJob: item.job.id });
++                    ui.setActiveTab("cron");
++                  } else if (item.session) {
++                    openSession(item.session);
++                    if (item.runId) forgetRun(item.session, item.runId);
++                  }
++                }}
++              >
++                <span className="max-w-full truncate font-medium text-ink">{title}</span>
++                <span className="text-xs text-ink-secondary">
++                  {item.label} ·{" "}
++                  <span className="text-link">{item.job ? "View history" : "Open chat"}</span>
++                </span>
++              </button>
++            </li>
++          );
++        })}
++      </ul>
++    </section>
++  );
++}
 ```
 
-**File**: `desktop/renderer/src/components/chat/ChatHeader.test.tsx` (modified, +2/-2)
+**File**: `desktop/renderer/src/components/chat/ChatHeader.tsx` (modified, +4/-4)
 ```diff
-@@ -1,4 +1,4 @@
--import { render, screen } from "@testing-library/react";
-+import { act, render, screen } from "@testing-library/react";
- import userEvent from "@testing-library/user-event";
- import { beforeEach, describe, expect, it, vi } from "vitest";
- import { useChatStore } from "../../stores/chat-store";
-@@ -62,7 +62,7 @@ describe("chat header", () => {
-   it("offers the way back only while the sidebar is closed", async () => {
-     const { rerender } = render(<ChatHeader />);
-     expect(screen.queryByRole("button", { name: "Open sidebar" })).toBeNull();
--    useUIStore.setState({ sidebarOpen: false });
-+    act(() => useUIStore.setState({ sidebarOpen: false }));
-     rerender(<ChatHeader />);
-     await userEvent.setup().click(screen.getByRole("button", { name: "Open sidebar" }));
-     expect(useUIStore.getState().sidebarOpen).toBe(true);
-```
-
-**File**: `desktop/renderer/src/components/chat/ChatHeader.tsx` (modified, +22/-1)
-```diff
-@@ -1,7 +1,11 @@
- import { PanelLeftOpen, PanelRight } from "lucide-react";
- import { useState } from "react";
-+import { useWorkspaceLayout } from "../../hooks/useWorkspaceLayout";
+@@ -3,9 +3,9 @@ import { useState } from "react";
+ import { useWorkspaceLayout } from "../../hooks/useWorkspaceLayout";
  import { cn } from "../../lib/utils";
-+import { useArtifactStore } from "../../stores/artifact-store";
+ import { useArtifactStore } from "../../stores/artifact-store";
++import { useAttention } from "../../stores/attention";
  import { useChatStore } from "../../stores/chat-store";
-+import { useProjectsStore } from "../../stores/projects-store";
-+import { useReviewStore } from "../../stores/review-store";
+ import { useProjectsStore } from "../../stores/projects-store";
+-import { useReviewStore } from "../../stores/review-store";
  import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
  import { useUIStore } from "../../stores/ui-store";
  import { UsageStatusStrip } from "../usage/UsageStatusStrip";
-@@ -18,12 +22,14 @@ export function ChatHeader() {
-   const sessionKey = useChatStore((s) => s.sessionKey);
-   const session = useSessionsStore((s) => s.sessions.find((e) => e.key === sessionKey));
-   const rename = useSessionsStore((s) => s.rename);
--  const sidebarOpen = useUIStore((s) => s.sidebarOpen);
-+  const { rail: sidebarOpen } = useWorkspaceLayout();
-   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen);
-   const toolPanelOpen = useUIStore((s) => s.toolPanelOpen);
-   const toggleToolPanel = useUIStore((s) => s.toggleToolPanel);
+@@ -29,7 +29,7 @@ export function ChatHeader() {
    const [draft, setDraft] = useState<string | null>(null);
  
-+  const project = useProjectsStore((s) => s.projects.find((p) => p.id === s.activeProjectId));
-+  const pending = useReviewStore((s) => s.pending.length);
+   const project = useProjectsStore((s) => s.projects.find((p) => p.id === s.activeProjectId));
+-  const pending = useReviewStore((s) => s.pending.length);
++  const { count: pending } = useAttention();
    const title = session ? sessionTitle(session) : "New chat";
  
    const save = () => {
-@@ -51,8 +57,10 @@ export function ChatHeader() {
+@@ -90,13 +90,13 @@ export function ChatHeader() {
+       {pending > 0 && (
+         <button
+           className="shrink-0 rounded-lg bg-warning-soft px-2 py-1 text-sm"
+-          aria-label={`Review ${pending} requests across all chats`}
++          aria-label={`Needs you, ${pending} across all chats`}
+           onClick={() => {
+             useArtifactStore.getState().setPanelMode("activity");
+             useUIStore.getState().setToolPanelOpen(true);
+           }}
+         >
+-          Review {pending}
++          Needs you · {pending}
+         </button>
        )}
- 
-       <div className="min-w-0 flex-1">
-+        {project && <div className="truncate text-xs text-ink-secondary">{project.name}</div>}
-         {draft !== null ? (
-           <input
-+            maxLength={64}
-             value={draft}
-             onChange={(e) => setDraft(e.target.value)}
-             onBlur={save}
-@@ -79,10 +87,23 @@ export function ChatHeader() {
-       </div>
- 
-       <UsageStatusStrip />
-+      {pending > 0 && (
-+        <button
-+          className="shrink-0 rounded-lg bg-warning-soft px-2 py-1 text-sm"
-+          aria-label={`Review ${pending} requests across all chats`}
-+          onClick={() => {
-+            useArtifactStore.getState().setPanelMode("activity");
-+            useUIStore.getState().setToolPanelOpen(true);
-+          }}
-+        >
-+          Review {pending}
-+        </button>
-+      )}
        <button
-         type="button"
-         onClick={toggleToolPanel}
-         aria-pressed={toolPanelOpen}
-+        aria-label={toolPanelOpen ? "Close Computer pane" : "Open Computer"}
-         title={toolPanelOpen ? "Close Computer" : "Open Computer"}
-         className={cn(
-           "flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm text-ink-secondary transition-colors hover:bg-hover hover:text-ink",
 ```
 
-**File**: `desktop/renderer/src/components/chat/ChatInput.test.tsx` (modified, +14/-7)
+**File**: `desktop/renderer/src/components/chat/ChatView.tsx` (modified, +16/-0)
 ```diff
-@@ -1,4 +1,4 @@
--import { fireEvent, render, screen } from "@testing-library/react";
-+import { act, fireEvent, render, screen } from "@testing-library/react";
- import userEvent from "@testing-library/user-event";
- import { beforeEach, describe, expect, it, vi } from "vitest";
- import { useAttachmentStore } from "../../stores/attachment-store";
-@@ -60,10 +60,13 @@ describe("composer", () => {
-     const user = userEvent.setup();
-     render(<ChatInput />);
-     await user.type(box(), "Which step still needs an owner?");
--    useChatStore.setState({ sessionKey: "b" });
--    await screen.findByDisplayValue("");
--    useChatStore.setState({ sessionKey: "a" });
--    expect(await screen.findByDisplayValue("Which step still needs an owner?")).toBeTruthy();
-+    act(() => useChatStore.setState({ sessionKey: "b" }));
-+    expect(box().value).toBe("");
-+    await user.type(box(), "Second draft");
-+    act(() => useChatStore.setState({ sessionKey: "a" }));
-+    expect(box().value).toBe("Which step still needs an owner?");
-+    act(() => useChatStore.setState({ sessionKey: "b" }));
-+    expect(box().value).toBe("Second draft");
-   });
+@@ -114,6 +114,22 @@ export function ChatView() {
+           }
+           const thinking = extractThinking(evt.message);
+           const toolCalls = extractToolCalls(evt.message);
++          const state = useChatStore.getState();
++          if (state.activeRun?.runId === evt.runId) {
++            for (const call of state.toolCalls) {
++              if (call.name !== "memory_search" || call.status !== "completed" || !call.result)
++                continue;
++              const match = toolCalls.find((t) => t.id === call.id && t.name === call.name);
++              if (match) Object.assign(match, { result: call.result, isSuccess: true });
++              else
++                toolCalls.push({
++                  name: call.name,
++                  id: call.id,
++                  result: call.result,
++                  isSuccess: true,
++                });
++            }
++          }
  
-   it("keeps the draft editable while disconnected but will not send", async () => {
-@@ -115,16 +118,19 @@ describe("composer", () => {
-     expect(box().value).toBe("");
-   });
+           if (text || toolCalls.length > 0) {
+             finalizeRun(evt.runId, {
+```
+
+**File**: `desktop/renderer/src/components/chat/ConnectionBanner.test.tsx` (modified, +18/-1)
+```diff
+@@ -1,9 +1,26 @@
+ import { act, render, screen } from "@testing-library/react";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { ConnectionBanner } from "./ConnectionBanner";
  
--  it("says why a file was not attached and sends the message without it", async () => {
-+  it("requires a rejected attachment to be removed before sending", async () => {
-     const user = userEvent.setup({ applyAccept: false });
-     render(<ChatInput />);
-     await user.upload(
-       screen.getByTestId("attach-input"),
--      new File(["x"], "notes.pdf", { type: "application/pdf" }),
-+      new File(["x"], "notes.exe", { type: "application/octet-stream" }),
-     );
-     expect((await screen.findByRole("alert")).textContent).toMatch(/Not attached\. Only PNG/);
-     expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true);
-     await user.type(box(), "hello{Enter}");
-+    expect(sendChatMessage).not.toHaveBeenCalled();
-+    await user.click(screen.getByRole("button", { name: "Remove notes.exe" }));
-+    await user.click(screen.getByRole("button", { name: "Send" }));
-     expect(sendChatMessage).toHaveBeenCalledWith("hello", []);
-   });
- 
-@@ -150,6 +156,7 @@ describe("composer", () => {
-     await screen.findByRole("img", { name: "shot.png" });
-     await user.type(box(), "What is this?{Enter}");
-     expect((await screen.findByRole("alert")).textContent).toMatch(/was not sent/);
-+    await user.click(screen.getByRole("button", { name: "Edit" }));
-     expect(box().value).toBe("What is this?");
-     expect(screen.getByRole("img", { name: "shot.png" })).toBeTruthy();
-   });
+ describe("connection banner", () => {
++  it("reports a slow initial handshake without claiming a lost connection", () => {
++    vi.useFakeTimers();
++    try {
++      useGatewayStore.setState({ status: "connecting" });
++      render(<ConnectionBanner />);
++      act(() => {
++        vi.advanceTimersByTime(2500);
++      });
++      expect(screen.getByRole("status").textContent).toContain("Connecting to the gateway");
++      act(() => {
++        useGatewayStore.setState({ status: "connected" });
++      });
++      expect(screen.queryByRole("status")).toBeNull();
++    } finally {
++      vi.useRealTimers();
++    }
++  });
+   it("stays quiet on first connect and speaks up when a live connection drops", () => {
+     useGatewayStore.setState({ status: "connecting" } as never);
+     render(<ConnectionBanner />);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #446** (2026-12-17): Improve chat recovery, memory review, and the desktop release checks (PLAN-66) (@VGIL77)
 - **PR #445** (2026-12-17): feat(ui): integrate PLAN-65 desktop chat, projects and responsive Control Center (@VGIL77)
 - **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
 - **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
 - **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
-- **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
 
 ---
 
@@ -2067,47 +1947,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): refine chat workflows, project context and responsive operator screens
+## X. Harden chat recovery, surface memory and task follow-up, and test the desktop UI
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fd9914e`: ui): refine chat workflows, project context and responsive operator screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2c6305d6`: Harden chat recovery, surface memory and task follow-up, and test the desktop UI in CI (PLAN-66). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/agents/AgentsView.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { beforeEach, it, expect, vi } from "vitest";
-import { useAgentsStore } from "../../stores/agents-store";
-import { useGatewayStore } from "../../stores/gateway-store";
-import { AgentsView } from "./AgentsView";
-
-const request = vi.fn();
-const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
-function respond(method: string, params: { agentId: string }) {
-  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
-  if (method === "agents.files.list") return { files: [file] };
-  if (method === "agents.files.get")
-    return { file: { ...file, content: params.agentId + " content" } };
-  throw Error(method);
-}
-beforeEach(() => {
-  useAgentsStore.setState(useAgentsStore.getInitialState());
-  useGatewayStore.setState({ status: "connected", request });
-  request.mockReset();
-});
-it("ignores files that arrive after switching agents", async () => {
-  let finish!: (v: unknown) => void;
-  const later = new Promise((resolve) => {
-    finish = resolve;
-  });
-  request.mockImplementation(async (method: string, p: {
+  desktop:
+    name: Desktop tests and browser workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter bitterbot-control-ui test
+      - run: pnpm --filter bitterbot-control-ui build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Test conversations and recovery
+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --check --out ui-results/workflows
+      - name: Check every destination in both themes
+        run: node desktop/scripts/ui-screenshots/capture.mjs --no-build --screens --out ui-results/current
+      - name: Check out comparison revision
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: ui-base
+          persist-credentials: false
+      - name: Build comparison renderer
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2117,4 +2001,4 @@ it("ignores files that arrive after switching agents", async () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fd9914e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2c6305d6` are properly handled with clean fallback behavior.

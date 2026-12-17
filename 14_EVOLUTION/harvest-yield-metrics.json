@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:08:41.705Z",
-  "total_cycles_completed": 18470,
-  "total_learnings_persisted": 18470,
-  "total_rules_promoted": 15729,
+  "last_updated": "2026-12-17T04:18:59.224Z",
+  "total_cycles_completed": 18472,
+  "total_learnings_persisted": 18472,
+  "total_rules_promoted": 15730,
   "history": [
-    {
-      "timestamp": "2026-12-16T12:21:58.537Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:22:03.491Z",
-      "repository": "laurent22/joplin",
-      "learningId": "learn-github-laurent22-joplin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T12:22:05.681Z",
       "repository": "dosco/deeporg",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T04:08:41.705Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:18:43.266Z",
+      "repository": "Comfy-Org/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:18:59.224Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

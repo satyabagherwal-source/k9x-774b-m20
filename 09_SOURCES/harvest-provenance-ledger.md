@@ -19663,3 +19663,5 @@ Every entry in this ledger must capture:
 | `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `33306ccb` | Multi-dimensional audit evidence | 2026-12-17T04:08:33.477Z |
 | `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `d0c56578` | Multi-dimensional audit evidence | 2026-12-17T04:08:36.834Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `518f4965` | Multi-dimensional audit evidence | 2026-12-17T04:08:41.699Z |
+| `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-17T04:18:43.260Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `64d766c8` | Multi-dimensional audit evidence | 2026-12-17T04:18:59.219Z |

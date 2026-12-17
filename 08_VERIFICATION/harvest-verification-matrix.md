@@ -19630,3 +19630,5 @@
 | `CYCLE-20261217-HKN3` | `2026-12-17T04:08:33.471Z` | `crazycodeboy/react-native-splash-screen` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14533` | Yes (`94cee57e...`) |
 | `CYCLE-20261217-HN8C` | `2026-12-17T04:08:36.828Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14534` | Yes (`b479e054...`) |
 | `CYCLE-20261217-HQZH` | `2026-12-17T04:08:41.693Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14535` | Yes (`00762de7...`) |
+| `CYCLE-20261217-UN5J` | `2026-12-17T04:18:43.255Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`9287b814...`) |
+| `CYCLE-20261217-UZGV` | `2026-12-17T04:18:59.215Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14536` | Yes (`7aceb330...`) |

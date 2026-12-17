@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "29cd0708",
+    "sourceVersion": "64d766c8",
     "license": "MIT",
-    "contentHash": "443b16402c4e017b70d38a1e4d55a4ee18ea5b63a8f3436b6ea3a68c06fc1949",
-    "lastHarvestedAt": "2026-12-17T01:36:57.568Z",
+    "contentHash": "7aceb33049ee24de17953b33f3f97f1140afd911119decaf1878d319a4a63395",
+    "lastHarvestedAt": "2026-12-17T04:18:59.219Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -12285,8 +12285,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
     "sourceVersion": "hf-comfy-org-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "ac6cda6cf22829476a0261ab9638e412663f2b4215e1be95de3bee808d1457d9",
-    "lastHarvestedAt": "2026-12-09T00:15:12.543Z",
+    "contentHash": "9287b814300c8d45d99cbd4adcaf690a72be67423d2b98f66d388bb62fea8d60",
+    "lastHarvestedAt": "2026-12-17T04:18:43.260Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3-image"
   },
   "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf": {

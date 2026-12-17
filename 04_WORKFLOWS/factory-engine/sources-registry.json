@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T03:29:00.490Z",
-    "lastVerified": "2026-12-17T03:29:00.490Z",
+    "lastChecked": "2026-12-17T04:18:57.814Z",
+    "lastVerified": "2026-12-17T04:18:57.814Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "443b16402c4e017b70d38a1e4d55a4ee18ea5b63a8f3436b6ea3a68c06fc1949",
+    "contentHash": "7aceb33049ee24de17953b33f3f97f1140afd911119decaf1878d319a4a63395",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "29cd0708"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T04:08:45.488Z",
-    "lastVerified": "2026-12-17T04:08:45.488Z",
+    "lastChecked": "2026-12-17T04:19:02.881Z",
+    "lastVerified": "2026-12-17T04:19:02.881Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1412,8 +1411,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T22:03:42.468Z",
-    "lastVerified": "2026-12-16T22:03:42.468Z",
+    "lastChecked": "2026-12-17T04:18:49.727Z",
+    "lastVerified": "2026-12-17T04:18:49.727Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2549,9 +2548,9 @@
   "caviraoss-longmemory": {
     "name": "LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
-    "lastChecked": "2026-12-15T23:08:27.247Z",
+    "lastChecked": "2026-12-17T04:18:52.225Z",
     "revisionIdentifier": "81686fc9",
-    "lastVerified": "2026-12-15T23:08:27.247Z"
+    "lastVerified": "2026-12-17T04:18:52.225Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -4542,12 +4541,12 @@
     "lastVerified": "2026-12-17T03:05:24.477Z"
   },
   "nitrictech-nitric": {
-    "name": "nitrictech/nitric",
+    "name": "nitric",
     "officialUrl": "https://github.com/nitrictech/nitric",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T01:26:41.415Z",
-    "lastVerified": "2026-12-16T01:26:41.415Z",
+    "lastChecked": "2026-12-17T04:18:47.231Z",
+    "lastVerified": "2026-12-17T04:18:47.231Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nitrictech-nitric",
@@ -4556,7 +4555,8 @@
     "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f70d26d0"
   },
   "qovery-replibyte": {
     "name": "Replibyte",
@@ -4909,9 +4909,9 @@
   "react-native-modal-react-native-modal": {
     "name": "react-native-modal",
     "officialUrl": "https://github.com/react-native-modal/react-native-modal",
-    "lastChecked": "2026-12-13T22:36:15.032Z",
+    "lastChecked": "2026-12-17T04:18:44.842Z",
     "revisionIdentifier": "3e413c4c",
-    "lastVerified": "2026-12-13T22:36:15.032Z"
+    "lastVerified": "2026-12-17T04:18:44.842Z"
   },
   "saltstack-salt": {
     "name": "salt",
@@ -5767,9 +5767,9 @@
   "golutra-golutra": {
     "name": "golutra",
     "officialUrl": "https://github.com/golutra/golutra",
-    "lastChecked": "2026-12-15T14:52:49.321Z",
+    "lastChecked": "2026-12-17T04:18:39.731Z",
     "revisionIdentifier": "52dbff2b",
-    "lastVerified": "2026-12-15T14:52:49.321Z"
+    "lastVerified": "2026-12-17T04:18:39.731Z"
   },
   "hf-baai-bge-reranker-v2-m3": {
     "name": "BAAI/bge-reranker-v2-m3",
@@ -13839,6 +13839,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
     "contentHash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-comfy-org-minimax-h3-image": {
+    "name": "Comfy-Org/MiniMax-H3-Image",
+    "officialUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3-Image",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T04:18:42.322Z",
+    "lastVerified": "2026-12-17T04:18:42.322Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+    "contentHash": "9287b814300c8d45d99cbd4adcaf690a72be67423d2b98f66d388bb62fea8d60",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

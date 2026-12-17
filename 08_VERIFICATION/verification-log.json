@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-HNDO",
-    "timestamp": "2026-12-15T07:49:13.500Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "b52af7a08fe73c0dbaa4172f70c3d7d469e02e84be54e60e602f00f69722bc1a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-10QN",
-    "timestamp": "2026-12-15T08:04:17.279Z",
-    "repository": "scrapy-plugins/scrapy-playwright",
-    "learningId": "learn-github-scrapy-plugins-scrapy-playwright",
-    "contentHash": "1ada7224bb0804cccb2c798307e036e36036cdd3ae1fe3599aca32cb3f7a65ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-22JQ",
     "timestamp": "2026-12-15T08:05:06.278Z",
     "repository": "MariaDB/server",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UN5J",
+    "timestamp": "2026-12-17T04:18:43.255Z",
+    "repository": "Comfy-Org/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-comfy-org-minimax-h3-image",
+    "contentHash": "9287b814300c8d45d99cbd4adcaf690a72be67423d2b98f66d388bb62fea8d60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-UZGV",
+    "timestamp": "2026-12-17T04:18:59.215Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "7aceb33049ee24de17953b33f3f97f1140afd911119decaf1878d319a4a63395",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
