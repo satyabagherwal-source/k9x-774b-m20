@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T07:20:55.510Z",
-  "total_records": 4264,
+  "last_updated": "2026-12-17T07:35:10.317Z",
+  "total_records": 4265,
   "domains": {
     "A": {
       "total": 46,
@@ -4253,7 +4253,7 @@
       ]
     },
     "L": {
-      "total": 70,
+      "total": 71,
       "record_ids": [
         "DOM-L-1B851132",
         "DOM-L-80D1F65C",
@@ -4324,7 +4324,8 @@
         "DOM-L-4CAFE6E5",
         "domain_intelligence-deployment-operations-intelligence-nitrictech-nitric-core-invariants",
         "DOM-L-91B822D3",
-        "DOM-L-A5DBB6B6"
+        "DOM-L-A5DBB6B6",
+        "DOM-L-FBA709ED"
       ]
     },
     "M": {
@@ -17073,8 +17074,8 @@
       "title": "Research & Knowledge Intelligence: adventists-ai/Sophon-Realtime-v1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-research-knowledge-intelligence-adventists-a.md",
       "repository": "adventists-ai/Sophon-Realtime-v1",
-      "content_hash": "731fecff9f34096ee5a0c77b85724ad9d4e2258dbdff83c1a2c4363edbfd6727",
-      "created_at": "2026-12-09T03:07:59.088Z"
+      "content_hash": "5fe567294e0ea847eaf08b5d364cfe68c4bcad17074003e1d8876d17f268b3ec",
+      "created_at": "2026-12-17T07:34:18.923Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-core-inv",
@@ -17151,8 +17152,8 @@
       "title": "Research & Knowledge Intelligence: hf-adventists-ai-sophon-realtime-v1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-adventists-ai-sophon-realtime-v1-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-adventists-ai-sophon-realtime-v1-learnings",
-      "content_hash": "6ce3e9db26aa4ccac1c6da62d11ece81a7abd3cc96f479b280d225bed6b7a540",
-      "created_at": "2026-12-09T03:08:25.238Z"
+      "content_hash": "b69a4ddc9ecd44e71aab925eab7fb5506ba9030297dfa4e8255fec62f66bc6ff",
+      "created_at": "2026-12-17T07:34:40.759Z"
     },
     "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning": {
       "record_id": "domain_intelligence-architecture-intelligence-software-mansion-react-native-gesture-handler-learning",
@@ -18027,8 +18028,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "1b9ebd2d70ddac720a919f06cc4cb424838267ef95c2b4374ac82b9b3ce33772",
-      "created_at": "2026-12-17T04:59:23.484Z"
+      "content_hash": "8bdb0f84b5ec7ee6f13d6d7ae79455ec06742a32291c6d0d18250ed2994e03a2",
+      "created_at": "2026-12-17T07:34:37.168Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -18087,8 +18088,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "e398701e4232a8b0e15745e9627f6331e3babcc80830f024071fe232e4dac62d",
-      "created_at": "2026-12-17T04:59:29.908Z"
+      "content_hash": "65f0fdbe5bc436d64538ad663d211d214eb135c98c3526f555253a2bdf62d03b",
+      "created_at": "2026-12-17T07:35:10.317Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -31523,8 +31524,8 @@
       "title": "Architecture Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-architecture-intelligence-matrixorigin-matrixone-core-inv.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "8f8c7542d4bf7bfef490beec654bcc58602ab324171259f69c2d59456fea3669",
-      "created_at": "2026-12-06T08:25:38.423Z"
+      "content_hash": "bd5796f8e12cdbf07740c441df28bfcd3e6286f1b850c3cb0bba5545a80c5b02",
+      "created_at": "2026-12-17T07:34:35.116Z"
     },
     "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-unce",
@@ -50854,8 +50855,8 @@
       "title": "Architecture Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-matrixorigin-matrixone-learnings-architecture-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "3a14984fc42596f0158835dcf377535a3a652104a8a4e7709338997fdc14bd08",
-      "created_at": "2026-12-06T08:26:59.164Z"
+      "content_hash": "12e913c720f5ce8cf90b13d1c74036916818345ce2b5de7d22b3d8cc073b95df",
+      "created_at": "2026-12-17T07:35:07.110Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sweetpad-dev-sweetpad-core-invariants",
@@ -76254,6 +76255,48 @@
       "repository": "neuron-core-neuron-ai-learnings",
       "content_hash": "a67dcae96b7f9d87d2bd323d239cddf354e5f8e01eb8040e616f71e2b860e18b",
       "created_at": "2026-12-17T07:20:55.510Z"
+    },
+    "DOM-L-FBA709ED": {
+      "record_id": "DOM-L-FBA709ED",
+      "domain_letter": "L",
+      "domain_id": "deployment_operations",
+      "domain_name": "Deployment & Operations Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "objectio): preserve sparse and non-monotonic seqnums in stats and backup",
+      "content": "When implementing operations in `pkg/objectio/block.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "638fed3b68826dca1bf90abe5584f4fa287a56fae5fde00fbb425d6053dd49c0",
+      "summary": "Prevents defects observed in production commit `48e00037`: objectio): preserve sparse and non-monotonic seqnums in stats and backup. Unvalid -> When implementing operations in `pkg/objectio/block.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and me",
+      "provenance": {
+        "source_uri": "project://matrixorigin-matrixone/matrixorigin-matrixone-learnings.md",
+        "source_version": "dbeb19c1",
+        "observed_at": "2026-12-17T07:34:33.148Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (matrixorigin-matrixone)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of matrixorigin-matrixone"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.87,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T07:35:05.868Z"
     }
   }
 }

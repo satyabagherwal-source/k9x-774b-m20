@@ -19704,3 +19704,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-laion-clap-htsat-fused` | `https://huggingface.co/laion/clap-htsat-fused` | `hf-laion-c` | Multi-dimensional audit evidence | 2026-12-17T07:20:32.821Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `64e634bc` | Multi-dimensional audit evidence | 2026-12-17T07:20:43.014Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `8047e758` | Multi-dimensional audit evidence | 2026-12-17T07:20:47.042Z |
+| `learn-huggingface-adventists-ai-sophon-realtime-v1` | `https://huggingface.co/adventists-ai/Sophon-Realtime-v1` | `hf-adventi` | Multi-dimensional audit evidence | 2026-12-17T07:34:18.603Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `dbeb19c1` | Multi-dimensional audit evidence | 2026-12-17T07:34:34.534Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b42ef6e0` | Multi-dimensional audit evidence | 2026-12-17T07:34:36.570Z |
+| `learn-dom-l-fba709ed` | `project://matrixorigin-matrixone` | `dbeb19c1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | 2026-12-17T07:35:05.929Z |

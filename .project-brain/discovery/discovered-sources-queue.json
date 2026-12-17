@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T07:20:53.174Z",
+  "updated_at": "2026-12-17T07:35:06.327Z",
   "stats": {
-    "total_discovered": 19607,
-    "approved_pending_harvest": 18652,
+    "total_discovered": 19609,
+    "approved_pending_harvest": 18654,
     "harvested_count": 0,
     "rejected_count": 955,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18618,
+      "COMMUNITY_AND_EXPERT": 18620,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -424699,6 +424699,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gocd-gocd-learnings.md",
         "fileName": "gocd-gocd-learnings.md"
+      }
+    },
+    "SRC-B08BA82EFED3": {
+      "id": "SRC-B08BA82EFED3",
+      "url": "https://github.com/MatrixAdventurer/matrixone/blob/c7c4849a1b60144230d0a627e15a627d82e0e04d/clients/python/tests/offline/test_logger_levels.py",
+      "title": "https://github.com/MatrixAdventurer/matrixone/blob/c7c4849a1b60144230d0a627e15a627d82e0e04d/clients/python/tests/offline/test_logger_levels.py",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T07:35:06.127Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-C7EA05F953A2": {
+      "id": "SRC-C7EA05F953A2",
+      "url": "https://github.com/matrixorigin/matrixone/issues/33035",
+      "title": "https://github.com/matrixorigin/matrixone/issues/33035",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T07:35:06.327Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
+        "fileName": "matrixorigin-matrixone-learnings.md"
       }
     }
   }

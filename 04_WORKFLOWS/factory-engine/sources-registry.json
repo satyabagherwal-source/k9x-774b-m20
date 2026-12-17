@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T07:20:50.812Z",
-    "lastVerified": "2026-12-17T07:20:50.812Z",
+    "lastChecked": "2026-12-17T07:34:40.194Z",
+    "lastVerified": "2026-12-17T07:34:40.194Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -320,22 +320,21 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T06:43:49.529Z",
-    "lastVerified": "2026-12-17T06:43:49.529Z",
+    "lastChecked": "2026-12-17T07:34:35.048Z",
+    "lastVerified": "2026-12-17T07:34:35.048Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "652b6aee1ffac49d7db9a4cc1d72afb59e46ef4d0c80567c11eb100c83c26be7",
+    "contentHash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "2ad32e50"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -398,9 +397,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-17T01:22:21.173Z",
+    "lastChecked": "2026-12-17T07:34:25.009Z",
     "revisionIdentifier": "e41bf4e1",
-    "lastVerified": "2026-12-17T01:22:21.173Z"
+    "lastVerified": "2026-12-17T07:34:25.009Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3456,14 +3455,14 @@
     "officialUrl": "https://github.com/matrixorigin/matrixone",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T02:18:04.865Z",
-    "lastVerified": "2026-12-16T02:18:04.865Z",
+    "lastChecked": "2026-12-17T07:34:33.143Z",
+    "lastVerified": "2026-12-17T07:34:33.143Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-matrixorigin-matrixone",
-    "contentHash": "181d4226356b938e00f817264da09713d679e194c2b93d7813f88c96adab047f",
+    "contentHash": "9fda26950c0b56f1400378c984b3f83932e1511dc81cec1e114bdec05941d5fe",
     "promotedRulesCount": 1,
-    "recentFixesCount": 15,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5474,9 +5473,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-12-16T04:42:06.163Z",
+    "lastChecked": "2026-12-17T07:34:22.480Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-12-16T04:42:06.163Z"
+    "lastVerified": "2026-12-17T07:34:22.480Z"
   },
   "rqlite-rqlite": {
     "name": "rqlite/rqlite",
@@ -5890,9 +5889,9 @@
   "gitpoint-git-point": {
     "name": "git-point",
     "officialUrl": "https://github.com/gitpoint/git-point",
-    "lastChecked": "2026-12-14T01:37:35.976Z",
+    "lastChecked": "2026-12-17T07:34:20.107Z",
     "revisionIdentifier": "3f015344",
-    "lastVerified": "2026-12-14T01:37:35.976Z"
+    "lastVerified": "2026-12-17T07:34:20.107Z"
   },
   "checkmarx-kics": {
     "name": "Checkmarx/kics",
@@ -6614,9 +6613,9 @@
   "topgrade-rs-topgrade": {
     "name": "topgrade",
     "officialUrl": "https://github.com/topgrade-rs/topgrade",
-    "lastChecked": "2026-12-15T19:28:03.965Z",
+    "lastChecked": "2026-12-17T07:34:15.018Z",
     "revisionIdentifier": "2ef9e08d",
-    "lastVerified": "2026-12-15T19:28:03.965Z"
+    "lastVerified": "2026-12-17T07:34:15.018Z"
   },
   "hf-bingsu-adetailer": {
     "name": "Bingsu/adetailer",
@@ -14133,6 +14132,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-laion-clap-htsat-fused",
     "contentHash": "ab9e91cc535e5765f11cbff9da9cdee8f3c1cbb473e2cd100880561079898a9d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-adventists-ai-sophon-realtime-v1": {
+    "name": "adventists-ai/Sophon-Realtime-v1",
+    "officialUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T07:34:17.663Z",
+    "lastVerified": "2026-12-17T07:34:17.663Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
+    "contentHash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

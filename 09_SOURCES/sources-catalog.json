@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2ad32e50",
+    "sourceVersion": "b42ef6e0",
     "license": "Apache-2.0",
-    "contentHash": "652b6aee1ffac49d7db9a4cc1d72afb59e46ef4d0c80567c11eb100c83c26be7",
-    "lastHarvestedAt": "2026-12-17T04:59:22.600Z",
+    "contentHash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
+    "lastHarvestedAt": "2026-12-17T07:34:36.570Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "4d320227",
+    "sourceVersion": "dbeb19c1",
     "license": "Apache-2.0",
-    "contentHash": "181d4226356b938e00f817264da09713d679e194c2b93d7813f88c96adab047f",
-    "lastHarvestedAt": "2026-12-16T02:18:06.517Z",
+    "contentHash": "9fda26950c0b56f1400378c984b3f83932e1511dc81cec1e114bdec05941d5fe",
+    "lastHarvestedAt": "2026-12-17T07:34:34.534Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -12555,8 +12555,8 @@
     "sourceUrl": "https://huggingface.co/adventists-ai/Sophon-Realtime-v1",
     "sourceVersion": "hf-adventists-ai-sophon-realtime-v1",
     "license": "Open-Source",
-    "contentHash": "99fdec7006edb64f94ef60536a70e50e09ac31966591b1b16a975e8d2652b912",
-    "lastHarvestedAt": "2026-12-09T03:07:58.648Z",
+    "contentHash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
+    "lastHarvestedAt": "2026-12-17T07:34:18.603Z",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1"
   },
   "hf-deepseek-ai-deepseek-v3.2": {

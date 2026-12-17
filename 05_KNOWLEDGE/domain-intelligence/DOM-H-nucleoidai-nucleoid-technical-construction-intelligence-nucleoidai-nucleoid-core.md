@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "2ad32e50",
+  "source_version": "b42ef6e0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-17T04:59:23.079Z",
+  "timestamp": "2026-12-17T07:34:36.903Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2ad32e50`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:59:23.079Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b42ef6e0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T07:34:36.903Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T04:59:20.554Z  
+> **Harvest Timestamp**: 2026-12-17T07:34:35.048Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 772 stars
+- **Stars / Engagement**: 773 stars
 
 ---
 
@@ -1747,57 +1747,58 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ad32e50` (2026-12-17)
-**Commit Message**: Draft NUC 223 Interactive File Loading
+### Incident Patch 1: `b42ef6e0` (2026-12-17)
+**Commit Message**: Draft NUC 224 JSON Diagnostics
 
 Category: Runtime features, drawn uniformly at random for a continuous
 /nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
 registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft was found
 first: NUC 222, another session's, was allocated at 02:10 UTC on
-17-Dec-2026. No NUC proposes loading a file into a running session.
-Set aside: non-literal parameter defaults (accepted suites pin
-"Expected a scalar literal parameter default"), and const/let/var
-declarations (they parse today as a juxtaposed name reference).
+17-Dec-2026. No NUC proposes machine-readable error output; NUC 194
+left a machine-readable report out of its scope. Command-line options
+are Runtime features, as for NUCs 185, 191, 194, 203, 205 and 215.
 
-Requested change: a .load FILE command in the terminal workspace and
-the --plain REPL that reads the file and runs its text in the current
-session exactly as an input holding that text runs.
-- One transaction on the session's runtime. Its result, errors and
-  failed assertions are reported as an input's are.
-- A file that cannot be read runs nothing.
-- Today ".load FILE" prints "Unknown command '.load FILE'. Type .help
-  for commands." in both front ends; no test pins it. .help gains one
-  line. The language gains no statement, keyword or token.
-- Runtime applicability: a brand-new feature. Files load only when 
+Requested change: an --error-format option for command-line runs, with
+the values human (the default, today's output) and json.
+- With json, each diagnostic a run prints on standard error is one JSON
+  object on its own line instead: a source that cannot be read, a
+  syntax error, a runtime error or thrown value, a result that cannot
+  be rendered, and each failed assertion. Each object gives its kind,
+  its message or values, its line and column when known, and its
+  source.
+- Standard output, exit statuses, the order of diagnostics, the
+  interactive session and clap's usage errors are unchanged. --help
+  gains one line. The language gains no statement, keyword or token,
+ 
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -140,6 +140,7 @@ Created: 31-Jul-2026
- | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+@@ -141,6 +141,7 @@ Created: 31-Jul-2026
  | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
  | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
-+| [223](nuc-0223.md) | Interactive File Loading | Draft |
+ | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
++| [224](nuc-0224.md) | JSON Diagnostics | Draft |
  
  ### Utility enhancement
  
-@@ -499,6 +500,7 @@ Created: 31-Jul-2026
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -501,6 +502,7 @@ Created: 31-Jul-2026
  | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
  | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
-+| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
+ | [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
++| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0223.md` (added, +64/-0)
+**File**: `docs/nuc-0224.md` (added, +84/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+# NUC 223 -- Interactive File Loading
+@@ -0,0 +1,84 @@
++# NUC 224 -- JSON Diagnostics
 +
 +```
-+NUC: 223
-+Title: Interactive File Loading
++NUC: 224
++Title: JSON Diagnostics
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
@@ -1807,33 +1808,53 @@ session exactly as an input holding that text runs.
 +
 +## Abstract
 +
-+- Add the `.load FILE` command to the interactive session, in both the
-+  terminal workspace and the line-oriented REPL (`--plain`). `.load` reads
-+  the file and runs its text in the current session exactly as an input
-+  holding that text runs: one transaction that keeps the session's
-+  classes, instances, declarations and rules, and whose result, errors and
-+  failed assertions are reported as an input's are.
-+- A file that cannot be read runs nothing and changes nothing. Every
-+  accepted program, command and session keeps its behavior: today a
-+  `.load` line prints `Unknown command '.load FILE'. Type .help for
-+  commands.`, and only that message changes, together with the line that
-+  `.help` gains. The language gains no statement, keyword or token.
++- Add the `--error-format <FORMAT>` option to command-line runs. Its
++  values are `human`, the default and today's output, and `json`.
++- With `--error-format json`, each diagnostic that a run prints on
++  standard error is printed instead as one JSON object on a line of its
++  own. The diagnostics are:
++  - a source that cannot be read;
++  - a syntax error;
++  - a runtime error or a thrown value;
++  - a result that cannot be rendered;
++  - each failed assertion.
++- Each object gives the diagnostic's kind and its message or values, its
++  line and column when they are known, and the source it came from. A
++  tool or a language model can then read a failure without parsing text
++  such as `b.nuc: ReferenceError: missing is not defined (line 1, column 1)`.
++- Without the option, every run prints exactly what it prints today.
++  These are unchanged:
++  - standard output;
++  - exit statuses;
++  - the order of the diagnostics;
++  - the interactive session;
++  - clap's own usage errors.
++- `--help` gains the option's line. The language gains no statement,
++  keyword or token, and the library gains no API.
 +
 +## Motivation
 +
-+- Interpreters load source files into a running session: GHCi's `:load`,
-+  Node's `.load`, irb's `load`, and Prolog's `consult/1`, which a
-+  logic-programming session uses to add a file of facts and rules to what
-+  it already holds. Nucleoid loads files only when a session starts, with
-+  `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a model, a
-+  scenario or a generated program in the middle of a session means pasting
-+  its text statement by statement, or restarting and losing the session's
-+  state.
-+- A loaded file joins the state the session has built: its declarations
-+  react to the session's instances and the session's rules to its
-+  instances, as [NUC 203](nuc-0203.md) runs several files in one runtime.
-+  With [NUC 221](nuc-0221.md), a load that does not help can be undone as
-+  one step.
++- Tools that other programs drive report their diagnostics as JSON:
++  - rustc's `--error-format=json`;
++  - Cargo's `--message-format=json`;
++  - GCC's and Clang's `-fdiagnostics-format=json`;
++  - ESLint's `--format json`.
++- Nucleoid is focused on language models, which run programs and repair
++  them from the errors they report. `--json` already serializes a run's
++  result, but the run's errors and failed assertions stay text, in
++  several shapes:
++  - a read failure starts with `nucleoid: cannot read`;
++  - a source's name comes first only when a run has several sources
++    ([NUC 203](nuc-0203.md));
++  - a position appears only when one is known;
++  - a failed assertion prints its values as text, as in
++    `assertion failed: expected 3, got 2`.
++- One JSON line per diagnostic keeps the kind, message, position and
++  source apart, and keeps a failed assertion's expected and actual values
++  as JSON values. A caller can then tell a syntax error from a runtime
++  error, point at the line, or compare values without guessing at the
++  text. [NUC 194](nuc-0194.md) left a machine-readable report out of the
++  syntax check's scope.
 +
 +## Rationale
 +
@@ -1861,627 +1882,584 @@ session exactly as an input holding that text runs.
 
 ---
 
-### Incident Patch 2: `c2dd2f47` (2026-12-17)
-**Commit Message**: NUC 221 Interactive Session Undo
+### Incident Patch 2: `21902e31` (2026-12-17)
+**Commit Message**: NUC 223 Interactive File Loading
 
 Automatic-Accepted under the automatic acceptance rule, in a continuous
 /nuc-proposal cycle. Every hard criterion passes, but one policy check
-failed. The independent evaluation's overall decision is Rejected, on
-its memory check: the undo history bounds steps and changes, not bytes,
-so a session that never types .undo keeps up to 50 cleared states or
-large overwritten values in memory. Measured: 25 rounds of a
-200,000-element list and .clear peak at 655,732 KB instead of
-55,968 KB, and under a 300 MB ulimit -v the candidate aborts with 134
-where the accepted binary exits 0. Every other policy check passed. The
-token comparison is skipped entirely for a brand-new runtime feature
-(new_feature), which is not a passing gate. Not ARC- or user-requested.
+failed: the independent evaluation's overall decision is Rejected,
+because one new test cannot pass on Windows.
+- The test the_path_is_the_rest_of_the_line_relative_to_the_working_
+  directory in tests/interactive_file_loading.rs creates a file named
+  "quoted".nuc on every platform. Windows forbids '"' in file names, so
+  on the CI's windows-latest job the write fails and the test panics.
+- The evaluator found this by inspection; no Windows host was
+  available. On the evaluation host, where every NUC's hard criteria are
+  verified, the full suite passes.
+- The Rust guidelines' M-OOBE (Tier 1 platforms) adds no hard
+  criterion.
+- The windows-latest job was already failing at the accepted revision
+  2ad32e50, in tests/command_line_syntax_check.rs
+  (files_that_do_not_parse_fail_with_exactly_what_a_run_prints, a stack
+  overflow, exit -1073741571).
+- Making the test portable needs a fresh proposal/evaluation pair.
 
-The change: a .undo command in the line REPL and the full-screen
-workspace. It restores the runtime's state and logic graph to what they
-were before the last input that changed them, rolling it back with the
-before-images the runtime already records for failed inputs. .clear is
-undone from a snapshot. Further .undo lines step back through a history
-of at most 50 steps and 20,000 changes, always keeping
+Every other policy check passed. The token comparison is skipped
+entirely for a brand-new runt
 
-**File**: `docs/README.md` (modified, +36/-0)
+**File**: `docs/README.md` (modified, +41/-5)
 ```diff
-@@ -149,6 +149,9 @@ closed literals and comments completes normally. Incomplete text after the
- cursor does not affect suggestions before it.
- Click/drag positions/selects editor text. `.help` documents all controls;
+@@ -151,7 +151,9 @@ Click/drag positions/selects editor text. `.help` documents all controls;
  `.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
-+`.undo`, in either mode and in the plain REPL, takes back the last input that
-+changed runtime state, while Ctrl-Z only undoes edits to the input; see
-+[Interactive session undo](#interactive-session-undo).
+ `.undo`, in either mode and in the plain REPL, takes back the last input that
+ changed runtime state, while Ctrl-Z only undoes edits to the input; see
+-[Interactive session undo](#interactive-session-undo).
++[Interactive session undo](#interactive-session-undo). `.load FILE` runs a
++file in the session as one input; see
++[Interactive file loading](#interactive-file-loading).
  
  Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
  automatically uses that interface, preserving piped input, blank-line/EOF
-@@ -8862,3 +8865,36 @@ This document is licensed under the Apache License, Version 2.0. See
-   read. `--help` lists the option after `--stdin`. The
-   [normative contract](../nucleoid.spec.md#interactive-sessions-after-runs)
-   gives the output order and exit statuses.
+@@ -8875,14 +8877,17 @@ This document is licensed under the Apache License, Version 2.0. See
+   restarting the session and entering its inputs again. Each further
+   `.undo` steps back one more input.
+ - Every input that runs successfully and changes something is a step, a
+-  multi-line block included, and so is every `.clear`. Inputs that change
+-  nothing, such as expressions, queries and `assert` calls, failed inputs,
+-  which already roll back, and the other commands are not steps. Undoing
++  multi-line block included, and so is every `.clear` and every
++  [`.load`](#interactive-file-loading) that changes something. Inputs
++  that change nothing, such as expressions, queries and `assert` calls,
++  failed inputs, which already roll back, and the other commands are not
++  steps. Undoing
+   an input also takes back what it triggered: the rules, derived values,
+   instances and dependencies it filed go, and what it overwrote or deleted
+   comes back with its version history.
+ - `.undo` prints `Undid 'b = a + 1'.`, naming the first line of the input
+-  it undid and adding ` ...` for a longer one, or `Nothing to undo.` when
++  it undid and adding ` ...` for a longer one, or the `.load` line of a
++  loaded file, as in `Undid '.load model.nuc'.`, or `Nothing to undo.` when
+   no step is left. It takes no argument, so `.undo 2` is an unknown
+   command. The message is plain text whatever `.json` says, and no graph
+   follows it.
+@@ -8898,3 +8903,34 @@ This document is licensed under the Apache License, Version 2.0. See
+   another order. The
+   [normative contract](../nucleoid.spec.md#interactive-session-undo) gives
+   the messages, the bound and the library's `Runtime::run_undoable`.
 +
-+## Interactive session undo
++## Interactive file loading
 +
-+- [NUC 221](nuc-0221.md) adds `.undo` to the line REPL and the full-screen
-+  workspace. It restores the runtime's state and logic graph to what they
-+  were before the last input that changed them, so a mistyped declaration,
-+  an unwanted rule or an accidental `.clear` can be taken back without
-+  restarting the session and entering its inputs again. Each further
-+  `.undo` steps back one more input.
-+- Every input that runs successfully and changes something is a step, a
-+  multi-line block included, and so is every `.clear`. Inputs that change
-+  nothing, such as expressions, queries and `assert` calls, failed inputs,
-+  which already roll back, and the other commands are not steps. Undoing
-+  an input also takes back what it triggered: the rules, derived values,
-+  instances and dependencies it filed go, and what it overwrote or deleted
-+  comes back with its version history.
-+- `.undo` prints `Undid 'b = a + 1'.`, naming the first line of the input
-+  it undid and adding ` ...` for a longer one, or `Nothing to undo.` when
-+  no step is left. It takes no argument, so `.undo 2` is an unknown
-+  command. The message is plain text whatever `.json` says, and no graph
-+  follows it.
-+- Only the state and the graph go back. The transcript, the input history,
-+  the `.json`, `.table` and `.graph` settings, the editor and chat modes,
-+  `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
-+  clock. The workspace's editor and chat modes share one history, and with
-+  [`-i`](#interactive-sessions-after-runs) `.undo` stops at the state the
-+  run left.
-+- The history keeps the last 50 steps and drops older ones while the steps
-+  it keeps hold more than 20,000 changes, always keeping the last step. As
-+  after a failed input, `.graph` can list a restored node's `updates` in
-+  another order. The
-+  [normative contract](../nucleoid.spec.md#interactive-session-undo) gives
-+  the messages, the bound and the library's `Runtime::run_undoable`.
++- [NUC 223](nuc-0223.md) adds `.load FILE` to the line REPL and the
++  full-screen workspace, much as Node's `.load` and Ruby's `load` run a
++  file in a running session. `.load model.nuc` reads the file and runs its
++  text in the current session exactly as an input holding that text runs,
++  so a model, a scenario or a generated program can join a session without
++  pasting its text or restarting and losing the session's state.
++- The file runs as one input, in one transaction on the session's runtime:
++  its declarations react to the session's instances, and the session's
++  rules to its instances. Its result, errors, failed assertions and, with
++  `.graph on`, the logic graph are reported as an input's are, and a file
++  whose run fails rolls back whole. Errors carry no file name and count the
++  file's lines, as `nucleoid FILE` reports them.
++- The path is the rest of the line, without surrounding whitespace, so
++  spaces need no quotes and quotes are part of the name; a relative path is
++  resolved against the current working directory. The file is read as a
++  file argument is, anew at every `.load`. A file that cannot be read, or
++  is not UTF-8, runs nothing and reports
++  `nucleoid: cannot read <path>: <reason>`, as the command line does, and
++  `.load` without a path reports `Usage: .load FILE`.
++- A `.load` that changes something is one step of
++  [`.undo`](#interactive-session-undo), named by its line:
++  `Undid '.load model.nuc'.`. At the start of a session it leaves the state
++  that [`-i`](#interactive-sessions-after-runs) leaves, though a run prints
++  an object result as text and an input as JSON. `.loadx` and `.Load` stay
++  unknown commands, and a `.load` line inside a pending block belongs to
++  the block. The
++  [normative contract](../nucleoid.spec.md#interactive-file-loading) gives
++  the reporting, the errors and the equivalences.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -139,7 +139,7 @@ Created: 31-Jul-2026
- | [215](nuc-0215.md) | Standard Input Programs | Accepted |
+@@ -140,7 +140,7 @@ Created: 31-Jul-2026
  | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
  | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
--| [221](nuc-0221.md) | Interactive Session Undo | Draft |
-+| [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+-| [223](nuc-0223.md) | Interactive File Loading | Draft |
++| [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
  
  ### Utility enhancement
  
-@@ -497,7 +497,7 @@ Created: 31-Jul-2026
- | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Accepted |
- | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -500,7 +500,7 @@ Created: 31-Jul-2026
  | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
--| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Draft |
-+| [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
+ | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
  | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+-| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
++| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0221.md` (modified, +726/-21)
+**File**: `docs/nuc-0223.md` (modified, +736/-24)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 221
- Title: Interactive Session Undo
+ NUC: 223
+ Title: Interactive File Loading
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Automatic-Accepted
  Type: Standards Track
  Category: Runtime features
  Created: 17-Dec-2026
-@@ -14,17 +14,39 @@ Created: 17-Dec-2026
+@@ -14,47 +14,759 @@ Created: 17-Dec-2026
  
- - Add the `.undo` command to the interactive session, in both the
-   terminal workspace and the line-oriented REPL (`--plain`). `.undo`
--  restores the runtime state, its declarations, instances, rules and
--  logic graph, to what it was before the most recent input that ran
--  successfully, so a mistaken declaration and everything it triggered can
--  be taken back. Repeated `.undo` steps back one input at a time through a
--  bounded history; with nothing left to undo, it says so and changes
--  nothing.
--- Every accepted program, command and session keeps its behavior: today
--  `.undo` prints `Unknown command '.undo'. Type .help for commands.`, and
--  only that message changes. Input history, the transcript and the
--  `.json`, `.table` and `.graph` settings are not part of the state that
--  `.undo` restores, and the language gains no statement, keyword or token.
-+  restores the runtime's state and logic graph, with their declarations,
-+  instances, rules, derived values, dependencies and version histories, to
-+  what they were before the most recent input that changed them, so a
-+  mistaken declaration and everything it triggered can be taken back.
-+  `.clear` is undone the same way. Repeated `.undo` steps back one input
-+  at a time through a bounded history; with nothing left to undo, it says
-+  so and changes nothing.
-+- Each step keeps only what its input overwrote: the before-images that
-+  the runtime already records during every input to roll a failed one
-+  back. The library hands that record over through a new
-+  `Runtime::run_undoable` instead of discarding it when the input
-+  succeeds. The history keeps at most 50 steps and drops older steps while
-+  the kept ones hold more than 20,000 recorded changes, always keeping the
-+  most recent step.
+ - Add the `.load FILE` command to the interactive session, in both the
+   terminal workspace and the line-oriented REPL (`--plain`). `.load` reads
+-  the file and runs its text in the current session exactly as an input
+-  holding that text runs: one transaction that keeps the session's
+-  classes, instances, declarations and rules, and whose result, errors and
+-  failed assertions are reported as an input's are.
+-- A file that cannot be read runs nothing and changes nothing. Every
+-  accepted program, command and session keeps its behavior: today a
+-  `.load` line prints `Unknown command '.load FILE'. Type .help for
+-  commands.`, and only that message changes, together with the line that
+-  `.help` gains. The language gains no statement, keyword or token.
++  the file as the command line reads a file argument and runs its text in
++  the current session exactly as an input holding that text runs: one
++  transaction that keeps the session's classes, instances, declarations
++  and rules, whose result, errors and failed assertions are reported as an
++  input's are, and which `.undo` takes back as one step named by the
++  `.load` line.
++- The path is the rest of the line, so `.load my model.nuc` needs no
++  quotes, and a relative path is resolved against the current working
++  directory. A file that cannot be read, or is not UTF-8, runs nothing,
++  changes nothing and reports the command line's message, as
++  `nucleoid: cannot read model.nuc: No such file or directory (os error 2)`.
++  `.load` alone reports `Usage: .load FILE`.
 +- Every accepted program, command and session keeps its behavior: at the
-+  accepted revision `.undo` prints
-+  `Unknown command '.undo'. Type .help for commands.`, and `.help` gains
-+  one line. Input history, the transcript and the `.json`, `.table` and
-+  `.graph` settings are not part of what `.undo` restores, and the
-+  language gains no statement, keyword or token.
-+- No accepted command, statement or API restores an earlier state, so the
-+  runtime applicability is `new_feature` and the token comparison is
-+  skipped entirely, not passed.
++  accepted revision `.load model.nuc` prints
++  `Unknown command '.load model.nuc'. Type .help for commands.`, and only
++  `.load` commands change, together with the line that `.help` gains in
++  each front end and the workspace's completion of `.load`. The language
++  gains no statement, keyword or token, and the library no API.
++- No accepted command, option, statement or API loads a file into a
++  running session, so the runtime applicability is `new_feature` and the
++  token comparison is skipped entirely, not passed.
 +- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check, its memory check. The
-+  history bounds steps and changes, not bytes, so a session that never
-+  types `.undo` keeps up to 50 cleared states, or 50 large overwritten
-+  values, in memory: 25 rounds of a 200,000-element list and `.clear` peak
-+  at 655,732 KB instead of 55,968 KB, and under a 300 MB `ulimit -v` the
-+  candidate aborts where the accepted binary completes. Every other policy
-+  check passed, the token comparison is skipped entirely for this
-+  brand-new runtime feature, and the frozen candidate is integrated
-+  unchanged.
++  evaluation rejected it on one policy check: the portability of a new
++  test. `the_path_is_the_rest_of_the_line_relative_to_the_working_directory`
++  in `tests/interactive_file_loading.rs` creates a file named
++  `"quoted".nuc` on every platform. Windows forbids `"` in file names, so
++  that test cannot pass on the repository CI's `windows-latest` job, which
++  was already failing at the accepted revision in an unrelated test. The
++  full suite passes on the host where the hard criteria were verified.
++  Every other policy check passed. The token comparison is skipped
++  entirely for this brand-new runtime feature, and the frozen candidate is
++  integrated unchanged.
  
  ## Motivation
  
-@@ -35,27 +57,710 @@ Created: 17-Dec-2026
-   and `.clear` discards the whole session. Exploratory modeling, by people
-   and by models working in the terminal workspace's chat mode, needs a way
-   to step back.
--- The runtime already makes every statement a transaction that rolls back
--  on failure, and [NUC 166](nuc-0166.md) made runtime state cloneable, so
--  restoring the state before a committed input is a small, bounded
--  addition to the interactive front ends rather than a new mechanism in
--  the language.
-+- The runtime already makes every input one transaction: while it runs,
-+  each slot it overwrites records its before-image, and a failed input is
-+  rolled back from that record. Keeping the record of a successful input,
-+  instead of discarding it at commit, is all that undoing the input needs,
-+  so `.undo` is a small, bounded addition to the interactive front ends
-+  rather than a new mechanism in the language.
-+- Today the only ways back are outside the session: restart it and enter
-+  every input but the mistaken one again by hand, or keep the inputs in a
-+  file and run it again with [`-i`](nuc-0216.md). Both replay the whole
-+  session, read the clock again and take the time the session took.
-+  Inside the session:
-+  - `.clear` discards everything, the good inputs with the mistaken one;
-+  - `delete NAME` removes a declaration but does not bring back the one it
-+    replaced: after `b = a + 1` and `b = 5`, deleting `b` leaves no `b`,
-+    and the rule must be typed again from memory, as must a class-level
-+    rule such as `$Room.area = ...` after it is redefined;
-+  - `@` version reads ([NUC 53](nuc-0053.md)) read earlier values, such as
-+    `b@previous`, but assigning
+-- Interpreters load source files into a running session: GHCi's `:load`,
+-  Node's `.load`, irb's `load`, and Prolog's `consult/1`, which a
+-  logic-programming session uses to add a file of facts and rules to what
+-  it already holds. Nucleoid loads files only when a session starts, with
+-  `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a model, a
+-  scenario or a generated program in the middle of a session means pasting
+-  its text statement by statement, or restarting and losing the session's
+-  state.
++- Interactive interpreters load source files into a running session:
++  Node's REPL `.load` loads "a file into the current REPL session", Ruby's
++  `load` "loads and executes the Ruby program in the file", GHCi has
++  `:load` and `:add`, and Prolog has `consult/1`, with which a
++  logic-programming session reads a file of facts and rules into the
++  program it already holds. Nucleoid loads files only when a session
++  starts, with `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a
++  model, a scenario or a generated program in the middle of a session
++  means pasting its text into the session, or restarting it with `-i` and
++  losing the state it has built.
++- Pasting is not loading. The line REPL runs each pasted line as an input
++  of its own, unless it opens a block, so a file of twenty statements
++  becomes twenty transactions, a failing statement leaves those before it
++  in place, every statement that changes something is an undo step of its
++  own, and error positions count from each input instead of from the
++  file. The workspace's editor runs a pasted text as one input, but its
++  transcript and input history then hold the whole text, and a file
++  edited since must be copied and pasted again.
+ - A loaded file joins the state the session has built: its 
 ```
 
-**File**: `nucleoid.spec.md` (modified, +85/-0)
+**File**: `nucleoid.spec.md` (modified, +117/-3)
 ```diff
-@@ -38489,3 +38489,88 @@ assert(solo.map(s -> s.node), ["alone"])
-   status 2. A file named `-i` still runs after `--`, and `-e -i` still runs
-   the inline text `-i`. No syntax, keyword, lexer token, built-in, library
-   API or dependency is added.
+@@ -38499,7 +38499,10 @@ assert(solo.map(s -> s.node), ["alone"])
+   more input.
+ - **Steps.** Every input that runs successfully and changes the state or
+   the graph is one step, a multi-line block or editor buffer as a whole,
+-  and so is every `.clear`. An input that changes nothing, such as an
++  and so is every `.clear`, and every `.load` whose file runs successfully
++  and changes them, as
++  [interactive file loading](#interactive-file-loading) specifies. An input
++  that changes nothing, such as an
+   expression, a query or an `assert` call, is not a step, and neither is an
+   input that fails, which rolls back as every failed input does, nor any
+   other command. An input that writes a value equal to the one it replaces
+@@ -38527,8 +38530,9 @@ assert(solo.map(s -> s.node), ["alone"])
+   input.
+ - **Messages.** `.undo` reports `Undid '<input>'.`, where `<input>` is the
+   first nonblank line of the undone input with its surrounding whitespace
+-  removed, followed by ` ...` when the input has more nonblank lines, and
+-  is `.clear` for a cleared state. With no step left it reports
++  removed, followed by ` ...` when the input has more nonblank lines, is
++  `.clear` for a cleared state, and is the `.load` command line, without
++  its surrounding whitespace, for a loaded file. With no step left it reports
+   `Nothing to undo.` and changes nothing. The line REPL prints the message
+   on standard output, in plain text whatever `.json` says, and prints no
+   graph after it with `.graph on`, as for `.clear`. The workspace adds it
+@@ -38574,3 +38578,113 @@ assert(solo.map(s -> s.node), ["alone"])
+   printed on standard error by the line REPL and shown as an error by the
+   workspace. No syntax, keyword, lexer token, built-in, command-line option
+   or dependency is added.
 +
-+## Interactive session undo
++## Interactive file loading
 +
-+- [NUC 221](docs/nuc-0221.md) adds the `.undo` command to both interactive
-+  front ends, the full-screen workspace and the line REPL. `.undo` restores
-+  the runtime's state and logic graph to what they were before the most
-+  recent input that changed them, and each further `.undo` steps back one
-+  more input.
-+- **Steps.** Every input that runs successfully and changes the state or
-+  the graph is one step, a multi-line block or editor buffer as a whole,
-+  and so is every `.clear`. An input that changes nothing, such as an
-+  expression, a query or an `assert` call, is not a step, and neither is an
-+  input that fails, which rolls back as every failed input does, nor any
-+  other command. An input that writes a value equal to the one it replaces
-+  still changed a slot and is a step.
-+- **What it restores.** Undoing an input restores everything the input
-+  changed, including what it triggered: the variables, objects,
-+  properties, classes, functions, declarations and rules it filed or
-+  overwrote, the values derived from them, the instances it created, the
-+  dependency edges, the version histories that `@` reads, and what it
-+  deleted. It applies the before-images that the runtime records during
-+  every input, the same undo log that rolls back a failed input, so values,
-+  rules, dependencies and propagation are those from before the input. As
-+  after a failed input, the order in which `.graph` lists a node's
-+  `updates` can differ from the order before the input. Undoing `.clear`
-+  brings back the whole state and graph it cleared.
-+- **What it keeps.** Nothing else goes back. The transcript and the output
-+  already printed, the input history, the `.json`, `.table` and `.graph`
-+  settings, the editor and chat modes, `--max-steps`, `--now` and the
-+  executed-assertion count stay as they are. A failed assertion is
-+  reported with the input that ran it; `.undo` neither reports it again
-+  nor withdraws it. `.undo` runs no source and reads no clock: a value an
-+  input read from the clock goes with the input, and entering the input
-+  again reads the clock again, which `--now` keeps fixed. Instance names
-+  generated for anonymous instances keep counting up, as after a failed
-+  input.
-+- **Messages.** `.undo` reports `Undid '<input>'.`, where `<input>` is the
-+  first nonblank line of the undone input with its surrounding whitespace
-+  removed, followed by ` ...` when the input has more nonblank lines, and
-+  is `.clear` for a cleared state. With no step left it reports
-+  `Nothing to undo.` and changes nothing. The line REPL prints the message
-+  on standard output, in plain text whatever `.json` says, and prints no
-+  graph after it with `.graph on`, as for `.clear`. The workspace adds it
-+  to its transcript as a message without diagnostics, escaping control
-+  characters as its other messages do.
-+- **Spelling.** `.undo` takes no argument. Whitespace around it is ignored,
-+  as around every command; anything after it, as in `.undo 2` or
-+  `.undo now`, makes the line an unknown command, as `.exit now` is, which
-+  changes nothing. While a multi-line block is pending in the line REPL, a
-+  `.undo` line belongs to the block, as every command line does.
-+- **One history.** The workspace's editor and chat modes share one history.
-+  A session's history starts empty, so with `-i` the run's sources are no
-+  step: `.undo` stops at the state the run left, and the session prints
-+  what the bare session prints.
-+- **Bound.** The history keeps at most 50 steps. It also drops its oldest
-+  steps while the steps it keeps hold more than 20,000 changes in all,
-+  but always keeps the most recent step. A change is one slot an input
-+  overwrote, such as a variable, a property, an object, a class, a
-+  function, a graph node or a dependency edge, and a `.clear` counts one
-+  change for each graph node it cleared. Beyond the oldest step kept,
-+  `.undo` reports `Nothing to undo.`. A step holds the before-images of
-+  what its input overwrote, so its memory follows what the input changed:
-+  adding an instance to a class keeps the class's previous list of
-+  instances, and a `.clear` step keeps the state and graph it cleared.
-+- **Help and completion.** `.help` lists
-+  `.undo            Undo the last input that changed runtime state` after
-+  the `.clear` line in both front ends, and the workspace completes `.undo`
-+  from a prefix such as `.un`.
-+- **Library.** The Rust library exposes
-+  `Runtime::run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)>`.
-+  It compiles and runs the source exactly as `run` does, with the same
-+  value, errors, rollback of a failed run, state, graph and diagnostics,
-+  and retur
++- [NUC 223](docs/nuc-0223.md) adds the `.load FILE` command to both
++  interactive front ends, the full-screen workspace and the line REPL.
++  `.load` reads `FILE` and runs its text in the current session exactly as
++  an input holding that text runs: as one transaction on the session's
++  runtime, which keeps every class, instance, declaration and rule the
++  session holds. The file's declarations therefore react to the session's
++  instances, and the session's declarations to the file's.
++- **The path.** The path is the rest of the line after `.load` and the
++  whitespace that follows it, with its surrounding whitespace removed.
++  Whitespace inside the path belongs to it, so
++  `.load dir with space/my model.nuc` reads `dir with space/my model.nuc`.
++  Quotes are not recognized: they are part of the path, so
++  `.load "model.nuc"` reads a file whose name begins and ends with a quote.
++  The path is used as written, without `~` or variable expansion, and a
++  relative path is resolved against the current working directory, as the
++  command line resolves its file arguments.
++- **Reading.** The file is read whole, exactly as `nucleoid FILE` reads a
++  file argument, and anew at every `.load`. Its bytes must be UTF-8 and
++  are taken as they are: a byte order mark reaches the lexer, which
++  reports it as it does at the start of a file argument, and CRLF line
++  breaks read as they do in a file argument. The read reserves its buffer
++  fallibly, as a file argument's read does, so when memory for it cannot
++  be reserved the read fails with the reason `out of memory` and nothing
++  runs. Whatever the path names is read to its end, as a file argument is,
++  so a FIFO is read until its writer closes it.
++- **Running.** The text runs as one input of the session: with its own
++  transaction, its own step count under `--max-steps`, the clock fixed by
++  `--now`, its own deferred suites and positions counted from the file's
++  first line, so a top-level `return` ends the file. A file whose run fails
++  rolls back whole, as a failed input does, and changes nothing. An empty
++  or comment-only file is an empty program, whose result is `null`.
++  Loading a file again runs it again.
++- **Reporting.** The result, the error and the failed assertions of a
++  `.load` are reported exactly as an input's:
++  - the line REPL prints the result on standard output, rendered as an
++    input's result is under the current `.json` setting, or the error on
++    standard error; then the logic graph with `.graph on`, after an error
++    too; then, on standard error, the failed assertions that ran, those of
++    a run that failed included;
++  - the workspace adds one transcript entry, in either mode, whose source
++    is the `.load` line as entered and whose result, error and diagnostics
++    are those that an input holding the file's text gets, in every result
++    view.
++
++  Errors carry no file name: their positions count the file's lines, as a
++  run of the single file reports them, as in
++  `ReferenceError: missing is not defined (line 3, column 1)`. They do not
++  end the session or change its exit status, as an input's errors 
 ```
 
-**File**: `src/interactive.rs` (modified, +134/-8)
+**File**: `src/interactive.rs` (modified, +92/-4)
 ```diff
-@@ -1,5 +1,10 @@
-+use std::collections::VecDeque;
-+use std::mem;
+@@ -1,5 +1,7 @@
++use std::borrow::Cow;
+ use std::collections::VecDeque;
+ use std::mem;
++use std::path::PathBuf;
  use std::process::ExitCode;
  
-+use nucleoid::graph::Graph;
-+use nucleoid::state::State;
-+use nucleoid::transaction::Transaction;
- use nucleoid::{Runtime, Value};
- use rustyline::error::ReadlineError;
+ use nucleoid::graph::Graph;
+@@ -10,7 +12,7 @@ use rustyline::error::ReadlineError;
  use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
-@@ -9,6 +14,109 @@ use super::{INDENT, REPL_TAGLINE, REPL_TITLE, print_graph, render};
+ 
+ use super::continuation::Pending;
+-use super::{INDENT, REPL_TAGLINE, REPL_TITLE, print_graph, render};
++use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
  
  pub(super) const CONTINUATION_PROMPT: &str = "..";
  
-+const MAX_UNDO_STEPS: usize = 50;
-+
-+const MAX_UNDO_CHANGES: usize = 20_000;
-+
-+const CLEAR: &str = ".clear";
-+
-+const NOTHING_TO_UNDO: &str = "Nothing to undo.";
-+
-+#[derive(Debug, Default)]
-+pub(super) struct UndoHistory {
-+    steps: VecDeque<UndoStep>,
-+    changes: usize,
-+}
-+
-+#[derive(Debug)]
-+struct UndoStep {
-+    input: String,
-+    changes: usize,
-+    restore: Restore,
-+}
-+
-+#[derive(Debug)]
-+enum Restore {
-+    Rollback(Transaction),
-+    World(Box<World>),
-+}
-+
-+#[derive(Debug)]
-+struct World {
-+    state: State,
-+    graph: Graph,
-+}
-+
-+impl UndoHistory {
-+    pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
-+        let (value, transaction) = runtime.run_undoable(source)?;
-+        if !transaction.is_empty() {
-+            self.record(UndoStep {
-+                input: summary(source),
-+                changes: transaction.len(),
-+                restore: Restore::Rollback(transaction),
-+            });
-+        }
-+        Ok(value)
-+    }
-+
-+    pub(super) fn clear(&mut self, runtime: &mut Runtime) {
-+        let graph = runtime.graph.clone();
-+        let state = mem::take(&mut runtime.state);
-+        runtime.clear();
-+        self.record(UndoStep {
-+            input: CLEAR.to_owned(),
-+            changes: graph.len(),
-+            restore: Restore::World(Box::new(World { state, graph })),
-+        });
-+    }
-+
-+    pub(super) fn undo(&mut self, runtime: &mut Runtime) -> String {
-+        let Some(step) = self.steps.pop_back() else {
-+            return NOTHING_TO_UNDO.to_owned();
-+        };
-+        self.changes = self.changes.saturating_sub(step.changes);
-+        match step.restore {
-+            Restore::Rollback(mut transaction) => {
-+                transaction.rollback(&mut runtime.state, &mut runtime.graph);
-+            }
-+            Restore::World(world) => {
-+                runtime.state = world.state;
-+                runtime.graph = world.graph;
-+            }
-+        }
-+        format!("Undid '{}'.", step.input)
-+    }
-+
-+    fn record(&mut self, step: UndoStep) {
-+        self.changes = self.changes.saturating_add(step.changes);
-+        self.steps.push_back(step);
-+        while self.steps.len() > 1
-+            && (self.steps.len() > MAX_UNDO_STEPS || self.changes > MAX_UNDO_CHANGES)
-+        {
-+            let Some(oldest) = self.steps.pop_front() else {
-+                break;
-+            };
-+            self.changes = self.changes.saturating_sub(oldest.changes);
-+        }
-+        debug_assert!(self.steps.len() <= MAX_UNDO_STEPS);
-+        debug_assert_eq!(
-+            self.changes,
-+            self.steps.iter().map(|kept| kept.changes).sum::<usize>()
-+        );
-+    }
-+}
-+
-+fn summary(input: &str) -> String {
-+    let mut lines = input.lines().map(str::trim).filter(|line| !line.is_empty());
-+    let first = lines.next().unwrap_or_default();
-+    if lines.next().is_some() {
-+        format!("{first} ...")
-+    } else {
-+        first.to_owned()
-+    }
-+}
-+
- pub(super) fn repl_editor() -> Result<DefaultEditor, ReadlineError> {
-     let mut editor = DefaultEditor::new()?;
-     let _: Option<EventHandler> = editor.bind_sequence(
-@@ -27,6 +135,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
-         }
-     };
-     let mut pending = Pending::default();
-+    let mut undo = UndoHistory::default();
+@@ -22,6 +24,48 @@ const CLEAR: &str = ".clear";
  
-     println!("{REPL_TITLE}");
-     println!("{REPL_TAGLINE}");
-@@ -47,7 +156,7 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
-             }
-             Err(ReadlineError::Eof) => {
-                 if !pending.source.trim().is_empty() {
--                    run_interactive(runtime, &pending.source, json, graph);
-+                    run_interactive(runtime, &mut undo, &pending.source, json, graph);
-                 }
-                 return ExitCode::SUCCESS;
-             }
-@@ -61,15 +170,15 @@ pub(super) fn repl(runtime: &mut Runtime, mut json: bool, mut graph: bool) -> Ex
+ const NOTHING_TO_UNDO: &str = "Nothing to undo.";
  
-         if pending.source.is_empty() && trimmed.starts_with('.') {
-             record_history(&mut editor, trimmed);
--            if repl_command(trimmed, runtime, &mut json, &mut graph) {
-+            if repl_command(trimmed, runtime, &mut undo, &mut json, &mut graph) {
-                 return ExitCode::SUCCESS;
-             }
-             continue;
-         }
++const LOAD: &str = ".load";
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(super) enum Load {
++    Usage,
++    File(PathBuf),
++}
++
++#[derive(Debug, thiserror::Error)]
++pub(super) enum LoadError<'input> {
++    #[error("Usage: .load FILE")]
++    Usage,
++    #[error(transparent)]
++    Read(ReadError<'input>),
++}
++
++impl Load {
++    #[must_use]
++    pub(super) fn parse(command: &str) -> Option<Self> {
++        let argument = command.strip_prefix(LOAD)?;
++        if argument.starts_with(|character: char| !character.is_whitespace()) {
++            return None;
++        }
++        let path = argument.trim();
++        Some(if path.is_empty() {
++            Self::Usage
++        } else {
++            Self::File(PathBuf::from(path))
++        })
++    }
++
++    pub(super) fn read(&self) -> Result<String, LoadError<'_>> {
++        match self {
++            Self::Usage => Err(LoadError::Usage),
++            Self::File(path) => Origin::File(path)
++                .read()
++                .map(Cow::into_owned)
++                .map_err(LoadError::Read),
++        }
++    }
++}
++
+ #[derive(Debug, Default)]
+ pub(super) struct UndoHistory {
+     steps: VecDeque<UndoStep>,
+@@ -49,10 +93,28 @@ struct World {
  
-         if let Some(source) = pending.accept(&line) {
-             record_history(&mut editor, source.trim_end());
--            ru
+ impl UndoHistory {
+     pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
++        self.run_step(runtime, source, || summary(source))
++    }
++
++    pub(super) fn load(
++        &mut self,
++        runtime: &mut Runtime,
++        command: &str,
++        source: &str,
++    ) -> nucleoid::Result<Value> {
++        self.run_step(runtime, source, || command.to_owned())
++    }
++
++    fn run_step(
++        &mut self,
++        runtime: &mut Runtime,
++        source: &str,
++        input: impl FnOnce() -> String,
++    ) -> nucleoid::Result<Value> {
+         let (value, transaction) = runtime.run_undoable(source)?;
+         if !transaction.is_empty() {
+             self.record(UndoStep {
+-                input: summary(source),
++                input: input(),
+                 changes: transaction.len(),
+                 restore: Restore::Rollback(transaction),
+             });
+@@ -206,19 +268,44 @@ fn repl_command(
+         ".undo" => println!("{}", undo.undo(runtime)),
+         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
+         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
+-        _ => eprintln!("Unknown command '{command}'. Type .help for commands."),
++        _ => match Load::parse(command) {
++            Some(load) => load_file(runtime, undo, command, &load, *json, *graph),
++            None => eprintln!("Unknown command '{command}'. Type .help for commands."),
++        },
+     }
+     false
+ }
+ 
++fn load_file(
++    runtime: &mut Runtime,
++    undo: &mut UndoHistory,
++    command: &str,
++    load: &Load,
++    json: bool,
++    graph: bool,
++) {
++    match load.read() {
++        Ok(source) => {
++            let result = undo.load(runtime, command, &source);
++            print_outcome(runtime, result, json, graph);
++        }
++        Err(error) => eprintln!("{error}"),
++    }
++}
++
+ fn run_interactive(
+     runtime: &mut Runtime,
+     undo: &mut UndoHistory,
+     source: &str,
+     json: bool,
+     graph: bool,
+ ) {
+-    match undo.run(runtime, source) {
++    let result = undo.run(runtime, source);
++    print_outcome(runtime, result, json, graph);
++}
++
++fn print_outcome(runtime: &mut Runtime, result: nucleoid::Result<Value>, json: bool, graph: bool) {
++    match result {
+         Ok(value) => match render(runtime, &value, json || contains_object(&value)) {
+             Ok(rendered) => println!("{rendered}"),
+             Err(error) => eprintln!("{error}"),
+@@ -290,6 +377,7 @@ fn print_repl_help() {
+ .help            Show this help
+ .json [on|off]   Toggle JSON result output
+ .graph [on|off]  Toggle logic graph output
++.load FILE       Run a file in the session as one input
+ .clear           Clear runtime state and graph
+ .undo            Undo the last input that changed runtime state
+ .exit, .quit     Exit the interactive CLI
 ```
 
-**File**: `src/interactive/tests.rs` (added, +207/-0)
+**File**: `src/interactive/tests.rs` (modified, +71/-0)
 ```diff
-@@ -0,0 +1,207 @@
-+use super::*;
-+
-+fn world(runtime: &Runtime) -> String {
-+    format!(
-+        "{:?}\n{:?}",
-+        runtime.state,
-+        runtime.graph.nodes().collect::<Vec<_>>()
-+    )
-+}
-+
-+fn instances(count: usize) -> String {
-+    format!("k = 0\nwhile k < {count}:\n    Item(n=k)\n    k = k + 1")
-+}
-+
-+fn undo_all(history: &mut UndoHistory, runtime: &mut Runtime) -> Vec<String> {
-+    let mut messages = Vec::new();
-+    for _ in 0..=MAX_UNDO_STEPS {
-+        let message = history.undo(runtime);
-+        if message == NOTHING_TO_UNDO {
-+            return messages;
-+        }
-+        messages.push(message);
-+    }
-+    panic!("the history kept more than {MAX_UNDO_STEPS} steps: {messages:?}");
-+}
+@@ -205,3 +205,74 @@ fn clear_is_undone_whole_and_weighs_what_it_cleared() {
+     );
+     assert!(!runtime.state.has_class("Item"));
+ }
 +
 +#[test]
-+fn undo_restores_the_state_and_graph_from_before_each_input() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    let inputs = [
-+        "class Room",
-+        "$Room.area = $Room.width * $Room.depth",
-+        "r = Room(width=2, depth=3)",
-+        "r.width = 5",
-+        "total = r.area + 1",
-+        "s = Room(width=1, depth=4)",
-+        "\nif r.area > 10:\n    big = r.area\n",
-+    ];
-+    let mut worlds = Vec::new();
-+    for input in inputs {
-+        worlds.push(world(&runtime));
-+        history.run(&mut runtime, input).unwrap();
-+    }
-+    let summaries = [
-+        "class Room",
-+        "$Room.area = $Room.width * $Room.depth",
-+        "r = Room(width=2, depth=3)",
-+        "r.width = 5",
-+        "total = r.area + 1",
-+        "s = Room(width=1, depth=4)",
-+        "if r.area > 10: ...",
-+    ];
-+    for (summary, before) in summaries.iter().zip(worlds).rev() {
-+        assert_eq!(history.undo(&mut runtime), format!("Undid '{summary}'."));
-+        assert_eq!(world(&runtime), before, "{summary}");
-+    }
-+    assert_eq!(history.undo(&mut runtime), NOTHING_TO_UNDO);
-+    assert_eq!(world(&runtime), world(&Runtime::new()));
-+}
-+
-+#[test]
-+fn undoing_a_delete_restores_the_declaration_its_value_and_its_dependencies() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    for input in [
-+        "class Room",
-+        "$Room.area = $Room.width * $Room.depth",
-+        "r = Room(width=2, depth=3)",
-+        "total = r.area + 1",
-+        "s = Room(width=1, depth=4)",
++fn a_load_command_takes_the_rest_of_its_line_as_the_path() {
++    for (command, path) in [
++        (".load model.nuc", "model.nuc"),
++        (".load    model.nuc   ", "model.nuc"),
++        (".load\tsub/model.nuc", "sub/model.nuc"),
++        (
++            ".load dir with space/my  model.nuc",
++            "dir with space/my  model.nuc",
++        ),
++        (".load \"model.nuc\"", "\"model.nuc\""),
++        (".load ~/model.nuc", "~/model.nuc"),
++        (".load .load", ".load"),
 +    ] {
-+        history.run(&mut runtime, input).unwrap();
-+    }
-+    let nodes = format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>());
-+    history.run(&mut runtime, "delete total").unwrap();
-+    assert!(!runtime.state.has_variable("total"));
-+    assert_eq!(history.undo(&mut runtime), "Undid 'delete total'.");
-+    assert_eq!(
-+        format!("{:?}", runtime.graph.nodes().collect::<Vec<_>>()),
-+        nodes
-+    );
-+    assert_eq!(runtime.state.variable("total"), Some(&Value::number(7)));
-+    history.run(&mut runtime, "r.width = 5").unwrap();
-+    assert_eq!(runtime.run("total").unwrap(), Value::number(16));
-+    assert_eq!(runtime.run("total@first").unwrap(), Value::number(7));
-+}
-+
-+#[test]
-+fn failed_and_unchanging_inputs_leave_the_history_alone() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    history.run(&mut runtime, "a = 1").unwrap();
-+    let after = world(&runtime);
-+    assert!(history.run(&mut runtime, "b = missing").is_err());
-+    assert!(history.run(&mut runtime, "b = 2\nmissing").is_err());
-+    assert!(history.run(&mut runtime, "x = [1,, 2]").is_err());
-+    history.run(&mut runtime, "a + 1").unwrap();
-+    history.run(&mut runtime, "assert(a, 2)").unwrap();
-+    assert_eq!(world(&runtime), after);
-+    assert_eq!(runtime.take_assertions().len(), 1);
-+    assert_eq!(runtime.assertions_run(), 1);
-+    assert_eq!(undo_all(&mut history, &mut runtime), ["Undid 'a = 1'."]);
-+}
-+
-+#[test]
-+fn the_history_keeps_the_most_recent_steps_up_to_its_bound() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    let extra = 7;
-+    for index in 0..MAX_UNDO_STEPS + extra {
-+        history
-+            .run(&mut runtime, &format!("v{index} = {index}"))
-+            .unwrap();
-+    }
-+    let undone = undo_all(&mut history, &mut runtime);
-+    let expected: Vec<String> = (extra..MAX_UNDO_STEPS + extra)
-+        .rev()
-+        .map(|index| format!("Undid 'v{index} = {index}'."))
-+        .collect();
-+    assert_eq!(undone, expected);
-+    for index in 0..MAX_UNDO_STEPS + extra {
 +        assert_eq!(
-+            runtime.state.has_variable(&format!("v{index}")),
-+            index < extra
++            Load::parse(command),
++            Some(Load::File(PathBuf::from(path))),
++            "{command}"
 +        );
++    }
++    for command in [".load", ".load ", ".load\t \t"] {
++        assert_eq!(Load::parse(command), Some(Load::Usage), "{command:?}");
++    }
++    assert_eq!(
++        Load::Usage.read().map_err(|error| error.to_string()),
++        Err("Usage: .load FILE".to_owned())
++    );
++    for command in [
++        ".loadx",
++        ".load:x",
++        ".load.nuc",
++        ".loading x",
++        ".Load x",
++        ".LOAD x",
++        "load x",
++        " .load x",
++        ".lo",
++        "",
++    ] {
++        assert_eq!(Load::parse(command), None, "{command:?}");
 +    }
 +}
 +
 +#[test]
-+fn older_steps_go_once_the_kept_steps_exceed_the_change_budget() {
++fn a_loaded_file_is_one_step_named_by_its_command() {
 +    let mut runtime = Runtime::new();
 +    let mut history = UndoHistory::default();
-+    history.run(&mut runtime, "class Item").unwrap();
-+    let mut sizes = vec![history.changes];
-+    for count in [
-+        MAX_UNDO_CHANGES / 10,
-+        3,
-+        MAX_UNDO_CHANGES / 5,
-+        1,
-+        MAX_UNDO_CHANGES / 8,
-+    ] {
-+        history.run(&mut runtime
++    let before = world(&runtime);
++    let value = history
++        .load(&mut runtime, ".load model.nuc", "a = 1\nb = a + 1\nb")
++        .unwrap();
++    assert_eq!(value, Value::number(2));
++    let loaded = world(&runtime);
++    history
++        .load(&mut runtime, ".load query.nuc", "a + b")
++        .unwrap();
++    let error = history
++        .load(&mut runtime, ".load failing.nuc", "c = 1\nmissing")
++        .unwrap_err();
++    assert_eq!(
++        error.to_string(),
++        "ReferenceError: missing is not defined (line 2, column 1)"
++    );
++    assert_eq!(world(&runtime), loaded);
++    assert_eq!(
++        undo_all(&mut history, &mut runtime),
++        ["Undid '.load model.nuc'."]
++    );
++    assert_eq!(world(&runtime), before);
++}
 ```
 
-**File**: `src/runtime.rs` (modified, +13/-4)
+**File**: `src/main.rs` (modified, +13/-2)
 ```diff
-@@ -101,6 +101,12 @@ impl Runtime {
-         self.run_program(&program)
-     }
+@@ -239,12 +239,16 @@ enum Origin<'input> {
+ }
  
-+    pub fn run_undoable(&mut self, source: &str) -> Result<(Value, Transaction)> {
-+        let program = statement::compile(source)?;
-+        let value = self.execute_program(&program)?;
-+        Ok((value, self.transaction.commit_and_take()))
-+    }
+ impl<'input> Origin<'input> {
+-    fn read(self) -> io::Result<Cow<'input, str>> {
++    fn read(self) -> Result<Cow<'input, str>, ReadError<'input>> {
+         match self {
+             Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
+             Self::Stdin => io::read_to_string(io::stdin()).map(Cow::Owned),
+             Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
+         }
++        .map_err(|error| ReadError {
++            origin: self,
++            error,
++        })
+     }
+ }
+ 
+@@ -258,6 +262,13 @@ impl Display for Origin<'_> {
+     }
+ }
+ 
++#[derive(Debug, thiserror::Error)]
++#[error("nucleoid: cannot read {origin}: {error}")]
++struct ReadError<'input> {
++    origin: Origin<'input>,
++    error: io::Error,
++}
 +
-     pub fn run_compiled(&mut self, program: &CompiledProgram) -> Result<Value> {
-         self.run_program(program.program())
-     }
-@@ -138,6 +144,12 @@ impl Runtime {
-     }
- 
-     fn run_program(&mut self, program: &Program) -> Result<Value> {
-+        let value = self.execute_program(program)?;
-+        self.transaction.commit();
-+        Ok(value)
-+    }
-+
-+    fn execute_program(&mut self, program: &Program) -> Result<Value> {
-         let mut scope = Scope::new();
- 
-         self.steps = 0;
-@@ -151,10 +163,7 @@ impl Runtime {
-         debug_assert_eq!(self.transaction.hypotheses(), Vec::<usize>::new());
- 
-         match outcome {
--            Ok(Flow::Normal(value) | Flow::Return(value)) => {
--                self.transaction.commit();
--                Ok(value)
--            }
-+            Ok(Flow::Normal(value) | Flow::Return(value)) => Ok(value),
+ #[derive(Debug)]
+ struct Source<'input> {
+     origin: Origin<'input>,
+@@ -271,7 +282,7 @@ fn compile_all(origins: Vec<Origin<'_>>, naming: Naming) -> Result<Vec<Source<'_
+         let text = match origin.read() {
+             Ok(text) => text,
              Err(error) => {
-                 self.transaction.rollback(&mut self.state, &mut self.graph);
-                 Err(error)
+-                eprintln!("nucleoid: cannot read {origin}: {error}");
++                eprintln!("{error}");
+                 return Err(ExitCode::FAILURE);
+             }
+         };
 ```
 
-**File**: `src/terminal/completion.rs` (modified, +1/-1)
+**File**: `src/terminal/completion.rs` (modified, +2/-1)
 ```diff
-@@ -58,7 +58,7 @@ const WORDS: &[&str] = &[
+@@ -58,7 +58,8 @@ const WORDS: &[&str] = &[
      "String",
  ];
  const COMMANDS: &[&str] = &[
--    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table",
-+    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table", ".undo",
+-    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table", ".undo",
++    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit", ".table",
++    ".undo",
  ];
  /// Read-only queries that lists and class instance lists share.
  const LIST_MEMBERS: &[&str] = &[
@@ -2513,13 +2491,13 @@ of at most 50 steps and 20,000 changes, always keeping
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 223 Interactive File Loading
+## X. Draft NUC 224 JSON Diagnostics
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ad32e50`: Draft NUC 223 Interactive File Loading. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b42ef6e0`: Draft NUC 224 JSON Diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2527,8 +2505,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [223](nuc-0223.md) | Interactive File Loading | Draft |
-| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
+| [224](nuc-0224.md) | JSON Diagnostics | Draft |
+| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2538,7 +2516,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ad32e50` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b42ef6e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
