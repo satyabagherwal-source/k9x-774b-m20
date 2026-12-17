@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T20:53:28.560Z",
+  "updated_at": "2026-12-17T21:07:32.972Z",
   "stats": {
-    "total_discovered": 19810,
-    "approved_pending_harvest": 18848,
+    "total_discovered": 19827,
+    "approved_pending_harvest": 18865,
     "harvested_count": 0,
     "rejected_count": 962,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18805,
+      "COMMUNITY_AND_EXPERT": 18821,
       "OFFICIAL_DOCUMENTATION": 581,
-      "STANDARDS_AND_SPECIFICATIONS": 239,
+      "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 154,
       "LEGAL_AND_REGULATORY": 3,
@@ -429116,6 +429116,380 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
         "fileName": "thaw-app-thaw-learnings.md"
+      }
+    },
+    "SRC-E3955C68D159": {
+      "id": "SRC-E3955C68D159",
+      "url": "https://www.rfc-editor.org/rfc/rfc4106",
+      "title": "IETF RFC 4106",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:27.678Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-E5BB22BF44EE": {
+      "id": "SRC-E5BB22BF44EE",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2442",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2442",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:29.738Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-CAEB6E2BD524": {
+      "id": "SRC-CAEB6E2BD524",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2424",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2424",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:29.980Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-40502EF9819E": {
+      "id": "SRC-40502EF9819E",
+      "url": "https://github.com/apache/incubator-pegasus/pull/1764",
+      "title": "https://github.com/apache/incubator-pegasus/pull/1764",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:30.197Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-078DBCD05B68": {
+      "id": "SRC-078DBCD05B68",
+      "url": "https://github.com/apache/incubator-pegasus/pull/1992",
+      "title": "https://github.com/apache/incubator-pegasus/pull/1992",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:30.409Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-A01CBF41E89C": {
+      "id": "SRC-A01CBF41E89C",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2438",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2438",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:30.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-19C6E94EE46B": {
+      "id": "SRC-19C6E94EE46B",
+      "url": "https://github.com/apache/incubator-pegasus/pull/1867",
+      "title": "https://github.com/apache/incubator-pegasus/pull/1867",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:30.837Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-67C5964C9FDA": {
+      "id": "SRC-67C5964C9FDA",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2429",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2429",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:31.052Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-F1E4FBABE3A6": {
+      "id": "SRC-F1E4FBABE3A6",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2396",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2396",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:31.274Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-240A4E273D21": {
+      "id": "SRC-240A4E273D21",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2427",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2427",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:31.487Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-9C64B1431522": {
+      "id": "SRC-9C64B1431522",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2423",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2423",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:31.702Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-11E46A16AB11": {
+      "id": "SRC-11E46A16AB11",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2394",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2394",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:31.916Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-D10C3BCA2C48": {
+      "id": "SRC-D10C3BCA2C48",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2434",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2434",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:32.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-594DBBC1B9FF": {
+      "id": "SRC-594DBBC1B9FF",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2426",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2426",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:32.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-572DDA33F7B6": {
+      "id": "SRC-572DDA33F7B6",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2425",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2425",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:32.560Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-06B5742BBAD9": {
+      "id": "SRC-06B5742BBAD9",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2437",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2437",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:32.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
+      }
+    },
+    "SRC-5B35D2A9F5CE": {
+      "id": "SRC-5B35D2A9F5CE",
+      "url": "https://github.com/apache/incubator-pegasus/pull/2435",
+      "title": "https://github.com/apache/incubator-pegasus/pull/2435",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T21:07:32.972Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md",
+        "fileName": "apache-incubator-pegasus-learnings.md"
       }
     }
   }

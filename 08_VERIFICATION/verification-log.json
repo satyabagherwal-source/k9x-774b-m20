@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-YJ9P",
-    "timestamp": "2026-12-16T03:38:05.197Z",
-    "repository": "smallstep/cli",
-    "learningId": "learn-github-smallstep-cli",
-    "contentHash": "2ec61358f4a313009d3d15fba92d09839587db93502643e2763f5372435ec6c7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-0NJK",
-    "timestamp": "2026-12-16T03:39:44.048Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-H8CV",
-    "timestamp": "2026-12-16T03:52:37.519Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "e7e513f584b2dd64f777cc06f40bf836009e2e71925dd7920fb079e81b6edb26",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-WIUI",
     "timestamp": "2026-12-16T04:04:30.954Z",
     "repository": "erkamyaman/rust-anything",
@@ -7492,6 +7447,51 @@
     "contentHash": "821fb2714e2054dc456201f1579ff7e4227027905026e6979355164ac08bcbd8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-VHAQ",
+    "timestamp": "2026-12-17T21:07:08.498Z",
+    "repository": "llamaindex/OCRia-nano",
+    "learningId": "learn-huggingface-llamaindex-ocria-nano-1",
+    "contentHash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-VRH0",
+    "timestamp": "2026-12-17T21:07:21.684Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-VRKJ",
+    "timestamp": "2026-12-17T21:07:21.811Z",
+    "repository": "apache/incubator-pegasus",
+    "learningId": "learn-github-apache-incubator-pegasus",
+    "contentHash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

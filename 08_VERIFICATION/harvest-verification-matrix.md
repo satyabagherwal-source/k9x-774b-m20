@@ -19840,3 +19840,6 @@
 | `CYCLE-20261217-DLYS` | `2026-12-17T20:53:14.740Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14665` | Yes (`f4e741c2...`) |
 | `CYCLE-20261217-DNGV` | `2026-12-17T20:53:16.687Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14666` | Yes (`346af2c0...`) |
 | `CYCLE-20261217-DQYM` | `2026-12-17T20:53:21.214Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14667` | Yes (`821fb271...`) |
+| `CYCLE-20261217-VHAQ` | `2026-12-17T21:07:08.498Z` | `llamaindex/OCRia-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | Yes (`f70ad54f...`) |
+| `CYCLE-20261217-VRH0` | `2026-12-17T21:07:21.684Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14668` | Yes (`3637f091...`) |
+| `CYCLE-20261217-VRKJ` | `2026-12-17T21:07:21.811Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md` | Yes (`f4bfe40e...`) |

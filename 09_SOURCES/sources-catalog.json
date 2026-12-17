@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "4b810e12",
+    "sourceVersion": "16a3551d",
     "license": "Apache-2.0",
-    "contentHash": "5f372ddae60ff6f192e550522505568667f281d12461692f98e7230a52e4c617",
-    "lastHarvestedAt": "2026-12-17T13:47:12.993Z",
+    "contentHash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
+    "lastHarvestedAt": "2026-12-17T21:07:21.690Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -5723,10 +5723,10 @@
     "repository": "apache/incubator-pegasus",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/incubator-pegasus",
-    "sourceVersion": "889436ba",
+    "sourceVersion": "f8a71333",
     "license": "Apache-2.0",
-    "contentHash": "89caaacd6138d788eb3a679ed11bf1667aec06eb2165c4adb6a20f5f1d0e2612",
-    "lastHarvestedAt": "2026-12-16T15:36:21.299Z",
+    "contentHash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
+    "lastHarvestedAt": "2026-12-17T21:07:21.818Z",
     "learningId": "learn-github-apache-incubator-pegasus"
   },
   "benoitvallon-react-native-nw-react-calculator": {
@@ -13325,8 +13325,8 @@
     "sourceUrl": "https://huggingface.co/llamaindex/OCRia-nano-1",
     "sourceVersion": "hf-llamaindex-ocria-nano-1",
     "license": "Open-Source",
-    "contentHash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
-    "lastHarvestedAt": "2026-12-09T14:57:20.412Z",
+    "contentHash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
+    "lastHarvestedAt": "2026-12-17T21:07:08.504Z",
     "learningId": "learn-huggingface-llamaindex-ocria-nano-1"
   },
   "hf-nari-labs-qwen3.8-27b-nariq-gguf": {

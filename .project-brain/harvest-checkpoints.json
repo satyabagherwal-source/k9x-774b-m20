@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T20:53:21.233Z",
+  "last_updated": "2026-12-17T21:07:21.961Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "5f372ddae60ff6f192e550522505568667f281d12461692f98e7230a52e4c617",
-      "verified_at": "2026-12-17T13:47:13.004Z",
+      "content_hash": "3637f091777d7e555ad7e3ea1e93a3b9e18ef0d15a7b4f9d91c71a17e9a16549",
+      "verified_at": "2026-12-17T21:07:21.703Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T13:47:13.004Z"
+      "last_updated": "2026-12-17T21:07:21.703Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",
@@ -8706,14 +8706,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-incubator-pegasus",
-      "content_hash": "89caaacd6138d788eb3a679ed11bf1667aec06eb2165c4adb6a20f5f1d0e2612",
-      "verified_at": "2026-12-16T15:36:21.312Z",
+      "content_hash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
+      "verified_at": "2026-12-17T21:07:21.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T15:36:21.312Z"
+      "last_updated": "2026-12-17T21:07:21.960Z"
     },
     "benoitvallon/react-native-nw-react-calculator": {
       "repository": "benoitvallon/react-native-nw-react-calculator",
@@ -22026,14 +22026,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-llamaindex-ocria-nano-1",
-      "content_hash": "9655bae91c356b88406270a6273c110439a2d32846a1db5e14af180787b7e156",
-      "verified_at": "2026-12-09T14:57:20.420Z",
+      "content_hash": "f70ad54f2eca4ff1a36cdd6eb536e1685ec175755811226710cb0c55a3b18d5a",
+      "verified_at": "2026-12-17T21:07:08.524Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:57:20.420Z"
+      "last_updated": "2026-12-17T21:07:08.524Z"
     },
     "weightspacelabs/theta-3B": {
       "repository": "weightspacelabs/theta-3B",

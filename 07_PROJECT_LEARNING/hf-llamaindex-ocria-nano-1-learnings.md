@@ -3,7 +3,7 @@
 > **Source Version**: `hf-llamainde`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T14:57:19.695Z  
+> **Timestamp**: 2026-12-17T21:07:07.459Z  
 > **Learning ID**: `learn-huggingface-llamaindex-ocria-nano-1`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/llamaindex/OCRia-nano-1](https://huggingface.co/llamaindex/OCRia-nano-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T14:57:19.491Z  
+> **Harvest Timestamp**: 2026-12-17T21:07:07.330Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 33236 downloads | 557 likes
+- **Stars / Engagement**: 61555 downloads | 831 likes
 
 ---
 

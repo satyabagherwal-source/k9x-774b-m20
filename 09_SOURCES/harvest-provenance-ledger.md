@@ -19873,3 +19873,6 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `29146684` | Multi-dimensional audit evidence | 2026-12-17T20:53:14.748Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `c7ceaa8c` | Multi-dimensional audit evidence | 2026-12-17T20:53:16.694Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `74eca5eb` | Multi-dimensional audit evidence | 2026-12-17T20:53:21.222Z |
+| `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-17T21:07:08.504Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `16a3551d` | Multi-dimensional audit evidence | 2026-12-17T21:07:21.690Z |
+| `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `f8a71333` | Multi-dimensional audit evidence | 2026-12-17T21:07:21.818Z |

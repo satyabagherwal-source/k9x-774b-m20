@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T20:53:30.307Z",
+  "last_updated": "2026-12-17T21:07:34.659Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -398,7 +398,7 @@
       "staged_for_review": 1
     },
     "cilium-cilium-learnings.md": {
-      "processed_at": "2026-12-17T13:47:20.412Z",
+      "processed_at": "2026-12-17T21:07:27.464Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1823,7 +1823,7 @@
       "staged_for_review": 0
     },
     "apache-incubator-pegasus-learnings.md": {
-      "processed_at": "2026-12-10T04:41:03.594Z",
+      "processed_at": "2026-12-17T21:07:29.480Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3813,8 +3813,8 @@
       "staged_for_review": 1
     },
     "hf-llamaindex-ocria-nano-1-learnings.md": {
-      "processed_at": "2026-12-09T14:58:07.765Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-17T21:07:26.463Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md": {
@@ -5023,7 +5023,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11673,
+  "total_dossiers_evaluated": 11676,
   "total_canonical_promoted": 1046,
-  "total_staged_for_review": 8662
+  "total_staged_for_review": 8664
 }
