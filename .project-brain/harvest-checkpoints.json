@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T11:43:46.005Z",
+  "last_updated": "2026-12-17T11:58:40.218Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
-      "verified_at": "2026-12-16T05:05:48.632Z",
+      "content_hash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
+      "verified_at": "2026-12-17T11:58:40.217Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T05:05:48.632Z"
+      "last_updated": "2026-12-17T11:58:40.217Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",
@@ -19266,14 +19266,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
-      "content_hash": "151c946e2ab74182687e795702f75d67ee05d1505aaa9b11f1425fdb22c58b15",
-      "verified_at": "2026-12-09T05:40:27.993Z",
+      "content_hash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
+      "verified_at": "2026-12-17T11:58:23.694Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:40:27.993Z"
+      "last_updated": "2026-12-17T11:58:23.694Z"
     },
     "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic": {
       "repository": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",

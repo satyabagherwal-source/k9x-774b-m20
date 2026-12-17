@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-B76V",
-    "timestamp": "2026-12-15T16:36:05.287Z",
-    "repository": "urllib3/urllib3",
-    "learningId": "learn-github-urllib3-urllib3",
-    "contentHash": "23d2952eff1730ab30983f4f0be76dff5fd9fda26364de6c0dc8fab6b74efcc2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-B9P9",
-    "timestamp": "2026-12-15T16:36:08.541Z",
-    "repository": "superhighfives/pika",
-    "learningId": "learn-github-superhighfives-pika",
-    "contentHash": "faec4446419cb20db14301629f2f23eb815eff8ea7f8c0168495db33435b3d3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-BE45",
     "timestamp": "2026-12-15T16:36:14.261Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-9SC7",
+    "timestamp": "2026-12-17T11:58:23.671Z",
+    "repository": "internlm/Sage-S2.1-Flash",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-A53E",
+    "timestamp": "2026-12-17T11:58:40.202Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

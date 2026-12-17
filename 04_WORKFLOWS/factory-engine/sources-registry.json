@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T10:48:11.498Z",
-    "lastVerified": "2026-12-17T10:48:11.498Z",
+    "lastChecked": "2026-12-17T11:58:34.775Z",
+    "lastVerified": "2026-12-17T11:58:34.775Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T11:43:49.772Z",
-    "lastVerified": "2026-12-17T11:43:49.772Z",
+    "lastChecked": "2026-12-17T11:58:44.247Z",
+    "lastVerified": "2026-12-17T11:58:44.247Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1412,8 +1412,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T04:18:49.727Z",
-    "lastVerified": "2026-12-17T04:18:49.727Z",
+    "lastChecked": "2026-12-17T11:58:29.772Z",
+    "lastVerified": "2026-12-17T11:58:29.772Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -4235,14 +4235,14 @@
     "officialUrl": "https://github.com/MaterializeInc/materialize",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:05:46.892Z",
-    "lastVerified": "2026-12-16T05:05:46.892Z",
+    "lastChecked": "2026-12-17T11:58:38.475Z",
+    "lastVerified": "2026-12-17T11:58:38.475Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
+    "contentHash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6282,9 +6282,9 @@
   "camptocamp-terraboard": {
     "name": "terraboard",
     "officialUrl": "https://github.com/camptocamp/terraboard",
-    "lastChecked": "2026-12-16T07:25:57.794Z",
+    "lastChecked": "2026-12-17T11:58:27.247Z",
     "revisionIdentifier": "6f6b6b60",
-    "lastVerified": "2026-12-16T07:25:57.794Z"
+    "lastVerified": "2026-12-17T11:58:27.247Z"
   },
   "ytsaurus-ytsaurus": {
     "name": "ytsaurus/ytsaurus",
@@ -6678,9 +6678,9 @@
   "futurice-pepperoni-app-kit": {
     "name": "pepperoni-app-kit",
     "officialUrl": "https://github.com/futurice/pepperoni-app-kit",
-    "lastChecked": "2026-12-14T04:12:24.752Z",
+    "lastChecked": "2026-12-17T11:58:24.944Z",
     "revisionIdentifier": "f58c1410",
-    "lastVerified": "2026-12-14T04:12:24.752Z"
+    "lastVerified": "2026-12-17T11:58:24.944Z"
   },
   "kubeshark-kubeshark": {
     "name": "kubeshark/kubeshark",
@@ -7500,9 +7500,9 @@
   "killercup-cargo-edit": {
     "name": "cargo-edit",
     "officialUrl": "https://github.com/killercup/cargo-edit",
-    "lastChecked": "2026-12-15T22:15:08.498Z",
+    "lastChecked": "2026-12-17T11:58:19.743Z",
     "revisionIdentifier": "5cf6c0ba",
-    "lastVerified": "2026-12-15T22:15:08.498Z"
+    "lastVerified": "2026-12-17T11:58:19.743Z"
   },
   "hf-cactus-compute-whistle": {
     "name": "Cactus-Compute/whistle",
@@ -14441,6 +14441,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
     "contentHash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-internlm-sage-s2.1-flash": {
+    "name": "internlm/Sage-S2.1-Flash",
+    "officialUrl": "https://huggingface.co/internlm/Sage-S2.1-Flash",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T11:58:22.718Z",
+    "lastVerified": "2026-12-17T11:58:22.718Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+    "contentHash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

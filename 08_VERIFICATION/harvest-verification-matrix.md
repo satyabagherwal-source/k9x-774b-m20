@@ -19715,3 +19715,5 @@
 | `CYCLE-20261217-QMVP` | `2026-12-17T11:43:30.133Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14592` | Yes (`c0b16e2d...`) |
 | `CYCLE-20261217-QR6C` | `2026-12-17T11:43:35.700Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14593` | Yes (`c66d2764...`) |
 | `CYCLE-20261217-QZ46` | `2026-12-17T11:43:45.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14594` | Yes (`c1d1e7e6...`) |
+| `CYCLE-20261217-9SC7` | `2026-12-17T11:58:23.671Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`8beacd18...`) |
+| `CYCLE-20261217-A53E` | `2026-12-17T11:58:40.202Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14595` | Yes (`b84ca5e1...`) |

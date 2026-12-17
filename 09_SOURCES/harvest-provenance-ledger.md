@@ -19748,3 +19748,5 @@ Every entry in this ledger must capture:
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `53032be0` | Multi-dimensional audit evidence | 2026-12-17T11:43:30.139Z |
 | `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `e93e7636` | Multi-dimensional audit evidence | 2026-12-17T11:43:35.707Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cf258172` | Multi-dimensional audit evidence | 2026-12-17T11:43:45.996Z |
+| `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-17T11:58:23.677Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `659d9148` | Multi-dimensional audit evidence | 2026-12-17T11:58:40.208Z |

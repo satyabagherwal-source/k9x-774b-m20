@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T11:43:46.002Z",
-  "total_cycles_completed": 18541,
-  "total_learnings_persisted": 18541,
-  "total_rules_promoted": 15792,
+  "last_updated": "2026-12-17T11:58:40.214Z",
+  "total_cycles_completed": 18543,
+  "total_learnings_persisted": 18543,
+  "total_rules_promoted": 15793,
   "history": [
-    {
-      "timestamp": "2026-12-16T18:14:06.543Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T18:14:14.624Z",
-      "repository": "nats-io/nats-server",
-      "learningId": "learn-github-nats-io-nats-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T18:14:19.386Z",
       "repository": "ClickHouse/ClickHouse",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T11:43:46.002Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T11:58:23.684Z",
+      "repository": "internlm/Sage-S2.1-Flash",
+      "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T11:58:40.214Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

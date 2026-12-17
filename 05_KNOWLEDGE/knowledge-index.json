@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T11:43:54.521Z",
+  "last_updated": "2026-12-17T11:58:48.772Z",
   "total_verified_learnings": 9341,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37231,
+  "total_items": 37234,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222465,9 +222465,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "ab24ce3d8edb27ee537370a705a04b0380a3d955410e90ebc7ab360c68779f07",
+      "content_hash": "e68d55bcacf873e57f8a6e288d7d2a1715bef996baf7ba6d664f1c178a9e1d37",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T08:35:25.500Z"
+      "persisted_at": "2026-12-17T11:58:48.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222477,9 +222477,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7566561679e3a6932ad064ed8d2aaa487e6275014fea435ce782390348d700e",
+      "content_hash": "dc2192b3d52b4cfb2d132340bb082270375b05c86dc6a9a97b1fdbf47d76e687",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T08:35:25.867Z"
+      "persisted_at": "2026-12-17T11:58:48.772Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -234048,8 +234048,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "4bdf9436",
-      "content_hash": "0441c26bac1d282a60b17bc13e79181b22ed188ef37814c57c5dd1c0329f6d96",
+      "source_version": "659d9148",
+      "content_hash": "b84ca5e11cfdc083a3fafd400da4f287723007ccbd911b0e23eaa015ea618bf7",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -234212,6 +234212,11 @@
           "number": 14318,
           "title": "Fix shifted values in COPY FROM without a column list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14595,
+          "title": "Don't panic when a shard is finalized under an in-flight write",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234219,7 +234224,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T05:05:48.224Z",
+      "verified_at": "2026-12-17T11:58:39.841Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234261,10 +234266,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-materializeinc-materialize-architecture-intelligence-materializeinc-materialize-.md",
       "title": "Architecture Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "4bdf9436",
-      "content_hash": "a67459b72218a09fb42e56ec06ed87521224109ad5e99f58193f80a1c5f45f37",
+      "source_version": "659d9148",
+      "content_hash": "eca2617e8d1fe6ba162baa553bbd2744500ce2981b9712f0c06878f60519c692",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:05:49.267Z"
+      "persisted_at": "2026-12-17T11:58:40.888Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-autonomous-specialist-persona",
@@ -234273,10 +234278,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "4bdf9436",
-      "content_hash": "b8c1b0693f46507643642b57bf5b250828495dc6fc97873d3de30e0e93911b14",
+      "source_version": "659d9148",
+      "content_hash": "442e38c31004cf6a8ced2b0176d049a4a80a711baff0cf5f6337122a2e45767f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T05:05:49.547Z"
+      "persisted_at": "2026-12-17T11:58:41.221Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -234285,10 +234290,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "4bdf9436",
-      "content_hash": "075112589ed3a01a94fc28d1225cf766431e03eacc2865f2fc89c5e6d55d329e",
+      "source_version": "659d9148",
+      "content_hash": "43899763c251754c9b6f7a25622f3afacdb06e71169140d8617b73d50525fc58",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T05:05:49.801Z"
+      "persisted_at": "2026-12-17T11:58:41.473Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -266274,9 +266279,9 @@
       "title": "Architecture Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b4e07f68d0678d2b537251400fe1692c4f03fbaa1696df9339b8e39314bfb93",
+      "content_hash": "dfb4a717d45cf5376fc42c24b51a041fc0cfb07e122a89a5aa599f84fb593adf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-13T20:17:31.923Z"
+      "persisted_at": "2026-12-17T11:58:46.680Z"
     },
     "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person": {
       "item_id": "agent_contract-agent-contract-materializeinc-materialize-learnings-autonomous-specialist-person",
@@ -266286,9 +266291,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "782427c8e10dc9d266a59154190d3c7e15b5f03023805a42d882b9202b5cba09",
-      "domain_letter": "D",
-      "persisted_at": "2026-12-15T00:22:33.736Z"
+      "content_hash": "61af09dcf4fa85cc93f51ac20443a5f4e98c7dc234d18f57bcd95455c128a557",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T11:58:46.998Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -266298,9 +266303,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "91bb0e5a33bde990b71ad856277c37db5b768ee7ed47c48efe74334a072efe81",
+      "content_hash": "8bb29f69a8e7645a306ffe5f76bf430221d9661812e23bff6da7e7bcebaaabc2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T00:22:34.032Z"
+      "persisted_at": "2026-12-17T11:58:47.249Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -293318,7 +293323,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "151c946e2ab74182687e795702f75d67ee05d1505aaa9b11f1425fdb22c58b15",
+      "content_hash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
       "dossier_path": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md",
       "promoted_rules": [],
@@ -293327,7 +293332,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:40:27.572Z",
+      "verified_at": "2026-12-17T11:58:23.322Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293344,9 +293349,9 @@
       "title": "Research & Knowledge Intelligence: internlm/Sage-S2.1-Flash Core Invariants",
       "repository": "internlm/Sage-S2.1-Flash",
       "source_version": "hf-internlm-sage-s2.1-flash",
-      "content_hash": "bdff9d394eb3e0c87641cc460260b0760372c643fe92c4817ca802f750328cff",
+      "content_hash": "68b7523e15efdbc94f0a891055f8c41f9b3149402ca0b2298cb42ccdaad4dac2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:40:28.341Z"
+      "persisted_at": "2026-12-17T11:58:24.026Z"
     },
     "learn-github-diggerhq-digger": {
       "learning_id": "learn-github-diggerhq-digger",
@@ -293499,9 +293504,9 @@
       "title": "Research & Knowledge Intelligence: hf-internlm-sage-s2.1-flash-learnings Core Invariants",
       "repository": "hf-internlm-sage-s2.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b667e80aa014975ce5ce284cf0dcd4dc818447564244bc620645d1f57cd90477",
+      "content_hash": "518cf558b26842c1ecd88baee5f539de4a83a71b92091c2615b29dad4381a7ab",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:40:48.050Z"
+      "persisted_at": "2026-12-17T11:58:44.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-diggerhq-digger-learnings-core-invariants",
@@ -479639,13 +479644,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0RA2-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AB8U-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6005a683677e9c61a111cb8ee6842c6d6b0cb3d6c3d766f2bb8e629c37b7113d",
+      "content_hash": "a64de467aab73c54d2216a0a32ff5218f47718602b9a6d5848055d60cdf7c4ad",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T08:35:25.082Z"
+      "persisted_at": "2026-12-17T11:58:48.175Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -521703,6 +521708,44 @@
       "content_hash": "d36a578abc7ff0bf20d6530ac26649ae3e93b0c911be53cc4f92b89ded02f802",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T11:43:50.949Z"
+    },
+    "rule-14595": {
+      "learning_id": "rule-14595",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14595,
+      "title": "Don't panic when a shard is finalized under an in-flight write",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "659d9148",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:58:39.841Z"
+    },
+    "candidate_directive-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write": {
+      "item_id": "candidate_directive-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A5DI-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write.md",
+      "title": "Don't panic when a shard is finalized under an in-flight write",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "659d9148",
+      "content_hash": "53a88f039f58bbea6ae55c7158771e82c376e4ab526227dc80d8c857e1b59db3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T11:58:40.568Z"
+    },
+    "candidate_directive-persist-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write": {
+      "item_id": "candidate_directive-persist-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A9UI-persist-don-t-panic-when-a-shard-is-finalized-under-an-in-flight-write.md",
+      "title": "persist: Don't panic when a shard is finalized under an in-flight write",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9a89ade18072390e243beb511290eae93f6cde78d68fca4ada7102e2520ff487",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T11:58:46.363Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "4bdf9436",
+  "source_version": "659d9148",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T05:05:48.965Z",
+  "timestamp": "2026-12-17T11:58:40.567Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `4bdf9436`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T05:05:48.965Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `659d9148`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T11:58:40.567Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MaterializeInc/materialize` (Commit: `4bdf9436`)
+- **Target Repository**: `MaterializeInc/materialize` (Commit: `659d9148`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T05:05:46.892Z  
+> **Harvest Timestamp**: 2026-12-17T11:58:38.475Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6424 stars
+- **Stars / Engagement**: 6426 stars
 
 ---
 
@@ -1092,11 +1092,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41670** (2026-12-15): **ci: Retry up to 4 times automatically**
-  *Symptoms*: Happens more often with the move to Spot instances, see https://buildkite.com/materialize/test/builds/147164#01a27ab2-ed2e-43b7-9ef1-28ebcec81267
+- **Issue #41693** (2026-12-17): **tests: Reenable disabled tests**
+  *Symptoms*: Noticed in https://buildkite.com/materialize/nightly/builds/19570#01a28168-358f-466c-a725-6756f4ba30f0, I closed many fixed issues yesterday
 
-- **Issue #41665** (2026-12-15): **console tests: Wait for modal focus in app password tests**
-  *Symptoms*: The dialog can take focus between the click on Name and the first keystroke, leaving the required field empty and blocking submission. Wait for the dialog to take focus before interacting with the form.  https://buildkite.com/materialize/test/builds/147022#01a26e4c-4f2e-4e51-b503-3264e911858c https://buildkite.com/materialize/test/builds/146335#01a24a1d-e3a6-4bf6-91be-423b5ab10e2d https://buildkite.com/materialize/test/builds/146300#01a2458b-3870-420a-87f4-c4f16f3981a0
+- **Issue #41691** (2026-12-17): **ci: Bump alloydb testdrive to larger agent**
+  *Symptoms*: Was running low on memory, causing a test flake in https://buildkite.com/materialize/nightly/builds/19569#01a28147-1b6c-4672-b926-ee8b7792e838
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1113,164 +1113,466 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f9a566e5` (2026-12-15)
-**Commit Message**: sql: Fix shifted values in COPY FROM without a column list (#41657)
+### Incident Patch 1: `dbd384e0` (2026-12-17)
+**Commit Message**: persist: Don't panic when a shard is finalized under an in-flight write (#41681)
 
-### Motivation
+Dropping a collection finalizes its shard. A process that was still
+writing to the shard then panicked in one of three places:
 
-Closes: [SS-361](https://linear.app/materializeinc/issue/SS-361)
+* A `compare_and_append` that retries an indeterminate error panicked
+with "cannot distinguish compare_and_append success or failure". The
+tombstone has forgotten every writer, so the retry cannot tell whether
+an earlier attempt committed. It now reports the upper mismatch, since
+nobody can read a tombstoned shard either way.
+* The append-only write task, which serves webhook sources, panicked
+with "cannot append data to closed collection" on that upper mismatch.
+It now fails the appends of that batch with `ShuttingDown`, which a
+webhook request sees as HTTP 503. The retried append above can have
+committed before the drop, so the error does not claim that nothing was
+written.
+* A read of a table panicked with "txns shard should not be closed" when
+the empty `compare_and_append` that unblocks it found the data shard
+closed. The cached upper it checks beforehand can lag behind the
+finalization. A closed shard unblocks all reads, so it now returns.
 
-`COPY INTO t FROM '<url>'` (CSV or Parquet, also from S3) without a
-column list could store a file's values in the wrong columns when two
-columns of `t` had the same type and `DEFAULT`, either silently or
-failing with `failed to decode Row from a record batch`.
+This doesn't really fix the r
 
-### Description
-
-Without a column list, `plan_copy_item` now takes every table column
-from the file in table order, where it used to plan each column as its
-`DEFAULT`, and parallel-workload goes back to `COPY INTO` without a
-column list.
-
-### Verification
-
-`copy-s3-roundtrip-minio.td` now dumps a table whose first two columns
-share a type and a `DEFAULT` to CSV and Parquet and loads both back
-without a column list, and roundtrips a table with a `DEFAULT now()`
-column.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `misc/python/materialize/parallel_workload/action.py` (modified, +2/-13)
+**File**: `src/persist-client/src/internal/machine.rs` (modified, +6/-0)
 ```diff
-@@ -1074,20 +1074,12 @@ def errors_to_ignore(self, exe: Executor) -> list[str]:
-                 # CSV cannot distinguish NULL from the empty string, so the
-                 # roundtrip can produce NULLs for NOT NULL columns.
-                 "violates not-null constraint",
-+                "failed to decode Row from a record batch",
-                 "timeout: error trying to connect",
-                 # COPY TO CSV writes a large-year date that COPY FROM CSV then
-                 # fails to parse back.
-                 # See https://linear.app/materializeinc/issue/SS-345
-                 "expected_dur_like_tokens can only be called with",
--                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
--                # column list plans every target column as its DEFAULT, and
--                # that projection only acts as identity by accident. Expression
--                # memoization collapses two identical default literals, so any
--                # table with two same-type nullable columns (their defaults are
--                # identical typed nulls) decodes a shifted row. Shifts that are
--                # type-incompatible fail here, type-compatible ones are
--                # inserted silently.
--                "failed to decode Row from a record batch",
-             ]
-         )
-         if exe.db.complexity == Complexity.DDL:
-@@ -1114,10 +1106,7 @@ def run(self, exe: Executor) -> bool:
-                 return False
-             s3_obj = self.rng.choice(candidates)
-         table = s3_obj.table
--        # TODO: Reenable the implicit column list when SS-361 is fixed:
--        # https://linear.app/materializeinc/issue/SS-361
--        columns = ", ".join(column.name(True) for column in s3_obj.columns)
--        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
-+        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
-         exe.execute(from_query, explainable=False, http=Http.NO, fetch=False)
-         # We don't know how many rows the file contained, resync the estimate
-         # from the table itself.
+@@ -622,6 +622,12 @@ where
+                         // loop).
+                         return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
+                     }
++                    if self.applier.is_tombstone() {
++                        // A tombstone has forgotten every writer, so a previous
++                        // attempt can no longer be told apart from one that
++                        // didn't commit. Nobody can read the shard either way.
++                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
++                    }
+                     // This is the bad case. We can't distinguish if some
+                     // previous attempt that got an Indeterminate error
+                     // succeeded or not. This should be sufficiently rare in
 ```
 
-**File**: `src/sql/src/plan/query.rs` (modified, +4/-1)
+**File**: `src/persist-client/src/internal/state.rs` (modified, +3/-4)
 ```diff
-@@ -479,7 +479,10 @@ pub fn plan_copy_item(
-     //
-     // Note: This method is called for both `COPY INTO <table> FROM` and `COPY <expr> TO <external>`
-     // so it's not always guaranteed that our `item` is a table.
--    let mfp = if let Some(table_defaults) = item.writable_table_details() {
-+    let mfp = if item.writable_table_details().is_some() && columns.is_empty() {
-+        // No column list means the source data has every column, in table order.
-+        Some(MapFilterProject::new(table_desc.arity()))
-+    } else if let Some(table_defaults) = item.writable_table_details() {
-         let mut table_defaults = table_defaults.to_vec();
- 
-         for default in &mut table_defaults {
+@@ -1806,10 +1806,9 @@ where
+             assert_eq!(self.trace.upper(), &Antichain::new());
+             return Break(CompareAndAppendBreak::Upper {
+                 shard_upper: Antichain::new(),
+-                // This writer might have been registered before the shard upper
+-                // was advanced, which would make this pessimistic in the
+-                // Indeterminate handling of compare_and_append at the machine
+-                // level, but that's fine.
++                // This writer's state is gone, so this upper is a placeholder.
++                // The Indeterminate handling of compare_and_append at the
++                // machine level checks for the tombstone itself.
+                 writer_upper: Antichain::new(),
+             });
+         }
 ```
 
-**File**: `test/testdrive/copy-s3-roundtrip-minio.td` (modified, +32/-0)
+**File**: `src/persist-client/src/write.rs` (modified, +6/-0)
 ```diff
-@@ -596,3 +596,35 @@ $ s3-verify-data bucket=copytos3 key=parquet_test/10 sort-rows=true
+@@ -380,6 +380,8 @@ where
+     ///
+     /// The innermost `Result` is `Ok` if the updates were successfully written.
+     /// If not, an `Upper` err containing the current global upper is returned.
++    /// See [Self::compare_and_append_batch] for the exception on a finalized
++    /// shard.
+     ///
+     /// In contrast to [Self::append], this linearizes mutations from all
+     /// writers. It's intended for use as an atomic primitive for timestamp
+@@ -520,6 +522,10 @@ where
+     /// The innermost `Result` is `Ok` if the batch was successfully written. If
+     /// not, an `Upper` err containing the current global upper is returned.
+     ///
++    /// NOTE: An `Upper` err with the empty antichain can also be returned for
++    /// a batch that was written, if the shard is finalized before persist
++    /// learns the outcome of the write. Nothing can read the shard by then.
++    ///
+     /// In contrast to [Self::append_batch], this linearizes mutations from all
+     /// writers. It's intended for use as an atomic primitive for timestamp
+     /// bindings, SQL tables, etc.
+```
+
+**File**: `src/persist-client/tests/machine/caa_idempotent` (modified, +36/-0)
+```diff
+@@ -104,3 +104,39 @@ v6 [5]
+ compare-and-append input=b0w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i77777777-7777-7777-7777-777777777777
+ ----
+ error: Upper(Antichain { elements: [5] })
++
++# Case 4: A compare_and_append receives an indeterminate error and the shard is
++# finalized before the retry. The tombstone has forgotten every writer, so the
++# retry cannot tell whether the first attempt committed. Nobody can read the
++# shard either way, so the retry reports the upper mismatch.
++
++# Imagine the first attempt getting an indeterminate error here.
++
++write-batch output=b5w1 lower=5 upper=6
++w1 5 1
++----
++parts=1 len=1
++
++write-batch output=b5w2 lower=5 upper=()
++----
++parts=0 len=0
++
++compare-and-append input=b5w2 writer_id=w22222222-2222-2222-2222-222222222222
++----
++v7 []
++
++register-critical-reader reader_id=c22222222-2222-2222-2222-222222222222
++----
++v8 [0]
++
++compare-and-downgrade-since expect_opaque=0 opaque=0 since=() reader_id=c22222222-2222-2222-2222-222222222222
++----
++v9 0 []
++
++finalize
++----
++v15 ok
++
++compare-and-append input=b5w1 writer_id=w11111111-1111-1111-1111-111111111111 token=i88888888-8888-8888-8888-888888888888 prev_indeterminate=timeout
++----
++error: Upper(Antichain { elements: [] })
+```
+
+**File**: `src/storage-controller/src/collection_mgmt.rs` (modified, +28/-15)
+```diff
+@@ -178,7 +178,7 @@ pub struct CollectionManager {
+ /// - Providing an API to append values to a registered set of collections.
+ ///   For this usecase:
+ ///     - The `CollectionManager` expects to be the only writer.
+-///     - Appending to a closed collection panics
++///     - Appending to a closed collection returns an error
+ /// - Automatically advancing the timestamp of managed collections every
+ ///   second. For this usecase:
+ ///     - The `CollectionManager` handles contention by permitting and ignoring errors.
+@@ -1381,8 +1381,18 @@ impl AppendOnlyWriteTask {
+                     // Append updates to persist!
+                     let at_least = Timestamp::from((self.now)());
  
- > SELECT COUNT(*) FROM (SELECT * FROM t_scalars_from_parquet EXCEPT SELECT * FROM t_scalars_src) AS diff
- 0
+-                    if !all_rows.is_empty() {
+-                        monotonic_append(&mut self.write_handle, all_rows, at_least).await;
++                    if !all_rows.is_empty()
++                        && !monotonic_append(&mut self.write_handle, all_rows, at_least).await
++                    {
++                        // The collection was dropped during the append. This is
++                        // not `IdentifierInvalid`, which tells the client that
++                        // nothing was written: persist also reports a retried
++                        // append as failed when its first attempt committed
++                        // before the shard was finalized.
++                        notify_listeners(responders, || {
++                            Err(StorageError::ShuttingDown("collection manager"))
++                        });
++                        continue;
+                     }
+                     // Notify all of our listeners.
+                     notify_listeners(responders, || Ok(()));
+@@ -1770,23 +1780,18 @@ async fn add_updates_yielding(
+     }
+ }
+ 
++/// Appends `updates` at a timestamp of at least `at_least`. Returns `false` if
++/// the collection is closed.
+ async fn monotonic_append(
+     write_handle: &mut WriteHandle<SourceData, (), Timestamp, StorageDiff>,
+     updates: Vec<TimestamplessUpdate>,
+     at_least: Timestamp,
+-) {
++) -> bool {
+     let mut expected_upper = write_handle.shared_upper();
+     loop {
+-        if updates.is_empty() && expected_upper.is_empty() {
+-            // Ignore timestamp advancement for
+-            // closed collections. TODO? Make this a
+-            // correctable error
+-            return;
+-        }
+-
+-        let upper = expected_upper
+-            .into_option()
+-            .expect("cannot append data to closed collection");
++        let Some(upper) = expected_upper.into_option() else {
++            return false;
++        };
+ 
+         let lower = std::cmp::max(upper, at_least);
+         let new_upper = lower.step_forward();
+@@ -1814,7 +1819,7 @@ async fn monotonic_append(
+             .await
+             .expect("valid usage");
+         match res {
+-            Ok(()) => return,
++            Ok(()) => return true,
+             Err(err) => {
+                 // The batch was built for the stale upper.
+                 batch.delete().await;
+@@ -2236,6 +2241,14 @@ mod tests {
+                 "unexpected contents at time {as_of}"
+             );
+         }
 +
-+# Regression test for SS-361: without a column list every column comes from the
-+# file and no DEFAULT is evaluated, also for two columns with the same DEFAULT.
-+> CREATE TABLE t_defaults (a BIGINT DEFAULT 0, b BIGINT DEFAULT 0, c BIGINT)
-+> INSERT INTO t_defaults VALUES (10, 20, 30)
-+
-+> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_csv'
-+  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
-+
-+> COPY t_defaults TO 's3://copytos3/roundtrip/defaults_parquet'
-+  WITH (AWS CONNECTION = aws_conn, FORMAT = 'parquet')
-+
-+> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_csv' (FORMAT CSV, AWS CONNECTION = aws_conn)
-+
-+> COPY INTO t_defaults FROM 's3://copytos3/roundtrip/defaults_parquet' (FORMAT PARQUET, AWS CONNECTION = aws_conn)
-+
-+> SELECT * FROM t_defaults
-+10 20 30
-+10 20 30
-+10 20 30
-+
-+> CREATE TABLE t_default_now (a BIGINT, ts TIMESTAMPTZ DEFAULT now(), c BIGINT)
-+> INSERT INTO t_default_now VALUES (1, '2020-01-01 00:00:00+00', 3)
-+
-+> COPY t_default_now TO 's3://copytos3/roundtrip/default_now'
-+  WITH (AWS CONNECTION = aws_conn, FORMAT = 'csv')
-+
-+> COPY INTO t_default_now FROM 's3://copytos3/roundtrip/default_now' (FORMAT CSV, AWS CONNECTION = aws_conn)
-+
-+> SELECT * FROM t_default_now
-+1 "2020-01-01 00:00:00 UTC" 3
-+1 "2020-01-01 00:00:00 UTC" 3
++        // The second client closes the shard, as dropping the collection
++        // does. `write1` still caches an open upper.
++        write2.advance_upper(&Antichain::new()).await;
++        assert!(
++            !monotonic_append(&mut write1, updates(0..5), Timestamp::from(0)).await,
++            "append to a closed collection must be rejected",
++        );
+     }
+ 
+     /// The yields are what keep a large append from blocking a Tokio worker
+```
+
+**File**: `src/txn-wal/src/txn_read.rs` (modified, +18/-11)
+```diff
+@@ -22,6 +22,7 @@ use mz_ore::instrument;
+ use mz_ore::task::AbortOnDropHandle;
+ use mz_persist_client::cfg::USE_CRITICAL_SINCE_TXN;
+ use mz_persist_client::critical::SinceHandle;
++use mz_persist_client::error::UpperMismatch;
+ use mz_persist_client::read::{Cursor, LazyPartStats, ListenEvent, ReadHandle, Since, Subscribe};
+ use mz_persist_client::stats::{SnapshotPartsStats, SnapshotStats};
+ use mz_persist_client::write::WriteHandle;
+@@ -113,14 +114,15 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
+                 assert!(latest_write < &data_upper);
+             }
+             assert!(self.as_of < self.empty_to);
+-            let res = crate::small_caa(
+-                || format!("data {:.9} unblock reads", self.data_id.to_string()),
+-                &mut data_write,
+-                &[],
+-                data_upper.clone(),
+-                self.empty_to.clone(),
+-            )
+-            .await;
++            let empty: &[((&K, &V), &T, D)] = &[];
++            let res = data_write
++                .compare_and_append(
++                    empty,
++                    Antichain::from_elem(data_upper.clone()),
++                    Antichain::from_elem(self.empty_to.clone()),
++                )
++                .await
++                .expect("usage was valid");
+             match res {
+                 Ok(()) => {
+                     // Persist registers writers on the first write, so politely
+@@ -129,9 +131,14 @@ impl<T: Timestamp + Lattice + TotalOrder + Codec64 + Sync> DataSnapshot<T> {
+                     data_write.expire().await;
+                     break;
+                 }
+-                Err(new_data_upper) => {
+-                    data_upper = new_data_upper;
+-                    continue;
++                Err(UpperMismatch { current, .. }) => {
++                    // NOTE: The shard can be finalized after the check above,
++                    // which reads a cached upper. That also unblocks all
++                    // possible reads.
++                    let Some(current) = current.into_option() else {
++                        return;
++                    };
++                    data_upper = current;
+                 }
+             }
+         }
 ```
 
 ---
 
-### Incident Patch 2: `b11bacdb` (2026-12-15)
-**Commit Message**: ci: Require the pinned zizmor version (#41623)
+### Incident Patch 2: `e961d176` (2026-12-16)
+**Commit Message**: skills: run sqllogictest with a per-worktree --prefix (#41545)
 
-Fail with the install hint before linting so local runs use the same
-checks as CI.
+### Motivation
 
-Closes: [QAR-223](https://linear.app/materializeinc/issue/QAR-223)
+Several agents often work in parallel worktrees on one machine, and all
+of them run sqllogictest against the same local CockroachDB. Each run
+keeps persist's consensus state and its timestamp oracle in schemas
+named after `--prefix`, and drops and recreates the oracle's schema at
+startup. Every run uses the default prefix, `sqllogictest`, so
+concurrent runs share that state, and one run's queries can hang or fail
+because of another's. This was observed while one session's run of a new
+file hung on its first `SELECT` while another worktree's run was in
+progress. With its own prefix, the same file ran to completion.
 
-**File**: `ci/test/lint-main/checks/check-zizmor.sh` (modified, +2/-2)
+### Description
+
+The mz-test skill now runs sqllogictest with a prefix derived from the
+worktree's directory name, explains why, and notes that the prefix must
+be a valid unquoted identifier.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.agents/skills/mz-test/SKILL.md` (modified, +11/-1)
 ```diff
-@@ -19,8 +19,8 @@ cd "$(dirname "$0")/../../../.."
+@@ -79,9 +79,19 @@ Use a bash timeout of at least 600000ms (10 min) for test commands.
+ Run sqllogictest files with:
  
- # renovate: datasource=github-releases depName=zizmorcore/zizmor
- zizmor_version=1.33.1
--if ! zizmor --version >/dev/null 2>/dev/null; then
--  echo "lint: zizmor is not installed"
-+if ! installed=$(zizmor --version 2>/dev/null) || [[ "$installed" != "zizmor $zizmor_version" ]]; then
-+  echo "lint: expected zizmor $zizmor_version, found ${installed:-nothing}"
-   echo "hint: Install with \`cargo install --locked zizmor@$zizmor_version\`"
-   exit 1
- fi
+ ```
+-bin/sqllogictest -- PATH [PATH ...]
++bin/sqllogictest -- --prefix "slt_$(basename "$PWD" | tr -c '[:alnum:]\n' _)" PATH [PATH ...]
+ ```
+ 
++Always pass a `--prefix` that is unique to the worktree, as above. Every run
++keeps persist's consensus state and its timestamp oracle in the shared local
++CockroachDB, in schemas named after the prefix, and drops and recreates the
++oracle's schema at startup (`src/sqllogictest/src/runner.rs`). Concurrent runs
++with the same prefix, which is `sqllogictest` by default, share that state, and
++a query can then hang or fail without the change being at fault. Agents in
++other worktrees may be running sqllogictest at the same time. The prefix
++becomes part of unquoted schema names, so keep it to letters, digits, and
++underscores. The other commands below leave the prefix out for brevity.
++
+ `PATH` is relative to the repo root, usually a file in `test/sqllogictest/`.
+ sqllogictest accepts a list of files, not just one, and runs them in order.
+ Prefer batching files into one invocation: each invocation bootstraps a fresh
+```
+
+---
+
+### Incident Patch 3: `5ef636df` (2026-12-16)
+**Commit Message**: compute: Fix panic when dropping MV before its dataflow is created (#41669)
+
+Caused by #29559
+Closes: [CPU-369](https://linear.app/materializeinc/issue/CPU-369)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `Cargo.lock` (modified, +1/-0)
+```diff
+@@ -7012,6 +7012,7 @@ dependencies = [
+  "chrono",
+  "derivative",
+  "differential-dataflow",
++ "fail",
+  "futures",
+  "mz-build-info",
+  "mz-cluster-client",
+```
+
+**File**: `src/compute-client/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -15,6 +15,7 @@ bytesize.workspace = true
+ chrono.workspace = true
+ derivative.workspace = true
+ differential-dataflow.workspace = true
++fail.workspace = true
+ mz-build-info = { path = "../build-info" }
+ mz-cluster-client = { path = "../cluster-client" }
+ mz-compute-types = { path = "../compute-types" }
+```
+
+**File**: `src/compute-client/src/controller.rs` (modified, +8/-3)
+```diff
+@@ -968,10 +968,14 @@ impl ComputeController {
+         }
+ 
+         // Validation: storage sink collections
++        // Resolve the sink metadata early to prevent race conditions
++        let mut sink_metadata = BTreeMap::new();
+         for id in dataflow.persist_sink_ids() {
+-            if self.storage_collections.check_exists(id).is_err() {
+-                return Err(CollectionMissing(id));
+-            }
++            let metadata = self
++                .storage_collections
++                .collection_metadata(id)
++                .map_err(|_| CollectionMissing(id))?;
++            sink_metadata.insert(id, metadata);
+         }
+         let time_dependence = self
+             .determine_time_dependence(instance_id, &dataflow, &used_imports)
+@@ -999,6 +1003,7 @@ impl ComputeController {
+                 dataflow,
+                 import_read_holds,
+                 shared_collection_state,
++                sink_metadata,
+                 target_replica,
+             )
+             .expect("validated")
+```
+
+**File**: `src/compute-client/src/controller/instance.rs` (modified, +5/-5)
+```diff
+@@ -39,6 +39,7 @@ use mz_repr::adt::timestamp::CheckedTimestamp;
+ use mz_repr::refresh_schedule::RefreshSchedule;
+ use mz_repr::{Datum, Diff, GlobalId, RelationDesc, Row, Timestamp};
+ use mz_storage_client::controller::{IntrospectionType, WallclockLag, WallclockLagHistogramPeriod};
++use mz_storage_types::controller::CollectionMetadata;
+ use mz_storage_types::read_holds::{self, ReadHold};
+ use mz_storage_types::read_policy::ReadPolicy;
+ use thiserror::Error;
+@@ -1428,10 +1429,13 @@ impl Instance {
+         dataflow: LirDataflowDescription,
+         import_read_holds: Vec<ReadHold>,
+         mut shared_collection_state: BTreeMap<GlobalId, SharedCollectionState>,
++        mut sink_metadata: BTreeMap<GlobalId, CollectionMetadata>,
+         target_replica: Option<ReplicaId>,
+     ) -> Result<(), DataflowCreationError> {
+         use DataflowCreationError::*;
+ 
++        fail::fail_point!("compute_instance_create_dataflow");
++
+         // Validate that the target replica, if specified, exists.
+         // A targeted dataflow is only installed on a single replica; if that
+         // replica doesn't exist, we can't create the dataflow.
+@@ -1561,11 +1565,7 @@ impl Instance {
+         for (id, se) in dataflow.sink_exports {
+             let connection = match se.connection {
+                 ComputeSinkConnection::MaterializedView(conn) => {
+-                    let metadata = self
+-                        .storage_collections
+-                        .collection_metadata(id)
+-                        .map_err(|_| CollectionMissing(id))?
+-                        .clone();
++                    let metadata = sink_metadata.remove(&id).ok_or(CollectionMissing(id))?;
+                     let conn = MaterializedViewSinkConnection {
+                         value_desc: conn.value_desc,
+                         storage_metadata: metadata,
+```
+
+**File**: `test/cluster/mzcompose.py` (modified, +21/-0)
+```diff
+@@ -9552,3 +9552,24 @@ def await_scheduled_replicas(expected: int) -> None:
+         f"by {growth:.2f}x (ceiling {ceiling}x), so the reads did not stay "
+         "bounded per reconciliation phase"
+     )
++
++
++def workflow_test_drop_mv_before_instance_creates_dataflow(c: Composition) -> None:
++    """Dropping a materialized view after the compute controller queued its
++    dataflow, but before the instance task created it, must not crash
++    environmentd."""
++    c.up("materialized")
++    with c.sql_cursor() as cur:
++        cur.execute("CREATE TABLE t (a int)")
++        cur.execute("CREATE DEFAULT INDEX ON t")
++
++        # The instance task parks on the view's queued `create_dataflow` while
++        # the DROP removes the view's storage collection.
++        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=pause'")
++        cur.execute("CREATE MATERIALIZED VIEW mv AS SELECT 1")
++        cur.execute("DROP MATERIALIZED VIEW mv")
++        cur.execute("SET unsafe_failpoints = 'compute_instance_create_dataflow=off'")
++
++        # The peek queues on the instance task behind that `create_dataflow`.
++        cur.execute("SELECT * FROM t")
++        assert cur.fetchall() == []
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #41693** (2026-12-17): tests: Reenable disabled tests (@def-)
+- **PR #41691** (2026-12-17): ci: Bump alloydb testdrive to larger agent (@def-)
+- **PR #41690** (2026-12-17): release: mark v26.55 as released (@materialize-bot)
+- **PR #41681** (2026-12-17): persist: Don't panic when a shard is finalized under an in-flight write (@def-)
+- **PR #41672** (2026-12-16): storage: validate the Postgres timeline ID with IDENTIFY_SYSTEM (@peterdukelarsen)
 - **PR #41670** (2026-12-15): ci: Retry up to 4 times automatically (@def-)
-- **PR #41665** (2026-12-15): console tests: Wait for modal focus in app password tests (@def-)
-- **PR #41664** (closed): ci: Record command step attempts in test analytics (@def-)
-- **PR #41663** (2026-12-15): test: Wait for the queried cluster's readings in Console lag history test (@def-)
-- **PR #41662** (2026-12-15): ci: Bump max open files for orchestratord test (@def-)
-- **PR #41660** (closed): storage: support tagged GTIDs in MySQL sources (@peterdukelarsen)
 
 ---
 
@@ -1290,44 +1592,36 @@ Closes: [QAR-223](https://linear.app/materializeinc/issue/QAR-223)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sql: Fix shifted values in COPY FROM without a column list
+## X. persist: Don't panic when a shard is finalized under an in-flight write
 
 **RULE**:
-When implementing operations in `misc/python/materialize/parallel_workload/action.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/persist-client/src/internal/machine.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f9a566e5`: sql: Fix shifted values in COPY FROM without a column list. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbd384e0`: persist: Don't panic when a shard is finalized under an in-flight write. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `misc/python/materialize/parallel_workload/action.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/internal/machine.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                "failed to decode Row from a record batch",
-        from_query = f"COPY INTO {table} FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
+                    if self.applier.is_tombstone() {
+                        // A tombstone has forgotten every writer, so a previous
+                        // attempt can no longer be told apart from one that
+                        // didn't commit. Nobody can read the shard either way.
+                        return CompareAndAppendRes::UpperMismatch(seqno, shard_upper);
+                    }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                # TODO: Reenable when SS-361 is fixed. A COPY FROM without a
-                # column list plans every target column as its DEFAULT, and
-                # that projection only acts as identity by accident. Expression
-                # memoization collapses two identical default literals, so any
-                # table with two same-type nullable columns (their defaults are
-                # identical typed nulls) decodes a shifted row. Shifts that are
-                # type-incompatible fail here, type-compatible ones are
-                # inserted silently.
-                "failed to decode Row from a record batch",
-        # TODO: Reenable the implicit column list when SS-361 is fixed:
-        # https://linear.app/materializeinc/issue/SS-361
-        columns = ", ".join(column.name(True) for column in s3_obj.columns)
-        from_query = f"COPY INTO {table} ({columns}) FROM 's3://{s3_obj.bucket}/{s3_obj.key}' (FORMAT {s3_obj.format.upper()}, AWS CONNECTION = aws_conn)"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f9a566e5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbd384e0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
