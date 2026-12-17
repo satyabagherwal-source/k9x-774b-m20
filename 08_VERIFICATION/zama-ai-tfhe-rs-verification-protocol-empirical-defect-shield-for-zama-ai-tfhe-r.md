@@ -4,22 +4,22 @@
 {
   "source_repository": "zama-ai/tfhe-rs",
   "source_url": "https://github.com/zama-ai/tfhe-rs",
-  "source_version": "1f4dbcf1",
+  "source_version": "fe726d77",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-17T13:13:36.912Z",
+  "timestamp": "2026-12-17T20:41:04.075Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zama-ai-tfhe-rs",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `1f4dbcf1`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-17T13:13:36.912Z`  
+> **Provenance**: Harvested from [zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs) (Revision: `fe726d77`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T20:41:04.075Z`  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `1f4dbcf1`)
+- **Target Repository**: `zama-ai/tfhe-rs` (Commit: `fe726d77`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T13:13:34.356Z  
+> **Harvest Timestamp**: 2026-12-17T20:41:01.351Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2000,325 +2000,1014 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9eae8f07` (2026-12-17)
-**Commit Message**: fix(gpu): correctly rounded FFT16x16x4 twiddles (#4387)
+### Incident Patch 1: `fe726d77` (2026-12-17)
+**Commit Message**: feat: add backward compatibility for the oprf (#4389)
 
-* fix(gpu): correctly rounded FFT16x16x4 twiddles
-
-The FFT16x16x4 twiddle tables and W64 literals held libm's cos and sin
-of rounded angles: tw_1024 had an rms error of 1.29e-16 (max 9.07e-16),
-2.6e-17 (at most half an ulp) once correctly rounded. With
-PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128 the GPU's classic PBS
-noise variance was 1.290e-9, its FFT part 1.47 times TFHE-rs's model;
-it is 1.168e-9 with these tables (1.00 times).
-
-gen_fft16x16x4_twiddles.py, beside the tables, writes them correctly
-rounded: exact reduction to the first octant, a 70-digit series, one
-rounding. The shared first-stage rows with the negacyclic twist folded
-in come from a new correctly rounded table, tw_1024_folded, instead of
-a product of two rounded tables at run time; the CPU reference copies
-that table from the device.
-
-* chore(gpu): regenerate the FFT16x16x4, PBS and sum golden data
-
-Generated on an H100 PCIe (sm_90) with the golden data helpers
-(generate_fft16x16x4_golden, generate_pbs_golden and
-generate_sum_ciphertexts_golden, with gpu-experimental-pbs). The
-multi-bit PBS data is unchanged: that PBS does not use the FFT16x16x4
-tables. 
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh` (modified, +19/-19)
+**File**: `tfhe-benchmark/benches/shortint/oprf.rs` (modified, +5/-1)
 ```diff
-@@ -297,26 +297,26 @@ static __device__ __forceinline__ int bitreversal4(int v) {
+@@ -27,7 +27,11 @@ fn oprf(c: &mut Criterion) {
+     let bench_id = benchmark_spec.to_string();
+     bench_group.bench_function(&bench_id, |b| {
+         b.iter(|| {
+-            _ = black_box(oprf_sk.generate_oblivious_pseudo_random_bits_chunks(Seed(0), &[2], sks));
++            _ = black_box(
++                oprf_sk
++                    .generate_oblivious_pseudo_random_bits_chunks(Seed(0), &[2], sks)
++                    .unwrap(),
++            );
+         })
+     });
  
- // W64^c = cos - i*sin as compile-time literals; a __constant__ table measured
- // 6.5% slower at one block per SM on the H100, so the literals are kept.
--// Like tw_1024 and twisting_twiddles, the values are cos and sin of the
--// double-rounded angle 2*pi*c/64 as libm returns them, so cos(pi/4) and
--// sin(pi/4) differ by 1 ulp (..bcd vs ..bcc) rather than being equal. The CPU
--// reference and the golden data share the convention; keep it when editing.
-+// Like tw_1024 and twisting_twiddles, the values are the correctly rounded
-+// cos and sin of the exact angle 2*pi*c/64 (gen_fft16x16x4_twiddles.py), so
-+// cos(pi/4) == sin(pi/4). The CPU reference holds the same literals (COS_C
-+// and SIN_C in fft16x16x4_cpu_reference.h); the generator rewrites both.
- static __device__ __forceinline__ double2 fft16x16x4_w64(int c) {
-   const double cos_c[16] = {
-       0x1.0000000000000p+0, 0x1.fd88da3d12526p-1, 0x1.f6297cff75cb0p-1,
-       0x1.e9f4156c62ddap-1, 0x1.d906bcf328d46p-1, 0x1.c38b2f180bdb1p-1,
-       0x1.a9b66290ea1a3p-1, 0x1.8bc806b151741p-1, 0x1.6a09e667f3bcdp-1,
--      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
--      0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
--      0x1.917a6bc29b438p-4,
-+      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-+      0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-+      0x1.917a6bc29b42cp-4,
-   };
-   const double sin_c[16] = {
--      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
--      0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
--      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
--      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
--      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
--      0x1.fd88da3d12525p-1,
-+      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-+      0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-+      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-+      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-+      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-+      0x1.fd88da3d12526p-1,
-   };
-   return make_double2(cos_c[c], -sin_c[c]);
- }
-@@ -338,18 +338,18 @@ fft16x16x4_post_twist_constants(double2 *a) {
-     a[j] = a[j] * fft16x16x4_w64(bitreversal16(j));
- }
- 
--// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`;
--// row 0 (conj(psi^tid)) is read into a register by the caller.
-+// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`, from
-+// the correctly rounded tw_1024_folded (multiplying the two tables here would
-+// add a rounding to the errors of both); row 0 (conj(psi^tid)) is read into a
-+// register by the caller.
- static __device__ __forceinline__ void
- fft16x16x4_load_shared_twiddles_folded_128t(double *smem) {
-   double2 *smem_tw = reinterpret_cast<double2 *>(smem);
-   const int linear_tid = threadIdx.x + (threadIdx.y << 6);
- 
- #pragma unroll
--  for (int idx = linear_tid; idx < 15 * 64; idx += 128) {
--    const int lane = idx & 63;
--    smem_tw[idx] = tw_1024[idx >> 6][lane] * conjugate(twisting_twiddles[lane]);
--  }
-+  for (int idx = linear_tid; idx < 15 * 64; idx += 128)
-+    smem_tw[idx] = tw_1024_folded[idx];
- }
- 
- // mul_twiddles_16_cached plus the now non-trivial row 0 on register 0.
 ```
 
-**File**: `backends/tfhe-cuda-backend/cuda/tests_and_benchmarks/include/fft16x16x4_cpu_reference.h` (modified, +14/-14)
+**File**: `tfhe/docs/fhe-computation/advanced-features/encrypted-prf.md` (modified, +29/-1)
 ```diff
-@@ -26,6 +26,7 @@
- // copied to the host at runtime so both sides use identical bytes.
- extern __device__ __constant__ double2 tw_1024[15][64];
- extern __device__ __constant__ double2 twisting_twiddles[513];
-+extern __device__ double2 tw_1024_folded[15 * 64];
+@@ -36,7 +36,35 @@ For powers of 2 specifically there are two methods on `FheUint` and `FheInt` (ba
  
- namespace fft16x16x4_cpu {
+ All the methods above take a seed as input, which can be either a `Seed` (any `u128` value) or a byte slice (e.g. `&[u8]`, `&Vec<u8>`).
+ They rely on the use of the usual server key.
+-The output is reproducible, i.e., the function is deterministic from the inputs: assuming the same hardware, seed and server key, this function outputs the same random encrypted value.
++The output is reproducible, i.e., the function is deterministic from the inputs: assuming the same hardware, seed, server key and [OPRF version](#oprf-versions), this function outputs the same random encrypted value.
++
++### OPRF versions
++
++A **TFHE-rs** release may change how the random values are derived from the seed, so the same seed and key may produce different plaintexts after an upgrade.
++Each derivation is identified by an `OprfVersion` variant, named after the release that introduced it and used by later releases until the next change:
++- `OprfVersion::V1_6`: tfhe-rs 1.6.x. Deprecated, only kept to reproduce 1.6 outputs during a migration. It only supports generating a single chunk of random bits per call (all the `FheUint`, `FheInt` and `FheBool` methods above qualify, but array shuffling does not).
++- `OprfVersion::V1_9`: tfhe-rs 1.9.0 and later.
++
++A plain seed (`Seed`, `&[u8]`, ...) always uses the latest version, so its output may change in a future release.
++If your application needs the same plaintexts across **TFHE-rs** upgrades, always pin the version by wrapping the seed in a `VersionedOprfSeed`:
++
++```rust
++use tfhe::prelude::FheDecrypt;
++use tfhe::{generate_keys, set_server_key, ConfigBuilder, FheUint8, OprfVersion, Seed, VersionedOprfSeed};
++
++pub fn main() {
++    let config = ConfigBuilder::default().build();
++    let (client_key, server_key) = generate_keys(config);
++
++    set_server_key(server_key);
++
++    // DANGER: Static Seed(0) given as an example only
++    // use proper seeding strategy depending on use case
++    let seed = VersionedOprfSeed::new(Seed(0), OprfVersion::V1_9);
++    let ct_res = FheUint8::generate_oblivious_pseudo_random(seed);
++    let _dec_result: u8 = ct_res.decrypt(&client_key);
++}
++```
  
-@@ -55,17 +56,17 @@ static const double COS_C[16] = {
-     0x1.0000000000000p+0, 0x1.fd88da3d12526p-1, 0x1.f6297cff75cb0p-1,
-     0x1.e9f4156c62ddap-1, 0x1.d906bcf328d46p-1, 0x1.c38b2f180bdb1p-1,
-     0x1.a9b66290ea1a3p-1, 0x1.8bc806b151741p-1, 0x1.6a09e667f3bcdp-1,
--    0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
--    0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
--    0x1.917a6bc29b438p-4,
-+    0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-+    0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-+    0x1.917a6bc29b42cp-4,
- };
- static const double SIN_C[16] = {
--    0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
--    0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
--    0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
--    0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
--    0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
--    0x1.fd88da3d12525p-1,
-+    0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-+    0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-+    0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-+    0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-+    0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-+    0x1.fd88da3d12526p-1,
- };
+ ## Usage example
  
- // Complex primitives, matching types/complex/operations.cuh.
-@@ -207,8 +208,8 @@ static inline void ifft4x4(double2 *a) {
-   ifft4(a, 12, 13, 14, 15);
- }
- 
--// Host copies of the device tables plus the twist-folded rows the block
--// loader computes (fft16x16x4_load_shared_twiddles_folded_128t).
-+// Host copies of the device tables, the twist-folded rows the block loader
-+// reads included (fft16x16x4_load_shared_twiddles_folded_128t).
- struct Tables {
-   double2 tw_1024[15][64];
-   double2 twisting[513];
-@@ -219,9 +220,8 @@ static inline void load_tables_from_device(Tables &t) {
-   check_cuda_error(cudaMemcpyFromSymbol(t.tw_1024, tw_1024, sizeof(t.tw_1024)));
-   check_cuda_error(
-       cudaMemcpyFromSymbol(t.twisting, twisting_twiddles, sizeof(t.twisting)));
--  for (int r = 0; r < 15; r++)
--    for (int lane = 0; lane < 64; lane++)
--      t.folded[r][lane] = c_mul(t.tw_1024[r][lane], c_conj(t.twisting[lane]));
-+  check_cuda_error(
-+      cudaMemcpyFromSymbol(t.folded, tw_1024_folded, sizeof(t.folded)));
- }
- 
- // Per-thread register state of the block setup (fft16x16x4_block_setup).
 ```
 
-**File**: `scripts/gpu/gen_fft16x16x4_twiddles.py` (added, +197/-0)
+**File**: `tfhe/src/high_level_api/booleans/oprf.rs` (modified, +36/-12)
+```diff
+@@ -37,21 +37,12 @@ impl FheBool {
+             InternalServerKey::Cpu(key) => {
+                 let sk = &key.pbs_key().key;
+ 
+-                let ct_wrapped = key
++                let ct = key
+                     .oprf_key()
+-                    .key
+-                    .generate_oblivious_pseudo_random_bits_chunks(seed, &[1], sk);
+-
+-                // We have to do the double unwrap, we want to keep as little primitives as possible
+-                // for PRF since they also need a rerandomized_variant, so we don't have a single
+-                // block primitive for that
+-                let ct = ct_wrapped
+-                    .into_iter()
+-                    .next()
+-                    .expect("A single chunk was expected, got 0")
++                    .generate_oblivious_pseudo_random_bits_single_chunk(seed, 1, sk)
+                     .into_iter()
+                     .next()
+-                    .expect("A single ciphertext was expected, got 0");
++                    .expect("1 random bit is generated in a single ciphertext");
+ 
+                 (
+                     InnerBoolean::Cpu(BooleanBlock::new_unchecked(ct)),
+@@ -290,6 +281,39 @@ mod test {
+     #[cfg(feature = "gpu")]
+     mod gpu {
+         use super::*;
++        use crate::shortint::oprf::test::all_oprf_versions;
++        use crate::VersionedOprfSeed;
++
++        /// The CPU and the GPU must use the version of a `VersionedOprfSeed` the same way. Many
++        /// seeds are compared so that a GPU ignoring the version cannot match the CPU by chance.
++        #[test]
++        fn test_oprf_boolean_versions_match_cpu() {
++            let client_key = crate::ClientKey::generate(crate::ConfigBuilder::default().build());
++            let compressed_server_key = crate::CompressedServerKey::new(&client_key);
++
++            let generate = |version| -> Vec<bool> {
++                (0..64u128)
++                    .map(|seed| {
++                        FheBool::generate_oblivious_pseudo_random(VersionedOprfSeed::new(
++                            crate::Seed(seed),
++                            version,
++                        ))
++                        .decrypt(&client_key)
++                    })
++                    .collect()
++            };
++
++            for version in all_oprf_versions() {
++                crate::set_server_key(compressed_server_key.decompress());
++                let cpu_result = generate(version);
++
++                crate::set_server_key(compressed_server_key.decompress_to_gpu());
++                let gpu_result = generate(version);
++
++                assert_eq!(cpu_result, gpu_result, "{version:?}");
++            }
++        }
++
+         #[test]
+         fn test_oprf_boolean() {
+             let config = crate::ConfigBuilder::default()
+```
+
+**File**: `tfhe/src/high_level_api/graph/backends/cpu/ops.rs` (modified, +7/-15)
+```diff
+@@ -1330,23 +1330,15 @@ pub(super) fn exec_dialect_op(
+                     RuntimeValue::FheInt(ct)
+                 }
+                 (ValueKind::FheBool, OprfMode::Full) => {
+-                    let ct_vec = oprf.key.generate_oblivious_pseudo_random_bits_chunks(
+-                        seed.clone(),
+-                        &[1],
+-                        &pbs.key,
+-                    );
+-
+-                    // We have to do the double unwrap, we want to keep as little primitives as
+-                    // possible for PRF since they also need a
+-                    // rerandomized_variant, so we don't have a single
+-                    // block primitive for that
+-                    let ct = ct_vec
+-                        .into_iter()
+-                        .next()
+-                        .expect("A single chunk was expected, got 0")
++                    let ct = oprf
++                        .generate_oblivious_pseudo_random_bits_single_chunk(
++                            seed.clone(),
++                            1,
++                            &pbs.key,
++                        )
+                         .into_iter()
+                         .next()
+-                        .expect("A single ciphertext was expected, got 0");
++                        .expect("1 random bit is generated in a single ciphertext");
+ 
+                     RuntimeValue::FheBool(BooleanBlock::new_unchecked(ct))
+                 }
+```
+
+**File**: `tfhe/src/high_level_api/graph/backends/cpu/tests.rs` (modified, +32/-1)
+```diff
+@@ -14,6 +14,8 @@ use crate::graph::{
+     KvKeyKind, OprfMode, ScalarValue, ValueKind,
+ };
+ use crate::prelude::*;
++use crate::shortint::oprf::test::all_oprf_versions;
++use crate::shortint::oprf::{OprfVersion, VersionedOprfSeed};
+ use crate::{
+     generate_keys, set_server_key, ClientKey, ConfigBuilder, FheBool, FheInt32, FheInt8, FheUint32,
+     FheUint8, Seed, ServerKey,
+@@ -1296,6 +1298,32 @@ fn oprf_fhebool_full() {
+     oprf_fhebool_full_case(&ck, &mut be);
+ }
+ 
++/// The circuit must use the version of a `VersionedOprfSeed` input, like the direct HL call.
++#[test]
++fn oprf_uses_seed_version() {
++    let (ck, sk) = setup();
++    set_server_key(sk.clone());
++    let mut be = CpuBackend::new(sk);
++
++    let mut b = ExecutionGraphBuilder::new();
++    let seed = b.input(ValueKind::Seed).unwrap();
++    let r = b.oprf(ValueKind::FheUint(32), seed).unwrap();
++    b.output(r).unwrap();
++    let graph = b.build().unwrap();
++
++    for version in all_oprf_versions() {
++        let seed = VersionedOprfSeed::new(Seed(7), version);
++
++        let mut inputs = CpuInputList::new();
++        inputs.push_seed(seed);
++        let outputs = be.execute(&graph, inputs).unwrap();
++        let from_circuit: u32 = outputs.get::<FheUint32>(0).decrypt(&ck);
++
++        let direct: u32 = FheUint32::generate_oblivious_pseudo_random(seed).decrypt(&ck);
++        assert_eq!(from_circuit, direct, "{version:?}");
++    }
++}
++
+ /// Two independent executions with the same seed must yield the same decrypted
+ /// value — that's the whole point of OPRF being deterministic.
+ #[test]
+@@ -2244,7 +2272,10 @@ fn runtime_value_conformance_params() {
+         (RuntimeValue::from(true), ValueKind::Bool),
+         (RuntimeValue::from(7u32), ValueKind::Uint(32)),
+         (RuntimeValue::from(-7i32), ValueKind::Int(32)),
+-        (RuntimeValue::Seed(vec![1, 2, 3]), ValueKind::Seed),
++        (
++            RuntimeValue::Seed(VersionedOprfSeed::new(vec![1, 2, 3], OprfVersion::LATEST)),
++            ValueKind::Seed,
++        ),
+     ];
+     for (value, kind) in &fresh {
+         assert!(value.is_conformant(&from_key(*kind)), "{value:?}");
+```
+
+**File**: `tfhe/src/high_level_api/graph/backends/cpu/value.rs` (modified, +12/-5)
+```diff
+@@ -9,6 +9,7 @@ use crate::integer::prelude::*;
+ use crate::integer::server_key::KVStore;
+ use crate::integer::{BooleanBlock, RadixCiphertext, SignedRadixCiphertext};
+ use crate::shortint::ciphertext::{Degree, DegreeConformance, NoiseLevelConformance};
++use crate::shortint::oprf::{OprfSeed, VersionedOprfSeed};
+ use crate::shortint::parameters::CiphertextConformanceParams;
+ use crate::{
+     Config, FheBool, FheInt, FheIntId, FheUint, FheUintId, ReRandomizationMetadata, ServerKey, Tag,
+@@ -29,8 +30,8 @@ pub enum RuntimeValue {
+     FheInt(SignedRadixCiphertext),
+     FheUintKVStore(KVStore<u128, RadixCiphertext>),
+     FheIntKVStore(KVStore<u128, SignedRadixCiphertext>),
+-    /// Clear OPRF seed bytes
+-    Seed(Vec<u8>),
++    /// Clear OPRF seed bytes, with the version used to derive the PRF output
++    Seed(VersionedOprfSeed<Vec<u8>>),
+ }
+ 
+ impl RuntimeValue {
+@@ -440,7 +441,12 @@ impl std::fmt::Debug for RuntimeValue {
+             Self::FheIntKVStore(kv) => {
+                 write!(f, "RuntimeValue::FheIntKVStore(<{} entries>)", kv.len())
+             }
+-            Self::Seed(bytes) => write!(f, "RuntimeValue::Seed(<{}B>)", bytes.len()),
++            Self::Seed(seed) => write!(
++                f,
++                "RuntimeValue::Seed(<{}B>, {:?})",
++                seed.seed.len(),
++                seed.version
++            ),
+         }
+     }
+ }
+@@ -905,8 +911,9 @@ impl CpuInputList {
+     }
+ 
+     /// Push an OPRF seed input.
+-    pub fn push_seed(&mut self, seed: impl crate::shortint::OprfSeed) -> &mut Self {
+-        self.inputs.push(RuntimeValue::Seed(seed.into_vec()));
++    pub fn push_seed(&mut self, seed: impl OprfSeed) -> &mut Self {
++        self.inputs
++            .push(RuntimeValue::Seed(seed.into_versioned_vec()));
+         self
+     }
+ }
+```
+
+**File**: `tfhe/src/high_level_api/mod.rs` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ pub use crate::high_level_api::integers::shuffle::{
+     bitonic_shuffle, re_randomized_keys_bitonic_shuffle, BitonicShuffleKeySize,
+ };
+ pub use crate::integer::server_key::MatchValues;
+-pub use crate::shortint::OprfSeed;
++pub use crate::shortint::{OprfSeed, OprfVersion, VersionedOprfSeed};
+ use crate::{error, Error, Versionize};
+ use backward_compatibility::compressed_ciphertext_list::SquashedNoiseCiphertextStateVersions;
+ pub use config::{Config, ConfigBuilder};
+```
+
+**File**: `tfhe/src/integer/gpu/server_key/radix/oprf.rs` (modified, +42/-17)
+```diff
+@@ -15,9 +15,10 @@ use itertools::Itertools;
+ use rayon::prelude::*;
+ 
+ use crate::shortint::oprf::{
+-    create_random_from_seed_modulus_switched, raw_seeded_msed_to_lwe, RandomBitsRleLeBytes,
++    create_random_from_seed_modulus_switched_single_chunk, raw_seeded_msed_to_lwe,
++    RandomBitsRleLeBytes,
+ };
+-use crate::shortint::OprfSeed;
++use crate::shortint::{OprfSeed, OprfVersion, VersionedOprfSeed};
+ 
+ use crate::core_crypto::gpu::lwe_bootstrap_key::CudaBootstrapKey;
+ use crate::core_crypto::gpu::lwe_compact_ciphertext_list::CudaLweCompactCiphertextList;
+@@ -487,6 +488,10 @@ where
+         T: CudaIntegerRadixCiphertext,
+     {
+         assert!(target_sks.message_modulus.0.is_power_of_two());
++        let VersionedOprfSeed {
++            seed: seed_bytes,
++            version,
++        } = seed.into_versioned_bytes();
+ 
+         let message_bits_count = target_sks.message_modulus.0.ilog2() as u64;
+ 
+@@ -498,7 +503,8 @@ where
+ 
+         let _random_bits_rle_bytes = self.generate_multiblocks_oblivious_pseudo_random(
+             result.as_mut(),
+-            seed,
++            seed_bytes.as_ref(),
++            version,
+             num_blocks,
+             num_blocks * message_bits_count,
+             target_sks,
+@@ -559,6 +565,10 @@ where
+         T: CudaIntegerRadixCiphertext,
+     {
+         assert!(target_sks.message_modulus.0.is_power_of_two());
++        let VersionedOprfSeed {
++            seed: seed_bytes,
++            version,
++        } = seed.into_versioned_bytes();
+         let message_bits_count = target_sks.message_modulus.0.ilog2() as u64;
+         let num_active_blocks = random_bits_count.div_ceil(message_bits_count);
+ 
+@@ -574,7 +584,8 @@ where
+ 
+         let _random_bits_rle_bytes = self.generate_multiblocks_oblivious_pseudo_random(
+             result.as_mut(),
+-            seed,
++            seed_bytes.as_ref(),
++            version,
+             num_active_blocks,
+             random_bits_count,
+             target_sks,
+@@ -641,10 +652,12 @@ where
+     /// This function contains the main logic for both bounded and unbounded generation.
+     ///
+     /// Caller must ensure total_random_bits is non 0 otherwise this function will panic.
++    #[allow(clippy::too_many_arguments)]
+     fn generate_multiblocks_oblivious_pseudo_random(
+         &self,
+         result: &mut CudaRadixCiphertext,
+-        seed: impl OprfSeed,
++        seed_bytes: &[u8],
++        version: OprfVersion,
+         num_active_blocks: u64,
+         total_random_bits: u64,
+         target_sks: &CudaServerKey,
+@@ -660,11 +673,12 @@ where
+         let carry_bits_count = target_sks.carry_modulus.0.ilog2();
+         let bits_per_block = message_bits_count + carry_bits_count + 1;
+ 
+-        let (seeded, rle_info) = create_random_from_seed_modulus_switched(
+-            seed,
++        let (seeded, rle_info) = create_random_from_seed_modulus_switched_single_chunk(
++            seed_bytes,
++            version,
+             in_lwe_size,
+             polynomial_size,
+-            &[total_random_bits],
++            total_random_bits,
+             message_bits_count.into(),
+             bits_per_block.into(),
+         );
+@@ -698,7 +712,7 @@ where
+     pub(crate) fn generate_oblivious_pseudo_random_blocks(
+         &self,
+         num_blocks: u32,
+-        block_seed: impl Fn(u32) -> Vec<u8> + Sync,
++        block_seed: impl Fn(u32) -> VersionedOprfSeed<Vec<u8>> + Sync,
+         random_bits_per_block: u32,
+         target_sks: &CudaServerKey,
+         streams: &CudaStreams,
+@@ -721,11 +735,13 @@ where
+         let h_seeded_lwe_list: Vec<u64> = (0..num_blocks)
+             .into_par_iter()
+             .flat_map_iter(|block_index| {
+-                let (seeded, _rle_info) = create_random_from_seed_modulus_switched(
+-                    block_seed(block_index),
++                let VersionedOprfSeed { seed, version } = block_seed(block_index);
++                let (seeded, _rle_info) = create_random_from_seed_modulus_switched_single_chunk(
++                    &seed,
++                    version,
+                     in_lwe_size,
+                     polynomial_size,
+-                    &[u64::from(random_bits_per_block)],
++                    u64::from(random_bits_per_block),
+                     u64::from(random_bits_per_block),
+                     bits_per_block.into(),
+                 );
+@@ -796,14 +812,18 @@ where
+         prf_re_randomization_context: &PrfReRandomizationContext,
+         streams: &CudaStreams,
+     ) -> crate::Result<()> {
+-        let prf_seed = prf_seed.into_bytes();
++        let VersionedOprfSeed {
++            seed: prf_seed,
++            version,
++        } = prf_seed.into_versioned_bytes();
+         let prf_seed = prf_seed.as_ref();
+ 
+         let num_blocks = result.d_blocks.lwe_ciphertext_count().0 as u64;
+ 
+         let prf_random_bits_rle_bytes = self.generate_multiblocks_oblivious_pseudo_random(
+             result,
+             prf_seed,
++            version,
+             num_blocks,
+             
+```
+
+---
+
+### Incident Patch 2: `390a39af` (2026-12-17)
+**Commit Message**: feat(gpu): legacy shift (#4394)
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer.h` (modified, +16/-0)
+```diff
+@@ -281,6 +281,22 @@ void cuda_shift_and_rotate_64_inplace_async(
+ void cleanup_cuda_shift_and_rotate_64_inplace(CudaStreamsFFI streams,
+                                               int8_t **mem_ptr_void);
+ 
++uint64_t scratch_cuda_legacy_shift_64_inplace_async(
++    CudaStreamsFFI streams, int8_t **mem_ptr,
++    CudaLweBootstrapKeyParamsFFI bsk_params,
++    CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
++    uint32_t message_modulus, uint32_t carry_modulus,
++    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory);
++
++void cuda_legacy_shift_64_inplace_async(CudaStreamsFFI streams,
++                                        CudaRadixCiphertextFFI *lwe_array,
++                                        CudaRadixCiphertextFFI const *lwe_shift,
++                                        int8_t *mem_ptr, void *const *bsks,
++                                        void *const *ksks);
++
++void cleanup_cuda_legacy_shift_64_inplace(CudaStreamsFFI streams,
++                                          int8_t **mem_ptr_void);
++
+ uint64_t scratch_cuda_integer_comparison_64_async(
+     CudaStreamsFFI streams, int8_t **mem_ptr,
+     CudaLweBootstrapKeyParamsFFI bsk_params,
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/legacy_shift.h` (added, +181/-0)
+```diff
+@@ -0,0 +1,181 @@
++#pragma once
++#include "integer_utilities.h"
++
++/// @brief Buffers and LUTs of the shift by an encrypted amount of TFHE-rs 1.6:
++/// a bit-level barrel shifter that reads the low ceil(log2(bit width)) bits of
++/// the amount, so an amount at or above the bit width wraps instead of
++/// clearing the value. Left and right shifts, signed or not, allocate the same
++/// memory: the shift type only selects the rotation direction and the padding.
++template <typename Torus> struct int_legacy_shift_buffer {
++  int_radix_params params;
++  /// @brief LEFT_SHIFT or RIGHT_SHIFT.
++  SHIFT_OR_ROTATE_TYPE shift_type;
++  /// @brief Whether a right shift pads with the sign bit.
++  bool is_signed;
++
++  /// @brief The value being shifted, exploded into one ciphertext per bit.
++  CudaRadixCiphertextFFI *tmp_bits;
++  /// @brief The amount's low bits, one per barrel round, each already aligned
++  /// on the mux control position.
++  CudaRadixCiphertextFFI *tmp_shift_bits;
++  /// @brief Destination of a round's bit rotation, which is not in-place.
++  CudaRadixCiphertextFFI *tmp_rotated;
++  /// @brief Bits of the value after each round.
++  CudaRadixCiphertextFFI *tmp_input_bits_a;
++  /// @brief Copy of the bits at the start of a round, the source of its
++  /// rotation.
++  CudaRadixCiphertextFFI *tmp_input_bits_b;
++  /// @brief The mux inputs of a round, control bit and both candidates packed
++  /// in one block per bit.
++  CudaRadixCiphertextFFI *tmp_mux_inputs;
++
++  /// @brief Extracts the bits of the value.
++  int_bit_extract_luts_buffer<Torus> *bit_extract_luts;
++  /// @brief Extracts the bits of the amount at bit position 2, where the mux
++  /// reads its control bit.
++  int_bit_extract_luts_buffer<Torus> *bit_extract_luts_with_offset_2;
++  /// @brief Selects, per bit, the rotated or the unrotated candidate.
++  int_radix_lut<Torus> *mux_lut;
++  /// @brief Brings the rebuilt blocks back to empty carries.
++  int_radix_lut<Torus> *cleaning_lut;
++
++  bool gpu_memory_allocated;
++
++  int_legacy_shift_buffer(CudaStreams streams, SHIFT_OR_ROTATE_TYPE shift_type,
++                          bool is_signed, int_radix_params params,
++                          uint32_t num_radix_blocks, bool allocate_gpu_memory,
++                          uint64_t &size_tracker) {
++    if (shift_type != LEFT_SHIFT && shift_type != RIGHT_SHIFT)
++      PANIC("Cuda error: the legacy shift only supports shifts")
++    this->shift_type = shift_type;
++    this->is_signed = is_signed;
++    this->params = params;
++    gpu_memory_allocated = allocate_gpu_memory;
++
++    uint32_t bits_per_block = std::log2(params.message_modulus);
++    uint32_t total_nb_bits =
++        std::log2(params.message_modulus) * num_radix_blocks;
++    uint32_t max_num_bits_that_tell_shift = std::log2(total_nb_bits);
++
++    auto is_power_of_two = [](uint32_t n) {
++      return (n > 0) && ((n & (n - 1)) == 0);
++    };
++
++    if (!is_power_of_two(total_nb_bits))
++      max_num_bits_that_tell_shift += 1;
++
++    bit_extract_luts = new int_bit_extract_luts_buffer<Torus>(
++        streams, params, bits_per_block, num_radix_blocks, allocate_gpu_memory,
++        size_tracker);
++    bit_extract_luts_with_offset_2 = new int_bit_extract_luts_buffer<Torus>(
++        streams, params, bits_per_block, 2, num_radix_blocks,
++        allocate_gpu_memory, size_tracker);
++
++    mux_lut = new int_radix_lut<Torus>(streams, params, 1,
++                                       bits_per_block * num_radix_blocks,
++                                       allocate_gpu_memory, size_tracker);
++    cleaning_lut =
++        new int_radix_lut<Torus>(streams, params, 1, num_radix_blocks,
++                                 allocate_gpu_memory, size_tracker);
++
++    tmp_bits = new CudaRadixCiphertextFFI;
++    create_zero_radix_ciphertext_async<Torus>(
++        streams.stream(0), streams.gpu_index(0), tmp_bits,
++        bits_per_block * num_radix_blocks, params.big_lwe_dimension,
++        size_tracker, allocate_gpu_memory);
++
++    tmp_shift_bits = new CudaRadixCiphertextFFI;
++    create_zero_radix_ciphertext_async<Torus>(
++        streams.stream(0), streams.gpu_index(0), tmp_shift_bits,
++        max_num_bits_that_tell_shift * num_radix_blocks,
++        params.big_lwe_dimension, size_tracker, allocate_gpu_memory);
++
++    tmp_rotated = new CudaRadixCiphertextFFI;
++    create_zero_radix_ciphertext_async<Torus>(
++        streams.stream(0), streams.gpu_index(0), tmp_rotated,
++        bits_per_block * num_radix_blocks, params.big_lwe_dimension,
++        size_tracker, allocate_gpu_memory);
++
++    tmp_input_bits_a = new CudaRadixCiphertextFFI;
++    create_zero_radix_ciphertext_async<Torus>(
++        streams.stream(0), streams.gpu_index(0), tmp_input_bits_a,
++        bits_per_block * num_radix_blocks, params.big_lwe_dimension,
++        size_tracker, allocate_gpu_memory);
++
++    tmp_input_bits_b = new CudaRadixCiphertextFFI;
++    create_zero_radix_ciphertext_async<Torus>(
++        streams.stream(0), streams.gpu_index(0), tmp_i
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/legacy_shift.cu` (added, +44/-0)
+```diff
+@@ -0,0 +1,44 @@
++#include "legacy_shift.cuh"
++
++uint64_t scratch_cuda_legacy_shift_64_inplace_async(
++    CudaStreamsFFI streams, int8_t **mem_ptr,
++    CudaLweBootstrapKeyParamsFFI bsk_params,
++    CudaLweKeyswitchKeyParamsFFI ksk_params, uint32_t num_blocks,
++    uint32_t message_modulus, uint32_t carry_modulus,
++    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory) {
++  int_radix_params params(bsk_params, ksk_params, message_modulus,
++                          carry_modulus);
++
++  return scratch_cuda_legacy_shift<uint64_t>(
++      CudaStreams(streams), (int_legacy_shift_buffer<uint64_t> **)mem_ptr,
++      num_blocks, params, shift_type, is_signed, allocate_gpu_memory);
++}
++
++/// @brief Shifts lwe_array in place by the encrypted amount lwe_shift, by the
++/// amount modulo the next power of two of the bit width (TFHE-rs 1.6 behavior).
++/// @param streams Streams the computation runs on.
++/// @param lwe_array Value to shift, replaced by the result.
++/// @param lwe_shift Amount, with as many blocks as lwe_array.
++/// @param mem_ptr Scratch buffer from
++/// scratch_cuda_legacy_shift_64_inplace_async.
++/// @param bsks Bootstrapping keys, one per GPU.
++/// @param ksks Keyswitch keys, one per GPU.
++void cuda_legacy_shift_64_inplace_async(CudaStreamsFFI streams,
++                                        CudaRadixCiphertextFFI *lwe_array,
++                                        CudaRadixCiphertextFFI const *lwe_shift,
++                                        int8_t *mem_ptr, void *const *bsks,
++                                        void *const *ksks) {
++  host_legacy_shift_inplace<uint64_t>(
++      CudaStreams(streams), lwe_array, lwe_shift,
++      (int_legacy_shift_buffer<uint64_t> *)mem_ptr, bsks, (uint64_t **)(ksks));
++}
++
++void cleanup_cuda_legacy_shift_64_inplace(CudaStreamsFFI streams,
++                                          int8_t **mem_ptr_void) {
++  int_legacy_shift_buffer<uint64_t> *mem_ptr =
++      (int_legacy_shift_buffer<uint64_t> *)(*mem_ptr_void);
++
++  mem_ptr->release(CudaStreams(streams));
++  delete mem_ptr;
++  *mem_ptr_void = nullptr;
++}
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/src/integer/legacy_shift.cuh` (added, +197/-0)
 ```diff
 @@ -0,0 +1,197 @@
-+#!/usr/bin/env python3
-+"""Correctly rounded twiddle tables of the FFT16x16x4.
++#ifndef CUDA_INTEGER_LEGACY_SHIFT_CUH
++#define CUDA_INTEGER_LEGACY_SHIFT_CUH
 +
-+Every value is cos or sin of 2*pi*f for a rational f, reduced exactly to the first octant
-+(fractions), evaluated by its series in 70-digit decimal arithmetic and rounded once to the
-+nearest double (float(str), which is correctly rounded).
++#include "device.h"
++#include "integer/integer.cuh"
++#include "integer/integer_utilities.h"
++#include "integer/legacy_shift.h"
++#include "integer/scalar_mul.cuh"
 +
-+Rewrites, in place, under backends/tfhe-cuda-backend/cuda:
-+  src/fft/fft16x16x4_twiddles.cuh   tw_1024[15][64] and twisting_twiddles[513], and adds
-+                                    tw_1024_folded[15 * 64] after tw_1024 (or rewrites it);
-+  src/fft/fft16x16x4.cuh            the cos_c / sin_c literals of fft16x16x4_w64;
-+  tests_and_benchmarks/include/fft16x16x4_cpu_reference.h
-+                                    its copy of those literals, COS_C / SIN_C.
++template <typename Torus>
++__host__ uint64_t scratch_cuda_legacy_shift(
++    CudaStreams streams, int_legacy_shift_buffer<Torus> **mem_ptr,
++    uint32_t num_radix_blocks, int_radix_params params,
++    SHIFT_OR_ROTATE_TYPE shift_type, bool is_signed, bool allocate_gpu_memory) {
++  uint64_t size_tracker = 0;
++  *mem_ptr = new int_legacy_shift_buffer<Torus>(
++      streams, shift_type, is_signed, params, num_radix_blocks,
++      allocate_gpu_memory, size_tracker);
++  return size_tracker;
++}
 +
-+Usage (from any directory):
-+  python3 scripts/gpu/gen_fft16x16x4_twiddles.py
-+"""
-+import re
-+from decimal import Decimal, getcontext
-+from fractions import Fraction
-+from pathlib import Path
++/// @brief Shifts lwe_array in place by the encrypted amount lwe_shift, by the
++/// amount modulo the next power of two of the bit width (TFHE-rs 1.6 behavior).
++/// @tparam Torus Integer type of the ciphertexts.
++/// @tparam KSTorus Integer type of the keyswitch keys.
++/// @param streams Streams the computation runs on.
++/// @param lwe_array Value to shift, replaced by the result.
++/// @param lwe_shift Amount, with as many blocks as lwe_array.
++/// @param mem Scratch buffer, which holds the shift direction and signedness.
++/// @param bsks Bootstrapping keys, one per GPU.
++/// @param ksks Keyswitch keys, one per GPU.
++template <typename Torus, typename KSTorus>
++__host__ void host_legacy_shift_inplace(CudaStreams streams,
++                                        CudaRadixCiphertextFFI *lwe_array,
++                                        CudaRadixCiphertextFFI const *lwe_shift,
++                                        int_legacy_shift_buffer<Torus> *mem,
++                                        void *const *bsks,
++                                        KSTorus *const *ksks) {
++  cuda_set_device(streams.gpu_index(0));
 +
-+CUDA_DIR = Path(__file__).resolve().parents[2] / "backends" / "tfhe-cuda-backend" / "cuda"
++  if (lwe_array->num_radix_blocks != lwe_shift->num_radix_blocks)
++    PANIC("Cuda error: lwe_shift and lwe_array num radix blocks must be "
++          "the same")
 +
-+getcontext().prec = 70
-+PI = Decimal(
-+    "3.14159265358979323846264338327950288419716939937510582097494459230781640628620899862803"
-+)
-+EPS = Decimal("1e-68")
++  if (lwe_array->lwe_dimension != lwe_shift->lwe_dimension)
++    PANIC("Cuda error: lwe_shift and lwe_array lwe_dimension must be "
++          "the same")
 +
++  auto num_radix_blocks = lwe_array->num_radix_blocks;
 +
-+def series(x):
-+    """cos and sin of x, |x| <= pi/4."""
-+    x2 = x * x
-+    c = s = Decimal(0)
-+    tc, ts = Decimal(1), x
-+    n = 0
-+    while abs(tc) > EPS or abs(ts) > EPS:
-+        c += tc
-+        s += ts
-+        tc = -tc * x2 / ((2 * n + 1) * (2 * n + 2))
-+        ts = -ts * x2 / ((2 * n + 2) * (2 * n + 3))
-+        n += 1
-+    return c, s
++  uint32_t bits_per_block = log2_int(mem->params.message_modulus);
++  uint32_t total_nb_bits = bits_per_block * num_radix_blocks;
++  if (total_nb_bits == 0)
++    return;
 +
++  auto big_lwe_dimension = mem->params.big_lwe_dimension;
 +
-+def cis_turns(f):
-+    """(cos 2*pi*f, sin 2*pi*f) as correctly rounded doubles, f a Fraction."""
-+    f = f - (f.numerator // f.denominator)  # into [0, 1)
-+    q = int(f * 4)
-+    r = f - Fraction(q, 4)
-+    swap = r > Fraction(1, 8)
-+    if swap:
-+        r = Fraction(1, 4) - r
-+    c, s = series(2 * PI * r.numerator / r.denominator)
-+    if swap:
-+        c, s = s, c
-+    for _ in range(q):
-+        c, s = -s, c
-+    return float(c), float(s)
++  if (lwe_array->lwe_dimension != big_lwe_dimension)
++    PANIC("Cuda error: lwe_shift lwe_dimension must be equal to "
++          "big_lwe_dimension")
 +
++  // Extract all bits
++  auto bits = mem->tmp_bits;
++  extract_n_bits<Torus>(streams, bits, lwe_array, bsks, ksks,
++                        num_radix_blocks * bits_per_block, num_radix_blocks,
++                        mem->bit_extract_luts);
 +
-+def hexd(x):
-+    return float.hex(x)
++  // Extract shift bits
++  auto shift_bits = mem->tmp_shift_bits;
++  auto is_power_of_two = [](uint32_t n) {
++    return (n > 0) && ((n & (n - 1)) == 0);
++  };
 +
++  // This effectively means, that if the block parameters
++  // give a total_nb_bits that is not a power of two,
++  // then the behaviour of shifting won't be the same
++  // if shift >= total_nb_bits compared to when total_nb_bits
++  // is a power of two, as will 'capture' more bits in `shift_bits`
++  uint32_t max_num_bits_that_tell_shift = log2_int(total_nb_bits);
++  if (!is_power_of_two(total_nb_bits))
++    max_num_bits_that_tell_shift += 1;
++  // Extracts bits and put them in the bit index 2 (=> bit number 3)
++  // so that it is already aligned to the correct position of the cmux input
++  // and we reduce noise growth
++  extract_n_bits<Torus>(streams, shift_bits, lwe_shift, bsks, ksks,
++                        max_num_bits_that_tell_shift, num_radix_blocks,
++                        mem->bit_extract_luts_with_offset_2);
 +
-+def hexd_full_width(x):
-+    """hexd with a zero written as wide as the other values, so clang-format keeps the
-+    literal arrays three values a line."""
-+    return hexd(x).replace("0x0.0p+0", "0x0.0000000000000p+0")
++  // If signed, do an "arithmetic shift" by padding with the sign bit
++  CudaRadixCiphertextFFI last_bit;
++  as_radix_ciphertext_slice<Torus>(&last_bit, bits, (total_nb_bits - 1),
++                                   total_nb_bits);
 +
++  // Apply op
++  auto rotated_input = mem->tmp_rotated;
++  auto input_bits_a = mem->tmp_input_bits_a;
++  auto input_bits_b = mem->tmp_input_bits_b;
++  auto mux_lut = mem->mux_lut;
++  auto mux_inputs = mem->tmp_mux_inputs;
 +
-+def entry(z):
-+    return "{%s, %s}" % (hexd(z[0]), hexd(z[1]))
++  copy_radix_ciphertext_async<Torus>(streams.stream(0), streams.gpu_index(0),
++                                     input_bits_a, bits);
++  for (int d = 0; d < max_num_bits_that_tell_shift; d++) {
++    CudaRadixCiphertextFFI shift_bit;
++    as_radix_ciphertext_slice<Torus>(&shift_bit, shift_bits, d, d + 1);
 +
-+
-+def tw_1024():
-+    return [[cis_turns(Fraction(-k * t, 1024)) for t in range(64)] for k in range(1, 16)]
-+
-+
-+def tw_1024_folded():
-+    # tw_1024[k-1][t] * conj(psi^t) = exp(-2*pi*i*k*t/1024) * exp(+2*pi*i*t/4096)
-+    return [[cis_turns(Fraction(-(4 * k - 1) * t, 4096)) for t in range(64)] for k in range(1, 16)]
-+
-+
-+def twisting():
-+    return [cis_turns(Fraction(-k, 4096)) for k in range(513)]
-+
-+
-+def w64():
-+    return [cis_turns(Fraction(c, 64)) for c in range(16)]
-+
-+
-+def rows_2d(name, rows, qualifiers):
-+    out = ["%s double2 %s[15][64] = {" % (qualifiers, name)]
-+    for k, row in enumerate(rows, start=1):
-+        out.append("    // k = %d  (row %d)" % (k, k - 1))
-+        out.append("    {")
-+        out += ["        %s," % entry(z) for z in row]
-+        out.append("    },")
-+    out.append("};")
-+    return "\n".join(out)
-+
-+
-+def main():
-+    tw_path = CUDA_DIR / "src" / "fft" / "fft16x16x4_twiddles.cuh"
-+    fft_path = CUDA_DIR / "src" / "fft" / "fft16x16x4.cuh"
-+    text = open(tw_path).read()
-+
-+    # tw_1024
-+    head = "__device__ __constant__ double2 tw_1024[15][64] = {"
-+    start = text.index(head)
-+    end = text.index("#else", start)
-+    text = text[:start] + rows_2d("tw_1024", tw_1024(), "__device__ __constant__") + "\n" + text[end:]
-+
-+    # tw_1024_folded, after the extern declaration of tw_1024
-+    marker = "extern __device__ __constant__ double2 tw_1024[15][64];\n#endif\n"
-+    folded_flat = [z for row in tw_1024_folded() for z in row]
-+    if "tw_1024_folded" not in text:
-+        block = [
-+            "",
-+            "// tw_1024_folded[64*(k-1) + tid]",
-+            "//     = tw_1024[k-1][tid] * conj(twisting_twiddles[tid])",
-+            "//     = exp(-2*pi*i * (4*k - 1) * tid / 4096), k=1..15, tid=0..63,",
-+            "// correctly rounded: the first-stage twiddle rows with the negacyclic twist",
-+            "// folded in, copied as they are to shared memory. Multiplying the two tables",
-+            "// at run time would add a rounding to the errors of both. Global memory: each",
-+            "// block reads the table once, the threads of a warp 32 different entries,",
-+            "// which constant memory would serialize.",
-+            "#ifdef FFT16X16X4_TWIDDLES_INSTANTIATE",
-+            "__device__ double2 tw_1024_folded[15 * 64] = {",
-+        ]
-+        block += ["    %s," % entry(z) for z in folded_flat]
-+        block += ["};", "#else", "extern __device__ double2 tw_1024_folded[15 * 64];", "#endif", ""]
-+        pos = text.index(marker) + len(marker)
-+        text = text[:pos] + "\n"
++    copy_radix_ciphertext_async<Torus>(streams.stream(0), streams.gpu_index(0),
++                                       input_bits_b, input_bits_a);
++    auto rotations = 1 << d;
++    switch (mem->shift_type) {
++    case LEFT_SHIFT:
++      // rotate right as the blocks are from LSB to MSB
++      if (input_bits_
 ```
 
-**File**: `tfhe/src/core_crypto/gpu/algorithms/test/pbs_golden/mod.rs` (modified, +2/-0)
+**File**: `backends/tfhe-cuda-backend/src/bindings.rs` (modified, +30/-0)
 ```diff
-@@ -996,6 +996,8 @@ fn generate_pbs_golden() {
-          // core_crypto::gpu::algorithms::test::pbs_golden. Do not edit by hand.\n",
+@@ -874,6 +874,36 @@ unsafe extern "C" {
+         mem_ptr_void: *mut *mut i8,
      );
-     contents += &format_golden_const("CLASSICAL_EXPECTED", &classical);
-+    // Only read by the tests gated on the same feature
-+    contents += "#[cfg(feature = \"gpu-experimental-pbs\")]\n";
-     contents += &format_golden_const("MULTI_BIT_GROUP_4_EXPECTED", &multi_bit);
+ }
++unsafe extern "C" {
++    pub fn scratch_cuda_legacy_shift_64_inplace_async(
++        streams: CudaStreamsFFI,
++        mem_ptr: *mut *mut i8,
++        bsk_params: CudaLweBootstrapKeyParamsFFI,
++        ksk_params: CudaLweKeyswitchKeyParamsFFI,
++        num_blocks: u32,
++        message_modulus: u32,
++        carry_modulus: u32,
++        shift_type: SHIFT_OR_ROTATE_TYPE,
++        is_signed: bool,
++        allocate_gpu_memory: bool,
++    ) -> u64;
++}
++unsafe extern "C" {
++    pub fn cuda_legacy_shift_64_inplace_async(
++        streams: CudaStreamsFFI,
++        lwe_array: *mut CudaRadixCiphertextFFI,
++        lwe_shift: *const CudaRadixCiphertextFFI,
++        mem_ptr: *mut i8,
++        bsks: *const *mut ffi::c_void,
++        ksks: *const *mut ffi::c_void,
++    );
++}
++unsafe extern "C" {
++    pub fn cleanup_cuda_legacy_shift_64_inplace(
++        streams: CudaStreamsFFI,
++        mem_ptr_void: *mut *mut i8,
++    );
++}
+ unsafe extern "C" {
+     pub fn scratch_cuda_integer_comparison_64_async(
+         streams: CudaStreamsFFI,
+```
+
+**File**: `scripts/gpu/check_scratch_cleanup.py` (modified, +8/-8)
+```diff
+@@ -53,29 +53,29 @@
+ # ---------------------------------------------------------------------------
  
-     // Normalize to a single trailing newline so the generated file is
+ # Bindings parsed from bindings.rs
+-EXPECTED_SCRATCH_COUNT = 87
++EXPECTED_SCRATCH_COUNT = 88
+ 
+ # Cuda operation functions
+-EXPECTED_CUDA_COUNT = 127
++EXPECTED_CUDA_COUNT = 128
+ 
+ # Cleanup functions
+-EXPECTED_CLEANUP_COUNT = 87
++EXPECTED_CLEANUP_COUNT = 88
+ 
+ # Check 3: Rust call-site scanning
+ # Number of functions in ffi.rs files
+-EXPECTED_CHECK3_RUST_FNS = 154
++EXPECTED_CHECK3_RUST_FNS = 156
+ # Number of functions in ffi.rs files that
+-EXPECTED_CHECK3_ASYNC_CUDA_CALLS = 109
++EXPECTED_CHECK3_ASYNC_CUDA_CALLS = 110
+ 
+ # Number of instances of Rust calls to the scratch/cuda/cleanup in a
+ # triplet sequence.
+-EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 136
++EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 138
+ 
+ # Check 5: Rust async-caller scanning
+-EXPECTED_CHECK5_ASYNC_CALLERS = 147
++EXPECTED_CHECK5_ASYNC_CALLERS = 149
+ 
+ # Check 6: Rust cleanup-caller scanning
+-EXPECTED_CHECK6_CLEANUP_CALLERS = 133
++EXPECTED_CHECK6_CLEANUP_CALLERS = 135
+ 
+ 
+ def check_paths_exist():
+```
+
+**File**: `tfhe/src/high_level_api/integers/legacy_shift.rs` (modified, +140/-4)
+```diff
+@@ -3,6 +3,8 @@ use crate::core_crypto::prelude::{CastFrom, UnsignedNumeric};
+ use crate::high_level_api::global_state::with_internal_keys;
+ use crate::high_level_api::keys::InternalServerKey;
+ use crate::high_level_api::traits::LegacyShift;
++#[cfg(feature = "gpu")]
++use crate::high_level_api::traits::{LegacyLeftShiftSizeOnGpu, LegacyRightShiftSizeOnGpu};
+ use crate::ReRandomizationMetadata;
+ use std::ops::Rem;
+ 
+@@ -22,7 +24,19 @@ where
+                 Self::from_cpu(result, key.tag.clone(), ReRandomizationMetadata::default())
+             }
+             #[cfg(feature = "gpu")]
+-            InternalServerKey::Cuda(_) => panic!("CUDA does not support legacy shifts yet"),
++            InternalServerKey::Cuda(cuda_key) => {
++                let streams = &cuda_key.streams;
++                let result = cuda_key.pbs_key().legacy_shift().scalar_left_shift(
++                    &*self.on_gpu(streams),
++                    amount,
++                    streams,
++                );
++                Self::from_gpu(
++                    result,
++                    cuda_key.tag.clone(),
++                    ReRandomizationMetadata::default(),
++                )
++            }
+             #[cfg(feature = "hpu")]
+             InternalServerKey::Hpu(_) => panic!("HPU does not support legacy shifts yet"),
+         })
+@@ -38,7 +52,19 @@ where
+                 Self::from_cpu(result, key.tag.clone(), ReRandomizationMetadata::default())
+             }
+             #[cfg(feature = "gpu")]
+-            InternalServerKey::Cuda(_) => panic!("CUDA does not support legacy shifts yet"),
++            InternalServerKey::Cuda(cuda_key) => {
++                let streams = &cuda_key.streams;
++                let result = cuda_key.pbs_key().legacy_shift().scalar_right_shift(
++                    &*self.on_gpu(streams),
++                    amount,
++                    streams,
++                );
++                Self::from_gpu(
++                    result,
++                    cuda_key.tag.clone(),
++                    ReRandomizationMetadata::default(),
++                )
++            }
+             #[cfg(feature = "hpu")]
+             InternalServerKey::Hpu(_) => panic!("HPU does not support legacy shifts yet"),
+         })
+@@ -56,7 +82,19 @@ impl<T: FheIntegerType, Id: FheUintId> LegacyShift<&FheUint<Id>> for T {
+                 Self::from_cpu(result, key.tag.clone(), ReRandomizationMetadata::default())
+             }
+             #[cfg(feature = "gpu")]
+-            InternalServerKey::Cuda(_) => panic!("CUDA does not support legacy shifts yet"),
++            InternalServerKey::Cuda(cuda_key) => {
++                let streams = &cuda_key.streams;
++                let result = cuda_key.pbs_key().legacy_shift().left_shift(
++                    &*self.on_gpu(streams),
++                    &amount.on_gpu(streams),
++                    streams,
++                );
++                Self::from_gpu(
++                    result,
++                    cuda_key.tag.clone(),
++                    ReRandomizationMetadata::default(),
++                )
++            }
+             #[cfg(feature = "hpu")]
+             InternalServerKey::Hpu(_) => panic!("HPU does not support legacy shifts yet"),
+         })
+@@ -72,7 +110,19 @@ impl<T: FheIntegerType, Id: FheUintId> LegacyShift<&FheUint<Id>> for T {
+                 Self::from_cpu(result, key.tag.clone(), ReRandomizationMetadata::default())
+             }
+             #[cfg(feature = "gpu")]
+-            InternalServerKey::Cuda(_) => panic!("CUDA does not support legacy shifts yet"),
++            InternalServerKey::Cuda(cuda_key) => {
++                let streams = &cuda_key.streams;
++                let result = cuda_key.pbs_key().legacy_shift().right_shift(
++                    &*self.on_gpu(streams),
++                    &amount.on_gpu(streams),
++                    streams,
++                );
++                Self::from_gpu(
++                    result,
++                    cuda_key.tag.clone(),
++                    ReRandomizationMetadata::default(),
++                )
++            }
+             #[cfg(feature = "hpu")]
+             InternalServerKey::Hpu(_) => panic!("HPU does not support legacy shifts yet"),
+         })
+@@ -88,3 +138,89 @@ impl<T: FheIntegerType, Id: FheUintId> LegacyShift<FheUint<Id>> for T {
+         self.legacy_right_shift(&amount)
+     }
+ }
++
++#[cfg(feature = "gpu")]
++impl<T, S> LegacyLeftShiftSizeOnGpu<S> for T
++where
++    T: FheIntegerType,
++    S: UnsignedNumeric + CastFrom<u64> + Rem<Output = S>,
++    u64: CastFrom<S>,
++{
++    fn get_legacy_left_shift_size_on_gpu(&self, _amount: S) -> u64 {
++        with_internal_keys(|key| {
++            if let InternalServerKey::Cuda(cuda_key) = key {
++                let streams = &cuda_key.streams;
++                cuda_key
++                    .pbs_key()
++                    .legacy_shift()
++                    .get_scalar_left_shift_size_on_gpu(&*self.on_gpu(streams), streams)
++            } else {
++                0
++         
+```
+
+**File**: `tfhe/src/high_level_api/integers/unsigned/tests/cpu.rs` (modified, +4/-39)
+```diff
+@@ -714,59 +714,24 @@ fn test_scalar_shift_rotate_big_int_amount_type() {
+ #[test]
+ fn legacy_shifts_alongside_saturating_shifts() {
+     let cks = setup_cpu(Some(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128));
+-    let positive = FheUint8::encrypt(19u8, &cks);
+-    let negative = FheInt8::encrypt(-19i8, &cks);
+-    let amount = FheUint16::encrypt(9u16, &cks);
+-
+-    let left: u8 = (&positive << &amount).decrypt(&cks);
+-    let right: i8 = (&negative >> 9u8).decrypt(&cks);
+-    assert_eq!((left, right), (0, -1));
+-
+-    let left: u8 = positive.legacy_left_shift(&amount).decrypt(&cks);
+-    let right: i8 = negative.legacy_right_shift(9u8).decrypt(&cks);
+-    assert_eq!((left, right), (38, -10));
+-
+-    let left: i8 = negative.legacy_left_shift(8u8).decrypt(&cks);
+-    let right: u8 = positive.legacy_right_shift(amount).decrypt(&cks);
+-    assert_eq!((left, right), (-19, 9));
++    super::test_case_legacy_shifts_alongside_saturating_shifts(&cks);
+ }
+ 
+ #[test]
+ fn legacy_shifts_wrap_at_the_bit_width() {
+     let cks = setup_cpu(Some(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128));
+-    let positive = FheUint8::encrypt(19u8, &cks);
+-    let negative = FheInt8::encrypt(-19i8, &cks);
+-
+-    for (amount, expected_left, expected_right) in [(7u8, 128u8, -1i8), (8, 19, -19), (9, 38, -10)]
+-    {
+-        let encrypted = FheUint8::encrypt(amount, &cks);
+-        let scalar_left: u8 = positive.legacy_left_shift(amount).decrypt(&cks);
+-        let encrypted_left: u8 = positive.legacy_left_shift(&encrypted).decrypt(&cks);
+-        let scalar_right: i8 = negative.legacy_right_shift(amount).decrypt(&cks);
+-        let encrypted_right: i8 = negative.legacy_right_shift(&encrypted).decrypt(&cks);
+-        assert_eq!(
+-            (scalar_left, encrypted_left),
+-            (expected_left, expected_left)
+-        );
+-        assert_eq!(
+-            (scalar_right, encrypted_right),
+-            (expected_right, expected_right)
+-        );
+-    }
++    super::test_case_legacy_shifts_wrap_at_the_bit_width(&cks);
+ }
+ 
+ #[test]
+ fn legacy_scalar_shift_reduces_the_full_amount() {
+     let cks = setup_cpu(Some(PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128));
+-    let one = crate::FheUint160::encrypt(U256::from(1u64), &cks);
+-    let amount = (U256::from(1u64) << 255u32) + U256::from(3u64);
+-    let shifted: U256 = one.legacy_left_shift(amount).decrypt(&cks);
+-    assert_eq!(shifted, U256::from(1u64) << 131u32);
++    super::test_case_legacy_scalar_shift_reduces_the_full_amount(&cks);
+ }
+ 
+ #[test]
+ #[should_panic(expected = "legacy shift requires 2 message bits and 2 carry bits")]
+ fn legacy_shift_rejects_non_2_2_parameters() {
+     let cks = setup_cpu(Some(TEST_PARAM_MESSAGE_1_CARRY_1_KS_PBS_GAUSSIAN_2M128));
+-    let _ = FheUint8::encrypt(19u8, &cks).legacy_left_shift(1u8);
++    super::test_case_legacy_shift_rejects_non_2_2_parameters(&cks);
+ }
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4398** (closed): chore(gpu): test nebius fast tests (@agnesLeroy)
+- **PR #4394** (2026-12-17): feat(gpu): legacy shift (@agnesLeroy)
 - **PR #4393** (2026-12-17): Legacy shift (@tmontaigu)
 - **PR #4391** (2026-12-16): chore(gpu): modify script for async bindings (@agnesLeroy)
+- **PR #4389** (2026-12-17): feat: add backward compatibility for the oprf (@nsarlin-zama)
 - **PR #4388** (2026-12-16): fix(gpu): skip mempool setup on devices without memory pool support (@pdroalves)
-- **PR #4387** (2026-12-17): fix(gpu): correctly rounded FFT16x16x4 twiddles (@BourgerieQuentin)
-- **PR #4386** (2026-12-15): chore: fix main c_api build (@tmontaigu)
 
 ---
 
@@ -2338,67 +3027,35 @@ tables.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gpu): correctly rounded FFT16x16x4 twiddles
+## X. add backward compatibility for the oprf
 
 **RULE**:
-When implementing operations in `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tfhe-benchmark/benches/shortint/oprf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9eae8f07`: gpu): correctly rounded FFT16x16x4 twiddles. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fe726d77`: add backward compatibility for the oprf. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/src/fft/fft16x16x4.cuh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe-benchmark/benches/shortint/oprf.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Like tw_1024 and twisting_twiddles, the values are the correctly rounded
-// cos and sin of the exact angle 2*pi*c/64 (gen_fft16x16x4_twiddles.py), so
-// cos(pi/4) == sin(pi/4). The CPU reference holds the same literals (COS_C
-// and SIN_C in fft16x16x4_cpu_reference.h); the generator rewrites both.
-      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c8p-1, 0x1.e2b5d3806f63bp-2,
-      0x1.87de2a6aea963p-2, 0x1.294062ed59f06p-2, 0x1.8f8b83c69a60bp-3,
-      0x1.917a6bc29b42cp-4,
-      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60bp-3,
-      0x1.294062ed59f06p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bcdp-1,
-      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb1p-1,
-      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddap-1, 0x1.f6297cff75cb0p-1,
-      0x1.fd88da3d12526p-1,
-// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`, from
-// the correctly rounded tw_1024_folded (multiplying the two tables here would
-// add a rounding to the errors of both); row 0 (conj(psi^tid)) is read into a
-// register by the caller.
-  for (int idx = linear_tid; idx < 15 * 64; idx += 128)
-    smem_tw[idx]
+            _ = black_box(
+                oprf_sk
+                    .generate_oblivious_pseudo_random_bits_chunks(Seed(0), &[2], sks)
+                    .unwrap(),
+            );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Like tw_1024 and twisting_twiddles, the values are cos and sin of the
-// double-rounded angle 2*pi*c/64 as libm returns them, so cos(pi/4) and
-// sin(pi/4) differ by 1 ulp (..bcd vs ..bcc) rather than being equal. The CPU
-// reference and the golden data share the convention; keep it when editing.
-      0x1.44cf325091dd6p-1, 0x1.1c73b39ae68c9p-1, 0x1.e2b5d3806f63ep-2,
-      0x1.87de2a6aea964p-2, 0x1.294062ed59f05p-2, 0x1.8f8b83c69a60dp-3,
-      0x1.917a6bc29b438p-4,
-      0x0.0000000000000p+0, 0x1.917a6bc29b42cp-4, 0x1.8f8b83c69a60ap-3,
-      0x1.294062ed59f05p-2, 0x1.87de2a6aea963p-2, 0x1.e2b5d3806f63bp-2,
-      0x1.1c73b39ae68c8p-1, 0x1.44cf325091dd6p-1, 0x1.6a09e667f3bccp-1,
-      0x1.8bc806b151741p-1, 0x1.a9b66290ea1a3p-1, 0x1.c38b2f180bdb0p-1,
-      0x1.d906bcf328d46p-1, 0x1.e9f4156c62ddbp-1, 0x1.f6297cff75cb0p-1,
-      0x1.fd88da3d12525p-1,
-// Loads rows 1..15 of tw_1024 times conj(psi^tid) at the start of `smem`;
-// row 0 (conj(psi^tid)) is read into a register by the caller.
-  for (int idx = linear_tid; idx < 15 * 64; idx += 128) {
-    const int lane = idx & 63;
-    smem_tw[idx] = tw_1024[idx >> 6][lane] * conjugate(twisting_twiddles[lane]);
-  }
+            _ = black_box(oprf_sk.generate_oblivious_pseudo_random_bits_chunks(Seed(0), &[2], sks));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9eae8f07` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fe726d77` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

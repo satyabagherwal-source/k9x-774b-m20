@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T20:25:49.106Z",
+  "updated_at": "2026-12-17T20:41:12.166Z",
   "stats": {
-    "total_discovered": 19806,
-    "approved_pending_harvest": 18844,
+    "total_discovered": 19809,
+    "approved_pending_harvest": 18847,
     "harvested_count": 0,
     "rejected_count": 962,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18801,
+      "COMMUNITY_AND_EXPERT": 18804,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -429028,6 +429028,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md",
         "fileName": "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md"
+      }
+    },
+    "SRC-577161C30AEA": {
+      "id": "SRC-577161C30AEA",
+      "url": "https://cyclonedx.org/",
+      "title": "https://cyclonedx.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T20:41:08.564Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-A6AA57F2E74A": {
+      "id": "SRC-A6AA57F2E74A",
+      "url": "https://github.com/meshtastic/Meshtastic-Apple/issues/2327",
+      "title": "https://github.com/meshtastic/Meshtastic-Apple/issues/2327",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T20:41:11.855Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-80A7FD029E05": {
+      "id": "SRC-80A7FD029E05",
+      "url": "https://github.com/meshtastic/Meshtastic-Apple/pull/2329",
+      "title": "https://github.com/meshtastic/Meshtastic-Apple/pull/2329",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T20:41:12.166Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
+        "fileName": "meshtastic-meshtastic-android-learnings.md"
       }
     }
   }

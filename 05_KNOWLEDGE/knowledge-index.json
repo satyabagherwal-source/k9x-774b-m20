@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T20:25:54.826Z",
+  "last_updated": "2026-12-17T20:41:13.624Z",
   "total_verified_learnings": 9349,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37431,
+  "total_items": 37439,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214132,8 +214132,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "1f4dbcf1",
-      "content_hash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
+      "source_version": "fe726d77",
+      "content_hash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -214386,6 +214386,11 @@
           "number": 14602,
           "title": "correctly rounded FFT16x16x4 twiddles",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14662,
+          "title": "add backward compatibility for the oprf",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214393,7 +214398,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T13:13:35.966Z",
+      "verified_at": "2026-12-17T20:41:03.084Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214435,10 +214440,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1f4dbcf1",
-      "content_hash": "9756c29f36dffe133d9a93a5d84fa79a3e3007003d3906ac558ed18b86879126",
+      "source_version": "fe726d77",
+      "content_hash": "e3f78c01c0da21162be2cbd1abb5563d3e2ed179af2cb1e6530dbbb3a629d5cb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T13:13:37.316Z"
+      "persisted_at": "2026-12-17T20:41:04.578Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -214447,10 +214452,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1f4dbcf1",
-      "content_hash": "32d93cb1723ea8e471c0937ed5b3835fb27d073f6a60abfda831cebba32a9d97",
+      "source_version": "fe726d77",
+      "content_hash": "083b7f374fb00fffec420788fd75902ec1d0e349579086561fb25803cc5dfc17",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T13:13:37.782Z"
+      "persisted_at": "2026-12-17T20:41:05.090Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -261337,8 +261342,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "a91bc0fd",
-      "content_hash": "0dcb2ccc7ad8bbb6c0fdf5c5f45cc5a4bf45ab2f04cc5a58d1da9af99e8f9dae",
+      "source_version": "8e0e5ed6",
+      "content_hash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -261411,6 +261416,11 @@
           "number": 13718,
           "title": "average NowCast PM2.5 by clock hour, as EPA does",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14661,
+          "title": "a stale ACK timeout no longer fails a resent message",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261418,7 +261428,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:21:07.786Z",
+      "verified_at": "2026-12-17T20:40:58.605Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261524,10 +261534,10 @@
       "relative_path": "08_VERIFICATION/meshtastic-meshtastic-android-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic/Meshtastic-Android",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "b3edc6d5",
-      "content_hash": "a056105d5fc987311586581feaec1bc20256956d3b868be33756646cdd38b1ad",
+      "source_version": "8e0e5ed6",
+      "content_hash": "d92d10b7921bc6c2a06e1d08878478b02f64663d7d36be62d953e0f8de89195a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:57:35.358Z"
+      "persisted_at": "2026-12-17T20:41:00.681Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core",
@@ -261549,9 +261559,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f6dd4870f680dee1f0f68c993fb163433df32e1e208bc0cad070f7f1a17ebca",
+      "content_hash": "63090dfedfc09a76c406948a7e4139d69fdafb65b7172f9a0c9ca40df3a57743",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T15:57:48.989Z"
+      "persisted_at": "2026-12-17T20:41:13.624Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -317768,8 +317778,8 @@
       "slug": "xevrion-hatchzip",
       "platform": "github",
       "source_url": "https://github.com/xevrion/hatchzip",
-      "source_version": "a4ed382d",
-      "content_hash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
+      "source_version": "d1bf0a25",
+      "content_hash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
       "dossier_path": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
       "promoted_rules": [
@@ -317867,6 +317877,11 @@
           "number": 14308,
           "title": "count APFS's extra blocks on large files and the run's own files in the s",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14660,
+          "title": "refuse zstd snapshot counters a decoder would overflow",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -317874,7 +317889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:16:14.574Z",
+      "verified_at": "2026-12-17T20:40:53.139Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317928,10 +317943,10 @@
       "relative_path": "08_VERIFICATION/xevrion-hatchzip-verification-protocol-empirical-defect-shield-for-xevrion-hatch.md",
       "title": "Verification Protocol: Empirical Defect Shield for xevrion/hatchzip",
       "repository": "xevrion/hatchzip",
-      "source_version": "a4ed382d",
-      "content_hash": "efb2394432babb84a45531eb6e511f0ca5c33c809deb40a10da9b746000a447e",
+      "source_version": "d1bf0a25",
+      "content_hash": "a3a4e22df63d24312800a80a9d4c48353cd0ad0cc86e77af287a0cbfc280d646",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:16:15.883Z"
+      "persisted_at": "2026-12-17T20:40:55.253Z"
     },
     "rule-9378": {
       "learning_id": "rule-9378",
@@ -317991,9 +318006,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xevrion-hatchzip-learnings",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "44c20bd767fc62007bd8d94dc3c80534481ea2d656600b725718f4ebf1c5b26e",
+      "content_hash": "b1f68b11dbd6c4f9cd109a38bf0dc93377024b394ec36fb1b82905d3fc26a0a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:16:19.883Z"
+      "persisted_at": "2026-12-17T20:41:10.087Z"
     },
     "rule-9379": {
       "learning_id": "rule-9379",
@@ -342217,10 +342232,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "repository": "xevrion/hatchzip",
-      "source_version": "a4ed382d",
-      "content_hash": "8a21f06e33b1ae118cfa352c9f259e49054dfcfc00e5e441b6d0410e9855690a",
+      "source_version": "d1bf0a25",
+      "content_hash": "c2565f3e9a45e0b2234763d1712f555e2d1f820d0b59d170c062765bffbae899",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:16:15.616Z"
+      "persisted_at": "2026-12-17T20:40:54.708Z"
     },
     "rule-9921": {
       "learning_id": "rule-9921",
@@ -342268,9 +342283,9 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "repository": "xevrion-hatchzip-learnings",
       "source_version": "HEAD",
-      "content_hash": "10681cc312ec3ab323dac5f35a2429ff47a7510d532418d3983f14f5e534f869",
+      "content_hash": "85db53134e5a7cc8b80470683f03a4c3cdca0cbf1597e9610e801e2adc082f73",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T04:16:19.608Z"
+      "persisted_at": "2026-12-17T20:41:09.654Z"
     },
     "rule-9922": {
       "learning_id": "rule-9922",
@@ -343869,10 +343884,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "a91bc0fd",
-      "content_hash": "40950e08c65c36c6b4ebd59539fa4d2f51f365dbc0180072fa220af15e527909",
+      "source_version": "8e0e5ed6",
+      "content_hash": "1d0464ecd753ccbf8e9cba0b79b09575c30928e7105144fd53eac157a080faf1",
       "domain_letter": "B",
-      "persisted_at": "2026-12-14T12:21:08.813Z"
+      "persisted_at": "2026-12-17T20:41:00.198Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -343918,9 +343933,9 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e27e6749dac14a28352d1fb8778acabe0cd41371061f3ca4bf2719be0fb4f7b",
+      "content_hash": "c23f3dbe975723802602622da24db701e52372c31a30faf4a86b6daa7867fe3c",
       "domain_letter": "B",
-      "persisted_at": "2026-12-14T12:25:11.721Z"
+      "persisted_at": "2026-12-17T20:41:13.193Z"
     },
     "rule-9963": {
       "learning_id": "rule-9963",
@@ -351204,7 +351219,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-air",
       "source_version": "hf-inclusionai-ling-3.2-air",
-      "content_hash": "0f4a444397aa880f3f60f16e2bfd835060e16a23335f5511954e4cb2be928dce",
+      "content_hash": "eadf961d5f5652bfdf0ebbf05ff46ec7a44359a7e45d8c81a7fbfeb46eab038f",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md",
       "promoted_rules": [],
@@ -351213,7 +351228,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:33:12.853Z",
+      "verified_at": "2026-12-17T20:40:49.437Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -351230,9 +351245,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.2-air Core Invariants",
       "repository": "inclusionAI/Ling-3.2-air",
       "source_version": "hf-inclusionai-ling-3.2-air",
-      "content_hash": "02f320aff5176b59ae46ebbe5b9371f6ae3554c2a1c937fcbcb444f57ab3f82d",
+      "content_hash": "5435cbace24c24463c095ad6aa74e3e8e69c167ee65ea705a63f5da1ba7d3bd2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:33:13.610Z"
+      "persisted_at": "2026-12-17T20:40:50.484Z"
     },
     "rule-10130": {
       "learning_id": "rule-10130",
@@ -351280,9 +351295,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.2-air-learnings Core Invariants",
       "repository": "hf-inclusionai-ling-3.2-air-learnings",
       "source_version": "HEAD",
-      "content_hash": "d187721961922546bb3ee379d3ff471e38ff5d91e7ce8773df4720bb3c30e3d2",
+      "content_hash": "f3c313b79949dedffd03e834d4b04d4d83a11afcf45ab7146a79ac71dda28dd1",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:33:29.579Z"
+      "persisted_at": "2026-12-17T20:41:11.032Z"
     },
     "candidate_directive-connect-bound-per-joiner-native-setups-decide-udp-when-there-is-no-room": {
       "item_id": "candidate_directive-connect-bound-per-joiner-native-setups-decide-udp-when-there-is-no-room",
@@ -524687,6 +524702,108 @@
       "content_hash": "491caa8af95fa16568df3e2242c7951745be23d91eb9cc4f179f2525d6f77882",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T20:25:54.101Z"
+    },
+    "rule-14660": {
+      "learning_id": "rule-14660",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14660,
+      "title": "refuse zstd snapshot counters a decoder would overflow",
+      "source_url": "https://github.com/xevrion/hatchzip",
+      "source_version": "d1bf0a25",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:40:53.139Z"
+    },
+    "candidate_directive-refuse-zstd-snapshot-counters-a-decoder-would-overflow": {
+      "item_id": "candidate_directive-refuse-zstd-snapshot-counters-a-decoder-would-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XQK7-refuse-zstd-snapshot-counters-a-decoder-would-overflow.md",
+      "title": "refuse zstd snapshot counters a decoder would overflow",
+      "repository": "xevrion/hatchzip",
+      "source_version": "d1bf0a25",
+      "content_hash": "e12080ecdc7b5b8b6b6c1213057eed0734ed07bc4b1795699dcc25eda427af10",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T20:40:54.201Z"
+    },
+    "rule-14661": {
+      "learning_id": "rule-14661",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14661,
+      "title": "a stale ACK timeout no longer fails a resent message",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "8e0e5ed6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:40:58.605Z"
+    },
+    "candidate_directive-a-stale-ack-timeout-no-longer-fails-a-resent-message": {
+      "item_id": "candidate_directive-a-stale-ack-timeout-no-longer-fails-a-resent-message",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XUTB-a-stale-ack-timeout-no-longer-fails-a-resent-message.md",
+      "title": "a stale ACK timeout no longer fails a resent message",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "8e0e5ed6",
+      "content_hash": "09b989ead26a9b1b69100cc57ccbea64da17dc9207ba968a8cdbb6679bec22c0",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T20:40:59.713Z"
+    },
+    "rule-14662": {
+      "learning_id": "rule-14662",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14662,
+      "title": "add backward compatibility for the oprf",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "fe726d77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:41:03.084Z"
+    },
+    "candidate_directive-add-backward-compatibility-for-the-oprf": {
+      "item_id": "candidate_directive-add-backward-compatibility-for-the-oprf",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XY6I-add-backward-compatibility-for-the-oprf.md",
+      "title": "add backward compatibility for the oprf",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "fe726d77",
+      "content_hash": "ead2418d7262d73db1a027b2a5122d5ab34d7b6de2a5b7167973f0a9ae08f862",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:41:04.076Z"
+    },
+    "candidate_directive-vendor-refuse-zstd-snapshot-counters-a-decoder-would-overflow": {
+      "item_id": "candidate_directive-vendor-refuse-zstd-snapshot-counters-a-decoder-would-overflow",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y246-vendor-refuse-zstd-snapshot-counters-a-decoder-would-overflow.md",
+      "title": "vendor): refuse zstd snapshot counters a decoder would overflow",
+      "repository": "xevrion-hatchzip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "308bd3f306fb250c611201d14ca61a2c53a764312036ad051376f11a16dd9cb9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T20:41:09.176Z"
+    },
+    "candidate_directive-messaging-a-stale-ack-timeout-no-longer-fails-a-resent-message": {
+      "item_id": "candidate_directive-messaging-a-stale-ack-timeout-no-longer-fails-a-resent-message",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Y4UC-messaging-a-stale-ack-timeout-no-longer-fails-a-resent-message.md",
+      "title": "messaging): a stale ACK timeout no longer fails a resent message",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "987f856591b95403be5dcadfde01de86db617e7987d75fb3d3c5c5e20628597a",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T20:41:12.709Z"
     }
   },
   "ai-builder-brain": {

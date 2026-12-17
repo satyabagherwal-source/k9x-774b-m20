@@ -4,24 +4,24 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "a4ed382d",
+  "source_version": "d1bf0a25",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T04:16:15.331Z",
+  "timestamp": "2026-12-17T20:40:54.200Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `a4ed382d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T04:16:15.331Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `d1bf0a25`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:40:54.200Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from xevrion/hatchzip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:16:03.676Z  
+> **Harvest Timestamp**: 2026-12-17T20:40:51.425Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3776 stars
+- **Stars / Engagement**: 3823 stars
 
 ---
 
@@ -1737,1083 +1737,817 @@ fn drive() -> Result<&'static str> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4ed382d` (2026-12-15)
-**Commit Message**: fix(core): count APFS's extra blocks on large files and the run's own files in the space plan (#726)
+### Incident Patch 1: `5e0f169a` (2026-12-16)
+**Commit Message**: fix(vendor): refuse zstd snapshot counters a decoder would overflow (#755)
 
-* fix(core): count APFS's extra blocks on large files and the run's own files in the space plan
+The zstd_restore fuzz target (run 49824016190) restored a snapshot whose input counter was 256 short of u64::MAX, and the next block header's += panicked. A snapshot file may be damaged or planted, so restore now holds every counter to what its blocks could have made: at most 2^40 blocks, the input read no more than those blocks and the frame header, the output no more than those blocks and no more than the header's content size when it names one. A repeat offset past the window is refused too. The finding is kept as a fuzz seed and a unit test, with one for each counter.
 
-On a disk with exactly the planned space free, a ZIP of large files
-could stop short of its last file (#715). Two parts of the plan were
-short:
-
-- APFS keeps extra blocks past the data of files over 128 MiB written
-  several at a time, up to 14.25 MiB a file, for the rest of the run.
-  On APFS each such file now counts 20 MiB more: the most measured plus
-  one 2 MiB step, rounded up. Other file systems were not measured and
-  count nothing more.
-- The run's own files: the journal and its temporary copy were not
-  counted, and the saved tail counted its bytes, not its blocks. They
-  now count in whole blocks with their records, with the folder list,
-  and the journal has room for every link it will list.
-
-large_files_plan.rs extracts eight 256 MiB files on a 3 GB APFS image
-with exactly the planned space; without the extra 20 MiB it failed
-3 of 3 runs, 44 to 87 MB short.
-
-* fix(core): pass the plan's allocation to the new BCJ2 cost test; say which tight runs finished
-
-* fix(core): count 
-
-**File**: `crates/cli/src/main.rs` (modified, +5/-0)
+**File**: `crates/core/src/archive/zstd_snapshot_tests.rs` (modified, +59/-0)
 ```diff
-@@ -3119,6 +3119,10 @@ fn extract(
-             } else if keep && !opts.keep {
-                 say!("This extraction was started with --keep-archive; the archive is kept.");
-             }
-+            // Planned with room in the journal for damaged entries.
-+            if opts.skip_damaged {
-+                job.plan_skipping_damaged();
-+            }
-             let (fits, short) =
-                 report_short(&job, &journal.output, Some(&journal), keep_free, keep)?;
-             if !fits {
-@@ -3176,6 +3180,7 @@ fn extract(
-             }
-             if opts.skip_damaged {
-                 session::check_skip_damaged(&job, &out, !found.is_empty())?;
-+                job.plan_skipping_damaged();
-             }
-             if !report(&job, &out, None, keep_free, opts.keep)? {
-                 return no_space;
-```
-
-**File**: `crates/cli/tests/formats.rs` (modified, +3/-1)
-```diff
-@@ -522,7 +522,9 @@ fn tar_links_before_their_targets_count_at_the_target_size() {
-             .lines()
-             .find(|l| l.contains("standard extraction needs"))
-             .unwrap_or_else(|| panic!("{stdout}"));
--        assert!(needs.ends_with(" 2.0 MB"), "{name}: {needs}");
-+        // Two copies of the 1 MB file, not one, and the run's own files,
-+        // about 0.2 MB: the journal, with room for a resume point, twice.
-+        assert!(needs.ends_with(" 2.2 MB"), "{name}: {needs}");
+@@ -466,3 +466,62 @@ fn refuses_tables_no_block_could_leave() {
+         assert!(why.contains("Huffman"), "{why}");
      }
  }
++
++/// Counters a snapshot from a damaged or planted file names are held to
++/// what its blocks could have made, so a restored decoder never overflows
++/// one: the fuzz finding had an input counter 256 short of `u64::MAX`,
++/// which the next block header pushed past it.
++#[test]
++fn refuses_counters_a_decoder_would_overflow() {
++    let (snap, rest) = one_point();
++    let header = usize::from(snap[4]);
++    let counters = 5 + header;
++    let refused = |at: usize, value: u64| {
++        let mut bad = snap.clone();
++        bad[at..at + 8].copy_from_slice(&value.to_le_bytes());
++        FrameDecoder::restore(&bad, 1 << 27)
++            .err()
++            .map(|e| e.to_string())
++    };
++    // Blocks, input read and output, each near the top of its range.
++    for (at, value) in [
++        (counters, u64::MAX),
++        (counters, 1 << 41),
++        (counters + 8, u64::MAX - 0xff),
++        (counters + 8, 1 << 50),
++        (counters + 16, u64::MAX),
++    ] {
++        let why = refused(at, value).unwrap_or_else(|| panic!("{at}: {value} restored"));
++        assert!(why.contains("counters"), "{why}");
++    }
++    // A repeat offset past the frame's window.
++    let mut bad = snap.clone();
++    bad[counters + 24..counters + 28].copy_from_slice(&u32::MAX.to_le_bytes());
++    let why = FrameDecoder::restore(&bad, 1 << 27)
++        .err()
++        .unwrap()
++        .to_string();
++    assert!(why.contains("past its window"), "{why}");
++    // The snapshot itself still restores and decodes on.
++    let mut d = FrameDecoder::restore(&snap, 1 << 27).unwrap();
++    decode_rest(&mut d, &mut &rest[..]);
++}
++
++/// The fuzz target's finding, run as the target runs it: the snapshot is
++/// refused, or the decoder restored from it fails, and nothing panics.
++#[test]
++fn the_overflowing_fuzz_input_is_refused() {
++    let data = include_bytes!("../../../../fuzz/corpus/zstd_restore/overflowing-input-counter");
++    let len = u32::from_le_bytes(data[..4].try_into().unwrap()) as usize;
++    let (snapshot, mut stream) = data[4..].split_at(len);
++    if let Ok(mut d) = FrameDecoder::restore(snapshot, 1 << 20) {
++        while !d.is_finished()
++            && d.decode_blocks(&mut stream, BlockDecodingStrategy::UptoBlocks(1))
++                .is_ok()
++        {
++            let mut sink = Vec::new();
++            read_out(&mut d, &mut sink);
++        }
++    }
++    assert!(FrameDecoder::restore(snapshot, 1 << 20).is_err());
++}
+```
+
+**File**: `fuzz/README.md` (modified, +1/-1)
+```diff
+@@ -68,4 +68,4 @@ These keep the fuzzer from reporting a slow or large archive as a finding:
+ 
+ The seeds in `corpus/` are small archives of 16 KiB at most. The codec samples come from `crates/cli/tests/fixtures/codecs`, and the RAR seeds are single volumes from `crates/cli/tests/fixtures/rar`. The rest were written by Python 3.14's `zipfile`, `tarfile` and `zlib` modules, Info-ZIP 3.0, 7-Zip 25.01 (with uncompressed headers, so mutations reach the header parser rather than an LZMA stream around it), GNU tar 1.35 and pigz 2.8. `sevenz/lzma2-resets.7z` is from 7-Zip 26.05 (`-mhc=off -m0=lzma2:d=64k:c=64k -mmt=4`), which makes its one block restart the dictionary every 64 KiB of output.
+ 
+-The `tarxz`, `tarzst` and `tarbz2` seeds all hold `tar/gnutar.tar`, whole or cut in two at byte 3584, compressed by xz 5.8.4, zstd and pzstd 1.6.0 and bzip2 1.0.8. The xz seeds cover one block (`-T1`), 2 KiB blocks with and without sizes in their headers (`-T2` and `-T1` with `--block-size=2048`), each check type, the x86 BCJ and delta filters, and two streams with and without padding. The zstd seeds cover one frame, two frames, frames without a checksum, frames compressed from a pipe so the header names a window instead of a content size, `pzstd`'s skippable frame and a skippable frame at the end. `tarbz2/streams.tar.bz2` is an empty stream and one stream per half; the two `false-magic` seeds come from `crates/cli/tests/fixtures/tarbz2`. The `salvage` seeds, from Python 3.15's `zipfile`, are a whole ZIP with a folder, a stored and two deflated entries, the same ZIP cut at two thirds before its central directory, entries with ZIP64 local headers, and entries written with data descriptors. `sniff` has one seed of each under a name without an extension. The `names` seeds are names written in each encoding detection chooses from, CP437 names with accented letters, and a mix of those. The `journal` seeds were left by `hatchzip extract` stopped at a crash point (`HATCHZIP_CRASH_AT`, two entries a batch) on a small ZIP from Python 3.15's `zipfile`: after a batch was journaled, with and without `--keep-archive`, once every entry was out and only the folders were left, and after a batch of a ZIP whose names are CP932. The `xz` seeds, from xz 5.8.4 over the output of `seq 1 2000`, are one block (`-T1`), 2 KiB blocks (`--block-size=2048`), those two as streams each followed by stream padding, and the one-block file with a byte of its CRC-64 flipped. The `lzma2_restore` seeds were written by lzma-rust2 0.26.0's `Lzma2Writer` (4 KiB dictionary): two streams of word-like text joined where the first one's end byte was, each with a snapshot taken at the join, once with `lc=0 lp=0 pb=0` and once with `lc=1 lp=1 pb=2` and enough text before the join for the dictionary to wrap; and `continued`, 2 MiB of zeros and a short tail, with the snapshot taken where the first chunk ends at LZMA2's 2 MiB limit, so the next chunk (`0x80`) decodes with the restored probabilities and dictionary rather than resetting them. The `zstd_restore` seeds are frames from the zstd crate (libzstd 1.5) with a 1 KiB window, so every block is 1 KiB at most, each with a snapshot taken by the patched ruzstd a few blocks in: 12 KB of word-like text at levels 1 and 19, whose blocks reuse the previous block's Huffman table and sequence tables, and 40 KB of text, random bytes and zeros at level 3, with an RLE block.
++The `tarxz`, `tarzst` and `tarbz2` seeds all hold `tar/gnutar.tar`, whole or cut in two at byte 3584, compressed by xz 5.8.4, zstd and pzstd 1.6.0 and bzip2 1.0.8. The xz seeds cover one block (`-T1`), 2 KiB blocks with and without sizes in their headers (`-T2` and `-T1` with `--block-size=2048`), each check type, the x86 BCJ and delta filters, and two streams with and without padding. The zstd seeds cover one frame, two frames, frames without a checksum, frames compressed from a pipe so the header names a window instead of a content size, `pzstd`'s skippable frame and a skippable frame at the end. `tarbz2/streams.tar.bz2` is an empty stream and one stream per half; the two `false-magic` seeds come from `crates/cli/tests/fixtures/tarbz2`. The `salvage` seeds, from Python 3.15's `zipfile`, are a whole ZIP with a folder, a stored and two deflated entries, the same ZIP cut at two thirds before its central directory, entries with ZIP64 local headers, and entries written with data descriptors. `sniff` has one seed of each under a name without an extension. The `names` seeds are names written in each encoding detection chooses from, CP437 names with accented letters, and a mix of those. The `journal` seeds were left by `hatchzip extract` stopped at a crash point (`HATCHZIP_CRASH_AT`, two entries a batch) on a small ZIP from Python 3.15's `zipfile`: after a batch was journaled, with and without `--keep-archive`, once every entry was out and only the folders were left, and after a batch of a ZIP whose names are CP932. The `xz` seeds, from xz 5.8.4 over the output of `se
+```
+
+**File**: `vendor/ruzstd/HATCHZIP.md` (modified, +7/-5)
+```diff
+@@ -23,11 +23,13 @@ zstd frame") has the design and the measurements.
+   A snapshot is taken only once everything past the window is read out, so
+   the window held is the output not yet handed out. `restore` checks
+   everything it reads (the header parses and names no dictionary, the window
+-  is within the limit it is given, the counters fit together, no repeat
+-  offset is 0, each FSE table has an accuracy log from 5 to its maximum and
+-  probabilities of -1 or more that sum to its size, the Huffman table has at
+-  most 255 weights and builds, RLE symbols are in range, the window held is
+-  no larger than the window) and returns an error, never panics.
++  is within the limit it is given, the counters fit together and stay far
++  from overflowing (at most 2^40 blocks, the input and output no more than
++  those blocks could hold, the output no more than the header's content
++  size), no repeat offset is 0 or past the window, each FSE table has an
++  accuracy log from 5 to its maximum and probabilities of -1 or more that
++  sum to its size, the Huffman table has at most 255 weights and builds, RLE
++  symbols are in range, the window held is no larger than the window) and returns an error, never panics.
+ - `src/decoding/frame_decoder.rs`: a `failed` flag, set when `reset`,
+   `decode_blocks` or `decode_from_to` returns an error, so no snapshot is
+   taken from a decoder left part way into a block. Those three moved
+```
+
+**File**: `vendor/ruzstd/hatchzip.patch` (modified, +40/-20)
+```diff
+@@ -1,5 +1,5 @@
+ diff --git a/Cargo.toml b/Cargo.toml
+-index ab3290d9..015374ee 100644
++index ab3290d..015374e 100644
+ --- a/Cargo.toml
+ +++ b/Cargo.toml
+ @@ -15,7 +15,10 @@ rust-version = "1.87"
+@@ -16,7 +16,7 @@ index ab3290d9..015374ee 100644
+      "dict_tests/*",
+ diff --git a/build.rs b/build.rs
+ new file mode 100644
+-index 00000000..db79df03
++index 0000000..db79df0
+ --- /dev/null
+ +++ b/build.rs
+ @@ -0,0 +1,7 @@
+@@ -28,7 +28,7 @@ index 00000000..db79df03
+ +    println!("cargo::metadata=api=1");
+ +}
+ diff --git a/src/decoding/decode_buffer.rs b/src/decoding/decode_buffer.rs
+-index 0b70aecb..08185a70 100644
++index 0b70aec..08185a7 100644
+ --- a/src/decoding/decode_buffer.rs
+ +++ b/src/decoding/decode_buffer.rs
+ @@ -461,3 +461,23 @@ mod tests {
+@@ -56,7 +56,7 @@ index 0b70aecb..08185a70 100644
+ +    }
+ +}
+ diff --git a/src/decoding/frame_decoder.rs b/src/decoding/frame_decoder.rs
+-index a39adea5..a064af96 100644
++index a39adea..a064af9 100644
+ --- a/src/decoding/frame_decoder.rs
+ +++ b/src/decoding/frame_decoder.rs
+ @@ -14,6 +14,9 @@ use alloc::collections::BTreeMap;
+@@ -179,10 +179,10 @@ index a39adea5..a064af96 100644
+          let bytes_read_at_start = match &self.state {
+ diff --git a/src/decoding/frame_decoder/snapshot.rs b/src/decoding/frame_decoder/snapshot.rs
+ new file mode 100644
+-index 00000000..b2deca82
++index 0000000..1f855ab
+ --- /dev/null
+ +++ b/src/decoding/frame_decoder/snapshot.rs
+-@@ -0,0 +1,253 @@
++@@ -0,0 +1,273 @@
+ +//! HatchZip: saving a frame decoder between two blocks and restoring it.
+ +//!
+ +//! Between two blocks, everything the rest of a frame needs is the frame
+@@ -380,29 +380,49 @@ index 00000000..b2deca82
+ +        let blocks = src.u64().ok_or(SHORT)?;
+ +        let bytes_read = src.u64().ok_or(SHORT)?;
+ +        let total = src.u64().ok_or(SHORT)?;
+-+        // What every block adds: a 3-byte header, at most a full block of
+-+        // output.
+-+        let consistent = usize::try_from(blocks).is_ok()
+-+            && blocks
+-+                .checked_mul(3)
+-+                .and_then(|h| h.checked_add(header_len as u64))
+-+                .is_some_and(|least| bytes_read >= least)
+-+            && blocks
+-+                .checked_mul(u64::from(MAX_BLOCK_SIZE))
+-+                .is_some_and(|most| total <= most);
+++        // The snapshot is read from a file that may be damaged or planted,
+++        // and the decoder adds to these counters with plain `+=`: each is
+++        // held to what the blocks before the point could have made, and the
+++        // blocks to far fewer than would let any of them overflow (2^40
+++        // blocks are 128 PiB of output), so a restored decoder fails on bad
+++        // data instead of panicking or wrapping.
+++        //
+++        // What every block adds: a 3-byte header and at most a full block of
+++        // input (a raw block's bytes, or a compressed block's), and at most
+++        // a full block of output.
+++        let max_blocks = (1u64 << 40).min(usize::MAX as u64 / 2);
+++        let block_in = 3 + u64::from(MAX_BLOCK_SIZE);
+++        let consistent = blocks <= max_blocks
+++            && bytes_read >= blocks * 3 + header_len as u64
+++            && bytes_read <= blocks * block_in + header_len as u64
+++            && total <= blocks * u64::from(MAX_BLOCK_SIZE);
+ +        if !consistent {
+ +            return Err(bad("holds counters that do not fit together"));
+ +        }
+++        // Nor more output than the header says the frame holds, when it says.
+++        let fcs_named = state
+++            .frame_header
+++            .descriptor
+++            .frame_content_size_bytes()
+++            .is_ok_and(|n| n > 0);
+++        if fcs_named && total > state.frame_header.frame_content_size() {
+++            return Err(bad("holds more output than its frame header allows"));
+++        }
+ +        state.block_counter = blocks as usize;
+ +        state.bytes_read_counter = bytes_read;
+ +
+ +        let sc = &mut state.decoder_scratch;
+ +        for o in sc.offset_hist.iter_mut() {
+ +            *o = src.u32().ok_or(SHORT)?;
+-+            // Offsets are never 0: a sequence that makes one fails.
+++            // Offsets are never 0: a sequence that makes one fails. Nor
+++            // past the window, which the format forbids (the starting 1, 4
+++            // and 8 aside, for a frame with a window smaller than 8).
+ +            if *o == 0 {
+ +                return Err(bad("holds a repeat offset of 0"));
+ +            }
+++            if u64::from(*o) > window.max(8) {
+++                return Err(bad("holds a repeat offset past its window"));
+++            }
+ +        }
+ +        sc.huf
+ +            .table
+@@ -437,7 +457,7 @@ index 00000000..b2deca82
+ +    }
+ +}
+ diff --git a/src/decoding/mod.rs b/src/decoding/mod.rs
+-index 80de77af..14016721 100644
++index 80de77a..1401672 100644
+ --- a/src/decoding/mod.rs
+ +++ b/src/decoding/mod.rs
+ @@ -1,11 +1,13 @@
+@@ -456,7 +476,7 @@ index 80de77af..14016721 100644
+  
+  pub(crate) mod block_deco
+```
+
+**File**: `vendor/ruzstd/src/decoding/frame_decoder/snapshot.rs` (modified, +31/-11)
+```diff
+@@ -195,29 +195,49 @@ impl FrameDecoder {
+         let blocks = src.u64().ok_or(SHORT)?;
+         let bytes_read = src.u64().ok_or(SHORT)?;
+         let total = src.u64().ok_or(SHORT)?;
+-        // What every block adds: a 3-byte header, at most a full block of
+-        // output.
+-        let consistent = usize::try_from(blocks).is_ok()
+-            && blocks
+-                .checked_mul(3)
+-                .and_then(|h| h.checked_add(header_len as u64))
+-                .is_some_and(|least| bytes_read >= least)
+-            && blocks
+-                .checked_mul(u64::from(MAX_BLOCK_SIZE))
+-                .is_some_and(|most| total <= most);
++        // The snapshot is read from a file that may be damaged or planted,
++        // and the decoder adds to these counters with plain `+=`: each is
++        // held to what the blocks before the point could have made, and the
++        // blocks to far fewer than would let any of them overflow (2^40
++        // blocks are 128 PiB of output), so a restored decoder fails on bad
++        // data instead of panicking or wrapping.
++        //
++        // What every block adds: a 3-byte header and at most a full block of
++        // input (a raw block's bytes, or a compressed block's), and at most
++        // a full block of output.
++        let max_blocks = (1u64 << 40).min(usize::MAX as u64 / 2);
++        let block_in = 3 + u64::from(MAX_BLOCK_SIZE);
++        let consistent = blocks <= max_blocks
++            && bytes_read >= blocks * 3 + header_len as u64
++            && bytes_read <= blocks * block_in + header_len as u64
++            && total <= blocks * u64::from(MAX_BLOCK_SIZE);
+         if !consistent {
+             return Err(bad("holds counters that do not fit together"));
+         }
++        // Nor more output than the header says the frame holds, when it says.
++        let fcs_named = state
++            .frame_header
++            .descriptor
++            .frame_content_size_bytes()
++            .is_ok_and(|n| n > 0);
++        if fcs_named && total > state.frame_header.frame_content_size() {
++            return Err(bad("holds more output than its frame header allows"));
++        }
+         state.block_counter = blocks as usize;
+         state.bytes_read_counter = bytes_read;
+ 
+         let sc = &mut state.decoder_scratch;
+         for o in sc.offset_hist.iter_mut() {
+             *o = src.u32().ok_or(SHORT)?;
+-            // Offsets are never 0: a sequence that makes one fails.
++            // Offsets are never 0: a sequence that makes one fails. Nor
++            // past the window, which the format forbids (the starting 1, 4
++            // and 8 aside, for a frame with a window smaller than 8).
+             if *o == 0 {
+                 return Err(bad("holds a repeat offset of 0"));
+             }
++            if u64::from(*o) > window.max(8) {
++                return Err(bad("holds a repeat offset past its window"));
++            }
+         }
+         sc.huf
+             .table
+```
+
+---
+
+### Incident Patch 2: `4d9da52d` (2026-12-17)
+**Commit Message**: feat(gui): show what's new after an update and remind when the version is old (#744)
+
+* feat(gui): show what's new after an update and remind when the version is old
+
+The first start of a newer version opens a small window with that
+version's highlights, taken from CHANGELOG.md at build time, and a button
+for the full release notes. A first install shows nothing.
+
+A build 60 days past its source date (SOURCE_DATE_EPOCH or the last
+commit, never the build clock) shows one line on the start screen, at
+most once every 14 days, with Check for updates. Microsoft Store, Flatpak
+and Snap installs update themselves and never show it.
+
+Check for updates shows the update command, with a copy button, for
+Chocolatey, Homebrew cask, Flatpak and Snap installs. winget can't be told
+from a manual setup install and still opens the setup.
+
+Both notices have a switch in Settings > General. Nothing is fetched.
+
+* fix(gui): tighten update notice detection and docs
+
+Flatpak and Snap now need their own app id and snap name, not just the
+variables, which another sandboxed app's terminal passes on. The source
+date only comes from HatchZip's own checkout. A reminder time saved in the
+future counts as never 
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -22,6 +22,7 @@ When a version is tagged, the release workflow publishes its section below as th
+ - **Site: a `security.txt`** at `/.well-known/security.txt`. (#688)
+ - **Android: extract RAR archives,** single files and volume sets, with passwords. (#677)
+ - **Android: extract several archives in a queue,** picked together or shared together. (#699, #717)
++- **App: What's new after an update, and a reminder when the version is old.** The first start of a newer version shows its highlights from the release notes built into the app, never on a first install. A build 60 days old or more says so on the start screen at most once every 14 days, except in Microsoft Store, Flatpak and Snap installs, which update themselves. Help > Check for updates shows the update command for Chocolatey, Homebrew cask, Flatpak and Snap installs. Nothing is fetched; Settings turns both notices off.
+ 
+ ### Changed
  
 ```
 
-**File**: `crates/cli/tests/large_files_plan.rs` (added, +270/-0)
+**File**: `README.md` (modified, +3/-1)
 ```diff
-@@ -0,0 +1,270 @@
-+//! A run given exactly the space its plan asks for finishes (#715). APFS
-+//! keeps blocks past the data of large files written several at a time, up
-+//! to 14.25 MiB a file, for as long as the run lasts, and the plan once left
-+//! them out: on this test's disk image, with 1 MiB to spare over the plan
-+//! and without the allowance, 7 of 8 runs stopped short of the last file,
-+//! by 29 to 74 MB. The plan's own files beside the archive (journal, saved
-+//! index) were left out too, which stopped every run by 8.1 KB, and a
-+//! `.tar.gz` kept whole by 46.1 KB: each of its resume points holds the last
-+//! 32 KiB of output, as 64 KiB of hex, in the journal. Only macOS makes the
-+//! disk image; elsewhere the tests have nothing to run on.
+@@ -202,7 +202,9 @@ brew upgrade xevrion/tap/hatchzip        # command line
+ brew upgrade --cask xevrion/tap/hatchzip # app
+ ```
+ 
+-winget and Chocolatey install the same setup as a manual install, so the app cannot tell them apart and opens the setup too.
++winget and Chocolatey install the same setup as a manual install. The app recognizes a Chocolatey install by the package folder Chocolatey keeps, and a Homebrew cask by its Caskroom folder; for those, and for Flatpak and Snap installs, **Check for updates** shows the command that updates it, with a button that copies it. A winget install leaves nothing the app can see, so it opens the setup like a manual install.
 +
-+mod common;
++After an update, the first start shows a short **What's new** window with the main changes of the new version, from the release notes built into the app, and a button for the full release notes. It does not appear on a first install. When the version running is 60 days old or more, the start screen shows one line saying how old it is, with **Check for updates**, at most once every 14 days. Installs from the Microsoft Store, Flatpak and Snap update themselves and never show it. Both are worked out from the version and the date of the source built into the app; nothing is fetched. Settings > General turns each off.
+ 
+ ### With Cargo
+ 
+```
+
+**File**: `SECURITY.md` (modified, +2/-2)
+```diff
+@@ -22,8 +22,8 @@ Findings from automated scanners are accepted only when they have been confirmed
+ ## What HatchZip does and does not do
+ 
+ - It works only with local files: it reads the archive it is given, writes the extracted files, and shrinks or deletes the archive as it goes.
+-- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's two links, to the GitHub repository in the About window and to the latest release page under Help, Check for updates, are handed to your web browser when you click them.
+-- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing.
++- It makes no network connections of its own. It has no HTTP, TLS or DNS code; CI runs `cargo deny` against a ban list of HTTP, TLS and socket crates ([deny.toml](deny.toml)), so one entering the dependency tree fails the build. The one connection it opens is on Linux, to the D-Bus session bus, through zbus: the desktop app for accessibility, and both programs for the Secret Service when saved passwords are used. That is a local socket at the address the desktop session puts in `DBUS_SESSION_BUS_ADDRESS`; zbus would also follow a `tcp:` or `unixexec:` address put there, which no desktop sets by default. The desktop app's links, such as the GitHub repository in the About window, the latest release under Help, Check for updates, and the full release notes in the What's new window, are handed to your web browser only when you click them.
++- It has no telemetry and no accounts, and it never checks for updates itself. It collects nothing and sends nothing. The desktop app's "What's new" window and its reminder that a version is old use only the release notes and the source date built into the program.
+ - It never saves archive passwords, unless you turn on saved passwords (`hatchzip passwords add`, or Settings, Passwords in the app). They are then kept only in the system's password store: the login keychain on macOS, Credential Manager on Windows (on this computer only, not roaming) and the Secret Service on Linux, reached over the D-Bus session bus as above. They are never written to a file or a log, and nothing prints them.
+ - It decrypts, and encrypts in one place only: `hatchzip restore` on a RAR with encrypted file names writes the archive's end header back encrypted like the rest, with the password given, as the format requires (AES-256-CBC for RAR 5, AES-128-CBC for RAR 4). The IV (RAR 5) or salt (RAR 4) in front of that header comes fresh from the operating system's random source; the key is derived as the format specifies, for RAR 5 with the archive's own salt and iteration count. The password is never stored. `pack` writes no encrypted archives. An encrypted archive uses the cipher its creator chose. ZIP's legacy ZipCrypto is broken: with about 12 known bytes of one file, tools such as bkcrack recover the contents without the password. HatchZip opens ZipCrypto archives so that old archives stay usable; do not count on one to keep data private, and use ZIP AES-256 or 7z AES-256 instead. RAR 4 derives its key with SHA-1 and ZIP AES with PBKDF2-HMAC-SHA1, as those formats specify. An `.sfv` check uses CRC32 and detects damage, not tampering; use `--sha256` for that.
+ - The Windows setup installs per user, without administrator rights, and its changes (program files, right-click menu, "Open with" entries, `PATH`) are removed by the uninstaller.
+```
+
+**File**: `crates/gui/README.md` (modified, +2/-2)
+```diff
+@@ -23,13 +23,13 @@ The task forms are what file manager menus call, and installers run the two shel
+ | Passwords | Asked in the window when an archive needs one, and again after a wrong one. Kept in memory for this process only; a run continued later asks again. |
+ | RAR volumes in separate folders | Open the first volume to pick missing volumes from other folders or drives. For following volumes, HatchZip also checks the last folder you picked from. When in-place extraction is available, the space plan counts only space freed on the destination drive. Clear "Remove the archive during extraction" to keep every volume. To resume, reopen the first volume. Reconnect disconnected drives or pick the new locations of volumes still needed. |
+ | Existing files | When files the archive would write already exist in the destination, the main window and the task window ask once, with the number of files, whether to replace them, before anything is touched. "Replace" extracts as `hatchzip extract --replace` does; "Cancel" stops with nothing modified. Settings, "When a file already exists" can answer for every file instead: Replace as `--replace`, Skip as `--skip-existing`. A resumed run follows its journal and does not ask again. |
+-| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. The app makes no network connections itself. |
++| Updates | Help > "Check for updates" opens the download for the install it is running: the setup, the MSI or the portable zip on Windows, the dmg for this Mac's architecture on macOS, and the AppImage when it was started from one. Anywhere else it opens the latest release page. A Chocolatey, Homebrew cask, Flatpak or Snap install shows its update command in a small window instead (`platform::update_channel`). After an update, a What's new window lists the version's highlights, which `build.rs` takes from CHANGELOG.md; once the build is 60 days old (from SOURCE_DATE_EPOCH or the last commit's date, never the build clock), the start screen shows a reminder at most once every 14 days, except where the install updates itself (`src/updates.rs`). The app makes no network connections itself. |
+ | Giving up | A paused or partially extracted archive offers "Restore archive", which runs `hatchzip_core::restore` on a worker thread. Not for an extraction that keeps its archive, which was never changed. |
+ | Dragging out | Rows of the contents tree dragged into Explorer, the Finder or a Linux file manager are extracted there, with the archive kept, through the engine as for "Extract selected…" (`src/drag.rs`). A drag starts once a press moves 5 px; a selected row takes the selection, another row goes alone, and the dragged rows are dimmed until the drop. Only for an archive nothing was extracted from, while nothing runs; a run that changes the archive waits for a drop still being written. Windows (`platform/windows.rs`): OLE `DoDragDrop` with a CF_HDROP of paths under `%TEMP%\hatchzip-drag-<pid>`, extracted when the button is released over a folder that accepts the files, before Explorer copies them; the window waits for that, so a drag is limited to 1 GB, and the folder is removed when the app closes (or a day later, after a crash). macOS (`platform/macos.rs`): one `NSFilePromiseProvider` per row; the Finder asks for each once it knows the folder, and it is extracted next to it, on a thread of its own, and moved into place. Linux (`platform/linux/`): winit has no drag source, so the app starts the drag itself and offers a `text/uri-list` of paths under `/tmp/hatchzip-drag-<pid>` (the app's cache folder in a Flatpak or a Snap, whose `/tmp` the file manager can't read), removed as on Windows, with the same 1 GB limit. On X11 (`drag_x11.rs`) the window hands its pointer grab to an XDND source on an X connection of its own, and the entries are extracted when the button is released over a window that takes files, before it hears of the drop. On Wayland (`drag_wayland.rs`) the drag goes through `wl_data_device` on winit's own connection, with the press serial from a pointer of the app's own, all dispatched on the UI thread; the compositor doesn't report the release, and Qt gives the list a second, so extraction starts with the drag and is stopped and removed when it ends without a drop. |
+ | Keeping the archive | "Remove the archive during extraction", on by default. Cleared, the space plan is for every file, in bold next to what removing the archive would need, and the panel says when only removing it fits. A half-extracted archive continues the way it started. |
+ | Packing a folder | File > "Pack a folder…", the start screen's "Pack a folder…" button, or a folder dropped on the window opens the Pack screen (`ui/pack.slint`, `src/pack.rs`): the folder's size, where the ZIP goes (`<f
+```
+
+**File**: `crates/gui/build.rs` (modified, +86/-1)
+```diff
+@@ -1,9 +1,28 @@
+ //! Compiles the `.slint` files with the built-in style that looks most at
+ //! home on the target system, and on Windows embeds the icon and version
+ //! into the executable. Both depend on the target, not the build machine,
+-//! so this reads the target from Cargo instead of `cfg`.
++//! so this reads the target from Cargo instead of `cfg`. It also embeds this
++//! version's highlights from CHANGELOG.md and the date of the source it is
++//! built from, for the notices in `src/updates.rs`.
 +
-+use std::fs::{self, File};
-+use std::io::{Read, Write};
 +use std::path::{Path, PathBuf};
 +use std::process::Command;
 +
-+use common::*;
++#[path = "src/changelog.rs"]
++mod changelog;
 +
-+const FILES: usize = 8;
-+const FILE_SIZE: usize = 256 << 20;
++/// How many of the release's changes the What's new window lists.
++const HIGHLIGHTS: usize = 8;
 +
-+/// 16 KiB of noise repeated, which deflate shrinks to almost nothing, so
-+/// the archive frees little and the files must share the disk at once.
-+fn block() -> Vec<u8> {
-+    noise(16 << 10, 715)
-+}
-+
-+/// The ZIP is written as it goes, so the test never holds a file in memory.
-+fn big_zip(path: &Path) {
-+    use zip::CompressionMethod;
-+    use zip::write::{SimpleFileOptions, ZipWriter};
-+
-+    let block = block();
-+    let mut w = ZipWriter::new(File::create(path).unwrap());
-+    let opts = SimpleFileOptions::default()
-+        .compression_method(CompressionMethod::Deflated)
-+        .large_file(true);
-+    for i in 0..FILES {
-+        w.start_file(format!("big/f{i}.bin"), opts).unwrap();
-+        for _ in 0..FILE_SIZE / block.len() {
-+            w.write_all(&block).unwrap();
-+        }
-+    }
-+    w.finish().unwrap();
-+}
-+
-+/// `hdiutil` on the CI runners now and then fails a call that works a
-+/// moment later, as `crates/core/tests/dmg.rs` found.
-+fn hdiutil(args: &[&str]) {
-+    let mut stderr = String::new();
-+    for attempt in 1..=4 {
-+        let out = Command::new("hdiutil").args(args).output().unwrap();
-+        if out.status.success() {
-+            return;
-+        }
-+        stderr = String::from_utf8_lossy(&out.stderr).into_owned();
-+        std::thread::sleep(std::time::Duration::from_secs(2 * attempt));
-+    }
-+    panic!("hdiutil {args:?} failed 4 times: {stderr}");
-+}
-+
-+/// A fresh APFS volume, detached when dropped.
-+struct Volume {
-+    mount: PathBuf,
-+}
-+
-+impl Volume {
-+    fn new(dir: &Path) -> Self {
-+        let image = dir.join("disk.sparseimage");
-+        let mount = dir.join("mnt");
-+        fs::create_dir(&mount).unwrap();
-+        hdiutil(&[
-+            "create",
-+            "-size",
-+            "3g",
-+            "-type",
-+            "SPARSE",
-+            "-fs",
-+            "APFS",
-+            "-volname",
-+            "hz715",
-+            image.to_str().unwrap(),
-+        ]);
-+        hdiutil(&[
-+            "attach",
-+            "-nobrowse",
-+            "-mountpoint",
-+            mount.to_str().unwrap(),
-+            image.to_str().unwrap(),
-+        ]);
-+        File::create(mount.join(".metadata_never_index")).unwrap();
-+        Self { mount }
-+    }
-+}
-+
-+impl Drop for Volume {
-+    fn drop(&mut self) {
-+        let _ = Command::new("hdiutil")
-+            .args(["detach", "-force", self.mount.to_str().unwrap()])
-+            .output();
-+    }
-+}
-+
-+fn needed_bytes(archive: &Path) -> u64 {
-+    // `check` exits with an error when the plan does not fit beside its
-+    // default reserve, which a 3 GB disk can't; the plan is there either way.
-+    let out = hatchzip(&["check", "--json", archive.to_str().unwrap()], &[]);
-+    let json: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
-+    json["archives"][0]["space_plan"]["needed_bytes"]
-+        .as_u64()
-+        .unwrap()
-+}
-+
-+#[test]
-+fn large_files_finish_on_exactly_the_planned_space() {
-+    if std::env::consts::OS != "macos" {
-+        return;
-+    }
-+    let tmp = tempfile::tempdir().unwrap();
-+    let source = tmp.path().join("big.zip");
-+    big_zip(&source);
-+    let volume = Volume::new(tmp.path());
-+    let archive = volume.mount.join("big.zip");
-+    fs::copy(&source, &archive).unwrap();
-+    fs::remove_file(&source).unwrap();
-+
-+    let needed = needed_bytes(&archive);
-+    let free = fs4::available_space(&volume.mount).unwrap();
-+    let keep_free = free - needed;
-+    let out = volume.mount.join("out");
-+    let run = hatchzip(
-+        &[
-+            "extract",
-+            "-y",
-+            "-q",
-+            archive.to_str().unwrap(),
-+            "-o",
-+            out.to_str().unwrap(),
-+            "--keep-free",
-+            &keep_free.to_string(),
-+        ],
-+        &[],
-+    );
-+    assert_ok(&run);
-+    assert_consumed(&archive);
-+
-+    let block = block();
-+    let mut got = vec![0; block.len()];
-+    for i in 0..FILES {
-+        let path = out.join(format!("big/f{i}.bin"));
-+        asse
-```
-
-**File**: `crates/cli/tests/only.rs` (modified, +12/-4)
-```diff
-@@ -184,12 +184,20 @@ fn the_space_plan_counts_only_the_selection() {
-     let plan = session::plan(&job, &out, false, 0, true).unwrap();
-     let tail = job.storage.original_len() - job.tail_start;
-     let config = files["game/config/settings.ini"].len() as u64;
--    // The file in whole blocks with its record, and a block each for the
--    // output folder, `game` and `game/config`.
--    let block = hatchzip_core::allocation_unit(&out);
-+    // The file in whole blocks with its record, a block each for the
-+    // output folder, `game` and `game/config`, and the run's own files: the
-+    // saved index, the journal and the journal's temporary copy, the
-+    // journal counted with the selection in it.
-+    let alloc = hatchzip_core::Alloc::of(&out);
-+    let block = alloc.block;
-+    let side = job.side_files(&out, true, alloc);
-+    assert!(
-+        side >= alloc.file(tail) + 2 * (block + ENTRY_RECORD),
-+        "{side}"
-+    );
-     assert_eq!(
-         plan.needed,
--        config.next_multiple_of(block) + ENTRY_RECORD + 3 * block + tail
-+        config.next_multiple_of(block) + ENTRY_RECORD + 3 * block + side
-     );
-     assert_eq!(job.item_count(), 1);
-     assert_eq!(job.remaining_size(), config);
-```
-
-**File**: `crates/core/src/engine.rs` (modified, +396/-77)
-```diff
-@@ -59,6 +59,7 @@ use crate::archive::{
-     SolidStream, SolidWalker, Stream, Unit, Worker, lzma2,
- };
- use crate::download_mark::{self, Mark};
-+use crate::fsutil::Alloc;
- use crate::journal::{Damage, DamagedEntry, Journal, Link, Paths, Resume, TarAt};
- use crate::one_line;
- use crate::renames::Renames;
-@@ -121,17 +122,150 @@ pub(crate) fn max_tail() -> u64 {
- /// such files stopped after 4,490 on a disk with exactly the planned space.
- pub const ENTRY_RECORD: u64 = 1024;
++/// Nothing of HatchZip is older than this (2025-01-01). An earlier date is
++/// a placeholder, such as the 1980 that Nix sets SOURCE_DATE_EPOCH to, and
++/// would make every build look years old.
++const EARLIEST: u64 = 1_735_689_600;
  
--/// What a unit's files and links take on a disk that allocates `block`
--/// bytes at a time: each one's data rounded up to whole blocks, so a file of
--/// one byte takes a block and one of exactly two blocks takes two, plus its
--/// record. Folders are counted once for the whole run, by [`new_folders`].
--fn on_disk(u: &Unit, block: u64) -> u64 {
-+/// What the run's own files beside the archive take while it runs, on a
-+/// disk that allocates as `alloc`, each in whole blocks with its record: the
-+/// saved tail, the list of folders and the journal, which a fresh run
-+/// writes, and the temporary copy each journal save writes before it takes
-+/// the journal's place. `journal` is the most the journal will hold
-+/// ([`Job::journal_bound`]). A resumed run already has the others, so only
-+/// the copy is new. On an APFS image extracted to exactly the plan, the
-+/// journal and the tail took a 4 KiB block each, and the plan, which counted
-+/// the tail's 246 bytes and no journal, was 8.1 KB short.
-+pub(crate) fn side_files(
-+    units: &[Unit],
-+    tail: u64,
-+    journal: u64,
-+    fresh: bool,
-+    alloc: Alloc,
-+) -> u64 {
-+    let file = |bytes: u64| match bytes {
-+        0 => 0,
-+        n => alloc.file(n).saturating_add(ENTRY_RECORD),
+ fn main() {
++    embed_highlights();
++    embed_source_date();
++
+     let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+     let style = match target_os.as_str() {
+         "windows" => "fluent",
+@@ -39,3 +58,69 @@ fn main() {
+             .expect("embedding the Windows icon and version");
+     }
+ }
++
++fn embed_highlights() {
++    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
++    let path = manifest.join("../../CHANGELOG.md");
++    // A missing path would rerun this script on every build.
++    if path.exists() {
++        println!("cargo:rerun-if-changed={}", path.display());
++    }
++    let version = std::env::var("CARGO_PKG_VERSION").unwrap();
++    // A source tree without the file builds, with nothing to show.
++    let text = std::fs::read_to_string(&path).unwrap_or_default();
++    let lines = changelog::highlights(&text, &version, HIGHLIGHTS);
++    let out = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("highlights.txt");
++    std::fs::write(out, lines.join("\n")).expect("writing the release highlights");
++}
++
++/// The date of the source, not of the build machine's clock, so the same
++/// commit always builds the same binary: SOURCE_DATE_EPOCH when the builder
++/// sets it, otherwise the last commit's date. Left out when neither is
++/// known, which turns the reminder off for that build.
++fn embed_source_date() {
++    println!("cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH");
++    let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
++    let date = std::env::var("SOURCE_DATE_EPOCH")
++        .ok()
++        .and_then(|v| v.trim().parse::<u64>().ok())
++        .filter(|&d| d >= EARLIEST)
++        .or_else(|| commit_date(&manifest));
++    if let Some(date) = date {
++        println!("cargo:rustc-env=HATCHZIP_SOURCE_DATE={date}");
++    }
++}
++
++fn commit_date(dir: &Path) -> Option<u64> {
++    let git = |args: &[&str]| {
++        let out = Command::new("git")
++            .args(args)
++            .current_dir(dir)
++            .output()
++            .ok()?;
++        out.status
++            .success()
++            .then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
 +    };
-+    let journal = file(journal);
-+    if !fresh {
-+        return journal;
++    // A source tarball unpacked inside some other repository would get that
++    // repository's date; only HatchZip's own checkout counts.
++    let root = std::fs::canonicalize(dir.join("../..")).ok()?;
++    let top = std::fs::canonicalize(git(&["rev-parse", "--show-toplevel"])?).ok()?;
++    if top != root {
++        return None;
 +    }
-+    let folders: u64 = units
-+        .iter()
-+        .flat_map(|u| &u.items)
-+        .filter(|i| i.kind == Kind::Dir)
-+        // `{"path":…,"mode":…,"mtime":[…,…]},` with every number at its
-+        // longest is the path and 71 bytes.
-+        .map(|i| json_len(&i.path).saturating_add(80))
-+        .fold(0, u64::saturating_add);
-+    file(tail.max(1))
-+        .saturating_add(file(folders))
-+        .saturating_add(journal.saturating_mul(2))
++    // HEAD's log changes with every commit and checkout, in a worktree too.
++    if let Some(log) = git(&[
++        "rev-parse",
++        "--path-format=absolute",
++        "--git-path",
++        "logs/HEAD",
++    ]) && Path::new(&log).exists()
++    {
++        println!("cargo:rerun-if-changed={log}");
++    }
++    git(&["log", "-1", "--format=%ct"])?
++        .parse()
++        .ok()
++        .filter(|&d| d >= EARLIEST)
 +}
-+
-+/// How long `value` is written as JSON, as the journal writes it. A path
-+/// JSON can't hold as text is counted as long as escaping could make it.
-+pub(crate) fn json_len<T: serde::Serialize + ?Sized + AsRef<std::ffi::OsStr>>(value: &T) -> u64 {
-+    serde_json::to_vec(value).map_or_else(
-+        |_| {
-+            (value.as_ref().len() as u64)
-+                .saturating_mul(6)
-+                .saturating_add(2)
-+        },
-+        |b| b.len() as u64,
-+    )
-+}
-+
-+/// The most a gzip resume point adds to a journal: its window of the last
-+/// 32 KiB of output, written as hex, and the rest of the point, the path of
-+/// the file it lies in aside. Points of the other formats carry a few
-+/// bytes of state at most.
-+const POINT_BOUND: u64 = 2 * 32 * 1024 + 1024;
-+
-+/// What the journal of a run over `units` holds at most, besides what
-+/// depends on the output folder ([`journal_bound_in`]) and on the archive's
-+/// volumes: its fixed fields, every link with its path and target, a resume
-+/// point when `streams`, inside the longest path (at least `longest`, an
-+/// entry's name before it was renamed), and the entries saved as damaged
-+/// when `damaged`: one for each file, up to the run's limit, each listing
-+/// the archive's volumes, `parts` bytes of names.
-+pub(crate) fn journal_bound_of(
-+    units: &[Unit],
-+    streams: bool,
-+    damaged: bool,
-+    parts: u64,
-+    longest: u64,
-+) -> u64 {
-+    let items = || units.iter().flat_map(|u| &u.items);
-+    let mut bytes: u64 = 4096;
-+    for i in items() {
-+        let link = match &i.kind {
-+            // The target is the link's data, `size` bytes, any of which
-+            // JSON may have to escape.
-+            Kind::Symlink => i.size.saturating_mul(6),
-+            Kind::HardLink(to) => json_len(to),
-+            _ => continue,
-+        };
-+        bytes = bytes
-+            .saturating_add(json_len(&i.path))
-+            .saturating_add(link)
-+            .saturating_add(64);
-+    }
-+    let longest = items()
-+        .map(|i| json_len(&i.path))
-+        .max()
-+        .unwrap_or(0)
-+        .max(longest);
-+    if streams {
-+        bytes = bytes.saturating_add(POINT_BOUND).saturating_add(longest);
-+    }
-+    if damaged {
-+        let files = items().filter(|i| i.kind == Kind::File).count();
-+        let each = longest.saturating_add(160).saturating_add(parts);
-+        bytes = bytes.saturating_add((files.min(MAX_DAMAGED) as u64).saturating_mul(each));
-+    }
-+    bytes
-+}
-+
-+/// What the journal holds that depends on the output folder `out`: its
-+/// path, the folders the run creates there (the highest new folder of each
-+/// branch), the entries already there that a run replacing files set
 ```
 
-**File**: `crates/core/src/fsutil.rs` (modified, +44/-0)
+**File**: `crates/gui/src/changelog.rs` (added, +171/-0)
 ```diff
-@@ -72,6 +72,50 @@ pub fn allocation_unit(path: &Path) -> u64 {
-     plausible_unit(reported, platform::MAX_ALLOCATION_UNIT)
+@@ -0,0 +1,171 @@
++//! Picks a release's highlights out of CHANGELOG.md. `build.rs` runs this
++//! to embed only the running version's, so the app carries a few lines
++//! instead of the whole file; the unit tests run it on samples.
++
++/// The lead of each bullet under `## [version]`, in order, at most `max`,
++/// as plain text. Empty when the file has no section for that version.
++pub fn highlights(changelog: &str, version: &str, max: usize) -> Vec<String> {
++    let heading = format!("## [{version}]");
++    let mut lines = changelog.lines();
++    // `## [0.2.0] - 2026-12-15`, never `## [0.2.0-rc.1]`.
++    if !lines.any(|l| {
++        l.strip_prefix(&heading)
++            .is_some_and(|rest| rest.is_empty() || rest.starts_with(' '))
++    }) {
++        return Vec::new();
++    }
++    lines
++        .take_while(|l| !l.starts_with("## "))
++        // Only top-level bullets: an indented line continues the one above.
++        .filter_map(|l| l.strip_prefix("- "))
++        .map(lead)
++        .filter(|l| !l.is_empty())
++        .take(max)
++        .collect()
++}
++
++/// A bullet's bold lead, which the changelog writes as its summary, or
++/// its first sentence when the lead is only a name such as a flag.
++fn lead(bullet: &str) -> String {
++    let bold = bullet
++        .strip_prefix("**")
++        .and_then(|rest| rest.split_once("**"))
++        .map(|(lead, _)| lead)
++        .filter(|lead| lead.split_whitespace().count() >= 3);
++    let text = match bold {
++        Some(lead) => lead.to_string(),
++        None => first_sentence(&bullet.replace("**", "")).to_string(),
++    };
++    let text = without_pull_requests(&plain(&text));
++    let text = text.trim_end_matches([',', ':', ';', ' ']);
++    if text.is_empty() || text.ends_with(['.', '!', '?']) {
++        text.to_string()
++    } else {
++        format!("{text}.")
++    }
++}
++
++fn first_sentence(text: &str) -> &str {
++    match text.find(". ") {
++        Some(end) => &text[..=end],
++        None => text.trim_end(),
++    }
++}
++
++/// Without backticks, and links as their text.
++fn plain(text: &str) -> String {
++    let mut out = String::with_capacity(text.len());
++    let mut rest = text;
++    while let Some(c) = rest.chars().next() {
++        if c == '['
++            && let Some(close) = rest.find("](")
++            && let Some(end) = rest[close..].find(')')
++        {
++            out.push_str(&rest[1..close]);
++            rest = &rest[close + end + 1..];
++            continue;
++        }
++        if c != '`' {
++            out.push(c);
++        }
++        rest = &rest[c.len_utf8()..];
++    }
++    out
++}
++
++/// Drops a trailing `(#123)` or `(#1, #2, thanks @name)`.
++fn without_pull_requests(text: &str) -> String {
++    let trimmed = text.trim_end();
++    if trimmed.ends_with(')')
++        && let Some(open) = trimmed.rfind(" (#")
++    {
++        return trimmed[..open].to_string();
++    }
++    trimmed.to_string()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    const SAMPLE: &str = "# Changelog
++
++## [Unreleased]
++
++### Added
++
++- **Not released yet.** (#9)
++
++## [0.3.0-rc.1] - 2027-01-02
++
++- **A release candidate.**
++
++## [0.3.0] - 2027-01-10
++
++### Added
++
++- **Extract ar, .deb and ISO images in place**, with resume. (#607, thanks @someone)
++- **`--progress-json`** (with `--yes`) writes one JSON object per line. More follows.
++- **Ask for support, once in a while.** After an extraction that frees 5 GB.
++  This line continues the bullet above.
++- **Each release carries [CycloneDX](https://cyclonedx.org) SBOMs** for the tools. (#691)
++
++### Fixed
++
++- A plain bullet without a bold lead. And a second sentence.
++
++## [0.2.0] - 2026-12-15
++
++- **Older.**
++";
++
++    #[test]
++    fn takes_the_leads_of_one_version_only() {
++        assert_eq!(
++            highlights(SAMPLE, "0.3.0", 10),
++            [
++                "Extract ar, .deb and ISO images in place.",
++                "--progress-json (with --yes) writes one JSON object per line.",
++                "Ask for support, once in a while.",
++                "Each release carries CycloneDX SBOMs.",
++                "A plain bullet without a bold lead.",
++            ]
++        );
++    }
++
++    #[test]
++    fn stops_at_the_limit() {
++        assert_eq!(highlights(SAMPLE, "0.3.0", 2).len(), 2);
++    }
++
++    #[test]
++    fn a_version_without_a_section_has_none() {
++        assert!(highlights(SAMPLE, "0.4.0", 10).is_empty());
++        // A prefix of another version's heading is not its section.
++        assert!(highlights(SAMPLE, "0.3", 10).is_empty());
++        assert_eq!(
++            highlights(SAMPLE, "0.3.0-rc.1", 10),
++            ["A release candidate."]
++        );
++    }
++
++    #[test]
++    fn the_newest_release_reads_as_plain_text() {
++        // The newest released section, whatever the version: between a
++        // version bump and its section being written, the running version
++        // has none, and the app then shows no window for it.
++        let text = include_str!("../../../CHANGELOG.md
+```
+
+**File**: `crates/gui/src/lib.rs` (modified, +4/-0)
+```diff
+@@ -4,6 +4,9 @@
+ 
+ pub mod args;
+ pub mod backend;
++// build.rs uses it to embed the release notes; here it is only tested.
++#[cfg(test)]
++mod changelog;
+ mod drag;
+ mod entries;
+ pub mod gather;
+@@ -23,6 +26,7 @@ pub mod shell;
+ mod task;
+ pub mod task_window;
+ mod text;
++pub mod updates;
+ mod work;
+ 
+ slint::include_modules!();
+```
+
+**File**: `crates/gui/src/main_window.rs` (modified, +171/-7)
+```diff
+@@ -31,7 +31,8 @@ use crate::text::{self, gb_text, parse_gb, plan_view};
+ use crate::work::{Request, sentence};
+ use crate::{
+     AboutWindow, MainWindow, Messages, Mode, PackPhase, PackView, Palette, Phase, PlanView, Screen,
+-    SettingsWindow, TaskView, Theme, locale, pack, platform, shell,
++    SettingsWindow, TaskView, Theme, UpdateCommandWindow, WhatsNewWindow, locale, pack, platform,
++    shell, updates,
+ };
+ 
+ const REPO: &str = "https://github.com/xevrion/hatchzip";
+@@ -344,6 +345,11 @@ struct App {
+     /// for a plan, and that must not throw the load away.
+     plan_generation: Cell<u64>,
+     about: RefCell<Option<AboutWindow>>,
++    whats_new: RefCell<Option<WhatsNewWindow>>,
++    update_command: RefCell<Option<UpdateCommandWindow>>,
++    /// How old this build is in months while the start screen's reminder
++    /// shows, to word it again in another language.
++    old_version_months: Cell<Option<u64>>,
+     settings_window: RefCell<Option<SettingsWindow>>,
+     /// The password that opened the current archive, for this process only.
+     password: RefCell<Option<String>>,
+@@ -502,8 +508,10 @@ fn post(f: impl FnOnce(&Rc<App>) + Send + 'static) {
+ /// With `pick_pack`, the window opens asking for a folder to pack.
+ pub fn run(archive: Option<PathBuf>, pick_pack: bool, drops: Rc<Drops>) -> Result<()> {
+     let file = settings::file();
++    let had_settings = file.as_deref().is_some_and(Path::exists);
+     let saved = file.as_deref().map(Settings::load_from).unwrap_or_default();
+     let ui = build(archive, &drops, saved, file)?;
++    startup_notices(had_settings, updates::source_date(), updates::now());
+     if pick_pack {
+         Timer::single_shot(Duration::ZERO, || {
+             with_app(|app| app.pick_pack_folder());
+@@ -593,6 +601,9 @@ pub fn build(
+         generation: Cell::new(0),
+         plan_generation: Cell::new(0),
+         about: RefCell::new(None),
++        whats_new: RefCell::new(None),
++        update_command: RefCell::new(None),
++        old_version_months: Cell::new(None),
+         settings_window: RefCell::new(None),
+         password: RefCell::new(None),
+         names: Cell::new(None),
+@@ -680,6 +691,24 @@ pub fn build(
+     Ok(ui)
  }
  
-+/// A file larger than this may take [`Alloc::large`] more than its blocks.
-+/// Measured on APFS: 72 of 72 files of 256 MiB written twelve at a time
-+/// kept extra blocks, and none of 36 files of 160 MiB written six at a time.
-+pub const LARGE_FILE: u64 = 128 << 20;
-+
-+/// How the disk holding the output allocates files, for the space plan.
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub struct Alloc {
-+    /// What every file is rounded up to ([`allocation_unit`]).
-+    pub block: u64,
-+    /// What a file larger than [`LARGE_FILE`] may keep allocated past its
-+    /// blocks until the run ends ([`platform::large_file_slack`]).
-+    pub large: u64,
++/// After the window is built: the What's new window when this version is
++/// newer than the last one that ran, and the reminder on the start screen
++/// when this build, from `source_date`, is old at `now`. `had_settings`
++/// tells an update from a version that didn't save its own number yet
++/// apart from a first install.
++pub fn startup_notices(had_settings: bool, source_date: Option<u64>, now: u64) {
++    with_app(|app| app.startup_notices(had_settings, source_date, now));
 +}
 +
-+impl Alloc {
-+    /// How the disk holding `path` allocates files.
-+    pub fn of(path: &Path) -> Self {
-+        let dir = existing_ancestor(path);
-+        Self {
-+            block: allocation_unit(path),
-+            large: platform::large_file_slack(&dir),
++/// The What's new window, once it has been opened.
++pub fn whats_new_window() -> Option<WhatsNewWindow> {
++    APP.with(|a| {
++        a.borrow()
++            .as_ref()
++            .and_then(|app| app.whats_new.borrow().as_ref().map(|w| w.clone_strong()))
++    })
++}
++
+ /// The About window, once it has been opened.
+ pub fn about_window() -> Option<AboutWindow> {
+     APP.with(|a| {
+@@ -802,11 +831,10 @@ fn wire(ui: &MainWindow, app: &Rc<App>) {
+     ui.on_back(move || a.back());
+     let a = app.clone();
+     ui.on_about(move || a.show_about());
+-    // The latest release carries the newer build; the app itself never
+-    // connects to the network.
+-    ui.on_check_for_updates(|| {
+-        let _ = open::that_detached(platform::update_url());
+-    });
++    let a = app.clone();
++    ui.on_check_for_updates(move || a.check_for_updates());
++    let a = app.clone();
++    ui.on_hide_old_version(move || a.show_old_version(None));
+     let a = app.clone();
+     ui.on_verify_first_toggled(move || {
+         let on = a.ui().get_verify_first();
+@@ -1377,6 +1405,13 @@ impl App {
+         if let Some(w) = self.about.borrow().as_ref() {
+             locale::style(w.global::<Theme>());
+         }
++        if let Some(w) = self.whats_new.borrow().as_ref() {
++            locale::style(w.global::<Theme>());
 +        }
-+    }
-+
-+    /// What a file of `size` bytes is planned to take, besides its record.
-+    pub fn file(&self, size: u64) -> u64 {
-+        let blocks = size
-+            .checked_next_multiple_of(self.block)
-+            .unwrap_or(u64::MAX);
-+        match size > LARGE_FILE {
-+            true => blocks.saturating_add(self.large),
-+            false => blocks,
++        if let Some(w) = self.update_command.borrow().as_ref() {
++            locale::style(w.global::<Theme>());
 +        }
-+    }
-+}
-+
-+/// Blocks of `block` bytes and nothing more, as on a disk not measured.
-+impl From<u64> for Alloc {
-+    fn from(block: u64) -> Self {
-+        Self { block, large: 0 }
-+    }
-+}
-+
- /// What the space plan takes for an allocation unit the system reported.
- /// Never below 4 KiB, what the plan assumed before it asked: a smaller unit
- /// is rare, and a file system that can't say, or says zero, is better
-```
-
-**File**: `crates/core/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ pub use engine::human;
- /// The unit the disk holding a path allocates files in, which the space
- /// plan rounds every file up to. Public for the command line's tests only.
- #[doc(hidden)]
--pub use fsutil::allocation_unit;
-+pub use fsutil::{Alloc, allocation_unit};
- pub use listing::one_line;
- /// A path as people should read it: without the `\\?\` prefix Windows paths
- /// carry inside the engine.
-```
-
-**File**: `crates/core/src/listing.rs` (modified, +65/-22)
-```diff
-@@ -77,6 +77,28 @@ pub struct Listing {
- }
- 
- impl Listing {
-+    /// What a fresh run's own files take on the output's disk, as
-+    /// [`crate::engine::Job::side_files`] counts them for an opened archive.
-+    /// A listing does not know whether an entry will be streamed, so the
-+    /// journal is given room for a resume point whatever the format.
-+    /// The archive's own path, in `archive_dir`, is counted as long as a
-+    /// name can be.
-+    pub fn side_files(&self, out: &Path, archive_dir: &Path, alloc: fsutil::Alloc) -> u64 {
-+        let case = self.case_clashes.folders_json_len();
-+        let archive = serde_json::to_vec(archive_dir).map_or(0, |b| b.len() as u64) + 6 * 255;
-+        let journal = engine::journal_bound_of(&self.units, true, false, 0, 0)
-+            .saturating_add(archive)
-+            .saturating_add(engine::journal_bound_in(&self.units, out, case))
-+            .saturating_add(crate::renames::Renames::plan(&self.units).json_len());
-+        engine::side_files(
-+            &self.units,
-+            self.len - self.tail_start,
-+            journal,
-+            true,
-+            alloc,
-+        )
-+    }
-+
-     /// Checks the units of an archive `len` bytes long whose index, and
-     /// whatever else follows the last unit, starts at `tail_start`.
-     ///
-@@ -164,17 +186,15 @@ impl Listing {
-     /// while it streams needs its data offsets, which a listing doesn't
-     /// have. So `peak` is never below what `hatchzip check` asks for the
-     /// same archive, and can be above it for one large stored or deflated
--    /// entry on a filesystem that punches holes. `block` is the unit the
--    /// output's disk allocates files in ([`fsutil::allocation_unit`]).
--    pub fn space_needed(&self, reclaims: bool, block: u64) -> (u64, i128) {
--        let tail = self.len - self.tail_start;
-+    /// entry on a filesystem that punches holes. `alloc` is how the output's
-+    /// disk allocates files ([`fsutil::Alloc::of`]).
-+    pub fn space_needed(&self, reclaims: bool, alloc: impl Into<fsutil::Alloc>) -> (u64, i128) {
-         engine::replay(
-             &self.units,
-             self.len,
--            tail,
-             true,
-             reclaims,
--            block,
-+            alloc.into(),
-             |_, _| None,
-         )
-     }
-@@ -194,12 +214,12 @@ impl Listing {
-         self.check_destination(&out)?;
-         let reclaims = fsutil::same_filesystem(archive_dir, &out);
-         let free = fsutil::available_space(&out)?;
--        let block = fsutil::allocation_unit(&out);
--        let (normal_needs, normal_end) = self.space_needed(false, block);
--        let (in_place_needs, in_place_end) = self.space_needed(reclaims, block);
--        // The saved index is deleted at the end, when the archive is kept too.
--        let tail = (self.len - self.tail_start) as i128;
--        let normal_end = normal_end - if reclaims { tail } else { 0 };
-+        let alloc = fsutil::Alloc::of(&out);
-+        // The run's own files, there from start to end and deleted then.
-+        let side = self.side_files(&out, archive_dir, alloc);
-+        let (normal_needs, normal_end) = self.space_needed(false, alloc);
-+        let (in_place_needs, in_place_end) = self.space_needed(reclaims, alloc);
-+        let (normal_needs, in_place_needs) = (normal_needs + side, in_place_needs + side);
-         let (needed, end) = if keep_archive {
-             (normal_needs, normal_end)
-         } else {
-@@ -511,11 +531,11 @@ mod tests {
-     fn hard_links_count_at_their_targets_size() {
-         let link = entry("link", EntryKind::HardLink("./data.bin".into()));
-         let listing = zip_like(vec![link, file("data.bin", 10_240)]).unwrap();
--        // The index, the output folder, and two files of 12 KiB each with
--        // their records.
-+        // The output folder, and two files of 12 KiB each with their
-+        // records. The run's own files are added by the plan.
-         assert_eq!(
-             listing.space_needed(false, 4096).0,
--            50 + 4096 + 2 * (12_288 + ENTRY_RECORD)
-+            4096 + 2 * (12_288 + ENTRY_RECORD)
-         );
-         let total: u64 = listing
-             .units()
-@@ -630,15 +650,38 @@ mod tests {
-     fn the_replay_counts_files_and_frees_units() {
-         let listing = zip_like((0..3).map(|i| file(&format!("f{i}"), 10_240)).collect()).unwrap();
-         let files = 4096 + 3 * (12_288 + ENTRY_RECORD);
--        assert_eq!(
--            listing.space_needed(false, 4096),
--            (50 + files, 50 + files as i128)
--        );
-+        assert_eq!(listing.space_needed(false, 4096), (files, files as i128));
-         let (peak, end) = listing.space_needed(true, 4096);
--        assert_eq!(peak, 50 + files - 250);
-+        assert_eq!(peak, files - 250);
-         assert_eq!(end, files as i128 - 350);
++        self.show_old_version(self.old_version_months.get());
+         // Text bound to @tr in the .slint files follows by itself; these were
+         // worded once from Rust and would stay in the old language.
+         show_shell_menu_label(&ui);
+@@ -1545,6 +1580,12 @@ impl App {
+         if let Some(w) = self.about.borrow().as_ref() {
+             w.global::<Palette>().set_color_scheme(scheme);
+         }
++        if let Some(w) = self.whats_new.borrow().as_ref() {
++            w.global::<Palette>().set_color_scheme(scheme);
++        }
++        if let Some(w) = self.update_command.borrow().as_ref() {
++            w.global::<Palette>().set_color_scheme(scheme);
++        }
+         self.show_choices();
      }
  
-+    /// The plan asks for the replay's peak and the run's own files, which
-+    /// are there from the start to the end: the saved index, the journal
-+    /// and the jo
+@@ -1643,7 +1684,15 @@ impl App {
+     /// setting, so it stays as it is.
+     fn reset_settings(&self) {
+         self.p
 ```
 
 ---
 
-### Incident Patch 2: `842b3c18` (2026-12-15)
-**Commit Message**: fix(core): keep a restored UDF image clean for every reader (#722)
+### Incident Patch 3: `1eb85a50` (2026-12-16)
+**Commit Message**: fix(core): clamp write_at part room in u64 before casting to usize (#751)
 
-* fix(core): keep a restored UDF image clean for every reader
-
-Follow-ups to #716, so no reader of any version sees or clobbers files
-already extracted:
-- Records already marked deleted in a folder restore rewrites go too:
-  their entries may point past the cut, and readers ignoring the mark
-  list them.
-- A UDF 2.50 metadata partition's mirror file gets the same patches as
-  the metadata file, where it still lies in the image.
-- A continuation dropped by the cut leaves the blocks a folder records,
-  when the writer counted continuations there.
-- block_at walks the folder's extents with a cursor, so a folder with
-  very many extents no longer makes restore quadratic.
-
-Tests: a record already deleted pointing at a file a restore takes, a
-metadata partition with its mirror (plain and embedded folders), and an
-hdiutil bridge image whose ISO 9660 side is listed with 7z -tiso. The
-old-reader walk finds the descriptors through the anchor, reads metadata
-partitions and compares the mirror.
-
-* test: read 7-Zip's ISO listing with Windows line ends and separators
-
-* fix(core): write a UDF metadata mirror only over a true cop
-
-**File**: `crates/cli/tests/disc_images.rs` (modified, +323/-33)
+**File**: `crates/core/src/archive/storage.rs` (modified, +1/-1)
 ```diff
-@@ -312,15 +312,16 @@ fn dstring(name: &str) -> Vec<u8> {
- }
- 
- /// A file identifier record lying in block `location`, pointing at the
--/// entry in `block`.
--fn fid(chars: u8, name: &[u8], block: u32, location: u32) -> Vec<u8> {
-+/// entry in `block` of partition `part`.
-+fn fid(chars: u8, name: &[u8], block: u32, part: u16, location: u32) -> Vec<u8> {
-     let total = (38 + name.len()).next_multiple_of(4);
-     let mut f = vec![0u8; total];
-     f[16..18].copy_from_slice(&le16(1));
-     f[18] = chars;
-     f[19] = name.len() as u8;
-     f[20..24].copy_from_slice(&le32(SECTOR as u32));
-     f[24..28].copy_from_slice(&le32(block));
-+    f[28..30].copy_from_slice(&le16(part));
-     f[38..38 + name.len()].copy_from_slice(name);
-     tag(&mut f, 257, location, total - 16);
-     f
-@@ -339,8 +340,16 @@ struct Udf {
-     /// writes them.
-     extended: bool,
-     /// A folder of more than two blocks lists the rest of its extents in a
--    /// continuation (`AED`) of its own.
-+    /// continuation (`AED`) of its own, counted among the blocks it records
-+    /// when `extended`.
-     continued: bool,
-+    /// A record in the root already marked deleted, named `old readme.txt`
-+    /// and pointing at the entry of `readme.txt`, as an editor leaves one.
-+    deleted: bool,
-+    /// The file set, entries and folders lie in a UDF 2.50 metadata
-+    /// partition with a mirror right behind, the data in the physical one.
-+    /// Needs `extended`.
-+    metadata: bool,
- }
- 
- /// A file entry: a folder (4) or file (5) whose data is one extent, or a
-@@ -356,6 +365,9 @@ fn file_entry(
-     opts: Udf,
-     aed: Option<u32>,
- ) -> (Vec<u8>, Option<Vec<u8>>) {
-+    // A folder's extents lie in the metadata partition with it, a file's in
-+    // the physical one.
-+    let part = u16::from(kind == 4 && opts.metadata);
-     let (id, ea, mtime, recorded) = match opts.extended {
-         true => (266, 208, 92, 72),
-         false => (261, 168, 84, 64),
-@@ -376,7 +388,7 @@ fn file_entry(
-     let blocks = if embedded.is_some() {
-         0
-     } else {
--        size.div_ceil(SECTOR)
-+        size.div_ceil(SECTOR) + usize::from(aed.is_some() && opts.extended)
-     };
-     e[recorded..recorded + 8].copy_from_slice(&(blocks as u64).to_le_bytes());
-     let time = [0x00, 0x10, 0xE8, 0x07, 3, 1, 12, 0, 0, 0, 0, 0];
-@@ -386,6 +398,9 @@ fn file_entry(
-         let mut a = vec![0u8; step];
-         a[0..4].copy_from_slice(&le32(n));
-         a[4..8].copy_from_slice(&le32(block));
-+        if step == 16 {
-+            a[8..10].copy_from_slice(&le16(part));
-+        }
-         a
-     };
-     let mut continuation = None;
-@@ -448,8 +463,18 @@ fn udf_with_links(files: &Files, links: &[(&str, Vec<u8>)]) -> Vec<u8> {
- /// below 256 must end there too, past what the anchor needs.
- fn udf_at(files: &Files, partition: usize, links: &[(&str, Vec<u8>)], opts: Udf) -> Vec<u8> {
-     let Udf {
--        embed, reversed, ..
-+        embed,
-+        reversed,
-+        metadata,
-+        ..
-     } = opts;
-+    assert!(
-+        !metadata || opts.extended,
-+        "metadata partitions take long extents"
-+    );
-+    // In a metadata partition, entries and folders are numbered from the
-+    // metadata file's start, which lies behind its entry and its mirror's.
-+    let (base, meta_part) = if metadata { (2, 1) } else { (0, 0) };
-     let dirs: Vec<String> = folders_of(files).into_iter().collect();
-     let entries: Vec<(String, bool)> = dirs
-         .iter()
-@@ -465,15 +490,20 @@ fn udf_at(files: &Files, partition: usize, links: &[(&str, Vec<u8>)], opts: Udf)
-     // A folder's records starting at block `start`; its size doesn't
-     // depend on `start`, so a pass with 0 places every folder.
-     let dir_bytes = |dir: &str, start: u32| -> Vec<u8> {
--        let mut out = fid(0x08, &[], entry_block[parent_of(dir)], start);
-+        let mut out = fid(0x08, &[], entry_block[parent_of(dir)], meta_part, start);
-+        let mut add = |chars: u8, name: &str, path: &str| {
-+            let location = start + (out.len() / SECTOR) as u32;
-+            let block = entry_block[path];
-+            out.extend(fid(chars, &dstring(name), block, meta_part, location));
-+        };
-         for (path, is_dir) in &entries {
-             if !path.is_empty() && parent_of(path) == dir {
--                let chars = if *is_dir { 0x02 } else { 0 };
--                let location = start + (out.len() / SECTOR) as u32;
--                let name = dstring(name_of(path));
--                out.extend(fid(chars, &name, entry_block[path.as_str()], location));
-+                add(if *is_dir { 0x02 } else { 0 }, name_of(path), path);
-             }
-         }
-+        if opts.deleted && dir.is_empty() {
-+            add(0x04, "old readme.txt", "readme.txt");
-+        }
-         out
-     };
-     let mut next = 1 + entries.len() as u32;
-@@ -495,7 +525,16 @@ fn udf_at(files: &Files, partition: usize, links: &[(&str, Vec<u8>)], opts: Udf)
-             next += 1;
-         }
-     }
-+    let mut 
-```
-
-**File**: `crates/core/src/archive/iso.rs` (modified, +7/-1)
-```diff
-@@ -377,7 +377,7 @@ fn scan(reader: &mut Reader, len: u64) -> Result<Scan> {
-     let mut folders = Vec::new();
-     let mut budget = MOST_DIRECTORY_BYTES;
-     let mut found = Vec::new();
--    let mut udf_folders = Vec::new();
-+    let mut udf_folders = Default::default();
-     let mut names_from = None;
-     let mut associated = false;
-     // UDF gives the names where the image has it: on a Windows image the
-@@ -1027,6 +1027,12 @@ pub fn rebuild(storage: &Storage, keep: u64) -> Result<(Vec<u8>, Patches)> {
-         len,
-         &scan.udf_folders,
-         &out,
-+        keep,
-+        &scan
-+            .found
-+            .iter()
-+            .flat_map(|f| f.extents.iter().copied())
-+            .collect::<Vec<_>>(),
-     )?);
-     let mut append = Vec::new();
-     if scan.udf {
-```
-
-**File**: `crates/core/src/archive/udf.rs` (modified, +185/-31)
-```diff
-@@ -39,8 +39,15 @@ pub(crate) struct Fid {
-     off: usize,
- }
- 
--/// Every folder of the tree, for restore.
--pub(crate) type Folders = Vec<Folder>;
-+/// Every folder of the tree, and each metadata file with its mirror, for
-+/// restore.
-+#[derive(Default)]
-+pub(crate) struct Folders {
-+    list: Vec<Folder>,
-+    /// Where a metadata file's data lies and where its mirror's does, both
-+    /// by logical offset, image offset and length.
-+    mirrors: Vec<(Stretches, Stretches)>,
-+}
- 
- /// What restore needs to rewrite a folder: where its entry and data lie.
- pub(crate) struct Folder {
-@@ -55,6 +62,8 @@ pub(crate) struct Folder {
-     ads: Vec<Ad>,
-     /// Blocks recorded by descriptors past its data, which a cut frees.
-     beyond: u64,
-+    /// Each continuation: how many of `ads` come before it, and its blocks.
-+    continuations: Vec<(usize, u64)>,
-     size: u64,
- }
- 
-@@ -73,19 +82,25 @@ struct Ad {
-     step: u64,
- }
- 
--/// The patches that take the records `gone` out of their folders. Each
--/// folder's kept records move up over the gap, with the block their tag
--/// names corrected, and its entry gets the new size, extents ending
--/// exactly there, and new checksums.
-+/// The patches that take the records `gone` out of their folders, with
-+/// any records already marked deleted there, which readers ignoring the
-+/// mark would list too. Each folder's kept records move up over the gap,
-+/// with the block their tag names corrected, and its entry gets the new
-+/// size, extents ending exactly there, and new checksums. What changes in
-+/// a metadata file changes in its mirror too, where the image still holds
-+/// a true copy of it below `keep` and no file's data, `files` being every
-+/// file's extents.
- pub(crate) fn without(
-     reader: &mut Reader,
-     len: u64,
-     folders: &Folders,
-     gone: &HashSet<Fid>,
-+    keep: u64,
-+    files: &[(u64, u64)],
- ) -> Result<Vec<(u64, Vec<u8>)>> {
-     let mut patches = Vec::new();
-     let changed: HashSet<usize> = gone.iter().map(|f| f.folder).collect();
--    for (index, folder) in folders.iter().enumerate() {
-+    for (index, folder) in folders.list.iter().enumerate() {
-         if !changed.contains(&index) {
-             continue;
-         }
-@@ -98,6 +113,8 @@ pub(crate) fn without(
-         }
-         let mut new = Vec::with_capacity(old.len());
-         let mut off = 0;
-+        // Records only move up, so the stretch each lands in only moves on.
-+        let mut cursor = 0;
-         while off + 38 <= old.len() {
-             let iu_len = le16(&old[off + 36..]) as usize;
-             let total = (38 + iu_len + old[off + 19] as usize).next_multiple_of(4);
-@@ -107,10 +124,13 @@ pub(crate) fn without(
-                 .get(off..(off + total).min(old.len()))
-                 .filter(|r| r.len() >= total - 3)
-                 .ok_or_else(|| damaged("a UDF folder record runs past its folder"))?;
--            if !gone.contains(&Fid { folder: index, off }) {
-+            // A parent record stays even marked deleted: it is no file.
-+            let chars = old[off + 18];
-+            let deleted = chars & 0x04 != 0 && chars & 0x08 == 0;
-+            if !deleted && !gone.contains(&Fid { folder: index, off }) {
-                 let mut rec = rec.to_vec();
-                 if let Some(blocks) = &folder.blocks {
--                    let block = block_at(&folder.map, blocks, new.len())?;
-+                    let block = block_at(&folder.map, blocks, new.len(), &mut cursor)?;
-                     rec[12..16].copy_from_slice(&block.to_le_bytes());
-                     rec[4] = tag_checksum(&rec);
-                 }
-@@ -130,17 +150,86 @@ pub(crate) fn without(
-         // Records kept in the entry itself fall under its CRC.
-         patches.extend(resize(reader, len, folder, size, moved)?);
-     }
-+    let mirrored = mirror(reader, len, &folders.mirrors, &patches, keep, files)?;
-+    patches.extend(mirrored);
-     Ok(patches)
- }
- 
--/// The block a folder's data has at byte `offset`.
--fn block_at(map: &Stretches, blocks: &[u32], offset: usize) -> Result<u32> {
-+/// The block a folder's data has at byte `offset`, searching its stretches
-+/// from `cursor` on, where the last offset asked for was.
-+fn block_at(map: &Stretches, blocks: &[u32], offset: usize, cursor: &mut usize) -> Result<u32> {
-     let o = offset as u64;
--    map.iter()
--        .zip(blocks)
--        .find(|&(&(l, _, n), _)| o >= l && o < l + n)
--        .map(|(&(l, _, _), &b)| b + ((o - l) / SECTOR) as u32)
--        .ok_or_else(|| damaged("a UDF folder record lies outside its folder"))
-+    while let Some(&(l, _, n)) = map.get(*cursor) {
-+        if o < l + n {
-+            if o < l {
-+                break;
-+            }
-+            return Ok(blocks[*cursor] + ((o - l) / SECTOR) as u32);
-+        }
-+        *cursor += 1;
-+    }
-+    bail!(damaged("a UDF folder record lies outside its folder"))
-+}
-+
-+/// The same bytes as `patches` written in each metadata file's mirror,
-+/// where they fall in the 
-```
-
-**File**: `docs/formats.md` (modified, +1/-1)
-```diff
-@@ -293,7 +293,7 @@ An ar archive (`archive/ar.rs`), which a `.deb` is, stores its members one after
- 
- An ISO 9660 image (`archive/iso.rs`) keeps its descriptors, path tables and folders in front and every file's data in extents of its own behind them, normally in the order the writer laid them out. A unit is the data at one place on the disc: files are grouped by where their data starts, and the image is cut behind each group. Names come from Rock Ridge (`NM`, `PX` for modes, `SL` links, `CE` continuations, `CL`/`RE` relocated folders) when the image has it, then Joliet, then the plain names without `;1`. Multi-extent files (the extent flag) are read as one file. An image where data starts before the folders end, or where two files share or interleave their extents, is refused in place and extracts with `--keep-archive`. `restore` rewrites the folder sectors without the records of files already out and patches the volume size in every descriptor.
- 
--A UDF image (`archive/udf.rs`) is found by its `NSR02` or `NSR03` descriptor, and its tree is read in place of the ISO 9660 one when both are there, since UDF names carry full Unicode. The anchor at sector 256, the volume descriptors, the partition and its maps (physical, sparable through the physical blocks, and metadata, through the metadata file's own extents) give where the file set descriptor and the file entries are. File entries and extended file entries are read with short, long and extended allocation descriptors, continuations (`AED`), data embedded in the entry and unrecorded extents, which come out as zeros. Virtual partitions, written on CD-R a session at a time, are refused. Units and the in-place check are the ISO 9660 ones. `restore` removes the identifiers of files already out from their folders, as for ISO 9660, rather than marking them deleted, since 7-Zip before 23.01 and p7zip 17.05 ignore that mark and list files whose data is gone. The identifiers kept move up with the block their tag names corrected, and each folder's file entry gets the new size, extents cut to end there, and new CRCs, as does an extent continuation it cuts.
-+A UDF image (`archive/udf.rs`) is found by its `NSR02` or `NSR03` descriptor, and its tree is read in place of the ISO 9660 one when both are there, since UDF names carry full Unicode. The anchor at sector 256, the volume descriptors, the partition and its maps (physical, sparable through the physical blocks, and metadata, through the metadata file's own extents) give where the file set descriptor and the file entries are. File entries and extended file entries are read with short, long and extended allocation descriptors, continuations (`AED`), data embedded in the entry and unrecorded extents, which come out as zeros. Virtual partitions, written on CD-R a session at a time, are refused. Units and the in-place check are the ISO 9660 ones. `restore` removes the identifiers of files already out from their folders, as for ISO 9660, rather than marking them deleted, since 7-Zip before 23.01 and p7zip 17.05 ignore that mark and list files whose data is gone. Identifiers already marked deleted in a folder it rewrites go too, since they may now point past the image. The identifiers kept move up with the block their tag names corrected, and each folder's file entry gets the new size, extents cut to end there, and new CRCs, as does an extent continuation it cuts. A metadata partition's mirror file gets the same changes where it is still in the image, and on an image with both trees the ISO 9660 and Joliet folders are rewritten as well.
- 
- An RPM (`archive/rpm.rs`) is a 96-byte lead, a signature header padded to 8 bytes, the main header and then a cpio archive in the `newc` form inside one compressed stream: gzip, bzip2, xz, zstd, the older LZMA, or none. The decoder is picked by the stream's magic, not the header's `PAYLOADCOMPRESSOR`. The listing comes from walking the cpio headers once without keeping the data. Since one stream can't be freed from its end, an RPM extracts only with `--keep-archive`. In `newc` only the last name of a hard-linked file carries the data; the earlier names are made as links once it is out. Devices, pipes and sockets are refused, as is the `07070X` form RPM 4.12 uses for files over 4 GiB.
- 
-```
-
----
-
-### Incident Patch 3: `8484aa11` (2026-12-15)
-**Commit Message**: fix(core): trust only APFS hole answers when reclaiming on resume (#696)
-
-* fix(core): reclaim the hole a resumed sparse image ends in
-
-On APFS, a run resumed at a point on a unit boundary that ends the part
-file in a hole backs that whole hole with blocks again on its first
-append, and the new process never punched it. Seed the reclaim range
-from the hole SEEK_DATA reports before the point, restoring the file
-position afterwards. Unaligned points keep their partial unit as data
-and leave no hole at the end.
-
-Punch already aligned ranges without a second fstatfs on macOS.
-
-* fix(core): trust only APFS hole answers when reclaiming on resume
-
-Seed the re-punch only on APFS, the one filesystem measured to back an
-old hole again, and only when SEEK_HOLE confirms the start SEEK_DATA
-gave. Debug builds name a failed F_PUNCHHOLE, and the sparse allocation
-asserts print the runs' stderr.
-
-* test(core): name the range a resumed sparse image reclaims in debug builds
-
-The allocation asserts print the resume run's stderr, so a failure shows
-whether the hole was found and what was seeded.
-
-* test(cli): keep the zero-run resume test at main's allocation limit
-
-With other tests writing, APFS has 
-
-**File**: `crates/cli/tests/raw.rs` (modified, +16/-7)
-```diff
-@@ -411,7 +411,8 @@ fn sparse_image_resumes_in_a_zero_run() {
-         let tmp = TempDir::new().unwrap();
-         let archive = Codec::Xz.build(tmp.path(), &data);
-         let out = tmp.path().join("out");
--        if kept {
-+        // What the run that finished said, for an allocation failure.
-+        let last = if kept {
-             let original = fs::read(&archive).unwrap();
-             let check = hatchzip(
-                 &[
-@@ -426,8 +427,10 @@ fn sparse_image_resumes_in_a_zero_run() {
-             let doc: serde_json::Value = serde_json::from_slice(&check.stdout).unwrap();
-             let plan = &doc["archives"][0]["space_plan"];
-             assert!(plan["needed_bytes"].as_u64().unwrap() >= data.len() as u64);
--            assert_ok(&keep(&archive, &out));
-+            let run = keep(&archive, &out);
-+            assert_ok(&run);
-             assert_eq!(fs::read(&archive).unwrap(), original);
-+            run
-         } else {
-             let crash = extract(
-                 &archive,
-@@ -442,9 +445,11 @@ fn sparse_image_resumes_in_a_zero_run() {
-             assert!((4 * CHUNK..8 * CHUNK).contains(&n), "point at {n}");
-             let part = out.join("disk.img.hatchzip-part");
-             assert!(fs::read(part).unwrap() == data[..n]);
--            assert_ok(&extract(&archive, &out, &stream_env(&[])));
-+            let run = extract(&archive, &out, &stream_env(&[]));
-+            assert_ok(&run);
-             assert_consumed(&archive);
--        }
-+            run
-+        };
-         let path = out.join("disk.img");
-         let file = fs::File::open(&path).unwrap();
-         assert_eq!(file.metadata().unwrap().len(), data.len() as u64);
-@@ -455,7 +460,8 @@ fn sparse_image_resumes_in_a_zero_run() {
-             // 1 MiB more here (see #715). The resume fix has its own test.
-             assert!(
-                 used < 4 * CHUNK as u64,
--                "{used} bytes allocated, kept={kept}"
-+                "{used} bytes allocated, kept={kept}, stderr:\n{}",
-+                String::from_utf8_lossy(&last.stderr)
-             );
-         }
-     }
-@@ -502,15 +508,18 @@ fn sparse_image_resumes_without_backing_old_holes() {
-                     assert!(after != "0", "{what}: never stopped");
-                     break;
-                 }
--                assert_ok(&extract(&archive, &out, &stream_env(&[])));
-+                let resume = extract(&archive, &out, &stream_env(&[]));
-+                assert_ok(&resume);
-                 assert_consumed(&archive);
-                 let path = out.join("disk.img");
-                 assert_eq!(Sha256::digest(fs::read(&path).unwrap()), digest, "{what}");
-                 if std::env::var_os("HATCHZIP_EXPECT_PUNCH").is_some() {
-                     let used = fs::File::open(&path).unwrap().allocated_size().unwrap();
-                     assert!(
-                         used <= 3 * CHUNK as u64 / 2 + SPARSE_SLACK,
--                        "{what}: {used} bytes allocated"
-+                        "{what}: {used} bytes allocated, crash stderr:\n{}\nresume stderr:\n{}",
-+                        String::from_utf8_lossy(&crash.stderr),
-+                        String::from_utf8_lossy(&resume.stderr)
-                     );
-                 }
-             }
-```
-
-**File**: `crates/core/src/platform/macos.rs` (modified, +32/-1)
-```diff
-@@ -493,7 +493,13 @@ pub(super) fn punch_blocks(file: &File, start: u64, len: u64) -> io::Result<bool
-                 }
-                 return Ok(false);
-             }
--            _ => return Err(e),
-+            _ => {
-+                // The sparse writer turns punching off on this too, silently.
-+                if cfg!(debug_assertions) {
-+                    eprintln!("hatchzip: F_PUNCHHOLE failed for {len} bytes at {off}: {e}");
-+                }
-+                return Err(e);
-+            }
-         }
-     }
- }
-@@ -505,6 +511,11 @@ pub(super) fn punch_blocks(file: &File, start: u64, len: u64) -> io::Result<bool
- /// filesystem can't say. The file's position is put back where it was, as
- /// the caller writes from there next, and only failing that is an error.
- pub(super) fn hole_before(file: &File, end: u64) -> io::Result<Option<u64>> {
-+    // Only APFS was measured to back an old hole again, and only its answers
-+    // are trusted with a punch.
-+    if !on_apfs(file) {
-+        return Ok(None);
-+    }
-     let fd = file.as_raw_fd();
-     let was = unsafe { libc::lseek(fd, 0, libc::SEEK_CUR) };
-     if was == -1 {
-@@ -539,9 +550,29 @@ fn first_hole_byte(file: &File, end: u64) -> io::Result<u64> {
-             lo = mid + 1;
-         }
-     }
-+    // A second opinion from the other direction: a hole really starts at
-+    // `lo`. Anything else and nothing is punched.
-+    if lo < end {
-+        let at = i64::try_from(lo).map_err(|_| io::Error::from(io::ErrorKind::InvalidInput))?;
-+        let hole = unsafe { libc::lseek(file.as_raw_fd(), at, libc::SEEK_HOLE) };
-+        if hole != at {
-+            return Err(io::Error::other("SEEK_HOLE disagrees with SEEK_DATA"));
-+        }
-+    }
-     Ok(lo)
- }
- 
-+fn on_apfs(file: &File) -> bool {
-+    // SAFETY: all zeros is a valid `statfs`, which the call fills.
-+    let mut st: libc::statfs = unsafe { std::mem::zeroed() };
-+    if unsafe { libc::fstatfs(file.as_raw_fd(), &mut st) } != 0 {
-+        return false;
-+    }
-+    // SAFETY: the kernel fills `f_fstypename` with a terminated name.
-+    let kind = unsafe { std::ffi::CStr::from_ptr(st.f_fstypename.as_ptr()) };
-+    kind.to_bytes() == b"apfs"
-+}
-+
- /// Asks for `len` bytes at `offset` to be read into the cache ahead of
- /// use, without waiting for them. The decoders of a batch read their units
- /// at once, each a few KiB at a time, and the system's own read-ahead does
-```
-
-**File**: `crates/core/src/sparse.rs` (modified, +18/-8)
-```diff
-@@ -31,11 +31,20 @@ impl Image {
-             repunch: platform::REPUNCH_AFTER_APPEND,
-             ..Self::default()
-         };
--        if image.repunch
--            && done > 0
--            && let Some(hole) = platform::hole_before(file, done)?
--        {
--            image.resumed(hole, done);
-+        if image.repunch && done > 0 {
-+            let hole = platform::hole_before(file, done)?;
-+            if let Some(hole) = hole {
-+                image.resumed(hole, done);
-+            }
-+            // What the allocation tests print when a resumed image is
-+            // bigger than its data.
-+            if cfg!(debug_assertions) {
-+                eprintln!(
-+                    "hatchzip: resumed sparse image at {done}, unit {unit}, hole from {hole:?}, \
-+                     reclaiming {:?}",
-+                    image.trailing
-+                );
-+            }
-         }
-         Ok(Some(image))
-     }
-@@ -44,9 +53,10 @@ impl Image {
-     /// run punched. The first append here backs all of that hole with
-     /// blocks again, so it is reclaimed then like a run punched on this
-     /// handle. At any other point the partial unit before it was written
--    /// as data, so the filesystem reports no hole and nothing is taken. Only whole units inside what the
--    /// filesystem reports as unallocated before the journaled point are
--    /// taken: they read as zeros and nothing writes there again.
-+    /// as data, so the filesystem reports no hole and nothing is taken.
-+    /// Only whole units inside what the filesystem reports as unallocated
-+    /// before the journaled point are taken: they read as zeros and
-+    /// nothing writes there again.
-     fn resumed(&mut self, hole: u64, done: u64) {
-         let unit = self.unit as u64;
-         let run = hole.next_multiple_of(unit)..done / unit * unit;
+@@ -1273,7 +1273,7 @@ impl Storage {
+             let room = if i == last {
+                 rest.len()
+             } else {
+-                ((p.start + p.len - at) as usize).min(rest.len())
++                (p.start + p.len - at).min(rest.len() as u64) as usize
+             };
+             let (now, later) = rest.split_at(room);
+             self.write_part(i, at - p.start, now)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #740** (2026-12-15): fix(core): include no-resume headroom in stream space plans (@AbhikRao)
-- **PR #739** (2026-12-15): fix(tar): honor lengths of PAX records with newlines (@AbhikRao)
-- **PR #737** (2026-12-15): perf(cli): wake the reading progress thread on completion (@ELmahjoub11)
-- **PR #733** (2026-12-15): fix(site): qualify manually entered extraction sizes (@AbhikRao)
-- **PR #732** (2026-12-15): fix(gui): keep Extract visible with the file name encoding picker (@garvrao80)
-- **PR #731** (2026-12-15): test(gui): account for the first extraction prompt in the archive drivers (@garvrao80)
+- **PR #770** (2026-12-17): test(updater): find a program in a folder of its own on macOS (@xevrion)
+- **PR #769** (2026-12-17): test(packaging): use the native path in the unmatched checksum assertion (@garvrao80)
+- **PR #768** (2026-12-17): fix(aur): omit RAR from source package metadata and keywords (@garvrao80)
+- **PR #767** (2026-12-17): feat(gui): add Korean translation (@baejungsim591)
+- **PR #765** (2026-12-17): fix(site): reject incomplete tar entries in the space calculator (@AbhikRao)
+- **PR #764** (2026-12-17): feat(updater): install updates on macOS from the dmg (@xevrion)
 
 ---
 
@@ -2833,25 +2567,51 @@ With other tests writing, APFS has
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): count APFS's extra blocks on large files and the run's own files in the s
+## X. vendor): refuse zstd snapshot counters a decoder would overflow
 
 **RULE**:
-When implementing operations in `crates/cli/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/archive/zstd_snapshot_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4ed382d`: core): count APFS's extra blocks on large files and the run's own files in the space plan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e0f169a`: vendor): refuse zstd snapshot counters a decoder would overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/archive/zstd_snapshot_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Planned with room in the journal for damaged entries.
-            if opts.skip_damaged {
-                job.plan_skipping_damaged();
-            }
-                job.plan_skipping_damaged();
+
+/// Counters a snapshot from a damaged or planted file names are held to
+/// what its blocks could have made, so a restored decoder never overflows
+/// one: the fuzz finding had an input counter 256 short of `u64::MAX`,
+/// which the next block header pushed past it.
+#[test]
+fn refuses_counters_a_decoder_would_overflow() {
+    let (snap, rest) = one_point();
+    let header = usize::from(snap[4]);
+    let counters = 5 + header;
+    let refused = |at: usize, value: u64| {
+        let mut bad = snap.clone();
+        bad[at..at + 8].copy_from_slice(&value.to_le_bytes());
+        FrameDecoder::restore(&bad, 1 << 27)
+            .err()
+            .map(|e| e.to_string())
+    };
+    // Blocks, input read and output, each near the top of its range.
+    for (at, value) in [
+        (counters, u64::MAX),
+        (counters, 1 << 41),
+        (counters + 8, u64::MAX - 0xff),
+        (counters + 8, 1 << 50),
+        (counters + 16, u64::MAX),
+    ] {
+        let why = refused(at, value).unwrap_or_else(|| panic!("{at}: {value} restored"));
+        assert!(why.contains("counters"), "{why}");
+    }
+    // A repeat offset past the frame's window.
+    let mut bad = snap.clone();
+    bad[counters + 
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2861,7 +2621,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4ed382d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e0f169a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

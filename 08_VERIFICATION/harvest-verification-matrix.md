@@ -19830,3 +19830,7 @@
 | `CYCLE-20261217-D4TD` | `2026-12-17T20:24:52.897Z` | `TenStrip/10Eros-Max` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md` | Yes (`053b51e1...`) |
 | `CYCLE-20261217-DDR4` | `2026-12-17T20:25:04.480Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14659` | Yes (`8f9641c4...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T20:25:49.013Z` | `hf-mistralai-nemochonk-flash-422b-a24b-preview` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FA0FADDF` [Domain D] | Yes (`8ba5942d...`) |
+| `CYCLE-20261217-XNBC` | `2026-12-17T20:40:49.992Z` | `inclusionAI/Ling-3.2-air` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ling-3.2-air-learnings.md` | Yes (`eadf961d...`) |
+| `CYCLE-20261217-XQ6Y` | `2026-12-17T20:40:53.722Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14660` | Yes (`73aded7d...`) |
+| `CYCLE-20261217-XUG6` | `2026-12-17T20:40:59.238Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14661` | Yes (`49c92c6f...`) |
+| `CYCLE-20261217-XXT1` | `2026-12-17T20:41:03.589Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14662` | Yes (`1844040b...`) |

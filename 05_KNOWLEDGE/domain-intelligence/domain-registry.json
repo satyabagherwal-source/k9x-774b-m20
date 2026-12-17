@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T20:25:54.486Z",
+  "last_updated": "2026-12-17T20:41:13.193Z",
   "total_records": 4325,
   "domains": {
     "A": {
@@ -12174,8 +12174,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "9756c29f36dffe133d9a93a5d84fa79a3e3007003d3906ac558ed18b86879126",
-      "created_at": "2026-12-17T13:13:37.316Z"
+      "content_hash": "e3f78c01c0da21162be2cbd1abb5563d3e2ed179af2cb1e6530dbbb3a629d5cb",
+      "created_at": "2026-12-17T20:41:04.578Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -41516,8 +41516,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "8a21f06e33b1ae118cfa352c9f259e49054dfcfc00e5e441b6d0410e9855690a",
-      "created_at": "2026-12-16T04:16:15.616Z"
+      "content_hash": "c2565f3e9a45e0b2234763d1712f555e2d1f820d0b59d170c062765bffbae899",
+      "created_at": "2026-12-17T20:40:54.708Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -41525,8 +41525,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "10681cc312ec3ab323dac5f35a2429ff47a7510d532418d3983f14f5e534f869",
-      "created_at": "2026-12-16T04:16:19.608Z"
+      "content_hash": "85db53134e5a7cc8b80470683f03a4c3cdca0cbf1597e9610e801e2adc082f73",
+      "created_at": "2026-12-17T20:41:09.654Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -41745,8 +41745,8 @@
       "title": "Product Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-product-intelligence-meshtastic-meshtastic-android.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "40950e08c65c36c6b4ebd59539fa4d2f51f365dbc0180072fa220af15e527909",
-      "created_at": "2026-12-14T12:21:08.813Z"
+      "content_hash": "1d0464ecd753ccbf8e9cba0b79b09575c30928e7105144fd53eac157a080faf1",
+      "created_at": "2026-12-17T20:41:00.198Z"
     },
     "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-google-tcmalloc-learnings-core-invariants",
@@ -41763,8 +41763,8 @@
       "title": "Product Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-meshtastic-meshtastic-android-learnings-product-intelligence-meshtastic-meshtast.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "7e27e6749dac14a28352d1fb8778acabe0cd41371061f3ca4bf2719be0fb4f7b",
-      "created_at": "2026-12-14T12:25:11.721Z"
+      "content_hash": "c23f3dbe975723802602622da24db701e52372c31a30faf4a86b6daa7867fe3c",
+      "created_at": "2026-12-17T20:41:13.193Z"
     },
     "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-thaw-app-thaw-core-invariants",
@@ -43027,8 +43027,8 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ling-3.2-air Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-research-knowledge-intelligence-inclusionai-ling-3-2.md",
       "repository": "inclusionAI/Ling-3.2-air",
-      "content_hash": "02f320aff5176b59ae46ebbe5b9371f6ae3554c2a1c937fcbcb444f57ab3f82d",
-      "created_at": "2026-12-09T14:33:13.610Z"
+      "content_hash": "5435cbace24c24463c095ad6aa74e3e8e69c167ee65ea705a63f5da1ba7d3bd2",
+      "created_at": "2026-12-17T20:40:50.484Z"
     },
     "DOM-D-7E47FE9B": {
       "record_id": "DOM-D-7E47FE9B",
@@ -43078,8 +43078,8 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ling-3.2-air-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-inclusionai-ling-3-2-air-learnings-research-knowledge-intelligence-hf-inclusi.md",
       "repository": "hf-inclusionai-ling-3.2-air-learnings",
-      "content_hash": "d187721961922546bb3ee379d3ff471e38ff5d91e7ce8773df4720bb3c30e3d2",
-      "created_at": "2026-12-09T14:33:29.579Z"
+      "content_hash": "f3c313b79949dedffd03e834d4b04d4d83a11afcf45ab7146a79ac71dda28dd1",
+      "created_at": "2026-12-17T20:41:11.032Z"
     },
     "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-apache-pinot-core-invariants",

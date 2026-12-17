@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T20:25:04.499Z",
+  "last_updated": "2026-12-17T20:41:03.612Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
-      "verified_at": "2026-12-17T13:13:36.430Z",
+      "content_hash": "1844040b5d3bc1b5eee78d96274858f18fbd1cf0aa253c9bda91f432087b56e3",
+      "verified_at": "2026-12-17T20:41:03.611Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T13:13:36.430Z"
+      "last_updated": "2026-12-17T20:41:03.611Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "0dcb2ccc7ad8bbb6c0fdf5c5f45cc5a4bf45ab2f04cc5a58d1da9af99e8f9dae",
-      "verified_at": "2026-12-14T12:21:08.319Z",
+      "content_hash": "49c92c6f2f99f14c4b85d045b3cd7d7a14f3114c803fa7c4835913ab15ac17d2",
+      "verified_at": "2026-12-17T20:40:59.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T12:21:08.319Z"
+      "last_updated": "2026-12-17T20:40:59.259Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -19551,14 +19551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-xevrion-hatchzip",
-      "content_hash": "b64f4a22232403233fd183ae5b29d7a0839701d211e4c6fbb397341bab7e8e85",
-      "verified_at": "2026-12-16T04:16:14.988Z",
+      "content_hash": "73aded7d53784ba7c707db7a1f2a7d9f144edaaae3ac0295e4b53aba1fa32e21",
+      "verified_at": "2026-12-17T20:40:53.743Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:16:14.988Z"
+      "last_updated": "2026-12-17T20:40:53.743Z"
     },
     "thejagstudio/tessera-small": {
       "repository": "thejagstudio/tessera-small",
@@ -20046,14 +20046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-inclusionai-ling-3-2-air",
-      "content_hash": "0f4a444397aa880f3f60f16e2bfd835060e16a23335f5511954e4cb2be928dce",
-      "verified_at": "2026-12-09T14:33:13.273Z",
+      "content_hash": "eadf961d5f5652bfdf0ebbf05ff46ec7a44359a7e45d8c81a7fbfeb46eab038f",
+      "verified_at": "2026-12-17T20:40:50.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:33:13.273Z"
+      "last_updated": "2026-12-17T20:40:50.021Z"
     },
     "microfeed/microfeed": {
       "repository": "microfeed/microfeed",

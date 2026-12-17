@@ -19863,3 +19863,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2026-12-17T20:24:52.905Z |
 | `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `8beae951` | Multi-dimensional audit evidence | 2026-12-17T20:25:04.487Z |
 | `learn-dom-d-fa0faddf` | `project://hf-mistralai-nemochonk-flash-422b-a24b-preview` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md` | 2026-12-17T20:25:49.013Z |
+| `learn-huggingface-inclusionai-ling-3-2-air` | `https://huggingface.co/inclusionAI/Ling-3.2-air` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-17T20:40:49.999Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `d1bf0a25` | Multi-dimensional audit evidence | 2026-12-17T20:40:53.730Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `8e0e5ed6` | Multi-dimensional audit evidence | 2026-12-17T20:40:59.246Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `fe726d77` | Multi-dimensional audit evidence | 2026-12-17T20:41:03.597Z |
