@@ -19666,3 +19666,5 @@
 | `CYCLE-20261217-19GJ` | `2026-12-17T06:43:50.179Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14529` | Yes (`f5911c4f...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T06:44:27.216Z` | `hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FAF29C6C` [Domain D] | Yes (`51f8a3c4...`) |
 | `CYCLE-20261217-HWZ3` | `2026-12-17T06:56:47.151Z` | `Edge0/Edge0-145B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-edge0-145b-nvfp4-learnings.md` | Yes (`d6e8dfe2...`) |
+| `CYCLE-20261217-WZBY` | `2026-12-17T07:08:30.046Z` | `DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md` | Yes (`79a2f89a...`) |
+| `CYCLE-20261217-X5OE` | `2026-12-17T07:08:38.270Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14550` | Yes (`987dc00f...`) |

@@ -4,23 +4,23 @@
 {
   "source_repository": "callstack/agent-device",
   "source_url": "https://github.com/callstack/agent-device",
-  "source_version": "202d1350",
+  "source_version": "ca2c57c3",
   "license": "MIT",
-  "timestamp": "2026-12-07T03:35:16.121Z",
+  "timestamp": "2026-12-17T07:08:38.638Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-callstack-agent-device",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `202d1350`).  
-> **License**: MIT | **Timestamp**: `2026-12-07T03:35:16.121Z`  
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `ca2c57c3`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T07:08:38.638Z`  
 > **Learning ID**: `learn-github-callstack-agent-device`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), B (Product Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T03:35:14.270Z  
+> **Harvest Timestamp**: 2026-12-17T07:08:36.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `callstack/agent-device`
-- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
+- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5651 stars
+- **Stars / Engagement**: 5786 stars
 
 ---
 
@@ -66,7 +66,7 @@ import type {
   AdReplayRunOutcome,
   AdReplayRunRequest,
   AdReplayStepRuntime,
-} from './runtime-port-types.ts';
+} from '@agent-device/contracts/ad-replay-execution';
 
 /**
  * #1478 P5 stage C2b: the `.ad` step-loop ENGINE policy, split out of
@@ -74,7 +74,7 @@ import type {
  * `resolveReplayStepResponse` / `buildReplayActionFailure`. Everything that
  * touches a real device, a snapshot, `SessionStore`, or the P4b repair
  * coordinator is daemon authority and stays behind the narrow
- * `AdReplayStepRuntime` capabilities (`./runtime-port-types.ts`) — this
+ * `AdReplayStepRuntime` capabilities (`@agent-device/contracts/ad-replay-execution`) — this
  * module only decides which action to run next, when to skip one, and when
  * to stop.
  *
@@ -83,7 +83,7 @@ import type {
  * vocabulary and the verify-then-dispatch orchestrator — both extracted out,
  * following `packages/maestro`'s own three-way split
  * (`runtime-port-types.ts` for the vocabulary, its engine files for the
- * orchestration logic). `./runtime-port-types.ts` now owns every
+ * orchestration logic). `@agent-device/contracts/ad-replay-execution` now owns every
  * `AdReplayStepRuntime`-adjacent type; `./verify-dispatch.ts` owns
  * `verifyAndDispatchStep` and its two dispatch helpers. This file is left
  * with exactly the loop (`runAdReplay`) and the terminal-close/executable-
@@ -226,8 +226,7 @@ export async function runAdReplay(
       artifactPaths,
     );
     snapshotDiagnosticSamples.push(...runtime.diagnosticsSince(sampleStart));
-    if (stepOutcome.status === 'ok') {
-      artifactPaths = stepOutcome.arti
+    if (stepOutco
 ```
 
 ### Core Architecture Module: `packages/ad-script/src/internal/script-utils.ts`
@@ -264,6 +263,11 @@ export function stripRecordedRefGeneration(token: string): string {
   if (!token.startsWith('@')) return token;
   const split = splitRecordedRefGenerationSuffix(token);
   return split?.base ?? token;
+}
+
+// Only the first wait positional can be a ref. Later tokens can be literal text like "@e12-s3".
+export function stripWaitRefGeneration(token: string, index: number): string {
+  return index === 0 ? stripRecordedRefGeneration(token) : token;
 }
 
 const NUMERIC_ARG_RE = /^-?\d+(\.\d+)?$/;
@@ -327,21 +331,53 @@ const WAIT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--scope', { key: 'snapshotScope', kind: 'string' }],
 ]);
 
+/**
+ * `find`'s flags. `--first`/`--last` resolved an ambiguous match at record time, so the
+ * replayed step must carry the same positional choice, or it refuses with AMBIGUOUS_MATCH
+ * where the recording did not. `--raw`/`--depth` are the capture flags `find` accepts,
+ * and they are recorded too.
+ */
+const FIND_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--first', { key: 'findFirst', kind: 'boolean' }],
+  ['--last', { key: 'findLast', kind: 'boolean' }],
+  ['--raw', { key: 'snapshotRaw', kind: 'boolean' }],
+  ['--depth', { key: 'snapshotDepth', kind: 'int' }],
+]);
+
+/**
+ * `alert`'s button label: a recorded `alert accept --label <text>` names the button it answered,
+ * so the replayed step answers the same one instead of ranking English labels.
+ */
+const ALERT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--label', { key: 'label', kind: 'string' }],
+]);
+
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
-  key: 'until' | 'maxPasses' | 'pixels' | 'snapshotRaw' | 'snapshotDepth' | 'snapshotScope';
+  key:
+    | 'label'
+    | 'until'
+    | 'maxPasses'
+    | 'pixels'
+    | 'snapshotRaw'
+    | 'snapshotDepth'
+    | 'snapshotScope'
+    | 'findFirst'
+    | 'findLast';
   kind: 'boolean' | 'int' | 'string';
   min?: number;
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`). */
-export type ScriptFlagCommand = 'scroll' | 'wait';
+/** The commands whose script line carries flags (`scroll`, `wait`, `find`, `alert`). */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'find' | 'alert';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
   wait: WAIT_SCRIPT_FLAG_MAP,
+  find: FIND_SCRIPT_FLAG_MAP,
+  alert: ALERT_SCRIPT_FLAG_MAP,
 };
 
 /** The commands whose script line carries flags, derived from the parse tables. */
@@ -444,42 +480,7 @@ export function formatScriptArg(value: string): string {
 }
 
 // Use for literal values such as device labels where leading/trailing whitespace must survive round-trips.
-export function formatScriptStringLiteral(value: string): string {
-  return JSON.stringify(value);
-}
-
-// Preserve readable CLI-ish script output for ordinary tokens while still quoting whitespace.
-function formatScriptArgQuoteIfNeeded(value: string): string {
-  return formatScriptToken(value, isBareScriptToken);
-}
-
-function formatScriptToken(value: string, canStayBare: (value: string) => boolean): string {
-  return canStayBare(value) ? value : formatScriptStringLiteral(value);
-}
-
-function isStructuralScriptToken(value: string): boolean {
-  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(value);
-}
-
-function isBareScriptToken(value: string): boolean {
-  return BARE_SCRIPT_TOKEN_RE.test(value);
-}
-
-const TYPED_TEXT_COMMANDS = new Set(['fill', 'type']);
-
-type DivergenceActionLabelInput = {
-  command: string;
-  positionals: readonly string[];
-};
-
-/**
- * Action summary safe for the divergence report / user-facing failure text.
- * For typing commands the typed value is categorically dropped and replaced
- * with a `<text>` marker — fill text is never serialized (ADR 0012), not
- * merely redacted-if-secret-shaped. The target (selector / @ref / point)
- * still shows so the caller can see WHICH field failed.
- */
-export function formatDivergenceActionLabel(action: DivergenceActionLabelI
+export function 
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1758,11 +1759,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5418** (2026-12-06): **Text snapshot drops the value of labeled non-editable nodes, so sliders and picker wheels print without their state**
-  *Symptoms*: ## Summary  The text output of `snapshot` and `snapshot -i` drops a node's `value` when the node also has a label, unless its role is `text-field`, `text-view` or `search`. For adjustable controls the value is the state, like a slider's percentage or a picker wheel's selected item. An agent reading the text output can't see it.  Flutter exposes its adjustable widgets as XCUIElementType `Other` with both a label and a value. So every labeled Flutter slider or picker wheel prints as `[other] "<label>"` with no value.  The same rule makes value changes invisible elsewhere:  - `get text` returns the label. - Settle diffs and `diff snapshot` key lines on the same display label. Moving a slider from 60% to 96% gives `+0 -0` in the settled diff.  Only `--raw`, `--json`, `get attrs` and the `value=` selector expose the value.  ## Environment  - agent-device 0.21.46, installed globally from npm. That is the latest npm release. `displayLabel` is unchanged on `main` at `dcb78c4`. - Xcode 27.2 (27B52), macOS 26.6.2, Node 22.22.3 - iPhone 17 simulator, iOS 27.2 (24B8117) - Flutter 3.47.9, debug build  ## Repro  A Flutter app with a labeled slider and a labeled picker wheel. Both are one semantics node with a label and a value, as an accessible app would label them.  <details> <summary><code>lib/main.dart</code> (after <code>flutter create</code>)</summary>  ```dart import 'package:flutter/cupertino.dart'; import 'package:flutter/material.dart';  void main() => runApp(const MaterialApp(hom
+- **Issue #5627** (2026-12-16): **Large wait budgets overflow the client timer and time out almost immediately**
+  *Symptoms*: ## Reproduction  On Debian 13 with Node 24.22.3, I built `main` at `3cf7a372064cfe7d037749116abf5bc9c06dbaca`. With an isolated state directory and no device attached, I ran `agent-device --json wait 0` to start the daemon, then tried two long waits.  | Command | Observed | | --- | --- | | `agent-device --json wait 2147483648` | `COMMAND_FAILED` after 0.197 s. Node warned that 2147513648 ms overflowed. | | `agent-device --json wait text Ready 2147453648` | `COMMAND_FAILED` after 0.203 s. Node warned that 2147483648 ms overflowed. |  Both reported “Daemon request timed out”. In both cases Node emitted `TimeoutOverflowWarning` and set the delay to 1 ms.  ## Cause and expected behavior  The [review of #5620](https://github.com/callstack/agent-device/pull/5620#discussion_r4935080295) flagged fixed sleeps above Node's timer limit. The client hits that limit earlier because it adds a 30,000 ms margin to the requested budget. Even the second command, whose timeout fits in a signed 32-bit integer, overflows.  Reject a fixed sleep or explicit wait timeout above 2,147,453,647 ms with `INVALID_ARGS` before dispatch. The largest allowed budget plus the margin should fit exactly in Node's 2,147,483,647 ms timer. Keep numeric text such as `wait text 2147483648` literal. No device is needed to test the boundary.  ## Dependencies  This reproduces on main independently of #5619. #4581 handled the corresponding limit for `alert wait`. 
 
-- **Issue #5403** (2026-12-05): **Maestro text selectors ignore accessibility value when a node has a label**
-  *Symptoms*: ## Summary  `matchesMaestroVisibleText` (packages/maestro/src/internal/runtime-target-policy.ts, around line 67 on `main`) matches a Maestro text selector against `[node.label, extractNodeText(node), node.identifier]`. It never checks `node.value`, so a node whose visible text is exposed as its accessibility **value** (text inputs, controls with a separate label) does not match when it also has a label.  ## Effect  Maestro-dialect flows that use `assertVisible: "<text>"` or `tapOn: "<text>"` for text shown in such a node fail under `agent-device test --maestro`, while the same flow passes in Maestro, which matches on value as well.  ## Observed in  agent-device 0.21.36 through 0.21.46, iOS 26.5 simulator.  ## Suggested fix  ```ts function matchesMaestroVisibleText(node: SnapshotNode, query: string): boolean {   return [node.label, node.value, extractNodeText(node), node.identifier]     .filter((value): value is string => Boolean(value))     .some((value) => matchesMaestroSelectorValue(value, query)); } ```  We have run this as a local patch since 2026-11-13 and are happy to open a PR. 
+- **Issue #5613** (2026-12-16): **iOS scroll starts on sticky bars or below the form, moves nothing, and still reports "Scrolled down"**
+  *Symptoms*: ## Purpose  On iOS, `scroll <direction>` can start its swipe on a sticky bottom bar, or in the gap between a form and the keyboard. Nothing moves, and the command can still succeed with "Scrolled down". Callers that loop on `scroll` (such as a "scroll until visible" helper) then run until they time out.  #5601 (on `main`, not in 0.22.4) moves the swipe start out of the outer 20% of the axis. That helps, but the start is still a fixed fraction of the screen, so taller bars and shorter forms still fail.  ## Steps to reproduce  Use an iPhone with a 390x844 viewport (for example iPhone 17e) and a React Native screen without a navigation header or tab bar. On other sizes, adjust the heights so that the bar or gap covers the start point.  ### A. Sticky bar over the list  ```tsx <View style={{ flex: 1 }}>   <ScrollView testID="list">     {Array.from({ length: 60 }, (_, i) => (       <Text key={i} style={{ padding: 16 }}>Row {i}</Text>     ))}   </ScrollView>   <View     testID="bottom-bar"     style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 180, backgroundColor: 'white' }}>     <Button title="Add to cart" onPress={() => {}} />   </View> </View> ```  ```sh agent-device snapshot -i agent-device scroll down --json agent-device snapshot -i ```  The bar covers y 664-844. The swipe starts inside it: y=697 on 0.22.4, y=675 on `main`.  ### B. Form that ends above the keyboard  ```tsx <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={14
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1779,846 +1780,1319 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b90ea553` (2026-12-05)
-**Commit Message**: fix(ios): reuse modal resolution for coordinate tap routing (#5397)
+### Incident Patch 1: `20f49e57` (2026-12-16)
+**Commit Message**: fix(daemon): bound the Windows startup birth probe by the startup budget (#5633)
 
-* fix(ios): reuse modal resolution for coordinate tap routing
+* fix(daemon): bound the Windows startup birth probe by the startup budget (#5608)
 
-* fix(ios): give refused coordinate taps a retry hint
+A fixed 2,000 ms birth probe times out on every host whose CIM query
+answered in 2,977-5,830 ms (#5608). A child that never publishes
+registration then retires unproven and keeps running. The probe now
+takes the startup budget the launch measures readiness against, never
+less than the 2,000 ms floor, so short-budget cleanup stays bounded and
+readiness never waits for it.
 
-* docs(ios): explain coordinate tap refusals
+The startup ceiling resolution moves to daemon-startup-phases so the
+startup loop and the launch read the name once. POSIX semantics,
+missing/unverified refusals, exited/reused PID refusals, evidence
+acquired before exit and private replay cleanup are unchanged.
 
-* fix(ios): type blocking system modal results separately
+* Revert "fix(daemon): bound the Windows startup birth probe by the startup budget (#5608)"
 
-* test(ios): exercise the real modal routing probe
+This reverts commit fdc67bd5cd5d617266714e24efcbbf82f5360bdf.
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift` (modified, +3/-3)
+* fix(daemon): spend the startup deadline on the Windows birth probe (#5608)
+
+Reverts fdc67bd and rebuilds it against the review. The birth probe
+keeps its 2,000 ms floor for a short remainder but may spend the
+client's startup deadline up
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts` (modified, +183/-92)
 ```diff
-@@ -43,10 +43,10 @@ extension RunnerTests {
- #endif
-     do {
- #if !os(macOS)
--      let systemResolution = resolveBlockingSystemModal(deadline: deadline)
--      switch systemResolution {
-+      switch resolveBlockingSystemModal(deadline: deadline) {
-       case .absent: break
--      case .resolved, .unresolved, .notActionable: return systemResolution
-+      case .unresolved: return .unresolved
-+      case .resolved(let alert): return .resolved(alert)
-       }
- #endif
-       let state = try readModalValue(deadline: deadline) { activeApp.state }
+@@ -4,12 +4,7 @@ import path from 'node:path';
+ import { afterEach, test, vi } from 'vitest';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { ExecDetachedExit } from '@agent-device/host-kit/command';
+-import {
+-  createOwnedReplayStateDir,
+-  DAEMON_STARTUP_EXIT_CODES,
+-  launchDaemonProcess,
+-  stopAndRetireDaemon,
+-} from '@agent-device/daemon-contracts/daemon-registration-owner';
++import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
+ import {
+   parseDaemonStartupProgressMessage,
+   type DaemonStartupPhase,
+@@ -177,9 +172,14 @@ test.for([0, 3_200])(
+     const now = virtualClock();
+     const started = now.value;
+     const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++    const probeSignals = new Map<number, AbortSignal | undefined>();
++    const probeCancelled = (pid: number) => probeSignals.get(pid)?.aborted === true;
+     const readBirth = vi
+       .spyOn(hostProcess, 'readProcessIdentityFacts')
+-      .mockReturnValueOnce(birth.promise);
++      .mockImplementation((pid: number, options) => {
++        probeSignals.set(pid, (options as { signal?: AbortSignal } | undefined)?.signal);
++        return birth.promise;
++      });
+     let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
+     spawn.mockImplementation(
+       planRegisteredDaemonLaunches([
+@@ -206,7 +206,14 @@ test.for([0, 3_200])(
+       assert.equal(http.rpcRequests.length, 1);
+       assert.equal(spawn.mock.calls.length, 1);
+       assert.ok(child && isProcessAlive(child.pid), 'the ready child must not be retired');
+-      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
++      // The probe asks within the startup's remaining window, capped at the identity read's
++      // eight-second budget: 5,000 total with 0 ms elapsed, then 1,800 ms left after spawn.
++      const budgetFor = { 0: 5_000, 3_200: 2_000 }[spawnElapsedMs];
++      assert.deepEqual(readBirth.mock.calls, [
++        [child.pid, { timeoutMs: budgetFor, signal: probeSignals.get(child.pid) }],
++      ]);
++      // Ready means the probe is spent: a successful start cancels its CIM query at once.
++      assert.equal(probeCancelled(child!.pid), true);
+     } finally {
+       birth.resolve({ startTime: null, command: null, zombie: null });
+       fs.rmSync(deferred, { force: true });
+@@ -257,114 +264,189 @@ test('Windows retirement waits for birth evidence when the child never registers
+   await released;
+   assert.equal(failure.details?.reason, 'startup-ceiling');
+   assert.equal(aliveBeforeBirth, true, 'no signal may precede birth evidence');
+-  assert.deepEqual(readBirth.mock.calls[0], [child?.pid, 2_000]);
++  // The probe asked within the startup's remaining window: 5,000 total, 1,800 ms left at spawn.
++  const [askedPid, askedOptions] = readBirth.mock.calls[0] as [
++    number,
++    { timeoutMs?: number; signal?: AbortSignal },
++  ];
++  assert.equal(askedPid, child?.pid);
++  assert.equal(askedOptions?.timeoutMs, 2_000);
++  assert.ok(askedOptions?.signal instanceof AbortSignal, 'the probe must carry a cancel signal');
+   assert.equal(fs.existsSync(paths.infoPath), false);
+   assert.ok(child && !isProcessAlive(child.pid), 'the verified child lifetime must be retired');
+   await child.exited;
+ });
+ 
+-test('Windows retirement discards a probe result after the monitored child exits', async () => {
++test('Windows retirement retires a never-registering child whose CIM read outlasts the old probe', async () => {
++  // The #5608 host shape: the CIM read answers after 5,830 ms, longer than the fixed 2,000 ms
++  // budget every earlier probe carried, so the birth was always lost and the live detached child
++  // could never be retired. The read's wait crosses the virtual clock with the read, before the
++  // ceiling passes; no real time is waited.
++  vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '20000');
+   vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
+-  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-exit-during-birth-'));
+-  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
+-  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockReturnValueOnce(birth.promise);
+-  const exit = Promise.withResolvers<void>();
++  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-slow-cim-retirement-'));
++  const CIM_QUERY_MS = 5_830;
++  const now = virtualClock();
++  const started = now.value;
++  let requestedTimeoutMs: number | undefined;
++  let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockImplementation(async (pid, options) => {
++    const budgetMs = (options as { timeoutMs?: number } | undefined)?.timeoutMs ?? 0;
++    requestedTimeoutMs = budgetMs;
++    now.value += Math.min(CIM_QUERY_MS, Math.max(0, budgetMs - 1));
++    await realPause(1);
++    if (budgetMs < CIM_QUERY_MS || !child || pid !== child.pid)
++      return {
 ```
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+BlockingSystemModalResolution.swift` (modified, +7/-1)
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +10/-3)
 ```diff
-@@ -2,7 +2,13 @@ import XCTest
- import AgentDeviceSnapshotPresentation
- 
- extension RunnerTests {
--  func resolveBlockingSystemModal(deadline: Date) -> AlertResolution {
-+  enum BlockingSystemModalResolution {
-+    case absent
-+    case unresolved
-+    case resolved(RunnerAlert)
-+  }
-+
-+  func resolveBlockingSystemModal(deadline: Date) -> BlockingSystemModalResolution {
-     guard Self.hasSpringBoardSystemModalHost else { return .absent }
-     do {
-       guard let modal = try firstBlockingSystemModal(in: springboard, deadline: deadline) else {
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+CommandDispatch.swift` (modified, +20/-8)
-```diff
-@@ -1,5 +1,4 @@
- import XCTest
--import AgentDeviceSnapshotPresentation
- 
- extension RunnerTests {
-   // MARK: - Main Thread Dispatch
-@@ -189,10 +188,17 @@ extension RunnerTests {
-     // Resolve this before the command's outer main-thread block. If the bounded probe abandons
-     // slow XCTest enumeration, return the established recoverable response instead of queueing
-     // command preparation behind work that may outlive the 30-second command watchdog.
--    let routeToSpringboard = shouldRouteToSpringboardBlockingSystemModal(command)
-+    let springboardRoute = springboardBlockingSystemModalRoute(command)
-     if let unavailable = runnerUnavailableResponse(command: command) {
-       return unavailable
-     }
-+    guard let routeToSpringboard = springboardRoute else {
-+      return Response(ok: false, error: ErrorPayload(
-+        code: RunnerWireErrorCode.alertUnresolved,
-+        message: "Tap was not sent because the runner could not read the system prompt state.",
-+        hint: "Inspect the screen before retrying the tap."
-+      ))
-+    }
-     // Past the last fast refusal, this command's work is going to the device, so its `commandId` is
-     // spent for a non-read command. Finished reads can run again after a lost reply. Only the
-     // `.execute` verdict reaches this line, so a repeat of a spent id is refused at the transport and no
-@@ -756,9 +762,10 @@ extension RunnerTests {
- #endif
+@@ -447,7 +447,9 @@ async function attemptLocalDaemonStartup(
+   let launch: DaemonStartupLaunch;
+   const spawnedAtMs = Date.now();
+   try {
+-    launch = startDaemon(settings);
++    // The attempt's one deadline, not a ceiling re-read per spawn: a retry inherits this
++    // startup's remaining window, and the launch's own probe spends only what is left of it.
++    launch = startDaemon(settings, deadline);
+   } catch (error) {
+     return await recoverFailedDaemonLaunch(settings, error);
    }
- 
--  func shouldRouteToSpringboardBlockingSystemModal(
-+  /// Nil means the probe could not establish a safe route for the tap.
-+  func springboardBlockingSystemModalRoute(
-     _ command: Command
--  ) -> Bool {
-+  ) -> Bool? {
- #if os(iOS)
-     guard isCoordinateOnlyTap(command) else {
-       return false
-@@ -773,11 +780,16 @@ extension RunnerTests {
-     // read across the main boundary: the penalty an abandoned probe arms carries the identity main
-     // holds once the probe starts, not one whose write was still queued behind the block that
-     // occupied main (#2781).
--    return boundedBlockingSystemAlertSnapshot(
-+    return boundedSystemModalProbe(
-       deadline: probeDeadline,
--      penaltyTarget: .mainOwnedTarget,
--      options: PresentationOptions(interactiveOnly: false, depth: nil, scope: nil, raw: false)
--    ) != nil
-+      penaltyTarget: .mainOwnedTarget
-+    ) { deadline in
-+      switch self.resolveBlockingSystemModal(deadline: deadline) {
-+      case .resolved: return true
-+      case .absent: return false
-+      case .unresolved: return nil
-+      }
-+    }
- #else
-     return false
- #endif
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Snapshot.swift` (modified, +5/-9)
-```diff
-@@ -423,7 +423,7 @@ extension RunnerTests {
-     penaltyTarget: SnapshotProbePenaltyTarget,
-     options: PresentationOptions
-   ) -> DataPayload? {
--    boundedBlockingSystemAlertSnapshotBody(
-+    boundedSystemModalProbe(
-       deadline: deadline,
-       penaltyTarget: penaltyTarget
-     ) { probeDeadline in
-@@ -436,16 +436,12 @@ extension RunnerTests {
-     }
+@@ -461,6 +463,8 @@ async function attemptLocalDaemonStartup(
+   });
+   const startup = await waitForDaemonStartup(deadline, settings, launch, observation);
+   if (startup.kind === 'ready') {
++    // Ready means the launch's birth probe can decide nothing more; its CIM query is spent.
++    launch.releaseRetirementProbe();
+     return { daemon: startup.daemon };
    }
- 
--  /// The real bounding/hook machinery used by `boundedBlockingSystemAlertSnapshot` above: the
--  /// probe closure it's given always calls `self.blockingSystemAlertSnapshot` in production, and
--  /// in unit-test builds may first consult `systemModalProbeOverrideForTesting`. Keeping this in
--  /// one place means the main-thread dispatch and its penalty hook can never drift between what
--  /// production runs and what the unit tests exercise.
--  private func boundedBlockingSystemAlertSnapshotBody(
-+  /// Bounds both the capture and tap-routing probes and accounts for abandoned XCTest work.
-+  func boundedSystemModalProbe<Result>(
-     deadline: Date,
-     penaltyTarget: SnapshotProbePenaltyTarget,
--    probe: @escaping @MainActor (Date) throws -> DataPayload?
--  ) -> DataPayload? {
-+    probe: @escaping @MainActor (Date) throws -> Result?
-+  ) -> Result? {
-     #if os(macOS)
-       return nil
-     #else
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/UnitTests/RunnerTests+CommandDispatchTests.swift` (modified, +26/-7)
-```diff
-@@ -477,7 +477,7 @@ extension RunnerTests {
- 
-     let preparation = prepareActiveCommandContext(
-       command: tap,
--      routeToSpringboard: shouldRouteToSpringboardBlockingSystemModal(tap)
-+      routeToSpringboard: try XCTUnwrap(springboardBlockingSystemModalRoute(tap))
-     )
- 
-     guard case .context(let context) = preparation else {
-@@ -487,6 +487,25 @@ extension RunnerTests {
-     XCTAssertTrue(context.app === springboard)
-   }
- 
-+  @MainActor
-+  func testCoordinateTapRefusesDispatchWhenModalQueryFails() throws {
-+    modalElementsQueryOverrideForTesting = {
-+      NSException(name: .internalInconsistencyException, reason: "injected modal query failure", userInfo: nil).raise()
-+      return []
-+    }
-+    defer { modalElementsQueryOverrideForTesting = nil }
-+    let tap = try runnerCommandFixture(
-+      #"{"command":"tap","commandId":"unreadable-modal-tap","x":10,"y":20}"#
-+    )
-+
-+    let response = try execute(command: tap)
-+
-+    XCTAssertEqual(response.error?.code, RunnerWireErrorCode.alertUnresolved)
-+    guard case .execute = commandJournal.accept(command: tap) else {
-+      return XCTFail("a tap refused before dispatch must leave its command ID executable")
-+    }
-+  }
-+
-   func testExecuteDispatchedReturnsBusyBeforeBlockingSystemModalProbeDrains() throws {
-     app.launch()
-     MainActor.assumeIsolated {
-@@ -498,7 +517,7 @@ extension RunnerTests {
-         mainOwned.app = nil
-         mainOwned.bundleId = nil
-       }
--      systemModalProbeOverrideForTesting = nil
-+      modalElementsQueryOverrideForTesting = nil
-       clearSnapshotXCTestChannelPenalty(reason: "test-cleanup")
-       app.terminate()
-     }
-@@ -516,10 +535,10 @@ extension RunnerTests {
-     let verificationFinished = expectation(description: "command recovery and modal probe drain verified")
-     let probeReleaseGate = DispatchSemaphore(value: 0)
-     let commandFinishedGate = DispatchSemaphore(value: 0)
--    systemModalProbeOverrideForTesting = { _ in
-+    modalElementsQueryOverrideForTesting = {
-       probeStarted.fulfill()
-       _ = probeReleaseGate.wait(timeout: .now() + 15)
--      return DataPayload(message: "late system modal")
-+      return []
-     }
- 
-     let command = try runnerCommandFixture(
-@@ -586,7 +605,7 @@ extension RunnerTests {
-     snapshotXCTestPenaltyWarmupExemption.isPending = false
-     clearSnapshotXCTestChannelPenalty(reason: "test-setup")
-     defer {
--      systemModalProbeOverrideForTesting = nil
-+      modalElementsQueryOverrideForTesting = nil
-       clearSnapshotXCTestChannelPenalty(reason: "test-cleanup")
-       MainActor.assumeIsolated {
-         invalidateCachedTarget(reason: "unit_test_cleanup")
-@@ -604,11 +623,11 @@ extension RunnerTests {
- 
-     let probeStarted = expectation(description: "system-modal routing probe started")
-     let probeReleaseGate = DispatchSemaphore(value: 0)
--    systemModalProbeOverrideForTesting = { _ in
-+    modalElementsQueryOverrideForTesting = {
-       probeStarted.fulfill()
-       // Outlives the probe's own slice, so the abandonment hook is what arms the penalty.
-       _ = probeReleaseGate.wait(timeout: .now() + 15)
--      return nil
-+      return []
-     }
-     let tap = try runnerCommandFixture(
-       #"{"command":"tap","commandId":"tap-pending-target-write","x":10,"y":20}"#
-```
-
-**File**: `contracts/fixtures/dispatch-disclosure.json` (modified, +1/-1)
-```diff
-@@ -226,7 +226,7 @@
-   {
-     "id": "ios-runner.reply.ALERT_UNRESOLVED",
-     "producer": "ios-runner",
--    "trigger": "structured runner reply with code ALERT_UNRESOLVED: required alert acquisition failed, exhausted its deadline, or found an app surface without actionable controls, refused before any activation",
-+    "trigger": "structured runner reply with code ALERT_UNRESOLVED: required alert acquisition failed, exhausted its deadline, or found an app surface without actionable controls and the runner refused before activation. A coordinate tap is refused before dispatch when the blocking system prompt probe is inconclusive",
-     "dispatched": "no"
-   },
-   {
-```
-
-**File**: `src/commands/schema/cli-help-workflows.ts` (modified, +1/-1)
-```diff
-@@ -131,7 +131,7 @@ Alerts:
-   If alert reports no alert but a sheet is visible, alert did not recognize it. Press the button by the ref snapshot -i prints (@e3 is an example):
-     agent-device snapshot -i
-     agent-device press @e3
--  ALERT_UNRESOLVED means alert could not finish reading the prompt state or found an app alert, Safari dialog, or dismiss-popup window without actionable controls. Inspect it with screenshot, then snapshot -i.
-+  ALERT_UNRESOLVED means alert could not finish reading the prompt state or found an app alert, Safari dialog, or dismiss-popup window without actionable controls. Inspect it with screenshot, then snapshot -i. On iOS, a coordinate press can also return ALERT_UNRESOLVED before tapping if the check for a blocking system prompt is inconclusive. Inspect the screen with screenshot before retrying.
-   Do not use settings permission to answer a dialog already on screen. Reserve settings permission for setup/resetting permission state before a flow.
- 
- Diagnostics and traces:
-```
-
-**File**: `website/docs/docs/commands.md` (modified, +1/-1)
-```diff
-@@ -964,7 +964,7 @@ Handle system alerts:
- - `accept` and `dismiss` are sent once and never replayed, even if the response is lost. A closed alert does not prove that a permission was granted, so verify the app outcome.
- - `accept` picks the lasting grant, such as `Allow While Using App` over `Allow Once`, or "Allow all" on Android's partial-media sheet. On iOS, `dismiss` presses only a recognized decline button, such as `Cancel` or `Don't Allow`. iOS simulators also recognize these labels in the device's preferred languages; on physical iOS devices, tvOS, and visionOS the runner cannot read the OS strings, so it recognizes the system prompts' Simplified Chinese wording from a built-in table, at the rank of the English label each entry translates; wording the table does not cover stays unknown.
- - On iOS and Android, an unrecognized or ambiguous button fails with `ALERT_BUTTON_NOT_FOUND` or `alert_button_undecided`, and nothing is pressed. Read the labels with `alert get`, then press your choice with `snapshot -i` and `press @ref`. macOS falls back to the default or cancel button, then the first or last button.
--- `ALERT_UNRESOLVED` means the runner found an alert it cannot act on. Inspect it with `screenshot` and `snapshot -i`, then `press @ref` on the visible button.
-+- With `alert`, `ALERT_UNRESOLVED` means the runner could not finish reading the prompt or found one without actionable controls. Inspect it with `screenshot` and `snapshot -i`, then `press @ref` if the visible button has a ref. On iOS, the same error can stop a coordinate press before it taps when the check for a blocking system prompt is inconclusive. Inspect the screen with `screenshot` before retrying.
- - `alert-window-expired`, `ALERT_CONFIRMATION_UNAVAILABLE`, `ALERT_DEADLINE_EXCEEDED`, and `dispatched: unknown` mean the press may have happened. Run `alert get` before you act again.
- - An `alert get` that fails with `runner_main_thread_timeout` does not mean there is no alert. Run `alert get` again.
- - A screen with no alert answers `alert get --json` with `status`: `none`, on every platform that serves `alert`. Branch on `status`, not on the message.
-```
-
----
-
-### Incident Patch 2: `e3efaa73` (2026-12-04)
-**Commit Message**: fix(ios): refuse a press when a hit test shows another element receives the touch (#5370)
-
-* fix(ios): refuse a press when a hit test shows another element receives the touch
-
-On an iOS simulator, admission now reads what a touch at the tap point
-reaches before every daemon-resolved press. The runner hit-tests through
-testmanagerd and walks up to the first element that holds the target.
-Another receiver refuses with target_covered, a nested touch control with
-target_not_hittable, and a read that cannot tell with
-target_receiver_unconfirmed. Physical devices read nested controls only.
-
-Fixes #5367
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test(provider-scenarios): type the touch receiver result request
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(ios): confirm the touch receiver by name and nested frame
-
-The smoke press on `automation-press` refused as covered by itself: the
-snapshot clips a partly scrolled-out rect to the visible area, and the live
-hit test answers the whole frame. A named target now needs an element that
-carries its identifier (or its label when either side has no identifier)
-and whose frame nests with the snapshot rect. An element witho
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.h` (modified, +10/-0)
-```diff
-@@ -107,6 +107,16 @@ FOUNDATION_EXPORT NSString *const RunnerAXSnapshotCustomActionsBlockedKey;
- + (NSInteger)processIdentifierOfElementAtPoint:(CGPoint)point
-   NS_SWIFT_NAME(processIdentifierOfElement(at:));
- 
-+/// The element that testmanagerd hit-tests at a screen point, then its accessibility ancestors,
-+/// nearest first. Each entry holds `rect` and, when set, `identifier` and `label`. The walk
-+/// ends at the first element larger than `targetFrame` that holds it, or at the root. Call it
-+/// on the main thread. Nil when the hit test or any read fails, when the walk visits
-+/// `RunnerAXTouchReceiverMaxElements` (32) elements without ending, or when it does not end
-+/// within one second.
-++ (nullable NSArray<NSDictionary<NSString *, id> *> *)touchReceiverChainAtPoint:(CGPoint)point
-+                                                                    targetFrame:(CGRect)targetFrame
-+  NS_SWIFT_NAME(touchReceiverChain(at:targetFrame:));
-+
- /// The frontier-extension loop, exposed for the runner unit bundle: a frontier whose element
- /// vanished or whose re-rooted request fails must count as missed, never as drained.
- + (nullable NSDictionary *)extendSnapshotFrontiers:(NSMutableArray<RunnerAXSnapshotFrontier *> *)frontiers
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerAXSnapshotBridge.m` (modified, +144/-16)
-```diff
-@@ -29,6 +29,12 @@
- // swallow the whole capture's budget and starve every remaining candidate.
- static const NSTimeInterval RunnerAXCustomActionReadTimeout = 1.0;
- static const NSTimeInterval RunnerAXElementAtPointTimeout = 1.0;
-+// Bounds the whole touch receiver walk: the hit test and every read of every element it visits.
-+static const NSTimeInterval RunnerAXTouchReceiverTimeout = 1.0;
-+// The walk visits the hit element and at most this many ancestors in all.
-+static const NSUInteger RunnerAXTouchReceiverMaxElements = 32;
-+// Points by which an element's frame may miss the target's and still hold it.
-+static const CGFloat RunnerAXTouchReceiverFrameTolerance = 1.0;
- 
- // The AX call is a synchronous XPC round trip that cannot be cancelled once issued, so the
- // timeout above only frees the caller — the call keeps running. Containment needs both parts:
-@@ -716,36 +722,158 @@ + (NSInteger)processIdentifierForApplication:(XCUIApplication *)application
- 
- + (NSInteger)processIdentifierOfElementAtPoint:(CGPoint)point
- {
--  // The AX client's own hit test is macOS-only; on iOS the runner daemon session asks testmanagerd.
-+  NSDate *deadline = [NSDate dateWithTimeIntervalSinceNow:RunnerAXElementAtPointTimeout];
-+  id element = [self elementAtPoint:point before:deadline];
-+  return nil == element ? 0 : [self integerFrom:element selectorName:@"processIdentifier"];
-+}
-+
-+// Sends one request to testmanagerd through the runner daemon session and waits for its reply until
-+// `deadline`. The session replies on its own queue, so the wait blocks only the caller. On timeout
-+// the box is never read, so a late reply cannot race this thread. Nil on timeout, when the session
-+// lacks `selector`, when the send raises, or when the reply carries nothing.
-++ (nullable id)daemonSessionReplyTo:(SEL)selector
-+                             before:(NSDate *)deadline
-+                               send:(void (^)(id session, void (^reply)(id _Nullable value)))send
-+{
-   Class sessionClass = NSClassFromString(@"XCTRunnerDaemonSession");
-   id session = [self objectFrom:sessionClass selectorName:@"sharedSession"];
--  SEL selector = NSSelectorFromString(@"requestElementAtPoint:reply:");
-   if (nil == session || ![session respondsToSelector:selector]) {
--    return 0;
-+    return nil;
-   }
--  // The reply is asynchronous, so the wait is bounded. On timeout the box is never read, so a late
--  // reply cannot race this thread.
-   NSMutableArray *box = [NSMutableArray array];
-   dispatch_semaphore_t finished = dispatch_semaphore_create(0);
--  typedef void (*RunnerAXElementAtPointMsgSend)(id, SEL, CGPoint, void (^)(id, NSError *));
--  RunnerAXElementAtPointMsgSend send = (RunnerAXElementAtPointMsgSend)objc_msgSend;
-   @try {
--    send(session, selector, point, ^(id element, NSError *error) {
--      if (nil != element) {
--        [box addObject:element];
-+    send(session, ^(id value) {
-+      if (nil != value) {
-+        [box addObject:value];
-       }
-       dispatch_semaphore_signal(finished);
-     });
-   } @catch (NSException *exception) {
--    return 0;
-+    return nil;
-   }
-+  NSTimeInterval remaining = MAX(0, deadline.timeIntervalSinceNow);
-   long waited = dispatch_semaphore_wait(
--    finished,
--    dispatch_time(DISPATCH_TIME_NOW, (int64_t)(RunnerAXElementAtPointTimeout * NSEC_PER_SEC)));
--  if (waited != 0 || nil == box.firstObject) {
--    return 0;
-+    finished, dispatch_time(DISPATCH_TIME_NOW, (int64_t)(remaining * NSEC_PER_SEC)));
-+  return waited == 0 ? box.firstObject : nil;
-+}
-+
-+// The AX client's own hit test is macOS-only; on iOS the runner daemon session asks testmanagerd,
-+// which answers on a physical device too.
-++ (nullable id)elementAtPoint:(CGPoint)point before:(NSDate *)deadline
-+{
-+  SEL selector = NSSelectorFromString(@"requestElementAtPoint:reply:");
-+  return [self daemonSessionReplyTo:selector
-+                             before:deadline
-+                               send:^(id session, void (^reply)(id)) {
-+    typedef void (*RunnerAXElementAtPointMsgSend)(id, SEL, CGPoint, void (^)(id, NSError *));
-+    ((RunnerAXElementAtPointMsgSend)objc_msgSend)(session, selector, point, ^(id element, NSError *error) {
-+      reply(element);
-+    });
-+  }];
-+}
-+
-+// The AX client's synchronous read waits on this request for the AX IPC timeout (60 seconds by
-+// default) with no shorter bound, so the walk sends it directly and bounds the wait itself.
-++ (nullable NSDictionary *)attributes:(NSArray<NSString *> *)attributes
-+                            ofElement:(id)element
-+                               before:(NSDate *)deadline
-+{
-+  SEL selector = NSSelectorFromString(@"fetchAttributes:forElement:reply:");
-+  id values = [self daemonSessionReplyTo:selector
-+                                  before:deadline
-+                                    send:^(id session, void (^reply)(id)) {
-+    typedef void (*RunnerAXFetchAttributesMsgSend)(id, SEL, id, id, void (^)(id, NSError *));
-+    ((RunnerAXFetchAttributesMsgSend
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerSurfacePolicy.swift` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ extension CommandType {
-     switch self {
-     case .mouseClick, .remotePress, .desktopScroll, .snapshotBridge, .home, .rotate,
-       .actionButton, .volumeUp, .volumeDown, .lockScreen, .unlockScreen, .keyboardReturn,
--      .recordStop, .status, .uptime, .appState, .pasteboardWrite, .activate, .terminate,
-+      .recordStop, .status, .uptime, .appState, .touchReceiver, .pasteboardWrite, .activate, .terminate,
-       .targetReset, .shutdown:
-       return .none
-     case .tap, .longPress, .drag, .type, .swipe, .scroll, .findText, .querySelector, .readText,
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+AXSnapshotFallback.swift` (modified, +7/-3)
-```diff
-@@ -323,10 +323,14 @@ extension RunnerTests {
- 
-   /// The frame `app`'s root must equal, at the origin, to prove that the app fills the screen, else
-   /// `.null` (`RunnerFullScreenProofFrame`). `soleScreenSize` is read only when the AXRuntime probe
--  /// proves nothing.
--  static func fullScreenFrame(of app: XCUIApplication, soleScreenSize: () -> CGSize) -> CGRect {
-+  /// proves nothing. `evidence`, when set, receives what the probe proved.
-+  static func fullScreenFrame(
-+    of app: XCUIApplication,
-+    soleScreenSize: () -> CGSize,
-+    evidence: UnsafeMutablePointer<RunnerFullScreenEvidence>? = nil
-+  ) -> CGRect {
-     #if os(iOS)
--      return RunnerFullScreenApplicationFrame(app, soleScreenSize)
-+      return RunnerFullScreenApplicationFrame(app, soleScreenSize, evidence)
-     #else
-       return .null
-     #endif
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+CommandExecution.swift` (modified, +9/-0)
-```diff
-@@ -444,6 +444,15 @@ extension RunnerTests {
-         return try probeElementHittability(app: activeApp, selectorKey: selectorKey, selectorValue: selectorValue)
-       }
-       return try queryElement(app: activeApp, selectorKey: selectorKey, selectorValue: selectorValue)
-+    case .touchReceiver:
-+      guard let x = command.x, let y = command.y, let target = command.targetRect else {
-+        return Response(ok: false, error: ErrorPayload(message: "touchReceiver requires x, y and targetRect"))
-+      }
-+      return probeTouchReceiver(
-+        app: activeApp,
-+        point: CGPoint(x: x, y: y),
-+        targetFrame: target.cgRect
-+      )
-     case .readText:
-       guard let x = command.x, let y = command.y else {
-         return Response(ok: false, error: ErrorPayload(message: "readText requires x and y"))
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Interaction.swift` (modified, +37/-0)
-```diff
-@@ -537,6 +537,43 @@ extension RunnerTests {
-     )
-   }
- 
-+  /// The pre-dispatch touch receiver read: what testmanagerd hit-tests at the tap point, walked up to
-+  /// the first element that holds the target's frame. Snapshot rects and tap points are in the app's
-+  /// space and the hit test is in screen space, so the read is measured only while the app fills
-+  /// the screen.
-+  @MainActor
-+  func probeTouchReceiver(app: XCUIApplication, point: CGPoint, targetFrame: CGRect) -> Response {
-+#if os(iOS)
-+    var evidence = RunnerFullScreenEvidence.unknown
-+    let fullScreenFrame = Self.fullScreenFrame(
-+      of: app,
-+      soleScreenSize: { commandSoleScreenSize() },
-+      evidence: &evidence
-+    )
-+    if let read = Self.unmeasuredTouchReceiverRead(fullScreenFrame: fullScreenFrame, evidence: evidence) {
-+      return Response(ok: true, data: DataPayload(receiverRead: read))
-+    }
-+    if let chain = RunnerAXSnapshotBridge.touchReceiverChain(at: point, targetFrame: targetFrame) {
-+      let elements = chain.compactMap(TouchReceiverElementPayload.init)
-+      if elements.count == chain.count {
-+        return Response(ok: true, data: DataPayload(receiverRead: "measured", receiverChain: elements))
-+      }
-+    }
-+#endif
-+    return Response(ok: true, data: DataPayload(receiverRead: "failed"))
-+  }
-+
-+  /// The touch receiver read that answers without a hit test, or nil when the app fills the screen.
-+  /// Evidence that the app does not fill the screen answers `windowed`. A proof that failed answers
-+  /// `failed`, so the press refuses instead of dispatching unchecked.
-+  static func unmeasuredTouchReceiverRead(
-+    fullScreenFrame: CGRect,
-+    evidence: RunnerFullScreenEvidence
-+  ) -> String? {
-+    guard fullScreenFrame.isNull else { return nil }
-+    return evidence == .unknown ? "failed" : "windowed"
-+  }
-+
-   func queryElement(app: XCUIApplication, selectorKey: String, selectorValue: String) throws -> Response {
-     // querySelector is a read — it backs get/is/wait and the offscreen-refusal
-     // double-check, none of which mutate. The fail-closed raw-match rule exists
-```
-
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Models.swift` (modified, +31/-1)
-```diff
-@@ -15,6 +15,8 @@ enum CommandType: String, Codable, CaseIterable {
-   case findText
-   case querySelector
-   case readText
-+  /// Hit-tests the screen at a point and reads the receiving element up to the target's frame.
-+  case touchReceiver
-   case snapshot
-   case accessibilityAudit
-   case screenshot
-@@ -252,6 +254,8 @@ struct Command: Codable {
-   let selectorValue: String?
-   /// `querySelector` only: answer the lean per-element hittability read instead of a node.
-   let hittabilityProbe: Bool?
-+  /// `touchReceiver` only: the frame of the element the press means to reach.
-+  let targetRect: SnapshotRect?
-   let allowNonHittableCoordinateFallback: Bool?
-   let delayMs: Int?
-   let textEntryMode: String?
-@@ -306,7 +310,8 @@ extension Command {
-          .keyboardDismiss, .keyboardReturn, .sequence, .gesture:
-       return .interaction
- 
--    case .findText, .readText, .gestureViewport, .keyboardStatus, .accessibilityAudit:
-+    case .findText, .readText, .touchReceiver, .gestureViewport, .keyboardStatus,
-+         .accessibilityAudit:
-       return .appRead(retainsJournalResponseJson: true)
- 
-     case .snapshot:
-@@ -601,6 +606,31 @@ struct DataPayload: Codable {
-   var matchCount: Int?
-   var hittable: Bool?
-   var rect: SnapshotRect?
-+  /// The `touchReceiver` read: `measured` beside `receiverChain`, `windowed` when the app does
-+  /// not fill the screen, or `failed` when the hit test or a read failed.
-+  var receiverRead: String?
-+  /// The element hit-tested at the point, then its ancestors, nearest first, up to the first
-+  /// one whose frame holds the target's frame.
-+  var receiverChain: [TouchReceiverElementPayload]?
-+}
-+
-+/// One element of a `touchReceiver` chain, in screen points.
-+struct TouchReceiverElementPayload: Codable, Equatable {
-+  let identifier: String?
-+  let label: String?
-+  let rect: SnapshotRect
-+
-+  init?(_ entry: [String: Any]) {
-+    guard let rect = entry["rect"] as? [String: Any],
-+      let x = (rect["x"] as? NSNumber)?.doubleValue,
-+      let y = (rect["y"] as? NSNumber)?.doubleValue,
-+      let width = (rect["width"] as? NSNumber)?.doubleValue,
-+      let height = (rect["height"] as? NSNumber)?.doubleValue
-+    else { return nil }
-+    self.identifier = entry["identifier"] as? String
-+    self.label = entry["label"] as? String
-+    self.rect = SnapshotRect(x: x, y: y, width: width, height: height)
-+  }
+   if (startup.kind === 'retry') {
+@@ -740,7 +744,9 @@ async function readReadyLaunchedDaemon(
+     // The host refused this client's connect to the daemon it launched, so readiness cannot be
+     // observed and the outcome is terminal. It is not a failed startup: the stalled and ceiling paths
+     // call `retireStartupAttempt`, which would signal a daemon this client cannot see, and a daemon
+-    // that registered is healthy — this sandbox is not.
++    // that registered is healthy — this sandbox is not. The launch stays alive and unretired, so
++    // its birth probe is released here: nothing of this client's will read it again.
++    launch.releaseRetirementProbe();
+     throw daemonConnectDeniedError({
+       info,
+       denial: probe.denial,
+@@ -760,14 +766,15 @@ function isLaunchedDaemon(info: DaemonInfo, launch: DaemonStartupLaunch): boolea
+   );
  }
  
- /// Mirrors the TS `FillVerificationTarget`; its nullable identity fields encode as explicit nulls.
+-function startDaemon(settings: DaemonClientSettings): DaemonStartupLaunch {
++function startDaemon(settings: DaemonClientSettings, deadline: number): DaemonStartupLaunch {
+   const launchSpec = resolveDaemonLaunchSpec();
+   return launchDaemonProcess({
+     paths: settings.paths,
+     serverMode: settings.serverMode,
+     env: settings.host.env,
+     cwd: settings.host.cwd,
+     ownedStateDir: settings.ownedStateDir,
++    startupDeadlineMs: deadline,
+     args: launchSpec.useSrc
+       ? ['--experimental-strip-types', launchSpec.srcPath]
+       : [launchSpec.distPath],
 ```
 
-**File**: `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerXCTestEventBridge.h` (modified, +5/-2)
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +62/-5)
 ```diff
-@@ -150,11 +150,14 @@ FOUNDATION_EXPORT CGRect RunnerFullScreenProofFrame(
- // The frame `RunnerFullScreenProofFrame` decides for `application`, from the AXRuntime probe and,
- // only when that probe proves nothing, `soleScreenSize`. Neither read walks the app's tree, so it
- // answers while XCTest's accessibility channel is penalized. `XCUIScreen` is main-actor isolated, so
--// a caller off the main thread supplies a size that was read on main.
-+// a caller off the main thread supplies a size that was read on main. When `evidence` is set, it
-+// receives the probe's evidence, so a caller can tell a proof that failed from a proof that the app
-+// does not fill the screen.
- #if TARGET_OS_IOS
- FOUNDATION_EXPORT CGRect RunnerFullScreenApplicationFrame(
-   id application,
--  CGSize (^NS_NOESCAPE soleScreenSize)(void)
-+  CGSize (^NS_NOESCAPE soleScreenSize)(void),
-+  RunnerFullScreenEvidence *_Nullable evidence
- );
- #endif
+@@ -296,12 +296,21 @@ export type DaemonStartupLaunch = Readonly<{
+   readIdentity(): OwnerIdentity;
+   /** Resolves the startup birth before retirement; this is not authorization to signal. */
+   readRetirementIdentity(): Promise<OwnerIdentity>;
++  /**
++   * Ends the launch's Windows birth probe once its result can decide nothing, on a terminal
++   * path that retires or keeps nothing: readiness, or the connect-denied refusal that signals
++   * no daemon. Recorded birth evidence is kept either way; the in-flight CIM query is the one
++   * subprocess the launch owns.
++   */
++  releaseRetirementProbe(): void;
+ }>;
+ type OwnedStartup = {
+   launch: DaemonStartupLaunch;
+   joined: boolean;
+   startTime?: string;
+   pendingBirth?: Promise<void>;
++  /** Cancels the in-flight Windows birth probe; safe once it has settled or never ran. */
++  cancelBirthProbe?: () => void;
+ };
+ type PrivateReplayState = {
+   paths: Readonly<DaemonPaths>;
+@@ -310,7 +319,16 @@ type PrivateReplayState = {
+   retirement?: Promise<DaemonRetirementResult>;
+ };
+ const privateReplayStates = new WeakMap<OwnedReplayStateDir, PrivateReplayState>();
+-const STARTUP_BIRTH_PROBE_TIMEOUT_MS = 2_000;
++/**
++ * The Windows startup birth probe's floor, the bound its read had before #5608. One CIM query
++ * answered in up to 5.83 s on the hosts #5608 measured, so a probe this short always lost the
++ * read and a child that never published registration retired unproven. The probe instead asks
++ * within the client's startup deadline (so a retry inherits the remaining window) and never
++ * beyond eight seconds, the bound on one Windows identity read everywhere in host-kit:
++ * retirement after a stall waits at that bound at most, and readiness never waits for the probe.
++ */
++const STARTUP_BIRTH_PROBE_MIN_TIMEOUT_MS = 2_000;
++const WINDOWS_IDENTITY_BUDGET_MS = 8_000;
  
+ /** Creates deletion authority only for a fresh private replay directory. */
+ export function createOwnedReplayStateDir(): OwnedReplayStateDir {
+@@ -333,6 +351,12 @@ export function launchDaemonProcess(
+     /** The daemon's working directory: the one its client resolves relative paths against. */
+     cwd: string;
+     ownedStateDir?: OwnedReplayStateDir;
++    /**
++     * The absolute startup deadline this launch's client judges readiness against, as
++     * `Date.now()` milliseconds. The Windows birth probe spends only this window, never more,
++     * so a retry inherits the startup's remaining time instead of a fresh budget.
++     */
++    startupDeadlineMs?: number;
+   }>,
+ ): DaemonStartupLaunch {
+   const owned = input.ownedStateDir && requirePrivateReplayState(input.ownedStateDir, input.paths);
+@@ -371,21 +395,31 @@ export function launchDaemonProcess(
+             await startup.pendingBirth;
+             recoverStartupBirth(boundPaths, startup);
+           }
++          // The identity the retirement acts on is resolved; the CIM query is spent either way.
++          settleBirthProbe(startup);
+           return { pid: monitored.pid, startTime: startup.startTime ?? null };
+         },
++        releaseRetirementProbe() {
++          settleBirthProbe(startup);
++        },
+       }),
+       joined: false,
+     };
+     if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
++      // A settled exit leaves the probe nothing to feed; an in-flight CIM query is the one
++      // subprocess this launch still owns. Evidence already recorded stays recorded.
++      settleBirthProbe(startup);
+     });
+     // Readiness can use matching records while Windows queries the child off the event loop.
+     if (hostPlatform() === 'win32') {
+-      startup.pendingBirth = readProcessIdentityFacts(
+-        monitored.pid,
+-        STARTUP_BIRTH_PROBE_TIMEOUT_MS,
+-      ).then(
++      const probe = new AbortController();
++      startup.cancelBirthProbe = () => probe.abort();
++      startup.pendingBirth = readProcessIdentityFacts(monitored.pid, {
++        timeoutMs: windowsStartupBirthProbeBudgetMs(input.startupDeadlineMs),
++        signal: probe.signal,
++      }).then(
+         ({ startTime }) => {
+           if (startup.joined || !startTime) return;
+           recoverStartupBirth(boundPaths, startup);
+@@ -402,13 +436,34 @@ export function launchDaemonProcess(
+   }
+ }
+ 
++/**
++ * The Windows startup birth probe's budget: the startup deadline's remaining window, bounded by
++ * the identity read's own budget so the probe never outlasts the slowest read this codebase
++ * funds. A deadline already past, or none given, keeps the probe's short floor so short-budget
++ * cleanup stays bounded.
++ */
++function windowsStartupBirthProbeBudgetMs(startupDeadlineMs: number | undefined): number {
++  const remaining = startupDeadlineMs === undefined ? 0 : startupDeadlineMs - Date.now();
++  return Math.min(
++    WINDOWS_IDENTITY_BUDGET_MS,
++    Math.max(STARTUP_BIRTH_PROBE_MIN_TIMEOUT_MS, remaining),
++  );
++}
++
++/** Stops the birth probe once its result can decide nothing: r
+```
+
+**File**: `packages/host-kit/src/internal/host-process-types.ts` (modified, +14/-0)
+```diff
+@@ -31,6 +31,20 @@ export type HostProcessIdentityFacts = Readonly<{
+   zombie: boolean | null;
+ }>;
+ 
++/**
++ * One identity read's budget and its Windows cancellation: the signal ends the CIM query early
++ * and the read reports unanswered identity, the same answer a host that never replies gives, so
++ * unknown evidence rather than absence. POSIX `ps` reads never observe the signal; they are
++ * bounded by their timeout alone. A bare number stays the timeout everywhere.
++ */
++export type ReadProcessIdentityOptions = Readonly<{
++  timeoutMs?: number;
++  signal?: AbortSignal;
++}>;
++
++/** Either shape the identity reads accept. */
++export type IdentityReadRequest = number | ReadProcessIdentityOptions | undefined;
++
+ export type HostProcessRunCommand = (
+   cmd: string,
+   args: string[],
+```
+
+**File**: `packages/host-kit/src/internal/host-process-windows.test.ts` (modified, +22/-0)
+```diff
+@@ -208,6 +208,28 @@ test('the concurrent Windows startup probe uses a two-second CIM budget', async
+   assert.equal(mockRunCmdSync.mock.calls.length, 0);
+ });
+ 
++test('a cancelled Windows identity read reports unknown evidence', async () => {
++  // The cancelled run rejects with cancellation details, which the read answers as no rows:
++  // unknown evidence, never a delivered birth after the caller moved on.
++  mockRunCmd.mockImplementation(async (_cmd: string, _args: string[]) => {
++    throw Object.assign(new Error('canceled'), { code: 'COMMAND_FAILED' });
++  });
++  const controller = new AbortController();
++  controller.abort();
++  assert.deepEqual(
++    await windowsPlatform(() =>
++      readProcessIdentityFacts(DAEMON_PID, { timeoutMs: 60_000, signal: controller.signal }),
++    ),
++    { startTime: null, command: null, zombie: null },
++  );
++});
++
++test('a Windows budget past the Node timer maximum is armed at the representable bound', async () => {
++  mockRunCmd.mockResolvedValue({ stdout: '', stderr: '', exitCode: 0 });
++  await windowsPlatform(() => readProcessIdentityFacts(DAEMON_PID, 2_500_000_000));
++  assert.equal(mockRunCmd.mock.calls[0]?.[2]?.timeoutMs, 2_147_483_647);
++});
++
+ test('async Windows identity reads allow slow CIM queries within the caller budget', async () => {
+   mockRunCmd.mockImplementation(slowCimQuery);
+   await windowsPlatform(async () => {
+```
+
+**File**: `packages/host-kit/src/internal/host-process.ts` (modified, +31/-28)
+```diff
+@@ -6,11 +6,13 @@ import type {
+   HostProcessIdentityFacts,
+   HostProcessIdentityObservation,
+   HostProcessInfo,
++  IdentityReadRequest,
+   ListHostProcessesOptions,
+   ProcessIdentityVerdict,
+   ProcessStopBudget,
+   ProcessStopIdentity,
+   ProcessStopTarget,
++  ReadProcessIdentityOptions,
+   WindowsProcessRow,
+ } from './host-process-types.ts';
+ import type { ReasonTable } from '@agent-device/kernel/errors';
+@@ -55,11 +57,12 @@ const PS_TIMEOUT_MS = 1_000;
+ // cannot substitute another `ps`. NixOS keeps procps only in its root-owned system profile. With
+ // neither present, `/bin/ps` runs and fails closed. Windows hosts take the CIM query instead.
+ const HOST_PS_COMMANDS = ['/bin/ps', '/run/current-system/sw/bin/ps'] as const;
+-// PowerShell pays a fixed startup cost before the CIM query even runs, so every
+-// Windows process-table read gets at least this budget instead of the `ps` one.
++// PowerShell pays a fixed startup cost before the CIM query runs, so every Windows
++// process-table read gets at least this budget instead of the `ps` one. A filtered CIM
++// query took up to 5.83 s on Windows 11 (#5608); Node arms no timer past its maximum.
+ const WINDOWS_PS_TIMEOUT_MS = 2_000;
+-// PowerShell startup and a filtered CIM query took up to 5.83 s on Windows 11 (#5608).
+ const WINDOWS_IDENTITY_TIMEOUT_MS = 8_000;
++const NODE_TIMER_MAX_DELAY_MS = 2_147_483_647;
+ const WINDOWS_PROCESS_TOOL = 'powershell.exe';
+ const LINUX_BOOT_ID_PATH = '/proc/sys/kernel/random/boot_id';
+ 
+@@ -75,9 +78,7 @@ export function hostNodeVersion(): string {
+   return process.version;
+ }
+ 
+-export function hostPlatform(): NodeJS.Platform {
+-  return process.platform;
+-}
++export const hostPlatform = (): NodeJS.Platform => process.platform;
+ 
+ export function hostProcessId(): number {
+   return process.pid;
+@@ -116,9 +117,9 @@ export function isProcessGroupAlive(pid: number): boolean {
+ /** Off-loop ownership read for answers that decide a signal; see {@link readProcessIdentities}. */
+ export async function readProcessIdentityFacts(
+   pid: number,
+-  timeoutMs?: number,
++  options?: IdentityReadRequest,
+ ): Promise<HostProcessIdentityFacts> {
+-  return (await readProcessIdentities([pid], timeoutMs)).get(pid) ?? UNANSWERED_IDENTITY;
++  return (await readProcessIdentities([pid], options)).get(pid) ?? UNANSWERED_IDENTITY;
+ }
+ 
+ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+@@ -128,36 +129,35 @@ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+ });
+ 
+ /**
+- * What the host says about each pid named, off the event loop. Every pid shares the same process
+- * table reads: on POSIX one `ps` for state and start time and one for the command, run
+- * concurrently so a loaded host pays one budget for the set; on Windows one CIM query. A pid the
+- * host did not answer for maps to all-`null` facts, which is unknown evidence, never absence.
+- *
+- * Nothing about another process is cached: its identity is the fact a caller is about to act on,
+- * and a pid can change hands between two reads. Only this process's own identity is reused, by
+- * `readCurrentOwnerIdentity`, because a process's own start time never changes.
++ * What the host says about each pid named, off the event loop: POSIX runs one `ps` for state and
++ * start time and one for the command, Windows one CIM query. Unanswered pids map to all-`null`
++ * facts: unknown evidence, never absence. Nothing is cached across reads except this process's
++ * own identity in `readCurrentOwnerIdentity`; a pid can change hands between two reads.
+  */
+ export async function readProcessIdentities(
+   pids: Iterable<number>,
+-  timeoutMs?: number,
++  request?: IdentityReadRequest,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   const selected = uniquePositivePids(pids);
+   const facts = new Map<number, HostProcessIdentityFacts>();
+   if (selected.length === 0) return facts;
+   // What a host says about a pid is never a toolchain command to route elsewhere.
+   const rows = await withoutCommandExecutorOverride(() =>
+-    readProcessIdentityRows(selected, timeoutMs),
++    readProcessIdentityRows(
++      selected,
++      typeof request === 'number' ? { timeoutMs: request } : request,
++    ),
+   );
+   for (const pid of selected) facts.set(pid, rows.get(pid) ?? UNANSWERED_IDENTITY);
+   return facts;
+ }
+ 
+ async function readProcessIdentityRows(
+   pids: readonly number[],
+-  timeoutMs?: number,
++  budget?: ReadProcessIdentityOptions,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   if (isWindowsHostPlatform()) {
+-    const rows = await readWindowsProcessRowsAsync(pids, timeoutMs);
++    const rows = await readWindowsProcessRowsAsync(pids, budget);
+     // A terminated Windows process leaves the CIM table rather than lingering unreaped.
+     return new Map(
+       rows.map((row) => [
+@@ -166,7 +166,7 @@ async function readProcessIdentityRows(
+       ]),
+     );
+   }
+-  const psTimeoutMs = timeoutMs ?? PS_TIMEOUT_MS;
++  const psTimeou
 ```
 
 ---
 
-### Incident Patch 3: `1d5d2e52` (2026-12-06)
-**Commit Message**: fix(snapshot): print the value of labeled non-editable nodes (#5422)
+### Incident Patch 2: `04b5a67c` (2026-12-16)
+**Commit Message**: fix(host-kit): allow slow Windows process identity queries (#5629)
 
-* fix(snapshot): print the value of labeled non-editable nodes
+* fix(host-kit): allow slow Windows process identity queries
 
-A labeled node prints its label and drops its value unless its role is
-editable, so a slider's percentage or a picker wheel's selection never
-reaches the text snapshot, and a value-only change diffs as +0 -0.
-Emit [value:"…"] when the value differs from the label, and key the
-diff on the same marker.
+Give filtered Windows identity reads eight seconds by default. The longest CIM query in #5608 took 5.83 seconds. Keep caller budgets and process listing behavior unchanged.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Check daemon start time and command against one CIM row before signaling. Separate queries can span two lifetimes of a reused PID.
 
-* fix(snapshot): never print a secure field's value, skip checkable values
+* fix(daemon): bound opportunistic Windows startup birth probe
 
-valueMarker skipped only the text-field, text-view and search display
-roles, so an iOS SecureTextField (role securetextfield) or any node the
-producer flags password:true printed [value:"…"], leaking the secret's
-masked length and a diff line per keystroke. Make isEditableRole the
-one predicate for displayLabel and valueMarker, and have it cover
-securetextfield and the editable/password facts. displayLabel prints a
-secure field's label instead of its value. A checkable control already
-prints its state, so it gets no value marker either.
+* fix(daemon): reserve startup time for readiness and preserve POSIX cleanup
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+* fix(daemon): collect Windows startup identity alongside readiness
+
+* test(daemon): use the shared launch plan for exit-race coverage
+
+* fix(daemon): retain Windows birth evidence recorded before exit
 
 ---------
 
-Co-authored-by: Claude S
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
 
-**File**: `packages/capture-kit/src/snapshot/__tests__/snapshot-lines-value.test.ts` (added, +85/-0)
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts` (modified, +209/-1)
 ```diff
-@@ -0,0 +1,85 @@
-+import assert from 'node:assert/strict';
-+import { test } from 'vitest';
-+import type { SnapshotNode } from '@agent-device/kernel/snapshot';
-+import { formatRole } from '@agent-device/kernel/snapshot';
-+import { buildSnapshotDiff } from '../snapshot-diff.ts';
-+import { formatSnapshotLine } from '../snapshot-lines.ts';
-+
-+function slider(value?: string, label = 'Brightness', type = 'Other'): SnapshotNode {
-+  return {
-+    ref: 'e3',
-+    index: 0,
-+    depth: 0,
-+    type,
-+    kind: formatRole(type),
-+    label,
-+    ...(value === undefined ? {} : { value }),
-+    enabled: true,
-+    hittable: true,
-+  };
-+}
-+
-+test.each([[false], [true]])(
-+  'a labeled non-editable node prints its differing value (summarize=%s)',
-+  (summarizeTextSurfaces) => {
-+    const line = formatSnapshotLine(slider('60%'), 0, false, undefined, { summarizeTextSurfaces });
-+    assert.equal(line, '@e3 [other] "Brightness" [value:"60%"]');
+@@ -4,7 +4,12 @@ import path from 'node:path';
+ import { afterEach, test, vi } from 'vitest';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { ExecDetachedExit } from '@agent-device/host-kit/command';
+-import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
++import {
++  createOwnedReplayStateDir,
++  DAEMON_STARTUP_EXIT_CODES,
++  launchDaemonProcess,
++  stopAndRetireDaemon,
++} from '@agent-device/daemon-contracts/daemon-registration-owner';
+ import {
+   parseDaemonStartupProgressMessage,
+   type DaemonStartupPhase,
+@@ -22,6 +27,7 @@ import {
+ import { captureHostEnvironment } from '@agent-device/host-kit/environment';
+ import { publishFileSync } from '@agent-device/host-kit/file';
+ import { isProcessAlive } from '@agent-device/host-kit/process';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import {
+   spawnRegisteredDaemonFixture,
+@@ -158,6 +164,208 @@ function registrationBooted(paths: DaemonPaths): () => boolean {
+   return () => (booted ||= fs.existsSync(path.join(paths.baseDir, 'registration-held')));
+ }
+ 
++test.for([0, 3_200])(
++  'Windows readiness does not wait for the birth probe after spawn takes %i ms',
++  async (spawnElapsedMs, t) => {
++    if (await skipWhenLoopbackUnavailable(t)) return;
++    vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '5000');
++    vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
++    const http = await startHttpDaemonFixture({ devices: [] });
++    const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-parallel-probe-'));
++    const deferred = path.join(paths.baseDir, 'defer-publication');
++    fs.writeFileSync(deferred, 'wait');
++    const now = virtualClock();
++    const started = now.value;
++    const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++    const readBirth = vi
++      .spyOn(hostProcess, 'readProcessIdentityFacts')
++      .mockReturnValueOnce(birth.promise);
++    let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++    spawn.mockImplementation(
++      planRegisteredDaemonLaunches([
++        {
++          kind: 'registered',
++          paths,
++          fields: fields(http.port),
++          observe(launched) {
++            child = launched;
++            now.value += spawnElapsedMs;
++          },
++        },
++      ]),
++    );
++    pause.mockImplementation(async () => {
++      const childReadyMs = spawnElapsedMs === 0 ? 3_000 : 1_000;
++      now.value = Math.max(now.value, started + spawnElapsedMs + childReadyMs);
++      fs.rmSync(deferred, { force: true });
++      await realPause();
++    });
++    try {
++      const response = await sendToDaemon(request(paths));
++      assert.equal(response.ok, true);
++      assert.equal(http.rpcRequests.length, 1);
++      assert.equal(spawn.mock.calls.length, 1);
++      assert.ok(child && isProcessAlive(child.pid), 'the ready child must not be retired');
++      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
++    } finally {
++      birth.resolve({ startTime: null, command: null, zombie: null });
++      fs.rmSync(deferred, { force: true });
++      await closeLoopbackServer(http.server);
++    }
 +  },
 +);
 +
-+test.each([
-+  ['no value', slider()],
-+  ['value equal to the label', slider('Brightness')],
-+  ['unlabeled node, value already shown as the label', slider('60%', '')],
-+  ['editable node, value already shown as the label', slider('hello', 'Name', 'TextField')],
-+  [
-+    'checkable node, value already shown as its state',
-+    { ...slider('1', 'Wi-Fi', 'Switch'), checked: true },
-+  ],
-+])('no value marker for %s', (_name, node) => {
-+  const line = formatSnapshotLine(node, 0, false, undefined, { summarizeTextSurfaces: true });
-+  assert.doesNotMatch(line, /\[value:/);
-+});
-+
-+test('a long value with quotes and backslashes is escaped and truncated', () => {
-+  const value = `say "hi" C:\\dir ${'x'.repeat(60)}`;
-+  const line = formatSnapshotLine(slider(value), 0, false, undefined, {});
-+  assert.equal(
-+    line,
-+    `@e3 [other] "Brightness" [value:"say \\"hi\\" C:\\\\dir ${'x'.repeat(29)}..."]`,
++test('Windows retirement waits for birth evidence when the child never registers', async () => {
++  vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '5000');
++  vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
++  const now = virtualClock();
++  const started = now.value;
++  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-windows-retirement-'));
++  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++  const readBirth = vi
++    .spyOn(hostProcess, 'readProcessIdentityFacts')
++    .mockReturnValueOnce(birth.promise);
++  let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++  spawn.mockImplementation(
++    planRegisteredDaemonLaunches([
++      {
++        ...unregisteredDaemonLaunch(paths),
++        observe(launched) {
++          child = launched;
++          now.value = started + 3_200;
++        },
++      },
++    ]),
 +  );
-+});
++  let released: Promise<void> | undefined;
++  let aliveBeforeBirth = false;
++  pause.mockImplementation(async (ms) => {
++    now.value += Number(ms);
++    if (now.value >= started + 5_000 && !released) {
++      released = realPause(20).then(() => {
++        aliveBeforeBirth = Boolean(child && isProcessAlive(child.pid));
++        birth.resolve({
++          startTime: child ? hostProcess.readProcessStartTime(child.pid) : null,
++          command: null,
++          zombie: null,
++        });
++      });
++    }
++    await realPause();
++  });
++  const failure = await expectStartupFailure(sendToDaemon(request(paths)));
++  await released;
++  assert.equal(failure.details?.reason, 'startup-ceiling');
++  assert.equal(aliveBeforeBirth, true, 'no signal may precede birth evidence');
++  assert.deepEqual(readBirth.mock.ca
+```
+
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +1/-1)
+```diff
+@@ -531,7 +531,7 @@ async function retireStartupAttempt(
+ ): Promise<{ cleanup: DaemonRetirementResult; joined: boolean }> {
+   const cleanup = await stopAndRetireDaemon({
+     paths: settings.paths,
+-    observed: { ...launch.readIdentity(), ownership: 'detached' as const },
++    observed: { ...(await launch.readRetirementIdentity()), ownership: 'detached' as const },
+     mode: 'graceful',
+     ownedStateDir: settings.ownedStateDir,
+     termTimeoutMs: Math.min(3_000, remainingStartupBudget(deadline)),
+```
+
+**File**: `packages/daemon-contracts/src/daemon-process.test.ts` (modified, +56/-2)
+```diff
+@@ -1,6 +1,16 @@
+ import assert from 'node:assert/strict';
+-import { test } from 'vitest';
+-import { isAgentDeviceDaemonCommand } from './daemon-process.ts';
++import { test, vi } from 'vitest';
++import {
++  isAgentDeviceDaemonCommand,
++  isAgentDeviceDaemonProcess,
++  stopDaemonProcess,
++} from './daemon-process.ts';
 +
-+test.each([
-+  [
-+    'a labeled SecureTextField',
-+    { ...slider('••••••••', 'Password', 'SecureTextField'), password: true },
-+  ],
-+  ['a password node under a non-field role', { ...slider('hunter2', 'PIN'), password: true }],
-+])('%s never prints its value', (_name, node) => {
-+  for (const summarizeTextSurfaces of [false, true]) {
-+    const line = formatSnapshotLine(node, 0, false, undefined, { summarizeTextSurfaces });
-+    assert.doesNotMatch(line, /\[value:|••|hunter2/);
++const spawnSync = vi.hoisted(() => vi.fn());
++vi.mock('node:child_process', async (importOriginal) => ({
++  ...(await importOriginal<typeof import('node:child_process')>()),
++  spawnSync,
++}));
+ 
+ test('isAgentDeviceDaemonCommand matches expected daemon command', () => {
+   assert.equal(isAgentDeviceDaemonCommand('node /tmp/agent-device/dist/src/daemon.js'), true);
+@@ -57,3 +67,47 @@ test('isAgentDeviceDaemonCommand rejects commands that only resemble a daemon en
+   );
+   assert.equal(isAgentDeviceDaemonCommand('vim src/daemon.ts'), false);
+ });
++
++test('Windows stop must verify both identity fields in one CIM row', async () => {
++  const pid = 4242;
++  const startTime = '202610081234567890129';
++  const daemon = String.raw`node C:\app\dist\src\internal\daemon.js`;
++  const row = (birth: string, command: string) => ({
++    stdout: `${pid}|4321|${birth}|${command}\r\n`,
++    stderr: '',
++    status: 0,
++  });
++  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!;
++  const kill = vi.spyOn(process, 'kill').mockReturnValue(true);
++  Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
++  try {
++    // The first exit probe sees the original process. At verification its command
++    // is unreadable. The next query sees a new daemon that inherited the PID.
++    spawnSync
++      .mockReturnValueOnce(row(startTime, daemon))
++      .mockReturnValueOnce(row(startTime, ''))
++      .mockReturnValue(row('202611081234567890129', daemon));
++    const result = await stopDaemonProcess(
++      { pid, startTime },
++      { mode: 'force', termTimeoutMs: 0, killTimeoutMs: 0 },
++    );
++    assert.deepEqual(
++      kill.mock.calls.filter(([, signal]) => signal !== 0),
++      [],
++    );
++    assert.deepEqual(result, {
++      status: 'exited',
++      mode: 'already-exited',
++      identity: { pid, startTime },
++    });
++    assert.equal(isAgentDeviceDaemonProcess(pid, startTime), false);
++
++    spawnSync.mockReset().mockReturnValue(row(startTime, daemon));
++    assert.equal(isAgentDeviceDaemonProcess(pid, startTime), true);
++    assert.equal(spawnSync.mock.calls.length, 1);
++  } finally {
++    Object.defineProperty(process, 'platform', platform);
++    kill.mockRestore();
++    spawnSync.mockReset();
 +  }
-+  const diff = buildSnapshotDiff([node], [{ ...node, value: `${node.value}x` }]);
-+  assert.equal(diff.summary.unchanged, 1);
-+});
-+
-+test('a value-only change diffs as changed lines that read differently', () => {
-+  const diff = buildSnapshotDiff([slider('60%')], [slider('96%')]);
-+  const changed = diff.lines.filter((line) => line.kind !== 'unchanged');
-+
-+  assert.equal(diff.summary.unchanged, 0);
-+  assert.equal(diff.summary.additions, 1);
-+  assert.equal(diff.summary.removals, 1);
-+  assert.match(changed[0]!.text, /\[value:"60%"\]/);
-+  assert.match(changed.at(-1)!.text, /\[value:"96%"\]/);
-+});
-+
-+test('a still value diffs as unchanged', () => {
-+  const diff = buildSnapshotDiff([slider('60%')], [slider('60%')]);
-+  assert.equal(
-+    diff.lines.every((line) => line.kind === 'unchanged'),
-+    true,
-+  );
 +});
 ```
 
-**File**: `packages/capture-kit/src/snapshot/snapshot-diff.ts` (modified, +3/-1)
+**File**: `packages/daemon-contracts/src/daemon-process.ts` (modified, +1/-4)
 ```diff
-@@ -6,6 +6,7 @@ import {
-   formatRole,
-   formatSnapshotLine,
-   stateMarkers,
-+  valueMarker,
- } from './snapshot-lines.ts';
+@@ -4,7 +4,6 @@ import {
+   isProcessPid,
+   readHostProcessIdentityObservations,
+   readProcessCommand,
+-  readProcessStartTime,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+ import { sleep } from '@agent-device/host-kit/retry';
+@@ -34,9 +33,7 @@ export function isAgentDeviceDaemonProcess(
+ ): boolean {
+   if (!expectedStartTime) return false;
+   if (!isProcessAlive(pid)) return false;
+-  const actualStartTime = readProcessStartTime(pid);
+-  if (!actualStartTime || actualStartTime !== expectedStartTime) return false;
+-  const command = readProcessCommand(pid);
++  const command = readProcessCommand(pid, expectedStartTime);
+   if (!command) return false;
+   return isAgentDeviceDaemonCommand(command);
+ }
+```
+
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +41/-8)
+```diff
+@@ -20,7 +20,9 @@ import {
+   DAEMON_TEARDOWN_GRACE_MS,
+ } from './daemon-process.ts';
+ import {
++  hostPlatform,
+   readCurrentOwnerIdentity,
++  readProcessIdentityFacts,
+   readProcessStartTime,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+@@ -292,15 +294,23 @@ export type DaemonStartupLaunch = Readonly<{
+    */
+   channel?: ExecDetachedChannel;
+   readIdentity(): OwnerIdentity;
++  /** Resolves the startup birth before retirement; this is not authorization to signal. */
++  readRetirementIdentity(): Promise<OwnerIdentity>;
+ }>;
+-type OwnedStartup = { launch: DaemonStartupLaunch; joined: boolean; startTime?: string };
++type OwnedStartup = {
++  launch: DaemonStartupLaunch;
++  joined: boolean;
++  startTime?: string;
++  pendingBirth?: Promise<void>;
++};
+ type PrivateReplayState = {
+   paths: Readonly<DaemonPaths>;
+   startups: OwnedStartup[];
+   sealed: boolean;
+   retirement?: Promise<DaemonRetirementResult>;
+ };
+ const privateReplayStates = new WeakMap<OwnedReplayStateDir, PrivateReplayState>();
++const STARTUP_BIRTH_PROBE_TIMEOUT_MS = 2_000;
  
- export type SnapshotDiffResult = {
-@@ -31,14 +32,15 @@ function snapshotNodeToComparableLine(node: SnapshotNode, depthOverride?: number
-   // The states the rendered line prints are the states the key compares, from one function, so a
-   // fact the diff weighs is always visible in the line it prints.
-   const statePart = stateMarkers(node).join(',');
-+  const valuePart = valueMarker(node, role) ?? '';
-   const hittablePart = node.hittable === true ? 'hittable' : 'not-hittable';
-   const depthPart = String(depthOverride ?? node.depth ?? 0);
-   // The rendered line carries the actions list, so the comparable key has to as
-   // well: otherwise an action-only change diffs as 'unchanged' while its text
-   // silently differs from the baseline's. JSON-encoded because the names are
-   // app-authored and may contain the field separator.
-   const actionsPart = node.actions ? JSON.stringify(node.actions) : '';
--  return [depthPart, role, textPart, statePart, hittablePart, actionsPart].join('|');
-+  return [depthPart, role, textPart, statePart, valuePart, hittablePart, actionsPart].join('|');
+ /** Creates deletion authority only for a fresh private replay directory. */
+ export function createOwnedReplayStateDir(): OwnedReplayStateDir {
+@@ -355,14 +365,37 @@ export function launchDaemonProcess(
+           recoverStartupBirth(boundPaths, startup);
+           return { pid: monitored.pid, startTime: startup.startTime ?? null };
+         },
++        async readRetirementIdentity() {
++          recoverStartupBirth(boundPaths, startup);
++          if (!startup.startTime && !startup.joined && startup.pendingBirth) {
++            await startup.pendingBirth;
++            recoverStartupBirth(boundPaths, startup);
++          }
++          return { pid: monitored.pid, startTime: startup.startTime ?? null };
++        },
+       }),
+       joined: false,
+     };
+     if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
+     });
+-    startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++    // Readiness can use matching records while Windows queries the child off the event loop.
++    if (hostPlatform() === 'win32') {
++      startup.pendingBirth = readProcessIdentityFacts(
++        monitored.pid,
++        STARTUP_BIRTH_PROBE_TIMEOUT_MS,
++      ).then(
++        ({ startTime }) => {
++          if (startup.joined || !startTime) return;
++          recoverStartupBirth(boundPaths, startup);
++          startup.startTime ??= startTime;
++        },
++        () => {},
++      );
++    } else {
++      startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++    }
+     return startup.launch;
+   } finally {
+     fs.closeSync(logFd);
+@@ -461,7 +494,7 @@ export async function stopAndRetireDaemon(
+     if (input.ownedStateDir) {
+       owned = requirePrivateReplayState(input.ownedStateDir, input.paths);
+       owned.sealed = true;
+-      observed = confirmOwnedStartupIdentity(owned, observed);
++      observed = await confirmOwnedStartupIdentity(owned, observed);
+       if (owned.retirement) return await owned.retirement;
+     }
+   } catch (error) {
+@@ -501,19 +534,19 @@ export async function stopAndRetireDaemon(
+   return result;
  }
  
- export function buildSnapshotDiff(
-```
-
-**File**: `packages/capture-kit/src/snapshot/snapshot-lines.ts` (modified, +38/-6)
-```diff
-@@ -145,8 +145,9 @@ export function displayLabel(node: SnapshotNode, type: string): string {
-     return '';
+-function confirmOwnedStartupIdentity(
++async function confirmOwnedStartupIdentity(
+   owned: PrivateReplayState,
+   observed: ObservedDaemonIdentity | null,
+-): ObservedDaemonIdentity | null {
++): Promise<ObservedDaemonIdentity | null> {
+   if (!observed) {
+     if (owned.startups.length === 0) return null;
+     throw unownedStartupError();
    }
-   const value = node.value?.trim();
--  if (isEditableRole(type)) {
--    if (value) return value;
-+  if (isEditableRole(node, type)) {
-+    // A secure field's value is the secret, or its masked length: the label stands in for it.
-+    if (value && node.password !== true) return value;
-     if (label) return label;
-   } else if (label) {
-     return label;
-@@ -178,8 +179,37 @@ export function stateMarkers(node: SnapshotNode): string[] {
-   return markers;
+   const startup = owned.startups.find(({ launch }) => launch.pid === observed.pid);
+   if (!startup) throw unownedStartupError();
+-  const { launch } = startup;
+-  const identity = observed.startTime ? observed : { ...observed, ...launch.readIdentity() };
+-  if (launch.startTime && launch.startTime === identity.startTime) return identity;
++  const launched = await startup.launch.readRetirementIdentity();
++  const identity = observed.startTime ? observed : { ...observed, ...launched };
++  if (launched.startTime && launched.startTime === identity.startTime) return identity;
+   throw unownedStartupError();
  }
  
--function isEditableRole(type: string): boolean {
--  return type === 'text-field' || type === 'text-view' || type === 'search';
-+/**
-+ * A labeled node prints its label, so a non-editable node's `value` (a slider's percentage, a picker
-+ * wheel's selection) would otherwise never reach the text line. It rides along as metadata only when
-+ * nothing else in the line carries it: editable nodes print the value as their label, an unlabeled
-+ * node falls back to its value, a checkable control prints its state, and a secure field's value is
-+ * never printed. Shared with the diff key so a value-only change reads as a changed pair, not as
-+ * `+0 -0`.
-+ */
-+export function valueMarker(node: SnapshotNode, type: string): string | undefined {
-+  if (isEditableRole(node, type) || node.checked !== undefined) return undefined;
-+  const label = node.label?.trim();
-+  if (!label || shouldSuppressScrollContainerLabel(type, label)) return undefined;
-+  const value = collapseControlCharacters(node.value ?? '');
-+  if (!value || value === collapseControlCharacters(label)) return undefined;
-+  return `value:"${escapePreviewText(buildTextPreview(value))}"`;
+```
+
+**File**: `packages/host-kit/src/internal/host-process-windows.test.ts` (modified, +36/-4)
+```diff
+@@ -180,10 +180,42 @@ test('the Windows ownership read answers all three facts from one CIM query', as
+   assert.equal(mockRunCmd.mock.calls[0]![2]?.timeoutMs, 5_000);
+ });
+ 
+-test('the Windows ownership read budgets PowerShell startup over the ps default', async () => {
+-  mockRunCmd.mockResolvedValue({ stdout: DAEMON_ROW, stderr: '', exitCode: 0 });
+-  await windowsPlatform(() => readProcessIdentityFacts(DAEMON_PID));
+-  assert.equal(mockRunCmd.mock.calls[0]![2]?.timeoutMs, 2_000);
++function slowCimQuery(_cmd: string, _args: string[], options: { timeoutMs: number }) {
++  const queryMs = 5_830;
++  if (!Number.isFinite(options.timeoutMs) || options.timeoutMs < queryMs) {
++    throw new Error('powershell.exe timed out');
++  }
++  return { stdout: DAEMON_ROW, stderr: '', exitCode: 0 };
 +}
 +
-+/**
-+ * The one predicate for "this node's value is its text": `displayLabel` prints the value first for
-+ * these nodes and `valueMarker` skips them, so the two cannot drift. Secure fields count, by role
-+ * or by the producer's `password` / `editable` facts, whatever display role their type maps to.
-+ */
-+function isEditableRole(node: SnapshotNode, type: string): boolean {
-+  return (
-+    type === 'text-field' ||
-+    type === 'text-view' ||
-+    type === 'search' ||
-+    type === 'securetextfield' ||
-+    node.editable === true ||
-+    node.password === true
-+  );
++test('a slow Windows CIM read returns the daemon start time and command', () => {
++  mockRunCmdSync.mockImplementation(slowCimQuery);
++  windowsPlatform(() => {
++    assert.equal(readProcessStartTime(DAEMON_PID), DAEMON_START);
++    const observations = readHostProcessIdentityObservations([DAEMON_PID]);
++    assert.equal(observations.get(DAEMON_PID)?.startTime, DAEMON_START);
++    assert.match(readProcessCommand(DAEMON_PID) ?? '', /daemon\.js$/);
++  });
++});
++
++test('the concurrent Windows startup probe uses a two-second CIM budget', async () => {
++  mockRunCmd.mockImplementation(slowCimQuery);
++  await windowsPlatform(async () => {
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID, 2_000)).startTime, null);
++  });
++  assert.equal(mockRunCmd.mock.calls.length, 1);
++  assert.equal(mockRunCmd.mock.calls[0]?.[2]?.timeoutMs, 2_000);
++  assert.equal(mockRunCmdSync.mock.calls.length, 0);
++});
++
++test('async Windows identity reads allow slow CIM queries within the caller budget', async () => {
++  mockRunCmd.mockImplementation(slowCimQuery);
++  await windowsPlatform(async () => {
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID)).startTime, DAEMON_START);
++    const observations = await readHostProcessIdentityObservationsAsync([DAEMON_PID]);
++    assert.equal(observations.get(DAEMON_PID)?.startTime, DAEMON_START);
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID, 5_000)).startTime, null);
++  });
+ });
+ 
+ test('the Windows ownership read reports an unanswered host as unknown, not as absence', async () => {
+```
+
+**File**: `packages/host-kit/src/internal/host-process.ts` (modified, +33/-28)
+```diff
+@@ -58,6 +58,8 @@ const HOST_PS_COMMANDS = ['/bin/ps', '/run/current-system/sw/bin/ps'] as const;
+ // PowerShell pays a fixed startup cost before the CIM query even runs, so every
+ // Windows process-table read gets at least this budget instead of the `ps` one.
+ const WINDOWS_PS_TIMEOUT_MS = 2_000;
++// PowerShell startup and a filtered CIM query took up to 5.83 s on Windows 11 (#5608).
++const WINDOWS_IDENTITY_TIMEOUT_MS = 8_000;
+ const WINDOWS_PROCESS_TOOL = 'powershell.exe';
+ const LINUX_BOOT_ID_PATH = '/proc/sys/kernel/random/boot_id';
+ 
+@@ -114,7 +116,7 @@ export function isProcessGroupAlive(pid: number): boolean {
+ /** Off-loop ownership read for answers that decide a signal; see {@link readProcessIdentities}. */
+ export async function readProcessIdentityFacts(
+   pid: number,
+-  timeoutMs = PS_TIMEOUT_MS,
++  timeoutMs?: number,
+ ): Promise<HostProcessIdentityFacts> {
+   return (await readProcessIdentities([pid], timeoutMs)).get(pid) ?? UNANSWERED_IDENTITY;
+ }
+@@ -137,7 +139,7 @@ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+  */
+ export async function readProcessIdentities(
+   pids: Iterable<number>,
+-  timeoutMs = PS_TIMEOUT_MS,
++  timeoutMs?: number,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   const selected = uniquePositivePids(pids);
+   const facts = new Map<number, HostProcessIdentityFacts>();
+@@ -152,10 +154,10 @@ export async function readProcessIdentities(
+ 
+ async function readProcessIdentityRows(
+   pids: readonly number[],
+-  timeoutMs: number,
++  timeoutMs?: number,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   if (isWindowsHostPlatform()) {
+-    const rows = await readWindowsProcessRowsAsync(pids, windowsBudgetMs(timeoutMs));
++    const rows = await readWindowsProcessRowsAsync(pids, timeoutMs);
+     // A terminated Windows process leaves the CIM table rather than lingering unreaped.
+     return new Map(
+       rows.map((row) => [
+@@ -164,9 +166,10 @@ async function readProcessIdentityRows(
+       ]),
+     );
+   }
++  const psTimeoutMs = timeoutMs ?? PS_TIMEOUT_MS;
+   const [identityRows, commandRows] = await Promise.all([
+-    readPosixIdentityRowsAsync(pids, timeoutMs),
+-    runHostPsAsync(HOST_PROCESS_COMMAND_PS_ARGS(pids), timeoutMs, parseHostProcessCommandRows),
++    readPosixIdentityRowsAsync(pids, psTimeoutMs),
++    runHostPsAsync(HOST_PROCESS_COMMAND_PS_ARGS(pids), psTimeoutMs, parseHostProcessCommandRows),
+   ]);
+   const identities = new Map(identityRows.map((row) => [row.pid, row]));
+   const commands = new Map(commandRows.map((row) => [row.pid, row.command]));
+@@ -308,19 +311,29 @@ export function processStartTimesDiffer(
  }
  
- function shouldSuppressScrollContainerLabel(type: string, label: string): boolean {
-@@ -216,13 +246,15 @@ function buildLineMetadata(
-   textSurface: { text: string; isLargeSurface: boolean; shouldSummarize: boolean },
- ): string[] {
-   const metadata = [...stateMarkers(node), ...(node.presentationHints ?? [])];
-+  const value = valueMarker(node, type);
-+  if (value) metadata.push(value);
-   if (!options.summarizeTextSurfaces) {
-     return uniqueMetadata(metadata);
+ export function readProcessStartTime(pid: number): string | null {
+-  return readProcessField(pid, 'lstart=');
++  if (isWindowsHostPlatform()) return readWindowsProcessRow(pid)?.startTime ?? null;
++  return readPosixProcessField(pid, 'lstart=');
+ }
+ 
+-export function readProcessCommand(pid: number): string | null {
+-  return readProcessField(pid, 'command=');
++/** Check the supplied start time before returning a command. Windows supplies both in one row. */
++export function readProcessCommand(pid: number, expectedStartTime?: string): string | null {
++  if (isWindowsHostPlatform()) {
++    const row = readWindowsProcessRow(pid);
++    if (expectedStartTime !== undefined && row?.startTime !== expectedStartTime) return null;
++    return row?.command ?? null;
++  }
++  if (expectedStartTime !== undefined && readProcessStartTime(pid) !== expectedStartTime) {
++    return null;
++  }
++  return readPosixProcessField(pid, 'command=');
+ }
+ 
+ // A terminated Windows process leaves the CIM table rather than lingering in it
+ // unreaped, so no live pid on that host can be a zombie: the question is answered
+ // without a process-table probe, and exit proof stays liveness-and-lifetime.
+ export function isProcessZombie(pid: number): boolean {
+   if (isWindowsHostPlatform()) return false;
+-  return readProcessField(pid, 'state=')?.startsWith('Z') ?? false;
++  return readPosixProcessField(pid, 'state=')?.startsWith('Z') ?? false;
+ }
+ 
+ /** One blocking snapshot; unanswered pids are unknown, never absence. Use the async variant from waiting paths. */
+@@ -380,7 +393,7 @@ function readHostProcessIdentityRowsSync(
+   pids: readonly number[],
+ ): readonly HostProcessIdentityRow[] {
+   if (isWindowsHostPlatform()) {
+-    return windowsProcessIdentityRows(readWindowsProcessRows(pids, WINDOWS_PS_TIMEOUT_MS));
++    return windowsProcessIdentityRows(readWindowsProcessRows(pids));
    }
-   if (node.focused === true) metadata.push('focused');
--  if (isEditableRole(type)) metadata.push('editable');
-+  if (isEditableRole(node, type)) metadata.push('editable');
-   const placeholder = collapseControlCharacters(node.placeholder ?? '');
--  if (isEditableRole(type) && !trimText(node.label) && !trimText(node.value) && placeholder) {
-+  if (isEditableRole(node, type) && !trimText(node.label) && !trimText(node.value) && placeholder) {
-     metadata.push(`placeholder:"${escapePreviewText(placeholder)}"`);
+   try {
+     const args = HOST_PROCESS_IDENTITY_PS_ARGS(pids);
+@@ -399,9 +412,7 @@ async function readHostProcessIdentityRowsAsync(
+   pids: readonly number[],
+ ): Promise<readonly HostProcessIdentityRow[]> {
+   if (isWindowsHostPlatform()) {
+-    return windowsProcessIdentityRows(
+-      await readWindowsProcessRowsAsync(pids, WINDOWS_PS_TIMEOUT_MS),
+-    );
++    return windowsProcessIdentityRows(await readWindowsProcessRowsAsync(pids));
    }
-   if (looksScrollable(node, type)) metadata.push('scrollable');
+  
+```
+
+**File**: `src/__tests__/daemon-exit-wait.test.ts` (modified, +12/-3)
+```diff
+@@ -21,8 +21,10 @@ const state = vi.hoisted(() => ({
+ vi.mock('@agent-device/host-kit/process', async (importOriginal) => ({
+   ...(await importOriginal<typeof import('@agent-device/host-kit/process')>()),
+   isProcessAlive: (pid: number) => state.alive.get(pid) ?? false,
+-  readProcessStartTime: (pid: number) => state.starts.get(pid) ?? null,
+-  readProcessCommand: (pid: number) => state.commands.get(pid) ?? null,
++  readProcessCommand: (pid: number, expectedStartTime?: string) => {
++    if (expectedStartTime !== undefined && state.starts.get(pid) !== expectedStartTime) return null;
++    return state.commands.get(pid) ?? null;
++  },
+   readHostProcessIdentityObservations: (pids: Iterable<number>) => {
+     const observations = new Map<number, { state: string; startTime: string }>();
+     for (const pid of pids) {
+@@ -185,11 +187,18 @@ test('a changed command in the same process lifetime does not prove exit', async
+   });
+ });
+ 
+-test('an unreadable process start time does not prove exit', async () => {
++test('an unreadable process start time proves neither exit nor permission to signal', async () => {
+   state.starts.delete(PID);
+   expect(await waitForDaemonExit({ pid: PID, startTime: OURS }, { timeoutMs: 0 })).toMatchObject({
+     exited: false,
+   });
++  expect(
++    await stopDaemonProcess(
++      { pid: PID, startTime: OURS },
++      { mode: 'force', termTimeoutMs: 0, killTimeoutMs: 0 },
++    ),
++  ).toMatchObject({ status: 'retained', reason: 'identity-unverified' });
++  expect(signals).toEqual([]);
+ });
+ 
+ test.each([
+```
+
+---
+
+### Incident Patch 3: `844b5edc` (2026-12-16)
+**Commit Message**: fix(wait): reject budgets that overflow the client timer (#5628)
+
+* fix(wait): reject budgets that overflow the client timer
+
+* fix(wait): validate structured budgets before serialization
+
+---------
+
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
+
+**File**: `packages/client/src/__tests__/index-wait.test.ts` (modified, +28/-0)
+```diff
+@@ -3,6 +3,34 @@ import { test } from 'vitest';
+ import { createAgentDeviceClient } from '../index.ts';
+ import { createClientTransport } from '@agent-device/test-kit';
+ 
++test('client.command.wait rejects oversized waits before transport', async () => {
++  const setup = createClientTransport(async () => ({ ok: true, data: { waitedMs: 0 } }));
++  const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
++  const tooLong = 2_147_453_648;
++
++  await assert.rejects(client.command.wait({ durationMs: tooLong }), { code: 'INVALID_ARGS' });
++  await assert.rejects(client.command.wait({ text: 'Ready', timeoutMs: tooLong }), {
++    code: 'INVALID_ARGS',
++  });
++  assert.equal(setup.calls.length, 0);
++
++  await client.command.wait({ durationMs: tooLong - 1 });
++  assert.deepEqual(setup.calls[0]?.positionals, [String(tooLong - 1)]);
++});
++
++test('client.batch.run rejects an oversized explicit timeout on a fixed wait before transport', async () => {
++  const setup = createClientTransport(async () => ({ ok: true, data: {} }));
++  const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
++
++  await assert.rejects(
++    client.batch.run({
++      steps: [{ command: 'wait', input: { durationMs: 0, timeoutMs: 2_147_453_648 } }],
++    }),
++    { code: 'INVALID_ARGS' },
++  );
++  assert.equal(setup.calls.length, 0);
++});
++
+ test('client.command.wait round-trips strict wait absent positionals', async () => {
+   const setup = createClientTransport(async () => ({ ok: true, data: { waitedMs: 0 } }));
+   const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
+```
+
+**File**: `packages/command-registry/package.json` (modified, +0/-4)
+```diff
+@@ -51,10 +51,6 @@
+       "types": "./src/post-action-observation.ts",
+       "default": "./src/post-action-observation.ts"
+     },
+-    "./parse-timeout": {
+-      "types": "./src/parse-timeout.ts",
+-      "default": "./src/parse-timeout.ts"
+-    },
+     "./wait-positionals": {
+       "types": "./src/wait-positionals.ts",
+       "default": "./src/wait-positionals.ts"
+```
+
+**File**: `packages/command-registry/src/descriptor-timeout-policies.ts` (modified, +4/-4)
+```diff
+@@ -1,12 +1,12 @@
+ import { resolvePostActionObservationSupport } from './post-action-observation.ts';
+-import { parseTimeout } from './parse-timeout.ts';
+ import {
+   DEFAULT_TIMEOUT_POLICY,
+   INSTALL_REQUEST_TIMEOUT_MS,
+   INSTALL_SOURCE_DAEMON_DEADLINE_MS,
+   INSTALL_SOURCE_REQUEST_TIMEOUT_MS,
+   LEASE_ALLOCATE_REQUEST_TIMEOUT_MS,
+-  MAX_ARMABLE_ALERT_WAIT_WINDOW_MS,
++  MAX_ARMABLE_WAIT_WINDOW_MS,
++  parseTimeout,
+ } from './timeout-policy.ts';
+ import type { CommandTimeoutPolicy } from './types.ts';
+ 
+@@ -96,7 +96,7 @@ const ALERT_WAIT_ACTION = 'wait';
+  *    widens anything: reading the trailing number without its subaction would turn every
+  *    `alert get 120000` into a 150 s envelope the command never uses.
+  *
+- * A window past {@link MAX_ARMABLE_ALERT_WAIT_WINDOW_MS} resolves to no envelope rather than a
++ * A window past {@link MAX_ARMABLE_WAIT_WINDOW_MS} resolves to no envelope rather than a
+  * shortened one: the alert handler refuses it with its own typed reason before it polls, so the
+  * caller never watches a wait end early.
+  */
+@@ -105,7 +105,7 @@ function resolveAlertWaitBudgetMs(positionals: string[]): number | null {
+   if (action.toLowerCase() !== ALERT_WAIT_ACTION) return null;
+   const windowMs = parseTimeout(positionals[1]);
+   if (windowMs === null || windowMs <= 0) return null;
+-  return windowMs > MAX_ARMABLE_ALERT_WAIT_WINDOW_MS ? null : windowMs;
++  return windowMs > MAX_ARMABLE_WAIT_WINDOW_MS ? null : windowMs;
+ }
+ 
+ /**
+```
+
+**File**: `packages/command-registry/src/parse-timeout.ts` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-export function parseTimeout(value: string | undefined): number | null {
+-  if (!value) return null;
+-  const parsed = Number(value);
+-  return Number.isFinite(parsed) ? parsed : null;
+-}
+```
+
+**File**: `packages/command-registry/src/timeout-policy.ts` (modified, +9/-9)
+```diff
+@@ -42,16 +42,16 @@ export const INSTALL_SOURCE_DAEMON_DEADLINE_MS =
+ export const INSTALL_SOURCE_DEPLOY_LEDGER_RESERVE_MS = 320_000;
+ 
+ /**
+- * The longest `alert wait` window the request envelope can be armed for.
+- *
+- * The client arms its envelope with a timer whose delay ceiling is 2^31-1 ms; past it Node does not
+- * reject the value, it fires the timer after 1 ms. The envelope a wait window derives is that window
+- * plus the daemon-result margin, so the window has to leave room for the margin. A longer window is
+- * refused by the alert handler as `alert-wait-window-too-long` rather than accepted and then cut off
+- * or misfired. The contract's larger `MAX_ALERT_WINDOW_MS` is the ceiling one leg's own window signal
+- * stops accepting, which is not the same as what this command can honour end to end.
++ * Both `wait` and `alert wait` add the daemon-result margin to the requested window.
++ * Above 2^31-1 ms Node fires the request timer after just 1 ms.
+  */
+-export const MAX_ARMABLE_ALERT_WAIT_WINDOW_MS = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++export const MAX_ARMABLE_WAIT_WINDOW_MS = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++
++export function parseTimeout(value: string | undefined): number | null {
++  if (!value) return null;
++  const parsed = Number(value);
++  return Number.isFinite(parsed) ? parsed : null;
++}
+ 
+ /** Daemon-side runner budget for `prepare` without `--timeout` (`readPrepareIosRunnerTimeoutMs`). */
+ export const PREPARE_STARTUP_BUDGET_MS = 240_000;
+```
+
+**File**: `packages/command-registry/src/wait-positionals.test.ts` (modified, +25/-0)
+```diff
+@@ -10,6 +10,7 @@ import fc from 'fast-check';
+ import { test } from 'vitest';
+ import { isValidSelectorExpression, SELECTOR_KEY_NAMES } from '@agent-device/selectors';
+ import { PROPERTY_RUNS } from '@agent-device/selectors/snapshot-geometry-fixtures';
++import { REQUEST_TIMEOUT_BUDGET_MARGIN_MS } from './timeout-policy.ts';
+ import { parseWaitPositionals, resolveWaitBudgetMs } from './wait-positionals.ts';
+ 
+ function assertInvalid(args: string[], messageFragment: string) {
+@@ -106,7 +107,31 @@ test('explicit "text" keyword form bypasses selector-shape rejection entirely',
+   assert.deepEqual(result, { kind: 'text', text: 'label=Open', timeoutMs: 5000 });
+ });
+ 
++test.each([
++  { target: [] },
++  { target: ['text', 'Ready'] },
++  { target: ['@e12'] },
++  { target: ['label="Ready"'] },
++  { target: ['absent', 'label="Loading"'] },
++  { target: ['stable', '500'] },
++])('wait $target leaves room for the request margin', ({ target }) => {
++  const max = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++  assert.equal(resolveWaitBudgetMs([...target, String(max)]), max);
++
++  const oversized = [...target, String(max + 1)];
++  const result = parseWaitPositionals(oversized);
++  assert.ok(result?.kind === 'invalid');
++  assert.equal(result.reason, 'wait-budget-too-long');
++  assert.ok(result.message.includes(String(max)));
++  assert.equal(resolveWaitBudgetMs(oversized), null);
++});
++
+ test('a numeric text target keeps its spelling and only a separate operand supplies the budget', () => {
++  assert.deepEqual(parseWaitPositionals(['text', '2147483648']), {
++    kind: 'text',
++    text: '2147483648',
++    timeoutMs: null,
++  });
+   assert.deepEqual(parseWaitPositionals(['text', '0042']), {
+     kind: 'text',
+     text: '0042',
+```
+
+**File**: `packages/command-registry/src/wait-positionals.ts` (modified, +24/-6)
+```diff
+@@ -1,4 +1,4 @@
+-import { parseTimeout } from './parse-timeout.ts';
++import { MAX_ARMABLE_WAIT_WINDOW_MS, parseTimeout } from './timeout-policy.ts';
+ import {
+   detectUnknownSelectorKeyToken,
+   isRoleHintWord,
+@@ -9,6 +9,7 @@ import {
+ } from '@agent-device/selectors';
+ 
+ export type WaitInvalidReason =
++  | 'wait-budget-too-long'
+   | 'unknown-selector-key'
+   | 'selector-shaped-text'
+   | 'absent-selector-required'
+@@ -29,6 +30,22 @@ export type WaitParsed =
+ const CONDITION_WORDS = new Set(['exists', 'present', 'appears', 'gone', 'disappears']);
+ 
+ export function parseWaitPositionals(args: string[]): WaitParsed | null {
++  const target = parseWaitTarget(args);
++  return waitBudgetRefusal(waitBudgetMs(target)) ?? target;
++}
++
++export function waitBudgetRefusal(
++  budgetMs: number | null | undefined,
++): Extract<WaitParsed, { kind: 'invalid' }> | undefined {
++  if (typeof budgetMs !== 'number' || budgetMs <= MAX_ARMABLE_WAIT_WINDOW_MS) return undefined;
++  return {
++    kind: 'invalid',
++    reason: 'wait-budget-too-long',
++    message: `Wait durations and timeouts cannot exceed ${MAX_ARMABLE_WAIT_WINDOW_MS} ms.`,
++  };
++}
++
++function parseWaitTarget(args: string[]): WaitParsed | null {
+   const firstArg = args[0];
+   if (firstArg === undefined) return null;
+   const sleepMs = parseTimeout(firstArg);
+@@ -200,9 +217,10 @@ function formatSelectorShapedMessage(argsWithoutTimeout: string[]): string {
+  * (ADR 0008) so the client's request envelope can extend past it.
+  */
+ export function resolveWaitBudgetMs(positionals: string[]): number | null {
+-  const parsed = parseWaitPositionals(positionals);
+-  if (!parsed) return null;
+-  if (parsed.kind === 'sleep') return parsed.durationMs;
+-  if (parsed.kind === 'invalid') return null;
+-  return parsed.timeoutMs;
++  return waitBudgetMs(parseWaitPositionals(positionals));
++}
++
++function waitBudgetMs(parsed: WaitParsed | null): number | null {
++  if (!parsed || parsed.kind === 'invalid') return null;
++  return parsed.kind === 'sleep' ? parsed.durationMs : parsed.timeoutMs;
+ }
+```
+
+**File**: `packages/command-surface/src/capture/wait.ts` (modified, +11/-6)
+```diff
+@@ -1,7 +1,11 @@
+ import type { CliFlags } from '@agent-device/contracts/command';
+ import { PUBLIC_COMMANDS } from '@agent-device/command-registry/catalog';
++import { MAX_ARMABLE_WAIT_WINDOW_MS } from '@agent-device/command-registry/timeout-policy';
+ import type { WaitCommandOptions } from '@agent-device/contracts/client';
+-import { parseWaitPositionals } from '@agent-device/command-registry/wait-positionals';
++import {
++  parseWaitPositionals,
++  waitBudgetRefusal,
++} from '@agent-device/command-registry/wait-positionals';
+ import type { WaitParsed } from '@agent-device/command-registry/wait-positionals';
+ import { SELECTOR_SNAPSHOT_FLAGS } from '@agent-device/command-registry/flag-groups';
+ import type { CommandResultMap } from '@agent-device/command-registry/command-result';
+@@ -58,8 +62,7 @@ export const WAIT_COMMAND_OUTPUT_SCHEMAS = {
+   ),
+ } satisfies Pick<Record<keyof CommandResultMap, JsonSchema>, 'wait'>;
+ 
+-const waitCommandDescription =
+-  'Wait for a duration, text, snapshot ref, selector to appear, selector to be strictly absent, or stable UI. Text matches a label, identifier, or value; an editable field never matches by its current value or by a label that only repeats it, so text you typed does not satisfy it. The strict absence target requires zero selector matches; stable waits until the UI stays quiet for the requested window. Use it to verify an expected result, such as text that appears after a network call, instead of polling with snapshot.';
++const waitCommandDescription = `Wait for a duration, text, snapshot ref, selector to appear, selector to be strictly absent, or stable UI. Fixed waits and explicit timeouts can be at most ${MAX_ARMABLE_WAIT_WINDOW_MS} ms. Text matches a label, identifier, or value. An editable field never matches by its current value or by a label that only repeats it, so text you typed does not satisfy it. The strict absence target requires zero selector matches. Stable waits until the UI stays quiet for the requested window. Use it to verify an expected result, such as text that appears after a network call, instead of polling with snapshot.`;
+ 
+ const waitCommandMetadata = defineFieldCommandMetadata(WAIT_COMMAND_NAME, waitCommandDescription, {
+   kind: enumField(WAIT_KIND_VALUES),
+@@ -88,9 +91,11 @@ const waitCliSchema = {
+ export const waitCliReader: CliReader = (positionals, flags) =>
+   readWaitOptionsFromPositionals(positionals, flags);
+ 
+-export const waitDaemonWriter: DaemonWriter = direct(PUBLIC_COMMANDS.wait, (input) =>
+-  waitPositionals(input as WaitCommandOptions),
+-);
++export const waitDaemonWriter: DaemonWriter = direct(PUBLIC_COMMANDS.wait, (input) => {
++  const refusal = waitBudgetRefusal(input.durationMs) ?? waitBudgetRefusal(input.timeoutMs);
++  if (refusal) throw new AppError('INVALID_ARGS', refusal.message);
++  return waitPositionals(input as WaitCommandOptions);
++});
+ 
+ export const waitCommandFacet = defineCommandFacet({
+   name: WAIT_COMMAND_NAME,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5424** (2026-12-06): fix(apple): pin C locale for perf ps reads on macOS (@pcbeingused33)
-- **PR #5422** (2026-12-06): fix(snapshot): print the value of labeled non-editable nodes (@pcbeingused33)
-- **PR #5414** (2026-12-05): ci: give release and signing paths a code owner on 0.22 (@thymikee)
-- **PR #5413** (2026-12-05): feat(connect): send the client stage timings with the readiness receipt (@thymikee)
-- **PR #5412** (2026-12-05): fix(maestro): match text selectors against accessibility value (@pcbeingused33)
-- **PR #5411** (2026-12-05): fix(ios): resolve dotless installed bundle ids (@diadiushko)
+- **PR #5637** (2026-12-16): test(daemon): restore the three startup probe tests #5633 merged without (@thymikee)
+- **PR #5633** (2026-12-16): fix(daemon): bound the Windows startup birth probe by the startup budget (@thymikee)
+- **PR #5632** (2026-12-16): docs(website): show how to run iOS tests from Linux CI (@thymikee)
+- **PR #5631** (2026-12-16): refactor(snapshot): reuse published node kinds for cover descriptions (@thymikee)
+- **PR #5629** (2026-12-16): fix(host-kit): allow slow Windows process identity queries (@PLASMA-FR)
+- **PR #5628** (2026-12-16): fix(wait): reject budgets that overflow the client timer (@PLASMA-FR)
 
 ---
 
@@ -2638,35 +3112,62 @@ Co-authored-by: Claude S
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ios): reuse modal resolution for coordinate tap routing
+## X. daemon): bound the Windows startup birth probe by the startup budget
 
 **RULE**:
-When implementing operations in `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b90ea553`: ios): reuse modal resolution for coordinate tap routing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20f49e57`: daemon): bound the Windows startup birth probe by the startup budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/runner/AgentDeviceRunner/AgentDeviceRunnerUITests/RunnerTests+Alert.swift`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      switch resolveBlockingSystemModal(deadline: deadline) {
-      case .unresolved: return .unresolved
-      case .resolved(let alert): return .resolved(alert)
+import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
+    const probeSignals = new Map<number, AbortSignal | undefined>();
+    const probeCancelled = (pid: number) => probeSignals.get(pid)?.aborted === true;
+      .mockImplementation((pid: number, options) => {
+        probeSignals.set(pid, (options as { signal?: AbortSignal } | undefined)?.signal);
+        return birth.promise;
+      });
+      // The probe asks within the startup's remaining window, capped at the identity read's
+      // eight-second budget: 5,000 total with 0 ms elapsed, then 1,800 ms left after spawn.
+      const budgetFor = { 0: 5_000, 3_200: 2_000 }[spawnElapsedMs];
+      assert.deepEqual(readBirth.mock.calls, [
+        [child.pid, { timeoutMs: budgetFor, signal: probeSignals.get(child.pid) }],
+      ]);
+      // Ready means the probe is spent: a successful start cancels its CIM query at once.
+      assert.equal(probeCancelled(child!.pid), true);
+  // The probe asked within the startup's remaining window: 5,000 total, 1,800 ms left at spawn.
+  const [askedPid, askedOptions] = readBirth.mock.calls[0] as [
+    number,
+    { timeoutMs?: number; signal?: AbortSignal 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-      let systemResolution = resolveBlockingSystemModal(deadline: deadline)
-      switch systemResolution {
-      case .resolved, .unresolved, .notActionable: return systemResolution
+import {
+  createOwnedReplayStateDir,
+  DAEMON_STARTUP_EXIT_CODES,
+  launchDaemonProcess,
+  stopAndRetireDaemon,
+} from '@agent-device/daemon-contracts/daemon-registration-owner';
+      .mockReturnValueOnce(birth.promise);
+      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
+  assert.deepEqual(readBirth.mock.calls[0], [child?.pid, 2_000]);
+test('Windows retirement discards a probe result after the monitored child exits', async () => {
+  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-exit-during-birth-'));
+  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
+  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockReturnValueOnce(birth.promise);
+  const exit = Promise.withResolvers<void>();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b90ea553` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20f49e57` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

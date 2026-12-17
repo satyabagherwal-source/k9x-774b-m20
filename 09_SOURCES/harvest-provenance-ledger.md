@@ -19699,3 +19699,5 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d85ca18d` | Multi-dimensional audit evidence | 2026-12-17T06:43:50.184Z |
 | `learn-dom-d-faf29c6c` | `project://hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learnings.md` | 2026-12-17T06:44:27.216Z |
 | `learn-huggingface-edge0-edge0-145b-nvfp4` | `https://huggingface.co/Edge0/Edge0-145B-NVFP4` | `hf-edge0-e` | Multi-dimensional audit evidence | 2026-12-17T06:56:47.156Z |
+| `learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-17T07:08:30.052Z |
+| `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `ca2c57c3` | Multi-dimensional audit evidence | 2026-12-17T07:08:38.275Z |

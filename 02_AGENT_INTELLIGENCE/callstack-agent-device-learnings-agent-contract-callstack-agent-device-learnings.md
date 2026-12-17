@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T01:11:01.214Z",
+  "timestamp": "2026-12-17T07:08:43.555Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-callstack-agent-device-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [callstack-agent-device-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T01:11:01.214Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T07:08:43.555Z`  
 > **Learning ID**: `LEARN-EVO-callstack-agent-device-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source**: github ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
-> **Source Version**: `496995bc`  
+> **Source Version**: `ca2c57c3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T01:10:52.427Z  
+> **Timestamp**: 2026-12-17T07:08:36.678Z  
 > **Learning ID**: `learn-github-callstack-agent-device`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,17 +43,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-agent-device-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/agent-device](https://github.com/callstack/agent-device))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T01:10:52.421Z  
+> **Harvest Timestamp**: 2026-12-17T07:08:36.672Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `callstack/agent-device`
-- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps on devices and simulators, locally or in the cloud.
+- **Description**: Open source device layer for AI coding agents: a CLI, MCP server, and typed Node.js API to control mobile, web, TV, wearables, and desktop apps on devices and simulators, locally or in the cloud.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5717 stars
+- **Stars / Engagement**: 5786 stars
 
 ---
 
@@ -277,6 +277,11 @@ export function stripRecordedRefGeneration(token: string): string {
   return split?.base ?? token;
 }
 
+// Only the first wait positional can be a ref. Later tokens can be literal text like "@e12-s3".
+export function stripWaitRefGeneration(token: string, index: number): string {
+  return index === 0 ? stripRecordedRefGeneration(token) : token;
+}
+
 const NUMERIC_ARG_RE = /^-?\d+(\.\d+)?$/;
 // A token may not start with `'`: the tokenizer reads a leading `'` as a
 // single-quoted literal (#3197), so the writer must quote such values or the
@@ -351,9 +356,18 @@ const FIND_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
   ['--depth', { key: 'snapshotDepth', kind: 'int' }],
 ]);
 
+/**
+ * `alert`'s button label: a recorded `alert accept --label <text>` names the button it answered,
+ * so the replayed step answers the same one instead of ranking English labels.
+ */
+const ALERT_SCRIPT_FLAG_MAP = new Map<string, ScriptFlagEntry>([
+  ['--label', { key: 'label', kind: 'string' }],
+]);
+
 /** How one script flag token carries its value. */
 type ScriptFlagEntry = {
   key:
+    | 'label'
     | 'until'
     | 'maxPasses'
     | 'pixels'
@@ -367,14 +381,15 @@ type ScriptFlagEntry = {
   max?: number;
 };
 
-/** The commands whose script line carries flags (`scroll`, `wait`, `find`). */
-export type ScriptFlagCommand = 'scroll' | 'wait' | 'find';
+/** The commands whose script line carries flags (`scroll`, `wait`, `find`, `alert`). */
+export type ScriptFlagCommand = 'scroll' | 'wait' | 'find' | 'alert';
 
 /** Which script flag tokens each flag-carrying command reads. */
 const SCRIPT_FLAG_MAPS: Record<ScriptFlagCommand, Map<string, ScriptFlagEntry>> = {
   scroll: SCROLL_SCRIPT_FLAG_MAP,
   wait: WAIT_SCRIPT_FLAG_MAP,
   find: FIND_SCRIPT_FLAG_MAP,
+  alert: ALERT_SCRIPT_FLAG_MAP,
 };
 
 /** The commands whose script line carries flags, derived from the parse tables. */
@@ -477,21 +492,7 @@ export function formatScriptArg(value: string): string {
 }
 
 // Use for literal values such as device labels where leading/trailing whitespace must survive round-trips.
-export function formatScriptStringLiteral(value: string): string {
-  return JSON.stringify(value);
-}
-
-// Preserve readable CLI-ish script output for ordinary tokens while still quoting whitespace.
-function formatScriptArgQuoteIfNeeded(value: string): string {
-  return formatScriptToken(value, isBareScriptToken);
-}
-
-function formatScriptToken(value: string, canStayBare: (value: string) => boolean): string {
-  return canStayBare(value) ? value : formatScriptStringLiteral(value);
-}
-
-function isStructuralScriptToken(value: string): boolean {
-  return (isBareScriptToken(value) && value.startsWith('@')) || NUMERIC_ARG_RE.test(val
+export function 
 ```
 
 ### Core Architecture Module: `packages/apple-runner/src/runner-lifecycle.ts`
@@ -1770,11 +1771,11 @@ function representativesAreValid(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5574** (2026-12-13): **iOS Simulator: every tap fails while an external display is attached (`stage=sole-screen-size screens=2`)**
-  *Symptoms*: ## Summary  On an iOS Simulator with an external display attached (Simulator → I/O → External Displays), every `press` fails, in every app. The runner's HID tap path requires `XCUIScreen.screens.count == 1`, and an external display makes it 2.  ## Steps to reproduce  1. Boot an iPhone simulator (seen on iPhone 16 Pro, iOS 18.6). 2. In Simulator, choose **I/O → External Displays → 3840 × 2160**. 3. `agent-device open com.apple.Preferences` 4. `agent-device snapshot -i`, then `agent-device press` on any element.  Settings draws nothing on the external display, so this isn't about an app's external-display scene.  ## Actual  ``` Error (UNSUPPORTED_OPERATION): simulator tap could not send a touchscreen HID contact: the display size could not be read. May have reached the device. Next: Run snapshot to check the screen before you retry. Restart the simulator. If the failure persists, rebuild the runner. ```  Runner log:  ``` AGENT_DEVICE_RUNNER_APP_SCREEN_UNRESOLVED stage=sole-screen-size screens=2 bounds=(inf,inf 0x0) scale=0 raised=no AGENT_DEVICE_RUNNER_SIMULATOR_HID_TAP outcome=unavailable reason=the display size could not be read ```  The runner did resolve the app's phone window (393 × 852) before the screen-count check rejected the tap. Detaching the external display makes taps work again.  ## Expected  Taps reach the app's window on the built-in screen while an external display is attached.  ## Cause  `RunnerSoleScreenSize()` in `RunnerXCTestEventBridge.m` returns early whe
+- **Issue #5627** (2026-12-16): **Large wait budgets overflow the client timer and time out almost immediately**
+  *Symptoms*: ## Reproduction  On Debian 13 with Node 24.22.3, I built `main` at `3cf7a372064cfe7d037749116abf5bc9c06dbaca`. With an isolated state directory and no device attached, I ran `agent-device --json wait 0` to start the daemon, then tried two long waits.  | Command | Observed | | --- | --- | | `agent-device --json wait 2147483648` | `COMMAND_FAILED` after 0.197 s. Node warned that 2147513648 ms overflowed. | | `agent-device --json wait text Ready 2147453648` | `COMMAND_FAILED` after 0.203 s. Node warned that 2147483648 ms overflowed. |  Both reported “Daemon request timed out”. In both cases Node emitted `TimeoutOverflowWarning` and set the delay to 1 ms.  ## Cause and expected behavior  The [review of #5620](https://github.com/callstack/agent-device/pull/5620#discussion_r4935080295) flagged fixed sleeps above Node's timer limit. The client hits that limit earlier because it adds a 30,000 ms margin to the requested budget. Even the second command, whose timeout fits in a signed 32-bit integer, overflows.  Reject a fixed sleep or explicit wait timeout above 2,147,453,647 ms with `INVALID_ARGS` before dispatch. The largest allowed budget plus the margin should fit exactly in Node's 2,147,483,647 ms timer. Keep numeric text such as `wait text 2147483648` literal. No device is needed to test the boundary.  ## Dependencies  This reproduces on main independently of #5619. #4581 handled the corresponding limit for `alert wait`. 
 
-- **Issue #5536** (2026-12-12): **test --reporter rejects absolute Windows paths to custom reporters**
-  *Symptoms*: `agent-device test` accepts a custom reporter module path. On `main` at `1a22820a`, the reporter parser rejects absolute Windows paths before it reaches the module loader.  For example, `agent-device test flow.ad --reporter 'C:\work\reporter.mjs'` should load the local module on Windows. Running the parser with that argument produced `INVALID_ARGS` and `Unknown test reporter "C"`. I reproduced the same result with `C:/work/reporter.mjs`. With `\\server\share\reporter.mjs`, it reports the entire UNC path as an unknown reporter.  The parser should recognize an absolute path for the host OS before splitting built-in reporter options at `:`. `junit:C:\reports\suite.xml` should continue to select the JUnit reporter. I verified the parser results in V8 against the upstream source. This reproduction does not require a device.
+- **Issue #5613** (2026-12-16): **iOS scroll starts on sticky bars or below the form, moves nothing, and still reports "Scrolled down"**
+  *Symptoms*: ## Purpose  On iOS, `scroll <direction>` can start its swipe on a sticky bottom bar, or in the gap between a form and the keyboard. Nothing moves, and the command can still succeed with "Scrolled down". Callers that loop on `scroll` (such as a "scroll until visible" helper) then run until they time out.  #5601 (on `main`, not in 0.22.4) moves the swipe start out of the outer 20% of the axis. That helps, but the start is still a fixed fraction of the screen, so taller bars and shorter forms still fail.  ## Steps to reproduce  Use an iPhone with a 390x844 viewport (for example iPhone 17e) and a React Native screen without a navigation header or tab bar. On other sizes, adjust the heights so that the bar or gap covers the start point.  ### A. Sticky bar over the list  ```tsx <View style={{ flex: 1 }}>   <ScrollView testID="list">     {Array.from({ length: 60 }, (_, i) => (       <Text key={i} style={{ padding: 16 }}>Row {i}</Text>     ))}   </ScrollView>   <View     testID="bottom-bar"     style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 180, backgroundColor: 'white' }}>     <Button title="Add to cart" onPress={() => {}} />   </View> </View> ```  ```sh agent-device snapshot -i agent-device scroll down --json agent-device snapshot -i ```  The bar covers y 664-844. The swipe starts inside it: y=697 on 0.22.4, y=675 on `main`.  ### B. Form that ends above the keyboard  ```tsx <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={14
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1791,905 +1792,1319 @@ function representativesAreValid(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `222c0ad8` (2026-12-13)
-**Commit Message**: perf(release): take the Apple runner compile off the build's critical path (#5562)
+### Incident Patch 1: `20f49e57` (2026-12-16)
+**Commit Message**: fix(daemon): bound the Windows startup birth probe by the startup budget (#5633)
 
-* perf(release): take the Apple runner compile off the build's critical path
+* fix(daemon): bound the Windows startup birth probe by the startup budget (#5608)
 
-The release build ran release:prepare serially on one 3-core macOS
-runner: 12.6 min for v0.22.3, 9.6 min for v0.22.2. Of that, 2.4 to
-3.7 min compiled the Apple runner for five platforms into a scratch
-directory that is deleted afterwards. Nothing from that compile is
-shipped.
+A fixed 2,000 ms birth probe times out on every host whose CIM query
+answered in 2,977-5,830 ms (#5608). A child that never publishes
+registration then retires unproven and keeps running. The probe now
+takes the startup budget the launch measures readiness against, never
+less than the 2,000 ms floor, so short-budget cleanup stays bounded and
+readiness never waits for it.
 
-- compile-apple-runners runs that compile on its own GitHub-hosted
-  macOS runner beside the build, from the planned commit, with no
-  secrets and no cache. Publish waits for it, so a compile failure
-  still blocks the release. release:prepare keeps both halves for
-  local previews and prepack.
-- release-workspace pack runs up to 3 prepack builds at once. Each
-  builds only its own package's dist.
-- The site redeploy waits on the npm document the site build reads
-  (/agent-device/latest), with capped backoff up to 20 minutes. Its
-  old 5-minute wait failed on v0.22.3, where npm took 8 minutes.
-- The MCP Registry wait uses the same backoff and a 20-minute bound.
+The startup ceiling resolution moves to daemon-startup-phases so the
+startup loop and the launch read the name once. POSIX semantics,
+missing/unverified refusals, exited/reused PID refusals, evidence
+acquired before exit and private replay cleanup are unchanged.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Revert "fix(daemon): bound the Windows startup birth probe by the startup budget (#5608)"
 
-* fix(release): keep the 0.22 route 
+This reverts commit fdc67bd5cd5d617266714e24efcbbf82f5360bdf.
 
-**File**: `.github/workflows/publish-mcp-registry.yml` (modified, +16/-7)
+* fix(daemon): spend the startup deadline on the Windows birth probe (#5608)
+
+Reverts fdc67bd and rebuilds it against the review. The birth probe
+keeps its 2,000 ms floor for a short remainder but may spend the
+client's startup deadline up
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts` (modified, +183/-92)
 ```diff
-@@ -27,7 +27,7 @@ jobs:
-   publish-mcp-registry:
-     name: Publish MCP Registry
-     runs-on: blacksmith-4vcpu-ubuntu-2404
--    timeout-minutes: 20
-+    timeout-minutes: 30
-     env:
-       MCP_PUBLISHER_VERSION: v1.8.1
-       MCP_PUBLISHER_ASSET: mcp-publisher_linux_amd64.tar.gz
-@@ -74,23 +74,32 @@ jobs:
-         shell: bash
- 
-       # The registry rejects a server whose npm version it cannot see yet, and npm lists a version it
--      # just accepted only after a few minutes. Wait for the version to appear, bounded.
-+      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
-+      # appear, bounded.
-       - name: Wait for the npm release to be listed
-         env:
-           RELEASE_TAG: ${{ inputs.release_tag }}
-         run: |
-           set -euo pipefail
-           package="$(node -p "require('./package.json').name")"
-           version="${RELEASE_TAG#v}"
--          for _ in $(seq 1 40); do
--            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
--              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
-+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-+          deadline=$((SECONDS + 20 * 60))
-+          delay=10
-+          while [ "$SECONDS" -lt "$deadline" ]; do
-+            remaining=$((deadline - SECONDS))
-+            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
-+              "https://registry.npmjs.org/${package}" \
-+              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
-+              [ "$SECONDS" -lt "$deadline" ]; then
-               echo "${package}@${version} is listed on npm."
-               exit 0
-             fi
--            sleep 15
-+            remaining=$((deadline - SECONDS))
-+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-           done
--          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
-+          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
-           exit 1
-         shell: bash
- 
-```
-
-**File**: `.github/workflows/release.yml` (modified, +48/-8)
-```diff
-@@ -257,6 +257,9 @@ jobs:
-       - name: Stamp release version
-         run: node .release-tools/scripts/release-version.mjs stamp "$VERSION"
- 
-+      # The planned source can be the 0.22 branch, so this job and compile-apple-runners call only
-+      # scripts that every supported branch declares. On main, release:prepare leaves the Apple
-+      # runner compile to compile-apple-runners, because that compile ships nothing.
-       - name: Build and verify every public package
-         run: pnpm release:prepare
- 
-@@ -269,9 +272,36 @@ jobs:
-           if-no-files-found: error
-           retention-days: 14
- 
-+  # The package ships the runner source, and each host compiles it into its own cache. This job
-+  # proves that the planned source compiles for every supported Apple platform. The products are
-+  # removed, so the job uploads nothing, and the publish job waits for it.
-+  compile-apple-runners:
-+    name: Compile Apple runners
-+    needs: plan
-+    if: contains(fromJSON('["dry-run", "nightly", "stable"]'), needs.plan.outputs.mode)
-+    runs-on: macos-26
-+    timeout-minutes: 60
-+    permissions:
-+      contents: read
-+    cache-mode: none
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-+        with:
-+          persist-credentials: false
-+          ref: ${{ needs.plan.outputs.commit }}
-+
-+      - name: Setup toolchain
-+        uses: ./.github/actions/setup-node-pnpm
-+        with:
-+          cache-store: 'false'
-+
-+      - name: Compile the runner for every Apple platform
-+        run: pnpm package:xcuitest
-+
-   publish:
-     name: Publish ${{ needs.plan.outputs.version }} to npm
--    needs: [plan, build]
-+    needs: [plan, build, compile-apple-runners]
-     if: contains(fromJSON('["nightly", "stable"]'), needs.plan.outputs.mode)
-     # npm provenance requires a GitHub-hosted runner.
-     runs-on: ubuntu-latest
-@@ -451,25 +481,35 @@ jobs:
-     needs: [plan, publish]
-     if: needs.plan.outputs.mode == 'stable'
-     runs-on: blacksmith-4vcpu-ubuntu-2404
--    timeout-minutes: 10
-+    timeout-minutes: 25
-     permissions: {}
-     steps:
-       # Any latest at or past this version will do: a newer stable release may already have
--      # moved latest on, and the site only needs the current one.
-+      # moved latest on, and the site only needs the current one. The wait reads the document the
-+      # site build reads. npm served a new latest 4 to 8 minutes after publish in December 2026.
-       - name: Wait for npm to serve this release or a newer one as latest
-         env:
-           VERSION: ${{ needs.plan.outputs.version }}
-         run: |
--          for attempt in $(seq 1 30); do
--            latest="$(npm view agent-device@latest version 2>/dev/null || true)"
--            if [ -n "$latest" ] &&
-+          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-+          deadline=$((SECONDS + 20 * 60))
-+          delay=10
-+          while [ "$SECONDS" -lt "$deadline" ]; do
-+            remaining=$((deadline - SECONDS))
-+            latest="$(curl --fail --silent --show-error --max-time "$((remaining < 10 ? remaining : 10))" \
-+              https://registry.npmjs.org/agent-device/latest |
-+              node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.stdout.write(JSON.parse(s).version??""))' \
-+              2>/dev/null || true)"
-+            if [ "$SECONDS" -lt "$deadline" ] && [ -n "$latest" ] &&
-               [ "$(printf '%s\n' "$VERSION" "$latest" | sort -V | head -n 1)" = "$VERSION" ]; then
-               echo "npm serves $latest as latest."
-               exit 0
-             fi
--            sleep 10
-+            remaining=$((deadline - SECONDS))
-+            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-+            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-           done
--          echo "npm does not serve $VERSION or newer as latest after 5 minutes."
-+          echo "::error::npm does not serve $VERSION or newer as latest after 20 minutes."
-           exit 1
- 
-       - name: Trigger the site's production build
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@
-     "prepare:publish-assets": "node scripts/prepare-publish-assets.mjs",
-     "build:package": "pnpm build && pnpm package:xcuitest && pnpm prepare:publish-assets",
-     "package:npm": "pnpm build:package && pnpm check:package -- --require-apple-runner",
--    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build:package && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
-+    "release:prepare": "rm -rf .tmp/release && pnpm check:mcp-metadata && pnpm build && pnpm prepare:publish-assets && pnpm check:package -- --pack-destination .tmp/release && node scripts/release-workspace.mjs pack",
-     "ad": "node bin/agent-device.mjs",
-     "bench:android:automation": "node scripts/bench-android-automation.mjs",
-     "bench:help-conformance": "node scripts/help-conformance-bench.mjs",
-```
-
-**File**: `scripts/release-workspace.mjs` (modified, +58/-15)
-```diff
-@@ -1,6 +1,8 @@
--import { execFileSync } from 'node:child_process';
-+import { execFileSync, spawn } from 'node:child_process';
- import fs from 'node:fs';
-+import os from 'node:os';
- import path from 'node:path';
-+import readline from 'node:readline';
- 
- const root = process.cwd();
- const [command, ...options] = process.argv.slice(2);
-@@ -36,7 +38,7 @@ if (command === 'sync') {
-     }
-   }
-   checkInstallHints();
--  packWorkspacePackages();
-+  await packWorkspacePackages();
- }
- 
- /**
-@@ -71,23 +73,64 @@ function syncVersions() {
-   }
- }
- 
--function packWorkspacePackages() {
-+/**
-+ * Each `prepack` builds only its own package, from sources and the root build that are already in
-+ * place, so packs run side by side. The bound keeps the builds within the release runner's cores.
-+ */
-+async function packWorkspacePackages() {
-   const destination = path.join(root, '.tmp', 'release');
-   fs.mkdirSync(destination, { recursive: true });
--  for (const pkg of publicPackages) {
--    const tarball = path.join(
--      destination,
--      `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
--    );
--    if (pkg.directory !== root) {
--      execFileSync('pnpm', ['pack', '--out', tarball], { cwd: pkg.directory, stdio: 'inherit' });
-+  const pending = [...publicPackages];
-+  const worker = async () => {
-+    for (let pkg = pending.shift(); pkg; pkg = pending.shift()) {
-+      await packWorkspacePackage(pkg, destination);
-     }
--    const packed = JSON.parse(
--      execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
--    );
--    checkPackedIdentity(packed, pkg.manifest.name);
--    checkPublishedDependencies(packed);
-+  };
-+  const concurrency = Math.min(3, os.availableParallelism());
-+  // A failed pack stops its worker only; the others finish their current pack before all failures
-+  // are reported together, so no build is still writing when this process exits.
-+  const results = await Promise.allSettled(Array.from({ length: concurrency }, worker));
-+  const failures = results.filter((result) => result.status === 'rejected');
-+  if (failures.length > 0) {
-+    throw new Error(failures.map((failure) => String(failure.reason?.message)).join('\n'), {
-+      cause: failures.map((failure) => failure.reason),
-+    });
-+  }
-+}
-+
-+async function packWorkspacePackage(pkg, destination) {
-+  const tarball = path.join(
-+    destination,
-+    `${pkg.manifest.name.replace('@', '').replace('/', '-')}-${version}.tgz`,
-+  );
-+  if (pkg.directory !== root) {
-+    await runPrefixed(pkg.manifest.name, 'pnpm', ['pack', '--out', tarball], pkg.directory);
-   }
-+  const packed = JSON.parse(
-+    execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }),
-+  );
-+  checkPackedIdentity(packed, pkg.manifest.name);
-+  checkPublishedDependencies(packed);
-+}
-+
-+/** Streams each output line as it arrives, labeled with the package, to the stream it came on. */
-+function runPrefixed(label, command, args, cwd) {
-+  return new Promise((resolve, reject) => {
-+    const child = spawn(command, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
-+    for (const [source, sink] of [
-+      [child.stdout, process.stdout],
-+      [child.stderr, process.stderr],
-+    ]) {
-+      readline
-+        .createInterface({ input: source, crlfDelay: Infinity })
-+        .on('line', (line) => sink.write(`[${label}] ${line}\n`));
-+    }
-+    child.once('error', reject);
-+    child.once('close', (code, signal) => {
-+      if (code === 0) resolve();
-+      else reject(new Error(`Packing ${label} failed (${signal ?? `exit ${code}`}).`));
-+    });
-+  });
- }
- 
- function checkPublishedDependencies(packed) {
-```
-
-**File**: `test/ci/release-workflow.test.ts` (modified, +61/-2)
-```diff
-@@ -247,9 +247,68 @@ test.each([
-   expect(readWorkflow(file).jobs[name]?.['cache-mode']).toBe('none');
+@@ -4,12 +4,7 @@ import path from 'node:path';
+ import { afterEach, test, vi } from 'vitest';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { ExecDetachedExit } from '@agent-device/host-kit/command';
+-import {
+-  createOwnedReplayStateDir,
+-  DAEMON_STARTUP_EXIT_CODES,
+-  launchDaemonProcess,
+-  stopAndRetireDaemon,
+-} from '@agent-device/daemon-contracts/daemon-registration-owner';
++import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
+ import {
+   parseDaemonStartupProgressMessage,
+   type DaemonStartupPhase,
+@@ -177,9 +172,14 @@ test.for([0, 3_200])(
+     const now = virtualClock();
+     const started = now.value;
+     const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++    const probeSignals = new Map<number, AbortSignal | undefined>();
++    const probeCancelled = (pid: number) => probeSignals.get(pid)?.aborted === true;
+     const readBirth = vi
+       .spyOn(hostProcess, 'readProcessIdentityFacts')
+-      .mockReturnValueOnce(birth.promise);
++      .mockImplementation((pid: number, options) => {
++        probeSignals.set(pid, (options as { signal?: AbortSignal } | undefined)?.signal);
++        return birth.promise;
++      });
+     let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
+     spawn.mockImplementation(
+       planRegisteredDaemonLaunches([
+@@ -206,7 +206,14 @@ test.for([0, 3_200])(
+       assert.equal(http.rpcRequests.length, 1);
+       assert.equal(spawn.mock.calls.length, 1);
+       assert.ok(child && isProcessAlive(child.pid), 'the ready child must not be retired');
+-      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
++      // The probe asks within the startup's remaining window, capped at the identity read's
++      // eight-second budget: 5,000 total with 0 ms elapsed, then 1,800 ms left after spawn.
++      const budgetFor = { 0: 5_000, 3_200: 2_000 }[spawnElapsedMs];
++      assert.deepEqual(readBirth.mock.calls, [
++        [child.pid, { timeoutMs: budgetFor, signal: probeSignals.get(child.pid) }],
++      ]);
++      // Ready means the probe is spent: a successful start cancels its CIM query at once.
++      assert.equal(probeCancelled(child!.pid), true);
+     } finally {
+       birth.resolve({ startTime: null, command: null, zombie: null });
+       fs.rmSync(deferred, { force: true });
+@@ -257,114 +264,189 @@ test('Windows retirement waits for birth evidence when the child never registers
+   await released;
+   assert.equal(failure.details?.reason, 'startup-ceiling');
+   assert.equal(aliveBeforeBirth, true, 'no signal may precede birth evidence');
+-  assert.deepEqual(readBirth.mock.calls[0], [child?.pid, 2_000]);
++  // The probe asked within the startup's remaining window: 5,000 total, 1,800 ms left at spawn.
++  const [askedPid, askedOptions] = readBirth.mock.calls[0] as [
++    number,
++    { timeoutMs?: number; signal?: AbortSignal },
++  ];
++  assert.equal(askedPid, child?.pid);
++  assert.equal(askedOptions?.timeoutMs, 2_000);
++  assert.ok(askedOptions?.signal instanceof AbortSignal, 'the probe must carry a cancel signal');
+   assert.equal(fs.existsSync(paths.infoPath), false);
+   assert.ok(child && !isProcessAlive(child.pid), 'the verified child lifetime must be retired');
+   await child.exited;
  });
  
--test('release publication follows the build directly', () => {
-+test('release publication follows the build and the Apple runner compile', () => {
-   expect(workflow.jobs.build?.needs).toEqual(['plan', 'sign-helpers']);
--  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build']);
-+  expect(workflow.jobs['compile-apple-runners']?.needs).toBe('plan');
-+  expect(workflow.jobs.publish?.needs).toEqual(['plan', 'build', 'compile-apple-runners']);
-+});
-+
-+// Build and the Apple runner compile run scripts from the planned source, which can be the 0.22
-+// branch, while this release.yml comes from main. They may call only package scripts that every
-+// supported source branch declares. A new name here first has to land on each of those branches.
-+const CROSS_BRANCH_PACKAGE_SCRIPTS = ['release:prepare', 'package:xcuitest'];
-+
-+test('planned-source jobs call only package scripts every source branch declares', () => {
-+  const pnpmScripts = (job: string) =>
-+    (workflow.jobs[job]?.steps ?? []).flatMap((step) =>
-+      [...(step.run ?? '').matchAll(/\bpnpm (?:run )?([\w:-]+)/g)].map(([, name]) => name),
-+    );
-+  expect(pnpmScripts('build')).toEqual(['release:prepare']);
-+  expect(pnpmScripts('compile-apple-runners')).toEqual(['package:xcuitest']);
-+  for (const name of [...pnpmScripts('build'), ...pnpmScripts('compile-apple-runners')]) {
-+    expect(CROSS_BRANCH_PACKAGE_SCRIPTS).toContain(name);
-+  }
-+});
-+
-+// On main the two jobs split what `build:package` compiles, so a release still compiles the Apple
-+// runner and builds every package.
-+test('main splits the package build between Build and the Apple runner compile', () => {
-+  const scripts = (
-+    JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8')) as {
-+      scripts: Record<string, string>;
-+    }
-+  ).scripts;
-+  for (const name of CROSS_BRANCH_PACKAGE_SCRIPTS) expect(scripts[name]).toBeTruthy();
-+  const prepare = scripts['release:prepare']!.split(' && ');
-+  expect(prepare).not.toContain('pnpm package:xcuitest');
-+  for (const step of scripts['build:package']!.split(' && ')) {
-+    if (step !== 'pnpm package:xcuitest') expect(prepare).toContain(step);
-+  }
-+});
-+
-+test('the Apple runner compile runs the planned source on a GitHub-hosted runner without secrets', () => {
-+  const job = workflow.jobs['compile-apple-runners'];
-+  expect(job?.['runs-on']).toBe('macos-26');
-+  expect(job?.['cache-mode']).toBe('none');
-+  expect(job?.permissions).toEqual({ contents: 'read' });
-+  expect(job?.environment).toBeUndefined();
-+  expect(secretsOf(job ?? {})).toEqual([]);
-+  const checkout = job?.steps?.find((step) => step.uses?.startsWith('actions/checkout@'));
-+  expect(checkout?.with?.ref).toBe('${{ needs.plan.outputs.commit }}');
-+  const setup = job?.steps?.find((step) => step.uses === './.github/actions/setup-node-pnpm');
-+  expect(setup?.with?.['cache-store']).toBe('false');
-+});
-+
-+test('the site redeploy waits on the npm document the site build reads', () => {
-+  const site = fs.readFileSync(
-+    path.join(repoRoot, 'website/src/pages/.well-known/mcp.json.ts'),
-+    'utf8',
-+  );
-+  expect(site).toContain("'https://registry.npmjs.org/agent-device/latest'");
-+  const wait = workflow.jobs['redeploy-site']?.steps?.find((step) =>
-+    step.name?.startsWith('Wait for npm'),
-+  );
-+  expect(wait?.run).toContain('https://registry.npmjs.org/agent-device/latest');
- });
+-test('Windows retirement discards a probe result after the monitored child exits', async () => {
++test('Windows retirement retires a never-registering child whose CIM read outlasts the old probe', async () => {
++  // The #5608 host shape: the CIM read answers after 5,830 ms, longer than the fixed 2,000 ms
++  // budget every earlier probe carried, so the birth was always lost and the live detached child
++  // could never be retired. The read's wait crosses the virtual clock with the read, before the
++  // ceiling passes; no real time is waited.
++  vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '20000');
+   vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
+-  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-exit-during-birth-'));
+-  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
+-  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockReturnValueOnce(birth.promise);
+-  const exit = Promise.withResolvers<void>();
++  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-slow-cim-retirement-'));
++  const CIM_QUERY_MS = 5_830;
++  const now = virtualClock();
++  const started = now.value;
++  let requestedTimeoutMs: number | undefined;
++  let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockImplementation(async (pid, options) => {
++    const budgetMs = (options as { timeoutMs?: number } | undefined)?.timeoutMs ?? 0;
++    requestedTimeoutMs = budgetMs;
++    now.value += Math.min(CIM_QUERY_MS, Math.max(0, budgetMs - 1));
++    await realPause(1);
++    if (budgetMs < CIM_QUERY_MS || !child || pid !== child.pid)
++      return {
+```
+
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +10/-3)
+```diff
+@@ -447,7 +447,9 @@ async function attemptLocalDaemonStartup(
+   let launch: DaemonStartupLaunch;
+   const spawnedAtMs = Date.now();
+   try {
+-    launch = startDaemon(settings);
++    // The attempt's one deadline, not a ceiling re-read per spawn: a retry inherits this
++    // startup's remaining window, and the launch's own probe spends only what is left of it.
++    launch = startDaemon(settings, deadline);
+   } catch (error) {
+     return await recoverFailedDaemonLaunch(settings, error);
+   }
+@@ -461,6 +463,8 @@ async function attemptLocalDaemonStartup(
+   });
+   const startup = await waitForDaemonStartup(deadline, settings, launch, observation);
+   if (startup.kind === 'ready') {
++    // Ready means the launch's birth probe can decide nothing more; its CIM query is spent.
++    launch.releaseRetirementProbe();
+     return { daemon: startup.daemon };
+   }
+   if (startup.kind === 'retry') {
+@@ -740,7 +744,9 @@ async function readReadyLaunchedDaemon(
+     // The host refused this client's connect to the daemon it launched, so readiness cannot be
+     // observed and the outcome is terminal. It is not a failed startup: the stalled and ceiling paths
+     // call `retireStartupAttempt`, which would signal a daemon this client cannot see, and a daemon
+-    // that registered is healthy — this sandbox is not.
++    // that registered is healthy — this sandbox is not. The launch stays alive and unretired, so
++    // its birth probe is released here: nothing of this client's will read it again.
++    launch.releaseRetirementProbe();
+     throw daemonConnectDeniedError({
+       info,
+       denial: probe.denial,
+@@ -760,14 +766,15 @@ function isLaunchedDaemon(info: DaemonInfo, launch: DaemonStartupLaunch): boolea
+   );
+ }
  
- test('the release build uses a GitHub-hosted runner and restores no dependency cache', () => {
+-function startDaemon(settings: DaemonClientSettings): DaemonStartupLaunch {
++function startDaemon(settings: DaemonClientSettings, deadline: number): DaemonStartupLaunch {
+   const launchSpec = resolveDaemonLaunchSpec();
+   return launchDaemonProcess({
+     paths: settings.paths,
+     serverMode: settings.serverMode,
+     env: settings.host.env,
+     cwd: settings.host.cwd,
+     ownedStateDir: settings.ownedStateDir,
++    startupDeadlineMs: deadline,
+     args: launchSpec.useSrc
+       ? ['--experimental-strip-types', launchSpec.srcPath]
+       : [launchSpec.distPath],
 ```
 
----
-
-### Incident Patch 2: `4ba7d88e` (2026-12-12)
-**Commit Message**: test(daemon-client): let the startup-timeout teardown observe the child's exit (#5559)
-
-The timeout row jumps a stubbed clock past the startup deadline, and the
-mocked sleep advanced that clock without yielding real time. The SIGKILL
-exit wait (1000 ms, 100 ms polls) therefore ran its whole budget in well
-under a millisecond on Linux, where each poll is a /proc read. A loaded
-runner that had not yet delivered SIGKILL reported exit-timeout, and the
-retirement came back retained instead of retired.
-
-After the jump, the pause now waits for the child's exit event before the
-fake clock moves, so the budget can no longer elapse before delivery.
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-race.test.ts` (modified, +4/-1)
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +62/-5)
 ```diff
-@@ -239,11 +239,14 @@ test.for(['early exit', 'timeout'] as const)(
-       ]),
-     );
-     pause.mockImplementation(async (ms) => {
-+      assert.ok(paths && child);
-       if (advanced) {
-+        // Past the deadline, every wait is the teardown's wait for this child to leave. The fake
-+        // clock moves only after the exit lands, or a SIGKILL budget elapses before delivery.
-+        await child.exited;
-         now += ms;
-         return;
-       }
--      assert.ok(paths && child);
-       await awaitFile(path.join(paths.baseDir, 'registration-held'));
-       if (failure === 'early exit') {
-         process.kill(child.pid, 'SIGTERM');
-```
-
----
-
-### Incident Patch 3: `28c91698` (2026-12-13)
-**Commit Message**: fix(maestro): lock no device for replays whose flow needs none (#5584)
-
-* fix(maestro): lock no device for replays whose flow needs none
-
-A Maestro replay with `--platform ios` resolved an advisory lock device
-during request binding even when its flow touched no device, so macOS
-hosts ran the simctl, xctrace, and devicectl inventory inside the replay
-deadline. The replay backend now reports `needsDevice` from source
-inspection, and request binding locks only the session when it is false.
-
-The package smoke drops its failing `xcrun` stub and runs the real path.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(maestro): apply device-free replay inspection to resume and bound sessions
-
-Source inspection now takes the request's platform and bundled flows, and
-reuses the compiler's static runFlow decision: a branch the selected
-platform or a constant condition omits no longer counts, and a bundled
-include is inspected instead of counted as a device step.
-
-Request binding applies an explicit `needsDevice: false` to a Maestro
-resume and to a replay on a bound session too. A bound session keeps its
-device id for the identity recheck, and a replay capture takes the bound
-device lo
-
-**File**: `packages/contracts/src/replay-backend.ts` (modified, +18/-1)
-```diff
-@@ -137,6 +137,19 @@ export type ReplaySourceInspection = Readonly<{
-   title: string | undefined;
-   /** A static app target the entry resolves to, for advisory device binding. */
-   appTarget: string | undefined;
+@@ -296,12 +296,21 @@ export type DaemonStartupLaunch = Readonly<{
+   readIdentity(): OwnerIdentity;
+   /** Resolves the startup birth before retirement; this is not authorization to signal. */
+   readRetirementIdentity(): Promise<OwnerIdentity>;
 +  /**
-+   * False when no step a run of the source can take reaches a device; request binding then locks
-+   * none. Without a request, steps that depend on its platform or bundled includes count.
++   * Ends the launch's Windows birth probe once its result can decide nothing, on a terminal
++   * path that retires or keeps nothing: readiness, or the connect-denied refusal that signals
++   * no daemon. Recorded birth evidence is kept either way; the in-flight CIM query is the one
++   * subprocess the launch owns.
 +   */
-+  needsDevice: boolean;
-+}>;
++  releaseRetirementProbe(): void;
+ }>;
+ type OwnedStartup = {
+   launch: DaemonStartupLaunch;
+   joined: boolean;
+   startTime?: string;
+   pendingBirth?: Promise<void>;
++  /** Cancels the in-flight Windows birth probe; safe once it has settled or never ran. */
++  cancelBirthProbe?: () => void;
+ };
+ type PrivateReplayState = {
+   paths: Readonly<DaemonPaths>;
+@@ -310,7 +319,16 @@ type PrivateReplayState = {
+   retirement?: Promise<DaemonRetirementResult>;
+ };
+ const privateReplayStates = new WeakMap<OwnedReplayStateDir, PrivateReplayState>();
+-const STARTUP_BIRTH_PROBE_TIMEOUT_MS = 2_000;
++/**
++ * The Windows startup birth probe's floor, the bound its read had before #5608. One CIM query
++ * answered in up to 5.83 s on the hosts #5608 measured, so a probe this short always lost the
++ * read and a child that never published registration retired unproven. The probe instead asks
++ * within the client's startup deadline (so a retry inherits the remaining window) and never
++ * beyond eight seconds, the bound on one Windows identity read everywhere in host-kit:
++ * retirement after a stall waits at that bound at most, and readiness never waits for the probe.
++ */
++const STARTUP_BIRTH_PROBE_MIN_TIMEOUT_MS = 2_000;
++const WINDOWS_IDENTITY_BUDGET_MS = 8_000;
+ 
+ /** Creates deletion authority only for a fresh private replay directory. */
+ export function createOwnedReplayStateDir(): OwnedReplayStateDir {
+@@ -333,6 +351,12 @@ export function launchDaemonProcess(
+     /** The daemon's working directory: the one its client resolves relative paths against. */
+     cwd: string;
+     ownedStateDir?: OwnedReplayStateDir;
++    /**
++     * The absolute startup deadline this launch's client judges readiness against, as
++     * `Date.now()` milliseconds. The Windows birth probe spends only this window, never more,
++     * so a retry inherits the startup's remaining time instead of a fresh budget.
++     */
++    startupDeadlineMs?: number;
+   }>,
+ ): DaemonStartupLaunch {
+   const owned = input.ownedStateDir && requirePrivateReplayState(input.ownedStateDir, input.paths);
+@@ -371,21 +395,31 @@ export function launchDaemonProcess(
+             await startup.pendingBirth;
+             recoverStartupBirth(boundPaths, startup);
+           }
++          // The identity the retirement acts on is resolved; the CIM query is spent either way.
++          settleBirthProbe(startup);
+           return { pid: monitored.pid, startTime: startup.startTime ?? null };
+         },
++        releaseRetirementProbe() {
++          settleBirthProbe(startup);
++        },
+       }),
+       joined: false,
+     };
+     if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
++      // A settled exit leaves the probe nothing to feed; an in-flight CIM query is the one
++      // subprocess this launch still owns. Evidence already recorded stays recorded.
++      settleBirthProbe(startup);
+     });
+     // Readiness can use matching records while Windows queries the child off the event loop.
+     if (hostPlatform() === 'win32') {
+-      startup.pendingBirth = readProcessIdentityFacts(
+-        monitored.pid,
+-        STARTUP_BIRTH_PROBE_TIMEOUT_MS,
+-      ).then(
++      const probe = new AbortController();
++      startup.cancelBirthProbe = () => probe.abort();
++      startup.pendingBirth = readProcessIdentityFacts(monitored.pid, {
++        timeoutMs: windowsStartupBirthProbeBudgetMs(input.startupDeadlineMs),
++        signal: probe.signal,
++      }).then(
+         ({ startTime }) => {
+           if (startup.joined || !startTime) return;
+           recoverStartupBirth(boundPaths, startup);
+@@ -402,13 +436,34 @@ export function launchDaemonProcess(
+   }
+ }
+ 
++/**
++ * The Windows startup birth probe's budget: the startup deadline's remaining window, bounded by
++ * the identity read's own budget so the probe never outlasts the slowest read this codebase
++ * funds. A deadline already past, or none given, keeps the probe's short floor so short-budget
++ * cleanup stays bounded.
++ */
++function windowsStartupBirthProbeBudgetMs(startupDeadlineMs: number | undefined): number {
++  const remaining = startupDeadlineMs === undefined ? 0 : startupDeadlineMs - Date.now();
++  return Math.min(
++    WINDOWS_IDENTITY_BUDGET_MS,
++    Math.max(STARTUP_BIRTH_PROBE_MIN_TIMEOUT_MS, remaining),
++  );
++}
 +
-+/** What request binding knows of a replay before it runs, for a request-aware inspection. */
-+export type ReplaySourceInspectionRequest = Readonly<{
-+  /** The platform the request selects, when it names one. */
-+  platform: CommandFlags['platform'];
-+  /** Reads a flow file the request carries, by resolved path. */
-+  readSource: ReplayOptionalSourceReader;
++/** Stops the birth probe once its result can decide nothing: r
+```
+
+**File**: `packages/host-kit/src/internal/host-process-types.ts` (modified, +14/-0)
+```diff
+@@ -31,6 +31,20 @@ export type HostProcessIdentityFacts = Readonly<{
+   zombie: boolean | null;
  }>;
  
- /** Read a flow file or report that it is unavailable. */
-@@ -168,7 +181,11 @@ export type ReplayBackend<TId extends string = string> = Readonly<{
-     readSource: ReplayOptionalSourceReader;
-   }): Record<string, string>;
-   /** Reads title/app-target metadata from one source, without running it. Throws on an invalid flow. */
--  inspectSource(source: string, sourcePath: string): ReplaySourceInspection;
-+  inspectSource(
-+    source: string,
-+    sourcePath: string,
-+    request?: ReplaySourceInspectionRequest,
-+  ): ReplaySourceInspection;
-   /** Runs one replay through the backend's engine, owning no session or wire state. */
-   runReplay(command: ReplayBackendCommand): Promise<DaemonResponse>;
-   /** Converts a native `.ad` action list into the backend's own script format. */
++/**
++ * One identity read's budget and its Windows cancellation: the signal ends the CIM query early
++ * and the read reports unanswered identity, the same answer a host that never replies gives, so
++ * unknown evidence rather than absence. POSIX `ps` reads never observe the signal; they are
++ * bounded by their timeout alone. A bare number stays the timeout everywhere.
++ */
++export type ReadProcessIdentityOptions = Readonly<{
++  timeoutMs?: number;
++  signal?: AbortSignal;
++}>;
++
++/** Either shape the identity reads accept. */
++export type IdentityReadRequest = number | ReadProcessIdentityOptions | undefined;
++
+ export type HostProcessRunCommand = (
+   cmd: string,
+   args: string[],
 ```
 
-**File**: `packages/daemon/src/server/__tests__/replay-device-selection.test.ts` (modified, +7/-4)
+**File**: `packages/host-kit/src/internal/host-process-windows.test.ts` (modified, +22/-0)
 ```diff
-@@ -1,4 +1,5 @@
- import { test, expect } from 'vitest';
-+import assert from 'node:assert/strict';
- import fs from 'node:fs';
- import path from 'node:path';
- import { parseReplayInput } from '@agent-device/ad-script';
-@@ -68,8 +69,9 @@ test('native replay uses its authored Android runtime setting without an iOS app
- 
-   // The request's own flags ride through untouched, so compare the decision this function makes:
-   // the authored platform, and no iOS app-probe options.
--  expect(resolution?.flags.platform).toBe('android');
--  expect(resolution?.options).toBeUndefined();
-+  assert.ok(resolution && resolution !== 'deviceless');
-+  expect(resolution.flags.platform).toBe('android');
-+  expect(resolution.options).toBeUndefined();
+@@ -208,6 +208,28 @@ test('the concurrent Windows startup probe uses a two-second CIM budget', async
+   assert.equal(mockRunCmdSync.mock.calls.length, 0);
  });
  
- test('a replay whose wire bundle has a malformed entry stays advisory', async () => {
-@@ -126,6 +128,7 @@ test('a Maestro flow pre-binds an iOS replay to its static appId', async () => {
-     process.env,
-   );
- 
--  expect(resolution?.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
--  expect(resolution?.options).toBeDefined();
-+  assert.ok(resolution && resolution !== 'deviceless');
-+  expect(resolution.options).toEqual(appTargetResolutionOptions('com.example.demo', process.env));
-+  expect(resolution.options).toBeDefined();
- });
-```
-
-**File**: `packages/daemon/src/server/__tests__/request-binding-replay.test.ts` (added, +171/-0)
-```diff
-@@ -0,0 +1,171 @@
-+import { beforeEach, expect, test, vi } from 'vitest';
-+import fs from 'node:fs';
-+import path from 'node:path';
-+import { getResolveTargetDeviceMock } from '../../__tests__/support/request-router-dispatch-mocks.ts';
-+import { maestroScriptSourceBundleFor } from '../../__tests__/support/replay-script-source-fixture.ts';
-+import { daemonPlatformServicesFixture } from '../../__tests__/support/platform-services-fixture.ts';
-+import { makeIosSession } from '../../__tests__/support/session-factories.ts';
-+import { makeSessionStore } from '../../__tests__/support/store-factory.ts';
-+import { createReplaySession } from '../../sessions/handlers/session-replay-command.ts';
-+import { resolveRequestExecutionLockPlan } from '../request-binding.ts';
-+import { makeAndroidDevice, makeIosDevice } from './request-router-open-harness.ts';
-+import { mkdtempForTestSync } from '@agent-device/test-kit';
-+import type { DaemonRequest } from '../../core/daemon-request.ts';
-+
-+// Device resolution is the only path from lock planning to the platform inventory (simctl,
-+// xctrace, devicectl), so its call count is what a device-free replay must keep at zero.
-+const mockResolveTargetDevice = vi.mocked(getResolveTargetDeviceMock());
-+
-+beforeEach(() => {
-+  mockResolveTargetDevice.mockReset();
++test('a cancelled Windows identity read reports unknown evidence', async () => {
++  // The cancelled run rejects with cancellation details, which the read answers as no rows:
++  // unknown evidence, never a delivered birth after the caller moved on.
++  mockRunCmd.mockImplementation(async (_cmd: string, _args: string[]) => {
++    throw Object.assign(new Error('canceled'), { code: 'COMMAND_FAILED' });
++  });
++  const controller = new AbortController();
++  controller.abort();
++  assert.deepEqual(
++    await windowsPlatform(() =>
++      readProcessIdentityFacts(DAEMON_PID, { timeoutMs: 60_000, signal: controller.signal }),
++    ),
++    { startTime: null, command: null, zombie: null },
++  );
 +});
 +
-+const SCRIPT_ONLY_FLOW = 'appId: com.example.app\n---\n- evalScript: ${output.value = "ok"}\n';
-+const LAUNCH_FLOW = 'appId: com.example.app\n---\n- launchApp\n';
++test('a Windows budget past the Node timer maximum is armed at the representable bound', async () => {
++  mockRunCmd.mockResolvedValue({ stdout: '', stderr: '', exitCode: 0 });
++  await windowsPlatform(() => readProcessIdentityFacts(DAEMON_PID, 2_500_000_000));
++  assert.equal(mockRunCmd.mock.calls[0]?.[2]?.timeoutMs, 2_147_483_647);
++});
 +
-+async function maestroReplay(
-+  session: string,
-+  flow: string,
-+  flags: DaemonRequest['flags'] = {},
-+): Promise<DaemonRequest> {
-+  const root = mkdtempForTestSync('agent-device-maestro-device-lock-');
-+  const flowPath = path.join(root, 'flow.yaml');
-+  fs.writeFileSync(flowPath, flow);
+ test('async Windows identity reads allow slow CIM queries within the caller budget', async () => {
+   mockRunCmd.mockImplementation(slowCimQuery);
+   await windowsPlatform(async () => {
+```
+
+**File**: `packages/host-kit/src/internal/host-process.ts` (modified, +31/-28)
+```diff
+@@ -6,11 +6,13 @@ import type {
+   HostProcessIdentityFacts,
+   HostProcessIdentityObservation,
+   HostProcessInfo,
++  IdentityReadRequest,
+   ListHostProcessesOptions,
+   ProcessIdentityVerdict,
+   ProcessStopBudget,
+   ProcessStopIdentity,
+   ProcessStopTarget,
++  ReadProcessIdentityOptions,
+   WindowsProcessRow,
+ } from './host-process-types.ts';
+ import type { ReasonTable } from '@agent-device/kernel/errors';
+@@ -55,11 +57,12 @@ const PS_TIMEOUT_MS = 1_000;
+ // cannot substitute another `ps`. NixOS keeps procps only in its root-owned system profile. With
+ // neither present, `/bin/ps` runs and fails closed. Windows hosts take the CIM query instead.
+ const HOST_PS_COMMANDS = ['/bin/ps', '/run/current-system/sw/bin/ps'] as const;
+-// PowerShell pays a fixed startup cost before the CIM query even runs, so every
+-// Windows process-table read gets at least this budget instead of the `ps` one.
++// PowerShell pays a fixed startup cost before the CIM query runs, so every Windows
++// process-table read gets at least this budget instead of the `ps` one. A filtered CIM
++// query took up to 5.83 s on Windows 11 (#5608); Node arms no timer past its maximum.
+ const WINDOWS_PS_TIMEOUT_MS = 2_000;
+-// PowerShell startup and a filtered CIM query took up to 5.83 s on Windows 11 (#5608).
+ const WINDOWS_IDENTITY_TIMEOUT_MS = 8_000;
++const NODE_TIMER_MAX_DELAY_MS = 2_147_483_647;
+ const WINDOWS_PROCESS_TOOL = 'powershell.exe';
+ const LINUX_BOOT_ID_PATH = '/proc/sys/kernel/random/boot_id';
+ 
+@@ -75,9 +78,7 @@ export function hostNodeVersion(): string {
+   return process.version;
+ }
+ 
+-export function hostPlatform(): NodeJS.Platform {
+-  return process.platform;
+-}
++export const hostPlatform = (): NodeJS.Platform => process.platform;
+ 
+ export function hostProcessId(): number {
+   return process.pid;
+@@ -116,9 +117,9 @@ export function isProcessGroupAlive(pid: number): boolean {
+ /** Off-loop ownership read for answers that decide a signal; see {@link readProcessIdentities}. */
+ export async function readProcessIdentityFacts(
+   pid: number,
+-  timeoutMs?: number,
++  options?: IdentityReadRequest,
+ ): Promise<HostProcessIdentityFacts> {
+-  return (await readProcessIdentities([pid], timeoutMs)).get(pid) ?? UNANSWERED_IDENTITY;
++  return (await readProcessIdentities([pid], options)).get(pid) ?? UNANSWERED_IDENTITY;
+ }
+ 
+ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+@@ -128,36 +129,35 @@ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+ });
+ 
+ /**
+- * What the host says about each pid named, off the event loop. Every pid shares the same process
+- * table reads: on POSIX one `ps` for state and start time and one for the command, run
+- * concurrently so a loaded host pays one budget for the set; on Windows one CIM query. A pid the
+- * host did not answer for maps to all-`null` facts, which is unknown evidence, never absence.
+- *
+- * Nothing about another process is cached: its identity is the fact a caller is about to act on,
+- * and a pid can change hands between two reads. Only this process's own identity is reused, by
+- * `readCurrentOwnerIdentity`, because a process's own start time never changes.
++ * What the host says about each pid named, off the event loop: POSIX runs one `ps` for state and
++ * start time and one for the command, Windows one CIM query. Unanswered pids map to all-`null`
++ * facts: unknown evidence, never absence. Nothing is cached across reads except this process's
++ * own identity in `readCurrentOwnerIdentity`; a pid can change hands between two reads.
+  */
+ export async function readProcessIdentities(
+   pids: Iterable<number>,
+-  timeoutMs?: number,
++  request?: IdentityReadRequest,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   const selected = uniquePositivePids(pids);
+   const facts = new Map<number, HostProcessIdentityFacts>();
+   if (selected.length === 0) return facts;
+   // What a host says about a pid is never a toolchain command to route elsewhere.
+   const rows = await withoutCommandExecutorOverride(() =>
+-    readProcessIdentityRows(selected, timeoutMs),
++    readProcessIdentityRows(
++      selected,
++      typeof request === 'number' ? { timeoutMs: request } : request,
++    ),
+   );
+   for (const pid of selected) facts.set(pid, rows.get(pid) ?? UNANSWERED_IDENTITY);
+   return facts;
+ }
+ 
+ async function readProcessIdentityRows(
+   pids: readonly number[],
+-  timeoutMs?: number,
++  budget?: ReadProcessIdentityOptions,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   if (isWindowsHostPlatform()) {
+-    const rows = await readWindowsProcessRowsAsync(pids, timeoutMs);
++    const rows = await readWindowsProcessRowsAsync(pids, budget);
+     // A terminated Windows process leaves the CIM table rather than lingering unreaped.
+     return new Map(
+       rows.map((row) => [
+@@ -166,7 +166,7 @@ async function readProcessIdentityRows(
+       ]),
+     );
+   }
+-  const psTimeoutMs = timeoutMs ?? PS_TIMEOUT_MS;
++  const psTimeou
+```
+
+---
+
+### Incident Patch 2: `04b5a67c` (2026-12-16)
+**Commit Message**: fix(host-kit): allow slow Windows process identity queries (#5629)
+
+* fix(host-kit): allow slow Windows process identity queries
+
+Give filtered Windows identity reads eight seconds by default. The longest CIM query in #5608 took 5.83 seconds. Keep caller budgets and process listing behavior unchanged.
+
+Check daemon start time and command against one CIM row before signaling. Separate queries can span two lifetimes of a reused PID.
+
+* fix(daemon): bound opportunistic Windows startup birth probe
+
+* fix(daemon): reserve startup time for readiness and preserve POSIX cleanup
+
+* fix(daemon): collect Windows startup identity alongside readiness
+
+* test(daemon): use the shared launch plan for exit-race coverage
+
+* fix(daemon): retain Windows birth evidence recorded before exit
+
+---------
+
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
+
+**File**: `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts` (modified, +209/-1)
+```diff
+@@ -4,7 +4,12 @@ import path from 'node:path';
+ import { afterEach, test, vi } from 'vitest';
+ import { AppError } from '@agent-device/kernel/errors';
+ import type { ExecDetachedExit } from '@agent-device/host-kit/command';
+-import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
++import {
++  createOwnedReplayStateDir,
++  DAEMON_STARTUP_EXIT_CODES,
++  launchDaemonProcess,
++  stopAndRetireDaemon,
++} from '@agent-device/daemon-contracts/daemon-registration-owner';
+ import {
+   parseDaemonStartupProgressMessage,
+   type DaemonStartupPhase,
+@@ -22,6 +27,7 @@ import {
+ import { captureHostEnvironment } from '@agent-device/host-kit/environment';
+ import { publishFileSync } from '@agent-device/host-kit/file';
+ import { isProcessAlive } from '@agent-device/host-kit/process';
++import * as hostProcess from '@agent-device/host-kit/process';
+ import { readVersion } from '@agent-device/host-kit/version';
+ import {
+   spawnRegisteredDaemonFixture,
+@@ -158,6 +164,208 @@ function registrationBooted(paths: DaemonPaths): () => boolean {
+   return () => (booted ||= fs.existsSync(path.join(paths.baseDir, 'registration-held')));
+ }
+ 
++test.for([0, 3_200])(
++  'Windows readiness does not wait for the birth probe after spawn takes %i ms',
++  async (spawnElapsedMs, t) => {
++    if (await skipWhenLoopbackUnavailable(t)) return;
++    vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '5000');
++    vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
++    const http = await startHttpDaemonFixture({ devices: [] });
++    const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-parallel-probe-'));
++    const deferred = path.join(paths.baseDir, 'defer-publication');
++    fs.writeFileSync(deferred, 'wait');
++    const now = virtualClock();
++    const started = now.value;
++    const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++    const readBirth = vi
++      .spyOn(hostProcess, 'readProcessIdentityFacts')
++      .mockReturnValueOnce(birth.promise);
++    let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++    spawn.mockImplementation(
++      planRegisteredDaemonLaunches([
++        {
++          kind: 'registered',
++          paths,
++          fields: fields(http.port),
++          observe(launched) {
++            child = launched;
++            now.value += spawnElapsedMs;
++          },
++        },
++      ]),
++    );
++    pause.mockImplementation(async () => {
++      const childReadyMs = spawnElapsedMs === 0 ? 3_000 : 1_000;
++      now.value = Math.max(now.value, started + spawnElapsedMs + childReadyMs);
++      fs.rmSync(deferred, { force: true });
++      await realPause();
++    });
++    try {
++      const response = await sendToDaemon(request(paths));
++      assert.equal(response.ok, true);
++      assert.equal(http.rpcRequests.length, 1);
++      assert.equal(spawn.mock.calls.length, 1);
++      assert.ok(child && isProcessAlive(child.pid), 'the ready child must not be retired');
++      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
++    } finally {
++      birth.resolve({ startTime: null, command: null, zombie: null });
++      fs.rmSync(deferred, { force: true });
++      await closeLoopbackServer(http.server);
++    }
++  },
++);
++
++test('Windows retirement waits for birth evidence when the child never registers', async () => {
++  vi.stubEnv('AGENT_DEVICE_DAEMON_STARTUP_TIMEOUT_MS', '5000');
++  vi.spyOn(hostProcess, 'hostPlatform').mockReturnValue('win32');
++  const now = virtualClock();
++  const started = now.value;
++  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-windows-retirement-'));
++  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
++  const readBirth = vi
++    .spyOn(hostProcess, 'readProcessIdentityFacts')
++    .mockReturnValueOnce(birth.promise);
++  let child: ReturnType<typeof runCmdDetachedMonitored> | undefined;
++  spawn.mockImplementation(
++    planRegisteredDaemonLaunches([
++      {
++        ...unregisteredDaemonLaunch(paths),
++        observe(launched) {
++          child = launched;
++          now.value = started + 3_200;
++        },
++      },
++    ]),
++  );
++  let released: Promise<void> | undefined;
++  let aliveBeforeBirth = false;
++  pause.mockImplementation(async (ms) => {
++    now.value += Number(ms);
++    if (now.value >= started + 5_000 && !released) {
++      released = realPause(20).then(() => {
++        aliveBeforeBirth = Boolean(child && isProcessAlive(child.pid));
++        birth.resolve({
++          startTime: child ? hostProcess.readProcessStartTime(child.pid) : null,
++          command: null,
++          zombie: null,
++        });
++      });
++    }
++    await realPause();
++  });
++  const failure = await expectStartupFailure(sendToDaemon(request(paths)));
++  await released;
++  assert.equal(failure.details?.reason, 'startup-ceiling');
++  assert.equal(aliveBeforeBirth, true, 'no signal may precede birth evidence');
++  assert.deepEqual(readBirth.mock.ca
+```
+
+**File**: `packages/daemon-client/src/daemon-client-startup.ts` (modified, +1/-1)
+```diff
+@@ -531,7 +531,7 @@ async function retireStartupAttempt(
+ ): Promise<{ cleanup: DaemonRetirementResult; joined: boolean }> {
+   const cleanup = await stopAndRetireDaemon({
+     paths: settings.paths,
+-    observed: { ...launch.readIdentity(), ownership: 'detached' as const },
++    observed: { ...(await launch.readRetirementIdentity()), ownership: 'detached' as const },
+     mode: 'graceful',
+     ownedStateDir: settings.ownedStateDir,
+     termTimeoutMs: Math.min(3_000, remainingStartupBudget(deadline)),
+```
+
+**File**: `packages/daemon-contracts/src/daemon-process.test.ts` (modified, +56/-2)
+```diff
+@@ -1,6 +1,16 @@
+ import assert from 'node:assert/strict';
+-import { test } from 'vitest';
+-import { isAgentDeviceDaemonCommand } from './daemon-process.ts';
++import { test, vi } from 'vitest';
++import {
++  isAgentDeviceDaemonCommand,
++  isAgentDeviceDaemonProcess,
++  stopDaemonProcess,
++} from './daemon-process.ts';
++
++const spawnSync = vi.hoisted(() => vi.fn());
++vi.mock('node:child_process', async (importOriginal) => ({
++  ...(await importOriginal<typeof import('node:child_process')>()),
++  spawnSync,
++}));
+ 
+ test('isAgentDeviceDaemonCommand matches expected daemon command', () => {
+   assert.equal(isAgentDeviceDaemonCommand('node /tmp/agent-device/dist/src/daemon.js'), true);
+@@ -57,3 +67,47 @@ test('isAgentDeviceDaemonCommand rejects commands that only resemble a daemon en
+   );
+   assert.equal(isAgentDeviceDaemonCommand('vim src/daemon.ts'), false);
+ });
++
++test('Windows stop must verify both identity fields in one CIM row', async () => {
++  const pid = 4242;
++  const startTime = '202610081234567890129';
++  const daemon = String.raw`node C:\app\dist\src\internal\daemon.js`;
++  const row = (birth: string, command: string) => ({
++    stdout: `${pid}|4321|${birth}|${command}\r\n`,
++    stderr: '',
++    status: 0,
++  });
++  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!;
++  const kill = vi.spyOn(process, 'kill').mockReturnValue(true);
++  Object.defineProperty(process, 'platform', { value: 'win32', configurable: true });
++  try {
++    // The first exit probe sees the original process. At verification its command
++    // is unreadable. The next query sees a new daemon that inherited the PID.
++    spawnSync
++      .mockReturnValueOnce(row(startTime, daemon))
++      .mockReturnValueOnce(row(startTime, ''))
++      .mockReturnValue(row('202611081234567890129', daemon));
++    const result = await stopDaemonProcess(
++      { pid, startTime },
++      { mode: 'force', termTimeoutMs: 0, killTimeoutMs: 0 },
++    );
++    assert.deepEqual(
++      kill.mock.calls.filter(([, signal]) => signal !== 0),
++      [],
++    );
++    assert.deepEqual(result, {
++      status: 'exited',
++      mode: 'already-exited',
++      identity: { pid, startTime },
++    });
++    assert.equal(isAgentDeviceDaemonProcess(pid, startTime), false);
++
++    spawnSync.mockReset().mockReturnValue(row(startTime, daemon));
++    assert.equal(isAgentDeviceDaemonProcess(pid, startTime), true);
++    assert.equal(spawnSync.mock.calls.length, 1);
++  } finally {
++    Object.defineProperty(process, 'platform', platform);
++    kill.mockRestore();
++    spawnSync.mockReset();
++  }
++});
+```
+
+**File**: `packages/daemon-contracts/src/daemon-process.ts` (modified, +1/-4)
+```diff
+@@ -4,7 +4,6 @@ import {
+   isProcessPid,
+   readHostProcessIdentityObservations,
+   readProcessCommand,
+-  readProcessStartTime,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+ import { sleep } from '@agent-device/host-kit/retry';
+@@ -34,9 +33,7 @@ export function isAgentDeviceDaemonProcess(
+ ): boolean {
+   if (!expectedStartTime) return false;
+   if (!isProcessAlive(pid)) return false;
+-  const actualStartTime = readProcessStartTime(pid);
+-  if (!actualStartTime || actualStartTime !== expectedStartTime) return false;
+-  const command = readProcessCommand(pid);
++  const command = readProcessCommand(pid, expectedStartTime);
+   if (!command) return false;
+   return isAgentDeviceDaemonCommand(command);
+ }
+```
+
+**File**: `packages/daemon-contracts/src/daemon-registration-owner.ts` (modified, +41/-8)
+```diff
+@@ -20,7 +20,9 @@ import {
+   DAEMON_TEARDOWN_GRACE_MS,
+ } from './daemon-process.ts';
+ import {
++  hostPlatform,
+   readCurrentOwnerIdentity,
++  readProcessIdentityFacts,
+   readProcessStartTime,
+   type OwnerIdentity,
+ } from '@agent-device/host-kit/process';
+@@ -292,15 +294,23 @@ export type DaemonStartupLaunch = Readonly<{
+    */
+   channel?: ExecDetachedChannel;
+   readIdentity(): OwnerIdentity;
++  /** Resolves the startup birth before retirement; this is not authorization to signal. */
++  readRetirementIdentity(): Promise<OwnerIdentity>;
+ }>;
+-type OwnedStartup = { launch: DaemonStartupLaunch; joined: boolean; startTime?: string };
++type OwnedStartup = {
++  launch: DaemonStartupLaunch;
++  joined: boolean;
++  startTime?: string;
++  pendingBirth?: Promise<void>;
++};
+ type PrivateReplayState = {
+   paths: Readonly<DaemonPaths>;
+   startups: OwnedStartup[];
+   sealed: boolean;
+   retirement?: Promise<DaemonRetirementResult>;
+ };
+ const privateReplayStates = new WeakMap<OwnedReplayStateDir, PrivateReplayState>();
++const STARTUP_BIRTH_PROBE_TIMEOUT_MS = 2_000;
+ 
+ /** Creates deletion authority only for a fresh private replay directory. */
+ export function createOwnedReplayStateDir(): OwnedReplayStateDir {
+@@ -355,14 +365,37 @@ export function launchDaemonProcess(
+           recoverStartupBirth(boundPaths, startup);
+           return { pid: monitored.pid, startTime: startup.startTime ?? null };
+         },
++        async readRetirementIdentity() {
++          recoverStartupBirth(boundPaths, startup);
++          if (!startup.startTime && !startup.joined && startup.pendingBirth) {
++            await startup.pendingBirth;
++            recoverStartupBirth(boundPaths, startup);
++          }
++          return { pid: monitored.pid, startTime: startup.startTime ?? null };
++        },
+       }),
+       joined: false,
+     };
+     if (owned) owned.startups.push(startup);
+     void monitored.exited.then(() => {
+       startup.joined = true;
+     });
+-    startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++    // Readiness can use matching records while Windows queries the child off the event loop.
++    if (hostPlatform() === 'win32') {
++      startup.pendingBirth = readProcessIdentityFacts(
++        monitored.pid,
++        STARTUP_BIRTH_PROBE_TIMEOUT_MS,
++      ).then(
++        ({ startTime }) => {
++          if (startup.joined || !startTime) return;
++          recoverStartupBirth(boundPaths, startup);
++          startup.startTime ??= startTime;
++        },
++        () => {},
++      );
++    } else {
++      startup.startTime = readProcessStartTime(monitored.pid) ?? undefined;
++    }
+     return startup.launch;
+   } finally {
+     fs.closeSync(logFd);
+@@ -461,7 +494,7 @@ export async function stopAndRetireDaemon(
+     if (input.ownedStateDir) {
+       owned = requirePrivateReplayState(input.ownedStateDir, input.paths);
+       owned.sealed = true;
+-      observed = confirmOwnedStartupIdentity(owned, observed);
++      observed = await confirmOwnedStartupIdentity(owned, observed);
+       if (owned.retirement) return await owned.retirement;
+     }
+   } catch (error) {
+@@ -501,19 +534,19 @@ export async function stopAndRetireDaemon(
+   return result;
+ }
+ 
+-function confirmOwnedStartupIdentity(
++async function confirmOwnedStartupIdentity(
+   owned: PrivateReplayState,
+   observed: ObservedDaemonIdentity | null,
+-): ObservedDaemonIdentity | null {
++): Promise<ObservedDaemonIdentity | null> {
+   if (!observed) {
+     if (owned.startups.length === 0) return null;
+     throw unownedStartupError();
+   }
+   const startup = owned.startups.find(({ launch }) => launch.pid === observed.pid);
+   if (!startup) throw unownedStartupError();
+-  const { launch } = startup;
+-  const identity = observed.startTime ? observed : { ...observed, ...launch.readIdentity() };
+-  if (launch.startTime && launch.startTime === identity.startTime) return identity;
++  const launched = await startup.launch.readRetirementIdentity();
++  const identity = observed.startTime ? observed : { ...observed, ...launched };
++  if (launched.startTime && launched.startTime === identity.startTime) return identity;
+   throw unownedStartupError();
+ }
+ 
+```
+
+**File**: `packages/host-kit/src/internal/host-process-windows.test.ts` (modified, +36/-4)
+```diff
+@@ -180,10 +180,42 @@ test('the Windows ownership read answers all three facts from one CIM query', as
+   assert.equal(mockRunCmd.mock.calls[0]![2]?.timeoutMs, 5_000);
+ });
+ 
+-test('the Windows ownership read budgets PowerShell startup over the ps default', async () => {
+-  mockRunCmd.mockResolvedValue({ stdout: DAEMON_ROW, stderr: '', exitCode: 0 });
+-  await windowsPlatform(() => readProcessIdentityFacts(DAEMON_PID));
+-  assert.equal(mockRunCmd.mock.calls[0]![2]?.timeoutMs, 2_000);
++function slowCimQuery(_cmd: string, _args: string[], options: { timeoutMs: number }) {
++  const queryMs = 5_830;
++  if (!Number.isFinite(options.timeoutMs) || options.timeoutMs < queryMs) {
++    throw new Error('powershell.exe timed out');
++  }
++  return { stdout: DAEMON_ROW, stderr: '', exitCode: 0 };
++}
++
++test('a slow Windows CIM read returns the daemon start time and command', () => {
++  mockRunCmdSync.mockImplementation(slowCimQuery);
++  windowsPlatform(() => {
++    assert.equal(readProcessStartTime(DAEMON_PID), DAEMON_START);
++    const observations = readHostProcessIdentityObservations([DAEMON_PID]);
++    assert.equal(observations.get(DAEMON_PID)?.startTime, DAEMON_START);
++    assert.match(readProcessCommand(DAEMON_PID) ?? '', /daemon\.js$/);
++  });
++});
++
++test('the concurrent Windows startup probe uses a two-second CIM budget', async () => {
++  mockRunCmd.mockImplementation(slowCimQuery);
++  await windowsPlatform(async () => {
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID, 2_000)).startTime, null);
++  });
++  assert.equal(mockRunCmd.mock.calls.length, 1);
++  assert.equal(mockRunCmd.mock.calls[0]?.[2]?.timeoutMs, 2_000);
++  assert.equal(mockRunCmdSync.mock.calls.length, 0);
++});
++
++test('async Windows identity reads allow slow CIM queries within the caller budget', async () => {
++  mockRunCmd.mockImplementation(slowCimQuery);
++  await windowsPlatform(async () => {
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID)).startTime, DAEMON_START);
++    const observations = await readHostProcessIdentityObservationsAsync([DAEMON_PID]);
++    assert.equal(observations.get(DAEMON_PID)?.startTime, DAEMON_START);
++    assert.equal((await readProcessIdentityFacts(DAEMON_PID, 5_000)).startTime, null);
++  });
+ });
+ 
+ test('the Windows ownership read reports an unanswered host as unknown, not as absence', async () => {
+```
+
+**File**: `packages/host-kit/src/internal/host-process.ts` (modified, +33/-28)
+```diff
+@@ -58,6 +58,8 @@ const HOST_PS_COMMANDS = ['/bin/ps', '/run/current-system/sw/bin/ps'] as const;
+ // PowerShell pays a fixed startup cost before the CIM query even runs, so every
+ // Windows process-table read gets at least this budget instead of the `ps` one.
+ const WINDOWS_PS_TIMEOUT_MS = 2_000;
++// PowerShell startup and a filtered CIM query took up to 5.83 s on Windows 11 (#5608).
++const WINDOWS_IDENTITY_TIMEOUT_MS = 8_000;
+ const WINDOWS_PROCESS_TOOL = 'powershell.exe';
+ const LINUX_BOOT_ID_PATH = '/proc/sys/kernel/random/boot_id';
+ 
+@@ -114,7 +116,7 @@ export function isProcessGroupAlive(pid: number): boolean {
+ /** Off-loop ownership read for answers that decide a signal; see {@link readProcessIdentities}. */
+ export async function readProcessIdentityFacts(
+   pid: number,
+-  timeoutMs = PS_TIMEOUT_MS,
++  timeoutMs?: number,
+ ): Promise<HostProcessIdentityFacts> {
+   return (await readProcessIdentities([pid], timeoutMs)).get(pid) ?? UNANSWERED_IDENTITY;
+ }
+@@ -137,7 +139,7 @@ const UNANSWERED_IDENTITY: HostProcessIdentityFacts = Object.freeze({
+  */
+ export async function readProcessIdentities(
+   pids: Iterable<number>,
+-  timeoutMs = PS_TIMEOUT_MS,
++  timeoutMs?: number,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   const selected = uniquePositivePids(pids);
+   const facts = new Map<number, HostProcessIdentityFacts>();
+@@ -152,10 +154,10 @@ export async function readProcessIdentities(
+ 
+ async function readProcessIdentityRows(
+   pids: readonly number[],
+-  timeoutMs: number,
++  timeoutMs?: number,
+ ): Promise<ReadonlyMap<number, HostProcessIdentityFacts>> {
+   if (isWindowsHostPlatform()) {
+-    const rows = await readWindowsProcessRowsAsync(pids, windowsBudgetMs(timeoutMs));
++    const rows = await readWindowsProcessRowsAsync(pids, timeoutMs);
+     // A terminated Windows process leaves the CIM table rather than lingering unreaped.
+     return new Map(
+       rows.map((row) => [
+@@ -164,9 +166,10 @@ async function readProcessIdentityRows(
+       ]),
+     );
+   }
++  const psTimeoutMs = timeoutMs ?? PS_TIMEOUT_MS;
+   const [identityRows, commandRows] = await Promise.all([
+-    readPosixIdentityRowsAsync(pids, timeoutMs),
+-    runHostPsAsync(HOST_PROCESS_COMMAND_PS_ARGS(pids), timeoutMs, parseHostProcessCommandRows),
++    readPosixIdentityRowsAsync(pids, psTimeoutMs),
++    runHostPsAsync(HOST_PROCESS_COMMAND_PS_ARGS(pids), psTimeoutMs, parseHostProcessCommandRows),
+   ]);
+   const identities = new Map(identityRows.map((row) => [row.pid, row]));
+   const commands = new Map(commandRows.map((row) => [row.pid, row.command]));
+@@ -308,19 +311,29 @@ export function processStartTimesDiffer(
+ }
+ 
+ export function readProcessStartTime(pid: number): string | null {
+-  return readProcessField(pid, 'lstart=');
++  if (isWindowsHostPlatform()) return readWindowsProcessRow(pid)?.startTime ?? null;
++  return readPosixProcessField(pid, 'lstart=');
+ }
+ 
+-export function readProcessCommand(pid: number): string | null {
+-  return readProcessField(pid, 'command=');
++/** Check the supplied start time before returning a command. Windows supplies both in one row. */
++export function readProcessCommand(pid: number, expectedStartTime?: string): string | null {
++  if (isWindowsHostPlatform()) {
++    const row = readWindowsProcessRow(pid);
++    if (expectedStartTime !== undefined && row?.startTime !== expectedStartTime) return null;
++    return row?.command ?? null;
++  }
++  if (expectedStartTime !== undefined && readProcessStartTime(pid) !== expectedStartTime) {
++    return null;
++  }
++  return readPosixProcessField(pid, 'command=');
+ }
+ 
+ // A terminated Windows process leaves the CIM table rather than lingering in it
+ // unreaped, so no live pid on that host can be a zombie: the question is answered
+ // without a process-table probe, and exit proof stays liveness-and-lifetime.
+ export function isProcessZombie(pid: number): boolean {
+   if (isWindowsHostPlatform()) return false;
+-  return readProcessField(pid, 'state=')?.startsWith('Z') ?? false;
++  return readPosixProcessField(pid, 'state=')?.startsWith('Z') ?? false;
+ }
+ 
+ /** One blocking snapshot; unanswered pids are unknown, never absence. Use the async variant from waiting paths. */
+@@ -380,7 +393,7 @@ function readHostProcessIdentityRowsSync(
+   pids: readonly number[],
+ ): readonly HostProcessIdentityRow[] {
+   if (isWindowsHostPlatform()) {
+-    return windowsProcessIdentityRows(readWindowsProcessRows(pids, WINDOWS_PS_TIMEOUT_MS));
++    return windowsProcessIdentityRows(readWindowsProcessRows(pids));
+   }
+   try {
+     const args = HOST_PROCESS_IDENTITY_PS_ARGS(pids);
+@@ -399,9 +412,7 @@ async function readHostProcessIdentityRowsAsync(
+   pids: readonly number[],
+ ): Promise<readonly HostProcessIdentityRow[]> {
+   if (isWindowsHostPlatform()) {
+-    return windowsProcessIdentityRows(
+-      await readWindowsProcessRowsAsync(pids, WINDOWS_PS_TIMEOUT_MS),
+-    );
++    return windowsProcessIdentityRows(await readWindowsProcessRowsAsync(pids));
+   }
+  
+```
+
+**File**: `src/__tests__/daemon-exit-wait.test.ts` (modified, +12/-3)
+```diff
+@@ -21,8 +21,10 @@ const state = vi.hoisted(() => ({
+ vi.mock('@agent-device/host-kit/process', async (importOriginal) => ({
+   ...(await importOriginal<typeof import('@agent-device/host-kit/process')>()),
+   isProcessAlive: (pid: number) => state.alive.get(pid) ?? false,
+-  readProcessStartTime: (pid: number) => state.starts.get(pid) ?? null,
+-  readProcessCommand: (pid: number) => state.commands.get(pid) ?? null,
++  readProcessCommand: (pid: number, expectedStartTime?: string) => {
++    if (expectedStartTime !== undefined && state.starts.get(pid) !== expectedStartTime) return null;
++    return state.commands.get(pid) ?? null;
++  },
+   readHostProcessIdentityObservations: (pids: Iterable<number>) => {
+     const observations = new Map<number, { state: string; startTime: string }>();
+     for (const pid of pids) {
+@@ -185,11 +187,18 @@ test('a changed command in the same process lifetime does not prove exit', async
+   });
+ });
+ 
+-test('an unreadable process start time does not prove exit', async () => {
++test('an unreadable process start time proves neither exit nor permission to signal', async () => {
+   state.starts.delete(PID);
+   expect(await waitForDaemonExit({ pid: PID, startTime: OURS }, { timeoutMs: 0 })).toMatchObject({
+     exited: false,
+   });
++  expect(
++    await stopDaemonProcess(
++      { pid: PID, startTime: OURS },
++      { mode: 'force', termTimeoutMs: 0, killTimeoutMs: 0 },
++    ),
++  ).toMatchObject({ status: 'retained', reason: 'identity-unverified' });
++  expect(signals).toEqual([]);
+ });
+ 
+ test.each([
+```
+
+---
+
+### Incident Patch 3: `844b5edc` (2026-12-16)
+**Commit Message**: fix(wait): reject budgets that overflow the client timer (#5628)
+
+* fix(wait): reject budgets that overflow the client timer
+
+* fix(wait): validate structured budgets before serialization
+
+---------
+
+Co-authored-by: PLASMA-FR <[REDACTED_EMAIL]>
+
+**File**: `packages/client/src/__tests__/index-wait.test.ts` (modified, +28/-0)
+```diff
+@@ -3,6 +3,34 @@ import { test } from 'vitest';
+ import { createAgentDeviceClient } from '../index.ts';
+ import { createClientTransport } from '@agent-device/test-kit';
+ 
++test('client.command.wait rejects oversized waits before transport', async () => {
++  const setup = createClientTransport(async () => ({ ok: true, data: { waitedMs: 0 } }));
++  const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
++  const tooLong = 2_147_453_648;
++
++  await assert.rejects(client.command.wait({ durationMs: tooLong }), { code: 'INVALID_ARGS' });
++  await assert.rejects(client.command.wait({ text: 'Ready', timeoutMs: tooLong }), {
++    code: 'INVALID_ARGS',
++  });
++  assert.equal(setup.calls.length, 0);
++
++  await client.command.wait({ durationMs: tooLong - 1 });
++  assert.deepEqual(setup.calls[0]?.positionals, [String(tooLong - 1)]);
++});
++
++test('client.batch.run rejects an oversized explicit timeout on a fixed wait before transport', async () => {
++  const setup = createClientTransport(async () => ({ ok: true, data: {} }));
++  const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
++
++  await assert.rejects(
++    client.batch.run({
++      steps: [{ command: 'wait', input: { durationMs: 0, timeoutMs: 2_147_453_648 } }],
++    }),
++    { code: 'INVALID_ARGS' },
++  );
++  assert.equal(setup.calls.length, 0);
++});
++
+ test('client.command.wait round-trips strict wait absent positionals', async () => {
+   const setup = createClientTransport(async () => ({ ok: true, data: { waitedMs: 0 } }));
+   const client = createAgentDeviceClient(setup.config, { transport: setup.transport });
+```
+
+**File**: `packages/command-registry/package.json` (modified, +0/-4)
+```diff
+@@ -51,10 +51,6 @@
+       "types": "./src/post-action-observation.ts",
+       "default": "./src/post-action-observation.ts"
+     },
+-    "./parse-timeout": {
+-      "types": "./src/parse-timeout.ts",
+-      "default": "./src/parse-timeout.ts"
+-    },
+     "./wait-positionals": {
+       "types": "./src/wait-positionals.ts",
+       "default": "./src/wait-positionals.ts"
+```
+
+**File**: `packages/command-registry/src/descriptor-timeout-policies.ts` (modified, +4/-4)
+```diff
+@@ -1,12 +1,12 @@
+ import { resolvePostActionObservationSupport } from './post-action-observation.ts';
+-import { parseTimeout } from './parse-timeout.ts';
+ import {
+   DEFAULT_TIMEOUT_POLICY,
+   INSTALL_REQUEST_TIMEOUT_MS,
+   INSTALL_SOURCE_DAEMON_DEADLINE_MS,
+   INSTALL_SOURCE_REQUEST_TIMEOUT_MS,
+   LEASE_ALLOCATE_REQUEST_TIMEOUT_MS,
+-  MAX_ARMABLE_ALERT_WAIT_WINDOW_MS,
++  MAX_ARMABLE_WAIT_WINDOW_MS,
++  parseTimeout,
+ } from './timeout-policy.ts';
+ import type { CommandTimeoutPolicy } from './types.ts';
+ 
+@@ -96,7 +96,7 @@ const ALERT_WAIT_ACTION = 'wait';
+  *    widens anything: reading the trailing number without its subaction would turn every
+  *    `alert get 120000` into a 150 s envelope the command never uses.
+  *
+- * A window past {@link MAX_ARMABLE_ALERT_WAIT_WINDOW_MS} resolves to no envelope rather than a
++ * A window past {@link MAX_ARMABLE_WAIT_WINDOW_MS} resolves to no envelope rather than a
+  * shortened one: the alert handler refuses it with its own typed reason before it polls, so the
+  * caller never watches a wait end early.
+  */
+@@ -105,7 +105,7 @@ function resolveAlertWaitBudgetMs(positionals: string[]): number | null {
+   if (action.toLowerCase() !== ALERT_WAIT_ACTION) return null;
+   const windowMs = parseTimeout(positionals[1]);
+   if (windowMs === null || windowMs <= 0) return null;
+-  return windowMs > MAX_ARMABLE_ALERT_WAIT_WINDOW_MS ? null : windowMs;
++  return windowMs > MAX_ARMABLE_WAIT_WINDOW_MS ? null : windowMs;
+ }
+ 
+ /**
+```
+
+**File**: `packages/command-registry/src/parse-timeout.ts` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-export function parseTimeout(value: string | undefined): number | null {
+-  if (!value) return null;
+-  const parsed = Number(value);
+-  return Number.isFinite(parsed) ? parsed : null;
+-}
+```
+
+**File**: `packages/command-registry/src/timeout-policy.ts` (modified, +9/-9)
+```diff
+@@ -42,16 +42,16 @@ export const INSTALL_SOURCE_DAEMON_DEADLINE_MS =
+ export const INSTALL_SOURCE_DEPLOY_LEDGER_RESERVE_MS = 320_000;
+ 
+ /**
+- * The longest `alert wait` window the request envelope can be armed for.
+- *
+- * The client arms its envelope with a timer whose delay ceiling is 2^31-1 ms; past it Node does not
+- * reject the value, it fires the timer after 1 ms. The envelope a wait window derives is that window
+- * plus the daemon-result margin, so the window has to leave room for the margin. A longer window is
+- * refused by the alert handler as `alert-wait-window-too-long` rather than accepted and then cut off
+- * or misfired. The contract's larger `MAX_ALERT_WINDOW_MS` is the ceiling one leg's own window signal
+- * stops accepting, which is not the same as what this command can honour end to end.
++ * Both `wait` and `alert wait` add the daemon-result margin to the requested window.
++ * Above 2^31-1 ms Node fires the request timer after just 1 ms.
+  */
+-export const MAX_ARMABLE_ALERT_WAIT_WINDOW_MS = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++export const MAX_ARMABLE_WAIT_WINDOW_MS = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++
++export function parseTimeout(value: string | undefined): number | null {
++  if (!value) return null;
++  const parsed = Number(value);
++  return Number.isFinite(parsed) ? parsed : null;
++}
+ 
+ /** Daemon-side runner budget for `prepare` without `--timeout` (`readPrepareIosRunnerTimeoutMs`). */
+ export const PREPARE_STARTUP_BUDGET_MS = 240_000;
+```
+
+**File**: `packages/command-registry/src/wait-positionals.test.ts` (modified, +25/-0)
+```diff
+@@ -10,6 +10,7 @@ import fc from 'fast-check';
+ import { test } from 'vitest';
+ import { isValidSelectorExpression, SELECTOR_KEY_NAMES } from '@agent-device/selectors';
+ import { PROPERTY_RUNS } from '@agent-device/selectors/snapshot-geometry-fixtures';
++import { REQUEST_TIMEOUT_BUDGET_MARGIN_MS } from './timeout-policy.ts';
+ import { parseWaitPositionals, resolveWaitBudgetMs } from './wait-positionals.ts';
+ 
+ function assertInvalid(args: string[], messageFragment: string) {
+@@ -106,7 +107,31 @@ test('explicit "text" keyword form bypasses selector-shape rejection entirely',
+   assert.deepEqual(result, { kind: 'text', text: 'label=Open', timeoutMs: 5000 });
+ });
+ 
++test.each([
++  { target: [] },
++  { target: ['text', 'Ready'] },
++  { target: ['@e12'] },
++  { target: ['label="Ready"'] },
++  { target: ['absent', 'label="Loading"'] },
++  { target: ['stable', '500'] },
++])('wait $target leaves room for the request margin', ({ target }) => {
++  const max = 2_147_483_647 - REQUEST_TIMEOUT_BUDGET_MARGIN_MS;
++  assert.equal(resolveWaitBudgetMs([...target, String(max)]), max);
++
++  const oversized = [...target, String(max + 1)];
++  const result = parseWaitPositionals(oversized);
++  assert.ok(result?.kind === 'invalid');
++  assert.equal(result.reason, 'wait-budget-too-long');
++  assert.ok(result.message.includes(String(max)));
++  assert.equal(resolveWaitBudgetMs(oversized), null);
++});
++
+ test('a numeric text target keeps its spelling and only a separate operand supplies the budget', () => {
++  assert.deepEqual(parseWaitPositionals(['text', '2147483648']), {
++    kind: 'text',
++    text: '2147483648',
++    timeoutMs: null,
++  });
+   assert.deepEqual(parseWaitPositionals(['text', '0042']), {
+     kind: 'text',
+     text: '0042',
+```
+
+**File**: `packages/command-registry/src/wait-positionals.ts` (modified, +24/-6)
+```diff
+@@ -1,4 +1,4 @@
+-import { parseTimeout } from './parse-timeout.ts';
++import { MAX_ARMABLE_WAIT_WINDOW_MS, parseTimeout } from './timeout-policy.ts';
+ import {
+   detectUnknownSelectorKeyToken,
+   isRoleHintWord,
+@@ -9,6 +9,7 @@ import {
+ } from '@agent-device/selectors';
+ 
+ export type WaitInvalidReason =
++  | 'wait-budget-too-long'
+   | 'unknown-selector-key'
+   | 'selector-shaped-text'
+   | 'absent-selector-required'
+@@ -29,6 +30,22 @@ export type WaitParsed =
+ const CONDITION_WORDS = new Set(['exists', 'present', 'appears', 'gone', 'disappears']);
+ 
+ export function parseWaitPositionals(args: string[]): WaitParsed | null {
++  const target = parseWaitTarget(args);
++  return waitBudgetRefusal(waitBudgetMs(target)) ?? target;
++}
++
++export function waitBudgetRefusal(
++  budgetMs: number | null | undefined,
++): Extract<WaitParsed, { kind: 'invalid' }> | undefined {
++  if (typeof budgetMs !== 'number' || budgetMs <= MAX_ARMABLE_WAIT_WINDOW_MS) return undefined;
 +  return {
-+    token: 'test-token',
-+    session,
-+    command: 'replay',
-+    positionals: [flowPath],
-+    flags: {
-+      platform: 'ios',
-+      replayBackend: 'maestro',
-+      replayScriptSource: await maestroScriptSourceBundleFor(flowPath),
-+      ...flags,
-+    },
-+    meta: { cwd: root },
++    kind: 'invalid',
++    reason: 'wait-budget-too-long',
++    message: `Wait durations and timeouts cannot exceed ${MAX_ARMABLE_WAIT_WINDOW_MS} ms.`,
 +  };
 +}
 +
-+test('a fresh device-free Maestro replay resolves and locks no device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('fresh', SCRIPT_ONLY_FLOW),
-+    sessionName: 'fresh',
-+    env: {},
-+  });
-+
-+  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
-+  expect(plan).toEqual({ keys: ['session:fresh'], deviceId: undefined });
-+});
-+
-+test('a fresh Maestro replay that launches its app resolves and locks that app simulator', async () => {
-+  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-WITH-APP'));
-+
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('fresh', LAUNCH_FLOW),
-+    sessionName: 'fresh',
-+    env: {},
-+  });
-+
-+  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
-+    expect.objectContaining({ platform: 'ios' }),
-+    expect.objectContaining({ appleSimulatorAppTarget: 'com.example.app' }),
-+  );
-+  expect(plan).toEqual({
-+    keys: ['session:fresh', 'device:SIM-WITH-APP'],
-+    deviceId: 'SIM-WITH-APP',
-+  });
-+});
-+
-+test('a device-free Maestro resume resolves and locks no device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('resume', SCRIPT_ONLY_FLOW, { replayFrom: 1 }),
-+    sessionName: 'resume',
-+    env: {},
-+  });
-+
-+  expect(mockResolveTargetDevice).not.toHaveBeenCalled();
-+  expect(plan).toEqual({ keys: ['session:resume'], deviceId: undefined });
-+});
-+
-+test('a Maestro resume with device steps keeps selector resolution', async () => {
-+  mockResolveTargetDevice.mockResolvedValue(makeIosDevice('SIM-SELECTED'));
-+
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('resume', LAUNCH_FLOW, { replayFrom: 1 }),
-+    sessionName: 'resume',
-+    env: {},
-+  });
-+
-+  // A resume does not pre-bind its app target; the request's own selector picks the device.
-+  expect(mockResolveTargetDevice).toHaveBeenCalledWith(
-+    expect.objectContaining({ platform: 'ios' }),
-+    expect.not.objectContaining({ appleSimulatorAppTarget: expect.anything() }),
-+  );
-+  expect(plan.keys).toEqual(['session:resume', 'device:SIM-SELECTED']);
-+});
-+
-+test('a device-free Maestro replay on a bound session leaves the bound device unlocked', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('bound', SCRIPT_ONLY_FLOW),
-+    sessionName: 'bound',
-+    existingDevice: makeIosDevice('SIM-BOUND'),
-+    env: {},
-+  });
-+
-+  // The device id stays so the scope's session identity recheck still sees a rebind.
-+  expect(plan).toEqual({ keys: ['session:bound'], deviceId: 'SIM-BOUND' });
-+});
-+
-+test('a Maestro replay with device steps on a bound session locks the bound device', async () => {
-+  const plan = await resolveRequestExecutionLockPlan({
-+    req: await maestroReplay('bound', LAUNCH_FLOW),
-+    sessionName: 'bound',
-+    existingDevic
-```
-
-**File**: `packages/daemon/src/server/replay-device-selection.ts` (modified, +69/-28)
-```diff
-@@ -8,7 +8,8 @@ import { buildOpenTargetDeviceResolutionOptions } from '@agent-device/device-sel
- import type { EnvMap } from '@agent-device/kernel/source-value';
- import type { CommandFlags } from '@agent-device/contracts/command';
- import { readReplayScriptSourceFile } from '@agent-device/replay-port/script-source';
--import type { ReplayBackend } from '@agent-device/contracts/replay-backend';
-+import type { ReplayBackend, ReplaySourceInspection } from '@agent-device/contracts/replay-backend';
-+import type { ReplayScriptSourceBundle } from '@agent-device/contracts/replay';
- import type { DaemonRequest } from '../core/daemon-request.ts';
- import {
-   appTargetResolutionOptions,
-@@ -22,9 +23,18 @@ export type ReplayTargetDeviceResolution = {
-   options: ResolveTargetDeviceOptions | undefined;
- };
- 
-+/** The source declares that no step can reach a device, so the replay locks only its session. */
-+type DevicelessReplay = 'deviceless';
-+
-+type ReplaySourceRead =
-+  | Readonly<{ format: 'ad'; source: string }>
-+  | Readonly<{ format: 'backend'; inspection: ReplaySourceInspection }>;
-+
- /**
-  * Finds a static first app target for fresh replay binding. Request binding
-  * must leave a first deep-link or dynamic open to normal device resolution.
-+ * A resume keeps normal selector resolution, unless its backend declares
-+ * that the run reaches no device.
-  *
-  * #1802: reads the request's replay script source bundle, never the
-  * filesystem. Before that this opened the caller's path here too, so against a
-@@ -37,42 +47,75 @@ export type ReplayTargetDeviceResolution = {
- export async function buildReplayTargetDeviceResolution(
-   req: DaemonRequest,
-   env: EnvMap,
--): Promise<ReplayTargetDeviceResolution | undefined> {
--  if (req.command !== 'replay' || req.flags?.replayFrom !== undefined) return undefined;
-+): Promise<ReplayTargetDeviceResolution | DevicelessReplay | undefined> {
-+  const read = await readReplaySource(req, req.flags?.platform);
-+  if (!read) return undefined;
-+  if (read.format === 'backend' && isDevicelessInspection(read.inspection)) return 'deviceless';
-+  if (req.flags?.replayFrom !== undefined) return undefined;
-+  if (read.format === 'backend') {
-+    return {
-+      flags: req.flags ?? {},
-+      options: buildMaestroReplayTargetDeviceResolutionOptions(
-+        read.inspection.appTarget,
-+        req.flags?.platform,
-+        env,
-+      ),
-+    };
-+  }
-+  return await readAdvisoryResolution(async () =>
-+    readAdScriptResolution(read.source, req.flags, env),
-+  );
++function parseWaitTarget(args: string[]): WaitParsed | null {
+   const firstArg = args[0];
+   if (firstArg === undefined) return null;
+   const sleepMs = parseTimeout(firstArg);
+@@ -200,9 +217,10 @@ function formatSelectorShapedMessage(argsWithoutTimeout: string[]): string {
+  * (ADR 0008) so the client's request envelope can extend past it.
+  */
+ export function resolveWaitBudgetMs(positionals: string[]): number | null {
+-  const parsed = parseWaitPositionals(positionals);
+-  if (!parsed) return null;
+-  if (parsed.kind === 'sleep') return parsed.durationMs;
+-  if (parsed.kind === 'invalid') return null;
+-  return parsed.timeoutMs;
++  return waitBudgetMs(parseWaitPositionals(positionals));
 +}
 +
-+/** True when the replay's backend declares that no step of this request's run reaches a device. */
-+export async function isDevicelessReplay(
-+  req: DaemonRequest,
-+  platform: CommandFlags['platform'],
-+): Promise<boolean> {
-+  const read = await readReplaySource(req, platform);
-+  return read?.format === 'backend' && isDevicelessInspection(read.inspection);
-+}
-+
-+/** Only an explicit declaration opts out: a plugin built before the field reports none. */
-+function isDevicelessInspection(inspection: ReplaySourceInspection): boolean {
-+  return inspection.needsDevice === false;
-+}
-+
-+/** `platform` is the one the run will use, which decides the branches it can take. */
-+async function readReplaySource(
-+  req: DaemonRequest,
-+  platform: CommandFlags['platform'],
-+): Promise<ReplaySourceRead | undefined> {
-+  if (req.command !== 'replay') return undefined;
-   const bundle = req.flags?.replayScriptSource;
-   if (!bundle) return undefined;
--
--  return readAdvisoryResolution(async () => {
--    const resolved = bundle.entry;
--    const source = readReplayScriptSourceFile(bundle, resolved);
--    const backendId = resolveReplayFormat(resolved, req.flags?.replayBackend);
--    if (backendId !== 'ad') {
--      return await readBackendReplayResolution(backendId, source, resolved, req.flags, env);
--    }
--    return readAdScriptResolution(source, req.flags, env);
-+  return await readAdvisoryResolution(async (): Promise<ReplaySourceRead> => {
-+    const source = readReplayScriptSourceFile(bundle, bundle.entry);
-+    const backendId = resolveReplayFormat(bundle.entry, req.flags?.replayBackend);
-+    if (backendId === 'ad') return { format: 'ad', source };
-+    return {
-+      format: 'backend',
-+      inspection: await inspectBackendSource(backendId, source, bundle, platform),
-+    };
-   });
++function waitBudgetMs(parsed: WaitParsed | null): number | null {
++  if (!parsed || parsed.kind === 'invalid') return null;
++  return parsed.kind === 'sleep' ? parsed.durationMs : parsed.timeoutMs;
  }
- 
--async function readBackendReplayResolution(
-+async function inspectBackendSource(
-   backendId: ReplayBackendId,
-   source: string,
--  resolvedPath: string,
--  flags: DaemonRequest['flags'],
--  env: EnvMap,
--): Promise<ReplayTargetDeviceResolution> {
-+  bundle: ReplayScriptSourceBundle,
-+  platform: CommandFlags['platform'],
-+): Promise<ReplaySourceInspection> {
-   // Function-scoped through the #3377 registry: request binding sits in the daemon's startup
-   // closure, and the engine sits one thunk behind the backend.
-   const backend: ReplayBackend = await (
-     await import('@agent-device/replay-port/replay-backend-registry')
-   ).getR
 ```
 
-**File**: `packages/daemon/src/server/request-binding.ts` (modified, +34/-13)
+**File**: `packages/command-surface/src/capture/wait.ts` (modified, +11/-6)
 ```diff
-@@ -10,9 +10,16 @@ import type { EnvMap } from '@agent-device/kernel/source-value';
- import { hasDeviceSelectionInput } from '../core/device/device-selector-intent.ts';
- import { applyRequestLockPolicy } from './request-lock-policy.ts';
- import type { ResolveTargetDeviceOptions } from '@agent-device/device-selection/dispatch-resolve';
--import { buildReplayTargetDeviceResolution } from './replay-device-selection.ts';
+@@ -1,7 +1,11 @@
+ import type { CliFlags } from '@agent-device/contracts/command';
+ import { PUBLIC_COMMANDS } from '@agent-device/command-registry/catalog';
++import { MAX_ARMABLE_WAIT_WINDOW_MS } from '@agent-device/command-registry/timeout-policy';
+ import type { WaitCommandOptions } from '@agent-device/contracts/client';
+-import { parseWaitPositionals } from '@agent-device/command-registry/wait-positionals';
 +import {
-+  buildReplayTargetDeviceResolution,
-+  isDevicelessReplay,
-+} from './replay-device-selection.ts';
- import { type SessionStore, SessionCoordinator } from '../core/session-store.ts';
--import { hostAndDeviceIds, type DeviceInfo } from '@agent-device/kernel/device';
-+import {
-+  hostAndDeviceIds,
-+  publicPlatformString,
-+  type DeviceInfo,
-+} from '@agent-device/kernel/device';
- import type { DaemonRequest } from '../core/daemon-request.ts';
- import type { SessionRef, SessionState } from '../core/session-state.ts';
- import type { DaemonResponse } from '@agent-device/kernel/contracts';
-@@ -107,10 +114,12 @@ export function existingSessionExecutionLockKeys(
- export type RequestExecutionLockPlan = {
-   keys: RequestExecutionLockKey[];
-   /**
--   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when the plan locks
--   * only the session. A caller that must look at this device before it holds the lock reads it
--   * here rather than resolving a target of its own, so one request has one answer to "which
--   * device am I waiting for"; the locked request still resolves and binds its device alone.
-+   * The device {@link RequestExecutionLockPlan.keys} reserves, or `undefined` when a fresh plan
-+   * locks only the session. A caller that must look at this device before it holds the lock reads
-+   * it here rather than resolving a target of its own, so one request has one answer to "which
-+   * device am I waiting for"; the locked request still resolves and binds its device alone. On a
-+   * bound session it is the session's device, also when a device-free replay leaves it unlocked,
-+   * so the session identity recheck still sees a rebind.
-    */
-   deviceId: string | undefined;
- };
-@@ -123,15 +132,25 @@ export type LockedRequestBinding = {
- export function resolveRequestExecutionLockPlan(params: {
-   req: DaemonRequest;
-   sessionName: string;
--  existingDeviceId?: string;
-+  /** The device the addressed session is bound to, which the request runs on. */
-+  existingDevice?: DeviceInfo;
-   env: EnvMap;
- }): RequestExecutionLockPlan | Promise<RequestExecutionLockPlan> {
--  const { req, sessionName, existingDeviceId, env } = params;
--  if (existingDeviceId !== undefined) {
--    return {
--      keys: existingSessionExecutionLockKeys(sessionName, existingDeviceId),
--      deviceId: existingDeviceId,
-+  const { req, sessionName, existingDevice, env } = params;
-+  if (existingDevice !== undefined) {
-+    const plan = {
-+      keys: existingSessionExecutionLockKeys(sessionName, existingDevice.id),
-+      deviceId: existingDevice.id,
-     };
-+    if (req.command !== 'replay') return plan;
-+    // A replay that reaches no device leaves the bound device free. A failure capture takes its
-+    // lock on demand through the request's device retention. The run uses the session device's
-+    // platform whatever the request names, so that platform decides which branches can run.
-+    return isDevicelessReplay(req, publicPlatformString(existingDevice)).then((deviceless) =>
-+      deviceless
-+        ? { keys: [sessionExecutionLockKey(sessionName)], deviceId: existingDevice.id }
-+        : plan,
-+    );
-   }
++  parseWaitPositionals,
++  waitBudgetRefusal,
++} from '@agent-device/command-registry/wait-positionals';
+ import type { WaitParsed } from '@agent-device/command-registry/wait-positionals';
+ import { SELECTOR_SNAPSHOT_FLAGS } from '@agent-device/command-registry/flag-groups';
+ import type { CommandResultMap } from '@agent-device/command-registry/command-result';
+@@ -58,8 +62,7 @@ export const WAIT_COMMAND_OUTPUT_SCHEMAS = {
+   ),
+ } satisfies Pick<Record<keyof CommandResultMap, JsonSchema>, 'wait'>;
  
-   return resolveFreshSessionDevice(req, env).then((device) => {
-@@ -264,7 +283,9 @@ async function resolveOpenDeviceLock(req: DaemonRequest, env: EnvMap): Promise<O
- }
+-const waitCommandDescription =
+-  'Wait for a duration, text, snapshot ref, selector to appear, selector to be strictly absent, or stable UI. Text matches a label, identifier, or value; an editable field never matches by its current value or by a label that only repeats it, so text you typed does not satisfy it. The strict absence target requires zero selector matches; stable waits until the UI stays quiet for the requested window. Use it to verify an expected result, such as text that appears after a network call, instead of polling with snapshot.';
++const waitCommandDescription = `Wait for a duration, text, snapshot ref, selector to appear, selector to be strictly absent, or stable UI. Fixed waits and explicit timeouts can be at most ${MAX_ARMABLE_WAIT_WINDOW_MS} ms. Text matches a label, identifier, or value. An editable field never matches by its current value or by a label that only repeats it, so text you typed does not satisfy it. The strict absence target requires zero selector matches. Stable waits until the UI stays quiet for the requested window. Use it to verify an expected result, such as text that appears after a network call, instead of polling with snapshot.`;
  
- async function resolveReplayDeviceLock(req: DaemonRequest, env: EnvMap) {
--  return (await buildReplayTargetDeviceResolution(req, env)) ?? resolveExplicitDeviceLock(req, env);
-+  const resolution = await buildReplayTargetDeviceResolution(req, env);
-+  if (resolution === 'deviceless') return undefined;
-+  return resolution ?? resolveExplicitDeviceLock(req, env);
- }
+ const waitCommandMetadata = defineFieldCommandMetadata(WAIT_COMMAND_NAME, waitCommandDescription, {
+   kind: enumField(WAIT_KIND_VALUES),
+@@ -88,9 +91,11 @@ const waitCliSchema = {
+ export const waitCliReader: CliReader = (positionals, flags) =>
+   readWaitOptionsFromPositionals(positionals, flags);
  
- function resolveExplicitDeviceLock(req: DaemonRequest, env: EnvMap) {
-```
-
-**File**: `packages/daemon/src/server/request-execution-scope.ts` (modified, +1/-1)
-```diff
-@@ -521,7 +521,7 @@ export async function createRequestExecutionScope(params: {
-           : resolveRequestExecutionLockPlan({
-               req: scopedReq,
-               sessionName,
--              existingDeviceId: detachedObservationDevice?.id ?? observed?.session.device.id,
-+              existingDevice: detachedObservationDevice ?? observed?.session.device,
-               env: sessionStore.host.env,
-             });
-       const lockPlan = plan instanceof Promise ? await plan : plan;
-```
-
-**File**: `packages/daemon/src/sessions/__tests__/session-idle-activity.test.ts` (modified, +1/-1)
-```diff
-@@ -217,7 +217,7 @@ test('the request plan for an existing session keeps the canonical session-first
-   const requestPlan = await resolveRequestExecutionLockPlan({
-     req: makeRequest({ command: 'snapshot' }),
-     sessionName: 'default',
--    existingDeviceId: session.device.id,
-+    existingDevice: session.device,
-     env: sessionStore.host.env,
-   });
+-export const waitDaemonWriter: DaemonWriter = direct(PUBLIC_COMMANDS.wait, (input) =>
+-  waitPositionals(input as WaitCommandOptions),
+-);
++export const waitDaemonWriter: DaemonWriter = direct(PUBLIC_COMMANDS.wait, (input) => {
++  const refusal = waitBudgetRefusal(input.durationMs) ?? waitBudgetRefusal(input.timeoutMs);
++  if (refusal) throw new AppError('INVALID_ARGS', refusal.message);
++  return waitPositionals(input as WaitCommandOptions);
++});
  
-```
-
-**File**: `packages/daemon/src/sessions/handlers/session-replay-command.ts` (modified, +8/-0)
-```diff
-@@ -66,6 +66,11 @@ export const replayDaemonDependencies: ReplayDaemonDependencies = { resolveSessi
- export type ReplayCaptureAdmission = Readonly<{
-   meta?: DaemonRequest['meta'];
-   isActive?: () => boolean;
-+  /**
-+   * Takes the bound device's execution lock before a capture. A replay whose source reaches no
-+   * device runs on a bound session without that lock, so its failure capture takes it here.
-+   */
-+  retainDeviceExecutionLock?: (deviceId: string) => Promise<void>;
- }> &
-   RuntimeAdmissionBindings;
- 
-@@ -83,6 +88,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
-   inspectFacts,
-   bindDevice,
-   platformServices,
-+  retainDeviceExecutionLock,
- }) =>
-   await runReplayCommand({
-     ...splitReplayCommandRequest(req),
-@@ -93,6 +99,7 @@ export const handleReplayCommand: SessionCommandHandler = async ({
-       bindDevice,
-       platformServices,
-       isActive: req.internal?.sessionAuthorityActive,
-+      retainDeviceExecutionLock,
-     }),
-     invoke: replayInvokeOverDispatch(invokeReplayAction ?? invoke, req),
-     dependencies: replayDaemonDependencies,
-@@ -434,6 +441,7 @@ export function createReplaySession(
-           if (!ref) {
-             throw new AppError('NO_ACTIVE_SESSION', `Session "${name}" is no longer active.`);
-           }
-+          await capture?.retainDeviceExecutionLock?.(ref.session.device.id);
-           const captureCurrent = async () => {
-             const assertCurrent = () => {
-               signal?.throwIfAborted();
+ export const waitCommandFacet = defineCommandFacet({
+   name: WAIT_COMMAND_NAME,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5588** (2026-12-13): chore(gates): guard every release build that checks out the planned commit (@thymikee)
-- **PR #5585** (2026-12-13): docs(web): explain hosted CDP connection checks (@laotoutou)
-- **PR #5584** (2026-12-13): fix(maestro): lock no device for replays whose flow needs none (@thymikee)
-- **PR #5582** (2026-12-13): fix(daemon-client): count remote health checks against the command timeout (@PLASMA-FR)
-- **PR #5581** (closed): feat(android): add experimental Google apksim runtime backend (@okwasniewski)
-- **PR #5579** (2026-12-13): fix(ios-runner): measure the display a simulator HID tap dispatches on (@thymikee)
+- **PR #5637** (2026-12-16): test(daemon): restore the three startup probe tests #5633 merged without (@thymikee)
+- **PR #5633** (2026-12-16): fix(daemon): bound the Windows startup birth probe by the startup budget (@thymikee)
+- **PR #5632** (2026-12-16): docs(website): show how to run iOS tests from Linux CI (@thymikee)
+- **PR #5631** (2026-12-16): refactor(snapshot): reuse published node kinds for cover descriptions (@thymikee)
+- **PR #5629** (2026-12-16): fix(host-kit): allow slow Windows process identity queries (@PLASMA-FR)
+- **PR #5628** (2026-12-16): fix(wait): reject budgets that overflow the client timer (@PLASMA-FR)
 
 ---
 
@@ -2709,52 +3124,62 @@ device lo
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): take the Apple runner compile off the build's critical path
+## X. daemon): bound the Windows startup birth probe by the startup budget
 
 **RULE**:
-When implementing operations in `.github/workflows/publish-mcp-registry.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `222c0ad8`: release): take the Apple runner compile off the build's critical path. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20f49e57`: daemon): bound the Windows startup birth probe by the startup budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/publish-mcp-registry.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    timeout-minutes: 30
-      # just accepted only after a few minutes (4 to 8 in December 2026). Wait for the version to
-      # appear, bounded.
-          # Every request, sleep and accepted answer fits inside the 20-minute budget.
-          deadline=$((SECONDS + 20 * 60))
-          delay=10
-          while [ "$SECONDS" -lt "$deadline" ]; do
-            remaining=$((deadline - SECONDS))
-            if curl --fail --silent --show-error --max-time "$((remaining < 30 ? remaining : 30))" \
-              "https://registry.npmjs.org/${package}" \
-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version" &&
-              [ "$SECONDS" -lt "$deadline" ]; then
-            remaining=$((deadline - SECONDS))
-            if [ "$remaining" -gt 0 ]; then sleep "$((delay < remaining ? delay : remaining))"; fi
-            delay=$((delay * 2 > 60 ? 60 : delay * 2))
-          echo "::error::${package}@${version} is not listed on npm after 20 minutes."
+import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
+    const probeSignals = new Map<number, AbortSignal | undefined>();
+    const probeCancelled = (pid: number) => probeSignals.get(pid)?.aborted === true;
+      .mockImplementation((pid: number, options) => {
+        probeSignals.set(pid, (options as { signal?: AbortSignal } | undefined)?.signal);
+        return birth.promise;
+      });
+      // The probe asks within the startup's remaining window, capped at the identity read's
+      // eight-second budget: 5,000 total with 0 ms elapsed, then 1,800 ms left after spawn.
+      const budgetFor = { 0: 5_000, 3_200: 2_000 }[spawnElapsedMs];
+      assert.deepEqual(readBirth.mock.calls, [
+        [child.pid, { timeoutMs: budgetFor, signal: probeSignals.get(child.pid) }],
+      ]);
+      // Ready means the probe is spent: a successful start cancels its CIM query at once.
+      assert.equal(probeCancelled(child!.pid), true);
+  // The probe asked within the startup's remaining window: 5,000 total, 1,800 ms left at spawn.
+  const [askedPid, askedOptions] = readBirth.mock.calls[0] as [
+    number,
+    { timeoutMs?: number; signal?: AbortSignal 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    timeout-minutes: 20
-      # just accepted only after a few minutes. Wait for the version to appear, bounded.
-          for _ in $(seq 1 40); do
-            if curl --fail --silent --show-error "https://registry.npmjs.org/${package}" \
-              | node -e 'let s="";process.stdin.on("data",(c)=>(s+=c)).on("end",()=>process.exit(JSON.parse(s).versions?.[process.argv[1]]?0:1))' "$version"; then
-            sleep 15
-          echo "::error::${package}@${version} is not listed on npm after 10 minutes."
+import {
+  createOwnedReplayStateDir,
+  DAEMON_STARTUP_EXIT_CODES,
+  launchDaemonProcess,
+  stopAndRetireDaemon,
+} from '@agent-device/daemon-contracts/daemon-registration-owner';
+      .mockReturnValueOnce(birth.promise);
+      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
+  assert.deepEqual(readBirth.mock.calls[0], [child?.pid, 2_000]);
+test('Windows retirement discards a probe result after the monitored child exits', async () => {
+  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-exit-during-birth-'));
+  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
+  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockReturnValueOnce(birth.promise);
+  const exit = Promise.withResolvers<void>();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `222c0ad8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20f49e57` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

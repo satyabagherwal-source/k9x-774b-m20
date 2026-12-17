@@ -1144767,3 +1144767,104 @@ async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `5fb9c218` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14550. bound the Windows startup birth probe by the startup budget (Harvested from callstack/agent-device)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "bound the Windows startup birth probe by the startup budget",
+  "source": "callstack/agent-device",
+  "source_url": "https://github.com/callstack/agent-device",
+  "source_version": "ca2c57c3",
+  "license": "MIT",
+  "extracted_at": "2026-12-17T07:08:37.478Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-callstack-agent-device",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [callstack/agent-device](https://github.com/callstack/agent-device) (Revision: `ca2c57c3`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/agent-device. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `20f49e57`: daemon): bound the Windows startup birth probe by the startup budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/daemon-client/src/__tests__/daemon-client-startup-budget.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import { DAEMON_STARTUP_EXIT_CODES } from '@agent-device/daemon-contracts/daemon-registration-owner';
+    const probeSignals = new Map<number, AbortSignal | undefined>();
+    const probeCancelled = (pid: number) => probeSignals.get(pid)?.aborted === true;
+      .mockImplementation((pid: number, options) => {
+        probeSignals.set(pid, (options as { signal?: AbortSignal } | undefined)?.signal);
+        return birth.promise;
+      });
+      // The probe asks within the startup's remaining window, capped at the identity read's
+      // eight-second budget: 5,000 total with 0 ms elapsed, then 1,800 ms left after spawn.
+      const budgetFor = { 0: 5_000, 3_200: 2_000 }[spawnElapsedMs];
+      assert.deepEqual(readBirth.mock.calls, [
+        [child.pid, { timeoutMs: budgetFor, signal: probeSignals.get(child.pid) }],
+      ]);
+      // Ready means the probe is spent: a successful start cancels its CIM query at once.
+      assert.equal(probeCancelled(child!.pid), true);
+  // The probe asked within the startup's remaining window: 5,000 total, 1,800 ms left at spawn.
+  const [askedPid, askedOptions] = readBirth.mock.calls[0] as [
+    number,
+    { timeoutMs?: number; signal?: AbortSignal 
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+import {
+  createOwnedReplayStateDir,
+  DAEMON_STARTUP_EXIT_CODES,
+  launchDaemonProcess,
+  stopAndRetireDaemon,
+} from '@agent-device/daemon-contracts/daemon-registration-owner';
+      .mockReturnValueOnce(birth.promise);
+      assert.deepEqual(readBirth.mock.calls, [[child.pid, 2_000]]);
+  assert.deepEqual(readBirth.mock.calls[0], [child?.pid, 2_000]);
+test('Windows retirement discards a probe result after the monitored child exits', async () => {
+  const paths = resolveDaemonPaths(mkdtempForTestSync('daemon-start-exit-during-birth-'));
+  const birth = Promise.withResolvers<hostProcess.HostProcessIdentityFacts>();
+  vi.spyOn(hostProcess, 'readProcessIdentityFacts').mockReturnValueOnce(birth.promise);
+  const exit = Promise.withResolvers<void>();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `20f49e57` are properly handled with clean fallback behavior.

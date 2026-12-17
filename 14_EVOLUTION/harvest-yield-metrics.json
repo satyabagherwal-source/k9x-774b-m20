@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T06:56:47.164Z",
-  "total_cycles_completed": 18503,
-  "total_learnings_persisted": 18503,
-  "total_rules_promoted": 15746,
+  "last_updated": "2026-12-17T07:08:38.281Z",
+  "total_cycles_completed": 18505,
+  "total_learnings_persisted": 18505,
+  "total_rules_promoted": 15747,
   "history": [
-    {
-      "timestamp": "2026-12-16T15:36:15.077Z",
-      "repository": "karakeep-app/karakeep",
-      "learningId": "learn-github-karakeep-app-karakeep",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T15:36:21.308Z",
-      "repository": "apache/incubator-pegasus",
-      "learningId": "learn-github-apache-incubator-pegasus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T15:52:23.754Z",
       "repository": "prithivMLmods/Gender-Classifier-Mini",
@@ -1403,6 +1389,20 @@
       "repository": "Edge0/Edge0-145B-NVFP4",
       "learningId": "learn-huggingface-edge0-edge0-145b-nvfp4",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:08:30.058Z",
+      "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+      "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:08:38.281Z",
+      "repository": "callstack/agent-device",
+      "learningId": "learn-github-callstack-agent-device",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

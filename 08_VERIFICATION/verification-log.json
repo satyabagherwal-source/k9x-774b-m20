@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-YHVN",
-    "timestamp": "2026-12-15T12:42:15.683Z",
-    "repository": "volcengine/OpenViking",
-    "learningId": "learn-github-volcengine-openviking",
-    "contentHash": "19c68138ecc54592ed346862481569bdee97df4cc92aca5a1c9a41b92bfecb4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-LKDH",
-    "timestamp": "2026-12-15T13:00:12.005Z",
-    "repository": "0xCUB3/wBlock",
-    "learningId": "learn-github-0xcub3-wblock",
-    "contentHash": "c644fbddd972ae8ee421950d358568745cf851997a73bde50af9136cb76d25a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-LM48",
     "timestamp": "2026-12-15T13:00:14.264Z",
     "repository": "fb55/css-select",
@@ -7492,6 +7462,36 @@
     "contentHash": "d6e8dfe2a6e0c45740379c394edeeb439fac14b904e20c798c5b7b66a001aa81",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-WZBY",
+    "timestamp": "2026-12-17T07:08:30.046Z",
+    "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
+    "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
+    "contentHash": "79a2f89a181de72ec4dd84380fe2214a18a85f80b9b9f4c5bdf151bdf99ade39",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-X5OE",
+    "timestamp": "2026-12-17T07:08:38.270Z",
+    "repository": "callstack/agent-device",
+    "learningId": "learn-github-callstack-agent-device",
+    "contentHash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

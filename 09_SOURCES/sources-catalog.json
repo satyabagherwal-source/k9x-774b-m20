@@ -6103,10 +6103,10 @@
     "repository": "callstack/agent-device",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/agent-device",
-    "sourceVersion": "496995bc",
+    "sourceVersion": "ca2c57c3",
     "license": "MIT",
-    "contentHash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
-    "lastHarvestedAt": "2026-12-14T01:10:54.019Z",
+    "contentHash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
+    "lastHarvestedAt": "2026-12-17T07:08:38.275Z",
     "learningId": "learn-github-callstack-agent-device"
   },
   "open-policy-agent-opa": {
@@ -12525,8 +12525,8 @@
     "sourceUrl": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
     "sourceVersion": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
-    "lastHarvestedAt": "2026-12-09T02:44:34.898Z",
+    "contentHash": "79a2f89a181de72ec4dd84380fe2214a18a85f80b9b9f4c5bdf151bdf99ade39",
+    "lastHarvestedAt": "2026-12-17T07:08:30.052Z",
     "learningId": "learn-huggingface-davidau-qwen3-5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf"
   },
   "hf-laion-clap-htsat-fused": {

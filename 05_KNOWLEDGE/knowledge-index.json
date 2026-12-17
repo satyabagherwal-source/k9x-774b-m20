@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T06:57:04.279Z",
+  "last_updated": "2026-12-17T07:08:46.150Z",
   "total_verified_learnings": 9338,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37081,
+  "total_items": 37084,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "16a10851be1671367f27f5fb92a97d810ee6b86f7e253a0b80efa01597c87fa2",
+      "content_hash": "e4899bdd60cabbdd307076732119285754f54b44c35302d5e3be3bc5f7bf57e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:07:19.935Z"
+      "persisted_at": "2026-12-17T07:08:46.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -235637,7 +235637,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "54d720f3671ae4742754b39d23d85f271517731b953e947d0a3942feff0268aa",
+      "content_hash": "79a2f89a181de72ec4dd84380fe2214a18a85f80b9b9f4c5bdf151bdf99ade39",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings.md",
       "promoted_rules": [
@@ -235677,7 +235677,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:44:34.508Z",
+      "verified_at": "2026-12-17T07:08:29.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244483,8 +244483,8 @@
       "slug": "callstack-agent-device",
       "platform": "github",
       "source_url": "https://github.com/callstack/agent-device",
-      "source_version": "496995bc",
-      "content_hash": "9aec740463e6306dd3e860e449b81cbc6e73461ae2344b4ed815ff697591cf25",
+      "source_version": "ca2c57c3",
+      "content_hash": "987dc00f0eb5b5398c13765d1705e5b1934bdad5a8e790092ff88e195cdab464",
       "dossier_path": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/callstack-agent-device-learnings.md",
       "promoted_rules": [
@@ -244557,6 +244557,11 @@
           "number": 13905,
           "title": "take the Apple runner compile off the build's critical path",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14550,
+          "title": "bound the Windows startup birth probe by the startup budget",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244564,7 +244569,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T01:10:53.689Z",
+      "verified_at": "2026-12-17T07:08:37.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244618,10 +244623,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/callstack-agent-device-agent-contract-callstack-agent-device-autonomous-speciali.md",
       "title": "Agent Contract: callstack/agent-device Autonomous Specialist Persona",
       "repository": "callstack/agent-device",
-      "source_version": "496995bc",
-      "content_hash": "53d6b78da8bbe8598465393d4a5bfe57bfed78e0e718c5c937e2004b08c7befb",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-14T01:10:55.202Z"
+      "source_version": "ca2c57c3",
+      "content_hash": "6d474274c87b2d27ac799e5824e442140573b6e0b16aad8f6b4424b158391558",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T07:08:39.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device",
@@ -244630,10 +244635,10 @@
       "relative_path": "08_VERIFICATION/callstack-agent-device-verification-protocol-empirical-defect-shield-for-callsta.md",
       "title": "Verification Protocol: Empirical Defect Shield for callstack/agent-device",
       "repository": "callstack/agent-device",
-      "source_version": "1a22820a",
-      "content_hash": "1349278acdd445254b02e20d6eb1bf021041606ad0bcfc9e9b87cce5c1f554ab",
+      "source_version": "ca2c57c3",
+      "content_hash": "ad83095ad0d6e7aea9a258c7fe2f5722e435c2308f5dad85f10ae3cdcc81add2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T05:13:20.127Z"
+      "persisted_at": "2026-12-17T07:08:39.494Z"
     },
     "learn-github-apache-pinot": {
       "learning_id": "learn-github-apache-pinot",
@@ -244901,9 +244906,9 @@
       "title": "Agent Contract: callstack-agent-device-learnings Autonomous Specialist Persona",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "d85ab1e913a44083d9b614717879e164a20b6f55e458ba4453b97b052af627e4",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-14T01:11:02.190Z"
+      "content_hash": "0cdda68affbbc523f6d20894f2b6b5303e2e4f9dd0dada0f88be0daa35a39ba8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T07:08:44.282Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-callstack-agent-device-learnin",
@@ -244913,9 +244918,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for callstack-agent-device-learnings",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c6db7f30f2807a734cf075c42194fdbe7d2a6422476eecc0e90f467f0c1a7b9",
+      "content_hash": "cd3a2fc936fb6d7bb269ec5424e404ab4a601377b16feb1af0782daa2b4904e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T01:11:02.431Z"
+      "persisted_at": "2026-12-17T07:08:44.519Z"
     },
     "learn-huggingface-canberkkkkkk-ema-lightning": {
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
@@ -341525,9 +341530,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf",
-      "content_hash": "0e07c72fa3533eebf88f5ffa91b349762f28165f4a32acb0db096da431d537ee",
+      "content_hash": "8824ce495f95bf302e3927406b8cef10c585e987f75142dda5b0301bae97ea2d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:44:35.246Z"
+      "persisted_at": "2026-12-17T07:08:30.389Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-5-9b-the-defiant-fable-uncensor",
@@ -341537,9 +341542,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.5-9b-the-defiant-fable-uncensored-heretic-neo-imatrix-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "28df41af516943d9d6a1491df5f98a0791246e87dbbb960223786c0fbdf9992f",
+      "content_hash": "21b1e0c3ad0de3b55653cae980d45a9354c8f52dcee0c731ff58794b94720410",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:44:56.636Z"
+      "persisted_at": "2026-12-17T07:08:42.862Z"
     },
     "candidate_directive-nuc-132-rust-string-boundary-method-aliases": {
       "item_id": "candidate_directive-nuc-132-rust-string-boundary-method-aliases",
@@ -379000,10 +379005,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-callstack-agent-device-quality-verification-intelligence-callstack-agent-device-.md",
       "title": "Quality & Verification Intelligence: callstack/agent-device Core Invariants",
       "repository": "callstack/agent-device",
-      "source_version": "202d1350",
-      "content_hash": "efa75b1aec40b898a0bf23d56fab6257603973b760daab1250b34075cf0a9275",
+      "source_version": "ca2c57c3",
+      "content_hash": "6f01420c194791818b1e6b7df65b7dd838c1cabe5188b086c3dedb25039b5d91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:16.359Z"
+      "persisted_at": "2026-12-17T07:08:38.934Z"
     },
     "rule-10824": {
       "learning_id": "rule-10824",
@@ -379077,9 +379082,9 @@
       "title": "Quality & Verification Intelligence: callstack-agent-device-learnings Core Invariants",
       "repository": "callstack-agent-device-learnings",
       "source_version": "HEAD",
-      "content_hash": "7107b4ca264fb1945fd4302d56617986c4791b958d3ee3a2caebb17ce1e2a0b9",
+      "content_hash": "82295a195575d9f6a80695b9bae43553fa83b97026449d7a6d472b02f0e00dcb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-07T03:35:27.722Z"
+      "persisted_at": "2026-12-17T07:08:44.016Z"
     },
     "rule-10826": {
       "learning_id": "rule-10826",
@@ -518729,13 +518734,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QB14-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XBC7-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9bd7207d2e664ad5c863a81bd55aed25ee2cc167165bbfab795d2dd3415d4e9",
+      "content_hash": "0e7414dce068033e4650e580af8ae63377cb263c22abdd4e10deb86f474c3e57",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T06:07:19.385Z"
+      "persisted_at": "2026-12-17T07:08:45.608Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -518745,9 +518750,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d496a2e073bf762fa64b2c54bf30ffe4bb1411437dcd1658ad2dfda06449859c",
+      "content_hash": "5d3500c93c7fb5cff24badc73caa105fd64cd5729d1d29df428e9ebc93163410",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T06:07:19.672Z"
+      "persisted_at": "2026-12-17T07:08:45.886Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -519529,6 +519534,44 @@
       "content_hash": "914abf1bd087f3310b7119ff35a82e34275ff256ed1d29ce72cb785cb2c8b2dd",
       "domain_letter": "D",
       "persisted_at": "2026-12-17T06:44:27.936Z"
+    },
+    "rule-14550": {
+      "learning_id": "rule-14550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14550,
+      "title": "bound the Windows startup birth probe by the startup budget",
+      "source_url": "https://github.com/callstack/agent-device",
+      "source_version": "ca2c57c3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T07:08:37.932Z"
+    },
+    "candidate_directive-bound-the-windows-startup-birth-probe-by-the-startup-budget": {
+      "item_id": "candidate_directive-bound-the-windows-startup-birth-probe-by-the-startup-budget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X5YM-bound-the-windows-startup-birth-probe-by-the-startup-budget.md",
+      "title": "bound the Windows startup birth probe by the startup budget",
+      "repository": "callstack/agent-device",
+      "source_version": "ca2c57c3",
+      "content_hash": "09e0ac91f7e1ff6fb701ee9663823215bd8ebb0021b7dbce9cf3554f0b767b7d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T07:08:38.639Z"
+    },
+    "candidate_directive-daemon-bound-the-windows-startup-birth-probe-by-the-startup-budget": {
+      "item_id": "candidate_directive-daemon-bound-the-windows-startup-birth-probe-by-the-startup-budget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X9W8-daemon-bound-the-windows-startup-birth-probe-by-the-startup-budget.md",
+      "title": "daemon): bound the Windows startup birth probe by the startup budget",
+      "repository": "callstack-agent-device-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4adb3c8ce64d1c6b536b1d15cec3577fa7704b3a3038ce38bce099b833ef4176",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T07:08:43.737Z"
     }
   },
   "ai-builder-brain": {
