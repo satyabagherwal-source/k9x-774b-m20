@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T07:34:36.575Z",
-  "total_cycles_completed": 18511,
-  "total_learnings_persisted": 18511,
-  "total_rules_promoted": 15751,
+  "last_updated": "2026-12-17T07:49:35.568Z",
+  "total_cycles_completed": 18513,
+  "total_learnings_persisted": 18513,
+  "total_rules_promoted": 15752,
   "history": [
-    {
-      "timestamp": "2026-12-16T16:08:48.589Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:23:20.781Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T16:23:31.391Z",
       "repository": "Kong/kubernetes-ingress-controller",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T07:34:36.575Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:49:32.810Z",
+      "repository": "deepseek-ai/DeepSeek-V3.2",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T07:49:35.568Z",
+      "repository": "medialab/xan",
+      "learningId": "learn-github-medialab-xan",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

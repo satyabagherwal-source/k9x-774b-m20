@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T07:34:36.578Z",
+  "last_updated": "2026-12-17T07:49:35.573Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10431,14 +10431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-medialab-xan",
-      "content_hash": "5c70c4b9b4539840b2c2bd96c15f54d4ed1d3979a9245b87bbea111351b4150e",
-      "verified_at": "2026-12-12T10:11:42.655Z",
+      "content_hash": "a0078852d1b49fac2e9837e755344aae70dc4317c1385f00556fbd742184cd64",
+      "verified_at": "2026-12-17T07:49:35.572Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T10:11:42.655Z"
+      "last_updated": "2026-12-17T07:49:35.572Z"
     },
     "onejs/one": {
       "repository": "onejs/one",
@@ -18906,14 +18906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-      "content_hash": "7ef4be55f665a1a921087de8f5f78042701d8d93f80725062f10724831203e27",
-      "verified_at": "2026-12-09T03:19:27.697Z",
+      "content_hash": "9c81c68422b85c9d4e9f1c5cbcc3210692e30aa16d4643cbc213e97c56f48e03",
+      "verified_at": "2026-12-17T07:49:32.823Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:19:27.697Z"
+      "last_updated": "2026-12-17T07:49:32.823Z"
     },
     "higurashi-ai/Haru-4B": {
       "repository": "higurashi-ai/Haru-4B",

@@ -19708,3 +19708,5 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `dbeb19c1` | Multi-dimensional audit evidence | 2026-12-17T07:34:34.534Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b42ef6e0` | Multi-dimensional audit evidence | 2026-12-17T07:34:36.570Z |
 | `learn-dom-l-fba709ed` | `project://matrixorigin-matrixone` | `dbeb19c1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | 2026-12-17T07:35:05.929Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-17T07:49:32.802Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `81e33ad4` | Multi-dimensional audit evidence | 2026-12-17T07:49:35.560Z |

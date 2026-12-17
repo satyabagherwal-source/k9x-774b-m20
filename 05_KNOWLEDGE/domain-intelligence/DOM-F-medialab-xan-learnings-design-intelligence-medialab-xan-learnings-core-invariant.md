@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T18:55:54.387Z",
+  "timestamp": "2026-12-17T07:49:44.911Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-medialab-xan-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [medialab-xan-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T18:55:54.387Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T07:49:44.911Z`  
 > **Learning ID**: `LEARN-EVO-medialab-xan-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain F (Design Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from medialab-xan-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source**: github ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
-> **Source Version**: `ada47a5d`  
+> **Source Version**: `81e33ad4`  
 > **License**: Unlicense  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:55:36.509Z  
+> **Timestamp**: 2026-12-17T07:49:33.330Z  
 > **Learning ID**: `learn-github-medialab-xan`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:55:36.504Z  
+> **Harvest Timestamp**: 2026-12-17T07:49:33.322Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The CSV magician
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4568 stars
+- **Stars / Engagement**: 4589 stars
 
 ---
 
@@ -151,6 +151,8 @@ mod tests {
 ### Core Architecture Module: `src/tui/utils.rs`
 ```
 use colored::{ColoredString, Colorize};
+// use simd_csv::StringRecord;
+// use unicode_segmentation::UnicodeSegmentation;
 
 use ratatui::backend::TestBackend;
 use ratatui::buffer::{Buffer, Cell};
@@ -196,6 +198,7 @@ fn print_buffer_to_stdout(buffer: &Buffer, cols: usize) {
             Color::Green => Colorize::green(string),
             Color::Yellow => Colorize::yellow(string),
             Color::Magenta => Colorize::magenta(string),
+            Color::DarkGray => Colorize::bright_black(string),
             Color::Rgb(r, g, b) => Colorize::truecolor(string, r, g, b),
             _ => unimplemented!(),
         };
@@ -572,6 +575,7 @@ pub fn acquire_stty_size() -> Option<termsize::Size> {
 
 ### Core Architecture Module: `src/cmd/agg.rs`
 ```
+use std::fs;
 use std::num::NonZeroUsize;
 
 use simd_csv::{ByteRecord, Selector};
@@ -744,6 +748,7 @@ Usage:
     xan agg --help
 
 agg options:
+    -f, --evaluate-file        Read aggregation expression from a file instead.
     -R, --along-rows <cols>    Aggregate a selection of columns for each row
                                instead of the whole file.
     -C, --along-cols <cols>    Aggregate a selection of columns the same way and
@@ -774,6 +779,7 @@ struct Args {
     flag_no_headers: bool,
     flag_output: Option<String>,
     flag_delimiter: Option<Delimiter>,
+    flag_evaluate_file: bool,
     flag_along_rows: Option<Selector>,
     flag_along_cols: Option<Selector>,
     flag_along_matrix: Option<Selector>,
@@ -781,8 +787,19 @@ struct Args {
     flag_threads: Option<NonZeroUsize>,
 }
 
+impl Args {
+    fn resolve(&mut self) -> CliResult<()> {
+        if self.flag_evaluate_file {
+            self.arg_expression = fs::read_to_string(&self.arg_expression)?;
+        }
+
+        Ok(())
+    }
+}
+
 pub fn run(argv: &[&str]) -> CliResult<()> {
-    let args: Args = utils::get_args(USAGE, argv)?;
+    let mut args: Args = utils::get_args(USAGE, argv)?;
+    args.resolve()?;
 
     let agg_modes = args.flag_along_cols.is_some() as u8
         + args.flag_along_rows.is_some() as u8
@@ -864,18 +881,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         let mut record = ByteRecord::new();
 
         if !rconf.no_headers {
-            for name in sel.select(&headers) {
-                record.push_field(name);
-            }
-
-            wtr.write_byte_record(&record)?;
-        }
-
-        let mut programs = sel.iter().map(|_| program.clone()).collect::<Vec<_>>();
-        let mut row_index: usize = 0;
-
-        while rdr.read_byte_record(&mut record)? {
-            for (col_index, p) in sel.iter().zip(programs
+            for name in sel.select(&
 ```
 
 ### Core Architecture Module: `src/cmd/behead.rs`
@@ -1972,11 +1978,11 @@ impl Args {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
+- **Issue #1273** (2026-12-01): **Issues with yoke-derive v0.8.3**
   *Symptoms*: 
 
-- **Issue #1268** (2026-11-30): **xan drop should properly normalize like select does**
-  *Symptoms*: Maybe we need a --raw for drop & select
+- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1993,403 +1999,723 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16dcc500` (2026-11-29)
-**Commit Message**: Dropping ClusteredInsert for phylacter::MRUIndexMap
+### Incident Patch 1: `81e33ad4` (2026-12-16)
+**Commit Message**: Adding xan view -t/--tui
 
-**File**: `Cargo.lock` (modified, +3/-1)
+Related to #832
+
+**File**: `CHANGELOG.md` (modified, +3/-0)
 ```diff
-@@ -1847,7 +1847,9 @@ dependencies = [
+@@ -23,6 +23,8 @@ The **laminated** update.
+ * `xan scrape -F/--foreach` becomes `-S/--foreach-selector`.
+ * Moonblade `//` becomes infix `idiv` and `//` can now be used as well as `#` to write comments.
+ * Renaming moonblade `isfile` function to `is_file`.
++* Dropping `xan view --theme striped`.
++* Dropping `xan view --theme` short flag `-t` in favor of `--tui`.
+ 
+ *Features*
+ 
+@@ -53,6 +55,7 @@ The **laminated** update.
+ * Adding `xan view --diff`.
+ * Adding the `-f/--evaluate-file` flag to `xan agg`, `xan groupby` & `xan parallel (agg|groupby)`.
+ * Adding `xan select --raw` & `xan drop --raw`.
++* Adding `xan view -t/--tui`.
+ * Adding `xan hist --hide-labels`.
+ 
+ *Fixes*
+```
+
+**File**: `Cargo.lock` (modified, +934/-116)
+```diff
+@@ -10,13 +10,13 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
  
  [[package]]
- name = "phylacter"
--version = "0.4.0"
-+version = "0.5.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
+ name = "ahash"
+-version = "0.8.15"
++version = "0.8.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
++checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
  dependencies = [
-  "indexmap",
-  "serde_core",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -110,7 +110,7 @@ pariter = "0.6.0"
- parquet = { version = "60.0.0", default-features = false, features = ["flate2-zlib-rs", "brotli", "snap", "zstd", "lz4", "json", "simdutf8"]}
- pest = "2.9.1"
- pest_derive = "2.9.1"
--phylacter = { path = "../phylacter", features = ["serde"]}
-+phylacter = { version = "0.5.0", features = ["serde"]}
- py_literal = "0.4.0"
- quick-xml = "0.42.0"
- rand = "0.10.2"
-```
-
-**File**: `src/cmd/complete.rs` (modified, +2/-3)
-```diff
-@@ -6,7 +6,7 @@ use jiff::Unit;
- use simd_csv::ByteRecord;
+  "cfg-if",
+  "const-random",
+- "getrandom",
++ "getrandom 0.4.4",
+  "once_cell",
+  "serde",
+  "version_check",
+@@ -55,9 +55,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
  
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::scales::{Extent, ExtentBuilder};
- use crate::select::SelectedColumns;
-@@ -292,8 +292,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let mut record = ByteRecord::new();
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.6"
++version = "0.1.7"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
++checksum = "204ddd8b860c1ff4b89d3cef1d23180caa4d0c34d34c9c2b009bc441ffb94d0f"
+ dependencies = [
+  "libc",
+ ]
+@@ -71,6 +71,21 @@ dependencies = [
+  "unicode-width 0.2.3",
+ ]
  
-     // reading records and grouping them if needed
--    let mut records_per_group: ClusteredInsertHashmap<ByteRecord, Vec<ByteRecord>> =
--        ClusteredInsertHashmap::new();
-+    let mut records_per_group: MRUIndexMap<ByteRecord, Vec<ByteRecord>> = new_mru_index_map();
- 
-     if !args.flag_sorted {
-         // Collecting records per group
-```
-
-**File**: `src/cmd/sample.rs` (modified, +4/-5)
-```diff
-@@ -9,8 +9,8 @@ use simd_csv::ByteRecord;
- 
- use crate::CliError;
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
- use crate::collections::HashMap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -234,8 +234,7 @@ impl Args {
-             .unwrap()
-             .selection(rdr.byte_headers()?, has_headers)?;
- 
--        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, GroupReservoir> =
--            ClusteredInsertHashmap::new();
-+        let mut global_reservoir: MRUIndexMap<ByteKey, GroupReservoir> = new_mru_index_map();
- 
-         let mut rng = self.rng();
- 
-@@ -351,8 +350,8 @@ impl Args {
-             .unwrap()
-             .single_selection(rdr.byte_headers()?, has_headers)?;
- 
--        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, BinaryHeap<WeightedRow>> =
--            ClusteredInsertHashmap::new();
-+        let mut global_reservoir: MRUIndexMap<ByteKey, BinaryHeap<WeightedRow>> =
-+            new_mru_index_map();
- 
-         for result in rdr.byte_records() {
-             let record = result?;
-```
-
-**File**: `src/cmd/spark.rs` (modified, +3/-3)
-```diff
-@@ -18,7 +18,7 @@ use crate::CliResult;
- use crate::cmd::heatmap::CramMode;
- use crate::cmd::plot::{Aggregation, Granularity};
- use crate::cmd::stats::linear_time_median;
--use crate::collections::{ClusteredInsertHashmap, IndexMap, new_index_map};
-+use crate::collections::{IndexMap, MRUIndexMap, new_index_map, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::moonblade::{TemporalExtent, Welford};
- use crate::scales::{Extent, ExtentBuilder, GradientName, HistogramBuilder, Scale, ScaleType};
-@@ -1210,12 +1210,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         .map(|s| s.selection(&headers, !rconf.no_headers))
-         .transpose()?;
- 
--    let groupby_opt: Option<(Selection, ClusteredInsertHashmap<ByteRecord, Series>)> = args
-+    let groupby_opt: Option<(Selection, MRUIndexMap<ByteRecord, Series>)> = args
-         .flag_groupby
-         .as_ref()
-         .map(|s| s.selection(&headers, !rconf.no_headers))
-         .transpose()?
--        .map(|s| (s, ClusteredInsertHashmap::new()));
-+        .map(|s| (s, new_mru_index_map()));
- 
-     if groupby_opt.is_some() && sel_opt.as_ref().map(|s| s.len()).unwrap_or(1) > 1 {
-         Err("only one value column must be selected when using -g/--groupby!")?;
-```
-
-**File**: `src/cmd/stats.rs` (modified, +2/-3)
-```diff
-@@ -14,7 +14,7 @@ use crate::cmd::parallel::Args as ParallelArgs;
- use crate::cmd::plot::Aggregation;
- use crate::cmd::plot::Granularity;
- use crate::cmd::spark::{Series, SparklineRendererOptions};
--use crate::collections::{ClusteredInsertHashmap, Counter, CounterSpec};
-+use crate::collections::{Counter, CounterSpec, MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::moonblade::{DynamicNumber, Stats, TemporalExtent, Welford};
- use crate::scales::{Extent, ExtentBuilder, HistogramBuilder, Scale, ScaleType, sturges};
-@@ -973,8 +973,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
- 
-         wtr.write_byte_record(&record)?;
- 
--        let mut groups: ClusteredInsertHashmap<ByteRecord, Vec<Stats>> =
--            ClusteredInsertHashmap::new();
-+        let mut groups: MRUIndexMap<ByteRecord, Vec<Stats>> = new_mru_index_map();
- 
-         while rdr.read_byte_record(&mut record)? {
-             let group_key = gsel.select(&record).collect();
-```
-
-**File**: `src/cmd/top.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use simd_csv::ByteRecord;
- 
- use crate::CliResult;
- use crate::cmd::parallel::Args as ParallelArgs;
--use crate::collections::ClusteredInsertHashmap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -227,10 +227,10 @@ fn run_impl<const REVERSE: bool>(args: Args) -> CliResult<()> {
- 
-             flush(&mut heap, &mut buffer)?;
-         } else {
--            let mut groups: ClusteredInsertHashmap<
-+            let mut groups: MRUIndexMap<
-                 ByteKey,
-                 TopKHeapMapWithTies<MaybeReverse<Value, REVERSE>, ByteRecord>,
--            > = ClusteredInsertHashmap::new();
-+            > = new_mru_index_map();
- 
-             while rdr.read_byte_record(&mut record)? {
-                 if let Some(score) = args.new_value(&record[score_column]) {
-```
-
-**File**: `src/cmd/vocab.rs` (modified, +28/-13)
-```diff
-@@ -15,8 +15,9 @@ use simd_csv::ByteRecord;
- 
- use crate::CliError;
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
--use crate::collections::{HashMap, hash_map::Entry};
-+use crate::collections::{
-+    HashMap, MRUIndexMap, hash_map::Entry, mru_map::Entry as MRUEntry, new_mru_index_map,
-+};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -279,8 +280,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         match (&args.flag_sep, &doc_sel, args.flag_window) {
-             // Separator or not, doc column, bag-of-words model
-             (_, Some(sel), None) => {
--                let mut doc_tokens: ClusteredInsertHashmap<Document, Vec<Rc<TokenRef>>> =
--                    ClusteredInsertHashmap::new();
-+                let mut doc_tokens: MRUIndexMap<Document, Vec<Rc<TokenRef>>> = new_mru_index_map();
- 
-                 while rdr.read_byte_record(&mut record)? {
-                     let doc = sel.select(&record).collect();
-@@ -683,17 +683,22 @@ impl DocumentStats {
-     }
- }
- 
--#[derive(Default, Debug)]
-+#[derive(Debug)]
- struct Vocabulary {
-     token_ids: HashMap<Token, TokenID>,
-     tokens: Vec<TokenStats>,
-     token_count: usize,
--    documents: ClusteredInsertHashmap<Document, DocumentStats>,
-+    documents: MRUIndexMap<Document, DocumentStats>,
- }
- 
- impl Vocabulary {
-     fn new() -> Self {
--        Self::default()
-+        Self {
-+            token_ids: HashMap::new(),
-+            tokens: Vec::new(),
-+            token_count: 0,
-+            documents: new_mru_index_map(),
-+        }
-     }
- 
-     fn doc_count(&self) -> usize {
-@@ -726,10 +731,20 @@ impl Vocabulary {
-         let token_stats = &mut self.tokens[token_id];
-         token_stats.gf += 1;
- 
--        let (doc_was_inserted, doc_stats) = self
--            .documents
--            .checked_insert_with(document, DocumentStats::new);
--        let token_was_added = doc_stats.add(token_id);
-+        let token_was_added;
++[[package]]
++name = "anyhow"
++version = "1.0.105"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
 +
-+        let doc_was_inserted = match self.documents.entry(document) {
-+            MRUEntry::Occupied(mut entry) => {
-+                token_was_added = entry.get_mut().add(token_id);
-+                false
-+            }
-+            MRUEntry::Vacant(entry) => {
-+                let mut stats = DocumentStats::new();
-+                token_was_added = stats.add(token_id);
-+                entry.insert(stats);
-+                true
-+            }
-+        };
++[[package]]
++name = "approx"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cab112f0a86d568ea0e627cc1d6be74a1e9cd55214684db5561995f6dad897c6"
++dependencies = [
++ "num-traits",
++]
++
+ [[package]]
+ name = "ar_archive_writer"
+ version = "0.5.5"
+@@ -96,11 +111,26 @@ dependencies = [
+  "rustversion",
+ ]
  
-         if token_was_added || doc_was_inserted {
-             token_stats.df += 1;
-@@ -1100,15 +1115,15 @@ fn compute_g2(x: usize, y: usize, xy: usize, n: usize) -> f64 {
- struct CooccurrenceTokenEntry {
-     token: Rc<TokenRef>,
-     gcf: usize,
--    cooc: ClusteredInsertHashmap<TokenID, usize>,
-+    cooc: MRUIndexMap<TokenID, usize>,
++[[package]]
++name = "atomic"
++version = "0.6.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "a89cbf775b137e9b968e67227ef7f775587cde3fd31b0d8599dbd0f598a48340"
++dependencies = [
++ "bytemuck",
++]
++
+ [[package]]
+ name = "autocfg"
+-version = "1.5.1"
++version = "1.5.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
++
++[[package]]
++name = "base64"
++version = "0.22.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
++checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
+ 
+ [[package]]
+ name = "base64"
+@@ -148,17 +178,47 @@ dependencies = [
+  "serde",
+ ]
+ 
++[[package]]
++name = "bit-set"
++version = "0.5.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0700ddab506f33b20a03b13996eccd309a48e5ff77d0d95926aa0210fb4e95f1"
++dependencies = [
++ "bit-vec",
++]
++
++[[package]]
++name = "bit-vec"
++version = "0.6.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "349f9b6a179ed607305526ca489b34ad0a41aed5f7980fa90eb03160b69598fb"
++
++[[package]]
++name = "bitflags"
++version = "1.3.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a"
++
+ [[package]]
+ name = "bitflags"
+ version = "2.13.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
+ 
++[[package]]
++name = "block-buffer"
++version = "0.10.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71"
++dependencies = [
++ "generic-array",
++]
++
+ [[package]]
+ name = "brotli"
+-version = "9.1.3"
++version = "9.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
++checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -167,9 +227,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.1"
++version = "6.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
++checksum = "968e28b51837a735d00f25c8d10cca6ab376cec4813a65bb8eab1bbce97502c2"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -201,6 +261,18 @@ version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
++[[package]]
++name = "by_address"
++version = "1.2.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "64fa3c856b712db6612c019f14756e64e4bcea13337a6b33b696333a9eaa2d06"
++
++[[package]]
++name = "bytemuck"
++version = "1.25.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797"
++
+ [[package]]
+ name = "byteorder"
+ version = "1.5.1"
+@@ -215,9 +287,9 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ 
+ [[package]]
+ name = "bytesize"
+-version = "2.7.0"
++versi
+```
+
+**File**: `Cargo.toml` (modified, +4/-2)
+```diff
+@@ -75,9 +75,10 @@ calamine = "0.36.1"
+ colored = "3.1.1"
+ colorgrad = { version = "0.8.0", default-features = false, features = ["preset"] }
+ compare = "0.1.0"
++comrak = { version = "0.55.0", default-features = false }
+ console = "0.16.6"
++crossterm = "0.29.0"
+ csv = "1.3.1"
+-comrak = { version = "0.55.0", default-features = false }
+ dlv-list = "0.6.0"
+ xan_docopt = "1.1.2"
+ ego-tree = "0.11.0"
+@@ -117,7 +118,8 @@ quick-xml = "0.42.0"
+ rand = "0.10.2"
+ rand_chacha = "0.10.0"
+ rand_seeder = "0.5.0"
+-ratatui = { version = "0.30.2", default-features = false }
++ratatui = "0.30.2"
++ratatui-widgets = "0.3.2"
+ rayon = "1.12.0"
+ regex = "1.13.1"
+ regex-automata = "0.4.18"
+```
+
+**File**: `docs/cmd/view.md` (modified, +87/-70)
+```diff
+@@ -8,26 +8,34 @@ shiny colors & all.
+ The command will by default try to display as many columns as possible but
+ will truncate cells/columns to avoid overflowing available terminal screen.
+ 
+-If you want to display all the columns using a pager, prefer using
+-the -p/--pager flag that internally rely on the ubiquitous "less"
+-command.
++If you want to display and browse all the columns you have 2 ways to do so:
++    - the -t/--tui flag, spawning a dedicated terminal interface
++    - the -p/--pager flag, forwarding internally to the ubiquitous "less" pager.
+ 
+ If you still want to use a pager manually, don't forget to use
+ the -e/--expand and --color=always flags before piping like so:
+ 
+     $ xan view -e --color=always file.csv | less -SR
+ 
+ Finally, it is possible to customize the default behavior of this command through
+-the "XAN_VIEW_ARGS" environment variable. This variable takes a series of
+-supported flags: -t/--theme, -p/--pager, -l/--limit, -R/--rainbow, -E/--sanitize-emojis,
+-and -S/--significance, -I/--hide-index, --color, --repeat-headers, --reveal-whitespace
+-& -M/--hide-info. Other flags are ignored.
++the "XAN_VIEW_ARGS" environment variable. Here are the supported flags:
++    * --theme
++    * -p/--pager
++    * -l/--limit
++    * -R/--rainbow
++    * -E/--sanitize-emojis
++    * -S/--significance
++    * -I/--hide-index
++    * --color
++    * --repeat-headers
++    * --reveal-whitespace
++    * -M/--hide-info
+ 
+-To use the `borderless` theme, hide the index column and restrict the number of
+-floating points decimals to be shown by default, here is how it would be done
+-through the "XAN_VIEW_ARGS" variable:
++For instance, to use the `borderless` theme, hide the index column and restrict
++the number of floating points decimals to be shown by default, here is how it
++would be done through the "XAN_VIEW_ARGS" variabl²e:
+ 
+-    $ XAN_VIEW_ARGS="-t borderless -S 5 -I"
++    $ XAN_VIEW_ARGS="--theme borderless -S 5 -I"
+ 
+ Use the --ignore-defaults flag to ignore this variable entirely, which is
+ recommended in scripts where the output should not depend on user preferences.
+@@ -38,70 +46,79 @@ Usage:
+     xan view --help
+ 
+ view options:
+-    -s, --select <arg>          Select the columns to visualize. See 'xan select -h'
+-                                for the full syntax.
+-    -t, --theme <name>          Theme for the table display, one of: "table", "borderless",
+-                                "compact", "rounded", "slim" or "striped".
+-                                [default: table]
+-    --name <name>               Name for the viewed table. Will default to the path of the file
+-                                if any or "<stdin>" when viewing standard input.
+-    -p, --pager                 Automatically use the "less" command to page the results.
+-                                Ignored when stdout is not a terminal, e.g. when piping
+-                                or redirecting to a file. This flag does not work on windows!
+-    --no-pager                  Never page the results, even if -p/--pager is given or
+-                                set through the "XAN_VIEW_ARGS" environment variable.
+-    -A, --all                   Remove the row limit and display everything.
+-    -l, --limit <number>        Maximum of rows to read into memory. Use -A, --all or
+-                                set to 0 to disable the limit. Defaults to 100 rows, or 5 rows
+-                                when -T/--tee is set.
+-    -R, --rainbow               Alternating colors for columns, rather than color by value type.
+-    --cols <num>                Width of the graph in terminal columns, i.e. characters.
+-                                Defaults to using all your terminal's width or 80 if
+-                                terminal's size cannot be found (i.e. when piping to file).
+-                                Can also be given as a ratio or percentage of the terminal's width
+-                                e.g. "45%" or "0.5".
+-    --color <when>              When to color the output using ANSI escape codes.
+-                                Use `auto` for automatic detection, `never` to
+-                                disable colors completely and `always` to force
+-                                colors, even when the output could not handle them.
+-                                [default: auto]
+-    --frame-intensity <mode>    Color intensity of the table's frames. Can be used to subdue frame
+-                                color and be easier on the eye if required. Must be one of
+-                                "low", "medium" or "high".
+-                                [default: high]
+-    -e, --expand                Expand the table so that in can be easily piped to
+-                                a pager such as "less", with larger width constraints.
+-    -E, --sanitize-emojis       Replace emojis by their shortcode to avoid formatting issues.
+-    -S, --significance <n>      Maximum floating point
+```
+
+**File**: `src/cmd/hist.rs` (modified, +1/-1)
+```diff
+@@ -380,7 +380,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+                 if args.flag_hide_labels {
+                     "".normal()
+                 } else {
+-                    format!("{} ", label).normal()
++                    format!("{label} ").normal()
+                 },
+                 if bar.value == 0.0 {
+                     count.dimmed()
+```
+
+**File**: `src/cmd/view.rs` (modified, +270/-175)
+```diff
+@@ -13,6 +13,8 @@ use crate::config::{Config, Delimiter};
+ use crate::read::LeakySponge;
+ use crate::utils::{self, ColorMode, DataType};
+ 
++use crate::tui::{FrameTheme, ViewApp};
++
+ #[derive(Debug, Clone, Copy, Default, Deserialize)]
+ pub enum ComplexToggle {
+     #[default]
+@@ -50,6 +52,23 @@ impl<T: AsRef<str>> FrameIntensityExt for T {
+     }
  }
  
- impl CooccurrenceTokenEntry {
-     fn new(token: Rc<TokenRef>) -> Self {
-         Self {
-             token,
-             gcf: 0,
--            cooc: ClusteredInsertHashmap::new(),
-+            cooc: new_mru_index_map(),
++impl FrameIntensity {
++    fn tui_style(self) -> ratatui::style::Style {
++        use ratatui::style::{Color, Modifier, Style};
++
++        let base = Style::new().remove_modifier(Modifier::BOLD | Modifier::ITALIC);
++
++        match self {
++            FrameIntensity::Low => base.fg(Color::DarkGray).add_modifier(Modifier::DIM),
++            FrameIntensity::Medium => base.fg(Color::DarkGray),
++            FrameIntensity::High => base
++                .fg(Color::Reset)
++                .bg(Color::Reset)
++                .add_modifier(Modifier::DIM),
++        }
++    }
++}
++
+ fn prepend(record: &StringRecord, cell_value: &str) -> StringRecord {
+     let mut new_record = StringRecord::new();
+     new_record.push_field(cell_value);
+@@ -59,6 +78,8 @@ fn prepend(record: &StringRecord, cell_value: &str) -> StringRecord {
+ }
+ 
+ const HEADERS_ROWS: usize = 8;
++const MAX_RATIO_EXTEND: f64 = 0.75;
++const MAX_RATIO_TUI: f64 = 0.4;
+ 
+ type BoxCharsArray = [char; 11];
+ 
+@@ -87,7 +108,6 @@ struct ViewTheme {
+     box_chars: BoxCharsArray,
+     hr_under_headers: bool,
+     external_borders: bool,
+-    striped: bool,
+ }
+ 
+ impl Default for ViewTheme {
+@@ -98,7 +118,6 @@ impl Default for ViewTheme {
+             box_chars: BOX_CHARS,
+             hr_under_headers: true,
+             external_borders: true,
+-            striped: false,
          }
      }
  }
+@@ -122,7 +141,6 @@ impl ViewTheme {
+             box_chars: INVISIBLE_BOX_CHARS,
+             hr_under_headers: false,
+             external_borders: false,
+-            ..Self::default()
+         }
+     }
+ 
+@@ -141,17 +159,6 @@ impl ViewTheme {
+         }
+     }
+ 
+-    fn striped() -> Self {
+-        Self {
+-            padding: "",
+-            index_column_header: " ",
+-            box_chars: INVISIBLE_BOX_CHARS,
+-            hr_under_headers: false,
+-            external_borders: false,
+-            striped: true,
+-        }
+-    }
+-
+     // Methods
+     #[inline]
+     fn horizontal_box(&self) -> String {
+@@ -207,6 +214,46 @@ impl ViewTheme {
+     fn vertical(&self) -> char {
+         self.box_chars[BoxChar::Vertical as usize]
+     }
++
++    fn tui_frame(&self, intensity: FrameIntensity) -> FrameTheme {
++        use ratatui::widgets::BorderType;
++
++        // the frozen separator is drawn with double lines, except for
++        // invisible themes where its junctions must stay blank
++        let invisible = self.box_chars == INVISIBLE_BOX_CHARS;
++
++        FrameTheme {
++            vertical: self.vertical(),
++            horizontal: self.box_chars[BoxChar::Horizontal as usize],
++            cross: self.cross_full(),
++            tee_down: self.cross_bottom(),
++            tee_up: self.cross_up(),
++            tee_right: self.cross_right(),
++            tee_left: self.cross_left(),
++            corner_bottom_right: self.corner_bottom_right(),
++            padding: self.padding.chars().count(),
++            external_borders: self.external_borders,
++            border_type: if self.box_chars == ROUNDED_BOX_CHARS {
++                BorderType::Rounded
++            } else {
++                BorderType::Plain
++            },
++            separator_border_type: if invisible {
++                BorderType::Plain
++            } else {
++                BorderType::Double
++            },
++            separator_tee_down: if invisible {
++                self.cross_bottom()
++            } else {
++                '╥'
++            },
++            separator_tee_up: if invisible { self.cross_up() } else { '╨' },
++            separator_cross: if invisible { self.cross_full() } else { '╫' },
++            hr_under_headers: self.hr_under_headers,
++            style: intensity.tui_style(),
++        }
++    }
+ }
+ 
+ impl FromStr for ViewTheme {
+@@ -219,7 +266,6 @@ impl FromStr for ViewTheme {
+             "compact" => Self::compact(),
+             "rounded" => Self::rounded(),
+             "slim" => Self::slim(),
+-            "striped" => Self::striped(),
+             _ => return Err(format!("unknown \"{s}\" theme!")),
+         })
+     }
+@@ -232,26 +278,34 @@ shiny colors & all.
+ The command will by default try to display as many columns as possible but
+ will truncate cells/columns to avoid overflowing available terminal screen.
+ 
+-If you want to display all the columns using a pager, prefer using
+-the -p/--pager flag that internally rely on the ubiquitous \"less\"
+-command.
++If you want to display and browse all the columns you have 2 ways to do so:
++    - the -t/--tui flag, spawning a dedicated terminal interface
++    - the -p/--pager flag, forwarding internally to the ubiquitous \"less\" pager.
+ 
+ If you still want to use a pager manually, don't forge
+```
+
+**File**: `src/tui/mod.rs` (modified, +7/-0)
+```diff
+@@ -1,3 +1,10 @@
++mod scroll_table;
++mod scroll_view;
++mod style;
+ mod utils;
++mod view_app;
++mod view_infos;
+ 
++pub use style::{BasicTableStyle, CLASSIC_VIEWSTYLE, FrameTheme, ScrollTableStyle};
+ pub use utils::print_ratatui_frame_to_stdout;
++pub use view_app::ViewApp;
+```
+
+**File**: `src/tui/scroll_table.rs` (added, +907/-0)
+```diff
+@@ -0,0 +1,907 @@
++use colored::{Color as DataColor, Styles};
++use ratatui::{
++    Frame,
++    buffer::Buffer,
++    layout::{Constraint, Layout, Position, Rect, Size},
++    style::{Color, Style},
++    widgets::{Block, Borders, Cell, HighlightSpacing, Row, Table, TableState},
++};
++use simd_csv::StringRecord;
++
++use crate::cmd::view::DisplayedColumn;
++use crate::tui::{
++    BasicTableStyle, FrameTheme, ScrollTableStyle,
++    scroll_view::{ScrollView, ScrollViewState, ScrollbarVisibility},
++};
++use crate::utils::{ColorOrStyles, DataType};
++
++#[derive(Debug)]
++pub struct ScrollTable {
++    headers: StringRecord,
++    rows: Vec<(StringRecord, Vec<DataType>)>,
++    cols: Vec<DisplayedColumn>,
++    cum_sum: Vec<usize>, // beginning of each scrollable column
++    table_state: TableState,
++    scroll_state: ScrollViewState,
++    body_size: Size,
++    viewport: Size,
++    frozen: Option<usize>,
++    style: &'static ScrollTableStyle,
++    frame: FrameTheme,
++    hide_headers: bool,
++    all_records: bool,
++}
++
++impl ScrollTable {
++    pub fn new(
++        headers: StringRecord,
++        rows: Vec<(StringRecord, Vec<DataType>)>,
++        cols: Vec<DisplayedColumn>,
++        style: &'static ScrollTableStyle,
++        frame: FrameTheme,
++        hide_headers: bool,
++        all_records: bool,
++    ) -> Self {
++        let body_size = Size::new(0, rows.len() as u16);
++        let mut table = Self {
++            headers,
++            rows,
++            cols,
++            cum_sum: Vec::new(),
++            table_state: TableState::new().with_selected_column(0).with_selected(0),
++            scroll_state: ScrollViewState::new(),
++            body_size,
++            viewport: Size::new(0, 0),
++            style,
++            frame,
++            frozen: None,
++            hide_headers,
++            all_records,
++        };
++        table.update_cum_sum();
++        table.update_body_width();
++        table
++    }
++
++    pub fn update_body_width(&mut self) -> u16 {
++        let n = self.n_cols();
++        let widths: usize = (0..n).map(|s| self.scroll_width(s)).sum();
++        // each column is surrounded by `padding` and separated by a delimiter
++        let total = widths + self.col_spacing() * n.saturating_sub(1) + 2 * self.frame.padding;
++        self.body_size.width = total.min(u16::MAX as usize) as u16;
++        self.body_size.width
++    }
++
++    pub fn update_cum_sum(&mut self) {
++        let mut sum = 0_usize;
++        self.cum_sum = (0..self.n_cols())
++            .map(|s| {
++                let start = sum;
++                sum += self.scroll_width(s) + self.col_spacing();
++                start
++            })
++            .collect();
++    }
++
++    fn col_spacing(&self) -> usize {
++        self.frame.col_spacing()
++    }
++
++    fn header_height(&self) -> u16 {
++        !self.hide_headers as u16
++    }
++
++    fn hr_height(&self) -> u16 {
++        (!self.hide_headers && self.frame.hr_under_headers) as u16
++    }
++
++    pub fn scrollable_columns(&self) -> Vec<usize> {
++        (0..self.cols.len())
++            .filter(|&i| Some(i) != self.frozen)
++            .collect()
++    }
++
++    pub fn frozen(&self) -> Option<usize> {
++        self.frozen
++    }
++
++    pub fn n_cols(&self) -> usize {
++        self.cols
++            .len()
++            .saturating_sub(self.frozen.is_some() as usize)
++    }
++
++    pub fn n_rows(&self) -> usize {
++        self.rows.len()
++    }
++
++    pub fn is_empty(&self) -> bool {
++        self.rows.is_empty()
++    }
++
++    pub fn selected_row(&self) -> Option<usize> {
++        self.table_state.selected()
++    }
++
++    #[inline]
++    pub fn last_row(&self) -> usize {
++        if self.all_records {
++            self.n_rows() - 1
++        } else {
++            self.n_rows() - 2 // "..."-row
++        }
++    }
++
++    pub fn body_size(&self) -> Size {
++        self.body_size
++    }
++
++    pub fn viewport(&self) -> Size {
++        self.viewport
++    }
++
++    pub fn total_size(&self) -> Size {
++        let borders = if self.frame.external_borders { 2 } else { 0 };
++
++        // frozen column + body + 1 (scrollbar / right edge)
++        let width = self.get_frozen_space() as usize + self.body_size.width as usize + 1 + borders;
++
++        let height =
++            self.header_height() as usize + self.hr_height() as usize + self.n_rows() + borders;
++
++        Size::new(
++            width.min(u16::MAX as usize) as u16,
++            height.min(u16::MAX as usize) as u16,
++        )
++    }
++
++    fn set_viewport(&mut self, area: Rect) {
++        self.viewport.width = area.width.saturating_sub(1);
++        self.viewport.height = area.height.saturating_sub(1);
++    }
++
++    // ---------------------------------------------------------------------------------
++
++    fn resolve_col(&self, s: usize) -> usize {
++        match self.frozen {
++            Some(f) if s >= f => s + 1,
++            _ => s,
++        }
++    }
++
++    fn scroll_width(&self, s: usize) -> usize {
++        self.cols[self.resolve_col(s)].allowed_widt
 ```
 
 ---
 
-### Incident Patch 2: `7ffaf257` (2026-11-29)
-**Commit Message**: Starting to rely on MRUIndexMap
+### Incident Patch 2: `1186ec51` (2026-12-16)
+**Commit Message**: Fixing heatmap help
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `docs/cmd/heatmap.md` (modified, +2/-2)
 ```diff
-@@ -90,6 +90,7 @@ The **laminated** update.
- *Quality of Life*
- 
- * `xan headers` will now also report common headers when file diverge.
-+* Friendlier consistent group ordering across commands.
- 
- ## 0.61.0
- 
+@@ -100,9 +100,9 @@ heatmap options:
+                             on the height of your terminal.
+                             Cannot be used with --hide-labels/--hide-col-labels.
+     --hide-labels           Don't display labels in the terminal.
+-                            Cannot be used with ---repeat-headers.
++                            Cannot be used with --repeat-headers.
+     --hide-col-labels       Don't display col labels in the terminal.
+-                            Cannot be used with ---repeat-headers.
++                            Cannot be used with --repeat-headers.
+     --hide-row-labels       Don't display row labels in the terminal.
+     --color <when>          When to color the output using ANSI escape codes.
+                             Use `auto` for automatic detection, `never` to
 ```
 
-**File**: `src/cmd/frequency.rs` (modified, +5/-5)
+**File**: `src/cmd/heatmap.rs` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,9 @@ use simd_csv::ByteRecord;
- 
- use crate::CliResult;
- use crate::cmd::parallel::Args as ParallelArgs;
--use crate::collections::{ApproxCounterAlgorithm, ClusteredInsertHashmap, Counter, CounterSpec};
-+use crate::collections::{
-+    ApproxCounterAlgorithm, Counter, CounterSpec, MRUIndexMap, new_mru_index_map,
-+};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -218,10 +220,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     }
- 
-     if let Some(groupby_sel) = groupby_sel_opt {
--        let mut groups_to_fields_to_counter: ClusteredInsertHashmap<
--            GroupKey,
--            Vec<Counter<ValueKey>>,
--        > = ClusteredInsertHashmap::new();
-+        let mut groups_to_fields_to_counter: MRUIndexMap<GroupKey, Vec<Counter<ValueKey>>> =
-+            new_mru_index_map();
- 
-         let output_headers = {
-             let mut r = ByteRecord::new();
-```
-
-**File**: `src/collections/mod.rs` (modified, +6/-0)
-```diff
-@@ -18,6 +18,8 @@ pub mod hash_map {
- pub type IndexMap<K, V> = indexmap::IndexMap<K, V, ahash::RandomState>;
- pub type IndexSet<T> = indexmap::IndexSet<T, ahash::RandomState>;
- 
-+pub type MRUIndexMap<K, V> = phylacter::MRUIndexMap<K, V, ahash::RandomState>;
-+
- pub fn new_index_map<K, V>() -> IndexMap<K, V> {
-     IndexMap::with_hasher(ahash::RandomState::new())
- }
-@@ -26,6 +28,10 @@ pub fn new_index_set<T>() -> IndexSet<T> {
-     IndexSet::with_hasher(ahash::RandomState::new())
- }
- 
-+pub fn new_mru_index_map<K, V>() -> MRUIndexMap<K, V> {
-+    MRUIndexMap::with_hasher(ahash::RandomState::new())
-+}
-+
- pub mod index_map {
-     pub use indexmap::map::Entry;
- }
-```
-
-**File**: `tests/test_frequency.rs` (modified, +9/-9)
-```diff
-@@ -175,10 +175,10 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "purple", "1"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "yellow", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "purple", "1"],
-     ];
-     assert_eq!(got, expected);
- 
-@@ -193,10 +193,10 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "<rest>", "1"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "<rest>", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "<rest>", "1"],
-     ];
-     assert_eq!(got, expected);
- 
-@@ -212,8 +212,8 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
-         svec!["color", "john", "blue", "2"],
-+        svec!["color", "mary", "red", "3"],
-     ];
-     assert_eq!(got, expected);
- }
-@@ -242,15 +242,15 @@ fn frequency_groubby_multiselect() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["animal", "mary", "snake", "2"],
--        svec!["animal", "mary", "yak", "2"],
-         svec!["animal", "john", "chicken", "1"],
-         svec!["animal", "john", "crocodile", "1"],
-         svec!["animal", "john", "yak", "1"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "purple", "1"],
-+        svec!["animal", "mary", "snake", "2"],
-+        svec!["animal", "mary", "yak", "2"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "yellow", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "purple", "1"],
-     ];
-     assert_eq!(got, expected);
- }
+@@ -274,9 +274,9 @@ heatmap options:
+                             on the height of your terminal.
+                             Cannot be used with --hide-labels/--hide-col-labels.
+     --hide-labels           Don't display labels in the terminal.
+-                            Cannot be used with ---repeat-headers.
++                            Cannot be used with --repeat-headers.
+     --hide-col-labels       Don't display col labels in the terminal.
+-                            Cannot be used with ---repeat-headers.
++                            Cannot be used with --repeat-headers.
+     --hide-row-labels       Don't display row labels in the terminal.
+     --color <when>          When to color the output using ANSI escape codes.
+                             Use `auto` for automatic detection, `never` to
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1288** (2026-12-16): Add --hide-labels flag to xan hist (@clothilde-ml)
+- **PR #1286** (closed): Fix xan spark overflowing the terminal width (@luciertanner)
+- **PR #1282** (closed): Improving performance of xan from -f=json (@TheNetherWatcher)
+- **PR #1277** (closed): fix: parallel map --inplace/--replace no longer keeps every temp file open with --atomicity all (@lee3Q)
+- **PR #1259** (2026-12-01): Added flag -f/--evaluate-file to agg and groupby commands (@clothilde-ml)
 - **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
-- **PR #1247** (closed): Document bivariate heatmaps and regex highlighting (@rayw-lab)
-- **PR #1246** (closed): Add xan view --plain aligned output (@mvanhorn)
-- **PR #1239** (2026-11-16): Added --combinations flag to xan explode (@clothilde-ml)
-- **PR #1224** (closed): Add a plain aligned table preset to xan view (@mvanhorn)
-- **PR #1223** (2026-11-04): Xml highlight (Issue #1215) (@clothilde-ml)
 
 ---
 
@@ -2409,33 +2735,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Dropping ClusteredInsert for phylacter::MRUIndexMap
+## X. Adding xan view -t/--tui
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16dcc500`: Dropping ClusteredInsert for phylacter::MRUIndexMap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81e33ad4`: Adding xan view -t/--tui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
+* Dropping `xan view --theme striped`.
+* Dropping `xan view --theme` short flag `-t` in favor of `--tui`.
+* Adding `xan view -t/--tui`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.4.0"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16dcc500` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81e33ad4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

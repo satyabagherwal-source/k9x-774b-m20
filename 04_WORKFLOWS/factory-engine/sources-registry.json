@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T06:56:58.152Z",
-    "lastVerified": "2026-12-17T06:56:58.152Z",
+    "lastChecked": "2026-12-17T07:49:43.966Z",
+    "lastVerified": "2026-12-17T07:49:43.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T07:34:40.194Z",
-    "lastVerified": "2026-12-17T07:34:40.194Z",
+    "lastChecked": "2026-12-17T07:49:43.980Z",
+    "lastVerified": "2026-12-17T07:49:43.980Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -482,8 +482,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T01:36:46.038Z",
-    "lastVerified": "2026-12-17T01:36:46.038Z",
+    "lastChecked": "2026-12-17T07:49:39.146Z",
+    "lastVerified": "2026-12-17T07:49:39.146Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -3518,9 +3518,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-16T02:30:11.803Z",
+    "lastChecked": "2026-12-17T07:49:41.526Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-16T02:30:11.803Z"
+    "lastVerified": "2026-12-17T07:49:41.526Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -5540,8 +5540,8 @@
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T04:53:41.620Z",
-    "lastVerified": "2026-12-16T04:53:41.620Z",
+    "lastChecked": "2026-12-17T07:49:36.837Z",
+    "lastVerified": "2026-12-17T07:49:36.837Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -5944,9 +5944,9 @@
   "gkd-kit-gkd": {
     "name": "gkd",
     "officialUrl": "https://github.com/gkd-kit/gkd",
-    "lastChecked": "2026-12-14T01:49:19.476Z",
+    "lastChecked": "2026-12-17T07:49:34.462Z",
     "revisionIdentifier": "301e7e0a",
-    "lastVerified": "2026-12-14T01:49:19.476Z"
+    "lastVerified": "2026-12-17T07:49:34.462Z"
   },
   "snyk-driftctl": {
     "name": "driftctl",
@@ -6666,11 +6666,21 @@
     "lastVerified": "2026-12-16T16:54:01.071Z"
   },
   "medialab-xan": {
-    "name": "xan",
+    "name": "medialab/xan",
     "officialUrl": "https://github.com/medialab/xan",
-    "lastChecked": "2026-12-15T19:43:00.906Z",
-    "revisionIdentifier": "807eac77",
-    "lastVerified": "2026-12-15T19:43:00.906Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-17T07:49:33.322Z",
+    "lastVerified": "2026-12-17T07:49:33.322Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-medialab-xan",
+    "contentHash": "a0078852d1b49fac2e9837e755344aae70dc4317c1385f00556fbd742184cd64",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
     "name": "lilylilith/QI_2.1_AnyAngle",
@@ -14149,6 +14159,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
     "contentHash": "d34dd560652a91678a7e71505c7dc64dcd95e134a10a8c6103c7258443bcb3de",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v3.2": {
+    "name": "deepseek-ai/DeepSeek-V3.2",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T07:49:31.589Z",
+    "lastVerified": "2026-12-17T07:49:31.589Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
+    "contentHash": "9c81c68422b85c9d4e9f1c5cbcc3210692e30aa16d4643cbc213e97c56f48e03",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

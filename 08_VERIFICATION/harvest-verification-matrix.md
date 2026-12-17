@@ -19675,3 +19675,5 @@
 | `CYCLE-20261217-UIHU` | `2026-12-17T07:34:34.530Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14553` | Yes (`9fda2695...`) |
 | `CYCLE-20261217-UK2E` | `2026-12-17T07:34:36.566Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14554` | Yes (`854cd900...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T07:35:05.929Z` | `matrixorigin-matrixone` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-FBA709ED` [Domain L] | Yes (`638fed3b...`) |
+| `CYCLE-20261217-DRLN` | `2026-12-17T07:49:32.795Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`9c81c684...`) |
+| `CYCLE-20261217-DTQ9` | `2026-12-17T07:49:35.553Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14555` | Yes (`a0078852...`) |
