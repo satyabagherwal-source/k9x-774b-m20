@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T20:41:13.193Z",
+  "last_updated": "2026-12-17T20:53:29.522Z",
   "total_records": 4325,
   "domains": {
     "A": {
@@ -14739,8 +14739,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "0b3fd4df1b61c254f4af86623add5676797c545e78dec98eee612056e6cf874e",
-      "created_at": "2026-12-16T18:14:15.283Z"
+      "content_hash": "9d37ed2a038d7c3069296f9ddd483a8e4e6abede7c8622ad3aa6067a3a5ebe4f",
+      "created_at": "2026-12-17T20:53:15.743Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -25584,8 +25584,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "fce59e1e44e6b218fbdb7dcfe25645c098abedfa5a86893739a1267ca03288b5",
-      "created_at": "2026-12-16T15:13:15.270Z"
+      "content_hash": "f8839a627d0764765ee257fc17f3941e132155d0f2cadf4612dd0bdc647eddf9",
+      "created_at": "2026-12-17T20:53:22.060Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -27111,8 +27111,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "0cae038e5ec57350fbde7ae3e64f55ef31f9a6a5b293a0e7c272c4069f0e25be",
-      "created_at": "2026-12-16T23:06:38.115Z"
+      "content_hash": "8cfbbc3b04dd89484e7fc128984b4c16ff22c00a1a658bd0056501135b8e029d",
+      "created_at": "2026-12-17T20:53:17.556Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -35728,8 +35728,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "84fac68b8895dd3b0858f382346089dbf7179295086e3c2fe453d5b7f959639f",
-      "created_at": "2026-12-12T16:15:06.174Z"
+      "content_hash": "40e22eaecc17dde73bcc9162e90f3dac359e66f9fec3a188d4e862ef0cb04206",
+      "created_at": "2026-12-17T20:53:13.370Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -35830,8 +35830,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "dcd8841000d30c08f0f32235bf6466649150821ae810866ded03638456d16dc5",
-      "created_at": "2026-12-12T16:15:22.533Z"
+      "content_hash": "05180e220c8063d0db857f615b37f34a6efd60ecf8821bb0d5b48f1a2b944d69",
+      "created_at": "2026-12-17T20:53:29.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -41366,8 +41366,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "d621b913ab3d1fed2cab5e2e9d8c8e68dab0c80c4cbec3597df9e59e4210c0d1",
-      "created_at": "2026-12-16T04:28:27.127Z"
+      "content_hash": "9f28b876354ad3e658d153f27afc9f9f8c8a46b41b442ec7f5cd8f11e901f42f",
+      "created_at": "2026-12-17T20:53:08.498Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -41375,8 +41375,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "c5cf95ac627dc77c94b9e4bfb31f14f751345e2b411629103a588aca2aa11bcc",
-      "created_at": "2026-12-16T04:28:45.318Z"
+      "content_hash": "9260cc17856a91db2f9d2c0b7dbb24a6c6f49a16495d9df0e7414ea282dd4ce1",
+      "created_at": "2026-12-17T20:53:26.643Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",
@@ -43461,8 +43461,8 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-research-knowledge-intelligence-strata-en.md",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
-      "content_hash": "882ed4e9665f6f66488caf02ecd3994c10bc666643c804e0b0c960f91a6a6532",
-      "created_at": "2026-12-09T14:46:18.892Z"
+      "content_hash": "7f7b9b6c9be76a619ddd92a4af6144f610101f8831f826e6d1a74fa30943fc6a",
+      "created_at": "2026-12-17T20:53:04.455Z"
     },
     "DOM-D-7EDCAC07": {
       "record_id": "DOM-D-7EDCAC07",
@@ -43512,8 +43512,8 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-strata-engine-inkling-2-mini-strata-learnings-research-knowledge-intelligence.md",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
-      "content_hash": "6f9e3e61450faaffba158dd6fac5a2f641122cd5be8916d7bd764c9ad6003e50",
-      "created_at": "2026-12-09T14:46:38.459Z"
+      "content_hash": "aa6a027a01d113186af70d37e8fc4d539a639e4814e85dc9877c20129368f572",
+      "created_at": "2026-12-17T20:53:27.846Z"
     },
     "DOM-K-AA8CD5C4": {
       "record_id": "DOM-K-AA8CD5C4",

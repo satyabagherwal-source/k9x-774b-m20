@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T20:41:12.166Z",
+  "updated_at": "2026-12-17T20:53:28.560Z",
   "stats": {
-    "total_discovered": 19809,
-    "approved_pending_harvest": 18847,
+    "total_discovered": 19810,
+    "approved_pending_harvest": 18848,
     "harvested_count": 0,
     "rejected_count": 962,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18804,
+      "COMMUNITY_AND_EXPERT": 18805,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -429094,6 +429094,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
         "fileName": "meshtastic-meshtastic-android-learnings.md"
+      }
+    },
+    "SRC-364B2DBE6822": {
+      "id": "SRC-364B2DBE6822",
+      "url": "https://github.com/thaw-app/Thaw/issues/1061",
+      "title": "https://github.com/thaw-app/Thaw/issues/1061",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T20:53:28.560Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
+        "fileName": "thaw-app-thaw-learnings.md"
       }
     }
   }

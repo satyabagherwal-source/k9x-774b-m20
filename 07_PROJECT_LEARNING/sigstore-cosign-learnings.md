@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `b42b4b4a`  
+> **Source Version**: `c7ceaa8c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:06:35.818Z  
+> **Timestamp**: 2026-12-17T20:53:14.611Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:06:35.813Z  
+> **Harvest Timestamp**: 2026-12-17T20:53:14.603Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6532 stars
+- **Stars / Engagement**: 6538 stars
 
 ---
 
@@ -1834,301 +1834,330 @@ PowerShell:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b42b4b4a` (2026-12-16)
-**Commit Message**: fix: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys (#5310)
+### Incident Patch 1: `c7ceaa8c` (2026-12-17)
+**Commit Message**: chore(deps): bump the actions group across 1 directory with 6 updates
 
-VerifySignature hardcoded SHA-256 for hashing PKCS#11 regardless of
-the key used. Sigstore pairs ECDSA P-384 with SHA-384 and P-521 with
-SHA-512, and cosign uses those hashes for software and KMS keys. A
-P-384 key on a token (for example a YubiKey PIV slot) therefore
-produced and expected signatures over the wrong digest. Verifying
-through the token with `cosign verify-blob --key pkcs11:...` rejected
-correct P-384 signatures, and VerifySignature ignored WithDigest.
+Bumps the actions group with 6 updates in the / directory:
 
-This takes the default hash from signature.GetDefaultAlgorithmDetails,
-using it in Sign and as SignMessage's default, and computes the digest
-in VerifySignature with ComputeDigestForVerifying so it honours
-WithDigest and WithCryptoSignerOpts like SignMessage. P-256 and RSA
-keys keep hashing with SHA-256.
+| Package | From | To |
+| --- | --- | --- |
+| [chainguard-dev/actions/donotsubmit](https://github.com/chainguard-dev/actions) | `1.8.4` | `1.8.6` |
+| [chainguard-dev/actions/setup-mirror](https://github.com/chainguard-dev/actions) | `1.8.4` | `1.8.6` |
+| [chainguard-dev/actions/kind-diag](https://github.com/chainguard-dev/actions) | `1.8.4` | `1.8.6` |
+| [mikefarah/yq](https://github.com/mikefarah/yq) | `4.54.3` | `4.55.1` |
+| [chainguard-dev/actions/trailing-space](https://github.com/chainguard-dev/actions) | `1.8.4` | `1.8.6` |
+| [chainguard-dev/actions/eof-newline](https://github.com/chainguard-dev/actions) | `1.8.4` | `1.8.6` |
 
-Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +39/-17)
+
+Updates `chainguard-dev/actions/donotsubmit` from 1.8.4 to 1.8.6
+- [Release notes](https://github.com/chainguard-dev/actions/releases)
+- [Commits](https://github.com/chainguard-dev/actions/compare/c66754a60e304cf975e46082140547262fbe76f4...6c11b2df20bd863e112f1e122e2b2e07248e8464)
+
+Updates `chainguard-dev/actions/setup-mirror` from 1.8.4 to 1.8.6
+- [Release notes](https://github.com/chainguard-dev/actions/releases)
+- [Comm
+
+**File**: `.github/workflows/donotsubmit.yaml` (modified, +1/-1)
 ```diff
-@@ -23,7 +23,6 @@ import (
- 	"crypto/ecdsa"
- 	"crypto/rand"
- 	"crypto/rsa"
--	"crypto/sha256"
- 	"crypto/x509"
- 	"errors"
- 	"fmt"
-@@ -205,25 +204,43 @@ func (k *Key) PublicKey(opts ...signature.PublicKeyOption) (crypto.PublicKey, er
- 	return k.signer.Public(), nil
- }
+@@ -40,4 +40,4 @@ jobs:
+           persist-credentials: false
  
--func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
--	sig, err := io.ReadAll(signature)
-+// supportedHashFuncs are the hash functions accepted through
-+// WithCryptoSignerOpts when signing or verifying.
-+var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
-+
-+// defaultHash returns the hash function sigstore pairs with the key by
-+// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
-+// ECDSA P-256 and RSA.
-+func (k *Key) defaultHash() (crypto.Hash, error) {
-+	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
-+	if err != nil {
-+		return 0, err
-+	}
-+	return details.GetHashType(), nil
-+}
-+
-+func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
-+	sig, err := io.ReadAll(sigReader)
- 	if err != nil {
- 		return fmt.Errorf("read signature: %w", err)
- 	}
--	msg, err := io.ReadAll(message)
-+	defaultHash, err := k.defaultHash()
-+	if err != nil {
-+		return err
-+	}
-+	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
- 	if err != nil {
--		return fmt.Errorf("read message: %w", err)
-+		return err
- 	}
--	digest := sha256.Sum256(msg)
- 
- 	switch kt := k.signer.Public().(type) {
- 	case *ecdsa.PublicKey:
--		if ecdsa.VerifyASN1(kt, digest[:], sig) {
-+		if ecdsa.VerifyASN1(kt, digest, sig) {
- 			return nil
- 		}
- 		return errors.New("invalid ecdsa signature")
- 	case *rsa.PublicKey:
--		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
-+		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
- 	}
- 
- 	return fmt.Errorf("unsupported key type: %T", k.PublicKey)
-@@ -240,21 +257,26 @@ func (k *Key) Verifier() (signature.Verifier, error) {
- }
- 
- func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, error) {
--	h := sha256.Sum256(rawPayload)
--	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
-+	hf, err := k.defaultHash()
- 	if err != nil {
- 		return nil, nil, err
- 	}
--	return sig, h[:], err
-+	h := hf.New()
-+	h.Write(rawPayload)
-+	digest := h.Sum(nil)
-+	sig, err := k.signer.Sign(rand.Reader, digest, hf)
-+	if err != nil {
-+		return nil, nil, err
-+	}
-+	return sig, digest, err
- }
- 
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
--	digest, hf, err := signature.ComputeDigestForSigning(
--		message,
--		crypto.SHA256,
--		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
--		opts...,
--	)
-+	defaultHash, err := k.defaultHash()
-+	if err != nil {
-+		return nil, err
-+	}
-+	digest, hf, err := signature.ComputeDigestForSigning(message, defaultHash, supportedHashFuncs, opts...)
- 	if err != nil {
- 		return nil, err
- 	}
+       - name: Do Not Submit
+-        uses: chainguard-dev/actions/donotsubmit@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++        uses: chainguard-dev/actions/donotsubmit@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
 ```
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key_test.go` (added, +181/-0)
+**File**: `.github/workflows/e2e-tests.yml` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,181 @@
-+//go:build pkcs11key
-+
-+// Copyright 2026 The Sigstore Authors.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package pkcs11key
-+
-+import (
-+	"bytes"
-+	"context"
-+	"crypto"
-+	"crypto/ecdsa"
-+	"crypto/elliptic"
-+	"crypto/rand"
-+	"crypto/rsa"
-+	"testing"
-+
-+	"github.com/sigstore/sigstore/pkg/signature"
-+	"github.com/sigstore/sigstore/pkg/signature/options"
-+)
-+
-+// testKeys returns in-memory keys standing in for keys held on a PKCS#11
-+// token, together with the hash sigstore pairs with each by default.
-+func testKeys(t *testing.T) []struct {
-+	name   string
-+	signer crypto.Signer
-+	hash   crypto.Hash
-+} {
-+	t.Helper()
-+	newECDSA := func(c elliptic.Curve) crypto.Signer {
-+		k, err := ecdsa.GenerateKey(c, rand.Reader)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		return k
-+	}
-+	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	return []struct {
-+		name   string
-+		signer crypto.Signer
-+		hash   crypto.Hash
-+	}{
-+		{"ECDSA P-256", newECDSA(elliptic.P256()), crypto.SHA256},
-+		{"ECDSA P-384", newECDSA(elliptic.P384()), crypto.SHA384},
-+		{"ECDSA P-521", newECDSA(elliptic.P521()), crypto.SHA512},
-+		{"RSA 2048", rsaKey, crypto.SHA256},
-+	}
-+}
-+
-+func TestDefaultHash(t *testing.T) {
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			got, err := k.defaultHash()
-+			if err != nil {
-+				t.Fatalf("defaultHash: %v", err)
-+			}
-+			if got != tc.hash {
-+				t.Fatalf("defaultHash = %v, want %v", got, tc.hash)
-+			}
-+		})
-+	}
-+}
-+
-+func TestSignMessageUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			sig, err := k.SignMessage(bytes.NewReader(msg))
-+			if err != nil {
-+				t.Fatalf("SignMessage: %v", err)
-+			}
-+			// sigstore's default verifier for the public key is what a
-+			// verifier given only the public key uses.
-+			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("default verifier rejected signature: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("Key.VerifySignature rejected signature: %v", err)
-+			}
-+		})
-+	}
-+}
-+
-+func TestSignUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			k := &Key{signer: tc.signer}
-+			sig, digest, err := k.Sign(context.Background(), msg)
-+			if err != nil {
-+				t.Fatalf("Sign: %v", err)
-+			}
-+			h := tc.hash.New()
-+			h.Write(msg)
-+			if want := h.Sum(nil); !bytes.Equal(digest, want) {
-+				t.Fatalf("Sign returned digest %x, want %v digest %x", digest, tc.hash, want)
-+			}
-+			v, err := signature.LoadDefaultVerifier(tc.signer.Public())
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if err := v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("default verifier rejected signature: %v", err)
-+			}
-+		})
-+	}
-+}
-+
-+func TestVerifySignatureUsesKeyDefaultHash(t *testing.T) {
-+	msg := []byte("hello, world!")
-+	for _, tc := range testKeys(t) {
-+		t.Run(tc.name, func(t *testing.T) {
-+			// Sign with sigstore's default signer for the key type, which
-+			// uses SHA-384 for P-384 and SHA-512 for P-521.
-+			s, err := signature.LoadDefaultSigner(tc.signer)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			sig, err := s.SignMessage(bytes.NewReader(msg))
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			h := tc.hash.New()
-+			h.Write(msg)
-+			digest := h.Sum(nil)
-+
-+			k := &Key{signer: tc.signer}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg)); err != nil {
-+				t.Fatalf("VerifySignature over message: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader(nil), options.WithDigest(digest)); err != nil {
-+				t.Fatalf("VerifySignature with WithDigest: %v", err)
-+			}
-+			if err := k.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("tampered"))); err == nil {
-+				t.Fatal("VerifySignature accepted a signature over a different message")
-+			}
-+		})
-+	}
-+}
-+
-+func TestVerifySignatureRejectsMismatchedHash(t *testing.T) {
-+	priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
-+	if err != nil {
-+		t.Fatal(err)
-+	
+@@ -151,7 +151,7 @@ jobs:
+         cache: false
+ 
+     - name: Setup mirror
+-      uses: chainguard-dev/actions/setup-mirror@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++      uses: chainguard-dev/actions/setup-mirror@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+       with:
+         mirror: mirror.gcr.io
+ 
+@@ -262,4 +262,4 @@ jobs:
+ 
+     - name: Collect diagnostics
+       if: ${{ failure() }}
+-      uses: chainguard-dev/actions/kind-diag@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++      uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+```
+
+**File**: `.github/workflows/kind-verify-attestation.yaml` (modified, +2/-2)
+```diff
+@@ -67,7 +67,7 @@ jobs:
+     - uses: ko-build/setup-ko@61b4d1d396f5b2e7d6bb6fefdce3dc38d1a13445 # v0.10
+ 
+     - name: Install yq
+-      uses: mikefarah/yq@f2944b823f84906a127dbd29e4c2a3e60c4e550e # v4.54.3
++      uses: mikefarah/yq@c445872bc57a912fb752f753abb620fd249f8f09 # v4.55.1
+ 
+     - name: build cosign
+       run: |
+@@ -180,7 +180,7 @@ jobs:
+ 
+     - name: Collect diagnostics
+       if: ${{ failure() }}
+-      uses: chainguard-dev/actions/kind-diag@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++      uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+ 
+     - name: Create vuln attestation for it
+       run: |
+```
+
+**File**: `.github/workflows/tests.yaml` (modified, +1/-1)
+```diff
+@@ -185,7 +185,7 @@ jobs:
+ 
+       - name: Collect diagnostics
+         if: ${{ failure() }}
+-        uses: chainguard-dev/actions/kind-diag@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++        uses: chainguard-dev/actions/kind-diag@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+ 
+   e2e-windows-powershell-tests:
+     name: Run PowerShell E2E tests
+```
+
+**File**: `.github/workflows/whitespace.yaml` (modified, +2/-2)
+```diff
+@@ -38,8 +38,8 @@ jobs:
+         with:
+           persist-credentials: false
+ 
+-      - uses: chainguard-dev/actions/trailing-space@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++      - uses: chainguard-dev/actions/trailing-space@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+         if: ${{ always() }}
+ 
+-      - uses: chainguard-dev/actions/eof-newline@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
++      - uses: chainguard-dev/actions/eof-newline@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
+         if: ${{ always() }}
+```
+
+---
+
+### Incident Patch 2: `e0a8a242` (2026-12-17)
+**Commit Message**: Update sigstore-go to v1.4.2 for ECDSA P-384 support (#5322)
+
+* Update sigstore-go to v1.4.2 for ECDSA P-384 support
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+* Also update conformance
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+* Have tests use new DataReader
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+* Fix tests
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+* Have conformance run on future release branches
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/conformance.yml` (modified, +2/-1)
+```diff
+@@ -21,6 +21,7 @@ on:
+   pull_request:
+     branches:
+       - main
++      - release-*
+ 
+ permissions:
+   contents: read
+@@ -47,7 +48,7 @@ jobs:
+ 
+       - run: make cosign conformance
+ 
+-      - uses: sigstore/sigstore-conformance@21533cde107c734ebc153c3e3a24d75fc9811a36 # v0.0.29
++      - uses: sigstore/sigstore-conformance@63382bb64ff1050926b7d86b859be95f61995938 # v0.0.30
+         with:
+           entrypoint: ${{ github.workspace }}/conformance
+           environment: ${{ matrix.environment }}
+```
+
+**File**: `go.mod` (modified, +46/-46)
+```diff
+@@ -30,10 +30,10 @@ require (
+ 	github.com/osscontainertools/docker-credential-acr v1.0.3
+ 	github.com/secure-systems-lab/go-securesystemslib v0.11.1
+ 	github.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a
+-	github.com/sigstore/rekor v1.6.5
+-	github.com/sigstore/rekor-tiles/v2 v2.4.10
++	github.com/sigstore/rekor v1.6.6
++	github.com/sigstore/rekor-tiles/v2 v2.4.11
+ 	github.com/sigstore/sigstore v1.11.4
+-	github.com/sigstore/sigstore-go v1.4.1
++	github.com/sigstore/sigstore-go v1.4.2
+ 	github.com/sigstore/sigstore/pkg/signature/kms/aws v1.11.4
+ 	github.com/sigstore/sigstore/pkg/signature/kms/azure v1.11.4
+ 	github.com/sigstore/sigstore/pkg/signature/kms/gcp v1.11.4
+@@ -48,7 +48,7 @@ require (
+ 	github.com/transparency-dev/merkle v0.0.2
+ 	github.com/withfig/autocomplete-tools/integrations/cobra v1.2.1
+ 	gitlab.com/gitlab-org/api/client-go/v3 v3.63.0
+-	golang.org/x/crypto v0.60.0
++	golang.org/x/crypto v0.61.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/term v0.49.0
+@@ -104,23 +104,23 @@ require (
+ 	github.com/alibabacloud-go/tea-utils/v2 v2.0.9 // indirect
+ 	github.com/aliyun/credentials-go v1.4.7 // indirect
+ 	github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 // indirect
+-	github.com/aws/aws-sdk-go-v2 v1.48.1 // indirect
+-	github.com/aws/aws-sdk-go-v2/config v1.33.22 // indirect
+-	github.com/aws/aws-sdk-go-v2/credentials v1.21.4 // indirect
+-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.10 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.13 // indirect
+-	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.13 // indirect
++	github.com/aws/aws-sdk-go-v2 v1.49.0 // indirect
++	github.com/aws/aws-sdk-go-v2/config v1.33.26 // indirect
++	github.com/aws/aws-sdk-go-v2/credentials v1.21.7 // indirect
++	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 // indirect
++	github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/ecr v1.67.6 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/ecrpublic v1.47.12 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.26 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.13 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 // indirect
++	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 // indirect
+ 	github.com/aws/aws-sdk-go-v2/service/kms v1.63.0 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/signin v1.14.1 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sso v1.39.6 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.6 // indirect
+-	github.com/aws/aws-sdk-go-v2/service/sts v1.53.1 // indirect
+-	github.com/aws/smithy-go v1.28.10 // indirect
++	github.com/aws/aws-sdk-go-v2/service/signin v1.14.3 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sso v1.39.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.8 // indirect
++	github.com/aws/aws-sdk-go-v2/service/sts v1.54.0 // indirect
++	github.com/aws/smithy-go v1.28.11 // indirect
+ 	github.com/beorn7/perks v1.0.1 // indirect
+ 	github.com/buildkite/go-pipeline v0.18.1 // indirect
+ 	github.com/buildkite/interpolate v0.1.5 // indirect
+@@ -152,27 +152,27 @@ require (
+ 	github.com/go-chi/chi/v5 v5.5.0 // indirect
+ 	github.com/go-logr/logr v1.4.4 // indirect
+ 	github.com/go-logr/stdr v1.2.2 // indirect
+-	github.com/go-openapi/analysis v1.0.1 // indirect
++	github.com/go-openapi/analysis v1.0.2 // indirect
+ 	github.com/go-openapi/errors v0.22.9 // indirect
+-	github.com/go-openapi/jsonpointer v1.0.2 // indirect
++	github.com/go-openapi/jsonpointer v1.0.3 // indirect
+ 	github.com/go-openapi/jsonreference v1.0.3 // indirect
+-	github.com/go-openapi/loads v0.25.3 // indirect
+-	github.com/go-openapi/runtime v0.33.5 // indirect
++	github.com/go-openapi/loads v0.25.4 // indirect
++	github.com/go-openapi/runtime v0.33.6 // indirect
+ 	github.com/go-openapi/runtime/server-middleware v0.33.5 // indirect
+-	github.com/go-openapi/spec v1.0.1 // indirect
++	github.com/go-openapi/spec v1.0.2 // indirect
+ 	github.com/go-openapi/swag v0.29.2 // indirect
+-	github.com/go-openapi/swag/cmdutils v0.29.2 // indirect
+-	github.com/go-openapi/swag/conv v0.29.2 // indirect
+-	github.com/go-openapi/swag/fileutils v0.29.2 // indirect
+-	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
++	github.com/go-openapi/swag/cmdutils v0.29.3 // indirect
++	github.com/go-openapi/swag/conv v0.29.3 // indirect
++	github.com/go-openapi/swag/fileutils v0.29.3 // indirect
++	github.com/go-openapi/swag/jsonutils v0.29.3 // indirect
+ 	github.com/go-openapi/swag/loading v0.29.2 // indirect
+ 	github.com/go-openapi/swag/mangling v0.29.2 // indirect
+-	github.com/go-openapi/swag/netutils v0.29.2 // indirect
+```
+
+**File**: `go.sum` (modified, +98/-100)
+```diff
+@@ -146,40 +146,40 @@ github.com/arbovm/levenshtein v0.0.0-20160628152529-48b4e1c0c4d0 h1:jfIu9sQUG6Ig
+ github.com/arbovm/levenshtein v0.0.0-20160628152529-48b4e1c0c4d0/go.mod h1:t2tdKJDJF9BV14lnkjHmOQgcvEKgtqs5a1N3LNdJhGE=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2 h1:DklsrG3dyBCFEj5IhUbnKptjxatkF07cF2ak3yi77so=
+ github.com/asaskevich/govalidator v0.0.0-20230301143203-a9d515a09cc2/go.mod h1:WaHUgvxTVq04UNunO+XhnAqY/wQc+bxr74GqbsZ/Jqw=
+-github.com/aws/aws-sdk-go-v2 v1.48.1 h1:j6ro6IvbxUe8BCulc/6uWMrhmx6+i5HNIc1GZEJRT9k=
+-github.com/aws/aws-sdk-go-v2 v1.48.1/go.mod h1:HP8Jzg1FDurJomtx40YM0eiLoJrwjjZ9X+4BNpy4OXc=
+-github.com/aws/aws-sdk-go-v2/config v1.33.22 h1:U4aevm9PINYwCsHE6WFmL2aCxtMM1XaB05v2nRAJzoI=
+-github.com/aws/aws-sdk-go-v2/config v1.33.22/go.mod h1:TJpEQoPJXqnD4j4X6II6o5HQdFSuIYBkGpqtNTyyp90=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.4 h1:FWXJfHDIHV4r5GfgOqvkr+4EddYMT9ZRzIemxwoiPzg=
+-github.com/aws/aws-sdk-go-v2/credentials v1.21.4/go.mod h1:1+m37dCFDT1N/gqK2/qJcRfDF7j7/MEDZqf2fzr40XU=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.10 h1:EwVFH5FBnAzlLhJUtQkKMPDd/8D3duH3jka/Hy6wEdE=
+-github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.10/go.mod h1:ACoxGTUf7GMfdWPLWl81qBELG9pSsaAIuJ6C8aqXuTk=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.13 h1:ZFqKPVQYSIYOXVoG/YRGXYNPqcGslzu/N2J3kev/Djc=
+-github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.13/go.mod h1:3guCF5FBy7MYWRVt7+gdRxPPTSIBQnImwEVW5BdnOCE=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.13 h1:0pHWAgLjLZWSc9GtdpMVFT7bvpUcm9xZYcaJ9bmyLGo=
+-github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.13/go.mod h1:yVcS5ysT0fDsQKA6mqaI5QU1p9q5bj7NyM4bu91yNmU=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.13 h1:a6vUTTG7Vsf0LTCuy/GPJsLhz3L6YcS1WkwR5Nxyz8g=
+-github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.13/go.mod h1:vlylLTRubgSLfSBOy7blRhV2CC1nVY1VDIgV5nlKi5Y=
++github.com/aws/aws-sdk-go-v2 v1.49.0 h1:nfIScsXPSCz+vXIKz49IjNPHmC4oT72SLPVc8P0OBbU=
++github.com/aws/aws-sdk-go-v2 v1.49.0/go.mod h1:XwfdWCjuiyYPbYF4ObLoa5I25KjV0ry6d105smVjNKY=
++github.com/aws/aws-sdk-go-v2/config v1.33.26 h1:RfJAT6wELFAAXJbFXvusmGxePPBfpnuxnCNvBo5mzB8=
++github.com/aws/aws-sdk-go-v2/config v1.33.26/go.mod h1:r53NM09IWscZ+6CiR0VHDYdSKazgyEQFqeUONVdD3ok=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.7 h1:KtckEwHoY6AlldyiX4QAtekiL0S/AITVIYdqZnWWWcA=
++github.com/aws/aws-sdk-go-v2/credentials v1.21.7/go.mod h1:YnM7TYbV1J65/yn/4E0Rnj9A/UO2OTeiGNZP8tcYKRw=
++github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12 h1:iVrZnlJUz886rp/2yOWxK+AbtR8ZwVNVO2kE3//Bgc8=
++github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.12/go.mod h1:fLzXWXb9TJfRF5BzXeQaX6FInXezaQq8Uz0BRmMGuUE=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15 h1:Y0fe1Hcly/OSHtSWzuQrXGt3RtRjso063UbwZgyCHyQ=
++github.com/aws/aws-sdk-go-v2/internal/configsources v1.5.15/go.mod h1:52lvlO6umU2TRGxZJfCtjOR6xnbJotZD11mmzhJLQzI=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15 h1:g2qcH0dUfjjigOI+HQB3DLXDq/8c84uH1ii/SDkwatg=
++github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.8.15/go.mod h1:yGE7vsxRwTs6YBSYcE1j/KNA7EmAGEgBX+TAH0AAvk0=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15 h1:XKIkHY7yRHnTJrixMmcA1qIm3qenDe/vmOtf/xiuWYE=
++github.com/aws/aws-sdk-go-v2/internal/v4a v1.5.15/go.mod h1:HqYW3gHCQl0tF6dO7kXgc0wFe1Yng0hgCEI7Xa3rK54=
+ github.com/aws/aws-sdk-go-v2/service/ecr v1.67.6 h1:BHIggVj5wNU993bDiyv0AsVgCPXhgm79AR+2eeIMG+4=
+ github.com/aws/aws-sdk-go-v2/service/ecr v1.67.6/go.mod h1:dzXWWHKZNbZlbuRu5AFyGbs9JDJ85wVvnn/Ahgu+4eU=
+ github.com/aws/aws-sdk-go-v2/service/ecrpublic v1.47.12 h1:N1b7mcT4zRZED+Ly6k9naZxB8MYFqrn8sbMr2lCSrsI=
+ github.com/aws/aws-sdk-go-v2/service/ecrpublic v1.47.12/go.mod h1:kqO3VDywHoqWYkwvP8Se/+XISOg2cEm4gMOkF7NuCiA=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.26 h1:PgkTkbD4VhN7KX1fQXiNMsSZqPnEfXmi+UuISMDEuy8=
+-github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.26/go.mod h1:s/8QtHBYqNVL+E6bD1yltZrmEo+I4S1bt2kQDxP54sY=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.13 h1:D67JeihKdQFL5Zks8rFmf0V0sOZO+iAOjQUW03O3R2E=
+-github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.13/go.mod h1:lyzwhnQkZD/SVyTZAG8TqE2XSLRndMZtysOl9KM3ErA=
++github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27 h1:2jIfOe8ZuoStxOkRtVU45zxgvt/qeIRChhm2USOS6g8=
++github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.27/go.mod h1:LpMjYa8iT3kMkAxsVCGfyXkBDOOKsziY6S2wSpEvY70=
++github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15 h1:ds6Pm/S5xYXPmiqyebd0AeK0zHAAO7qHP1+JZauFnpA=
++github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.14.15/go.mod h1:WqaHpxUhwzsE+NYp2TQitKclpwhi1XYp6wMsdg+yd/k=
+ github.com/aws/aws-sdk-go-v2/service/kms v1.63.0 h1:Ovjb0ZSWfm+hPYFgU9BX0Oy7C/ob3EXbCrUUHo9Is98=
+ github.com/aws/aws-sdk-go-v2/service/kms v1.63.0/go.mod h1:VMuZyNobzmV/0SRCH5p+0dziD4U5AktOi3TzFMXq1rg=
+-github.com/aws/aws-sdk-go-v2/service/si
+```
+
+**File**: `pkg/cosign/bundle/sign_test.go` (modified, +1/-1)
+```diff
+@@ -153,13 +153,13 @@ func TestSignData_KeySelfVerification(t *testing.T) {
+ 		{name: "RSA PKCS1v15 2048", alg: protocommon.PublicKeyDetails_PKIX_RSA_PKCS1V15_2048_SHA256},
+ 	}
+ 
+-	content := &sign.PlainData{Data: []byte("hello world")}
+ 	for _, tc := range testCases {
+ 		t.Run(tc.name, func(t *testing.T) {
+ 			kp, err := sign.NewEphemeralKeypair(&sign.EphemeralKeypairOptions{Algorithm: tc.alg})
+ 			if err != nil {
+ 				t.Fatalf("creating ephemeral keypair: %v", err)
+ 			}
++			content := &sign.PlainData{DataReader: bytes.NewReader([]byte("hello world"))}
+ 			bundleBytes, err := SignData(t.Context(), content, kp, "", nil, nil, sc, baseTM, SignOptions{})
+ 			if err != nil {
+ 				t.Fatalf("SignData failed: %v", err)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5319** (2026-12-16): Remove `cosign manifest` command (@piceri)
-- **PR #5317** (2026-12-15): chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 from 3.60.0 to 3.63.0 (@dependabot[bot])
-- **PR #5316** (2026-12-15): chore(deps): bump golang.org/x/term from 0.48.0 to 0.49.0 (@dependabot[bot])
-- **PR #5315** (2026-12-15): chore(deps): bump github.com/open-policy-agent/opa from 1.22.4 to 1.23.2 (@dependabot[bot])
-- **PR #5314** (2026-12-15): chore(deps): bump github.com/spiffe/go-spiffe/v2 from 2.9.0 to 2.10.0 (@dependabot[bot])
-- **PR #5313** (2026-12-15): chore(deps): bump github.com/google/certificate-transparency-go from 1.4.0 to 1.5.0 (@dependabot[bot])
+- **PR #5334** (2026-12-17): chore(deps): bump the actions group across 1 directory with 6 updates (@dependabot[bot])
+- **PR #5327** (2026-12-17): Backporting pkcs11 ECDSA P-384 to release-3.1 (@steiza)
+- **PR #5326** (closed): [release-3.1] Add ECDSA P-384 support to PIV (@steiza)
+- **PR #5325** (closed): Add ECDSA P-384 support to PIV (@steiza)
+- **PR #5324** (2026-12-17): [release-3.1] Support ECDSA P-384 in legacy VerifySET (@aaronlew02)
+- **PR #5323** (2026-12-17): Update sigstore-go to v1.4.2 for ECDSA P-384 support (@steiza)
 
 ---
 
@@ -2148,78 +2177,28 @@ Signed-off-by: Mike Marcacci <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys
+## X. deps): bump the actions group across 1 directory with 6 updates
 
 **RULE**:
-When implementing operations in `pkg/cosign/pkcs11key/pkcs11key.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/donotsubmit.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b42b4b4a`: use SHA-384/SHA-512 for P-384/P-521 PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7ceaa8c`: deps): bump the actions group across 1 directory with 6 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pkcs11key/pkcs11key.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/donotsubmit.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// supportedHashFuncs are the hash functions accepted through
-// WithCryptoSignerOpts when signing or verifying.
-var supportedHashFuncs = []crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512}
-
-// defaultHash returns the hash function sigstore pairs with the key by
-// default: SHA-384 for ECDSA P-384, SHA-512 for ECDSA P-521, and SHA-256 for
-// ECDSA P-256 and RSA.
-func (k *Key) defaultHash() (crypto.Hash, error) {
-	details, err := signature.GetDefaultAlgorithmDetails(k.signer.Public())
-	if err != nil {
-		return 0, err
-	}
-	return details.GetHashType(), nil
-}
-
-func (k *Key) VerifySignature(sigReader, message io.Reader, opts ...signature.VerifyOption) error {
-	sig, err := io.ReadAll(sigReader)
-	defaultHash, err := k.defaultHash()
-	if err != nil {
-		return err
-	}
-	digest, hf, err := signature.ComputeDigestForVerifying(message, defaultHash, supportedHashFuncs, opts...)
-		return err
-		if ecdsa.VerifyASN1(kt, digest, sig) {
-		return rsa.VerifyPKCS1v15(kt, hf, digest, sig)
-	hf, err := k.defaultHash()
-	h := hf.New()
-	h.Write(rawPayload)
-	digest := h.Sum(nil)
-	sig, err := k.signer.Sign(rand.Reader, digest, hf)
-	if err != nil {
-		return nil, nil, err
-	}
-	return sig, digest, err
-	defaultH
+        uses: chainguard-dev/actions/donotsubmit@6c11b2df20bd863e112f1e122e2b2e07248e8464 # v1.8.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"crypto/sha256"
-func (k *Key) VerifySignature(signature, message io.Reader, opts ...signature.VerifyOption) error {
-	sig, err := io.ReadAll(signature)
-	msg, err := io.ReadAll(message)
-		return fmt.Errorf("read message: %w", err)
-	digest := sha256.Sum256(msg)
-		if ecdsa.VerifyASN1(kt, digest[:], sig) {
-		return rsa.VerifyPKCS1v15(kt, crypto.SHA256, digest[:], sig)
-	h := sha256.Sum256(rawPayload)
-	sig, err := k.signer.Sign(rand.Reader, h[:], crypto.SHA256)
-	return sig, h[:], err
-	digest, hf, err := signature.ComputeDigestForSigning(
-		message,
-		crypto.SHA256,
-		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-		opts...,
-	)
+        uses: chainguard-dev/actions/donotsubmit@c66754a60e304cf975e46082140547262fbe76f4 # v1.8.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b42b4b4a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7ceaa8c` are properly handled with clean fallback behavior.

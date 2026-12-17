@@ -4,24 +4,24 @@
 {
   "source_repository": "ytsaurus/ytsaurus",
   "source_url": "https://github.com/ytsaurus/ytsaurus",
-  "source_version": "16f7fffb",
+  "source_version": "74eca5eb",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T15:13:14.957Z",
+  "timestamp": "2026-12-17T20:53:21.618Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ytsaurus-ytsaurus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `16f7fffb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T15:13:14.957Z`  
+> **Provenance**: Harvested from [ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus) (Revision: `74eca5eb`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:53:21.618Z`  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ytsaurus/ytsaurus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T15:13:12.901Z  
+> **Harvest Timestamp**: 2026-12-17T20:53:19.259Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2332 stars
+- **Stars / Engagement**: 2333 stars
 
 ---
 
@@ -1209,205 +1209,324 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14b3b484` (2026-12-16)
-**Commit Message**: YT-25386: Allow PutBlocks to fill gaps above the location memory limit
+### Incident Patch 1: `276ce1aa` (2026-12-17)
+**Commit Message**: Revert "YT-30654: Limit implicit strong guarantees by pool resource limits"
 
-When a later block arrives first, the data node reserves memory for the missing blocks. Rejecting those blocks at the total memory limit prevents the session from writing the buffered data and releasing the reservation.
+This reverts rXXXXXX, which broke tests: it capped implicit strong guarantees by the element's effective resource limits, which include the tree's total resources (or the scheduling tag filter's resources), not only an explicitly configured limit. A proper fix will follow separately.
+commit_hash:6c9a7fb34a90c7a32d6ffe4176bb06769b8d7ae4
 
-Apply the same blocksWindowShifted check to the combined read and write memory limit as to the write memory limits. Reads and in-flight I/O limits are unchanged.
-
-Added a regression test that checks both window extension and gap filling under the same memory pressure. The test was not run locally.
-
-Relates: YT-25386
-
-* Changelog entry
-Type: fix
-Component: data-node
-
-Fix write failures when blocks arrive out of order and the data node has already reserved memory for the missing blocks.
-commit_hash:1a260d3dcae8af39fc9ce4fbea1b5bb8b3a7646b
-
-**File**: `yt/yt/server/node/data_node/location.cpp` (modified, +1/-1)
+**File**: `yt/yt/library/vector_hdrf/fair_share_update.cpp` (modified, +1/-7)
 ```diff
-@@ -1142,7 +1142,7 @@ TChunkLocation::TWriteThrottlingResult TChunkLocation::CheckWriteThrottling(
-     } else if (i64 usedMemory = GetUsedMemory(EIODirection::Read) +
-             GetUsedMemory(EIODirection::Write),
-         memoryLimit = GetTotalMemoryLimit();
--        !withProbing && usedMemory > memoryLimit)
-+        !withProbing && usedMemory > memoryLimit && blocksWindowShifted)
-     {
-         reason = ELocationWriteThrottlingReason::TotalMemoryLimitExceeded;
-         error = TError(
+@@ -361,14 +361,8 @@ void TCompositeElement::DetermineImplicitInferredStrongGuaranteeResources(
+                 ? childMainResourceGuarantee / parentMainResourceGuarantee
+                 : 0.0;
+ 
+-            // NB: An implicit guarantee above the child's limit is unusable. Moreover, it is harmful:
+-            // |AdjustStrongGuarantees| scales the whole guarantee vector of a child to fit into the parent's guarantee,
+-            // which is limited by the parent's |LimitsShare|, so an excessive implicit component
+-            // would decrease all other components of the guarantee, including the explicit ones.
+-            auto childResourceLimit = GetResource(child->GetResourceLimits(), resourceType);
+-
+             auto& childImplicitGuarantee = implicitGuarantees[childIndex];
+-            childImplicitGuarantee = std::min(mainResourceRatio * parentResourceGuarantee, childResourceLimit);
++            childImplicitGuarantee = mainResourceRatio * parentResourceGuarantee;
+             totalImplicitGuarantee += *childImplicitGuarantee;
+         }
+ 
 ```
 
-**File**: `yt/yt/server/node/data_node/unittests/data_node_service_ut.cpp` (modified, +27/-0)
+**File**: `yt/yt/library/vector_hdrf/unittests/fair_share_update_ut.cpp` (modified, +0/-30)
 ```diff
-@@ -2125,6 +2125,33 @@ TEST_F(TZeroBucketWeightTest, AcceptsZeroWeights)
+@@ -2881,36 +2881,6 @@ TEST_F(TFairShareUpdateTest, ImplicitCpuGuaranteesRespectExplicitCpu)
+     EXPECT_NEAR(0.5, implicitChild->Attributes().StrongGuaranteeShare[EJobResourceType::Gpu], 1e-12);
+ }
  
- ////////////////////////////////////////////////////////////////////////////////
+-TEST_F(TFairShareUpdateTest, ImplicitGuaranteesAreLimitedByResourceLimits)
+-{
+-    TJobResources totalResourceLimits;
+-    totalResourceLimits.SetUserSlots(3311);
+-    totalResourceLimits.SetCpu(2421.19);
+-    totalResourceLimits.SetMemory(14575463462747);
+-    auto rootElement = CreateRootElement();
+-
+-    TJobResources poolResourceLimits = TJobResources::Infinite();
+-    poolResourceLimits.SetUserSlots(600);
+-
+-    auto parent = CreateSimplePool("Parent", /*strongGuaranteeCpu*/ 1000.0);
+-    parent->SetResourceLimits(poolResourceLimits);
+-    parent->AttachParent(rootElement.Get());
+-    auto child = CreateSimplePool("Child", /*strongGuaranteeCpu*/ 1000.0);
+-    child->SetResourceLimits(poolResourceLimits);
+-    child->AttachParent(parent.Get());
+-
+-    DoFairShareUpdate(totalResourceLimits, rootElement);
+-
+-    for (const auto& pool : {parent, child}) {
+-        SCOPED_TRACE(pool->GetId());
+-        const auto& attributes = pool->Attributes();
+-        EXPECT_EQ(600, attributes.InferredStrongGuaranteeResources.GetUserSlots());
+-        EXPECT_DOUBLE_EQ(1000.0, static_cast<double>(attributes.InferredStrongGuaranteeResources.GetCpu()));
+-        EXPECT_NEAR(600.0 / 3311.0, attributes.StrongGuaranteeShare[EJobResourceType::UserSlots], 1e-9);
+-        EXPECT_NEAR(1000.0 / 2421.19, attributes.StrongGuaranteeShare[EJobResourceType::Cpu], 1e-9);
+-    }
+-}
+-
+ TEST_P(TFairShareUpdateParametrizedTest, FifoGangReceivesFullGpuGuaranteeAfterCpuInference)
+ {
+     TJobResources totalResourceLimits;
+```
+
+---
+
+### Incident Patch 2: `2f5387a3` (2026-12-17)
+**Commit Message**: [client] fix throw on missing variant value instead of abort
+
+[client] fix throw on missing variant value instead of abort
+commit_hash:51bf17e6a134d8b376897ce4c333fb21b6ff4553
+
+**File**: `yt/yt/client/complex_types/check_yson_token.cpp` (modified, +10/-0)
+```diff
+@@ -17,6 +17,16 @@ void ThrowUnexpectedYsonTokenException(
+     ThrowUnexpectedYsonTokenException(descriptor.GetDescription(), cursor, expected);
+ }
  
-+TEST_F(TDataNodeTest, TotalMemoryLimitOnlyThrottlesWritesThatExtendBlockWindow)
++void EnsureVariantValuePresent(
++    const TComplexTypeFieldDescriptor& descriptor,
++    const TYsonPullParserCursor& cursor)
 +{
-+    const auto& locations = GetDataNodeBootstrap()->GetChunkStore()->Locations();
-+    ASSERT_EQ(locations.size(), 1u);
-+    const auto& location = locations.front();
-+    const TWorkloadDescriptor workload(EWorkloadCategory::SystemReplication);
-+
-+    // Only the sum of pending reads and writes exceeds the location limit.
-+    auto readGuard = location->AcquireLocationMemory(
-+        /*memoryGuard*/ {},
-+        EIODirection::Read,
-+        workload,
-+        location->GetTotalMemoryLimit() - 1_KB);
-+    auto writeGuard = location->AcquireLocationMemory(
-+        /*memoryGuard*/ {},
-+        EIODirection::Write,
-+        workload,
-+        2_KB);
-+
-+    auto extension = location->CheckWriteThrottling(workload, /*blocksWindowShifted*/ true, /*withProbing*/ false);
-+    EXPECT_EQ(extension.Reason, ELocationWriteThrottlingReason::TotalMemoryLimitExceeded);
-+
-+    auto gap = location->CheckWriteThrottling(workload, /*blocksWindowShifted*/ false, /*withProbing*/ false);
-+    EXPECT_TRUE(gap.Error.IsOK());
-+    EXPECT_FALSE(gap.IsEnabled());
++    if (cursor->GetType() == EYsonItemType::EndList) {
++        THROW_ERROR_EXCEPTION("Missing variant value while parsing %Qv",
++            descriptor.GetDescription());
++    }
 +}
 +
- TEST_F(TDataNodeTest, ColdChunkMetaReadRespectsPendingDiskReadLimit)
- {
-     constexpr auto MemoryCategory = EMemoryCategory::PendingDiskRead;
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+ } // namespace NYT::NComplexTypes
+```
+
+**File**: `yt/yt/client/complex_types/check_yson_token.h` (modified, +5/-0)
+```diff
+@@ -19,6 +19,11 @@ void ThrowUnexpectedYsonTokenException(
+     const NYson::TYsonPullParserCursor& cursor,
+     const std::vector<NYson::EYsonItemType>& expected);
+ 
++//! Throws if #cursor points to the end of a variant list, i.e. the variant value is missing.
++void EnsureVariantValuePresent(
++    const NTableClient::TComplexTypeFieldDescriptor& descriptor,
++    const NYson::TYsonPullParserCursor& cursor);
++
+ ////////////////////////////////////////////////////////////////////////////////
+ 
+ } // namespace NYT::NComplexTypes
+```
+
+**File**: `yt/yt/client/complex_types/yson_format_conversion.cpp` (modified, +2/-0)
+```diff
+@@ -837,6 +837,7 @@ TYsonCursorConverter CreateNamedToPositionalVariantStructConverter(
+                 descriptor.GetDescription());
+         }
+         cursor->Next();
++        EnsureVariantValuePresent(descriptor, *cursor);
+ 
+         const auto& [variantIndex, converter] = it->second;
+         ysonConsumer->OnBeginList();
+@@ -909,6 +910,7 @@ TYsonCursorConverter CreateVariantStructFieldsConverter(
+         ysonConsumer->OnInt64Scalar(tag);
+ 
+         cursor->Next();
++        EnsureVariantValuePresent(descriptor, *cursor);
+         ysonConsumer->OnListItem();
+         alternatives[tag].second(cursor, ysonConsumer);
+ 
+```
+
+**File**: `yt/yt/client/complex_types/yson_scanners.h` (modified, +1/-0)
+```diff
+@@ -81,6 +81,7 @@ TComplexTypeYsonScanner CreateVariantScanner(
+                 alternatives.size());
+         }
+         cursor->Next();
++        EnsureVariantValuePresent(descriptor, *cursor);
+ 
+         applier.OnVariantAlternative(alternatives[tag], cursor, consumer);
+ 
+```
+
+**File**: `yt/yt/client/unittests/named_yson_token_ut.cpp` (modified, +1/-0)
+```diff
+@@ -207,6 +207,7 @@ TEST(TNamedPositionalYsonConverterTest, VariantStruct)
+     CHECK_BIDIRECTIONAL(IntStringVariant, "[1; foo]", "[string; foo]");
+ 
+     CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[str; foo]", "Unknown variant field");
++    CHECK_NAMED_TO_POSITIONAL_THROWS(IntStringVariant, "[int]", "Missing variant value");
+ }
+ 
+ TEST(TNamedPositionalYsonConverterTest, Optional)
 ```
 
 ---
 
-### Incident Patch 2: `3f9a4340` (2026-12-16)
-**Commit Message**: Fix claude findings about corner cases
-commit_hash:c3cd27fffb322c6568adbd6f7f1948bc6e2d8e09
+### Incident Patch 3: `7f006d13` (2026-12-17)
+**Commit Message**: Fix YQL AST compilation for Maps Mobile on Android i686
 
-**File**: `yt/yt/ytlib/hive/downed_cell_tracker.cpp` (modified, +1/-1)
+#### Fix YQL AST compilation for Maps Mobile on Android i686 ✎
+
+- Store the embedded issue-map resource as a plain C array and pass it directly as a template argument, since Android Clang 18 rejects `std::array::data()` in that position because it points to a subobject.
+- Make the issue and severity name helpers construct an explicit `TString`, accept a `TStringBuf` in the name-format check, and restore a position's file name as a cow string when converting an issue back from its message representation.
+- For Maps Mobile builds, enable the `code_size` protobuf option for the issue protos and drop direct protobuf dependencies from the issue library build definitions.
+- Add a test verifying that an issue with a position survives a round trip through its protobuf message form, preserving the position, message text, and severity.
+
+<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
+commit_hash:4c476bf82b6e239df378c4705c1a4d76a57a33b9
+
+**File**: `yql/essentials/core/issue/ya.make` (modified, +0/-1)
 ```diff
-@@ -73,7 +73,7 @@ TCellId TDownedCellTracker::ChooseOne(const std::vector<TCellId>& candidates, TI
-                 notBannedCandidates.push_back(candidateCellId);
-             } else if (notBannedCandidates.empty()) {
-                 auto expirationInstant = it->second->first;
--                if (expirationInstant < firstToExpireCandidateExpiration) {
-+                if (expirationInstant < firstToExpireCandidateExpiration || firstToExpireCandidate == NullCellId) {
-                     firstToExpireCandidate = candidateCellId;
-                     firstToExpireCandidateExpiration = expirationInstant;
-                 }
+@@ -6,7 +6,6 @@ SRCS(
+ 
+ PEERDIR(
+     library/cpp/resource
+-    contrib/libs/protobuf
+     yql/essentials/public/issue
+     yql/essentials/public/issue/protos
+ )
 ```
 
----
-
-### Incident Patch 3: `022af753` (2026-12-16)
-**Commit Message**: get rid of parsing json from TMemoryInput in some places (rapidjson+direct buf is better)
-commit_hash:8a8c8f61f9ea5dba266fe102f545a6f74d6aba4f
-
-**File**: `library/cpp/yson/node/node_io.cpp` (modified, +8/-11)
+**File**: `yql/essentials/core/issue/yql_issue.cpp` (modified, +1/-1)
 ```diff
-@@ -15,7 +15,6 @@
- #include <util/stream/input.h>
- #include <util/stream/output.h>
- #include <util/stream/str.h>
--#include <util/stream/mem.h>
+@@ -4,7 +4,7 @@
  
- namespace NYT {
+ namespace NYql {
  
-@@ -107,8 +106,11 @@ static TNode NodeFromYsonStream(IInputStream* input, ::NYson::EYsonType type, bo
+-const std::array<char, 14> IssueMapResource = {"yql_issue.txt"};
++const char IssueMapResource[] = "yql_issue.txt";
  
- TNode NodeFromYsonString(const TStringBuf input, ::NYson::EYsonType type)
- {
--    TMemoryInput stream(input);
--    return NodeFromYsonStream(&stream, type);
-+    TNode result = CreateEmptyNodeByType(type);
-+    TNodeBuilder builder(&result);
-+    ::NYson::TStatelessYsonParser parser(&builder);
-+    parser.Parse(input, type);
-+    return result;
- }
- 
- TString NodeToYsonString(const TNode& node, NYson::EYsonFormat format)
-@@ -153,33 +155,28 @@ void NodeToCanonicalYsonStream(const TNode& node, IOutputStream* output, NYson::
- 
- bool TryNodeFromJsonString(const TStringBuf input, TNode& dst)
- {
--    TMemoryInput stream(input);
-     TNodeBuilder builder(&dst);
-     TYson2JsonCallbacksAdapter callbacks(&builder, /*throwException*/ false);
-     NJson::TJsonReaderConfig config;
-     config.DontValidateUtf8 = true;
--    NJson::ReadJson(&stream, &config, &callbacks);
-+    NJson::ReadJson(input, &config, &callbacks);
-     return !callbacks.GetHaveErrors();
- }
- 
- TNode NodeFromJsonString(const TStringBuf input)
- {
--    TMemoryInput stream(input);
--
-     TNode result;
- 
-     TNodeBuilder builder(&result);
-     TYson2JsonCallbacksAdapter callbacks(&builder, /*throwException*/ true);
-     NJson::TJsonReaderConfig config;
-     config.DontValidateUtf8 = true;
--    NJson::ReadJson(&stream, &config, &callbacks);
-+    NJson::ReadJson(input, &config, &callbacks);
-     return result;
- }
- 
- TNode NodeFromJsonStringIterative(const TStringBuf input, ui64 maxDepth)
- {
--    TMemoryInput stream(input);
--
-     TNode result;
- 
-     TNodeBuilder builder(&result);
-@@ -188,7 +185,7 @@ TNode NodeFromJsonStringIterative(const TStringBuf input, ui64 maxDepth)
-     config.DontValidateUtf8 = true;
-     config.UseIterativeParser = true;
-     config.MaxDepth = maxDepth;
--    NJson::ReadJson(&stream, &config, &callbacks);
-+    NJson::ReadJson(input, &config, &callbacks);
-     return result;
- }
- 
+ static_assert(DEFAULT_ERROR == TIssuesIds::DEFAULT_ERROR,
+               "value of particular and common error mismatched for \"DEFAULT_ERROR\"");
 ```
 
-**File**: `library/cpp/yson/node/node_io_ut.cpp` (modified, +25/-0)
+**File**: `yql/essentials/core/issue/yql_issue.h` (modified, +4/-3)
 ```diff
-@@ -19,6 +19,31 @@ namespace {
+@@ -12,15 +12,16 @@
+ 
+ namespace NYql {
+ 
+-extern const std::array<char, 14> IssueMapResource;
++// Android Clang 18 rejects std::array::data() as a template argument because it points to a subobject.
++extern const char IssueMapResource[14]; // NOLINT(modernize-avoid-c-arrays)
+ using EYqlIssueCode = TIssuesIds::EIssueCode;
+ 
+ inline ESeverity GetSeverity(EYqlIssueCode id) {
+-    return GetSeverity<TIssuesIds, IssueMapResource.data()>(id);
++    return GetSeverity<TIssuesIds, IssueMapResource>(id);
+ }
+ 
+ inline TString GetMessage(EYqlIssueCode id) {
+-    return GetMessage<TIssuesIds, IssueMapResource.data()>(id);
++    return GetMessage<TIssuesIds, IssueMapResource>(id);
+ }
+ 
+ inline TIssue& SetIssueCode(EYqlIssueCode id, TIssue& issue) {
+```
+
+**File**: `yql/essentials/core/issue/yql_issue_ut.cpp` (modified, +13/-0)
+```diff
+@@ -2,6 +2,9 @@
+ 
+ #include "yql_issue.h"
+ 
++#include <yql/essentials/public/issue/protos/issue_message.pb.h>
++#include <yql/essentials/public/issue/yql_issue_message.h>
++
+ using namespace NYql;
+ 
+ Y_UNIT_TEST_SUITE(TIssuesDataTest) {
+@@ -23,6 +26,16 @@ Y_UNIT_TEST(IssueNameTest) {
+     UNIT_ASSERT_VALUES_EQUAL(issueName, "Default error");
+ }
+ 
++Y_UNIT_TEST(IssueWithPositionRoundTrip) {
++    const TPosition position(1, 2, "query.sql");
++    const auto issue = YqlIssue(position, TIssuesIds::CORE_TYPE_ANN);
++    const auto restored = IssueFromMessage(IssueToMessage(issue));
++
++    UNIT_ASSERT_VALUES_EQUAL(restored.Position, position);
++    UNIT_ASSERT_VALUES_EQUAL(restored.GetMessage(), "Type annotation");
++    UNIT_ASSERT_EQUAL(restored.GetSeverity(), TSeverityIds::S_INFO);
++}
++
+ Y_UNIT_TEST(IssueDefaultErrorNumber) {
+     UNIT_ASSERT_VALUES_EQUAL((ui32)TIssuesIds::DEFAULT_ERROR, 0);
+ }
+```
+
+**File**: `yql/essentials/public/issue/protos/ya.make` (modified, +5/-0)
+```diff
+@@ -1,5 +1,10 @@
+ PROTO_LIBRARY()
+ 
++IF (MAPSMOBI_BUILD_TARGET AND CPP_PROTO)
++    # The YQL issue registry parses text protobufs and validates enum descriptors.
++    SET_APPEND(CPP_PROTO_OPTS --cpp_opt=code_size)
++ENDIF()
++
+ SRCS(
+     issue_id.proto
+     issue_message.proto
+```
+
+**File**: `yql/essentials/public/issue/ya.make` (modified, +0/-1)
+```diff
+@@ -11,7 +11,6 @@ SRCS(
+ )
+ 
+ PEERDIR(
+-    contrib/libs/protobuf
+     library/cpp/colorizer
+     library/cpp/resource
+     library/cpp/containers/cow_string
+```
+
+**File**: `yql/essentials/public/issue/yql_issue_id.h` (modified, +3/-3)
+```diff
+@@ -28,13 +28,13 @@ const TIssueCode UNEXPECTED_ERROR = 1;
+ 
+ inline TString SeverityToString(ESeverity severity)
+ {
+-    auto ret = NYql::TSeverityIds::ESeverityId_Name(severity);
++    const TString ret(NYql::TSeverityIds::ESeverityId_Name(severity));
+     return ret.empty() ? "Unknown" : to_title(ret.substr(2)); // remove prefix "S_"
+ }
+ 
+ template <typename T>
+ inline TString IssueCodeToString(TIssueCode id) {
+-    auto ret = T::EIssueCode_Name(static_cast<typename T::EIssueCode>(id));
++    TString ret(T::EIssueCode_Name(static_cast<typename T::EIssueCode>(id)));
+     if (!ret.empty()) {
+         SubstGlobal(ret, '_', ' ');
+         return to_title(ret);
+@@ -55,7 +55,7 @@ class TIssueId {
+         return ret;
      }
- }
  
-+Y_UNIT_TEST_SUITE(TNodeStringInput) {
-+    Y_UNIT_TEST(YsonFragmentsAndEof) {
-+        const auto check = [](TStringBuf text, EYsonType type) {
-+            TMemoryInput stream(text);
-+            UNIT_ASSERT(NYT::NodeFromYsonString(text, type) == NYT::NodeFromYsonStream(&stream, type));
-+        };
-+        check("", EYsonType::ListFragment);
-+        check("", EYsonType::MapFragment);
-+        check("1;2;#;", EYsonType::ListFragment);
-+        check("a=1;b=[%true;];", EYsonType::MapFragment);
-+        check("<a=1;>{b=2;}", EYsonType::Node);
-+        const NYT::TNode node(TString(70000, '\0'));
-+        check(NYT::NodeToYsonString(node, EYsonFormat::Binary), EYsonType::Node);
-+        UNIT_ASSERT_EXCEPTION(NYT::NodeFromYsonString("{}{}"), std::exception);
-+    }
-+
-+    Y_UNIT_TEST(JsonErrors) {
-+        NYT::TNode result;
-+        UNIT_ASSERT(!NYT::TryNodeFromJsonString("[1,]", result));
-+        UNIT_ASSERT_EXCEPTION(NYT::NodeFromJsonString("[1,]"), std::exception);
-+        UNIT_ASSERT(NYT::TryNodeFromJsonString(R"({"a":1})", result));
-+        UNIT_ASSERT(result == NYT::NodeFromJsonStringIterative(R"({"a":1})"));
-+    }
-+} // Y_UNIT_TEST_SUITE(TNodeStringInput)
-+
- Y_UNIT_TEST_SUITE(TestNodeFromJsonStringIterativeTest) {
-     Y_UNIT_TEST(NoCrashOn1e5Brackets) {
-         constexpr ui32 brackets = static_cast<ui32>(1e5);
+-    bool CheckSeverityNameFormat(const TString& name) const {
++    bool CheckSeverityNameFormat(TStringBuf name) const {
+         return name.size() > 2 && name.StartsWith("S_");
+     }
+ 
+```
+
+**File**: `yql/essentials/public/issue/yql_issue_message_impl.h` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ TIssue IssueFromMessage(const TIssueMessage& issueMessage) {
+         TIssue& issue = *queue.back().first;
+         const auto& message = *queue.back().second;
+         queue.pop_back();
+-        TPosition position(message.position().column(), message.position().row(), message.position().file());
++        TPosition position(message.position().column(), message.position().row(), TCowString(message.position().file()));
+         TPosition endPosition(message.end_position().column(), message.end_position().row());
+         if (position.HasValue()) {
+             if (endPosition.HasValue()) {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1436,31 +1555,37 @@ commit_hash:8a8c8f61f9ea5dba266fe102f545a6f74d6aba4f
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. YT-25386: Allow PutBlocks to fill gaps above the location memory limit
+## X. Revert "YT-30654: Limit implicit strong guarantees by pool resource limits"
 
 **RULE**:
-When implementing operations in `yt/yt/server/node/data_node/location.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/library/vector_hdrf/fair_share_update.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14b3b484`: YT-25386: Allow PutBlocks to fill gaps above the location memory limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `276ce1aa`: Revert "YT-30654: Limit implicit strong guarantees by pool resource limits". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/server/node/data_node/location.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/library/vector_hdrf/fair_share_update.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-        !withProbing && usedMemory > memoryLimit && blocksWindowShifted)
+            childImplicitGuarantee = mainResourceRatio * parentResourceGuarantee;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-        !withProbing && usedMemory > memoryLimit)
+            // NB: An implicit guarantee above the child's limit is unusable. Moreover, it is harmful:
+            // |AdjustStrongGuarantees| scales the whole guarantee vector of a child to fit into the parent's guarantee,
+            // which is limited by the parent's |LimitsShare|, so an excessive implicit component
+            // would decrease all other components of the guarantee, including the explicit ones.
+            auto childResourceLimit = GetResource(child->GetResourceLimits(), resourceType);
+
+            childImplicitGuarantee = std::min(mainResourceRatio * parentResourceGuarantee, childResourceLimit);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14b3b484` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `276ce1aa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

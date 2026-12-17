@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T20:41:13.624Z",
+  "last_updated": "2026-12-17T20:53:29.935Z",
   "total_verified_learnings": 9349,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37439,
+  "total_items": 37450,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -227189,8 +227189,8 @@
       "slug": "nats-io-nats-server",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats-server",
-      "source_version": "5bae4c0d",
-      "content_hash": "d366f0f18ad061c25ac23218f6a76fc417133221c39581a4a977b480daa1183c",
+      "source_version": "29146684",
+      "content_hash": "f4e741c2ecbafd49388b75629974cee815405132d5e11a27ab34a9d60e785b64",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats-server-learnings.md",
       "promoted_rules": [
@@ -227303,6 +227303,11 @@
           "number": 14462,
           "title": "[FIXED] Queue subscriber unsubscribing could lose messages through a stream impo",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14665,
+          "title": "[FIXED] DirJWTStore: keep JWT index in sync with files on disk",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227310,7 +227315,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:14:14.259Z",
+      "verified_at": "2026-12-17T20:53:14.181Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227352,10 +227357,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "repository": "nats-io/nats-server",
-      "source_version": "5bae4c0d",
-      "content_hash": "0b3fd4df1b61c254f4af86623add5676797c545e78dec98eee612056e6cf874e",
+      "source_version": "29146684",
+      "content_hash": "9d37ed2a038d7c3069296f9ddd483a8e4e6abede7c8622ad3aa6067a3a5ebe4f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T18:14:15.283Z"
+      "persisted_at": "2026-12-17T20:53:15.743Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-server",
@@ -227364,10 +227369,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-server-verification-protocol-empirical-defect-shield-for-nats-io-na.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats-server",
       "repository": "nats-io/nats-server",
-      "source_version": "5bae4c0d",
-      "content_hash": "f5ecebdcba918a2cafba1006dfc78379e8bcda3958b29b9dd3c2424691da6fcf",
+      "source_version": "29146684",
+      "content_hash": "3ad55f2c932d09ceadccc2dd88da5411872e7dc66128c559824a0f3e310e5708",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:14:15.654Z"
+      "persisted_at": "2026-12-17T20:53:16.233Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meituan-longcat-longcat-2-5-learnings-core-in",
@@ -248290,8 +248295,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "16f7fffb",
-      "content_hash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
+      "source_version": "74eca5eb",
+      "content_hash": "821fb2714e2054dc456201f1579ff7e4227027905026e6979355164ac08bcbd8",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -248434,6 +248439,11 @@
           "number": 14435,
           "title": "Allow PutBlocks to fill gaps above the location memory limit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14667,
+          "title": "Revert \"YT-30654: Limit implicit strong guarantees by pool resource limits\"",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248441,7 +248451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T15:13:14.231Z",
+      "verified_at": "2026-12-17T20:53:20.730Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248495,10 +248505,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "16f7fffb",
-      "content_hash": "9c7ccc865028480ea93582ae02e71ff45fd014ec9d1c7f0c20caf3a87e1faa7e",
+      "source_version": "74eca5eb",
+      "content_hash": "95497733b289683b1309fc3e7d8fc9d3b53398794878f15073c1c2cd87c94c63",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:13:15.619Z"
+      "persisted_at": "2026-12-17T20:53:22.403Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -261607,8 +261617,8 @@
       "slug": "thaw-app-thaw",
       "platform": "github",
       "source_url": "https://github.com/thaw-app/Thaw",
-      "source_version": "63897bf6",
-      "content_hash": "6078543d9704807801f684f24a2ce0d8b56e442cc3cf3c4adb64862797f857e0",
+      "source_version": "04feb3a4",
+      "content_hash": "9750e72010cfcc2693cbf93d2e7a3e5e689884190278456abddb32b5d9648db5",
       "dossier_path": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/thaw-app-thaw-learnings.md",
       "promoted_rules": [
@@ -261671,6 +261681,11 @@
           "number": 13991,
           "title": "3.0.1 fixes for clicks, profiles, Settings pictures and Shortcuts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14664,
+          "title": "keep item order after overflow and on the lock screen",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261678,7 +261693,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T12:41:50.525Z",
+      "verified_at": "2026-12-17T20:53:11.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261958,9 +261973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for thaw-app-thaw-learnings",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "27c7fee97662e2f9e8eaaaa240dd523d7b3ad5d9dff69120784bb7315ae8f3b7",
+      "content_hash": "f5ea4fd27ae9d25d86faed84576b83c1b0723530e46b03648aa28c900cf1955e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T12:42:06.324Z"
+      "persisted_at": "2026-12-17T20:53:29.935Z"
     },
     "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in": {
       "item_id": "domain_intelligence-quality-verification-intelligence-open-policy-agent-gatekeeper-learnings-core-in",
@@ -271889,10 +271904,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "16f7fffb",
-      "content_hash": "fce59e1e44e6b218fbdb7dcfe25645c098abedfa5a86893739a1267ca03288b5",
+      "source_version": "74eca5eb",
+      "content_hash": "f8839a627d0764765ee257fc17f3941e132155d0f2cadf4612dd0bdc647eddf9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T15:13:15.270Z"
+      "persisted_at": "2026-12-17T20:53:22.060Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -281600,10 +281615,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "repository": "sigstore/cosign",
-      "source_version": "b42b4b4a",
-      "content_hash": "0cae038e5ec57350fbde7ae3e64f55ef31f9a6a5b293a0e7c272c4069f0e25be",
+      "source_version": "c7ceaa8c",
+      "content_hash": "8cfbbc3b04dd89484e7fc128984b4c16ff22c00a1a658bd0056501135b8e029d",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T23:06:38.115Z"
+      "persisted_at": "2026-12-17T20:53:17.556Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sigstore-cosign",
@@ -281612,10 +281627,10 @@
       "relative_path": "08_VERIFICATION/sigstore-cosign-verification-protocol-empirical-defect-shield-for-sigstore-cosig.md",
       "title": "Verification Protocol: Empirical Defect Shield for sigstore/cosign",
       "repository": "sigstore/cosign",
-      "source_version": "b42b4b4a",
-      "content_hash": "bf2a5c419a0c5fdb7490ccbfb828c4757cdf37c8a2f4db942cda85906a4a9bc2",
+      "source_version": "c7ceaa8c",
+      "content_hash": "a516986de5b35da7e419d3e3462f37700825cbff7b5e0b41f51359439013c0fb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:06:38.382Z"
+      "persisted_at": "2026-12-17T20:53:18.012Z"
     },
     "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized": {
       "item_id": "candidate_directive-docs-synthesize-warn-that-synthetic-output-is-not-anonymized",
@@ -318867,10 +318882,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "repository": "thaw-app/Thaw",
-      "source_version": "2be654f2",
-      "content_hash": "84fac68b8895dd3b0858f382346089dbf7179295086e3c2fe453d5b7f959639f",
+      "source_version": "04feb3a4",
+      "content_hash": "40e22eaecc17dde73bcc9162e90f3dac359e66f9fec3a188d4e862ef0cb04206",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:15:06.174Z"
+      "persisted_at": "2026-12-17T20:53:13.370Z"
     },
     "rule-9402": {
       "learning_id": "rule-9402",
@@ -318956,9 +318971,9 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "repository": "thaw-app-thaw-learnings",
       "source_version": "HEAD",
-      "content_hash": "dcd8841000d30c08f0f32235bf6466649150821ae810866ded03638456d16dc5",
+      "content_hash": "05180e220c8063d0db857f615b37f34a6efd60ecf8821bb0d5b48f1a2b944d69",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T16:15:22.533Z"
+      "persisted_at": "2026-12-17T20:53:29.522Z"
     },
     "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823": {
       "item_id": "candidate_directive-pyflakes-fix-false-negative-when-a-name-is-assigned-more-than-once-f823",
@@ -341363,8 +341378,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "aff1dc55",
-      "content_hash": "55754e9d6c2a2ea8acbad51a0e8444804c3356e94f60cfaebb1d50c462c5b508",
+      "source_version": "a9d70d86",
+      "content_hash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -341462,6 +341477,11 @@
           "number": 14309,
           "title": "render Maka-styled Direct2D popup menus on Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14663,
+          "title": "settle lost external tool returns across Host crashes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -341469,7 +341489,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T04:28:25.800Z",
+      "verified_at": "2026-12-17T20:53:06.994Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -341511,10 +341531,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "aff1dc55",
-      "content_hash": "d621b913ab3d1fed2cab5e2e9d8c8e68dab0c80c4cbec3597df9e59e4210c0d1",
+      "source_version": "a9d70d86",
+      "content_hash": "9f28b876354ad3e658d153f27afc9f9f8c8a46b41b442ec7f5cd8f11e901f42f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:27.127Z"
+      "persisted_at": "2026-12-17T20:53:08.498Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -341523,10 +341543,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "aff1dc55",
-      "content_hash": "4290d37d45711b046c970e26b221c6713c4293351081bd228921a32395c1ca2a",
+      "source_version": "a9d70d86",
+      "content_hash": "a8f7d12761fbf897812f7586862a7bdf0546904528ad45ef726b1e0a57896bcb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:28:27.479Z"
+      "persisted_at": "2026-12-17T20:53:08.916Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -341536,9 +341556,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5cf95ac627dc77c94b9e4bfb31f14f751345e2b411629103a588aca2aa11bcc",
+      "content_hash": "9260cc17856a91db2f9d2c0b7dbb24a6c6f49a16495d9df0e7414ea282dd4ce1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T04:28:45.318Z"
+      "persisted_at": "2026-12-17T20:53:26.643Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -341548,9 +341568,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "acba859dcf94e480262cd2f7b766ea1ed7089b9e7b4d651064ad614296f23a9a",
+      "content_hash": "4ed7401f123e3e793b525a5d08d60905e82f1ada0f4cbe48f72e13f737602b19",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T04:28:45.829Z"
+      "persisted_at": "2026-12-17T20:53:27.008Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -353143,7 +353163,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
+      "content_hash": "1abbbcfc006871320bb183584d0c7dc67f4018d32702e1f08d638dc5c1ed8ac9",
       "dossier_path": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md",
       "promoted_rules": [],
@@ -353152,7 +353172,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:46:18.031Z",
+      "verified_at": "2026-12-17T20:53:03.508Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -353169,9 +353189,9 @@
       "title": "Research & Knowledge Intelligence: strata-engine/Inkling-2-Mini-Strata Core Invariants",
       "repository": "strata-engine/Inkling-2-Mini-Strata",
       "source_version": "hf-strata-engine-inkling-2-mini-strata",
-      "content_hash": "882ed4e9665f6f66488caf02ecd3994c10bc666643c804e0b0c960f91a6a6532",
+      "content_hash": "7f7b9b6c9be76a619ddd92a4af6144f610101f8831f826e6d1a74fa30943fc6a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:46:18.892Z"
+      "persisted_at": "2026-12-17T20:53:04.455Z"
     },
     "rule-10180": {
       "learning_id": "rule-10180",
@@ -353207,9 +353227,9 @@
       "title": "Research & Knowledge Intelligence: hf-strata-engine-inkling-2-mini-strata-learnings Core Invariants",
       "repository": "hf-strata-engine-inkling-2-mini-strata-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f9e3e61450faaffba158dd6fac5a2f641122cd5be8916d7bd764c9ad6003e50",
+      "content_hash": "aa6a027a01d113186af70d37e8fc4d539a639e4814e85dc9877c20129368f572",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:46:38.459Z"
+      "persisted_at": "2026-12-17T20:53:27.846Z"
     },
     "rule-10181": {
       "learning_id": "rule-10181",
@@ -524804,6 +524824,146 @@
       "content_hash": "987f856591b95403be5dcadfde01de86db617e7987d75fb3d3c5c5e20628597a",
       "domain_letter": "B",
       "persisted_at": "2026-12-17T20:41:12.709Z"
+    },
+    "rule-14663": {
+      "learning_id": "rule-14663",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14663,
+      "title": "settle lost external tool returns across Host crashes",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "a9d70d86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:53:06.994Z"
+    },
+    "candidate_directive-settle-lost-external-tool-returns-across-host-crashes": {
+      "item_id": "candidate_directive-settle-lost-external-tool-returns-across-host-crashes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DGS9-settle-lost-external-tool-returns-across-host-crashes.md",
+      "title": "settle lost external tool returns across Host crashes",
+      "repository": "apache/maka",
+      "source_version": "a9d70d86",
+      "content_hash": "b5343a30d49cdf97a603b0f639de4824a31b50dc1589d8b5d84022457df9655e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:53:08.027Z"
+    },
+    "rule-14664": {
+      "learning_id": "rule-14664",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14664,
+      "title": "keep item order after overflow and on the lock screen",
+      "source_url": "https://github.com/thaw-app/Thaw",
+      "source_version": "04feb3a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:53:11.902Z"
+    },
+    "candidate_directive-keep-item-order-after-overflow-and-on-the-lock-screen": {
+      "item_id": "candidate_directive-keep-item-order-after-overflow-and-on-the-lock-screen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DKJL-keep-item-order-after-overflow-and-on-the-lock-screen.md",
+      "title": "keep item order after overflow and on the lock screen",
+      "repository": "thaw-app/Thaw",
+      "source_version": "04feb3a4",
+      "content_hash": "e379ed3e0f59a6874be8e473ee62a544561444c72eed4b933e67f98e001aef80",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T20:53:12.898Z"
+    },
+    "rule-14665": {
+      "learning_id": "rule-14665",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14665,
+      "title": "[FIXED] DirJWTStore: keep JWT index in sync with files on disk",
+      "source_url": "https://github.com/nats-io/nats-server",
+      "source_version": "29146684",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:53:14.181Z"
+    },
+    "candidate_directive-fixed-dirjwtstore-keep-jwt-index-in-sync-with-files-on-disk": {
+      "item_id": "candidate_directive-fixed-dirjwtstore-keep-jwt-index-in-sync-with-files-on-disk",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DMDM-fixed-dirjwtstore-keep-jwt-index-in-sync-with-files-on-disk.md",
+      "title": "[FIXED] DirJWTStore: keep JWT index in sync with files on disk",
+      "repository": "nats-io/nats-server",
+      "source_version": "29146684",
+      "content_hash": "40c0c1debfb81edfb0e0dfa31cecc01f09d1cafdfa149dda004f1b6ae0ecc5b1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:53:15.275Z"
+    },
+    "candidate_directive-bump-the-actions-group-across-1-directory-with-6-updates": {
+      "item_id": "candidate_directive-bump-the-actions-group-across-1-directory-with-6-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DNS3-bump-the-actions-group-across-1-directory-with-6-updates.md",
+      "title": "bump the actions group across 1 directory with 6 updates",
+      "repository": "sigstore/cosign",
+      "source_version": "c7ceaa8c",
+      "content_hash": "d09d3358e6802899b4761e5b37db503420fe1fc99efcfe897c612efb4ed0a0a6",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T20:53:17.093Z"
+    },
+    "rule-14667": {
+      "learning_id": "rule-14667",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14667,
+      "title": "Revert \"YT-30654: Limit implicit strong guarantees by pool resource limits\"",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "74eca5eb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:53:20.730Z"
+    },
+    "candidate_directive-revert-yt-30654-limit-implicit-strong-guarantees-by-pool-resource-limits": {
+      "item_id": "candidate_directive-revert-yt-30654-limit-implicit-strong-guarantees-by-pool-resource-limits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DR9T-revert-yt-30654-limit-implicit-strong-guarantees-by-pool-resource-limits.md",
+      "title": "Revert \"YT-30654: Limit implicit strong guarantees by pool resource limits\"",
+      "repository": "ytsaurus/ytsaurus",
+      "source_version": "74eca5eb",
+      "content_hash": "78ffcccf73d7ae4c220c3f29c38e81c67c990055cb411749343e42ec4c9b8229",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:53:21.619Z"
+    },
+    "candidate_directive-agent-settle-lost-external-tool-returns-across-host-crashes": {
+      "item_id": "candidate_directive-agent-settle-lost-external-tool-returns-across-host-crashes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DUS2-agent-settle-lost-external-tool-returns-across-host-crashes.md",
+      "title": "agent): settle lost external tool returns across Host crashes",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "852640fe8d91021cdba3ad4a955120d861125c13ca918478241c0f19ea96eecc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T20:53:26.163Z"
+    },
+    "candidate_directive-layout-keep-item-order-after-overflow-and-on-the-lock-screen": {
+      "item_id": "candidate_directive-layout-keep-item-order-after-overflow-and-on-the-lock-screen",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DX31-layout-keep-item-order-after-overflow-and-on-the-lock-screen.md",
+      "title": "layout): keep item order after overflow and on the lock screen",
+      "repository": "thaw-app-thaw-learnings",
+      "source_version": "HEAD",
+      "content_hash": "60d2363a8f4a897cd2e0a1a441bea91821306cc3a60a024c0cd2a69c5ec4f0c1",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T20:53:29.150Z"
     }
   },
   "ai-builder-brain": {

@@ -19867,3 +19867,9 @@ Every entry in this ledger must capture:
 | `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `d1bf0a25` | Multi-dimensional audit evidence | 2026-12-17T20:40:53.730Z |
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `8e0e5ed6` | Multi-dimensional audit evidence | 2026-12-17T20:40:59.246Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `fe726d77` | Multi-dimensional audit evidence | 2026-12-17T20:41:03.597Z |
+| `learn-huggingface-strata-engine-inkling-2-mini-strata` | `https://huggingface.co/strata-engine/Inkling-2-Mini-Strata` | `hf-strata-` | Multi-dimensional audit evidence | 2026-12-17T20:53:04.043Z |
+| `learn-github-apache-maka` | `https://github.com/apache/maka` | `a9d70d86` | Multi-dimensional audit evidence | 2026-12-17T20:53:07.605Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `04feb3a4` | Multi-dimensional audit evidence | 2026-12-17T20:53:12.455Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `29146684` | Multi-dimensional audit evidence | 2026-12-17T20:53:14.748Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `c7ceaa8c` | Multi-dimensional audit evidence | 2026-12-17T20:53:16.694Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `74eca5eb` | Multi-dimensional audit evidence | 2026-12-17T20:53:21.222Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "apache/maka",
   "source_url": "https://github.com/apache/maka",
-  "source_version": "aff1dc55",
+  "source_version": "a9d70d86",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T04:28:26.742Z",
+  "timestamp": "2026-12-17T20:53:08.025Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-apache-maka",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `aff1dc55`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T04:28:26.742Z`  
+> **Provenance**: Harvested from [apache/maka](https://github.com/apache/maka) (Revision: `a9d70d86`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:53:08.025Z`  
 > **Learning ID**: `learn-github-apache-maka`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache/maka:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:28:24.317Z  
+> **Harvest Timestamp**: 2026-12-17T20:53:05.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6041 stars
+- **Stars / Engagement**: 6043 stars
 
 ---
 
@@ -2021,837 +2021,102 @@ impl ConfigurationField {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a222c8a2` (2026-12-16)
-**Commit Message**: feat(nsh-windows): render Maka-styled Direct2D popup menus on Windows (#8120)
+### Incident Patch 1: `77769e37` (2026-12-16)
+**Commit Message**: fix(agent): settle lost external tool returns across Host crashes (#8175)
 
-* feat(nsh-windows): render Maka-styled Direct2D popup menus on Windows
+* test: supply missing fields in Agent and CLI fixtures
 
-- Add `popup_menu.rs` implementing a double-buffered Direct2D/DirectWrite popup menu window (`WS_POPUP | WS_EX_NOACTIVATE`) with Windows 11 DWM rounded corners, hairline border, dark/light palettes, monitor-local DPI + text scale (`surface.font_scale()`), preloaded menu icons (preloaded and looked up with matching target-monitor DPI), DirectWrite ellipsis trimming with non-overlapping shortcut layout, vertical scrolling for tall menus (updating visible hover and closing detached submenus), and no wasted left gutter when items carry neither checkmarks nor icons.
-- Give each tracking session a self-contained RAII lifecycle: release owner mouse capture (`ReleaseCapture`) on entry, match button-up clicks against a corresponding press inside the popup, prepare rows and drop `surface.chrome.labels` `RefCell` borrows before entering the modal loop, guard `ICON_WAIT` / icon-load wakeups by popup generation and check `surface.chrome.popup` before cancel-and-repost, suppress duplicate `closed: true` settlement when replacing an `awaited` app 
-
-**File**: `third-party/nsh/crates/nsh-platform-windows/src/chrome.rs` (modified, +286/-78)
-```diff
-@@ -18,18 +18,22 @@
- //!   system's drag rectangle, it becomes the system's move of the window;
- //!   released before that, it reaches the app as a click, so overlays see
- //!   a press outside them and close.
--//! - **Menus** are Win32 menus: the application menu is the menu bar
--//!   (`SetMenu`) of the surface's own window and of every normal window of
--//!   the app's own, each with a menu of its own, not shown while the
--//!   window's title bar is hidden or it is in full screen; the roles of an
--//!   item act on the window it was chosen in (its bar, its context menu, a
--//!   shortcut pressed in it). Bars and context menus (`TrackPopupMenuEx`)
--//!   are themed dark with the app (uxtheme's `SetPreferredAppMode` for the
--//!   menus, the `WM_UAHDRAWMENU*` messages for the bar, which has no dark
--//!   theme of its own). Their shortcuts are matched here before the keys
--//!   reach the app; the editing roles act on the focused text field by
--//!   sending it their keys. A popup for a selectable view's context-menu
--//!   request sends Copy and Select All to that view's selection instead.
-+//! - **Menus**: the application menu is the Win32 menu bar (`SetMenu`) of the
-+//!   surface's own window and of every normal window of the app's own, each
-+//!   with a menu of its own, not shown while the window's title bar is hidden
-+//!   or it is in full screen; the roles of an item act on the window it was
-+//!   chosen in (its bar, its context menu, a shortcut pressed in it). In-app
-+//!   context and edit menus are rendered by [`crate::popup_menu`] using
-+//!   Direct2D/DirectWrite with rounded corners, compact rows, optional icons,
-+//!   and scrollable overflow, falling back automatically to Win32
-+//!   `TrackPopupMenuEx` (`HMENU`) for tray menus, when High Contrast or a
-+//!   screen reader is active, or if Direct2D creation/painting fails. Native
-+//!   bars and fallback menus are themed dark with the app (uxtheme's
-+//!   `SetPreferredAppMode` for menus, `WM_UAHDRAWMENU*` for the bar). Their
-+//!   shortcuts are matched here before the keys reach the app; the editing
-+//!   roles act on the focused text field by sending it their keys. A popup for
-+//!   a selectable view's context-menu request sends Copy and Select All to that
-+//!   view's selection instead.
- //! - **Menu icons** are `hbmpItem` bitmaps: 32-bit premultiplied DIB sections
- //!   of `SM_CXSMICON` at the window's DPI, which Windows alpha blends, set
- //!   as each icon arrives from the image loader and kept with their menu
-@@ -211,6 +215,9 @@ pub(crate) struct Chrome {
-     bars: RefCell<Vec<Bar>>,
-     /// The context menu to show once the batch is applied.
-     popup: RefCell<Option<Popup>>,
-+    /// Generation counter for queued popup requests so stale icon callbacks
-+    /// and `ICON_WAIT` timers never post redundant `WM_NSH_MENU` wakeups.
-+    popup_gen: Rc<Cell<u64>>,
-     /// The last context-menu request, consumed by the app's next popup.
-     pub(crate) context_area: RefCell<Option<NshView>>,
-     /// The loads of its icons, which it opens once it has or after
-@@ -292,7 +299,8 @@ pub(crate) fn choose_open_menu(surface: &Surface, path: &[String]) -> Result<(),
-             MenuItem::Separator => {}
-         }
-     }
--    // SAFETY: ends the menu this thread tracks.
-+    crate::popup_menu::cancel();
-+    // SAFETY: ends any native Win32 menu this thread tracks.
-     let _ = unsafe { EndMenu() };
-     Ok(())
- }
-@@ -303,7 +311,8 @@ pub(crate) fn close_open_menu(surface: &Surface) -> Result<(), String> {
-     if surface.chrome.tracked_popup.borrow().is_none() {
-         return Err("no context menu is open".into());
-     }
--    // SAFETY: ends the menu this thread tracks.
-+    crate::popup_menu::cancel();
-+    // SAFETY: ends any native Win32 menu this thread tracks.
-     let _ = unsafe { EndMenu() };
-     Ok(())
- }
-@@ -573,34 +582,84 @@ fn post_popup(hwnd: HWND) {
-     let _ = unsafe { PostMessageW(Some(hwnd), crate::window::WM_NSH_MENU, WPARAM(0), LPARAM(0)) };
- }
- 
-+fn popup_icon_size(p: POINT, hwnd: HWND) -> (u32, f32) {
-+    let (target_dpi, _) = crate::popup_menu::monitor_dpi_and_work(p, hwnd);
-+    // SAFETY: plain DPI-aware system metric query.
-+    let side = unsafe { GetSystemMetricsForDpi(SM_CXSMICON, target_dpi) }.max(1) as u32;
-+    (side, side as f32 / menu_icon::SIDE.0)
-+}
-+
-+fn deliver_deferred_msg(deferred: crate::popup_menu::DeferredMsg) {
-+    // SAFETY: delivering either an already-dequeued message in FIFO order or
-+    // re-posting an outside right-button-down after this menu has settled.
-+    unsafe {
-+        match deferred {
-+            crate::popup_menu::DeferredMsg::Dispatch(msg) => {
-+                if msg.hwnd.is_invalid() || IsWindow(Some(msg.hwnd)).as_bool() {
-+                    let _ = TranslateMessage(&msg);
-+                    DispatchMessageW(&msg);
-+                }
-+            }
-+            crate::popup_menu::DeferredMsg::Repost(msg) => {
-+                if msg.hwnd.is_invalid() {
-+       
-```
-
-**File**: `third-party/nsh/crates/nsh-platform-windows/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -57,6 +57,7 @@ mod navigation;
- mod notifications;
- mod picker;
- mod popup;
-+mod popup_menu;
- mod presence;
- mod presenting;
- mod quit_request;
-```
-
-**File**: `third-party/nsh/crates/nsh-platform-windows/src/popup_menu.rs` (added, +2654/-0)
-```diff
-@@ -0,0 +1,2654 @@
-+/*
-+ * Licensed to the Apache Software Foundation (ASF) under one
-+ * or more contributor license agreements.  See the NOTICE file
-+ * distributed with this work for additional information
-+ * regarding copyright ownership.  The ASF licenses this file
-+ * to you under the Apache License, Version 2.0 (the
-+ * "License"); you may not use this file except in compliance
-+ * with the License.  You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing,
-+ * software distributed under the License is distributed on an
-+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+ * KIND, either express or implied.  See the License for the
-+ * specific language governing permissions and limitations
-+ * under the License.
-+ */
-+
-+//! Custom-drawn Direct2D popup menu styled to match Maka's floating menus
-+//! (rounded corners, subtle hairline border, compact rows, optional icons,
-+//! scrollable overflow, and no wasted left gutter when items carry neither
-+//! checkmarks nor icons).
-+//!
-+//! When High Contrast or a screen reader is active, or if Direct2D creation or
-+//! rendering fails, callers automatically fall back to the native Win32
-+//! `TrackPopupMenuEx` (`HMENU`) path in [`crate::chrome`].
-+
-+use std::{
-+    cell::{Cell, RefCell},
-+    rc::Rc,
-+    sync::Once,
-+};
-+
-+use nsh_core::{
-+    Color, ImageSource,
-+    desktop::{MenuItem, MenuLabels, MenuRole, menu_icon},
-+};
-+use windows::{
-+    Win32::{
-+        Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM},
-+        Graphics::{
-+            Direct2D::{
-+                Common::{
-+                    D2D_RECT_F, D2D_SIZE_U, D2D1_ALPHA_MODE_IGNORE, D2D1_ALPHA_MODE_PREMULTIPLIED,
-+                    D2D1_COLOR_F, D2D1_PIXEL_FORMAT,
-+                },
-+                D2D1_BITMAP_INTERPOLATION_MODE_LINEAR, D2D1_BITMAP_PROPERTIES,
-+                D2D1_DRAW_TEXT_OPTIONS_CLIP, D2D1_FEATURE_LEVEL_DEFAULT,
-+                D2D1_RENDER_TARGET_PROPERTIES, D2D1_RENDER_TARGET_TYPE_DEFAULT,
-+                D2D1_RENDER_TARGET_USAGE_NONE, D2D1_ROUNDED_RECT, ID2D1DCRenderTarget,
-+            },
-+            DirectWrite::{
-+                DWRITE_FONT_STRETCH_NORMAL, DWRITE_FONT_STYLE_NORMAL, DWRITE_FONT_WEIGHT_NORMAL,
-+                DWRITE_MEASURING_MODE_NATURAL, DWRITE_PARAGRAPH_ALIGNMENT_CENTER,
-+                DWRITE_TEXT_ALIGNMENT, DWRITE_TEXT_ALIGNMENT_LEADING,
-+                DWRITE_TEXT_ALIGNMENT_TRAILING, DWRITE_TEXT_METRICS, DWRITE_TRIMMING,
-+                DWRITE_TRIMMING_GRANULARITY_CHARACTER, DWRITE_WORD_WRAPPING_NO_WRAP,
-+                IDWriteTextFormat, IDWriteTextLayout,
-+            },
-+            Dwm::{
-+                DWMWA_BORDER_COLOR, DWMWA_USE_IMMERSIVE_DARK_MODE, DWMWA_WINDOW_CORNER_PREFERENCE,
-+                DWMWCP_ROUND, DwmSetWindowAttribute,
-+            },
-+            Dxgi::Common::DXGI_FORMAT_B8G8R8A8_UNORM,
-+            Gdi::{
-+                BeginPaint, BitBlt, CreateCompatibleBitmap, CreateCompatibleDC, DeleteDC,
-+                DeleteObject, EndPaint, GetMonitorInfoW, InvalidateRect, MONITOR_DEFAULTTONEAREST,
-+                MONITORINFO, MonitorFromPoint, PAINTSTRUCT, SRCCOPY, ScreenToClient, SelectObject,
-+            },
-+        },
-+        UI::{
-+            Accessibility::{HCF_HIGHCONTRASTON, HIGHCONTRASTW},
-+            HiDpi::{GetDpiForMonitor, MDT_EFFECTIVE_DPI},
-+            Input::KeyboardAndMouse::{
-+                ReleaseCapture, TME_LEAVE, TRACKMOUSEEVENT, TrackMouseEvent, VIRTUAL_KEY, VK_DOWN,
-+                VK_END, VK_ESCAPE, VK_F10, VK_HOME, VK_LEFT, VK_MENU, VK_NEXT, VK_PRIOR, VK_RETURN,
-+                VK_RIGHT, VK_SPACE, VK_UP,
-+            },
-+            WindowsAndMessaging::*,
-+        },
-+    },
-+    core::{BOOL, HSTRING, PCWSTR, w},
-+};
-+use windows_numerics::Vector2;
-+
-+const WM_MOUSELEAVE: u32 = 0x02A3;
-+const WM_UNICHAR: u32 = 0x0109;
-+const CLASS_NAME: PCWSTR = w!("NshCustomPopupMenu");
-+
-+const OUTER_PAD: f32 = 4.0;
-+const BASE_ROW_HEIGHT: f32 = 30.0;
-+const SEP_HEIGHT: f32 = 9.0;
-+const ROW_PAD_X: f32 = 10.0;
-+const ROW_RADIUS: f32 = 6.0;
-+const BASE_CHECK_LANE: f32 = 18.0;
-+const BASE_ICON_SIZE: f32 = 16.0;
-+const ICON_GAP: f32 = 8.0;
-+const SUBMENU_LANE: f32 = 14.0;
-+const SHORTCUT_GAP: f32 = 24.0;
-+const MIN_WIDTH: f32 = 136.0;
-+const BASE_MAX_WIDTH: f32 = 360.0;
-+const BASE_LABEL_FONT_SIZE: f32 = 13.0;
-+const BASE_SHORTCUT_FONT_SIZE: f32 = 12.0;
-+const SCROLLBAR_WIDTH: f32 = 3.0;
-+const WORK_MARGIN_PX: i32 = 16;
-+
-+/// A resolved action entry returned by [`prepare`].
-+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-+pub(crate) struct MenuEntry {
-+    pub(crate) id: u32,
-+    pub(crate) role: Option<MenuRole>,
-+}
-+
-+/// Premultiplied BGRA bitmap prepared for Direct2D menu icon drawing.
-+#[derive(Clone)]
-+pub(crate) struct PreparedIcon {
-+    pub(crate) pixels: Rc<[u8]>,
-+    pub(crate) side: u32,
-+}
-+
-+/// Pre-resolved menu rows built before entering the mo
-```
-
-**File**: `third-party/nsh/crates/nsh-platform-windows/src/window.rs` (modified, +17/-0)
-```diff
-@@ -783,6 +783,12 @@ pub(crate) fn in_background() -> bool {
-     BACKGROUND.get()
- }
- 
-+/// Restores the thread-local background mode flag in unit tests.
-+#[cfg(test)]
-+pub(crate) fn set_in_background(bg: bool) -> bool {
-+    BACKGROUND.replace(bg)
-+}
-+
- /// The window last focused by `set_foreground` in background mode, without
- /// filtering on `IsWindowVisible` (which returns `false` under non-interactive
- /// Windows test sessions even when `WS_VISIBLE` is set).
-@@ -1682,6 +1688,17 @@ fn handle(
-             _ => {}
-         }
-     }
-+    match msg {
-+        WM_CANCELMODE | WM_DESTROY => crate::popup_menu::cancel_for_owner(hwnd),
-+        WM_ACTIVATE
-+            if !activation_active(wparam)
-+                && !crate::popup_menu::is_menu_window(HWND(lparam.0 as _)) =>
-+        {
-+            crate::popup_menu::cancel_for_owner(hwnd);
-+        }
-+        WM_ACTIVATEAPP if wparam.0 == 0 => crate::popup_menu::cancel(),
-+        _ => {}
-+    }
-     // What the app's window API asks of a top-level window: its limits,
-     // policies and state.
-     if (data.top_level || data.window.is_some())
-```
-
-**File**: `third-party/nsh/docs/dev/windows.md` (modified, +1/-1)
-```diff
-@@ -224,7 +224,7 @@ server client, log forwarding, the error overlay: `dev.rs`). The host turns on `
- | Accessibility | `access.rs`, `access/uia.rs` | UI Automation: a server-side provider tree answered on `WM_GETOBJECT`, one provider per exposed view (holding only the surface key and node id); control types from `role` / text / press handlers / labelled images; `testID` as the automation id; Invoke, Toggle, ExpandCollapse, SelectionItem, RangeValue, Value and Scroll patterns; `ShowContextMenu` (`IRawElementProviderSimple2`) raises `onContextMenu` with no pointer (`input::show_context_menu`); `accessible={true}` groups its content as on iOS and Android; children in tree order, a scroll view's and a page list's (`ViewProps::screen_order`) as they are on screen (`nsh_core::scroll::reading_order`), as Tab; `accessibilityElementsHidden`, `visibility: hidden` (as in a browser) and screens below the top of a stack hide a subtree; property, structure and live-region notification events only while a client listens |
- | Environment | `system.rs` | Re-read on `WM_SETTINGCHANGE` (and theme / DWM color changes). Color scheme: the app's appearance (`nsh.json` `"appearance"`, `setColorScheme`) when it forces one, else `AppsUseLightTheme`, live; the title bar (DWM's immersive dark mode) and the root's background follow it. The locale (`Intl`) from `GetUserDefaultLocaleName` (not `LANG` / `LC_*`); the preferred languages (`localeSettings()`'s `languages`) from `GetUserPreferredUILanguages` (the display languages, most preferred first); the regional preferences (`localeSettings()`'s `hourCycle` and the like) from the regional format's `LOCALE_STIMEFORMAT` (its hour letter), `LOCALE_IFIRSTDAYOFWEEK` and `LOCALE_IMEASURE` (`GetLocaleInfoEx` with the user's changes); font scale from `TextScaleFactor` (Settings > Accessibility > Text size); reduce motion from `SPI_GETCLIENTAREAANIMATION`; right to left from the UI language's reading direction; the screen reader from `SPI_GETSCREENREADER`; the pixel ratio the window's DPI over 96; `platform.os` `"windows"`, idiom `desktop`, OS version `RtlGetVersion`'s major.minor (10.0 on Windows 11 too); the accent palette for dialogs; safe area and keyboard height 0. The app's state (`lifecycle()`), followed on `WM_ACTIVATEAPP` and the window's `WM_WINDOWPOSCHANGED`, an embedded surface's from its root window, subclassed (`SetWindowSubclass`, only on the root window's own thread: a surface whose root is another thread's follows its own window's messages; the root is the one the surface had when it was made, kept while it lives) to pass them on to the surface's window (`WM_NSH_ROOT` for the moves; `window.rs` `observe_root`): `background` while the window (an embedded surface's root window) is minimized or hidden, `active` while the app is the active one (`WM_ACTIVATEAPP`'s flag, sent per thread; before the first, the foreground window being the process's), `inactive` otherwise; `background` too while the user cannot see the window: the session locked or without a display (`WM_WTSSESSION_CHANGE`), the display off (`GUID_CONSOLE_DISPLAY_STATE`), the window on another virtual desktop (cloaked by the shell, re-read on the cloaking WinEvents), all from the system's notifications, which each surface's window registers for (`presence.rs`; a test's app ignores the session and the display, as on macOS); and from `WM_QUERYENDSESSION` (signing out, shutting down, the Restart Manager), whose answer waits a bounded time for the engine to run the app's handlers, unless the standalone app asked to hear it (`QuitRequestOptions::system` with a `quitRequest` listener): then it is answered FALSE at once with a block reason (`ShutdownBlockReasonCreate`, an English text of NSH's), the app hears `quitRequest` and keeps its state, and `quit()` or `cancelQuitRequest()` removes the reason (`quit_request.rs`, which also keeps the user's pending request and the 110 s bound; the Restart Manager's `ENDSESSION_CLOSEAPP` and `ENDSESSION_CRITICAL` are never held); `WM_ENDSESSION` ending the session stops the engine as quitting does, so quit listeners run and storage is written before it is answered (`session.rs`; an embedded surface hears its root window's). The time zone (`localeSettings()`'s `timeZone`): the setting's zone (`GetDynamicTimeZoneInformation`'s key name) by its IANA name from the ICU Windows ships (`ucal_getTimeZoneIDForWindowsID`, loaded at run time; `UTC` without it), re-read on `WM_TIMECHANGE`. The wake count (`wakeCount()`): one more on `WM_POWERBROADCAST` with `PBT_APMRESUMEAUTOMATIC`, which top-level windows get (an embedded surface's root window passes it on; the app's other windows do not count it again). |
- | The app's icon | `window.rs`, `notifications.rs` | The window class's icon is the executable's resource 1 (`nsh package` on Windows embeds it); without one, `AppOptions::icon` (an `.ico`: the runner's `nsh\icon.ico`, the development host's `--icon`, which the CLI makes from `nsh.json` `"icon"` i
-```
-
----
-
-### Incident Patch 2: `c7ee74e1` (2026-12-16)
-**Commit Message**: fix(agent): make ensure_diagnostics strictly incremental and log timed-out tool providers (#8147)
-
-* perf(agent): make ensure_diagnostics incremental and log timed-out tool providers
-
-Skip agent_facts tail probes and write-lock acquisition for already-covered runs during cold start by joining agent_runs and agent_diagnostic_coverage via covering indexes, incrementally catching up only missing or lagging runs. Also surface structured pending_providers and settling_targets on tool provider startup readiness timeout warnings.
+Use empty Host capabilities and absent localized highlights in the
+five test inputs missed by #8132 and #8123. This restores compilation
+of the affected suites without changing runtime defaults or assertions.
 
 Generated-by: Maka
 
-* fix(agent): enforce header revision invariant and tighten diagnostics/provider cleanup
+* fix(agent): settle lost external tool returns across Host crashes
 
-Validate agent_runs.revision against canonical agent_facts tail in EnsureOwner::execute (fail-closed) with regression tests for non-positive and lagging header revisions, deduplicate diagnostics RunSpec/fact replay helpers with symmetric stale-diagnostic cleanup, and extract tool_providers timeout warning helper with biased non-empty settling guard and scoped tracing capture.
+Reconcile exec and wait against confirmed cleanup of the original
+external task. Repair failed runs with late facts at follow-up admission
+without reopening the run, claiming success, or replaying a tool call.
 
-Generated-by: Maka
+Fence unbound external JavaScript startup at the Root's first Host
+activation. Observe independent original Cells before failing recovery.
+Require process exit evidence for missed historical VM bindings.
 
-**File**: `platform/host-runtime/src/application.rs` (modified, +1/-0)
+Preserve unknown child outcomes for frozen local prepared tools and
+service calls interrupted before caller intent. Reject service drift
+and keep the Antigravity notification separate from settlement.
+
+Cover concurrent Cells, both cleanup orders, Stop, child admission and
+notification with Host restarts and durable fixtures for narrow windows.
+
+Genera
+
+**File**: `plugins/agent/engine/src/driver.rs` (modified, +17/-7)
 ```diff
-@@ -39,6 +39,7 @@ pub use context::Context;
- pub use native_context::{
-     DynamicImportsSnapshot, NativeContext, NativePersistence, NativeRequest, NativeServices,
-     PeerRootSummary, RootCallError, RootIngressGrant, RootRouter, SelectedNativeMethod,
-+    SettlingTarget,
+@@ -45,6 +45,7 @@ use std::{
  };
- pub use resource_ingress::{
-     CallResources, RESOURCE_CHUNK_LIMIT, ResourceCapture, ResourceCapturer, ResourceDescriptor,
-```
-
-**File**: `platform/host-runtime/src/application/native_context.rs` (modified, +21/-6)
-```diff
-@@ -141,18 +141,27 @@ impl NativePersistence {
-     }
- }
+ use tokio_util::sync::CancellationToken;
  
--/// Atomic snapshot of active dynamic import bindings together with the set of
--/// declared dynamic imports that still have a non-disabled local target starting.
-+/// Structural identity of a local dynamic-import target still starting up.
-+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord)]
-+pub struct SettlingTarget {
-+    pub instance: InstanceId,
-+    pub path: Vec<String>,
-+    pub package_id: String,
-+    pub export: String,
-+}
-+
-+/// Atomic snapshot of active dynamic import bindings together with the
-+/// non-disabled local targets still starting for each declared dynamic import.
- #[derive(Default)]
- pub struct DynamicImportsSnapshot {
-     bindings: BTreeMap<String, Vec<Binding>>,
--    settling: std::collections::BTreeSet<String>,
-+    settling: BTreeMap<String, Vec<SettlingTarget>>,
- }
- 
- impl DynamicImportsSnapshot {
-     pub(super) fn new(
-         bindings: BTreeMap<String, Vec<Binding>>,
--        settling: std::collections::BTreeSet<String>,
-+        settling: BTreeMap<String, Vec<SettlingTarget>>,
-     ) -> Self {
-         Self { bindings, settling }
-     }
-@@ -162,14 +171,20 @@ impl DynamicImportsSnapshot {
-     }
- 
-     pub fn is_settling(&self, import: &str) -> bool {
--        self.settling.contains(import)
-+        self.settling
-+            .get(import)
-+            .is_some_and(|targets| !targets.is_empty())
-+    }
-+
-+    pub fn settling_targets(&self, import: &str) -> &[SettlingTarget] {
-+        self.settling.get(import).map(Vec::as_slice).unwrap_or(&[])
-     }
- 
-     pub(super) fn bindings_map(&self) -> &BTreeMap<String, Vec<Binding>> {
-         &self.bindings
-     }
- 
--    pub(super) fn settling_set(&self) -> &std::collections::BTreeSet<String> {
-+    pub(super) fn settling_map(&self) -> &BTreeMap<String, Vec<SettlingTarget>> {
-         &self.settling
-     }
- }
-```
-
-**File**: `platform/host-runtime/src/application/owner.rs` (modified, +29/-16)
-```diff
-@@ -3131,8 +3131,11 @@ impl Owner {
-             self.active_packages.send_replace(Arc::new(active));
-         }
-     }
--    fn settling_dynamic_imports(&self, consumer: &InstanceId) -> BTreeSet<String> {
--        let mut settling = BTreeSet::new();
-+    fn settling_dynamic_imports(
-+        &self,
-+        consumer: &InstanceId,
-+    ) -> BTreeMap<String, Vec<SettlingTarget>> {
-+        let mut settling = BTreeMap::new();
-         if !self.starting || self.closing {
-             return settling;
-         }
-@@ -3146,33 +3149,43 @@ impl Owner {
-             if !import.cardinality.is_dynamic() {
-                 continue;
++mod bridge;
+ mod cells;
+ mod cleanup;
+ mod compaction;
+@@ -875,10 +876,7 @@ impl Engine {
              }
--            let has_settling = instance
-+            let targets: Vec<SettlingTarget> = instance
-                 .bindings
-                 .get(name)
-                 .into_iter()
-                 .flatten()
--                .any(|binding| {
-+                .filter_map(|binding| {
-                     let maka_plugin_core::plan::Provider::Local {
--                        instance: target, ..
-+                        instance: target,
-+                        export,
-                     } = &binding.provider
-                     else {
--                        return false;
--                    };
--                    let Some(target_instance) = self.runtime.desired().instances().get(target)
--                    else {
--                        return false;
-+                        return None;
-                     };
-+                    let target_instance = self.runtime.desired().instances().get(target)?;
-                     if target_instance.disabled || self.initialization_failures.contains(target) {
--                        return false;
-+                        return None;
+             let retiring = cancellation.is_cancelled() && view.terminal.is_none();
+             let complete_at_budget = !retiring && self.complete_at_budget(&view, now).await?;
+-            let fenced = view.stopped
+-                || view.cancelled_by_risk
+-                || view.spec.budget.deadline.is_some_and(|at| now >= at)
+-                || reconcile::budget_exhausted(&view);
++            let fenced = reconcile::interruption_fenced(&view, now);
+             if ((fenced && !complete_at_budget) || retiring) && !cancellation_sent {
+                 live.cells_observed.clear();
+                 ports.cancel_live(run);
+@@ -994,7 +992,7 @@ impl Engine {
+                         recovery_cancelled = true;
                      }
--                    !self.activations.get(target).is_some_and(|activation| {
-+                    let active = self.activations.get(target).is_some_and(|activation| {
-                         self.runtime
-                             .status(activation)
-                             .is_ok_and(|s| s.phase == Phase::Active)
-+                    });
-+                    if active {
-+                        return None;
-+                    }
-+                    Some(SettlingTarget {
-+                        instance: target.clone(),
-+                        path: target_instance.path.clone(),
-+                        package_id: target_instance.package.id.clone(),
-+                        export: export.clone(),
-                     })
--                });
--            if has_settling {
--                settling.insert(name.clone());
-+                })
-+                .collect::<BTreeSet<_>>()
-+                .into_iter()
-+                .collect();
-+            if !targets.is_empty() {
-+                settling.insert(name.clone(), targets);
-             }
-         }
-         settling
-@@ -3208,7 +3221,7 @@ impl Owner {
-             let next_settling = self.settling_dynamic_imports(id);
-             let unchanged = {
-                 let current = sender.borrow();
--                current.settling_set() == &next_settling
-+                current.settling_map() == &next_settling
-                     && same_dynamic_bindings(current.bindings_map(), &next_bindings)
-             };
-             if !unchanged {
-```
-
-**File**: `plugins/agent/native/src/owner/tool_providers.rs` (modified, +473/-16)
-```diff
-@@ -34,7 +34,9 @@ use maka_agent_facts::{
-         ToolNesting, ToolPreparer, ToolRegistration, ToolSemantics,
-     },
- };
--use maka_host_runtime::application::{Attachments, Binding, NativeRequest, NativeServices};
-+use maka_host_runtime::application::{
-+    Attachments, Binding, NativeRequest, NativeServices, SettlingTarget,
-+};
- use maka_plugin_core::operation::{OperationOutcome, OperationReply, OperationResult, Receipt};
- use maka_tool_catalog::input::Projection;
- use serde_json::Value;
-@@ -181,12 +183,19 @@ impl Registry {
-                     watch_registry.publish(&discovered, &watch_base_names);
-                 }
-                 if !to_discover.is_empty() {
-+                    let in_flight = std::sync::Mutex::new(
-+                        to_discover
-+                            .iter()
-+                            .map(|(_, epoch, _)| epoch.identity.clone())
-+                            .collect::<BTreeSet<String>>(),
-+                    );
-                     let discover_fut = discover_providers(
-                         &watch_services,
-                         &watch_stop,
-                         timeout,
-                         &mut discovered,
-                         to_discover,
-+                        &in_flight,
-                     );
-                     let terminated = if *ready_guard.0.borrow() {
-                         discover_fut.await
-@@ -196,10 +205,18 @@ impl Registry {
-                             biased;
-                             terminated = &mut discover_fut => terminated,
-                             _ = tokio::time::sleep_until(initial_deadline) => {
--                                tracing::warn!(
--                                    target: "maka_agent_native::tool_providers",
--                                    timeout_ms = timeout.as_millis() as u64,
--                                    "dynamic tool provider initial readiness timed out; releasing startup barrier"
-+                                let pending_providers: Vec<String> = in_flight
-+                                    .lock()
-+                                    .expect("in-flight tool providers lock")
-+                                    .iter()
-+                                    .cloned()
-+                                    .collect();
-+                                let snapshot = watch.borrow().clone();
-+                                warn_initial_readiness_timeout(
-+                                    timeout,
-+                                    "discovery",
-+                                    &pending_providers,
-+                                    snapshot.settling_targets(IMPORT),
-                                 );
-                                 ready_guard.0.send_replace(true);
-                                 discover_fut.await
-@@ -229,29 +246,36 @@ impl Registry {
-                     if !still_settling {
-                         ready_guard.0.send_replace(true);
-                     } else if tokio::time::Instant::now() >= initial_deadline {
--                        tracing::warn!(
--                            target: "maka_agent_native::tool_providers",
--                            timeout_ms = timeout.as_millis() as u64,
--                            "dynamic tool provider initial readiness timed out; releasing startup barrier"
-+                        warn_initial_readiness_timeout(
-+                            timeout,
-+                            "settling",
-+                            &[],
-+                            latest_snapshot.settling_targets(IMPORT),
-                         );
-                         ready_guard.0.send_replace(true);
+                     if work.is_empty() || live.only_cleanup(&view) {
+-                        Action::Terminate(Terminal::Failed)
++                        reconcile::after_recovery_failure(&view, &live, fenced)
+                     } else {
+                         Action::Idle
                      }
-                 }
-                 let wait_settling = !*ready_guard.0.borrow();
-                 tokio::select! {
-+                    biased;
-                     _ = watch_stop.cancelled() => break,
-                     changed = watch.changed() => {
-                         if changed.is_err() {
-                             break;
+@@ -1229,8 +1227,11 @@ impl Engine {
                          }
                      }
-                     _ = tokio::time::sleep_until(initial_deadline), if wait_settling => {
--                        tracing::warn!(
--                            target: "maka_agent_native::tool_providers",
--                            timeout_ms = timeout.as_millis() as u64,
--                            "dynamic tool provider initial readiness timed out; releasing startup barrier"
--                        );
--                        ready_guard.0.send_replace(true);
-+                        let snapshot = watch.borrow_and_update().clone();
-+                        let settling_targets = snapshot.settling_targets(IMPORT);
-+                        if !settling_targets.is_empty() {
-+                            warn_initial_readiness_timeout(
-+                                timeout,
-+                                "settling",
-+                                &[],
-+                                settling_targets,
-+           
+                     Action::AcceptCellFinal(cell) => {
+-                        self.accept_cell_final(&claim, &view, cell, ports.now())
+-                            .await?;
++                        let at = ports.now();
++                        if reconcile::interruption_fenced(&view, at) {
++                            return Ok(true);
++                        }
++                        self.accept_cell_final(&claim, &view, cell, at).await?;
+                     }
+                     Action::ReportCellInterruption(cell) => {
+                         self.report_cell_interruption(&claim, &view, cell, ports.now())
+@@ -1688,6 +1689,15 @@ impl Engine {
+                         }
+                     }
+                     Action::Terminate(terminal) => {
++                        if view.external.is_some()
++                            && let Some(activation) = ports.external_activation()
++                            && self
++                                .interrupt_lost_bridge(&claim, &view, activation, now)
++                                .await?
++                                .is_some()
++                        {
++                            return Ok(true);
++                        }
+                         let diagnostic = view
+                             .external
+                             .as_ref()
 ```
 
-**File**: `plugins/agent/state/src/diagnostics/bootstrap.rs` (modified, +202/-24)
+**File**: `plugins/agent/engine/src/driver/bridge.rs` (added, +278/-0)
 ```diff
-@@ -18,8 +18,41 @@
-  */
- 
- use super::*;
-+use rusqlite::{OptionalExtension, params};
- use std::collections::BTreeSet;
- 
-+macro_rules! candidate_predicate {
-+    () => {
-+        " FROM agent_run_specs s INDEXED BY agent_run_specs_diagnostics_cover
-+          LEFT JOIN agent_runs r ON r.run = s.run
-+          LEFT JOIN agent_diagnostic_coverage v INDEXED BY agent_diagnostic_coverage_run_revision ON v.run = s.run
-+          WHERE s.owner = ?1
-+            AND NOT EXISTS(
-+                SELECT 1 FROM agent_session_archives a
-+                WHERE a.owner = s.owner AND a.session = s.session
-+            )
-+            AND (
-+                s.schema_version <> ?2
-+                OR r.run IS NULL
-+                OR r.schema_version <> ?3
-+                OR r.owner <> s.owner
-+                OR r.session <> s.session
-+                OR r.revision <= 0
-+                OR v.run IS NULL
-+                OR v.revision <> r.revision
-+            )"
-+    };
-+}
-+
-+const NEEDS_ENSURE_SQL: &str = concat!("SELECT EXISTS(SELECT 1", candidate_predicate!(), ")");
-+// Omit v.sequence from the outer projection so SQLite can evaluate the coverage
-+// join via agent_diagnostic_coverage_run_revision without touching table pages
-+// or agent_facts for already-covered runs.
-+const CANDIDATE_RUNS_SQL: &str = concat!(
-+    "SELECT s.run, s.session, s.schema_version, r.run, r.schema_version, r.owner, r.session, r.revision",
-+    candidate_predicate!()
-+);
-+
- pub(crate) async fn ensure_owner(data: &DataWriter, owner: RunOwner) -> Result<(), StoreError> {
-     if owner.deployment.is_nil() {
-         return Err(invalid("nil diagnostics deployment"));
-@@ -28,23 +61,71 @@ pub(crate) async fn ensure_owner(data: &DataWriter, owner: RunOwner) -> Result<(
-         .namespace
-         .validate()
-         .map_err(|error| invalid(error.to_string()))?;
-+    if !data.query(NeedsEnsureOwner(owner.clone())).await? {
-+        return Ok(());
-+    }
-     data.write(EnsureOwner(owner)).await
- }
- 
-+struct NeedsEnsureOwner(RunOwner);
-+impl Query for NeedsEnsureOwner {
-+    type Output = bool;
-+    fn execute(self, c: &Connection) -> Result<Self::Output, StoreError> {
-+        let owner_json = serde_json::to_string(&self.0)?;
-+        let needed: bool = c.prepare_cached(NEEDS_ENSURE_SQL)?.query_row(
-+            params![
-+                owner_json,
-+                SCHEMA_VERSION,
-+                crate::sql::HEADER_SCHEMA_VERSION
-+            ],
-+            |row| row.get(0),
-+        )?;
-+        Ok(needed)
-+    }
-+}
-+
-+struct PendingCatchUp {
-+    session: String,
-+    run: String,
-+    after_rev: i64,
-+    prev_seq: Option<i64>,
-+    tail_rev: i64,
-+    tail_seq: i64,
-+}
-+
- struct EnsureOwner(RunOwner);
- impl Statement for EnsureOwner {
-     type Value = ();
-     type Output = ();
-     fn execute(&self, c: &Connection) -> Result<Prepared<()>, StoreError> {
-         let headers_changed = crate::sql::ensure_headers(c, &self.0)?;
--        let mut sessions = BTreeSet::new();
--        let mut statement=c.prepare_cached("SELECT s.run,s.session,s.schema_version,v.run,v.revision,v.sequence FROM agent_run_specs s INDEXED BY agent_run_specs_diagnostics_cover LEFT JOIN agent_diagnostic_coverage v ON v.run=s.run WHERE s.owner=? AND NOT EXISTS(SELECT 1 FROM agent_session_archives a WHERE a.owner=s.owner AND a.session=s.session)")?;
--        let mut rows = statement.query([serde_json::to_string(&self.0)?])?;
-+        let owner_json = serde_json::to_string(&self.0)?;
-+        let mut pending = Vec::new();
-+        let mut statement = c.prepare_cached(CANDIDATE_RUNS_SQL)?;
-+        let mut rows = statement.query(params![
-+            &owner_json,
-+            SCHEMA_VERSION,
-+            crate::sql::HEADER_SCHEMA_VERSION
-+        ])?;
-         while let Some(row) = rows.next()? {
-             let run: String = row.get(0)?;
-             let _: RunId = identity(run.clone())?;
-             let session: String = row.get(1)?;
-             maka_agent_facts::interaction::entity_id(&session).map_err(invalid)?;
-+            let header_run: Option<String> = row.get(3)?;
-+            let header_schema: Option<u32> = row.get(4)?;
-+            let header_owner: Option<String> = row.get(5)?;
-+            let header_session: Option<String> = row.get(6)?;
-+            let header_revision: Option<i64> = row.get(7)?;
-+            if header_run.as_ref() != Some(&run)
-+                || header_schema != Some(crate::sql::HEADER_SCHEMA_VERSION)
-+                || header_owner.as_deref() != Some(owner_json.as_str())
-+                || header_session.as_deref() != Some(session.as_str())
-+            {
-+                return Err(invalid(
-+                    "diagnostic bootstrap has an invalid canonical run header",
-+                ));
-+            }
-             let (revision, sequence, schema) = read::tail(c, &run)?
-                 .ok_or_else(|| invalid("diagnostic bootstrap has no canonical source head"))?;
-             if row.get::<_, u32>(2)? != SCHEMA_VERSION
-@@ -56,44
-```
-
-**File**: `plugins/agent/state/src/diagnostics/index.rs` (modified, +173/-59)
-```diff
-@@ -219,6 +219,158 @@ pub(super) fn catch_up_scope(c: &Connection, scope: &Scope) -> Result<bool, Stor
-     Ok(true)
- }
- 
-+fn validate_run_spec(
-+    owner: &RunOwner,
-+    session: &str,
-+    schema_version: u32,
-+    bytes: &[u8],
-+    digest: String,
-+    logical_bytes: i64,
-+    context: &str,
-+) -> Result<(RunSpec, ContentRef), StoreError> {
-+    if content_digest(bytes) != digest {
-+        return Err(invalid(format!("{context} RunSpec content hash differs")));
-+    }
-+    let spec: RunSpec = serde_json::from_slice(bytes)?;
-+    if schema_version != SCHEMA_VERSION
-+        || spec.schema_version != SCHEMA_VERSION
-+        || &spec.owner != owner
-+        || spec.session_id != session
-+    {
-+        return Err(invalid(format!(
-+            "{context} RunSpec differs from its canonical scope/schema"
-+        )));
-+    }
-+    let spec_ref = ContentRef {
-+        digest,
-+        bytes: unsigned(logical_bytes)?,
-+    };
-+    spec_ref.validate().map_err(invalid)?;
-+    if u64::try_from(bytes.len()).ok() != Some(spec_ref.bytes) {
-+        return Err(invalid(format!("{context} RunSpec byte length differs")));
-+    }
-+    Ok((spec, spec_ref))
-+}
-+
-+fn replay_run_facts(
-+    c: &Connection,
-+    run: RunId,
-+    run_str: &str,
-+    spec: &RunSpec,
-+    spec_ref: &ContentRef,
-+    after_rev: u64,
-+    prev_seq: u64,
-+    context: &str,
-+) -> Result<(u64, u64), StoreError> {
-+    let mut after = after_rev;
-+    let mut last_seq = prev_seq;
-+    loop {
-+        let mut page = c.prepare_cached(
-+            "SELECT f.sequence, f.id, f.revision, f.schema_version, f.at,
-+                    b.content_sha256, maka_content_bytes(b.payload, b.encoding)
-+             FROM agent_facts f
-+             LEFT JOIN contents b ON b.id=f.body_content_id
-+             WHERE f.run=? AND f.revision>?
-+             ORDER BY f.revision
-+             LIMIT 128",
-+        )?;
-+        let mut rows = page.query(params![run_str, signed(after)?])?;
-+        let mut count = 0;
-+        while let Some(row) = rows.next()? {
-+            let sequence = unsigned(row.get(0)?)?;
-+            let id: FactId = identity(row.get(1)?)?;
-+            let revision = unsigned(row.get(2)?)?;
-+            let bytes: Vec<u8> = row.get(6)?;
-+            if content_digest(&bytes) != row.get::<_, String>(5)? {
-+                return Err(invalid(format!(
-+                    "{context} canonical fact content hash differs"
-+                )));
-+            }
-+            let fact: RecordedFact = serde_json::from_slice(&bytes)?;
-+            if fact.id != id
-+                || fact.run != run
-+                || after.checked_add(1) != Some(revision)
-+                || fact.revision != revision
-+                || sequence <= last_seq
-+                || row.get::<_, u32>(3)? != SCHEMA_VERSION
-+                || fact.schema_version != SCHEMA_VERSION
-+                || row.get::<_, i64>(4)? != fact.at.0
-+            {
-+                return Err(invalid(format!(
-+                    "{context} canonical prefix is inconsistent"
-+                )));
-+            }
-+            if revision == 1
-+                && !matches!(&fact.fact, Fact::RunAdmitted { spec } if spec == spec_ref)
-+            {
-+                return Err(invalid(format!("{context} Run has no original admission")));
-+            }
-+            index_fact(c, spec, &fact, sequence)?;
-+            after = revision;
-+            last_seq = sequence;
-+            count += 1;
-+        }
-+        if count == 0 {
-+            break;
-+        }
-+    }
-+    Ok((after, last_seq))
-+}
-+
-+#[allow(clippy::too_many_arguments)]
-+pub(super) fn catch_up_run(
-+    c: &Connection,
-+    owner: &RunOwner,
-+    session: &str,
-+    run_str: &str,
-+    after_rev: i64,
-+    prev_seq: Option<i64>,
-+    tail_rev: i64,
-+    tail_seq: i64,
-+) -> Result<(), StoreError> {
-+    let run: RunId = identity(run_str.to_owned())?;
-+    let (schema_version, bytes, digest, logical_bytes): (u32, Vec<u8>, String, i64) = c
-+        .prepare_cached(
-+            "SELECT s.schema_version,
-+                    maka_content_bytes(b.payload, b.encoding),
-+                    b.content_sha256,
-+                    COALESCE(b.logical_bytes, length(b.payload))
-+             FROM agent_run_specs s
-+             LEFT JOIN contents b ON b.id=s.spec_content_id
-+             WHERE s.run=?",
-+        )?
-+        .query_row([run_str], |row| {
-+            Ok((row.get(0)?, row.get(1)?, row.get(2)?, row.get(3)?))
-+        })?;
-+    let (spec, spec_ref) = validate_run_spec(
-+        owner,
-+        session,
-+        schema_version,
-+        &bytes,
-+        digest,
-+        logical_bytes,
-+        "diagnostic catch-up",
-+    )?;
-+    c.prepare_cached("DELETE FROM agent_diagnostics WHERE run=? AND sequence>?")?
-+        .execute(params![run_str, prev_seq.unwrap_or(0)])?;
-+    let (after, last_seq) = replay_run_facts(
-+        c,
-+        run,
-+        run_str,
-+        &spec,
-+        &spec_ref,
-+        unsigned(after_rev)?,
-+        prev_seq.map(un
-```
-
-**File**: `plugins/agent/state/tests/diagnostics_bootstrap.rs` (added, +506/-0)
-```diff
-@@ -0,0 +1,506 @@
+@@ -0,0 +1,278 @@
 +/*
 + * Licensed to the Apache Software Foundation (ASF) under one
 + * or more contributor license agreements.  See the NOTICE file
@@ -2871,730 +2136,1802 @@ Generated-by: Maka
 + * under the License.
 + */
 +
++use super::*;
 +use maka_agent_facts::{
-+    diagnostics::{DiagnosticDetail, ExecutionFailureReason},
-+    durable::{
-+        BackendSpec, Budget, ContentRef, Fact, RunId, RunOrigin, RunOwner, RunSpec, SCHEMA_VERSION,
-+        Terminal, Trigger, UnixMillis,
-+    },
-+    execution::{CollaborationMode, ModelBinding},
-+    input::{DeliveredMessage, MessageInput, RunInput},
-+    language::Language,
-+    message::{MessageDisposition, Placement, RootSourceMessage},
++    cells::{CellEvent, CellId, CellInterruption, CellOwner, CellStatus, CellView},
++    external_effects::{ExternalEffectEvent, ExternalEffectKey},
++    tool_call::ToolOrigin,
 +};
-+use maka_agent_state::{Admission, Change, ContentBlob, DriverClaim, DriverDomain, Head, Store};
-+use maka_event_log::{
-+    RootStore, StoreError,
-+    connection::Query,
-+    root::{RootNamespaces, RootOwner},
-+    writeback::{Notification, Prepared, Statement},
-+};
-+use rusqlite::{Connection, OptionalExtension};
-+use serde_json::json;
-+use std::sync::Arc;
-+use uuid::Uuid;
++use maka_plugin_core::operation::OperationCleanup;
++use std::collections::BTreeMap;
 +
-+struct Fixture {
-+    _temp: tempfile::TempDir,
-+    root: Arc<RootStore>,
-+    store: Store,
-+    owner: RunOwner,
-+    empty: ContentBlob,
++struct LostReturns {
++    facts: Vec<Fact>,
++    contents: Vec<ContentBlob>,
 +}
 +
-+impl Fixture {
-+    async fn open() -> Self {
-+        let temp = tempfile::tempdir().unwrap();
-+        let base = temp.path();
-+        let root_owner = RootOwner::create(
-+            &base.join("root"),
-+            &RootNamespaces {
-+                ownership: base.join("owners"),
-+                control: base.join("control"),
-+            },
-+        )
-+        .unwrap();
-+        let catalog: Vec<_> = maka_event_log::ROOT_MIGRATIONS
-+            .iter()
-+            .chain(maka_agent_state::MIGRATIONS)
-+            .copied()
-+            .collect();
-+        let root = Arc::new(
-+            RootStore::open(Arc::new(root_owner), &catalog)
-+                .await
-+                .unwrap(),
-+        );
-+        let data = root.data_writer().unwrap();
-+        let store = Store::new(data.clone(), DriverDomain::new(data).unwrap()).unwrap();
-+        let owner: RunOwner = serde_json::from_value(
-+            json!({"deployment": Uuid::new_v4(), "namespace": [Uuid::new_v4()]}),
-+        )
-+        .unwrap();
-+        Self {
-+            _temp: temp,
-+            root,
-+            store,
-+            owner,
-+            empty: ContentBlob::json(&json!({})).unwrap(),
-+        }
-+    }
-+
-+    fn spec(&self, session: &str, input: ContentRef) -> RunSpec {
-+        let blob = self.empty.reference().clone();
-+        RunSpec {
-+            schema_version: SCHEMA_VERSION,
-+            session_id: session.into(),
-+            owner: self.owner.clone(),
-+            turn_id: Uuid::new_v4().to_string(),
-+            origin: RunOrigin::Local,
-+            trigger: Trigger::Message {
-+                message_id: format!("m-{}", Uuid::new_v4()),
-+            },
-+            workspace: "/tmp".into(),
-+            permission_basis: maka_sandbox::workspace::PermissionBasis {
-+                boundary_revision: 1,
-+                binding: maka_sandbox::workspace::BindingStamp {
-+                    id: Uuid::new_v4(),
-+                    permission_epoch: 1,
-+                },
-+            },
-+            permission_ceiling: maka_sandbox::Permissions {
-+                sandbox: maka_sandbox::Sandbox::Disabled,
-+                approval: maka_sandbox::Approval::Never,
-+            },
-+            network_approval_ceiling: None,
-+            filesystem_approval_ceiling: None,
-+            backend: BackendSpec::Model {
-+                binding: ModelBinding {
-+                    connection_id: "conn-1".into(),
-+                    connection_slug: "fixture".into(),
-+                    model: "fixture".into(),
-+                },
-+                descriptor: blob.clone(),
-+            },
-+            collaboration: CollaborationMode::Agent,
-+            language: Language::EN,
-+            tool_discovery: false,
-+            allowed_tools: None,
-+            mcp_revision: None,
-+            compaction_prompt: None,
-+            memory_projection: None,
-+            memory_admission: Default::default(),
-+            automatic_memory_epoch: None,
-+            system_prompt: blob.clone(),
-+            tool_selection: blob,
-+            input,
-+            budget: Budget {
-+                tokens: None,
-+                retries: 
-```
-
----
-
-### Incident Patch 3: `7b2cece4` (2026-12-16)
-**Commit Message**: fix(agent,event-log): make bot wake and channel bridge event-driven with batched live scans (#8146)
-
-* fix(agent): make bot wake and channel bridge event-driven with batched queries
-
-Eliminate idle polling storms in `start_bot_wake` and `channels.rs` while preserving durable `Watch.notified` idempotency:
-
-- Switch `start_bot_wake` to pure event-driven wakeups (`BotWatches`, `RunFinished`, `MessageCompletions`, `bot_changes()`), arming `POLL` retry only when retryable/in-flight work or errors exist (0 polling when idle).
-- Switch `Bot::watches()` to `Storage::live_scan` -> `plugin_data_live_scan` (indexed by `plugin_data_live_keys`) so tombstones left by `forget()` are never re-scanned; keep terminal `watch/*` records with `notified: Some(run)` intact for cross-restart idempotency.
-- Replace per-worker `3 * N` serial reads in `wake_bot_pass` with single-transaction batch reads: `RootStore::get_sessions`, `RootStore::workers_with_message_completions`, and `Store::latest_runs`.
-- Remove unconditional idle `BRIDGE_FALLBACK_POLL` in `channel_supervisor` (adding drop-guard `Notify` for unexpected worker exits) and `run_channel_bridge` (arming fallback poll only when waiting, errored, or 
-
-**File**: `platform/event-log/src/root_store/catalog.rs` (modified, +20/-0)
-```diff
-@@ -322,6 +322,26 @@ impl RootStore {
-             .pop())
-     }
- 
-+    pub async fn get_sessions<T: DeserializeOwned + Send + 'static>(
++impl Engine {
++    pub(super) async fn interrupted_host_cell(
 +        &self,
-+        ids: Vec<String>,
-+    ) -> Result<std::collections::BTreeMap<String, SessionRecord<T>>, StoreError> {
-+        self.require_open()?;
-+        if ids.is_empty() {
-+            return Ok(std::collections::BTreeMap::new());
++        view: &RunView,
++        cell: &CellView,
++        history: Option<&dyn HistoricalCellPort>,
++    ) -> Result<Option<(Fact, ContentBlob)>, RunError> {
++        if !matches!(&view.spec.backend, BackendSpec::Executor { selection, .. } if selection.executor == "external")
++            || view.spec.origin != RunOrigin::Local
++            || !matches!(cell.owner, CellOwner::External { run, key } if run == view.run
++                && view.external.as_ref().is_some_and(|task| task.task == key.task && task.live_workspace))
++            || !matches!(cell.status, CellStatus::Running)
++            || cell.vm_uncertainty.is_some()
++            || (cell.vm.is_some() && history.is_none())
++            || !cell.notifications.is_empty()
++            || !self
++                .store
++                .cell_started_before_host(view.run, cell.id)
++                .await?
++        {
++            return Ok(None);
 +        }
-+        for id in &ids {
-+            crate::sessions::validate_id(id)?;
-+        }
-+        Ok(self
-+            .log
-+            .root_catalog_records(ids, None)
-+            .await?
-+            .into_iter()
-+            .map(|record| (record.id.clone(), record))
-+            .collect())
-+    }
-+
-     pub async fn session_is_available(&self, id: &str) -> Result<bool, StoreError> {
-         self.require_open()?;
-         crate::sessions::validate_id(id)?;
-```
-
-**File**: `platform/event-log/src/root_store/completions.rs` (modified, +168/-0)
-```diff
-@@ -169,6 +169,35 @@ impl RootStore {
-             .read(move |db| has_message_completions(db, &owner, &session, &recipient))
-             .await
-     }
-+    pub async fn workers_with_message_completions(
-+        &self,
-+        owner: &str,
-+        sessions: Vec<String>,
-+        recipient: &str,
-+    ) -> Result<std::collections::BTreeSet<String>, StoreError> {
-+        self.require_open()?;
-+        if sessions.is_empty() {
-+            return Ok(std::collections::BTreeSet::new());
-+        }
-+        let (owner, recipient) = (owner.to_owned(), recipient.to_owned());
-+        self.log
-+            .connection
-+            .read(move |db| {
-+                let tx = rusqlite::Transaction::new_unchecked(
-+                    db,
-+                    rusqlite::TransactionBehavior::Deferred,
-+                )?;
-+                let mut matched = std::collections::BTreeSet::new();
-+                for session in sessions {
-+                    if has_message_completions(&tx, &owner, &session, &recipient)? {
-+                        matched.insert(session);
-+                    }
-+                }
-+                tx.commit()?;
-+                Ok(matched)
-+            })
-+            .await
-+    }
-     /// Range scans read only outstanding subscriptions, bounded by count and bytes.
-     pub async fn message_completions(
-         &self,
-@@ -559,4 +588,143 @@ mod tests {
-         );
-         store.close().await.unwrap();
-     }
-+
-+    #[tokio::test]
-+    async fn batch_sessions_and_worker_completions_queries_match_single_reads() {
-+        let temp = tempfile::tempdir().unwrap();
-+        let store = open_store(temp.path()).await;
-+
-+        assert!(
-+            store
-+                .get_sessions::<serde_json::Value>(Vec::new())
-+                .await
-+                .unwrap()
-+                .is_empty()
-+        );
-+        assert!(
-+            store
-+                .workers_with_message_completions("s_", Vec::new(), "s_bot")
-+                .await
-+                .unwrap()
-+                .is_empty()
-+        );
-+
-+        for id in ["s_active", "s_archived"] {
-+            store
-+                .create_session(
-+                    id,
-+                    id,
-+                    &json!({ "title": id, "parentSessionId": "s_bot" }),
-+                    1000,
-+                )
-+                .await
-+                .unwrap();
-+        }
-+        store
-+            .set_session_archived::<serde_json::Value>("s_archived", true, 1001)
-+            .await
-+            .unwrap();
-+
-+        let batch = store
-+            .get_sessions::<serde_json::Value>(vec![
-+                "s_active".into(),
-+                "s_archived".into(),
-+                "s_missing".into(),
-+            ])
-+            .await
-+            .unwrap();
-+        assert_eq!(batch.len(), 2);
-+        assert!(!batch["s_active"].archived);
-+        assert!(batch["s_archived"].archived);
-+        assert!(!batch.contains_key("s_missing"));
-+
-+        store
-+            .register_message_completion("s_", "s_active", "m1", "s_bot", json!({}))
-+            .await
-+            .unwrap();
-+        store
-+            .register_message_completion("s_", "s_other_recipient", "m2", "s_other", json!({}))
-+            .await
-+            .unwrap();
-+
-+        let matched = store
-+            .workers_with_message_completions(
-+                "s_",
-+                vec![
-+                    "s_active".into(),
-+                    "s_archived".into(),
-+                    "s_other_recipient".into(),
-+                ],
-+                "s_bot",
-+            )
-+            .await
-+            .unwrap();
-+        assert_eq!(
-+            matched,
-+            std::collections::BTreeSet::from(["s_active".into()])
-+        );
-+
-+        let namespace = maka_plugin_core::storage::Namespace::new(
-+            "test.live.scan",
-+            maka_plugin_core::scope::Scope::Profile,
-+        )
-+        .unwrap();
-+        let mut writes = Vec::new();
-+        for index in 0..70u32 {
-+            writes.push(maka_plugin_core::storage::Mutation {
-+                key: format!("watch/s_{index:03}"),
-+                expected_revision: None,
-+                data: maka_plugin_core::storage::Data::Present(json!({ "notified": null })),
-+            });
-+        }
-+        let records = store.plugin_data_batch(&namespace, writes).await.unwrap();
-+        let deletes: Vec<_> = records
-+            .into_iter()
-+            .take(68)
-+            .enumerate()
-+            .map(|(index, record)| maka_plugin_core::storage::Mutation {
-+                key: format!("watch/s_{index:03}"),
-+                expected_revision: Some(record.revision),
-+                data: maka_plugin_core::storage::Data::Deleted,
-+            })
-+            .collect();
-+        store.plugin_data_batch(&namespace, deletes).await.unwrap();
-+
-+        // Full scan includes tombstones (requiring multiple pages past 64 tombstones).
-+        let raw_page = store
-+            .plugin_
-```
-
-**File**: `platform/host-runtime/src/storage.rs` (modified, +28/-0)
-```diff
-@@ -254,6 +254,34 @@ impl Storage {
-         self.drain.cancel();
-         self.resources.finish().await.map_err(|e| e.to_string())
-     }
-+    pub async fn live_scan(&self, query: Scan) -> Result<Page, StoreError> {
-+        self.run(move |store| {
-+            Box::pin(async move {
-+                query
-+                    .validate()
-+                    .map_err(|e| StoreError::Unavailable(e.to_string()))?;
-+                let mut page = store
-+                    .log
-+                    .plugin_data_live_scan(
-+                        &store.namespace,
-+                        Scan {
-+                            prefix: format!("{}{}", store.prefix, query.prefix),
-+                            after: query.after.map(|key| format!("{}{key}", store.prefix)),
-+                        },
-+                    )
++        let report = match (&cell.vm, history) {
++            (None, _) if cell.children.is_empty() => ContentBlob::json(&CellInterruption {
++                cell: cell.id,
++                diagnostic: "Host exited before releasing the external script".into(),
++                children: BTreeMap::new(),
++                prior_output: None,
++            })?,
++            (Some(_), Some(history)) if view.terminal == Some(Terminal::Failed) => {
++                let Some(report) = history.observe_interruption(view, cell).await? else {
++                    return Ok(None);
++                };
++                tokio::task::spawn_blocking(move || ContentBlob::json(&report))
 +                    .await
-+                    .map_err(|cause| error(&cause))?;
-+                for entry in &mut page.entries {
-+                    entry.key = entry.key[store.prefix.len()..].to_owned();
-+                }
-+                page.next_after = page
-+                    .next_after
-+                    .map(|key| key[store.prefix.len()..].to_owned());
-+                Ok(page)
-+            })
-+        })
-+        .await
++                    .map_err(|error| RunError::Internal(error.to_string()))??
++            }
++            _ => return Ok(None),
++        };
++        Ok(Some((
++            Fact::Cell {
++                event: CellEvent::Interrupted {
++                    cell: cell.id,
++                    report: report.reference().clone(),
++                },
++            },
++            report,
++        )))
 +    }
-     async fn run<T: Send + 'static>(
-         &self,
-         work: impl FnOnce(Self) -> BoxFuture<'static, Result<T, StoreError>> + Send + 'static,
++
++    async fn lost_returns(
++        &self,
++        view: &RunView,
++        activation: &str,
++        at: UnixMillis,
++        history: Option<&dyn HistoricalCellPort>,
++    ) -> Result<Option<LostReturns>, RunError> {
++        let Some(task) = view.external.as_ref().filter(|task| {
++            task.live_workspace
++                && task.admitted
++                && task.binding.is_some()
++                && task.cleanup == OperationCleanup::Confirmed
++                && task.publication.is_none()
++        }) else {
++            return Ok(None);
++        };
++        if view.spec.origin != RunOrigin::Local
++            || !matches!(&view.spec.backend, BackendSpec::Executor { selection, .. } if selection.executor == "external")
++        {
++            return Ok(None);
++        }
++        let mut calls = BTreeMap::new();
++        for (&operation, effect) in &task.effects {
++            if !effect.unsettled() {
++                continue;
++            }
++            if effect.returned.is_some()
++                || effect.reference.is_some()
++                || effect.missing_return.is_some()
++            {
++                return Ok(None);
++            }
++            let key = ExternalEffectKey {
++                task: task.task,
++                operation,
++            };
++            let call = self.store.external_effect_descriptor(view.run, key).await?;
++            if !matches!(&call.origin, ToolOrigin::External { activation: original, .. } if original != activation)
++            {
++                return Ok(None);
++            }
++            let cell = match call.name.as_str() {
++                "exec" => CellId
 ```
 
-**File**: `plugins/agent/native/src/owner/bot.rs` (modified, +1/-1)
+**File**: `plugins/agent/engine/src/driver/cells.rs` (modified, +8/-0)
 ```diff
-@@ -365,7 +365,7 @@ struct LandmarkLabelCache {
- }
- 
- pub(super) struct Bot {
--    storage: Arc<maka_host_runtime::storage::Storage>,
-+    pub(super) storage: Arc<maka_host_runtime::storage::Storage>,
-     owner: OnceLock<Weak<Owner>>,
-     current: RwLock<Registration>,
-     /// Disposable in-memory derived `turn_id -> <=96B label` cache for the active Bot.
-```
-
-**File**: `plugins/agent/native/src/owner/bot/wake.rs` (modified, +1579/-88)
-```diff
-@@ -24,6 +24,7 @@ use super::*;
- use crate::owner::notifications::NotificationBackend;
- use maka_agent_facts::durable::{ExecutionIdentity, RunId, Terminal};
- use maka_agent_state::queue::RequestId;
-+use std::collections::HashSet;
- 
- const WATCH_PREFIX: &str = "watch/";
- const POLL: Duration = Duration::from_secs(2);
-@@ -41,6 +42,21 @@ struct Watch {
-     notified: Option<RunId>,
- }
- 
-+#[derive(Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+struct WatchedSessionMeta {
-+    #[serde(default)]
-+    parent_session_id: Option<String>,
-+    #[serde(default)]
-+    title: String,
-+}
-+
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-+struct WakePassOutcome {
-+    awaiting_completions: bool,
-+    needs_poll_retry: bool,
-+}
-+
- impl Bot {
-     /// Record the watch for `worker`, keeping what was already reported.
-     async fn watch_mutation(&self, worker: &str) -> Result<Mutation, StoreError> {
-@@ -53,7 +69,7 @@ impl Bot {
-             .and_then(|watch| watch.notified);
-         Self::mutation(key, revision, &Watch { notified })
-     }
--    /// Every stored watch with its revision. A record that does not decode is returned as
-+    /// Every stored live watch with its revision. A record that does not decode is returned as
-     /// its error, so the caller can still retire it when its worker is gone.
-     async fn watches(
-         &self,
-@@ -63,7 +79,7 @@ impl Bot {
-         loop {
-             let page = self
-                 .storage
--                .scan(Scan {
-+                .live_scan(Scan {
-                     prefix: WATCH_PREFIX.into(),
-                     after: after.take(),
-                 })
-@@ -83,6 +99,14 @@ impl Bot {
-         }
-     }
- 
-+    pub(in crate::owner) async fn has_watch(&self, worker: &str) -> Result<bool, StoreError> {
-+        Ok(self
-+            .storage
-+            .read(watch_key(worker))
+@@ -68,6 +68,14 @@ impl Engine {
+         work: &mut Work,
+         cell: CellId,
+     ) -> Result<(), RunError> {
++        if let Some((fact, report)) = self
++            .interrupted_host_cell(view, &view.cells[&cell], None)
 +            .await?
-+            .is_some_and(|record| record.data.value().is_some()))
-+    }
-+
-     pub(in crate::owner) async fn mark_completion(
-         &self,
-         worker: &str,
-@@ -134,30 +158,6 @@ impl Bot {
++        {
++            self.publish(Some(claim), view, vec![fact], vec![report], ports.now())
++                .await?;
++            return Ok(());
++        }
+         live.cells_observed.insert(cell);
+         let Some(capability) = ports.cells() else {
+             return self
+```
+
+**File**: `plugins/agent/engine/src/driver/preflight.rs` (modified, +9/-49)
+```diff
+@@ -61,41 +61,6 @@ fn portless_reconciliation(view: &RunView, at: UnixMillis, complete_at_budget: b
  }
  
- impl Owner {
--    pub(in crate::owner) async fn active_watched_workers(
+ impl Engine {
+-    /// Close the lost conversation turn without acknowledging the original tool's physical cleanup.
+-    pub async fn interrupt_external_returns(
 -        &self,
--        bot: &str,
--    ) -> Result<Vec<(String, Option<String>)>, String> {
--        let watches = self.bot.watches().await.map_err(|e| e.to_string())?;
--        let mut workers = Vec::new();
--        for (worker, _, _) in watches {
--            let stored = self
--                .store
--                .get_session::<StoredSessionConfiguration>(&worker)
--                .await
--                .map_err(|_| "agent_store_unavailable")?;
--            let Some(stored) = stored.filter(|stored| {
--                !stored.archived && stored.configuration.parent_session_id.as_deref() == Some(bot)
--            }) else {
--                continue;
--            };
--            let title = (!stored.configuration.title.trim().is_empty())
--                .then(|| stored.configuration.title.clone());
--            workers.push((worker, title));
+-        claim: &DriverClaim,
+-        view: &RunView,
+-        task: ExternalTaskId,
+-        calls: &std::collections::BTreeMap<uuid::Uuid, maka_agent_facts::cells::CellId>,
+-        at: UnixMillis,
+-    ) -> Result<Option<DriverExit>, RunError> {
+-        use maka_agent_facts::external_effects::{ExternalEffectEvent, ExternalEffectKey};
+-        let mut facts: Vec<_> = calls
+-            .iter()
+-            .map(|(&operation, &cell)| Fact::ExternalEffect {
+-                event: ExternalEffectEvent::ReturnUnavailable {
+-                    key: ExternalEffectKey { task, operation },
+-                    cell,
+-                },
+-            })
+-            .collect();
+-        let terminal = if view.stopped || view.cancelled_by_risk {
+-            Terminal::Cancelled
+-        } else {
+-            Terminal::Failed
+-        };
+-        facts.extend(termination_facts(
+-            view,
+-            terminal,
+-            Some("The original tool result could not be recovered.".into()),
+-        ));
+-        if self.publish(Some(claim), view, facts, vec![], at).await? {
+-            return Ok(Some(exit(&self.store.frontier(claim.run()).await?)));
 -        }
--        Ok(workers)
+-        Ok(None)
 -    }
 -
-     pub(in crate::owner) async fn prepare_bot_watch(
+     /// Fail a Run whose driver stopped with an error, so its session can admit queued work.
+     pub async fn fail_after_driver_error(
          &self,
-         scope: &maka_capabilities::call::Scope,
-@@ -199,11 +199,13 @@ impl Owner {
- 
-             let mut commits = owner.store.subscribe_topic(CommitTopic::BotWatches);
-             let mut runs = owner.store.subscribe_topic(CommitTopic::RunFinished);
-+            let mut completions = owner.store.subscribe_topic(CommitTopic::MessageCompletions);
-             let mut registration = owner.bot_changes();
-             let mut previous_error = None;
-             loop {
-                 commits.borrow_and_update();
-                 runs.borrow_and_update();
-+                completions.borrow_and_update();
-                 registration.borrow_and_update();
-                 if stop.is_cancelled() {
-                     return;
-@@ -217,20 +219,28 @@ impl Owner {
-                 }
-                 .await;
-                 drop(producer);
--                match result {
--                    Ok(()) => previous_error = None,
-+                let outcome = match result {
-+                    Ok(outcome) => {
-+                        previous_error = None;
-+                        outcome
-+                    }
-                     Err(error) => {
-                         if previous_error.as_ref() != Some(&error) && !stop.is_cancelled() {
-                             eprintln!("Bot worker wake: {error}");
-                         }
-                         previous_error = Some(error);
-+                        WakePassOutcome {
-+                            awaiting_completions: false,
-+                            needs_poll_retry: true,
-+                        }
-                     }
--                }
-+                };
-                 tokio::select! {
-                     () = stop.cancelled() => return,
--                    () = tokio::time::sleep(POLL), if owner.bot.session().is_some() || previous_error.is_some() => {},
-+                    (
-```
-
-**File**: `plugins/agent/native/src/owner/channels.rs` (modified, +1239/-96)
-```diff
-@@ -30,7 +30,7 @@ use maka_agent_api::contract::{
- use maka_agent_facts::{
-     configuration::ModelSelection,
-     executor::BackendPreference,
--    interaction::{InteractionAnswer, InteractionRecord, InteractionRequest},
-+    interaction::{InteractionAnswer, InteractionRequest},
-     language::Language,
- };
- use maka_agent_state::{artifacts::SessionScope, queue::MessageResolution};
-@@ -49,7 +49,10 @@ use serde_json::{Value, json};
- use sha2::{Digest as _, Sha256};
- use std::{
-     collections::{BTreeMap, BTreeSet, HashMap, HashSet},
--    sync::Arc,
-+    sync::{
-+        Arc,
-+        atomic::{AtomicBool, Ordering},
-+    },
-     time::{Duration, Instant},
- };
- use tokio::task::JoinHandle;
-@@ -127,9 +130,74 @@ struct ChannelPrompts {
- struct RunningWorker {
-     generation: u64,
-     stop: CancellationToken,
-+    exited: Arc<AtomicBool>,
-     task: JoinHandle<()>,
- }
- 
-+impl RunningWorker {
-+    fn is_exited(&self) -> bool {
-+        self.exited.load(Ordering::Acquire) || self.task.is_finished()
-+    }
-+}
-+
-+struct WorkerExitGuard {
-+    exited: Arc<AtomicBool>,
-+    notify: Arc<tokio::sync::Notify>,
-+}
-+
-+impl Drop for WorkerExitGuard {
-+    fn drop(&mut self) {
-+        // Store before notify so supervisor sees exited even before Tokio marks JoinHandle finished.
-+        self.exited.store(true, Ordering::Release);
-+        self.notify.notify_one();
-+    }
-+}
-+
-+#[derive(Default)]
-+struct SupervisorBackoff {
-+    entries: BTreeMap<Uuid, (u64, Instant)>,
-+}
-+
-+impl SupervisorBackoff {
-+    fn record_panic(&mut self, id: Uuid, generation: u64, now: Instant) {
-+        self.entries
-+            .insert(id, (generation, now + BRIDGE_FALLBACK_POLL));
-+    }
-+
-+    fn prune(&mut self, accounts: &[WorkerAccount], now: Instant) {
-+        self.entries.retain(|id, (generation, retry_at)| {
-+            *retry_at > now
-+                && accounts
-+                    .iter()
-+                    .any(|account| account.id == *id && account.generation == *generation)
-+        });
-+    }
-+
-+    fn clear(&mut self) {
-+        self.entries.clear();
-+    }
-+
-+    fn is_cooling_down(&self, id: &Uuid) -> bool {
-+        self.entries.contains_key(id)
-+    }
-+
-+    fn next_delay(&self, now: Instant) -> Option<Duration> {
-+        self.entries
-+            .values()
-+            .map(|(_, retry_at)| retry_at.saturating_duration_since(now))
-+            .min()
-+    }
-+}
-+
-+#[derive(serde::Deserialize)]
-+#[serde(rename_all = "camelCase")]
-+struct ChannelWorkerSessionMeta {
-+    #[serde(default)]
-+    parent_session_id: Option<String>,
-+    #[serde(default)]
-+    title: String,
-+}
-+
- fn log_feedback(
-     account: &WorkerAccount,
-     inbox_sequence: i64,
-@@ -258,6 +326,8 @@ impl Owner {
-     async fn channel_supervisor(self: Arc<Self>) {
-         let mut config_changes = self.configuration.subscribe_changes();
-         let mut running: BTreeMap<Uuid, RunningWorker> = BTreeMap::new();
-+        let mut panic_backoff = SupervisorBackoff::default();
-+        let worker_exited = Arc::new(tokio::sync::Notify::new());
-         let mut configuration_unavailable = false;
+@@ -346,6 +311,7 @@ impl Engine {
+         claim: DriverClaim,
+         stage: AuthorityStage,
+         diagnostic: String,
++        external_activation: &str,
+         at: UnixMillis,
+     ) -> Result<DriverExit, RunError> {
          loop {
-             if let Some(rx) = config_changes.as_mut() {
-@@ -278,10 +348,12 @@ impl Owner {
-             {
-                 Ok(accounts) => {
-                     configuration_unavailable = false;
-+                    let now = Instant::now();
-+                    panic_backoff.prune(&accounts, now);
-                     let obsolete: Vec<_> = running
-                         .iter()
-                         .filter(|(id, worker)| {
--                            worker.task.is_finished()
-+                            worker.is_exited()
-                                 || !accounts.iter().any(|account| {
-                                     account.id == **id && account.generation == worker.generation
-                                 })
-@@ -290,13 +362,22 @@ impl Owner {
-                         .collect();
-                     for id in obsolete {
-                         if let Some(worker) = running.remove(&id) {
-+                            let generation = worker.generation;
-                             worker.stop.cancel();
-                             if worker.task.await.is_err() {
-                                 tracing::error!("Channel bridge worker cleanup failed");
-+                                if accounts.iter().any(|account| {
-+                                    account.id == id && account.generation == generation
-+                                }) {
-+                                    panic_backoff.record_panic(id, generation, Instant::now());
-+                                }
-                             }
-                         }
-                     }
-                     for account in accounts {
-+                        if panic_backoff.is_cooling_down(&account.id) {
-+                            continue;
-+                        }
-                         let std::collections::btree_map::Entry::Vacant(entry) =
-               
+@@ -356,6 +322,13 @@ impl Engine {
+             if self.resolve_recovered_cells(&claim, &view, at).await? {
+                 continue;
+             }
++            if view.external.is_some()
++                && let Some(exit) = self
++                    .interrupt_lost_bridge(&claim, &view, external_activation, at)
++                    .await?
++            {
++                return Ok(exit);
++            }
+             let recovery = if view.cancelled_by_risk {
+                 None
+             } else {
+@@ -382,20 +355,7 @@ impl Engine {
+                 continue;
+             }
+             let mut source_blocker = None;
+-            if !probe_original
+-                && (view.stopped
+-                    || view.cancelled_by_risk
+-                    || view
+-                        .spec
+-                        .budget
+-                        .deadline
+-                        .is_some_and(|deadline| at >= deadline)
+-                    || view
+-                        .spec
+-                        .budget
+-                        .tokens
+-                        .is_some_and(|limit| view.tokens >= limit))
+-            {
++            if !probe_original && reconcile::interruption_fenced(&view, at) {
+                 // Without ports, only canonical evidence can be drained. A Cell
+                 // needing physical observation remains explicitly unavailable.
+                 let complete_at_budget = self.complete_at_budget(&view, at).await?;
 ```
 
-**File**: `plugins/agent/state/src/interactions.rs` (modified, +17/-0)
+**File**: `plugins/agent/engine/src/ports.rs` (modified, +11/-0)
 ```diff
-@@ -139,6 +139,16 @@ impl InteractionsStore {
-             .query(ReadPending(session.to_owned(), after, limit))
-             .await
+@@ -148,6 +148,9 @@ pub trait DriverPorts: Send + Sync {
+         target: maka_agent_facts::configuration::ModelSelection,
+         candidate: Option<maka_agent_facts::context::SummaryOrigin>,
+     ) -> BoxFuture<'a, Result<(), RunError>>;
++    fn external_activation(&self) -> Option<&str> {
++        None
++    }
+     fn external(&self) -> Option<Arc<dyn ExternalPorts>>;
+     fn cells(&self) -> Option<Arc<dyn CellPorts>>;
+     /// Whether this activation runs Direct Mode model tool execution where
+@@ -394,3 +397,11 @@ pub trait CellPorts: Send + Sync {
+         cell: &'a maka_agent_facts::cells::CellView,
+     ) -> BoxFuture<'a, Result<CellObservation, RunError>>;
+ }
++
++pub trait HistoricalCellPort: Send + Sync {
++    fn observe_interruption<'a>(
++        &'a self,
++        view: &'a RunView,
++        cell: &'a maka_agent_facts::cells::CellView,
++    ) -> BoxFuture<'a, Result<Option<maka_agent_facts::cells::CellInterruption>, RunError>>;
++}
+```
+
+**File**: `plugins/agent/engine/src/reconcile.rs` (modified, +54/-12)
+```diff
+@@ -498,6 +498,10 @@ fn outcome(tool: &maka_agent_state::fold::Tool) -> Option<AcceptedResult> {
      }
-+    pub async fn pending_all(&self, owner: RunOwner) -> Result<Vec<InteractionRecord>, StoreError> {
-+        if owner.deployment.is_nil() {
-+            return Err(crate::store::invalid("missing interaction owner"));
+ }
+ impl Live {
++    fn cell_unobserved(&self, id: CellId) -> bool {
++        !self.cells_observed.contains(&id) && !self.work.contains(&WorkKey::Cell(id))
++    }
++
+     pub(crate) fn tool_busy(&self, key: &ToolKey) -> bool {
+         self.work.contains(&WorkKey::Tool(key.clone()))
+             || self.work.contains(&WorkKey::Dispatch(key.clone()))
+@@ -551,24 +555,57 @@ impl Live {
+         })
+     }
+ }
++fn cell_acknowledged(view: &RunView, reason: &BlockerKind) -> bool {
++    view.cancelled_by_risk
++        || view.blockers.values().any(|b| {
++            b.decision
++                .as_ref()
++                .is_some_and(|d| matches!(d.scope, RiskActionScope::RunCancellation))
++                || (&b.reason == reason && b.decision.is_some())
++        })
++}
++
++pub(crate) fn after_recovery_failure(view: &RunView, live: &Live, fenced: bool) -> Action {
++    for cell in view.cells.values() {
++        if !matches!(cell.owner, CellOwner::External { run, .. } if run == view.run) {
++            continue;
 +        }
-+        owner
-+            .namespace
-+            .validate()
-+            .map_err(|error| crate::store::invalid(error.to_string()))?;
-+        self.data.query(ReadPendingAll(owner)).await
++        if !fenced
++            && matches!(
++                cell.status,
++                CellStatus::Completed {
++                    accepted: false,
++                    ..
++                }
++            )
++            && !cell.has_unsettled_effects()
++        {
++            return Action::AcceptCellFinal(cell.id);
++        }
++        if matches!(cell.status, CellStatus::Running)
++            && live.cell_unobserved(cell.id)
++            && !(fenced
++                && cell_acknowledged(
++                    view,
++                    &BlockerKind::CodeCellRecoveryUnavailable {
++                        cell: cell.id.to_string(),
++                    },
++                ))
++        {
++            return Action::ObserveCell(cell.id);
++        }
 +    }
-     pub async fn establish(
-         &self,
-         claim: &DriverClaim,
-@@ -365,6 +375,13 @@ impl Query for ReadPending {
-         sql::pending(c, &self.0, self.1.as_ref(), self.2)
-     }
- }
-+struct ReadPendingAll(RunOwner);
-+impl Query for ReadPendingAll {
-+    type Output = Vec<InteractionRecord>;
-+    fn execute(self, c: &Connection) -> Result<Self::Output, StoreError> {
-+        sql::pending_all(c, &self.0)
-+    }
++    Action::Terminate(Terminal::Failed)
 +}
- struct Grants(
-     ExecutionIdentity,
-     Option<AuthorizationObligation>,
++
+ fn cell_action(view: &RunView, live: &Live, fenced: bool) -> Option<Action> {
+     for cell in view.cells.values() {
+         let running = matches!(cell.status, CellStatus::Running);
+         let reason = BlockerKind::CodeCellRecoveryUnavailable {
+             cell: cell.id.as_uuid().to_string(),
+         };
+-        let acknowledged = view.cancelled_by_risk
+-            || view.blockers.values().any(|b| {
+-                b.decision
+-                    .as_ref()
+-                    .is_some_and(|d| matches!(d.scope, RiskActionScope::RunCancellation))
+-                    || (b.reason == reason && b.decision.is_some())
+-            });
+-        if running
+-            && !(fenced && acknowledged)
+-            && !live.cells_observed.contains(&cell.id)
+-            && !live.work.contains(&WorkKey::Cell(cell.id))
+-        {
++        let acknowledged = cell_acknowledged(view, &reason);
++        if running && !(fenced && acknowledged) && live.cell_unobserved(cell.id) {
+             return Some(Action::ObserveCell(cell.id));
+         }
+         if running && live.work.contains(&WorkKey::Cell(cell.id)) {
+@@ -902,6 +939,11 @@ fn fence_state(view: &RunView, now: UnixMillis, complete_at_budget: bool) -> (bo
+     (finish, interrupted_fence, fenced)
+ }
+ 
++pub(crate) fn interruption_fenced(view: &RunView, at: UnixMillis) -> bool {
++    let (_, interrupted, _) = fence_state(view, at, false);
++    interrupted
++}
++
+ /// Additional plain tool acceptances eligible to batch behind `first` in the
+ /// same `Action::Accept` publish. Restricted to the normal non-recovery,
+ /// non-fenced path, and stops (`break`) at the first following unaccepted tool
 ```
 
-**File**: `plugins/agent/state/src/interactions/sql.rs` (modified, +23/-0)
+**File**: `plugins/agent/native/src/owner.rs` (modified, +4/-0)
 ```diff
-@@ -592,6 +592,29 @@ pub(super) fn pending(
-         next,
-     })
+@@ -519,6 +519,10 @@ impl Owner {
+                     .map_err(|e| e.to_string())?,
+             )
+             .map_err(|e| e.to_string())?;
++        durable
++            .capture_host_start()
++            .await
++            .map_err(|e| e.to_string())?;
+         let root = persistence
+             .store()
+             .owned_root()
+```
+
+**File**: `plugins/agent/native/src/owner/bot/wake.rs` (modified, +1/-0)
+```diff
+@@ -1139,6 +1139,7 @@ mod tests {
+                     sandbox: maka_sandbox::Sandbox::Disabled,
+                     approval: maka_sandbox::Approval::Never,
+                 },
++                host_capabilities: Default::default(),
+                 network_approval_ceiling: None,
+                 filesystem_approval_ceiling: None,
+                 backend: BackendSpec::Model {
+```
+
+---
+
+### Incident Patch 2: `cc63c841` (2026-12-16)
+**Commit Message**: feat(notes,quick-notes): add Today daily note, dual-source Tasks view, and Quick Todos tool (#8172)
+
+* feat(notes): add Today daily note, dual-source Tasks view, and Quick Launcher todos tool
+
+- Add shared dailyNote and noteTasks modules in plugins/shared/ for local-timezone
+  daily/YYYY-MM-DD idempotent creation (handling notes_already_exists races),
+  frontmatter/code-fence-aware Markdown checkbox parsing, lossless optimistic-lock
+  write-back with single conflict retry, dual-source aggregation, and bounded-
+  concurrency incremental revision caching.
+- Add Today and Tasks navigation plus NotesTasksView in plugins/application/notes/
+  with inline Today capture, Today/Other checkbox grouping, todo/in-progress task
+  notes, priority/tag/status filters, in-place toggle/completion, and handoff to
+  the active conversation via stage.prompt.
+- Register a second independent maka.quick-launcher.tool contribution (todos) in
+  plugins/application/quick-notes/ supporting quick capture to daily/YYYY-MM-DD
+  without switching windows, dual-source search and grouping, one-click completion,
+  open note / open today, and Maka Bot draft staging.
+- Add i18n strings across workbench locales and tra
+
+**File**: `plugins/application/notes/ui/NotesSidebar.tsx` (modified, +113/-1)
+```diff
+@@ -63,6 +63,12 @@ export interface NotesDocListProps {
+   workspaceDocs: () => readonly WorkspaceMarkdownFile[];
+   isPersonalSelected: (id: string) => boolean;
+   isWorkspaceSelected: (label: string) => boolean;
++  todayDate?: () => string;
++  isTodaySelected?: () => boolean;
++  isTasksSelected?: () => boolean;
++  openTaskCount?: () => number;
++  onOpenToday?: () => void;
++  onOpenTasks?: () => void;
+   onCreateNew: (folder?: string) => void;
+   onCreateFolder?: (path: string) => Promise<void> | void;
+   onDeleteFolder?: (path: string) => Promise<void> | void;
+@@ -143,7 +149,7 @@ export function formatNoteStatusLabel(status: string): string {
+   }
  }
-+pub(super) fn pending_all(
-+    c: &Connection,
-+    owner: &RunOwner,
-+) -> Result<Vec<InteractionRecord>, StoreError> {
-+    let owner = encode(owner)?;
-+    let mut query = c.prepare_cached(
-+        "SELECT p.session, p.request FROM agent_interaction_pending p
-+        JOIN agent_interaction_requests q ON q.request=p.request JOIN agent_runs r ON r.run=q.run
-+        WHERE r.owner=?1 AND r.terminal IS NULL
-+        ORDER BY p.created_at, p.session, p.request",
-+    )?;
-+    let rows: Vec<(String, String)> = query
-+        .query_map([owner], |r| Ok((r.get(0)?, r.get(1)?)))?
-+        .collect::<Result<_, _>>()?;
-+    let mut records = Vec::with_capacity(rows.len());
-+    for (session, request) in rows {
-+        records.push(
-+            read(c, &session, &request)?
-+                .ok_or_else(|| invalid("pending interaction disappeared"))?,
-+        );
+ 
+-function formatPriorityLabel(priority: string): string {
++export function formatPriorityLabel(priority: string): string {
+   const lower = priority.toLowerCase();
+   if (lower === 'low') return tr('Low');
+   if (lower === 'medium') return tr('Medium');
+@@ -530,6 +536,106 @@ export function NotesDocList(props: NotesDocListProps) {
+           };
+         }}
+       />
++      <If when={Boolean(props.onOpenToday || props.onOpenTasks)}>
++        <View style={{ gap: 2 }}>
++          {(
++            [
++              props.onOpenToday
++                ? {
++                    icon: 'note' as const,
++                    label: tr('Today'),
++                    ariaLabel: tr("Open today's note"),
++                    selected: () => Boolean(props.isTodaySelected?.()),
++                    onPress: () => props.onOpenToday?.(),
++                    trailingText: () => props.todayDate?.().slice(5) ?? '',
++                    pill: false,
++                  }
++                : null,
++              props.onOpenTasks
++                ? {
++                    icon: 'statusSuccess' as const,
++                    label: tr('Tasks'),
++                    ariaLabel: tr('Tasks'),
++                    selected: () => Boolean(props.isTasksSelected?.()),
++                    onPress: () => props.onOpenTasks?.(),
++                    trailingText: () => {
++                      const count = props.openTaskCount?.() ?? 0;
++                      return count > 0 ? String(count) : '';
++                    },
++                    pill: true,
++                  }
++                : null,
++            ] as const
++          )
++            .filter((item): item is NonNullable<typeof item> => item !== null)
++            .map((item) => (
++              <Button
++                accessibilityLabel={item.ariaLabel}
++                onPress={item.onPress}
++                style={{
++                  minHeight: 28,
++                  paddingHorizontal: 8,
++                  borderRadius: radius(6),
++                  backgroundColor: item.selected() ? stateLayer('selected') : 'transparent',
++                  flexDirection: 'row',
++                  alignItems: 'center',
++                  gap: 6,
++                }}
++              >
++                <Icon
++                  name={item.icon}
++                  size={13}
++                  color={item.selected() ? C.accentText : C.secondary}
++                />
++                <Text
++                  style={[
++                    {
++                      ...captionTextStyle,
++                      color: item.selected() ? C.accentText : C.text,
++                      fontWeight: item.selected() ? fontWeights.medium : fontWeights.regular,
++                      flex: 1,
++                    },
++                    { numberOfLines: 1 },
++                  ]}
++                >
++                  {item.label}
++                </Text>
++                <If when={item.trailingText().length > 0}>
++                  <If
++                    when={item.pill}
++                    else={
++                      <Text style={{ ...captionTextStyle, fontSize: 11, color: C.muted }}>
++                        {item.trailingText()}
++                      </Text>
++                    }
++                  >
++                    <View
++                      style={{
++                        minWidth: 18,
++                        height: 16,
++                        paddingHorizontal: 5,
++                        borderRadius: radius(999),
++                        backgroundColor: item.selected() ? stateLayer('selected') : C.card,
++                        alignItems: 'center',
++                        justifyContent: 'center',
++                      }}
++                    >
++                      <Text
++                        style={{
++                          ...captionTextStyle,
++                          fontSize: 10,
++                          color: item.selected() ? C.accentText : C.secondary,
++                        }}
++                      >
++                        {item.trailingText()}
++                      </Text>
++                    </View>
++                  </If>
++                </If>
++              </Button>
++            ))}
++        </View>
++      </If>
+       <View
+         style={{
+           flexDirection: 'row',
+@@ -1475,6 +1581,12 @@ export 
+```
+
+**File**: `plugins/application/notes/ui/NotesStageView.tsx` (modified, +359/-40)
+```diff
+@@ -109,10 +109,23 @@ import {
+   truncateCodePoints,
+   WORKFLOW_STATUSES,
+ } from './noteFilters.ts';
++import {
++  currentDaySnapshot,
++  useLocalDayClock,
++} from '../../../../products/maka/workbench/app/localDayClock';
+ import { toast } from '../../../../products/maka/workbench/app/toastStore';
+ import { loadDiagramSvg } from '../../../../products/maka/workbench/app/MermaidView';
++import { dailyNoteIdForDate, ensureDailyNote, formatLocalDate } from '../../../shared/dailyNote.ts';
++import {
++  countOpenTasks,
++  createTasksSyncController,
++  resolveFullTaskText,
++  type AggregatedCheckboxTask,
++  type AggregatedNoteTask,
++} from '../../../shared/noteTasks.ts';
+ import { buildNoteExportHtml, extractExportImageAssetUris } from './noteExport';
+ import { formatNoteStatusLabel, NotesDocList, NotesFullscreenSidebar } from './NotesSidebar';
++import { NotesTasksView } from './NotesTasksView';
+ import {
+   createNotesDocSession,
+   type LoadedDoc,
+@@ -194,10 +207,23 @@ export function NotesStageView(props: {
+       : null;
+   });
+ 
++  const stageMode = signal<'doc' | 'tasks'>('doc');
++  const openingToday = signal(false);
+   const switcherOpen = signal(false);
+   const linksPopoverOpen = signal(false);
+   const exportMenuOpen = signal(false);
+   const sendMenuOpen = signal(false);
++
++  useLocalDayClock(() => stageProps.active());
++  const todayDate = computed(() => {
++    const snap = currentDaySnapshot();
++    return formatLocalDate(new Date(snap.now), snap.timeZone);
++  });
++  const todayNoteId = computed(() => dailyNoteIdForDate(todayDate()));
++  const openTaskCount = computed(() => countOpenTasks(store.notes(), store.taskSnapshot()));
++  const visibleOpenTaskCount = computed(() =>
++    store.taskIndexReady() && store.listError() === null ? openTaskCount() : 0,
++  );
+   const sendingToSession = signal(false);
+   const statusMenuOpen = signal(false);
+   const statusSaving = signal(false);
+@@ -949,16 +975,97 @@ export function NotesStageView(props: {
+     translate: (key, values) => tr(key, values),
+   });
+ 
+-  const loadWorkspaceFile = async (target: WorkspaceMarkdownFileTarget) =>
+-    docSession.openWorkspace(target);
+-  const openPersonalNote = async (id?: string) => docSession.openPersonal(id);
++  let modeSwitchSeq = 0;
++
++  const loadWorkspaceFile = async (target: WorkspaceMarkdownFileTarget) => {
++    modeSwitchSeq += 1;
++    stageMode.set('doc');
++    return docSession.openWorkspace(target);
++  };
++  const openPersonalNote = async (id?: string) => {
++    modeSwitchSeq += 1;
++    stageMode.set('doc');
++    return docSession.openPersonal(id);
++  };
+   const createNewPersonalNote = async (title = tr('Untitled'), folder?: string) => {
++    modeSwitchSeq += 1;
+     switcherOpen.set(false);
++    stageMode.set('doc');
+     const ok = await docSession.createPersonal(title, folder);
+     if (ok && alive) {
+       editor.focus();
+     }
+   };
++  const openTodayNote = async () => {
++    switcherOpen.set(false);
++    linksPopoverOpen.set(false);
++    exportMenuOpen.set(false);
++    sendMenuOpen.set(false);
++    statusMenuOpen.set(false);
++    if (openingToday()) return;
++    const seq = ++modeSwitchSeq;
++    openingToday.set(true);
++    try {
++      const { note, created } = await ensureDailyNote(store.dailyNoteClient, todayDate());
++      if (!alive || seq !== modeSwitchSeq) return;
++      stageMode.set('doc');
++      await docSession.openPersonal(note.id);
++      if (created && alive) {
++        editor.focus();
++      }
++    } catch (reason) {
++      if (alive) {
++        toast.show({
++          tone: 'danger',
++          message: reason instanceof Error ? reason.message : tr('Unable to open note.'),
++        });
++      }
++    } finally {
++      if (alive) openingToday.set(false);
 +    }
-+    Ok(records)
++  };
++  const openTasksView = async () => {
++    switcherOpen.set(false);
++    linksPopoverOpen.set(false);
++    exportMenuOpen.set(false);
++    sendMenuOpen.set(false);
++    statusMenuOpen.set(false);
++    if (incomingReview() !== null) {
++      toast.show({
++        tone: 'warning',
++        message: tr('Note changed externally — review conflict before saving'),
++      });
++      return;
++    }
++    const seq = ++modeSwitchSeq;
++    const targetDoc = docSession.current;
++    if (dirty()) {
++      const saved = await docSession.flushSave();
++      if (
++        !alive ||
++        seq !== modeSwitchSeq ||
++        (targetDoc !== null && !docSession.isCurrent(targetDoc))
++      ) {
++        return;
++      }
++      if (!saved) {
++        if (incomingReview() !== null) {
++          toast.show({
++            tone: 'warning',
++            message: tr('Note changed externally — review conflict before saving'),
++          });
++        } else {
++          toast.show({
++            tone: 'danger',
++            message: saveError() ?? tr('Unable to save note.'),
++          });
++        }
++        return;
++      }
++    }
++    if (!alive || seq !== modeSwitchSeq) return;
++    stageMode.set('tasks');
++  };
+ 
+   const handleCreateFolder = asyn
+```
+
+**File**: `plugins/application/notes/ui/NotesTasksView.tsx` (added, +916/-0)
+```diff
+@@ -0,0 +1,916 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing,
++ * software distributed under the License is distributed on an
++ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
++ * KIND, either express or implied.  See the License for the
++ * specific language governing permissions and limitations
++ * under the License.
++ */
++
++import { computed, Scroll, signal, Text, View, type JSX } from 'nsh';
++import { Input } from 'nsh/base';
++import { Icon } from '../../../../products/maka/workbench/app/Icon';
++import { tr } from '../../../../products/maka/workbench/app/locale';
++import { toast } from '../../../../products/maka/workbench/app/toastStore';
++import {
++  Button,
++  C,
++  bodyTextStyle,
++  captionTextStyle,
++  fontWeights,
++  lineWidth,
++  radius,
++  stateLayer,
++  textTooltip,
++} from '../../../../products/maka/workbench/app/ui';
++import { appendDailyTask, DailyNoteError, normalizeTaskText } from '../../../shared/dailyNote.ts';
++import { extractNoteFilterFacets, formatPriorityBadge } from '../../../shared/noteMeta.ts';
++import {
++  buildDualTaskGroups,
++  toggleNoteTaskStatusWithCas,
++  toggleTaskWithCas,
++  type AggregatedCheckboxTask,
++  type AggregatedNoteTask,
++  type TaskCompletionFilter,
++} from '../../../shared/noteTasks.ts';
++import { formatNoteStatusLabel, formatPriorityLabel } from './NotesSidebar';
++import type { PersonalNotesStore } from './store';
++
++export interface NotesTasksViewProps {
++  store: PersonalNotesStore;
++  todayDate: () => string;
++  canSendToSession: () => boolean;
++  onRequestRefresh: () => void;
++  onOpenNote: (noteId: string) => void;
++  onOpenToday: () => void;
++  onSendCheckboxTaskToSession: (task: AggregatedCheckboxTask) => void;
++  onSendTaskNoteToSession: (note: AggregatedNoteTask) => void;
 +}
- fn unconsumed(
-     c: &Connection,
-     run: RunId,
++
++function iconBtnStyle() {
++  return {
++    width: 24,
++    height: 24,
++    borderRadius: radius(6),
++    alignItems: 'center' as const,
++    justifyContent: 'center' as const,
++  };
++}
++
++function checkBtnStyle() {
++  return {
++    width: 22,
++    height: 22,
++    borderRadius: radius(6),
++    alignItems: 'center' as const,
++    justifyContent: 'center' as const,
++    flexShrink: 0,
++  };
++}
++
++function inputBoxStyle() {
++  return {
++    flexDirection: 'row' as const,
++    alignItems: 'center' as const,
++    gap: 6,
++    borderRadius: radius(8),
++    borderWidth: lineWidth(),
++    borderColor: C.lineSoft,
++    backgroundColor: C.card,
++  };
++}
++
++function cardRowBase() {
++  return {
++    flexDirection: 'row' as const,
++    gap: 8,
++    paddingVertical: 7,
++    paddingHorizontal: 10,
++    borderRadius: radius(8),
++    backgroundColor: C.card,
++    borderWidth: lineWidth(),
++    borderColor: C.lineSoft,
++  };
++}
++
++function chipStyle(active: boolean) {
++  return {
++    height: 22,
++    paddingHorizontal: 7,
++    borderRadius: radius(999),
++    borderWidth: lineWidth(),
++    borderColor: active ? C.accent : C.lineSoft,
++    backgroundColor: active ? stateLayer('selected') : C.card,
++    justifyContent: 'center' as const,
++  };
++}
++
++function smallBadgeStyle(selected = false) {
++  return {
++    paddingHorizontal: 5,
++    height: 17,
++    borderRadius: radius(4),
++    backgroundColor: selected ? stateLayer('selected') : stateLayer('hover'),
++    justifyContent: 'center' as const,
++  };
++}
++
++export function NotesTasksView(props: NotesTasksViewProps) {
++  const { store } = props;
++  const completion = signal<TaskCompletionFilter>('open');
++  const query = signal('');
++  const priorityFilter = signal<string | null>(null);
++  const tagFilter = signal<string | null>(null);
++  const showAllTags = signal(false);
++  const quickDraft = signal('');
++  const addingTask = signal(false);
++  const busyKeys = signal<ReadonlySet<string>>(new Set());
++
++  const formatDailyError = (reason: unknown): string => {
++    if (reason instanceof DailyNoteError) {
++      if (reason.code === 'daily_note_conflict') {
++        return tr('Daily note changed concurrently — please try again.');
++      }
++      if (reason.code === 'daily_note_append_failed') {
++        return tr("Unable to add task to today's note.");
++      }
++      return tr('Task text cannot be empty.');
++    }
++    return reason instanceof Error ? reason.message : tr('Unable to save note.');
++  };
++
++  const setBusy = (key: string, busy: boolean) => {
++    const next = new Set(busyKeys());
++    if (busy) next.add(key);
++    else next.delete(key);
++    busyKeys.set(next);
++  };
++
++  const groups = computed(() =>
++    buildDualTaskGrou
+```
+
+**File**: `plugins/application/notes/ui/markdownCodec.ts` (modified, +25/-763)
+```diff
+@@ -23,14 +23,31 @@
+  * extraction with document positions, and block diff highlights.
+  */
+ 
+-export type NoteStatus = 'todo' | 'in-progress' | 'done';
+-
+-export interface NoteFrontmatterMeta {
+-  title?: string;
+-  status: NoteStatus;
+-  tags: string[];
+-  priority?: string;
+-}
++import {
++  extractFrontmatterStatus,
++  joinFrontmatter,
++  parseFrontmatterMeta,
++  splitFrontmatter,
++  updateFrontmatterPriority,
++  updateFrontmatterStatus,
++  updateFrontmatterTags,
++  type NoteFrontmatterMeta,
++  type NoteStatus,
++  type SplitFrontmatterResult,
++} from '../../../shared/noteFrontmatter.ts';
++
++export {
++  extractFrontmatterStatus,
++  joinFrontmatter,
++  parseFrontmatterMeta,
++  splitFrontmatter,
++  updateFrontmatterPriority,
++  updateFrontmatterStatus,
++  updateFrontmatterTags,
++  type NoteFrontmatterMeta,
++  type NoteStatus,
++  type SplitFrontmatterResult,
++};
+ 
+ export interface VideoMarker {
+   time: number;
+@@ -80,11 +97,6 @@ export interface RichDocNode {
+   text?: string;
+ }
+ 
+-export interface SplitFrontmatterResult {
+-  frontmatter: string;
+-  body: string;
+-}
+-
+ export interface OutlineHeading {
+   level: number;
+   text: string;
+@@ -106,756 +118,6 @@ export interface DiffSummary {
+   highlights: DiffHighlightRange[];
+ }
+ 
+-const EMPTY_FRONTMATTER_RE = /^---\r?\n(?:---|\.\.\.)(?:\r?\n|$)/;
+-
+-/**
+- * Separate leading YAML frontmatter (closed by top-level `---` or `...`) so ProseMirror
+- * never mangles metadata and body horizontal rules are never mistaken for frontmatter boundaries.
+- */
+-export function splitFrontmatter(markdown: string): SplitFrontmatterResult {
+-  const normalized = markdown.replace(/^\uFEFF/, '');
+-  const openMatch = /^---(\r?\n)/.exec(normalized);
+-  if (!openMatch) return { frontmatter: '', body: normalized };
+-
+-  let pos = openMatch[0].length;
+-  while (pos <= normalized.length) {
+-    const nl = normalized.indexOf('\n', pos);
+-    const lineEnd = nl === -1 ? normalized.length : nl;
+-    const rawLine = normalized.slice(pos, lineEnd);
+-    const cleanLine = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
+-    const nextPos = nl === -1 ? normalized.length : nl + 1;
+-    if (cleanLine === '---' || cleanLine === '...') {
+-      return {
+-        frontmatter: normalized.slice(0, nextPos),
+-        body: normalized.slice(nextPos),
+-      };
+-    }
+-    if (nl === -1) break;
+-    pos = nextPos;
+-  }
+-  return { frontmatter: '', body: normalized };
+-}
+-
+-export function joinFrontmatter(frontmatter: string, body: string): string {
+-  if (!frontmatter) return body;
+-  const fm = frontmatter.endsWith('\n') ? frontmatter : `${frontmatter}\n`;
+-  return `${fm}${body}`;
+-}
+-
+-function isQuoteTokenBoundary(text: string, idx: number): boolean {
+-  if (idx === 0) return true;
+-  const prev = text[idx - 1]!;
+-  return (
+-    prev === ' ' ||
+-    prev === '\t' ||
+-    prev === ',' ||
+-    prev === '[' ||
+-    prev === ']' ||
+-    prev === '{' ||
+-    prev === '}' ||
+-    prev === ':'
+-  );
+-}
+-
+-function splitYamlInlineComment(valuePart: string): { value: string; comment: string } {
+-  let inSingle = false;
+-  let inDouble = false;
+-  for (let i = 0; i < valuePart.length; i += 1) {
+-    const ch = valuePart[i]!;
+-    if (inSingle) {
+-      if (ch === "'") {
+-        if (valuePart[i + 1] === "'") i += 1;
+-        else inSingle = false;
+-      }
+-      continue;
+-    }
+-    if (inDouble) {
+-      if (ch === '\\') {
+-        i += 1;
+-        continue;
+-      }
+-      if (ch === '"') inDouble = false;
+-      continue;
+-    }
+-    if (ch === "'" && isQuoteTokenBoundary(valuePart, i)) {
+-      inSingle = true;
+-      continue;
+-    }
+-    if (ch === '"' && isQuoteTokenBoundary(valuePart, i)) {
+-      inDouble = true;
+-      continue;
+-    }
+-    if (ch === '#' && (i === 0 || valuePart[i - 1] === ' ' || valuePart[i - 1] === '\t')) {
+-      let start = i;
+-      while (start > 0 && (valuePart[start - 1] === ' ' || valuePart[start - 1] === '\t')) {
+-        start -= 1;
+-      }
+-      return {
+-        value: valuePart.slice(0, start),
+-        comment: valuePart.slice(start),
+-      };
+-    }
+-  }
+-  return { value: valuePart.trimEnd(), comment: '' };
+-}
+-
+-function splitYamlFlowListItems(inner: string): string[] {
+-  const items: string[] = [];
+-  let start = 0;
+-  let inSingle = false;
+-  let inDouble = false;
+-  for (let i = 0; i < inner.length; i += 1) {
+-    const ch = inner[i]!;
+-    if (inSingle) {
+-      if (ch === "'") {
+-        if (inner[i + 1] === "'") i += 1;
+-        else inSingle = false;
+-      }
+-      continue;
+-    }
+-    if (inDouble) {
+-      if (ch === '\\') {
+-        i += 1;
+-        continue;
+-      }
+-      if (ch === '"') inDouble = false;
+-      continue;
+-    }
+-    if (ch === "'" && isQuoteTokenBoundary(inner, i)) {
+-      inSingle = true;
+-      continue;
+-    }
+-    if (ch === '"' && isQuoteTokenBoundary(inner, i)) {
+-      inDouble = true;
+-      continue;
+-    }
+-    if (ch === ',') {
+-      items.push(inner.slice(start, i));
+-      start = i + 1;
+-    }
+- 
+```
+
+**File**: `plugins/application/notes/ui/noteFilters.ts` (modified, +27/-207)
+```diff
+@@ -19,48 +19,36 @@
+ 
+ import { buildStructuredQuoteLabel } from './noteDiff.ts';
+ 
+-/**
+- * Canonical workflow status order for IdeaPool filtering and quick-status actions.
+- * Custom statuses present in user notes are also preserved and sorted after these.
+- */
+-export const WORKFLOW_STATUSES = [
+-  'idea',
+-  'draft',
+-  'todo',
+-  'active',
+-  'in-progress',
+-  'done',
+-  'archived',
+-] as const;
+-
+-export type WorkflowStatus = (typeof WORKFLOW_STATUSES)[number];
++import {
++  extractNoteFilterFacets,
++  formatPriorityBadge,
++  normalizeNotePriority,
++  normalizeNoteStatus,
++  normalizeNoteTag,
++  prioritySortRank,
++  WORKFLOW_STATUSES,
++  type FilterableNote,
++  type NoteFilterFacetOption,
++  type NoteFilterFacets,
++  type WorkflowStatus,
++} from '../../../shared/noteMeta.ts';
++
++export {
++  extractNoteFilterFacets,
++  formatPriorityBadge,
++  normalizeNotePriority,
++  normalizeNoteStatus,
++  normalizeNoteTag,
++  prioritySortRank,
++  WORKFLOW_STATUSES,
++  type FilterableNote,
++  type NoteFilterFacetOption,
++  type NoteFilterFacets,
++  type WorkflowStatus,
++};
+ 
+ export type NoteSortBy = 'updated' | 'priority' | 'title';
+ 
+-export interface FilterableNote {
+-  readonly id: string;
+-  readonly title: string;
+-  readonly uri?: string;
+-  /** Normalized explicit status from NoteSummary / frontmatter; empty or absent means no status. */
+-  readonly status?: string | null;
+-  readonly tags: readonly string[];
+-  readonly priority?: string | null;
+-  readonly updatedAt: number;
+-  readonly content?: string;
+-}
+-
+-export interface NoteFilterFacetOption {
+-  readonly value: string;
+-  readonly count: number;
+-}
+-
+-export interface NoteFilterFacets {
+-  readonly statuses: readonly NoteFilterFacetOption[];
+-  readonly priorities: readonly NoteFilterFacetOption[];
+-  readonly tags: readonly NoteFilterFacetOption[];
+-  readonly hasAnyMetadata: boolean;
+-}
+-
+ export interface NoteFilterState {
+   readonly query: string;
+   readonly status: string | null;
+@@ -77,174 +65,6 @@ export const DEFAULT_NOTE_FILTER_STATE: NoteFilterState = {
+   sortBy: 'updated',
+ };
+ 
+-const WORKFLOW_STATUS_INDEX = new Map<string, number>(
+-  WORKFLOW_STATUSES.map((status, idx) => [status, idx]),
+-);
+-
+-const STATUS_ALIASES: Record<string, WorkflowStatus> = {
+-  idea: 'idea',
+-  ideas: 'idea',
+-  draft: 'draft',
+-  todo: 'todo',
+-  'to-do': 'todo',
+-  'to do': 'todo',
+-  to_do: 'todo',
+-  active: 'active',
+-  'in-progress': 'in-progress',
+-  'in progress': 'in-progress',
+-  in_progress: 'in-progress',
+-  doing: 'in-progress',
+-  done: 'done',
+-  complete: 'done',
+-  completed: 'done',
+-  archive: 'archived',
+-  archived: 'archived',
+-};
+-
+-/** Normalize a note status string into a canonical lowercase token (or `null` when empty). */
+-export function normalizeNoteStatus(raw: string | null | undefined): string | null {
+-  if (typeof raw !== 'string') return null;
+-  const cleaned = raw
+-    .trim()
+-    .replace(/^["']|["']$/g, '')
+-    .trim()
+-    .replace(/\s+/g, ' ');
+-  if (!cleaned) return null;
+-  const lower = cleaned.toLowerCase();
+-  return STATUS_ALIASES[lower] ?? lower;
+-}
+-
+-const PRIORITY_ALIASES: Record<string, string> = {
+-  p0: 'p0',
+-  urgent: 'urgent',
+-  critical: 'critical',
+-  p1: 'p1',
+-  high: 'high',
+-  p2: 'p2',
+-  medium: 'medium',
+-  med: 'medium',
+-  normal: 'medium',
+-  p3: 'p3',
+-  low: 'low',
+-};
+-
+-const PRIORITY_RANK: Record<string, number> = {
+-  p0: 0,
+-  urgent: 1,
+-  critical: 1,
+-  p1: 2,
+-  high: 2,
+-  p2: 3,
+-  medium: 3,
+-  p3: 4,
+-  low: 4,
+-};
+-
+-/** Normalize a priority string into a canonical lowercase token (or `null` when empty). */
+-export function normalizeNotePriority(raw: string | null | undefined): string | null {
+-  if (typeof raw !== 'string') return null;
+-  const cleaned = raw
+-    .trim()
+-    .replace(/^["']|["']$/g, '')
+-    .trim();
+-  if (!cleaned) return null;
+-  const lower = cleaned.toLowerCase();
+-  return PRIORITY_ALIASES[lower] ?? lower;
+-}
+-
+-/** Lower number = higher priority; unset priorities sort last. */
+-export function prioritySortRank(raw: string | null | undefined): number {
+-  const norm = normalizeNotePriority(raw);
+-  if (!norm) return 99;
+-  return PRIORITY_RANK[norm] ?? 50;
+-}
+-
+-/** Format a priority value concisely for UI badges (e.g. `p0` -> `P0`). */
+-export function formatPriorityBadge(raw: string | null | undefined): string | null {
+-  const norm = normalizeNotePriority(raw);
+-  if (!norm) return null;
+-  if (/^p\d+$/i.test(norm)) return norm.toUpperCase();
+-  return norm;
+-}
+-
+-/** Normalize a tag string by trimming whitespace, quotes, and optional leading `#`. */
+-export function normalizeNoteTag(raw: string | null | undefined): string | null {
+-  if (typeof raw !== 'string') return null;
+-  const cleaned = raw
+-    .trim()
+-    .replace(/^["']|["']$/g, '')
+-    .replace(/^#+/, '')
+-    .trim();
+-  return cleaned || null;
+-}
+-
+-/**
+- * Dynamically extract normalized status / priority / tag filter options from the active notes.
+- * When no note carries expl
+```
+
+**File**: `plugins/application/notes/ui/nsh.json` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++{
++  "resolve": {
++    "conditions": ["worker"]
++  }
++}
+```
+
+**File**: `plugins/application/notes/ui/store.ts` (modified, +232/-16)
+```diff
+@@ -33,6 +33,7 @@ export type NoteAssetInfo = NotesListAssetsOutput['assets'][number];
+ type NotesDeleteAssetsOutput = ServiceMethods['notes']['deleteAssets']['output'];
+ type NotesWatchEvent = ServiceMethods['notes']['watch']['output'];
+ import type { Host } from '../../../../products/maka/workbench/app/host';
++import { tr } from '../../../../products/maka/workbench/app/locale';
+ import { settingsValue } from '../../../../products/maka/workbench/app/settingsOperations';
+ import {
+   extractDocumentTitle,
+@@ -41,6 +42,13 @@ import {
+   parseFrontmatterMeta,
+   type NoteFrontmatterMeta,
+ } from './markdownCodec';
++import type { DailyNoteClient, DailyNoteDocument } from '../../../shared/dailyNote.ts';
++import {
++  createNoteTaskIndex,
++  DEFAULT_TASK_SCAN_CONCURRENCY,
++  invalidateNoteTaskIfStale,
++  type ParsedMarkdownTask,
++} from '../../../shared/noteTasks.ts';
+ import {
+   createWorkspaceMarkdownCache,
+   normalizeNoteStatus,
+@@ -147,6 +155,19 @@ export function createPersonalNotesStore(host: Host) {
+   const folders = signal<readonly string[]>([]);
+   const loaded = signal(false);
+   const contentCache = new Map<string, { revision: string; content: string }>();
++  const contentEpochs = new Map<string, number>();
++  const contentEpochOf = (id: string) => contentEpochs.get(id) ?? 0;
++  const bumpContentEpoch = (id: string) => {
++    contentEpochs.set(id, contentEpochOf(id) + 1);
++  };
++  const listError = signal<string | null>(null);
++  const taskIndex = createNoteTaskIndex();
++  const taskIndexVersion = signal(0);
++  const taskIndexLoading = signal(false);
++  const taskIndexReady = signal(false);
++  const taskIndexFailedCount = signal(0);
++  const taskIndexError = signal<string | null>(null);
++  let taskSyncSeq = 0;
+   const assetDataUriCache = new Map<string, string>();
+   const assetPlaybackUrlCache = new Map<string, string>();
+   let activeVault: DraftVault = createDraftVault();
+@@ -169,9 +190,13 @@ export function createPersonalNotesStore(host: Host) {
+ 
+   bindRootBucket(host.rootId);
+ 
++  let refreshSeq = 0;
++
+   const refresh = async (): Promise<readonly PersonalNote[]> => {
++    const seq = ++refreshSeq;
+     try {
+       const res = await host.query('notes', 'list', {});
++      if (seq !== refreshSeq) return notes();
+       bindRootBucket(res?.rootId);
+       const list = (res?.notes ?? []).map((s) => {
+         const cached = contentCache.get(s.id);
+@@ -180,11 +205,15 @@ export function createPersonalNotesStore(host: Host) {
+           cached && cached.revision === s.revision ? cached.content : undefined,
+         );
+       });
++      listError.set(null);
+       notes.set(list);
+       folders.set([...(res?.folders ?? [])].sort());
+       loaded.set(true);
+       return list;
+-    } catch {
++    } catch (reason) {
++      if (seq !== refreshSeq) return notes();
++      listError.set(reason instanceof Error ? reason.message : String(reason ?? 'list_failed'));
++      taskIndexReady.set(false);
+       loaded.set(true);
+       return notes();
+     }
+@@ -200,9 +229,14 @@ export function createPersonalNotesStore(host: Host) {
+         while (watchSub === sub) {
+           const event = (await sub.next()) as NotesWatchEvent | null;
+           if (!event) break;
++          let tasksChanged = false;
+           if (event.kind === 'deleted') {
++            bumpContentEpoch(event.id);
+             contentCache.delete(event.id);
++            tasksChanged = taskIndex.remove(event.id);
+           } else if (event.kind === 'moved') {
++            bumpContentEpoch(event.fromId);
++            bumpContentEpoch(event.toId);
+             activeVault.migratePersonalId(event.fromId, event.toId);
+             const prev = contentCache.get(event.fromId);
+             contentCache.delete(event.fromId);
+@@ -211,8 +245,14 @@ export function createPersonalNotesStore(host: Host) {
+             } else {
+               contentCache.delete(event.toId);
+             }
++            tasksChanged = taskIndex.move(event.fromId, event.toId, event.revision);
++            if (!taskIndex.get(event.toId)) {
++              taskIndexReady.set(false);
++            }
+           } else if (event.kind === 'folder_moved') {
+             for (const moved of event.movedNotes) {
++              bumpContentEpoch(moved.fromId);
++              bumpContentEpoch(moved.toId);
+               activeVault.migratePersonalId(moved.fromId, moved.toId);
+               const prev = contentCache.get(moved.fromId);
+               contentCache.delete(moved.fromId);
+@@ -221,12 +261,27 @@ export function createPersonalNotesStore(host: Host) {
+               } else {
+                 contentCache.delete(moved.toId);
+               }
++              if (taskIndex.move(moved.fromId, moved.toId, moved.revision)) {
++                tasksChanged = true;
++              }
++              if (!taskIndex.get(moved.toId)) {
++                taskIndexReady.set(false);
++              }
+             }
+           } else if (event.kind === 'changed') {
+             const cached = conten
+```
+
+**File**: `plugins/application/quick-notes/package.ts` (modified, +1/-0)
+```diff
+@@ -36,6 +36,7 @@ export default localizePackage({
+       },
+       contributions: {
+         tool: { kind: 'view', contract: 'maka.quick-launcher.tool' },
++        todos: { kind: 'view', contract: 'maka.quick-launcher.tool' },
+       },
+     },
+   },
+```
+
+---
+
+### Incident Patch 3: `8793605b` (2026-12-17)
+**Commit Message**: fix(ios): acknowledge visible chat tails, simplify creation and separate turn failures (#8230)
+
+Opening an unread chat dismissed its notification but never advanced the Host read cursor. Send markRead with the exact message ID only when the foreground transcript is following its visible tail. Keep newer messages unread if they race the request. Apply the confirmed read to a scrolled catalog without replacing its pending head.
+
+New Chat now shows the current workspace in a menu, with optional title and role under Advanced options. Skip model discovery on this sheet: a new chat uses the existing default-model resolution at first send or the chosen role's backend. Rooms retain their title and members.
+
+Show run failures beside partial output instead of treating provider diagnostics as assistant prose for quoting or sharing. Show HTTP status and a short reason, with expansion and copy for the original text.
+
+Generated-by: OpenAI ChatGPT
+
+**File**: `products/maka/ios-shell/app/App.tsx` (modified, +2/-1)
+```diff
+@@ -289,6 +289,7 @@ function OnboardingFlow(props: { isModal: boolean; sheetReady?: () => boolean })
+ 
+ function MainTabShell() {
+   const activeTab = signal(0);
++  const runningOpen = signal(false);
+   const chatSelection = signal<Selection | null>(null);
+   const selectingChats = () => activeTab() === 0 && chatSelection() !== null;
+   let tabEpoch = 0;
+@@ -672,6 +673,7 @@ function MainTabShell() {
+           when={!activeHostInfo(ref.rootId) && hostById(ref.rootId)?.mirrored}
+           else={
+             <ChatScreen
++              covered={runningOpen()}
+               item={route.item}
+               backToChat={chatsNav.routes().indexOf(route) > 1}
+               mainChat={route.main}
+@@ -1065,7 +1067,6 @@ function MainTabShell() {
+     const accessoryVisible = computed(
+       () => runningChats().length > 0 && !keyboardFrame().height && !isPairingModalOpen(),
+     );
+-    const runningOpen = signal(false);
+     effect(() => {
+       if (!accessoryVisible() || runningChats().length < 2 || selectingChats())
+         runningOpen.set(false);
+```
+
+**File**: `products/maka/ios-shell/app/screens/chats/ChatListScreen.tsx` (modified, +2/-0)
+```diff
+@@ -359,6 +359,7 @@ function SessionRow(props: {
+ 
+   const statusKind = () => {
+     if (s().activity === 'waiting') return 'waiting' as const;
++    if (unread(props.item)) return 'working' as const;
+     return null;
+   };
+ 
+@@ -367,6 +368,7 @@ function SessionRow(props: {
+       role="button"
+       accessibilityLabel={[
+         tr('Conversation: {title}', { title: s().title }),
++        unread(props.item) && tr('Unread'),
+         selection.editing() && s().kind === 'room' && tr('Room'),
+         selection.editing() && props.item.hostName,
+         unavailable() &&
+```
+
+**File**: `products/maka/ios-shell/app/screens/chats/ChatScreen.tsx` (modified, +105/-2)
+```diff
+@@ -105,7 +105,8 @@ import {
+ } from '../../state/hostPool';
+ import { hapticSelection } from '../../state/preferences';
+ import { roomPlacement, roomVisitDestination } from '../../state/roomVisit';
+-import { watchSideQuestions, type ScopedSession } from '../../state/sessions';
++import { createTextCopy } from '../../copyText';
++import { markSessionRead, watchSideQuestions, type ScopedSession } from '../../state/sessions';
+ import {
+   createSideDraft,
+   sideDraftAnchor,
+@@ -221,6 +222,7 @@ interface DisplayTurn {
+   activityKey: string;
+   activity: HistoryRow[];
+   bodies: HistoryRow[];
++  failures?: HistoryRow[];
+   folded?: AgentHistoryChunk;
+   groups: AgentHistoryChunk[];
+   quotes?: AgentHistoryChunk['quotes'];
+@@ -237,6 +239,65 @@ interface RoomTranscriptRow {
+   message: AgentRoomMessage;
+ }
+ 
++function TurnFailure(props: { text: string }) {
++  const expanded = signal(false);
++  const copy = createTextCopy();
++  const error = computed(() => {
++    const http = /^model HTTP request failed \(status (\d{3})\)(?:: )?/.exec(props.text);
++    const reason = props.text.slice(http?.[0].length ?? 0).trim();
++    const summary = reason.split('\n', 1)[0];
++    return { status: http?.[1], summary, canExpand: summary.length > 80 || summary !== props.text };
++  });
++  return (
++    <View
++      style={{
++        backgroundColor: token('destructive-tint'),
++        borderRadius: 12,
++        paddingHorizontal: 12,
++        paddingBottom: 10,
++      }}
++    >
++      <View class="flex-row items-center gap-2">
++        <Icon name="warning" size={16} color={token('destructive')} />
++        <Text style={{ ...type.subheadlineMedium, flex: 1, color: token('foreground') }}>
++          {error().status === '429' ? tr('Rate limited') : tr('Turn failed')}
++          {error().status ? ' · HTTP ' + error().status : ''}
++        </Text>
++        <If when={error().canExpand}>
++          <Button
++            class="active:opacity-60"
++            style={{ minHeight: 44, justifyContent: 'center' }}
++            onPress={() => expanded.update((value) => !value)}
++          >
++            <Text style={{ ...type.footnote, color: token('primary') }}>
++              {expanded() ? tr('Show less') : tr('Show more')}
++            </Text>
++          </Button>
++        </If>
++        <Button
++          accessibilityLabel={tr('Copy')}
++          style={{ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' }}
++          onPress={() => void copy(props.text, tr('Copied'))}
++        >
++          <Icon name="copy" size={16} color={token('primary')} />
++        </Button>
++      </View>
++      <If when={expanded() || error().summary}>
++        <Text
++          style={{
++            ...type.subheadline,
++            color: token('foreground'),
++            numberOfLines: !expanded() && error().canExpand ? 3 : undefined,
++            textOverflow: 'ellipsis',
++          }}
++        >
++          {expanded() ? props.text : error().summary}
++        </Text>
++      </If>
++    </View>
++  );
++}
++
+ function isToolCall({ first }: HistoryRow) {
+   return Boolean(first.tool?.call) && first.role !== 'tool_result';
+ }
+@@ -389,7 +450,8 @@ function groupHistoryTurns(chunks: readonly AgentHistoryChunk[]): DisplayTurn[]
+     }
+     lastTurn = turn;
+     if (ch.foldedWork) target.folded ??= ch;
+-    if (ch.work) target.groups.push(ch);
++    if (ch.role === 'failure') (target.failures ??= []).push(row);
++    else if (ch.work) target.groups.push(ch);
+     else if (!ch.tool && ch.field !== 'thinking') {
+       if (row.text) target.bodies.push(row);
+     } else target.activity.push(row);
+@@ -641,6 +703,7 @@ export function ChatScreen(
+     item: ScopedSession;
+     backToChat?: boolean;
+     active: Accessor<boolean>;
++    covered?: boolean;
+     onBack: () => void;
+   } & (
+     | {
+@@ -2146,6 +2209,9 @@ export function ChatScreen(
+                 />
+               )}
+             </Each>
++            <Each of={props.turn.failures ?? []} key={(row) => row.key}>
++              {(row) => <TurnFailure text={row().text} />}
++            </Each>
+           </View>
+         }
+       >
+@@ -2660,6 +2726,43 @@ export function ChatScreen(
+       });
+     });
+ 
++    let lastRead: { generation: number; messageId: string } | undefined;
++    effect(() => {
++      if (
++        !inlineAvailable() ||
++        props.covered ||
++        ctrl.roomWindow() ||
++        !followLatest() ||
++        awaySince() !== null ||
++        visibleRange()?.[1] !== transcript().length - 1
++      )
++        return;
++      const fence = liveFence();
++      const observed = ctrl.observation();
++      if (!observed || fence?.through == null || observed.session.id !== sessionId) return;
++      const { session } = observed;
++      // Observe and history race. Never acknowledge a newer tail than the one loaded.
++      const messageId = ctrl.isRoom()
++        ? ctrl.roomMessages().at(-1)?.id
++        : observed.through <= fence.through && session.hasUnread
++          ? session.tailMess
+```
+
+**File**: `products/maka/ios-shell/app/screens/chats/NewChatSheet.tsx` (modified, +81/-146)
+```diff
+@@ -33,12 +33,7 @@ import {
+ } from 'nsh';
+ import { Input, MenuButton, Sheet, type MenuButtonItem } from 'nsh/base';
+ import { SegmentedControl } from 'nsh-system-controls';
+-import {
+-  hasAgentEndpoint,
+-  MutationRejected,
+-  type AgentModelChoice,
+-  type AgentWorkspaceSelection,
+-} from '../../bridge';
++import { hasAgentEndpoint, MutationRejected, type AgentWorkspaceSelection } from '../../bridge';
+ import { tr } from '../../locale';
+ import {
+   activeHostInfo,
+@@ -55,19 +50,10 @@ import {
+   manageRoom,
+   listHostDirectoryRoots,
+   listHostProjects,
+-  listHostModels,
+   type RoomMemberAttempt,
+   type ScopedSession,
+ } from '../../state/sessions';
+-import { backendPreferenceMatchesRole, type RoleSummary } from '../../state/settings/roles';
+-import {
+-  loadModelCatalog,
+-  labelModelChoices,
+-  modelBackend,
+-  modelConnectionLabels,
+-  modelLabel,
+-  resolveDefaultModel,
+-} from '../../state/settings/models';
++import type { RoleSummary } from '../../state/settings/roles';
+ import { settingsRpc } from '../../state/settings/rpc';
+ import { SettingChoice } from '../settings/SettingsForm';
+ import { spacing, type } from '../../theme/tokens';
+@@ -97,9 +83,10 @@ export function NewChatSheet(props: {
+   const title = signal('');
+   const workspaces = signal<WorkspaceOption[]>([]);
+   const selectedWorkspaceId = signal('');
+-  const models = signal<AgentModelChoice[]>([]);
+-  const defaultModel = signal<Awaited<ReturnType<typeof resolveDefaultModel>>>(null);
+-  const modelIndex = signal('');
++  const advanced = signal(false);
++  const selectedWorkspace = computed(() =>
++    workspaces().find((w) => w.id === selectedWorkspaceId()),
++  );
+   const roles = signal<RoleSummary[]>([]);
+   const selectedRoleSlug = signal('');
+   const memberIds = signal<string[]>([]);
+@@ -111,7 +98,6 @@ export function NewChatSheet(props: {
+     operationId: string;
+     members: InitialMember[];
+   } | null>(null);
+-  const modelError = signal<string | null>(null);
+   const readyGeneration = signal<number | null>(null);
+   const ready = () =>
+     readyGeneration() !== null && readyGeneration() === activeHostInfo(targetRootId())?.generation;
+@@ -133,38 +119,7 @@ export function NewChatSheet(props: {
+   const changeRoot = edit(targetRootId, hapticSelection);
+   const changeMode = edit(modeIndex, hapticSelection);
+   const changeWorkspace = edit(selectedWorkspaceId, hapticSelection);
+-  const changeRole = (slug: string) => {
+-    if (creating() || createdRoom() || selectedRoleSlug() === slug) return;
+-    submission.set(null);
+-    selectedRoleSlug.set(slug);
+-    if (!slug) return; // Honest clear: keep applied model selection.
+-    const role = roles().find((item) => item.slug === slug);
+-    if (!role?.backendDisplay?.backend) return;
+-    const matchIndex = models().findIndex((choice) =>
+-      backendPreferenceMatchesRole(choice.selection, role),
+-    );
+-    if (matchIndex >= 0) modelIndex.set(String(matchIndex));
+-  };
+-  const roleBackend = () =>
+-    roles().find((role) => role.slug === selectedRoleSlug())?.backendDisplay;
+-  const displayedModel = () => (roleBackend()?.backend ? 'role' : modelIndex());
+-  const changeModel = (index: string) => {
+-    if (creating() || createdRoom() || displayedModel() === index) return;
+-    submission.set(null);
+-    modelIndex.set(index);
+-    const currentRole = roles().find((item) => item.slug === selectedRoleSlug());
+-    if (currentRole?.backendDisplay?.backend) {
+-      const nextBackend =
+-        index !== ''
+-          ? (models()[Number(index)]?.selection ?? null)
+-          : defaultModel()
+-            ? modelBackend(defaultModel()!)
+-            : null;
+-      if (!backendPreferenceMatchesRole(nextBackend, currentRole)) {
+-        selectedRoleSlug.set('');
+-      }
+-    }
+-  };
++  const changeRole = edit(selectedRoleSlug);
+   const changeMembers = edit(memberIds);
+   const changeTitle = edit(title);
+ 
+@@ -190,33 +145,9 @@ export function NewChatSheet(props: {
+     error.set(null);
+     workspaces.set([]);
+     selectedWorkspaceId.set('');
+-    models.set([]);
+-    defaultModel.set(null);
+-    modelIndex.set('');
+     loadingWorkspaces.set(true);
+     readyGeneration.set(null);
+     const current = () => !cancelled && generation === activeHostInfo(rootId)?.generation;
+-    const rpc = settingsRpc(rootId);
+-    const settings = activeHostInfo(rootId)?.endpoints.includes('settings');
+-    modelError.set(null);
+-    void Promise.all([listHostModels(rootId, current), settings ? loadModelCatalog(rpc) : null])
+-      .then(async ([choices, catalog]) => {
+-        if (!current()) return;
+-        const labels = modelConnectionLabels(catalog);
+-        models.set(labelModelChoices(choices, labels));
+-        const model = await resolveDefaultModel(rpc, catalog?.defaultTarget ?? null);
+-        if (!current()) return;
+-
+-        defaultModel.set(
+-          model && {
+-            ...model,
+-            label: modelLabel(model.label, model.selection.connectionId, labels),
+-        
+```
+
+**File**: `products/maka/ios-shell/app/state/sessions.ts` (modified, +36/-0)
+```diff
+@@ -311,6 +311,42 @@ export function findScopedSession(rootId: string, sessionId: string): ScopedSess
+   return hostSessions(rootId).find((s) => s.session.id === sessionId);
+ }
+ 
++export async function markSessionRead(
++  rootId: string,
++  generation: number,
++  sessionId: string,
++  messageId: string,
++) {
++  const result = await hostMutate<ServiceMethods['agent']['markRead']['output']>(
++    'agent',
++    'markRead',
++    { sessionId, messageId },
++    { rootId, generation },
++  );
++  if (result.kind === 'rejected')
++    throw new Error('Host rejected markRead', { cause: result.reason });
++  if (activeHostInfo(rootId)?.generation !== generation) return;
++  const { session } = result;
++  if (session.id !== sessionId || session.hasUnread || session.lastReadMessageId !== messageId)
++    return;
++  // A scrolled catalog defers new heads. Update only the acknowledged tail,
++  // keeping the cursor, row order and any newer pending head intact.
++  const window = sessionsByHost()[rootId];
++  const snapshot = window?.snapshot;
++  if (!snapshot || snapshot.generation !== generation || window.kind === 'extending') return;
++  const index = snapshot.catalog.sessions.findIndex((row) => row.id === sessionId);
++  const row = snapshot.catalog.sessions[index];
++  if (!row?.hasUnread || row.tailMessageId !== messageId) return;
++  const sessions = snapshot.catalog.sessions.slice();
++  sessions[index] = { ...row, hasUnread: false, lastReadMessageId: messageId };
++  const items = snapshot.items.slice();
++  items[index] = { ...items[index], session: sessions[index] };
++  setWindow(rootId, {
++    ...window,
++    snapshot: { generation, items, catalog: { ...snapshot.catalog, sessions } },
++  });
++}
++
+ const sessionFilter = () => (showArchived() ? 'archived' : 'all');
+ 
+ function setWindow(rootId: string, window: SessionWindow) {
+```
+
+**File**: `scripts/ios-running-chats.test.mjs` (modified, +37/-0)
+```diff
+@@ -153,6 +153,7 @@ function sessions(...rootIds) {
+   store.startSessionsStore();
+   return {
+     store,
++    bridge,
+     resume(sample) {
+       nsh.lifecycle.set('background');
+       bridge.takeSessionHead = async () => (Array.isArray(sample) ? sample : [sample]);
+@@ -166,6 +167,42 @@ function sessions(...rootIds) {
+   };
+ }
+ 
++test('reading a chat acknowledges only the visible tail, including in a frozen catalog', async () => {
++  const { connect, catalog, store, bridge } = sessions('B');
++  connect(1);
++  const unread = { ...shared, hasUnread: true, tailMessageId: 'm1' };
++  catalog.get('B')({ revision: '1', sessions: [unread] });
++  store.setCatalogBrowsing(true);
++  const receipt = Promise.withResolvers();
++  bridge.hostMutate = async (endpoint, method, input, target) => {
++    assert.deepEqual(
++      [endpoint, method, input, target],
++      [
++        'agent',
++        'markRead',
++        { sessionId: shared.id, messageId: 'm1' },
++        { rootId: 'B', generation: 1 },
++      ],
++    );
++    return receipt.promise;
++  };
++  const read = store.markSessionRead('B', 1, shared.id, 'm1');
++  const current = () => store.findScopedSession('B', shared.id).session;
++  assert.equal(current().hasUnread, true);
++  catalog.get('B')({ revision: '2', sessions: [{ ...unread, tailMessageId: 'm2' }] });
++  receipt.resolve({
++    kind: 'observed',
++    session: { ...unread, hasUnread: false, lastReadMessageId: 'm1' },
++  });
++  await read;
++  assert.equal(current().hasUnread, false);
++  store.setCatalogBrowsing(false);
++  assert.equal(current().tailMessageId, 'm2');
++  assert.equal(current().hasUnread, true);
++  await store.markSessionRead('B', 1, shared.id, 'm1');
++  assert.equal(current().hasUnread, true);
++});
++
+ test('running chats react to the first catalog head on connect and reconnect', async () => {
+   const { connect, running, lists, catalog, store } = sessions('B');
+   connect(1);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8151** (2026-12-16): chore(release): fix third-party headers, LICENSE accounting, and formatting (@M4n5ter)
-- **PR #8150** (2026-12-16): fix(scheduler): lift 256B dedupeKey cap and streamline ScheduledTask AX (@M4n5ter)
-- **PR #8149** (2026-12-16): feat(workbench): default Gemini Decisions to gemini-decision-2 (@M4n5ter)
-- **PR #8148** (2026-12-16): ci(release): isolate Apple signing in protected release environments (@M4n5ter)
-- **PR #8147** (2026-12-16): fix(agent): make ensure_diagnostics strictly incremental and log timed-out tool providers (@ARE404)
-- **PR #8146** (2026-12-16): fix(agent,event-log): make bot wake and channel bridge event-driven with batched live scans (@ARE404)
+- **PR #8237** (2026-12-17): fix(workspace): avoid Windows verbatim prefix on Git common_dir and mirror sync config path (@sunrioa)
+- **PR #8236** (2026-12-17): fix(agent): strip Windows verbatim prefix from remote external agent paths (@sunrioa)
+- **PR #8232** (2026-12-17): fix(nsh-windows): return exact fractional advances for canvas measure_line on DirectWrite (@sunrioa)
+- **PR #8231** (2026-12-17): fix(nsh-windows): fix AltGr shortcut misfires, Ctrl+Shift+C copy, held-key replay, and Terminal Ctrl+[ conflict (@sunrioa)
+- **PR #8230** (2026-12-17): fix(ios): mark visible chats read, simplify creation and separate run errors (@me2seeks)
+- **PR #8222** (2026-12-17): fix(ci): run comment hygiene when the tree has no .git (@edespino)
 
 ---
 
@@ -3614,60 +3951,53 @@ Eliminate idle polling storms in `start_bot_wake` and `channels.rs` while preser
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nsh-windows): render Maka-styled Direct2D popup menus on Windows
+## X. agent): settle lost external tool returns across Host crashes
 
 **RULE**:
-When implementing operations in `third-party/nsh/crates/nsh-platform-windows/src/chrome.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/agent/engine/src/driver.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a222c8a2`: nsh-windows): render Maka-styled Direct2D popup menus on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `77769e37`: agent): settle lost external tool returns across Host crashes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `third-party/nsh/crates/nsh-platform-windows/src/chrome.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/agent/engine/src/driver.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! - **Menus**: the application menu is the Win32 menu bar (`SetMenu`) of the
-//!   surface's own window and of every normal window of the app's own, each
-//!   with a menu of its own, not shown while the window's title bar is hidden
-//!   or it is in full screen; the roles of an item act on the window it was
-//!   chosen in (its bar, its context menu, a shortcut pressed in it). In-app
-//!   context and edit menus are rendered by [`crate::popup_menu`] using
-//!   Direct2D/DirectWrite with rounded corners, compact rows, optional icons,
-//!   and scrollable overflow, falling back automatically to Win32
-//!   `TrackPopupMenuEx` (`HMENU`) for tray menus, when High Contrast or a
-//!   screen reader is active, or if Direct2D creation/painting fails. Native
-//!   bars and fallback menus are themed dark with the app (uxtheme's
-//!   `SetPreferredAppMode` for menus, `WM_UAHDRAWMENU*` for the bar). Their
-//!   shortcuts are matched here before the keys reach the app; the editing
-//!   roles act on the focused text field by sending it their keys. A popup for
-//!   a selectable view's context-menu request sends Copy and Select All to that
-//!   view's selection instead.
-    /// Generation cou
+mod bridge;
+            let fenced = reconcile::interruption_fenced(&view, now);
+                        reconcile::after_recovery_failure(&view, &live, fenced)
+                        let at = ports.now();
+                        if reconcile::interruption_fenced(&view, at) {
+                            return Ok(true);
+                        }
+                        self.accept_cell_final(&claim, &view, cell, at).await?;
+                        if view.external.is_some()
+                            && let Some(activation) = ports.external_activation()
+                            && self
+                                .interrupt_lost_bridge(&claim, &view, activation, now)
+                                .await?
+                                .is_some()
+                        {
+                            return Ok(true);
+                        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! - **Menus** are Win32 menus: the application menu is the menu bar
-//!   (`SetMenu`) of the surface's own window and of every normal window of
-//!   the app's own, each with a menu of its own, not shown while the
-//!   window's title bar is hidden or it is in full screen; the roles of an
-//!   item act on the window it was chosen in (its bar, its context menu, a
-//!   shortcut pressed in it). Bars and context menus (`TrackPopupMenuEx`)
-//!   are themed dark with the app (uxtheme's `SetPreferredAppMode` for the
-//!   menus, the `WM_UAHDRAWMENU*` messages for the bar, which has no dark
-//!   theme of its own). Their shortcuts are matched here before the keys
-//!   reach the app; the editing roles act on the focused text field by
-//!   sending it their keys. A popup for a selectable view's context-menu
-//!   request sends Copy and Select All to that view's selection instead.
-    // SAFETY: ends the menu this thread tracks.
-    // SAFETY: ends the menu this thread tracks.
+            let fenced = view.stopped
+                || view.cancelled_by_risk
+                || view.spec.budget.deadline.is_some_and(|at| now >= at)
+                || reconcile::budget_exhausted(&view);
+                        Action::Terminate(Terminal::Failed)
+                        self.accept_cell_final(&claim, &view, cell, ports.now())
+                            .await?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a222c8a2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `77769e37` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

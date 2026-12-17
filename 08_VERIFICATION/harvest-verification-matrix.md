@@ -19834,3 +19834,9 @@
 | `CYCLE-20261217-XQ6Y` | `2026-12-17T20:40:53.722Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14660` | Yes (`73aded7d...`) |
 | `CYCLE-20261217-XUG6` | `2026-12-17T20:40:59.238Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14661` | Yes (`49c92c6f...`) |
 | `CYCLE-20261217-XXT1` | `2026-12-17T20:41:03.589Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14662` | Yes (`1844040b...`) |
+| `CYCLE-20261217-DDPG` | `2026-12-17T20:53:04.036Z` | `strata-engine/Inkling-2-Mini-Strata` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-strata-engine-inkling-2-mini-strata-learnings.md` | Yes (`1abbbcfc...`) |
+| `CYCLE-20261217-DGGE` | `2026-12-17T20:53:07.598Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14663` | Yes (`53386487...`) |
+| `CYCLE-20261217-DK74` | `2026-12-17T20:53:12.448Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14664` | Yes (`9750e720...`) |
+| `CYCLE-20261217-DLYS` | `2026-12-17T20:53:14.740Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14665` | Yes (`f4e741c2...`) |
+| `CYCLE-20261217-DNGV` | `2026-12-17T20:53:16.687Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14666` | Yes (`346af2c0...`) |
+| `CYCLE-20261217-DQYM` | `2026-12-17T20:53:21.214Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14667` | Yes (`821fb271...`) |

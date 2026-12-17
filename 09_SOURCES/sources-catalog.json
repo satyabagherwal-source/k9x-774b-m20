@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "b42b4b4a",
+    "sourceVersion": "c7ceaa8c",
     "license": "Apache-2.0",
-    "contentHash": "263f427b9ed74d12d915b56e347ba2b769ac24bc1bbe6b78016c0febff65f47e",
-    "lastHarvestedAt": "2026-12-16T23:06:37.491Z",
+    "contentHash": "346af2c0f9718846fdcecdd1ebe4b49eb0906263534430be017038d6366e6dbd",
+    "lastHarvestedAt": "2026-12-17T20:53:16.694Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "16f7fffb",
+    "sourceVersion": "74eca5eb",
     "license": "Apache-2.0",
-    "contentHash": "b814963b4d34efb22173f41c89b6d5cb2d83b7e6fc37d394ae1264079eb1256e",
-    "lastHarvestedAt": "2026-12-16T15:13:14.607Z",
+    "contentHash": "821fb2714e2054dc456201f1579ff7e4227027905026e6979355164ac08bcbd8",
+    "lastHarvestedAt": "2026-12-17T20:53:21.222Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "5bae4c0d",
+    "sourceVersion": "29146684",
     "license": "Apache-2.0",
-    "contentHash": "d366f0f18ad061c25ac23218f6a76fc417133221c39581a4a977b480daa1183c",
-    "lastHarvestedAt": "2026-12-16T18:14:14.617Z",
+    "contentHash": "f4e741c2ecbafd49388b75629974cee815405132d5e11a27ab34a9d60e785b64",
+    "lastHarvestedAt": "2026-12-17T20:53:14.748Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {
@@ -7833,10 +7833,10 @@
     "repository": "thaw-app/Thaw",
     "platform": "github",
     "sourceUrl": "https://github.com/thaw-app/Thaw",
-    "sourceVersion": "63897bf6",
+    "sourceVersion": "04feb3a4",
     "license": "GPL-3.0",
-    "contentHash": "6078543d9704807801f684f24a2ce0d8b56e442cc3cf3c4adb64862797f857e0",
-    "lastHarvestedAt": "2026-12-14T12:41:50.896Z",
+    "contentHash": "9750e72010cfcc2693cbf93d2e7a3e5e689884190278456abddb32b5d9648db5",
+    "lastHarvestedAt": "2026-12-17T20:53:12.455Z",
     "learningId": "learn-github-thaw-app-thaw"
   },
   "rtk-ai-rtk": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "aff1dc55",
+    "sourceVersion": "a9d70d86",
     "license": "Apache-2.0",
-    "contentHash": "55754e9d6c2a2ea8acbad51a0e8444804c3356e94f60cfaebb1d50c462c5b508",
-    "lastHarvestedAt": "2026-12-16T04:28:26.308Z",
+    "contentHash": "53386487d3633748cb4c19047041c24bfa7e2ec6643292bb047fa4b66f9093b9",
+    "lastHarvestedAt": "2026-12-17T20:53:07.605Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {
@@ -13305,8 +13305,8 @@
     "sourceUrl": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata",
     "sourceVersion": "hf-strata-engine-inkling-2-mini-strata",
     "license": "Open-Source",
-    "contentHash": "4ce5ef956b8938498362fed8d0e969c10dd06f243a3c5191ea01fcf5bd137074",
-    "lastHarvestedAt": "2026-12-09T14:46:18.461Z",
+    "contentHash": "1abbbcfc006871320bb183584d0c7dc67f4018d32702e1f08d638dc5c1ed8ac9",
+    "lastHarvestedAt": "2026-12-17T20:53:04.043Z",
     "learningId": "learn-huggingface-strata-engine-inkling-2-mini-strata"
   },
   "xinatian-mroffice": {
