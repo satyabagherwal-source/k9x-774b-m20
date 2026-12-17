@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-DER8",
-    "timestamp": "2026-12-15T22:41:43.412Z",
-    "repository": "agent-of-empires/agent-of-empires",
-    "learningId": "learn-github-agent-of-empires-agent-of-empires",
-    "contentHash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-DGK8",
-    "timestamp": "2026-12-15T22:41:45.752Z",
-    "repository": "TanStack/query",
-    "learningId": "learn-github-tanstack-query",
-    "contentHash": "54f9d5afc5a06a6a119abda32249dc698f9dfd5693fca4a032c603378afa1759",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-DJ76",
-    "timestamp": "2026-12-15T22:41:49.170Z",
-    "repository": "rafsoh/dimeApp",
-    "learningId": "learn-github-rafsoh-dimeapp",
-    "contentHash": "3ea603afd9862effc98f1cf2e0ab5f152b1d318acfbb23b3583158e752490643",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-TACR",
     "timestamp": "2026-12-15T22:54:04.203Z",
     "repository": "pamburus/hl",
@@ -7490,6 +7445,51 @@
     "repository": "etcd-io/etcd",
     "learningId": "learn-github-etcd-io-etcd",
     "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-DRUC",
+    "timestamp": "2026-12-17T17:09:25.428Z",
+    "repository": "microsoft/Aion-1.0-Instruct-2.3B",
+    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
+    "contentHash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-DV46",
+    "timestamp": "2026-12-17T17:09:29.670Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-DYQ7",
+    "timestamp": "2026-12-17T17:09:34.351Z",
+    "repository": "actions/actions-runner-controller",
+    "learningId": "learn-github-actions-actions-runner-controller",
+    "contentHash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

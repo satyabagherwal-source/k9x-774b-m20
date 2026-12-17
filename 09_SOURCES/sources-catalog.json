@@ -6603,10 +6603,10 @@
     "repository": "actions/actions-runner-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/actions/actions-runner-controller",
-    "sourceVersion": "7102a4f4",
+    "sourceVersion": "13ba955a",
     "license": "Apache-2.0",
-    "contentHash": "cf06818eae4d800f160ae0b354dd0c55c348d58f617ad1f95940293ec4aeb52d",
-    "lastHarvestedAt": "2026-12-16T13:35:21.737Z",
+    "contentHash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
+    "lastHarvestedAt": "2026-12-17T17:09:34.355Z",
     "learningId": "learn-github-actions-actions-runner-controller"
   },
   "vectifyai-pageindex": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "d487fa6b",
+    "sourceVersion": "64accc8f",
     "license": "Apache-2.0",
-    "contentHash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
-    "lastHarvestedAt": "2026-12-16T01:54:09.030Z",
+    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
+    "lastHarvestedAt": "2026-12-17T17:09:29.674Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {
@@ -13055,8 +13055,8 @@
     "sourceUrl": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
     "sourceVersion": "hf-microsoft-aion-1.0-instruct-2.3b",
     "license": "Open-Source",
-    "contentHash": "625a3160836be738e8044a73e2399da9ce9ab7226c7dc476a721c3514bdfe46f",
-    "lastHarvestedAt": "2026-12-09T11:33:40.128Z",
+    "contentHash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
+    "lastHarvestedAt": "2026-12-17T17:09:25.432Z",
     "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b"
   },
   "hf-sentinel7-h3": {

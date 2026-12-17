@@ -19807,3 +19807,6 @@ Every entry in this ledger must capture:
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `744bdccb` | Multi-dimensional audit evidence | 2026-12-17T16:58:25.100Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `9faacdbc` | Multi-dimensional audit evidence | 2026-12-17T16:58:31.163Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `bc8b4856` | Multi-dimensional audit evidence | 2026-12-17T16:58:37.451Z |
+| `learn-huggingface-microsoft-aion-1-0-instruct-2-3b` | `https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-17T17:09:25.432Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `64accc8f` | Multi-dimensional audit evidence | 2026-12-17T17:09:29.674Z |
+| `learn-github-actions-actions-runner-controller` | `https://github.com/actions/actions-runner-controller` | `13ba955a` | Multi-dimensional audit evidence | 2026-12-17T17:09:34.355Z |

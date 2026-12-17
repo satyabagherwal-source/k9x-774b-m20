@@ -19774,3 +19774,6 @@
 | `CYCLE-20261217-ZMBP` | `2026-12-17T16:58:25.093Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14624` | Yes (`fbb3e2c0...`) |
 | `CYCLE-20261217-ZR03` | `2026-12-17T16:58:31.155Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14625` | Yes (`14f3f649...`) |
 | `CYCLE-20261217-ZVUT` | `2026-12-17T16:58:37.445Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14626` | Yes (`5e0cb76f...`) |
+| `CYCLE-20261217-DRUC` | `2026-12-17T17:09:25.428Z` | `microsoft/Aion-1.0-Instruct-2.3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-aion-1.0-instruct-2.3b-learnings.md` | Yes (`3549b17b...`) |
+| `CYCLE-20261217-DV46` | `2026-12-17T17:09:29.670Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14627` | Yes (`98c7e816...`) |
+| `CYCLE-20261217-DYQ7` | `2026-12-17T17:09:34.351Z` | `actions/actions-runner-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14628` | Yes (`90c29d1b...`) |

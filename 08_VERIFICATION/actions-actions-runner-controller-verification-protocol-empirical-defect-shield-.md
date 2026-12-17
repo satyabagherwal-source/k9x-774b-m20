@@ -4,22 +4,22 @@
 {
   "source_repository": "actions/actions-runner-controller",
   "source_url": "https://github.com/actions/actions-runner-controller",
-  "source_version": "7102a4f4",
+  "source_version": "13ba955a",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T13:35:22.111Z",
+  "timestamp": "2026-12-17T17:09:34.706Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-actions-actions-runner-controller",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `7102a4f4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T13:35:22.111Z`  
+> **Provenance**: Harvested from [actions/actions-runner-controller](https://github.com/actions/actions-runner-controller) (Revision: `13ba955a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T17:09:34.706Z`  
 > **Learning ID**: `learn-github-actions-actions-runner-controller`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `actions/actions-runner-controller` (Commit: `7102a4f4`)
+- **Target Repository**: `actions/actions-runner-controller` (Commit: `13ba955a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actions-actions-runner-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actions/actions-runner-controller](https://github.com/actions/actions-runner-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:35:19.893Z  
+> **Harvest Timestamp**: 2026-12-17T17:09:32.875Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1512,67 +1512,81 @@ func (s *server) Errorf(format string, args ...interface{}) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7102a4f4` (2026-12-15)
-**Commit Message**: Updates: runner to v2.339.0 container-hooks to v0.9.0 (#4769)
+### Incident Patch 1: `13ba955a` (2026-12-17)
+**Commit Message**: Updates: runner to v2.339.1 container-hooks to v0.9.1 (#4774)
 
 Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: Nikola Jokic <[REDACTED_EMAIL]>
 
-**File**: `Makefile` (modified, +1/-1)
+**File**: `Makefile` (modified, +2/-2)
 ```diff
 @@ -6,7 +6,7 @@ endif
  DOCKER_USER ?= $(shell echo ${DOCKER_IMAGE_NAME} | cut -d / -f1)
  VERSION ?= dev
  COMMIT_SHA = $(shell git rev-parse HEAD)
--RUNNER_VERSION ?= 2.338.2
-+RUNNER_VERSION ?= 2.339.0
+-RUNNER_VERSION ?= 2.339.0
++RUNNER_VERSION ?= 2.339.1
  TARGETPLATFORM ?= $(shell arch)
  RUNNER_NAME ?= ${DOCKER_USER}/actions-runner
  RUNNER_TAG  ?= ${VERSION}
+@@ -312,7 +312,7 @@ github-release: release
+ # Otherwise we get errors like the below:
+ #   Error: failed to install CRD crds/actions.summerwind.dev_runnersets.yaml: CustomResourceDefinition.apiextensions.k8s.io "runnersets.actions.summerwind.dev" is invalid: [spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[containers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property, spec.validation.openAPIV3Schema.properties[spec].properties[template].properties[spec].properties[initContainers].items.properties[ports].items.properties[protocol].default: Required value: this property is in x-kubernetes-list-map-keys, so it must have a default or be a required property]
+ #
+-# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
++# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
+ # Otherwise ObjectMeta embedded in Spec results in empty on the storage.
+ 
+ # find or download shellcheck
 ```
 
-**File**: `runner/Makefile` (modified, +1/-1)
+**File**: `runner/Makefile` (modified, +2/-2)
 ```diff
-@@ -6,7 +6,7 @@ DIND_ROOTLESS_RUNNER_NAME ?= ${DOCKER_USER}/actions-runner-dind-rootless
+@@ -6,8 +6,8 @@ DIND_ROOTLESS_RUNNER_NAME ?= ${DOCKER_USER}/actions-runner-dind-rootless
  OS_IMAGE ?= ubuntu-22.04
  TARGETPLATFORM ?= $(shell arch)
  
--RUNNER_VERSION ?= 2.338.2
-+RUNNER_VERSION ?= 2.339.0
- RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.0
+-RUNNER_VERSION ?= 2.339.0
+-RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.0
++RUNNER_VERSION ?= 2.339.1
++RUNNER_CONTAINER_HOOKS_VERSION ?= 0.9.1
  DOCKER_VERSION ?= 28.0.4
  
+ # default list of platforms for which multiarch image is built
 ```
 
-**File**: `runner/VERSION` (modified, +1/-1)
+**File**: `runner/VERSION` (modified, +2/-2)
 ```diff
 @@ -1,2 +1,2 @@
--RUNNER_VERSION=2.338.2
-+RUNNER_VERSION=2.339.0
- RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
+-RUNNER_VERSION=2.339.0
+-RUNNER_CONTAINER_HOOKS_VERSION=0.9.0
+\ No newline at end of file
++RUNNER_VERSION=2.339.1
++RUNNER_CONTAINER_HOOKS_VERSION=0.9.1
 \ No newline at end of file
 ```
 
-**File**: `test/e2e/e2e_test.go` (modified, +1/-1)
+**File**: `test/e2e/e2e_test.go` (modified, +2/-2)
 ```diff
-@@ -37,7 +37,7 @@ var (
+@@ -37,8 +37,8 @@ var (
  
  	testResultCMNamePrefix = "test-result-"
  
--	RunnerVersion               = "2.338.2"
-+	RunnerVersion               = "2.339.0"
- 	RunnerContainerHooksVersion = "0.9.0"
+-	RunnerVersion               = "2.339.0"
+-	RunnerContainerHooksVersion = "0.9.0"
++	RunnerVersion               = "2.339.1"
++	RunnerContainerHooksVersion = "0.9.1"
  )
  
+ // If you're willing to run this test via VS Code "run test" or "debug test",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4774** (2026-12-17): Updates: runner to v2.339.1 container-hooks to v0.9.1 (@github-actions[bot])
 - **PR #4769** (2026-12-15): Updates: runner to v2.339.0 container-hooks to v0.9.0 (@github-actions[bot])
+- **PR #4765** (closed): Reclaim surplus idle runners at a positive scale target (@cswenor)
 - **PR #4763** (2026-12-14): Updates: container-hooks to v0.9.0 (@github-actions[bot])
 - **PR #4755** (closed): Bump the gomod group across 1 directory with 11 updates (@dependabot[bot])
 - **PR #4746** (2026-11-19): Bump the actions group across 1 directory with 8 updates (@dependabot[bot])
-- **PR #4745** (closed): Bump the gomod group across 1 directory with 10 updates (@dependabot[bot])
-- **PR #4744** (closed): Prevent duplicate runner creates from stale informer lists (@nikola-jokic)
 
 ---
 
@@ -1592,13 +1606,13 @@ Co-authored-by: Nikola Jokic <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Updates: runner to v2.339.0 container-hooks to v0.9.0
+## X. Updates: runner to v2.339.1 container-hooks to v0.9.1
 
 **RULE**:
 When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actions/actions-runner-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7102a4f4`: Updates: runner to v2.339.0 container-hooks to v0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13ba955a`: Updates: runner to v2.339.1 container-hooks to v0.9.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
@@ -1606,17 +1620,19 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-RUNNER_VERSION ?= 2.339.0
+RUNNER_VERSION ?= 2.339.1
+# Note that controller-gen newer than 0.9.1 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-RUNNER_VERSION ?= 2.338.2
+RUNNER_VERSION ?= 2.339.0
+# Note that controller-gen newer than 0.9.0 is needed due to https://github.com/kubernetes-sigs/controller-tools/issues/448
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7102a4f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13ba955a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T16:58:41.292Z",
-    "lastVerified": "2026-12-17T16:58:41.292Z",
+    "lastChecked": "2026-12-17T17:09:38.080Z",
+    "lastVerified": "2026-12-17T17:09:38.080Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T16:16:33.807Z",
+    "lastChecked": "2026-12-17T17:09:37.072Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T16:16:33.807Z"
+    "lastVerified": "2026-12-17T17:09:37.072Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -281,12 +281,12 @@
     "officialUrl": "https://github.com/actions/actions-runner-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T13:35:19.893Z",
-    "lastVerified": "2026-12-16T13:35:19.893Z",
+    "lastChecked": "2026-12-17T17:09:32.875Z",
+    "lastVerified": "2026-12-17T17:09:32.875Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-actions-actions-runner-controller",
-    "contentHash": "cf06818eae4d800f160ae0b354dd0c55c348d58f617ad1f95940293ec4aeb52d",
+    "contentHash": "90c29d1baf4f0c0e1081cc5c56bf16d7b2535cef963a1fd961682b331d94ee97",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -667,9 +667,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-17T08:31:26.814Z",
+    "lastChecked": "2026-12-17T17:09:32.119Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-17T08:31:26.814Z"
+    "lastVerified": "2026-12-17T17:09:32.119Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -5360,9 +5360,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-12-16T09:34:45.730Z",
+    "lastChecked": "2026-12-17T17:09:34.841Z",
     "revisionIdentifier": "11147ab5",
-    "lastVerified": "2026-12-16T09:34:45.730Z"
+    "lastVerified": "2026-12-17T17:09:34.841Z"
   },
   "xudong-huang-may": {
     "name": "Xudong-Huang/may",
@@ -7828,9 +7828,9 @@
   "linkwarden-linkwarden": {
     "name": "linkwarden",
     "officialUrl": "https://github.com/linkwarden/linkwarden",
-    "lastChecked": "2026-12-14T07:57:26.399Z",
+    "lastChecked": "2026-12-17T17:09:27.094Z",
     "revisionIdentifier": "a244b74b",
-    "lastVerified": "2026-12-14T07:57:26.399Z"
+    "lastVerified": "2026-12-17T17:09:27.094Z"
   },
   "shayanabbas1-dbdelve": {
     "name": "ShayanAbbas1/dbdelve",
@@ -8347,14 +8347,14 @@
     "officialUrl": "https://github.com/facebook/folly",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-16T01:54:07.105Z",
-    "lastVerified": "2026-12-16T01:54:07.105Z",
+    "lastChecked": "2026-12-17T17:09:28.235Z",
+    "lastVerified": "2026-12-17T17:09:28.235Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-meta-folly",
-    "contentHash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
+    "contentHash": "98c7e8169b0be9a01566848bba5bc5d36f180903a3ccbab18e462b10e62b0ea2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 6,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14798,6 +14798,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy4",
     "contentHash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-microsoft-aion-1.0-instruct-2.3b": {
+    "name": "microsoft/Aion-1.0-Instruct-2.3B",
+    "officialUrl": "https://huggingface.co/microsoft/Aion-1.0-Instruct-2.3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T17:09:24.547Z",
+    "lastVerified": "2026-12-17T17:09:24.547Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-microsoft-aion-1-0-instruct-2-3b",
+    "contentHash": "3549b17bda108fc9371172aace27d6640dafd69a714ec0d753e04e31fa7b5eed",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
