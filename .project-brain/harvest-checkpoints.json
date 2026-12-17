@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T05:11:18.529Z",
+  "last_updated": "2026-12-17T05:26:45.080Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
-      "verified_at": "2026-12-16T02:30:13.328Z",
+      "content_hash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
+      "verified_at": "2026-12-17T05:26:45.079Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:30:13.328Z"
+      "last_updated": "2026-12-17T05:26:45.079Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -18621,14 +18621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zyphra-zonos3-mini",
-      "content_hash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
-      "verified_at": "2026-12-09T01:18:22.326Z",
+      "content_hash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
+      "verified_at": "2026-12-17T05:26:35.279Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:18:22.326Z"
+      "last_updated": "2026-12-17T05:26:35.279Z"
     },
     "unovue/reka-ui": {
       "repository": "unovue/reka-ui",

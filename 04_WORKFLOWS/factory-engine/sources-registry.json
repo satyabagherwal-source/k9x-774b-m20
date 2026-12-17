@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T05:11:22.245Z",
-    "lastVerified": "2026-12-17T05:11:22.245Z",
+    "lastChecked": "2026-12-17T05:26:49.309Z",
+    "lastVerified": "2026-12-17T05:26:49.309Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T04:33:28.571Z",
-    "lastVerified": "2026-12-17T04:33:28.571Z",
+    "lastChecked": "2026-12-17T05:26:46.915Z",
+    "lastVerified": "2026-12-17T05:26:46.915Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1820,12 +1820,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
-    "name": "sigstore/cosign",
+    "name": "cosign",
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T23:06:35.813Z",
-    "lastVerified": "2026-12-16T23:06:35.813Z",
+    "lastChecked": "2026-12-17T05:26:41.223Z",
+    "lastVerified": "2026-12-17T05:26:41.223Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -1834,7 +1834,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "b42b4b4a"
   },
   "langchain4j-langchain4j": {
     "name": "langchain4j/langchain4j",
@@ -2855,9 +2856,9 @@
   "pinecone-io-examples": {
     "name": "examples",
     "officialUrl": "https://github.com/pinecone-io/examples",
-    "lastChecked": "2026-12-16T00:11:45.984Z",
+    "lastChecked": "2026-12-17T05:26:43.725Z",
     "revisionIdentifier": "db002421",
-    "lastVerified": "2026-12-16T00:11:45.984Z"
+    "lastVerified": "2026-12-17T05:26:43.725Z"
   },
   "clementtsang-bottom": {
     "name": "bottom",
@@ -4841,14 +4842,14 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T02:30:11.500Z",
-    "lastVerified": "2026-12-16T02:30:11.500Z",
+    "lastChecked": "2026-12-17T05:26:42.953Z",
+    "lastVerified": "2026-12-17T05:26:42.953Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
+    "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5193,9 +5194,9 @@
   "apsl-react-native-keyboard-aware-scroll-view": {
     "name": "react-native-keyboard-aware-scroll-view",
     "officialUrl": "https://github.com/APSL/react-native-keyboard-aware-scroll-view",
-    "lastChecked": "2026-12-13T23:33:33.920Z",
+    "lastChecked": "2026-12-17T05:26:36.645Z",
     "revisionIdentifier": "9eee405f",
-    "lastVerified": "2026-12-13T23:33:33.920Z"
+    "lastVerified": "2026-12-17T05:26:36.645Z"
   },
   "meshery-meshery": {
     "name": "meshery/meshery",
@@ -6083,9 +6084,9 @@
   "silasmarvin-lsp-ai": {
     "name": "lsp-ai",
     "officialUrl": "https://github.com/SilasMarvin/lsp-ai",
-    "lastChecked": "2026-12-15T16:35:58.031Z",
+    "lastChecked": "2026-12-17T05:26:31.213Z",
     "revisionIdentifier": "1e910a8c",
-    "lastVerified": "2026-12-15T16:35:58.031Z"
+    "lastVerified": "2026-12-17T05:26:31.213Z"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
     "name": "nomic-ai/nomic-embed-text-v1.5",
@@ -13933,6 +13934,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-comfy-org-relayvsr",
     "contentHash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-zyphra-zonos3-mini": {
+    "name": "Zyphra/ZONOS3-Mini",
+    "officialUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T05:26:34.121Z",
+    "lastVerified": "2026-12-17T05:26:34.121Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-zyphra-zonos3-mini",
+    "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

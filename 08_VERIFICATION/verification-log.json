@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-1B4V",
-    "timestamp": "2026-12-15T09:56:29.215Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "1d72ae26643755f451a2d50c792ca30ba5e2676ab165ce3e445740c7841eb38d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-1EEH",
-    "timestamp": "2026-12-15T09:56:33.449Z",
-    "repository": "kubernetes-sigs/aws-load-balancer-controller",
-    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-    "contentHash": "85bbdd6253384f51d0b03d1766a9ff1196c4babfdc4b0b5f5928196055381e68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-J3SI",
     "timestamp": "2026-12-15T10:10:19.506Z",
     "repository": "duckdb/duckdb",
@@ -7490,6 +7460,36 @@
     "repository": "aquasecurity/trivy",
     "learningId": "learn-github-aquasecurity-trivy",
     "contentHash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-9X4K",
+    "timestamp": "2026-12-17T05:26:35.252Z",
+    "repository": "Zyphra/ZONOS3-Mini",
+    "learningId": "learn-huggingface-zyphra-zonos3-mini",
+    "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-A4P0",
+    "timestamp": "2026-12-17T05:26:45.060Z",
+    "repository": "pulumi/pulumi",
+    "learningId": "learn-github-pulumi-pulumi",
+    "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

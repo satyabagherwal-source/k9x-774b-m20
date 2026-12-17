@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T05:11:18.526Z",
-  "total_cycles_completed": 18483,
-  "total_learnings_persisted": 18483,
-  "total_rules_promoted": 15735,
+  "last_updated": "2026-12-17T05:26:45.075Z",
+  "total_cycles_completed": 18485,
+  "total_learnings_persisted": 18485,
+  "total_rules_promoted": 15736,
   "history": [
-    {
-      "timestamp": "2026-12-16T13:35:12.282Z",
-      "repository": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-bolt-e4b-4gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T13:35:19.876Z",
-      "repository": "react-hook-form/react-hook-form",
-      "learningId": "learn-github-react-hook-form-react-hook-form",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T13:35:21.745Z",
       "repository": "actions/actions-runner-controller",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T05:11:18.526Z",
       "repository": "aquasecurity/trivy",
       "learningId": "learn-github-aquasecurity-trivy",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T05:26:35.266Z",
+      "repository": "Zyphra/ZONOS3-Mini",
+      "learningId": "learn-huggingface-zyphra-zonos3-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T05:26:45.075Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

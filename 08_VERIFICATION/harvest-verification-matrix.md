@@ -19645,3 +19645,5 @@
 | `CYCLE-20261217-Q9RL` | `2026-12-17T05:11:18.513Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14541` | Yes (`db78aa8b...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T05:11:55.658Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D2BCC192` [Domain D] | Yes (`f59308c7...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T05:12:35.354Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-284E6E9B` [Domain H] | Yes (`5a2a33f7...`) |
+| `CYCLE-20261217-9X4K` | `2026-12-17T05:26:35.252Z` | `Zyphra/ZONOS3-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md` | Yes (`3001ac77...`) |
+| `CYCLE-20261217-A4P0` | `2026-12-17T05:26:45.060Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14542` | Yes (`50f8a0be...`) |

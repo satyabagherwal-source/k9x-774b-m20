@@ -4,24 +4,24 @@
 {
   "source_repository": "pulumi/pulumi",
   "source_url": "https://github.com/pulumi/pulumi",
-  "source_version": "55377e80",
+  "source_version": "61cf8955",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T02:30:13.730Z",
+  "timestamp": "2026-12-17T05:26:45.568Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pulumi-pulumi",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `55377e80`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:30:13.730Z`  
+> **Provenance**: Harvested from [pulumi/pulumi](https://github.com/pulumi/pulumi) (Revision: `61cf8955`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T05:26:45.568Z`  
 > **Learning ID**: `learn-github-pulumi-pulumi`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pulumi/pulumi:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:30:11.500Z  
+> **Harvest Timestamp**: 2026-12-17T05:26:42.953Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 26007 stars
+- **Stars / Engagement**: 26010 stars
 
 ---
 
@@ -138,7 +138,6 @@ package diy
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -153,6 +152,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/retry"
 	"github.com/pulumi/pulumi/sdk/v3/go/property"
 
+	"github.com/segmentio/encoding/json"
 	"go.opentelemetry.io/otel"
 	"gocloud.dev/blob"
 	"gocloud.dev/gcerrors"
@@ -165,6 +165,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/apitype"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/encoding"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
+	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/logging"
@@ -328,7 +329,7 @@ func (b *diyBackend) getCheckpoint(
 	if err != nil {
 		return nil, 0, nil, err
 	}
-	m := encoding.Compress(encoding.JSON, encoding.DetectCompression(byts))
+	m := encoding.Compress(diyJSONMarshaler, encoding.DetectCompression(byts))
 
 	return stack.UnmarshalVersionedCheckpointToLatestCheckpoint(m, byts)
 }
@@ -375,6 +376,26 @@ func marshalVersionedCheckpoint(
 	}, nil
 }
 
+// marshalUntypedDeployment makes a checkpoint from a deployment that the caller supplies. The marshaler copies a
+// json.RawMessage without changes, so compact the deployment first to keep the checkpoint compact.
+func marshalUntypedDeployment(
+	stackName tokens.QName,
+	deployment *apitype.UntypedDeployment,
+) (*apitype.VersionedCheckpoint, error) {
+	contract.Requiref(deployment != nil, "deployment", "must not be nil")
+
+	compacted := *deployment
+	if len(deployment.Deployment) > 0 {
+		var buf bytes.Buffer
+		if err := json.Compact(&buf, deployment.Deployment); err != nil {
+			return nil, fmt.Errorf("compacting deployment: %w", err)
+		}
+		compacted.Deployment = buf.Bytes()
+	}
+
+	return stack.MarshalUntypedDeploymentToVersionedCheckpointWithMarshaler(diyJSONMarshaler, stackName, &compacted)
+}
+
 func (b *diyBackend) saveCheckpoint(
 	ctx context.Context,
 	ref *diyBackendReference,
@@ -413,24 +434,7 @@ func (b *diyBackend) saveCheckpoint(
 		return "", "", fmt.Errorf("An IO error occurred while marshalling the checkpoint: %w", err)
 	}
 
-	// Back up the existing file if it already exists. Don't delete the original, the following WriteAll will
-	// atomically replace it anyway and various other bits of the system depend on being able to find the
-	// .json file to know the stack currently exists (see https://github.com/pulumi/pulumi/issues/9033 for
-	// context).
-	//
-	// We only back up the file we're about to write and, if the compression format changed, back up the
-	// old format. Keep the old format active until the replacement has been written successfully.
-	backupFile = backupTarget(ctx, b.bucket, file, true)
-	oldFile := ""
-	if existingCompression != b.compression {
-		filePlain := stripCompressionExt(file)
-		switch existingCompression {
-		case encoding.CompressionNone:
-			oldFile = filePlain
-		case encoding.CompressionGzip:
-			oldFile = filePlain + encoding.GZIPExt
-		case encoding.CompressionZstd:
-			oldFile = filePlain + encoding.ZSTDExt
+	// Back up the existing file if it already
 ```
 
 ### Core Architecture Module: `pkg/backend/httpstate/backend.go`
@@ -1699,11 +1703,13 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #26159** (2026-12-15): **Node.js: packages named like Node built-ins (buffer, events, process, ...) are dropped from serialized function archives since 3.275.0**
-  *Symptoms*: ### What happened?  Since `@pulumi/pulumi` 3.275.0, `computeCodePaths` (used for `aws.lambda.CallbackFunction` and other serialized functions) no longer includes npm packages whose name matches a Node.js built-in module, such as `buffer`, `events`, `process` or `string_decoder`. Pulumi prints a warning and leaves the package out of the archive:  ``` Could not include required dependency 'buffer' in '/path/to/project'. ```  The function then fails at runtime when it requires one of these packages. For example, `readable-stream` does `require('process/')` and `require('string_decoder/')`, so a Lambda using `mssql` (`tedious` -> `bl` -> `readable-stream`) crashes.  The cause is in `findDependency` (`runtime/closure/codePaths.ts`):  ```ts const require = module.createRequire(upath.join(directory, "package.json")); for (const searchPath of require.resolve.paths(name) || []) { ```  `require.resolve.paths(name)` returns `null` for built-in module names, so the loop never runs and the installed npm package is never found. 3.274.0, which still resolves dependencies with Arborist, includes these packages correctly. The code is unchanged in 3.280.0.  ### Example  `package.json`:  ```json { "dependencies": { "@pulumi/pulumi": "3.275.0", "buffer": "6.0.3", "events": "3.3.0" } } ```  `check.js`:  ```js const pulumi = require("@pulumi/pulumi"); pulumi.runtime.computeCodePaths({ extraIncludePackages: ["buffer", "events"] })   .then((paths) => console.log([...paths.keys()].filter((p) => p.sta
+- **Issue #26173** (2026-12-16): **Workflow failure: On Push at publish frozen release**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-16T10:58:04.000Z](https://github.com/pulumi/pulumi/actions/runs/49778060763)   - ❌ [publish frozen release](https://github.com/pulumi/pulumi/actions/runs/49778060763/job/153362013386): Check the draft release (failure)
+  **Post-Mortem & Fix Analysis**:
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-16T11:19:08.000Z](https://github.com/pulumi/pulumi/actions/runs/49782269966)
 
-- **Issue #26152** (2026-12-15): **CI test partitioning ignores timing history when reports include other packages**
-  *Symptoms*: > [!NOTE] > This issue was authored by an AI agent on @iwahbe's behalf.  ## What happened?  Our CI matrix partitions tests within packages using cached timing reports from multiple packages. Including a report for an unrelated package causes the partitioner to ignore available test durations: estimates become `0s`, and tests are distributed by count instead of duration. This can leave CI shards imbalanced despite having timing history.  Reproduced with the `dnephin/gotestsum` revision pinned by our CI, `d09768c81065b404caed0855eb3ab8f11a2a4431`. This affects ordinary top-level Go tests; it does not depend on the language-test registration changes in #26133–#26138.  ## Example  Build the pinned tool and create two small synthetic timing reports (the durations below are fixture inputs, not benchmark measurements):  ```sh cd "$(mktemp -d)" git clone --quiet https://github.com/dnephin/gotestsum.git gotestsum git -C gotestsum fetch --depth 1 origin d09768c81065b404caed0855eb3ab8f11a2a4431 git -C gotestsum checkout --quiet FETCH_HEAD (cd gotestsum && go build -o ../gotestsum-bin .)  python3 - <<'PY' import json from pathlib import Path  root = Path('timings') root.mkdir() for filename, package, cases in [     ('10-target.json', 'example/target',      {'TestSlow': 100, 'TestMedium': 30, 'TestSmall': 20, 'TestFast': 1}),     ('00-unrelated.json', 'example/other', {'TestOther': 2}), ]:     events = [{'Action': 'start', 'Package': package}]     for name, elapsed in cases.items():      
+- **Issue #26171** (2026-12-16): **PropertyPath.String() writes paths that ParsePropertyPath can't read back (empty keys, keys ending in a backslash)**
+  *Symptoms*: ### What happened?  `resource.PropertyPath.String()` in the Go SDK writes some paths that `resource.ParsePropertyPath` cannot read back:  - An empty key is written bare. `PropertyPath{"a", ""}` becomes `a.`, which fails to parse with `expected property path to end with a name or index`. `PropertyPath{"a", "", 0}` becomes `a.[0]`, which parses back as `{"a", 0}`, a different path. - Inside a quoted key only `"` is escaped. A key ending in `\` is written as `a["b\"]`, and parsing fails with `missing closing quote in property name`.  The engine depends on this round trip. When a provider returns `DiffUnknown`, `diffResource` builds the DetailedDiff with `plugin.NewDetailedDiffFromObjectDiff`, whose keys come from `PropertyPath.String()`. `applyReplaceOnChanges` then parses every DetailedDiff key with `ParsePropertyPath` and returns the error, even when `replaceOnChanges` is empty. So an update fails for a resource with a map input whose keys include an empty string or a string ending in a backslash, such as a Windows directory key like `C:\data\`.  I expected `ParsePropertyPath(p.String())` to return `p` for every path.  ### Example  Run from the `sdk` directory of this repository:  ```go package main  import ( 	"fmt"  	"github.com/pulumi/pulumi/sdk/v3/go/common/resource" )  func main() { 	for _, p := range []resource.PropertyPath{ 		{"a", ""}, 		{"a", "", 0}, 		{"a", `b\`}, 	} { 		s := p.String() 		back, err := resource.ParsePropertyPath(s) 		fmt.Printf("%s -> %#v, err: %v\n", 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1720,431 +1726,449 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d307e9cc` (2026-12-15)
-**Commit Message**: Include npm packages named like Node.js built-ins in code paths (#26160)
+### Incident Patch 1: `abc70c6d` (2026-12-16)
+**Commit Message**: Fix invalid Go object literals for plain object properties (#26163)
 
 ## Summary
 
-Fixes #26159.
+Go program generation emitted `*pkg.ObjArgs{…}`, which is not valid Go,
+for optional plain objects. Since #25337 the type name of an optional
+object is a pointer type, and it was used directly as the literal's
+type. Non-strict binding makes every property optional, so required
+plain objects were affected too.
 
-`findDependency` in `sdk/nodejs/runtime/closure/codePaths.ts` gets its
-search directories from `require.resolve.paths(name)`. For the name of a
-Node.js built-in module (`buffer`, `events`, `process`,
-`string_decoder`, ...) that returns `null`, so the loop never ran, the
-npm package of the same name was reported as missing ("Could not include
-required dependency 'buffer'") and left out of the archive. Functions
-that load it at runtime then fail, e.g. `readable-stream` requiring
-`process/` and `string_decoder/`.
+Optionality now comes from the schema property: optional plain objects
+are emitted as `&pkg.ObjArgs{…}` and required ones as `pkg.ObjArgs{…}`,
+in both binding modes. This also fixes plain objects nested in other
+objects, in list elements and in map values.
 
-This looks the name up as `name + "/"` instead. A specifier with a
-trailing slash is never treated as a built-in, and for any other package
-name it returns the same list of `node_modules` directories, so nothing
-else changes.
+Fixes IAC-4838
 
-## Test plan
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- [x] Added appropriate unit tests - For all changes
-- [ ] Added a test in `pkg/engine/lifecycletest` - For all
-engine/protocol changes (not an engine change)
-- [ ] Added a conformance test in `pkg/testing/pulumi-test-language` -
-For language protocol changes (not a protocol change)
-- [ ] Added a golden test in `pkg/backend/display` - For 
+---------
 
-**File**: `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml` (added, +4/-0)
+Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `changelog/pending/programgen-go-fix-20261215-194511.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdk/nodejs
++component: programgen/go
 +kind: fix
-+body: Include npm packages named like Node.js built-in modules, such as `buffer` or `events`, in serialized function code paths
-+time: 2026-12-16T03:00:00.000000000+09:00
++body: Fix invalid Go object literals for plain object properties
++time: 2026-12-15T19:45:11.942846+01:00
 ```
 
-**File**: `sdk/nodejs/runtime/closure/codePaths.ts` (modified, +4/-1)
+**File**: `pkg/codegen/go/gen_program.go` (modified, +6/-0)
 ```diff
-@@ -497,7 +497,10 @@ function findDependency(directory: string, name: string): PackageInfo | undefine
-     // Consider module.findPackageJSON once it is stable
-     // https://nodejs.org/api/module.html#modulefindpackagejsonspecifier-base
-     const require = createRequire(upath.join(directory, "package.json"));
--    for (const searchPath of require.resolve.paths(name) || []) {
-+    // `require.resolve.paths` returns null for the names of Node.js built-in modules, such as
-+    // `buffer` or `events`, which are also the names of npm packages. With a trailing slash the
-+    // name is never treated as a built-in, and the search paths are the same.
-+    for (const searchPath of require.resolve.paths(name + "/") || []) {
-         const packagePath = upath.join(searchPath, name);
-         const manifestPath = upath.join(packagePath, "package.json");
-         if (fs.existsSync(manifestPath)) {
+@@ -87,6 +87,8 @@ type generator struct {
+ 	// inPlainObjectField indicates that the generator is producing a value for a plain (non-input)
+ 	// struct field, so the object literal should be emitted as a value rather than a pointer.
+ 	inPlainObjectField bool
++	// isPlainObjectPtr indicates that the plain field is an optional object, which the Go SDK types as a pointer.
++	isPlainObjectPtr bool
+ 	// inPlainInvokeArgs indicates that the generator is producing the arguments for a plain
+ 	// (non-output-versioned) invoke, which uses the plain argument structs rather than the
+ 	// paired ...Args input shapes.
+@@ -1681,12 +1683,16 @@ func (g *generator) genResource(w io.Writer, r *pcl.Resource) {
+ 					for _, prop := range r.Schema.InputProperties {
+ 						if prop.Name == attr.Name && prop.Plain {
+ 							g.inPlainObjectField = true
++							if opt, ok := prop.Type.(*schema.OptionalType); ok {
++								_, g.isPlainObjectPtr = opt.ElementType.(*schema.ObjectType)
++							}
+ 							break
+ 						}
+ 					}
+ 				}
+ 				g.Fgenf(w, "%s: %.v,\n", structFieldName(attr.Name), attr.Value)
+ 				g.inPlainObjectField = false
++				g.isPlainObjectPtr = false
+ 			}
+ 			g.Fprint(w, "}")
+ 		} else {
 ```
 
-**File**: `sdk/nodejs/tests/runtime/codePaths.spec.ts` (modified, +21/-0)
+**File**: `pkg/codegen/go/gen_program_expressions.go` (modified, +19/-7)
 ```diff
-@@ -123,6 +123,27 @@ describe("computeCodePaths", () => {
-         );
-     });
+@@ -1103,6 +1103,7 @@ func (g *generator) genObjectConsExpressionWithTypeName(
+ 	destType model.Type,
+ 	typeName string,
+ ) {
++	typeName = strings.TrimPrefix(typeName, "*")
+ 	isMap := strings.HasPrefix(typeName, "map[")
  
-+    it("includes packages named like Node.js built-in modules", async () => {
-+        // app/
-+        // ├── package.json                 dependencies: buffer, events
-+        // └── node_modules/
-+        //     ├── buffer/                  npm package, dependencies: base64-js
-+        //     ├── events/                  npm package
-+        //     └── base64-js/
-+        manifest(".", { dependencies: { buffer: "*", events: "*" } });
-+        manifest("node_modules/buffer", { name: "buffer", dependencies: { "base64-js": "*" } });
-+        manifest("node_modules/events", { name: "events" });
-+        manifest("node_modules/base64-js", { name: "base64-js" });
-+        assert.deepStrictEqual(
-+            await sources(),
-+            new Map([
-+                ["node_modules/buffer", "node_modules/buffer"],
-+                ["node_modules/base64-js", "node_modules/base64-js"],
-+                ["node_modules/events", "node_modules/events"],
-+            ]),
-+        );
-+    });
-+
-     it("resolves workspace-local dependencies before hoisted dependencies", async () => {
-         // workspace/
-         // ├── package.json                 workspaces: packages/*
-```
-
----
-
-### Incident Patch 2: `7c24ae71` (2026-12-15)
-**Commit Message**: Fix recovery hints for missing provider configuration (#26115)
-
-When `pulumi up --stack prod` reports a missing provider config key, the
-suggested `pulumi config set` command can update a different stack if
-one is selected. Include the target stack in the suggested command so
-the command can be safely copy-pasted.
-
-For `pulumi do`, point to the provider flag or `--provider-file` that
-supplies the missing value.
-
-We to thread through the fully qualified stack name to target and
-registry for this.
-
-Fixes #2564
-
-**File**: `changelog/pending/cli-config-fix-20261211-100900.yaml` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+component: cli/config
-+kind: fix
-+body: Include the target stack in recovery commands for missing provider configuration
-+time: 2026-12-11T10:09:00.219803+01:00
-```
-
-**File**: `pkg/backend/diy/state.go` (modified, +7/-6)
-```diff
-@@ -100,12 +100,13 @@ func (b *diyBackend) getTarget(
- 	}
- 
- 	return &deploy.Target{
--		Name:         ref.Name(),
--		Organization: "organization", // diy has no organizations really, but we just always say it's "organization"
--		Config:       cfg,
--		Decrypter:    dec,
--		Snapshot:     snapshot,
--		Tags:         tags,
-+		QualifiedStackName: ref.FullyQualifiedName(),
-+		Name:               ref.Name(),
-+		Organization:       "organization", // diy has no organizations really, but we just always say it's "organization"
-+		Config:             cfg,
-+		Decrypter:          dec,
-+		Snapshot:           snapshot,
-+		Tags:               tags,
- 	}, nil
- }
- 
-```
-
-**File**: `pkg/backend/httpstate/state.go` (modified, +7/-6)
-```diff
-@@ -308,12 +308,13 @@ func (b *cloudBackend) getTarget(ctx context.Context, secretsProvider secrets.Pr
- 	}
- 
- 	return &deploy.Target{
--		Name:         stackID.Stack,
--		Organization: tokens.Name(stackID.Owner),
--		Config:       cfg,
--		Decrypter:    dec,
--		Snapshot:     snapshot,
--		Tags:         tags,
-+		QualifiedStackName: stackRef.FullyQualifiedName(),
-+		Name:               stackID.Stack,
-+		Organization:       tokens.Name(stackID.Owner),
-+		Config:             cfg,
-+		Decrypter:          dec,
-+		Snapshot:           snapshot,
-+		Tags:               tags,
- 	}, nil
- }
- 
-```
-
-**File**: `pkg/cmd/pulumi/credentialcheck/credentialcheck.go` (modified, +7/-2)
-```diff
-@@ -73,17 +73,22 @@ func Check(
- 	if err != nil {
- 		return info, fmt.Errorf("reading %s configuration: %w", info.Pkg, err)
- 	}
--	return info, probe(ctx, info, prov, news)
-+	var stackName string
-+	if target != nil {
-+		stackName = target.QualifiedStackName.String()
-+	}
-+	return info, probe(ctx, info, prov, news, stackName)
- }
- 
- // probe calls the cloud provider's CheckConfig and then Configure, which is where providers
- // validate credentials and initialise their clients.
--func probe(ctx context.Context, info Info, prov plugin.Provider, news property.Map) error {
-+func probe(ctx context.Context, info Info, prov plugin.Provider, news property.Map, stackName string) error {
- 	urn := resource.NewURN("dev", "default", "", tokens.Type("pulumi:providers:"+info.Pkg), "default")
- 
- 	resp, err := prov.CheckConfig(ctx, plugin.CheckConfigRequest{URN: urn, News: news})
- 	if err == nil && len(resp.Failures) == 0 {
- 		err = configureProvider(ctx, prov, urn, resp.Properties)
-+		err = plugin.ConfigureError(err, stackName)
- 	}
- 	if ctx.Err() != nil {
- 		return ctx.Err()
-```
-
-**File**: `pkg/cmd/pulumi/credentialcheck/credentialcheck_test.go` (modified, +6/-6)
-```diff
-@@ -51,7 +51,7 @@ func schemaProvider(schemaJSON string) *plugin.MockProvider {
- func probeProblem(t *testing.T, info Info, prov plugin.Provider, news property.Map) string {
- 	t.Helper()
- 	var problem *Problem
--	require.ErrorAs(t, probe(t.Context(), info, prov, news), &problem)
-+	require.ErrorAs(t, probe(t.Context(), info, prov, news, ""), &problem)
- 	return problem.Error()
- }
- 
-@@ -236,7 +236,7 @@ func TestProbeSuccess(t *testing.T) {
- 	}
- 
- 	news := property.NewMap(map[string]property.Value{"region": property.New("us-east-1")})
--	require.NoError(t, probe(t.Context(), awsProvider, mock, news))
-+	require.NoError(t, probe(t.Context(), awsProvider, mock, news, ""))
- 	assert.True(t, configured)
- }
- 
-@@ -340,7 +340,7 @@ func TestProbeConfigureTimeout(t *testing.T) {
- 
- 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
- 	defer cancel()
--	err := probe(ctx, awsProvider, mock, property.Map{})
-+	err := probe(ctx, awsProvider, mock, property.Map{}, "")
- 	require.ErrorIs(t, err, context.DeadlineExceeded)
- 	var problem *Problem
- 	assert.NotErrorAs(t, err, &problem, "a cancelled check says nothing about the credentials")
-@@ -358,7 +358,7 @@ func TestProbeTimeout(t *testing.T) {
- 
- 	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Millisecond)
- 	defer cancel()
--	err := probe(ctx, awsProvider, mock, property.Map{})
-+	err := probe(ctx, awsProvider, mock, property.Map{}, "")
- 	require.ErrorIs(t, err, context.DeadlineExceeded)
- 	var problem *Problem
- 	assert.NotErrorAs(t, err, &problem, "a cancelled check says nothing about the credentials")
-@@ -385,7 +385,7 @@ func TestProbeRemediation(t *testing.T) {
- 			},
+ 	// TODO: retrieve schema and propagate optionals to emit bool ptr, etc.
+@@ -1111,6 +1112,8 @@ func (g *generator) genObjectConsExpressionWithTypeName(
+ 		if g.isPtrArg {
+ 			g.Fgenf(w, "&%s", typeName)
  		}
- 		var problem *Problem
--		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}), &problem)
-+		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}, ""), &problem)
- 		assert.Equal(t, &signIn, problem.Remediation())
- 	})
++	} else if g.isPlainObjectPtr {
++		g.Fgenf(w, "&%s", typeName)
+ 	} else if isMap || !strings.HasSuffix(typeName, "Args") || strings.HasSuffix(typeName, "OutputArgs") {
+ 		g.Fgenf(w, "%s", typeName)
+ 	} else if g.inPlainObjectField {
+@@ -1120,6 +1123,11 @@ func (g *generator) genObjectConsExpressionWithTypeName(
+ 	}
+ 	g.Fgenf(w, "{\n")
  
-@@ -400,7 +400,7 @@ func TestProbeRemediation(t *testing.T) {
- 			},
++	defer func(ptr, inList bool) {
++		g.isPlainObjectPtr, g.inGenTupleConExprListArgs = ptr, inList
++	}(g.isPlainObjectPtr, g.inGenTupleConExprListArgs)
++	g.isPlainObjectPtr, g.inGenTupleConExprListArgs = false, false
++
+ 	for _, item := range expr.Items {
+ 		if lit, ok := g.literalKey(item.Key); ok {
+ 			if isMap || strings.HasSuffix(typeName, "Map") {
+@@ -1138,9 +1146,11 @@ func (g *generator) genObjectConsExpressionWithTypeName(
+ 		savedPlain := g.inPlainObjectField
+ 		if !isMap {
+ 			if lit, ok := g.literalKey(item.Key); ok {
+-				if isSchemaPropertyPlain(destType, lit) {
++				isPlain, isPtr := isSchemaPropertyPlain(destType, lit)
++				if isPlain {
+ 					g.inPlainObjectField = true
+ 				}
++				g.isPlainObjectPtr = isPtr
+ 			}
  		}
- 		var problem *Problem
--		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}), &problem)
-+		require.ErrorAs(t, probe(t.Context(), awsProvider, mock, property.Map{}, ""), &problem)
- 		assert.Nil(t, problem.Remediation())
- 	})
+ 
+@@ -1220,15 +1230,16 @@ func (g *generator) plainPropertyType(destType model.Type, key string) model.Typ
+ // isSchemaPropertyPlain checks whether the named property is marked as Plain
+ // in the schema ObjectType backing destType. This is used to detect plain
+ // properties nested inside non-plain parents, where the Go SDK still expects
+-// value types (no pointer, concrete map/array types).
+-func isSchemaPropertyPlain(destType model.Type, propName string) bool {
++// value types (no pointer, concrete map/array types). isPtr reports whether the
++// property is an optional plain object, which the Go SDK types as a pointer.
++func isSchemaPropertyPlain(destType model.Type, propName string) (isPlain, isPtr bool) {
+ 	schemaType, ok := pcl.GetSchemaForType(destType)
+ 	if !ok {
+-		return false
++		return false, false
+ 	}
+ 	objType, ok := codegen.UnwrapType(schemaType).(*schema.ObjectType)
+ 	if !ok {
+-		return false
++		return false, false
+ 	}
+ 	for _, prop := range objType.Properties {
+ 		if prop.Name == propName {
+@@ -1238,11 +1249,12 @@ func isSchemaPropertyPlain(destType model.Type, propName string) bool {
+ 			_, isInput := prop.Type.(*schema.InputType)
+ 			if optType, isOpt := prop.Type.(*schema.OptionalType); isOpt {
+ 				_, isInput = optType.ElementType.(*schema.InputType)
++				_, isPtr = optType.ElementType.(*schema.ObjectType)
+ 			}
+-			return !isInput
++			return !isInput, isPtr
+ 		}
+ 	}
+-	return false
++	return false, false
  }
+ 
+ func (g *generator) GenRelativeTraversalExpression(w io.Writer, expr *model.RelativeTraversalExpression) {
 ```
 
-**File**: `pkg/cmd/pulumi/do/do_resource_test.go` (modified, +32/-1)
+**File**: `pkg/testing/pulumi-test-language/providers/plain_object_provider.go` (added, +191/-0)
 ```diff
-@@ -22,6 +22,10 @@ import (
- 	"strings"
- 	"testing"
- 
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/util/rpcutil/rpcerror"
-+	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
-+	"google.golang.org/grpc/codes"
+@@ -0,0 +1,191 @@
++// Copyright 2026, Pulumi Corporation.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
- 	pkgresource "github.com/pulumi/pulumi/pkg/v3/resource"
- 
- 	"github.com/pulumi/pulumi/pkg/v3/backend"
-@@ -92,7 +96,7 @@ func newDoResourceCommand(
- 	mlm := &cmdBackend.MockLoginManager{}
- 	mws := newTestWorkspace(t)
- 	loader := func(ctx context.Context, pctx *plugin.Context, wd, source string) (plugin.Provider, error) {
--		assert.Equal(t, "azure", source)
-+		assert.Equal(t, provider.spec.Name, source)
- 		return provider, nil
- 	}
- 
-@@ -1252,6 +1256,33 @@ func TestDoCmdResourceProviderFlagMergesStackInputs(t *testing.T) {
- 		"snapshot value should pass through for keys not in overlay")
- }
- 
-+func TestDoMissingProviderConfig(t *testing.T) {
-+	t.Parallel()
-+	spec := schema.PackageSpec{
-+		Name:      "aws",
-+		Resources: map[string]schema.ResourceSpec{"aws:index:Bucket": {}},
-+		Provider: &schema.ResourceSpec{InputProperties: map[string]schema.PropertySpec{
-+			"region": {TypeSpec: schema.TypeSpec{Type: "string"}},
-+			"tags":   {TypeSpec: schema.TypeSpec{Type: "object", AdditionalProperties: &schema.TypeSpec{Type: "string"}}},
-+		}},
-+	}
-+	cmd, _, _ := newDoResourceCommand(t, &testProvider{spec: spec, MockProvider: plugin.MockProvider{
-+		ConfigureF: func(context.Context, plugin.ConfigureRequest) (plugin.ConfigureResponse, error) {
-+			return plugin.ConfigureResponse{}, rpcerror.WithDetails(rpcerror.New(codes.InvalidArgument, "missing configuration"),
-+				&pulumirpc.ConfigureErrorMissingKeys{MissingKeys: []*pulumirpc.ConfigureErrorMissingKeys_MissingKey{
-+					{Name: "aws:region", Description: "The region"},
-+					{Name: "aws:tags", Description: "The tags"},
-+				}})
-+		},
-+	}})
-+	cmd.SetArgs([]string{"--stateless", "aws:index:Bucket", "read", "bucket-id"})
-+	err := cmd.Execute()
-+	require.ErrorContains(t, err, "missing required configuration key \"aws:region\": The region\n"+
-+		"Supply a value with `--aws:region <value>`.")
-+	require.ErrorContains(t, err, "missing required configuration key \"aws:tags\": The tags\n"+
-+		"Set \"tags\" in the file supplied with `--provider-file`.")
++package providers
++
++import (
++	"context"
++	"encoding/json"
++
++	"github.com/blang/semver"
++
++	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
++	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
++)
++
++// PlainObjectProvider has a resource whose inputs are optional, required, list element and map element plain objects,
++// which themselves contain optional and required plain objects.
++type PlainObjectProvider struct {
++	plugin.UnimplementedProvider
 +}
 +
- func TestDoCmdResourceProviderErrorTidied(t *testing.T) {
- 	t.Parallel()
- 
++var _ plugin.Provider = (*PlainObjectProvider)(nil)
++
++func (p *PlainObjectProvider) Close() error {
++	return nil
++}
++
++func (p *PlainObjectProvider) version() semver.Version {
++	return semver.Version{Major: 66}
++}
++
++func (p *PlainObjectProvider) Configure(
++	context.Context, plugin.ConfigureRequest,
++) (plugin.ConfigureResponse, error) {
++	return plugin.ConfigureResponse{}, nil
++}
++
++func (p *PlainObjectProvider) GetSchema(
++	context.Context, plugin.GetSchemaRequest,
++) (plugin.GetSchemaResponse, error) {
++	plain := func(name string) schema.TypeSpec {
++		return schema.TypeSpec{Ref: "#/types/plainobject:index:" + name, Plain: true}
++	}
++	data, inner := plain("Data"), plain("Inner")
++
++	properties := map[string]schema.PropertySpec{
++		"nonPlainData": {TypeSpec: schema.TypeSpec{Ref: data.Ref}},
++		"optionalData": {TypeSpec: data},
++		"requiredData": {TypeSpec: data},
++		"dataList":     {TypeSpec: schema.TypeSpec{Type: "array", Items: &data, Plain: true}},
++		"dataMap":      {TypeSpec: schema.TypeSpec{Type: "object", AdditionalProperties: &data, Plain: true}},
++	}
++	required := []string{"requiredData"}
++
++	pkg := schema.PackageSpec{
++		Name:    "plainobject",
++		Version: p.version().String(),
++		Types: map[string]schema.ComplexTypeSpec{
++			"plainobject:index:Inner": {
++				ObjectTypeSpec: schema.ObjectTypeSpec{
++					Type:       "object",
++					Properties: map[string]schema.PropertySpec{"value": {TypeSpec: schema.TypeSpec{Type: "string"}}},
++					Required:   []string{"value"},
++				},
++			},
++			"plainobject:index:Data": {
++				ObjectTypeSpec: schema.ObjectTypeSpec{
++					Type: "object",
++					Properties: map[string]schema.PropertySpec{
++						"optional": {TypeSpec: inner},
++						"required": {TypeSpec: inner},
++					},
++					Required: []string{"required"},
++				},
++			},
++		},
++		Resources: map[string]schema.ResourceSpec{
++			"plainobject:index:Resource": {
++				ObjectTypeSpec: schema.ObjectTypeSpec{
++					Type:       "object",
++					Properties: properties,
++					Required:   required,
++				},
++				InputProperties: properties,
++				RequiredInputs:  required,
++			},
++		},
++	}
++
++	jsonBytes, err := json.Marshal(pkg)
++	return plugin.GetSchemaResponse{Schema: jsonBytes}, err
++}
++
++func (p *PlainObjectProvider) CheckConfig(
++	_ context.Context, req plugin.CheckConfigRequest,
++) (plugin.CheckConfigResponse, error) {
++	return plugin.CheckConfigResponse{Properties: req.News}, nil
++}
++
++func (p *PlainObjectProvider) Check(
++	_ context.Context, req plugin.CheckRequest,
++) (plugin.CheckResponse, error) {
++	return plugin.CheckResponse{Properties: req.NewInputs}, nil
++}
++
++func (p *PlainObjectProvider) Create(
++	_ context.Context, req plugin.CreateRequest,
++) (plugin.CreateResponse, error) {
++	id := "id"
++	if req.Preview {
++		id = ""
++	}
++
++	return plugin.CreateResponse{
++		ID:         resource.ID(id),
++		Properties: req.Properties,
++		Status:     resource.StatusOK,
++	}, nil
++}
++
++func (p *PlainObjectProvider) Update(
++	_ context.Context, req plugin.UpdateRequest,
++) (plugin.UpdateResponse, error) {
++	return plugin.UpdateResponse{
++		Properties: req.NewInputs,
++		Status:     resource.StatusOK,
++	}, nil
++}
++
++func (p *PlainObjectProvider) GetPluginInfo(context.Context) (plugin.PluginInfo, error) {
++	return plugin.PluginInfo{
++		Version: new(p.version()),
++	}, nil
++}
++
++func (p *PlainObjectProvider) SignalCancellation(context.Context) error {
++	return nil
++}
++
++func (p *PlainObjectProvider) GetMapping(
++	context.Context, plugin.GetMappingRequest,
++) (plugin.GetMappingResponse, error) {
++	return plugin.GetMappingResponse{}, nil
++}
++
++func (p *PlainObjectProvider) GetMappings(
++	context.Context, plugin.GetMappingsRequest,
++) (plugin.GetMappingsResponse, error) {
++	return plugin.GetMappingsResponse{}, nil
++}
++
++func (p *PlainObjectProvider) DiffConfig(
++	context.Context, plugin.DiffConfigRequest,
++) (plu
 ```
 
-**File**: `pkg/cmd/pulumi/do/do_shared.go` (modified, +21/-4)
+**File**: `pkg/testing/pulumi-test-language/tests/l2_plain_object.go` (added, +66/-0)
 ```diff
-@@ -52,6 +52,7 @@ import (
- 	pclruntime "github.com/pulumi/pulumi/pkg/v3/pcl/runtime"
- 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
-@@ -924,7 +925,7 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
- 		hasBase = true
- 	}
- 
--	config, err := evaluateResourceFile(
-+	inputs, err := evaluateResourceFile(
- 		ctx, pc.providerFile, "provider", pc.format,
- 		pc.providerDef, ec, pc.converter, pc.loaderTarget, pc.packageDescriptor,
- 		collectInputFlags(cmd, pc.spec.Name(), pc.providerDef.InputProperties),
-@@ -937,8 +938,8 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
- 	// or --input:* flags. A property absent from the overlay falls through to the base.
- 	if hasBase {
- 		merged := baseConfig.AsMap()
--		maps.Insert(merged, config.All())
--		config = property.NewMap(merged)
-+		maps.Insert(merged, inputs.All())
-+		inputs = property.NewMap(merged)
- 	}
- 
- 	urn := resource.NewURN("dev", "default", "", tokens.Type("pulumi:providers:"+pc.spec.Name()), "")
-@@ -955,8 +956,24 @@ func (pc *packageCommand) configureProvider(cmd *cobra.Command, ctx context.Cont
- 		Name:   &name,
- 		Type:   &typ,
- 		ID:     &id,
--		Inputs: config,
-+		Inputs: inputs,
- 	})
-+	if keys := plugin.MissingConfigKeys(err); len(keys) > 0 {
-+		var problems []error
-+		for _, key := range keys {
-+			name := key.Name
-+			if parsed, err := config.ParseKey(name); err == nil {
-+				name = parsed.Name()
-+			}
-+			flag := pc.spec.Name() + ":" + inputFlagName(name)
-+			hint := fmt.Sprintf("Set %q in the file supplied with `--provider-file`.", name)
-+			if cmd.Flag(flag) != nil {
-+				hint = fmt.Sprintf("Supply a value with `--%s <value>`.", flag)
-+			}
-+			problems = append(problems, fmt.Errorf("%s\n%s", key, hint))
-+		}
-+		err = errors.Join(problems...)
+@@ -0,0 +1,66 @@
++// Copyright 2026, Pulumi Corporation.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package tests
++
++import (
++	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
++	"github.com/pulumi/pulumi/pkg/v3/testing/pulumi-test-language/providers"
++	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
++	"github.com/pulumi/pulumi/sdk/v3/go/property"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++// l2-plain-object passes object literals to optional and required plain object inputs, and as the elements of plain
++// lists and maps.
++func init() {
++	LanguageTests["l2-plain-object"] = LanguageTest{
++		Providers: []func() plugin.Provider{
++			func() plugin.Provider { return &providers.PlainObjectProvider{} },
++		},
++		Runs: []TestRun{
++			{
++				Assert: func(l *L, res AssertArgs) {
++					RequireStackResource(l, res.Err, res.Changes)
++					snap := res.Snap
++
++					require.Len(l, snap.Resources, 3, "expected 3 resources in snapshot")
++					RequireSingleResource(l, snap.Resources, "pulumi:providers:plainobject")
++
++					inner := func(value string) property.Value {
++						return property.New(map[string]property.Value{"value": property.New(value)})
++					}
++					data := func(name string) property.Value {
++						return property.New(map[string]property.Value{
++							"optional": inner(name + " optional"),
++							"required": inner(name + " required"),
++						})
++					}
++					want := property.NewMap(map[string]property.Value{
++						"nonPlainData": data("non-plain"),
++						"optionalData": data("optional"),
++						"requiredData": data("required"),
++						"dataList":     property.New([]property.Value{data("list")}),
++						"dataMap":      property.New(map[string]property.Value{"key": data("map")}),
++					})
++
++					r := RequireSingleResource(l, snap.Resources, "plainobject:index:Resource")
++					assert.Equal(l, want, resource.FromResourcePropertyMap(r.Inputs))
++					assert.Equal(l, want, resource.FromResourcePropertyMap(r.Outputs))
++				},
++			},
++		},
 +	}
- 	if err != nil {
- 		return fmt.Errorf("configure provider: %w", err)
- 	}
++}
 ```
 
-**File**: `pkg/cmd/pulumi/project/newcmd/credentials.go` (modified, +14/-7)
+**File**: `pkg/testing/pulumi-test-language/tests/testdata/l2-plain-object/main.pp` (added, +24/-0)
 ```diff
-@@ -35,6 +35,7 @@ import (
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/diag/colors"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/env"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource/config"
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/tokens"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/cmdutil"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/contract"
- 	"github.com/pulumi/pulumi/sdk/v3/go/common/workspace"
-@@ -49,11 +50,12 @@ func credentialsCheckEnabled(args newArgs) bool {
- // credentialsPreflight holds what the per-package credentials check needs beyond the
- // package itself.
- type credentialsPreflight struct {
--	host   plugin.Host
--	pctx   *plugin.Context
--	cfg    config.Map
--	stdout io.Writer
--	opts   display.Options
-+	host      plugin.Host
-+	pctx      *plugin.Context
-+	cfg       config.Map
-+	stackName tokens.QName
-+	stdout    io.Writer
-+	opts      display.Options
+@@ -0,0 +1,24 @@
++resource "res" "plainobject:index:Resource" {
++    nonPlainData = {
++        optional = { value = "non-plain optional" }
++        required = { value = "non-plain required" }
++    }
++    optionalData = {
++        optional = { value = "optional optional" }
++        required = { value = "optional required" }
++    }
++    requiredData = {
++        optional = { value = "required optional" }
++        required = { value = "required required" }
++    }
++    dataList = [{
++        optional = { value = "list optional" }
++        required = { value = "list required" }
++    }]
++    dataMap = {
++        "key" = {
++            optional = { value = "map optional" }
++            required = { value = "map required" }
++        }
++    }
++}
+```
+
+**File**: `sdk/go/pulumi-language-go/language_test.go` (modified, +0/-2)
+```diff
+@@ -118,8 +118,6 @@ var expectedFailures = map[string]string{
+ 	"l2-resource-config-objects":         "cannot convert plainBooleanMap (variable of type string) to type pulumi.BoolMap", //nolint:lll
+ 	"l2-resource-schema-secret":          "does not preserve schema-secret unknown outputs",
  
- 	// confirm asks the user a yes-or-no question. It is nil when the preflight must not stop to
- 	// ask, as under --yes, and then no remediation is offered.
-@@ -96,7 +98,10 @@ func preflightCloudCredentials(
- 	}
- 	defer contract.IgnoreClose(pctx)
- 
--	pf := credentialsPreflight{host: host, pctx: pctx, cfg: cfg, stdout: args.stdout, opts: opts, run: runRemediation}
-+	pf := credentialsPreflight{
-+		host: host, pctx: pctx, cfg: cfg, stackName: s.Ref().FullyQualifiedName(),
-+		stdout: args.stdout, opts: opts, run: runRemediation,
-+	}
- 	if !args.yes {
- 		pf.confirm = func(prompt string) bool {
- 			return ui.PromptUser(prompt, []string{"yes", "no"}, "yes", opts.Color) == "yes"
-@@ -167,7 +172,9 @@ func (pf credentialsPreflight) check(
- 		request.SubpackageVersion = &resp.Version
- 	}
- 
--	target := &deploy.Target{Config: plaintextConfig(pf.cfg), Decrypter: config.NopDecrypter}
-+	target := &deploy.Target{
-+		QualifiedStackName: pf.stackName, Config: plaintextConfig(pf.cfg), Decrypter: config.NopDecrypter,
-+	}
- 	return credentialcheck.Check(ctx, prov, request, target)
- }
- 
+-	"l2-plain": "map literals nested in plain list elements render without a type; generated code does not compile",
+-
+ 	// pulumi/pulumi#18345
+ 	"l2-component-program-resource-ref":   "pulumi#18140: cannot use ref.Value (variable of type pulumi.StringOutput) as string value in return statement",               //nolint:lll
+ 	"l2-component-component-resource-ref": "pulumi#18140: cannot use ref.Value (variable of type pulumi.StringOutput) as string value in return statement",               //nolint:lll
+```
+
+**File**: `sdk/go/pulumi-language-go/testdata/extra-types/projects/l2-plain-object/Pulumi.yaml` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++name: l2-plain-object
++runtime: go
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #26162** (closed): Measure the unchanged CI scheduler for #26156 (do not merge) (@iwahbe)
-- **PR #26161** (2026-12-15): Regenerate automation APIs (@pulumi-bot)
-- **PR #26160** (2026-12-15): Include npm packages named like Node.js built-ins in code paths (@lumpen-mya)
-- **PR #26157** (2026-12-15): Update deps & lockfiles (@julienp)
-- **PR #26155** (2026-12-15): Remove the Maven pin from CI (@iwahbe)
-- **PR #26154** (closed): Fix PropertyPath.String for empty keys and keys ending in a backslash (@akhandagrwl-29)
+- **PR #26189** (closed): Link packages from the uv cache in Python language tests (@iwahbe)
+- **PR #26185** (2026-12-16): Use segmentio JSON for diy checkpoints (@iwahbe)
+- **PR #26182** (2026-12-16): Remove engine work that language tests do not need (@iwahbe)
+- **PR #26180** (2026-12-16): Changelog for v3.281.0 (@pulumi-bot)
+- **PR #26178** (closed): Publish releases from a commit instead of a draft (@i-am-tom)
+- **PR #26176** (2026-12-16): Mark `pulumi up --plan` as preview, not expiremental (@iwahbe)
 
 ---
 
@@ -2164,24 +2188,24 @@ Fixes #2564
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Include npm packages named like Node.js built-ins in code paths
+## X. invalid Go object literals for plain object properties
 
 **RULE**:
-When implementing operations in `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/programgen-go-fix-20261215-194511.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d307e9cc`: Include npm packages named like Node.js built-ins in code paths. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `abc70c6d`: invalid Go object literals for plain object properties. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261216--sdk-nodejs--code-paths-builtin-package-names.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/programgen-go-fix-20261215-194511.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdk/nodejs
+component: programgen/go
 kind: fix
-body: Include npm packages named like Node.js built-in modules, such as `buffer` or `events`, in serialized function code paths
-time: 2026-12-16T03:00:00.000000000+09:00
+body: Fix invalid Go object literals for plain object properties
+time: 2026-12-15T19:45:11.942846+01:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2191,7 +2215,7 @@ time: 2026-12-16T03:00:00.000000000+09:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d307e9cc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `abc70c6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

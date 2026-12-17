@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "55377e80",
+    "sourceVersion": "61cf8955",
     "license": "Apache-2.0",
-    "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
-    "lastHarvestedAt": "2026-12-16T02:30:13.318Z",
+    "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
+    "lastHarvestedAt": "2026-12-17T05:26:45.067Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -12375,8 +12375,8 @@
     "sourceUrl": "https://huggingface.co/Zyphra/ZONOS3-Mini",
     "sourceVersion": "hf-zyphra-zonos3-mini",
     "license": "Open-Source",
-    "contentHash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
-    "lastHarvestedAt": "2026-12-09T01:18:22.317Z",
+    "contentHash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
+    "lastHarvestedAt": "2026-12-17T05:26:35.258Z",
     "learningId": "learn-huggingface-zyphra-zonos3-mini"
   },
   "unovue-reka-ui": {

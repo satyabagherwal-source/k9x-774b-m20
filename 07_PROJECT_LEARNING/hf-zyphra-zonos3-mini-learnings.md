@@ -3,7 +3,7 @@
 > **Source Version**: `hf-zyphra-zo`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-09T01:18:21.569Z  
+> **Timestamp**: 2026-12-17T05:26:34.221Z  
 > **Learning ID**: `learn-huggingface-zyphra-zonos3-mini`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Zyphra/ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T01:18:21.437Z  
+> **Harvest Timestamp**: 2026-12-17T05:26:34.121Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-to-speech
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 348438 downloads | 491 likes
+- **Stars / Engagement**: 377936 downloads | 499 likes
 
 ---
 

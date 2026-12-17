@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T05:12:37.110Z",
+  "last_updated": "2026-12-17T05:26:55.400Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37059,
+  "total_items": 37061,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -222460,9 +222460,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "2012d5b67fd49cea1d379d5d7e6ec9aa02027ae7b499614c189ce8121e2dfb01",
+      "content_hash": "bab77e1353c572627f7eb03c7a3c42084d08779f45001cb404dc7344fa0e60c7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:19:06.030Z"
+      "persisted_at": "2026-12-17T05:26:55.020Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -222472,9 +222472,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "05c409bd36e1f2eb4c5e456c8f73b5ae721036f5c2051b244dac81354c7d0010",
+      "content_hash": "d14d122b1b0e3b92a16fa6a7d4f8e38cb2825b1f92459bc0040884d35483e745",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:19:06.272Z"
+      "persisted_at": "2026-12-17T05:26:55.400Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -247756,8 +247756,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "55377e80",
-      "content_hash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
+      "source_version": "61cf8955",
+      "content_hash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -247890,6 +247890,11 @@
           "number": 14289,
           "title": "Include npm packages named like Node.js built-ins in code paths",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14542,
+          "title": "invalid Go object literals for plain object properties",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247897,7 +247902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T02:30:12.904Z",
+      "verified_at": "2026-12-17T05:26:44.548Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247939,10 +247944,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "55377e80",
-      "content_hash": "37a7e66c2d3dfbbc50c6f51607552c30a81c534c41654866982bca2429b82ad4",
+      "source_version": "61cf8955",
+      "content_hash": "dab3a05e6178fc0dcab350da9363fbca1ae252ad2a3e0b57d7fa31ec21bb908b",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T02:30:14.150Z"
+      "persisted_at": "2026-12-17T05:26:45.979Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -247951,10 +247956,10 @@
       "relative_path": "08_VERIFICATION/pulumi-pulumi-verification-protocol-empirical-defect-shield-for-pulumi-pulumi.md",
       "title": "Verification Protocol: Empirical Defect Shield for pulumi/pulumi",
       "repository": "pulumi/pulumi",
-      "source_version": "55377e80",
-      "content_hash": "f5bd4cec8e9beb646f799fca0656cfc9d4706d6252982756a26ac0d1bc04a77e",
+      "source_version": "61cf8955",
+      "content_hash": "97729605d6e069ba95351e7c8a82cfdaee382fd3baa1a21b36e2ca881bc8dff2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:30:14.470Z"
+      "persisted_at": "2026-12-17T05:26:46.383Z"
     },
     "learn-github-ytsaurus-ytsaurus": {
       "learning_id": "learn-github-ytsaurus-ytsaurus",
@@ -248194,9 +248199,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "e623e420b41ee972802dc2a87a78e1a79c941d711b42791856ff66bba01f81f4",
+      "content_hash": "bb3c2c952002bd925e96140c9be2bdf611ac86ca1858f7385262f04117e5fae0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T02:30:58.748Z"
+      "persisted_at": "2026-12-17T05:26:53.026Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -248206,9 +248211,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f3abbc74ac6a958129f0a95cd4981329d3fdaf06537dd63772ffdb031098690",
+      "content_hash": "6f3c07ba62b023c1d09abc466b42529cc5cf2a3a82c2f1947b0af486b62ca82d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:30:59.108Z"
+      "persisted_at": "2026-12-17T05:26:53.406Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -276189,7 +276194,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "7467e3832b99b8917dd4cd48b352005164886c2bff2c87c4f8903b997124bd26",
+      "content_hash": "3001ac77b2c93be8dbf506001768bebafb3ed929f460b155fa5d5a586010ecf9",
       "dossier_path": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zyphra-zonos3-mini-learnings.md",
       "promoted_rules": [],
@@ -276198,7 +276203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:18:21.960Z",
+      "verified_at": "2026-12-17T05:26:34.811Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -276215,9 +276220,9 @@
       "title": "Research & Knowledge Intelligence: Zyphra/ZONOS3-Mini Core Invariants",
       "repository": "Zyphra/ZONOS3-Mini",
       "source_version": "hf-zyphra-zonos3-mini",
-      "content_hash": "b279a8e099bd25bad658088a9856c79cc78ec2b19ff8ea9e3d5f07f03a8ef592",
+      "content_hash": "029a6008dea9292d4c5aece40ee4a2c886813e5dd51c7070eb06ec8ab5735ebe",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:18:22.626Z"
+      "persisted_at": "2026-12-17T05:26:35.758Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zyphra-zonos3-mini-learnings-core-invariants",
@@ -276227,9 +276232,9 @@
       "title": "Research & Knowledge Intelligence: hf-zyphra-zonos3-mini-learnings Core Invariants",
       "repository": "hf-zyphra-zonos3-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6ecfeb22ec94529ff927bdb33b159b3f672d6e3427fddcdbf41a2ea1e070b88",
+      "content_hash": "fca38c3738e049139ba6e66b3367068a61fd5537686cda33308dbc0afa62abc4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:18:41.782Z"
+      "persisted_at": "2026-12-17T05:26:50.099Z"
     },
     "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-louis-cfm-coucou-learnings-core-invariants",
@@ -479395,13 +479400,13 @@
       "item_id": "candidate_directive-docs-fix-typos-in-readme",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V4HP-docs-fix-typos-in-readme.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC2Q-docs-fix-typos-in-readme.md",
       "title": "docs: fix typos in README",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ae747b5cca5d393356809bf18602505ddb2562e5b8bc10d3b2b4315719afcf1",
+      "content_hash": "203dfef35804f69d1ee9b89a3ecc8a281e67f0ee37897b94044a63983a5b4f4a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-17T04:19:05.725Z"
+      "persisted_at": "2026-12-17T05:26:54.626Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-upload-sarif-from-4-39-4-to-4-39-5",
@@ -519201,6 +519206,32 @@
       "content_hash": "7d4becd28a09681ec790f38fab17e778b6dc00779f0415716a494631e981b5fb",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T05:12:36.396Z"
+    },
+    "rule-14542": {
+      "learning_id": "rule-14542",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14542,
+      "title": "invalid Go object literals for plain object properties",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "61cf8955",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T05:26:44.548Z"
+    },
+    "candidate_directive-invalid-go-object-literals-for-plain-object-properties": {
+      "item_id": "candidate_directive-invalid-go-object-literals-for-plain-object-properties",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AAIC-invalid-go-object-literals-for-plain-object-properties.md",
+      "title": "invalid Go object literals for plain object properties",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd329977b5eecc6f237c0365d0a705eb02bc1fb57bf80dc3696812f80f00710c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T05:26:52.597Z"
     }
   },
   "ai-builder-brain": {
