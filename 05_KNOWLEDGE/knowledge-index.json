@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T20:12:57.752Z",
-  "total_verified_learnings": 9348,
+  "last_updated": "2026-12-17T20:25:54.826Z",
+  "total_verified_learnings": 9349,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37425,
+  "total_items": 37431,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226579,8 +226579,8 @@
       "slug": "goharbor-harbor",
       "platform": "github",
       "source_url": "https://github.com/goharbor/harbor",
-      "source_version": "4d508560",
-      "content_hash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
+      "source_version": "8beae951",
+      "content_hash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
       "dossier_path": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goharbor-harbor-learnings.md",
       "promoted_rules": [
@@ -226663,6 +226663,11 @@
           "number": 14456,
           "title": "Add missing PII redaction to gdpr redaction job",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14659,
+          "title": "cover custom project roles end to end",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226670,7 +226675,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:43:29.869Z",
+      "verified_at": "2026-12-17T20:25:03.984Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226724,10 +226729,10 @@
       "relative_path": "08_VERIFICATION/goharbor-harbor-verification-protocol-empirical-defect-shield-for-goharbor-harbo.md",
       "title": "Verification Protocol: Empirical Defect Shield for goharbor/harbor",
       "repository": "goharbor/harbor",
-      "source_version": "4d508560",
-      "content_hash": "8d0fc346e89a676497e1b74a04e2ff82c1c2935ce70c65b8586e6b547e87f92f",
+      "source_version": "8beae951",
+      "content_hash": "9e5518b4fcc592bf626d674967b4b6b3e9de64158686a8f5a3470d4bb0e50689",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:43:31.264Z"
+      "persisted_at": "2026-12-17T20:25:05.634Z"
     },
     "learn-github-lioensky-vcptoolbox": {
       "learning_id": "learn-github-lioensky-vcptoolbox",
@@ -227022,9 +227027,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goharbor-harbor-learnings",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f36125bee8eb3f2e8630bfc1dadf8b7e811abc182fc6b41f5194ae8d4622ba2",
+      "content_hash": "ec6fb8ae8f2f1257afee4f85a7f00e96adadc3c54e344eb99619c65d5c27c3e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:50:40.812Z"
+      "persisted_at": "2026-12-17T20:25:54.826Z"
     },
     "learn-huggingface-tongyi-mai-z-image-turbo": {
       "learning_id": "learn-huggingface-tongyi-mai-z-image-turbo",
@@ -348422,7 +348427,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
+      "content_hash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
       "dossier_path": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md",
       "promoted_rules": [],
@@ -348431,7 +348436,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T14:21:24.152Z",
+      "verified_at": "2026-12-17T20:24:52.428Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -348448,9 +348453,9 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "repository": "TenStrip/10Eros-Max",
       "source_version": "hf-tenstrip-10eros-max",
-      "content_hash": "eb3a3c990b1592c66daa732b4790dab7d58abb5a18bd3073cf501c4f2e21d9f9",
+      "content_hash": "7a6b1d107399519d56a357f4fca8359ed9c2224ab3f837ce7f79d430532ea240",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:21:24.786Z"
+      "persisted_at": "2026-12-17T20:24:53.343Z"
     },
     "rule-10058": {
       "learning_id": "rule-10058",
@@ -348486,9 +348491,9 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "repository": "hf-tenstrip-10eros-max-learnings",
       "source_version": "HEAD",
-      "content_hash": "3650d8d84ac1830a1c3bad011a4f9354108635649e71bbf38e68f76d48567245",
+      "content_hash": "f523c006e5983f3c08b215c45cbd5a0abf7f7d84cb4afcfc32687be2483290d3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:21:46.217Z"
+      "persisted_at": "2026-12-17T20:25:52.125Z"
     },
     "candidate_directive-deps-bump-the-modules-group-with-9-updates": {
       "item_id": "candidate_directive-deps-bump-the-modules-group-with-9-updates",
@@ -498780,10 +498785,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-quality-verification-intelligence-goharbor-harbor-core-invariant.md",
       "title": "Quality & Verification Intelligence: goharbor/harbor Core Invariants",
       "repository": "goharbor/harbor",
-      "source_version": "ece8c780",
-      "content_hash": "361424094de1511d5b900020c6bd63982772b666b0de5b233f101c94f08d767a",
+      "source_version": "8beae951",
+      "content_hash": "e0f87c2bfcee268a1dd8836afe16a7ebb15d0c7415149c913024ffe1e0cdbef3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:22:26.324Z"
+      "persisted_at": "2026-12-17T20:25:05.277Z"
     },
     "agent_contract-agent-contract-goharbor-harbor-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-goharbor-harbor-autonomous-specialist-persona",
@@ -498853,9 +498858,9 @@
       "title": "Quality & Verification Intelligence: goharbor-harbor-learnings Core Invariants",
       "repository": "goharbor-harbor-learnings",
       "source_version": "HEAD",
-      "content_hash": "dbbf59b3421cadcf493757c345d0bcb02f7cd95882dbbd8f435c8c3374208503",
+      "content_hash": "8836a27fe499b3d86a4234dab2aa048723e991d04bbbbf0d6f4f182837097576",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T10:23:46.892Z"
+      "persisted_at": "2026-12-17T20:25:54.486Z"
     },
     "agent_contract-agent-contract-goharbor-harbor-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-goharbor-harbor-learnings-autonomous-specialist-persona",
@@ -524593,6 +524598,95 @@
       "content_hash": "013514780be776644d553fdee1c98bae0a060a00ae64f47e07bdeb30c7814eef",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T20:12:53.632Z"
+    },
+    "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview": {
+      "learning_id": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "slug": "hf-mistralai-nemochonk-flash-422b-a24b-preview",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "source_version": "hf-mistralai-nemochonk-flash-422b-a24b-preview",
+      "content_hash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
+      "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T20:24:49.523Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-research-knowledge-intelligence-m.md",
+      "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Flash-422B-A24B-Preview Core Invariants",
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "source_version": "hf-mistralai-nemochonk-flash-422b-a24b-preview",
+      "content_hash": "f46ebd26fd81e579d63dd584ed2a268da50a6ace2cf562199b848add65c7b6e9",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T20:24:50.426Z"
+    },
+    "rule-14659": {
+      "learning_id": "rule-14659",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14659,
+      "title": "cover custom project roles end to end",
+      "source_url": "https://github.com/goharbor/harbor",
+      "source_version": "8beae951",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T20:25:03.984Z"
+    },
+    "candidate_directive-cover-custom-project-roles-end-to-end": {
+      "item_id": "candidate_directive-cover-custom-project-roles-end-to-end",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DE2I-cover-custom-project-roles-end-to-end.md",
+      "title": "cover custom project roles end to end",
+      "repository": "goharbor/harbor",
+      "source_version": "8beae951",
+      "content_hash": "1319a40a0edc25389d2ef85197b257f239e5ff72802e0d7aad744fc0a968b012",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T20:25:04.892Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings-research-knowledge-inte.md",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings Core Invariants",
+      "repository": "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bdddd21979721e0d5c3c7d3ae3e6a1e21e485ef33d092e49334834149660a6a5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T20:25:49.709Z"
+    },
+    "candidate_directive-test-cover-custom-project-roles-end-to-end": {
+      "item_id": "candidate_directive-test-cover-custom-project-roles-end-to-end",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EG1G-test-cover-custom-project-roles-end-to-end.md",
+      "title": "test: cover custom project roles end to end",
+      "repository": "goharbor-harbor-learnings",
+      "source_version": "HEAD",
+      "content_hash": "491caa8af95fa16568df3e2242c7951745be23d91eb9cc4f179f2525d6f77882",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T20:25:54.101Z"
     }
   },
   "ai-builder-brain": {

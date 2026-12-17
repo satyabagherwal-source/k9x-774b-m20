@@ -19859,3 +19859,7 @@ Every entry in this ledger must capture:
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `a9c6930c` | Multi-dimensional audit evidence | 2026-12-17T20:12:39.142Z |
 | `learn-github-simonschubert-linuxcommandlibrary` | `https://github.com/SimonSchubert/LinuxCommandLibrary` | `1924380e` | Multi-dimensional audit evidence | 2026-12-17T20:12:44.451Z |
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `88b7b695` | Multi-dimensional audit evidence | 2026-12-17T20:12:48.509Z |
+| `learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview` | `https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-17T20:24:49.995Z |
+| `learn-huggingface-tenstrip-10eros-max` | `https://huggingface.co/TenStrip/10Eros-Max` | `hf-tenstri` | Multi-dimensional audit evidence | 2026-12-17T20:24:52.905Z |
+| `learn-github-goharbor-harbor` | `https://github.com/goharbor/harbor` | `8beae951` | Multi-dimensional audit evidence | 2026-12-17T20:25:04.487Z |
+| `learn-dom-d-fa0faddf` | `project://hf-mistralai-nemochonk-flash-422b-a24b-preview` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md` | 2026-12-17T20:25:49.013Z |

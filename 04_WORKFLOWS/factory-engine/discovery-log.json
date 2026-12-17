@@ -24385,5 +24385,17 @@
     "qualityScore": 1361,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-17T19:55:59.481Z"
+  },
+  {
+    "name": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "fullName": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: mistralai/NemoChonk-Flash-422B-A24B-Preview (192 likes, 0 downloads)",
+    "likes": 192,
+    "downloads": 0,
+    "qualityScore": 1920,
+    "discoveredAt": "2026-12-17T20:22:34.497Z"
   }
 ]

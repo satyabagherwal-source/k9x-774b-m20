@@ -19826,3 +19826,7 @@
 | `CYCLE-20261217-XEN1` | `2026-12-17T20:12:39.133Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`aa7fe296...`) |
 | `CYCLE-20261217-XIQK` | `2026-12-17T20:12:44.444Z` | `SimonSchubert/LinuxCommandLibrary` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3545` | Yes (`0c4826cf...`) |
 | `CYCLE-20261217-XLVB` | `2026-12-17T20:12:48.503Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14658` | Yes (`17e01a46...`) |
+| `CYCLE-20261217-D2KJ` | `2026-12-17T20:24:49.987Z` | `mistralai/NemoChonk-Flash-422B-A24B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md` | Yes (`aa3bf917...`) |
+| `CYCLE-20261217-D4TD` | `2026-12-17T20:24:52.897Z` | `TenStrip/10Eros-Max` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tenstrip-10eros-max-learnings.md` | Yes (`053b51e1...`) |
+| `CYCLE-20261217-DDR4` | `2026-12-17T20:25:04.480Z` | `goharbor/harbor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14659` | Yes (`8f9641c4...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T20:25:49.013Z` | `hf-mistralai-nemochonk-flash-422b-a24b-preview` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FA0FADDF` [Domain D] | Yes (`8ba5942d...`) |

@@ -4,22 +4,22 @@
 {
   "source_repository": "goharbor/harbor",
   "source_url": "https://github.com/goharbor/harbor",
-  "source_version": "4d508560",
+  "source_version": "8beae951",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T17:43:30.571Z",
+  "timestamp": "2026-12-17T20:25:04.891Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goharbor-harbor",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `4d508560`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T17:43:30.571Z`  
+> **Provenance**: Harvested from [goharbor/harbor](https://github.com/goharbor/harbor) (Revision: `8beae951`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T20:25:04.891Z`  
 > **Learning ID**: `learn-github-goharbor-harbor`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `goharbor/harbor` (Commit: `4d508560`)
+- **Target Repository**: `goharbor/harbor` (Commit: `8beae951`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goharbor-harbor-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goharbor/harbor](https://github.com/goharbor/harbor))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T17:43:28.646Z  
+> **Harvest Timestamp**: 2026-12-17T20:25:02.391Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30208 stars
+- **Stars / Engagement**: 30215 stars
 
 ---
 
@@ -666,11 +666,11 @@ def prepare_job_service(config_dict):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24574** (2026-12-15): **Remove broken documentation link from scanner alert**
-  *Symptoms*: Fixes goharbor/harbor#24573  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
+- **Issue #24588** (2026-12-17): **test: cover custom project roles end to end**
+  *Symptoms*: Fixes #24202  Thank you for contributing to Harbor!  # Comprehensive Summary of your change  # Issue being fixed Fixes #(issue)  Please indicate you've done the following: - [ ] Well Written Title and Summary of the PR - [ ] Label the PR as needed. "release-note/ignore-for-release, release-note/new-feature, release-note/update, release-note/enhancement, release-note/community, release-note/breaking-change, release-note/docs, release-note/infra, release-note/deprecation" - [ ] Accepted the DCO. Commits without the DCO will delay acceptance. - [ ] Made sure tests are passing and test coverage is added if needed. - [ ] Considered the docs impact and opened a new docs issue or PR with docs changes if needed in [website repository](https://github.com/goharbor/website). 
 
-- **Issue #24573** (2026-12-15): **Link to the "To install other scanners refer to the Documentation" is always link to the Harbor itself**
-  *Symptoms*: The prompt message with document link is incorrect. the previous link is link to a outdated blog page, and it should be removed.  <img width="1556" height="403" alt="Screenshot 2026-12-15 at 3 47 15 PM" src="https://github.com/user-attachments/assets/66be4185-9758-4448-ab06-a3d1b34848ce" />
+- **Issue #24585** (2026-12-17): **fix(gc): plan blob association checks per digest**
+  *Symptoms*: # Comprehensive Summary of your change  GC can probe nearly every reference to a widely shared blob when checking a small project. The correlated `VALUES` query estimates an average frequency for each digest, so it can choose a digest-first plan even for a blob referenced by almost every artifact.  Use independent, parameterized `EXISTS` branches joined with `UNION ALL`. Each branch exposes its digest to the planner and retains early exit on the first matching artifact. Limit each statement to 100 digests to bound planning work and parameter count; a 1,000-blob GC page requires ten requests. Filter the original input using the returned digest set to preserve order, duplicate entries, and blob metadata.  Add coverage for project isolation, artifact digests shared by multiple projects, duplicates, empty input, and multiple batches with a partial final batch.  # Issue being fixed  Fixes #24575  ## Validation  - Go formatting and `git diff --check` passed. - `golint ./pkg/blob/dao` passed. - `go test -p 2 ./pkg/blob/dao -run 'TestDaoTestSuite/TestFindBlobsShouldUnassociatedWithProject' -count=1` passed on Windows (Go 1.27.3). - The complete DAO suite passed in Linux against PostgreSQL 18.6 (20 subtests, including all four blob association tests). Built with `GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go test -c ./pkg/blob/dao` and ran the binary with `-test.v` in a container. - The complete native Windows run fails the timestamp assertions in `TestListBlobs`; that test passes in Linux
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -687,222 +687,346 @@ def prepare_job_service(config_dict):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d508560` (2026-12-16)
-**Commit Message**: fix: Add missing PII redaction to gdpr redaction job (#23660)
+### Incident Patch 1: `8beae951` (2026-12-17)
+**Commit Message**: test: cover custom project roles end to end (#24588)
 
-Add missing PII redaction to gdpr redaction job
+Fixes #24202
 
-Signed-off-by: Yannick Müller <[REDACTED_EMAIL]>
-Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
+Signed-off-by: stonezdj <[REDACTED_EMAIL]>
 
-**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go` (modified, +8/-3)
+**File**: `tests/apitests/python/test_custom_role.py` (added, +100/-0)
 ```diff
-@@ -73,12 +73,17 @@ func (a AuditLogsDataMasking) Run(ctx job.Context, params job.Parameters) error
- 	if err != nil {
- 		return err
- 	}
--	logger.Infof("Masking log entries for a user: %s", username)
--	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-+	maskedUsername := a.userManager.GenerateCheckSum(username)
-+	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
-+	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
- 	if err != nil {
- 		return err
- 	}
--	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-+	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-+	if err != nil {
-+		return err
-+	}
-+	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
- }
- 
- func (a AuditLogsDataMasking) parseParams(params job.Parameters) (string, error) {
+@@ -0,0 +1,100 @@
++import unittest
++from contextlib import ExitStack, contextmanager
++
++from testutils import created_project, created_role, created_user
++from library.base import Base, Credential
++from library.project import Project
++from v2_swagger_client import Access, Role, RoleCreate, RolePermission
++from v2_swagger_client.rest import ApiException
++
++
++class TestCustomRole(unittest.TestCase):
++    def setUp(self):
++        self.roles = Base(api_type="role", debug=False).client
++        self.projects = Project()
++
++    @contextmanager
++    def assert_api_error(self, status):
++        with self.assertRaises(ApiException) as error:
++            yield
++        self.assertEqual(status, error.exception.status)
++
++    def test_project_admin_can_read_but_cannot_manage_roles(self):
++        password = "Test1@34"
++        with created_user(password) as (user_id, username), \
++                created_project(user_id=user_id, member_role_id=self.projects.get_member_role_id("admin")), \
++                created_role(self.roles, [Access(resource="member", action="list")]) as role:
++            user = Credential("basic_auth", username, password)
++            user_roles = Base(api_type="role", credential=user, debug=False).client
++            listed = user_roles.list_role(q="name=" + role.name)
++            self.assertEqual([role.id], [entry.id for entry in listed])
++            definition = user_roles.get_role_by_id(role.id)
++            self.assertFalse(definition.is_builtin)
++            access = definition.permissions[0].access
++            self.assertEqual([("member", "list")], [(a.resource, a.action) for a in access])
++
++            with self.assert_api_error(403):
++                user_roles.create_role(RoleCreate(name=role.name + "-copy", permissions=definition.permissions))
++            with self.assert_api_error(403):
++                user_roles.update_role(role.id, definition)
++            with self.assert_api_error(403):
++                user_roles.delete_role(role.id)
++
++    def test_user_permissions_follow_role_changes(self):
++        member_list = Access(resource="member", action="list")
++        repo_list = Access(resource="repository", action="list")
++        password = "Test1@34"
++        private = {"public": "false"}
++        with ExitStack() as fixtures:
++            role = fixtures.enter_context(created_role(self.roles, [member_list], _teardown=True))
++            user_id, username = fixtures.enter_context(created_user(password))
++            admin_id, admin_name = fixtures.enter_context(created_user(password))
++            admin_role_id = self.projects.get_member_role_id("admin")
++            project_id, project_name = fixtures.enter_context(
++                created_project(metadata=private, user_id=admin_id, member_role_id=admin_role_id))
++            other_id, _ = fixtures.enter_context(created_project(metadata=private))
++
++            project_admin = Project(username=admin_name, password=password)
++            user = Credential("basic_auth", username, password)
++            members = Base(api_type="member", credential=user, debug=False).client
++            repos = Base(api_type="repository", credential=user, debug=False).client
++            member_id = project_admin.add_project_members(project_id, user_id=user_id, member_role_id=role.id)
++            try:
++                with self.assert_api_error(412):
++                    self.roles.delete_role(role.id)
++                assigned = project_admin.get_project_member(project_id, member_id)
++                self.assertEqual((role.id, role.name), (assigned.role_id, assigned.role_name))
++                self.assertIn(username, [m.entity_name for m in members.list_project_members(project_id)])
++                with self.assert_api_error(403):
++                    members.list_project_members(other_id)
++                with self.assert_api_error(403):
++                    repos.list_repositories(project_name)
++
++                definition = self.roles.get_role_by_id(role.id)
++                definition.permissions[0].access = [repo_list]
++                self.roles.update_role(role.id, definition)
++                repos.list_repositories(project_name)
++                with self.assert_api_error(403):
++                    members.list_project_members(project_id)
++            finally:
++                project_admin.delete_project_member(project_id, member_id)
++            with self.assert_api_error(403):
++                repos.list_repositories(project_name)
++
++        with self.assert_api_error(404):
++            self.roles.get_role_by_id(role.id)
++
++    def test_builtin_role_is_immutable(self):
++        guest = self.roles.get_role_by_id(self.projects.get_member_role_id("guest"))
++        self.assertTrue(guest.is_builtin)
++        permission = RolePermission(kind="project-role", namespace="*",
++                                    access=[Access(resource="member", action="list")])
++        with self.assert_api_error(403):
++            self.roles.upda
 ```
 
-**File**: `src/jobservice/job/impl/gdpr/audit_logs_data_masking_test.go` (modified, +1/-0)
+**File**: `tests/apitests/python/test_custom_role_ldap.py` (added, +39/-0)
 ```diff
-@@ -65,6 +65,7 @@ func TestAuditLogsCleanupJobValidateParams(t *testing.T) {
- 	userManager.On("GenerateCheckSum", validUsername).Return("hash")
- 	manager.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
- 	extManger.On("UpdateUsername", context.TODO(), validUsername, "hash").Return(nil)
-+	extManger.On("UpdateUsernameForUserResource", context.TODO(), validUsername, "hash").Return(nil)
- 
- 	err = rep.Run(ctx, validParams)
- 	assert.Nil(t, err)
+@@ -0,0 +1,39 @@
++import unittest
++
++from testutils import ADMIN_CLIENT, created_project, created_role
++from library.base import Base, Credential
++from library.configurations import Configurations
++from library.project import Project
++from v2_swagger_client import Access
++from v2_swagger_client.rest import ApiException
++
++
++class TestCustomRoleLDAP(unittest.TestCase):
++    def test_custom_role_granted_through_ldap_group(self):
++        Configurations().set_configurations_of_ldap(
++            ldap_filter="", ldap_group_attribute_name="cn", ldap_group_base_dn="ou=groups,dc=example,dc=com",
++            ldap_group_search_filter="objectclass=groupOfNames", ldap_group_search_scope=2, **ADMIN_CLIENT)
++        projects = Project()
++        roles = Base(api_type="role", debug=False).client
++        user = Credential("basic_auth", "dev_user", "zhu88jie")
++        members = Base(api_type="member", credential=user, debug=False).client
++        repos = Base(api_type="repository", credential=user, debug=False).client
++        with created_role(roles, [Access(resource="member", action="list")]) as role, \
++                created_project(metadata={"public": "false"}) as (project_id, project_name):
++            member_id = projects.add_project_members(
++                project_id, member_role_id=role.id, _ldap_group_dn="cn=harbor_dev,ou=groups,dc=example,dc=com")
++            assigned = projects.get_project_member(project_id, member_id)
++            self.assertEqual((role.id, role.name), (assigned.role_id, assigned.role_name))
++            self.assertIn(member_id, [m.id for m in members.list_project_members(project_id)])
++            with self.assertRaises(ApiException) as error:
++                repos.list_repositories(project_name)
++            self.assertEqual(403, error.exception.status)
++
++            projects.delete_project_member(project_id, member_id)
++            with self.assertRaises(ApiException) as error:
++                members.list_project_members(project_id)
++            self.assertEqual(403, error.exception.status)
++
++
++if __name__ == "__main__":
++    unittest.main()
 ```
 
-**File**: `src/pkg/auditext/dao/dao.go` (modified, +17/-0)
+**File**: `tests/apitests/python/testutils.py` (modified, +14/-0)
 ```diff
-@@ -21,6 +21,7 @@ import (
- 
- 	beegorm "github.com/beego/beego/v2/client/orm"
- 
-+	"github.com/goharbor/harbor/src/common/rbac"
- 	"github.com/goharbor/harbor/src/lib/errors"
- 	"github.com/goharbor/harbor/src/lib/log"
- 	"github.com/goharbor/harbor/src/lib/orm"
-@@ -44,6 +45,8 @@ type DAO interface {
- 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
- 	// UpdateUsername replaces username in matched records
- 	UpdateUsername(ctx context.Context, username string, usernameReplace string) error
-+	// UpdateUsernameForUserResource replaces the username in the resource and op_desc columns of user related records
-+	UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error
- }
- 
- // New returns an instance of the default DAO
-@@ -62,6 +65,20 @@ func (d *dao) UpdateUsername(ctx context.Context, username string, usernameRepla
- 	return err
- }
- 
-+func (d *dao) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
-+	o, err := orm.FromContext(ctx)
-+	if err != nil {
-+		return err
-+	}
-+	// replace the name only where op_desc names the user, so a project named like the user keeps its name
-+	_, err = o.Raw(`UPDATE audit_log_ext SET resource = ?,
-+		op_desc = left(replace(replace(op_desc, 'user with name: ' || ?, 'user with name: ' || ?), 'user member ' || ?, 'user member ' || ?), 1024)
-+		WHERE resource = ? AND (resource_type = ? OR (resource_type = ? AND op_desc LIKE '% user member %'))`,
-+		usernameReplace, username, usernameReplace, username, usernameReplace, username,
-+		rbac.ResourceUser.String(), rbac.ResourceMember.String()).Exec()
-+	return err
-+}
+@@ -127,3 +127,17 @@ def created_project(name=None, metadata=None, user_id=None, member_role_id=None,
+     finally:
+         if is_teardown:
+             api.delete_project(project_id, **ADMIN_CLIENT)
 +
- // Count ...
- func (d *dao) Count(ctx context.Context, query *q.Query) (int64, error) {
- 	qs, err := orm.QuerySetterForCount(ctx, &model.AuditLogExt{}, query)
++
++@contextmanager
++def created_role(role_api, access, _teardown=TEARDOWN):
++    from library.base import _random_name
++    from v2_swagger_client import RoleCreate, RolePermission
++
++    permission = RolePermission(kind="project-role", namespace="*", access=access)
++    role = role_api.create_role(RoleCreate(name=_random_name("role"), permissions=[permission]))
++    try:
++        yield role
++    finally:
++        if _teardown:
++            role_api.delete_role(role.id)
 ```
 
-**File**: `src/pkg/auditext/dao/dao_test.go` (modified, +29/-0)
+**File**: `tests/resources/Harbor-Pages/Roles.robot` (added, +73/-0)
 ```diff
-@@ -158,6 +158,35 @@ func (d *daoTestSuite) TestCreate() {
- 	d.Require().Nil(err)
- }
- 
-+func (d *daoTestSuite) TestUpdateUsernameForUserResource() {
-+	create := func(resourceType, desc string) int64 {
-+		id, err := d.dao.Create(d.ctx, &model.AuditLogExt{
-+			Operation: "create", ResourceType: resourceType, Resource: "carol",
-+			Username: "admin", OperationDescription: desc, IsSuccessful: true, OpTime: time.Now(),
-+		})
-+		d.Require().Nil(err)
-+		return id
-+	}
-+	user := create("user", "update user with name: carol, change user password")
-+	member := create("member", "create user member carol in project carol")
-+	group := create("member", "create group member carol in project carol")
-+	d.Require().Nil(d.dao.UpdateUsernameForUserResource(d.ctx, "carol", "5ac0176b"))
+@@ -0,0 +1,73 @@
++*** Settings ***
++Resource  ../Util.robot
 +
-+	for _, c := range []struct {
-+		id             int64
-+		resource, desc string
-+	}{
-+		{user, "5ac0176b", "update user with name: 5ac0176b, change user password"},
-+		{member, "5ac0176b", "create user member 5ac0176b in project carol"},
-+		{group, "carol", "create group member carol in project carol"},
-+	} {
-+		audit, err := d.dao.Get(d.ctx, c.id)
-+		d.Require().Nil(err)
-+		d.Equal(c.resource, audit.Resource)
-+		d.Equal(c.desc, audit.OperationDescription)
-+	}
-+}
++*** Keywords ***
++Set Up Custom Role Test
++    ${name}=  Evaluate  uuid.uuid4().hex[:12]  modules=uuid
++    Set Test Variable  ${role_name}  role-${name}
++    Set Test Variable  ${project_name}  project-${name}
++    Set Test Variable  ${user_name}  user-${name}
++    ${auth}=  Evaluate  ($HARBOR_ADMIN, $HARBOR_PASSWORD)
++    Set Test Variable  ${role_admin_auth}  ${auth}
++    ${locations}=  Create List
++    Set Test Variable  ${fixture_locations}  ${locations}
++    &{user}=  Create Dictionary  username=${user_name}  realname=${user_name}  email=${user_name}@example.com  password=Test1@34
++    Create Role Test Fixture  users  ${user}
++    &{metadata}=  Create Dictionary  public=false
++    &{project}=  Create Dictionary  project_name=${project_name}  metadata=${metadata}
++    Create Role Test Fixture  projects  ${project}
 +
- func (d *daoTestSuite) TestPurge() {
- 	// try to purge the audit log ext with the time range of 30 days, false
- 	result, err := d.dao.Purge(d.ctx, 24*30, []string{"create_user"}, true)
++Create Role Test Fixture
++    [Arguments]  ${resource}  ${body}
++    ${response}=  requests.Post  ${HARBOR_URL}/api/v2.0/${resource}  json=${body}  auth=${role_admin_auth}  verify=${False}
++    Should Be Equal As Integers  ${response.status_code}  201
++    Append To List  ${fixture_locations}  ${response.headers}[Location]
++
++Tear Down Custom Role Test
++    Close All Browsers
++    Reverse List  ${fixture_locations}
++    FOR  ${location}  IN  @{fixture_locations}
++        ${response}=  requests.Delete  ${HARBOR_URL}${location}  auth=${role_admin_auth}  verify=${False}
++        Run Keyword And Continue On Failure  Should Be Equal As Integers  ${response.status_code}  200
++    END
++    IF  '${TEST STATUS}' == 'FAIL'
++        ${response}=  requests.Get  ${HARBOR_URL}/api/v2.0/roles  params=q=name=${role_name}  auth=${role_admin_auth}  verify=${False}
++        Call Method  ${response}  raise_for_status
++        FOR  ${role}  IN  @{response.json()}
++            Should Be Equal  ${role}[name]  ${role_name}
++            ${response}=  requests.Delete  ${HARBOR_URL}/api/v2.0/roles/${role}[id]  auth=${role_admin_auth}  verify=${False}
++            Call Method  ${response}  raise_for_status
++        END
++    END
++
++Open Roles Page
++    Retry Element Click  css=a[href="/harbor/roles"]
++    Wait Until Page Contains Element  //roles//button[contains(.,'NEW ROLE')]
++
++Create Custom Role
++    [Arguments]  ${name}
++    Filter Object  ${name}
++    Retry Element Click  //roles//button[contains(.,'NEW ROLE')]
++    Retry Text Input  css=add-role input[name="name"]  ${name}
++    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Next']
++    Retry Element Click  //add-role//input[@aria-label='Repository List']/parent::clr-checkbox-wrapper
++    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Finish']
++    Wait Until Page Contains Element  //roles//clr-dg-cell[normalize-space(.)='${name}']
++
++Open Role Action
++    [Arguments]  ${name}  ${action}
++    Select Object  ${name}
++    Retry Element Click  css=roles clr-dg-action-bar clr-dropdown
++    Retry Element Click  //button[span[@id='role-${action}']]
++
++Edit Custom Role
++    [Arguments]  ${name}
++    Open Role Action  ${name}  edit
++    Retry Text Input  css=add-role textarea[name="description"]  Can list repositories and members
++    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Next']
++    Checkbox Should Be Selected  //add-role//input[@aria-label='Repository List']
++    Retry Element Click  //add-role//input[@aria-label='Project Member List']/parent::clr-checkbox-wrapper
++    Retry Element Click  //clr-wizard-button//button[normalize-space(.)='Finish']
++    ${row}=  Set Variable  //roles//clr-dg-row[.//clr-dg-cell[normalize-space(.)='${name}']]
++    Wait Until Page Contains Element  ${row}//clr-dg-cell[normalize-space(.)='Can list repositories and members']
++    Wait Until Page Contains Element  ${row}//button[normalize-space(.)='2 Permissions']
 ```
 
-**File**: `src/pkg/auditext/manager.go` (modified, +6/-0)
+**File**: `tests/robot-cases/Group0-BAT/API_DB.robot` (modified, +4/-0)
 ```diff
-@@ -43,6 +43,8 @@ type Manager interface {
- 	Purge(ctx context.Context, retentionHour int, includeOperations []string, dryRun bool) (int64, error)
- 	// UpdateUsername Replace all log records username with its hash
- 	UpdateUsername(ctx context.Context, username string, replaceWith string) error
-+	// UpdateUsernameForUserResource Replace the username with its hash in the resource and op_desc of user related records
-+	UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error
- }
+@@ -48,6 +48,10 @@ Test Case - Manage Project Member
+     [Tags]  member
+     Harbor API Test  ./tests/apitests/python/test_manage_project_member.py
  
- // New returns a default implementation of Manager
-@@ -60,6 +62,10 @@ func (m *manager) UpdateUsername(ctx context.Context, username string, replaceWi
- 	return m.dao.UpdateUsername(ctx, username, replaceWith)
- }
- 
-+func (m *manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
-+	return m.dao.UpdateUsernameForUserResource(ctx, username, replaceWith)
-+}
++Test Case - Custom Project Role
++    [Tags]  custom_role
++    Harbor API Test  ./tests/apitests/python/test_custom_role.py
 +
- // Count ...
- func (m *manager) Count(ctx context.Context, query *q.Query) (int64, error) {
- 	return m.dao.Count(ctx, query)
+ Test Case - User View Logs
+     [Tags]  view_logs
+     Harbor API Test  ./tests/apitests/python/test_user_view_logs.py
 ```
 
-**File**: `src/testing/pkg/auditext/dao/dao.go` (modified, +18/-0)
+**File**: `tests/robot-cases/Group0-BAT/API_LDAP.robot` (modified, +5/-1)
 ```diff
-@@ -197,6 +197,24 @@ func (_m *DAO) UpdateUsername(ctx context.Context, username string, usernameRepl
- 	return r0
- }
+@@ -19,4 +19,8 @@ Test Case - LDAP Group User Group
  
-+// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, usernameReplace
-+func (_m *DAO) UpdateUsernameForUserResource(ctx context.Context, username string, usernameReplace string) error {
-+	ret := _m.Called(ctx, username, usernameReplace)
+ Test Case - Run LDAP Group Related API Test
+     [Tags]  assign_role
+-    Harbor API Test  ./tests/apitests/python/test_assign_role_to_ldap_group.py
+\ No newline at end of file
++    Harbor API Test  ./tests/apitests/python/test_assign_role_to_ldap_group.py
 +
-+	if len(ret) == 0 {
-+		panic("no return value specified for UpdateUsernameForUserResource")
-+	}
-+
-+	var r0 error
-+	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
-+		r0 = rf(ctx, username, usernameReplace)
-+	} else {
-+		r0 = ret.Error(0)
-+	}
-+
-+	return r0
-+}
-+
- // NewDAO creates a new instance of DAO. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
- // The first argument is typically a *testing.T value.
- func NewDAO(t interface {
++Test Case - Custom Project Role For An LDAP Group
++    [Tags]  custom_role
++    Harbor API Test  ./tests/apitests/python/test_custom_role_ldap.py
 ```
 
-**File**: `src/testing/pkg/auditext/manager.go` (modified, +18/-0)
+**File**: `tests/robot-cases/Group1-Nightly/DB.robot` (modified, +30/-1)
 ```diff
-@@ -196,6 +196,24 @@ func (_m *Manager) UpdateUsername(ctx context.Context, username string, replaceW
- 	return r0
- }
+@@ -15,6 +15,7 @@
+ *** Settings ***
+ Documentation  Harbor BATs
+ Resource  ../../resources/Util.robot
++Resource  ../../resources/Harbor-Pages/Roles.robot
+ Default Tags  Nightly
  
-+// UpdateUsernameForUserResource provides a mock function with given fields: ctx, username, replaceWith
-+func (_m *Manager) UpdateUsernameForUserResource(ctx context.Context, username string, replaceWith string) error {
-+	ret := _m.Called(ctx, username, replaceWith)
+ *** Variables ***
+@@ -23,6 +24,34 @@ ${SSH_USER}  root
+ ${HARBOR_ADMIN}  admin
+ 
+ *** Test Cases ***
++Test Case - Manage And Assign A Custom Role
++    [Tags]  custom_role
++    [Setup]  Set Up Custom Role Test
++    [Teardown]  Tear Down Custom Role Test
++    Init Chrome Driver
++    Sign In Harbor  ${HARBOR_URL}  ${HARBOR_ADMIN}  ${HARBOR_PASSWORD}
++    Open Roles Page
++    Create Custom Role  ${role_name}
++    Edit Custom Role  ${role_name}
 +
-+	if len(ret) == 0 {
-+		panic("no return value specified for UpdateUsernameForUserResource")
-+	}
++    Navigate To Projects
++    Go Into Project  ${project_name}  has_image=${false}
++    Switch To Member
++    Retry Element Click  ${project_member_add_button_xpath}
++    Retry Text Input  ${project_member_add_username_xpath}  ${user_name}
++    Retry Element Click  //add-member//label[normalize-space(.)='${role_name}']
++    Retry Element Click  ${project_member_add_confirmation_ok_xpath}
++    ${member_row}=  Set Variable  //clr-dg-row[.//clr-dg-cell[normalize-space(.)='${user_name}']]
++    Wait Until Page Contains Element  ${member_row}//clr-dg-cell[last()][normalize-space(.)='${role_name}']
++    Change Member Role  ${user_name}  Developer
++    Wait Until Page Contains Element  ${member_row}//clr-dg-cell[last()][normalize-space(.)='Developer']
 +
-+	var r0 error
-+	if rf, ok := ret.Get(0).(func(context.Context, string, string) error); ok {
-+		r0 = rf(ctx, username, replaceWith)
-+	} else {
-+		r0 = ret.Error(0)
-+	}
++    Open Roles Page
++    Filter Object  ${role_name}
++    Open Role Action  ${role_name}  delete
++    Retry Element Click  ${delete_btn}
++    Wait Until Element Is Visible  //roles//clr-dg-placeholder[contains(., "We couldn't find any roles!")]
 +
-+	return r0
-+}
-+
- // NewManager creates a new instance of Manager. It also registers a testing interface on the mock and a cleanup function to assert the mocks expectations.
- // The first argument is typically a *testing.T value.
- func NewManager(t interface {
+ Test Case - Create An New User
+     [Tags]  create_new_user
+     Init Chrome Driver
+@@ -110,4 +139,4 @@ Test Case - Admin Add New Users
+     Self Reg Should Be Disabled
+     Switch to User Tag
+     Add A New User   username=tester2${d}  email=tester2${d}@harbortest.com  realname=harbortest2  newPassword=Test1@34  comment=harbortest2
+-    Close Browser
+\ No newline at end of file
++    Close Browser
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24588** (2026-12-17): test: cover custom project roles end to end (@stonezdj)
+- **PR #24585** (closed): fix(gc): plan blob association checks per digest (@Abhi190702)
 - **PR #24574** (2026-12-15): Remove broken documentation link from scanner alert (@stonezdj)
 - **PR #24558** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.33 in /src/portal (@dependabot[bot])
 - **PR #24557** (closed): chore(deps): bump hono from 4.13.13 to 4.13.24 in /src/portal (@dependabot[bot])
 - **PR #24551** (2026-12-09): Bump Harbor to v2.15.6 and refresh the base image (@stonezdj)
-- **PR #24536** (closed): chore(deps-dev): bump systeminformation from 5.33.1 to 5.33.32 in /src/portal (@dependabot[bot])
-- **PR #24528** (closed): fix: do not treat cosign v3 attestations as signatures (@pingxin403)
 
 ---
 
@@ -922,40 +1046,59 @@ Co-authored-by: Prasanth Baskar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add missing PII redaction to gdpr redaction job
+## X. test: cover custom project roles end to end
 
 **RULE**:
-When implementing operations in `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/apitests/python/test_custom_role.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goharbor/harbor. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d508560`: Add missing PII redaction to gdpr redaction job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8beae951`: test: cover custom project roles end to end. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/jobservice/job/impl/gdpr/audit_logs_data_masking.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/apitests/python/test_custom_role.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	maskedUsername := a.userManager.GenerateCheckSum(username)
-	logger.Infof("Masking log entries deleted user replacing the username with: %s", maskedUsername)
-	err = a.manager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-	err = a.extManager.UpdateUsername(ctx.SystemContext(), username, maskedUsername)
-	if err != nil {
-		return err
-	}
-	return a.extManager.UpdateUsernameForUserResource(ctx.SystemContext(), username, maskedUsername)
+import unittest
+from contextlib import ExitStack, contextmanager
+
+from testutils import created_project, created_role, created_user
+from library.base import Base, Credential
+from library.project import Project
+from v2_swagger_client import Access, Role, RoleCreate, RolePermission
+from v2_swagger_client.rest import ApiException
+
+
+class TestCustomRole(unittest.TestCase):
+    def setUp(self):
+        self.roles = Base(api_type="role", debug=False).client
+        self.projects = Project()
+
+    @contextmanager
+    def assert_api_error(self, status):
+        with self.assertRaises(ApiException) as error:
+            yield
+        self.assertEqual(status, error.exception.status)
+
+    def test_project_admin_can_read_but_cannot_manage_roles(self):
+        password = "Test1@34"
+        with created_user(password) as (user_id, username), \
+                created_project(user_id=user_id, member_role_id=self.projects.get_member_role_id("admin")), \
+                created_role(self.roles, [Access(resource="member", action="list")]) as role:
+            user = Credential("basic_auth", username, password)
+            user_roles = Base(api_type="role", credential=user, debug=False).client
+       
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	logger.Infof("Masking log entries for a user: %s", username)
-	err = a.manager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
-	return a.extManager.UpdateUsername(ctx.SystemContext(), username, a.userManager.GenerateCheckSum(username))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d508560` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8beae951` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

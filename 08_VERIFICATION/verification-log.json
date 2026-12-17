@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-J74U",
-    "timestamp": "2026-12-16T02:30:10.398Z",
-    "repository": "gauthierpiarrette/highball",
-    "learningId": "learn-github-gauthierpiarrette-highball",
-    "contentHash": "f1c9a9d08abffc38fcdb5d36fcf17779d2e9dda74a8ee89bd963b808c002a5b8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-J9DS",
-    "timestamp": "2026-12-16T02:30:13.312Z",
-    "repository": "pulumi/pulumi",
-    "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "e4f981c71b8f6c0a603c4db63434b8f7c7225fd7fe7269e2f2355ebb5800e872",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-Z8RL",
-    "timestamp": "2026-12-16T02:42:39.009Z",
-    "repository": "ShiGuangSchedule/shiguangschedule",
-    "learningId": "learn-github-shiguangschedule-shiguangschedule",
-    "contentHash": "e70f2755b74fe4a36baacdf6d651d926164d8e87a6a3c44a969d8d5cb96076ed",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-ZDTG",
     "timestamp": "2026-12-16T02:42:45.556Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7490,6 +7445,51 @@
     "repository": "zeromicro/go-zero",
     "learningId": "learn-github-zeromicro-go-zero",
     "contentHash": "17e01a465ba2d16cdd4509abbc278ecba13850912361c4989abb70c773389b70",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-D2KJ",
+    "timestamp": "2026-12-17T20:24:49.987Z",
+    "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+    "contentHash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-D4TD",
+    "timestamp": "2026-12-17T20:24:52.897Z",
+    "repository": "TenStrip/10Eros-Max",
+    "learningId": "learn-huggingface-tenstrip-10eros-max",
+    "contentHash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-DDR4",
+    "timestamp": "2026-12-17T20:25:04.480Z",
+    "repository": "goharbor/harbor",
+    "learningId": "learn-github-goharbor-harbor",
+    "contentHash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

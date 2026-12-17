@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T20:12:48.523Z",
+  "last_updated": "2026-12-17T20:25:04.499Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -10821,14 +10821,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-goharbor-harbor",
-      "content_hash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
-      "verified_at": "2026-12-16T17:43:30.255Z",
+      "content_hash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
+      "verified_at": "2026-12-17T20:25:04.499Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:43:30.255Z"
+      "last_updated": "2026-12-17T20:25:04.499Z"
     },
     "joreilly/PeopleInSpace": {
       "repository": "joreilly/PeopleInSpace",
@@ -20031,14 +20031,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tenstrip-10eros-max",
-      "content_hash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
-      "verified_at": "2026-12-09T14:21:24.486Z",
+      "content_hash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
+      "verified_at": "2026-12-17T20:24:52.929Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T14:21:24.486Z"
+      "last_updated": "2026-12-17T20:24:52.929Z"
     },
     "inclusionAI/Ling-3.2-air": {
       "repository": "inclusionAI/Ling-3.2-air",
@@ -22754,6 +22754,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-17T19:58:17.833Z"
+    },
+    "mistralai/NemoChonk-Flash-422B-A24B-Preview": {
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+      "content_hash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
+      "verified_at": "2026-12-17T20:24:50.018Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T20:24:50.018Z"
     }
   },
   "repos": {

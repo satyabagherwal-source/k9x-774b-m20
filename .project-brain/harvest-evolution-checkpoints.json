@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T20:12:58.090Z",
+  "last_updated": "2026-12-17T20:25:55.135Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -433,7 +433,7 @@
       "staged_for_review": 0
     },
     "goharbor-harbor-learnings.md": {
-      "processed_at": "2026-12-15T13:50:38.556Z",
+      "processed_at": "2026-12-17T20:25:52.609Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3768,7 +3768,7 @@
       "staged_for_review": 1
     },
     "hf-tenstrip-10eros-max-learnings.md": {
-      "processed_at": "2026-12-09T14:21:45.873Z",
+      "processed_at": "2026-12-17T20:25:50.526Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5016,9 +5016,14 @@
       "processed_at": "2026-12-17T19:58:35.485Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md": {
+      "processed_at": "2026-12-17T20:25:49.013Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11664,
-  "total_canonical_promoted": 1045,
-  "total_staged_for_review": 8657
+  "total_dossiers_evaluated": 11667,
+  "total_canonical_promoted": 1046,
+  "total_staged_for_review": 8658
 }

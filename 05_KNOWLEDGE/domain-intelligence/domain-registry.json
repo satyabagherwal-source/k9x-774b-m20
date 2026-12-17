@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T20:12:57.373Z",
-  "total_records": 4322,
+  "last_updated": "2026-12-17T20:25:54.486Z",
+  "total_records": 4325,
   "domains": {
     "A": {
       "total": 47,
@@ -122,7 +122,7 @@
       ]
     },
     "D": {
-      "total": 1412,
+      "total": 1415,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1535,7 +1535,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin",
         "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-nano-95b-a7b-preview-core-in",
         "DOM-D-AC8B8D93",
-        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear"
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear",
+        "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core",
+        "DOM-D-FA0FADDF",
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l"
       ]
     },
     "E": {
@@ -42545,8 +42548,8 @@
       "title": "Research & Knowledge Intelligence: TenStrip/10Eros-Max Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-research-knowledge-intelligence-tenstrip-10eros-max-core-.md",
       "repository": "TenStrip/10Eros-Max",
-      "content_hash": "eb3a3c990b1592c66daa732b4790dab7d58abb5a18bd3073cf501c4f2e21d9f9",
-      "created_at": "2026-12-09T14:21:24.786Z"
+      "content_hash": "7a6b1d107399519d56a357f4fca8359ed9c2224ab3f837ce7f79d430532ea240",
+      "created_at": "2026-12-17T20:24:53.343Z"
     },
     "DOM-D-864519D2": {
       "record_id": "DOM-D-864519D2",
@@ -42596,8 +42599,8 @@
       "title": "Research & Knowledge Intelligence: hf-tenstrip-10eros-max-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tenstrip-10eros-max-learnings-research-knowledge-intelligence-hf-tenstrip-10e.md",
       "repository": "hf-tenstrip-10eros-max-learnings",
-      "content_hash": "3650d8d84ac1830a1c3bad011a4f9354108635649e71bbf38e68f76d48567245",
-      "created_at": "2026-12-09T14:21:46.217Z"
+      "content_hash": "f523c006e5983f3c08b215c45cbd5a0abf7f7d84cb4afcfc32687be2483290d3",
+      "created_at": "2026-12-17T20:25:52.125Z"
     },
     "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-skyzh-mini-lsm-core-invariants",
@@ -72255,8 +72258,8 @@
       "title": "Quality & Verification Intelligence: goharbor/harbor Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-quality-verification-intelligence-goharbor-harbor-core-invariant.md",
       "repository": "goharbor/harbor",
-      "content_hash": "361424094de1511d5b900020c6bd63982772b666b0de5b233f101c94f08d767a",
-      "created_at": "2026-12-14T10:22:26.324Z"
+      "content_hash": "e0f87c2bfcee268a1dd8836afe16a7ebb15d0c7415149c913024ffe1e0cdbef3",
+      "created_at": "2026-12-17T20:25:05.277Z"
     },
     "DOM-H-1C481CDD": {
       "record_id": "DOM-H-1C481CDD",
@@ -72341,8 +72344,8 @@
       "title": "Quality & Verification Intelligence: goharbor-harbor-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-goharbor-harbor-learnings-quality-verification-intelligence-goharbor-harbor-lear.md",
       "repository": "goharbor-harbor-learnings",
-      "content_hash": "dbbf59b3421cadcf493757c345d0bcb02f7cd95882dbbd8f435c8c3374208503",
-      "created_at": "2026-12-14T10:23:46.892Z"
+      "content_hash": "8836a27fe499b3d86a4234dab2aa048723e991d04bbbbf0d6f4f182837097576",
+      "created_at": "2026-12-17T20:25:54.486Z"
     },
     "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-speridlabs-iris-3b-core-invariants",
@@ -77257,6 +77260,66 @@
       "repository": "mrkai77-loop-learnings",
       "content_hash": "618de64a15cd9d8f0ba598035e020a91600686e9b1f38c864be7d4fa99ec5770",
       "created_at": "2026-12-17T19:58:40.022Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: mistralai/NemoChonk-Flash-422B-A24B-Preview Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-research-knowledge-intelligence-m.md",
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "content_hash": "f46ebd26fd81e579d63dd584ed2a268da50a6ace2cf562199b848add65c7b6e9",
+      "created_at": "2026-12-17T20:24:50.426Z"
+    },
+    "DOM-D-FA0FADDF": {
+      "record_id": "DOM-D-FA0FADDF",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview))  \n> **Source Ver",
+      "content_hash": "8ba5942d770e5ad686c8dc5b856f36db5573007031e22903252af03126559252",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md`  \n> **Source**: hugging -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md`  \n> **Source**: hugging",
+      "provenance": {
+        "source_uri": "project://hf-mistralai-nemochonk-flash-422b-a24b-preview/hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T20:25:08.737Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-mistralai-nemochonk-flash-422b-a24b-preview)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-mistralai-nemochonk-flash-422b-a24b-preview"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T20:25:48.939Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings-research-knowledge-inte.md",
+      "repository": "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings",
+      "content_hash": "bdddd21979721e0d5c3c7d3ae3e6a1e21e485ef33d092e49334834149660a6a5",
+      "created_at": "2026-12-17T20:25:49.709Z"
     }
   }
 }

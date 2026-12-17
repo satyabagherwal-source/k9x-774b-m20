@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T20:12:48.518Z",
-  "total_cycles_completed": 18648,
-  "total_learnings_persisted": 18648,
-  "total_rules_promoted": 15864,
+  "last_updated": "2026-12-17T20:25:04.495Z",
+  "total_cycles_completed": 18651,
+  "total_learnings_persisted": 18651,
+  "total_rules_promoted": 15865,
   "history": [
-    {
-      "timestamp": "2026-12-17T02:49:28.200Z",
-      "repository": "Agent-Field/agentfield",
-      "learningId": "learn-github-agent-field-agentfield",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T02:49:31.978Z",
-      "repository": "lancedb/lancedb",
-      "learningId": "learn-github-lancedb-lancedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T03:05:23.360Z",
-      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T03:05:25.853Z",
       "repository": "Xudong-Huang/may",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T20:12:48.518Z",
       "repository": "zeromicro/go-zero",
       "learningId": "learn-github-zeromicro-go-zero",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:24:50.004Z",
+      "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:24:52.915Z",
+      "repository": "TenStrip/10Eros-Max",
+      "learningId": "learn-huggingface-tenstrip-10eros-max",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T20:25:04.495Z",
+      "repository": "goharbor/harbor",
+      "learningId": "learn-github-goharbor-harbor",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

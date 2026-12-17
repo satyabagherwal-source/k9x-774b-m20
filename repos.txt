@@ -6024,3 +6024,7 @@ https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
 # --- Automatically Discovered by AI Scout Engine [2026-12-17T19:58:05.353Z] ---
 # [MOBILE-CROSS-PLATFORM] kubai087/kubai-icons (1361 score) - An agent skill that draws animated icons in one consistent style, for Claude Cod
 https://github.com/kubai087/kubai-icons
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-17T20:24:42.950Z] ---
+# [HUGGINGFACE-AI-MODELS] mistralai/NemoChonk-Flash-422B-A24B-Preview (1920 score) - Verified Hugging Face Model: mistralai/NemoChonk-Flash-422B-A24B-Preview (192 li
+https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview

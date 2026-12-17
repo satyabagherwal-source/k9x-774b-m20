@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T20:12:56.957Z",
+  "last_updated": "2026-12-17T20:25:54.101Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161502,6 +161502,28 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-63B6E2-upgrade-dependencies.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-DE2I",
+      "directive_title": "cover custom project roles end to end",
+      "source_repo": "goharbor/harbor",
+      "source_commit": "8beae951",
+      "staged_file": "11_INBOX/candidate-directives/CD-DE2I-cover-custom-project-roles-end-to-end.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-EG1G",
+      "directive_title": "test: cover custom project roles end to end",
+      "source_repo": "goharbor-harbor-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EG1G-test-cover-custom-project-roles-end-to-end.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
     }
   ]
 }

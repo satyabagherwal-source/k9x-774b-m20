@@ -7183,10 +7183,10 @@
     "repository": "goharbor/harbor",
     "platform": "github",
     "sourceUrl": "https://github.com/goharbor/harbor",
-    "sourceVersion": "4d508560",
+    "sourceVersion": "8beae951",
     "license": "Apache-2.0",
-    "contentHash": "ee7cdb055bbb2a4157eaf8b675cb4eac950d8ba0d26bcca6a18fd7a08ca296da",
-    "lastHarvestedAt": "2026-12-16T17:43:30.246Z",
+    "contentHash": "8f9641c49cfaff888729a39351de344dd11b9d695a017c29de06416ba571eae0",
+    "lastHarvestedAt": "2026-12-17T20:25:04.487Z",
     "learningId": "learn-github-goharbor-harbor"
   },
   "joreilly-peopleinspace": {
@@ -13275,8 +13275,8 @@
     "sourceUrl": "https://huggingface.co/TenStrip/10Eros-Max",
     "sourceVersion": "hf-tenstrip-10eros-max",
     "license": "Open-Source",
-    "contentHash": "692465ca0468cf1cfbee5399b02c524e2956cb2552195a36580641f90b0710d6",
-    "lastHarvestedAt": "2026-12-09T14:21:24.477Z",
+    "contentHash": "053b51e173420b047848f4625d535e28dac2fecb2c2be913e09b3d5ddf5cee6b",
+    "lastHarvestedAt": "2026-12-17T20:24:52.905Z",
     "learningId": "learn-huggingface-tenstrip-10eros-max"
   },
   "hf-inclusionai-ling-3.2-air": {
@@ -15028,5 +15028,15 @@
     "contentHash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
     "lastHarvestedAt": "2026-12-17T19:58:17.822Z",
     "learningId": "learn-github-kubai087-kubai-icons"
+  },
+  "hf-mistralai-nemochonk-flash-422b-a24b-preview": {
+    "repository": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+    "sourceVersion": "hf-mistralai-nemochonk-flash-422b-a24b-preview",
+    "license": "Open-Source",
+    "contentHash": "aa3bf917db2ca608b002a96a18cab77510fc439d2202757faa0349e31c5159dc",
+    "lastHarvestedAt": "2026-12-17T20:24:49.995Z",
+    "learningId": "learn-huggingface-mistralai-nemochonk-flash-422b-a24b-preview"
   }
 }
