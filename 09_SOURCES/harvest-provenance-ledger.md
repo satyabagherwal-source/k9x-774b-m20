@@ -19610,3 +19610,6 @@ Every entry in this ledger must capture:
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `fc1f4f6b` | Multi-dimensional audit evidence | 2026-12-16T23:57:29.987Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ae1087cf` | Multi-dimensional audit evidence | 2026-12-16T23:57:30.393Z |
 | `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-17T00:16:11.532Z |
+| `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-17T00:28:19.865Z |
+| `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `5b73935e` | Multi-dimensional audit evidence | 2026-12-17T00:28:30.224Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `204c032b` | Multi-dimensional audit evidence | 2026-12-17T00:28:34.507Z |

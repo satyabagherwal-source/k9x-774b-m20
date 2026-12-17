@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `afd2c006`  
+> **Source Version**: `204c032b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T15:57:40.307Z  
+> **Timestamp**: 2026-12-17T00:28:32.728Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T15:57:40.302Z  
+> **Harvest Timestamp**: 2026-12-17T00:28:32.723Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25592 stars
+- **Stars / Engagement**: 25614 stars
 
 ---
 
@@ -953,164 +953,587 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `afd2c006` (2026-12-11)
-**Commit Message**: Add retry loop to GitHub Release workflow (#6837)
+### Incident Patch 1: `04bd914f` (2026-12-15)
+**Commit Message**: Build each TypeScript template's client in the template smoketest (#6711)
 
 # Description of Changes
 
-GitHub can briefly return HTTP 404 for a newly dispatched workflow (seen
-[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48621247372/job/149514665685)
-and
-[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48649609624/attempts/1)),
-causing `publish-github-release` to fail even though artifact attachment
-succeeds.
+The template smoketest now builds and type-checks each TypeScript
+template's client, so a broken client template fails CI. It also
+installs the local SDK the way a real install does. Type-checking turned
+up real bugs in several templates, which this PR fixes, and the Deno and
+Node.js templates now pick up the database settings in `.env.local`.
 
-A simple re-run of the failed job does allow the job to complete, as
-seen
-[here](https://github.com/clockworklabs/SpacetimeDB/actions/runs/48649609624/job/149525550096).
+Until now, the TypeScript template smoketest published the server
+module, ran `pnpm install` for the client, and stopped. The type-check
+was commented out:
 
-Retry the initial workflow lookup every five seconds for up to 60
-seconds before watching the run. Other API errors and workflow failures
-still fail the release.
+```rust
+// TODO: some templates don't pass tsc yet, re-enable once they're fixed.
+// run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
+```
 
-# API and ABI breaking changes
+So no client code was ever compiled. An SDK change that broke a
+template's `App.vue` or `App.svelte` stayed green in CI, and users found
+the breakage on their first `npm run build`. Plain `tsc` wouldn't have
+caught much anyway, because it doesn't understand `.vue` or `.svelte`
+files.
 
-None.
+This PR has six commits:
 
-# Rollback safety impact
+- **Build each TypeScript template's client.** The test now runs the
+template's own build script (`pnpm run build`). Where the framework
+t
 
-n/a
-
-# Expected complexity level and risk
-
-1 — Low risk; limited to waiting for a dispatched release workflow to
-become visible.
-
-# Testing
-
-Not tested.
-
-**File**: `tools/release/src/targets/github_release.rs` (modified, +23/-4)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -71,10 +71,29 @@ impl GithubRelease {
+@@ -1196,6 +1196,7 @@ dependencies = [
+  "duct",
+  "spacetimedb-guard",
+  "tempfile",
++ "which 8.0.0",
+ ]
  
-     fn wait_for_workflow(&self, run_id: &str) -> Result<(), String> {
-         let cmd = cmd!("gh", "run", "watch", run_id, "--repo", REPO, "--exit-status");
--        println!("$> {:?}", cmd);
--        cmd.run()
--            .map(|_| ())
--            .map_err(|e| format!("Failed to execute watch workflow: {e}"))
-+        let mut retries = 0;
-+        loop {
-+            println!("$> {:?}", cmd);
-+            let output = cmd
-+                .stderr_capture()
-+                .unchecked()
-+                .run()
-+                .map_err(|e| format!("Failed to execute watch workflow: {e}"))?;
-+            let stderr = String::from_utf8_lossy(&output.stderr);
-+            eprint!("{stderr}");
-+            if output.status.success() {
-+                return Ok(());
-+            }
-+            if retries == 12 || !stderr.contains("HTTP 404: Not Found") {
-+                return Err(format!(
-+                    "Failed to execute watch workflow: command {:?} exited with {}: {stderr}",
-+                    cmd, output.status
-+                ));
-+            }
-+            retries += 1;
-+            println!("Watching workflow run {run_id} returned HTTP 404: Not Found; retrying in 5 seconds...");
-+            std::thread::sleep(std::time::Duration::from_secs(5));
-+        }
-     }
+ [[package]]
+```
+
+**File**: `crates/smoketests/src/lib.rs` (modified, +18/-1)
+```diff
+@@ -440,8 +440,25 @@ pub fn pnpm(args: &[&str], cwd: &Path) -> Result<String> {
+     Ok(String::from_utf8_lossy(&output.stdout).to_string())
+ }
  
-     fn publish_release(&self) -> Result<(), String> {
+-/// Builds the local TypeScript bindings package.
++/// Set by the smoketest runner once it has built the TypeScript SDK, so that
++/// tests skip rebuilding it.
++pub const TYPESCRIPT_SDK_PREBUILT_ENV: &str = "SPACETIME_SMOKETEST_TS_SDK_PREBUILT";
++
++/// Builds the local TypeScript bindings package, unless the runner has already
++/// built it.
++///
++/// Tests run in parallel and share one copy of the SDK. Rebuilding it clears
++/// `dist/` while other tests may be copying it into their projects, so the
++/// runner builds it once up front, and tests only build it when run directly.
+ pub fn build_typescript_sdk() -> Result<()> {
++    if std::env::var_os(TYPESCRIPT_SDK_PREBUILT_ENV).is_some() {
++        return Ok(());
++    }
++    prebuild_typescript_sdk()
++}
++
++/// Builds the local TypeScript bindings package unconditionally.
++pub fn prebuild_typescript_sdk() -> Result<()> {
+     let workspace = workspace_root();
+     let ts_bindings = workspace.join("crates/bindings-typescript");
+     pnpm(&["--filter", "spacetimedb", "install"], &ts_bindings)?;
+```
+
+**File**: `crates/smoketests/tests/cluster/templates.rs` (modified, +141/-16)
+```diff
+@@ -12,7 +12,7 @@
+ use anyhow::{bail, Context, Result};
+ use regex::Regex;
+ use serde_json::Value;
+-use spacetimedb_smoketests::{pnpm, random_string, workspace_root, Smoketest};
++use spacetimedb_smoketests::{build_typescript_sdk, pnpm, random_string, workspace_root, Smoketest};
+ use std::env;
+ use std::fs;
+ use std::path::{Path, PathBuf};
+@@ -590,22 +590,12 @@ fn pin_csharp_client_sdk_package_version(project_path: &Path) -> Result<()> {
+     Ok(())
+ }
+ 
+-/// Builds the TypeScript SDK (`crates/bindings-typescript`).
+-///
+-/// Should be called once before testing any TypeScript templates.
+-fn build_typescript_sdk() -> Result<()> {
+-    let sdk_path = workspace_root().join("crates/bindings-typescript");
+-    eprintln!("[TEMPLATES] Building TypeScript SDK at {:?}", sdk_path);
+-    run_pnpm(&["--filter", "spacetimedb", "install"], &sdk_path)?;
+-    run_pnpm(&["build"], &sdk_path)?;
+-    Ok(())
+-}
+-
+ /// Points the `spacetimedb` entry in `package.json` at the local TypeScript
+ /// SDK and removes the template's lockfile so pnpm re-resolves dependencies.
+ fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()> {
+     let sdk_path = workspace_root().join("crates/bindings-typescript");
+     update_package_json_dependency(package_json_path, "spacetimedb", &sdk_path)?;
++    inject_package_json_dependency(package_json_path, "spacetimedb")?;
+ 
+     // Remove the template's lockfile; the dependency changed.
+     let lockfile = package_json_path.parent().unwrap().join("pnpm-lock.yaml");
+@@ -615,6 +605,44 @@ fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()>
+     Ok(())
+ }
+ 
++/// Marks a local-path dependency as injected (`dependenciesMeta.<name>.injected`).
++///
++/// By default pnpm symlinks a local directory dependency, so the SDK resolves
++/// its own imports, including the type declarations of its optional framework
++/// peers (vue, react, svelte, ...), from the monorepo's `node_modules` rather
++/// than the project's. The project then sees two copies of, for example, Vue's
++/// types, and Vue brands `Ref` with a `unique symbol`, so a `Ref` from one copy
++/// isn't recognised by the other. Injecting copies the SDK into the project and
++/// resolves its peers there, as installing the published package would.
++fn inject_package_json_dependency(package_json_path: &Path, package_name: &str) -> Result<()> {
++    let content =
++        fs::read_to_string(package_json_path).with_context(|| format!("Failed to read {:?}", package_json_path))?;
++    let mut data: Value =
++        serde_json::from_str(&content).with_context(|| format!("Failed to parse {:?}", package_json_path))?;
++
++    let has_dependency = data
++        .get("dependencies")
++        .is_some_and(|deps| deps.get(package_name).is_some());
++    if !has_dependency {
++        return Ok(());
++    }
++    let Some(package) = data.as_object_mut() else {
++        bail!("{:?} is not a JSON object", package_json_path);
++    };
++    let meta = package
++        .entry("dependenciesMeta")
++        .or_insert_with(|| Value::Object(Default::default()));
++    let Some(meta) = meta.as_object_mut() else {
++        bail!("dependenciesMeta in {:?} is not a JSON object", package_json_path);
++    };
++    meta.insert(package_name.to_string(), serde_json::json!({ "injected": true }));
++
++    let new_content =
++        serde_json::to_string_pretty(&data).with_context(|| format!("Failed to serialize {:?}", package_json_path))?;
++    fs::write(package_json_path, new_content).with_context(|| format!("Failed to write {:?}", package_json_path))?;
++    Ok(())
++}
++
+ /// Rewires the Rust server module's `spacetimedb` dependency to the local
+ /// `crates/bindings` path.
+ ///
+@@ -815,7 +843,7 @@ fn test_rust_template(test: &Smoketest, template: &Template, project_path: &Path
+     Ok(())
+ }
+ 
+-/// Publishes a TypeScript server module and verifies the TypeScript client type-checks.
++/// Publishes a TypeScript server module and verifies the TypeScript client builds.
+ fn test_typescript_template(test: &Smoketest, template: &Template, project_path: &Path) -> Result<()> {
+     // Server
+     let server_path = project_path.join("spacetimedb");
+@@ -840,18 +868,115 @@ fn test_typescript_template(test: &Smoketest, template: &Template, project_path:
+     })?;
+     let _ = test.spacetime(&["delete", "--server", &test.server_url, "--yes", &domain]);
+ 
+-    // Client type-check (only if there's a client package.json in the project root)
++    // Client build and type-check (only if there's a client package.json in
++    // the project root)
+     let client_package_json = project_path.join("package.json");
+     if client_package_json.exists() {
+         setup_typescript_sdk_in_package_json(&client_package_json)?;
+         run_pnpm(&["install"], project_path)?;
+ 
+-        // TODO: some templates don't pass tsc yet, re-enable once they're fixed.
+-        // run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
++        let scripts = package_json_script_names(&clie
+```
+
+**File**: `docs/docs/00100-intro/00200-quickstarts/00275-deno.md` (modified, +7/-4)
+```diff
+@@ -12,7 +12,7 @@ Get a SpacetimeDB Deno app running in under 5 minutes.
+ 
+ ## Prerequisites
+ 
+-- [Deno](https://deno.land/) installed
++- [Deno](https://deno.land/) 2.8 or later installed
+ - [SpacetimeDB CLI](https://spacetimedb.com/install) installed
+ 
+ <InstallCardLink />
+@@ -235,6 +235,8 @@ spacetime logs
+ 
+   <Step title="Deno-specific features">
+     <StepText>
++      **Configuration:** The client reads `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME`. Deno doesn't load `.env` files on its own, so the `dev` and `start` scripts pass `--env-file=.env.local`, where `spacetime dev` records your database's host and name. Variables set in your shell take precedence over the file.
++
+       **Permissions:** Deno requires explicit permissions. The template uses `--allow-net` for WebSocket connections, `--allow-read` and `--allow-write` for token persistence, and `--allow-env` for configuration.
+ 
+       **Sloppy imports:** The `--unstable-sloppy-imports` flag is required because the generated module bindings use extensionless imports (Node.js convention), while Deno requires explicit file extensions. This flag enables Node.js-style module resolution.
+@@ -253,14 +255,15 @@ SPACETIMEDB_DB_NAME=my-app \
+ pnpm run start
+ 
+ # Or run with explicit permissions
+-deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
++deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
+ 
+ # package.json defines scripts and the spacetimedb dependency
+ cat package.json
+ {
+   "scripts": {
+-    "dev": "deno run --watch --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
+-    "start": "deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "dev": "deno run --watch --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "start": "deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "check": "deno check --unstable-sloppy-imports src/main.ts",
+     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb"
+   },
+   "dependencies": {
+```
+
+**File**: `docs/docs/00100-intro/00200-quickstarts/00300-nodejs.md` (modified, +2/-2)
+```diff
+@@ -208,7 +208,7 @@ spacetime logs
+ 
+   <Step title="Node.js considerations">
+     <StepText>
+-      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables.
++      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables. The `dev` and `start` scripts also load them from `.env.local`, where `spacetime dev` records your database's host and name, using Node's `--env-file-if-exists`. Variables set in your shell take precedence over the file.
+ 
+       **Exiting:** Press Ctrl+C to stop the client.
+     </StepText>
+@@ -219,7 +219,7 @@ SPACETIMEDB_HOST=ws://localhost:3000 \
+ SPACETIMEDB_DB_NAME=my-app \
+ npm run start
+ 
+-# Or use a .env file with dotenv
++# Or put them in .env.local, which the dev and start scripts load
+ ````
+ 
+     </StepCode>
+```
+
+**File**: `pnpm-lock.yaml` (modified, +40/-34)
+```diff
+@@ -148,7 +148,7 @@ importers:
+         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+       '@vitest/coverage-v8':
+         specifier: ^3.2.6
+-        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
++        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
+       brotli-size-cli:
+         specifier: ^1.0.0
+         version: 1.0.0
+@@ -178,7 +178,7 @@ importers:
+         version: 5.43.1
+       ts-node:
+         specifier: ^10.9.2
+-        version: 10.9.2(@types/node@24.3.0)(typescript@5.9.3)
++        version: 10.9.2(@types/node@22.18.0)(typescript@5.9.3)
+       tsup:
+         specifier: ^8.1.0
+         version: 8.5.1(jiti@2.7.0)(postcss@8.5.33)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
+@@ -190,10 +190,10 @@ importers:
+         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+       vite:
+         specifier: ^7.3.8
+-        version: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++        version: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+       vitest:
+         specifier: ^3.2.7
+-        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++        version: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   crates/bindings-typescript/case-conversion-test-client:
+     dependencies:
+@@ -1692,9 +1692,15 @@ importers:
+         specifier: ^3.5.13
+         version: 3.5.46(typescript@5.6.3)
+     devDependencies:
++      '@types/node':
++        specifier: ^24.3.0
++        version: 24.3.0
+       typescript:
+         specifier: ~5.6.2
+         version: 5.6.3
++      vue-tsc:
++        specifier: ^2.2.0
++        version: 2.2.12(typescript@5.6.3)
+ 
+   templates/react-ts:
+     dependencies:
+@@ -23420,7 +23426,7 @@ snapshots:
+       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+       vue: 3.5.46(typescript@5.6.3)
+ 
+-  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@ampproject/remapping': 2.3.0
+       '@bcoe/v8-coverage': 1.0.2
+@@ -23435,7 +23441,7 @@ snapshots:
+       std-env: 3.10.0
+       test-exclude: 7.0.2
+       tinyrainbow: 2.0.0
+-      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -23463,21 +23469,21 @@ snapshots:
+     optionalDependencies:
+       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@vitest/spy': 3.2.7
+       estree-walker: 3.0.3
+       magic-string: 0.30.21
+     optionalDependencies:
+-      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
++      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@vitest/spy': 3.2.7
+       estree-walker: 3.0.3
+       magic-string: 0.30.21
+     optionalDependencies:
+-      vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.3
+```
+
+**File**: `templates/astro-ts/package.json` (modified, +2/-0)
+```diff
+@@ -6,6 +6,7 @@
+   "scripts": {
+     "dev": "astro dev",
+     "build": "astro build",
++    "check": "astro check",
+     "preview": "astro preview",
+     "start": "node ./dist/server/entry.mjs",
+     "astro": "astro",
+@@ -23,6 +24,7 @@
+     "spacetimedb": "workspace:*"
+   },
+   "devDependencies": {
++    "@astrojs/check": "^0.9.12",
+     "@types/react": "^18.3.18",
+     "@types/react-dom": "^18.3.5",
+     "typescript": "~5.6.2"
+```
+
+**File**: `templates/basic-ts/package.json` (modified, +3/-2)
+```diff
+@@ -4,9 +4,10 @@
+   "version": "0.0.1",
+   "type": "module",
+   "scripts": {
+-    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node dist/main.js",
+-    "start": "node dist/main.js",
++    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node --env-file-if-exists=.env.local dist/main.js",
++    "start": "node --env-file-if-exists=.env.local dist/main.js",
+     "build": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm",
++    "check": "tsc --noEmit",
+     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb",
+     "spacetime:publish:local": "spacetime publish --module-path spacetimedb --server local",
+     "spacetime:publish": "spacetime publish --module-path spacetimedb --server maincloud"
 ```
 
 ---
 
-### Incident Patch 2: `964887c6` (2026-12-11)
-**Commit Message**: Fix wasm-opt compact imports breaking module loading (#6502)
+### Incident Patch 2: `a0f95581` (2026-12-16)
+**Commit Message**: Bound the size of buffers kept by the row list builder pool (#6724)
 
 # Description of Changes
 
-Fixes #5828.
+`BsatnRowListBuilderPool` keeps up to 1024 buffers, and there is one
+pool per `HostController`, shared by every database on the node. `take`
+calls `clear()`, which keeps the capacity. `try_put` and `Pool::put`
+check only the number of buffers. So each slot keeps the largest list it
+ever held. The comment says the pool stores at most 4 MiB, but that only
+holds while every buffer stays at the default 4 KiB.
 
-Binaryen 132 and newer enable compact imports under `wasm-opt -all`,
-producing modules that our Wasm loader cannot parse. Probe `wasm-opt
---help` and append `--disable-compact-imports` after `-all` when
-supported. Older versions keep their existing optimization arguments.
-Optimizer failures still fall back to the unoptimized module.
+Clients that often re-subscribe to large view results trigger this. With
+subscribe results of about 2 MiB, the pool can hold up to about 2 GiB
+per node, and that memory is never given back.
 
-# API and ABI breaking changes
+This PR:
 
-None.
+- Makes `try_put` drop a buffer whose capacity is above 64 KiB. The pool
+then holds at most 1024 x 64 KiB = 64 MiB per node. Large results still
+work: a list above 64 KiB gets a fresh allocation, and that list is
+mostly a subscribe result, where one allocation costs little next to the
+encoding.
+- Adds the gauge `bsatn_rlb_pool_oversized_dropped`, which counts the
+buffers that the 64 KiB limit drops. `bsatn_rlb_pool_dropped` counts
+only the drops when the pool is full, so without the new ga
 
-# Rollback safety impact
-
-n/a
-
-# Expected complexity level and risk
-
-1/5
-
-# Testing
-
-Manually verified with wasm-opt 131, 132, and 133 using an existing
-SpacetimeDB module and a module with shared import types. Optimized
-output validates with our parser on all three versions; without the fix,
-both modules fail validation on 132 and 133.
-
-Full generate/publish workflows were not tested.
-
-Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
-
-**File**: `crates/cli/src/tasks/mod.rs` (modified, +15/-1)
+**File**: `crates/core/src/subscription/row_list_builder_pool.rs` (modified, +64/-4)
 ```diff
-@@ -1,3 +1,4 @@
-+use std::ffi::OsStr;
- use std::path::{Path, PathBuf};
+@@ -5,24 +5,33 @@ use derive_more::Deref;
+ use spacetimedb_client_api_messages::websocket::v1 as ws_v1;
+ use spacetimedb_data_structures::object_pool::{Pool, PooledObject};
+ use spacetimedb_memory_usage::MemoryUsage;
++use std::sync::Arc;
  
- use crate::util::{self, ModuleLanguage};
-@@ -38,7 +39,7 @@ pub fn build(
-         let mut wasm_path = output_path;
-         eprintln!("Optimising module with wasm-opt...");
-         let wasm_path_opt = wasm_path.with_extension("opt.wasm");
--        match cmd!("wasm-opt", "-all", "-g", "-O2", &wasm_path, "-o", &wasm_path_opt).run() {
-+        match optimise_wasm(&wasm_path, &wasm_path_opt) {
-             Ok(_) => wasm_path = wasm_path_opt,
-             // Non-critical error for backward compatibility with users who don't have wasm-opt.
-             Err(err) => {
-@@ -59,6 +60,19 @@ pub fn build(
+ /// The default buffer capacity, currently 4 KiB.
+ const DEFAULT_BUFFER_CAPACITY: usize = 4096;
+ 
+-/// The pool can store at most 4 MiB worth of buffers.
++/// The pool can store at most 1024 buffers,
++/// so at most 64 MiB with [`MAX_POOLED_BUFFER_CAPACITY`].
+ /// NOTE(centril): This hasn't been measured yet,
+ /// but this should be a fairly good initial guestimate
+ /// as the server would need to handle half as many tables in total.
+ /// If there are two queries mentioning the same table,
+ /// that counts as two tables.
+ const DEFAULT_POOL_CAPACITY: usize = 1024;
+ 
++/// The largest buffer capacity the pool keeps, currently 64 KiB.
++/// A buffer keeps its capacity when it is cleared,
++/// so without this bound each slot would keep the largest list it ever held.
++/// A larger list is mostly a subscribe result,
++/// where a fresh allocation costs little next to the encoding.
++const MAX_POOLED_BUFFER_CAPACITY: usize = 64 * 1024;
++
+ /// New-type for `BytesMut` to deal with the orphan check.
+ pub struct PooledBuffer(BytesMut);
+ 
+ impl MemoryUsage for PooledBuffer {
+     fn heap_usage(&self) -> usize {
+-        self.0.heap_usage()
++        self.0.capacity()
      }
  }
  
-+fn optimise_wasm(wasm_path: &Path, wasm_path_opt: &Path) -> std::io::Result<()> {
-+    let help = cmd!("wasm-opt", "--help").read()?;
-+    let mut args = vec![OsStr::new("-all"), OsStr::new("-g"), OsStr::new("-O2")];
-+    // Binaryen 132 added compact imports to `-all`, but our Wasm loader cannot
-+    // read that encoding. Older wasm-opt versions do not recognize this flag.
-+    if help.contains("--disable-compact-imports") {
-+        args.push(OsStr::new("--disable-compact-imports"));
+@@ -45,15 +54,27 @@ impl PooledObject for PooledBuffer {
+ /// The pool for [`BsatnRowListBuilder`]s.
+ #[derive(Clone, Deref, Debug)]
+ pub struct BsatnRowListBuilderPool {
++    #[deref]
+     pool: Pool<PooledBuffer>,
++    /// The number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
++    /// `Pool::dropped_count` counts only the drops when the pool is full.
++    oversized_dropped: Arc<AtomicUsize>,
+ }
+ 
+ impl BsatnRowListBuilderPool {
+     /// Returns a new pool with the default maximum capacity.
+     #[allow(clippy::new_without_default)]
+     pub fn new() -> Self {
+         let pool = Pool::new(DEFAULT_POOL_CAPACITY);
+-        Self { pool }
++        Self {
++            pool,
++            oversized_dropped: <_>::default(),
++        }
 +    }
-+    args.extend([wasm_path.as_os_str(), OsStr::new("-o"), wasm_path_opt.as_os_str()]);
-+    cmd("wasm-opt", args).run()?;
-+    Ok(())
-+}
 +
- pub mod cpp;
- pub mod csharp;
- pub mod javascript;
++    /// Returns the number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
++    pub fn oversized_dropped_count(&self) -> usize {
++        self.oversized_dropped.load(Ordering::Relaxed)
+     }
+ 
+     /// Tries to reclaim the allocation of `buffer` into the pool
+@@ -63,9 +84,14 @@ impl BsatnRowListBuilderPool {
+     /// as `buffer` will be shared between clients subscribing to the same query.
+     /// It's only on the last client that the refcount will be 1
+     /// which will then cause `put` to add the allocation into the buffer.
++    /// A buffer above [`MAX_POOLED_BUFFER_CAPACITY`] is dropped.
+     pub fn try_put(&self, buffer: Bytes) {
+         if let Ok(bytes) = buffer.try_into_mut() {
+-            self.put(PooledBuffer(bytes));
++            if bytes.capacity() <= MAX_POOLED_BUFFER_CAPACITY {
++                self.put(PooledBuffer(bytes));
++            } else {
++                self.oversized_dropped.fetch_add(1, Ordering::Relaxed);
++            }
+         }
+     }
+ }
+@@ -88,3 +114,37 @@ impl RowListBuilderSource<ws_v1::JsonFormat> for JsonRowListBuilderFakePool {
+         Vec::new()
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn buffer(capacity: usize) -> Bytes {
++        let mut buffer = BytesMut::with_capacity(capacity);
++        buffer.extend_from_slice(b"row");
++        buffer.freeze()
++    }
++
++    #[test]
++    fn pool_keeps_buffer_at_max_capacity() {
++        let pool = BsatnRowListBuilderPool::new();
++        // The empty pool already counts the slots of its queue.
++        let empty = pool.heap_usage();
++
++        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY));
++        assert_eq!(pool.returned_count(), 1);
++        assert_eq!(pool.oversized_dropped_count(), 0);
++        assert_eq!(pool.heap_usage() - empty, MAX_POOLED_BUFFER_CAPACITY);
++    }
++
++    #[test]
++    fn pool_drops_oversized_buffer() {
++        let pool = BsatnRowListBuilderPool::new();
++        let empty = pool.heap_usage();
++
++        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY + 1));
++        assert_eq!(pool.returned_count(), 0);
++        assert_eq!(pool.oversized_dropped_count(), 1);
++        assert_eq!(pool.heap_usage(), empty);
++    }
++}
+```
+
+**File**: `crates/core/src/worker_metrics/mod.rs` (modified, +11/-2)
+```diff
+@@ -377,6 +377,11 @@ metrics_group!(
+         #[labels(node_id: str)]
+         pub bsatn_rlb_pool_dropped: IntGaugeVec,
+ 
++        #[name = bsatn_rlb_pool_oversized_dropped]
++        #[help = "Total number of buffers dropped by the `BsatnRowListBuilderPool` for being above its 64 KiB buffer cap"]
++        #[labels(node_id: str)]
++        pub bsatn_rlb_pool_oversized_dropped: IntGaugeVec,
++
+         #[name = bsatn_rlb_pool_new_allocated]
+         #[help = "Total number of fresh buffers allocated by the `BsatnRowListBuilderPool`"]
+         #[labels(node_id: str)]
+@@ -811,7 +816,7 @@ pub fn spawn_page_pool_stats(node_id: String, page_pool: PagePool) {
+                 dropped_pages.set(page_pool.dropped_count() as i64);
+                 new_pages.set(page_pool.new_allocated_count() as i64);
+                 reused_pages.set(page_pool.reused_count() as i64);
+-                returned_pages.set(page_pool.reused_count() as i64);
++                returned_pages.set(page_pool.returned_count() as i64);
+ 
+                 sleep(Duration::from_secs(10)).await;
+             }
+@@ -825,16 +830,20 @@ pub fn spawn_bsatn_rlb_pool_stats(node_id: String, pool: BsatnRowListBuilderPool
+         spawn(async move {
+             let resident_bytes = WORKER_METRICS.bsatn_rlb_pool_resident_bytes.with_label_values(&node_id);
+             let dropped_pages = WORKER_METRICS.bsatn_rlb_pool_dropped.with_label_values(&node_id);
++            let oversized_dropped = WORKER_METRICS
++                .bsatn_rlb_pool_oversized_dropped
++                .with_label_values(&node_id);
+             let new_pages = WORKER_METRICS.bsatn_rlb_pool_new_allocated.with_label_values(&node_id);
+             let reused_pages = WORKER_METRICS.bsatn_rlb_pool_reused.with_label_values(&node_id);
+             let returned_pages = WORKER_METRICS.bsatn_rlb_pool_returned.with_label_values(&node_id);
+ 
+             loop {
+                 resident_bytes.set(pool.heap_usage() as i64);
+                 dropped_pages.set(pool.dropped_count() as i64);
++                oversized_dropped.set(pool.oversized_dropped_count() as i64);
+                 new_pages.set(pool.new_allocated_count() as i64);
+                 reused_pages.set(pool.reused_count() as i64);
+-                returned_pages.set(pool.reused_count() as i64);
++                returned_pages.set(pool.returned_count() as i64);
+ 
+                 sleep(Duration::from_secs(10)).await;
+             }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6877** (2026-12-16): CI - Ignore comment-only reviews in CODEOWNERS check (@bfops)
+- **PR #6864** (2026-12-16): Pin third-party GitHub Actions to commits (@cloutiertyler)
+- **PR #6861** (2026-12-16): Optional owner == publisher check (@kim)
+- **PR #6853** (closed): Probe: external PR workflow approval test (@vanta-clockworklabs)
+- **PR #6852** (closed): CI tweak (@aasoni)
 - **PR #6847** (2026-12-11): Bump versions to 2.19.0 (@rekhoff)
-- **PR #6839** (2026-12-11): Update C# Cryptography package (@rekhoff)
-- **PR #6837** (2026-12-11): Add retry loop to GitHub Release workflow (@rekhoff)
-- **PR #6822** (2026-12-09): CI: pin .NET 10 workload updates to a coordinated set (@clockwork-labs-bot)
-- **PR #6819** (2026-12-09): CI - Ignore stale 'Based on master' check in merge notification (@bfops)
-- **PR #6815** (2026-12-11): Add TryFind and Contains to C# client and server (@lisandroct)
 
 ---
 
@@ -1130,53 +1553,28 @@ Co-authored-by: Zeke Foppa <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add retry loop to GitHub Release workflow
+## X. Build each TypeScript template's client in the template smoketest
 
 **RULE**:
-When implementing operations in `tools/release/src/targets/github_release.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `afd2c006`: Add retry loop to GitHub Release workflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `04bd914f`: Build each TypeScript template's client in the template smoketest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/release/src/targets/github_release.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let mut retries = 0;
-        loop {
-            println!("$> {:?}", cmd);
-            let output = cmd
-                .stderr_capture()
-                .unchecked()
-                .run()
-                .map_err(|e| format!("Failed to execute watch workflow: {e}"))?;
-            let stderr = String::from_utf8_lossy(&output.stderr);
-            eprint!("{stderr}");
-            if output.status.success() {
-                return Ok(());
-            }
-            if retries == 12 || !stderr.contains("HTTP 404: Not Found") {
-                return Err(format!(
-                    "Failed to execute watch workflow: command {:?} exited with {}: {stderr}",
-                    cmd, output.status
-                ));
-            }
-            retries += 1;
-            println!("Watching workflow run {run_id} returned HTTP 404: Not Found; retrying in 5 seconds...");
-            std::thread::sleep(std::time::Duration::from_secs(5));
-        }
+ "which 8.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        println!("$> {:?}", cmd);
-        cmd.run()
-            .map(|_| ())
-            .map_err(|e| format!("Failed to execute watch workflow: {e}"))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `afd2c006` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `04bd914f` are properly handled with clean fallback behavior.

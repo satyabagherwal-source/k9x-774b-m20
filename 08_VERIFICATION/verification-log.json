@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-Y8MF",
-    "timestamp": "2026-12-15T01:02:13.287Z",
-    "repository": "encoredev/encore",
-    "learningId": "learn-github-encoredev-encore",
-    "contentHash": "1dc58666ce8fa06f32283281e998b41f952d2a5bfdb30adde99498f9260c1600",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-BQDY",
-    "timestamp": "2026-12-15T01:12:42.838Z",
-    "repository": "Orange-OpenSource/hurl",
-    "learningId": "learn-github-orange-opensource-hurl",
-    "contentHash": "68400ffc528c820354fdcb2d1568d21ba490bab69580f6df3d2eacbc420a1284",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-BVX5",
-    "timestamp": "2026-12-15T01:12:50.009Z",
-    "repository": "crossplane/crossplane",
-    "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-QG1T",
     "timestamp": "2026-12-15T01:24:09.281Z",
     "repository": "meshery/meshery",
@@ -7492,6 +7447,51 @@
     "contentHash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-MCYC",
+    "timestamp": "2026-12-17T00:28:19.860Z",
+    "repository": "ricursiveAI/Ripple-65B-Preview",
+    "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+    "contentHash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-MKY2",
+    "timestamp": "2026-12-17T00:28:30.218Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-MO91",
+    "timestamp": "2026-12-17T00:28:34.501Z",
+    "repository": "clockworklabs/SpacetimeDB",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "60afdb632d25f5a2876e53b8371935dd912c32ba69076a41f8876c2407bdabdc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

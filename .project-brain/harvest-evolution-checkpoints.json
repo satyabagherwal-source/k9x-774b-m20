@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:16:24.937Z",
+  "last_updated": "2026-12-17T00:28:43.589Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T23:30:06.662Z",
@@ -763,7 +763,7 @@
       "staged_for_review": 1
     },
     "peerdb-io-peerdb-learnings.md": {
-      "processed_at": "2026-12-15T21:51:13.333Z",
+      "processed_at": "2026-12-17T00:28:39.611Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1183,7 +1183,7 @@
       "staged_for_review": 1
     },
     "clockworklabs-spacetimedb-learnings.md": {
-      "processed_at": "2026-12-11T15:15:02.477Z",
+      "processed_at": "2026-12-17T00:28:41.495Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2273,7 +2273,7 @@
       "staged_for_review": 0
     },
     "hf-ricursiveai-ripple-65b-preview-learnings.md": {
-      "processed_at": "2026-12-08T20:53:01.400Z",
+      "processed_at": "2026-12-17T00:28:38.720Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11436,
+  "total_dossiers_evaluated": 11439,
   "total_canonical_promoted": 1024,
-  "total_staged_for_review": 8517
+  "total_staged_for_review": 8519
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T00:16:11.546Z",
+  "last_updated": "2026-12-17T00:28:34.518Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5481,14 +5481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-peerdb-io-peerdb",
-      "content_hash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
-      "verified_at": "2026-12-15T21:48:12.222Z",
+      "content_hash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
+      "verified_at": "2026-12-17T00:28:30.234Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:48:12.222Z"
+      "last_updated": "2026-12-17T00:28:30.234Z"
     },
     "tailscale/tailscale": {
       "repository": "tailscale/tailscale",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "546b6f3192f0360610f24bf9534439b0adc5c52121fccc5d5bd6b3831fb759ca",
-      "verified_at": "2026-12-12T15:57:41.647Z",
+      "content_hash": "60afdb632d25f5a2876e53b8371935dd912c32ba69076a41f8876c2407bdabdc",
+      "verified_at": "2026-12-17T00:28:34.517Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T15:57:41.647Z"
+      "last_updated": "2026-12-17T00:28:34.517Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -17991,14 +17991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ricursiveai-ripple-65b-preview",
-      "content_hash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
-      "verified_at": "2026-12-08T20:52:42.395Z",
+      "content_hash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
+      "verified_at": "2026-12-17T00:28:19.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T20:52:42.395Z"
+      "last_updated": "2026-12-17T00:28:19.885Z"
     },
     "apache/pinot": {
       "repository": "apache/pinot",

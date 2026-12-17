@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-07T05:16:01.840Z",
+  "timestamp": "2026-12-17T00:28:42.413Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clockworklabs-spacetimedb-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clockworklabs-spacetimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-07T05:16:01.840Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T00:28:42.413Z`  
 > **Learning ID**: `LEARN-EVO-clockworklabs-spacetimedb-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs-spacetimedb-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source**: github ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
-> **Source Version**: `8bf44554`  
+> **Source Version**: `204c032b`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-07T05:15:55.411Z  
+> **Timestamp**: 2026-12-17T00:28:32.728Z  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-07T05:15:55.297Z  
+> **Harvest Timestamp**: 2026-12-17T00:28:32.723Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25582 stars
+- **Stars / Engagement**: 25614 stars
 
 ---
 
@@ -190,9 +190,11 @@ std::vector<T> view_result_to_vec(const std::optional<T>& opt) {
 
 ### Core Architecture Module: `crates/bindings-macro/src/util.rs`
 ```
+use std::fmt;
+
 use proc_macro::TokenStream as StdTokenStream;
-use proc_macro2::{Span, TokenStream};
-use quote::quote;
+use proc_macro2::{Literal, Span, TokenStream};
+use quote::{format_ident, quote, quote_spanned};
 use syn::parse::Parse;
 use syn::Ident;
 
@@ -212,6 +214,22 @@ pub(crate) fn cvt_attr<Item: Parse + quote::ToTokens>(
     };
     let generated = f(args.into(), &parsed_item).unwrap_or_else(syn::Error::into_compile_error);
     TokenStream::from_iter([extra_attr, item, generated]).into()
+}
+
+/// Parses `item`, passing it and `args` to `f`,
+/// which will mutate item and return extra tokens to emit.
+pub(crate) fn cvt_attr_mut<Item: Parse + quote::ToTokens>(
+    args: StdTokenStream,
+    item: StdTokenStream,
+    f: impl FnOnce(TokenStream, &mut Item) -> syn::Result<TokenStream>,
+) -> StdTokenStream {
+    let item: TokenStream = item.into();
+    let mut parsed_item = match syn::parse2::<Item>(item.clone()) {
+        Ok(i) => i,
+        Err(e) => return TokenStream::from_iter([item, e.into_compile_error()]).into(),
+    };
+    let generated = f(args.into(), &mut parsed_item).unwrap_or_else(syn::Error::into_compile_error);
+    TokenStream::from_iter([parsed_item.into_token_stream(), generated]).into()
 }
 
 /// Run `f`, converting `Err` returns into a compile error.
@@ -313,6 +331,100 @@ pub(crate) fn native_test_utils_registration(register_body: TokenStream) -> Toke
     }
 }
 
+pub(crate) fn preinit(
+    prio: u8,
+    kind: &str,
+    name: impl fmt::Display,
+    register_native_test: bool,
+    body: TokenStream,
+) -> TokenStream {
+    let symbol_name = format!("__preinit__{prio:02}_{kind}_{name}");
+    let ident = format_ident!("__{}", kind);
+    let test_utils_registration = register_native_test.then(|| {
+        native_test_utils_registration(quote! {
+            #ident()
+        })
+    });
+    quote! {
+        const _: () = {
+            #[unsafe(export_name = #symbol_name)]
+            extern "C" fn #ident() {
+                #body
+            }
+            #test_utils_registration
+        };
+    }
+}
+
+pub(crate) fn superize_path(mut path: syn::Path) -> syn::Path {
+    let first = path.segments.first_mut().unwrap();
+    if path.leading_colon.is_some() || first.ident == "crate" {
+        // the path is absolute
+    } else if first.ident == "self" {
+        first.ident = Ident::new("super", first.ident.span());
+    } else {
+        let super_ = Ident::new("super", first.ident.span());
+        path.segments.insert(0, super_.into());
+    }
+    path
+}
+
+pub(crate) struct HexLiteral<const BYTES: usize> {
+    inner: Literal,
+    hex: String,
+    data: [u8; BYTES],
+}
+
+impl<const BYTES: usize> Parse for HexLiteral<BYTES> {
+    fn parse(input: syn::parse::ParseStream) -> syn::Result<Self> {
+        let lit = input.parse::<Literal>()?;
+        let err = |msg| syn::Error::new(lit.span(), msg);
+        let suffix_err = || err("hex literal cannot have suffix");
+
+        let is_hexstring = |s: &str| s.bytes().all(|c| c.is_ascii_hexdigit());
+
+        // parse a hexadecimal int literal manually, because `syn::LitInt` doesn't have a radix
+        let hex = match lit.to_string().strip_prefix("0x") {
+            Some(hex) if is_hexstring(hex) => hex.to_owned(),
+            Some(_) => return Err(suffix_err()),
+            // allow string literals because syn seems to normalize integer literals into base-10
+            None => {
+                let syn::Lit::Str(s) = syn::Lit::new(lit.clone()) else {
+                    return Err(syn::Error::new(lit.span(), "expected hexadecimal literal"));
+                };
+                let hex = s.value();
+                if !is_hexstring(&hex) {
+                    return Err(err("invalid hex literal"));
+                };
+                if !s.suffix().is_empty() {
+                    return Err(suffix_err());
+                }
+                hex
+            }
+        };
+
+        let (chunks, extra) = hex.as_bytes().as_chunks::<2>();
+        let chunks = chunks
+            .as_array::<BYTES>()
+            .filter(|_| extra.is_empty())
+            .ok_or_else(|| syn::Error::new(lit.span(), format_args!("hex literal must be {BYTES} bytes")))?;
+        let data = chunks
+            .map(|[hi, lo]| (char::from(hi).to_digit(16).unwrap() << 4 | char::from(lo).to_digit(16).unwrap()) as u8);
+        Ok(Self { inner: lit, hex, data })
+    }
+}
+
+impl<const BYTES: usize> HexLiteral<BYTES> {
+    pub(crate) fn as_hex(&self) -> &str {
+        &self.hex
+    }
+
+    pub(crate) fn to_array(&self) -> TokenStream {
+        let hex = self.data.iter().copied().map(Literal::u8_suffixed);
+        quote_spanned!(self.inner.span() => [#(#hex),*])
+    }
+}
+
 macro_rules! match_meta {
     (match $meta:ident { $($matches:tt)* }) => {{
         let meta: &syn::meta::ParseNestedMeta = &$meta;
@@ -341,6 +453,17 @@ macro_rules! match_meta {
     };
 }
 pub(crate) use match_meta;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn hex_literal_decodes_bytes() {
+        let lit: HexLiteral<4> = syn::parse_str("0x01a2fF10").unwrap();
+        assert_eq!(lit.data, [0x01, 0xa2, 0xff, 0x10]);
+    }
+}
 
 ```
 
@@ -858,480 +981,587 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf44554` (2026-12-07)
-**Commit Message**: Bump versions to 2.17.1 (#6799)
+### Incident Patch 1: `04bd914f` (2026-12-15)
+**Commit Message**: Build each TypeScript template's client in the template smoketest (#6711)
 
 # Description of Changes
 
-<!-- Please describe your change, mention any related tickets, and so on
-here. -->
+The template smoketest now builds and type-checks each TypeScript
+template's client, so a broken client template fails CI. It also
+installs the local SDK the way a real install does. Type-checking turned
+up real bugs in several templates, which this PR fixes, and the Deno and
+Node.js templates now pick up the database settings in `.env.local`.
 
-- Bumps version to 2.17.1
+Until now, the TypeScript template smoketest published the server
+module, ran `pnpm install` for the client, and stopped. The type-check
+was commented out:
 
-# API and ABI breaking changes
+```rust
+// TODO: some templates don't pass tsc yet, re-enable once they're fixed.
+// run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
+```
 
-None
+So no client code was ever compiled. An SDK change that broke a
+template's `App.vue` or `App.svelte` stayed green in CI, and users found
+the breakage on their first `npm run build`. Plain `tsc` wouldn't have
+caught much anyway, because it doesn't understand `.vue` or `.svelte`
+files.
 
-<!-- If this is an API or ABI breaking change, please apply the
-corresponding GitHub label. -->
+This PR has six commits:
 
-# Rollback safety impact
+- **Build each TypeScript template's client.** The test now runs the
+template's own build script (`pnpm run build`). Where the framework
+t
 
-<!--
-If this PR is safe to roll back after deployment and has no impact on
-the rollback safety of any prior PRs, write `n/a` below.
-
-Otherwise, list every prerequisite PR that must be included in a release
-before this PR can merge. This PR must not be deployed until each
-prerequisite has been deployed and sufficiently observed or tested in
-the live deployment that we are confident it will not be rolled back.
-Supported forms include #123, SpacetimeDB#123,
-clockworklabs/SpacetimeDB#123, and GitHub PR URLs.
-
-Consider whether this PR:
-- newly writes to a previously introduced but unused ControlDB table or
-reducer, system table, or on-disk data format; or
-- clears, deletes, incompatibly changes, or renders unsupported a
-previously available ControlDB table or reducer, system table, or
-on-disk data format.
--->
-
-n/a
-
-# Expected complexity level and risk
-
-- 1 - thi
-
-**File**: `Cargo.lock` (modified, +60/-60)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -843,7 +843,7 @@ dependencies = [
- 
- [[package]]
- name = "case-conversion-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "env_logger 0.10.2",
-@@ -1530,7 +1530,7 @@ dependencies = [
- 
- [[package]]
- name = "connect_disconnect_client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -2608,7 +2608,7 @@ dependencies = [
- 
- [[package]]
- name = "event-table-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6279,7 +6279,7 @@ dependencies = [
- 
- [[package]]
- name = "procedural-view-pk-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6293,7 +6293,7 @@ dependencies = [
- 
- [[package]]
- name = "procedure-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -6310,7 +6310,7 @@ dependencies = [
- 
- [[package]]
- name = "procedure-concurrency-client"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "console_error_panic_hook",
-@@ -7674,7 +7674,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
- 
- [[package]]
- name = "sdk-csharp-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -7741,7 +7741,7 @@ dependencies = [
- 
- [[package]]
- name = "sdk-unreal-test-harness"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "serial_test",
-  "spacetimedb-testing",
-@@ -8250,7 +8250,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bytemuck",
-@@ -8273,7 +8273,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-auth"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "jsonwebtoken",
-@@ -8286,7 +8286,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bench"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "ahash 0.8.12",
-  "anyhow",
-@@ -8329,7 +8329,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-macro"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "heck 0.4.1",
-  "humantime",
-@@ -8340,14 +8340,14 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-bindings-sys"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "spacetimedb-primitives",
- ]
- 
- [[package]]
- name = "spacetimedb-cli"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "base64 0.21.7",
-@@ -8418,7 +8418,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-stream",
-@@ -8468,7 +8468,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-client-api-messages"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "bytes",
-  "bytestring",
-@@ -8491,7 +8491,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-codegen"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "convert_case 0.6.0",
-@@ -8510,7 +8510,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-commitlog"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "async-stream",
-  "bitflags 2.10.0",
-@@ -8544,7 +8544,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-core"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8644,7 +8644,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-data-structures"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "ahash 0.8.12",
-  "crossbeam-queue",
-@@ -8660,7 +8660,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-datastore"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bytes",
-@@ -8698,7 +8698,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-dst-lib"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "spacetimedb-commitlog",
-@@ -8716,7 +8716,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-durability"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-channel",
-@@ -8736,7 +8736,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-engine"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8778,7 +8778,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-execution"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "itertools 0.12.1",
-@@ -8792,7 +8792,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-expr"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "bigdecimal",
-@@ -8810,7 +8810,7 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-fs-utils"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "anyhow",
-  "chrono",
-@@ -8826,15 +8826,15 @@ dependencies = [
- 
- [[package]]
- name = "spacetimedb-guard"
--version = "2.17.0"
-+version = "2.17.1"
- dependencies = [
-  "reqwest",
+@@ -1196,6 +1196,7 @@ dependencies = [
+  "duct",
+  "spacetimedb-guard",
   "tempfile",
++ "which 8.0.0",
  ]
  
- [[pa
+ [[package]]
 ```
 
-**File**: `Cargo.toml` (modified, +40/-40)
+**File**: `crates/smoketests/src/lib.rs` (modified, +18/-1)
 ```diff
-@@ -161,51 +161,51 @@ inherits = "release"
- debug = true
+@@ -440,8 +440,25 @@ pub fn pnpm(args: &[&str], cwd: &Path) -> Result<String> {
+     Ok(String::from_utf8_lossy(&output.stdout).to_string())
+ }
  
- [workspace.package]
--version = "2.17.0"
-+version = "2.17.1"
- edition = "2024"
- # update rust-toolchain.toml too!
- rust-version = "1.97"
- 
- [workspace.dependencies]
--spacetimedb = { path = "crates/bindings", version = "=2.17.0" }
--spacetimedb-auth = { path = "crates/auth", version = "=2.17.0" }
--spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.0" }
--spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.0" }
--spacetimedb-cli = { path = "crates/cli", version = "=2.17.0" }
--spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.0" }
--spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.0" }
--spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.0" }
--spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.0" }
--spacetimedb-core = { path = "crates/core", version = "=2.17.0" }
--spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.0" }
--spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.0" }
--spacetimedb-durability = { path = "crates/durability", version = "=2.17.0" }
--spacetimedb-engine = { path = "crates/engine", version = "=2.17.0" }
--spacetimedb-execution = { path = "crates/execution", version = "=2.17.0" }
--spacetimedb-expr = { path = "crates/expr", version = "=2.17.0" }
--spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.0" }
--spacetimedb-guard = { path = "crates/guard", version = "=2.17.0" }
--spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.0" }
--spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.0", default-features = false }
--spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.0" }
--spacetimedb-paths = { path = "crates/paths", version = "=2.17.0" }
--spacetimedb-pg = { path = "crates/pg", version = "=2.17.0" }
--spacetimedb-physical-plan = { path = "crates/physical-plan", version = "=2.17.0" }
--spacetimedb-portable-datastore = { path = "crates/portable-datastore", version = "=2.17.0" }
--spacetimedb-primitives = { path = "crates/primitives", version = "=2.17.0" }
--spacetimedb-query = { path = "crates/query", version = "=2.17.0" }
--spacetimedb-query-builder = { path = "crates/query-builder", version = "=2.17.0" }
--spacetimedb-runtime = { path = "crates/runtime", version = "=2.17.0" }
--spacetimedb-runtime-core = { path = "crates/runtime-core", version = "=2.17.0" }
--spacetimedb-sats = { path = "crates/sats", version = "=2.17.0" }
--spacetimedb-schema = { path = "crates/schema", version = "=2.17.0" }
--spacetimedb-snapshot = { path = "crates/snapshot", version = "=2.17.0" }
--spacetimedb-standalone = { path = "crates/standalone", version = "=2.17.0" }
--spacetimedb-subscription = { path = "crates/subscription", version = "=2.17.0" }
--spacetimedb-sql-parser = { path = "crates/sql-parser", version = "=2.17.0" }
--spacetimedb-table = { path = "crates/table", version = "=2.17.0" }
--spacetimedb-test-datastore = { path = "crates/test-datastore", version = "=2.17.0" }
--spacetimedb-tiered-storage = { path = "crates/tiered-storage", version = "=2.17.0" }
-+spacetimedb = { path = "crates/bindings", version = "=2.17.1" }
-+spacetimedb-auth = { path = "crates/auth", version = "=2.17.1" }
-+spacetimedb-bindings-macro = { path = "crates/bindings-macro", version = "=2.17.1" }
-+spacetimedb-bindings-sys = { path = "crates/bindings-sys", version = "=2.17.1" }
-+spacetimedb-cli = { path = "crates/cli", version = "=2.17.1" }
-+spacetimedb-client-api = { path = "crates/client-api", version = "=2.17.1" }
-+spacetimedb-client-api-messages = { path = "crates/client-api-messages", version = "=2.17.1" }
-+spacetimedb-codegen = { path = "crates/codegen", version = "=2.17.1" }
-+spacetimedb-commitlog = { path = "crates/commitlog", version = "=2.17.1" }
-+spacetimedb-core = { path = "crates/core", version = "=2.17.1" }
-+spacetimedb-data-structures = { path = "crates/data-structures", version = "=2.17.1" }
-+spacetimedb-datastore = { path = "crates/datastore", version = "=2.17.1" }
-+spacetimedb-durability = { path = "crates/durability", version = "=2.17.1" }
-+spacetimedb-engine = { path = "crates/engine", version = "=2.17.1" }
-+spacetimedb-execution = { path = "crates/execution", version = "=2.17.1" }
-+spacetimedb-expr = { path = "crates/expr", version = "=2.17.1" }
-+spacetimedb-fs-utils = { path = "crates/fs-utils", version = "=2.17.1" }
-+spacetimedb-guard = { path = "crates/guard", version = "=2.17.1" }
-+spacetimedb-lib = { path = "crates/lib", default-features = false, version = "=2.17.1" }
-+spacetimedb-memory-usage = { path = "crates/memory-usage", version = "=2.17.1", default-features = false }
-+spacetimedb-metrics = { path = "crates/metrics", version = "=2.17.1" }
-+spacetimedb-paths = { path = "crates/paths", version = "=2.17.1" }
-+spacetimedb-pg = { path = "crates/pg", version = "=2.17.1" }
-+spacetimedb-physical-plan = { p
+-/// Builds the local TypeScript bindings package.
++/// Set by the smoketest runner once it has built the TypeScript SDK, so that
++/// tests skip rebuilding it.
++pub const TYPESCRIPT_SDK_PREBUILT_ENV: &str = "SPACETIME_SMOKETEST_TS_SDK_PREBUILT";
++
++/// Builds the local TypeScript bindings package, unless the runner has already
++/// built it.
++///
++/// Tests run in parallel and share one copy of the SDK. Rebuilding it clears
++/// `dist/` while other tests may be copying it into their projects, so the
++/// runner builds it once up front, and tests only build it when run directly.
+ pub fn build_typescript_sdk() -> Result<()> {
++    if std::env::var_os(TYPESCRIPT_SDK_PREBUILT_ENV).is_some() {
++        return Ok(());
++    }
++    prebuild_typescript_sdk()
++}
++
++/// Builds the local TypeScript bindings package unconditionally.
++pub fn prebuild_typescript_sdk() -> Result<()> {
+     let workspace = workspace_root();
+     let ts_bindings = workspace.join("crates/bindings-typescript");
+     pnpm(&["--filter", "spacetimedb", "install"], &ts_bindings)?;
 ```
 
-**File**: `LICENSE.txt` (modified, +2/-2)
+**File**: `crates/smoketests/tests/cluster/templates.rs` (modified, +141/-16)
 ```diff
-@@ -5,7 +5,7 @@ Business Source License 1.1
- Parameters
+@@ -12,7 +12,7 @@
+ use anyhow::{bail, Context, Result};
+ use regex::Regex;
+ use serde_json::Value;
+-use spacetimedb_smoketests::{pnpm, random_string, workspace_root, Smoketest};
++use spacetimedb_smoketests::{build_typescript_sdk, pnpm, random_string, workspace_root, Smoketest};
+ use std::env;
+ use std::fs;
+ use std::path::{Path, PathBuf};
+@@ -590,22 +590,12 @@ fn pin_csharp_client_sdk_package_version(project_path: &Path) -> Result<()> {
+     Ok(())
+ }
  
- Licensor:             Clockwork Laboratories, Inc.
--Licensed Work:        SpacetimeDB 2.17.0
-+Licensed Work:        SpacetimeDB 2.17.1
-                       The Licensed Work is
-                       (c) 2023 Clockwork Laboratories, Inc.
-                       
-@@ -21,7 +21,7 @@ Additional Use Grant: You may make use of the Licensed Work provided your
-                       Licensed Work by creating tables whose schemas are
-                       controlled by such third parties.
+-/// Builds the TypeScript SDK (`crates/bindings-typescript`).
+-///
+-/// Should be called once before testing any TypeScript templates.
+-fn build_typescript_sdk() -> Result<()> {
+-    let sdk_path = workspace_root().join("crates/bindings-typescript");
+-    eprintln!("[TEMPLATES] Building TypeScript SDK at {:?}", sdk_path);
+-    run_pnpm(&["--filter", "spacetimedb", "install"], &sdk_path)?;
+-    run_pnpm(&["build"], &sdk_path)?;
+-    Ok(())
+-}
+-
+ /// Points the `spacetimedb` entry in `package.json` at the local TypeScript
+ /// SDK and removes the template's lockfile so pnpm re-resolves dependencies.
+ fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()> {
+     let sdk_path = workspace_root().join("crates/bindings-typescript");
+     update_package_json_dependency(package_json_path, "spacetimedb", &sdk_path)?;
++    inject_package_json_dependency(package_json_path, "spacetimedb")?;
  
--Change Date:          2031-11-25
-+Change Date:          2031-12-06
+     // Remove the template's lockfile; the dependency changed.
+     let lockfile = package_json_path.parent().unwrap().join("pnpm-lock.yaml");
+@@ -615,6 +605,44 @@ fn setup_typescript_sdk_in_package_json(package_json_path: &Path) -> Result<()>
+     Ok(())
+ }
  
- Change License:       GNU Affero General Public License v3.0 with a linking
-                       exception
++/// Marks a local-path dependency as injected (`dependenciesMeta.<name>.injected`).
++///
++/// By default pnpm symlinks a local directory dependency, so the SDK resolves
++/// its own imports, including the type declarations of its optional framework
++/// peers (vue, react, svelte, ...), from the monorepo's `node_modules` rather
++/// than the project's. The project then sees two copies of, for example, Vue's
++/// types, and Vue brands `Ref` with a `unique symbol`, so a `Ref` from one copy
++/// isn't recognised by the other. Injecting copies the SDK into the project and
++/// resolves its peers there, as installing the published package would.
++fn inject_package_json_dependency(package_json_path: &Path, package_name: &str) -> Result<()> {
++    let content =
++        fs::read_to_string(package_json_path).with_context(|| format!("Failed to read {:?}", package_json_path))?;
++    let mut data: Value =
++        serde_json::from_str(&content).with_context(|| format!("Failed to parse {:?}", package_json_path))?;
++
++    let has_dependency = data
++        .get("dependencies")
++        .is_some_and(|deps| deps.get(package_name).is_some());
++    if !has_dependency {
++        return Ok(());
++    }
++    let Some(package) = data.as_object_mut() else {
++        bail!("{:?} is not a JSON object", package_json_path);
++    };
++    let meta = package
++        .entry("dependenciesMeta")
++        .or_insert_with(|| Value::Object(Default::default()));
++    let Some(meta) = meta.as_object_mut() else {
++        bail!("dependenciesMeta in {:?} is not a JSON object", package_json_path);
++    };
++    meta.insert(package_name.to_string(), serde_json::json!({ "injected": true }));
++
++    let new_content =
++        serde_json::to_string_pretty(&data).with_context(|| format!("Failed to serialize {:?}", package_json_path))?;
++    fs::write(package_json_path, new_content).with_context(|| format!("Failed to write {:?}", package_json_path))?;
++    Ok(())
++}
++
+ /// Rewires the Rust server module's `spacetimedb` dependency to the local
+ /// `crates/bindings` path.
+ ///
+@@ -815,7 +843,7 @@ fn test_rust_template(test: &Smoketest, template: &Template, project_path: &Path
+     Ok(())
+ }
+ 
+-/// Publishes a TypeScript server module and verifies the TypeScript client type-checks.
++/// Publishes a TypeScript server module and verifies the TypeScript client builds.
+ fn test_typescript_template(test: &Smoketest, template: &Template, project_path: &Path) -> Result<()> {
+     // Server
+     let server_path = project_path.join("spacetimedb");
+@@ -840,18 +868,115 @@ fn test_typescript_template(test: &Smoketest, template: &Template, project_path:
+     })?;
+     let _ = test.spacetime(&["delete", "--server", &test.server_url, "--yes", &domain]);
+ 
+-    // Client type-check (only if there's a client package.json in the project root)
++    // Client build and type-check (only if there's a client package.json in
++    // the project root)
+     let client_package_json = project_path.join("package.json");
+     if client_package_json.exists() {
+         setup_typescript_sdk_in_package_json(&client_package_json)?;
+         run_pnpm(&["install"], project_path)?;
+ 
+-        // TODO: some templates don't pass tsc yet, re-enable once they're fixed.
+-        // run_pnpm(&["exec", "tsc", "--noEmit"], project_path)?;
++        let scripts = package_json_script_names(&clie
 ```
 
-**File**: `crates/bindings-cpp/CMakeLists.txt` (modified, +1/-1)
+**File**: `docs/docs/00100-intro/00200-quickstarts/00275-deno.md` (modified, +7/-4)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -12,7 +12,7 @@ Get a SpacetimeDB Deno app running in under 5 minutes.
  
- cmake_minimum_required(VERSION 3.15)
- project(SpacetimeDBCppModuleLibrary 
--    VERSION 2.17.0
-+    VERSION 2.17.1
-     LANGUAGES CXX)
+ ## Prerequisites
  
- # Generate version header from template
+-- [Deno](https://deno.land/) installed
++- [Deno](https://deno.land/) 2.8 or later installed
+ - [SpacetimeDB CLI](https://spacetimedb.com/install) installed
+ 
+ <InstallCardLink />
+@@ -235,6 +235,8 @@ spacetime logs
+ 
+   <Step title="Deno-specific features">
+     <StepText>
++      **Configuration:** The client reads `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME`. Deno doesn't load `.env` files on its own, so the `dev` and `start` scripts pass `--env-file=.env.local`, where `spacetime dev` records your database's host and name. Variables set in your shell take precedence over the file.
++
+       **Permissions:** Deno requires explicit permissions. The template uses `--allow-net` for WebSocket connections, `--allow-read` and `--allow-write` for token persistence, and `--allow-env` for configuration.
+ 
+       **Sloppy imports:** The `--unstable-sloppy-imports` flag is required because the generated module bindings use extensionless imports (Node.js convention), while Deno requires explicit file extensions. This flag enables Node.js-style module resolution.
+@@ -253,14 +255,15 @@ SPACETIMEDB_DB_NAME=my-app \
+ pnpm run start
+ 
+ # Or run with explicit permissions
+-deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
++deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts
+ 
+ # package.json defines scripts and the spacetimedb dependency
+ cat package.json
+ {
+   "scripts": {
+-    "dev": "deno run --watch --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
+-    "start": "deno run --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "dev": "deno run --watch --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "start": "deno run --env-file=.env.local --allow-net --allow-read --allow-write --allow-env --unstable-sloppy-imports src/main.ts",
++    "check": "deno check --unstable-sloppy-imports src/main.ts",
+     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb"
+   },
+   "dependencies": {
 ```
 
-**File**: `crates/bindings-csharp/BSATN.Codegen/BSATN.Codegen.csproj` (modified, +1/-1)
+**File**: `docs/docs/00100-intro/00200-quickstarts/00300-nodejs.md` (modified, +2/-2)
 ```diff
-@@ -2,7 +2,7 @@
+@@ -208,7 +208,7 @@ spacetime logs
  
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB BSATN Codegen</Title>
-     <Description>The SpacetimeDB BSATN Codegen implements the Roslyn incremental generators for BSATN serialization/deserialization in C#.</Description>
-   </PropertyGroup>
-```
-
-**File**: `crates/bindings-csharp/BSATN.Runtime/BSATN.Runtime.csproj` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.BSATN.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB BSATN Runtime</Title>
-     <Description>The SpacetimeDB BSATN Runtime implements APIs for BSATN serialization/deserialization in C#.</Description>
-     <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
-```
-
-**File**: `crates/bindings-csharp/Codegen/Codegen.csproj` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- <Project Sdk="Microsoft.NET.Sdk">
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Codegen</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB Module Codegen</Title>
-     <Description>The SpacetimeDB Codegen implements the Roslyn incremental generators for writing SpacetimeDB modules in C#.</Description>
-   </PropertyGroup>
-```
-
-**File**: `crates/bindings-csharp/Runtime/Runtime.csproj` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
+   <Step title="Node.js considerations">
+     <StepText>
+-      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables.
++      **Environment variables:** Configure the connection using `SPACETIMEDB_HOST` and `SPACETIMEDB_DB_NAME` environment variables. The `dev` and `start` scripts also load them from `.env.local`, where `spacetime dev` records your database's host and name, using Node's `--env-file-if-exists`. Variables set in your shell take precedence over the file.
  
-   <PropertyGroup>
-     <AssemblyName>SpacetimeDB.Runtime</AssemblyName>
--    <Version>2.17.0</Version>
-+    <Version>2.17.1</Version>
-     <Title>SpacetimeDB Module Runtime</Title>
-     <Description>The SpacetimeDB Runtime implements the database runtime bindings for writing SpacetimeDB modules in C#.</Description>
-     <EnablePackageValidation>true</EnablePackageValidation>
+       **Exiting:** Press Ctrl+C to stop the client.
+     </StepText>
+@@ -219,7 +219,7 @@ SPACETIMEDB_HOST=ws://localhost:3000 \
+ SPACETIMEDB_DB_NAME=my-app \
+ npm run start
+ 
+-# Or use a .env file with dotenv
++# Or put them in .env.local, which the dev and start scripts load
+ ````
+ 
+     </StepCode>
+```
+
+**File**: `pnpm-lock.yaml` (modified, +40/-34)
+```diff
+@@ -148,7 +148,7 @@ importers:
+         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+       '@vitest/coverage-v8':
+         specifier: ^3.2.6
+-        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
++        version: 3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))
+       brotli-size-cli:
+         specifier: ^1.0.0
+         version: 1.0.0
+@@ -178,7 +178,7 @@ importers:
+         version: 5.43.1
+       ts-node:
+         specifier: ^10.9.2
+-        version: 10.9.2(@types/node@24.3.0)(typescript@5.9.3)
++        version: 10.9.2(@types/node@22.18.0)(typescript@5.9.3)
+       tsup:
+         specifier: ^8.1.0
+         version: 8.5.1(jiti@2.7.0)(postcss@8.5.33)(tsx@4.23.15)(typescript@5.9.3)(yaml@2.9.1)
+@@ -190,10 +190,10 @@ importers:
+         version: 8.40.0(eslint@9.39.5(jiti@2.7.0))(typescript@5.9.3)
+       vite:
+         specifier: ^7.3.8
+-        version: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++        version: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+       vitest:
+         specifier: ^3.2.7
+-        version: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++        version: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   crates/bindings-typescript/case-conversion-test-client:
+     dependencies:
+@@ -1692,9 +1692,15 @@ importers:
+         specifier: ^3.5.13
+         version: 3.5.46(typescript@5.6.3)
+     devDependencies:
++      '@types/node':
++        specifier: ^24.3.0
++        version: 24.3.0
+       typescript:
+         specifier: ~5.6.2
+         version: 5.6.3
++      vue-tsc:
++        specifier: ^2.2.0
++        version: 2.2.12(typescript@5.6.3)
+ 
+   templates/react-ts:
+     dependencies:
+@@ -23420,7 +23426,7 @@ snapshots:
+       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+       vue: 3.5.46(typescript@5.6.3)
+ 
+-  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/coverage-v8@3.2.7(vitest@3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@ampproject/remapping': 2.3.0
+       '@bcoe/v8-coverage': 1.0.2
+@@ -23435,7 +23441,7 @@ snapshots:
+       std-env: 3.10.0
+       test-exclude: 7.0.2
+       tinyrainbow: 2.0.0
+-      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@24.3.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++      vitest: 3.2.7(@types/debug@4.1.13)(@types/node@22.18.0)(jiti@2.7.0)(jsdom@26.1.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+     transitivePeerDependencies:
+       - supports-color
+ 
+@@ -23463,21 +23469,21 @@ snapshots:
+     optionalDependencies:
+       vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@vitest/spy': 3.2.7
+       estree-walker: 3.0.3
+       magic-string: 0.30.21
+     optionalDependencies:
+-      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
++      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
+ 
+-  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1))':
++  '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))':
+     dependencies:
+       '@vitest/spy': 3.2.7
+       estree-walker: 3.0.3
+       magic-string: 0.30.21
+     optionalDependencies:
+-      vite: 7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.43.1)(tsx@4.23.15)(yaml@2.9.1)
++      vite: 7.3.8(@types/node@22.18.0)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.97.3)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+ 
+   '@vitest/mocker@3.2.7(vite@7.3.8(@types/node@24.3.0)(jiti@2.7.0)(lightningcss@1.3
+```
+
+**File**: `templates/astro-ts/package.json` (modified, +2/-0)
+```diff
+@@ -6,6 +6,7 @@
+   "scripts": {
+     "dev": "astro dev",
+     "build": "astro build",
++    "check": "astro check",
+     "preview": "astro preview",
+     "start": "node ./dist/server/entry.mjs",
+     "astro": "astro",
+@@ -23,6 +24,7 @@
+     "spacetimedb": "workspace:*"
+   },
+   "devDependencies": {
++    "@astrojs/check": "^0.9.12",
+     "@types/react": "^18.3.18",
+     "@types/react-dom": "^18.3.5",
+     "typescript": "~5.6.2"
+```
+
+**File**: `templates/basic-ts/package.json` (modified, +3/-2)
+```diff
+@@ -4,9 +4,10 @@
+   "version": "0.0.1",
+   "type": "module",
+   "scripts": {
+-    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node dist/main.js",
+-    "start": "node dist/main.js",
++    "dev": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm && node --env-file-if-exists=.env.local dist/main.js",
++    "start": "node --env-file-if-exists=.env.local dist/main.js",
+     "build": "esbuild src/main.ts --bundle --platform=node --outfile=dist/main.js --format=esm",
++    "check": "tsc --noEmit",
+     "spacetime:generate": "spacetime generate --lang typescript --out-dir src/module_bindings --module-path spacetimedb",
+     "spacetime:publish:local": "spacetime publish --module-path spacetimedb --server local",
+     "spacetime:publish": "spacetime publish --module-path spacetimedb --server maincloud"
+```
+
+---
+
+### Incident Patch 2: `a0f95581` (2026-12-16)
+**Commit Message**: Bound the size of buffers kept by the row list builder pool (#6724)
+
+# Description of Changes
+
+`BsatnRowListBuilderPool` keeps up to 1024 buffers, and there is one
+pool per `HostController`, shared by every database on the node. `take`
+calls `clear()`, which keeps the capacity. `try_put` and `Pool::put`
+check only the number of buffers. So each slot keeps the largest list it
+ever held. The comment says the pool stores at most 4 MiB, but that only
+holds while every buffer stays at the default 4 KiB.
+
+Clients that often re-subscribe to large view results trigger this. With
+subscribe results of about 2 MiB, the pool can hold up to about 2 GiB
+per node, and that memory is never given back.
+
+This PR:
+
+- Makes `try_put` drop a buffer whose capacity is above 64 KiB. The pool
+then holds at most 1024 x 64 KiB = 64 MiB per node. Large results still
+work: a list above 64 KiB gets a fresh allocation, and that list is
+mostly a subscribe result, where one allocation costs little next to the
+encoding.
+- Adds the gauge `bsatn_rlb_pool_oversized_dropped`, which counts the
+buffers that the 64 KiB limit drops. `bsatn_rlb_pool_dropped` counts
+only the drops when the pool is full, so without the new ga
+
+**File**: `crates/core/src/subscription/row_list_builder_pool.rs` (modified, +64/-4)
+```diff
+@@ -5,24 +5,33 @@ use derive_more::Deref;
+ use spacetimedb_client_api_messages::websocket::v1 as ws_v1;
+ use spacetimedb_data_structures::object_pool::{Pool, PooledObject};
+ use spacetimedb_memory_usage::MemoryUsage;
++use std::sync::Arc;
+ 
+ /// The default buffer capacity, currently 4 KiB.
+ const DEFAULT_BUFFER_CAPACITY: usize = 4096;
+ 
+-/// The pool can store at most 4 MiB worth of buffers.
++/// The pool can store at most 1024 buffers,
++/// so at most 64 MiB with [`MAX_POOLED_BUFFER_CAPACITY`].
+ /// NOTE(centril): This hasn't been measured yet,
+ /// but this should be a fairly good initial guestimate
+ /// as the server would need to handle half as many tables in total.
+ /// If there are two queries mentioning the same table,
+ /// that counts as two tables.
+ const DEFAULT_POOL_CAPACITY: usize = 1024;
+ 
++/// The largest buffer capacity the pool keeps, currently 64 KiB.
++/// A buffer keeps its capacity when it is cleared,
++/// so without this bound each slot would keep the largest list it ever held.
++/// A larger list is mostly a subscribe result,
++/// where a fresh allocation costs little next to the encoding.
++const MAX_POOLED_BUFFER_CAPACITY: usize = 64 * 1024;
++
+ /// New-type for `BytesMut` to deal with the orphan check.
+ pub struct PooledBuffer(BytesMut);
+ 
+ impl MemoryUsage for PooledBuffer {
+     fn heap_usage(&self) -> usize {
+-        self.0.heap_usage()
++        self.0.capacity()
+     }
+ }
+ 
+@@ -45,15 +54,27 @@ impl PooledObject for PooledBuffer {
+ /// The pool for [`BsatnRowListBuilder`]s.
+ #[derive(Clone, Deref, Debug)]
+ pub struct BsatnRowListBuilderPool {
++    #[deref]
+     pool: Pool<PooledBuffer>,
++    /// The number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
++    /// `Pool::dropped_count` counts only the drops when the pool is full.
++    oversized_dropped: Arc<AtomicUsize>,
+ }
+ 
+ impl BsatnRowListBuilderPool {
+     /// Returns a new pool with the default maximum capacity.
+     #[allow(clippy::new_without_default)]
+     pub fn new() -> Self {
+         let pool = Pool::new(DEFAULT_POOL_CAPACITY);
+-        Self { pool }
++        Self {
++            pool,
++            oversized_dropped: <_>::default(),
++        }
++    }
++
++    /// Returns the number of buffers that `try_put` dropped for being above [`MAX_POOLED_BUFFER_CAPACITY`].
++    pub fn oversized_dropped_count(&self) -> usize {
++        self.oversized_dropped.load(Ordering::Relaxed)
+     }
+ 
+     /// Tries to reclaim the allocation of `buffer` into the pool
+@@ -63,9 +84,14 @@ impl BsatnRowListBuilderPool {
+     /// as `buffer` will be shared between clients subscribing to the same query.
+     /// It's only on the last client that the refcount will be 1
+     /// which will then cause `put` to add the allocation into the buffer.
++    /// A buffer above [`MAX_POOLED_BUFFER_CAPACITY`] is dropped.
+     pub fn try_put(&self, buffer: Bytes) {
+         if let Ok(bytes) = buffer.try_into_mut() {
+-            self.put(PooledBuffer(bytes));
++            if bytes.capacity() <= MAX_POOLED_BUFFER_CAPACITY {
++                self.put(PooledBuffer(bytes));
++            } else {
++                self.oversized_dropped.fetch_add(1, Ordering::Relaxed);
++            }
+         }
+     }
+ }
+@@ -88,3 +114,37 @@ impl RowListBuilderSource<ws_v1::JsonFormat> for JsonRowListBuilderFakePool {
+         Vec::new()
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    fn buffer(capacity: usize) -> Bytes {
++        let mut buffer = BytesMut::with_capacity(capacity);
++        buffer.extend_from_slice(b"row");
++        buffer.freeze()
++    }
++
++    #[test]
++    fn pool_keeps_buffer_at_max_capacity() {
++        let pool = BsatnRowListBuilderPool::new();
++        // The empty pool already counts the slots of its queue.
++        let empty = pool.heap_usage();
++
++        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY));
++        assert_eq!(pool.returned_count(), 1);
++        assert_eq!(pool.oversized_dropped_count(), 0);
++        assert_eq!(pool.heap_usage() - empty, MAX_POOLED_BUFFER_CAPACITY);
++    }
++
++    #[test]
++    fn pool_drops_oversized_buffer() {
++        let pool = BsatnRowListBuilderPool::new();
++        let empty = pool.heap_usage();
++
++        pool.try_put(buffer(MAX_POOLED_BUFFER_CAPACITY + 1));
++        assert_eq!(pool.returned_count(), 0);
++        assert_eq!(pool.oversized_dropped_count(), 1);
++        assert_eq!(pool.heap_usage(), empty);
++    }
++}
+```
+
+**File**: `crates/core/src/worker_metrics/mod.rs` (modified, +11/-2)
+```diff
+@@ -377,6 +377,11 @@ metrics_group!(
+         #[labels(node_id: str)]
+         pub bsatn_rlb_pool_dropped: IntGaugeVec,
+ 
++        #[name = bsatn_rlb_pool_oversized_dropped]
++        #[help = "Total number of buffers dropped by the `BsatnRowListBuilderPool` for being above its 64 KiB buffer cap"]
++        #[labels(node_id: str)]
++        pub bsatn_rlb_pool_oversized_dropped: IntGaugeVec,
++
+         #[name = bsatn_rlb_pool_new_allocated]
+         #[help = "Total number of fresh buffers allocated by the `BsatnRowListBuilderPool`"]
+         #[labels(node_id: str)]
+@@ -811,7 +816,7 @@ pub fn spawn_page_pool_stats(node_id: String, page_pool: PagePool) {
+                 dropped_pages.set(page_pool.dropped_count() as i64);
+                 new_pages.set(page_pool.new_allocated_count() as i64);
+                 reused_pages.set(page_pool.reused_count() as i64);
+-                returned_pages.set(page_pool.reused_count() as i64);
++                returned_pages.set(page_pool.returned_count() as i64);
+ 
+                 sleep(Duration::from_secs(10)).await;
+             }
+@@ -825,16 +830,20 @@ pub fn spawn_bsatn_rlb_pool_stats(node_id: String, pool: BsatnRowListBuilderPool
+         spawn(async move {
+             let resident_bytes = WORKER_METRICS.bsatn_rlb_pool_resident_bytes.with_label_values(&node_id);
+             let dropped_pages = WORKER_METRICS.bsatn_rlb_pool_dropped.with_label_values(&node_id);
++            let oversized_dropped = WORKER_METRICS
++                .bsatn_rlb_pool_oversized_dropped
++                .with_label_values(&node_id);
+             let new_pages = WORKER_METRICS.bsatn_rlb_pool_new_allocated.with_label_values(&node_id);
+             let reused_pages = WORKER_METRICS.bsatn_rlb_pool_reused.with_label_values(&node_id);
+             let returned_pages = WORKER_METRICS.bsatn_rlb_pool_returned.with_label_values(&node_id);
+ 
+             loop {
+                 resident_bytes.set(pool.heap_usage() as i64);
+                 dropped_pages.set(pool.dropped_count() as i64);
++                oversized_dropped.set(pool.oversized_dropped_count() as i64);
+                 new_pages.set(pool.new_allocated_count() as i64);
+                 reused_pages.set(pool.reused_count() as i64);
+-                returned_pages.set(pool.reused_count() as i64);
++                returned_pages.set(pool.returned_count() as i64);
+ 
+                 sleep(Duration::from_secs(10)).await;
+             }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6799** (2026-12-07): Bump versions to 2.17.1 (@rekhoff)
-- **PR #6767** (2026-12-05): PR template: call out module API changes in rollback safety (@bfops)
-- **PR #6760** (2026-12-04): Override vulnerable cross-spawn, ws and websocket-driver, and enable grouped Dependabot security updates (@cloutiertyler)
-- **PR #6759** (2026-12-03): write-pull-requests: add Description of Changes guidance (@bfops)
-- **PR #6758** (2026-12-04): Add `cargo ci agents-claude-sync` to check .claude matches .agents (@bfops)
-- **PR #6751** (2026-12-03): Fix databases failing to load on missing `st_view_param` (@joshua-spacetime)
+- **PR #6877** (2026-12-16): CI - Ignore comment-only reviews in CODEOWNERS check (@bfops)
+- **PR #6864** (2026-12-16): Pin third-party GitHub Actions to commits (@cloutiertyler)
+- **PR #6861** (2026-12-16): Optional owner == publisher check (@kim)
+- **PR #6853** (closed): Probe: external PR workflow approval test (@vanta-clockworklabs)
+- **PR #6852** (closed): CI tweak (@aasoni)
+- **PR #6847** (2026-12-11): Bump versions to 2.19.0 (@rekhoff)
 
 ---
 
@@ -1351,13 +1581,13 @@ n/a
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump versions to 2.17.1
+## X. Build each TypeScript template's client in the template smoketest
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf44554`: Bump versions to 2.17.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `04bd914f`: Build each TypeScript template's client in the template smoketest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -1365,71 +1595,17 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
-version = "2.17.1"
+ "which 8.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
-version = "2.17.0"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf44554` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `04bd914f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -3573,10 +3573,10 @@
     "repository": "PeerDB-io/peerdb",
     "platform": "github",
     "sourceUrl": "https://github.com/PeerDB-io/peerdb",
-    "sourceVersion": "5c9b4e7c",
+    "sourceVersion": "5b73935e",
     "license": "AGPL-3.0",
-    "contentHash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
-    "lastHarvestedAt": "2026-12-15T21:48:12.209Z",
+    "contentHash": "62198a835680e211990785bc689d71ace761ef8b5d74247d15ed20fb9acb3abe",
+    "lastHarvestedAt": "2026-12-17T00:28:30.224Z",
     "learningId": "learn-github-peerdb-io-peerdb"
   },
   "tailscale-tailscale": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "afd2c006",
+    "sourceVersion": "204c032b",
     "license": "NOASSERTION",
-    "contentHash": "546b6f3192f0360610f24bf9534439b0adc5c52121fccc5d5bd6b3831fb759ca",
-    "lastHarvestedAt": "2026-12-12T15:57:41.639Z",
+    "contentHash": "60afdb632d25f5a2876e53b8371935dd912c32ba69076a41f8876c2407bdabdc",
+    "lastHarvestedAt": "2026-12-17T00:28:34.507Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -11955,8 +11955,8 @@
     "sourceUrl": "https://huggingface.co/ricursiveAI/Ripple-65B-Preview",
     "sourceVersion": "hf-ricursiveai-ripple-65b-preview",
     "license": "Open-Source",
-    "contentHash": "d8ca6685ce3358108599bd648e391b2a36d44f3803df0371147872d0a691718d",
-    "lastHarvestedAt": "2026-12-08T20:52:42.387Z",
+    "contentHash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
+    "lastHarvestedAt": "2026-12-17T00:28:19.865Z",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview"
   },
   "apache-pinot": {

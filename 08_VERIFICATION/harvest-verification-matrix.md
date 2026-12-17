@@ -19577,3 +19577,6 @@
 | `CYCLE-20261216-IPKT` | `2026-12-16T23:57:29.981Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14502` | Yes (`c8403f4d...`) |
 | `CYCLE-20261216-IPW3` | `2026-12-16T23:57:30.387Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14503` | Yes (`d9e519f0...`) |
 | `CYCLE-20261217-6QYU` | `2026-12-17T00:16:11.526Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14504, Rule 14505, Rule 14506` | Yes (`920edf76...`) |
+| `CYCLE-20261217-MCYC` | `2026-12-17T00:28:19.860Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`f69c0ec6...`) |
+| `CYCLE-20261217-MKY2` | `2026-12-17T00:28:30.218Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14507` | Yes (`62198a83...`) |
+| `CYCLE-20261217-MO91` | `2026-12-17T00:28:34.501Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14508` | Yes (`60afdb63...`) |

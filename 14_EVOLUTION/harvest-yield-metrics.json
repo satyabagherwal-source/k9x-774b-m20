@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:16:11.541Z",
-  "total_cycles_completed": 18420,
-  "total_learnings_persisted": 18420,
-  "total_rules_promoted": 15698,
+  "last_updated": "2026-12-17T00:28:34.513Z",
+  "total_cycles_completed": 18423,
+  "total_learnings_persisted": 18423,
+  "total_rules_promoted": 15700,
   "history": [
-    {
-      "timestamp": "2026-12-16T07:58:29.266Z",
-      "repository": "juicedata/juicefs",
-      "learningId": "learn-github-juicedata-juicefs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T07:58:31.082Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:16:16.965Z",
-      "repository": "rook/rook",
-      "learningId": "learn-github-rook-rook",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T08:16:22.068Z",
       "repository": "uzairansaruzi/hermex",
@@ -1403,6 +1382,27 @@
       "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
       "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:28:19.873Z",
+      "repository": "ricursiveAI/Ripple-65B-Preview",
+      "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:28:30.231Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:28:34.513Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

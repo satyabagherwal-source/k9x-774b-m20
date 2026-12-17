@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `5c9b4e7c`  
+> **Source Version**: `5b73935e`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T21:48:10.017Z  
+> **Timestamp**: 2026-12-17T00:28:28.361Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T21:48:09.881Z  
+> **Harvest Timestamp**: 2026-12-17T00:28:28.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fast, Simple and a cost effective tool to replicate data from Postgres to Data Warehouses, Queues and Storage
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 3339 stars
+- **Stars / Engagement**: 3341 stars
 
 ---
 
@@ -1218,6 +1218,371 @@ func (p *PostgresMetadata) SkipQueryCDCPendingBatches(ctx context.Context, jobNa
 	
 ```
 
+### Core Architecture Module: `flow/connectors/postgres/ddl/acl_state.go`
+```
+package ddl
+
+import (
+	"slices"
+)
+
+// addACLChanges turns a GRANT, REVOKE or DROP OWNED message into changes of the mirrored
+// relations' owner and ACL, as read when the message was pulled.
+func addACLChanges(msg *Message, states objectStates) error {
+	for _, acl := range msg.ACLs {
+		pre, err := getState[TableState](states, classRelation, acl.OID)
+		if err != nil {
+			return err
+		}
+		if pre == nil {
+			continue
+		}
+		post, err := copyTableState(pre)
+		if err != nil {
+			return err
+		}
+		post.Owner, post.ACL = acl.Owner, acl.ACL
+		msg.Tables = append(msg.Tables, TableChange{OID: acl.OID, Pre: pre, Post: post})
+	}
+	return nil
+}
+
+// keepACL keeps the stored ACL in a message that is not a GRANT or REVOKE: GRANT and REVOKE take
+// no lock that orders them with other DDL, so another message can carry an older ACL. An owner
+// change rewrites the ACL and is ordered, so its ACL is kept.
+func keepACL(pre, post *TableState) {
+	if post.Owner == pre.Owner {
+		post.ACL = slices.Clone(pre.ACL)
+	}
+}
+
+```
+
+### Core Architecture Module: `flow/connectors/postgres/ddl/object_state.go`
+```
+package ddl
+
+import (
+	"cmp"
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strings"
+)
+
+const (
+	classRelation = "pg_class"
+	classType     = "pg_type"
+)
+
+type objectKey struct {
+	class string
+	oid   OID
+}
+
+// objectStates is the stored state, as a batch's messages are planned in order. PeerDB keeps
+// the last state it applied of every source relation and type a mirror's DDL described, on the
+// destination in peerdb_ddl_object_state, written in the transaction that applies it. That state
+// is the "before" each new message is diffed against: messages carry only the state after their
+// statement. A mirror starts from the baseline message its source emits right after the
+// replication slot is created.
+type objectStates map[objectKey]json.RawMessage
+
+// stateUpdate sets (or, with a nil state, removes) an object's stored state.
+type stateUpdate struct {
+	state json.RawMessage
+	key   objectKey
+}
+
+func getState[T TableState | TypeState](s objectStates, class string, oid OID) (*T, error) {
+	raw, ok := s[objectKey{class: class, oid: oid}]
+	if !ok {
+		return nil, nil
+	}
+	var state T
+	if err := json.Unmarshal(raw, &state); err != nil {
+		return nil, fmt.Errorf("invalid stored state of %s %d: %w", class, oid, err)
+	}
+	return &state, nil
+}
+
+func setState[T TableState | TypeState](s objectStates, class string, oid OID, state *T) (stateUpdate, error) {
+	key := objectKey{class: class, oid: oid}
+	if state == nil {
+		return s.remove(key), nil
+	}
+	raw, err := json.Marshal(state)
+	if err != nil {
+		return stateUpdate{}, err
+	}
+	return s.store(key, raw), nil
+}
+
+func (s objectStates) store(key objectKey, raw json.RawMessage) stateUpdate {
+	s[key] = raw
+	return stateUpdate{key: key, state: raw}
+}
+
+func (s objectStates) remove(key objectKey) stateUpdate {
+	delete(s, key)
+	return stateUpdate{key: key}
+}
+
+// prepareMessage gives a message its before states from the stored ones, turns scoped and
+// partial messages into complete changes, and returns the state updates applying it implies.
+// A baseline message only updates the stored state.
+func prepareMessage(msg *Message, states objectStates) ([]stateUpdate, error) {
+	var updates []stateUpdate
+
+	switch msg.Scope {
+	case ScopeACL:
+		if err := addACLChanges(msg, states); err != nil {
+			return nil, err
+		}
+	case ScopeIndex:
+		// only the indexes the statement created: the rest of the table state may be stale
+		created := createdIndexes(msg)
+		for i := range msg.Tables {
+			change := &msg.Tables[i]
+			pre, err := getState[TableState](states, classRelation, change.OID)
+			if err != nil {
+				return nil, err
+			}
+			if pre == nil || change.Post == nil {
+				continue
+			}
+			post, err := copyTableState(pre)
+			if err != nil {
+				return nil, err
+			}
+			change.Pre = pre
+			for _, idx := range change.Post.Indexes {
+				if _, ok := created[idx.OID]; !ok {
+					continue
+				}
+				// CREATE INDEX CONCURRENTLY releases its table lock before its trigger runs, so DDL that
+				// committed meanwhile can stream first and describe the index as not yet valid: this
+				// message's copy replaces it
+				if j := slices.IndexFunc(post.Indexes, func(i Index) bool { return i.OID == idx.OID }); j >= 0 {
+					post.Indexes[j] = idx
+				} else {
+					post.Indexes = append(post.Indexes, idx)
+				}
+			}
+			change.Post = post
+		}
+	}
+
+	// A dropped index (DROP INDEX) leaves its table behind without the source describing it;
+	// the stored state says which table it belonged to. One DROP INDEX can drop several indexes
+	// of a table.
+	droppedIndexes := make(map[OID]struct{})
+	for i := range msg.Dropped {
+		if msg.Dropped[i].ObjectType == "index" {
+			droppedIndexes[msg.Dropped[i].ObjID] = struct{}{}
+		}
+	}
+	if len(droppedIndexes) > 0 {
+		isDropped := func(i Index) bool {
+			_, ok := droppedIndexes[i.OID]
+			return ok
+		}
+		var tables []OID
+		for key := range states {
+			if key.class == classRelation && !slices.ContainsFunc(msg.Tables, func(t TableChange) bool { return t.OID == key.oid }) {
+				tables = append(tables, key.oid)
+			}
+		}
+		slices.Sort(tables)
+		for _, oid := range tables {
+			pre, err := getState[TableState](states, classRelation, oid)
+			if err != nil {
+				return nil, err
+			}
+			if !slices.ContainsFunc(pre.Indexes, isDropped) {
+				continue
+			}
+			post, err := copyTableState(pre)
+			if err != nil {
+				return nil, err
+			}
+			post.Indexes = slices.DeleteFunc(post.Indexes, isDropped)
+			msg.Tables = append(msg.Tables, TableChange{OID: oid, Pre: pre, Post: post})
+		}
+	}
+
+	if msg.Event != EventBaseline {
+		if err := updateParents(msg, states); err != nil {
+			return nil, err
+		}
+	}
+
+	for i := range msg.Tables {
+		change := &msg.Tables[i]
+		// read before this message updates it; changes made up above already have theirs
+		if change.Pre == nil {
+			pre, err := getState[TableState](states, classRelation, change.OID)
+			if err != nil {
+				return nil, err
+			}
+			change.Pre = pre
+		}
+		if msg.Scope == "" && change.Pre != nil && change.Post != nil {
+			keepUnserializedState(msg, change.Pre, change.Post)
+		}
+		u, err := setState(states, classRelation, change.OID, change.Post)
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	for i := range msg.Types {
+		change := &msg.Types[i]
+		pre, err := getState[TypeState](states, classType, change.OID)
+		if err != nil {
+			return nil, err
+		}
+		change.Pre = pre
+		renames, err := noteEnumRenames(states, change)
+		if err != nil {
+			return nil, err
+		}
+		if renames != nil {
+			updates = append(updates, *renames)
+		}
+		u, err := setState(states, classType, change.OID, change.Post)
+		if err != nil {
+			return nil, err
+		}
+		updates = append(updates, u)
+	}
+	if msg.Event == EventBaseline {
+		// the starting point: nothing to apply
+		msg.Tables, msg.Types = nil, nil
+	}
+	if err := refreshDependencies(msg, states); err != nil {
+		return nil, err
+	}
+	return updates, nil
+}
+
+// updateParents adds a change of the stored parent to messages that move a child into or out of
+// it and do not describe the parent: CREATE TABLE ... PARTITION OF, [NO] INHERIT, DROP TABLE and
+// renames report only the child. The parent's list of children is what the planner diffs.
+func updateParents(msg *Message, states objectStates) error {
+	described := make(map[OID]int, len(msg.Tables))
+	for i, tc := range msg.Tables {
+		described[tc.OID] = i
+	}
+	synthesized := make(map[OID]bool)
+	for i := range len(msg.Tables) {
+		if synthesized[msg.Tables[i].OID] {
+			continue
+		}
+		child := msg.Tables[i]
+		pre := child.Pre
+		if pre == nil {
+			var err error
+			if pre, err = getState[TableState](states, classRelation, child.OID); err != nil {
+				return err
+			}
+		}
+		var parents []OID
+		for _, state := range []*TableState{pre, child.Post} {
+			if state == nil {
+				continue
+			}
+			for _, ref := range state.Parents {
+				if !slices.Contains(parents, ref.OID) {
+					parents = append(parents, ref.OID)
+				}
+			}
+		}
+		for _, parent := range parents {
+			j, ok := described[parent]
+			if ok && !synthesized[parent] {
+				continue // the source described it as the statement left it
+			}
+			var current *TableState
+			if ok {
+				current = msg.Tables[j].Post
+			} else {
+				stored, err := getState[TableState](states, classRelation, parent)
+				if err != nil {
+					return err
+				}
+				if stored == nil {
+					continue
+				}
+				if current, err = copyTableState(stored); err != nil {
+					return err
+				}
+				msg.Tables = append(msg.Tables, TableChange{OID: parent, Pre: stored, Post: current})
+				j = len(msg.Tables) - 1
+				described[parent], synthesized[parent] = j, true
+			}
+			children := slices.DeleteFunc(slices.Clone(current.Children), func(c ChildRef) bool { return c.OID == child.OID })
+			if child.Post != nil && slices.ContainsFunc(child.Post.Parents, func(r RelRef) bool { return r.OID == parent }) {
+				children = append(children, ChildRef{
+					OID: child.OID, Schema: child.Post.Schema, Name: child.Post.Name, Bound: child.Post.PartitionBound,
+				})
+				slices.SortFunc(children, func(a, b ChildRef) int { return cmp.Compare(a.OID, b.OID) })
+			}
+			current.Children = children
+		}
+	}
+	// a parent whose children did not change needs no change
+	msg.Tables = slices.DeleteFunc(msg.Tables, func(tc TableChange) bool {
+		return synthesized[tc.OID] && slices.EqualFunc(tc.Pre.Children, tc.Post.Children, func(a, b ChildRef) bool {
+			return a.OID == b.OID && a.Schema == b.Schema && a.Name == b.Name && eqPtr(a.Bound, b.Bound)
+		})
+	})
+	return nil
+}
+
+// refreshDependencies replaces the types a message's relations depend on with their stored
+// state. The source reads dependencies without locking them, so a statement can read a type
+// before another transaction changes it (ALTER TYPE ... RENAME VALUE) and commit after it: its
+// snapshot is then older than the stream, and ensuring it would bring back what the change
+// removed. The stored state has every change that committed before the message, so it is never
+// older than the snapshot.
+func refreshDependencies(msg *Message, states objectStates) error {
+	for i := range msg.Tables {
+		post := msg.Tables[i].Post
+		if post == nil {
+			continue
+		}
+		for j := range post.DependsOn.Types {
+			dep := &post.DependsOn.Types[j]
+			stored, err := getState[TypeState](states, classType, dep.OID)
+			if err != nil {
+				return err
+			}
+			if stored != nil {
+				*dep = *stored
+			}
+		}
+	}
+	return nil
+}
+
+// keepUnserializedState keeps, in a message's post state, the stored state of what DDL on the
+// table can change without being ordered against the message. For a message from a REPEATABLE
+// READ or SERIALIZABLE transaction, that is the indexes: its snapshot can predate a CREATE INDEX
+// or DROP INDEX (neither is ordered with other DDL), so it only changes the indexes its own
+// statement created, altered, dropped or rebuilt.
+func keepUnserializedState(msg *Message, pre, post *TableState) {
+	keepACL(pre, post)
+	if !msg.Snapshot {
+		return
+	}
+	own := createdIndexes(msg)
+	dropped := make(map[OID]struct{})
+	for i := range msg.Dropped {
+		if msg.Dropped[i].ObjectType == "index" {
+
+```
+
 ### Core Architecture Module: `flow/connectors/utils/autoenv.go`
 ```
 package utils
@@ -1234,639 +1599,6 @@ func init() {
 	}
 }
 
-```
-
-### Core Architecture Module: `flow/connectors/utils/avro_writer.go`
-```
-package utils
-
-import (
-	"compress/flate"
-	"context"
-	"errors"
-	"fmt"
-	"io"
-	"log/slog"
-	"os"
-	"runtime/debug"
-	"sync/atomic"
-	"time"
-
-	"github.com/aws/aws-sdk-go-v2/aws"
-	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager"
-	"github.com/twmb/avro/ocf"
-
-	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-	"github.com/PeerDB-io/peerdb/flow/internal"
-	"github.com/PeerDB-io/peerdb/flow/model"
-	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-	"github.com/PeerDB-io/peerdb/flow/shared/exceptions"
-	"github.com/PeerDB-io/peerdb/flow/shared/types"
-)
-
-type (
-	AvroStorageLocation int64
-)
-
-const (
-	AvroLocalStorage = iota
-	AvroS3Storage
-	AvroGCSStorage
-)
-
-// newOCFCodec returns a fresh codec, the OCF writer takes ownership and closes it
-func newOCFCodec(c protos.AvroCodec) (ocf.Codec, error) {
-	switch c {
-	case protos.AvroCodec_Null:
-		return nil, nil
-	case protos.AvroCodec_Deflate:
-		return ocf.DeflateCodec(flate.DefaultCompression), nil
-	case protos.AvroCodec_Snappy:
-		return ocf.SnappyCodec(), nil
-	case protos.AvroCodec_ZStandard:
-		return ocf.ZstdCodec(nil, nil)
-	default:
-		return nil, fmt.Errorf("unsupported Avro compression codec %s", c)
-	}
-}
-
-type peerDBOCFWriter struct {
-	stream               *model.QRecordStream
-	avroSchema           *model.QRecordAvroSchemaDefinition
-	sizeTracker          *model.QRecordAvroChunkSizeTracker
-	avroCompressionCodec protos.AvroCodec
-	targetDWH            protos.DBType
-}
-
-type AvroFile struct {
-	FilePath        string              `json:"filePath"`
-	StorageLocation AvroStorageLocation `json:"storageLocation"`
-	NumRecords      int64               `json:"numRecords"`
-}
-
-func (l *AvroFile) Cleanup(ctx context.Context) {
-	if l.StorageLocation == AvroLocalStorage {
-		if err := os.Remove(l.FilePath); err != nil && !os.IsNotExist(err) {
-			slog.WarnContext(ctx, "unable to delete temporary Avro file", slog.Any("error", err))
-		}
-	}
-}
-
-func NewPeerDBOCFWriter(
-	stream *model.QRecordStream,
-	avroSchema *model.QRecordAvroSchemaDefinition,
-	avroCompressionCodec protos.AvroCodec,
-	targetDWH protos.DBType,
-	sizeTracker *model.QRecordAvroChunkSizeTracker,
-) *peerDBOCFWriter {
-	return &peerDBOCFWriter{
-		stream:               stream,
-		avroSchema:           avroSchema,
-		avroCompressionCodec: avroCompressionCodec,
-		targetDWH:            targetDWH,
-		sizeTracker:          sizeTracker,
-	}
-}
-
-func (p *peerDBOCFWriter) WriteOCF(
-	ctx context.Context,
-	env map[string]string,
-	w io.Writer,
-	typeConversions map[string]types.TypeConversion,
-	numericTruncator model.SnapshotTableNumericTruncator,
-) (int64, error) {
-	codec, err := newOCFCodec(p.avroCompressionCodec)
-	if err != nil {
-		return 0, fmt.Errorf("failed to create OCF codec: %w", err)
-	}
-	ocfWriter, err := ocf.NewWriter(
-		w, p.avroSchema.Schema, ocf.WithCodec(codec),
-		ocf.WithBlockCount(8192), ocf.WithBlockBytes(1<<26),
-	)
-	if err != nil {
-		return 0, fmt.Errorf("failed to create OCF writer: %w", err)
-	}
-	defer ocfWriter.Close()
-
-	numRows, err := p.writeRecordsToOCFWriter(ctx, env, ocfWriter, typeConversions, numericTruncator)
-	if err != nil {
-		return 0, fmt.Errorf("failed to write records to OCF writer: %w", err)
-	}
-	return numRows, nil
-}
-
-func (p *peerDBOCFWriter) WriteRecordsToS3(
-	ctx context.Context,
-	env map[string]string,
-	bucketName string,
-	key string,
-	s3Creds AWSCredentialsProvider,
-	typeConversions map[string]types.TypeConversion,
-	numericTruncator model.SnapshotTableNumericTruncator,
-) (AvroFile, error) {
-	logger := internal.LoggerFromCtx(ctx)
-	s3svc, err := CreateS3Client(ctx, s3Creds)
-	if err != nil {
-		logger.Error("failed to create S3 client", slog.Any("error", err))
-		return AvroFile{}, fmt.Errorf("failed to create S3 client: %w", err)
-	}
-
-	r, w := io.Pipe()
-	defer r.Close()
-
-	var writeOcfError error
-	var numRows int64
-
-	go func() {
-		defer func() {
-			if r := recover(); r != nil {
-				writeOcfError = fmt.Errorf("panic occurred during WriteOCF: %v", r)
-				stack := string(debug.Stack())
-				logger.Error("panic during WriteOCF", slog.Any("error", writeOcfError), slog.String("stack", stack))
-			}
-			w.Close()
-		}()
-		numRows, writeOcfError = p.WriteOCF(ctx, env, w, typeConversions, numericTruncator)
-	}()
-
-	partSize, err := internal.PeerDBS3PartSize(ctx, env)
-	if err != nil {
-		return AvroFile{}, fmt.Errorf("could not get s3 part size config: %w", err)
-	}
-
-	uploader := transfermanager.New(s3svc, S3TransferOptions(partSize))
-
-	if _, err := uploader.UploadObject(ctx, &transfermanager.UploadObjectInput{
-		Bucket: aws.String(bucketName),
-		Key:    aws.String(key),
-		Body:   r,
-	}); err != nil {
-		// transfermanager loses the context.Canceled unwrap chain when AbortMultipartUpload also
-		// fails on the canceled upload context; rejoin the cause so classifier sees the cancellation
-		// https://github.com/aws/aws-sdk-go-v2/blob/feature/s3/transfermanager/v0.3.10/feature/s3/transfermanager/api_op_UploadObject.go#L1204
-		if ctxErr := context.Cause(ctx); ctxErr != nil {
-			err = errors.Join(err, ctxErr)
-		}
-		s3Path := "s3://" + bucketName + "/" + key
-		logger.Error("failed to upload file", slog.Any("error", err), slog.String("s3_path", s3Path))
-		return AvroFile{}, exceptions.NewS3Error(fmt.Errorf("failed to upload file: %w", err))
-	}
-
-	if writeOcfError != nil {
-		logger.Error("failed to write records to OCF", slog.Any("error", writeOcfError))
-		return AvroFile{}, writeOcfError
-	}
-
-	logger.Info("finished s3 upload")
-
-	return AvroFile{
-		StorageLocation: AvroS3Storage,
-		FilePath:        key,
-		NumRecords:      numRows,
-	}, nil
-}
-
-func (p *peerDBOCFWriter) WriteRecordsToAvroFile(ctx context.Context, env map[string]string, filePath string) (AvroFile, error) {
-	file, err := os.Create(filePath)
-	if err != nil {
-		return AvroFile{}, fmt.Errorf("failed to create temporary Avro file: %w", err)
-	}
-	defer file.Close()
-	printFileStats := func(message string) {
-		logger := internal.LoggerFromCtx(ctx)
-		stats, err := file.Stat()
-		if err != nil {
-			return
-		}
-		logger.Info(message, slog.String("file", filePath), slog.Int64("size", stats.Size()))
-	}
-	shutdown := common.Interval(ctx, time.Minute, func() { printFileStats("writing to temporary Avro file") })
-	defer shutdown()
-
-	numRecords, err := p.WriteOCF(ctx, env, file, nil, nil)
-	if err != nil {
-		return AvroFile{}, fmt.Errorf("failed to write records to temporary Avro file: %w", err)
-	}
-
-	printFileStats("finished writing to temporary Avro file")
-	return AvroFile{
-		NumRecords:      numRecords,
-		StorageLocation: AvroLocalStorage,
-		FilePath:        filePath,
-	}, nil
-}
-
-func (p *peerDBOCFWriter) getAvroFieldNamesFromSchema() []string {
-	fields := p.avroSchema.Schema.Root().Fields
-	avroFieldNames := make([]string, len(fields))
-	for i := range fields {
-		avroFieldNames[i] = fields[i].Name
-	}
-	return avroFieldNames
-}
-
-func (p *peerDBOCFWriter) writeRecordsToOCFWriter(
-	ctx context.Context,
-	env map[string]string,
-	ocfWriter *ocf.Writer,
-	typeConversions map[string]types.TypeConversion,
-	numericTruncator model.SnapshotTableNumericTruncator,
-) (int64, error) {
-	logger := internal.LoggerFromCtx(ctx)
-
-	avroFieldNames := p.getAvroFieldNamesFromSchema()
-	avroConverter, err := model.NewQRecordAvroConverter(
-		ctx, env, p.avroSchema, p.targetDWH, avroFieldNames, logger,
-	)
-	if err != nil {
-		return 0, err
-	}
-
-	// Create null mismatch tracker if in nullable lax mode
-	avroConverter.NullMismatchTracker = model.NewNullMismatchTracker(p.stream.SchemaDebug())
-
-	logger.Info("writing records to OCF start",
-		slog.Int("channelLen", len(p.stream.Records)))
-
-	numRows := atomic.Int64{}
-	writeStart := time.Now()
-
-	shutdown := common.Interval(ctx, time.Minute, func() {
-		logger.Info("written records to OCF",
-			slog.Int64("records", numRows.Load()),
-			slog.Int("channelLen", len(p.stream.Records)),
-			slog.Float64("elapsedMinutes", time.Since(writeStart).Minutes()),
-			slog.String("compression", p.avroCompressionCodec.String()))
-	})
-	defer shutdown()
-
-	format, err := internal.PeerDBBinaryFormat(ctx, env)
-	if err != nil {
-		return 0, err
-	}
-
-	calcSize := p.sizeTracker != nil
-	for qrecord := range p.stream.Records {
-		if err := ctx.Err(); err != nil {
-			return numRows.Load(), err
-		} else {
-			avroMap, size, err := avroConverter.Convert(ctx, env, qrecord, typeConversions, numericTruncator, format, calcSize)
-			if err != nil {
-				logger.Error("Failed to convert QRecord to Avro compatible map", slog.Any("error", err))
-				return numRows.Load(), fmt.Errorf("failed to convert QRecord to Avro compatible map: %w", err)
-			}
-
-			if err := ocfWriter.Encode(avroMap); err != nil {
-				logger.Error("Failed to write record to OCF", slog.Any("error", err))
-				return numRows.Load(), fmt.Errorf("failed to write record to OCF: %w", err)
-			}
-
-			if calcSize {
-				p.sizeTracker.Bytes.Add(size)
-			}
-
-			numRows.Add(1)
-		}
-	}
-
-	logger.Info("finished writing records to OCF",
-		slog.Int64("records", numRows.Load()),
-		slog.Float64("elapsedMinutes", time.Since(writeStart).Minutes()),
-		slog.String("compression", p.avroCompressionCodec.String()),
-	)
-
-	if avroConverter.NullMismatchTracker != nil {
-		avroConverter.NullMismatchTracker.LogIfMismatch(ctx, logger)
-	}
-
-	if err := p.stream.Err(); err != nil {
-		logger.Error("Failed to get record from stream", slog.Any("error", err))
-		return numRows.Load(), fmt.Errorf("failed to get record from stream: %w", err)
-	}
-
-	return numRows.Load(), nil
-}
-
-```
-
-### Core Architecture Module: `flow/connectors/utils/aws.go`
-```
-package utils
-
-import (
-	"context"
-	"crypto/tls"
-	"fmt"
-	"net/http"
-	"net/url"
-	"os"
-	"regexp"
-	"strings"
-	"time"
-
-	"github.com/aws/aws-sdk-go-v2/aws"
-	v4 "github.com/aws/aws-sdk-go-v2/aws/signer/v4"
-	"github.com/aws/aws-sdk-go-v2/config"
-	"github.com/aws/aws-sdk-go-v2/credentials"
-	"github.com/aws/aws-sdk-go-v2/credentials/stscreds"
-	"github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager"
-	"github.com/aws/aws-sdk-go-v2/service/s3"
-	"github.com/aws/aws-sdk-go-v2/service/sts"
-	smithyendpoints "github.com/aws/smithy-go/endpoints"
-	"github.com/google/uuid"
-
-	"github.com/PeerDB-io/peerdb/flow/generated/protos"
-	"github.com/PeerDB-io/peerdb/flow/internal"
-	"github.com/PeerDB-io/peerdb/flow/pkg/common"
-)
-
-const (
-	_peerDBCheck = "peerdb_check"
-)
-
-var s3CompatibleServiceEndpointPattern = regexp.MustCompile(`^https?://[a-zA-Z0-9.-]+(:\d+)?$`)
-
-type PeerAWSCredentials struct {
-	Credentials    aws.Credentials
-	RoleArn        *string
-	ChainedRoleArn *string
-	EndpointUrl    *string
-	Region         string
-	RootCAs        *string
-	TlsHost        string
-}
-
-func NewPeerAWSCredentials(s3 *protos.S3Config) PeerAWSCredentials {
-	if s3 == nil {
-		return PeerAWSCredentials{}
-	}
-	return PeerAWSCredentials{
-		Credentials: aws.Credentials{
-			AccessKeyID:     s3.GetAccessKeyId(),
-			SecretAccessKey: s3.GetSecretAccessKey(),
-		},
-		RoleArn:        s3.RoleArn,
-		ChainedRoleArn: nil,
-		EndpointUrl:    s3.Endpoint,
-		Region:         s3.GetRegion(),
-		RootCAs:        s3.RootCa,
-		TlsHost:        s3.TlsHost,
-	}
-}
-
-type AWSCredentials struct {
-	EndpointUrl *string
-	AWS         aws.Credentials
-}
-
-type AWSCredentialsProvider interface {
-	Retrieve(ctx context.Context) (AWSCredentials, error)
-	GetUnderlyingProvider() aws.CredentialsProvider
-	GetRegion() string
-	GetEndpointURL() string
-	GetTlsConfig() (*string, string)
-}
-
-type ConfigBasedAWSCredentialsProvider struct {
-	config aws.Config
-}
-
-func NewConfigBasedAWSCredentialsProvider(config aws.Config) *ConfigBasedAWSCredentialsProvider {
-	return &ConfigBasedAWSCredentialsProvider{config: config}
-}
-
-func (r *ConfigBasedAWSCredentialsProvider) GetUnderlyingProvider() aws.CredentialsProvider {
-	return r.config.Credentials
-}
-
-func (r *ConfigBasedAWSCredentialsProvider) GetRegion() string {
-	return r.config.Region
-}
-
-func (r *ConfigBasedAWSCredentialsProvider) GetEndpointURL() string {
-	endpoint := ""
-	if r.config.BaseEndpoint != nil {
-		endpoint = *r.config.BaseEndpoint
-	}
-
-	return endpoint
-}
-
-func (r *ConfigBasedAWSCredentialsProvider) GetTlsConfig() (*string, string) {
-	return nil, ""
-}
-
-// Retrieve should be called as late as possible in order to have credentials with latest expiry
-func (r *ConfigBasedAWSCredentialsProvider) Retrieve(ctx context.Context) (AWSCredentials, error) {
-	retrieved, err := r.config.Credentials.Retrieve(ctx)
-	if err != nil {
-		return AWSCredentials{}, err
-	}
-	return AWSCredentials{
-		AWS:         retrieved,
-		EndpointUrl: r.config.BaseEndpoint,
-	}, nil
-}
-
-type StaticAWSCredentialsProvider struct {
-	credentials AWSCredentials
-	region      string
-	rootCAs     *string
-	tlsHost     string
-}
-
-func NewStaticAWSCredentialsProvider(credentials AWSCredentials, region string, rootCAs *string, tlsHost string) *StaticAWSCredentialsProvider {
-	return &StaticAWSCredentialsProvider{
-		credentials: credentials,
-		region:      region,
-		rootCAs:     rootCAs,
-		tlsHost:     tlsHost,
-	}
-}
-
-func (s *StaticAWSCredentialsProvider) GetUnderlyingProvider() aws.CredentialsProvider {
-	return credentials.NewStaticCredentialsProvider(s.credentials.AWS.AccessKeyID, s.credentials.AWS.SecretAccessKey,
-		s.credentials.AWS.SessionToken)
-}
-
-func (s *StaticAWSCredentialsProvider) GetRegion() string {
-	return s.region
-}
-
-func (s *StaticAWSCredentialsProvider) Retrieve(ctx context.Context) (AWSCredentials, error) {
-	return s.credentials, nil
-}
-
-func (s *StaticAWSCredentialsProvider) GetEndpointURL() string {
-	if s.credentials.EndpointUrl != nil {
-		return *s.credentials.EndpointUrl
-	}
-	return ""
-}
-
-func (s *StaticAWSCredentialsProvider) GetTlsConfig() (*string, string) {
-	return s.rootCAs, s.tlsHost
-}
-
-type AssumeRoleBasedAWSCredentialsProvider struct {
-	Provider aws.CredentialsProvider // New Credentials
-	config   aws.Config              // Initial Config
-}
-
-func NewAssumeRoleBasedAWSCredentialsProvider(
-	ctx context.Context,
-	config aws.Config,
-	roleArn string,
-	sessionName string,
-) (*AssumeRoleBasedAWSCredentialsProvider, error) {
-	provider := stscreds.NewAssumeRoleProvider(sts.NewFromConfig(config), roleArn, func(o *stscreds.AssumeRoleOptions) {
-		o.RoleSessionName = sessionName
-	})
-	if _, err := provider.Retrieve(ctx); err != nil {
-		return nil, fmt.Errorf("failed to retrieve chained AWS credentials: %w", err)
-	}
-	return &AssumeRoleBasedAWSCredentialsProvider{
-		config:   config,
-		Provider: aws.NewCredentialsCache(provider),
-	}, nil
-}
-
-func (a *AssumeRoleBasedAWSCredentialsProvider) Retrieve(ctx context.Context) (AWSCredentials, error) {
-	retrieved, err := a.Provider.Retrieve(ctx)
-	if err != nil {
-		return AWSCredentials{}, err
-	}
-	return AWSCredentials{
-		AWS:         retrieved,
-		EndpointUrl: new(a.GetEndpointURL()),
-	}, nil
-}
-
-func (a *AssumeRoleBasedAWSCredentialsProvider) GetUnderlyingProvider() aws.CredentialsProvider {
-	return a.Provider
-}
-
-func (a *AssumeRoleBasedAWSCredentialsProvider) GetRegion() string {
-	return a.config.Region
-}
-
-func (a *AssumeRoleBasedAWSCredentialsProvider) GetEndpointURL() string {
-	endpoint := ""
-	if a.config.BaseEndpoint != nil {
-		endpoint = *a.config.BaseEndpoint
-	}
-
-	return endpoint
-}
-
-func (a *AssumeRoleBasedAWSCredentialsProvider) GetTlsConfig() (*string, string) {
-	return nil, ""
-}
-
-func getPeerDBAWSEnv(connectorName string, awsKey string) string {
-	return os.Getenv(fmt.Sprintf("PEERDB_%s_AWS_CREDENTIALS_%s", strings.ToUpper(connectorName), awsKey))
-}
-
-func LoadPeerDBAWSEnvConfigProvider(connectorName string) *StaticAWSCredentialsProvider {
-	accessKeyId := getPeerDBAWSEnv(connectorName, "AWS_ACCESS_KEY_ID")
-	secretAccessKey := getPeerDBAWSEnv(connectorName, "AWS_SECRET_ACCESS_KEY")
-	sessionToken := getPeerDBAWSEnv(connectorName, "AWS_SESSION_TOKEN")
-	region := getPeerDBAWSEnv(connectorName, "AWS_REGION")
-	endpointUrl := getPeerDBAWSEnv(connectorName, "AWS_ENDPOINT_URL_S3")
-	rootCa := getPeerDBAWSEnv(connectorName, "ROOT_CA")
-	tlsHost := getPeerDBAWSEnv(connectorName, "TLS_HOST")
-	var endpointUrlPtr *string
-	if endpointUrl != "" {
-		endpointUrlPtr = &endpointUrl
-	}
-
-	if accessKeyId == "" && secretAccessKey == "" && region == "" && endpointUrl == "" {
-		return nil
-	}
-
-	var rootCAs *string
-	if rootCa != "" {
-		rootCAs = &rootCa
-	}
-
-	return NewStaticAWSCredentialsProvider(AWSCredentials{
-		AWS: aws.Credentials{
-			AccessKeyID:     accessKeyId,
-			SecretAccessKey: secretAccessKey,
-			SessionToken:    sessionToken,
-		},
-		EndpointUrl: endpointUrlPtr,
-	}, region, rootCAs, tlsHost)
-}
-
-func GetAWSCredentialsProvider(ctx context.Context, connectorName string, peerCredentials PeerAWSCredentials) (AWSCredentialsProvider, error) {
-	logger := internal.LoggerFromCtx(ctx)
-	if peerCredentials.Credentials.AccessKeyID != "" || peerCredentials.Credentials.SecretAccessKey != "" ||
-		peerCredentials.Region != "" || (peerCredentials.RoleArn != nil && *peerCredentials.RoleArn != "") ||
-		(peerCredentials.ChainedRoleArn != nil && *peerCredentials.ChainedRoleArn != "") ||
-		(peerCredentials.EndpointUrl != nil && *peerCredentials.EndpointUrl != "") {
-		staticProvider := NewStaticAWSCredentialsProvider(AWSCredentials{
-			AWS:         peerCredentials.Credentials,
-			EndpointUrl: peerCredentials.EndpointUrl,
-		}, peerCredentials.Region, peerCredentials.RootCAs, peerCredentials.TlsHost)
-		if peerCredentials.RoleArn == nil || *peerCredentials.RoleArn == "" {
-			logger.Info("Received AWS credentials from peer for connector: " + connectorName)
-			return staticProvider, nil
-		}
-		awsConfig, err := config.LoadDefaultConfig(ctx)
-		if err != nil {
-			return nil, err
-		}
-		awsConfig.Credentials = stscreds.NewAssumeRoleProvider(sts.NewFromConfig(awsConfig), *peerCredentials.RoleArn,
-			func(options *stscreds.AssumeRoleOptions) {
-				options.RoleSessionName = getAssumedRoleSessionName()
-			},
-		)
-		if peerCredentials.ChainedRoleArn != nil && *peerCredentials.ChainedRoleArn != "" {
-			logger.Info("Received AWS credentials with chained role from peer for connector: " + connectorName)
-			return NewAssumeRoleBasedAWSCredentialsProvider(ctx, awsConfig, *peerCredentials.ChainedRoleArn, getChainedRoleSessionName())
-		}
-		logger.Info("Received AWS credentials from peer for connector: " + connectorName)
-		return NewConfigBasedAWSCredentialsProvider(awsConfig), nil
-	}
-	envCredentialsProvider := LoadPeerDBAWSEnvConfigProvider(connectorName)
-	if envCredentialsProvider != nil {
-		logger.Info("Received AWS credentials from PeerDB Env for connector: " + connectorName)
-		return envCredentialsProvider, nil
-	}
-
-	awsConfig, err := config.LoadDefaultConfig(ctx, func(options *config.LoadOptions) error {
-		options.CredentialsCacheOptions = func(options *aws.CredentialsCacheOptions) {
-			options.ExpiryWindow = time.Hour
-			options.ExpiryWindowJitterFrac = 0
-		}
-		return nil
-	})
-	if err != nil {
-		return nil, err
-	}
-	logger.Info("Received AWS credentials from SDK config for connector: " + connectorName)
-	return NewConfigBasedAWSCredentialsProvider(awsConfig), nil
-}
-
-const MaxAWSSessionNameLength = 63 // Docs mention 64 as limit, but always good to stay under
-
-func getAssumedRoleSessionName() string {
-	defaultSessionName := "peeraws"
-	if deployUid := internal.PeerDBDeploymentUID(); deployUid != "" {
-		defaultSessionName += "-" + deployUid
-	}
-	sessionName := internal.GetEnvString("PEERDB_AWS_ASSUMED_ROLE_SESSION_NAME", defaultSessionName)
-	if len(sessionName) > MaxAWSSessionNameLength {
-		sessionName = sessionName[:MaxAWSSessionNameLength-1]
-	}
-	return sessionName
-}
-
-func getChainedRoleSessionName() string {
-	defaultSessionName := "peerchain"
-	if deployUid := internal.PeerDBDeploymentUID(); deployUid != "" {
-		defaultSession
 ```
 
 
@@ -1896,440 +1628,349 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ca02276` (2026-12-15)
-**Commit Message**: PG-PG DDL replication (6/18): UI switch, capture script panel and docs (#5157)
+### Incident Patch 1: `3f49ed8b` (2026-12-15)
+**Commit Message**: PG-PG DDL replication (12/18): row-level security and policies (#5166)
 
-**Postgres → Postgres DDL replication, part 6 of 18.** UI and docs.
+**Postgres → Postgres DDL replication, part 12 of 18.** Row-level
+security and policies on mirrored tables (`plan_policy.go`, plus one
+`d.diffPolicies()` call in `tableDiff.diff` in `plan_table.go`).
 
 ### What
-- **UI switch.** A *Replicate DDL* switch for Postgres → Postgres
-mirrors (`cdc.tsx`, `helpers/cdc.ts`). It sets
-`postgresCdcConfig.replicateDdl` and is hidden for other source and
-destination pairs. When it's on, `processCDCConfig` in `handlers.ts`
-forces the Postgres type system and defaults
-`PEERDB_PG_AUTOMATED_SCHEMA_DUMP` to `true`. Replicated DDL recreates
-source types, and it needs the destination to start as a copy of the
-source schema.
-- **Capture script panel.** `ddlCaptureScript.tsx` fetches
-`/api/v1/peers/postgres/ddl_capture_script?peer_name=` (part 5) for the
-source peer. It shows:
-  - the psql command for the peer's user, with a copy button;
-  - a button that downloads the script as `peerdb_ddl_capture.sql`;
-  - the script itself;
-- what is installed now: not installed, an older version that the script
-replaces, the current version, or that PeerDB could not check.
+- **Policies** are created, dropped and renamed (`diffPolicies`, paired
+by OID then name). A policy whose command, roles, permissiveness or
+`USING`/`WITH CHECK` expressions change (`policyChanged`) is dropped and
+recreated, since the source's `ALTER POLICY` keeps the OID. Creates
+carry `OnlyIfMissing` and renames are guarded, so replays are
+idempotent.
+- **Roles:** `createPolicy` sets `RequiresRoles` to the policy's
+non-`public` roles, so the apply step skips the policy with a notice
+when the destination lacks one of them.
+- **Row-level security** is enabled and disabled (`diffRowSecurity`).
+`FORCE ROW LEVEL SECURITY` is reported as a notice but not applied,
+because it would subject PeerDB's own writes to the policies.
 
-A role that can create event triggers (a superuser, or your provider's
-administrator role such as rds_superuser) runs it with psql on the
-source befo
+### Review notes
+- A policy with a command outside `policyCommands` pages instead of
+being applied.
+- Policy expression text comes from the post snapshot as-is; it is valid
+on the destinat
 
-**File**: `.claude/CLAUDE.md` (modified, +1/-0)
+**File**: `flow/connectors/postgres/ddl/plan_policy.go` (added, +92/-0)
 ```diff
-@@ -8,6 +8,7 @@ See `docs/` for detailed architecture and design documents:
- 
- - `docs/peerdb-architecture.md` — Architecture overview: system components, connector matrix, data flows (CDC, QRep, snapshot), type system, configuration, and observability.
- - `docs/deep-dive-design-document.md` — Implementation-level deep dive: code-level details for each CDC connector, normalization engine, snapshot system, workflow orchestration, and known limitations.
-+- `flow/connectors/postgres/ddl/README.md` — Postgres → Postgres DDL replication: event-trigger capture, pull, segmented normalize, paging, and what it cannot see.
- - `docs/tricky-areas.md` — Tricky code areas: what to watch for in a PR and known traps. Read the matching section before changing or reviewing files under its paths.
- 
- ## Writing code
-```
-
-**File**: `docs/deep-dive-design-document.md` (modified, +5/-0)
-```diff
-@@ -142,6 +142,11 @@ When a DDL change occurs (e.g., `ALTER TABLE ADD COLUMN`), PostgreSQL sends a `R
- 
- Replica identity can change at runtime (e.g., `ALTER TABLE ... REPLICA IDENTITY FULL`), but the current code caches it on first read.
- 
-+**Postgres → Postgres mirrors with `postgres_cdc_config.replicate_ddl`** replace this detection with
-+event-trigger DDL capture, which covers renames, drops, type changes, constraints, indexes, types,
-+triggers, policies, grants and more. See `flow/connectors/postgres/ddl/README.md`. With it, RelationMessages only update
-+the tuple layout used for decoding.
+@@ -0,0 +1,92 @@
++package ddl
 +
- ### 1.6 Partitioned Table and Table Inheritance Support
- 
- For PostgreSQL partitioned tables, and for plain tables with inheritance children when
-```
-
-**File**: `docs/tricky-areas.md` (modified, +7/-0)
-```diff
-@@ -109,3 +109,10 @@ path when changing one of them.
-   When recovering from a missing destination column, do not silently stop replicating that column. Check whether
-   it still exists in the source and whether the mirror configuration includes it. Apply the same care to types,
-   nullability, and defaults, including their effect on existing rows.
-+- Postgres → Postgres mirrors with `replicate_ddl` take a different path (`flow/connectors/postgres/ddl/README.md`).
-+  - Normalize, not Sync, applies DDL, in the batch transaction between the rows around it.
-+  - The schema normalize merges with comes from `peerdb_ddl_table_schemas`, not from the catalog.
-+  - Pull emits no schema deltas.
++import (
++	"fmt"
++	"slices"
++	"strings"
++)
 +
-+  When changing raw-table, normalize-statement or batch code, keep normalize's DDL segment filter and the
-+  commit-point progress record consistent with it.
-```
-
-**File**: `flow/connectors/postgres/ddl/README.md` (modified, +3/-1)
-```diff
-@@ -48,7 +48,9 @@ DDL from it, by running the script with the command below.
-   (`flow/cmd/ddl_capture_script.go`) returns the script and its version and, for a saved peer, the
-   command quoted for a shell with the peer's user, and the version installed there now.
-   `POST /v1/peers/postgres/ddl_capture_check` runs the check mirror setup makes, for a peer that
--  need not be saved, so callers that create the peer with the mirror can check first.
-+  need not be saved, so callers that create the peer with the mirror can check first. The
-+  Replicate DDL switch in the mirror form shows the command, the script to copy or download, and
-+  what is installed.
- - **What it creates.** The `_peerdb_ddl` schema, with one `UNLOGGED` table, `SECURITY DEFINER`
-   functions and the event triggers. The peer's user gets only `USAGE` on the schema and `EXECUTE`
-   on `capture_version()` and `baseline()`. The trigger functions run as the role that installed
-```
-
-**File**: `ui/app/mirrors/create/cdc/cdc.tsx` (modified, +13/-0)
-```diff
-@@ -29,6 +29,7 @@ import {
-   MirrorSetting,
-   SOFT_DELETE_COLUMN_NAME,
- } from '../helpers/common';
-+import DDLCaptureScript from './ddlCaptureScript';
- import CDCField from './fields';
- import TablePicker from './tablemapping';
- 
-@@ -171,6 +172,13 @@ export default function CDCConfigForm({
-     return !isPostgresToPostgres && label.includes('type system');
-   };
- 
-+  const shouldHideReplicateDDL = (label: string) => {
-+    return (
-+      label === 'replicate ddl' &&
-+      !(isPostgresSource() && isPostgresDestination())
-+    );
-+  };
++func (d *tableDiff) polRef(name string) *ObjectRef { return subRef(KindPolicy, d.dest, name) }
 +
-   const shouldHideColumnName = (label: string) => {
-     return !isBigQueryDestination() && label.includes('column name');
-   };
-@@ -245,6 +253,7 @@ export default function CDCConfigForm({
-       shouldHideStagingPath(label),
-       shouldHideEventhubsSettings(label),
-       shouldHideTypeSystem(label),
-+      shouldHideReplicateDDL(label),
-       shouldHideColumnName(label),
-       shouldHideSoftDelete(label),
-       shoudlHideHardDelete(label),
-@@ -366,6 +375,10 @@ export default function CDCConfigForm({
-               )
-           )}
- 
-+        {mirrorConfig.postgresCdcConfig?.replicateDdl && (
-+          <DDLCaptureScript peerName={mirrorConfig.sourceName} />
-+        )}
++var policyCommands = map[string]string{"r": "SELECT", "a": "INSERT", "w": "UPDATE", "d": "DELETE", "*": "ALL"}
 +
-         <TablePicker
-           sourcePeerName={mirrorConfig.sourceName}
-           sourceType={sourceType}
-```
-
-**File**: `ui/app/mirrors/create/cdc/ddlCaptureScript.tsx` (added, +125/-0)
-```diff
-@@ -0,0 +1,125 @@
-+'use client';
-+import CopyButton from '@/components/CopyButton';
-+import { PostgresDDLCaptureScriptResponse } from '@/grpc_generated/route';
-+import { Button } from '@/lib/Button';
-+import { CodeSnippet } from '@/lib/CodeSnippet';
-+import { Label } from '@/lib/Label';
-+import { useState } from 'react';
-+
-+function installedStatus(res: PostgresDDLCaptureScriptResponse): string {
-+  if (res.installedVersion === undefined) {
-+    return 'PeerDB could not check what is installed on the source.';
-+  }
-+  if (res.installedVersion === 0) {
-+    return 'DDL capture is not installed on the source yet.';
-+  }
-+  if (res.installedVersion !== res.version) {
-+    return `DDL capture version ${res.installedVersion} is installed, and this PeerDB needs version ${res.version}. Run this script to replace it.`;
-+  }
-+  return `DDL capture version ${res.installedVersion} is installed.`;
++func policyChanged(a, b *Policy) bool {
++	return a.Permissive != b.Permissive || a.Cmd != b.Cmd || !slices.Equal(a.Roles, b.Roles) ||
++		!eqPtr(a.Using, b.Using) || !eqPtr(a.WithCheck, b.WithCheck)
 +}
 +
-+// The script must be saved under this name for the command the API returns.
-+const scriptFile = 'peerdb_ddl_capture.sql';
-+
-+function download(script: string) {
-+  const url = URL.createObjectURL(
-+    new Blob([script], { type: 'application/sql' })
-+  );
-+  const link = document.createElement('a');
-+  link.href = url;
-+  link.download = scriptFile;
-+  link.click();
-+  URL.revokeObjectURL(url);
++func (d *tableDiff) diffPolicies() {
++	all := func(*Policy) bool { return true }
++	ps := pairs(filterPtrs(d.pre.Policies, all), filterPtrs(d.post.Policies, all),
++		func(x *Policy) OID { return x.OID }, func(x *Policy) string { return x.Name })
++	for _, ab := range ps {
++		a, b := ab[0], ab[1]
++		switch {
++		case b == nil:
++			d.dropPolicy(a.Name)
++		case a == nil:
++			d.createPolicy(b)
++		case policyChanged(a, b):
++			// ALTER POLICY keeps the oid, so a changed body is recreated whatever the oid; the
++			// post expression text is valid on the destination, whose renames match the source's
++			d.dropPolicy(a.Name)
++			d.createPolicy(b)
++		case a.Name != b.Name:
++			d.guarded(phaseOther, d.polRef(a.Name), d.polRef(b.Name),
++				"ALTER POLICY "+qi(a.Name)+" ON "+d.dest+" RENAME TO "+qi(b.Name))
++		}
++	}
++	d.diffRowSecurity()
 +}
 +
-+// Shows the script to run on the source before the mirror is created: PeerDB never installs DDL
-+// capture itself.
-+export default function DDLCaptureScript({ peerName }: { peerName: string }) {
-+  const [res, setRes] = useState<PostgresDDLCaptureScriptResponse>();
-+  const [error, setError] = useState('');
-+  const [loading, setLoading] = useState(false);
++func (d *tableDiff) diffRowSecurity() {
++	pre, post := d.pre, d.post
++	if pre.RLS != post.RLS {
++		if post.RLS {
++			d.alter(phaseOther, "ENABLE ROW LEVEL SECURITY")
++		} else {
++			d.alter(phaseOther, "DISABLE ROW LEVEL SECURITY")
++		}
++	}
++	if !pre.RLSForced && post.RLSForced {
++		d.p.notice(post.QName, false,
++			"FORCE ROW LEVEL SECURITY is not applied to the destination table: it would subject PeerDB's own writes to the policies")
++	}
++}
 +
-+  const load = async () => {
-+    setLoading(true);
-+    setError('');
-+    try {
-+      const response = await fetch(
-+        `/api/v1/peers/postgres/ddl_capture_script?peer_name=${encodeURIComponent(peerName)}`,
-+        { cache: 'no-store' }
-+      );
-+      const body = await response.json();
-+      if (!response.ok) {
-+        setError(body.message ?? 'Could not load the DDL capture script.');
-+        return;
-+      }
-+      setRes(body as PostgresDDLCaptureScriptResponse);
-+    } catch (err) {
-+      setError(err instanceof Error ? err.message : String(err));
-+    } finally {
-+      setLoading(false);
-+    }
-+  };
++func (d *tableDiff) dropPolicy(name string) {
++	d.emit(phaseDrop, Statement{SQL: "DROP POLICY IF EXISTS " + qi(name) + " ON " + d.dest})
++}
 +
-+  return (
-+    <div style={{ marginTop: '1rem', marginBottom: '1rem' }}>
-+      <Label as='label' style={{ fontSize: 14 }}>
-+        Before creating the mirror, a role that can create event triggers (a
-+        superuser, or your provider&apos;s administrator role such as
-+        rds_superuser) must run this script on the source database with psql.
-+        PeerDB does not install DDL capture itself, and then replicates DDL as
-+        the source peer&apos;s user.
-+      </Label>
-+      {!res && (
-+        <Button
-+          onClick={load}
-+          disabled={loading}
-+          style={{ marginTop: '0.5rem', width: 'fit-content' }}
-+        >
-+          {loading ? 'Loading…' : 'Show DDL capture script'}
-+        </Button>
-+      )}
-+      {error && (
-+        <Label as='label' style={{ color: 'red', fontSize: 14 }}>
-+          {error}
-+        </Label>
-+      )}
-+      {res && (
-+        <div style={{ marginTop: '0.5rem' }}>
-+          <Label as='label' style={{ fontSize: 14 }}>
-+            {installedStatus(res)}
-+          </Label>
-+          <Label as='label' style={{ fontSize: 14 }}>
-+            Save the script as {scriptFile} and run this command where you saved
-+            it, with psql connected to the source database (add -h, -p, -d and
-+            -U, or set PGHOST and the like):
-+          </Label>
-+          <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-+            <CodeSnippet
-+              value={res.command}
-+              readOnly
-+              rows={1}
-+              style={{ width: '100%', fontFamily: 'monospace', fontSize: 12 }}
-+            />
-+            <CopyButton text={res.command} />
-+          </div>
-+          <Button
-+            onClick={() => download(res.script)}
-+            style={{ marginTop: '0.5rem', width: 'fit-content' }}
-+          >
-+            Download {scriptFile}
-+          </Button>
-+          <div style={{ display: 'flex', alignItems: 'flex-start' }}>
-+            <CodeSnippet
-+              value={res.script}
-+              readOnly
-+              rows={12}
-+              style={{ width: '100%', fontFamily: 'monospace', fontSize: 12 }}
-+            />
-+            <CopyButton text={res.script} />
-+          </div>
-+        </div>
-+      )}
-+    </div>
-+  );
++func (d *tableDiff) createPolicy(x *Policy) {
++	kind := "PERMISSIVE"
++	if !x.Permissive {
++		kind = "RESTRICTIVE"
++	}
++	cmd, ok := policyCommands[x.Cmd]
++	if !ok {
++		d.page("policy %s has unknown command %q; not applied", x.Name, x.Cmd)
++		return
++	}
++	var roles, required []string
++	for _, r := range x.Roles {
++		if r == "public" {
++			roles = append(roles, "PUBLIC")
++		} else {
++			roles = append(roles, qi(r))
++			required = append(required, r)
++		}
++	}
++	if len(roles) == 0 {
++		roles = []string{"PUBLIC"}
++	}
++	var b strings.Builder
++	fmt.Fprintf(&b, "CREATE POLICY %s ON %s AS %s FOR %s TO %s", qi(x.Name), d.dest, kind, cmd, strings.Join(roles, ", "))
++	if x.Using != nil {
++		fmt.Fprintf(&b, " USING (%s)", *x.Using)
++	}
++	if x.WithCheck != nil {
++		fmt.Fprintf(&b, " WITH CHECK (%s)", *x.WithCheck)
++	}
++	d.emit(phaseOther, Statement{SQL: b.String(), OnlyIfMissing: d.polRef(x.Name), RequiresRoles: required})
 +}
 ```
 
-**File**: `ui/app/mirrors/create/handlers.ts` (modified, +6/-0)
+**File**: `flow/connectors/postgres/ddl/plan_policy_test.go` (added, +60/-0)
 ```diff
-@@ -333,6 +333,12 @@ function processCDCConfig(a: CDCConfig): FlowConnectionConfigs {
-   if (a.envString) {
-     a.env = JSON.parse(a.envString);
-   }
-+  if (a.postgresCdcConfig?.replicateDdl) {
-+    // replicated DDL recreates source types on the destination, and needs the destination to
-+    // start as a copy of the source schema
-+    a.system = TypeSystem.PG;
-+    a.env = { PEERDB_PG_AUTOMATED_SCHEMA_DUMP: 'true', ...a.env };
-+  }
-   return a as FlowConnectionConfigs;
+@@ -0,0 +1,60 @@
++package ddl
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++func TestPlanPolicies(t *testing.T) {
++	pre := table(col(1, "a", "int"))
++	pre.Policies = []Policy{
++		{OID: 10, Name: "p_change", Cmd: "r", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
++		{OID: 11, Name: "p_drop", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
++		{OID: 12, Name: "p_rename", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
++	}
++	post := table(col(1, "a", "int"))
++	post.Policies = []Policy{
++		{OID: 10, Name: "p_change", Cmd: "w", Roles: []string{"bob", "public"}, Using: ptr("(a > 0)"), WithCheck: ptr("(a < 9)")},
++		{OID: 12, Name: "p_renamed", Cmd: "*", Roles: []string{"public"}, Using: ptr("true"), Permissive: true},
++		{OID: 13, Name: "p_new", Cmd: "a", Roles: []string{"carol"}, WithCheck: ptr("true"), Permissive: true},
++	}
++	plan := planDiff(t, pre, post)
++	require.Equal(t, []string{
++		`DROP POLICY IF EXISTS "p_change" ON "dst"."T1"`,
++		`DROP POLICY IF EXISTS "p_drop" ON "dst"."T1"`,
++		`CREATE POLICY "p_change" ON "dst"."T1" AS RESTRICTIVE FOR UPDATE TO "bob", PUBLIC USING ((a > 0)) WITH CHECK ((a < 9))`,
++		`CREATE POLICY "p_new" ON "dst"."T1" AS PERMISSIVE FOR INSERT TO "carol" WITH CHECK (true)`,
++		`ALTER POLICY "p_rename" ON "dst"."T1" RENAME TO "p_renamed"`,
++	}, sqls(plan))
++	var roles [][]string
++	for _, st := range plan.Statements {
++		if st.RequiresRoles != nil {
++			roles = append(roles, st.RequiresRoles)
++		}
++	}
++	require.Equal(t, [][]string{{"bob"}, {"carol"}}, roles)
++}
++
++func TestPlanPolicyRolesSplit(t *testing.T) {
++	pre := table(col(1, "a", "int"))
++	pre.Policies = []Policy{{OID: 10, Name: "p", Cmd: "r", Roles: []string{"a b"}, Using: ptr("true"), Permissive: true}}
++	post := table(col(1, "a", "int"))
++	post.Policies = []Policy{{OID: 10, Name: "p", Cmd: "r", Roles: []string{"a", "b"}, Using: ptr("true"), Permissive: true}}
++	require.Equal(t, []string{
++		`DROP POLICY IF EXISTS "p" ON "dst"."T1"`,
++		`CREATE POLICY "p" ON "dst"."T1" AS PERMISSIVE FOR SELECT TO "a", "b" USING (true)`,
++	}, sqls(planDiff(t, pre, post)))
++}
++
++func TestPlanRowSecurity(t *testing.T) {
++	post := table(col(1, "a", "int"))
++	post.RLS, post.RLSForced = true, true
++	plan := planDiff(t, table(col(1, "a", "int")), post)
++	require.Equal(t, []string{`ALTER TABLE "dst"."T1" ENABLE ROW LEVEL SECURITY`}, sqls(plan))
++	require.Equal(t, []string{"FORCE ROW LEVEL SECURITY is not applied to the destination table: " +
++		"it would subject PeerDB's own writes to the policies"}, infos(plan))
++
++	plan = planDiff(t, post, table(col(1, "a", "int")))
++	require.Equal(t, []string{`ALTER TABLE "dst"."T1" DISABLE ROW LEVEL SECURITY`}, sqls(plan))
++}
+```
+
+**File**: `flow/connectors/postgres/ddl/plan_table.go` (modified, +1/-0)
+```diff
+@@ -161,6 +161,7 @@ func (d *tableDiff) diff() {
+ 	d.diffConstraints()
+ 	d.diffIndexes()
+ 	d.diffTriggers()
++	d.diffPolicies()
+ 	d.diffChildren()
  }
  
 ```
 
-**File**: `ui/app/mirrors/create/helpers/cdc.ts` (modified, +12/-0)
+**File**: `flow/e2e/postgres_postgres/ddl_scenarios_test.go` (modified, +17/-0)
 ```diff
-@@ -289,6 +289,18 @@ export const cdcSettings: MirrorSetting[] = [
-     tips: 'Associate PeerDB script with this mirror.',
-     advanced: AdvancedSettingType.ALL,
+@@ -235,3 +235,20 @@ func (s PeerFlowE2ETestSuitePG) Test_DDL_Replication_Triggers() {
+ 	require.Contains(s.t, dst, "t2_fill BEFORE INSERT OR UPDATE ON ")
+ 	require.NotContains(s.t, dst, "t2_gone")
+ }
++
++// Row-level security and policies on mirrored tables are replicated.
++func (s PeerFlowE2ETestSuitePG) Test_DDL_Replication_Policies() {
++	dst := s.runScenario("policies", nil,
++		"ALTER TABLE S.t1 ENABLE ROW LEVEL SECURITY",
++		"CREATE POLICY readers ON S.t1 FOR SELECT USING (b > 0)",
++		"CREATE POLICY writers ON S.t1 AS RESTRICTIVE FOR INSERT WITH CHECK (a IS NOT NULL)",
++		"ALTER POLICY readers ON S.t1 RENAME TO all_readers",
++		"ALTER POLICY all_readers ON S.t1 USING (b > 1)",
++		"CREATE POLICY gone ON S.t2 USING (true)",
++		"DROP POLICY gone ON S.t2",
++		"INSERT INTO S.t1 (id, a) VALUES (1000, 'x')",
++	)
++	require.Contains(s.t, dst, "policy t1.all_readers SELECT (b > 1)")
++	require.Contains(s.t, dst, "table t1 rls=t")
++	require.NotContains(s.t, dst, "policy t2.gone")
++}
+```
+
+---
+
+### Incident Patch 2: `d3193168` (2026-12-16)
+**Commit Message**: Classify MongoDB ping write timeout as recoverable (#5244)
+
+The MongoDB source ping can fail with `unable to write wire message to
+network ... write: connection timed out` when a pooled connection has
+gone dead. The driver reports it as a code 0 `CommandError`, so it fell
+through to `OTHER`.
+
+Classify it as `ErrorRetryRecoverable`, like the read-side `incomplete
+read of message header` in #4571. The driver closes the failed
+connection, so the retry runs on a new one.
+
+Resolves DBI-1459
+
+**File**: `flow/alerting/classifier.go` (modified, +7/-0)
+```diff
+@@ -48,6 +48,7 @@ const (
+ 	MongoShutdownInProgress              = "(ShutdownInProgress)"
+ 	MongoInterruptedDueToReplStateChange = "(InterruptedDueToReplStateChange) operation was interrupted"
+ 	MongoIncompleteReadOfMessageHeader   = "incomplete read of message header"
++	MongoUnableToWriteWireMessage        = "unable to write wire message to network"
+ 	MongoTLSInvalidServerCertSignature   = "tls: invalid signature by the server certificate"
+ 	MongoInvalidResumeToken              = "Invalid resume token"
+ 	MongoTooManyCursorsOpened            = "Cannot open a new cursor since too many cursors are already opened"
+@@ -1035,6 +1036,12 @@ func GetErrorClass(ctx context.Context, err error) (ErrorClass, ErrorInfo) {
+ 			return ErrorRetryRecoverable, mongoErrorInfo
+ 		}
+ 
++		// The driver closes a connection whose socket write failed, so the retry runs on a new one.
++		// https://github.com/mongodb/mongo-go-driver/blob/v2.10.1/x/mongo/driver/topology/connection.go#L420-L429
++		if mongoCmdErr.HasErrorMessage(MongoUnableToWriteWireMessage) {
++			return ErrorRetryRecoverable, mongoErrorInfo
++		}
++
+ 		// this often happens on Mongo Atlas as part of maintenance and should recover
+ 		// (ShutdownInProgress code should be 91, but we have observed 0 in the past, so string match to be safe)
+ 		// The message differs between mongod and mongos, so only the code name is matched.
+```
+
+**File**: `flow/alerting/classifier_test.go` (modified, +29/-0)
+```diff
+@@ -1392,6 +1392,35 @@ func TestMongosShutdownInProgressDuringHandshakeShouldBeIgnored(t *testing.T) {
+ 	}, errInfo, "Unexpected error info")
+ }
+ 
++func TestMongoPingWriteTimeoutShouldBeRecoverable(t *testing.T) {
++	connErr := topology.ConnectionError{
++		ConnectionID: "newcomer-shard-00-01.hilcj.mongodb.net:27017[-9]",
++		Wrapped: fmt.Errorf("%w: client timed out waiting for server response: "+
++			"write tcp 192.0.2.78:60758->198.51.100.212:27017: write: connection timed out", context.DeadlineExceeded),
++	}
++	// the driver wraps network errors without a code and copies the connection error text into the message
++	networkErr := driver.Error{
++		//nolint:lll // production error text
++		Message: "connection(newcomer-shard-00-01.hilcj.mongodb.net:27017[-9]) unable to write wire message to network: context deadline exceeded: client timed out waiting for server response: write tcp 192.0.2.78:60758->198.51.100.212:27017: write: connection timed out",
++		Labels:  []string{driver.NetworkError},
++		Wrapped: connErr,
++	}
++	cmdErr := mongo.CommandError{
++		Code:    networkErr.Code,
++		Message: networkErr.Message,
++		Labels:  networkErr.Labels,
++		Name:    networkErr.Name,
++		Wrapped: networkErr,
++	}
++	err := fmt.Errorf("connection to source down: %w", fmt.Errorf("failed to ping MongoDB: %w", cmdErr))
++	errorClass, errInfo := GetErrorClass(t.Context(), err)
++	require.Equal(t, ErrorRetryRecoverable, errorClass, "Unexpected error class")
++	require.Equal(t, ErrorInfo{
++		Source: ErrorSourceMongoDB,
++		Code:   "0",
++	}, errInfo, "Unexpected error info")
++}
++
+ func TestMongoPoolErrorShouldBeRecoverable(t *testing.T) {
+ 	//nolint:lll
+ 	err := fmt.Errorf("change stream error: connection pool for abc.123.mongodb.net:27017 was cleared because another operation failed with: (InterruptedDueToReplStateChange) operation was interrupted")
+```
+
+---
+
+### Incident Patch 3: `a5998d54` (2026-12-16)
+**Commit Message**: Disable Next.js AGENTS.md generation in UI (#5234)
+
+Since Next 16.5, `next dev` writes and restores `ui/AGENTS.md` with
+agent instructions on every start, leaving an untracked file in the
+tree. Turn off both generated blocks via `agentRules: false` and
+`experimental.agentUpgrade: false`.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `ui/next.config.js` (modified, +4/-0)
+```diff
+@@ -17,6 +17,10 @@ const nextConfig = {
+   images: {
+     unoptimized: true,
    },
-+  {
-+    label: 'Replicate DDL',
-+    stateHandler: (value, setter) =>
-+      setter((curr: CDCConfig): CDCConfig => ({
-+        ...curr,
-+        postgresCdcConfig: value === true ? { replicateDdl: true } : undefined,
-+      })),
-+    type: 'switch',
-+    default: false,
-+    tips: "Replicate schema changes (columns, indexes, constraints, types, triggers, policies and more) from the source with event triggers. Needs Postgres 14+, and a role that can create event triggers (a superuser, or your provider's administrator role such as rds_superuser) to run the DDL capture script with psql on the source before the mirror is created. Uses the Postgres type system and copies the source schema to the destination when the mirror is created.",
-+    advanced: AdvancedSettingType.ALL,
++  agentRules: false,
++  experimental: {
++    agentUpgrade: false,
 +  },
-   {
-     label: 'Use Postgres type system',
-     stateHandler: (value, setter) =>
-```
-
----
-
-### Incident Patch 2: `0c7da932` (2026-12-15)
-**Commit Message**: Update temporalio/ui Docker tag to v2.59.0 (#5228)
-
-This PR contains the following updates:
-
-| Package | Update | Change | Pending |
-|---|---|---|---|
-| [temporalio/ui](https://redirect.github.com/temporalio/ui-server) |
-minor | `2.58.1` → `2.59.0` | `2.60.1` (+1) |
-
-Part of https://linear.app/clickhouse/issue/DBI-1390
-
----
-
-### Release Notes
-
-<details>
-<summary>temporalio/ui-server (temporalio/ui)</summary>
-
-###
-[`v2.59.0`](https://redirect.github.com/temporalio/ui-server/releases/tag/v2.59.0)
-
-[Compare
-Source](https://redirect.github.com/temporalio/ui-server/compare/v2.58.1...v2.59.0)
-
-Release synced from
-[ui@v2.59.0](https://redirect.github.com/temporalio/ui/releases/tag/v2.59.0)
-
-**Full Changelog**:
-<https://github.com/temporalio/ui-server/compare/v2.58.1...v2.59.0>
-
-</details>
-
----
-
-### Configuration
-
-📅 **Schedule**: (in timezone Etc/UTC)
-
-- Branch creation
-  - "after 5pm on monday"
-- Automerge
-  - At any time (no schedule defined)
-
-🚦 **Automerge**: Enabled.
-
-♻ **Rebasing**: Whenever PR is behind base branch, or you tick the
-rebase/retry checkbox.
-
-🔕 **Ignore**: Close this PR and you won't be reminded about this update
-again.
-
----
-
-- [ ] <!-- rebase-check -->If you want to 
-
-**File**: `docker-compose-dev.yml` (modified, +1/-1)
-```diff
-@@ -143,7 +143,7 @@ services:
-       - TEMPORAL_ADDRESS=temporal:7233
-       - TEMPORAL_CORS_ORIGINS=http://localhost:3030
-       - TEMPORAL_CSRF_COOKIE_INSECURE=true
--    image: temporalio/ui:2.58.1@sha256:ac3c13eddb4547d830991bb5eee93a5d97140134522b7297fdb2be1fe25ef925
-+    image: temporalio/ui:2.59.0@sha256:ab8e1e9a4e7b06a297dc25f6eff131a5a1b83338d7e88341bd25f5e9ef10db89
-     ports:
-       - *temporal-ui-port
+ };
  
-```
-
-**File**: `docker-compose.yml` (modified, +1/-1)
-```diff
-@@ -108,7 +108,7 @@ services:
-       - TEMPORAL_ADDRESS=temporal:7233
-       - TEMPORAL_CORS_ORIGINS=http://localhost:3000
-       - TEMPORAL_CSRF_COOKIE_INSECURE=true
--    image: temporalio/ui:2.58.1@sha256:ac3c13eddb4547d830991bb5eee93a5d97140134522b7297fdb2be1fe25ef925
-+    image: temporalio/ui:2.59.0@sha256:ab8e1e9a4e7b06a297dc25f6eff131a5a1b83338d7e88341bd25f5e9ef10db89
-     ports:
-       - 8085:8080
- 
-```
-
----
-
-### Incident Patch 3: `5c9b4e7c` (2026-12-15)
-**Commit Message**: Skip BigQuery destination e2e suites (#5236)
-
-**File**: `flow/e2e/postgres_other/bigquery_test.go` (modified, +1/-8)
-```diff
-@@ -5,7 +5,6 @@ package postgres_other
- import (
- 	"errors"
- 	"fmt"
--	"os"
- 	"testing"
- 	"time"
- 
-@@ -21,13 +20,7 @@ import (
- )
- 
- func TestPeerFlowE2ETestSuiteBQ(t *testing.T) {
--	// NOTE: `CI_PG_VERSION` is not longer used. All combinations run these tests now.
--	// If this is a problem, use `string.Contains(os.Getenv("CI_PG_VERSION"), "17")` to
--	// limit to one combination in CI.
--	if val, ok := os.LookupEnv("CI_PG_VERSION"); ok && val != "17" {
--		t.Skip("Only running in PG17 to reduce flakiness from high concurrency")
--	}
--
-+	t.Skip("BigQuery queries queue for minutes under CI concurrency, making this suite time out")
- 	e2eshared.RunSuite(t, SetupBigquerySuite)
- }
- 
-```
-
-**File**: `flow/e2e/postgres_other/generic_test.go` (modified, +1/-0)
-```diff
-@@ -15,5 +15,6 @@ func TestGenericSF(t *testing.T) {
- }
- 
- func TestGenericBQ(t *testing.T) {
-+	t.Skip("BigQuery queries queue for minutes under CI concurrency, making this suite time out")
- 	e2eshared.RunSuite(t, e2e.SetupGenericSuite(SetupBigquerySuite))
- }
+ module.exports = nextConfig;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5244** (2026-12-16): Classify MongoDB ping write timeout as recoverable (@gheorghepucea)
+- **PR #5242** (2026-12-16): bump timestamp to reduce flaky test (@jgao54)
 - **PR #5238** (2026-12-15): Classify DocumentDB code 36 Connection closed as recoverable (@ilidemi)
 - **PR #5237** (2026-12-15): PG-PG DDL replication: raw table flag, capture install helper, truncate file owners (@iskakaushik)
 - **PR #5236** (2026-12-15): Skip BigQuery destination e2e suites (@dtunikov)
-- **PR #5233** (2026-12-15): Skip pending query CDC batches of resynced tables (@dtunikov)
-- **PR #5232** (2026-12-15): Add e2e test for table add, remove and resync in one update (@dtunikov)
-- **PR #5229** (2026-12-15): e2e: cut BigQuery query load from test polling (@ilidemi)
+- **PR #5234** (2026-12-16): Disable Next.js AGENTS.md generation in UI (@dtunikov)
 
 ---
 
@@ -2349,21 +1990,56 @@ again.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG-PG DDL replication (6/18): UI switch, capture script panel and docs
+## X. PG-PG DDL replication (12/18): row-level security and policies
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/ddl/plan_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ca02276`: PG-PG DDL replication (6/18): UI switch, capture script panel and docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3f49ed8b`: PG-PG DDL replication (12/18): row-level security and policies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/ddl/plan_policy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- `flow/connectors/postgres/ddl/README.md` — Postgres → Postgres DDL replication: event-trigger capture, pull, segmented normalize, paging, and what it cannot see.
+package ddl
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
+func (d *tableDiff) polRef(name string) *ObjectRef { return subRef(KindPolicy, d.dest, name) }
+
+var policyCommands = map[string]string{"r": "SELECT", "a": "INSERT", "w": "UPDATE", "d": "DELETE", "*": "ALL"}
+
+func policyChanged(a, b *Policy) bool {
+	return a.Permissive != b.Permissive || a.Cmd != b.Cmd || !slices.Equal(a.Roles, b.Roles) ||
+		!eqPtr(a.Using, b.Using) || !eqPtr(a.WithCheck, b.WithCheck)
+}
+
+func (d *tableDiff) diffPolicies() {
+	all := func(*Policy) bool { return true }
+	ps := pairs(filterPtrs(d.pre.Policies, all), filterPtrs(d.post.Policies, all),
+		func(x *Policy) OID { return x.OID }, func(x *Policy) string { return x.Name })
+	for _, ab := range ps {
+		a, b := ab[0], ab[1]
+		switch {
+		case b == nil:
+			d.dropPolicy(a.Name)
+		case a == nil:
+			d.createPolicy(b)
+		case policyChanged(a, b):
+			// ALTER POLICY keeps the oid, so a changed body is recreated whatever the oid; the
+			// post expression text is valid on the destination, whose renames match the source's
+			d.dropPolicy(a.Name)
+			d.createPolicy(b)
+		case a.Name != b.Name:
+			d.guarded(phaseOther, d.polRef(a.Name), d.polRef(b.Name),
+				"ALTER POLICY "+qi(a.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2373,4 +2049,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ca02276` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3f49ed8b` are properly handled with clean fallback behavior.
