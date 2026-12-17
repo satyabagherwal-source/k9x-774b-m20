@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T19:13:58.758Z",
+  "updated_at": "2026-12-17T19:30:22.759Z",
   "stats": {
-    "total_discovered": 19785,
-    "approved_pending_harvest": 18823,
+    "total_discovered": 19789,
+    "approved_pending_harvest": 18827,
     "harvested_count": 0,
     "rejected_count": 962,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18780,
+      "COMMUNITY_AND_EXPERT": 18784,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -428566,6 +428566,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
         "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-83C8CDC37617": {
+      "id": "SRC-83C8CDC37617",
+      "url": "https://ampcode.com/threads/T-01a283c1-22d5-716b-9828-7005dabe059c",
+      "title": "https://ampcode.com/threads/T-01a283c1-22d5-716b-9828-7005dabe059c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T19:30:22.270Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-809BD92A4802": {
+      "id": "SRC-809BD92A4802",
+      "url": "https://control.example/",
+      "title": "https://control.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T19:30:22.439Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-034D06CBFA97": {
+      "id": "SRC-034D06CBFA97",
+      "url": "https://ampcode.com/threads/T-01a28317-f893-7390-93f8-5ac5df1a7998",
+      "title": "https://ampcode.com/threads/T-01a28317-f893-7390-93f8-5ac5df1a7998",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T19:30:22.605Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
+      }
+    },
+    "SRC-7576E2074F60": {
+      "id": "SRC-7576E2074F60",
+      "url": "https://ampcode.com/threads/T-01a28449-449f-704d-ac6a-81f107c1c9e3",
+      "title": "https://ampcode.com/threads/T-01a28449-449f-704d-ac6a-81f107c1c9e3",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T19:30:22.759Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tuist-tuist-learnings.md",
+        "fileName": "tuist-tuist-learnings.md"
       }
     }
   }

@@ -4,22 +4,22 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "0075e7df",
+  "source_version": "b1d8c1b8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T12:50:49.656Z",
+  "timestamp": "2026-12-17T19:30:18.412Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `0075e7df`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T12:50:49.656Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b1d8c1b8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T19:30:18.412Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `0075e7df`)
+- **Target Repository**: `yugabyte/yugabyte-db` (Commit: `b1d8c1b8`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T12:50:47.615Z  
+> **Harvest Timestamp**: 2026-12-17T19:30:16.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10697 stars
+- **Stars / Engagement**: 10699 stars
 
 ---
 
@@ -2254,14 +2254,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41091** (2026-12-16): **[PLAT-24365] YBA: Allow entering the GCS federated IAM audience directly**
-  *Symptoms*: ## Summary  The GCS card under "Access to other clouds" only offered a credential configuration file upload, although the file is read in the browser solely to extract the audience and only the audience is sent to YBA (and is all the API requires). Unlike the S3 card, users who already had the audience (API-created or copied provider) had to re-download the file.  - Add an Audience input to the GCS card, prefilled from the saved provider; the file upload stays as an optional way to fill it in. - Validation now says "Audience is required." instead of asking for a file. - A bad or removed file no longer clobbers a typed audience; added a "Remove file" button.  UI only; the API payload is unchanged. Not changed (per ticket, needs a team decision): the browser-only `service_account_impersonation_url` check on uploaded files, and the placeholder setup-guide link.  ## Upgrade/Rollback safety  UI-only change, no API, schema or payload changes; safe to upgrade and roll back.  ## Test plan  - [x] `npx vitest run CrossCloudFederatedIamFields` (16 tests pass, including new typed-audience and required-audience cases) - [x] `prettier --check` on changed files 
-  **Post-Mortem & Fix Analysis**:
-  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/41091) <!-- Reviewable:end --> 
-  > Closing: UI changes are handled by the UI team; PLAT-24365 is being reassigned.
+- **Issue #41217** (2026-12-17): **[BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports**
+  *Symptoms*: ## Summary  Backport to 2025.2 of PLAT-20411's node-transport quoting and YSQL redaction change (4a983962555, with its follow-up 5f005849a89), of PLAT-23809, which fixes a password case its new redaction pattern missed, and of the two changes it builds on that 2025.2 lacks: PLAT-23438 and the `NodeAgentClient` part of PLAT-20718. Each is its own commit here for review; the PR squash-merges. The same PLAT-20411 and PLAT-23809 commits are in #41215 for 2026.1.  **PLAT-23438** (D59879). With YSQL auth on, the health check and `NodeUniverseManager.runYsqlBatchCommands` connect over the postgres Unix socket, and found its directory with a lookup that ignores the port: the first (or newest) match of `<tmp_dir>/.yb.*/.s.PGSQL.*`. Stopping a tserver SIGKILLs postgres, so its socket file is left behind, and if the YSQL port then changes, the stale directory can win the lookup and the health check fails on a healthy DB. Both YBA lookups now match only `.yb.*/.s.PGSQL.<port>`, where `<port>` is the port passed to `-p` (the internal YSQL port when connection pooling is on). They search `<tmp_dir>` and `/tmp`, newest first: - `/tmp` covers postgres's fallback when tmp_dir is longer than 60 chars. The old lookup missed that case. - Matching the socket file, not the directory name, also covers the portless `.yb.<hash>` layout used by older DBs. - Nothing that works today is rejected: `ysqlsh -h D -p P` always opens `D/.s.PGSQL.P`, so a directory without that file never worked.  node_health.
 
-- **Issue #41086** (2026-12-16): **[BACKPORT 2026.1][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955)**
-  *Symptoms*: Fixes #40954.  ## Bug  Take a `ybthin_read_async` read request (one RPC) with two read ops, A and B, each reading a key range. An op returns at most its row limit per reply; if rows remain, the reply carries a paging state that the caller sends back to read the rest. The request carries no read time, and both ops are served by the same tablet:  - The tserver picks no request-wide read time for a single-tablet request, so the tablet picks its own, say 100, and reads both ops at it. - A reads to the end of the tablet. Its paging state in the reply points at the next tablet and has **no** read time (`Tablet::CreatePagingStateForRead`). - B stops at its row limit inside the tablet. Its paging state in the reply has read time **100**.  Before returning the reply to the caller, `FinishRead` (in the thin client) adds a header to each op's paging state, holding the read time that op's next read must use. It took that time from the paging states it had processed *so far*. A was processed first, before any read time had been seen, so its header got **0**, and B's got **100**. The caller then sends both paging states back, in a new request, to read the rest of each op, and `ybthin_read_async` rejects it because the two headers have different read times:  ``` YBTHIN_INVALID: all continuation ops in a batch must share the paging session ```  Restarting the read sends the same ops to the same tablet, so it fails the same way every time.  This happens only when a request without a read time
+- **Issue #41186** (2026-12-17): **[BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526)**
+  *Symptoms*: Summary: #### Backport Description - `src/yb/cdc/cdc_state_table.cc` (`CDCStateTable::WriteEntries`): 2026.2 still declares `Synchronizer sync;` on the stack, where master uses a `std::shared_ptr<Synchronizer>`. Kept the 2026.2 form and passed the new `data_entry_conditions` argument to `WriteEntriesAsync`.  #### Original Description  ##### Code changes summary  `pg_replication_slots.active_pid` could show 0 while a consumer was streaming the slot.  Problem:  With the slot lock on, a consumer's slot lock is released before its VirtualWAL is destroyed: - On a clean exit, the walsender releases the lock and then calls `DestroyVirtualWALForCDC`. - When the PG backend dies, `SessionRegistryBase::CleanupSessions` frees the lock in `StartShutdown`, and only afterwards `SessionsRemoved` calls `DestroyVirtualWALBatchForCDC`.  In that gap the next consumer can take the slot, and `InitVirtualWALForCDC` writes its pid to `active_pid` in the slot's cdc_state entry. The old VirtualWAL's destroy then ran `PersistActivePidInSlotEntry(stream_id, 0)`, which reset `active_pid` to 0 whichever VirtualWAL had set it. It also erased `stream_to_session_[stream_id]`, which now pointed to the new session, so `GetLagMetrics` could no longer find the VirtualWAL that was streaming the slot.  Solution:  A destroy now clears only what its own VirtualWAL set. - Each `CDCSDKVirtualWAL` gets a random instance id (UUID). `PersistActivePidInSlotEntry` writes it as `vwal_instance_id` next to `active_pid` in the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2278,1112 +2275,194 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fdac1dd3` (2026-12-16)
-**Commit Message**: [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predicate or expressions (#40262)
+### Incident Patch 1: `094b5787` (2026-12-17)
+**Commit Message**: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls (#40456)
 
 ## Summary
 
-Fixes #35808.
+The `YSqlAsyncWriteLongLeaseTest` fixture set `leader_failure_max_missed_heartbeat_periods=100` and `quick_leader_election_on_create=true` before the cluster started. When a first election split the vote, a transaction-status tablet or the test's tablet then went without a leader for 50-100s.
+That caused CSI's 60s LISTEN/NOTIFY bootstrap timeout and the "no single leader for `tbl1`" failure. It also caused the stepdown timeout: the protege had lost an election while the followers were paused, so it rejected the stepdown.
+The fixture no longer sets either flag. Instead, the test sets `TEST_skip_election_when_fail_detected` from `PauseFollowers` until the stepdown completes, which still keeps the paused followers from starting elections.
 
-CREATE INDEX crashes the backend during the build scan when the index
-predicate or an index expression references the whole row, for example
-`CREATE INDEX ON t (k) WHERE t IS NOT NULL`. Debug builds fail
-`Assert(attnum > 0)` in `ybcBuildScanPlanForIndexBuild`; release builds
-read before the start of the tuple descriptor. The crash leaves the
-index invalid.
+The same raise of `leader_failure_max_missed_heartbeat_periods` to 100 now happens only after leaders exist in three other places:
+- **`YSqlAsyncWriteSplitTest`:** it was set in `SetTestFlags`, before the cluster started, so it also delayed the in-process masters' first sys catalog election. It now runs at the end
 
-The index-build column projection (95e47f1c055, on by default through
-`yb_enable_index_backfill_scan_optimization`) turns every attno the
-index's keys, expressions and predicate reference into a scan target,
-and assumes each one is a user column. A whole-row reference is attno 0.
-PostgreSQL allows it in index predicates and expressions, and
-`DefineIndex` doesn't reject it. With the optimization off, the build
-reads whole rows and isn't affected.
-
-The fix maps attno 0 to a whole-row Var (varattno 0, the relation's row
-type). `ybcBuildRequiredAttrs` already expands such a target to every
-non-dropped column, as it does for a planner-built scan that selects the
-whole row, so the build fetches the f
-
-**File**: `src/postgres/src/backend/access/yb_scan/yb_scan_core.c` (modified, +38/-20)
+**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +25/-10)
 ```diff
-@@ -4024,27 +4024,45 @@ ybcBuildScanPlanForIndexBuild(Relation relation, IndexInfo *indexInfo)
- 		TargetEntry *tle;
- 		Form_pg_attribute attr;
+@@ -55,7 +55,6 @@ DECLARE_bool(TEST_skip_election_when_fail_detected);
+ DECLARE_bool(enable_load_balancing);
+ DECLARE_bool(enable_object_locking_for_table_locks);
+ DECLARE_bool(flush_rocksdb_on_shutdown);
+-DECLARE_bool(quick_leader_election_on_create);
+ DECLARE_bool(ysql_enable_packed_row);
+ DECLARE_bool(use_create_table_leader_hint);
+ DECLARE_bool(yb_enable_read_committed_isolation);
+@@ -117,15 +116,17 @@ class YSqlAsyncWriteTest : public pgwrapper::PgMiniTestBase {
  
--		/*
--		 * Only non-system columns should be in required_attrs. ybctid is
--		 * handled separately above, and other system columns cannot be indexed.
--		 */
--		Assert(attnum > 0);
-+		if (attnum == InvalidAttrNumber)
-+		{
-+			/*
-+			 * A whole-row reference in the index expressions or predicate.
-+			 * ybcBuildRequiredAttrs fetches every column for a varattno 0
-+			 * target.
-+			 */
-+			var = makeVar(varno,
-+						  InvalidAttrNumber,
-+						  RelationGetForm(relation)->reltype,
-+						  -1,		/* typmod */
-+						  InvalidOid,	/* collation */
-+						  0);		/* varlevelsup */
-+		}
-+		else
-+		{
-+			/*
-+			 * Only non-system columns should be in required_attrs. ybctid is
-+			 * handled separately above, and other system columns cannot be
-+			 * indexed.
-+			 */
-+			Assert(attnum > 0);
+   Result<TabletId> GetTabletId(const std::string& table_name = kTableName) {
+     // Right after CREATE TABLE the tablet's leader may not be elected yet, so the leader-peer list
+-    // can briefly be empty. Wait for the single leader to settle.
++    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
++    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
+     std::vector<tablet::TabletPeerPtr> tablets;
+     RETURN_NOT_OK(LoggedWaitFor(
+         [this, &table_name, &tablets]() -> Result<bool> {
+           tablets = VERIFY_RESULT(
+               ListTabletPeersForTableName(cluster_.get(), table_name, ListPeersFilter::kLeaders));
+-          return tablets.size() == 1;
++          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
+         },
+-        30s, Format("Wait for a single leader for table $0", table_name)));
++        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
++        Format("Wait for a single ready leader for table $0", table_name)));
+     return tablets.front()->tablet_id();
+   }
  
--		/*
--		 * Verify the column exists and is not dropped. The parser should have
--		 * already rejected any attempt to create an index on a dropped or
--		 * non-existent column, so this is just a sanity check.
--		 */
--		Assert(attnum <= tupdesc->natts);
--		attr = TupleDescAttr(tupdesc, attnum - 1);
--		Assert(!attr->attisdropped);
--
--		var = makeVar(varno,
--					  attnum,
--					  attr->atttypid,
--					  attr->atttypmod,
--					  attr->attcollation,
--					  0);	/* varlevelsup */
-+			/*
-+			 * Verify the column exists and is not dropped. The parser should
-+			 * have already rejected any attempt to create an index on a
-+			 * dropped or non-existent column, so this is just a sanity check.
-+			 */
-+			Assert(attnum <= tupdesc->natts);
-+			attr = TupleDescAttr(tupdesc, attnum - 1);
-+			Assert(!attr->attisdropped);
-+
-+			var = makeVar(varno,
-+						  attnum,
-+						  attr->atttypid,
-+						  attr->atttypmod,
-+						  attr->attcollation,
-+						  0);	/* varlevelsup */
-+		}
+@@ -1368,12 +1369,14 @@ TEST_F(YSqlAsyncWriteTest, ForeignKeyAsyncWrite) {
+ // This test validates this scenario and ensures that write_ids continue advancing on the replay.
+ TEST_F(YSqlAsyncWriteTest, RestartAfterFlushInMiddleOfTransaction) {
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_flush_rocksdb_on_shutdown) = false;
+-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+   google::SetVLOGLevel("running_transaction", 4);
  
- 		tle = makeTargetEntry((Expr *) var,
- 							  resno++,
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.alter_table_typmod_index.out` (modified, +17/-2)
-```diff
-@@ -320,12 +320,15 @@ TRUNCATE typmod_idx_info;
- DROP TABLE guc_test;
- -- Only indexes that reference the altered column, including through INCLUDE, are checked.
- -- Reuse is turned off to show which.
---- Indexes with whole-row references cannot be built yet (#35808).
- CREATE TABLE dep_test (k int PRIMARY KEY, a varchar(10), b varchar(10));
- CREATE INDEX NONCONCURRENTLY idx_dep_expr_a ON dep_test (lower(a));
- CREATE INDEX NONCONCURRENTLY idx_dep_part_a ON dep_test (k) WHERE a <> '';
- CREATE INDEX NONCONCURRENTLY idx_dep_expr_incl_b ON dep_test (lower(a)) INCLUDE (b);
- CREATE INDEX NONCONCURRENTLY idx_dep_part_incl_b ON dep_test (k) INCLUDE (b) WHERE a <> '';
-+-- A whole-row reference depends on no single column, so a typmod change to any
-+-- column doesn't rebuild these.
-+CREATE INDEX NONCONCURRENTLY idx_dep_row_expr ON dep_test ((dep_test IS NOT NULL));
-+CREATE INDEX NONCONCURRENTLY idx_dep_row_part ON dep_test (k) WHERE dep_test IS NOT NULL;
- -- expressions are not allowed in INCLUDE.
- CREATE INDEX NONCONCURRENTLY idx_dep_incl_expr ON dep_test (k) INCLUDE (lower(b));
- ERROR:  expressions are not supported in included columns
-@@ -336,34 +339,46 @@ CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_a');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_a');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_incl_b');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_incl_b');
-+CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_expr');
-+CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_part');
- SET yb_alter_type_reuse_expr_and_partial_indexes = off;
- ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(20);
- RESET yb_alter_type_reuse_expr_and_partial_indexes;
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_a');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_a');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_incl_b');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_incl_b');
-+CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_expr');
-+CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_part');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_a');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_a');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_incl_b');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_incl_b');
-+CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_expr');
-+CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_part');
- ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(30);
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_a');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_a');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_incl_b');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_incl_b');
-+CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_expr');
-+CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_part');
- SELECT * FROM typmod_idx_results ORDER BY description, relname;
-     description     |       relname       |   oid   | relfilenode 
- --------------------+---------------------+---------+-------------
-  alter b, reuse off | idx_dep_expr_a      | reused  | reused
-  alter b, reuse off | idx_dep_expr_incl_b | changed | changed
-  alter b, reuse off | idx_dep_part_a      | reused  | reused
-  alter b, reuse off | idx_dep_part_incl_b | changed | changed
-+ alter b, reuse off | idx_dep_row_expr    | reused  | reused
-+ alter b, reuse off | idx_dep_row_part    | reused  | reused
-  alter b, reuse on  | idx_dep_expr_a      | reused  | reused
-  alter b, reuse on  | idx_dep_expr_incl_b | reused  | reused
-  alter b, reuse on  | idx_dep_part_a      | reused  | reused
-  alter b, reuse on  | idx_dep_part_incl_b | reused  | reused
--(8 rows)
-+ alter b, reuse on  | idx_dep_row_expr    | reused  | reused
-+ alter b, reuse on  | idx_dep_row_part    | reused  | reused
-+(12 rows)
+   ASSERT_OK(conn_->ExecuteFormat(
+       "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
+   auto tablet_id = ASSERT_RESULT(GetTabletId());
++  // Raise only once the leader exists; earlier it would delay a failed first election by 100
++  // heartbeat periods.
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+   const size_t leader_idx = ASSERT_RESULT(PrepareToBreakConnectivity(tablet_id));
  
- SELECT k, b FROM dep_test WHERE lower(a) = 'abc';
-  k |  b  
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.create_index.out` (modified, +99/-0)
-```diff
-@@ -1799,3 +1799,102 @@ Index "public.Test_"_index_WITH_""_different'_'quotes' and spaces"
-  col2   | integer | yes  | col2
- lsm, for table "public.Test Table"
+   // Delay followers so that we delay the Raft commit of the async writes.
+@@ -1461,7 +1464,6 @@ class AsyncWritesExternalTest : public pgwrapper::LibPqTestBase {
+         "--allowed_preview_flags_csv=ysql_enable_write_pipelining");
+     options->extra_tserver_flags.push_back("--ysql_enable_write_pipelining=true");
+     options->extra_tserver_flags.push_back("--flush_rocksdb_on_shutdown=false");
+-    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
+     options->extra_master_flags.push_back("--use_create_table_leader_hint=false");
+   }
  
-+-- Index builds with a whole-row reference in the predicate or expressions
-+-- (#35808). The dropped column must not be read.
-+CREATE TABLE wholerow_tbl (k int PRIMARY KEY, v text, d int);
-+ALTER TABLE wholerow_tbl DROP COLUMN d;
-+INSERT INTO wholerow_tbl VALUES (1, 'a'), (2, NULL);
-+CREATE INDEX wholerow_pred_idx ON wholerow_tbl (k) WHERE wholerow_tbl IS NOT NULL;
-+CREATE INDEX wholerow_expr_idx ON wholerow_tbl ((wholerow_tbl IS NOT NULL));
-+CREATE INDEX NONCONCURRENTLY wholerow_pred_nc_idx ON wholerow_tbl (v)
-+    WHERE wholerow_tbl IS NOT NULL;
-+-- The build pushes k > 0 down to DocDB as a scan filter and evaluates the
-+-- whole predicate in the backend, which has to leave out k = 2.
-+CREATE INDEX wholerow_mixed_idx ON wholerow_tbl (k)
-+    WHERE k > 0 AND wholerow_tbl IS NOT NULL;
-+SELECT indexrelid::regclass, indisvalid FROM pg_index
-+    WHERE indrelid = 'wholerow_tbl'::regclass ORDER BY 1;
-+      indexrelid      | indisvalid 
-+----------------------+------------
-+ wholerow_tbl_pkey    | t
-+ wholerow_pred_idx    | t
-+ wholerow_expr_idx    | t
-+ wholerow_pred_nc_idx | t
-+ wholerow_mixed_idx   | t
-+(5 rows)
-+
-+-- Rows inserted after the build.
-+INSERT INTO wholerow_tbl VALUES (3, 'c'), (4, NULL);
-+SELECT yb_index_check('wholerow_pred_idx'::regclass);
-+ yb_index_check 
-+----------------
-+(0 rows)
-+
-+SELECT yb_index_check('wholerow_expr_idx'::regclass);
-+ yb_index_check 
-+----------------
-+(0 rows)
-+
-+SELECT yb_index_check('wholerow_pred_nc_idx'::regclass);
-+ yb_index_check 
-+----------------
-+(0 rows)
-+
-+SELECT yb_index_check('wholerow_mixed_idx'::regclass);
-+ yb_index_check 
-+----------------
-+(0 rows)
-+
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
-+SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
-+                        QUERY PLAN                        
-+----------------------------------------------------------
-+ Sort
-+   Sort Key: k
-+   ->  Index Scan using wholerow_pred_idx on wholerow_tbl
-+(3 rows)
-+
-+/*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
-+SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
-+ k 
-+---
-+ 1
-+ 3
-+(2 rows)
-+
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
-+SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
-+                         QUERY PLAN                         
-+------------------------------------------------------------
-+ Sort
-+   Sort Key: k
-+   ->  Index Scan using wholerow_expr_idx on wholerow_tbl
-+         Index Cond: ((wholerow_tbl.* IS NOT NULL) = false)
-+(4 rows)
-+
-+/*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
-+SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
-+ k 
-+---
-+ 2
-+ 4
-+(2 rows)
-+
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
-+SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
-+                         QUERY PLAN                          
-+-------------------------------------------------------------
-+ Sort
-+   Sort Key: v
-+   ->  Index Scan using wholerow_pred_nc_idx on wholerow_tbl
-+(3 rows)
-+
-+/*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
-+SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
-+ k | v 
-+---+---
-+ 1 | a
-+ 3 | c
-+(2 rows)
-+
-+DROP TABLE wholerow_tbl;
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.alter_table_typmod_index.sql` (modified, +12/-1)
-```diff
-@@ -228,35 +228,46 @@ DROP TABLE guc_test;
+@@ -1520,6 +1522,9 @@ TEST_F(AsyncWritesExternalTest, IntentsFrontierInflationCausesDataLoss) {
+   ASSERT_OK(conn.ExecuteFormat(
+       "INSERT INTO $0 SELECT g, 'v' || g FROM generate_series(0, 9) g", kTableName));
+   auto leader_idx = ASSERT_RESULT(cluster_->GetTabletLeaderIndex(tablet_id));
++  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
++  // failed first election is not delayed by 100 heartbeat periods.
++  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
+   ASSERT_OK(cluster_->FlushTabletsOnSingleTServer(leader_idx, {tablet_id}));
  
- -- Only indexes that reference the altered column, including through INCLUDE, are checked.
- -- Reuse is turned off to show which.
---- Indexes with whole-row references cannot be built yet (#35808).
- CREATE TABLE dep_test (k int PRIMARY KEY, a varchar(10), b varchar(10));
- CREATE INDEX NONCONCURRENTLY idx_dep_expr_a ON dep_test (lower(a));
- CREATE INDEX NONCONCURRENTLY idx_dep_part_a ON dep_test (k) WHERE a <> '';
- CREATE INDEX NONCONCURRENTLY idx_dep_expr_incl_b ON dep_test (lower(a)) INCLUDE (b);
- CREATE INDEX NONCONCURRENTLY idx_dep_part_incl_b ON dep_test (k) INCLUDE (b) WHERE a <> '';
-+-- A whole-row reference depends on no single column, so a typmod change to any
-+-- column doesn't rebuild these.
-+CREATE INDEX NONCONCURRENTLY idx_dep_row_expr ON dep_test ((dep_test IS NOT NULL));
-+CREATE INDEX NONCONCURRENTLY idx_dep_row_part ON dep_test (k) WHERE dep_test IS NOT NULL;
- -- expressions are not allowed in INCLUDE.
- CREATE INDEX NONCONCURRENTLY idx_dep_incl_expr ON dep_test (k) INCLUDE (lower(b));
- INSERT INTO dep_test VALUES (1, 'Abc', 'Def');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_a');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_a');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_expr_incl_b');
- CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_part_incl_b');
-+CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_expr');
-+CALL typmod_idx_snapshot('alter b, reuse off', 'idx_dep_row_part');
- SET yb_alter_type_reuse_expr_and_partial_indexes = off;
- ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(20);
- RESET yb_alter_type_reuse_expr_and_partial_indexes;
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_a');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_a');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_expr_incl_b');
- CALL typmod_idx_record('alter b, reuse off', 'idx_dep_part_incl_b');
-+CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_expr');
-+CALL typmod_idx_record('alter b, reuse off', 'idx_dep_row_part');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_a');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_a');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_expr_incl_b');
- CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_part_incl_b');
-+CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_expr');
-+CALL typmod_idx_snapshot('alter b, reuse on', 'idx_dep_row_part');
- ALTER TABLE dep_test ALTER COLUMN b TYPE varchar(30);
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_a');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_a');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_expr_incl_b');
- CALL typmod_idx_record('alter b, reuse on', 'idx_dep_part_incl_b');
-+CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_expr');
-+CALL typmod_idx_record('alter b, reuse on', 'idx_dep_row_part');
- SELECT * FROM typmod_idx_results ORDER BY description, relname;
- SELECT k, b FROM dep_test WHERE lower(a) = 'abc';
- TRUNCATE typmod_idx_info;
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.create_index.sql` (modified, +35/-0)
-```diff
-@@ -537,3 +537,38 @@ CREATE INDEX "Test_""_index_WITH_""""_different'_'quotes' and spaces" ON "Test T
- \d "Test Index """
- \d "Test ""Index"""
- \d "Test_""_index_WITH_""""_different'_'quotes' and spaces"
-+
-+-- Index builds with a whole-row reference in the predicate or expressions
-+-- (#35808). The dropped column must not be read.
-+CREATE TABLE wholerow_tbl (k int PRIMARY KEY, v text, d int);
-+ALTER TABLE wholerow_tbl DROP COLUMN d;
-+INSERT INTO wholerow_tbl VALUES (1, 'a'), (2, NULL);
-+CREATE INDEX wholerow_pred_idx ON wholerow_tbl (k) WHERE wholerow_tbl IS NOT NULL;
-+CREATE INDEX wholerow_expr_idx ON wholerow_tbl ((wholerow_tbl IS NOT NULL));
-+CREATE INDEX NONCONCURRENTLY wholerow_pred_nc_idx ON wholerow_tbl (v)
-+    WHERE wholerow_tbl IS NOT NULL;
-+-- The build pushes k > 0 down to DocDB as a scan filter and evaluates the
-+-- whole predicate in the backend, which has to leave out k = 2.
-+CREATE INDEX wholerow_mixed_idx ON wholerow_tbl (k)
-+    WHERE k > 0 AND wholerow_tbl IS NOT NULL;
-+SELECT indexrelid::regclass, indisvalid FROM pg_index
-+    WHERE indrelid = 'wholerow_tbl'::regclass ORDER BY 1;
-+-- Rows inserted after the build.
-+INSERT INTO wholerow_tbl VALUES (3, 'c'), (4, NULL);
-+SELECT yb_index_check('wholerow_pred_idx'::regclass);
-+SELECT yb_index_check('wholerow_expr_idx'::regclass);
-+SELECT yb_index_check('wholerow_pred_nc_idx'::regclass);
-+SELECT yb_index_check('wholerow_mixed_idx'::regclass);
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
-+SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
-+/*+ IndexScan(wholerow_tbl wholerow_pred_idx) */
-+SELECT k FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY k;
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
-+SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
-+/*+ IndexScan(wholerow_tbl wholerow_expr_idx) */
-+SELECT k FROM wholerow_tbl WHERE (wholerow_tbl IS NOT NULL) = false ORDER BY k;
-+EXPLAIN (COSTS OFF) /*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
-+SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
-+/*+ IndexScan(wholerow_tbl wholerow_pred_nc_idx) */
-+SELECT k, v FROM wholerow_tbl WHERE wholerow_tbl IS NOT NULL ORDER BY v;
-+DROP TABLE wholerow_tbl;
+   auto follower_indexes = ASSERT_RESULT(cluster_->GetTabletFollowerIndexes(tablet_id));
+@@ -2322,9 +2327,6 @@ class YSqlAsyncWriteLongLeaseTest : public YSqlAsyncWriteTest {
+     // Bump up leader leases so we can pause followers for an extended period of time.
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_lease_duration_ms) = 30000;
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ht_lease_duration_ms) = 30000;
+-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+-    // Speed up test start up.
+-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
+   }
+ };
+ 
+@@ -2345,6 +2347,11 @@ TEST_F(YSqlAsyncWriteLongLeaseTest, GracefulStepDownWithExtendedProtegeSyncWait)
+   const size_t protege_idx = (leader_idx + 1) % NumTabletServers();
+   const auto& protege_uuid = cluster_->mini_tablet_server(protege_idx)->server()->permanent_uuid();
+ 
++  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
++  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
++  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
++  // while tablets are created. The stepdown elects th
 ```
 
 ---
 
-### Incident Patch 2: `c38bf65f` (2026-12-16)
-**Commit Message**: [#40470] DocDB: Enter the quiescent mode only once every peer fsynced the last op (#40846)
+### Incident Patch 2: `564542ea` (2026-12-17)
+**Commit Message**: [#40762] DocDB: Fix YbAdminSnapshotScheduleTest.UndeleteTableWithRestart follower crash on restore (#40763)
 
 ## Summary
 
-Fixes #40470.
+`MasterSnapshotCoordinator::Impl::UpdateSnapshot` marked the snapshot complete in memory and released `mutex_` before it submitted the sys-catalog write that persists the COMPLETE state. In that window, a restore waiting on the fresh snapshot could get its `RESTORE_SYS_CATALOG` op into Raft ahead of the COMPLETE write. The follower masters then applied the restore while the snapshot was still CREATING and crashed with `The snapshot state is not complete`. The write is now submitted before `mutex_` is released, so followers always apply it before the restore; this fix does not cover the separate mac release failure (`Source directory does not exist` on a follower's sys-catalog snapshot).
 
-A replica could enter the quiescent mode, and delete its WAL segments, once every peer had received its last op L.
-With `durable_wal_write=false` the leader could still lose L in a power loss.
-On restart the old leader lacked L, the quiescent follower won the election, and with 2 voters its NoOp could never commit: the leader could neither evict the stale peer nor add another, and the tablet stayed unavailable until `unsafe_config_change`.
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
-Now a replica enters the mode only once every peer, the leader included, fsynced L:
-- Each follower reports its last fsynced op in the new `ConsensusStatusPB.last_durable`.
-  The leader keeps it per peer, counting it only when the peer's log is a prefix of its own.
-- The leader sends the minimum over the peers and its own log in the new `ConsensusRequestPB.all_durable_op_id`, an op id rather than an index, since only a committed index identifies an op.
-  `all_replicated_op_id` is no longer sent.
-- An idle leader never fsynced its WAL tail, so leaders now start the overdue background fsync (`enable_wal_sync_on_consensus_update`) 
+## Test plan
 
-**File**: `architecture/design/docdb-quiescent-tablets.md` (modified, +3/-4)
+./yb_build.sh asan --clang21 --cxx-test yb-admin-snapshot-schedule-test --gtest-filter YbAdminSnapshotScheduleTest.UndeleteTableWithRestart -n 180 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, 
+
+**File**: `src/yb/master/master_snapshot_coordinator.cc` (modified, +3/-1)
 ```diff
-@@ -56,14 +56,14 @@ The file is `quiescent_marker` in the WAL directory, next to the bootstrap state
- 
- ## Entering the mode
- 
--A replica enters the mode after nothing was appended to its log for `quiescent_tablet_idle_sec` (default 86400, 24 hours). `TSTabletManager` keeps a priority queue of tablets ordered by when each could enter the mode: its last append time plus the idle period. A background task wakes for the earliest one, and at least once a minute, or once per idle period if that is shorter, to pick up new tablets and `quiescent_tablet_idle_sec` raised from 0. It starts only after the tserver has processed a master heartbeat response: until then xCluster reports no WAL retention, so a producer tablet could delete WAL that its consumer still needs. Queued check times are not recomputed when a flag changes, so lowering `quiescent_tablet_idle_sec` or enabling `enable_quiescent_tablets` reaches an existing tablet at its next queued check, up to one old idle period later. It calls `TabletPeer::MaybeEnterQuiescentMode` for each due tablet, which tries to enter and returns the tablet's next check time. A failed attempt is retried after another idle period.
-+A replica enters the mode after nothing was appended to its log for `quiescent_tablet_idle_sec` (default 86400, 24 hours). `TSTabletManager` keeps a priority queue of tablets ordered by when each could enter the mode: its last append time plus the idle period. A background task wakes for the earliest one, and at least once a minute, or once per idle period if that is shorter, to pick up new tablets and `quiescent_tablet_idle_sec` raised from 0. It starts only after the tserver has processed a master heartbeat response: until then xCluster reports no WAL retention, so a producer tablet could delete WAL that its consumer still needs. Queued check times are not recomputed when a flag changes, so lowering `quiescent_tablet_idle_sec` or enabling `enable_quiescent_tablets` reaches an existing tablet at its next queued check, up to one old idle period later. It calls `TabletPeer::MaybeEnterQuiescentMode` for each due tablet, which tries to enter and returns the tablet's next check time. A failed attempt is retried after another idle period, except a failed precondition 4, which is retried after at most 5 seconds: the replica asks its own log to sync L, and peers report their fsyncs within a few heartbeats. An idle log is synced only on request, for example after bootstrap replayed it. Leaders, like followers, start a background fsync of an overdue WAL with each request they prepare (`enable_wal_sync_on_consensus_update`).
- 
- **Preconditions**, all checked on the replica in `TabletPeer::EnterQuiescentMode`:
- 
- 1. The tablet is neither the sys catalog nor a transaction status tablet (see [Scope](#scope-and-open-questions)).
- 2. Committed op id and last received op id are both L, and no operations are pending. An operation stays in the operation tracker until it is applied, so this also means L was applied.
- 3. No Raft config change is pending.
--4. Every peer has L. The leader tracks this as `all_replicated_op_id` in `PeerMessageQueue` and, while the AutoFlag is on, sends it in `ConsensusRequestPB.all_replicated_op_id`. A peer behind L could otherwise only catch up through remote bootstrap. So a peer that stays down keeps the tablet out of the mode until it is removed from the config, after `follower_unavailable_considered_failed_sec`.
-+4. Every peer, the leader included, fsynced L. A peer behind L could otherwise only catch up through remote bootstrap, and with 2 voters not even that: the leader cannot commit the NoOp of its term, so it can neither evict the peer nor add another (#40470). Having received L is not enough, since with `durable_wal_write=false` a peer acks L before fsync and loses it in a power loss. While the AutoFlag is on, each follower reports its last fsynced op in `ConsensusStatusPB.last_durable`. The leader counts it only when the peer's log is a prefix of its own, and sends the minimum over the peers and its own log in `ConsensusRequestPB.all_durable_op_id`. Since L is committed, that op covers L when it is not earlier than L in term or index. `all_replicated_op_id` is no longer sent. A peer that stays down keeps the tablet out of the mode until it is removed from the config, after `follower_unavailable_considered_failed_sec`.
- 5. The transaction participant has loaded the transactions from the intents DB after start, and has none, including applied ones still waiting for intent cleanup.
- 6. No CDC or xCluster streams on the tablet: the xCluster and CDC retention index (`Log::GetXReplMinReplicatedIndex`) is unset, and there is no table-level WAL retention (`wal_retention_secs`, which CDC stream setup sets).
- 7. No log anchors: remote bootstrap sessions and split parents anchor the segments.
-@@ -106,7 +106,7 @@ If the WAL directory has a marker, bootstrap treats the tablet as existing even
- 
- ## Running with no segments
- 
--`Log::Init` loads
-```
-
-**File**: `src/yb/consensus/consensus.proto` (modified, +11/-2)
-```diff
-@@ -215,6 +215,10 @@ message ConsensusStatusPB {
-   // The last operation applied by the peer.
-   optional OpIdPB last_applied = 5;
- 
-+  // The last operation that the peer fsynced, with all operations before it in its log. Set while
-+  // quiescent tablets are enabled.
-+  optional OpIdPB last_durable = 6;
-+
-   // When the last request failed for some consensus related (internal) reason.
-   // In some cases the error will have a specific code that the caller will
-   // have to handle in certain ways.
-@@ -358,8 +362,13 @@ message ConsensusRequestPB {
-   // If enabled, a trace will be collected for this RPC and returned in the response.
-   optional bool trace_requested = 12;
- 
--  // The last op replicated to all peers tracked by the leader.
--  optional OpIdPB all_replicated_op_id = 13;
-+  // No longer sent: a peer that received an op can still lose it in a power loss. Followers of an
-+  // older leader that sends it do not enter the quiescent mode.
-+  reserved 13;
-+  reserved "all_replicated_op_id";
-+
-+  // The leader and all peers it tracks fsynced this operation, with all operations before it.
-+  optional OpIdPB all_durable_op_id = 14;
- }
- 
- message ConsensusResponsePB {
-```
-
-**File**: `src/yb/consensus/consensus_queue.cc` (modified, +36/-4)
-```diff
-@@ -45,6 +45,7 @@
- #include "yb/common/tablespace_parser.h"
- #include "yb/consensus/consensus.messages.h"
- #include "yb/consensus/consensus_context.h"
-+#include "yb/consensus/log.h"
- #include "yb/consensus/log_util.h"
- #include "yb/consensus/opid_util.h"
- #include "yb/consensus/quorum_util.h"
-@@ -80,6 +81,7 @@ DECLARE_uint64(rpc_max_message_size);
- 
- DECLARE_uint64(consensus_max_batch_size_bytes);
- DECLARE_bool(enable_quiescent_tablets);
-+DECLARE_bool(enable_wal_sync_on_consensus_update);
- DECLARE_int32(raft_heartbeat_interval_ms);
- DECLARE_double(leader_failure_max_missed_heartbeat_periods);
- 
-@@ -226,6 +228,7 @@ PeerMessageQueue::PeerMessageQueue(const scoped_refptr<MetricEntity>& metric_ent
-       local_peer_uuid_(local_peer_pb_.has_permanent_uuid() ? local_peer_pb_.permanent_uuid()
-                                                            : string()),
-       tablet_id_(tablet_id),
-+      log_(log),
-       log_cache_(metric_entity, log, server_tracker, local_peer_pb.permanent_uuid(), tablet_id),
-       operations_mem_tracker_(
-           MemTracker::FindOrCreateTracker("OperationsFromDisk", parent_tracker)),
-@@ -517,6 +520,12 @@ Status PeerMessageQueue::RequestForPeer(const string& uuid,
-     propagated_safe_time = VERIFY_RESULT(context_->PreparePeerRequest());
-   }
- 
-+  // Followers do the same on each request they get. Without it the last ops of an idle leader stay
-+  // unsynced until the next append.
-+  if (FLAGS_enable_wal_sync_on_consensus_update) {
-+    log_->MaybeSyncInBackground();
-+  }
-+
-   int64 current_term;
-   RaftConfigPB active_config;
-   {
-@@ -600,7 +609,7 @@ Status PeerMessageQueue::RequestForPeer(const string& uuid,
- 
-     request->set_caller_term(queue_state_.current_term);
-     if (FLAGS_enable_quiescent_tablets) {
--      queue_state_.all_replicated_op_id.ToPB(request->mutable_all_replicated_op_id());
-+      CalcAllDurableOpIdOnLeaderUnlocked().ToPB(request->mutable_all_durable_op_id());
+@@ -1981,9 +1981,11 @@ class MasterSnapshotCoordinator::Impl {
+       LOG(DFATAL) << "Failed to prepare write batch for snapshot: " << status;
+       return;
      }
-     unreachable_time =
-         MonoTime::Now().GetDeltaSince(peer->last_successful_communication_time);
-@@ -1666,6 +1675,9 @@ bool PeerMessageQueue::ResponseFromPeer(const std::string& peer_uuid,
-       // log, which is guaranteed by the Raft protocol to be a valid op.
+-    lock->unlock();
  
-       bool peer_has_prefix_of_log = IsOpInLog(OpId::FromPB(status.last_received()));
-+      // The peer's durable op is in its log, so in ours too when the peer has a prefix of our log.
-+      peer->last_durable = peer_has_prefix_of_log && status.has_last_durable()
-+          ? OpId::FromPB(status.last_durable()) : OpId::Min();
-       if (peer_has_prefix_of_log) {
-         // If the latest thing in their log is in our log, we are in sync.
-         peer->last_received = OpId::FromPB(status.last_received());
-@@ -1803,9 +1815,29 @@ OpId PeerMessageQueue::TEST_GetAllReplicatedIndex() const {
-   return queue_state_.all_replicated_op_id;
- }
- 
--OpId PeerMessageQueue::GetAllReplicatedOpId() const {
--  LockGuard lock(queue_lock_);
--  return queue_state_.mode == Mode::LEADER ? queue_state_.all_replicated_op_id : OpId::Min();
-+OpId PeerMessageQueue::GetAllDurableOpId() const {
-+  {
-+    LockGuard lock(queue_lock_);
-+    if (queue_state_.mode == Mode::LEADER) {
-+      return CalcAllDurableOpIdOnLeaderUnlocked();
-+    }
-+  }
-+  return all_durable_op_id_from_leader_.load(std::memory_order_acquire);
-+}
-+
-+void PeerMessageQueue::SetAllDurableOpIdFromLeader(const OpId& op_id) {
-+  all_durable_op_id_from_leader_.store(op_id, std::memory_order_release);
-+}
-+
-+OpId PeerMessageQueue::CalcAllDurableOpIdOnLeaderUnlocked() const {
-+  // All these ops are in our log, where ordering by op id matches ordering by index.
-+  auto result = log_->GetLatestDurableOpId();
-+  for (const auto& [uuid, peer] : peers_map_) {
-+    if (peer != local_peer_) {
-+      result = std::min(result, peer->last_durable);
-+    }
-+  }
-+  return result;
- }
- 
- OpId PeerMessageQueue::GetAllAppliedOpId() const {
-```
-
-**File**: `src/yb/consensus/consensus_queue.h` (modified, +16/-2)
-```diff
-@@ -32,6 +32,7 @@
- 
- #pragma once
- 
-+#include <atomic>
- #include <iosfwd>
- #include <string>
- #include <unordered_map>
-@@ -179,6 +180,9 @@ class PeerMessageQueue {
-     // The ID of the operation last applied by this peer.
-     OpId last_applied;
- 
-+    // The last operation that the peer fsynced, if it is in the leader's log.
-+    OpId last_durable;
-+
-     // Whether the last exchange with this peer was successful.
-     bool is_last_exchange_successful = false;
- 
-@@ -374,8 +378,11 @@ class PeerMessageQueue {
- 
-   OpId TEST_GetCommittedIndex() const;
- 
--  // Returns the last op replicated to all tracked peers, or OpId::Min() if not in leader mode.
--  OpId GetAllReplicatedOpId() const;
-+  // Returns the last operation that all peers, the leader included, fsynced. Outside of leader
-+  // mode returns the value most recently sent by a leader.
-+  OpId GetAllDurableOpId() const;
-+
-+  void SetAllDurableOpIdFromLeader(const OpId& op_id);
- 
-   OpId GetAllAppliedOpId() const;
- 
-@@ -620,6 +627,8 @@ class PeerMessageQueue {
-   // Updates op id replicated on each node.
-   void UpdateAllReplicatedOpId(OpId* result) REQUIRES(queue_lock_);
- 
-+  OpId CalcAllDurableOpIdOnLeaderUnlocked() const REQUIRES(queue_lock_);
-+
-   // Updates op ID applied on each node.
-   void UpdateAllAppliedOpId(OpId* result) REQUIRES(queue_lock_);
- 
-@@ -686,6 +695,11 @@ class PeerMessageQueue {
-   // adds some extra assurance that this implementation property doesn't change.
-   DFAKE_MUTEX(append_fake_lock_);
- 
-+  const scoped_refptr<log::Log> log_;
-+
-+  // A value from an earlier leader stays true: an op that every peer fsynced is never overwritten.
-+  std::atomic<OpId> all_durable_op_id_from_leader_{OpId()};
-+
-   LogCache log_cache_;
- 
-   std::shared_ptr<MemTracker> operations_mem_tracker_;
-```
-
-**File**: `src/yb/consensus/log.cc` (modified, +5/-0)
-```diff
-@@ -1849,6 +1849,10 @@ OpId Log::GetLatestEntryOpId() const {
-   return last_synced_entry_op_id_.load(boost::memory_order_acquire);
- }
- 
-+OpId Log::GetLatestDurableOpId() const {
-+  return last_durable_entry_op_id_.load(std::memory_order_acquire);
-+}
-+
- WalEntryState Log::WalState(const OpId& op_id) {
-   if (op_id > GetLatestEntryOpId()) {
-     // Still queued, a fsync now would not cover it.
-@@ -2421,6 +2425,7 @@ Status Log::LoadQuiescentMarker(const std::vector<std::string>& wal_dir_files) {
-   quiescent_marker_op_id_.store(op_id, boost::memory_order_release);
-   last_appended_entry_op_id_ = op_id;
-   last_synced_entry_op_id_.store(op_id, boost::memory_order_release);
-+  last_durable_entry_op_id_.store(op_id, std::memory_order_release);
-   last_appended_entry_hybrid_time_ = HybridTime(marker.hybrid_time());
-   last_appended_entry_time_ = marker.entry_time();
-   // Segments are numbered after the ones that the marker replaced.
-```
-
-**File**: `src/yb/consensus/log.h` (modified, +3/-0)
-```diff
-@@ -261,6 +261,9 @@ class Log : public RefCountedThreadSafe<Log> {
-   // returns (0, 0)
-   OpId GetLatestEntryOpId() const;
- 
-+  // Returns the last op that is fsynced, with all ops before it.
-+  OpId GetLatestDurableOpId() const;
-+
-   // Returns the state of the entry with op_id.
-   // Starts a background fsync when it is kAppended and already written.
-   WalEntryState WalState(const OpId& op_id) EXCLUDES(background_sync_token_mutex_);
-```
-
-**File**: `src/yb/consensus/raft_consensus.cc` (modified, +16/-18)
-```diff
-@@ -195,6 +195,7 @@ DEFINE_UNKNOWN_int32(after_stepdown_delay_election_multiplier, 5,
- TAG_FLAG(after_stepdown_delay_election_multiplier, advanced);
- TAG_FLAG(after_stepdown_delay_election_multiplier, hidden);
- 
-+DECLARE_bool(enable_quiescent_tablets);
- DECLARE_int32(memory_limit_warn_threshold_percentage);
- 
- DEFINE_test_flag(int32, inject_delay_leader_change_role_append_secs, 0,
-@@ -313,17 +314,14 @@ DEFINE_test_flag(bool, pause_replica_start_before_triggering_pending_operations,
-                  "Whether to pause before triggering pending operations in RaftConsensus::Start");
- 
- DEFINE_RUNTIME_bool(enable_wal_sync_on_consensus_update, true,
--    "Whether every UpdateConsensus RPC a replica receives, including a heartbeat carrying no "
--    "operations, re-checks this tablet's WAL against --interval_durable_wal_write_ms and starts "
--    "a background fsync if the oldest unsynced entry is older than that. Without it the interval "
--    "is only ever evaluated when the next append arrives, so a tablet that takes one write and "
--    "then goes quiet can leave that write in the page cache indefinitely. The fsync always runs "
--    "in the background, never on the RPC thread. Scope: UpdateConsensus is received by "
--    "followers, not sent by the leader, so this bounds follower WALs only, and it stops firing "
--    "exactly when heartbeats stop arriving. It does not by itself make an acknowledged write "
--    "majority-durable: at RF=3 a commit needs 2 of 3 acks and the leader is normally one of "
--    "them, so a committed entry can have exactly one bounded copy while the leader's stays "
--    "unsynced. The leader's own WAL, RF=1, and a partitioned node get no bound from this flag.");
-+    "Whether every UpdateConsensus RPC a follower receives, and every request a leader prepares "
-+    "for a peer, including heartbeats carrying no operations, re-checks this tablet's WAL "
-+    "against --interval_durable_wal_write_ms and starts a background fsync if the oldest "
-+    "unsynced entry is older than that. Without it the interval is only ever evaluated when the "
-+    "next append arrives, so a tablet that takes one write and then goes quiet can leave that "
-+    "write in the page cache indefinitely. The fsync always runs in the background, never on the "
-+    "RPC thread. It stops firing when heartbeats stop, so RF=1 and a partitioned node get no "
-+    "bound from this flag.");
- 
- namespace yb::consensus {
- 
-@@ -2335,9 +2333,8 @@ Result<RaftConsensus::UpdateReplicaResult> RaftConsensus::UpdateReplica(
-   // 4 - Mark operations as committed
-   RETURN_NOT_OK(MarkOperationsAsCommittedUnlocked(request, deduped_req, last_from_leader));
- 
--  if (request.has_all_replicated_op_id()) {
--    all_replicated_index_from_leader_.store(
--        request.all_replicated_op_id().index(), std::memory_order_release);
-+  if (request.has_all_durable_op_id()) {
-+    queue_->SetAllDurableOpIdFromLeader(OpId::FromPB(request.all_durable_op_id()));
-   }
- 
-   // Fill the response with the current state. We will not mutate anymore state until
-@@ -2608,6 +2605,9 @@ void RaftConsensus::FillConsensusResponseOKUnlocked(LWConsensusResponsePB* respo
-       response->mutable_status()->mutable_last_received_current_leader());
-   response->mutable_status()->set_last_committed_idx(state_->GetCommittedOpIdUnlocked().index);
-   state_->GetLastAppliedOpIdUnlocked().ToPB(response->mutable_status()->mutable_last_applied());
-+  if (FLAGS_enable_quiescent_tablets) {
-+    log_->GetLatestDurableOpId().ToPB(response->mutable_status()->mutable_last_durable());
-+  }
- }
- 
- void RaftConsensus::FillConsensusResponseError(LWConsensusResponsePB* response,
-@@ -3946,10 +3946,8 @@ OpId RaftConsensus::GetAllAppliedOpId() {
-   return queue_->GetAllAppliedOpId();
- }
- 
--int64_t RaftConsensus::GetAllReplicatedIndex() const {
--  return std::max(
--      queue_->GetAllReplicatedOpId().index,
--      all_replicated_index_from_leader_.load(std::memory_order_acquire));
-+OpId RaftConsensus::GetAllDurableOpId() const {
-+  return queue_->GetAllDurableOpId();
- }
- 
- Status RaftConsensus::CheckReadyAsRbsSource() {
-```
-
-**File**: `src/yb/consensus/raft_consensus.h` (modified, +3/-5)
-```diff
-@@ -264,9 +264,9 @@ class RaftConsensus : public std::enable_shared_from_this<RaftConsensus>,
- 
-   OpId GetAllAppliedOpId();
- 
--  // Index of the last op replicated to all peers, as known by the leader. On a follower it is the
--  // value most recently sent by a leader.
--  int64_t GetAllReplicatedIndex() const;
-+  // The last op that all peers, the leader included, fsynced, as known by the leader. On a
-+  // follower it is the value most recently sent by a leader.
-+  OpId GetAllDurableOpId() const;
- 
-   struct WalGcRetentionOpIdInfo {
-     OpId committed_op_id = OpId::Max();
-@@ -794,8 +794,6 @@ class RaftConsensus : public std::enable_shared_from_this<RaftConsensus>,
-   // nodes from disturbing the healthy leader.
-   std::atomic<MonoTime> withhold_votes_until_;
- 
--  std::atomic<int64_t> all_replicated_index_from_leader_{0};
--
-   // UUID of new desired leader during stepdown.
-   TabletServerId protege_leader_uuid_;
- 
++    // Submit under mutex_: once the snapshot looks complete, a restore may submit
++    // RESTORE_SYS_CATALOG, and followers must apply this write before it.
+     Status submit_status = SubmitWrite(std::move(write_batch), leader_term, &context_);
++    lock->unlock();
+     // TODO(submit_error): is this sufficient to handle this error?
+     LOG_IF(DFATAL, !submit_status.ok())
+         << "Failed to submit snapshot update operation: " << submit_status;
 ```
 
 ---
 
-### Incident Patch 3: `721f6483` (2026-12-16)
-**Commit Message**: [#36896] YSQL: Fix UPDATE OF triggers on routed partitions by aligning with PG (#39354)
+### Incident Patch 3: `137b58a7` (2026-12-17)
+**Commit Message**: [#33783] YSQL: Fix PgAdvisoryLockTest.PgLocksWithWaiters flake from LISTEN/NOTIFY bootstrap (#40479)
 
-Fixes #36896
+## Summary
 
-This bug was found on the PG 15 code. There, INSERT ... ON CONFLICT DO UPDATE on a partitioned
-table could fire the UPDATE OF trigger of the wrong column, if the partition's columns were in a
-different order than the root's.
+`PgAdvisoryLockTest.PgLocksWithWaiters` counts every transaction in
+`pg_locks` that is `NOT GRANTED` and expects 1. Since 43e3cdc7fe
+(LISTEN/NOTIFY on by default) it fails on arm-mac15-clang21-release with
+`Which is: 2`.
 
-After the PG 19 merge, the triggers fire correctly even without this change. In PG 19,
-ExecGetUpdatedCols always reads the updated columns from the root's range table entry when the
-relation has a root, and maps them to the partition's column numbers. It no longer looks at
-ri_RangeTableIndex.
+`pg_locks` also lists object locks. It can report a DDL's global locks
+as not granted until the DDL transaction ends. The master now creates
+`yb_system.pg_yb_notifications` in the background at cluster start, so
+that DDL can show up as a second transaction while the test runs its
+count.
 
-The real problem is still there. ri_RangeTableIndex should point to the relation's own range table
-entry. A routed partition has no entry of its own, so PG sets it to 0. YB sets it to the root's
-entry instead, which is wrong. PG 19 only stopped one function from reading it. This change
-removes the YB override and the YB code that depended on it. On PG 15, the same change also fixes
-the triggers.
+The fix waits for the LISTEN/NOTIFY bootstrap in
+`PgAdvisoryLockTest::SetUp()`, as other fixtures with exact lock or
+backend counts already do. This covers all 14 tests in the fixture.
 
-The ModifyTable node keeps a ResultRelInfo for each result relation in the plan, and each one
-points to its own range table entry through ri_RangeTableIndex. For an INSERT into
+## Test plan
 
-**File**: `src/postgres/src/backend/executor/execPartition.c` (modified, +1/-12)
+Run on macOS arm64, release build, on a base 904 commits behind this
+branch:
+
+- [x] `pg_advisory_lock-test`, whole file: 14 of 14 pass.
+- [x] `PgAdvisoryLockTest.PgLocksWithWaiters` looped 30 times: 30 of 30
+pass.
+- [x] Temporary diagnostic (not in this PR) that polls `SELECT ... FROM
+pg_locks WHERE NOT GRANTED` for 3 s at the start of the test body,
+before the test create
+
+**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +4/-0)
 ```diff
-@@ -526,21 +526,10 @@ ExecInitPartitionInfo(ModifyTableState *mtstate, EState *estate,
+@@ -97,6 +97,10 @@ class PgAdvisoryLockTest : public PgAdvisoryLockTestBase {
+         GetExpiredSessionCleanupMs();
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_pg_conf_csv) = MaxQueryLayerRetriesConf(5);
+     PgAdvisoryLockTestBase::SetUp();
++    // pg_locks also lists object locks, and can report a DDL's global locks as not granted until
++    // the DDL transaction ends. Keep the LISTEN/NOTIFY bootstrap DDL out of these tests' exact
++    // pg_locks counts.
++    ASSERT_OK(WaitForListenNotifyBootstrap());
+   }
  
- 	partrel = table_open(partOid, RowExclusiveLock);
- 
--	/*
--	 * YB: The result relation's range table index passed into
--	 * InitResultRelInfo later gets used in the YB code-path to fetch range
--	 * table entry during YBExecUpdateAct(). The actual nominalRelation value
--	 * needs to be passed on in order to correctly fetch the entry.
--	 */
--	int			resultRelationIndex = ((!IsYBRelation(firstResultRel) ||
--										partrel->rd_rel->relkind == RELKIND_FOREIGN_TABLE) ?
--									   0 :
--									   (node ? node->nominalRelation : 1));
--
- 	leaf_part_rri = makeNode(ResultRelInfo);
- 	InitResultRelInfo(leaf_part_rri,
- 					  partrel,
--					  resultRelationIndex,
-+					  0,
- 					  rootResultRelInfo,
- 					  estate->es_instrument);
- 
-```
-
-**File**: `src/postgres/src/backend/executor/nodeModifyTable.c` (modified, +2/-60)
-```diff
-@@ -99,8 +99,6 @@
- #include "executor/ybModifyTable.h"
- #include "executor/ybOptimizeModifyTable.h"
- #include "optimizer/ybplan.h"
--#include "parser/parse_relation.h"
--#include "parser/parsetree.h"
- #include "pg_yb_utils.h"
- #include "utils/typcache.h"
- 
-@@ -276,8 +274,6 @@ static TupleTableSlot *YbExecInsertAct(ModifyTableContext *context,
- static void YbFreeInsertOnConflictBatchState(YbInsertOnConflictBatchState *state);
- static void YbDropInsertOnConflictReadSlots(YbInsertOnConflictBatchState *state);
- 
--static Bitmapset *YbFetchColumnsMarkedForUpdate(ModifyTableContext *context,
--												ResultRelInfo *resultRelInfo);
- static bool ybCanSkipFetchingTargetTuple(ModifyTable *modifyTable,
- 										 Relation targetRel);
- 
-@@ -2772,22 +2768,8 @@ ExecUpdateAct(ModifyTableContext *context, ResultRelInfo *resultRelInfo,
- 		 * This guardrail may be removed in the future. This also helps avoid
- 		 * having a dependency on row locking.
- 		 */
--		*yb_cols_marked_for_update = YbFetchColumnsMarkedForUpdate(context,
--																   resultRelInfo);
--
--		if (resultRelInfo->ri_NumGeneratedNeededU > 0)
--		{
--			/*
--			 * Include any affected generated columns. Note that generated columns
--			 * are, conceptually, updated after BEFORE triggers have run.
--			 */
--			Bitmapset  *generatedCols = ExecGetExtraUpdatedCols(resultRelInfo,
--																estate);
--
--			Assert(!bms_is_empty(generatedCols));
--			*yb_cols_marked_for_update = bms_union(*yb_cols_marked_for_update,
--												   generatedCols);
--		}
-+		*yb_cols_marked_for_update =
-+			bms_copy(ExecGetAllUpdatedCols(resultRelInfo, estate));
- 
- 		ModifyTable *plan = (ModifyTable *) context->mtstate->ps.plan;
- 
-@@ -6988,46 +6970,6 @@ yb_check_constr_cleanup:;
- 	return retval;
- }
- 
--/*
-- * Function to return a bitmapset of columns that are marked for update by the
-- * planner.
-- */
--Bitmapset *
--YbFetchColumnsMarkedForUpdate(ModifyTableContext *context,
--							  ResultRelInfo *partitionRelInfo)
--{
--	/*
--	 * ExecGetUpdatedCols() returns the columns marked for update, mapped to
--	 * partitionRelInfo's own attribute numbers.  It handles both shapes:
--	 * - If partitionRelInfo is the root target relation, its updatedCols are
--	 *   read directly from its RTEPermissionInfo.
--	 * - If partitionRelInfo is a child partition, its RTE has perminfoindex == 0
--	 *   (only the root target relation carries an RTEPermissionInfo), so
--	 *   ExecGetUpdatedCols() fetches the root's updated columns and remaps them
--	 *   via the root-to-child attribute map, taking care of column order
--	 *   differences in the process.
--	 *
--	 * The remap matters for e.g. an ON CONFLICT .. DO UPDATE query on a
--	 * partitioned table. In such cases, the plan state may not hold details of
--	 * the correct partition whose tuple is to be updated, as the tuple may not
--	 * have been routed at planning time. Moreover, the partition has defined its
--	 * columns in an order that is different to that of the root table. In such
--	 * cases, it is essential to re-map the attribute numbers in the updated
--	 * columns bitmapset to that of the partition's.
--	 * For example:
--	 * A parent table 'base' has columns in the order [a, b, c] while one of its
--	 * partitions 'p1' has columns in the order [b, c, a].
--	 * Suppose columns 'a' and 'b' are marked for update.
--	 * The planner will produce the following bitmapset: {a -> 10, b -> 11}
--	 * based on 'base' while the correct mapping for 'p1' is as follows:
--	 * {b -> 10, a -> 12}.
--	 *
--	 * The caller takes ownership of and frees the returned set, so return a
--	 * copy rather than an RTEPermissionInfo's own bitmap.
--	 */
--	return bms_copy(ExecGetUpdatedCols(partitionRelInfo, context->estate));
--}
--
- /*
-  * YB: Returns true if this ModifyTable can be executed by a single RPC,
-  * without an initial table scan fetching a target tuple.
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.partition_out_of_order.out` (modified, +253/-0)
-```diff
-@@ -277,3 +277,256 @@ SELECT * FROM base ORDER BY a;
-  32 | bazzyyx | t
- (3 rows)
- 
-+-- GH-36896: ON CONFLICT DO UPDATE on a routed partition must fire the
-+-- UPDATE OF <col> triggers of the updated column, using the partition's
-+-- attribute numbers. A plain UPDATE is the control.
-+CREATE FUNCTION gh36896_say() RETURNS trigger LANGUAGE plpgsql AS
-+  $$BEGIN RAISE NOTICE 'fired %', TG_NAME; RETURN NEW; END$$;
-+-- Partition with reordered columns.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+CREATE TRIGGER upd_a BEFORE UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+NOTICE:  fired upd_c
-+UPDATE t SET c = 9 WHERE a = 1;
-+NOTICE:  fired upd_c
-+SELECT * FROM t;
-+ a | b | c 
-+---+---+---
-+ 1 | 1 | 9
-+(1 row)
-+
-+DROP TABLE t;
-+-- Partition with a dropped column, so attribute numbers shift without a
-+-- visible reorder.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (x int, a int NOT NULL, b int, c int, PRIMARY KEY (a));
-+ALTER TABLE t_p DROP COLUMN x;
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER upd_b AFTER UPDATE OF b ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b;
-+NOTICE:  fired upd_b
-+UPDATE t SET b = 9 WHERE a = 1;
-+NOTICE:  fired upd_b
-+SELECT * FROM t;
-+ a | b | c 
-+---+---+---
-+ 1 | 9 | 1
-+(1 row)
-+
-+DROP TABLE t;
-+-- Two levels: only the sub-partition is reordered.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_mid PARTITION OF t FOR VALUES FROM (0) TO (100) PARTITION BY RANGE (a);
-+CREATE TABLE t_leaf (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t_mid ATTACH PARTITION t_leaf FOR VALUES FROM (0) TO (50);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+NOTICE:  fired upd_c
-+UPDATE t SET c = 9 WHERE a = 1;
-+NOTICE:  fired upd_c
-+SELECT * FROM t;
-+ a | b | c 
-+---+---+---
-+ 1 | 1 | 9
-+(1 row)
-+
-+DROP TABLE t;
-+-- Trigger defined on the reordered partition itself. ON CONFLICT through the
-+-- parent routes the row; ON CONFLICT on the partition does not.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER p_upd_c AFTER UPDATE OF c ON t_p FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+NOTICE:  fired p_upd_c
-+INSERT INTO t_p (a, b, c) VALUES (1, 6, 6) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+NOTICE:  fired p_upd_c
-+SELECT * FROM t;
-+ a | b | c 
-+---+---+---
-+ 1 | 1 | 6
-+(1 row)
-+
-+DROP TABLE t;
-+DROP FUNCTION gh36896_say;
-+-- GH-36896: more cases where the routed partition's attribute numbers differ
-+-- from the root's.
-+CREATE FUNCTION gh36896_log() RETURNS trigger LANGUAGE plpgsql AS $$
-+BEGIN
-+  IF TG_OP = 'DELETE' THEN
-+    RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, OLD;
-+    RETURN OLD;
-+  END IF;
-+  RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, NEW;
-+  RETURN NEW;
-+END$$;
-+-- Multi-row ON CONFLICT DO UPDATE across a partition with the root's layout
-+-- and a reordered partition.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
-+CREATE TABLE t_2 (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+CREATE TRIGGER upd_a AFTER UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+INSERT INTO t VALUES (1, 1, 1), (11, 11, 11);
-+INSERT INTO t VALUES (1, 2, 2), (11, 12, 12)
-+  ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c RETURNING *;
-+NOTICE:  upd_c (AFTER UPDATE) on t_1: (1,1,2)
-+NOTICE:  upd_c (AFTER UPDATE) on t_2: (12,11,11)
-+ a  | b  | c  
-+----+----+----
-+  1 |  1 |  2
-+ 11 | 11 | 12
-+(2 rows)
-+
-+SELECT * FROM t ORDER BY a;
-+ a  | b  | c  
-+----+----+----
-+  1 |  1 |  2
-+ 11 | 11 | 12
-+(2 rows)
-+
-+DROP TABLE t;
-+-- Cross-partition UPDATE (row movement) into and out of a reordered
-+-- partition fires DELETE and INSERT triggers with the right row layout.
-+CREATE TABLE t (a int, b text, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.partition_out_of_order.sql` (modified, +136/-0)
-```diff
-@@ -120,3 +120,139 @@ UPDATE base SET (b, c, a) = (SELECT base.b || 'y', base.c, base.a + 1);
- INSERT INTO base (a, b) VALUES (12, 'foo'), (32, 'baz') ON CONFLICT(a) DO UPDATE SET (a, b) = (SELECT EXCLUDED.a, base.b || 'x');
- 
- SELECT * FROM base ORDER BY a;
-+
-+-- GH-36896: ON CONFLICT DO UPDATE on a routed partition must fire the
-+-- UPDATE OF <col> triggers of the updated column, using the partition's
-+-- attribute numbers. A plain UPDATE is the control.
-+CREATE FUNCTION gh36896_say() RETURNS trigger LANGUAGE plpgsql AS
-+  $$BEGIN RAISE NOTICE 'fired %', TG_NAME; RETURN NEW; END$$;
-+-- Partition with reordered columns.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+CREATE TRIGGER upd_a BEFORE UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+UPDATE t SET c = 9 WHERE a = 1;
-+SELECT * FROM t;
-+DROP TABLE t;
-+-- Partition with a dropped column, so attribute numbers shift without a
-+-- visible reorder.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (x int, a int NOT NULL, b int, c int, PRIMARY KEY (a));
-+ALTER TABLE t_p DROP COLUMN x;
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER upd_b AFTER UPDATE OF b ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET b = EXCLUDED.b;
-+UPDATE t SET b = 9 WHERE a = 1;
-+SELECT * FROM t;
-+DROP TABLE t;
-+-- Two levels: only the sub-partition is reordered.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_mid PARTITION OF t FOR VALUES FROM (0) TO (100) PARTITION BY RANGE (a);
-+CREATE TABLE t_leaf (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t_mid ATTACH PARTITION t_leaf FOR VALUES FROM (0) TO (50);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+UPDATE t SET c = 9 WHERE a = 1;
-+SELECT * FROM t;
-+DROP TABLE t;
-+-- Trigger defined on the reordered partition itself. ON CONFLICT through the
-+-- parent routes the row; ON CONFLICT on the partition does not.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_p (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_p FOR VALUES FROM (0) TO (100);
-+CREATE TRIGGER p_upd_c AFTER UPDATE OF c ON t_p FOR EACH ROW EXECUTE FUNCTION gh36896_say();
-+INSERT INTO t VALUES (1, 1, 1);
-+INSERT INTO t VALUES (1, 5, 5) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+INSERT INTO t_p (a, b, c) VALUES (1, 6, 6) ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c;
-+SELECT * FROM t;
-+DROP TABLE t;
-+DROP FUNCTION gh36896_say;
-+
-+-- GH-36896: more cases where the routed partition's attribute numbers differ
-+-- from the root's.
-+CREATE FUNCTION gh36896_log() RETURNS trigger LANGUAGE plpgsql AS $$
-+BEGIN
-+  IF TG_OP = 'DELETE' THEN
-+    RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, OLD;
-+    RETURN OLD;
-+  END IF;
-+  RAISE NOTICE '% (% %) on %: %', TG_NAME, TG_WHEN, TG_OP, TG_TABLE_NAME, NEW;
-+  RETURN NEW;
-+END$$;
-+-- Multi-row ON CONFLICT DO UPDATE across a partition with the root's layout
-+-- and a reordered partition.
-+CREATE TABLE t (a int, b int, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
-+CREATE TABLE t_2 (c int, b int, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
-+CREATE TRIGGER upd_c AFTER UPDATE OF c ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+CREATE TRIGGER upd_a AFTER UPDATE OF a ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+INSERT INTO t VALUES (1, 1, 1), (11, 11, 11);
-+INSERT INTO t VALUES (1, 2, 2), (11, 12, 12)
-+  ON CONFLICT (a) DO UPDATE SET c = EXCLUDED.c RETURNING *;
-+SELECT * FROM t ORDER BY a;
-+DROP TABLE t;
-+-- Cross-partition UPDATE (row movement) into and out of a reordered
-+-- partition fires DELETE and INSERT triggers with the right row layout.
-+CREATE TABLE t (a int, b text, c int, PRIMARY KEY (a)) PARTITION BY RANGE (a);
-+CREATE TABLE t_1 PARTITION OF t FOR VALUES FROM (0) TO (10);
-+CREATE TABLE t_2 (c int, b text, a int NOT NULL, PRIMARY KEY (a));
-+ALTER TABLE t ATTACH PARTITION t_2 FOR VALUES FROM (10) TO (20);
-+CREATE TRIGGER bef_ins BEFORE INSERT ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+CREATE TRIGGER aft_ins AFTER INSERT ON t FOR EACH ROW EXECUTE FUNCTION gh36896_log();
-+CREATE TRIGGER bef_del BEFORE DELETE ON t FOR EACH ROW EXECUTE FUNCTI
+   virtual uint32_t GetNumAdvisoryLockTablets() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41091** (closed): [PLAT-24365] YBA: Allow entering the GCS federated IAM audience directly (@shashwat-yb)
-- **PR #41086** (2026-12-16): [BACKPORT 2026.1][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955) (@arpang)
-- **PR #41085** (2026-12-16): [BACKPORT 2026.2][#40954] DocDB: yb_thin_client: stamp every continuation of a batch with the batch's read time (#40955) (@arpang)
-- **PR #41079** (2026-12-16): [BACKPORT 2.31.0.7521][PLAT-22944] YBA: Non-restart gflags upgrade drops yb_enable_cbo=on in ysql_pg_conf_csv on VM universes (@asc-073-yb)
-- **PR #41077** (closed): [#37958] Docs: Add online schema changes to the DDL correctness page (@pao214)
-- **PR #41076** (closed): [#37958] Docs: Add a DDL correctness and concurrency troubleshooting page (@pao214)
+- **PR #41217** (closed): [BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports (@asc-073-yb)
+- **PR #41186** (closed): [BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526) (@Samrev)
+- **PR #41181** (2026-12-17): [BACKPORT 2025.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41180** (2026-12-17): [BACKPORT 2026.1][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41179** (2026-12-17): [BACKPORT 2026.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41173** (2026-12-17): [BACKPORT 2025.2][#40767] DocDB: Don't start a failure-detector election right after voting for another candidate (#40769) (@amitanandaiyer)
 
 ---
 
@@ -3403,87 +2482,53 @@ points to its own range table entry through ri_RangeTableIndex. For an INSERT in
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predi
+## X. [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/access/yb_scan/yb_scan_core.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fdac1dd3`: [#35808] YSQL: Fix crash in CREATE INDEX with a whole-row reference in its predicate or expressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `094b5787`: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/access/yb_scan/yb_scan_core.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-		if (attnum == InvalidAttrNumber)
-		{
-			/*
-			 * A whole-row reference in the index expressions or predicate.
-			 * ybcBuildRequiredAttrs fetches every column for a varattno 0
-			 * target.
-			 */
-			var = makeVar(varno,
-						  InvalidAttrNumber,
-						  RelationGetForm(relation)->reltype,
-						  -1,		/* typmod */
-						  InvalidOid,	/* collation */
-						  0);		/* varlevelsup */
-		}
-		else
-		{
-			/*
-			 * Only non-system columns should be in required_attrs. ybctid is
-			 * handled separately above, and other system columns cannot be
-			 * indexed.
-			 */
-			Assert(attnum > 0);
-			/*
-			 * Verify the column exists and is not dropped. The parser should
-			 * have already rejected any attempt to create an index on a
-			 * dropped or non-existent column, so this is just a sanity check.
-			 */
-			Assert(attnum <= tupdesc->natts);
-			attr = TupleDescAttr(tupdesc, attnum - 1);
-			Assert(!attr->attisdropped);
-
-			var = makeVar(varno,
-						  attnum,
-						  attr->atttypid,
-						  attr->atttypmod,
-						  attr->attcollation,
-						  0);	/* varlevelsup */
-		}
+    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
+    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
+          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
+        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
+        Format("Wait for a single ready leader for table $0", table_name)));
+  // Raise only once the leader exists; earlier it would delay a failed first election by 100
+  // heartbeat periods.
+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
+  // failed first election is not delayed by 100 heartbeat periods.
+  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
+  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
+  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
+  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
+  // while tablets are c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-		/*
-		 * Only non-system columns should be in required_attrs. ybctid is
-		 * handled separately above, and other system columns cannot be indexed.
-		 */
-		Assert(attnum > 0);
-		/*
-		 * Verify the column exists and is not dropped. The parser should have
-		 * already rejected any attempt to create an index on a dropped or
-		 * non-existent column, so this is just a sanity check.
-		 */
-		Assert(attnum <= tupdesc->natts);
-		attr = TupleDescAttr(tupdesc, attnum - 1);
-		Assert(!attr->attisdropped);
-
-		var = makeVar(varno,
-					  attnum,
-					  attr->atttypid,
-					  attr->atttypmod,
-					  attr->attcollation,
-					  0);	/* varlevelsup */
+DECLARE_bool(quick_leader_election_on_create);
+    // can briefly be empty. Wait for the single leader to settle.
+          return tablets.size() == 1;
+        30s, Format("Wait for a single leader for table $0", table_name)));
+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+    // Speed up test start up.
+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fdac1dd3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `094b5787` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

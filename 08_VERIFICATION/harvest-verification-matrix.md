@@ -19811,3 +19811,6 @@
 | `CYCLE-20261217-8X6V` | `2026-12-17T18:57:37.543Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14649` | Yes (`51a50cd4...`) |
 | `CYCLE-20261217-TORK` | `2026-12-17T19:13:46.400Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`a94869d6...`) |
 | `CYCLE-20261217-TQG8` | `2026-12-17T19:13:48.584Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14650` | Yes (`126b58f3...`) |
+| `CYCLE-20261217-EJY1` | `2026-12-17T19:29:59.929Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`ceec8802...`) |
+| `CYCLE-20261217-EMHL` | `2026-12-17T19:30:03.225Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14651` | Yes (`40cf3e4b...`) |
+| `CYCLE-20261217-EXX1` | `2026-12-17T19:30:18.037Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14652` | Yes (`3d49f4fd...`) |

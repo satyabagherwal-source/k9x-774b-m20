@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "0075e7df",
+    "sourceVersion": "b1d8c1b8",
     "license": "NOASSERTION",
-    "contentHash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
-    "lastHarvestedAt": "2026-12-16T12:50:49.310Z",
+    "contentHash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
+    "lastHarvestedAt": "2026-12-17T19:30:18.044Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "dd8e51d0",
+    "sourceVersion": "ca3b511c",
     "license": "NOASSERTION",
-    "contentHash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
-    "lastHarvestedAt": "2026-12-16T03:39:44.053Z",
+    "contentHash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
+    "lastHarvestedAt": "2026-12-17T19:30:03.230Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {
@@ -13155,8 +13155,8 @@
     "sourceUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
     "sourceVersion": "hf-sulphurai-sulphur-3",
     "license": "Open-Source",
-    "contentHash": "aabc0936d5e21ae44db23c03e8857316e5d392b39c16db78bcb4f89caf0ccc4f",
-    "lastHarvestedAt": "2026-12-09T13:33:08.373Z",
+    "contentHash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
+    "lastHarvestedAt": "2026-12-17T19:29:59.935Z",
     "learningId": "learn-huggingface-sulphurai-sulphur-3"
   },
   "apache-maka": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T15:04:15.683Z",
+  "timestamp": "2026-12-17T19:30:23.014Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tuist-tuist-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tuist-tuist-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T15:04:15.683Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T19:30:23.014Z`  
 > **Learning ID**: `LEARN-EVO-tuist-tuist-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tuist-tuist-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source**: github ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
-> **Source Version**: `c8ca486a`  
+> **Source Version**: `ca3b511c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T15:03:57.434Z  
+> **Timestamp**: 2026-12-17T19:30:01.486Z  
 > **Learning ID**: `learn-github-tuist-tuist`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tuist-tuist-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tuist/tuist](https://github.com/tuist/tuist))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T15:03:57.429Z  
+> **Harvest Timestamp**: 2026-12-17T19:30:01.479Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Tuist builds infrastructure for faster, more reliable build and test workflows across developers, CI, and coding agents. Shared cache, tests, and insights that sit alongside your existing CI.
 - **Primary Language / Ecosystem**: Elixir
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5882 stars
+- **Stars / Engagement**: 5883 stars
 
 ---
 
@@ -635,11 +635,11 @@ struct AppPreviewsEmptyStateView: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15881** (2026-12-11): **Turning on enableCaching changes module cache hashes on Xcode 26 for projects without project-level OTHER_SWIFT_FLAGS**
-  *Symptoms*: ### What happened?  On Xcode 26, turning `enableCaching` on changes the module cache hashes of every target in a project that has no project-level `OTHER_SWIFT_FLAGS`, plus every target that depends on one. The [Xcode cache docs](https://docs.tuist.dev/en/guides/features/cache/xcode-cache#module-cache-hashes) say toggling `enableCaching` keeps targets' hashes (Xcode 27 prefix mapping aside), so binaries warmed before the switch should stay valid. In practice, turning it on cost us a full re-warm of our module cache.  The cause looks like this:  - `XcodeCacheSettingsProjectMapper.appending(_:to:)` writes `["$(inherited)", "-cas-plugin-option", "tuist-instance=<handle>"]` when the project has no `OTHER_SWIFT_FLAGS` (the `case nil` branch). - `SettingsContentHasher.filterCASPluginOptions` removes the `-cas-plugin-option` pair but keeps `["$(inherited)"]`. That key isn't there with caching off, so the project's settings hash changes. - Projects that already set `OTHER_SWIFT_FLAGS` at project level (array or string) keep their hashes, because filtering gives back the original value.  Expected: identical hashes with `enableCaching` on and off on Xcode 26, as documented.  ### How do we reproduce it?  Sample project, three projects with one framework each:  `Tuist.swift` ```swift import ProjectDescription  let tuist = Tuist(     fullHandle: "example/sample",     project: .tuist(         generationOptions: .options(             enableCaching: Environment.sampleCaching.getBoolean(defau
+- **Issue #15890** (2026-12-17): **Buildable folder exceptions are written in a nondeterministic order, so `project.pbxproj` changes on every generate**
+  *Symptoms*: ### What happened?  When a buildable folder exception glob matches more than one file (e.g. `**/README.md` in a folder with several subfolders), the order of `membershipExceptions` in the generated `PBXFileSystemSynchronizedBuildFileExceptionSet` changes from run to run. As a result, `project.pbxproj` is rewritten on every `tuist generate` even when nothing changed. Xcode then sees a modified project file after every generate.  The cause is that `BuildableFolderException.from(manifest:buildableFolder:fileSystem:)` (`cli/Sources/TuistLoader/Models+ManifestMappers/BuildableFolderException+ManifestMapper.swift:15-25`) appends the results of `fileSystem.manifestGlob(...)` in the order they arrive. `Glob.search` walks subdirectories concurrently in a task group, yielding into one stream, so that order isn't stable. Nothing sorts the paths later:  - `TargetGenerator`'s `membershipExceptions(excluding:)` (`TargetGenerator.swift:408-426`) keeps the input order and only removes duplicates. - The result is passed straight to `PBXFileSystemSynchronizedBuildFileExceptionSet` (lines 237-239). - XcodeProj writes `membershipExceptions` in array order.  `explicitFolders` (lines 209-213) inherits the glob order too. Cross-target `.exception(target:included:)` lists have the same problem (lines 296-318). `TargetContentHasher` sorts them, so cache hashes stay stable, but the pbxproj doesn't.  Expected: generating twice with no changes produces byte-identical projects.  Suggested fix: sorting `e
 
-- **Issue #15879** (2026-12-11): **tuist/gradle-cache@v1 always attaches warm=false after guest ext4 mount rollout (ca6df3a1)**
-  *Symptoms*: ### Why is this needed?  After the rollout of `ca6df3a1` (*"fix(runners): mount custom cache volumes inside the job's VM"*, closing #15878), `tuist/gradle-cache@v1` (`bba9fbc1c1961f441d6764caec1d1129baa1a4d1`) on our Linux runners (`tuist-ubuntu-24-8core` and `tuist-ubuntu-24-4core` in `eu-east-1`) attaches `warm=false` on **every** run, even across consecutive identical runs of the same workflow and `key:`.  #### Observed behavior - Earlier today (before `ca6df3a1` rolled out), Run 2 of the same workflows and `key:` values attached `warm=true`. - After `ca6df3a1` rolled out, **every** run across 4 workflows attached `warm=false`:   - **Workflow A (`8core`, same `key:`):** 5 consecutive runs across two commits — all succeeded and all logged `Tuist cache volume attached (warm=false)`:     - Run `48636536235` attempt 2 (pod `tuist-tuist-runner-pool-linux-8vcpu-32gb-runner-2efdbc91`, `TUIST_CACHE_VOLUME_UID: b027dae8-c217-4ccc-9b45-b9aed5021b49`)     - Run `48636536235` attempt 3 (job `149484845444`, pod `tuist-tuist-runner-pool-linux-8vcpu-32gb-runner-7fac50e1`, `TUIST_CACHE_VOLUME_UID: f9332d02-fb38-42d1-ba6b-05275b46f8fa`)     - Run `48643091588` attempt 1 & attempt 2 (job `149501658887`) — even after adding an explicit `./gradlew --stop` step at the end of the job to rule out lingering Gradle daemon processes holding open file descriptors on `~/.gradle` during unmount.   - **Workflow B (`8core`, two jobs with distinct `key:` values):** Run `48636536452` attempts 1 & 2 (jobs 
+- **Issue #15889** (2026-12-17): **`Tuist.swift` is re-evaluated on every warm `tuist generate` because the config cache entry ping-pongs on `pluginsHash`**
+  *Symptoms*: ### What happened?  On every warm `tuist generate`, `Tuist.swift` is evaluated again with `swift-frontend -interpret` (~0.4s on our machine), even though nothing changed. Without a `fullHandle`, it happens twice per run.  The config manifest is loaded through `CachedManifestLoader` more than once per run:  - **Before plugins are registered**, e.g. `cli/Sources/tuist/TuistCommand.swift:184` (`ConfigLoader` → `SwiftConfigLoader` → the task-local `CachedManifestLoader`). At this point `pluginsHashCache` is empty, so `Hashes.pluginsHash == nil`. - **After `register(plugins:)`** (`CachedManifestLoader.swift:119`, called from `ManifestGraphLoader.loadPlugins`), in `Generator.lint(graphTraverser:)` (`cli/Sources/TuistKit/Generator/Generator.swift:130`, which uses its own `ConfigLoader()`). At this point `pluginsHash` is `calculatePluginsHash(for:)` of an empty plugin list. That is `md5("") == "d41d8cd98f00b204e9800998ecf8427e"`, which is non-nil.  Both loads use the same cache file: `cachedPath(for:)` (`CachedManifestLoader.swift:260-265`) is keyed only by the manifest path. `loadCachedManifest` requires `cachedManifest.hashes == hashes` (line 285), and `Hashes` uses synthesized `Equatable`, so `nil` and `"d41d8…"` don't match. Each load therefore misses, re-evaluates `Tuist.swift`, and overwrites the entry the other load needs.  When a `fullHandle` is configured, the background `tuist analytics-upload` process (`AnalyticsUploadCommandService.swift:87`) also loads the config without
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -656,488 +656,840 @@ struct AppPreviewsEmptyStateView: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b66268bd` (2026-12-14)
-**Commit Message**: fix(server): reserve what a remote execution VM writes, not its sparse disks
+### Incident Patch 1: `f069d3a0` (2026-12-17)
+**Commit Message**: feat(server): refuse new remote execution builds when the fleet is full
 
-Placement reserved each remote execution VM's whole 30 GiB workspace,
-12 GiB rootfs and memory image, about 44 GiB, against the worker's
-disk budget and the free space above the disk guard's line. The three
-pinned RE hosts share /data with Orbs and the runner cache, so on
-2026-12-12 they held 0 to 6 VMs at once while their CPUs sat 60-90%
-idle, 76-87% of preparations returned no_node and Bazel queue p95
-reached about 600 s.
+When a queued action has waited five minutes for node room, its scheduler
+tells every scheduler to refuse new Bazel invocations for a minute, so new
+builds fail fast with a clear message instead of queueing until the
+15-minute timeout. Builds already running keep sending actions.
 
-VMs are single-use and never paused, and in the week to 2026-12-14 none
-held more than its memory image plus 1 GiB. Reserve the memory image
-plus 6 GiB of writes instead; the disk guard stays the backstop.
+An account's first remote execution capabilities request now queues a
+placement job that puts its cache beside the Linux compute in eu-west,
+within the sweep's automatic budget, instead of waiting for the hourly
+sweep to see its remote actions.
 
-Count each worker's first failed check when a VM finds no room
-(tuist_remote_execution_placement_refusals_total, by reason), so a
-no_node preparation says what binds.
+The execution gateway passes the server's refusal message through to
+Bazel and answers 402 with FAILED_PRECONDITION, so an Air account that
+used its free minutes stops with an explanation instead of retrying.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a2694b-b264-7474-a31d-d36b7538371c
+Amp-Thread-ID: https://ampcode.com/threads/T-01a283c1-22d5-716b-9828-7005dabe059c
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `infra/sandbox-image/remote-execution.md` (modified, +9/-3)
+**File**: `infra/helm/remote-execution/values-managed-production.yaml` (modified, +2/-1)
 ```diff
-@@ -418,9 +418,15 @@ Placement requires the deployment's image ready on the node, memory/disk capacit
- `execution_deadlines` capability; old daemons are rejected. Each slot is 2 vCPUs,
- 4 GiB guest RAM, 64 MiB VM overhead and a 10 GiB workspace; the daemon reserves
- another 512 MiB. On shared hosts only the floor's CPU is requested; guests above
--it use idle cores. Disk budgets must cover templates, rootfs clones, workspaces
--and host headroom, and on shared hosts must leave room beside the agent daemon's
--budget and runner caches on the same filesystem. Workers jail guests from UID
-+it use idle cores. Placement reserves each VM's memory image plus 6 GiB of
-+writes against the worker's disk budget and the filesystem's free space above
-+the disk guard's line, not its sparse rootfs and workspace: VMs are single-use
-+and never paused, and in the week to 2026-12-14 none held more than its memory
-+image plus 1 GiB, while the full 44 GiB let three hosts hold 0 to 6 VMs. Disk
-+budgets must cover templates and host headroom, and on shared hosts must leave
-+room beside the agent daemon's budget and runner caches on the same filesystem.
-+A no-room placement counts each worker's first failed check in
-+`tuist_remote_execution_placement_refusals_total` (`reason`). Workers jail guests from UID
- 30000 so their jails never share a UID with the agent daemon's.
- 
- Disconnecting a client does not cancel its operation. The API does not implement
+@@ -33,7 +33,8 @@ workers:
+   # week to 2026-11-25.
+   diskGiB: 300
+   # Only the runners-linux hosts labelled tuist.dev/remote-execution-host=true,
+-  # three of them: up to 6 VMs each (25 GiB) ahead of queued CI, 18 slots.
++  # six of them since 2026-12-17 (three until then): up to 6 VMs each
++  # (25 GiB) ahead of queued CI, 36 slots.
+   # A host whose worker holds warm slots or a build's VMs cannot also hold a
+   # 16 vCPU runner, which pins 30 of its 31 CPUs. On every host, the learned
+   # floor's bursts (60 slots on 2026-12-08 10:25 to 11:00) left none of the
 ```
 
-**File**: `server/lib/tuist/remote_execution/prom_ex_plugin.ex` (modified, +6/-0)
+**File**: `infra/sandbox-image/internal/executiongateway/gateway.go` (modified, +18/-1)
 ```diff
-@@ -51,6 +51,12 @@ defmodule Tuist.RemoteExecution.PromExPlugin do
-           description:
-             "Steps of a VM's preparation: the account lock, the reserve around it, placement (node lock and carve-out growth included), the node's create and the CAS preconnect."
-         ),
-+        counter([:tuist, :remote_execution, :placement_refusals, :total],
-+          event_name: [:tuist, :remote_execution, :placement_refusal],
-+          tags: [:reason],
-+          description:
-+            "Workers a VM placement found no room on, by the first check that failed: disk_guard, cpu, disk_budget, disk_space, filesystem, memory (no growth or a held lock), or no_worker."
-+        ),
-         counter([:tuist, :remote_execution, :task_sizing, :total],
-           event_name: [:tuist, :remote_execution, :task_sizing],
-           tags: [:reason],
-```
-
-**File**: `server/lib/tuist/sandboxes/AGENTS.md` (modified, +3/-1)
-```diff
-@@ -73,7 +73,9 @@ See [the rollout and recovery contract](../../../../infra/sandbox-image/remote-e
-   ceiling (the template's `rootfs_bytes`, the largest of its tags on the
-   node, which is also what sandboxd grows an older sandbox's rootfs to;
-   `workspace_gb` and the memory
--  image, all fixed-size files, plus 64 MiB): a new sandbox only goes to a
-+  image, all fixed-size files, plus 64 MiB; a remote execution VM reserves
-+  its memory image plus 6 GiB of writes instead, since it is single-use and
-+  never paused): a new sandbox only goes to a
-   node whose disk budget holds its ceiling on top of the ceilings of the
-   rows placed there (creating, running, resuming) and of errored rows
-   whose jail the node still reports, checked under the node's lock. An
-```
-
-**File**: `server/lib/tuist/sandboxes/capacity.ex` (modified, +46/-5)
-```diff
-@@ -121,6 +121,15 @@ defmodule Tuist.Sandboxes.Capacity do
-   # against a new sandbox's whole ceiling above the disk guard's line
-   # (`filesystem_room?/2`), so a host near its /data peak takes none.
-   @running_orb_disk_growth_bytes 12 * @gib
-+  # What a remote execution VM may write beyond its memory image, instead of
-+  # its 30 GiB workspace and 12 GiB rootfs: both are sparse clones, a VM runs
-+  # one action for at most ten minutes and is never paused. In the week to
-+  # 2026-12-14 a worker's VMs held at most their memory images plus under
-+  # 1 GiB each. Reserving the whole 44 GiB let three hosts' free /data hold
-+  # 0 to 6 VMs while their CPUs sat 60-90% idle, and 76-87% of preparations
-+  # found no node. The disk guard still stops placements on a host that
-+  # nears its kubelet line.
-+  @execution_disk_writes_bytes 6 * @gib
-   @charged_states [:creating, :resuming, :running]
-   @placed_states [:creating, :resuming, :running, :paused]
-   @advisory_lock_namespace 7_302
-@@ -681,6 +690,9 @@ defmodule Tuist.Sandboxes.Capacity do
-   never above the guest's size, as its memory is charged. Reserving the
-   whole limit left a 100 GiB budget room for two 4 GiB sandboxes.
-   """
-+  def disk_ceiling_bytes(%{purpose: :remote_execution} = sandbox, _node),
-+    do: memory_image_bytes(sandbox) + @execution_disk_writes_bytes + @sandbox_disk_overhead_bytes
+@@ -187,10 +187,14 @@ func (g *Gateway) call(ctx context.Context, method, account, project, suffix, au
+ 			code = codes.PermissionDenied
+ 		case 404:
+ 			code = codes.NotFound
++		case 402:
++			// Not retriable, so Bazel stops and shows the reason instead of
++			// retrying a build the account cannot pay for.
++			code = codes.FailedPrecondition
+ 		case 429:
+ 			code = codes.ResourceExhausted
+ 		}
+-		return out, status.Error(code, "execution request refused")
++		return out, status.Error(code, refusalMessage(response))
+ 	}
+ 	b, err = io.ReadAll(io.LimitReader(response.Body, 2*worker.MaxResponse+1))
+ 	if err != nil || len(b) > 2*worker.MaxResponse {
+@@ -533,3 +537,16 @@ func (g *Gateway) Wait(ctx context.Context) {
+ 	case <-ctx.Done():
+ 	}
+ }
 +
-   def disk_ceiling_bytes(%{workspace_gb: workspace_gb} = sandbox, node) do
-     (workspace_gb || 0) * @gib + memory_image_bytes(sandbox) + rootfs_bytes(node, Map.get(sandbox, :template)) +
-       @sandbox_disk_overhead_bytes
-@@ -758,6 +770,7 @@ defmodule Tuist.Sandboxes.Capacity do
-         select: %{
-           id: s.id,
-           state: s.state,
-+          purpose: s.purpose,
-           workspace_gb: s.workspace_gb,
-           memory_mb: s.memory_mb,
-           memory_limit_mb: s.memory_limit_mb,
-@@ -1081,6 +1094,7 @@ defmodule Tuist.Sandboxes.Capacity do
-     from(s in Sandbox,
-       where: s.node_name == ^node_name and s.state in ^@charged_states and s.id not in ^reported_ids,
-       select: %{
-+        purpose: s.purpose,
-         workspace_gb: s.workspace_gb,
-         memory_mb: s.memory_mb,
-         memory_limit_mb: s.memory_limit_mb,
-@@ -1128,10 +1142,8 @@ defmodule Tuist.Sandboxes.Capacity do
-   callers can tell that wait for room from the VM's preparation.
-   """
-   def place_execution(%Sandbox{} = sandbox, image_tag, on_grow \\ fn -> :ok end) do
--    candidates =
--      Enum.filter(Nodes.connected_nodes(), fn node ->
--        execution_node?(node, image_tag, sandbox) and not disk_guarded?(node.name)
--      end)
-+    workers = Enum.filter(Nodes.connected_nodes(), &execution_node?(&1, image_tag, sandbox))
-+    candidates = Enum.reject(workers, &disk_guarded?(&1.name))
++// refusalMessage is the server's explanation of a refusal, which is what a
++// Bazel user sees: why the build stopped and what to do about it.
++func refusalMessage(response *http.Response) string {
++	var body struct {
++		Message string `json:"message"`
++	}
++	b, _ := io.ReadAll(io.LimitReader(response.Body, 4<<10))
++	if json.Unmarshal(b, &body) != nil || body.Message == "" {
++		return "execution request refused"
++	}
++	return "Tuist remote execution: " + body.Message
++}
+```
+
+**File**: `infra/sandbox-image/internal/executiongateway/gateway_test.go` (modified, +15/-0)
+```diff
+@@ -335,6 +335,21 @@ func TestExecuteUsesBoundedStateChangeWait(t *testing.T) {
+ 	}
+ }
  
-     charge = charge_bytes(sandbox)
- 
-@@ -1154,11 +1166,40 @@ defmodule Tuist.Sandboxes.Capacity do
-              :ok <- reserve.(grown, :wait) do
-           {:ok, grown.name}
-         else
--          _no_room -> {:error, :no_capacity}
-+          _no_room ->
-+            record_execution_refusals(workers, sandbox)
-+            {:error, :no_capacity}
-         end
-     end
++func TestRefusalsCarryTheServersReason(t *testing.T) {
++	for _, c := range []struct {
++		status int
++		code   codes.Code
++	}{{402, codes.FailedPrecondition}, {429, codes.ResourceExhausted}} {
++		_, caps := gatewayWith(t, New("https://control.example"), func(*http.Request) (*http.Response, error) {
++			return response(c.status, `{"message":"Upgrade to Tuist Pro."}`), nil
++		})
++		_, err := caps.GetCapabilities(authenticated(), &re.GetCapabilitiesRequest{InstanceName: "app"})
++		if status.Code(err) != c.code || status.Convert(err).Message() != "Tuist remote execution: Upgrade to Tuist Pro." {
++			t.Fatalf("%d: %v", c.status, err)
++		}
++	}
++}
++
+ func TestOldControlPlaneCannotCauseBusyPolling(t *testing.T) {
+ 	var reads atomic.Int32
+ 	client, _ := gateway(t, func(r *http.Request) (*http.Response, error) {
+```
+
+**File**: `server/lib/tuist/kura/placement_proposals.ex` (modified, +23/-1)
+```diff
+@@ -49,6 +49,27 @@ defmodule Tuist.Kura.PlacementProposals do
+     {:ok, %{evaluated: length(accounts), open: open}}
    end
  
-+  # One `[:tuist, :remote_execution, :placement_refusal]` per worker a VM
-+  # found no room on, naming the first check it failed, so a `no_node`
-+  # preparation says what binds. `memory` covers a carve-out that could not
-+  # grow (grant, ceiling, deferral) and a lock a concurrent placement held.
-+  defp record_execution_refusals([], _sandbox), do: execution_refused(nil, :no_worker)
++  @doc """
++  Converges one account's proposal as the sweep would, counting it as a user
++  of the Linux compute whether or not it has run anything there yet. Remote
++  execution calls this when an account first asks for it, so its first builds
++  read a cache beside the compute instead of waiting for the hourly sweep to
++  see their usage. Returns the account's open proposal, or nil.
++  """
++  def sweep_compute_account(account_id, today \\ Date.utc_today()) do
++    case placeable_accounts(account_id) do
++      [account] ->
++        {policy, served_policy} = {Placement.default_policy(), Placement.served_policy()}
++        inputs = sweep_inputs([account], today, policy, served_policy)
++        inputs = %{inputs | linux_compute: MapSet.put(inputs.linux_compute, account.id)}
++        converge_account(account, inputs, today, {policy, served_policy})
++        open_proposal_for(account)
 +
-+  defp record_execution_refusals(workers, sandbox),
-+    do: Enum.each(workers, &execution_refused(&1.name, execution_refusal(&1, sandbox)))
-+
-+  defp execution_refusal(node, sandbox) do
-+    cond do
-+      disk_guarded?(node.name) -> :disk_guard
-+      Sandbox.guaranteed_cpu_milli(sandbox) > execution_cpu_room_milli(node) -> :cpu
-+      not disk_room?(node, sandbox) -> :disk_budget
-+      not disk_space?(node, sandbox) -> :disk_space
-+      not filesystem_room?(node, sandbox) -> :filesystem
-+      true -> :memory
++      [] ->
++        nil
 +    end
 +  end
 +
-+  defp execution_refused(node_name, reason) do
-+    :telemetry.execute([:tuist, :remote_execution, :placement_refusal], %{count: 1}, %{
-+      reason: Atom.to_string(reason),
-+      node: node_name
-+    })
-+  end
-+
    @doc """
-   The execution image of the deployment: the `bazel` template tag the most
-   connected execution daemons vote for, the greater tag on a tie, or nil
+   Where the account is served from right now, as the placer reads it: its
+   placement rows when it has them, and otherwise the regions its live
+@@ -482,14 +503,15 @@ defmodule Tuist.Kura.PlacementProposals do
+   end
+ 
+   # Accounts with a live public instance, minus the ones an operator pinned.
+-  defp placeable_accounts do
++  defp placeable_accounts(account_id \\ nil) do
+     pinned =
+       AccountRegionPolicy
+       |> where([policy], is_nil(policy.superseded_at))
+       |> select([policy], policy.account_id)
+ 
+     Server
+     |> where([server], server.region in ^public_region_ids())
++    |> then(&if(account_id, do: where(&1, [server], server.account_id == ^account_id), else: &1))
+     |> where([server], server.status not in ^Tuist.Kura.volumeless_statuses())
+     |> where([server], server.account_id not in subquery(pinned))
+     |> join(:inner, [server], account in Account, on: account.id == server.account_id)
 ```
 
-**File**: `server/test/tuist/sandboxes/capacity_test.exs` (modified, +24/-5)
+**File**: `server/lib/tuist/kura/workers/compute_placement_worker.ex` (added, +43/-0)
 ```diff
-@@ -1585,16 +1585,33 @@ defmodule Tuist.Sandboxes.CapacityTest do
-       assert {:ok, ^node} = Capacity.place_execution(execution_vm(), image)
-     end
- 
--    test "execution VMs need free space above the kubelet's line for their whole ceiling, whatever their budget" do
--      # The worker's budget takes many VMs, but the filesystem it shares
--      # with the host's agent daemon has 50 GiB above the 200 GiB line:
--      # one 30 + 4 GiB ceiling.
-+    test "execution VMs need free space above the kubelet's line for what they write, not their sparse workspace" do
-+      # The worker's budget, memory and CPU take many VMs, but the filesystem
-+      # it shares with the host's agent daemon has 50 GiB above the 200 GiB
-+      # line (less 1 GiB headroom): four 4 GiB memory images with 6 GiB of
-+      # writes each, where reserving the 30 GiB workspace took one.
-       {node, image} =
-         connect_execution(%{
-+          capacity: %{memory_bytes: 24 * @gib, cpus: 16},
-+          elastic: %{memory_floor_bytes: 24 * @gib, memory_ceiling_bytes: 24 * @gib},
-           disk: %{total_bytes: 1000 * @gib, available_bytes: 251 * @gib, sandboxes_bytes: 0, budget_bytes: 500 * @gib}
-         })
- 
-       reject(&KubernetesClient.resize_sandbox_daemon_memory/3)
-+      test = self()
-+      handler = "execution-refusal-#{node}"
+@@ -0,0 +1,43 @@
++defmodule Tuist.Kura.Workers.ComputePlacementWorker do
++  @moduledoc """
++  Places one account's cache beside the Linux compute when it starts using
++  remote execution (`Tuist.RemoteExecution.place_near_compute/1`), instead of
++  after the hourly sweep sees its first remote actions. Its first builds would
++  otherwise read their cache from another region.
 +
-+      :telemetry.attach(
-+        handler,
-+        [:tuist, :remote_execution, :placement_refusal],
-+        fn
-+          _event, _measurements, %{node: ^node, reason: reason}, _config -> send(test, {:refused, reason})
-+          _event, _measurements, _metadata, _config -> :ok
-+        end,
-+        nil
-+      )
++  Applies the proposal only within the automatic budget for its kind that
++  `Tuist.Kura.Workers.PlacementWorker` spends, so a budget of zero still stops
++  it, and leaves it open for an operator or the next sweep otherwise.
++  """
++  use Oban.Worker,
++    queue: :default,
++    max_attempts: 3,
++    unique: [fields: [:worker, :args], keys: [:account_id], period: 3600]
 +
-+      on_exit(fn -> :telemetry.detach(handler) end)
- 
-       vm = fn ->
-         sandbox_fixture(
-@@ -1607,8 +1624,10 @@ defmodule Tuist.Sandboxes.CapacityTest do
-         )
-       end
- 
--      assert {:ok, ^node} = Capacity.place_execution(vm.(), image)
-+      for _ <- 1..4, do: assert({:ok, ^node} = Capacity.place_execution(vm.(), image))
-+      refute_received {:refused, _reason}
-       assert {:error, :no_capacity} = Capacity.place_execution(vm.(), image)
-+      assert_received {:refused, "filesystem"}
++  alias Tuist.Kura
++  alias Tuist.Kura.PlacementProposals
++  alias Tuist.Kura.Regions
++
++  @impl Oban.Worker
++  def perform(%Oban.Job{args: %{"account_id" => account_id}}) do
++    with %{to_region: to_region, kind: kind} = proposal <- PlacementProposals.sweep_compute_account(account_id),
++         true <- to_region == Regions.linux_compute_region(),
++         true <- within_budget?(kind) do
++      Kura.apply_placement_proposal(proposal, "automatic")
++    end
++
++    :ok
++  end
++
++  defp within_budget?(kind) do
++    spent =
++      DateTime.utc_now()
++      |> DateTime.add(-86_400, :second)
++      |> PlacementProposals.automatic_applies_since()
++
++    case Map.fetch!(PlacementProposals.automatic_apply_budgets(), kind) do
++      :unlimited -> true
++      allowed -> allowed > Map.fetch!(spent, kind)
++    end
++  end
++end
+```
+
+**File**: `server/lib/tuist/remote_execution.ex` (modified, +18/-0)
+```diff
+@@ -13,6 +13,7 @@ defmodule Tuist.RemoteExecution do
+   alias Tuist.FeatureFlags
+   alias Tuist.KeyValueStore
+   alias Tuist.Kura
++  alias Tuist.Kura.Workers.ComputePlacementWorker
+   alias Tuist.OAuth.Introspection
+   alias Tuist.Projects
+   alias Tuist.Projects.Project
+@@ -95,6 +96,23 @@ defmodule Tuist.RemoteExecution do
      end
+   end
  
-     test "execution VMs go to the host with the most free CPU before the most free memory" do
++  @doc """
++  Asks for the account's cache to be placed beside the Linux compute
++  (`Tuist.Kura.Workers.ComputePlacementWorker`) when it asks for remote
++  execution, at most once an hour per account: the hourly placement sweep
++  only sees an account once it has run remote actions.
++  """
++  def place_near_compute(account_id) do
++    if Environment.tuist_hosted?() do
++      KeyValueStore.get_or_update([__MODULE__, :place_near_compute, account_id], [ttl: to_timeout(hour: 1)], fn ->
++        {:ok, _job} = %{"account_id" => account_id} |> ComputePlacementWorker.new() |> Oban.insert()
++        :ok
++      end)
++    end
++
++    :ok
++  end
++
+   # Kura serves gRPC on the same port as HTTP. Both routes must address the
+   # same instance; asynchronous mesh replication cannot provide read-after-write.
+   defp cas_endpoint(url) do
+```
+
+**File**: `server/lib/tuist/remote_execution/scheduler.ex` (modified, +55/-3)
+```diff
+@@ -62,6 +62,16 @@ defmodule Tuist.RemoteExecution.Scheduler do
+   @lease_margin_ms 5_000
+   # How long starting a scheduler waits for peers to report their uptime.
+   @host_lookup_ms 1_000
++  # When an action has waited this long for node room, the fleet will not
++  # clear its backlog well within `@queue_timeout_ms`, so the scheduler tells
++  # every scheduler, at most every `@fleet_report_ms`, to refuse new builds
++  # for `@fleet_full_hold_ms`. A build that already sent actions keeps going:
++  # refusing those would only waste what it already ran.
++  @fleet_full_after_ms 300_000
++  @fleet_report_ms 20_000
++  @fleet_full_hold_ms 60_000
++  # How long after its last action a build still counts as running.
++  @invocation_memory_ms 600_000
+ 
+   def name(account_id), do: {:global, {__MODULE__, account_id}}
+ 
+@@ -215,7 +225,13 @@ defmodule Tuist.RemoteExecution.Scheduler do
+              warm_peak: 0,
+              warm_peak_at: now_ms(),
+              # Size => when the account last asked for it, monotonic.
+-             sizes_seen: %{}
++             sizes_seen: %{},
++             # Bazel invocation => when it last submitted an action, monotonic.
++             invocations: %{},
++             # Wall-clock milliseconds until which new builds are refused,
++             # from the last report that the fleet is full.
++             fleet_full_until: 0,
++             fleet_reported_at: nil
+            },
+            :sizes_seen,
+            fn -> Usage.memory_sizes_gb(account_id, since) end
+@@ -256,6 +272,10 @@ defmodule Tuist.RemoteExecution.Scheduler do
+             state = state |> put_op(op) |> complete(op.id, {:error, 9, message})
+             wait_for(state, op.id, from, :done, wait_ms)
+ 
++          new_build_refused?(state, attrs.invocation_id) ->
++            submitted("fleet_full")
++            {:reply, {:error, :fleet_full}, state}
++
+           :queue.len(state.queue) >= queue_limit(state.settings) ->
+             submitted("queue_full")
+             {:reply, {:error, :queue_full}, state}
+@@ -272,7 +292,8 @@ defmodule Tuist.RemoteExecution.Scheduler do
+                   queue: :queue.in(op.id, state.queue),
+                   inflight: inflight,
+                   arrivals: :queue.in(state.active_at, state.arrivals),
+-                  sizes_seen: Map.put(state.sizes_seen, op.memory_gb, state.active_at)
++                  sizes_seen: Map.put(state.sizes_seen, op.memory_gb, state.active_at),
++                  invocations: remember_invocation(state.invocations, attrs.invocation_id, state.active_at)
+               })
+ 
+             wait_for(state, op.id, from, :done, wait_ms)
+@@ -373,6 +394,9 @@ defmodule Tuist.RemoteExecution.Scheduler do
+ 
+   def handle_info({:remote_execution_room, _node}, state), do: {:noreply, state}
+ 
++  def handle_info({:remote_execution_fleet_full, until}, state),
++    do: {:noreply, %{state | fleet_full_until: max(state.fleet_full_until, until)}}
++
+   # A placement found no room until a carve-out grows: the operations that
+   # wait for its VM wait for node room from now on.
+   def handle_info({:growing, placeholder}, state) do
+@@ -431,7 +455,8 @@ defmodule Tuist.RemoteExecution.Scheduler do
+         op.state == :completed and op.waiters == [] and now - op.completed_mono > @retain_completed_ms
+       end)
+ 
+-    state = reconcile(%{state | ops: ops, blocked_on: nil})
++    invocations = Map.filter(state.invocations, fn {_id, at} -> now - at <= @invocation_memory_ms end)
++    state = %{state | ops: ops, blocked_on: nil, invocations: invocations} |> reconcile() |> report_fleet_full(now)
+ 
+     if idle?(state, now), do: {:stop, :normal, state}, else: {:noreply, state}
+   end
+@@ -1100,6 +1125,33 @@ defmodule Tuist.RemoteExecution.Scheduler do
+     state.ops == %{} and state.vms == %{} and state.tasks == %{} and now - state.active_at > @idle_stop_ms
+   end
+ 
++  # Actions without an invocation cannot be told apart from a running build's,
++  # so they are never refused.
++  defp new_build_refused?(_state, nil), do: false
++
++  defp new_build_refused?(state, invocation_id),
++    do: System.system_time(:millisecond) < state.fleet_full_until and not Map.has_key?(state.invocations, invocation_id)
++
++  defp remember_invocation(invocations, nil, _now), do: invocations
++  defp remember_invocation(invocations, invocation_id, now), do: Map.put(invocations, invocation_id, now)
++
++  # Waits on node room only: the account's own limits and its preparations
++  # say nothing about the fleet.
++  defp report_fleet_full(state, now) do
++    full =
++      Enum.any?(state.ops, fn {_id, op} ->
++        op.state == :queued and Map.get(op.waits, :node_capacity, 0) >= @fleet_full_after_ms
++      end)
++
++    if full and (is_nil(state.fleet_reported_at) or now - state.fleet_reported_at >= @fleet_report_ms) do
++      until = System.system_time(:millisecond) + @fleet_full_hold_ms
++      Phoenix.PubSub.broadcast(Tuist.PubSub, VMs.room_topic(), {:remote_execution_fleet_full, until})
++      %{state | fleet_reported_at: now
+```
+
+**File**: `server/lib/tuist_web/controllers/remote_execution_controller.ex` (modified, +16/-3)
+```diff
+@@ -6,9 +6,15 @@ defmodule TuistWeb.RemoteExecutionController do
+ 
+   plug(:authorize)
+ 
++  @allowance_exhausted "The account's free compute minutes for this month are used up, so remote execution is paused. Upgrade to Tuist Pro in the account's billing settings to keep building remotely, or run tuist bazel setup without --remote-execution to build locally."
++
+   def capabilities(conn, params) do
+-    case RemoteExecution.available_settings(conn.assigns.execution_project.account_id) do
++    account_id = conn.assigns.execution_project.account_id
++
++    case RemoteExecution.available_settings(account_id) do
+       {:ok, settings} ->
++        RemoteExecution.place_near_compute(account_id)
++
+         capabilities = %{
+           image: settings.image_tag,
+           endpoint: settings.executor_endpoint,
+@@ -46,7 +52,14 @@ defmodule TuistWeb.RemoteExecutionController do
+         conn |> put_status(:bad_request) |> json(%{message: "invalid execution request"})
+ 
+       {:error, :allowance_exhausted} ->
+-        conn |> put_status(:payment_required) |> json(%{message: "The account's free compute minutes are used up."})
++        conn |> put_status(:payment_required) |> json(%{message: @allowance_exhausted})
++
++      {:error, :fleet_full} ->
++        conn
++        |> put_status(:too_many_requests)
++        |> json(%{
++          message: "Remote execution is at capacity and is not starting new builds right now. Retry in a few minutes."
++        })
+ 
+       {:error, :queue_full} ->
+         conn |> put_status(:too_many_requests) |> json(%{message: "execution queue is full"})
+@@ -65,7 +78,7 @@ defmodule TuistWeb.RemoteExecutionController do
+         json(conn, lease)
+ 
+       {:error, :allowance_exhausted} ->
+-        conn |> put_status(:payment_required) |> json(%{message: "The account's free compute minutes are used up."})
++        conn |> put_status(:payment_required) |> json(%{message: @allowance_exhausted})
+ 
+       {:error, :unsupported} ->
+         conn |> put_status(:not_found) |> json(%{message: "direct execution is not available"})
 ```
 
 ---
 
-### Incident Patch 2: `d48a1170` (2026-12-14)
-**Commit Message**: fix(infra): mount Docker data roots without write barriers
+### Incident Patch 2: `55282624` (2026-12-17)
+**Commit Message**: fix(server): reserve a recently paused sandbox's room for its own resume
 
-Runner Docker data roots are ext4 images loop-mounted in the guest. A
-saved data root's image sits on a virtio-fs share, so every flush BuildKit
-issues on a layer commit or an image unpack travels to the host's disk. On
-staging a cold Docker build of runnersbench's image took a median 137.6 s
-with barriers and 119.6 s without (3 to 5 reps each), close to the 117.5 s
-of a tmpfs data root; I/O stalls fell from about 15% to zero.
+The shrink job kept room on a node for sandboxes paused within five
+minutes, but any other create or resume could take it, so the paused
+sandbox's resume grew the carve-out and waited 150 to 340 ms for the
+kubelet. In production, 14 of 16 such slow resumes in an hour followed
+another placement on their node since their pause, against 8 of 22 fast
+ones.
 
-Mount every data root with nobarrier: the supervisor's saved, ephemeral
-fallback and merge mounts, and the dind sidecar's first ephemeral mount.
-A crash can only damage the job's own branch, which the host publishes only
-after a clean unmount and a clean superblock, and ephemeral roots are
-discarded after the job. A fresh loop,nobarrier mount with the dind image's
-busybox mount was checked on staging.
+Placements and growths now count that room as taken, except for the
+resume it is held for. A sandbox paused to free memory for another
+placement is marked paused_for_room and holds none, since its memory
+went to that placement. Execution nodes and nodes CI reclaims hold none,
+as in the shrink.
 
-Amp-Thread-ID: https://ampcode.com/threads/T-01a219b4-d4fd-72f3-9de7-83024881ef2b
+Amp-Thread-ID: https://ampcode.com/threads/T-01a28317-f893-7390-93f8-5ac5df1a7998
 Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
-**File**: `infra/linux-runner-image/AGENTS.md` (modified, +2/-1)
+**File**: `server/data-export.md` (modified, +2/-0)
 ```diff
-@@ -548,7 +548,8 @@ PID/mount namespaces. Roll out controller and runner image together on idle pods
-   `docker.img` file, and sends the supervisor a `switch` (a JSON object without
-   descriptors on the mount socket). The supervisor stops the idle dockerd,
-   unmounts the ephemeral data root, loop-mounts the image at `/var/lib/docker`
--  and starts dockerd again. An image the kernel refuses to mount is formatted
-+  without write barriers (`dockerMountOptions`; flushes over virtio-fs cost a
-+  cold build 18 s) and starts dockerd again. An image the kernel refuses to mount is formatted
-   empty with the host's format arguments and mounted again, the switch answers
-   `reset` and the teardown reports it, so that job replaces the saved data root;
-   any other failure remounts the ephemeral root. It switches at most once per pod. The hook records `/home/runner/.tuist-docker.json`.
-```
-
-**File**: `infra/linux-runner-image/cmd/tuist-cache-volume/dind_linux.go` (modified, +11/-4)
-```diff
-@@ -26,6 +26,13 @@ import (
+@@ -807,6 +807,8 @@ With `TUIST_SANDBOX_ARCHIVE_CACHE_AFTER_MINUTES` set, a paused Linux Amp Orb is
  
- const dockerDataRoot = "/var/lib/docker"
+ For sandbox rows, `archive_attempted_at` tracks an in-flight upload or a failed attempt's fixed five-minute retry backoff, measured from the attempt. A newer `paused_at` bypasses an older attempt. It is cleared on successful archiving, cancellation by a resume/delete, node transport interruptions, abandoned-upload cleanup, discard of an upload invalidated by a lifecycle change, and restored-archive cleanup. Disk snapshot failures use the same five-minute backoff, cleared on transport interruption and abandonment. Orb uploads atomically schedule a recovery Oban job containing only the sandbox ID and multipart upload ID. After five minutes it checks a separate cluster-wide upload lock: a live caller is checked again every minute; a caller that stopped (including completed/discarded jobs or replica loss with stale executing state) has its matching upload aborted and a still-paused Orb requeued. Clearing the claim and requeueing commit atomically. The 45-minute abandoned-upload sweep remains the fallback for pre-rollout Orb uploads and snapshot uploads. Recovery jobs use normal Oban retention. A successfully archived, restored and paused Orb can be archived again immediately under disk pressure. This changes no object keys, VM-content export procedure or archive-object retention policy.
  
-+// dockerMountOptions mount every data root without write barriers. A saved
-+// data root's image sits on a virtio-fs share, where each flush reaches the
-+// host's disk: a cold BuildKit build took 138 s with barriers and 120 s
-+// without (staging, 2026-12-14). A crash can only damage the job's own branch,
-+// which the host never publishes without a clean unmount and a clean superblock.
-+const dockerMountOptions = "loop,nobarrier"
++`sandboxes.paused_for_room` is a server-set nullable boolean (NULL on older rows, read as false): true when the sandbox's latest pause was made to free memory for another sandbox on its node, so the node holds no resume room for it. Every pause resets it. It holds no customer content, follows the sandbox row's retention and is exported with the sandbox row.
 +
- // dindMemoryFile is where the sidecar publishes its cgroup's memory for the
- // runner's vitals.sh. /var/run is the dind-sock volume both containers mount;
- // the runner cannot read the sidecar's cgroup, where job containers live.
-@@ -588,13 +595,13 @@ func (d *daemon) switchRoot(source string) error {
- 	if out, err := d.run(ctx, "umount", d.dataRoot); err != nil {
- 		return d.fallback(ctx, fmt.Errorf("unmount ephemeral data root: %s", strings.TrimSpace(string(out))), false)
- 	}
--	if _, err := d.run(ctx, "mount", "-o", "loop", image, d.dataRoot); err != nil {
-+	if _, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.dataRoot); err != nil {
- 		// The saved data root is one this kernel refuses. The job starts its own
- 		// branch empty instead, and its teardown replaces the saved one.
- 		if out, err := d.run(ctx, "mkfs.ext4", append(slices.Clone(dockerFormatArgs), image)...); err != nil {
- 			return d.fallback(ctx, fmt.Errorf("format docker volume: %s", strings.TrimSpace(string(out))), false)
- 		}
--		if out, err := d.run(ctx, "mount", "-o", "loop", image, d.dataRoot); err != nil {
-+		if out, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.dataRoot); err != nil {
- 			return d.fallback(ctx, fmt.Errorf("mount docker volume: %s", strings.TrimSpace(string(out))), false)
- 		}
- 		d.reset = true
-@@ -622,7 +629,7 @@ func (d *daemon) fallback(ctx context.Context, cause error, mounted bool) error
- 	if mounted {
- 		_, _ = d.run(ctx, "umount", d.dataRoot)
- 	}
--	_, _ = d.run(ctx, "mount", "-o", "loop", d.ephemeral, d.dataRoot)
-+	_, _ = d.run(ctx, "mount", "-o", dockerMountOptions, d.ephemeral, d.dataRoot)
- 	if err := d.start(); err != nil {
- 		return errors.Join(cause, err)
- 	}
-@@ -690,7 +697,7 @@ func (d *daemon) merge(ctx context.Context, source string, report *dockerTeardow
- 	if err := os.MkdirAll(d.mergeRoot, 0700); err != nil {
- 		return "", err
- 	}
--	if out, err := d.run(ctx, "mount", "-o", "loop", image, d.mergeRoot); err != nil {
-+	if out, err := d.run(ctx, "mount", "-o", dockerMountOptions, image, d.mergeRoot); err != nil {
- 		return "", fmt.Errorf("mount saved head: %s", strings.TrimSpace(string(out)))
- 	}
- 	defer func() {
+ Successful server pauses atomically clear the sandbox's residency. Node reports also clear residencies on confirmed pauses and record a missing `paused_at` at observation time, including for legacy paused rows; a known pause time is retained. Reports are fenced against concurrent lifecycle/residency changes, and recent pause/resume transitions wait for a later report before being reversed. These repairs make existing paused Orbs eligible for the normal archive policy without a data migration. If the node refuses an archive because an older pause did not sync guest writes, the server refreshes that checkpoint with an admitted resume and synced pause under the sandbox lock before retrying on a later archive pass. It preserves the original pause age and never drops the memory image to bypass the sync requirement. No new stored fields, object keys, export procedures or archive expiry are introduced.
+ 
+ - **Atlas environment mappings** (Postgres `sandbox_provider_environments`): account
 ```
 
-**File**: `infra/linux-runner-image/cmd/tuist-cache-volume/dind_linux_test.go` (modified, +1/-1)
+**File**: `server/lib/tuist/sandboxes.ex` (modified, +3/-1)
 ```diff
-@@ -72,7 +72,7 @@ func TestSwitchFallsBackWhenTheFormattedRootStillFailsToMount(t *testing.T) {
- 	if d.state != "ephemeral" {
- 		t.Fatalf("state %s", d.state)
- 	}
--	if !strings.Contains(strings.Join(*calls, "\n"), "mount -o loop /ephemeral.img "+d.dataRoot) {
-+	if !strings.Contains(strings.Join(*calls, "\n"), "mount -o loop,nobarrier /ephemeral.img "+d.dataRoot) {
- 		t.Fatalf("did not return to the ephemeral data root: %v", *calls)
- 	}
+@@ -2395,7 +2395,7 @@ defmodule Tuist.Sandboxes do
+           reason: sandbox.error_message
+         )
+ 
+-        update_sandbox(sandbox, %{state: :paused, paused_at: now(), error_message: nil})
++        update_sandbox(sandbox, %{state: :paused, paused_at: now(), paused_for_room: false, error_message: nil})
+ 
+       {:error, reason} ->
+         Logger.warning("sandboxes: could not recover a sandbox whose VM died",
+@@ -2781,6 +2781,7 @@ defmodule Tuist.Sandboxes do
+            set: [
+              state: :paused,
+              paused_at: now(),
++             paused_for_room: false,
+              running_since: nil,
+              residency_work_id: nil,
+              guest_cpu_ms: nil,
+@@ -3338,6 +3339,7 @@ defmodule Tuist.Sandboxes do
+            set: [
+              state: :paused,
+              paused_at: now(),
++             paused_for_room: false,
+              running_since: nil,
+              residency_work_id: nil,
+              guest_cpu_ms: nil,
+```
+
+**File**: `server/lib/tuist/sandboxes/capacity.ex` (modified, +43/-8)
+```diff
+@@ -1737,7 +1737,7 @@ defmodule Tuist.Sandboxes.Capacity do
+         with true <- admit_phase(:disk, fn -> disk_space?(node, sandbox) and resume_disk_room?(node, sandbox) end),
+              :no_capacity <- reserve.(node),
+              {:error, :no_capacity} <- admit_phase(:reclaim, fn -> reclaim_and_reserve(node, charge, reserve) end),
+-             {:ok, grown} <- admit_phase(:grow, fn -> grow_for_resume(node, charge) end),
++             {:ok, grown} <- admit_phase(:grow, fn -> grow_for_resume(Map.put(node, :resuming, sandbox.id), charge) end),
+              :ok <- reserve.(grown) do
+           admitted(sandbox)
+         else
+@@ -1772,6 +1772,8 @@ defmodule Tuist.Sandboxes.Capacity do
+   # resumes at once with 409 `account_busy` (production, 2026-12-11). Each
+   # attempt is a whole transaction, so nothing is held between them.
+   defp reserve_resume(node, sandbox, charge, quota?) do
++    node = Map.put(node, :resuming, sandbox.id)
++
+     Concurrency.retry_busy(fn ->
+       reserve(node, charge, fn -> mark_resuming(sandbox, quota?) end, fn -> resume_disk_room?(node, sandbox) end)
+     end)
+@@ -2204,7 +2206,7 @@ defmodule Tuist.Sandboxes.Capacity do
+   defp ask_for_growth(%{name: node_name, elastic: elastic} = node, charge) do
+     fn ->
+       lock(node_name)
+-      held = reserved_bytes(node_name) + @daemon_reserve_bytes
++      held = reserved_bytes(node_name) + held_resume_bytes(node) + @daemon_reserve_bytes
+       needed = held + charge
+ 
+       if needed > elastic.memory_ceiling_bytes or not allocation_allows?(node, round_up_to_step(needed)),
+@@ -2470,6 +2472,29 @@ defmodule Tuist.Sandboxes.Capacity do
+     )
+   end
+ 
++  # The memory the hold keeps for those sandboxes, taken for every placement
++  # on the node except the resume of the one it is kept for (a node map
++  # carries that sandbox's id as `:resuming`). Kept only in the shrink, the
++  # room went to whatever came next: from 13:05 to 14:05 UTC on 2026-12-17,
++  # 14 of 16 resumes that grew the carve-out (150 to 340 ms) followed another
++  # create or resume on their node since their pause, against 8 of 22 that
++  # did not grow. CI pressure takes it, as it does in the shrink. A sandbox
++  # a placement paused for room (`paused_for_room`) holds none: its memory
++  # went to that placement.
++  defp held_resume_bytes(%{name: node_name} = node) do
++    if execution_daemon?(node) or ci_reclaim?(node_name) do
++      0
++    else
++      resuming = Map.get(node, :resuming)
++
++      node_name
++      |> recently_paused()
++      |> Enum.reject(&(&1.id == resuming or &1.paused_for_room == true))
++      |> Enum.map(&charge_bytes/1)
++      |> Enum.sum()
++    end
++  end
++
+   # Room kept for resumes: the sandboxes paused within the hold, and at
+   # least one default shape while an agent sandbox runs on the node.
+   defp resume_room_bytes(_node_name, true = _urgent), do: 0
+@@ -2800,10 +2825,10 @@ defmodule Tuist.Sandboxes.Capacity do
+   defp growable(nodes, charge) do
+     nodes
+     |> Enum.filter(&elastic?/1)
+-    |> Enum.map(&{&1, &1.elastic.memory_ceiling_bytes - @daemon_reserve_bytes - reserved_bytes(&1.name)})
+-    |> Enum.filter(fn {node, room} ->
+-      room >= charge and
+-        allocation_allows?(node, round_up_to_step(reserved_bytes(node.name) + charge + @daemon_reserve_bytes))
++    |> Enum.map(&{&1, reserved_bytes(&1.name) + held_resume_bytes(&1)})
++    |> Enum.filter(fn {node, reserved} ->
++      node.elastic.memory_ceiling_bytes - @daemon_reserve_bytes - reserved >= charge and
++        allocation_allows?(node, round_up_to_step(reserved + charge + @daemon_reserve_bytes))
+     end)
+     |> Enum.sort_by(fn {node, _room} ->
+       row = Repo.get(SandboxNode, node.name)
+@@ -2969,7 +2994,7 @@ defmodule Tuist.Sandboxes.Capacity do
+   defp reserve(node, charge, apply, disk_fits, grant? \\ true, lock \\ :wait) do
+     fn ->
+       take_lock(node.name, lock)
+-      reserved = reserved_bytes(node.name)
++      reserved = reserved_bytes(node.name) + held_resume_bytes(node)
+ 
+       if memory_fits?(node, reserved, charge) and
+            (not grant? or allocation_allows?(node, reserved + charge + @daemon_reserve_bytes)) and
+@@ -3035,7 +3060,17 @@ defmodule Tuist.Sandboxes.Capacity do
+   # idle anyway.
+   defp reclaim_one(node, sandbox) do
+     case Sandboxes.pause_idle(sandbox.id, wait: false) do
+-      {:ok, %Sandbox{state: :paused}} ->
++      {:ok, %Sandbox{state: :paused} = paused} ->
++        # Its memory is what this placement paused it for, so the room held
++        # for recent pauses (`held_resume_bytes/1`) leaves it out. The epoch
++        # keeps a later pause or resume from being marked.
++        Repo.update_all(
++          from(s in Sandbox,
++            where: s.id == ^paused.id and s.state == :paused and s.residency_epoch == ^paused.residency_epoch
++          ),
++          set: [paused_for_room: true]
++        )
++
+         Logger.info("sandboxes: paused an idle sandbox to make room",
+           sandbox_id: sandbox.id,
+           node: node.nam
+```
+
+**File**: `server/lib/tuist/sandboxes/sandbox.ex` (modified, +3/-0)
+```diff
+@@ -129,6 +129,8 @@ defmodule Tuist.Sandboxes.Sandbox do
+     # (`Capacity.charge_bytes/1`), and a resume brings that memory back.
+     field :metered_memory_bytes, :integer
+     field :paused_at, :utc_datetime
++    # Set by `Capacity.reclaim_one/2`; every pause write resets it.
++    field :paused_for_room, :boolean, default: false
+     # When the sandbox last started running; nil while it is not running.
+     # `Tuist.Sandboxes.pause_long_running/0` pauses Orbs and agent sandboxes
+     # that ran too long by it.
+@@ -470,6 +472,7 @@ defmodule Tuist.Sandboxes.Sandbox do
+       :last_active_at,
+       :guest_cpu_ms,
+       :paused_at,
++      :paused_for_room,
+       :error_message,
+       :delete_requested_at,
+       :archive_key,
+```
+
+**File**: `server/priv/repo/migrations/20261231140000_add_paused_for_room_to_sandboxes.exs` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++defmodule Tuist.Repo.Migrations.AddPausedForRoomToSandboxes do
++  use Ecto.Migration
++
++  # Whether the sandbox's latest pause was made to free memory for another
++  # placement on its node (`Capacity.reclaim_one/2`). The room a node holds
++  # for recently paused sandboxes' resumes leaves those out: their memory is
++  # what the placement paused them for. NULL, on rows from before it, reads
++  # as false.
++  def change do
++    alter table(:sandboxes) do
++      add_if_not_exists :paused_for_room, :boolean
++    end
++  end
++end
+```
+
+**File**: `server/test/tuist/sandboxes/capacity_test.exs` (modified, +21/-1)
+```diff
+@@ -1010,8 +1010,9 @@ defmodule Tuist.Sandboxes.CapacityTest do
+       expect(Nodes, :call, fn ^node, "pause", %{sandbox_id: ^idle_id}, _opts -> {:ok, %{}} end)
+       reject(&KubernetesClient.resize_sandbox_daemon_memory/3)
+ 
++      # The paused sandbox holds no resume room: its memory went to the newcomer.
+       assert {:ok, ^node} = Capacity.place(new_sandbox(template))
+-      assert %Sandbox{state: :paused} = Repo.reload!(idle)
++      assert %Sandbox{state: :paused, paused_for_room: true} = Repo.reload!(idle)
+     end
+ 
+     test "grows instead of pausing a sandbox its client used in the last seconds", %{template: template} do
+@@ -1170,6 +1171,25 @@ defmodule Tuist.Sandboxes.CapacityTest do
+       assert Capacity.memory_limit_bytes(node_info(node)) == 9 * @gib
+     end
+ 
++    test "a placement leaves the room held for a sandbox that paused a moment ago to its resume", %{template: template} do
++      node = connect_elastic(template, %{capacity: %{memory_bytes: 9 * @gib, cpus: 16}})
++      resident(template, node)
++      apply_resizes(node)
++      paused_at = DateTime.add(DateTime.utc_now(:second), -60, :second)
++
++      paused =
++        sandbox_fixture(template: template, state: :paused, node_name: node, memory_mb: 4096, paused_at: paused_at)
++
++      # 9 GiB holds the running guest and one more (2 × 4160 MiB plus the
++      # reserve), and that one is the paused sandbox's: a new sandbox grows
++      # the carve-out to 13 GiB, and the resume then needs no growth.
++      assert {:ok, ^node} = Capacity.place(new_sandbox(template))
++      assert Capacity.memory_limit_bytes(node_info(node)) == 13 * @gib
++
++      assert {:ok, %Sandbox{state: :resuming}} = Capacity.admit(paused)
++      assert Capacity.memory_limit_bytes(node_info(node)) == 13 * @gib
++    end
++
+     test "a resume goes ahead once the kubelet applied its growth, before the daemon reports it", %{
+       template: template
+     } do
+```
+
+---
+
+### Incident Patch 3: `0825fc12` (2026-12-17)
+**Commit Message**: perf(cli): match buildable folder exceptions against the folder's walk
+
+Buildable folders already glob `**/*` to list their files, and each
+exception's patterns were then globbed again. The patterns are now matched
+in memory against that walk with FileSystem's own Glob matcher, so
+exceptions add no walk. Patterns the matcher can't treat like the glob
+(absolute ones, and ones with empty, `.` or `..` components or a
+trailing slash) still go through one glob. Paths stay sorted and
+deduplicated.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a28449-449f-704d-ac6a-81f107c1c9e3
+Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
+
+**File**: `Package.resolved` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {
+-  "originHash" : "0e4aed755162f14c84f8af01a1ed204c82f00c41c7bca867788a6589645bb954",
++  "originHash" : "36a8d6e6a24004221f890b39d9a90b417c3e4e38c640ba12f79cba280b6ad13f",
+   "pins" : [
+     {
+       "identity" : "1024jp.gzipswift",
+```
+
+**File**: `Package.swift` (modified, +1/-0)
+```diff
+@@ -1929,6 +1929,7 @@ targets.append(contentsOf: [
+             mockableDependency,
+             "ProjectDescription",
+             fileSystemDependency,
++            .product(name: "Glob", package: "tuist.FileSystem"),
+             "TuistRootDirectoryLocator",
+             "TuistGit",
+         ],
+```
+
+**File**: `cli/Sources/TuistLoader/Models+ManifestMappers/BuildableFolder+ManifestMapper.swift` (modified, +4/-2)
+```diff
+@@ -41,16 +41,18 @@ extension XcodeGraph.BuildableFolder {
+             throw BuildableFolderManifestMapperError.folderNotFound(targetName: targetName, path: path)
+         }
+ 
++        // One walk of the folder serves both its files and its exception patterns, which are matched against it.
++        let folderPaths = try await fileSystem.manifestGlob(directory: path, include: ["**/*"]).collect()
+         let exceptions = try await XcodeGraph.BuildableFolderExceptions.from(
+             manifest: manifest.exceptions,
+             buildableFolder: path,
++            folderPaths: folderPaths,
+             fileSystem: fileSystem
+         )
+         let exclusions = Set(exceptions.flatMap(\.excluded))
+         let compilerFlagsByPath = Dictionary(uniqueKeysWithValues: exceptions.flatMap(\.compilerFlags))
+ 
+-        let allPaths = try await fileSystem
+-            .manifestGlob(directory: path, include: ["**/*"]).collect()
++        let allPaths = folderPaths
+             .filter { !exclusions.contains($0) }
+             // The glob yields paths in no stable order. Sort them so generated projects (membership exceptions,
+             // companion-bundle partitions) are byte-identical across runs and don't invalidate Xcode's build plan.
+```
+
+**File**: `cli/Sources/TuistLoader/Models+ManifestMappers/BuildableFolderException+ManifestMapper.swift` (modified, +40/-4)
+```diff
+@@ -1,5 +1,6 @@
+ import FileSystem
+ import Foundation
++import Glob
+ import Path
+ import ProjectDescription
+ import TuistCore
+@@ -10,10 +11,15 @@ extension XcodeGraph.BuildableFolderException {
+     static func from(
+         manifest: ProjectDescription.BuildableFolderException,
+         buildableFolder: AbsolutePath,
++        folderPaths: [AbsolutePath]? = nil,
+         fileSystem: FileSysteming
+     ) async throws -> Self {
+-        let excluded = try await paths(matching: manifest.excluded, in: buildableFolder, fileSystem: fileSystem)
+-        let included = try await paths(matching: manifest.included, in: buildableFolder, fileSystem: fileSystem)
++        let excluded = try await paths(
++            matching: manifest.excluded, in: buildableFolder, folderPaths: folderPaths, fileSystem: fileSystem
++        )
++        let included = try await paths(
++            matching: manifest.included, in: buildableFolder, folderPaths: folderPaths, fileSystem: fileSystem
++        )
+ 
+         let compilerFlags = Dictionary(uniqueKeysWithValues: try manifest.compilerFlags.map {
+             (buildableFolder.appending(try RelativePath(validating: $0.0)), $0.1)
+@@ -36,15 +42,45 @@ extension XcodeGraph.BuildableFolderException {
+         )
+     }
+ 
+-    /// Expands the patterns in one glob, so patterns that start from the same directory (such as several `**/…` ones)
+-    /// share a single walk of the folder. The paths are sorted and deduplicated, so generated projects don't depend on
++    /// Expands the patterns against `folderPaths`, the result of globbing `**/*` in the folder, when given, so the
++    /// exceptions add no walk of their own. Patterns the in-memory match can't treat like the glob (absolute ones, and
++    /// ones with empty, `.` or `..` components or a trailing slash) are expanded by one glob instead, which walks a
++    /// search root once for all of them. The paths are sorted and deduplicated, so generated projects don't depend on
+     /// the glob's order or on how many patterns match a path.
+     private static func paths(
+         matching patterns: [String],
+         in buildableFolder: AbsolutePath,
++        folderPaths: [AbsolutePath]?,
+         fileSystem: FileSysteming
+     ) async throws -> [AbsolutePath] {
+         guard !patterns.isEmpty else { return [] }
++        if let folderPaths, let globPatterns = try matchablePatterns(patterns) {
++            return Set(folderPaths.filter { path in
++                let relativePath = path.relative(to: buildableFolder).pathString
++                return globPatterns.contains { $0.match(relativePath) }
++            }).sorted()
++        }
+         return Set(try await fileSystem.manifestGlob(directory: buildableFolder, include: patterns).collect()).sorted()
+     }
++
++    private static func matchablePatterns(_ patterns: [String]) throws -> [Pattern]? {
++        var globPatterns: [Pattern] = []
++        for pattern in patterns {
++            let components = pattern.split(separator: "/", omittingEmptySubsequences: false)
++            if pattern.hasPrefix("/") || pattern.hasSuffix("/") ||
++                components.contains(where: { $0.isEmpty || $0 == "." || $0 == ".." })
++            {
++                return nil
++            }
++            globPatterns.append(contentsOf: try expandingFirstBraceGroup(in: pattern).map { try Pattern($0) })
++        }
++        return globPatterns
++    }
++
++    /// Mirrors `FileSystem.glob`, which expands only the first `{…}` group of a pattern.
++    private static func expandingFirstBraceGroup(in pattern: String) throws -> [String] {
++        guard let match = pattern.firstMatch(of: try Regex(#"\{[^}]+\}"#)) else { return [pattern] }
++        return pattern[match.range].dropFirst().dropLast().split(separator: ",")
++            .map { pattern.replacingCharacters(in: match.range, with: $0) }
++    }
  }
 ```
 
-**File**: `infra/runners-controller/AGENTS.md` (modified, +1/-1)
+**File**: `cli/Sources/TuistLoader/Models+ManifestMappers/BuildableFolderExceptions+ManifestMapper.swift` (modified, +2/-0)
 ```diff
-@@ -1637,7 +1637,7 @@ Kata's two recommended workarounds are tmpfs `medium: Memory`
- capped) or a loop-mounted disk image. We pick the loop-mount:
- the sidecar entrypoint `truncate`s a sparse 100 GiB file on
- the virtio-fs-backed `dind-storage` volume, `mkfs.ext4`s it,
--mounts it `-o loop` onto `/var/lib/docker`. Dockerd then sees
-+mounts it `-o loop,nobarrier` onto `/var/lib/docker`. Dockerd then sees
- a real kernel-native ext4 filesystem inside the kata VM, with
- full `trusted.*` xattr support — overlay2 initializes
- normally and BuildKit picks the overlayfs snapshotter. The
+@@ -9,13 +9,15 @@ extension XcodeGraph.BuildableFolderExceptions {
+     static func from(
+         manifest: ProjectDescription.BuildableFolderExceptions,
+         buildableFolder: AbsolutePath,
++        folderPaths: [AbsolutePath]? = nil,
+         fileSystem: FileSysteming
+     ) async throws -> Self {
+         var exceptions: [XcodeGraph.BuildableFolderException] = []
+         for exception in manifest.exceptions {
+             let mapped = try await XcodeGraph.BuildableFolderException.from(
+                 manifest: exception,
+                 buildableFolder: buildableFolder,
++                folderPaths: folderPaths,
+                 fileSystem: fileSystem
+             )
+             exceptions.append(mapped)
 ```
 
-**File**: `infra/runners-controller/internal/podtemplate/podtemplate.go` (modified, +1/-1)
+**File**: `cli/Tests/TuistLoaderTests/Models+ManifestMappers/BuildableFolderException+ManifestMapperTests.swift` (modified, +30/-0)
 ```diff
-@@ -675,7 +675,7 @@ func Build(pool *tuistv1.RunnerPool, podName, saName, dispatchURL, dispatchInter
- 						"truncate -s 100G /mnt/dind-disk/disk.img && " +
- 						"mkfs.ext4 -q -F /mnt/dind-disk/disk.img && " +
- 						"mkdir -p /var/lib/docker && " +
--						"mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && " +
-+						"mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && " +
- 						start,
- 				},
- 				SecurityContext: &corev1.SecurityContext{
-```
-
-**File**: `infra/runners-controller/internal/podtemplate/podtemplate_test.go` (modified, +2/-2)
-```diff
-@@ -998,7 +998,7 @@ func TestBuild_DockerKVMSetupPrecedesEveryDaemonMode(t *testing.T) {
- 				// commands: no mounts, real devices or Docker are touched. This
- 				// catches shell-list precedence letting dockerd start after a
- 				// failed setup, particularly the mount-server background mode.
--				_, command, ok := strings.Cut(command, "mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && ")
-+				_, command, ok := strings.Cut(command, "mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && ")
- 				if !ok || !strings.Contains(command, "/dev/kvm") {
- 					t.Fatal("missing KVM setup before Docker startup")
- 				}
-@@ -1828,7 +1828,7 @@ func TestDockerCacheOffKeepsTheSidecarCommand(t *testing.T) {
- 	pool.Spec.CacheVolumeRoot = "/var/lib/cache"
- 	pool.Spec.CacheVolumeURL = "http://agent:8090"
- 	dind := initContainer(t, build(t, pool), "dind")
--	want := "set -e && ulimit -n 1048576 && mkdir -p /sys/fs/cgroup/init && (xargs -rn1 < /sys/fs/cgroup/cgroup.procs > /sys/fs/cgroup/init/cgroup.procs || :) && sed -e 's/ / +/g' -e 's/^/+/' < /sys/fs/cgroup/cgroup.controllers > /sys/fs/cgroup/cgroup.subtree_control && apk add --no-cache e2fsprogs >/dev/null && mkdir -p /mnt/dind-disk && truncate -s 100G /mnt/dind-disk/disk.img && mkfs.ext4 -q -F /mnt/dind-disk/disk.img && mkdir -p /var/lib/docker && mount -o loop /mnt/dind-disk/disk.img /var/lib/docker && " +
-+	want := "set -e && ulimit -n 1048576 && mkdir -p /sys/fs/cgroup/init && (xargs -rn1 < /sys/fs/cgroup/cgroup.procs > /sys/fs/cgroup/init/cgroup.procs || :) && sed -e 's/ / +/g' -e 's/^/+/' < /sys/fs/cgroup/cgroup.controllers > /sys/fs/cgroup/cgroup.subtree_control && apk add --no-cache e2fsprogs >/dev/null && mkdir -p /mnt/dind-disk && truncate -s 100G /mnt/dind-disk/disk.img && mkfs.ext4 -q -F /mnt/dind-disk/disk.img && mkdir -p /var/lib/docker && mount -o loop,nobarrier /mnt/dind-disk/disk.img /var/lib/docker && " +
- 		"until [ -x /home/runner/actions-runner/externals/tuist-cache-volume ]; do sleep 0.1; done && " +
- 		"rm -f " + workPath + "/.tuist-cache-mount.sock && (/home/runner/actions-runner/externals/tuist-cache-volume mount-server " + workPath + "/.tuist-cache-mount.sock " + workPath + "/_tuist_cache &); " +
- 		"exec dockerd --host=unix:///var/run/docker.sock --group=123 --default-ulimit nofile=1048576:1048576"
-```
-
----
-
-### Incident Patch 3: `a589c5b4` (2026-12-14)
-**Commit Message**: docs(server): document ssh tuist.run and announce it in the changelog
-
-The sandboxes guide gains a Connect with SSH section: the production host
-key fingerprint, the browser link with its confirmation code for a key
-that is not on a profile yet, the lobby commands, connecting by name,
-single commands, agent forwarding on Macs and the <name>.tuist.run
-config rule. It follows the key flow as it is now: keys are added only
-through the browser, so the lobby documents ssh-key ls and rm.
-
-Amp-Thread-ID: https://ampcode.com/threads/T-01a23ca5-f6e2-74fe-9d75-defeca8052bc
-Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
-
-**File**: `server/priv/docs/en/guides/features/sandboxes.md` (modified, +55/-0)
-```diff
-@@ -17,6 +17,7 @@ Linux and macOS sandboxes are available to every Tuist account. You can use them
- - **<.localized_link href="/guides/features/sandboxes/claude">Claude</.localized_link>**: run Claude Managed Agents sessions and Claude Code cloud sessions (claude.ai, the desktop and mobile apps, and `claude --cloud`) on Tuist.
- - **<.localized_link href="/guides/features/sandboxes/gemini">Gemini</.localized_link>**: run Google's Gemini Managed Agents self-hosted environments on Tuist, on Linux or macOS.
- - **[The Tuist CLI](#cli)**: create sandboxes and run commands in them from your terminal, or from your own tools through the API.
-+- **[SSH](#ssh)**: `ssh tuist.run` reaches your sandboxes with the SSH keys on your Tuist profile, no CLI needed.
- 
- ## Get started with the CLI {#cli}
- 
-@@ -103,6 +104,60 @@ Every command you start with `tuist sandbox exec` also gets what a Tuist runner
- 
- The token is minted for each command and can only be exchanged for a Tuist token while that command runs, so a sandbox never holds a long-lived credential. It never grants more than the person or token that started the command can do with the cache: members of an account whose cache only tokens can write get read access, and an account token needs cache scopes, such as `ci`, alongside `account:sandboxes:write` for the sandbox to use the cache at all. Variables you pass with `--env` take precedence.
- 
-+## Connect with SSH {#ssh}
+@@ -110,4 +110,34 @@ struct BuildableFolderExceptionManifestMapperTests {
+             buildableFolder.appending(components: "Sources", "README.md"),
+         ])
+     }
 +
-+Reach your sandboxes with plain `ssh` and the SSH keys on your Tuist profile. You don't need the Tuist CLI.
++    @Test(.inTemporaryDirectory) func from_withFolderPaths_matchesLikeTheGlob() async throws {
++        let buildableFolder = try #require(FileSystem.temporaryTestDirectory)
++        for path in [
++            "Sources/A.swift", "Sources/Feature A/B.swift", "Sources/Feature A/README.md", "Sources/Feature A/Generated/G.swift",
++            "Sources/notes.txt", "Sources/.DS_Store", "Header.h", "Sources/Impl.hpp",
++        ] {
++            let file = buildableFolder.appending(try RelativePath(validating: path))
++            try await fileSystem.makeDirectory(at: file.parentDirectory)
++            try await fileSystem.touch(file)
++        }
++        let manifest = ProjectDescription.BuildableFolderException.exception(
++            excluded: ["**/*.{md,txt}", "**/Generated/**", "*.h", "Sources/*.hpp", "Sources/A.swift", "Sources/Missing.swift"]
++        )
++        let folderPaths = try await fileSystem.glob(directory: buildableFolder, include: ["**/*"]).collect()
 +
-+```bash
-+ssh tuist.run
-+```
++        let matched = try await XcodeGraph.BuildableFolderException.from(
++            manifest: manifest, buildableFolder: buildableFolder, folderPaths: folderPaths, fileSystem: fileSystem
++        )
++        let globbed = try await XcodeGraph.BuildableFolderException.from(
++            manifest: manifest, buildableFolder: buildableFolder, fileSystem: fileSystem
++        )
 +
-+The first time, check that ssh shows the host key fingerprint `SHA256:6VIg9iEeqjM+pdowZfik8EWTGog+OE4N5V8KL7m6DBQ` before you accept it. If your key isn't on your profile yet, the terminal prints a link and a code. Open the link, sign in to Tuist, check that the page shows the same code, and approve. The page then shows a confirmation code: type it into the terminal, and the same SSH session continues. Only open a link your own terminal printed, and never share the confirmation code. You can also add keys under **Settings > Authentication > SSH keys**, and remove them there or with `ssh-key rm`. Security keys (`sk-` keys) aren't supported.
-+
-+`ssh tuist.run` opens a prompt for managing your sandboxes. It isn't a shell:
-+
-+| Command | What it does |
-+| --- | --- |
-+| `ls` | List your sandboxes in every account you belong to |
-+| `new` | Create a sandbox; see the flags below |
-+| `ssh <name or id>` | Open a shell in a sandbox |
-+| `whoami` | Show who your key signs you in as |
-+| `ssh-key ls`, `ssh-key rm <fingerprint or name>` | List or remove the SSH keys on your profile |
-+| `help` | List the commands |
-+
-+Each command also runs on its own, such as `ssh tuist.run ls` or `ssh tuist.run new --macos`; add `--json` for machine-readable output.
-+
-+`new` creates a Linux sandbox in your personal account. Add `--macos` for a Mac, `--account <handle>` for an organization and `--name <name>` to choose its name instead of a generated one, such as `brisk-otter`. `--repository <owner/name>` gives one ready for that repository, in the account whose project is connected to it: a Linux sandbox booted from the repository's `[sandbox.linux]` prebuild, with the checkout in `/workspace/amp/repo`, or with `--macos` a [ready Mac](#ready-macs), cloned to `~/work/<name>`.
-+
-+Connect to a sandbox directly with its name or ID, or the first characters of the ID, as the user name:
-+
-+```bash
-+ssh my-app@tuist.run                  # a shell, resuming the sandbox if it's paused
-+ssh my-app@tuist.run make test        # one command; ssh exits with its status
-+ssh my-org@tuist.run                  # the account's newest running, else paused, sandbox
-+```
-+
-+On Linux you sign in as `user` in `/workspace`; on macOS, as the user sandbox commands run as. A sandbox stays awake while you're connected. Access follows the same rules as the CLI: you need permission to run commands in the sandbox, and removing your key, leaving the organization or a change to your organization's SSO or two-factor requirements closes open sessions within two minutes. Sessions carry a shell or a command; `scp`, `sftp` and port forwarding aren't supported yet.
-+
-+To clone private repositories with your own SSH key on a Mac, connect with `ssh -A`. The sandbox then uses your laptop's SSH agent for as long as you're connected, without the key leaving your laptop, so `git clone git@github.com:owner/repo.git` works. Anyone who can run commands in that sandbox can also use your agent while you're connected, so forward it only to sandboxes you trust. Linux sandboxes don't support agent forwarding yet. To copy a file, pipe it through a command, such as `ssh my-app@tuist.run 'cat > notes.txt' < notes.txt`.
-+
-+With OpenSSH 10 or later, you can also connect with `ssh <name>.tuist.run`. SSH doesn't tell the server which hostname you typed, so add a rule that sends it as the user name, once, above any `Host *` block that sets a `Use
-```
-
-**File**: `server/priv/marketing/changelog/2026.12.14-ssh-sandboxes.md` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+---
-+title: Connect to Tuist sandboxes with plain ssh
-+description: "Create a Linux or macOS sandbox and open a shell in it with ssh tuist.run. Your first connection links your SSH key to your Tuist account, and no CLI is needed."
-+category: "Product"
-+---
-+
-+You can now reach your sandboxes from any terminal with `ssh`, without installing the Tuist CLI:
-+
-+```bash
-+ssh tuist.run new --name my-linux-sandbox
-+ssh my-linux-sandbox@tuist.run
-+```
-+
-+Add `--macos` to `new` for a Mac. The first time you connect, the terminal prints a link: sign in to Tuist, approve, and type the code the page shows back into the terminal, and the key is on your profile for every later session. Connecting to a paused sandbox resumes it.
-+
-+`ssh tuist.run` on its own opens a prompt that lists, creates and connects to the sandboxes of every account you belong to. `new --repository owner/name` gives you one with the repository already checked out and prebuilt. You can also run a single command, such as `ssh my-linux-sandbox@tuist.run make test`, and on a Mac clone private repositories with your own key through `ssh -A`.
-+
-+With OpenSSH 10 or later, run `tuist sandbox ssh-config >> ~/.ssh/config` once and connect with `ssh my-linux-sandbox.tuist.run`.
-+
-+The [sandboxes guide](/en/docs/guides/features/sandboxes#ssh) covers the commands, access rules and SSH key setup.
++        let expected = try [
++            "Header.h", "Sources/A.swift", "Sources/Feature A/Generated/G.swift", "Sources/Feature A/README.md",
++            "Sources/Impl.hpp", "Sources/notes.txt",
++        ].map { buildableFolder.appending(try RelativePath(validating: $0)) }.sorted()
++        #expect(globbed.excluded == expected)
++        #expect(matched.excluded == expected)
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15887** (closed): fix(cli): keep Swift toolchain runpaths out of archived package frameworks (@freak4pc)
+- **PR #15886** (closed): feat(cli): allow a custom xcodebuild path in XcodeBuildController (@asevko)
 - **PR #15875** (closed): chore(server): probe patch coverage in the PR comment (do not merge) (@esnunes)
 - **PR #15865** (closed): chore(deps): update dependency cross-spawn to v7.1.1 [security] - autoclosed (@renovate[bot])
 - **PR #15864** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.219.x backport) (@fortmarek)
 - **PR #15863** (2026-12-04): fix(cli): keep macOS slices in per-SDK cache warm batches (4.218.x backport) (@fortmarek)
-- **PR #15860** (closed): fix(cas): refresh expired project credentials on request (@qasim)
-- **PR #15859** (closed): fix(cli): share compilation cache transfer metrics across state directories (@qasim)
 
 ---
 
@@ -1157,41 +1509,32 @@ Co-authored-by: Marek Fort <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server): reserve what a remote execution VM writes, not its sparse disks
+## X. server): refuse new remote execution builds when the fleet is full
 
 **RULE**:
-When implementing operations in `infra/sandbox-image/remote-execution.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infra/helm/remote-execution/values-managed-production.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b66268bd`: server): reserve what a remote execution VM writes, not its sparse disks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f069d3a0`: server): refuse new remote execution builds when the fleet is full. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/sandbox-image/remote-execution.md`.
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `infra/helm/remote-execution/values-managed-production.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```elixir
 // Verified production-grade fix pattern:
-it use idle cores. Placement reserves each VM's memory image plus 6 GiB of
-writes against the worker's disk budget and the filesystem's free space above
-the disk guard's line, not its sparse rootfs and workspace: VMs are single-use
-and never paused, and in the week to 2026-12-14 none held more than its memory
-image plus 1 GiB, while the full 44 GiB let three hosts hold 0 to 6 VMs. Disk
-budgets must cover templates and host headroom, and on shared hosts must leave
-room beside the agent daemon's budget and runner caches on the same filesystem.
-A no-room placement counts each worker's first failed check in
-`tuist_remote_execution_placement_refusals_total` (`reason`). Workers jail guests from UID
+  # six of them since 2026-12-17 (three until then): up to 6 VMs each
+  # (25 GiB) ahead of queued CI, 36 slots.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```elixir
 // Induced defect failure mode:
-it use idle cores. Disk budgets must cover templates, rootfs clones, workspaces
-and host headroom, and on shared hosts must leave room beside the agent daemon's
-budget and runner caches on the same filesystem. Workers jail guests from UID
+  # three of them: up to 6 VMs each (25 GiB) ahead of queued CI, 18 slots.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b66268bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f069d3a0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

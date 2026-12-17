@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T19:14:02.338Z",
+  "last_updated": "2026-12-17T19:30:25.963Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161322,6 +161322,48 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8B81C7-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-EMRC",
+      "directive_title": "refuse new remote execution builds when the fleet is full",
+      "source_repo": "tuist/tuist",
+      "source_commit": "ca3b511c",
+      "staged_file": "11_INBOX/candidate-directives/CD-EMRC-refuse-new-remote-execution-builds-when-the-fleet-is-full.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-F416",
+      "directive_title": "[#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt",
+      "source_repo": "yugabyte-yugabyte-db-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F416-40455-docdb-fix-ysqlasyncwritelongleasetest-gracefulstepdownwithextendedprot.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-F1WD",
+      "directive_title": "server): refuse new remote execution builds when the fleet is full",
+      "source_repo": "tuist-tuist-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-F1WD-server-refuse-new-remote-execution-builds-when-the-fleet-is-full.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-197B46",
+      "directive_title": "[#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yugabyte-yugabyte-db",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-197B46--40455-docdb-fix-ysqlasyncwritelonglease.md",
       "staged_date": "2026-12-17"
     }
   ]

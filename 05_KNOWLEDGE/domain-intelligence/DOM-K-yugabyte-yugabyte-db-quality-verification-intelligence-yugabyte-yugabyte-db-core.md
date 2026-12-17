@@ -4,24 +4,24 @@
 {
   "source_repository": "yugabyte/yugabyte-db",
   "source_url": "https://github.com/yugabyte/yugabyte-db",
-  "source_version": "b463ce1e",
+  "source_version": "b1d8c1b8",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-09T02:44:52.517Z",
+  "timestamp": "2026-12-17T19:30:18.412Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yugabyte-yugabyte-db",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b463ce1e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-09T02:44:52.517Z`  
+> **Provenance**: Harvested from [yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db) (Revision: `b1d8c1b8`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T19:30:18.412Z`  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte/yugabyte-db:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T02:44:50.530Z  
+> **Harvest Timestamp**: 2026-12-17T19:30:16.288Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10689 stars
+- **Stars / Engagement**: 10699 stars
 
 ---
 
@@ -2257,11 +2257,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #40657** (2026-12-09): **[#40656] lint: fix eslint-ui regex and how lint.py parses it**
-  *Symptoms*: ## Summary  Fix two problems:  - Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui   name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the   regex with PHP's preg_match, which ends the pattern at the first   unescaped delimiter, even inside a character class.  It read `-]+)$/m`   as modifiers, so every arc lint run failed before linting anything:        Error in parsing '.arclint' file, for linter 'eslint-ui'.       ... preg_match(): Unknown modifier '-'    Escape the slash.  The character class matches the same characters.  - Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added   build-support/lint.py, which runs the .arclint linters without   arcanist, and its _parse_perl_regex, which translates each regex for   Python's re.  _parse_perl_regex ended the pattern at the last   delimiter rather than the first unescaped one, so it accepted the   regex above, and the tests that commit   5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the   error.  It also ignored every modifier other than i, m, and s, so even   with the first delimiter, a regex such as `/a/b/m` would compile,   though arcanist rejects it with "Unknown modifier 'b'".    End the pattern at the first unescaped delimiter, as PHP does.  Skip a   space, LF, or CR among the modifiers, as PHP does, and raise on any   other modifier outside i, m, and s.  Also raise on a letter, digit, or   backslash as the delimiter, which PHP rejects.   test_every_configured_regex_compiles 
+- **Issue #41217** (2026-12-17): **[BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports**
+  *Symptoms*: ## Summary  Backport to 2025.2 of PLAT-20411's node-transport quoting and YSQL redaction change (4a983962555, with its follow-up 5f005849a89), of PLAT-23809, which fixes a password case its new redaction pattern missed, and of the two changes it builds on that 2025.2 lacks: PLAT-23438 and the `NodeAgentClient` part of PLAT-20718. Each is its own commit here for review; the PR squash-merges. The same PLAT-20411 and PLAT-23809 commits are in #41215 for 2026.1.  **PLAT-23438** (D59879). With YSQL auth on, the health check and `NodeUniverseManager.runYsqlBatchCommands` connect over the postgres Unix socket, and found its directory with a lookup that ignores the port: the first (or newest) match of `<tmp_dir>/.yb.*/.s.PGSQL.*`. Stopping a tserver SIGKILLs postgres, so its socket file is left behind, and if the YSQL port then changes, the stale directory can win the lookup and the health check fails on a healthy DB. Both YBA lookups now match only `.yb.*/.s.PGSQL.<port>`, where `<port>` is the port passed to `-p` (the internal YSQL port when connection pooling is on). They search `<tmp_dir>` and `/tmp`, newest first: - `/tmp` covers postgres's fallback when tmp_dir is longer than 60 chars. The old lookup missed that case. - Matching the socket file, not the directory name, also covers the portless `.yb.<hash>` layout used by older DBs. - Nothing that works today is rejected: `ysqlsh -h D -p P` always opens `D/.s.PGSQL.P`, so a directory without that file never worked.  node_health.
 
-- **Issue #40656** (2026-12-09): **[Build] arc lint fails to parse the eslint-ui regex in .arclint**
-  *Symptoms*: ## Description  Category: bug (error). Every `arc lint` run fails before it lints anything, whatever files it is given:  ``` Error in parsing '.arclint' file, for linter 'eslint-ui'. Parameter 'script-and-regex.regex' has invalid type. Expected a regular expression, but '/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m' is not valid: preg_match(): Unknown modifier '-' ```  This is a regression on master from commit 5064f7bb641050c34025ed5b403d4e3320519400 (#38406), which widened the `eslint-ui` name group in `.arclint` to `[@a-zA-Z0-9_/-]`.  No release branch has that commit.  arcanist matches the regex with PHP's `preg_match`, which ends the pattern at the first unescaped delimiter, even inside a character class.  So it reads `-]+)$/m` as modifiers and rejects `-`.  `build-support/lint.py` does not hit the error, so the tests that commit added did not catch it.  Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 (#31201) added `lint.py`, which runs the `.arclint` linters without arcanist, and its `_parse_perl_regex`, which translates each regex for Python's `re`.  `_parse_perl_regex` ends the pattern at the last delimiter, so the `/` inside the class stays in the pattern, and `re` treats it as an ordinary character.  ## Repro  At 8dc0c4b10a6cdcdabcad9404008df502f7317b78:  ``` arc lint build-support/lint.py ```  Environment: AlmaLinux 8.8, arcanist b998711e41551660066aad9178b569b08d0b7961, PHP 7.2.24.  Related: #36703, which #38406 was part of.
+- **Issue #41186** (2026-12-17): **[BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526)**
+  *Symptoms*: Summary: #### Backport Description - `src/yb/cdc/cdc_state_table.cc` (`CDCStateTable::WriteEntries`): 2026.2 still declares `Synchronizer sync;` on the stack, where master uses a `std::shared_ptr<Synchronizer>`. Kept the 2026.2 form and passed the new `data_entry_conditions` argument to `WriteEntriesAsync`.  #### Original Description  ##### Code changes summary  `pg_replication_slots.active_pid` could show 0 while a consumer was streaming the slot.  Problem:  With the slot lock on, a consumer's slot lock is released before its VirtualWAL is destroyed: - On a clean exit, the walsender releases the lock and then calls `DestroyVirtualWALForCDC`. - When the PG backend dies, `SessionRegistryBase::CleanupSessions` frees the lock in `StartShutdown`, and only afterwards `SessionsRemoved` calls `DestroyVirtualWALBatchForCDC`.  In that gap the next consumer can take the slot, and `InitVirtualWALForCDC` writes its pid to `active_pid` in the slot's cdc_state entry. The old VirtualWAL's destroy then ran `PersistActivePidInSlotEntry(stream_id, 0)`, which reset `active_pid` to 0 whichever VirtualWAL had set it. It also erased `stream_to_session_[stream_id]`, which now pointed to the new session, so `GetLagMetrics` could no longer find the VirtualWAL that was streaming the slot.  Solution:  A destroy now clears only what its own VirtualWAL set. - Each `CDCSDKVirtualWAL` gets a random instance id (UUID). `PersistActivePidInSlotEntry` writes it as `vwal_instance_id` next to `active_pid` in the
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2278,641 +2278,194 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `eb5c4db3` (2026-12-08)
-**Commit Message**: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails (#37941)
+### Incident Patch 1: `094b5787` (2026-12-17)
+**Commit Message**: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls (#40456)
 
 ## Summary
 
-A single-row `UPDATE` on a table with an `AFTER UPDATE ... FOR EACH
-STATEMENT` trigger kept its change when the trigger raised an error.
-PostgreSQL rolls the whole statement back:
+The `YSqlAsyncWriteLongLeaseTest` fixture set `leader_failure_max_missed_heartbeat_periods=100` and `quick_leader_election_on_create=true` before the cluster started. When a first election split the vote, a transaction-status tablet or the test's tablet then went without a leader for 50-100s.
+That caused CSI's 60s LISTEN/NOTIFY bootstrap timeout and the "no single leader for `tbl1`" failure. It also caused the stepdown timeout: the protege had lost an election while the followers were paused, so it rejected the stepdown.
+The fixture no longer sets either flag. Instead, the test sets `TEST_skip_election_when_fail_detected` from `PauseFollowers` until the stepdown completes, which still keeps the paused followers from starting elections.
 
-```sql
-CREATE TABLE t (k int PRIMARY KEY, v int);
-INSERT INTO t VALUES (1, 1), (2, 2);
-CREATE FUNCTION ff() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RAISE EXCEPTION 'ff'; END $$;
-CREATE TRIGGER tf AFTER UPDATE ON t FOR EACH STATEMENT EXECUTE FUNCTION ff();
-UPDATE t SET v = 100 WHERE k = 1;  -- ERROR:  ff
-SELECT * FROM t ORDER BY k;        -- PG: (1,1) (2,2)   YB: (1,100) (2,2)
-```
+The same raise of `leader_failure_max_missed_heartbeat_periods` to 100 now happens only after leaders exist in three other places:
+- **`YSqlAsyncWriteSplitTest`:** it was set in `SetTestFlags`, before the cluster started, so it also delayed the in-process masters' first sys catalog election. It now runs at the end
 
-Outside a transaction block, a primary-key `UPDATE` with a single-row
-plan uses the single-shard fast path, which commits the write on its
-own, so aborting the statement after the AFTER STATEMENT trigger fails
-has nothing left to undo. `YbIsSingleRowModifyTxnPlanned` refuses the
-fast path for `INSERT` and `DELETE` when the table has triggers, but
-since 4b5e59df3d9 (#11806) it skips that check for `UPDATE`: it relies
-on the planner to refuse the single-row plan when a trigger needs the
-statement's transaction. Th
-
-**File**: `src/postgres/src/backend/executor/ybModifyTable.c` (modified, +16/-2)
+**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +25/-10)
 ```diff
-@@ -120,12 +120,26 @@ YbIsSingleRowModifyTxnPlanned(PlannedStmt *pstmt, EState *estate)
+@@ -55,7 +55,6 @@ DECLARE_bool(TEST_skip_election_when_fail_detected);
+ DECLARE_bool(enable_load_balancing);
+ DECLARE_bool(enable_object_locking_for_table_locks);
+ DECLARE_bool(flush_rocksdb_on_shutdown);
+-DECLARE_bool(quick_leader_election_on_create);
+ DECLARE_bool(ysql_enable_packed_row);
+ DECLARE_bool(use_create_table_leader_hint);
+ DECLARE_bool(yb_enable_read_committed_isolation);
+@@ -117,15 +116,17 @@ class YSqlAsyncWriteTest : public pgwrapper::PgMiniTestBase {
  
- 	if (ActivePortal->stmts->length != 1 || !YBCIsSingleRowModify(pstmt))
- 		return false;
--	if (pstmt->commandType == CMD_UPDATE)
--		return true;
+   Result<TabletId> GetTabletId(const std::string& table_name = kTableName) {
+     // Right after CREATE TABLE the tablet's leader may not be elected yet, so the leader-peer list
+-    // can briefly be empty. Wait for the single leader to settle.
++    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
++    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
+     std::vector<tablet::TabletPeerPtr> tablets;
+     RETURN_NOT_OK(LoggedWaitFor(
+         [this, &table_name, &tablets]() -> Result<bool> {
+           tablets = VERIFY_RESULT(
+               ListTabletPeersForTableName(cluster_.get(), table_name, ListPeersFilter::kLeaders));
+-          return tablets.size() == 1;
++          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
+         },
+-        30s, Format("Wait for a single leader for table $0", table_name)));
++        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
++        Format("Wait for a single ready leader for table $0", table_name)));
+     return tablets.front()->tablet_id();
+   }
  
- 	ResultRelInfo *resultRelInfo =
- 		(ResultRelInfo *) linitial(estate->es_opened_result_relations);
+@@ -1368,12 +1369,14 @@ TEST_F(YSqlAsyncWriteTest, ForeignKeyAsyncWrite) {
+ // This test validates this scenario and ensures that write_ids continue advancing on the replay.
+ TEST_F(YSqlAsyncWriteTest, RestartAfterFlushInMiddleOfTransaction) {
+   ANNOTATE_UNPROTECTED_WRITE(FLAGS_flush_rocksdb_on_shutdown) = false;
+-  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+   google::SetVLOGLevel("running_transaction", 4);
  
-+	/*
-+	 * For a single-row UPDATE, the planner skips scanning the row in a few
-+	 * cases, including statement-level UPDATE triggers without transition
-+	 * tables.  With such triggers, the UPDATE must not use the single-shard
-+	 * path, which commits the write on its own: the write has to commit or
-+	 * roll back with the triggers.  A partitioned table's statement triggers
-+	 * are on the root, the first opened result relation.
-+	 */
-+	if (pstmt->commandType == CMD_UPDATE)
-+	{
-+		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
-+
-+		return !(trigdesc && (trigdesc->trig_update_before_statement ||
-+							  trigdesc->trig_update_after_statement));
-+	}
-+
- 	if (!YBCIsSingleRowTxnCapableRel(resultRelInfo))
- 		return false;
+   ASSERT_OK(conn_->ExecuteFormat(
+       "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
+   auto tablet_id = ASSERT_RESULT(GetTabletId());
++  // Raise only once the leader exists; earlier it would delay a failed first election by 100
++  // heartbeat periods.
++  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+   const size_t leader_idx = ASSERT_RESULT(PrepareToBreakConnectivity(tablet_id));
  
-```
-
-**File**: `src/postgres/src/test/regress/expected/yb.orig.dml_single_row.out` (modified, +112/-0)
-```diff
-@@ -3610,6 +3610,118 @@ SELECT * FROM t_temp ORDER BY k;
-  10 | 10
- (9 rows)
+   // Delay followers so that we delay the Raft commit of the async writes.
+@@ -1461,7 +1464,6 @@ class AsyncWritesExternalTest : public pgwrapper::LibPqTestBase {
+         "--allowed_preview_flags_csv=ysql_enable_write_pipelining");
+     options->extra_tserver_flags.push_back("--ysql_enable_write_pipelining=true");
+     options->extra_tserver_flags.push_back("--flush_rocksdb_on_shutdown=false");
+-    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
+     options->extra_master_flags.push_back("--use_create_table_leader_hint=false");
+   }
  
-+--
-+-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
-+-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
-+-- use the fast path.
-+--
-+CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
-+INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
-+CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
-+CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+        QUERY PLAN         
-+---------------------------
-+ Update on sr_stmt_trig
-+   ->  Result sr_stmt_trig
-+(2 rows)
-+
-+UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+ERROR:  statement trigger failed
-+CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
-+SELECT * FROM sr_stmt_trig ORDER BY k;
-+ k | v 
-+---+---
-+ 1 | 1
-+ 2 | 2
-+(2 rows)
-+
-+DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
-+-- Statement triggers of a partitioned table are on the root, not on the
-+-- partition that the update goes to.
-+CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
-+CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
-+  FOR VALUES FROM (0) TO (100);
-+INSERT INTO sr_stmt_trig_part VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+                    QUERY PLAN                    
-+--------------------------------------------------
-+ Update on sr_stmt_trig_part
-+   Update on sr_stmt_trig_part1 sr_stmt_trig_part
-+   ->  Result sr_stmt_trig_part
-+(3 rows)
-+
-+UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+ERROR:  statement trigger failed
-+CONTEXT:  PL/pgSQL function sr_stmt_trig_fail() line 1 at RAISE
-+SELECT * FROM sr_stmt_trig_part;
-+ k | v 
-+---+---
-+ 1 | 1
-+(1 row)
-+
-+-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
-+-- path too, also for a statement planned before the trigger was created.
-+CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RETURN NULL; END $$;
-+PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
-+EXECUTE sr_stmt_trig_upd;
-+CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
-+DEALLOCATE sr_stmt_trig_upd;
-+DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
-+-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
-+CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
-+DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
-+-- Statement triggers for other events, such as AFTER INSERT, keep the fast
-+-- path.
-+CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
-+-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
-+-- back together, also when the update fails after its write.
-+CREATE TABLE sr_stmt_trig_log (op text);
-+CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
-+CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
-+INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
-+            QUERY PLAN             
-+-----------------------------------
-+ Update on sr_stmt_trig_notnull
-+   ->  Result sr_stmt_trig_notnull
-+(2 rows)
-+
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
-+UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
-+ERROR:  null value in column "v" of relation "sr_stmt_trig_notnull" violates not-null constraint
-+DETAIL:  Failing row contains (1, null).
-+UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
-+ERROR:  division by zero
-+SELECT * FROM sr_stmt_trig_notnull;
-+ k | v 
-+---+---
-+ 1 | 2
-+(1 row)
-+
-+SELECT * FROM sr_stmt_trig_log;
-+   op   
-+--------
-+ UPDATE
-+(1 row)
-+
-+DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
-+  sr_stmt_trig_log;
-+DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
- -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
- CREATE TABLE single_row_
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.dml_single_row.sql` (modified, +66/-0)
-```diff
-@@ -1121,6 +1121,72 @@ COMMIT;
- SELECT * FROM t_simple ORDER BY k;
- SELECT * FROM t_temp ORDER BY k;
+@@ -1520,6 +1522,9 @@ TEST_F(AsyncWritesExternalTest, IntentsFrontierInflationCausesDataLoss) {
+   ASSERT_OK(conn.ExecuteFormat(
+       "INSERT INTO $0 SELECT g, 'v' || g FROM generate_series(0, 9) g", kTableName));
+   auto leader_idx = ASSERT_RESULT(cluster_->GetTabletLeaderIndex(tablet_id));
++  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
++  // failed first election is not delayed by 100 heartbeat periods.
++  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
+   ASSERT_OK(cluster_->FlushTabletsOnSingleTServer(leader_idx, {tablet_id}));
  
-+--
-+-- Test that a failing AFTER STATEMENT trigger rolls back a single-row UPDATE
-+-- (GH#35828).  The trigger keeps the single-row plan, but the update must not
-+-- use the fast path.
-+--
-+CREATE TABLE sr_stmt_trig (k int PRIMARY KEY, v int);
-+INSERT INTO sr_stmt_trig VALUES (1, 1), (2, 2);
-+CREATE FUNCTION sr_stmt_trig_fail() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RAISE EXCEPTION 'statement trigger failed'; END $$;
-+CREATE TRIGGER sr_stmt_trig_after AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+UPDATE sr_stmt_trig SET v = 100 WHERE k = 1;
-+SELECT * FROM sr_stmt_trig ORDER BY k;
-+DROP TRIGGER sr_stmt_trig_after ON sr_stmt_trig;
-+-- Statement triggers of a partitioned table are on the root, not on the
-+-- partition that the update goes to.
-+CREATE TABLE sr_stmt_trig_part (k int PRIMARY KEY, v int) PARTITION BY RANGE (k);
-+CREATE TABLE sr_stmt_trig_part1 PARTITION OF sr_stmt_trig_part
-+  FOR VALUES FROM (0) TO (100);
-+INSERT INTO sr_stmt_trig_part VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_part_after AFTER UPDATE ON sr_stmt_trig_part
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_fail();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+UPDATE sr_stmt_trig_part SET v = 100 WHERE k = 1;
-+SELECT * FROM sr_stmt_trig_part;
-+-- An AFTER STATEMENT UPDATE trigger that succeeds keeps the UPDATE off the fast
-+-- path too, also for a statement planned before the trigger was created.
-+CREATE FUNCTION sr_stmt_trig_noop() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN RETURN NULL; END $$;
-+PREPARE sr_stmt_trig_upd AS UPDATE sr_stmt_trig SET v = 3 WHERE k = 1;
-+EXECUTE sr_stmt_trig_upd;
-+CREATE TRIGGER sr_stmt_trig_after_noop AFTER UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('EXECUTE sr_stmt_trig_upd', false);
-+DEALLOCATE sr_stmt_trig_upd;
-+DROP TRIGGER sr_stmt_trig_after_noop ON sr_stmt_trig;
-+-- A BEFORE STATEMENT UPDATE trigger keeps the UPDATE off the fast path too.
-+CREATE TRIGGER sr_stmt_trig_before BEFORE UPDATE ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 4 WHERE k = 1', false);
-+DROP TRIGGER sr_stmt_trig_before ON sr_stmt_trig;
-+-- Statement triggers for other events, such as AFTER INSERT, keep the fast
-+-- path.
-+CREATE TRIGGER sr_stmt_trig_insert AFTER INSERT ON sr_stmt_trig
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_noop();
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig SET v = 5 WHERE k = 1', true);
-+-- A BEFORE STATEMENT trigger's write and the update's write commit or roll
-+-- back together, also when the update fails after its write.
-+CREATE TABLE sr_stmt_trig_log (op text);
-+CREATE FUNCTION sr_stmt_trig_insert_log() RETURNS trigger LANGUAGE plpgsql AS
-+  $$ BEGIN INSERT INTO sr_stmt_trig_log VALUES (TG_OP); RETURN NULL; END $$;
-+CREATE TABLE sr_stmt_trig_notnull (k int PRIMARY KEY, v int NOT NULL);
-+INSERT INTO sr_stmt_trig_notnull VALUES (1, 1);
-+CREATE TRIGGER sr_stmt_trig_notnull_before BEFORE UPDATE ON sr_stmt_trig_notnull
-+  FOR EACH STATEMENT EXECUTE FUNCTION sr_stmt_trig_insert_log();
-+EXPLAIN (COSTS OFF) UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1;
-+CALL check_fast_path_txn('UPDATE sr_stmt_trig_notnull SET v = 2 WHERE k = 1', false);
-+UPDATE sr_stmt_trig_notnull SET v = NULL WHERE k = 1;
-+UPDATE sr_stmt_trig_notnull SET v = 3 WHERE k = 1 RETURNING 1 / (v - 3);
-+SELECT * FROM sr_stmt_trig_notnull;
-+SELECT * FROM sr_stmt_trig_log;
-+DROP TABLE sr_stmt_trig, sr_stmt_trig_part, sr_stmt_trig_notnull,
-+  sr_stmt_trig_log;
-+DROP FUNCTION sr_stmt_trig_fail, sr_stmt_trig_noop, sr_stmt_trig_insert_log;
-+
- -- Test to validate that NOT NULL constraints are enforced for partitioned tables.
- CREATE TABLE single_row_not_null_constraints_partitioned (k int PRIMARY KEY, v1 int NOT NULL, v2 int NOT NULL) PARTITION BY RANGE (k);
- CREATE TABLE not_null_constraints_partitioned_1 PARTITION OF single_row_not_null_constraints_partitioned FOR VALUES FROM (1) TO (10);
+   auto follower_indexes = ASSERT_RESULT(cluster_->GetTabletFollowerIndexes(tablet_id));
+@@ -2322,9 +2327,6 @@ class YSqlAsyncWriteLongLeaseTest : public YSqlAsyncWriteTest {
+     // Bump up leader leases so we can pause followers for an extended period of time.
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_lease_duration_ms) = 30000;
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ht_lease_duration_ms) = 30000;
+-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+-    // Speed up test start up.
+-    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
+   }
+ };
+ 
+@@ -2345,6 +2347,11 @@ TEST_F(YSqlAsyncWriteLongLeaseTest, GracefulStepDownWithExtendedProtegeSyncWait)
+   const size_t protege_idx = (leader_idx + 1) % NumTabletServers();
+   const auto& protege_uuid = cluster_->mini_tablet_server(protege_idx)->server()->permanent_uuid();
+ 
++  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
++  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
++  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
++  // while tablets are created. The stepdown elects th
 ```
 
 ---
 
-### Incident Patch 2: `77f2a949` (2026-12-08)
-**Commit Message**: [#35998] YSQL: Fix lock-status-waiters isolation test on release builds (#40454)
+### Incident Patch 2: `564542ea` (2026-12-17)
+**Commit Message**: [#40762] DocDB: Fix YbAdminSnapshotScheduleTest.UndeleteTableWithRestart follower crash on restore (#40763)
 
 ## Summary
 
-The isolation test `yb.orig.lock-status-waiters` prints the locks two
-transactions hold and wait for. Three build-type defaults change the
-output, so the test has one expected file per combination:
-- Object locking (on by default only in release) adds table-level locks,
-including an `AccessShareLock` for each catalog read in the transaction.
-- Packed rows (on by default only in release, forced on by
-`testPgRegressWithSkipPrefixLocks`) lock the whole row instead of
-columns.
- - ASAN and TSAN builds number columns from 10 instead of 0.
+`MasterSnapshotCoordinator::Impl::UpdateSnapshot` marked the snapshot complete in memory and released `mutex_` before it submitted the sys-catalog write that persists the COMPLETE state. In that window, a restore waiting on the fresh snapshot could get its `RESTORE_SYS_CATALOG` op into Raft ahead of the COMPLETE write. The follower masters then applied the restore while the snapshot was still CREATING and crashed with `The snapshot state is not complete`. The write is now submitted before `mutex_` is released, so followers always apply it before the restore; this fix does not cover the separate mac release failure (`Source directory does not exist` on a follower's sys-catalog snapshot).
 
-| File | Object locking | Packed rows | First column ID | Produced by |
-|---|---|---|---|---|
-| `.out` | off | on | any (no column locks) | non-release builds,
-`testPgRegressWithSkipPrefixLocks` |
-| `_1.out` | off | off | 0 | debug and fastdebug,
-`testPgRegressWithoutSkipPrefixLocks` |
-| `_2.out` | off | off | 10 | ASAN and TSAN,
-`testPgRegressWithoutSkipPrefixLocks` |
-| `_3.out` | on | on | any (no column locks) | release, both methods |
-| `_4.out` (removed) | on | off | 0 | unreachable today |
-| `_5.out` (removed) | on | off | 10 | unreachable today |
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
-Both 
+## Test plan
 
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_3.out` (modified, +32/-28)
+./yb_build.sh asan --clang21 --cxx-test yb-admin-snapshot-schedule-test --gtest-filter YbAdminSnapshotScheduleTest.UndeleteTableWithRestart -n 180 --stop-at-failure -- -p 6
+Ran the above locally with no failures.
+Before the fix, 
+
+**File**: `src/yb/master/master_snapshot_coordinator.cc` (modified, +3/-1)
 ```diff
-@@ -22,34 +22,38 @@ step s1_lock_status:
-         relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
-         is_explicit NULLS FIRST, column_id NULLS FIRST;
+@@ -1981,9 +1981,11 @@ class MasterSnapshotCoordinator::Impl {
+       LOG(DFATAL) << "Failed to prepare write batch for snapshot: " << status;
+       return;
+     }
+-    lock->unlock();
  
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |         |f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_namespace|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
-+locktype|relation     |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
-+--------+-------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
-+relation|foo          |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
-+row     |foo          |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
-+relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
-+relation|foo          |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
-+relation|foo          |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
-+row     |foo          |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |         
-```
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_4.out` (removed, +0/-80)
-```diff
-@@ -1,80 +0,0 @@
--unused step name: s1_select_for_update
--unused step name: s2_update
--Parsed test spec with 2 sessions
--
--starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
--step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
--step s1_1secold: SET yb_locks_min_txn_age TO 1;
--step s1_wait2s: SELECT pg_sleep(2);
--pg_sleep
----------
--        
--(1 row)
--
--step s1_lock_status: 
--    SELECT
--        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
--        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
--    FROM yb_lock_status(null,null)
--    ORDER BY
--        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
--        is_explicit NULLS FIRST, column_id NULLS FIRST;
--
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|        1|f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
--
--step s1_commit: COMMIT;
--step s2_insert: <... completed>
--ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
--step s2_abort: ABORT;
--
--starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2
-```
-
-**File**: `src/postgres/src/test/isolation/expected/yb.orig.lock-status-waiters_5.out` (removed, +0/-80)
-```diff
-@@ -1,80 +0,0 @@
--unused step name: s1_select_for_update
--unused step name: s2_update
--Parsed test spec with 2 sessions
--
--starting permutation: s1_insert s2_begin s2_insert s1_1secold s1_wait2s s1_lock_status s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2_begin: BEGIN TRANSACTION ISOLATION LEVEL REPEATABLE READ;
--step s2_insert: INSERT INTO foo VALUES (2,2); <waiting ...>
--step s1_1secold: SET yb_locks_min_txn_age TO 1;
--step s1_wait2s: SELECT pg_sleep(2);
--pg_sleep
----------
--        
--(1 row)
--
--step s1_lock_status: 
--    SELECT
--        locktype, relation::regclass, mode, granted, fastpath, is_explicit,
--        hash_cols, range_cols, attnum, column_id, multiple_rows_locked
--    FROM yb_lock_status(null,null)
--    ORDER BY
--        relation::regclass::text, granted, hash_cols NULLS FIRST, range_cols NULLS FIRST,
--        is_explicit NULLS FIRST, column_id NULLS FIRST;
--
--locktype|relation    |mode                      |granted|fastpath|is_explicit|hash_cols|range_cols|attnum|column_id|multiple_rows_locked
----------+------------+--------------------------+-------+--------+-----------+---------+----------+------+---------+--------------------
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |f      |f       |f          |         |          |      |         |t                   
--row     |foo         |{STRONG_READ,STRONG_WRITE}|f      |f       |f          |{2}      |          |      |         |f                   
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{RowExclusiveLock}        |t      |f       |           |         |          |      |         |                    
--relation|foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |         |          |      |         |t                   
--row     |foo         |{WEAK_READ,WEAK_WRITE}    |t      |f       |f          |{2}      |          |      |         |f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |      |        0|f                   
--column  |foo         |{STRONG_READ,STRONG_WRITE}|t      |f       |f          |{2}      |          |     2|       11|f                   
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_am       |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amop     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_amproc   |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_attribute|{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_cast     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_class    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_index    |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_opclass  |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_proc     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--relation|pg_type     |{AccessShareLock}         |t      |f       |           |         |          |      |         |                    
--(25 rows)
--
--step s1_commit: COMMIT;
--step s2_insert: <... completed>
--ERROR:  could not serialize access due to concurrent update (yb_max_query_layer_retries set to 0 are exhausted)
--step s2_abort: ABORT;
--
--starting permutation: s1_insert s2_begin s2_insert s1_lock_status_blockers s1_commit s2_abort
--step s1_insert: INSERT INTO foo VALUES (2,2);
--step s2
++    // Submit under mutex_: once the snapshot looks complete, a restore may submit
++    // RESTORE_SYS_CATALOG, and followers must apply this write before it.
+     Status submit_status = SubmitWrite(std::move(write_batch), leader_term, &context_);
++    lock->unlock();
+     // TODO(submit_error): is this sufficient to handle this error?
+     LOG_IF(DFATAL, !submit_status.ok())
+         << "Failed to submit snapshot update operation: " << submit_status;
 ```
 
 ---
 
-### Incident Patch 3: `1a8a3642` (2026-12-09)
-**Commit Message**: [#40656] lint: fix eslint-ui regex and how lint.py parses it (#40657)
+### Incident Patch 3: `137b58a7` (2026-12-17)
+**Commit Message**: [#33783] YSQL: Fix PgAdvisoryLockTest.PgLocksWithWaiters flake from LISTEN/NOTIFY bootstrap (#40479)
 
 ## Summary
 
-Fix two problems:
+`PgAdvisoryLockTest.PgLocksWithWaiters` counts every transaction in
+`pg_locks` that is `NOT GRANTED` and expects 1. Since 43e3cdc7fe
+(LISTEN/NOTIFY on by default) it fails on arm-mac15-clang21-release with
+`Which is: 2`.
 
-- Commit 5064f7bb641050c34025ed5b403d4e3320519400 widened the eslint-ui
-  name group in .arclint to `[@a-zA-Z0-9_/-]`.  arcanist matches the
-  regex with PHP's preg_match, which ends the pattern at the first
-  unescaped delimiter, even inside a character class.  It read `-]+)$/m`
-  as modifiers, so every arc lint run failed before linting anything:
+`pg_locks` also lists object locks. It can report a DDL's global locks
+as not granted until the DDL transaction ends. The master now creates
+`yb_system.pg_yb_notifications` in the background at cluster start, so
+that DDL can show up as a second transaction while the test runs its
+count.
 
-      Error in parsing '.arclint' file, for linter 'eslint-ui'.
-      ... preg_match(): Unknown modifier '-'
+The fix waits for the LISTEN/NOTIFY bootstrap in
+`PgAdvisoryLockTest::SetUp()`, as other fixtures with exact lock or
+backend counts already do. This covers all 14 tests in the fixture.
 
-  Escape the slash.  The character class matches the same characters.
+## Test plan
 
-- Commit 2082c16c2e0b75aa7990ead24852779cc2eaae83 added
-  build-support/lint.py, which runs the .arclint linters without
-  arcanist, and its _parse_perl_regex, which translates each regex for
-  Python's re.  _parse_perl_regex ended the pattern at the last
-  delimiter rather than the first unescaped one, so it accepted the
-  regex above, and the tests that commit
-  5064f7bb641050c34025ed5b403d4e3320519400 added did not catch the
-  error.  It also ignored every modifier other than i, m, and s, so even
-  with the first delimiter, a regex such as `/a/b/m` would c
+Run on macOS arm64, release build, on a base 904 commits behind this
+branch:
 
-**File**: `.arclint` (modified, +1/-1)
+- [x] `pg_advisory_lock-test`, whole file: 14 of 14 pass.
+- [x] `PgAdvisoryLockTest.PgLocksWithWaiters` looped 30 times: 30 of 30
+pass.
+- [x] Temporary diagnostic (not in this PR) that polls `SELECT ... FROM
+pg_locks WHERE NOT GRANTED` for 3 s at the start of the test body,
+before the test create
+
+**File**: `src/yb/yql/pgwrapper/pg_advisory_lock-test.cc` (modified, +4/-0)
 ```diff
-@@ -97,7 +97,7 @@
-       "script-and-regex.script":
-       "managed/lint/lint-ui.sh",
-       "script-and-regex.regex":
--        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_/-]+)$/m"
-+        "/^ +(?<line>[0-9]+):(?<number>[0-9]+) +(?<message>.*) +(?<name>[@a-zA-Z0-9_\\/-]+)$/m"
-     },
-     "text": {
-       "type": "text",
-```
-
-**File**: `build-support/lint.py` (modified, +22/-8)
-```diff
-@@ -326,22 +326,36 @@ def run_golint(linter: Linter, files: list[str]) -> list[Message]:
- # too; no configured regex has one.
- _PERL_NAMED_GROUP = re.compile(r"(?<!\\)((?:\\\\)*)\(\?<([A-Za-z_]\w*)>")
+@@ -97,6 +97,10 @@ class PgAdvisoryLockTest : public PgAdvisoryLockTestBase {
+         GetExpiredSessionCleanupMs();
+     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_pg_conf_csv) = MaxQueryLayerRetriesConf(5);
+     PgAdvisoryLockTestBase::SetUp();
++    // pg_locks also lists object locks, and can report a DDL's global locks as not granted until
++    // the DDL transaction ends. Keep the LISTEN/NOTIFY bootstrap DDL out of these tests' exact
++    // pg_locks counts.
++    ASSERT_OK(WaitForListenNotifyBootstrap());
+   }
  
-+_PERL_FLAGS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
-+
- 
- def _parse_perl_regex(raw_regex: str) -> re.Pattern:
-     """Convert a Perl-style ``/pattern/flags`` string (as used in .lint) into a Python pattern."""
-     delim = raw_regex[0]
--    end = raw_regex.rfind(delim)
-+    # As arcanist (PHP's preg_match) does, reject a letter, digit, or backslash as the delimiter,
-+    # and end the pattern at the first unescaped delimiter, even inside [...].  Bracket-pair
-+    # delimiters such as {...} and leading whitespace are not handled.  .arclint uses neither.
-+    if delim.isalnum() or delim == "\\":
-+        raise ValueError(f"delimiter {delim!r} must not be alphanumeric or backslash in "
-+                         f"{raw_regex!r}")
-+    end = 1
-+    while end < len(raw_regex) and raw_regex[end] != delim:
-+        end += 2 if raw_regex[end] == "\\" else 1
-+    if end >= len(raw_regex):
-+        raise ValueError(f"no ending delimiter {delim!r} in {raw_regex!r}")
-     # arcanist (PHP/PCRE) accepts both (?P<name>...) and (?<name>...); Python's re only accepts
-     # the first, so rewrite the second.
-     body = _PERL_NAMED_GROUP.sub(r"\1(?P<\2>", raw_regex[1:end])
--    flags_str = raw_regex[end + 1:]
-+    # Skip a space, LF, or CR, as PHP does, and reject any other modifier not in _PERL_FLAGS rather
-+    # than ignore it.  PHP rejects some of those with "Unknown modifier", and the rest, such as x,
-+    # have no translation here.
-     re_flags = 0
--    if "i" in flags_str:
--        re_flags |= re.IGNORECASE
--    if "s" in flags_str:
--        re_flags |= re.DOTALL
--    if "m" in flags_str:
--        re_flags |= re.MULTILINE
-+    for flag in raw_regex[end + 1:]:
-+        if flag in " \n\r":
-+            continue
-+        if flag not in _PERL_FLAGS:
-+            raise ValueError(f"unsupported modifier {flag!r} in {raw_regex!r}")
-+        re_flags |= _PERL_FLAGS[flag]
-     return re.compile(body, re_flags)
- 
- 
-```
-
-**File**: `src/lint/tests/test_lint_perl_regex.py` (modified, +43/-3)
-```diff
-@@ -10,15 +10,18 @@
- # or implied.  See the License for the specific language governing permissions and limitations
- # under the License.
- 
--"""Tests for build-support/lint.py's _parse_perl_regex: the Perl/PCRE named-group syntax that
--arcanist accepts, (?<name>...), compiles under Python's re, and other constructs outside character
--classes are left as they are.
-+"""Tests for how build-support/lint.py's _parse_perl_regex reads the script-and-regex regexes in
-+.arclint.  It compiles the Perl/PCRE named-group syntax that arcanist accepts, (?<name>...), under
-+Python's re, and leaves other constructs outside character classes as they are.  Like arcanist, it
-+rejects a letter, digit, or backslash as the delimiter and ends the pattern at the first unescaped
-+delimiter.  It also rejects a modifier it does not translate.
- 
- Run with `python3 -m pytest src/lint/tests/`.
- """
- 
- import importlib.util
- import json
-+import re
- import sys
- from pathlib import Path
- 
-@@ -62,6 +65,43 @@ def test_an_escaped_backslash_before_a_group_still_rewrites_the_group():
-     assert lint._parse_perl_regex(r"/\\(?<x>y)/").pattern == r"\\(?P<x>y)"
- 
- 
-+def test_an_escaped_delimiter_stays_in_the_pattern():
-+    assert lint._parse_perl_regex(r"/[a\/-]+/m").pattern == r"[a\/-]+"
-+
-+
-+def test_an_unescaped_delimiter_ends_the_pattern_even_inside_a_class():
-+    # As in PHP, the pattern is "[a", and "-]+/m" are modifiers.
-+    with pytest.raises(ValueError, match="'-'"):
-+        lint._parse_perl_regex("/[a/-]+/m")
-+
-+
-+def test_an_unknown_modifier_raises_even_if_the_pattern_compiles():
-+    # PHP reports "Unknown modifier 'b'".  The pattern "a" alone would compile.
-+    with pytest.raises(ValueError, match="'b'"):
-+        lint._parse_perl_regex("/a/b/m")
-+
-+
-+def test_a_pcre_modifier_without_a_translation_raises():
-+    with pytest.raises(ValueError, match="'x'"):
-+        lint._parse_perl_regex("/a b/x")
-+
-+
-+def test_supported_modifiers_set_their_flags():
-+    flags = lint._parse_perl_regex("/a/ims").flags
-+    assert flags & re.IGNORECASE and flags & re.MULTILINE and flags & re.DOTALL
-+
-+
-+def test_whitespace_among_the_modifiers_is_skipped():
-+    assert lint._parse_perl_regex("/a/ m\r\n").flags & re.MULTILINE
-+
-+
-+@pytest.mark.parametrize("raw", ["aba", "1b1", r"\b\\"])
-+def test_an_alphanumeric_or_backslash_delimiter_raises(raw):
-+    # PHP reports "Delimiter must not be alphanumeric or backslash".
-+    with pytest.raises(ValueError, match="delimiter"):
-+        lint._parse_perl_regex(raw)
-+
-+
- def test_eslint_ui_regex_reads_eslint_stylish_output():
-     with open(REPO_ROOT / ".arclint", encoding="utf-8") as f:
-         raw = json.load(f)["linters"]["eslint-ui"]["script-and-regex.regex"]
+   virtual uint32_t GetNumAdvisoryLockTablets() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40657** (2026-12-09): [#40656] lint: fix eslint-ui regex and how lint.py parses it (@jasonyb)
-- **PR #40651** (closed): [BACKPORT 2026.2][#36577] DocDB: Fix PgAshTest.WritePipeliningWaitAttributedToStatement by attributing APPLYING resends in ASH (#40451) (@basavaraj29)
-- **PR #40647** (2026-12-08): [BACKPORT 2026.2.0][PLAT-24302,PLAT-24417] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
-- **PR #40646** (2026-12-08): [BACKPORT 2026.2][PLAT-24302,PLAT-24416] YBA: Kubernetes universe create finishes with the tserver readiness probe on (#40357) (@aashay-m)
-- **PR #40643** (2026-12-08): [PLAT-24413] YBA: Enable earlyoom installation by default (@yorq)
-- **PR #40632** (2026-12-08): [BACKPORT 2024.2][PLAT-17963] YBA: Identify whether to use use_sudo to run ansible runbooks from a more deterministic way (@shahrooz1997)
+- **PR #41217** (closed): [BACKPORT 2025.2][PLAT-23438,PLAT-20718,PLAT-20411,PLAT-23809] YBA: Consistent argv quoting and YSQL log redaction across node transports (@asc-073-yb)
+- **PR #41186** (closed): [BACKPORT 2026.2][#33803] CDC: Reset active_pid only if the destroyed VirtualWAL set it (#39526) (@Samrev)
+- **PR #41181** (2026-12-17): [BACKPORT 2025.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41180** (2026-12-17): [BACKPORT 2026.1][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41179** (2026-12-17): [BACKPORT 2026.2][#40874] DocDB: Shared float distance functions for the hnswlib backend and its yb_hnsw chunks (@spolitov)
+- **PR #41173** (2026-12-17): [BACKPORT 2025.2][#40767] DocDB: Don't start a failure-detector election right after voting for another candidate (#40769) (@amitanandaiyer)
 
 ---
 
@@ -2932,47 +2485,53 @@ Fix two problems:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT tri
+## X. [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProt
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/executor/ybModifyTable.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `eb5c4db3`: [#35828] YSQL: Fix single-row UPDATE not rolled back when an AFTER STATEMENT trigger fails. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `094b5787`: [#40455] DocDB: Fix YSqlAsyncWriteLongLeaseTest.GracefulStepDownWithExtendedProtegeSyncWait startup election stalls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/executor/ybModifyTable.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-	/*
-	 * For a single-row UPDATE, the planner skips scanning the row in a few
-	 * cases, including statement-level UPDATE triggers without transition
-	 * tables.  With such triggers, the UPDATE must not use the single-shard
-	 * path, which commits the write on its own: the write has to commit or
-	 * roll back with the triggers.  A partitioned table's statement triggers
-	 * are on the root, the first opened result relation.
-	 */
-	if (pstmt->commandType == CMD_UPDATE)
-	{
-		TriggerDesc *trigdesc = resultRelInfo->ri_TrigDesc;
-
-		return !(trigdesc && (trigdesc->trig_update_before_statement ||
-							  trigdesc->trig_update_after_statement));
-	}
-
+    // can briefly be empty. Wait for the single leader to settle. A leader that replaced another
+    // is not ready (as GetLeaderIdx requires) until the old leader's lease expires.
+          return tablets.size() == 1 && tablets[0]->IsLeaderAndReady();
+        MonoDelta(30s) * kTimeMultiplier + FLAGS_leader_lease_duration_ms * 1ms,
+        Format("Wait for a single ready leader for table $0", table_name)));
+  // Raise only once the leader exists; earlier it would delay a failed first election by 100
+  // heartbeat periods.
+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+  // Keep the leader while the followers are delayed. Raised only once the tablet has a leader, so a
+  // failed first election is not delayed by 100 heartbeat periods.
+  ASSERT_OK(cluster_->SetFlagOnTServers("leader_failure_max_missed_heartbeat_periods", "100"));
+  // Keep the paused followers from electing; a protege that lost an election rejects the stepdown.
+  // This skips failure-driven elections cluster-wide until the stepdown completes. Set only now:
+  // a raised leader_failure_max_missed_heartbeat_periods would also stall elections that fail
+  // while tablets are c
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-	if (pstmt->commandType == CMD_UPDATE)
-		return true;
+DECLARE_bool(quick_leader_election_on_create);
+    // can briefly be empty. Wait for the single leader to settle.
+          return tablets.size() == 1;
+        30s, Format("Wait for a single leader for table $0", table_name)));
+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+    options->extra_tserver_flags.push_back("--leader_failure_max_missed_heartbeat_periods=100");
+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_leader_failure_max_missed_heartbeat_periods) = 100;
+    // Speed up test start up.
+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_quick_leader_election_on_create) = true;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `eb5c4db3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `094b5787` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

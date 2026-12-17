@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T19:13:57.580Z",
-    "lastVerified": "2026-12-17T19:13:57.580Z",
+    "lastChecked": "2026-12-17T19:30:21.792Z",
+    "lastVerified": "2026-12-17T19:30:21.792Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -321,8 +321,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T18:30:12.896Z",
-    "lastVerified": "2026-12-17T18:30:12.896Z",
+    "lastChecked": "2026-12-17T19:30:11.494Z",
+    "lastVerified": "2026-12-17T19:30:11.494Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1072,9 +1072,9 @@
   "flux-iac-tofu-controller": {
     "name": "tofu-controller",
     "officialUrl": "https://github.com/flux-iac/tofu-controller",
-    "lastChecked": "2026-12-16T16:38:13.943Z",
+    "lastChecked": "2026-12-17T19:30:04.326Z",
     "revisionIdentifier": "2cd1f3fa",
-    "lastVerified": "2026-12-16T16:38:13.943Z"
+    "lastVerified": "2026-12-17T19:30:04.326Z"
   },
   "mimblewimble-grin": {
     "name": "grin",
@@ -1337,9 +1337,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-17T11:43:34.213Z",
+    "lastChecked": "2026-12-17T19:30:06.689Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-17T11:43:34.213Z"
+    "lastVerified": "2026-12-17T19:30:06.689Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -5971,14 +5971,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-16T12:50:47.615Z",
-    "lastVerified": "2026-12-16T12:50:47.615Z",
+    "lastChecked": "2026-12-17T19:30:16.288Z",
+    "lastVerified": "2026-12-17T19:30:16.288Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
+    "contentHash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8255,9 +8255,9 @@
   "codeeditapp-codeedit": {
     "name": "CodeEdit",
     "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
-    "lastChecked": "2026-12-14T11:05:52.352Z",
+    "lastChecked": "2026-12-17T19:30:01.704Z",
     "revisionIdentifier": "fa2aebd8",
-    "lastVerified": "2026-12-14T11:05:52.352Z"
+    "lastVerified": "2026-12-17T19:30:01.704Z"
   },
   "astral-sh-uv": {
     "name": "astral-sh/uv",
@@ -8757,14 +8757,14 @@
     "officialUrl": "https://github.com/tuist/tuist",
     "sourceType": "github",
     "technology": "Elixir",
-    "lastChecked": "2026-12-16T03:37:56.932Z",
-    "lastVerified": "2026-12-16T03:37:56.932Z",
+    "lastChecked": "2026-12-17T19:30:01.479Z",
+    "lastVerified": "2026-12-17T19:30:01.479Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tuist-tuist",
-    "contentHash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 15,
+    "contentHash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 16,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -15008,6 +15008,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
     "contentHash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sulphurai-sulphur-3": {
+    "name": "SulphurAI/Sulphur-3",
+    "officialUrl": "https://huggingface.co/SulphurAI/Sulphur-3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T19:29:59.020Z",
+    "lastVerified": "2026-12-17T19:29:59.020Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sulphurai-sulphur-3",
+    "contentHash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

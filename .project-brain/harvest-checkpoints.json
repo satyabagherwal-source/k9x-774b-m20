@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T19:13:48.601Z",
+  "last_updated": "2026-12-17T19:30:18.053Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "36b6c801f078b54fd8966661a7a81b3571078b18331fbc8d6111a515104a9274",
-      "verified_at": "2026-12-16T12:50:49.321Z",
+      "content_hash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
+      "verified_at": "2026-12-17T19:30:18.053Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:50:49.321Z"
+      "last_updated": "2026-12-17T19:30:18.053Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "96213bb32dc668ffb07c36f26ce882ff3e655c9985ab4d05bfa38442c373c3bf",
-      "verified_at": "2026-12-16T03:39:44.063Z",
+      "content_hash": "40cf3e4b31b3ed5fa94e69e95a6614c7448b3f8208fcffebb651f5e4e86f8497",
+      "verified_at": "2026-12-17T19:30:03.240Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:39:44.063Z"
+      "last_updated": "2026-12-17T19:30:03.240Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",
@@ -19820,15 +19820,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-fusioncow-sulphur-3",
-      "content_hash": "dc7079d640538760519698ea4e55c90d27bf0501466b0f755435b09f8814c831",
-      "verified_at": "2026-12-16T21:11:47.091Z",
+      "learning_id": "learn-huggingface-sulphurai-sulphur-3",
+      "content_hash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
+      "verified_at": "2026-12-17T19:29:59.952Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:11:47.091Z"
+      "last_updated": "2026-12-17T19:29:59.952Z"
     },
     "PrunaAI/P-Image-OSS-Comfy": {
       "repository": "PrunaAI/P-Image-OSS-Comfy",

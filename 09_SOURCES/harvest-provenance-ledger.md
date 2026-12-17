@@ -19844,3 +19844,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6b909931` | Multi-dimensional audit evidence | 2026-12-17T18:57:37.550Z |
 | `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-17T19:13:46.406Z |
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `816c81d2` | Multi-dimensional audit evidence | 2026-12-17T19:13:48.589Z |
+| `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-12-17T19:29:59.935Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `ca3b511c` | Multi-dimensional audit evidence | 2026-12-17T19:30:03.230Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `b1d8c1b8` | Multi-dimensional audit evidence | 2026-12-17T19:30:18.044Z |

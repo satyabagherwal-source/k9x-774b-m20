@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T19:14:02.778Z",
+  "last_updated": "2026-12-17T19:30:26.297Z",
   "total_records": 4316,
   "domains": {
     "A": {
@@ -22652,8 +22652,8 @@
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "repository": "tuist/tuist",
-      "content_hash": "fb3ec0afec23ce76f138f808711928bab2dfc131fda214c3f730b562cf120984",
-      "created_at": "2026-12-14T15:03:59.706Z"
+      "content_hash": "695e51ac4491653c20cdb678dab3be9f152377311d70d9919a2eb9af6212dff1",
+      "created_at": "2026-12-17T19:30:03.904Z"
     },
     "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat": {
       "record_id": "domain_intelligence-quality-verification-intelligence-obliteratus-deepseek-v4-1-flash-1017-obliterat",
@@ -22679,8 +22679,8 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-learnings-architecture-intelligence-tuist-tuist-learnings-core-invar.md",
       "repository": "tuist-tuist-learnings",
-      "content_hash": "b0adf4ae84b60695a815bd066e9d7ef8bcd4e3a84cc43a26ba99871fd7bc72ba",
-      "created_at": "2026-12-14T15:04:16.135Z"
+      "content_hash": "6aebb154c4b5b6dc708a82c5b4982e02cafd9f239a718464b4ce36fc5fa67064",
+      "created_at": "2026-12-17T19:30:23.488Z"
     },
     "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite": {
       "record_id": "domain_intelligence-quality-verification-intelligence-hf-obliteratus-deepseek-v4-1-flash-1017-oblite",
@@ -29267,8 +29267,8 @@
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "ef774e4d493acb56a9a939dc65f362d5fa23d965847fd43b0f01707a63944113",
-      "created_at": "2026-12-09T02:44:52.913Z"
+      "content_hash": "9e9434b15d54b45edca2dc9cd4f1e146f82582400a0d2459869cfe5297a9632b",
+      "created_at": "2026-12-17T19:30:18.720Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -32972,8 +32972,8 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-learnings-quality-verification-intelligence-yugabyte-yugaby.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "902e68bf848fac5917af8019621aee98094593a2b530b5d38e14090840de0a1d",
-      "created_at": "2026-12-09T02:45:00.311Z"
+      "content_hash": "ef445d8aae4868c8b11ea4be3a50079c3e243e666200bf880d8cdf53c609aaf2",
+      "created_at": "2026-12-17T19:30:26.297Z"
     },
     "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -40479,10 +40479,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-sulphurai-sulphur-3-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: SulphurAI/Sulphur-3 Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fusioncow-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-research-knowledge-intelligence-sulphurai-sulphur-3-core-.md",
       "repository": "SulphurAI/Sulphur-3",
-      "content_hash": "23e8fc6495104f3bc815e049ce36896553e74f982c641835858c2927d9851b70",
-      "created_at": "2026-12-16T21:11:47.429Z"
+      "content_hash": "414185a0a4ab0808ab4ad5149bd99239ddf3e1bf0d6c0b503ba6aab922a90c03",
+      "created_at": "2026-12-17T19:30:00.319Z"
     },
     "DOM-D-3CF395C7": {
       "record_id": "DOM-D-3CF395C7",
@@ -40532,8 +40532,8 @@
       "title": "Research & Knowledge Intelligence: hf-sulphurai-sulphur-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sulphurai-sulphur-3-learnings-research-knowledge-intelligence-hf-sulphurai-su.md",
       "repository": "hf-sulphurai-sulphur-3-learnings",
-      "content_hash": "28b1372e1b59d7d9063a5e23da9adb7d8cca6f345986c73bc5abd50c178d36db",
-      "created_at": "2026-12-09T13:33:25.685Z"
+      "content_hash": "ab37b3b9014e875c008f094bb021db2f8bab4df78175f8180a7644ff3cb2cec9",
+      "created_at": "2026-12-17T19:30:24.636Z"
     },
     "DOM-D-8372CBCD": {
       "record_id": "DOM-D-8372CBCD",
