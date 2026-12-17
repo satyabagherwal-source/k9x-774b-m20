@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `afb9c109`  
+> **Source Version**: `feab2354`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T19:55:02.843Z  
+> **Timestamp**: 2026-12-17T01:09:02.791Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T19:55:02.837Z  
+> **Harvest Timestamp**: 2026-12-17T01:09:02.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33376 stars
+- **Stars / Engagement**: 33575 stars
 
 ---
 
@@ -2025,14 +2025,13 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17161** (2026-12-15): **[Bug] PostgreSQL 浏览对象时，有数据的分区父表和部分普通表显示为 0 行**
-  *Symptoms*: ## 现象  在 PostgreSQL 的“浏览对象”列表中，部分有数据的表显示 0 行。使用 PostgreSQL 17.11 和 DBX 主分支的统计查询复现。  ## 复现  在测试库创建一个分区表，提交写入后刷新“浏览对象”。  ```sql CREATE TABLE orders (id int) PARTITION BY RANGE (id); CREATE TABLE orders_a PARTITION OF orders FOR VALUES FROM (1) TO (100); CREATE TABLE orders_b PARTITION OF orders DEFAULT; INSERT INTO orders SELECT generate_series(1, 391); SELECT count(*) FROM orders; ```  子表分别有 99 和 292 行，父表实际共 391 行。父表未分析时，统计接口返回 0。另外，普通表在 ANALYZE 后重置统计计数器、再仅 UPDATE 一行，也能复现已有行数被 0 覆盖。  ## 预期  分区父表使用各叶子分区的行数估算。普通表尽量保留可用的统计值，区分未知行数和空表。浏览对象时继续避免逐表全表计数。
-
-- **Issue #17095** (2026-12-15): **[Compatibility] Can't get the goto arrow in the result of a query**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server 2022  ### 问题描述 / Description / Problem description  On a FK column, i've the Go To arrow only in a table view, if i do a query, i don't have the goto arrow on the result grid  <img width="374" height="150" alt="image" src="https://github.com/user-attachments/assets/e5e5f654-d036-4053-b9e0-38dbbb87de07" />  <img width="563" height="128" alt="image" src="https://github.com/user-attachments/assets/cfb3597e-f34f-4595-b65e-e5061617ab58" />  ### 错误信息 / Error message  ```shell No error ```  ### 支持信息 / Support information  DBX Version: v0.6.80 (0.6.80-beta.20261212.1) Runtime: Desktop Operating System: Windows 11 (10.0.26200.9711) Architecture: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0 Database Types: jdbc, postgres, sqlite, sqlserver Local Driver Versions: db2 0.1.100, sqlserver-legacy 0.1.75  ### 补充信息 / Additional information  _No response_
+- **Issue #17244** (2026-12-16): **[Bug] Navicat导出的数据无法直接导入**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.0  ### 问题描述 / Problem description  <img width="980" height="722" alt="image" src="https://github.com/user-attachments/assets/a877dffb-80ab-4672-86c7-020bb81566cf" />  ### 支持信息 / Support information  DBX 版本 v0.6.82  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ✅ @zipg 已认领 #17095，开始处理吧！
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16135  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+
+- **Issue #17230** (2026-12-16): **[Bug] 切换db时下拉数据被图片遮盖**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  PostgreSQL 13  ### 问题描述 / Problem description  DB搜索下拉框全部被图片覆盖，如图所示。 <img width="723" height="541" alt="image" src="https://github.com/user-attachments/assets/5278bfe4-1dbd-425b-a933-18da118334fd" />  ### 支持信息 / Support information  DBX 版本: v0.6.82 (0.6.82-beta.20261215.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: postgres AI 供应商: Claude  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2049,630 +2048,1078 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3e38c6b7` (2026-12-15)
-**Commit Message**: fix(windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题 (#17026)
+### Incident Patch 1: `feab2354` (2026-12-16)
+**Commit Message**: fix(connection): constrain connection badge icons in pickers
 
-* fix(windows): 同步已晋升稳定版的 NSIS 卸载显示版本
+Closes #17230
 
-* fix(ci): avoid a Gradle variable collision with the CNB plugin mirror
-
-* fix(ci): handle Maven rate limits for parent POMs and JDBC test dependencies
-
-* fix(ci): recognize Gradle MavenRepo throttling after nested dependency failures
-
-* fix(ci): keep the CNB JDBC test task on the acquired repository for this build
-
-* test(duckdb): serialize worker-process integration tests under nextest
-
-* fix(ci): bound RocketMQ module prefetch on CNB and fail over on timeouts
-
-**File**: `.github/scripts/ci-agent-go.sh` (modified, +13/-0)
+**File**: `apps/desktop/src/components/icons/ConnectionPickerIcon.vue` (modified, +5/-2)
 ```diff
-@@ -8,6 +8,19 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
- cd "$root/agents/drivers/$driver"
- if [ "$driver" = xugu ]; then export GONOSUMDB=gitee.com/XuguDB/go-xugu-driver; fi
+@@ -14,6 +14,9 @@ const connected = computed(() => !!(pinia && props.connection && useConnectionSt
+ </script>
  
-+# A stalled proxy can consume the whole CNB shard before RocketMQ starts.
-+# Warm the cache with a bounded request, retaining Go's checksum checks.
-+if [[ "$driver" == rocketmq && -n "${CNB_BUILD_ID:-}" && "${GOPROXY:-}" == 'https://goproxy.io|https://goproxy.cn,direct' ]]; then
-+  if timeout -k 10s 180s go list -mod=readonly -deps -test ./... >/dev/null; then
-+    :
-+  else
-+    status=$?
-+    if [[ "$status" != 124 ]]; then exit "$status"; fi
-+    echo "RocketMQ dependency download timed out; trying the secondary Go proxy first" >&2
-+    export GOPROXY='https://goproxy.cn|https://goproxy.io,direct'
-+  fi
-+fi
-+
- if [ "$race" = true ]; then go test -race ./...; else go test ./...; fi
- if [ "$driver" = zookeeper ]; then
-   for target in darwin/arm64 darwin/amd64 linux/arm64 linux/amd64 windows/arm64 windows/amd64; do
+ <template>
+-  <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" />
+-  <ConnectionIcon v-else :connection="connection" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
++  <!-- ConnectionBadgeIcon fills its parent, so keep the caller's size class on this wrapper. -->
++  <span class="inline-flex shrink-0">
++    <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" class="size-full" />
++    <ConnectionIcon v-else :connection="connection" class="size-full" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
++  </span>
+ </template>
 ```
 
-**File**: `.github/scripts/ci-execution.test.mjs` (modified, +23/-2)
+**File**: `apps/desktop/src/components/icons/__tests__/ConnectionPickerIcon.spec.ts` (added, +61/-0)
 ```diff
-@@ -14,6 +14,7 @@ const environmentKeys = [
-   "GOOS",
-   "GOARCH",
-   "GONOSUMDB",
-+  "GOPROXY",
-   "DBX_ZOOKEEPER_TEST_CONNECT_STRING",
-   "DBX_ZOOKEEPER_TEST_AUTH_SCHEME",
-   "DBX_ZOOKEEPER_TEST_USERNAME",
-@@ -43,14 +44,14 @@ const tool = path.basename(process.argv[1]);
- const args = process.argv.slice(2);
- const env = Object.fromEntries(${JSON.stringify(environmentKeys)}.filter(name => process.env[name] !== undefined).map(name => [name, process.env[name]]));
- fs.appendFileSync(process.env.CI_STUB_LOG, JSON.stringify({tool,args,cwd:process.cwd(),env})+'\\n');
--if (process.env.CI_STUB_FAIL === tool) process.exit(23);
-+if (process.env.CI_STUB_FAIL === tool) process.exit(Number(process.env.CI_STUB_STATUS || 23));
- if (tool === 'docker' && args.includes('taos')) console.log('| ready |');
- `,
-     { mode: 0o755 },
-   );
-   for (const name of ["docker", "go", "cargo", "timeout", "curl", "sleep", "bash"]) symlinkSync(stub, path.join(binaries, name));
-   try {
--    const env = { ...process.env, ...extraEnv, TMPDIR: directory, CI_STUB_LOG: log, PATH: `${binaries}${path.delimiter}${process.env.PATH}` };
-+    const env = { ...process.env, CNB_BUILD_ID: "", ...extraEnv, TMPDIR: directory, CI_STUB_LOG: log, PATH: `${binaries}${path.delimiter}${process.env.PATH}` };
-     return run(env, () =>
-       readFileSync(log, "utf8")
-         .trim()
-@@ -87,6 +88,26 @@ for (const agent of goAgents) {
-     }));
- }
- 
-+test("RocketMQ prefetch switches proxies only on timeout and runs the race tests once", () => {
-+  const proxy = "https://goproxy.io|https://goproxy.cn,direct";
-+  for (const status of [0, 124, 23]) {
-+    withToolStubs((env, commands) => {
-+      const result = spawnSync("/bin/bash", [".github/scripts/ci-agent-go.sh", "rocketmq", "rocketmq", "true"], { cwd: root, env, encoding: "utf8" });
-+      const [prefetch, ...rest] = commands();
-+      assert.equal(prefetch.tool, "timeout");
-+      assert.equal(prefetch.env.GOPROXY, proxy);
-+      assert.equal(result.status, status === 23 ? 23 : 0, result.stderr);
-+      if (status === 23) assert.deepEqual(rest, []);
-+      else {
-+        assert.equal(rest.length, 2);
-+        assert.deepEqual(rest[0].args, ["test", "-race", "./..."]);
-+        assert.equal(rest[1].args[0], "build");
-+        for (const call of rest) assert.equal(call.env.GOPROXY, status === 124 ? "https://goproxy.cn|https://goproxy.io,direct" : proxy);
-+      }
-+    }, { CNB_BUILD_ID: "fixture", GOPROXY: proxy, CI_STUB_FAIL: "timeout", CI_STUB_STATUS: String(status) });
-+  }
+@@ -0,0 +1,61 @@
++// @vitest-environment happy-dom
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, h, type App } from "vue";
++import { createPinia, setActivePinia } from "pinia";
++import ConnectionPickerIcon from "../ConnectionPickerIcon.vue";
++import { useConnectionStore } from "@/stores/connectionStore";
++import { useSettingsStore } from "@/stores/settingsStore";
++import type { ConnectionConfig } from "@/types/database";
++
++let app: App | undefined;
++let host: HTMLElement | undefined;
++
++function mountPicker(style: "badge" | "classic", dbType = "oceanbase") {
++  const pinia = createPinia();
++  setActivePinia(pinia);
++  useSettingsStore(pinia).editorSettings.sidebarConnectionIconStyle = style;
++  useConnectionStore(pinia).connectedIds.add("oceanbase");
++  host = document.createElement("div");
++  document.body.appendChild(host);
++  app = createApp({
++    render: () => h(ConnectionPickerIcon, { connection: { id: "oceanbase", name: "oceanbase", db_type: dbType } as ConnectionConfig, class: "h-3.5 w-3.5 shrink-0" }),
++  });
++  app.use(pinia);
++  app.mount(host);
++  return host.firstElementChild as HTMLElement;
++}
++
++afterEach(() => {
++  app?.unmount();
++  host?.remove();
++  app = undefined;
++  host = undefined;
 +});
 +
- for (const entry of integrationCases) {
-   test(`live matrix retains ${entry.scenario}/${entry.version} commands without starting any container`, () =>
-     withToolStubs((env, commands) => {
-```
-
-**File**: `.github/scripts/ci-gradle-repositories.test.py` (modified, +19/-0)
-```diff
-@@ -25,6 +25,25 @@ def setUpClass(cls):
-         if cls.gradle is None:
-             raise RuntimeError("Run agents/gradlew --version first to prepare the pinned Gradle distribution")
- 
-+    def test_cnb_appended_plugin_mirror_scope(self):
-+        # CNB concatenates its beforeSettings hook with our init script.
-+        with tempfile.TemporaryDirectory(prefix="dbx-gradle-cnb-") as directory:
-+            root = Path(directory)
-+            (root / "settings.gradle").write_text("", encoding="utf-8")
-+            combined = root / "combined.gradle"
-+            combined.write_text(INIT.read_text(encoding="utf-8") + """
-+beforeSettings { settings ->
-+    def target = System.getenv('DBX_CI_GRADLE_ROOT')
-+    assert settings.settingsDir.canonicalPath == target
-+}
-+""", encoding="utf-8")
-+            result = subprocess.run(
-+                [str(self.gradle), "--offline", "--no-daemon", "--project-dir", directory,
-+                 "--init-script", str(combined), "help"],
-+                cwd=ROOT, env={**os.environ, "DBX_CI_GRADLE_ROOT": str(root.resolve())},
-+                capture_output=True, text=True, timeout=120)
-+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++describe("ConnectionPickerIcon", () => {
++  it("keeps a caller-sized wrapper around the sidebar badge icon", () => {
++    const root = mountPicker("badge");
 +
-     def test_repository_authentication(self):
-         cases = [
-             ("public-primary", "primary", "mavenCentral()", False, False),
-```
-
-**File**: `.github/scripts/ci-gradle.init.gradle` (modified, +6/-3)
-```diff
-@@ -1,10 +1,11 @@
- import org.gradle.api.artifacts.component.ModuleComponentIdentifier
- import org.gradle.api.artifacts.repositories.MavenArtifactRepository
- 
--def target = System.getenv('DBX_CI_GRADLE_ROOT')
-+// CNB appends a plugin mirror script with its own local named target.
-+def dbxGradleRoot = System.getenv('DBX_CI_GRADLE_ROOT')
- def backup = System.getenv('DBX_CI_GRADLE_SOURCE') == 'backup'
- def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
--def applies = { File directory -> target != null && directory.canonicalPath == target }
-+def applies = { File directory -> dbxGradleRoot != null && directory.canonicalPath == dbxGradleRoot }
- 
- beforeSettings { settings ->
-     if (applies(settings.settingsDir)) {
-@@ -41,7 +42,9 @@ projectsEvaluated {
-                     project.configurations.findAll { configuration ->
-                         configuration.canBeResolved &&
-                             (System.getenv('DBX_CI_GRADLE_SCOPE') != 'jdbc' ||
--                             configuration.name in ['compileClasspath', 'runtimeClasspath', 'annotationProcessor', 'shadow'])
-+                             configuration.name in ['compileClasspath', 'runtimeClasspath', 'annotationProcessor', 'shadow'] ||
-+                             // CNB invokes JDBC tests directly after packaging, without a second acquisition.
-+                             (System.getenv('CNB_BUILD_ID') && configuration.name in ['testCompileClasspath', 'testRuntimeClasspath']))
-                     }.each { configuration ->
-                         def artifacts = configuration.incoming.artifactView {
-                             componentFilter { identifier -> identifier instanceof ModuleComponentIdentifier }
-```
-
-**File**: `.github/scripts/ci-gradle.py` (modified, +14/-3)
-```diff
-@@ -92,14 +92,19 @@ def acquisition_failure(output, timed_out=False):
-     requests = re.findall(r"Could not (?:GET|HEAD) '([^']+)'", section)
-     if timed_out and "* What went wrong:" not in output and not requests:
-         return "transient"
--    if not requests or not all(public_maven_url(url) for url in requests):
-+    # Gradle wraps a rate-limited parent POM fetch in a "Could not parse POM"
-+    # diagnostic. Require the actual failed request as well as a public POM.
-+    poms = re.findall(r"^\s*>\s*Could not parse POM (\S+)$", section, re.M)
-+    resources = re.findall(r"Could not get resource '([^']+)'", section)
-+    if not requests or not all(public_maven_url(url) for url in requests + poms + resources):
-         return None
-     network = re.compile(r"timed out|Connection (?:reset|refused)|UnknownHostException|"
-                          r"Temporary failure|Name or service not known|Remote host terminated|"
-                          r"Received status code (?:403|429|500|502|503|504)\b", re.I)
-     context = re.compile(r"^(?:A problem occurred configuring |Could not resolve |"
--                         r"Repository Gradle Central Plugin Repository is disabled due to earlier error below:$|"
--                         r"Could not get resource |Could not (?:GET|HEAD) '|"
-+                         r"Repository (?:Gradle Central Plugin Repository|MavenRepo) is disabled due to earlier error below:$|"
-+                         r"Could not get resource |Could not (?:GET|HEAD) '|Could not parse POM \S+$|"
-+                         r"Could not download \S+ \([^)]+\)|"
-                          r"There (?:is|are) \d+ more failure)")
-     details = re.findall(r"^\s*>\s*(.+)$", section, re.M)
-     if not details or any(not context.search(line) and not network.search(line) for line in details):
-@@ -153,6 +158,12 @@ def acquire_and_run(project, scope, command, runner=run_process, sleep=time.slee
-                 print(f"Gradle phase=acquire source={source} attempt={attempt + 1} budget=600s", flush=True)
-                 code, output, timed_out = runner([*wrapper, "dbxCiAcquireDependencies"], project, env, 600)
-                 if code == 0 and not timed_out:
-+                    # CNB invokes Gradle tests separately after packaging. Gradle
-+                    # caches artifacts by repository, so remember the mirror for this build.
-+                    if scope == "jdbc" and env.get("CNB_BUILD_ID"):
-+                        marker = project / "build" / "dbx-ci-mirror-build"
-+                        marker.parent.mkdir(parents=True, exist_ok=True)
-+                        marker.write_text(env["CNB_BUILD_ID"] if source == "backup" else "", encoding="utf-8")
-                     env["DBX_CI_GRADLE_PHASE"] = "execute"
-                     print(f"Gradle phase=execute source={source} offline=true attempts=1", flush=True)
-                     code, _output, _timed_out = runner(command, project, env, None, capture=False)
-```
-
-**File**: `.github/scripts/ci-gradle.test.py` (modified, +22/-2)
-```diff
-@@ -41,7 +41,7 @@ def setUp(self):
-         self.calls = []
-         self.sleeps = []
- 
--    def execute(self, responses):
-+    def execute(self, responses, scope="agents"):
-         responses = iter(responses)
- 
-         def run(command, cwd, env, budget, capture=True):
-@@ -55,7 +55,7 @@ def run(command, cwd, env, budget, capture=True):
- 
-         with patch.dict(os.environ, {"GRADLE_USER_HOME": str(self.home)}):
-             try:
--                return gradle.acquire_and_run(self.project, "agents", ["original", "test", "shadowJar", "--continue"],
-+                return gradle.acquire_and_run(self.project, scope, ["original", "test", "shadowJar", "--continue"],
-                                               runner=run, sleep=self.sleeps.append)
-             finally:
-                 self.assertFalse(list((self.home / "init.d").glob("dbx-ci-acquire-*.gradle")))
-@@ -76,6 +76,14 @@ def test_public_forbidden_switches_once_without_repeating_original(self):
-                          ["primary", "primary", "backup", "backup"])
-         self.assertEqual(self.sleeps, [])
- 
-+    def test_cnb_jdbc_remembers_only_the_current_build_mirror_choice(self):
-+        marker = self.project / "build" / "dbx-ci-mirror-build"
-+        with patch.dict(os.environ, {"CNB_BUILD_ID": "fixture-build"}):
-+            self.assertEqual(self.execute([OK, failure(), OK, OK], scope="jdbc"), 0)
-+            self.assertEqual(marker.read_text(), "fixture-build")
-+            self.assertEqual(self.execute([OK, OK, OK], scope="jdbc"), 0)
-+            self.assertEqual(marker.read_text(), "")
++    expect(root.tagName).toBe("SPAN");
++    expect(root.classList.contains("inline-flex")).toBe(true);
++    expect(root.classList.contains("h-3.5")).toBe(true);
++    expect(root.classList.contains("w-3.5")).toBe(true);
++    expect(root.classList.contains("connection-badge")).toBe(false);
 +
-     def test_jdbc_tests_use_the_plugin_directory_and_preserve_the_test_exit_code(self):
-         command = ["./gradlew", "--no-daemon", "test", "--tests", "app.dbx.jdbc.StatementCancelTest"]
-         with patch.object(sys, "argv", ["ci-gradle.py", "jdbc-test", "--", *command]), \
-@@ -90,6 +98,16 @@ def test_transient_retries_once_before_backup(self):
-         self.assertEqual([call[1]["DBX_CI_GRADLE_SOURCE"] for call in self.calls[1:]],
-                          ["primary", "primary", "backup", "backup"])
- 
-+    def test_public_parent_pom_and_jar_rate_limits(self):
-+        url = "https://repo.maven.apache.org/maven2/example/a.pom"
-+        for detail in [f"Could not parse POM {url}", "Could not download a.jar (example:a:1)"]:
-+            with self.subTest(detail=detail):
-+                output = failure(429)[1].replace("> Could not resolve example:a:1.", f"> {detail}")
-+                self.assertEqual(gradle.acquisition_failure(output), "transient")
-+                private = output.replace(url, "https://private.test/a.pom", 1)
-+                self.assertIsNone(gradle.acquisition_failure(private))
-+        self.assertIsNone(gradle.acquisition_failure(f"> Could not parse POM {url}"))
++    const badge = root.querySelector<HTMLElement>(":scope > .connection-badge");
++    expect(badge).not.toBeNull();
++    expect(badge?.classList.contains("size-full")).toBe(true);
++  });
 +
-     def test_plugin_repository_disabled_after_central_rate_limit_uses_backup(self):
-         output = """* What went wrong:
- A problem occurred configuring root project 'dbx-agents'.
-@@ -101,6 +119,8 @@ def test_plugin_repository_disabled_after_central_rate_limit_uses_backup(self):
-                > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/ant/ant/1.10.17/ant-1.10.17.pom'.
-                   > Received status code 429 from server: Too Many Requests
- """
-+        self.assertEqual(gradle.acquisition_failure(output.replace("Gradle Central Plugin Repository", "MavenRepo")), "transient")
-+        self.assertIsNone(gradle.acquisition_failure(output.replace("Gradle Central Plugin Repository", "privateRepo")))
-         limited = (1, output, False)
-         self.assertEqual(self.execute([OK, limited, limited, OK, OK]), 0)
-         self.assertEqual([call[1]["DBX_CI_GRADLE_SOURCE"] for call in self.calls[1:]],
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2232,6 +2232,7 @@ dependencies = [
-  "windows 0.61.3",
-  "windows-core 0.61.2",
-  "windows-sys 0.61.2",
-+ "winreg",
-  "wl-clipboard-rs",
-  "wry",
-  "x11rb",
-```
-
-**File**: `agents/drivers/duckdb/.config/nextest.toml` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+# The in-process mutex in duckdb_worker_process.rs only serializes libtest.
-+# Nextest runs each test in a separate process, so serialize these workers here too.
-+[test-groups.duckdb-workers]
-+max-threads = 1
++  it("keeps the same wrapper contract for classic connection icons", () => {
++    const root = mountPicker("classic");
 +
-+[[profile.default.overrides]]
-+filter = 'binary(=duckdb_worker_process)'
-+test-group = 'duckdb-workers'
++    expect(root.tagName).toBe("SPAN");
++    expect(root.classList.contains("inline-flex")).toBe(true);
++    expect(root.classList.contains("h-3.5")).toBe(true);
++    expect(root.classList.contains("w-3.5")).toBe(true);
++    const icon = root.querySelector<HTMLElement>(":scope > img.database-logo");
++    expect(icon).not.toBeNull();
++    expect(icon?.classList.contains("size-full")).toBe(true);
++  });
++});
 ```
 
 ---
 
-### Incident Patch 2: `b023df21` (2026-12-15)
-**Commit Message**: fix(oracle): keep WM_CONCAT queries on the original result cursor (#17064)
+### Incident Patch 2: `aeafa211` (2026-12-16)
+**Commit Message**: fix(editor): restore completion after FROM and WHERE spaces (#17229)
 
-* fix(oracle): keep WM_CONCAT queries on the original result cursor
+* fix(editor): restore completion after FROM and WHERE spaces
 
-* style(export): apply oxfmt to multi-query export paths
+* fix(editor): use supported array access for clause completion
 
-* test(windows): check Win7 installer and browser release profiles separately
-
-* test(export): verify the shared batch token in multi-query file names
-
-* ci: retry after frontend test timeouts
-
-* ci: rerun after shortcut settings tests timed out
-
-* ci(rust): cap application test builds at two jobs on constrained runners
-
-* Revert "ci(rust): cap application test builds at two jobs on constrained runners"
-
-This reverts commit c6261b25a6884e85b5219827549cda82b2e3bfb5.
-
-* test(oracle): exercise WM_CONCAT with grid and export pagination options
-
-* fix(import): preserve column selection when a delayed workbook preview arrives
-
-A preview that resolves after the mapping step opens could silently reselect skipped columns. Keep the mapping for matching columns while still accepting refreshed preview data. Exercise the delayed first-sheet update before checking the import request.
-
-**File**: `apps/desktop/src/components/import/TableImportDialog.vue` (modified, +17/-2)
+**File**: `apps/desktop/src/components/editor/QueryEditor.vue` (modified, +3/-2)
 ```diff
-@@ -974,12 +974,27 @@ async function loadPreview(fileOrPath = selectedSource.value) {
-   try {
-     const nextPreview = await previewSelectedImportFile(fileOrPath);
-     if (requestId !== previewRequestId) return;
-+    // A delayed preview (e.g. the first Excel sheet) can finish after
-+    // the user has already edited the mappings. Keep those edits when
-+    // the same source still exposes the same ordered set of columns.
-+    // Selecting the implicit first sheet by name changes its fingerprint.
-+    const previous = preview.value;
-+    const keepMapping =
-+      (wizardStep.value === "mapping" || wizardStep.value === "review") &&
-+      previous &&
-+      fileOrPath === selectedSource.value &&
-+      previous.filePath === nextPreview.filePath &&
-+      previous.fileType === nextPreview.fileType &&
-+      previous.columns.length === nextPreview.columns.length &&
-+      previous.columns.every((name, index) => name === nextPreview.columns[index]);
-     preview.value = nextPreview;
-     if (sourceFormat.value === "excel" && !selectedSheet.value && nextPreview.sheets?.length) {
-       selectedSheet.value = nextPreview.sheets[0];
-     }
--    applyAutoMapping();
--    applySuggestedColumnDataTypes(nextPreview);
-+    if (!keepMapping) {
-+      applyAutoMapping();
-+      applySuggestedColumnDataTypes(nextPreview);
-+    }
-   } catch (e: any) {
-     if (requestId !== previewRequestId) return;
-     preview.value = null;
+@@ -2752,9 +2752,10 @@ const codeMirrorLifecycle = useQueryEditorCodeMirror({
+                   insertedText += inserted.toString();
+                   removedText += update.startState.doc.sliceString(fromA, toA);
+                 });
+-                // Recasing a keyword replaces the whole word, but the user only typed a space.
++                // The recase transaction replaces a word even though the user typed only Space.
+                 const recasedOnSpace = update.transactions.every((tr) => !tr.docChanged || tr.annotation(keywordRecasedOnSpace));
+-                scheduleDeferredCompletionTrigger(update.view, recasedOnSpace ? " " : insertedText, removedText);
++                const confirmedSqlServerKeyword = recasedOnSpace && props.databaseType === "sqlserver" && settingsStore.editorSettings.sqlServerSpaceConfirmsCompletion;
++                scheduleDeferredCompletionTrigger(update.view, recasedOnSpace ? " " : insertedText, removedText, confirmedSqlServerKeyword);
+               }
+             }
+             if (update.transactions.some((tr) => tr.isUserEvent("input.paste"))) {
 ```
 
-**File**: `apps/desktop/src/components/import/__tests__/TableImportDialog.batchSelection.spec.ts` (modified, +11/-1)
+**File**: `apps/desktop/src/components/editor/useQueryEditorCompletion.ts` (modified, +7/-2)
 ```diff
-@@ -809,7 +809,14 @@ describe("TableImportDialog batch selection", () => {
-     cols[7] = "erpwlfnumber";
-     cols[10] = "plmwlfnumber";
-     const data = cols.map((_, i) => (i === 6 ? 42 : "text"));
--    mocks.previewTableImportFile.mockResolvedValue({ ...workbookPreview("First"), sheets: ["First"], columns: cols, rows: [data] });
-+    mocks.previewTableImportFile.mockImplementation(async (_, options) => ({
-+      ...workbookPreview("First"),
-+      sheets: ["First"],
-+      columns: cols,
-+      rows: [data],
-+      // The backend fingerprints parse options, including the selected sheet.
-+      sourceFingerprint: options.parseOptions.sheetName ? "explicit-first" : "default-first",
-+    }));
-     await mountDialog([new File(["workbook"], "rows.xlsx")], "sqlserver-1");
-     await click("Next");
-     const field = (n: string) => document.querySelector<HTMLInputElement>('input[aria-label="' + n + '"]')!;
-@@ -824,6 +831,9 @@ describe("TableImportDialog batch selection", () => {
-       field(name).click();
-       await flushAsyncUpdates();
-     }
-+    // The delayed preview must not reselect the other 32 columns.
-+    await vi.waitFor(() => expect(mocks.previewTableImportFile.mock.calls.at(-1)?.[1].parseOptions.sheetName).toBe("First"));
-+    await flushAsyncUpdates();
-     const len = field("Length erpwlfnumber");
-     len.value = "255";
-     len.dispatchEvent(new Event("input", { bubbles: true }));
+@@ -341,6 +341,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+ 
+   let activeCompletionOrigin: SqlCompletionTriggerOrigin | null = null;
+   let whitespaceOnlyInputDoc: Text | null = null;
++  let confirmedKeywordDoc: Text | null = null;
+ 
+   function markTypedCompletionActivation() {
+     typedCompletionActivationUntil = Date.now() + 500;
+@@ -921,7 +922,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+       activeCompletionOrigin = originForSqlCompletionProvider(activeCompletionOrigin, context.explicit);
+       const origin = activeCompletionOrigin;
+       const whitespaceOnlyInput = whitespaceOnlyInputDoc === currentState.doc;
+-      if (origin !== "explicit" && (settingsStore.editorSettings.completionTriggerMode === "manual" || isSqlIndentation(currentState.doc, position))) return null;
++      if (origin !== "explicit" && (settingsStore.editorSettings.completionTriggerMode === "manual" || confirmedKeywordDoc === currentState.doc || isSqlIndentation(currentState.doc, position))) return null;
+       if (origin !== "explicit" && whitespaceOnlyInput && settingsStore.editorSettings.completionTriggerMode === "require-prefix") return null;
+       if (origin !== "explicit" && whitespaceOnlyInput && !sqlWhitespaceCompletionContext(fullDoc, position, sqlCompletionDialectOptions())) return null;
+       const analysis = await getEditorSqlCompletionAnalysis(fullDoc, position, currentState);
+@@ -1216,10 +1217,13 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+     deferredCompletionTriggerTimer = null;
+   }
+ 
+-  function scheduleDeferredCompletionTrigger(currentView: EditorViewType, insertedText?: string, removedText = "") {
++  function scheduleDeferredCompletionTrigger(currentView: EditorViewType, insertedText?: string, removedText = "", confirmedKeyword = false) {
+     clearDeferredCompletionTrigger();
+     const version = deferredCompletionTriggerVersion;
+     const expectedDoc = currentView.state.doc;
++    // Recasing uses an input.type transaction, which also invokes CodeMirror's implicit provider.
++    confirmedKeywordDoc = confirmedKeyword ? expectedDoc : null;
++    if (confirmedKeyword) return;
+     const expectedSelection = currentView.state.selection;
+     const delay = settingsStore.editorSettings.completionAutoActivationDelayMs;
+     const mode = settingsStore.editorSettings.completionTriggerMode;
+@@ -2212,6 +2216,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+     invalidateRequests() {
+       clearDeferredCompletionTrigger();
+       whitespaceOnlyInputDoc = null;
++      confirmedKeywordDoc = null;
+       completionEpoch++;
+       cancelEditorSqlCompletionAnalysis();
+     },
 ```
 
-**File**: `crates/dbx-sql-data/src/query_result_sql.rs` (modified, +87/-4)
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlCompletion.context.spec.ts` (modified, +17/-0)
 ```diff
-@@ -255,12 +255,13 @@ pub fn build_query_pagination_execution_plan(
+@@ -17,6 +17,23 @@ import { sqlCompletionContextFromSemantic } from "@/lib/sql/semantic/completion"
+ import { buildSqlSemanticModel } from "@/lib/sql/semantic/model";
+ import { originForSqlCompletionProvider, originForTypedSqlCompletionStart, shouldAllowSqlCompletionTrigger, type SqlCompletionTriggerFacts } from "@/lib/sql/sqlCompletionTriggerPolicy";
+ 
++describe("SQL clause whitespace completion", () => {
++  it.each([
++    ["SELECT * FROM  ", "from"],
++    ["WITH c AS (SELECT * FROM orders) SELECT * FROM ", "from"],
++    ["SELECT * FROM orders WHERE  ", "where"],
++    ["UPDATE orders SET id = 1 WHERE ", "where"],
++    ["DELETE FROM orders WHERE ", "where"],
++  ])("recognizes %j", (sql, context) => {
++    expect(sqlWhitespaceCompletionContext(sql, sql.length)).toBe(context);
++  });
++
++  it.each(["SELECT * FROM |orders", "SELECT * FROM orders WHERE |id = 1", "SELECT EXTRACT(YEAR FROM |)", "SELECT a IS DISTINCT FROM |", "SELECT * FROM t -- WHERE |", "SELECT 'FROM |'"])("ignores whitespace in %j", (markedSql) => {
++    const cursor = markedSql.indexOf("|");
++    expect(sqlWhitespaceCompletionContext(markedSql.replace("|", ""), cursor)).toBeNull();
++  });
++});
++
+ describe("SHOW CREATE TABLE completion", () => {
+   const tables = [{ name: "orders_2026", schema: "sales", type: "table" as const, comment: "Archived orders" }];
+   const metadata = { tables, schemas: ["sales"], columnsByTable: new Map() };
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlCompletion.ts` (modified, +28/-15)
+```diff
+@@ -2503,16 +2503,10 @@ export function shouldAutoOpenSqlCompletion(sql: string, cursor: number, options
+ const WHITESPACE_PROJECTION_BOUNDARIES = new Set(["from", "where", "group", "order", "having", "limit", "union", "intersect", "except", "join", "on", "set", "values", "returning", "into", "window"]);
+ 
+ /**
+- * Whether a whitespace-only edit landed where the old editor auto-opened column
+- * completion: directly after `SELECT`/`DISTINCT`/`ALL` or a projection comma,
+- * and directly after `SET` or an assignment comma in an UPDATE statement.
+- *
+- * #15925 treats whitespace as layout, but a blanket rule also swallowed these
+- * positions (#16676). This is deliberately token-based and cheap: callers run it
+- * before the full semantic analysis so ordinary `WHERE `/indentation spaces stay
+- * free of schema work.
++ * SQL positions where a whitespace-only edit requests completion. Keep the
++ * check token-based so ordinary formatting spaces stay free of schema work.
+  */
+-export function sqlWhitespaceCompletionContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): "select-list" | "update-set" | "show-create-table" | null {
++export function sqlWhitespaceCompletionContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): "select-list" | "update-set" | "show-create-table" | "from" | "where" | null {
+   const safeCursor = Math.max(0, Math.min(cursor, sql.length));
+   if (!/\s/.test(sql[safeCursor - 1] ?? "")) return null;
+   if (isSqlIdentifierStart(sql[safeCursor]) || /[`"[]/.test(sql[safeCursor] ?? "")) return null;
+@@ -2536,18 +2530,20 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+     kind: "root" | "paren" | "case";
+     update: boolean;
+     select: boolean;
++    delete: boolean;
++    from: boolean;
+     set: boolean;
+     boundary: boolean;
+     last: SqlSemanticToken | null;
+   }
+-  const scopes: WhitespaceScope[] = [{ kind: "root", update: false, select: false, set: false, boundary: false, last: null }];
++  const scopes: WhitespaceScope[] = [{ kind: "root", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: null }];
+   let active = scopes[0]!;
+ 
+   for (let index = 0; index < tokens.length; index += 1) {
+     const token = tokens[index]!;
+     const normalized = token.normalized;
+     if (token.text === "(" || token.text === "\uFF08") {
+-      scopes.push({ kind: "paren", update: false, select: false, set: false, boundary: false, last: null });
++      scopes.push({ kind: "paren", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: null });
+       active = scopes[scopes.length - 1]!;
+       continue;
      }
- 
-     if let Some(db_type) = options.database_type {
--        let preserve_oracle_11g_query = db_type == DatabaseType::Oracle
-+        let preserve_oracle_query = db_type == DatabaseType::Oracle
-             && options.use_agent_cursor
--            && server_version.is_some_and(|version| version.trim_start().starts_with("11."))
--            && oracle_query_joins_hierarchical_subquery(&options.sql);
-+            && (oracle_query_uses_wm_concat(&options.sql)
-+                || (server_version.is_some_and(|version| version.trim_start().starts_with("11."))
-+                    && oracle_query_joins_hierarchical_subquery(&options.sql)));
-         if matches!(db_type, DatabaseType::Oracle | DatabaseType::OceanbaseOracle)
--            && (preserve_oracle_11g_query || rownum_wrapper_is_unsupported(&options.sql, db_type))
-+            && (preserve_oracle_query || rownum_wrapper_is_unsupported(&options.sql, db_type))
-         {
-             if options.use_agent_cursor {
-                 plan.page_limit = Some(options.pagination.limit.max(1));
-@@ -2831,6 +2832,38 @@ fn has_top_level_lock(sql: &str) -> bool {
-     })
- }
- 
-+// Avoid re-evaluating WM_CONCAT in separate ROWNUM windows during load-all
-+// and export. A TO_CHAR around the aggregate still consumes its LOB result.
-+// Export plans may not carry a server version.
-+fn oracle_query_uses_wm_concat(sql: &str) -> bool {
-+    const NAME: &str = "WM_CONCAT";
-+    if !sql.as_bytes().windows(NAME.len()).any(|word| word.eq_ignore_ascii_case(NAME.as_bytes())) {
-+        return false;
-+    }
-+    let Ok(statements) = Parser::parse_sql(&GenericDialect {}, sql) else {
-+        return false;
-+    };
-+    let [Statement::Query(query)] = statements.as_slice() else {
-+        return false;
-+    };
-+    let matches = |part: &ObjectNamePart, expected: &str| {
-+        part.as_ident().is_some_and(|id| {
-+            id.value == expected || (id.quote_style.is_none() && id.value.eq_ignore_ascii_case(expected))
-+        })
-+    };
-+    visit_expressions(query, |expr| {
-+        let Expr::Function(function) = expr else {
-+            return ControlFlow::Continue(());
-+        };
-+        match function.name.0.as_slice() {
-+            [f] if matches(f, NAME) => ControlFlow::Break(()),
-+            [schema, f] if matches(schema, "WMSYS") && matches(f, NAME) => ControlFlow::Break(()),
-+            _ => ControlFlow::Continue(()),
-+        }
-+    })
-+    .is_break()
-+}
-+
- // Oracle 11g can choose a much slower join order when an outer ROWNUM is
- // added above a derived hierarchy. Keep the original query plan available
- // while the Agent bounds each page on one retained cursor.
-@@ -7291,6 +7324,56 @@ WHERE u.id = picked.id;
-         assert!(plan.pagination_row_number_column.is_none());
+@@ -2558,7 +2554,7 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+       continue;
      }
+     if (normalized === "case") {
+-      scopes.push({ kind: "case", update: false, select: false, set: false, boundary: false, last: token });
++      scopes.push({ kind: "case", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: token });
+       active = scopes[scopes.length - 1]!;
+       continue;
+     }
+@@ -2572,7 +2568,13 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+       active.last = token;
+       continue;
+     }
+-    if (normalized === "update") {
++    const clauseWord = token.kind === "word";
++    if (clauseWord && normalized === "from" && active.last?.normalized !== "distinct") {
++      active.from = true;
++      active.boundary = true;
++    } else if (clauseWord && normalized === "delete") {
++      active.delete = true;
++    } else if (normalized === "update") {
+       active.update = true;
+       active.boundary = false;
+     } else if (normalized === "select") {
+@@ -2589,15 +2591,26 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+     active.last = token;
+   }
  
-+    #[test]
-+    fn oracle_wm_concat_keeps_original_sql_for_grid_and_export() {
-+        for sql in [
-+            "SELECT DISTINCT a.id, TO_CHAR(wm_concat(d.seq + 1 || d.label)) AS items, x.note
-+             FROM accounts a LEFT JOIN details d ON d.id = a.id
-+             LEFT JOIN (SELECT id, TO_CHAR(body) AS note FROM notes) x ON x.id = a.id
-+             GROUP BY a.id, x.note",
-+            "SELECT TO_CHAR(WMSYS.WM_CONCAT(label)) AS items FROM details",
-+            "SELECT s.items FROM (SELECT TO_CHAR(Wm_Concat(label)) AS items FROM details) s",
-+        ] {
-+            // The grid sends the server version. The export planner omits it
-+            // and asks to preserve the actual SQL on the first page.
-+            for (limit, offset, export) in [(100, 0, false), (100, 100, false), (100_000, 0, false), (10_000, 0, true)]
-+            {
-+                let plan = build_query_pagination_execution_plan(QueryPaginationExecutionPlanOptions {
-+                    sql: sql.into(),
-+                    query_base_sql: sql.into(),
-+                    database_type: Some(DatabaseType::Oracle),
-+                    pagination: QueryPagination { limit, offset, session_id: None },
-+                    use_agent_cursor: true,
-+                    first_page_uses_actual_sql: export,
-+                    execution_hint: None,
-+                    server_version: (!export).then(|| "11.2.0.4".into()),
-+                    server_comment: None,
-+                });
-+                assert_eq!(plan.sql_to_execute, sql);
-+                assert!(plan.use_agent_result_session);
-+                assert!(plan.page_sql.is_none());
-+                assert_eq!((plan.page_limit, plan.page_offset), (Some(limit), Some(offset)));
-+            }
-+            assert!(oracle_plan(sql, 100, 100, false).page_sql.is_some());
-+        }
-+    }
+-  if (active.boundary) return null;
+   const last = active.last;
+   if (!last) return null;
+ 
++  const lastWord = last.kind === "word" ? last.normalized : "";
++  const previousWord = tokens[tokens.length - 2]?.normalized;
++  const afterFrom = lastWord === "from" && active.from && (active.select || active.delete || active.update) && previousWord !== "distinct";
++  const afterWhere = lastWord === "where" && ((active.from && (active.select || active.delete)) || active.update);
++  if (afterFrom || afterWhere) {
++    // A space inserted inside a gap before an existing token is a layout edit.
++    let next = safeCursor;
++    while (sql[next] === " " || sql[next] === "\t") next++;
++    if (isSqlIdentifierStart(sql[next]) || /[`"[]/.test(sql[next] ?? "")) return null;
++    return afterFrom ? "from" : "where";
++  }
++  if (active.boundary) return null;
 +
-+    #[test]
-+    fn oracle_wm_concat_cursor_preference_is_specific_to_function_calls() {
-+        for sql in [
-+            "SELECT 'wm_concat(x)' AS label FROM details",
-+            "SELECT wm_concat FROM details /* wm_concat(x) */",
-+            "SELECT custom_wm_concat(label) AS items FROM details",
-+
+   if (active.update && active.set) {
+     if (last.normalized === "set" || last.text === ",") return "update-set";
+   }
+   if (active.select) {
+-    const lastWord = last.kind === "word" 
+```
+
+**File**: `packages/app-tests/sqlCompletion.test.ts` (modified, +6/-3)
+```diff
+@@ -2261,8 +2261,8 @@ test("auto-opens column completion after SELECT and UPDATE column-list keywords"
+   assert.equal(shouldAutoOpenSqlCompletion("SELECT ", "SELECT ".length), false);
+ });
+ 
+-test("whitespace completion context is limited to projection and SET column slots", () => {
+-  const cases: Array<[string, "select-list" | "update-set" | null]> = [
++test("whitespace completion context recognizes clause slots and skips layout edits", () => {
++  const cases: Array<[string, ReturnType<typeof sqlWhitespaceCompletionContext>]> = [
+     ["SELECT | FROM public.users", "select-list"],
+     ["SELECT DISTINCT | FROM public.users", "select-list"],
+     ["SELECT id, | FROM public.users", "select-list"],
+@@ -2272,7 +2272,10 @@ test("whitespace completion context is limited to projection and SET column slot
+     ["UPDATE public.users SET id = COALESCE(1, | WHERE id = 1", null],
+     ["SELECT (SELECT 1 WHERE|) FROM public.users", null],
+     ["SELECT CASE WHEN id = 1 AND | END FROM public.users", null],
+-    ["SELECT * FROM public.users WHERE |", null],
++    ["SELECT * FROM |", "from"],
++    ["SELECT * FROM public.users WHERE |", "where"],
++    ["SELECT * FROM |  public.users", null],
++    ["SELECT * FROM public.users WHERE |  id = 1", null],
+     ["UPDATE users SET id = (SELECT 1), label = COALESCE(1, | NULL)", null],
+     ["UPDATE users SET id = CASE WHEN id = 1 THEN 2 ELSE 3 END, | label = 'x'", "update-set"],
+     ["SELECT CASE WHEN id = 1 THEN 2 ELSE 3 END, | label FROM users", "select-list"],
 ```
 
 ---
 
-### Incident Patch 3: `4fc7330a` (2026-12-15)
-**Commit Message**: fix(mysql): 修复 OceanBase OBProxy 的 COM_CHANGE_USER 探测挂起导致连接超时 (#17107)
+### Incident Patch 3: `a81a2227` (2026-12-16)
+**Commit Message**: perf(test): fold table-driven tests and drop non-core UI suites
 
-* fix(mysql): 限时 reset 能力探测并回退禁用 reset，兼容 OceanBase ODP
-
-* ci: retry Rust application tests after runner memory kill
-
-**File**: `crates/dbx-driver-mysql/src/mysql.rs` (modified, +129/-23)
+**File**: `.github/scripts/ci-workflow.test.mjs` (modified, +3/-3)
 ```diff
-@@ -2763,29 +2763,33 @@ async fn verify_pool_connection_reporting_group_concat_max_len(
-     timeout: Duration,
-     probe_reset: bool,
- ) -> Result<Option<u64>, MySqlVerifyError> {
--    match tokio::time::timeout(timeout, async {
-+    let (mut conn, value) = match tokio::time::timeout(timeout, async {
-         let mut conn =
-             pool.get_conn().await.map_err(|error| MySqlVerifyError::Connect(mysql_connection_error_message(error)))?;
-         if let Err(error) = conn.ping().await {
-             disconnect_conn_best_effort(conn).await;
-             return Err(MySqlVerifyError::Connect(format!("MySQL ping failed: {error}")));
-         }
-         let value = query_first_column::<u64>(&mut conn, "SELECT @@session.group_concat_max_len").await.ok().flatten();
--        if probe_reset {
--            if let Err(error) = probe_pool_connection_reset(&mut conn).await {
--                disconnect_conn_best_effort(conn).await;
--                return Err(MySqlVerifyError::ResetUnsupported(error.to_string()));
--            }
--        }
--        Ok(value)
-+        Ok((conn, value))
-     })
-     .await
-     {
--        Ok(result) => result,
-+        Ok(result) => result?,
-         Err(_) => {
--            Err(MySqlVerifyError::Connect(format!("MySQL connection timed out after {} seconds", timeout.as_secs())))
-+            return Err(MySqlVerifyError::Connect(format!(
-+                "MySQL connection timed out after {} seconds",
-+                timeout.as_secs()
-+            )));
-+        }
-+    };
-+    if probe_reset {
-+        if let Err(reason) = probe_pool_connection_reset_bounded(&mut conn, timeout).await {
-+            disconnect_conn_best_effort(conn).await;
-+            return Err(MySqlVerifyError::ResetUnsupported(reason));
-         }
-     }
-+    Ok(value)
- }
+@@ -137,11 +137,11 @@ test("stable Rust, Agent and overall gates always inspect selected upstream resu
+   }
+ });
  
- /// Modes to retry with, in order, after the built-in `group_concat_max_len` setup was
-@@ -3692,6 +3696,17 @@ async fn probe_pool_connection_reset(conn: &mut mysql_async::Conn) -> Result<(),
-     Ok(())
- }
+-test("frontend tests use two shards on separate runners", () => {
++test("frontend tests use four shards on separate runners", () => {
+   const content = job("frontend-test");
+   assert.match(content, /fail-fast: false/);
+-  assert.match(content, /shard: \[1, 2\]/);
+-  assert.ok(content.includes("--shard=${{ matrix.shard }}/2"));
++  assert.match(content, /shard: \[1, 2, 3, 4\]/);
++  assert.ok(content.includes("--shard=${{ matrix.shard }}/4"));
+   assert.ok(content.includes("--reporter=github-actions"));
+   assert.ok(content.includes("ci-vitest-file-timing-reporter.mjs"));
+   assert.doesNotMatch(job("frontend-typecheck"), /vitest|oxfmt|oxlint/);
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+```diff
+@@ -113,8 +113,8 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        shard: [1, 2]
+-    name: frontend-test (${{ matrix.shard }}/2)
++        shard: [1, 2, 3, 4]
++    name: frontend-test (${{ matrix.shard }}/4)
+     steps:
+       - uses: actions/checkout@v7
  
-+const MYSQL_RESET_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
-+
-+async fn probe_pool_connection_reset_bounded(conn: &mut mysql_async::Conn, timeout: Duration) -> Result<(), String> {
-+    let probe_timeout = timeout.min(MYSQL_RESET_PROBE_TIMEOUT);
-+    match tokio::time::timeout(probe_timeout, probe_pool_connection_reset(conn)).await {
-+        Ok(Ok(())) => Ok(()),
-+        Ok(Err(error)) => Err(error.to_string()),
-+        Err(_) => Err(format!("COM_RESET_CONNECTION probe timed out after {} ms", probe_timeout.as_millis())),
-+    }
-+}
-+
- async fn verify_pool_connection_for_mode_with_display(
-     pool: &MySqlPool,
-     timeout: Duration,
-@@ -3705,7 +3720,7 @@ async fn verify_pool_connection_for_mode_with_display(
-         )));
-     }
-     let mut connected = false;
--    match tokio::time::timeout(timeout, async {
-+    let mut conn = match tokio::time::timeout(timeout, async {
-         let mut conn = pool.get_conn().await.map_err(|e| {
-             let is_transport = mysql_error_is_transport_connect(&e);
-             let message = mysql_connection_error_message(e);
-@@ -3724,26 +3739,31 @@ async fn verify_pool_connection_for_mode_with_display(
-             disconnect_conn_best_effort(conn).await;
-             return Err(MySqlVerifyError::Connect(format!("MySQL connection verification query failed: {e}")));
-         }
--        if probe_reset {
--            if let Err(e) = probe_pool_connection_reset(&mut conn).await {
--                disconnect_conn_best_effort(conn).await;
--                return Err(MySqlVerifyError::ResetUnsupported(e.to_string()));
--            }
--        }
--        Ok(())
-+        Ok(conn)
-     })
-     .await
-     {
--        Ok(result) => result,
-+        Ok(result) => result?,
-         Err(_) => {
-             let message = format!("MySQL connection timed out after {} seconds", display_timeout.as_secs());
--            if connected {
--                Err(MySqlVerifyError::Connect(message))
-+            return Err(if connected {
-+                MySqlVerifyError::Connect(message)
-             } else {
--                Err(MySqlVerifyError::TransportConnect(message))
--            }
-+                MySqlVerifyError::TransportConnect(message)
-+            });
-+        }
-+    };
-+    // Proxies such as OceanBase ODP can ignore COM_RESET_CONNECTION / COM_CHANGE_USER
-+    // instead of rejecting it. Give this optional capability probe its own short
-+    // budget so a hung reset does not consume the whole connection timeout and can
-+    // still fall back to a pool with reset-on-return disabled.
-+    if probe_reset {
-+        if let Err(reason) = probe_pool_connection_reset_bounded(&mut conn, timeout).await {
-+            disconnect_conn_best_effort(conn).await;
-+            return Err(MySqlVerifyError::ResetUnsupported(reason));
-         }
-     }
-+    Ok(())
- }
+@@ -134,10 +134,10 @@ jobs:
  
- #[cfg(test)]
-@@ -13040,6 +13060,92 @@ mod tests {
-         assert_eq!(abrupt_eof.load(AtomicOrdering::SeqCst), 0);
-     }
- 
-+    #[tokio::test]
-+    async fn 
+       - name: Run frontend test shard
+         env:
+-          VITEST_SHARD: ${{ matrix.shard }}/2
++          VITEST_SHARD: ${{ matrix.shard }}/4
+         run: >-
+           pnpm exec vitest run
+-          --shard=${{ matrix.shard }}/2
++          --shard=${{ matrix.shard }}/4
+           --reporter=default
+           --reporter=github-actions
+           --reporter=./.github/scripts/ci-vitest-file-timing-reporter.mjs
+```
+
+**File**: `apps/desktop/src/__tests__/StartupGate.spec.ts` (removed, +0/-214)
+```diff
+@@ -1,214 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, defineComponent, h, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-
+-const mocks = vi.hoisted(() => ({
+-  desktop: vi.fn(),
+-  appImported: vi.fn(),
+-  reloadLocale: vi.fn(),
+-  migrationStatus: vi.fn(),
+-  migrationStart: vi.fn(),
+-  migrationRetry: vi.fn(),
+-  migrationCleanupBackups: vi.fn(),
+-  loadWebCapabilities: vi.fn(),
+-}));
+-vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: mocks.desktop }));
+-vi.mock("@/lib/backend/api", () => mocks);
+-vi.mock("@/i18n", () => ({ loadSavedLocale: mocks.reloadLocale }));
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-
+-function deferred<T>() {
+-  let resolve!: (value: T) => void;
+-  let reject!: (error: Error) => void;
+-  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+-    resolve = resolvePromise;
+-    reject = rejectPromise;
+-  });
+-  return { promise, resolve, reject };
+-}
+-
+-const readyStatus = { state: "not_required", needsMigration: false, keyRecoveryRequired: false };
+-let businessReady: ReturnType<typeof deferred<void>>;
+-let mountedApp: App | undefined;
+-let root: HTMLDivElement;
+-
+-beforeEach(() => {
+-  vi.resetModules();
+-  vi.resetAllMocks();
+-  sessionStorage.clear();
+-  mocks.desktop.mockReturnValue(true);
+-  mocks.migrationStatus.mockResolvedValue(readyStatus);
+-  mocks.reloadLocale.mockResolvedValue(undefined);
+-  mocks.loadWebCapabilities.mockResolvedValue({ passwordViewerEnabled: true });
+-  businessReady = deferred<void>();
+-  root = document.createElement("div");
+-  document.body.append(root);
+-  vi.doMock("../App.vue", async () => {
+-    mocks.appImported();
+-    await businessReady.promise;
+-    return {
+-      __esModule: true,
+-      default: defineComponent({
+-        props: ["startupAuthentication"],
+-        setup: (props) => () => h("main", { "data-business-app": "" }, JSON.stringify(props.startupAuthentication ?? null)),
+-      }),
+-    };
+-  });
+-  vi.doMock("@/components/auth/LoginPage.vue", () => ({
+-    __esModule: true,
+-    default: defineComponent({
+-      props: ["setupMode"],
+-      emits: ["authenticated"],
+-      setup:
+-        (props, { emit }) =>
+-        () =>
+-          h("button", { "data-login": "", onClick: () => emit("authenticated") }, props.setupMode ? "setup" : "login"),
+-    }),
+-  }));
+-  vi.doMock("@/components/migration/SecurityMigrationWizard.vue", () => ({
+-    __esModule: true,
+-    default: defineComponent({
+-      props: ["store"],
+-      setup: (props) => () =>
+-        h(
+-          "button",
+-          {
+-            "data-migration": "",
+-            onClick: async () => {
+-              await props.store.start();
+-              props.store.enter();
+-            },
+-          },
+-          "migrate",
+-        ),
+-    }),
+-  }));
+-});
+-
+-afterEach(() => {
+-  mountedApp?.unmount();
+-  mountedApp = undefined;
+-  root.remove();
+-  vi.unstubAllGlobals();
+-  vi.restoreAllMocks();
+-});
+-
+-async function mountGate(localeReady?: Promise<void>) {
+-  const { default: Gate } = await import("../StartupGate.vue");
+-  mountedApp = createApp(Gate, { localeReady });
+-  mountedApp.config.errorHandler = vi.fn();
+-  mountedApp.mount(root);
+-}
+-
+-describe("startup boundary", () => {
+-  it("checks migration while the locale loads and keeps feedback until the app module resolves", async () => {
+-    const locale = deferred<void>();
+-    await mountGate(locale.promise);
+-    await vi.waitFor(() => expect(mocks.migrationStatus).toHaveBeenCalledTimes(1));
+-    expect(mocks.appImported).not.toHaveBeenCalled();
+-    expect(root.querySelector("[data-startup-loading]")).not.toBeNull();
+-    locale.resolve();
+-    await vi.waitFor(() => expect(mocks.appImported).toHaveBeenCalledTimes(1));
+-    expect(root.querySelector("[data-startup-loading]")).not.toBeNull();
+-    expect(root.querySelector("main")).toBeNull();
+-    businessReady.resolve();
+-    await vi.waitFor(() => expect(root.querySelector("[data-business-app]")).not.toBeNull());
+-    expect(root.querySelector("[data-startup-loading]")).toBeNull();
+-  });
+-
+-  it("passes the checked Web authentication state without an extra request", async () => {
+-    mocks.desktop.mockReturnValue(false);
+-    const authentication = { required: true, authenticated: true, setup_required: false };
+-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => authentication });
+-    vi.stubGlobal("fetch", fetchMock);
+-    businessReady.resolve();
+-    await mountGate();
+-    await vi.waitFor(() => expect(root.querySelector("main")).not.toBeNull());
+-    expect(JSON.parse(root.querySelector("main")!.textContent!)).toEqual(authentication);
+-    expect(fetchMock).toHaveBeenCalledTimes(1);
+-  });
+-
+-  it.each([false, true])("does not inspect protected data until login/setup completes (setup=%s)", async (setup) => {
+-    mocks.desktop.mockReturnValue(false);
+-    const fetchMock = v
+```
+
+**File**: `apps/desktop/src/__tests__/startupInputGuard.spec.ts` (removed, +0/-32)
+```diff
+@@ -1,32 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { readFileSync } from "node:fs";
+-import { resolve } from "node:path";
+-import { describe, expect, it } from "vitest";
+-
+-const indexSource = readFileSync(resolve(process.cwd(), "apps/desktop/index.html"), "utf8");
+-
+-function installStartupInputGuard() {
+-  const script = indexSource.match(/<script data-dbx-startup-input-guard>([\s\S]*?)<\/script>/)?.[1];
+-  if (!script) throw new Error("Startup input guard script not found");
+-  new Function(script)();
+-}
+-
+-describe("startup input guard", () => {
+-  it("prevents Escape until the app is mounted", () => {
+-    installStartupInputGuard();
+-
+-    const startupEscape = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
+-    const regularKey = new KeyboardEvent("keydown", { key: "a", cancelable: true });
+-    window.dispatchEvent(startupEscape);
+-    window.dispatchEvent(regularKey);
+-
+-    expect(startupEscape.defaultPrevented).toBe(true);
+-    expect(regularKey.defaultPrevented).toBe(false);
+-
+-    window.dispatchEvent(new Event("dbx:startup-ready"));
+-    const readyEscape = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
+-    window.dispatchEvent(readyEscape);
+-    expect(readyEscape.defaultPrevented).toBe(false);
+-  });
+-});
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/MySqlDashboard.spec.ts` (removed, +0/-160)
+```diff
+@@ -1,160 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import { GLOBAL_STATUS_SQL, GLOBAL_VARIABLES_SQL } from "@/lib/database/mysqlServerStatus";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/composables/useVerticalOverlayScrollbar", async () => {
+-  const { ref } = await import("vue");
+-  return {
+-    useVerticalOverlayScrollbar: () => ({
+-      hasOverflow: ref(false),
+-      isScrolling: ref(false),
+-      isDragging: ref(false),
+-      thumbStyle: ref({}),
+-      onScroll: vi.fn(),
+-      onTrackPointerDown: vi.fn(),
+-      onThumbPointerDown: vi.fn(),
+-    }),
+-  };
+-});
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, ArrowDownUp: Icon, ChevronRight: Icon, Clock: Icon, Database: Icon, Gauge: Icon, Loader2: Icon, RefreshCcw: Icon, Search: Icon, Timer: Icon, TriangleAlert: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/common/MetricCard.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/chart/MetricLineChart.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import MySqlDashboard from "@/components/admin/MySqlDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset().mockImplementation(async (_connectionId: string, _database: string, sql: string) => ({
+-    columns: ["Variable_name", "Value"],
+-    rows: sql === GLOBAL_STATUS_SQL ? [["Queries", "10"]] : [["version", "8.0.11"]],
+-    affected_rows: 0,
+-    execution_time_ms: 0,
+-  }));
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-function mountDashboard() {
+-  app = createApp(MySqlDashboard, { connectionId: "mysql-1", clientSessionId: "tab-dashboard" });
+-  app.mount(root!);
+-}
+-
+-describe("MySqlDashboard session affinity", () => {
+-  it("uses the dashboard tab session for status and variable polling", async () => {
+-    mocks.config.value = { id: "mysql-1", name: "MySQL", db_type: "mysql" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(mocks.ensureConnected).toHaveBeenCalledWith("mysql-1", { skipIfClosedByUser: true });
+-    expect(mocks.executeQuery).toHaveBeenNthCalledWith(1, "mysql-1", "", GLOBAL_STATUS_SQL, undefined, undefined, { maxRows: 2000, clientSessionId: "tab-dashboard" });
+-    expect(mocks.executeQuery).toHaveBeenNthCalledWith(2, "mysql-1", "", GLOBAL_VARIABLES_SQL, undefined, undefined, { maxRows: 2000, clientSessionId: "tab-dashboard" });
+-    expect(mocks.executeQuery).toHaveBeenCalledTimes(2);
+-  });
+-});
+-
+-describe("MySqlDashboard server identity", () => {
+-  it("shows the connection name, MySQL badge and product icon in the header", async () => {
+-    mocks.config.value = { id: "mysql-1", name: "prod-mysql", db_type: "mysql" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-  
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/PostgresDashboard.spec.ts` (removed, +0/-165)
+```diff
+@@ -1,165 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import { PG_STATUS_SQL, PG_VARIABLES_SQL } from "@/lib/database/postgresServerStatus";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/composables/useVerticalOverlayScrollbar", async () => {
+-  const { ref } = await import("vue");
+-  return {
+-    useVerticalOverlayScrollbar: () => ({
+-      hasOverflow: ref(false),
+-      isScrolling: ref(false),
+-      isDragging: ref(false),
+-      thumbStyle: ref({}),
+-      onScroll: vi.fn(),
+-      onTrackPointerDown: vi.fn(),
+-      onThumbPointerDown: vi.fn(),
+-    }),
+-  };
+-});
+-vi.mock("@/lib/tabs/tabUiState", () => ({ useTabUiState: () => ({ initialState: {}, track: vi.fn() }) }));
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, ArrowDownUp: Icon, Clock: Icon, Database: Icon, Gauge: Icon, Loader2: Icon, RefreshCcw: Icon, Timer: Icon, TriangleAlert: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/common/MetricCard.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/chart/MetricLineChart.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import PostgresDashboard from "@/components/admin/PostgresDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-const STATUS_RESULT = {
+-  columns: ["connections", "active_connections", "idle_connections", "xact_commit", "xact_rollback", "deadlocks", "temp_files", "uptime_seconds", "blks_hit", "blks_read", "wal_bytes"],
+-  rows: [["5", "1", "4", "100", "2", "0", "3", "1000", "5000", "10", "2048"]],
+-  affected_rows: 0,
+-  execution_time_ms: 0,
+-};
+-
+-function variablesResult(version: string) {
+-  return {
+-    columns: ["max_connections", "version"],
+-    rows: [["100", version]],
+-    affected_rows: 0,
+-    execution_time_ms: 0,
+-  };
+-}
+-
+-function mockQueries(version: string) {
+-  // Both the postgres (server_version) and openGauss/KingbaseES (version())
+-  // drivers select their variables via `current_setting`/`version()`; the
+-  // status SQL always starts with a WITH clause.
+-  mocks.executeQuery.mockImplementation(async (_connectionId: string, _database: string, sql: string) => (sql === PG_STATUS_SQL || sql.startsWith("WITH") ? STATUS_RESULT : variablesResult(version)));
+-}
+-
+-function mountDashboard() {
+-  app = createApp(PostgresDashboard, { connectionId: "pg-1" });
+-  app.mount(root!);
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset();
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-describe("PostgresDashboard server identity", () => {
+-  it("shows the connection name, PostgreSQL badge and product icon in the header", async () => {
+-    mockQueries("16.4");
+-    mocks.config.value = { id: "pg-1", name: "pg-prod", db_type: "postgres" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.te
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/ProcessListPanel.spec.ts` (removed, +0/-1354)
+```diff
+@@ -1,1354 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, defineComponent, h, nextTick, reactive, type App, type Component } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import zhCN from "@/i18n/locales/zh-CN";
+-import { PG_PROCESS_LIST_SQL } from "@/lib/database/postgresProcessList";
+-import { XUGU_OWN_SESSION_SQL, XUGU_TRANSACTION_LIST_SQL } from "@/lib/database/xuguProcessList";
+-import { buildOceanbaseSessionListSql, OCEANBASE_OWN_SESSION_SQL, buildOracleOwnSessionSql, buildOracleSessionListSql, ORACLE_SESSION_VERSION_SQL } from "@/lib/database/oracleSessionManagement";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  executeMulti: vi.fn(),
+-  closeClientConnectionSession: vi.fn(),
+-  cancelQuery: vi.fn(),
+-  readLargeValueChunk: vi.fn(),
+-  diagnosticGate: null as null | (() => Promise<void>),
+-  contextGuard: vi.fn(),
+-  contextGuardGate: null as null | (() => Promise<void>),
+-  toast: vi.fn(),
+-  oceanbaseRows: [] as unknown[][],
+-  oceanbaseTerminated: false,
+-  oceanbaseKeepTerminatedRow: false,
+-  oceanbaseListFailure: "",
+-  oceanbaseListTruncated: false,
+-  oceanbaseLockFailure: "",
+-  oceanbaseLockRows: [] as unknown[][],
+-  oceanbaseLockTruncated: false,
+-  oceanbaseLockGate: null as null | (() => Promise<void>),
+-  oceanbaseTerminateFailure: "",
+-  oceanbaseTargetChanged: false,
+-  oracleVersionValue: "19.0.0.0.0",
+-  oracleVersionFailure: "",
+-  oracleVersionGate: null as null | (() => Promise<void>),
+-  oracleListFailure: "",
+-  oracleTargetChanged: false,
+-  oracleTargetMissing: false,
+-  localeMessages: null as Record<string, unknown> | null,
+-  executionErrorSql: "",
+-}));
+-
+-// Flipped by the driver mock to simulate engines without a terminate statement.
+-const driverState = vi.hoisted(() => ({ stripTerminate: false }));
+-
+-function passthrough(tag: string): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => h(tag, attrs, slots.default?.());
+-    },
+-  });
+-}
+-
+-function modelInput(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs }) {
+-      return () =>
+-        h("input", {
+-          ...attrs,
+-          value: attrs.modelValue as string,
+-          onInput: (event: Event) => (attrs["onUpdate:modelValue"] as ((value: string) => void) | undefined)?.((event.target as HTMLInputElement).value),
+-        });
+-    },
+-  });
+-}
+-
+-function modelDialog(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => (attrs.open ? h("div", attrs, slots.default?.()) : null);
+-    },
+-  });
+-}
+-
+-/** Dialog body mock carrying a marker so dialog-only buttons can be told apart from grid buttons. */
+-function dialogSurface(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => h("div", { ...attrs, "data-dialog": "" }, slots.default?.());
+-    },
+-  });
+-}
+-
+-vi.mock("vue-i18n", async (importOriginal) => ({
+-  ...(await importOriginal<typeof import("vue-i18n")>()),
+-  useI18n: () => ({
+-    t: (key: string, values?: Record<string, unknown>) => {
+-      const message = mocks.localeMessages?.[key.split(".")[0]!] as Record<string, unknown> | undefined;
+-      const resolved = key
+-        .split(".")
+-        .slice(1)
+-        .reduce<unknown>((current, part) => (current && typeof current === "object" ? (current as Record<string, unknown>)[part] : undefined), message);
+-      if (typeof resolved !== "string") return values === undefined ? key : `${key}:${Object.values(values).join(",")}`;
+-      return Object.entries(values ?? {}).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), resolved);
+-    },
+-  }),
+-}));
+-vi.mock("@lucide/vue", () => {
+-  const Icon = passthrough("span");
+-  return { Activity: Icon, AlertTriangle: Icon, ArrowDown: Icon, ArrowUp: Icon, Ban: Icon, Copy: Icon, Loader2: Icon, PlugZap: Icon, RefreshCcw: Icon, Search: Icon, AlertCircle: Icon, Braces: Icon, Check: Icon, Download: Icon, GitBranch: Icon, Table2: Icon, FileText: Icon, Workflow: Icon };
+-});
+-vi.mock("@/components/ui/button", () => ({ Button: passthrough("button") }));
+-vi.mock("@/components/ui/badge", () => ({ Badge: passthrough("span") }));
+-vi.mock("@/components/ui/input", () => ({ Input: modelInput() }));
+-vi.mock("@/components/ui/dialog", () => ({
+-  Dialog: modelDialog(),
+-  DialogContent: dialogSurface(),
+-  DialogFooter: passthrough("div"),
+-  DialogHeader: passthrough("div"),
+-  DialogTitle: passthrough("div"),
+-}));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({ ensureConnected: mocks.ensureConnected }),
+-}));
+-vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.ex
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/XuguServerDashboard.spec.ts` (removed, +0/-127)
+```diff
+@@ -1,127 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/lib/tabs/tabUiState", () => ({ useTabUiState: () => ({ initialState: {}, track: vi.fn() }) }));
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, AlertTriangle: Icon, Clock: Icon, Database: Icon, HardDrive: Icon, Loader2: Icon, RefreshCcw: Icon, Server: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import XuguServerDashboard from "@/components/admin/XuguServerDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-const EMPTY_RESULT = { columns: [] as string[], rows: [] as unknown[][], affected_rows: 0, execution_time_ms: 0 };
+-
+-function mockQueries(version: string | null) {
+-  // XUGU_VERSION_SQL selects VERSION(); every other dashboard query tolerates
+-  // an empty result. A null version rejects the VERSION() query.
+-  mocks.executeQuery.mockImplementation(async (_connectionId: string, _database: string, sql: string) => {
+-    if (sql.includes("VERSION()")) {
+-      if (version === null) throw new Error("version unavailable");
+-      return { ...EMPTY_RESULT, columns: ["VERSION"], rows: [[version]] };
+-    }
+-    return EMPTY_RESULT;
+-  });
+-}
+-
+-function mountDashboard() {
+-  app = createApp(XuguServerDashboard, { connectionId: "xugu-1" });
+-  app.mount(root!);
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset();
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-describe("XuguServerDashboard server identity", () => {
+-  it("shows the connection name, XuguDB badge and product icon in the header", async () => {
+-    mockQueries("12.0.0");
+-    mocks.config.value = { id: "xugu-1", name: "xugu-prod", db_type: "xugu" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.textContent).toContain("xugu-prod");
+-    expect(root!.textContent).toContain("XuguDB 12.0.0");
+-    expect(root!.textContent).not.toContain("xuguServerDashboard.title");
+-    expect(root!.querySelector('[data-db-type="xugu"]')).not.toBeNull();
+-  });
+-
+-  it("falls back to saved connection metadata when VERSION() is unavailable", async () => {
+-    mockQueries(null);
+-    mocks.config.value = {
+-      id: "xugu-1",
+-      name: "xugu-legacy",
+-      db_type: "xugu",
+-      database_info: { productName: "XuguDB", productVersion: "12.1.0" },
+-    } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.textContent).toContain("XuguDB 12.1.0");
+-  });
+-});
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #17177** (2026-12-15): chore: add CNB cloud development environment (@t8y2)
-- **PR #17162** (2026-12-15): fix(postgres): 修复浏览对象时有数据的表行数显示为 0 的问题 (@zipg)
-- **PR #17159** (2026-12-15): improve(structure): 为表结构和表头的索引图标添加悬停说明 (@zipg)
-- **PR #17158** (2026-12-15): improve(export): 为导出选项“包含筛选”添加说明提示 (@zipg)
-- **PR #17151** (closed): Feat/db2 platform switcher (@201612)
-- **PR #17150** (2026-12-15): fix(mongodb): export all selected collections (@thailoc-dev)
+- **PR #17267** (closed): feat(db2): support the z/OS catalog and pick the platform in the form (@201612)
+- **PR #17258** (2026-12-16): perf(ci): prune GitHub workflows handled by CNB (@t8y2)
+- **PR #17229** (2026-12-16): fix(editor): restore completion after FROM and WHERE spaces (@zipg)
+- **PR #17225** (2026-12-16): perf(test): fold table-driven tests and drop UI-only suites (@t8y2)
+- **PR #17209** (closed): feat(desktop): 新增保存 SQL 收藏夹并支持自定义分组与脚本执行 (@zjb-it)
+- **PR #17206** (closed): feat(desktop): 新增保存 SQL 收藏夹并支持自定义分组与脚本执行 (@zjb-it)
 
 ---
 
@@ -2692,40 +3139,33 @@ A preview that resolves after the mapping step opens could silently reselect ski
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题
+## X. connection): constrain connection badge icons in pickers
 
 **RULE**:
-When implementing operations in `.github/scripts/ci-agent-go.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/icons/ConnectionPickerIcon.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3e38c6b7`: windows): 修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `feab2354`: connection): constrain connection badge icons in pickers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/ci-agent-go.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/icons/ConnectionPickerIcon.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# A stalled proxy can consume the whole CNB shard before RocketMQ starts.
-# Warm the cache with a bounded request, retaining Go's checksum checks.
-if [[ "$driver" == rocketmq && -n "${CNB_BUILD_ID:-}" && "${GOPROXY:-}" == 'https://goproxy.io|https://goproxy.cn,direct' ]]; then
-  if timeout -k 10s 180s go list -mod=readonly -deps -test ./... >/dev/null; then
-    :
-  else
-    status=$?
-    if [[ "$status" != 124 ]]; then exit "$status"; fi
-    echo "RocketMQ dependency download timed out; trying the secondary Go proxy first" >&2
-    export GOPROXY='https://goproxy.cn|https://goproxy.io,direct'
-  fi
-fi
-
+  <!-- ConnectionBadgeIcon fills its parent, so keep the caller's size class on this wrapper. -->
+  <span class="inline-flex shrink-0">
+    <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" class="size-full" />
+    <ConnectionIcon v-else :connection="connection" class="size-full" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
+  </span>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" />
+  <ConnectionIcon v-else :connection="connection" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3e38c6b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `feab2354` are properly handled with clean fallback behavior.

@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/webAI-Official/TwIL-8B",
   "source_version": "hf-webai-official-twil-8b",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T21:24:43.549Z",
+  "timestamp": "2026-12-17T01:08:50.165Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [webAI-Official/TwIL-8B](https://huggingface.co/webAI-Official/TwIL-8B) (Revision: `hf-webai-o`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T21:24:43.549Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T01:08:50.165Z`  
 > **Learning ID**: `learn-huggingface-webai-official-twil-8b`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/webAI-Official/TwIL-8B](https://huggingface.co/webAI-Official/TwIL-8B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:24:42.461Z  
+> **Harvest Timestamp**: 2026-12-17T01:08:48.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 119798 downloads | 443 likes
+- **Stars / Engagement**: 105037 downloads | 469 likes
 
 ---
 

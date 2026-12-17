@@ -19618,3 +19618,6 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8bf06509` | Multi-dimensional audit evidence | 2026-12-17T00:39:15.062Z |
 | `learn-huggingface-microsoft-florence-2-base` | `https://huggingface.co/microsoft/Florence-2-base` | `hf-microso` | Multi-dimensional audit evidence | 2026-12-17T00:53:24.000Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `11d46ecc` | Multi-dimensional audit evidence | 2026-12-17T00:53:34.623Z |
+| `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-17T01:08:49.660Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `f6b9a921` | Multi-dimensional audit evidence | 2026-12-17T01:09:00.614Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `feab2354` | Multi-dimensional audit evidence | 2026-12-17T01:09:04.974Z |

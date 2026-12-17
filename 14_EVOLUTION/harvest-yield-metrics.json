@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:53:34.755Z",
-  "total_cycles_completed": 18428,
-  "total_learnings_persisted": 18428,
-  "total_rules_promoted": 15702,
+  "last_updated": "2026-12-17T01:09:04.983Z",
+  "total_cycles_completed": 18431,
+  "total_learnings_persisted": 18431,
+  "total_rules_promoted": 15704,
   "history": [
-    {
-      "timestamp": "2026-12-16T08:35:06.203Z",
-      "repository": "Qwen/Qwen3-14B",
-      "learningId": "learn-huggingface-qwen-qwen3-14b",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:50:18.856Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:51:02.478Z",
-      "repository": "open-policy-agent/opa",
-      "learningId": "learn-github-open-policy-agent-opa",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T08:51:11.072Z",
       "repository": "codewhale-hq/Codewhale",
@@ -1403,6 +1382,27 @@
       "repository": "dosco/deeporg",
       "learningId": "learn-github-dosco-deeporg",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:08:49.669Z",
+      "repository": "webAI-Official/TwIL-8B",
+      "learningId": "learn-huggingface-webai-official-twil-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:09:00.622Z",
+      "repository": "microsoft/agent-governance-toolkit",
+      "learningId": "learn-github-microsoft-agent-governance-toolkit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:09:04.983Z",
+      "repository": "t8y2/dbx",
+      "learningId": "learn-github-t8y2-dbx",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

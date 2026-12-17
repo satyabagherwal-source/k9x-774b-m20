@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-S9R0",
-    "timestamp": "2026-12-15T02:21:33.660Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "c5c428965dccb774e37a42d0263aabb25c5c58ad66fdf19ebbd489fb79220092",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-SFMQ",
-    "timestamp": "2026-12-15T02:21:41.282Z",
-    "repository": "goss-org/goss",
-    "learningId": "learn-github-goss-org-goss",
-    "contentHash": "270a4ef420a800967d3584bd7993540fb7690c4e925edc672344c5cc63498801",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-SHTY",
-    "timestamp": "2026-12-15T02:21:44.134Z",
-    "repository": "slatedb/slatedb",
-    "learningId": "learn-github-slatedb-slatedb",
-    "contentHash": "5b637b27ef0e9aad5e95b56677b80ece73b0ec1ad4598bb5b1be8259863f46e9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-7LFE",
     "timestamp": "2026-12-15T02:33:28.634Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7447,51 @@
     "contentHash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2FSL",
+    "timestamp": "2026-12-17T01:08:49.653Z",
+    "repository": "webAI-Official/TwIL-8B",
+    "learningId": "learn-huggingface-webai-official-twil-8b",
+    "contentHash": "c803b499308db731bf1d07e6602faea1d2b3724f2cad83217c0e46d7abb7e4d0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2O8U",
+    "timestamp": "2026-12-17T01:09:00.606Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2RLY",
+    "timestamp": "2026-12-17T01:09:04.966Z",
+    "repository": "t8y2/dbx",
+    "learningId": "learn-github-t8y2-dbx",
+    "contentHash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

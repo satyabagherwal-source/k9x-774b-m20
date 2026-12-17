@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T00:53:34.762Z",
+  "last_updated": "2026-12-17T01:09:04.988Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "f185d72fe8bdfc65571bcb394d081cf3547d4985b7817c5af0db263e06f5ac8e",
-      "verified_at": "2026-12-16T18:56:01.864Z",
+      "content_hash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
+      "verified_at": "2026-12-17T01:09:00.626Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:56:01.864Z"
+      "last_updated": "2026-12-17T01:09:00.626Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
-      "verified_at": "2026-12-15T19:55:04.545Z",
+      "content_hash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
+      "verified_at": "2026-12-17T01:09:04.987Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:55:04.545Z"
+      "last_updated": "2026-12-17T01:09:04.987Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",
@@ -18156,14 +18156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-webai-official-twil-8b",
-      "content_hash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
-      "verified_at": "2026-12-08T21:24:43.264Z",
+      "content_hash": "c803b499308db731bf1d07e6602faea1d2b3724f2cad83217c0e46d7abb7e4d0",
+      "verified_at": "2026-12-17T01:08:49.683Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:24:43.264Z"
+      "last_updated": "2026-12-17T01:08:49.683Z"
     },
     "unsloth/Qwen3.8-Flash-Next-GGUF": {
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:53:47.225Z",
+  "last_updated": "2026-12-17T01:09:19.978Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T23:30:06.662Z",
@@ -83,7 +83,7 @@
       "staged_for_review": 1
     },
     "hf-webai-official-twil-8b-learnings.md": {
-      "processed_at": "2026-12-08T21:24:55.846Z",
+      "processed_at": "2026-12-17T01:09:09.704Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -203,7 +203,7 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-12-16T18:56:10.196Z",
+      "processed_at": "2026-12-17T01:09:10.812Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1213,7 +1213,7 @@
       "staged_for_review": 0
     },
     "t8y2-dbx-learnings.md": {
-      "processed_at": "2026-12-14T13:42:28.218Z",
+      "processed_at": "2026-12-17T01:09:17.493Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11445,
+  "total_dossiers_evaluated": 11448,
   "total_canonical_promoted": 1024,
-  "total_staged_for_review": 8522
+  "total_staged_for_review": 8524
 }

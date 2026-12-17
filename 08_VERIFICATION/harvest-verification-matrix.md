@@ -19585,3 +19585,6 @@
 | `CYCLE-20261217-0EIA` | `2026-12-17T00:39:15.058Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14510` | Yes (`e48a6672...`) |
 | `CYCLE-20261217-ILJT` | `2026-12-17T00:53:23.993Z` | `microsoft/Florence-2-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-microsoft-florence-2-base-learnings.md` | Yes (`92e0ec31...`) |
 | `CYCLE-20261217-ITQW` | `2026-12-17T00:53:34.616Z` | `dosco/deeporg` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dosco-graphjin-learnings.md` | Yes (`248453f8...`) |
+| `CYCLE-20261217-2FSL` | `2026-12-17T01:08:49.653Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`c803b499...`) |
+| `CYCLE-20261217-2O8U` | `2026-12-17T01:09:00.606Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9678` | Yes (`72956ed5...`) |
+| `CYCLE-20261217-2RLY` | `2026-12-17T01:09:04.966Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14511` | Yes (`a569af16...`) |

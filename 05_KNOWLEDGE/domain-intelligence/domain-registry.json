@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T00:53:46.021Z",
+  "last_updated": "2026-12-17T01:09:19.171Z",
   "total_records": 4244,
   "domains": {
     "A": {
@@ -10734,8 +10734,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "5acacfbdfe876a43c95416b3a9ef30da443111f771ac1d43746381b4a68c1d68",
-      "created_at": "2026-12-16T18:56:02.586Z"
+      "content_hash": "83bb0634f6233e5118f84266260e4b7812e4b24d2458926158fa7182489a2c40",
+      "created_at": "2026-12-17T01:09:01.625Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -10794,8 +10794,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "cb724d75e99ebc33ea578d689ece4124f510c1a3f224661866f9a50387795e2e",
-      "created_at": "2026-12-16T18:56:10.997Z"
+      "content_hash": "1505aa9a878e3df9ed264de7ba8f05e0dbdc026661e4c4ee15bdf79909d67250",
+      "created_at": "2026-12-17T01:09:16.189Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -12285,8 +12285,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "93810552eaf836b1dbe8a1d374eab89caaa1934e0439afe1b5f981dc392caa2a",
-      "created_at": "2026-12-15T19:55:05.211Z"
+      "content_hash": "86d783b8072ba7ae9f97ee1493b57b8fb0ff070d3bcc36497223554ad8fe39d7",
+      "created_at": "2026-12-17T01:09:05.937Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -22331,8 +22331,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "e24c42bff9abeed3282a397f6b3c5a51d9882bdebc7b7525b5e8ea48d5f1c72d",
-      "created_at": "2026-12-14T13:42:29.547Z"
+      "content_hash": "069c8ad24f469c54b68c75c7c9b63b94b8bb32ee143ba6a0719642dcdaf5aea6",
+      "created_at": "2026-12-17T01:09:19.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -24869,8 +24869,8 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-research-knowledge-intelligence-webai-official-twil-8b.md",
       "repository": "webAI-Official/TwIL-8B",
-      "content_hash": "b1c3fab746589db3937a249774eb642d044ea5c353e6f2575c02e89366cfc48c",
-      "created_at": "2026-12-08T21:24:43.550Z"
+      "content_hash": "8c6b046661cc86c7d13fc18afe2051d49774f79b71df371fd519d26212d1c226",
+      "created_at": "2026-12-17T01:08:50.166Z"
     },
     "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-etcd-io-etcd-core-invariants",
@@ -24929,8 +24929,8 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-webai-official-twil-8b-learnings-research-knowledge-intelligence-hf-webai-off.md",
       "repository": "hf-webai-official-twil-8b-learnings",
-      "content_hash": "c5cc84b58f8760800d0733af6c7bbeac42b84bec23e4c3bc92050a8e2ceaace8",
-      "created_at": "2026-12-08T21:24:56.174Z"
+      "content_hash": "9cd7e590927bd3e58c52dc8f499827951a3470e8c973a86e9058becd9a007577",
+      "created_at": "2026-12-17T01:09:10.259Z"
     },
     "DOM-H-20A56733": {
       "record_id": "DOM-H-20A56733",

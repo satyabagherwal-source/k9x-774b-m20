@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T13:42:28.962Z",
+  "timestamp": "2026-12-17T01:09:18.402Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T13:42:28.962Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T01:09:18.402Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `b0f522a1`  
+> **Source Version**: `feab2354`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T13:42:18.657Z  
+> **Timestamp**: 2026-12-17T01:09:02.791Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T13:42:18.650Z  
+> **Harvest Timestamp**: 2026-12-17T01:09:02.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 33200 stars
+- **Stars / Engagement**: 33575 stars
 
 ---
 
@@ -2050,17 +2050,13 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #17055** (2026-12-14): **[Bug] 行详情弹窗中长枚举类型不换行，撑宽「列名」列并把「值」列挤到无法阅读**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.11  ### 问题描述 / Problem description  1. 复现步骤 / Steps：结果表格里右键任意单元格 → 打开「第 N 行详情」→ 找到类型为 `enum(...)` 且枚举值较多的字段 2. 期望结果 / Expected：「列名」列里的类型串在列内自动换行，「值」列保持正常宽度 3. 实际结果 / Actual：类型串整行不换行，「列名」列被撑到约 1000px，弹窗出现横向滚动条，「值」列被挤到只剩几十像素、数值被逐字折行，行详情基本没法看 4. 附上截图和错误日志 / Attach screenshots and logs when possible：纯界面显示问题，没有报错日志  ### 支持信息 / Support information  DBX 版本: v0.6.79 运行环境: 桌面端 操作系统: macOS 27.0.1 (26A434) 系统架构: arm64 数据库类型: mysql  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  **定位**：`apps/desktop/src/components/grid/DataGridDetailDialogs.vue` 行详情表格「列名」单元格里的类型行（当前 `main` 第 110 行）没有任何换行类：  ```html <div :class="field.type ? typeColorClass(field.type) : 'text-muted-foreground'" class="mt-1 text-[11px]">{{ field.type || "-" }}</div> ```  `enum('PropertyFee','MaintenanceFund',…)` 是一整段没有断点的字符串。表格是自动布局，「列名」列会被撑到这段文字的最小内容宽度，「值」列（`w-full max-w-0`）只剩几十像素。同一单元格里列名用的是 `break-words`，但 `overflow-wrap: break-word` 不参与最小内容宽度计算，表格列宽不会收缩，所以只有 `word-break: break-all`（或 `overflow-wrap: anywhere`）能解决。  **建议改动**（一行）：  ```diff --- a/apps/desktop/src/components/grid/DataGridDetailDialogs.vue +++ b/apps/desktop/src/components/grid/DataGridDetailDialogs.vue @@ -107,7 +107,7 @@               <td class="px-3 py-2 text-muted-foreground tabular-nums">{{ index + 1 }}</td>               <td class="px-3 py-2">                 <div class="font-medium break-words">{{ field.column }}</div> -   
+- **Issue #17244** (2026-12-16): **[Bug] Navicat导出的数据无法直接导入**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.0  ### 问题描述 / Problem description  <img width="980" height="722" alt="image" src="https://github.com/user-attachments/assets/a877dffb-80ab-4672-86c7-020bb81566cf" />  ### 支持信息 / Support information  DBX 版本 v0.6.82  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
   **Post-Mortem & Fix Analysis**:
-  > 重复，以 #17052 为准（提交时页面报错导致重复提交）。
-  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #17052  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
+  > <!-- dbx-similar-issues --> 以下 Issue 可能与当前问题相关：  - #16135  这些结果由机器人自动检索，尚未确认重复。如属于同一问题，建议在已有 Issue 中补充信息。
 
-- **Issue #16989** (2026-12-13): **[Bug] 数据生成多选表仅显示最后一张表且生成值可能超出字段长度**
-  *Symptoms*: ## 环境  - DBX 版本：v0.6.80-beta.20261212.1 - 运行环境：桌面端 - 操作系统：Windows 11 (10.0.22000.2538) - 系统架构：x86_64 - 数据库类型：Oracle - 本地驱动版本：oracle 0.1.85 - 目标：Oracle_1lyh（截图显示）  ## 问题描述  操作路径：表 → 查看数据 → 数据工具 → 生成数据。  ### 问题一：多选表后右侧仅显示最后一张表  左侧数据库对象列表可以勾选多个表，但右侧配置区只显示最后选中的一张表（图一示例为 V_TT）。  用户建议：右侧将“表与记录数”放在一行，并能显示多个已选表。  ### 问题二：生成数据可能未考虑字段长度  用户原描述：“varchar2（210）,会生成大于210的数据， 设计成number（1）时，会生成2位或3位数”。  图二执行结果：  - 表：ZJ_SYNC_CONFIG - 错误：`ORA-12899: value too large for column "CSDATA"."ZJ_SYNC_CONFIG"."VALID_FLAG" (actual: 355, maximum: 210) error occur at position: 486` - 结果：0 成功，10 失败 / 10 条  ## 截图说明  - 图一：数据生成界面；左侧可多选，右侧仅显示 V_TT 与“生成的行数：100”；部分数据库对象名称已打码。 - 图二：执行结果界面，显示上述 ORA-12899 错误及失败统计。  ## 期望/建议  - 右侧支持展示所有已选表，并将表名与记录数放在同一行。 - 数据生成时考虑字段长度限制，避免生成超出列长度/精度的数据。 - 复现步骤、完整日志、相关表 DDL 未提供。  ## 附件  ![DBX issue image 1](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/1-67bd8444-ea4f-499e-b7f7-05cf14a6e69a.png)  ![DBX issue image 2](https://dl.dbxio.com/issue-feedback/2026/12/768af6d1-651b-40bf-9a8a-a9c42ad1cfc6/2-8c26009a-0965-4ef2-b0ae-225b7c920ad3.png)  ---  _此 Issue 通过 DBX 官网匿名反馈入口提交，发布前已由提交者确认。_
-  **Post-Mortem & Fix Analysis**:
-  > /claim
-  > ok
+- **Issue #17230** (2026-12-16): **[Bug] 切换db时下拉数据被图片遮盖**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  PostgreSQL 13  ### 问题描述 / Problem description  DB搜索下拉框全部被图片覆盖，如图所示。 <img width="723" height="541" alt="image" src="https://github.com/user-attachments/assets/5278bfe4-1dbd-425b-a933-18da118334fd" />  ### 支持信息 / Support information  DBX 版本: v0.6.82 (0.6.82-beta.20261215.1) 运行环境: 桌面端 操作系统: Windows 11 (10.0.26200.9974) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0 数据库类型: postgres AI 供应商: Claude  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2077,784 +2073,1078 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a386f06e` (2026-12-14)
-**Commit Message**: feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints (#16557)
+### Incident Patch 1: `feab2354` (2026-12-16)
+**Commit Message**: fix(connection): constrain connection badge icons in pickers
 
-* feat(transfer): add strip_not_null option to omit non-PK NOT NULL constraints in target DDL
+Closes #17230
 
-* feat(transfer): wire stripNotNull option in DataTransferDialog and task config
-
-* i18n(transfer): add stripNotNull option translations for all 15 locales
-
-* test(transfer): cover strip_not_null DDL generation, dialog wiring, and task persistence (#16482)
-
-* fix(transfer): restrict strip_not_null to cross-dialect DDL generation and preserve same-dialect native DDL reuse
-
-* fix(transfer): gate stripNotNull dialog option to cross-dialect table creation
-
-* i18n(transfer): clarify cross-dialect scope in stripNotNullHint across all 15 locales
-
-* test(transfer): verify same-dialect native DDL preservation and cross-dialect strip_not_null gating (#16482)
-
----------
-
-Co-authored-by: zipg <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/components/transfer/DataTransferDialog.vue` (modified, +18/-0)
+**File**: `apps/desktop/src/components/icons/ConnectionPickerIcon.vue` (modified, +5/-2)
 ```diff
-@@ -14,6 +14,7 @@ import {
-   hasTransferSqlPreview,
-   rebuildUnavailableReason,
-   resolveTransferStrategy,
-+  supportsTransferStripNotNull,
-   supportsTransferTargetForeignKeyChecks,
-   supportsTransferUpsert,
-   transferPlanReviewText,
-@@ -267,6 +268,7 @@ const targetTableStrategy = computed<TransferStrategy>({
- const targetTableNameCase = ref<TransferTableNameCase>("preserve");
- const targetColumnNameCase = ref<TransferColumnNameCase>("preserve");
- const quoteTargetColumnNames = ref(true);
-+const stripNotNull = ref(false);
- const skipTargetForeignKeyChecks = ref(false);
- const batchSize = ref<number | "">("");
- const requestedBatchSize = computed(() => Math.max(0, Math.trunc(Number(batchSize.value) || 0)));
-@@ -442,6 +444,10 @@ function isMongoConnection(id: string): boolean {
- }
+@@ -14,6 +14,9 @@ const connected = computed(() => !!(pinia && props.connection && useConnectionSt
+ </script>
  
- const showTargetColumnQuoteOption = computed(() => ["gaussdb", "opengauss"].includes(connectionType(targetConnectionId.value) ?? ""));
-+const stripNotNullPairSupported = computed(() =>
-+  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
-+);
-+const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
- 
- const rebuildDisabledReason = computed(() => rebuildUnavailableReason(transferContent.value, targetStrategyType.value));
- const upsertSupported = computed(() => supportsTransferUpsert(targetStrategyType.value));
-@@ -1012,6 +1018,7 @@ function resetState(cancelTaskLoad = true) {
-   targetTableNameCase.value = "preserve";
-   targetColumnNameCase.value = "preserve";
-   quoteTargetColumnNames.value = true;
-+  stripNotNull.value = false;
-   skipTargetForeignKeyChecks.value = false;
-   batchSize.value = "";
-   operationTimeoutMode.value = "inherit";
-@@ -1142,6 +1149,7 @@ async function requestStartTransfer() {
-     targetTableNameCase: targetTableNameCase.value,
-     targetColumnNameCase: targetColumnNameCase.value,
-     quoteTargetColumnNames: quoteTargetColumnNames.value,
-+    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
-     ownershipPolicy: "preserve",
-     batchSize: requestedBatchSize.value,
-     operationTimeoutSecs: operationTimeoutMode.value === "custom" ? operationTimeoutSecs.value : undefined,
-@@ -1258,6 +1266,7 @@ function currentConfig(includePackageDrafts = true): TransferTaskConfig {
-     targetTableNameCase: targetTableNameCase.value,
-     targetColumnNameCase: targetColumnNameCase.value,
-     quoteTargetColumnNames: quoteTargetColumnNames.value,
-+    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
-     batchSize: requestedBatchSize.value,
-     operationTimeoutSecs: operationTimeoutMode.value === "custom" && operationTimeoutValid.value ? operationTimeoutSecs.value : undefined,
-     tableFilters: requestedTableFilters(),
-@@ -1348,6 +1357,7 @@ function transferConfigFromRequest(request: api.TransferRequest): TransferTaskCo
-     targetTableNameCase: request.targetTableNameCase,
-     targetColumnNameCase: request.targetColumnNameCase ?? "preserve",
-     quoteTargetColumnNames: request.quoteTargetColumnNames,
-+    stripNotNull: request.stripNotNull === true,
-     batchSize: request.batchSize,
-     operationTimeoutSecs: request.operationTimeoutSecs,
-     tableFilters: request.tableFilters ? { ...request.tableFilters } : undefined,
-@@ -1366,6 +1376,7 @@ async function loadConfigIntoForm(config: TransferTaskConfig, taskId = "") {
-   targetTableNameCase.value = config.targetTableNameCase;
-   targetColumnNameCase.value = config.targetColumnNameCase ?? "preserve";
-   quoteTargetColumnNames.value = config.quoteTargetColumnNames;
-+  stripNotNull.value = config.stripNotNull === true;
-   batchSize.value = config.batchSize || "";
-   operationTimeoutMode.value = config.operationTimeoutSecs === undefined ? "inherit" : "custom";
-   operationTimeoutSecs.value = config.operationTimeoutSecs ?? DEFAULT_TRANSFER_OPERATION_TIMEOUT_SECS;
-@@ -2164,6 +2175,13 @@ watch(
-                 <Label for="transfer-quote-target-column-names" class="text-xs shrink-0">{{ t("transfer.quoteTargetColumnNames") }}</Label>
-                 <Switch id="transfer-quote-target-column-names" v-model="quoteTargetColumnNames" size="sm" />
-               </div>
-+              <div v-if="showStripNotNullOption" class="space-y-1">
-+                <div class="flex items-center gap-3">
-+                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
-+                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
-+                </div>
-+                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNullHint") }}</p>
-+              </div>
-               <div class="flex items-center gap-3">
-                 <Label for="transfer-batch-size" class="text-xs shrink-0">{{ t("transfe
+ <template>
+-  <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" />
+-  <ConnectionIcon v-else :connection="connection" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
++  <!-- ConnectionBadgeIcon fills its parent, so keep the caller's size class on this wrapper. -->
++  <span class="inline-flex shrink-0">
++    <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" class="size-full" />
++    <ConnectionIcon v-else :connection="connection" class="size-full" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
++  </span>
+ </template>
 ```
 
-**File**: `apps/desktop/src/components/transfer/__tests__/DataTransferDialog.stripNotNull.spec.ts` (added, +401/-0)
+**File**: `apps/desktop/src/components/icons/__tests__/ConnectionPickerIcon.spec.ts` (added, +61/-0)
 ```diff
-@@ -0,0 +1,401 @@
+@@ -0,0 +1,61 @@
 +// @vitest-environment happy-dom
-+import { createApp, defineComponent, h, nextTick, reactive, type App } from "vue";
-+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-+import i18n from "@/i18n";
-+import { TooltipProvider } from "@/components/ui/tooltip";
-+import type { TransferOwnershipPreview, TransferRequest } from "@/lib/backend/api";
++import { afterEach, describe, expect, it } from "vitest";
++import { createApp, h, type App } from "vue";
++import { createPinia, setActivePinia } from "pinia";
++import ConnectionPickerIcon from "../ConnectionPickerIcon.vue";
++import { useConnectionStore } from "@/stores/connectionStore";
++import { useSettingsStore } from "@/stores/settingsStore";
++import type { ConnectionConfig } from "@/types/database";
 +
-+const calls = vi.hoisted(() => ({
-+  preview: vi.fn(),
-+  start: vi.fn(),
-+  cancelTransfer: vi.fn(),
-+  tables: vi.fn(),
-+  writable: vi.fn(),
-+  confirm: vi.fn(),
-+  cancelScope: vi.fn(),
-+  toast: vi.fn(),
-+  openTask: vi.fn(),
-+  saveTask: vi.fn(),
-+}));
++let app: App | undefined;
++let host: HTMLElement | undefined;
 +
-+const sqlServerConnection = { id: "mssql-conn", name: "SQL Server Source", db_type: "sqlserver", database: "appdb" };
-+const sqlServerTargetConnection = { id: "mssql-target-conn", name: "SQL Server Target", db_type: "sqlserver", database: "appdb_copy", is_production: false, production_databases: [] as string[] };
-+const oracleConnection = { id: "oracle-conn", name: "Oracle Target", db_type: "oracle", database: "ORCL", is_production: false, production_databases: [] as string[] };
-+const mongoConnection = { id: "mongo-conn", name: "MongoDB Target", db_type: "mongodb", database: "analytics", is_production: false, production_databases: [] as string[] };
-+const connections = [sqlServerConnection, sqlServerTargetConnection, oracleConnection, mongoConnection];
++function mountPicker(style: "badge" | "classic", dbType = "oceanbase") {
++  const pinia = createPinia();
++  setActivePinia(pinia);
++  useSettingsStore(pinia).editorSettings.sidebarConnectionIconStyle = style;
++  useConnectionStore(pinia).connectedIds.add("oceanbase");
++  host = document.createElement("div");
++  document.body.appendChild(host);
++  app = createApp({
++    render: () => h(ConnectionPickerIcon, { connection: { id: "oceanbase", name: "oceanbase", db_type: dbType } as ConnectionConfig, class: "h-3.5 w-3.5 shrink-0" }),
++  });
++  app.use(pinia);
++  app.mount(host);
++  return host.firstElementChild as HTMLElement;
++}
 +
-+vi.mock("@/lib/backend/api", () => ({
-+  previewTransferOwnership: calls.preview,
-+  startTransfer: calls.start,
-+  cancelTransfer: calls.cancelTransfer,
-+  listDatabases: vi.fn(async (connId: string) => (connId === "oracle-conn" ? [{ name: "ORCL" }] : connId === "mongo-conn" ? [{ name: "analytics" }] : connId === "mssql-target-conn" ? [{ name: "appdb_copy" }] : [{ name: "appdb" }])),
-+  listSchemas: vi.fn(async (connId: string) => (connId === "oracle-conn" ? ["APP"] : ["dbo"])),
-+  listTables: calls.tables,
-+  listObjects: vi.fn(async () => [{ name: "users" }]),
-+  updateOracleRoutineOperationReferences: vi.fn(),
-+  observeOracleRoutineOperation: vi.fn(),
-+  prepareOracleRoutinePlan: vi.fn(),
-+  executeOracleRoutineOperation: vi.fn(),
-+  loadSchemaDiffRoutines: vi.fn(),
-+  prepareSchemaDiff: vi.fn(),
-+}));
++afterEach(() => {
++  app?.unmount();
++  host?.remove();
++  app = undefined;
++  host = undefined;
++});
 +
-+vi.mock("@/stores/connectionStore", () => ({
-+  useConnectionStore: () => ({
-+    connections,
-+    sidebarLayout: { groups: [], order: [] },
-+    getConfig: (id: string) => connections.find((c) => c.id === id),
-+    ensureConnected: async () => {},
-+    refreshObjectListTreeNode: vi.fn(),
-+  }),
-+}));
++describe("ConnectionPickerIcon", () => {
++  it("keeps a caller-sized wrapper around the sidebar badge icon", () => {
++    const root = mountPicker("badge");
 +
-+vi.mock("@/stores/transferTaskStore", () => ({
-+  useTransferTaskStore: () => ({
-+    initFromStorage: async () => {},
-+    getTask: () => undefined,
-+    listTasks: () => [],
-+    saveTask: calls.saveTask,
-+  }),
-+  TransferTaskNameConflictError: class extends Error {},
-+  nextTransferTaskCopyName: (name: string) => name,
-+}));
++    expect(root.tagName).toBe("SPAN");
++    expect(root.classList.contains("inline-flex")).toBe(true);
++    expect(root.classList.contains("h-3.5")).toBe(true);
++    expect(root.classList.contains("w-3.5")).toBe(true);
++    expect(root.classList.contains("connection-badge")).toBe(false);
 +
-+vi.mock("@/components/transfer/TransferTaskTree.vue", () => ({
-+  default: defineComponent({
-+    setup() {
-+      return () => h("div", { "data-testid": "task-tree" });
-+    },
-+  }),
-+}));
-+
-+vi.mock("@/components/connection/ConnectionTreeSelect.vue", () => ({
-+  default: defineComponent({
-+    props: ["modelValue", "connections"],
-+    emits: ["update:modelValue"],
-+    setup(props, { emit }) {
-+      return () =>
-+        h(
-+          "select",
-+          {
-+            value: props.modelValue,
-+            onChange: (e: Event) => emit("update:modelValue", (e.target as HTMLSelectElement).value),
-+          },
-+          (props.connections ?? []).map((c: any) => h("option", { value: c.id }, c.name)),
-+        );
-+    },
-+  }),
-+}));
-+
-+vi.mock("@/composables/useDialogSources", () => ({
-+  openDataTransferTask: calls.openTask,
-+  openSchemaDiffSession: vi.fn(),
-+  reexecuteDataTransferTask: vi.fn(),
-+}));
-+
-+vi.mock("@/lib/database/readOnlyWriteAccess", () => ({
-+  ensureReadOnlyWriteAccess: calls.writable,
-+}));
-+
-+vi.mock("@/stores/productionSafetyStore", () => ({
-+  useProductionSafetyStore: () => ({
-+    requestConfirmation: calls.confirm,
-+    cancelScope: calls.cancelScope,
-+  }),
-+}));
-+
-+vi.mock("@/composables/useToast", () => ({
-+  useToast: () => ({ toast: calls.toast }),
-+}));
-+
-+vi.mock("@/stores/settingsStore", () => ({
-+  useSettingsStore: () => ({ editorSettings: { theme: "default", fontSize: 12, fontFamily: "monospace" } }),
-+}));
-+vi.mock("@/composables/useTheme", () => ({ useTheme: () => ({ isDark: { value: false } }) }));
-+vi.mock("@/composables/useSqlHighlighter", () => ({ useSqlHighlighter: () => ({ highlight: (t: string) => t }) }));
-+vi.mock("@/lib/editor/editorThemes", () => ({ loadEditorTheme: async () => [], editorFontTheme: () => [] }));
-+vi.mock("@/lib/editor/codemirrorSqlDialect", () => ({ createDbxCodeMirrorSqlDialect: () => undefined }));
-+vi.mock("@/lib/metadata/objectDdlCache", () => ({ invalidateObjectDdlCache: vi.fn() }));
-+vi.mock("@/lib/sql/sqlHighlighter", () => ({
-+  createShikiSqlHighlighter: async () => (sql: string) => sql,
-+}));
-+vi.mock("
-```
-
-**File**: `apps/desktop/src/components/transfer/__tests__/transferStrategy.spec.ts` (modified, +37/-1)
-```diff
-@@ -3,7 +3,17 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
- import type { TransferOwnershipPreview, TransferRequest, OraclePackageTransferRequest } from "@/lib/backend/api";
- import type { ConnectionConfig } from "@/types/database";
- import { useProductionSafetyStore } from "@/stores/productionSafetyStore";
--import { confirmTransferWithProductionSafety, createTransferSubmission, rebuildUnavailableReason, resolveTransferStrategy, supportsTransferTargetForeignKeyChecks, supportsTransferUpsert, transferStrategyOptions, type TransferPackageConfirmation } from "../transferStrategy";
-+import {
-+  confirmTransferWithProductionSafety,
-+  createTransferSubmission,
-+  rebuildUnavailableReason,
-+  resolveTransferStrategy,
-+  supportsTransferStripNotNull,
-+  supportsTransferTargetForeignKeyChecks,
-+  supportsTransferUpsert,
-+  transferStrategyOptions,
-+  type TransferPackageConfirmation,
-+} from "../transferStrategy";
- 
- function deferred<T>() {
-   let resolve!: (value: T) => void;
-@@ -453,3 +463,29 @@ describe("transfer production confirmation", () => {
-     expect(useProductionSafetyStore().pending).toBeUndefined();
-   });
- });
-+
-+describe("supportsTransferStripNotNull", () => {
-+  it("enables stripNotNull for cross-dialect SQL pairs and OceanBase MySQL -> MySQL", () => {
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "oceanbase-oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "dameng" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oceanbase-oracle" })).toBe(true);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql" })).toBe(true);
++    const badge = root.querySelector<HTMLElement>(":scope > .connection-badge");
++    expect(badge).not.toBeNull();
++    expect(badge?.classList.contains("size-full")).toBe(true);
 +  });
 +
-+  it("disables stripNotNull for same-dialect pairs, MongoDB targets, and incomplete selections", () => {
-+    expect(supportsTransferStripNotNull({ dbType: "sqlite" }, { dbType: "sqlite" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "mysql" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql" }, { dbType: "doris" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "postgres" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "postgres" }, { dbType: "kingbase" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "oracle" }, { dbType: "oracle" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "sqlserver" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "mysql", driverProfile: "oceanbase" }, { dbType: "mysql", driverProfile: "oceanbase" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, { dbType: "mongodb" })).toBe(false);
-+    expect(supportsTransferStripNotNull({}, { dbType: "oracle" })).toBe(false);
-+    expect(supportsTransferStripNotNull({ dbType: "sqlserver" }, {})).toBe(false);
++  it("keeps the same wrapper contract for classic connection icons", () => {
++    const root = mountPicker("classic");
++
++    expect(root.tagName).toBe("SPAN");
++    expect(root.classList.contains("inline-flex")).toBe(true);
++    expect(root.classList.contains("h-3.5")).toBe(true);
++    expect(root.classList.contains("w-3.5")).toBe(true);
++    const icon = root.querySelector<HTMLElement>(":scope > img.database-logo");
++    expect(icon).not.toBeNull();
++    expect(icon?.classList.contains("size-full")).toBe(true);
 +  });
 +});
 ```
 
-**File**: `apps/desktop/src/components/transfer/transferStrategy.ts` (modified, +25/-0)
-```diff
-@@ -19,6 +19,31 @@ export function transferStrategyOptions(strategy: TransferStrategy): Pick<Transf
- const REBUILD_TARGET_TYPES = new Set<DatabaseType>(["mysql", "postgres", "sqlserver", "kingbase", "gaussdb", "opengauss", "kwdb", "goldendb", "sqlite", "duckdb", "cloudflare-d1"]);
- const MYSQL_FOREIGN_KEY_CHECKS_TRANSFER_PROFILES = new Set(["mysql", "mariadb", "tidb", "oceanbase", "tdsql", "polardb", "greatsql", "custom_mysql"]);
- 
-+const MYSQL_DDL_FAMILY_TYPES = new Set<DatabaseType>(["mysql", "doris", "starrocks", "goldendb", "sundb"]);
-+const POSTGRES_DDL_FAMILY_TYPES = new Set<DatabaseType>(["postgres", "gaussdb", "opengauss", "redshift", "kingbase", "highgo", "uxdb", "kwdb", "vastbase"]);
-+
-+export interface TransferDialectEndpoint {
-+  dbType?: DatabaseType;
-+  driverProfile?: string | null;
-+}
-+
-+function isOceanbaseMysqlProfile(endpoint: TransferDialectEndpoint): boolean {
-+  return endpoint.dbType === "mysql" && endpoint.driverProfile?.trim().toLowerCase() === "oceanbase";
-+}
-+
-+/**
-+ * Whether the "strip NOT NULL constraints" option applies to this transfer pair.
-+ * Mirrors `supports_transfer_strip_not_null` in dbx-core: only cross-dialect
-+ * table creation omits non-PK NOT NULL constraints; same-dialect transfers stay
-+ * on the lossless native DDL reuse path.
-+ */
-+export function supportsTransferStripNotNull(source: TransferDialectEndpoint, target: TransferDialectEndpoint): boolean {
-+  if (!source.dbType || !target.dbType || target.dbType === "mongodb") return false;
-+  if (isOceanbaseMysqlProfile(source) && !isOceanbaseMysqlProfile(target)) return true;
-+  const sameDialectPair = source.dbType === target.dbType || (MYSQL_DDL_FAMILY_TYPES.has(source.dbType) && MYSQL_DDL_FAMILY_TYPES.has(target.dbType)) || (POSTGRES_DDL_FAMILY_TYPES.has(source.dbType) && POSTGRES_DDL_FAMILY_TYPES.has(target.dbType));
-+  return !sameDialectPair;
-+}
-+
- export function supportsTransferUpsert(targetType: DatabaseType | undefined): boolean {
-   return targetType !== "db2" && targetType !== "iris" && targetType !== "xugu";
- }
-```
-
-**File**: `apps/desktop/src/i18n/locales/az.ts` (modified, +2/-0)
-```diff
-@@ -6900,6 +6900,8 @@ export default withEnglishFallback({
-     targetTableNameCase: "Hədəf cədvəl adının hərf registri",
-     targetColumnNameCase: "Hədəf sütun adının hərf registri",
-     quoteTargetColumnNames: "Hədəf sütun adlarını dırnağa al",
-+    stripNotNull: "NOT NULL məhdudiyyətlərini sil",
-+    stripNotNullHint: "Yalnız fərqli dialektlər arası cədvəl yaradarkən tətbiq olunur: əsas açar olmayan sütunlardan NOT NULL məhdudiyyətini çıxarır (boş sətirləri NULL kimi qəbul edən Oracle və oxşar sistemlər üçün). Eyni dialektdə köçürmələr doğma DDL-i dəyişməz saxlayır.",
-     tableNameCasePreserve: "Qoru",
-     tableNameCaseLower: "Kiçik hərflər",
-     tableNameCaseUpper: "Böyük hərflər",
-```
-
-**File**: `apps/desktop/src/i18n/locales/en.ts` (modified, +2/-0)
-```diff
-@@ -9566,6 +9566,8 @@ export default {
-     targetTableNameCase: "Target table name case",
-     targetColumnNameCase: "Target column name case",
-     quoteTargetColumnNames: "Quote target column names",
-+    stripNotNull: "Strip NOT NULL constraints",
-+    stripNotNullHint: "Cross-dialect table creation only: omit NOT NULL constraints on non-primary-key columns (e.g. for dialects like Oracle that treat empty strings as NULL). Same-dialect transfers keep native DDL unchanged.",
-     tableNameCasePreserve: "Preserve",
-     tableNameCaseLower: "Lowercase",
-     tableNameCaseUpper: "Uppercase",
-```
-
-**File**: `apps/desktop/src/i18n/locales/es.ts` (modified, +3/-0)
-```diff
-@@ -8491,6 +8491,9 @@ export default withEnglishFallback({
-     targetTableNameCase: "Mayúsculas/minúsculas de tabla destino",
-     targetColumnNameCase: "Mayúsculas/minúsculas de columna destino",
-     quoteTargetColumnNames: "Citar columnas de destino",
-+    stripNotNull: "Eliminar restricciones NOT NULL",
-+    stripNotNullHint:
-+      "Solo para creación de tablas entre dialectos distintos: omite las restricciones NOT NULL en columnas que no son clave primaria (p. ej., para dialectos como Oracle que tratan las cadenas vacías como NULL). Las transferencias del mismo dialecto conservan el DDL nativo sin cambios.",
-     tableNameCasePreserve: "Conservar",
-     tableNameCaseLower: "Convertir a minúsculas",
-     tableNameCaseUpper: "Convertir a mayúsculas",
-```
-
-**File**: `apps/desktop/src/i18n/locales/fr.ts` (modified, +2/-0)
-```diff
-@@ -8769,6 +8769,8 @@ export default withEnglishFallback({
-     targetTableNameCase: "Casse des noms de tables cibles",
-     targetColumnNameCase: "Casse des noms de colonnes cibles",
-     quoteTargetColumnNames: "Mettre les noms de colonnes cibles entre guillemets",
-+    stripNotNull: "Supprimer les contraintes NOT NULL",
-+    stripNotNullHint: "Uniquement pour la création de tables entre dialectes différents : omet les contraintes NOT NULL sur les colonnes hors clé primaire (par exemple pour Oracle qui traite les chaînes vides comme NULL). Les transferts du même dialecte conservent le DDL natif intact.",
-     tableNameCasePreserve: "Conserver",
-     tableNameCaseLower: "Minuscules",
-     tableNameCaseUpper: "Majuscules",
-```
-
 ---
 
-### Incident Patch 2: `bfc656ec` (2026-12-14)
-**Commit Message**: fix(sqlserver): preserve TOP ordering for unprojected sort keys (#17047)
+### Incident Patch 2: `aeafa211` (2026-12-16)
+**Commit Message**: fix(editor): restore completion after FROM and WHERE spaces (#17229)
 
-Keep unmappable ORDER BY expressions in their original query scope and use bounded pagination when needed. Cover SQL Server first and later pages and reuse the verified PostgreSQL Docker fixture pool in CI.
+* fix(editor): restore completion after FROM and WHERE spaces
 
-Closes #17046
+* fix(editor): use supported array access for clause completion
 
-**File**: `crates/dbx-driver-postgres/src/postgres.rs` (modified, +20/-29)
+**File**: `apps/desktop/src/components/editor/QueryEditor.vue` (modified, +3/-2)
 ```diff
-@@ -14686,19 +14686,18 @@ cat >&3"#,
-             .unwrap_or(false)
-     }
- 
--    async fn start_docker_postgres() -> Option<DockerPostgres> {
-+    async fn start_docker_postgres() -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image("postgres:16-alpine", &[]).await
-     }
- 
-     #[tokio::test]
-     async fn postgres_temporal_values_follow_server_timezone_and_preserve_grid_write_text() {
--        let Some(container) =
-+        let Some((container, pool)) =
-             start_docker_postgres_image_with_postgres_args("postgres:16-alpine", &[], &["-c", "timezone=Etc/GMT-12"])
-                 .await
-         else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
-         let client = pool.get().await.expect("checkout postgres");
- 
-         let timezone: String = client.query_one("SHOW timezone", &[]).await.unwrap().get(0);
-@@ -14734,19 +14733,19 @@ cat >&3"#,
- 
-     // PostgreSQL 9.3 (pre-pg_sequence/pg_sequence_last_value) only ships an
-     // amd64 image, so Apple Silicon hosts need explicit emulation.
--    async fn start_docker_postgres_9_3() -> Option<DockerPostgres> {
-+    async fn start_docker_postgres_9_3() -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image("postgres:9.3", &["--platform", "linux/amd64"]).await
-     }
- 
--    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<DockerPostgres> {
-+    async fn start_docker_postgres_image(image: &str, extra_args: &[&str]) -> Option<(DockerPostgres, Pool)> {
-         start_docker_postgres_image_with_postgres_args(image, extra_args, &[]).await
-     }
- 
-     async fn start_docker_postgres_image_with_postgres_args(
-         image: &str,
-         extra_args: &[&str],
-         postgres_args: &[&str],
--    ) -> Option<DockerPostgres> {
-+    ) -> Option<(DockerPostgres, Pool)> {
-         if !docker_ready() {
-             eprintln!("skipping docker-backed postgres test because Docker is unavailable");
-             return None;
-@@ -14812,11 +14811,10 @@ cat >&3"#,
-                 tokio::time::sleep(Duration::from_millis(500)).await;
-                 continue;
+@@ -2752,9 +2752,10 @@ const codeMirrorLifecycle = useQueryEditorCodeMirror({
+                   insertedText += inserted.toString();
+                   removedText += update.startState.doc.sliceString(fromA, toA);
+                 });
+-                // Recasing a keyword replaces the whole word, but the user only typed a space.
++                // The recase transaction replaces a word even though the user typed only Space.
+                 const recasedOnSpace = update.transactions.every((tr) => !tr.docChanged || tr.annotation(keywordRecasedOnSpace));
+-                scheduleDeferredCompletionTrigger(update.view, recasedOnSpace ? " " : insertedText, removedText);
++                const confirmedSqlServerKeyword = recasedOnSpace && props.databaseType === "sqlserver" && settingsStore.editorSettings.sqlServerSpaceConfirmsCompletion;
++                scheduleDeferredCompletionTrigger(update.view, recasedOnSpace ? " " : insertedText, removedText, confirmedSqlServerKeyword);
+               }
              }
--            match connect(&container.url(), Duration::from_secs(2)).await {
--                Ok(pool) => {
--                    drop(pool);
--                    return Some(container);
--                }
-+            // Hand the verified connection to the test. Dropping a disposable
-+            // probe and immediately reopening the Docker relay can hit 57P03.
-+            match connect(&container.url(), Duration::from_secs(5)).await {
-+                Ok(pool) => return Some((container, pool)),
-                 Err(_) if Instant::now() < deadline => tokio::time::sleep(Duration::from_millis(500)).await,
-                 Err(error) => {
-                     let _ = Command::new("docker").args(["logs", "--tail", "30", &container.name]).status();
-@@ -14833,10 +14831,9 @@ cat >&3"#,
-         // the grid used to write `"etl"."t_df_batch"` and fail with 42P01 (#14330).
-         // The lookup must recover the stored spelling and report it, because the
-         // frontend then targets it for every generated UPDATE/DELETE.
--        let Some(container) = start_docker_postgres().await else {
-+        let Some((_container, pool)) = start_docker_postgres().await else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
-         execute_query(&pool, "CREATE SCHEMA \"ETL\"").await.expect("create schema");
-         execute_query(
-             &pool,
-@@ -14856,10 +14853,9 @@ cat >&3"#,
- 
-     #[tokio::test]
-     async fn postgres_dml_returning_preserves_result_rows() {
--        let Some(container) = start_docker_postgres().await else {
-+        let Some((_container, pool)) = start_docker_postgres().await else {
-             return;
-         };
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres");
- 
-         execute_query(&pool, "CREATE TABLE dml_returning (id integer PRIMARY KEY, name text NOT NULL)")
-             .await
-@@ -17736,11 +17732,10 @@ cat >&3"#,
- 
-     #[tokio::test]
-     async fn list_sequences_falls_back_on_postgres_9_without_pg_sequence_catalog() {
--        let Some(container) = start_docker_postgres_9_3().await else {
-+        let Some((_container, pool)) = start_docker_postgres_9_3().await else {
-             return;
-         };
- 
--        let pool = connect(&container.url(), Duration::from_secs(5)).await.expect("connect postgres 9.3");
-         execute_query(&pool, "CREATE SEQUENCE demo_seq START 5").await.expect("create sequence");
-         execute_query(&pool, "SELECT nextval('demo_seq')").await.expect("advance sequence");
- 
-@@ -17758,11 +17753,12 @@ cat >&3"#,
-     /// object list must still load instead of returning a catalog error (#15965).
-     #[tokio::test]
-     async fn list_objects_works_on_p
+             if (update.transactions.some((tr) => tr.isUserEvent("input.paste"))) {
 ```
 
-**File**: `crates/dbx-driver-sqlserver/tests/live_sqlserver_top_pagination.rs` (added, +77/-0)
+**File**: `apps/desktop/src/components/editor/useQueryEditorCompletion.ts` (modified, +7/-2)
 ```diff
-@@ -0,0 +1,77 @@
-+use dbx_driver_sqlserver as sqlserver;
-+use dbx_sql_data::models::connection::DatabaseType;
-+use dbx_sql_data::query_result_sql::{build_paginated_query_sql, PaginatedQuerySqlOptions};
-+use std::time::Duration;
-+
-+async fn connect_sqlserver() -> sqlserver::SqlServerClient {
-+    let host = std::env::var("DBX_TEST_SQLSERVER_HOST").expect("DBX_TEST_SQLSERVER_HOST");
-+    let port = std::env::var("DBX_TEST_SQLSERVER_PORT").ok().and_then(|value| value.parse().ok()).unwrap_or(1433);
-+    let user = std::env::var("DBX_TEST_SQLSERVER_USER").unwrap_or_else(|_| "sa".to_string());
-+    let password = std::env::var("DBX_TEST_SQLSERVER_PASSWORD").expect("DBX_TEST_SQLSERVER_PASSWORD");
-+    let database = std::env::var("DBX_TEST_SQLSERVER_DATABASE").unwrap_or_else(|_| "master".to_string());
-+    sqlserver::connect_with_port_explicit(
-+        &host,
-+        port,
-+        true,
-+        &user,
-+        &password,
-+        Some(&database),
-+        None,
-+        Duration::from_secs(15),
-+    )
-+    .await
-+    .expect("connect to SQL Server")
-+}
-+
-+#[tokio::test]
-+#[ignore = "requires DBX_TEST_SQLSERVER_HOST and DBX_TEST_SQLSERVER_PASSWORD"]
-+async fn sqlserver_top_preserves_order_by_unprojected_column_across_pages() {
-+    let mut client = connect_sqlserver().await;
-+    sqlserver::execute_simple_batch_with_max_rows(
-+        &mut client,
-+        "CREATE TABLE #game_configs (id INT PRIMARY KEY, game_id INT, config VARCHAR(8), updated_at DATETIME);
-+         INSERT INTO #game_configs
-+         SELECT n, n, 'sample', DATEADD(day, n, '20260101')
-+         FROM (VALUES (1),(2),(3),(4),(5),(6),(7),(8),(9),(10),(11),(12)) AS t(n);",
-+        None,
-+    )
-+    .await
-+    .expect("create session-local pagination fixture");
-+
-+    for (cols, order) in [
-+        ("game_id, config", "updated_at DESC"),
-+        ("game_id, config, [id] AS [__DBX_PK_0]", "updated_at DESC"),
-+        ("game_id, config, updated_at", "updated_at DESC"),
-+        ("game_id, config", "DATEADD(day, 1, updated_at) DESC, game_id"),
-+        ("game_id, config", "updated_at ASC"),
-+    ] {
-+        let sql = format!("SELECT TOP 10 {cols} FROM #game_configs ORDER BY {order}");
-+        let baseline = sqlserver::execute_query(&mut client, &sql).await.expect("run original TOP");
-+        assert_eq!(baseline.rows.len(), 10);
-+
-+        for (limit, offset) in [(100, 0), (4, 0), (4, 4), (4, 8), (4, 12)] {
-+            let page = build_paginated_query_sql(PaginatedQuerySqlOptions {
-+                original_sql: sql.clone(),
-+                database_type: Some(DatabaseType::SqlServer),
-+                limit,
-+                offset,
-+            })
-+            .sql
-+            .expect("build page");
-+            let results =
-+                sqlserver::execute_batch_with_max_rows(&mut client, &page, Some(limit)).await.expect("execute page");
-+            let result = results.first().expect("page result");
-+            // Mapped later pages can carry an internal ROW_NUMBER column.
-+            let width = baseline.columns.len();
-+            assert_eq!(result.columns[..width], baseline.columns, "{page}");
-+            let rows = result.rows.iter().map(|row| &row[..width]).collect::<Vec<_>>();
-+            let expected = baseline.rows.iter().skip(offset).take(limit).map(|row| &row[..]).collect::<Vec<_>>();
-+            assert_eq!(rows, expected, "{page}");
-+
-+            if limit == 4 && offset == 0 {
-+                let follow_up = sqlserver::execute_query(&mut client, "SELECT id FROM #game_configs").await.unwrap();
-+                assert_eq!(follow_up.rows.len(), 12, "ROWCOUNT leaked after {page}");
-+            }
-+        }
-+    }
-+}
-```
-
-**File**: `crates/dbx-sql-data/src/query_result_sql.rs` (modified, +54/-40)
-```diff
-@@ -1316,12 +1316,14 @@ pub fn sqlserver_result_offset(sql: &str) -> usize {
- }
+@@ -341,6 +341,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
  
- fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset: usize) -> String {
--    // Prefer the user's own trailing ORDER BY so wrapping the query in a
--    // derived table does not silently override their requested ordering.
--    // Fall back to the first projection column when it cannot be mapped to
--    // the derived table's output columns (existing behavior).
--    let row_number_order = sql_server_derived_pagination_order(statement)
--        .unwrap_or_else(|| format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
-+    let Some(row_number_order) = sql_server_derived_pagination_order(statement) else {
-+        // Reordering TOP rows by a different column also changes which rows land on each page.
-+        // Keep ORDER BY in its original scope and let the driver skip earlier rows.
-+        if offset == 0 && top_level_top_row_count(statement).is_some_and(|rows| rows <= limit) {
-+            return statement.to_string();
-+        }
-+        return add_sql_server_rowcount_pagination(statement, limit, offset);
-+    };
-     if offset == 0 {
-         let derived_statement = statement_for_sql_suffix(statement);
-         return format!("SELECT TOP ({limit}) * FROM ({derived_statement}) [dbx_page] {row_number_order};");
-@@ -1334,11 +1336,8 @@ fn add_sql_server_existing_top_pagination(statement: &str, limit: usize, offset:
-     )
- }
+   let activeCompletionOrigin: SqlCompletionTriggerOrigin | null = null;
+   let whitespaceOnlyInputDoc: Text | null = null;
++  let confirmedKeywordDoc: Text | null = null;
  
--/// Reuses the user's trailing ORDER BY as the pagination sort key when every
--/// expression can be expressed against the derived table's output columns.
--/// Returns None when the statement has no ORDER BY, cannot be parsed, or any
--/// sort expression is not an output column or ordinal, so callers keep their
--/// existing deterministic fallback ordering.
-+/// Use a default key only for unordered TOP queries. None means the wrapper
-+/// cannot reproduce the requested order against the derived table's columns.
- fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
-     let dialect = MsSqlDialect {};
-     let Ok(statements) = Parser::parse_sql(&dialect, statement) else {
-@@ -1350,10 +1349,13 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
-     let SetExpr::Select(select) = query.body.as_ref() else {
-         return None;
-     };
--    let OrderByKind::Expressions(order_by_exprs) = &query.order_by.as_ref()?.kind else {
-+    let Some(order_by) = &query.order_by else {
-+        return Some(format!("ORDER BY {}", sql_server_default_pagination_order(statement)));
-+    };
-+    let OrderByKind::Expressions(order_by_exprs) = &order_by.kind else {
-         return None;
-     };
--    if order_by_exprs.is_empty() || !sql_server_derived_table_projection_safe(statement) {
-+    if order_by_exprs.is_empty() {
-         return None;
-     }
+   function markTypedCompletionActivation() {
+     typedCompletionActivationUntil = Date.now() + 500;
+@@ -921,7 +922,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+       activeCompletionOrigin = originForSqlCompletionProvider(activeCompletionOrigin, context.explicit);
+       const origin = activeCompletionOrigin;
+       const whitespaceOnlyInput = whitespaceOnlyInputDoc === currentState.doc;
+-      if (origin !== "explicit" && (settingsStore.editorSettings.completionTriggerMode === "manual" || isSqlIndentation(currentState.doc, position))) return null;
++      if (origin !== "explicit" && (settingsStore.editorSettings.completionTriggerMode === "manual" || confirmedKeywordDoc === currentState.doc || isSqlIndentation(currentState.doc, position))) return null;
+       if (origin !== "explicit" && whitespaceOnlyInput && settingsStore.editorSettings.completionTriggerMode === "require-prefix") return null;
+       if (origin !== "explicit" && whitespaceOnlyInput && !sqlWhitespaceCompletionContext(fullDoc, position, sqlCompletionDialectOptions())) return null;
+       const analysis = await getEditorSqlCompletionAnalysis(fullDoc, position, currentState);
+@@ -1216,10 +1217,13 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+     deferredCompletionTriggerTimer = null;
+   }
  
-@@ -1380,7 +1382,7 @@ fn sql_server_derived_pagination_order(statement: &str) -> Option<String> {
- /// identifiers already unquoted by the parser) or positional ordinals mapped
- /// to their corresponding output column.
- /// Anything else (functions, unprojected columns, ...) cannot be referenced
--/// from the wrapper and makes the caller fall back to its default ordering.
-+/// from the wrapper.
- fn sql_server_order_expr_output_column(
-     expr: &Expr,
-     output_columns: &[&str],
-@@ -4664,35 +4666,47 @@ mod tests {
-     }
- 
-     #[test]
--    fn paginates_sqlserver_top_clause_falling_back_for_out_of_range_ordinal() {
--        let sql = "SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC";
--        let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
--            original_sql: sql.to_string(),
--            database_type: Some(DatabaseType::SqlServer),
--            limit: 100,
--            offset: 100,
--        });
--        assert!(result.ok);
--        assert_eq!(
--            result.sql.unwrap(),
--            "SELECT * FROM (SELECT dbx_page_source.*, ROW_NUMBER() OVER (ORDER BY [ID]) AS [__dbx_row_num] FROM (SELECT top 100 [ID], [Name] FROM [dbo].[_WorkList] ORDER BY 3 DESC) dbx_page_source) dbx_page WHERE [__dbx_row_num] > 100 AND [__dbx_row_num] <= 200 ORDER BY [__dbx_row_num];"
--        );
-+    fn sqlserver_top_keeps_unprojected_order_when_first_page_fits() {
-+        for sql in [
-+            "SELECT TOP 10 game_id, config FROM game_configs ORDER BY updated_at DESC",
-+            "SELECT TOP (10) game_id, config, [id] AS [__DBX_PK_0] FROM #game_configs ORDER BY updated_at DESC",
-+            "SELECT TOP 100 [ID] FROM [dbo].[_WorkList] ORDER BY [SerialNumber]",
-+        ] {
-+            let result = build_paginated_query_sql(PaginatedQuerySqlOptions {
-+                original_sql: sql.to_string(),
-+                database_type: Some(DatabaseType::SqlServer),
-+                limit: 100,
-+                offset: 0,
-+            });
-+            assert_eq!(result.sql.as_deref(), Some(sql));
-+        }
-     }
- 
-     #[test]
--    fn paginates_existing_sqlser
-```
-
----
-
-### Incident Patch 3: `bdb8072d` (2026-12-14)
-**Commit Message**: fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (#17061)
-
-* fix(editor): avoid backtracking during SQL function highlighting
-
-* fix(editor): refresh function highlights when incremental parsing catches up
-
-**File**: `apps/desktop/src/lib/__tests__/editor/codemirrorSqlFunctionHighlight.spec.ts` (modified, +3/-1)
-```diff
-@@ -2,7 +2,7 @@
- 
- import * as langSql from "@codemirror/lang-sql";
- import { sql } from "@codemirror/lang-sql";
--import { syntaxTree } from "@codemirror/language";
-+import { forceParsing, syntaxTree } from "@codemirror/language";
- import { EditorState } from "@codemirror/state";
- import { Decoration, EditorView, ViewPlugin } from "@codemirror/view";
- import { afterEach, describe, expect, it } from "vitest";
-@@ -31,6 +31,8 @@ function mount(doc: string, theme?: import("@codemirror/state").Extension) {
- }
- 
- function decoratedTexts(editor: EditorView): string[] {
-+  // Under CI load the initial parse can yield before reaching the second call.
-+  expect(forceParsing(editor, editor.state.doc.length, 1000)).toBe(true);
-   return Array.from(editor.dom.querySelectorAll(`.${SQL_FUNCTION_NAME_CLASS}`)).map((node) => node.textContent ?? "");
- }
- 
-```
-
-**File**: `apps/desktop/src/lib/__tests__/editor/sqlFunctionNames.spec.ts` (modified, +6/-0)
-```diff
-@@ -13,6 +13,12 @@ function functionNames(doc: string, databaseType: TestDatabaseType = "oracle"):
- }
- 
- describe("sqlFunctionNameRanges", () => {
-+  it("handles deep indentation before punctuation and comments between names", () => {
-+    const indent = " ".repeat(64);
-+    expect(functionNames(`SELECT type\n${indent}, upper(col) FROM t`, "mysql")).toEqual(["upper"]);
-+    expect(functionNames(`INSERT INTO /* target */ -- table\n${indent}t (a) VALUES (1)`, "mysql")).toEqual([]);
-+  });
-+
-   it("recovers function calls that lang-sql tags as keywords or identifiers", () => {
-     // #16791: `count`/`cast` are Keyword tokens (so they took the keyword colour) and
-     // `nvl`/`upper` are Identifier tokens (so they took the field colour). The grammar
-```
-
-**File**: `apps/desktop/src/lib/editor/codemirrorSqlFunctionHighlight.ts` (modified, +23/-3)
-```diff
-@@ -163,7 +163,27 @@ const NON_FUNCTION_PAREN_WORDS = new Set([
- const TABLE_POSITION_PRECEDING_WORDS = new Set(["alter", "apply", "create", "exists", "from", "function", "index", "insert", "into", "join", "key", "merge", "package", "procedure", "recursive", "references", "sequence", "synonym", "table", "trigger", "truncate", "type", "update", "view", "with"]);
- 
- /** What may sit between a name and the word that introduces it. */
--const ADJACENT_NAME_SEPARATION = /^(?:\s+|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*$/;
-+function isNameSeparator(text: string): boolean {
-+  // Scan once. Repeated whitespace groups backtrack exponentially when a
-+  // deeply indented line starts with punctuation before a function call.
-+  let pos = 0;
-+  while (pos < text.length) {
-+    if (/\s/.test(text[pos])) {
-+      pos++;
-+    } else if (text.startsWith("--", pos)) {
-+      const end = text.indexOf("\n", pos + 2);
-+      if (end < 0) return true;
-+      pos = end + 1;
-+    } else if (text.startsWith("/*", pos)) {
-+      const end = text.indexOf("*/", pos + 2);
-+      if (end < 0) return false;
-+      pos = end + 2;
-+    } else {
-+      return false;
-+    }
-+  }
-+  return true;
-+}
- 
- /** What may sit between two segments of a dotted name. */
- const DOTTED_NAME_SEPARATION = /^\s*\.\s*$/;
-@@ -181,7 +201,7 @@ function introducingWord(doc: Text, tokens: SqlNameToken[], index: number): stri
-   while (head > 0 && DOTTED_NAME_SEPARATION.test(doc.sliceString(tokens[head - 1].to, tokens[head].from))) head -= 1;
-   if (head === 0) return undefined;
-   const before = tokens[head - 1];
--  return ADJACENT_NAME_SEPARATION.test(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
-+  return isNameSeparator(doc.sliceString(before.to, tokens[head].from)) ? before.text : undefined;
- }
- 
- /** How far past a name to look for the opening parenthesis. */
-@@ -268,7 +288,7 @@ export function createSqlFunctionHighlight({ ViewPlugin, Decoration, syntaxTree
-         this.decorations = buildDecorations(view);
-       }
-       update(update: import("@codemirror/view").ViewUpdate) {
--        if (!update.docChanged && !update.viewportChanged) return;
-+        if (!update.docChanged && !update.viewportChanged && syntaxTree(update.startState) === syntaxTree(update.state)) return;
-         this.decorations = buildDecorations(update.view);
-       }
+-  function scheduleDeferredCompletionTrigger(currentView: EditorViewType, insertedText?: string, removedText = "") {
++  function scheduleDeferredCompletionTrigger(currentView: EditorViewType, insertedText?: string, removedText = "", confirmedKeyword = false) {
+     clearDeferredCompletionTrigger();
+     const version = deferredCompletionTriggerVersion;
+     const expectedDoc = currentView.state.doc;
++    // Recasing uses an input.type transaction, which also invokes CodeMirror's implicit provider.
++    confirmedKeywordDoc = confirmedKeyword ? expectedDoc : null;
++    if (confirmedKeyword) return;
+     const expectedSelection = currentView.state.selection;
+     const delay = settingsStore.editorSettings.completionAutoActivationDelayMs;
+     const mode = settingsStore.editorSettings.completionTriggerMode;
+@@ -2212,6 +2216,7 @@ export function useQueryEditorCompletion(options: QueryEditorCompletionOptions)
+     invalidateRequests() {
+       clearDeferredCompletionTrigger();
+       whitespaceOnlyInputDoc = null;
++      confirmedKeywordDoc = null;
+       completionEpoch++;
+       cancelEditorSqlCompletionAnalysis();
      },
 ```
 
+**File**: `apps/desktop/src/lib/__tests__/sql/sqlCompletion.context.spec.ts` (modified, +17/-0)
+```diff
+@@ -17,6 +17,23 @@ import { sqlCompletionContextFromSemantic } from "@/lib/sql/semantic/completion"
+ import { buildSqlSemanticModel } from "@/lib/sql/semantic/model";
+ import { originForSqlCompletionProvider, originForTypedSqlCompletionStart, shouldAllowSqlCompletionTrigger, type SqlCompletionTriggerFacts } from "@/lib/sql/sqlCompletionTriggerPolicy";
+ 
++describe("SQL clause whitespace completion", () => {
++  it.each([
++    ["SELECT * FROM  ", "from"],
++    ["WITH c AS (SELECT * FROM orders) SELECT * FROM ", "from"],
++    ["SELECT * FROM orders WHERE  ", "where"],
++    ["UPDATE orders SET id = 1 WHERE ", "where"],
++    ["DELETE FROM orders WHERE ", "where"],
++  ])("recognizes %j", (sql, context) => {
++    expect(sqlWhitespaceCompletionContext(sql, sql.length)).toBe(context);
++  });
++
++  it.each(["SELECT * FROM |orders", "SELECT * FROM orders WHERE |id = 1", "SELECT EXTRACT(YEAR FROM |)", "SELECT a IS DISTINCT FROM |", "SELECT * FROM t -- WHERE |", "SELECT 'FROM |'"])("ignores whitespace in %j", (markedSql) => {
++    const cursor = markedSql.indexOf("|");
++    expect(sqlWhitespaceCompletionContext(markedSql.replace("|", ""), cursor)).toBeNull();
++  });
++});
++
+ describe("SHOW CREATE TABLE completion", () => {
+   const tables = [{ name: "orders_2026", schema: "sales", type: "table" as const, comment: "Archived orders" }];
+   const metadata = { tables, schemas: ["sales"], columnsByTable: new Map() };
+```
+
+**File**: `apps/desktop/src/lib/sql/sqlCompletion.ts` (modified, +28/-15)
+```diff
+@@ -2503,16 +2503,10 @@ export function shouldAutoOpenSqlCompletion(sql: string, cursor: number, options
+ const WHITESPACE_PROJECTION_BOUNDARIES = new Set(["from", "where", "group", "order", "having", "limit", "union", "intersect", "except", "join", "on", "set", "values", "returning", "into", "window"]);
+ 
+ /**
+- * Whether a whitespace-only edit landed where the old editor auto-opened column
+- * completion: directly after `SELECT`/`DISTINCT`/`ALL` or a projection comma,
+- * and directly after `SET` or an assignment comma in an UPDATE statement.
+- *
+- * #15925 treats whitespace as layout, but a blanket rule also swallowed these
+- * positions (#16676). This is deliberately token-based and cheap: callers run it
+- * before the full semantic analysis so ordinary `WHERE `/indentation spaces stay
+- * free of schema work.
++ * SQL positions where a whitespace-only edit requests completion. Keep the
++ * check token-based so ordinary formatting spaces stay free of schema work.
+  */
+-export function sqlWhitespaceCompletionContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): "select-list" | "update-set" | "show-create-table" | null {
++export function sqlWhitespaceCompletionContext(sql: string, cursor: number, options: SqlSemanticBuildOptions = {}): "select-list" | "update-set" | "show-create-table" | "from" | "where" | null {
+   const safeCursor = Math.max(0, Math.min(cursor, sql.length));
+   if (!/\s/.test(sql[safeCursor - 1] ?? "")) return null;
+   if (isSqlIdentifierStart(sql[safeCursor]) || /[`"[]/.test(sql[safeCursor] ?? "")) return null;
+@@ -2536,18 +2530,20 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+     kind: "root" | "paren" | "case";
+     update: boolean;
+     select: boolean;
++    delete: boolean;
++    from: boolean;
+     set: boolean;
+     boundary: boolean;
+     last: SqlSemanticToken | null;
+   }
+-  const scopes: WhitespaceScope[] = [{ kind: "root", update: false, select: false, set: false, boundary: false, last: null }];
++  const scopes: WhitespaceScope[] = [{ kind: "root", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: null }];
+   let active = scopes[0]!;
+ 
+   for (let index = 0; index < tokens.length; index += 1) {
+     const token = tokens[index]!;
+     const normalized = token.normalized;
+     if (token.text === "(" || token.text === "\uFF08") {
+-      scopes.push({ kind: "paren", update: false, select: false, set: false, boundary: false, last: null });
++      scopes.push({ kind: "paren", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: null });
+       active = scopes[scopes.length - 1]!;
+       continue;
+     }
+@@ -2558,7 +2554,7 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+       continue;
+     }
+     if (normalized === "case") {
+-      scopes.push({ kind: "case", update: false, select: false, set: false, boundary: false, last: token });
++      scopes.push({ kind: "case", update: false, select: false, delete: false, from: false, set: false, boundary: false, last: token });
+       active = scopes[scopes.length - 1]!;
+       continue;
+     }
+@@ -2572,7 +2568,13 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+       active.last = token;
+       continue;
+     }
+-    if (normalized === "update") {
++    const clauseWord = token.kind === "word";
++    if (clauseWord && normalized === "from" && active.last?.normalized !== "distinct") {
++      active.from = true;
++      active.boundary = true;
++    } else if (clauseWord && normalized === "delete") {
++      active.delete = true;
++    } else if (normalized === "update") {
+       active.update = true;
+       active.boundary = false;
+     } else if (normalized === "select") {
+@@ -2589,15 +2591,26 @@ export function sqlWhitespaceCompletionContext(sql: string, cursor: number, opti
+     active.last = token;
+   }
+ 
+-  if (active.boundary) return null;
+   const last = active.last;
+   if (!last) return null;
+ 
++  const lastWord = last.kind === "word" ? last.normalized : "";
++  const previousWord = tokens[tokens.length - 2]?.normalized;
++  const afterFrom = lastWord === "from" && active.from && (active.select || active.delete || active.update) && previousWord !== "distinct";
++  const afterWhere = lastWord === "where" && ((active.from && (active.select || active.delete)) || active.update);
++  if (afterFrom || afterWhere) {
++    // A space inserted inside a gap before an existing token is a layout edit.
++    let next = safeCursor;
++    while (sql[next] === " " || sql[next] === "\t") next++;
++    if (isSqlIdentifierStart(sql[next]) || /[`"[]/.test(sql[next] ?? "")) return null;
++    return afterFrom ? "from" : "where";
++  }
++  if (active.boundary) return null;
++
+   if (active.update && active.set) {
+     if (last.normalized === "set" || last.text === ",") return "update-set";
+   }
+   if (active.select) {
+-    const lastWord = last.kind === "word" 
+```
+
+**File**: `packages/app-tests/sqlCompletion.test.ts` (modified, +6/-3)
+```diff
+@@ -2261,8 +2261,8 @@ test("auto-opens column completion after SELECT and UPDATE column-list keywords"
+   assert.equal(shouldAutoOpenSqlCompletion("SELECT ", "SELECT ".length), false);
+ });
+ 
+-test("whitespace completion context is limited to projection and SET column slots", () => {
+-  const cases: Array<[string, "select-list" | "update-set" | null]> = [
++test("whitespace completion context recognizes clause slots and skips layout edits", () => {
++  const cases: Array<[string, ReturnType<typeof sqlWhitespaceCompletionContext>]> = [
+     ["SELECT | FROM public.users", "select-list"],
+     ["SELECT DISTINCT | FROM public.users", "select-list"],
+     ["SELECT id, | FROM public.users", "select-list"],
+@@ -2272,7 +2272,10 @@ test("whitespace completion context is limited to projection and SET column slot
+     ["UPDATE public.users SET id = COALESCE(1, | WHERE id = 1", null],
+     ["SELECT (SELECT 1 WHERE|) FROM public.users", null],
+     ["SELECT CASE WHEN id = 1 AND | END FROM public.users", null],
+-    ["SELECT * FROM public.users WHERE |", null],
++    ["SELECT * FROM |", "from"],
++    ["SELECT * FROM public.users WHERE |", "where"],
++    ["SELECT * FROM |  public.users", null],
++    ["SELECT * FROM public.users WHERE |  id = 1", null],
+     ["UPDATE users SET id = (SELECT 1), label = COALESCE(1, | NULL)", null],
+     ["UPDATE users SET id = CASE WHEN id = 1 THEN 2 ELSE 3 END, | label = 'x'", "update-set"],
+     ["SELECT CASE WHEN id = 1 THEN 2 ELSE 3 END, | label FROM users", "select-list"],
+```
+
+---
+
+### Incident Patch 3: `a81a2227` (2026-12-16)
+**Commit Message**: perf(test): fold table-driven tests and drop non-core UI suites
+
+**File**: `.github/scripts/ci-workflow.test.mjs` (modified, +3/-3)
+```diff
+@@ -137,11 +137,11 @@ test("stable Rust, Agent and overall gates always inspect selected upstream resu
+   }
+ });
+ 
+-test("frontend tests use two shards on separate runners", () => {
++test("frontend tests use four shards on separate runners", () => {
+   const content = job("frontend-test");
+   assert.match(content, /fail-fast: false/);
+-  assert.match(content, /shard: \[1, 2\]/);
+-  assert.ok(content.includes("--shard=${{ matrix.shard }}/2"));
++  assert.match(content, /shard: \[1, 2, 3, 4\]/);
++  assert.ok(content.includes("--shard=${{ matrix.shard }}/4"));
+   assert.ok(content.includes("--reporter=github-actions"));
+   assert.ok(content.includes("ci-vitest-file-timing-reporter.mjs"));
+   assert.doesNotMatch(job("frontend-typecheck"), /vitest|oxfmt|oxlint/);
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +4/-4)
+```diff
+@@ -113,8 +113,8 @@ jobs:
+     strategy:
+       fail-fast: false
+       matrix:
+-        shard: [1, 2]
+-    name: frontend-test (${{ matrix.shard }}/2)
++        shard: [1, 2, 3, 4]
++    name: frontend-test (${{ matrix.shard }}/4)
+     steps:
+       - uses: actions/checkout@v7
+ 
+@@ -134,10 +134,10 @@ jobs:
+ 
+       - name: Run frontend test shard
+         env:
+-          VITEST_SHARD: ${{ matrix.shard }}/2
++          VITEST_SHARD: ${{ matrix.shard }}/4
+         run: >-
+           pnpm exec vitest run
+-          --shard=${{ matrix.shard }}/2
++          --shard=${{ matrix.shard }}/4
+           --reporter=default
+           --reporter=github-actions
+           --reporter=./.github/scripts/ci-vitest-file-timing-reporter.mjs
+```
+
+**File**: `apps/desktop/src/__tests__/StartupGate.spec.ts` (removed, +0/-214)
+```diff
+@@ -1,214 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, defineComponent, h, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-
+-const mocks = vi.hoisted(() => ({
+-  desktop: vi.fn(),
+-  appImported: vi.fn(),
+-  reloadLocale: vi.fn(),
+-  migrationStatus: vi.fn(),
+-  migrationStart: vi.fn(),
+-  migrationRetry: vi.fn(),
+-  migrationCleanupBackups: vi.fn(),
+-  loadWebCapabilities: vi.fn(),
+-}));
+-vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: mocks.desktop }));
+-vi.mock("@/lib/backend/api", () => mocks);
+-vi.mock("@/i18n", () => ({ loadSavedLocale: mocks.reloadLocale }));
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-
+-function deferred<T>() {
+-  let resolve!: (value: T) => void;
+-  let reject!: (error: Error) => void;
+-  const promise = new Promise<T>((resolvePromise, rejectPromise) => {
+-    resolve = resolvePromise;
+-    reject = rejectPromise;
+-  });
+-  return { promise, resolve, reject };
+-}
+-
+-const readyStatus = { state: "not_required", needsMigration: false, keyRecoveryRequired: false };
+-let businessReady: ReturnType<typeof deferred<void>>;
+-let mountedApp: App | undefined;
+-let root: HTMLDivElement;
+-
+-beforeEach(() => {
+-  vi.resetModules();
+-  vi.resetAllMocks();
+-  sessionStorage.clear();
+-  mocks.desktop.mockReturnValue(true);
+-  mocks.migrationStatus.mockResolvedValue(readyStatus);
+-  mocks.reloadLocale.mockResolvedValue(undefined);
+-  mocks.loadWebCapabilities.mockResolvedValue({ passwordViewerEnabled: true });
+-  businessReady = deferred<void>();
+-  root = document.createElement("div");
+-  document.body.append(root);
+-  vi.doMock("../App.vue", async () => {
+-    mocks.appImported();
+-    await businessReady.promise;
+-    return {
+-      __esModule: true,
+-      default: defineComponent({
+-        props: ["startupAuthentication"],
+-        setup: (props) => () => h("main", { "data-business-app": "" }, JSON.stringify(props.startupAuthentication ?? null)),
+-      }),
+-    };
+-  });
+-  vi.doMock("@/components/auth/LoginPage.vue", () => ({
+-    __esModule: true,
+-    default: defineComponent({
+-      props: ["setupMode"],
+-      emits: ["authenticated"],
+-      setup:
+-        (props, { emit }) =>
+-        () =>
+-          h("button", { "data-login": "", onClick: () => emit("authenticated") }, props.setupMode ? "setup" : "login"),
+-    }),
+-  }));
+-  vi.doMock("@/components/migration/SecurityMigrationWizard.vue", () => ({
+-    __esModule: true,
+-    default: defineComponent({
+-      props: ["store"],
+-      setup: (props) => () =>
+-        h(
+-          "button",
+-          {
+-            "data-migration": "",
+-            onClick: async () => {
+-              await props.store.start();
+-              props.store.enter();
+-            },
+-          },
+-          "migrate",
+-        ),
+-    }),
+-  }));
+-});
+-
+-afterEach(() => {
+-  mountedApp?.unmount();
+-  mountedApp = undefined;
+-  root.remove();
+-  vi.unstubAllGlobals();
+-  vi.restoreAllMocks();
+-});
+-
+-async function mountGate(localeReady?: Promise<void>) {
+-  const { default: Gate } = await import("../StartupGate.vue");
+-  mountedApp = createApp(Gate, { localeReady });
+-  mountedApp.config.errorHandler = vi.fn();
+-  mountedApp.mount(root);
+-}
+-
+-describe("startup boundary", () => {
+-  it("checks migration while the locale loads and keeps feedback until the app module resolves", async () => {
+-    const locale = deferred<void>();
+-    await mountGate(locale.promise);
+-    await vi.waitFor(() => expect(mocks.migrationStatus).toHaveBeenCalledTimes(1));
+-    expect(mocks.appImported).not.toHaveBeenCalled();
+-    expect(root.querySelector("[data-startup-loading]")).not.toBeNull();
+-    locale.resolve();
+-    await vi.waitFor(() => expect(mocks.appImported).toHaveBeenCalledTimes(1));
+-    expect(root.querySelector("[data-startup-loading]")).not.toBeNull();
+-    expect(root.querySelector("main")).toBeNull();
+-    businessReady.resolve();
+-    await vi.waitFor(() => expect(root.querySelector("[data-business-app]")).not.toBeNull());
+-    expect(root.querySelector("[data-startup-loading]")).toBeNull();
+-  });
+-
+-  it("passes the checked Web authentication state without an extra request", async () => {
+-    mocks.desktop.mockReturnValue(false);
+-    const authentication = { required: true, authenticated: true, setup_required: false };
+-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => authentication });
+-    vi.stubGlobal("fetch", fetchMock);
+-    businessReady.resolve();
+-    await mountGate();
+-    await vi.waitFor(() => expect(root.querySelector("main")).not.toBeNull());
+-    expect(JSON.parse(root.querySelector("main")!.textContent!)).toEqual(authentication);
+-    expect(fetchMock).toHaveBeenCalledTimes(1);
+-  });
+-
+-  it.each([false, true])("does not inspect protected data until login/setup completes (setup=%s)", async (setup) => {
+-    mocks.desktop.mockReturnValue(false);
+-    const fetchMock = v
+```
+
+**File**: `apps/desktop/src/__tests__/startupInputGuard.spec.ts` (removed, +0/-32)
+```diff
+@@ -1,32 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { readFileSync } from "node:fs";
+-import { resolve } from "node:path";
+-import { describe, expect, it } from "vitest";
+-
+-const indexSource = readFileSync(resolve(process.cwd(), "apps/desktop/index.html"), "utf8");
+-
+-function installStartupInputGuard() {
+-  const script = indexSource.match(/<script data-dbx-startup-input-guard>([\s\S]*?)<\/script>/)?.[1];
+-  if (!script) throw new Error("Startup input guard script not found");
+-  new Function(script)();
+-}
+-
+-describe("startup input guard", () => {
+-  it("prevents Escape until the app is mounted", () => {
+-    installStartupInputGuard();
+-
+-    const startupEscape = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
+-    const regularKey = new KeyboardEvent("keydown", { key: "a", cancelable: true });
+-    window.dispatchEvent(startupEscape);
+-    window.dispatchEvent(regularKey);
+-
+-    expect(startupEscape.defaultPrevented).toBe(true);
+-    expect(regularKey.defaultPrevented).toBe(false);
+-
+-    window.dispatchEvent(new Event("dbx:startup-ready"));
+-    const readyEscape = new KeyboardEvent("keydown", { key: "Escape", cancelable: true });
+-    window.dispatchEvent(readyEscape);
+-    expect(readyEscape.defaultPrevented).toBe(false);
+-  });
+-});
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/MySqlDashboard.spec.ts` (removed, +0/-160)
+```diff
+@@ -1,160 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import { GLOBAL_STATUS_SQL, GLOBAL_VARIABLES_SQL } from "@/lib/database/mysqlServerStatus";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/composables/useVerticalOverlayScrollbar", async () => {
+-  const { ref } = await import("vue");
+-  return {
+-    useVerticalOverlayScrollbar: () => ({
+-      hasOverflow: ref(false),
+-      isScrolling: ref(false),
+-      isDragging: ref(false),
+-      thumbStyle: ref({}),
+-      onScroll: vi.fn(),
+-      onTrackPointerDown: vi.fn(),
+-      onThumbPointerDown: vi.fn(),
+-    }),
+-  };
+-});
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, ArrowDownUp: Icon, ChevronRight: Icon, Clock: Icon, Database: Icon, Gauge: Icon, Loader2: Icon, RefreshCcw: Icon, Search: Icon, Timer: Icon, TriangleAlert: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/common/MetricCard.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/chart/MetricLineChart.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import MySqlDashboard from "@/components/admin/MySqlDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset().mockImplementation(async (_connectionId: string, _database: string, sql: string) => ({
+-    columns: ["Variable_name", "Value"],
+-    rows: sql === GLOBAL_STATUS_SQL ? [["Queries", "10"]] : [["version", "8.0.11"]],
+-    affected_rows: 0,
+-    execution_time_ms: 0,
+-  }));
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-function mountDashboard() {
+-  app = createApp(MySqlDashboard, { connectionId: "mysql-1", clientSessionId: "tab-dashboard" });
+-  app.mount(root!);
+-}
+-
+-describe("MySqlDashboard session affinity", () => {
+-  it("uses the dashboard tab session for status and variable polling", async () => {
+-    mocks.config.value = { id: "mysql-1", name: "MySQL", db_type: "mysql" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(mocks.ensureConnected).toHaveBeenCalledWith("mysql-1", { skipIfClosedByUser: true });
+-    expect(mocks.executeQuery).toHaveBeenNthCalledWith(1, "mysql-1", "", GLOBAL_STATUS_SQL, undefined, undefined, { maxRows: 2000, clientSessionId: "tab-dashboard" });
+-    expect(mocks.executeQuery).toHaveBeenNthCalledWith(2, "mysql-1", "", GLOBAL_VARIABLES_SQL, undefined, undefined, { maxRows: 2000, clientSessionId: "tab-dashboard" });
+-    expect(mocks.executeQuery).toHaveBeenCalledTimes(2);
+-  });
+-});
+-
+-describe("MySqlDashboard server identity", () => {
+-  it("shows the connection name, MySQL badge and product icon in the header", async () => {
+-    mocks.config.value = { id: "mysql-1", name: "prod-mysql", db_type: "mysql" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-  
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/PostgresDashboard.spec.ts` (removed, +0/-165)
+```diff
+@@ -1,165 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import { PG_STATUS_SQL, PG_VARIABLES_SQL } from "@/lib/database/postgresServerStatus";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/composables/useVerticalOverlayScrollbar", async () => {
+-  const { ref } = await import("vue");
+-  return {
+-    useVerticalOverlayScrollbar: () => ({
+-      hasOverflow: ref(false),
+-      isScrolling: ref(false),
+-      isDragging: ref(false),
+-      thumbStyle: ref({}),
+-      onScroll: vi.fn(),
+-      onTrackPointerDown: vi.fn(),
+-      onThumbPointerDown: vi.fn(),
+-    }),
+-  };
+-});
+-vi.mock("@/lib/tabs/tabUiState", () => ({ useTabUiState: () => ({ initialState: {}, track: vi.fn() }) }));
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, ArrowDownUp: Icon, Clock: Icon, Database: Icon, Gauge: Icon, Loader2: Icon, RefreshCcw: Icon, Timer: Icon, TriangleAlert: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/common/MetricCard.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/chart/MetricLineChart.vue", async () => ({ default: await passthroughComponent() }));
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import PostgresDashboard from "@/components/admin/PostgresDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-const STATUS_RESULT = {
+-  columns: ["connections", "active_connections", "idle_connections", "xact_commit", "xact_rollback", "deadlocks", "temp_files", "uptime_seconds", "blks_hit", "blks_read", "wal_bytes"],
+-  rows: [["5", "1", "4", "100", "2", "0", "3", "1000", "5000", "10", "2048"]],
+-  affected_rows: 0,
+-  execution_time_ms: 0,
+-};
+-
+-function variablesResult(version: string) {
+-  return {
+-    columns: ["max_connections", "version"],
+-    rows: [["100", version]],
+-    affected_rows: 0,
+-    execution_time_ms: 0,
+-  };
+-}
+-
+-function mockQueries(version: string) {
+-  // Both the postgres (server_version) and openGauss/KingbaseES (version())
+-  // drivers select their variables via `current_setting`/`version()`; the
+-  // status SQL always starts with a WITH clause.
+-  mocks.executeQuery.mockImplementation(async (_connectionId: string, _database: string, sql: string) => (sql === PG_STATUS_SQL || sql.startsWith("WITH") ? STATUS_RESULT : variablesResult(version)));
+-}
+-
+-function mountDashboard() {
+-  app = createApp(PostgresDashboard, { connectionId: "pg-1" });
+-  app.mount(root!);
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset();
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-describe("PostgresDashboard server identity", () => {
+-  it("shows the connection name, PostgreSQL badge and product icon in the header", async () => {
+-    mockQueries("16.4");
+-    mocks.config.value = { id: "pg-1", name: "pg-prod", db_type: "postgres" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.te
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/ProcessListPanel.spec.ts` (removed, +0/-1354)
+```diff
+@@ -1,1354 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, defineComponent, h, nextTick, reactive, type App, type Component } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-import zhCN from "@/i18n/locales/zh-CN";
+-import { PG_PROCESS_LIST_SQL } from "@/lib/database/postgresProcessList";
+-import { XUGU_OWN_SESSION_SQL, XUGU_TRANSACTION_LIST_SQL } from "@/lib/database/xuguProcessList";
+-import { buildOceanbaseSessionListSql, OCEANBASE_OWN_SESSION_SQL, buildOracleOwnSessionSql, buildOracleSessionListSql, ORACLE_SESSION_VERSION_SQL } from "@/lib/database/oracleSessionManagement";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  executeMulti: vi.fn(),
+-  closeClientConnectionSession: vi.fn(),
+-  cancelQuery: vi.fn(),
+-  readLargeValueChunk: vi.fn(),
+-  diagnosticGate: null as null | (() => Promise<void>),
+-  contextGuard: vi.fn(),
+-  contextGuardGate: null as null | (() => Promise<void>),
+-  toast: vi.fn(),
+-  oceanbaseRows: [] as unknown[][],
+-  oceanbaseTerminated: false,
+-  oceanbaseKeepTerminatedRow: false,
+-  oceanbaseListFailure: "",
+-  oceanbaseListTruncated: false,
+-  oceanbaseLockFailure: "",
+-  oceanbaseLockRows: [] as unknown[][],
+-  oceanbaseLockTruncated: false,
+-  oceanbaseLockGate: null as null | (() => Promise<void>),
+-  oceanbaseTerminateFailure: "",
+-  oceanbaseTargetChanged: false,
+-  oracleVersionValue: "19.0.0.0.0",
+-  oracleVersionFailure: "",
+-  oracleVersionGate: null as null | (() => Promise<void>),
+-  oracleListFailure: "",
+-  oracleTargetChanged: false,
+-  oracleTargetMissing: false,
+-  localeMessages: null as Record<string, unknown> | null,
+-  executionErrorSql: "",
+-}));
+-
+-// Flipped by the driver mock to simulate engines without a terminate statement.
+-const driverState = vi.hoisted(() => ({ stripTerminate: false }));
+-
+-function passthrough(tag: string): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => h(tag, attrs, slots.default?.());
+-    },
+-  });
+-}
+-
+-function modelInput(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs }) {
+-      return () =>
+-        h("input", {
+-          ...attrs,
+-          value: attrs.modelValue as string,
+-          onInput: (event: Event) => (attrs["onUpdate:modelValue"] as ((value: string) => void) | undefined)?.((event.target as HTMLInputElement).value),
+-        });
+-    },
+-  });
+-}
+-
+-function modelDialog(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => (attrs.open ? h("div", attrs, slots.default?.()) : null);
+-    },
+-  });
+-}
+-
+-/** Dialog body mock carrying a marker so dialog-only buttons can be told apart from grid buttons. */
+-function dialogSurface(): Component {
+-  return defineComponent({
+-    inheritAttrs: false,
+-    setup(_, { attrs, slots }) {
+-      return () => h("div", { ...attrs, "data-dialog": "" }, slots.default?.());
+-    },
+-  });
+-}
+-
+-vi.mock("vue-i18n", async (importOriginal) => ({
+-  ...(await importOriginal<typeof import("vue-i18n")>()),
+-  useI18n: () => ({
+-    t: (key: string, values?: Record<string, unknown>) => {
+-      const message = mocks.localeMessages?.[key.split(".")[0]!] as Record<string, unknown> | undefined;
+-      const resolved = key
+-        .split(".")
+-        .slice(1)
+-        .reduce<unknown>((current, part) => (current && typeof current === "object" ? (current as Record<string, unknown>)[part] : undefined), message);
+-      if (typeof resolved !== "string") return values === undefined ? key : `${key}:${Object.values(values).join(",")}`;
+-      return Object.entries(values ?? {}).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), resolved);
+-    },
+-  }),
+-}));
+-vi.mock("@lucide/vue", () => {
+-  const Icon = passthrough("span");
+-  return { Activity: Icon, AlertTriangle: Icon, ArrowDown: Icon, ArrowUp: Icon, Ban: Icon, Copy: Icon, Loader2: Icon, PlugZap: Icon, RefreshCcw: Icon, Search: Icon, AlertCircle: Icon, Braces: Icon, Check: Icon, Download: Icon, GitBranch: Icon, Table2: Icon, FileText: Icon, Workflow: Icon };
+-});
+-vi.mock("@/components/ui/button", () => ({ Button: passthrough("button") }));
+-vi.mock("@/components/ui/badge", () => ({ Badge: passthrough("span") }));
+-vi.mock("@/components/ui/input", () => ({ Input: modelInput() }));
+-vi.mock("@/components/ui/dialog", () => ({
+-  Dialog: modelDialog(),
+-  DialogContent: dialogSurface(),
+-  DialogFooter: passthrough("div"),
+-  DialogHeader: passthrough("div"),
+-  DialogTitle: passthrough("div"),
+-}));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({ ensureConnected: mocks.ensureConnected }),
+-}));
+-vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.ex
+```
+
+**File**: `apps/desktop/src/components/admin/__tests__/XuguServerDashboard.spec.ts` (removed, +0/-127)
+```diff
+@@ -1,127 +0,0 @@
+-// @vitest-environment happy-dom
+-
+-import { createApp, nextTick, type App } from "vue";
+-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import type { ConnectionConfig } from "@/types/database";
+-
+-const mocks = vi.hoisted(() => ({
+-  ensureConnected: vi.fn(),
+-  executeQuery: vi.fn(),
+-  config: { value: null as ConnectionConfig | null },
+-}));
+-
+-vi.mock("vue-i18n", () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+-vi.mock("@/stores/connectionStore", () => ({
+-  useConnectionStore: () => ({
+-    ensureConnected: mocks.ensureConnected,
+-    getConfig: () => mocks.config.value,
+-  }),
+-}));
+-vi.mock("@/lib/backend/api", () => ({ executeQuery: mocks.executeQuery }));
+-vi.mock("@/lib/tabs/tabUiState", () => ({ useTabUiState: () => ({ initialState: {}, track: vi.fn() }) }));
+-vi.mock("@lucide/vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  const Icon = defineComponent({ setup: () => () => h("i") });
+-  return { Activity: Icon, AlertTriangle: Icon, Clock: Icon, Database: Icon, HardDrive: Icon, Loader2: Icon, RefreshCcw: Icon, Server: Icon, Users: Icon };
+-});
+-
+-async function passthroughComponent() {
+-  const { defineComponent, h } = await import("vue");
+-  return defineComponent({
+-    setup:
+-      (_, { slots }) =>
+-      () =>
+-        h("div", slots.default?.()),
+-  });
+-}
+-
+-vi.mock("@/components/ui/button", async () => ({ Button: await passthroughComponent() }));
+-vi.mock("@/components/ui/badge", async () => ({ Badge: await passthroughComponent() }));
+-vi.mock("@/components/ui/select", async () => {
+-  const component = await passthroughComponent();
+-  return { Select: component, SelectContent: component, SelectItem: component, SelectTrigger: component, SelectValue: component };
+-});
+-vi.mock("@/components/icons/DatabaseIcon.vue", async () => {
+-  const { defineComponent, h } = await import("vue");
+-  return {
+-    default: defineComponent({
+-      props: { dbType: { type: String, default: undefined } },
+-      setup: (props: { dbType?: string }) => () => h("span", { "data-db-type": props.dbType ?? "" }),
+-    }),
+-  };
+-});
+-
+-import XuguServerDashboard from "@/components/admin/XuguServerDashboard.vue";
+-
+-let app: App<Element> | null = null;
+-let root: HTMLDivElement | null = null;
+-
+-async function flushMountedPolling() {
+-  for (let i = 0; i < 4; i++) {
+-    await Promise.resolve();
+-    await nextTick();
+-  }
+-}
+-
+-const EMPTY_RESULT = { columns: [] as string[], rows: [] as unknown[][], affected_rows: 0, execution_time_ms: 0 };
+-
+-function mockQueries(version: string | null) {
+-  // XUGU_VERSION_SQL selects VERSION(); every other dashboard query tolerates
+-  // an empty result. A null version rejects the VERSION() query.
+-  mocks.executeQuery.mockImplementation(async (_connectionId: string, _database: string, sql: string) => {
+-    if (sql.includes("VERSION()")) {
+-      if (version === null) throw new Error("version unavailable");
+-      return { ...EMPTY_RESULT, columns: ["VERSION"], rows: [[version]] };
+-    }
+-    return EMPTY_RESULT;
+-  });
+-}
+-
+-function mountDashboard() {
+-  app = createApp(XuguServerDashboard, { connectionId: "xugu-1" });
+-  app.mount(root!);
+-}
+-
+-beforeEach(() => {
+-  mocks.ensureConnected.mockReset().mockResolvedValue(undefined);
+-  mocks.executeQuery.mockReset();
+-  mocks.config.value = null;
+-  root = document.createElement("div");
+-  document.body.appendChild(root);
+-});
+-
+-afterEach(() => {
+-  app?.unmount();
+-  app = null;
+-  root?.remove();
+-  root = null;
+-  document.body.innerHTML = "";
+-});
+-
+-describe("XuguServerDashboard server identity", () => {
+-  it("shows the connection name, XuguDB badge and product icon in the header", async () => {
+-    mockQueries("12.0.0");
+-    mocks.config.value = { id: "xugu-1", name: "xugu-prod", db_type: "xugu" } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.textContent).toContain("xugu-prod");
+-    expect(root!.textContent).toContain("XuguDB 12.0.0");
+-    expect(root!.textContent).not.toContain("xuguServerDashboard.title");
+-    expect(root!.querySelector('[data-db-type="xugu"]')).not.toBeNull();
+-  });
+-
+-  it("falls back to saved connection metadata when VERSION() is unavailable", async () => {
+-    mockQueries(null);
+-    mocks.config.value = {
+-      id: "xugu-1",
+-      name: "xugu-legacy",
+-      db_type: "xugu",
+-      database_info: { productName: "XuguDB", productVersion: "12.1.0" },
+-    } as ConnectionConfig;
+-    mountDashboard();
+-    await flushMountedPolling();
+-
+-    expect(root!.textContent).toContain("XuguDB 12.1.0");
+-  });
+-});
+```
+
 #### Recent Merged Pull Requests:
-- **PR #17071** (2026-12-14): improve(editor): 优化查找和替换输入框的 Tab 顺序 (@zipg)
-- **PR #17065** (2026-12-14): feat(transfer): 支持创建 MySQL 目标库并统一数据库对象选择器图标 (@zipg)
-- **PR #17061** (2026-12-14): fix(editor): 修复 SQL 函数高亮导致的滚动卡顿和短暂白屏 (@zipg)
-- **PR #17047** (2026-12-14): fix(sqlserver): 保留 TOP 查询按未选出字段排序的顺序 (@zipg)
-- **PR #17040** (2026-12-14): feat(import): 默认新建表，联动标题行与数据开始行，支持字段全选和长度编辑 (@zipg)
-- **PR #17030** (2026-12-14): fix(grid): 修复 WHERE 和 ORDER BY 补全弹出后输入闪烁、丢字 (@zipg)
+- **PR #17267** (closed): feat(db2): support the z/OS catalog and pick the platform in the form (@201612)
+- **PR #17258** (2026-12-16): perf(ci): prune GitHub workflows handled by CNB (@t8y2)
+- **PR #17229** (2026-12-16): fix(editor): restore completion after FROM and WHERE spaces (@zipg)
+- **PR #17225** (2026-12-16): perf(test): fold table-driven tests and drop UI-only suites (@t8y2)
+- **PR #17209** (closed): feat(desktop): 新增保存 SQL 收藏夹并支持自定义分组与脚本执行 (@zjb-it)
+- **PR #17206** (closed): feat(desktop): 新增保存 SQL 收藏夹并支持自定义分组与脚本执行 (@zjb-it)
 
 ---
 
@@ -2874,47 +3164,36 @@ Closes #17046
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. transfer): add strip_not_null option to omit non-PK NOT NULL constraints
+## X. connection): constrain connection badge icons in pickers
 
 **RULE**:
-When implementing operations in `apps/desktop/src/components/transfer/DataTransferDialog.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src/components/icons/ConnectionPickerIcon.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a386f06e`: transfer): add strip_not_null option to omit non-PK NOT NULL constraints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `feab2354`: connection): constrain connection badge icons in pickers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/transfer/DataTransferDialog.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/components/icons/ConnectionPickerIcon.vue`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  supportsTransferStripNotNull,
-const stripNotNull = ref(false);
-const stripNotNullPairSupported = computed(() =>
-  supportsTransferStripNotNull({ dbType: sourceTransferType.value, driverProfile: store.getConfig(sourceConnectionId.value)?.driver_profile }, { dbType: targetTransferType.value, driverProfile: store.getConfig(targetConnectionId.value)?.driver_profile }),
-);
-const showStripNotNullOption = computed(() => transferContent.value !== "dataOnly" && stripNotNullPairSupported.value);
-  stripNotNull.value = false;
-    stripNotNull: showStripNotNullOption.value && stripNotNull.value,
-    stripNotNull: stripNotNullPairSupported.value && stripNotNull.value,
-    stripNotNull: request.stripNotNull === true,
-  stripNotNull.value = config.stripNotNull === true;
-              <div v-if="showStripNotNullOption" class="space-y-1">
-                <div class="flex items-center gap-3">
-                  <Label for="transfer-strip-not-null" class="text-xs">{{ t("transfer.stripNotNull") }}</Label>
-                  <Switch id="transfer-strip-not-null" v-model="stripNotNull" size="sm" />
-                </div>
-                <p class="text-xs text-muted-foreground">{{ t("transfer.stripNotNull
+  <!-- ConnectionBadgeIcon fills its parent, so keep the caller's size class on this wrapper. -->
+  <span class="inline-flex shrink-0">
+    <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" class="size-full" />
+    <ConnectionIcon v-else :connection="connection" class="size-full" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
+  </span>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  <ConnectionBadgeIcon v-if="badge" :connection="connection" :connected="connected" />
+  <ConnectionIcon v-else :connection="connection" :class="{ 'saturate-50 opacity-70': pinia && !connected }" />
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a386f06e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `feab2354` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

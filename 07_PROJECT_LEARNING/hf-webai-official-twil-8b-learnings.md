@@ -3,7 +3,7 @@
 > **Source Version**: `hf-webai-off`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T21:24:42.576Z  
+> **Timestamp**: 2026-12-17T01:08:48.487Z  
 > **Learning ID**: `learn-huggingface-webai-official-twil-8b`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/webAI-Official/TwIL-8B](https://huggingface.co/webAI-Official/TwIL-8B))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T21:24:42.461Z  
+> **Harvest Timestamp**: 2026-12-17T01:08:48.356Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: text-generation
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 119798 downloads | 443 likes
+- **Stars / Engagement**: 105037 downloads | 469 likes
 
 ---
 

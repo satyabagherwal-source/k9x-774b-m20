@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T00:53:46.814Z",
+  "last_updated": "2026-12-17T01:09:19.593Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36972,
+  "total_items": 36977,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113414,10 +113414,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "b455f4ea",
-      "content_hash": "5acacfbdfe876a43c95416b3a9ef30da443111f771ac1d43746381b4a68c1d68",
+      "source_version": "f6b9a921",
+      "content_hash": "83bb0634f6233e5118f84266260e4b7812e4b24d2458926158fa7182489a2c40",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:56:02.586Z"
+      "persisted_at": "2026-12-17T01:09:01.625Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113426,10 +113426,10 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "b455f4ea",
-      "content_hash": "fd869132fa8a0462e5aa15c12e8eafc462eafab3b5cbac98d6f5c002b6483719",
+      "source_version": "f6b9a921",
+      "content_hash": "074f382ba874a7c612979a48ec5595d91024f29cbca1045090a138b91d66cabb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:56:02.876Z"
+      "persisted_at": "2026-12-17T01:09:02.069Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
@@ -113439,9 +113439,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e08c2df0ce8812e80acaddda2b2ef62bbff66aae41710549e983e8e47800bf6",
+      "content_hash": "61d9c9614f7beeaeca1bb3dcae61780cadbf6c4fd9ef6e67a66f15424c1e88e3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T18:56:11.552Z"
+      "persisted_at": "2026-12-17T01:09:17.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113463,9 +113463,9 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb724d75e99ebc33ea578d689ece4124f510c1a3f224661866f9a50387795e2e",
+      "content_hash": "1505aa9a878e3df9ed264de7ba8f05e0dbdc026661e4c4ee15bdf79909d67250",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:56:10.997Z"
+      "persisted_at": "2026-12-17T01:09:16.189Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit-",
@@ -113475,9 +113475,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft-agent-governance-toolkit-learnings",
       "repository": "microsoft-agent-governance-toolkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "940a17796a4779ba345192774054c423439e12dc27e4619ae76e1203a52e0761",
+      "content_hash": "af5d2ec023452e23dd416a779279741761d17536045f5bbd1536558185ba3171",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:56:11.290Z"
+      "persisted_at": "2026-12-17T01:09:16.662Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -215783,8 +215783,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "afb9c109",
-      "content_hash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
+      "source_version": "feab2354",
+      "content_hash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -215957,6 +215957,11 @@
           "number": 14217,
           "title": "修复已晋升稳定版在卸载列表中仍显示 Beta 版本的问题",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14511,
+          "title": "constrain connection badge icons in pickers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215964,7 +215969,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T19:55:04.165Z",
+      "verified_at": "2026-12-17T01:09:04.464Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216006,10 +216011,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "afb9c109",
-      "content_hash": "93810552eaf836b1dbe8a1d374eab89caaa1934e0439afe1b5f981dc392caa2a",
+      "source_version": "feab2354",
+      "content_hash": "86d783b8072ba7ae9f97ee1493b57b8fb0ff070d3bcc36497223554ad8fe39d7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T19:55:05.211Z"
+      "persisted_at": "2026-12-17T01:09:05.937Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -216018,10 +216023,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "afb9c109",
-      "content_hash": "d8066088d63353834842de0876242c9ac62399d899094665f442f21fcc805032",
+      "source_version": "feab2354",
+      "content_hash": "a220bf1969ac7b26f56837096dcafc6d850825f00f39f1c330592f3d7e763bfd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T19:55:05.558Z"
+      "persisted_at": "2026-12-17T01:09:06.445Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -220001,8 +220006,8 @@
       "slug": "microsoft-agent-governance-toolkit",
       "platform": "github",
       "source_url": "https://github.com/microsoft/agent-governance-toolkit",
-      "source_version": "9a34cb44",
-      "content_hash": "f37f3ca48392a14bf22eb9ceb12a435641f175333265bd76d33377c184a6508f",
+      "source_version": "f6b9a921",
+      "content_hash": "72956ed5bb4106a5643e0eab8e71777100382c40138aa877a4618bd00c7a04da",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md",
       "promoted_rules": [
@@ -220030,6 +220035,11 @@
           "number": 9087,
           "title": "Update cedarpy requirement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 9678,
+          "title": "Bump vite",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 10250,
@@ -220067,7 +220077,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:09:14.539Z",
+      "verified_at": "2026-12-17T01:09:00.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258932,9 +258942,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "e24c42bff9abeed3282a397f6b3c5a51d9882bdebc7b7525b5e8ea48d5f1c72d",
+      "content_hash": "069c8ad24f469c54b68c75c7c9b63b94b8bb32ee143ba6a0719642dcdaf5aea6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T13:42:29.547Z"
+      "persisted_at": "2026-12-17T01:09:19.171Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -258944,9 +258954,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8509c58f4e0aa93567eff093544f54318d0b6af8e5815ecc133b9b06f501932",
+      "content_hash": "35514219f193a5f1c55c2dcae9175edef46874e9c6aa8eb45793d576cd22c46a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T13:42:29.899Z"
+      "persisted_at": "2026-12-17T01:09:19.593Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -267968,7 +267978,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "a1c36ace755f9e4a1ab319c109ac19ed3866a64c9a531b84c8860f28d0d11633",
+      "content_hash": "c803b499308db731bf1d07e6602faea1d2b3724f2cad83217c0e46d7abb7e4d0",
       "dossier_path": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md",
       "promoted_rules": [],
@@ -267977,7 +267987,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T21:24:42.936Z",
+      "verified_at": "2026-12-17T01:08:49.113Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267994,9 +268004,9 @@
       "title": "Research & Knowledge Intelligence: webAI-Official/TwIL-8B Core Invariants",
       "repository": "webAI-Official/TwIL-8B",
       "source_version": "hf-webai-official-twil-8b",
-      "content_hash": "b1c3fab746589db3937a249774eb642d044ea5c353e6f2575c02e89366cfc48c",
+      "content_hash": "8c6b046661cc86c7d13fc18afe2051d49774f79b71df371fd519d26212d1c226",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:24:43.550Z"
+      "persisted_at": "2026-12-17T01:08:50.166Z"
     },
     "rule-8669": {
       "learning_id": "rule-8669",
@@ -268201,9 +268211,9 @@
       "title": "Research & Knowledge Intelligence: hf-webai-official-twil-8b-learnings Core Invariants",
       "repository": "hf-webai-official-twil-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5cc84b58f8760800d0733af6c7bbeac42b84bec23e4c3bc92050a8e2ceaace8",
+      "content_hash": "9cd7e590927bd3e58c52dc8f499827951a3470e8c973a86e9058becd9a007577",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T21:24:56.174Z"
+      "persisted_at": "2026-12-17T01:09:10.259Z"
     },
     "candidate_directive-python-preserve-stored-memory-json-value-types": {
       "item_id": "candidate_directive-python-preserve-stored-memory-json-value-types",
@@ -331127,15 +331137,15 @@
       "learning_id": "rule-9678",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 9678,
-      "title": "bump vite for examples to cover security release",
-      "source_url": "https://github.com/TanStack/query",
-      "source_version": "0911673d",
+      "title": "Bump vite",
+      "source_url": "https://github.com/microsoft/agent-governance-toolkit",
+      "source_version": "f6b9a921",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-21T00:32:38.101Z"
+      "verified_at": "2026-12-17T01:09:00.047Z"
     },
     "candidate_directive-bump-vite-for-examples-to-cover-security-release": {
       "item_id": "candidate_directive-bump-vite-for-examples-to-cover-security-release",
@@ -517929,6 +517939,68 @@
       "content_hash": "a89aa03e447318160aec7e3ae11c356e82b42bad873483fb4c056f212f4dd6e9",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T00:39:22.024Z"
+    },
+    "candidate_directive-bump-vite": {
+      "item_id": "candidate_directive-bump-vite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2OMF-bump-vite.md",
+      "title": "Bump vite",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "f6b9a921",
+      "content_hash": "fe9debc7ae20e995a3c00081cc396cb079fd5bb6bbcc7fbc9b06f6df5c0afaa4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T01:09:01.096Z"
+    },
+    "rule-14511": {
+      "learning_id": "rule-14511",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14511,
+      "title": "constrain connection badge icons in pickers",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "feab2354",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T01:09:04.464Z"
+    },
+    "candidate_directive-constrain-connection-badge-icons-in-pickers": {
+      "item_id": "candidate_directive-constrain-connection-badge-icons-in-pickers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2RZD-constrain-connection-badge-icons-in-pickers.md",
+      "title": "constrain connection badge icons in pickers",
+      "repository": "t8y2/dbx",
+      "source_version": "feab2354",
+      "content_hash": "c350347e0a430e14102a512cadcc6cfc2a0e11edc25917aec43c2fcf8a0ec57c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T01:09:05.451Z"
+    },
+    "candidate_directive-deps-dev-bump-vite": {
+      "item_id": "candidate_directive-deps-dev-bump-vite",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2ZX3-deps-dev-bump-vite.md",
+      "title": "deps-dev): Bump vite",
+      "repository": "microsoft-agent-governance-toolkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "358c42c70aa2e78f94480e2b7735c8e7a9e92836961db1a8b6bdc91457635eab",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T01:09:15.736Z"
+    },
+    "candidate_directive-connection-constrain-connection-badge-icons-in-pickers": {
+      "item_id": "candidate_directive-connection-constrain-connection-badge-icons-in-pickers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-325K-connection-constrain-connection-badge-icons-in-pickers.md",
+      "title": "connection): constrain connection badge icons in pickers",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afae329fdcf52099b1800555b64ffa7b2eb21cc4112c821cb7d105ff48dd445b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T01:09:18.633Z"
     }
   },
   "ai-builder-brain": {
