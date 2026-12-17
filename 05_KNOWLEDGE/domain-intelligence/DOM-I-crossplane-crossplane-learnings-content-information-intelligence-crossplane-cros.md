@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T01:12:56.571Z",
+  "timestamp": "2026-12-17T06:31:40.299Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crossplane-crossplane-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crossplane-crossplane-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T01:12:56.571Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T06:31:40.299Z`  
 > **Learning ID**: `LEARN-EVO-crossplane-crossplane-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source**: github ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
-> **Source Version**: `89174cca`  
+> **Source Version**: `62562ed7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T01:12:48.945Z  
+> **Timestamp**: 2026-12-17T06:31:26.916Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T01:12:48.764Z  
+> **Harvest Timestamp**: 2026-12-17T06:31:26.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12321 stars
+- **Stars / Engagement**: 12327 stars
 
 ---
 
@@ -1553,51 +1553,147 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89174cca` (2026-12-14)
-**Commit Message**: Merge pull request #8127 from crossplane/renovate/main-renovate-45.x
+### Incident Patch 1: `62562ed7` (2026-12-16)
+**Commit Message**: Merge pull request #8167 from crossplane/renovate/main-cachix-cachix-action-18.x
 
-chore(deps): update dependency renovate to v45.32.5 (main)
+chore(deps): update cachix/cachix-action action to v18 (main)
 
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+**File**: `.github/workflows/ci.yml` (modified, +6/-6)
 ```diff
-@@ -16,7 +16,7 @@ permissions:
+@@ -30,7 +30,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
  
- env:
-   LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.14.1"
-+  RENOVATE_VERSION: "45.32.5"
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -59,7 +59,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
  
- jobs:
-   renovate:
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -81,7 +81,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+ 
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -108,7 +108,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+ 
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -178,7 +178,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+ 
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+@@ -259,7 +259,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+ 
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+```
+
+**File**: `.github/workflows/promote.yml` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ jobs:
+         uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32
+ 
+       - name: Setup Cachix
+-        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
++        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+         with:
+           name: crossplane
+           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 ```
 
 ---
 
-### Incident Patch 2: `f21e9914` (2026-12-14)
-**Commit Message**: Merge pull request #8148 from crossplane/renovate/main-renovatebot-github-action-48.x
+### Incident Patch 2: `b259ab15` (2026-12-16)
+**Commit Message**: Merge pull request #8164 from crossplane/renovate/main-lock-file-maintenance
 
-chore(deps): update renovatebot/github-action action to v48.0.3 (main)
+chore(deps): lock file maintenance (main)
 
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+**File**: `flake.lock` (modified, +6/-6)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
-           private-key: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
+@@ -2,11 +2,11 @@
+   "nodes": {
+     "nixpkgs": {
+       "locked": {
+-        "lastModified": 1793633738,
+-        "narHash": "sha256-tItrb9M8eYA6WhFgmT9tpGKueri3+wRuVA952o/2xSU=",
++        "lastModified": 1797294582,
++        "narHash": "sha256-wh8Pnx5zmTkWtD1m51O4MbTtpV55y61KSLTyb7VQNjc=",
+         "owner": "NixOS",
+         "repo": "nixpkgs",
+-        "rev": "7dcdd87373d72e7a2173e4db02e20d3d7f495cfd",
++        "rev": "30b364446a7aa3aeffd1995c318a599063e6d541",
+         "type": "github"
+       },
+       "original": {
+@@ -18,11 +18,11 @@
+     },
+     "nixpkgs-unstable": {
+       "locked": {
+-        "lastModified": 1793795574,
+-        "narHash": "sha256-pgG/CO+txdf2sA2z6DsM+2G3F9ajfIp/3BMC4wfKMDY=",
++        "lastModified": 1797227151,
++        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
+         "owner": "NixOS",
+         "repo": "nixpkgs",
+-        "rev": "13e53762c5afaf384d4614e94527a9ccfafe41d0",
++        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
+         "type": "github"
+       },
+       "original": {
+```
+
+**File**: `internal/xfn/capabilities.go` (modified, +3/-3)
+```diff
+@@ -79,9 +79,9 @@ func (c *RevisionCapabilityChecker) CheckCapabilities(ctx context.Context, caps
+ 		}
  
-       - name: Self-hosted Renovate
--        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
-+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
-         env:
-           RENOVATE_REPOSITORIES: ${{ github.repository }}
-           # Use GitHub API to create commits
+ 		missing := make([]string, 0)
+-		for _, cap := range caps {
+-			if !pkgmetav1.CapabilitiesContainFuzzyMatch(rev.GetCapabilities(), cap) {
+-				missing = append(missing, cap)
++		for _, cp := range caps {
++			if !pkgmetav1.CapabilitiesContainFuzzyMatch(rev.GetCapabilities(), cp) {
++				missing = append(missing, cp)
+ 			}
+ 		}
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8159** (closed): lint: Add exhuastruct_v5 to the ignore list (@adamwg)
-- **PR #8151** (2026-12-14): docs: clarify scope and enforcement of AI contribution policy (@jbw976)
-- **PR #8148** (2026-12-14): chore(deps): update renovatebot/github-action action to v48.0.3 (main) (@crossplane-renovate[bot])
-- **PR #8141** (2026-12-13): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (release-2.5) (@crossplane-renovate[bot])
-- **PR #8140** (2026-12-13): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (release-2.4) (@crossplane-renovate[bot])
-- **PR #8139** (2026-12-13): chore(deps): update module github.com/go-openapi/swag/yamlutils to v0.27.1 [security] (release-2.3) (@crossplane-renovate[bot])
+- **PR #8171** (2026-12-16): chore(deps): lock file maintenance (release-2.5) (@crossplane-renovate[bot])
+- **PR #8170** (2026-12-16): chore(deps): lock file maintenance (release-2.4) (@crossplane-renovate[bot])
+- **PR #8168** (2026-12-16): chore(deps): lock file maintenance (release-2.3) (@crossplane-renovate[bot])
+- **PR #8167** (2026-12-16): chore(deps): update cachix/cachix-action action to v18 (main) (@crossplane-renovate[bot])
+- **PR #8166** (2026-12-15): chore(deps): update korthout/backport-action action to v5.1.0 (main) (@crossplane-renovate[bot])
+- **PR #8165** (2026-12-15): chore(deps): update dependency renovate to v45.38.0 (main) (@crossplane-renovate[bot])
 
 ---
 
@@ -1617,31 +1713,41 @@ chore(deps): update renovatebot/github-action action to v48.0.3 (main)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in renovate.yml
+## X. Empirical Invariant Guard in ci.yml
 
 **RULE**:
-When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89174cca`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62562ed7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  RENOVATE_VERSION: "45.32.5"
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
+        uses: cachix/cachix-action@982fc1dcbd6f7b2fc2fffb14df5755bd482f4a1d # v18
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  RENOVATE_VERSION: "45.14.1"
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
+        uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89174cca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62562ed7` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

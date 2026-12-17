@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "148b6dfb",
+    "sourceVersion": "e933a45f",
     "license": "NOASSERTION",
-    "contentHash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
-    "lastHarvestedAt": "2026-12-16T01:14:46.000Z",
+    "contentHash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
+    "lastHarvestedAt": "2026-12-17T06:31:34.936Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "871d0314",
+    "sourceVersion": "62562ed7",
     "license": "Apache-2.0",
-    "contentHash": "30137ae202d9c8afeb2887c59f8b9dc45a94e7055704026eed6a9c9a710b6540",
-    "lastHarvestedAt": "2026-12-16T03:38:03.932Z",
+    "contentHash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
+    "lastHarvestedAt": "2026-12-17T06:31:28.154Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {
@@ -12485,8 +12485,8 @@
     "sourceUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
     "sourceVersion": "hf-meituan-longcat-longcat-2.5",
     "license": "Open-Source",
-    "contentHash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
-    "lastHarvestedAt": "2026-12-09T02:11:53.390Z",
+    "contentHash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
+    "lastHarvestedAt": "2026-12-17T06:31:18.767Z",
     "learningId": "learn-huggingface-meituan-longcat-longcat-2-5"
   },
   "hf-chatrlabs-qwen-image-2.1-uncensored-omni-quantized": {

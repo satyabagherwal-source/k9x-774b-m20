@@ -19657,3 +19657,6 @@
 | `CYCLE-20261217-5QO9` | `2026-12-17T06:19:19.497Z` | `thinkingmachines/Inkling-2-Small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-small-learnings.md` | Yes (`c5d014fc...`) |
 | `CYCLE-20261217-5Z5J` | `2026-12-17T06:19:30.487Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14547` | Yes (`7119b09f...`) |
 | `CYCLE-20261217-60P8` | `2026-12-17T06:19:32.492Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14548` | Yes (`c747e3d9...`) |
+| `CYCLE-20261217-L5NS` | `2026-12-17T06:31:18.760Z` | `meituan-longcat/LongCat-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md` | Yes (`07361ac4...`) |
+| `CYCLE-20261217-LCWL` | `2026-12-17T06:31:28.149Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8826` | Yes (`156e4d38...`) |
+| `CYCLE-20261217-LI4X` | `2026-12-17T06:31:34.929Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14549` | Yes (`3e6c19a1...`) |

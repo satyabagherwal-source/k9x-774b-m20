@@ -19690,3 +19690,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-thinkingmachines-inkling-2-small` | `https://huggingface.co/thinkingmachines/Inkling-2-Small` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-17T06:19:19.502Z |
 | `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `877d5d33` | Multi-dimensional audit evidence | 2026-12-17T06:19:30.493Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `0d1977ca` | Multi-dimensional audit evidence | 2026-12-17T06:19:32.497Z |
+| `learn-huggingface-meituan-longcat-longcat-2-5` | `https://huggingface.co/meituan-longcat/LongCat-2.5` | `hf-meituan` | Multi-dimensional audit evidence | 2026-12-17T06:31:18.767Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `62562ed7` | Multi-dimensional audit evidence | 2026-12-17T06:31:28.154Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `e933a45f` | Multi-dimensional audit evidence | 2026-12-17T06:31:34.936Z |

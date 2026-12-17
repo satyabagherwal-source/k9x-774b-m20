@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T06:19:36.613Z",
-    "lastVerified": "2026-12-17T06:19:36.613Z",
+    "lastChecked": "2026-12-17T06:31:38.709Z",
+    "lastVerified": "2026-12-17T06:31:38.709Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T05:41:57.181Z",
+    "lastChecked": "2026-12-17T06:31:30.062Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T05:41:57.181Z"
+    "lastVerified": "2026-12-17T06:31:30.062Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2227,8 +2227,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-17T00:14:22.595Z",
-    "lastVerified": "2026-12-17T00:14:22.595Z",
+    "lastChecked": "2026-12-17T06:31:25.161Z",
+    "lastVerified": "2026-12-17T06:31:25.161Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3137,14 +3137,14 @@
     "officialUrl": "https://github.com/lioensky/VCPToolBox",
     "sourceType": "github",
     "technology": "JavaScript",
-    "lastChecked": "2026-12-16T01:14:44.273Z",
-    "lastVerified": "2026-12-16T01:14:44.273Z",
+    "lastChecked": "2026-12-17T06:31:33.248Z",
+    "lastVerified": "2026-12-17T06:31:33.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
+    "contentHash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5150,14 +5150,14 @@
     "officialUrl": "https://github.com/crossplane/crossplane",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T03:38:01.962Z",
-    "lastVerified": "2026-12-16T03:38:01.962Z",
+    "lastChecked": "2026-12-17T06:31:26.911Z",
+    "lastVerified": "2026-12-17T06:31:26.911Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-crossplane-crossplane",
-    "contentHash": "30137ae202d9c8afeb2887c59f8b9dc45a94e7055704026eed6a9c9a710b6540",
+    "contentHash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5532,9 +5532,9 @@
   "react-native-webrtc-react-native-webrtc": {
     "name": "react-native-webrtc",
     "officialUrl": "https://github.com/react-native-webrtc/react-native-webrtc",
-    "lastChecked": "2026-12-14T00:36:14.746Z",
+    "lastChecked": "2026-12-17T06:31:20.095Z",
     "revisionIdentifier": "bc3d2942",
-    "lastVerified": "2026-12-14T00:36:14.746Z"
+    "lastVerified": "2026-12-17T06:31:20.095Z"
   },
   "goss-org-goss": {
     "name": "goss",
@@ -6351,9 +6351,9 @@
   "ynqa-jnv": {
     "name": "jnv",
     "officialUrl": "https://github.com/ynqa/jnv",
-    "lastChecked": "2026-12-15T18:11:52.105Z",
+    "lastChecked": "2026-12-17T06:31:14.925Z",
     "revisionIdentifier": "9871ba34",
-    "lastVerified": "2026-12-15T18:11:52.105Z"
+    "lastVerified": "2026-12-17T06:31:14.925Z"
   },
   "hf-google-vit-base-patch16-224": {
     "name": "google/vit-base-patch16-224",
@@ -14031,6 +14031,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
     "contentHash": "c5d014fca5c546446302d5133ac695bc5123fdd1c88aa2577901528f9d9a9d02",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-meituan-longcat-longcat-2.5": {
+    "name": "meituan-longcat/LongCat-2.5",
+    "officialUrl": "https://huggingface.co/meituan-longcat/LongCat-2.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T06:31:17.791Z",
+    "lastVerified": "2026-12-17T06:31:17.791Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+    "contentHash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

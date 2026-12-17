@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T06:19:40.849Z",
+  "last_updated": "2026-12-17T06:31:42.379Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37076,
+  "total_items": 37077,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112574,10 +112574,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "repository": "crossplane/crossplane",
-      "source_version": "871d0314",
-      "content_hash": "56d0a84630fe08a5c1b4051b102d8e806577f7e76329ce4a832921d1273d7e3e",
+      "source_version": "62562ed7",
+      "content_hash": "472404f7e0c6dce4bd3e70f55df4599404fb407ad6b8f46f9d7aad70f2771b8a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-16T03:38:05.074Z"
+      "persisted_at": "2026-12-17T06:31:28.827Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane",
@@ -112586,10 +112586,10 @@
       "relative_path": "08_VERIFICATION/crossplane-crossplane-verification-protocol-empirical-defect-shield-for-crosspla.md",
       "title": "Verification Protocol: Empirical Defect Shield for crossplane/crossplane",
       "repository": "crossplane/crossplane",
-      "source_version": "89174cca",
-      "content_hash": "e01f674796cb05329e45cae1d526a12db1117b89f0818c9d528d9524d4a2f984",
+      "source_version": "62562ed7",
+      "content_hash": "c4afb2a378edc17f745452f3b96a0075e06cc48a6ed5dd0c61b832c4a15d417c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:12:50.852Z"
+      "persisted_at": "2026-12-17T06:31:29.121Z"
     },
     "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594": {
       "item_id": "candidate_directive-handle-stop_sending-in-raw-quic-mode-8594",
@@ -112695,9 +112695,9 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "d614001a144f398e8af53b42ac12406eb9cf0505287d23889fb225337e9e480a",
+      "content_hash": "bf090e905b35adf446b811bf7c62c8d87d8f2d4b179ed6a7b76df5d311673262",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T01:12:57.015Z"
+      "persisted_at": "2026-12-17T06:31:40.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crossplane-crossplane-learning",
@@ -112707,9 +112707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crossplane-crossplane-learnings",
       "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "2994c77cbc361b225da41393a3b584fa6d8350cc7250aa0e2111f4156887d46a",
+      "content_hash": "3d2d1c8386aa6a653d1addfc3df68cc542266b185575c9bda7e7a54eb1aad0bd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T01:12:57.255Z"
+      "persisted_at": "2026-12-17T06:31:41.075Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -226657,8 +226657,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "148b6dfb",
-      "content_hash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
+      "source_version": "e933a45f",
+      "content_hash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -226791,6 +226791,11 @@
           "number": 14269,
           "title": "支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14549,
+          "title": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226798,7 +226803,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T01:14:45.638Z",
+      "verified_at": "2026-12-17T06:31:34.565Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226840,10 +226845,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "148b6dfb",
-      "content_hash": "139c3ab4777be38f720d8af3d4461b4a0124896ec01fbd53f674ad1d5b0c9eea",
+      "source_version": "e933a45f",
+      "content_hash": "52176ac574d9888183d3dfae8f22d5539f89239488840a5ede54ddd6dfcf1e28",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T01:14:46.658Z"
+      "persisted_at": "2026-12-17T06:31:35.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox",
@@ -226852,10 +226857,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "148b6dfb",
-      "content_hash": "94e362d235217d29e284392150fc533516a56557a2847ec6cc47296cab3eae07",
+      "source_version": "e933a45f",
+      "content_hash": "81085da41893acbc8859c018a799603e99f2effd0cd955139867350a4885d9a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T01:14:46.997Z"
+      "persisted_at": "2026-12-17T06:31:35.937Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -227001,7 +227006,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
+      "content_hash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
       "dossier_path": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meituan-longcat-longcat-2.5-learnings.md",
       "promoted_rules": [
@@ -227026,7 +227031,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T02:11:53.002Z",
+      "verified_at": "2026-12-17T06:31:18.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227043,9 +227048,9 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "repository": "meituan-longcat/LongCat-2.5",
       "source_version": "hf-meituan-longcat-longcat-2.5",
-      "content_hash": "1847a54c76b2a1b1a45a98977da9d4c826fd358d8be7e371a47324ad322354e9",
+      "content_hash": "3f18a346e11639f4ff6da22b50a00f8b621f5e9382ba8a75710cfcd7540b311e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:11:53.759Z"
+      "persisted_at": "2026-12-17T06:31:19.129Z"
     },
     "learn-huggingface-openai-gpt-oss-120b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-120b",
@@ -227282,9 +227287,9 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
       "source_version": "HEAD",
-      "content_hash": "a5ccb51ef675372c7efb810f2b7f7138ba8dd2a2611aa80acb22e53a2714b73a",
+      "content_hash": "400d0212e3173093bb33f800085db924cab59b773a7c5e9330fce8d443394888",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T02:12:05.217Z"
+      "persisted_at": "2026-12-17T06:31:39.336Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-120b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openai-gpt-oss-120b-learnings-core-invariants",
@@ -263455,9 +263460,9 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac7848ed960e3a55ea7131aeffe3f5978d0d3b03dd863a3573fad86e702c3845",
+      "content_hash": "e2c084bc63fee649f8b9cb1805be43d163d9b3f593eb3c090e7fe57b98e4ecd6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T21:43:43.433Z"
+      "persisted_at": "2026-12-17T06:31:42.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-lioensky-vcptoolbox-learnings",
@@ -263467,9 +263472,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1ca6185241741a281a1199fb632729fa434f15326260bdb5d2f4836ab0fcdaa",
+      "content_hash": "b8a28ba67271c070fde0727855afdcc28069b818e0e07fc27a36d87bc3fcb2b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T16:24:51.433Z"
+      "persisted_at": "2026-12-17T06:31:42.379Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -271250,8 +271255,8 @@
       "slug": "crossplane-crossplane",
       "platform": "github",
       "source_url": "https://github.com/crossplane/crossplane",
-      "source_version": "89174cca",
-      "content_hash": "dd74f14585e4b357cdd1ee998dc7ef2f43f6f4d770d41fed8fe661e33a495e2a",
+      "source_version": "62562ed7",
+      "content_hash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
       "dossier_path": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crossplane-crossplane-learnings.md",
       "promoted_rules": [
@@ -271296,7 +271301,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T01:12:49.658Z",
+      "verified_at": "2026-12-17T06:31:27.773Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282640,26 +282645,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8826,
       "title": "Empirical Invariant Guard in ci.yml",
-      "source_url": "https://github.com/mikepenz/multiplatform-markdown-renderer",
-      "source_version": "dceb7f1f",
+      "source_url": "https://github.com/crossplane/crossplane",
+      "source_version": "62562ed7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-08T11:45:15.148Z"
+      "verified_at": "2026-12-17T06:31:27.773Z"
     },
     "candidate_directive-empirical-invariant-guard-in-ci-yml": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-ci-yml",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XW25-empirical-invariant-guard-in-ci-yml.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMFD-empirical-invariant-guard-in-ci-yml.md",
       "title": "Empirical Invariant Guard in ci.yml",
-      "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
+      "repository": "crossplane-crossplane-learnings",
       "source_version": "HEAD",
-      "content_hash": "5196ee3fc7cf1d0af324920b2233a6ec0d583e1a0d6627c3b2fa50055fda9357",
+      "content_hash": "e117e710c1a7d13199da2a6cba9bd906fa225f0b196a7910809942dfbf216441",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T11:48:06.413Z"
+      "persisted_at": "2026-12-17T06:31:40.490Z"
     },
     "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
@@ -300166,13 +300171,13 @@
       "item_id": "candidate_directive-",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E4F7-.md",
-      "title": "收紧输出目录命名空间校验与定时字段整数类型校验",
-      "repository": "volcengine/OpenViking",
-      "source_version": "78db1d56",
-      "content_hash": "c5ad67752433aa38b448ceeb3cd9fc8abb400f3a1dc005afa07ca6f8c858d8fb",
+      "relative_path": "11_INBOX/candidate-directives/CD-LIEP-.md",
+      "title": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
+      "repository": "lioensky/VCPToolBox",
+      "source_version": "e933a45f",
+      "content_hash": "e768449f38da967fa094ec3569a092dc33d56e62edd4e2d11de7405e94b2e43f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T06:34:49.700Z"
+      "persisted_at": "2026-12-17T06:31:35.283Z"
     },
     "rule-9059": {
       "learning_id": "rule-9059",
@@ -421795,13 +421800,13 @@
       "item_id": "candidate_directive-loop",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SIEP-loop.md",
-      "title": "完善 LOOP 审批、执行机器与项目凭据",
-      "repository": "tencent-loopforge-cr1725-1203-learnings",
+      "relative_path": "11_INBOX/candidate-directives/CD-LNEY-loop.md",
+      "title": "loop): 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
+      "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "d11cc5b02fab30856cad6b1bc6b8bf4540e9524e0057a0564a79859aa15644de",
-      "domain_letter": "I",
-      "persisted_at": "2026-12-03T09:57:35.669Z"
+      "content_hash": "b4cbde640e7b74bd69d36387836d8e61d523b6fe0e36a613d6fb83acd61b9209",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T06:31:41.771Z"
     },
     "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-tencent-loopforge-cr1725-1203-core-invariants",
@@ -519447,6 +519452,20 @@
       "content_hash": "fe57c1c4916c12f5c4ce280075f9e81f427011a4c695c5780c93dfe060f6cbc1",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T06:19:38.375Z"
+    },
+    "rule-14549": {
+      "learning_id": "rule-14549",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14549,
+      "title": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "e933a45f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T06:31:34.566Z"
     }
   },
   "ai-builder-brain": {

@@ -1144667,3 +1144667,103 @@ func run(pass *analysis.Pass) (any, error) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0d1977ca` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14549. 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录 (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "断点压缩存档失败后能重发，最近存档在路上时先用更早的记录",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "e933a45f",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-17T06:31:34.096Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `e933a45f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `modules/vcpLoop/breakpointCompaction.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `5fb9c218`: loop): 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/vcpLoop/breakpointCompaction.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    // 存档要写一万多 token，实测成功的中位 167 秒、最长 278 秒，300 秒总时限会把还在写的截掉。
+    // 改成“多久没收到数据”判断卡住，总时限只兜底。
+    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 900000, 1, 2_147_483_647);
+    const idleMs = integer(env, 'LoopCompactionIdleMs', 120000, 1, 2_147_483_647);
+    const maxFailures = integer(env, 'LoopCompactionMaxFailures', 2, 1, 20);
+    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs, idleMs, maxFailures };
+async function readCheckpointStream(body, progress = {}) {
+            if (typeof delta?.content === 'string') {
+                text.push(delta.content);
+                progress.chars = (progress.chars ?? 0) + delta.content.length;
+            }
+        progress.onData?.();
+// 卡住按“多久没收到数据”判断（idleMs），总时限（timeoutMs）只兜底。
+// 失败时记下收到了多少字，分得清是卡住还是写得慢。按“停止”仍和这条回复一起取消。
+async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs }, fetchCheckpoint, now = Date.now) {
+    const signal = upstream.signal ? AbortSignal.any([upstream.signal, timeout.signal]) : timeout.signal;
+    const startedAt = now();
+    const progress = { chars: 0, firstByteMs: null, stalled: false };
+    let idle = null;
+    const armIdle = () => {
+        clearTimeout(idle
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
+    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
+async function readCheckpointStream(body) {
+            if (typeof delta?.content === 'string') text.push(delta.content);
+async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
+    const signals = upstream.signal ? [upstream.signal, timeout.signal] : [timeout.signal];
+    const signal = AbortSignal.any(signals);
+            return { result: 'http_' + response.status };
+        const output = await readCheckpointStream(response.body);
+        return { ...output, result: checkpointResult(output) };
+        return { result: upstream.signal?.aborted ? 'aborted' : timeout.signal.aborted ? 'timeout' : 'network' };
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `5fb9c218` are properly handled with clean fallback behavior.

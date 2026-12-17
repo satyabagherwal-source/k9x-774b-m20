@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T06:19:40.536Z",
+  "last_updated": "2026-12-17T06:31:42.097Z",
   "total_records": 4259,
   "domains": {
     "A": {
@@ -10242,8 +10242,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "56d0a84630fe08a5c1b4051b102d8e806577f7e76329ce4a832921d1273d7e3e",
-      "created_at": "2026-12-16T03:38:05.074Z"
+      "content_hash": "472404f7e0c6dce4bd3e70f55df4599404fb407ad6b8f46f9d7aad70f2771b8a",
+      "created_at": "2026-12-17T06:31:28.827Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -10320,8 +10320,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "d614001a144f398e8af53b42ac12406eb9cf0505287d23889fb225337e9e480a",
-      "created_at": "2026-12-15T01:12:57.015Z"
+      "content_hash": "bf090e905b35adf446b811bf7c62c8d87d8f2d4b179ed6a7b76df5d311673262",
+      "created_at": "2026-12-17T06:31:40.792Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -14517,8 +14517,8 @@
       "title": "Technical Construction Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-technical-construction-intelligence-lioensky-vcptoolbox-core.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "139c3ab4777be38f720d8af3d4461b4a0124896ec01fbd53f674ad1d5b0c9eea",
-      "created_at": "2026-12-16T01:14:46.658Z"
+      "content_hash": "52176ac574d9888183d3dfae8f22d5539f89239488840a5ede54ddd6dfcf1e28",
+      "created_at": "2026-12-17T06:31:35.595Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-learnings-core-invar",
@@ -14655,8 +14655,8 @@
       "title": "Research & Knowledge Intelligence: meituan-longcat/LongCat-2.5 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-research-knowledge-intelligence-meituan-longcat-l.md",
       "repository": "meituan-longcat/LongCat-2.5",
-      "content_hash": "1847a54c76b2a1b1a45a98977da9d4c826fd358d8be7e371a47324ad322354e9",
-      "created_at": "2026-12-09T02:11:53.759Z"
+      "content_hash": "3f18a346e11639f4ff6da22b50a00f8b621f5e9382ba8a75710cfcd7540b311e",
+      "created_at": "2026-12-17T06:31:19.129Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openai-gpt-oss-120b-core-invariants",
@@ -14724,8 +14724,8 @@
       "title": "Research & Knowledge Intelligence: hf-meituan-longcat-longcat-2.5-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meituan-longcat-longcat-2-5-learnings-research-knowledge-intelligence-hf-meit.md",
       "repository": "hf-meituan-longcat-longcat-2.5-learnings",
-      "content_hash": "a5ccb51ef675372c7efb810f2b7f7138ba8dd2a2611aa80acb22e53a2714b73a",
-      "created_at": "2026-12-09T02:12:05.217Z"
+      "content_hash": "400d0212e3173093bb33f800085db924cab59b773a7c5e9330fce8d443394888",
+      "created_at": "2026-12-17T06:31:39.336Z"
     },
     "DOM-D-0D55DB0B": {
       "record_id": "DOM-D-0D55DB0B",
@@ -23637,8 +23637,8 @@
       "title": "Technical Construction Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lioensky-vcptoolbox-learnings-technical-construction-intelligence-lioensky-vcpto.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "ac7848ed960e3a55ea7131aeffe3f5978d0d3b03dd863a3573fad86e702c3845",
-      "created_at": "2026-12-12T21:43:43.433Z"
+      "content_hash": "e2c084bc63fee649f8b9cb1805be43d163d9b3f593eb3c090e7fe57b98e4ecd6",
+      "created_at": "2026-12-17T06:31:42.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-core-i",

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-RLGR",
-    "timestamp": "2026-12-15T11:40:54.507Z",
-    "repository": "lxml/lxml",
-    "learningId": "learn-github-lxml-lxml",
-    "contentHash": "a50704fa9135b8adc869272f9db0585ebd2a37a3351de917ba4738dda7b3e714",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-FYAU",
-    "timestamp": "2026-12-15T11:59:50.886Z",
-    "repository": "ntex-rs/ntex",
-    "learningId": "learn-github-ntex-rs-ntex",
-    "contentHash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-G0LT",
-    "timestamp": "2026-12-15T11:59:53.873Z",
-    "repository": "RevenueCat/purchases-ios",
-    "learningId": "learn-github-revenuecat-purchases-ios",
-    "contentHash": "24991bce256ba638cebf563650d884f4e8260294582adeb0f263433480d78b59",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-G258",
     "timestamp": "2026-12-15T11:59:55.868Z",
     "repository": "Kong/kubernetes-ingress-controller",
@@ -7490,6 +7445,51 @@
     "repository": "tailscale/tailscale",
     "learningId": "learn-github-tailscale-tailscale",
     "contentHash": "c747e3d94354466b05bafeb18adc0f5b94f6292403da5312249d170b27f7430d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-L5NS",
+    "timestamp": "2026-12-17T06:31:18.760Z",
+    "repository": "meituan-longcat/LongCat-2.5",
+    "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+    "contentHash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-LCWL",
+    "timestamp": "2026-12-17T06:31:28.149Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-LI4X",
+    "timestamp": "2026-12-17T06:31:34.929Z",
+    "repository": "lioensky/VCPToolBox",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source**: github ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
-> **Source Version**: `148b6dfb`  
+> **Source Version**: `e933a45f`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T01:14:44.279Z  
+> **Timestamp**: 2026-12-17T06:31:33.254Z  
 > **Learning ID**: `learn-github-lioensky-vcptoolbox`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:14:44.273Z  
+> **Harvest Timestamp**: 2026-12-17T06:31:33.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: VCP 部署在 AI 模型 API 与前端应用之间，是面向AGI OS开发和探索的工业级基建示范项目。通过统一指令协议、多层级持久化记忆、分布式插件引擎及多 Agent 协作框架，将原本“无状态、无记忆、无工具调用能力”的大语言模型，彻底改造成拥有永久自我意识、物理世界操作权及群体协作智能的完整智能体系统。
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2488 stars
+- **Stars / Engagement**: 2487 stars
 
 ---
 
@@ -1785,11 +1785,11 @@ export function useDashboardLayoutV2(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #735** (2026-12-16): **fix(loop): 断点压缩跨回复接续找不到记录、存档失败后不重发**
+  *Symptoms*: 本 PR 修三处断点压缩的问题，都会让一句话按完整历史发给上游，长话题里被模型以超出上下文窗口拒绝。  ## 问题  1. **接续记录找不到。** 下一句从后往前找最近一份接续记录，原来最多看 64 个契约点（`CARRY_SCAN_LIMIT`）。每一轮工具调用会产生批次结束标记，原生调用还有调用 ID，各算一个契约点；一条回复常有二三十轮工具。几条回复都没过压缩线、没写新记录时，最近的记录就退到 64 个之外，下一句找不到它。 2. **只等在路上的存档。** 最近的契约点对应的存档还在生成（上一条回复已经结束）时，下一句只接过这一份等它，没有先用更早的现成记录。这份存档失败了，就只能发完整历史。 3. **存档失败后不再重发。** 一条回复里存档失败一次，这条回复后面就不再发起存档；下一句接过来的存档失败了，状态停在“等待”，也不再自己发。另外，存档请求的总时限是 300 秒，而存档要写一万多 token，实测成功的中位 167 秒、最长 278 秒，网络稍慢就会把还在写的截掉，再用同一份请求重试一遍。  ## 复现  - 问题 1：长话题里先触发一次压缩，之后连续几条工具较多、但都没过压缩线的回复，使记录之后的契约点超过 64 个，再发下一句：日志里没有 `carry` 也没有 `carry_skipped`，请求按完整历史发出（实际约 95 万 token，记录在第 68 个契约点）。 - 问题 2、3：一条回复过压缩线发出存档后结束，存档还没回来时发下一句，让这份存档超时。日志里是 `carry`（`pending: true`），等存档失败后 `breakpoint` 记 `would_wait`，请求按完整历史发出（实际约 116 万 token；存档两次各 300 秒超时）。  ## 修改  都在 `modules/vcpLoop/breakpointCompaction.js`：  1. 去掉 64 的上限，往前看到底。为了不逐个读文件，每句先列一次 `loop-compaction/carry/` 目录，只有目录里有记录、或存档还在路上的契约点才读取和比对。匹配规则不变：仍取最近一个前缀未改动的记录。 2. 最近的存档还在路上时，接着往前找一条现成记录先拼上；在路上那份回来后，照原来的逻辑在首轮或下一个断点换成它。 3. 存档失败后：    - 同一份请求马上重试一次，只限卡住、超时、断网、429、5xx、模型这次没写出存档或返回了工具调用；其他 4xx（如 400）原样再发结果一样，不重试。    - 一条回复里失败后，下一个过压缩线的断点拿当时的消息重新发起；失败满 `LoopCompactionMaxFailures`（默认 2）次才停。原来失败一次就不再发起。    - 下一句接过来的存档失败了，清掉“在路上”的状态，按用量正常判断，过线就自己发起。    - 卡住改按“多久没收到数据”判断：新增 `LoopCompactionIdleMs`，默认 120 秒；总时限 `LoopCompactionTimeoutMs` 默认从 300 秒改为 900 秒，只作兜底。失败结果多一种 `stalled`。    - `checkpoint` 日志新增 `attemptChars`（每次尝试收到的字数）和 `firstByteMs`，分得清是卡住还是写得慢。 4. 存档请求不再跟着这条回复的“停止”或打断一起取消。存档是旁路的异步请求，写完后下一句照样接着用；原来回复一被打断，已经写了一半的存档就作废。主回复在等存档时（
+
 - **Issue #734** (2026-12-15): **fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复**
   *Symptoms*: ## 背景与问题 当上游流式返回带有思考内容（`reasoning_content`）但正文为空，且以 `finish_reason: "stop"` + `native_finish_reason: "MALFORMED_RESPONSE"` 结束时： 1. `observePayload` 当前仅识别 `malformed_function_call`，未识别 `malformed_response`，导致带有 `finish_reason: "stop"` 的畸形终帧被提前透传给前端，且未走入单次内存纠偏恢复。 2. `processAIResponseStreamHelper` 此前要求 `!data.message.reasoning_content`，导致带有思考片段但正文为空的 `MALFORMED_RESPONSE` 无法触发 ToolLoop 内第 `1/1` 次纠偏补发，最终只能吐出 `[上游空回]`。  ## 改动内容 - **`modules/handlers/streamHandler.js`**：   - `observePayload` 同时识别 `malformed_function_call` 与 `malformed_response`，并记录真实 `malformedReason`（`MALFORMED_FUNCTION_CALL` / `MALFORMED_RESPONSE`），在终帧即拦截假 `finish_reason: "stop"`。   - `Hydrogen` 空 `content_filter` 规则保持原有 `!message.reasoning_content` 保守约束不变，显式标记为 `MALFORMED_FUNCTION_CALL`。   - `processAIResponseStreamHelper` 保持 `!data.content.trim()` 与单次（`1/1`）重试上限不变，仅对显式 `MALFORMED_RESPONSE`（且无 `hasPayloadError`、无可见正文）放开 `reasoning_content` 限制，注入中性纠偏提示；若二次仍失败，直接输出 `[ERROR] 上游生成失败：MALFORMED_RESPONSE...` 透传错误并结束流。 - **`tests/malformedFunctionRecovery.test.js`**：   - 补充 3 条回归单测，覆盖 `MALFORMED_RESPONSE` 带思考单次恢复、连续二次失败透传错误、以及 `Hydrogen content_filter` 带思考不误触发。  ## 验证情况 - 在基于 `upstream/main` (`661e4000`) 的干净 worktree 中执行：   - `node --check modules/handlers/streamHandler.js`、`node --check tests/malformedFunctionRecovery.test.js` 通过   - `node --test tests/malformedFunctionRecovery.test.js` **31/31 全部通过（0 fail）**
-
-- **Issue #733** (2026-12-15): **feat(loop): 流式响应提供每轮输入来源和存档生效通知**
-  *Symptoms*: - 每轮模型调用随用量返回输入来源摘要，区分系统提示、消息、工具结果、图片和存档。分项用量为估算，不包含正文或图片地址。 - 断点存档实际替换旧历史时，通知客户端压缩前后的估算用量、触发线和等待线。跨回复复用同一存档时不重复通知。
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1806,828 +1806,782 @@ export function useDashboardLayoutV2(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `148b6dfb` (2026-12-15)
-**Commit Message**: fix(stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复 (#734)
+### Incident Patch 1: `5fb9c218` (2026-12-15)
+**Commit Message**: fix(loop): 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录
 
-**File**: `modules/handlers/streamHandler.js` (modified, +21/-9)
+- 最近的存档还在路上时，先拼上更早的现成记录；在路上那份失败也不发完整历史
+- 一条回复里存档失败后，下一个过线的断点重新发起，失败满 LoopCompactionMaxFailures（默认 2）次才停
+- 下一句接过来的存档失败后，清掉“在路上”状态，过线就自己发起
+- 同一份请求马上重试只限卡住、超时、断网、429、5xx、没写出存档；其他 4xx 和按停止不重试
+- 卡住按 LoopCompactionIdleMs（默认 120 秒）没收到数据判断，总时限默认改为 900 秒
+- checkpoint 日志新增 attemptChars、firstByteMs
+
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +84/-24)
 ```diff
-@@ -241,6 +241,7 @@ class StreamHandler {
-         let finishReason = null;
-         let nativeFinishReason = null;
-         let malformedFunctionCall = false;
-+        let malformedReason = null;
-         let sawDone = false;
-         let invalidPayload = false;
-         let hasPayloadError = false;
-@@ -269,7 +270,7 @@ class StreamHandler {
-           }
-           const hasNativeToolCompletion = nativeToolCallCommitted || ownedNativeTurn !== null;
-           return {
--            content: collectedContentThisTurn, message, malformedFunctionCall,
-+            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
-             streamAborted, hasPayloadError, sawNativeToolCall: nativeToolCallCommitted,
-             ownedNativeTurn, invalidOwnedNativeTurn, nativeRejection,
-             finishReason, nativeFinishReason,
-@@ -292,9 +293,11 @@ class StreamHandler {
-             hasPayloadError = true;
-           }
-           const choice = parsedData?.choices?.[0];
--          if ([choice?.native_finish_reason, choice?.finish_reason]
--            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
-+          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
-+            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
-+          if (matchedMalformedReason) {
-             malformedFunctionCall = true;
-+            malformedReason = matchedMalformedReason.toUpperCase();
-             invalidPayload = true;
-           }
-           const delta = choice?.delta;
-@@ -390,6 +393,7 @@ class StreamHandler {
-               /hydrogen/i.test(aiResponse?.vcpAttemptModel || originalBody?.model || '')) {
-             console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} Hydrogen 空 content_filter，按上游 MALFORMED_FUNCTION_CALL 映射处理。`);
-             malformedFunctionCall = true;
-+            malformedReason = 'MALFORMED_FUNCTION_CALL';
-             invalidPayload = true;
-             return;
-           }
-@@ -797,7 +801,7 @@ class StreamHandler {
-           vcpToolUseForbidden || abortController?.signal.aborted || res.writableEnded || res.destroyed) return null;
-       const calls = ToolCallParser.parse(data.content);
-       if (calls.length === 0) return null;
--      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
-+      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
-       return { ...data, completed: true };
+@@ -192,8 +192,12 @@ function parseConfig(env = process.env, override = null, prompt = null) {
+     const W = Math.max(H, prompt?.waitLine ?? chat?.waitLine ?? envW);
+     const maxPerReply = integer(env, 'LoopCompactionMaxPerReply', 3, 1, 20);
+     const maxOutputTokens = integer(env, 'LoopCompactionMaxOutputTokens', 16000, 1, Number.MAX_SAFE_INTEGER);
+-    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
+-    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
++    // 存档要写一万多 token，实测成功的中位 167 秒、最长 278 秒，300 秒总时限会把还在写的截掉。
++    // 改成“多久没收到数据”判断卡住，总时限只兜底。
++    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 900000, 1, 2_147_483_647);
++    const idleMs = integer(env, 'LoopCompactionIdleMs', 120000, 1, 2_147_483_647);
++    const maxFailures = integer(env, 'LoopCompactionMaxFailures', 2, 1, 20);
++    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs, idleMs, maxFailures };
+     if (chat) config.fromChat = { ...(chat.mode ? { mode: chat.mode } : {}), ...(chat.hardLine ? { H: chat.hardLine } : {}),
+         ...(chat.waitLine ? { W: chat.waitLine } : {}) };
+     if (prompt) config.fromPrompt = { mode: prompt.mode, ...(prompt.hardLine ? { H: prompt.hardLine } : {}),
+@@ -297,7 +301,7 @@ function usageFields(usage) {
      };
- 
-@@ -881,12 +885,19 @@ class StreamHandler {
-       const accepted = acceptMalformedToolTurn(data);
-       if (accepted) return accepted;
- 
--      // Never replay visible body; only complete parsed body tools can survive malformed FC.
--      if (!data.content.trim() && !data.message.reasoning_content) {
-+      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
-+      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
-+      if (!data.content.trim() && (
-+        (isExplicitMalformedResponse && !data.hasPayloadError) ||
-+        !data.message.reasoning_content
-+      )) {
-+        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
-         // Internal ToolLoop continuation only: reuse processed messages; never re-enter handle/preprocessors.
-         currentMessagesForLoop.push({
-           role: 'user',
--          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
-+          content: isExplicitMalformedResponse
-+            ? '[系统提示]你的上一个回复触发了上游格式异常导致未能输出正文，请重新整理思路，直接给出回复或规范调用工具。'
-+            : '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
-         });
-         const heartbeat = setInterval(() => {
-           if (!res.writableEnded && !res.destroyed) {
-@@ -896,7 +907,7 @@ class StreamHandler {
-         heartbeat.unref?.();
-         let response;
-         try {
--          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
-+          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 ${reasonLabel}；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
-           response = await fetchWithRetry(`${apiUrl}/v1/chat/completions`, {
-             method: 'POST',
-             headers: {
-@@ -930,10 +941,11 @@ class StreamHandler {
-       }
- 
-       if (!abortController.signal.aborted && !res.writableEnded && !res.destroyed) {
-+        const failedReasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
-         res.write(`data: ${JSON.stringify({
-        
-```
-
-**File**: `tests/malformedFunctionRecovery.test.js` (modified, +62/-1)
-```diff
-@@ -320,4 +320,65 @@ test('explicit user abort after complete tool tail never executes tools', async
-   assert.equal(s.stats.executed, 0);
-   assert.equal(s.stats.fetched, 0);
-   assert.equal(result.completed, false);
--});
-\ No newline at end of file
-+});
-+
-+const malformedResponseWithReasoning =
-+  frame({ reasoning_content: '正在分析上下文并准备组织回复' }) +
-+  frame({}, 'stop', 'MALFORMED_RESPONSE') +
-+  'data: [DONE]\n\n';
-+
-+test('MALFORMED_RESPONSE with reasoning recovers once on same live connection', async () => {
-+  let count = 0;
-+  const s = setup(async (_url, options) => {
-+    count++;
-+    assert.equal(s.res.writableEnded, false);
-+    assert.doesNotMatch(s.res.output, /MALFORMED_RESPONSE|\[DONE\]|"finish_reason":"stop"/);
-+    const body = JSON.parse(options.body);
-+    assert.equal(body.messages.at(-1).role, 'user');
-+    assert.match(body.messages.at(-1).content, /你的上一个回复.*格式异常/);
-+    return response(success('已从格式异常恢复'));
-+  }, {
-+    reasoningToContentEnabled: true,
-+    reasoningToContentTag: 'think',
-+    reasoningToContentModels: ['hydrogen']
-+  });
-+  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
-+  assert.equal(count, 1);
-+  assert.equal(result.completed, true);
-+  assert.equal(result.aiText, '已从格式异常恢复');
-+  assert.match(s.res.output, /<\/think>\\n/);
-+  assert.match(s.res.output, /已从格式异常恢复/);
-+  assert.doesNotMatch(s.res.output, /\[上游空回/);
-+  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
-+});
-+
-+test('second consecutive MALFORMED_RESPONSE reports explicit error and does not retry twice', async () => {
-+  let count = 0;
-+  const s = setup(async () => {
-+    count++;
-+    return response(malformedResponseWithReasoning);
-+  });
-+  const result = await s.handler.handle({}, s.res, response(malformedResponseWithReasoning));
-+  assert.equal(count, 1);
-+  assert.equal(result.completed, false);
-+  assert.equal(result.aiText, '');
-+  assert.match(s.res.output, /\[ERROR\] 上游生成失败：MALFORMED_RESPONSE/);
-+  assert.doesNotMatch(s.res.output, /\[上游空回/);
-+  assert.equal((s.res.output.match(/data: \[DONE\]/g) || []).length, 1);
-+});
-+
-+test('hydrogen content_filter with reasoning still does not trigger semantic recovery', async () => {
-+  let count = 0;
-+  const s = setup(async () => {
-+    count++;
-+    return response(success('should not retry'));
-+  });
-+  const cfWithReasoning =
-+    frame({ reasoning_content: '思考了若干字' }) +
-+    frame({}, 'content_filter') +
-+    'data: [DONE]\n\n';
-+  const result = await s.handler.handle({}, s.res, response(cfWithReasoning));
-+  assert.equal(count, 0);
-+  assert.equal(result.completed, false);
-+  assert.doesNotMatch(s.res.output, /\[ERROR\] 上游生成失败/);
-+});
-```
-
----
-
-### Incident Patch 2: `661e4000` (2026-12-15)
-**Commit Message**: fix1
-
-**File**: `Plugin.js` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ const { assertToolArgsWithinLimit } = require('./modules/payloadLimits');
- const { referencesVault } = require('./modules/protectedToolArgs');
- const trust = require('./modules/trustRuntime');
- const { issueCallbackToken } = require('./modules/pluginCallbackCredential');
--const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'CapturePreprocessor', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
-+const CORE_API_CONFIG_CONSUMERS = new Set(['AgentAssistant', 'AgentDream', 'OneRing', 'VCPBridgeServer', 'VCPTimeLine']);
- 
- function addTrustedStdioUpstream(plugin, env) {
-     if (plugin.pluginType !== 'synchronous' || plugin.communication?.protocol !== 'stdio') return;
-```
-
-**File**: `Plugin/CapturePreprocessor/CapturePreprocessor.js` (modified, +36/-106)
-```diff
-@@ -1,13 +1,5 @@
--const http = require('http');
--const path = require('path');
--const fs = require('fs').promises;
- const { spawn } = require('child_process');
- 
--let vcpConfig = {};
--let vcpProjectBasePath = '';
--let serverPort = '8080';
--let serverKey = '';
--
- const VCP_RAG_BLOCK_REGEX = /<!--\s*VCP_RAG_BLOCK_START\b[\s\S]*?<!--\s*VCP_RAG_BLOCK_END\s*-->/gi;
- 
- function stripVcpRagBlocks(text) {
-@@ -53,89 +45,6 @@ function replaceOutsideVcpRagBlocks(text, regex, replacement) {
-     return result + text.slice(lastIndex);
  }
  
--/**
-- * 通过 /v1/human/tool 端点调用分布式 ScreenPilot
-- * @param {Object} params ScreenPilot 的参数；command 默认为 ScreenCapture
-- * @returns {Promise<Object>} ScreenPilot 返回的数据对象
-- */
--function callScreenPilot(params = {}) {
--    return new Promise((resolve, reject) => {
--        if (!serverKey) {
--            return reject(new Error('VCP Server API Key is missing.'));
--        }
--
--        const timeoutMs = parseInt(vcpConfig.MONITOR_TIMEOUT_MS || '30000', 10);
--        const command = params.command || 'ScreenCapture';
--
--        let toolRequestBody = `<<<[TOOL_REQUEST]>>>
--tool_name:「始」ScreenPilot「末」,
--command:「始」${command}「末」`;
--
--        if (command === 'ScreenCapture') {
--            toolRequestBody += `,\nocr:「始」false「末」`;
--        }
--
--        if (params.hwnd) {
--            toolRequestBody += `,\nhwnd:「始」${params.hwnd}「末」`;
--        } else if (params.windowTitle) {
--            toolRequestBody += `,\nwindowTitle:「始」${params.windowTitle}「末」`;
--        }
--
--        toolRequestBody += `\n<<<[END_TOOL_REQUEST]>>>`;
--
--        const options = {
--            hostname: '127.0.0.1',
--            port: serverPort,
--            path: '/v1/human/tool',
--            method: 'POST',
--            timeout: timeoutMs,
--            headers: {
--                'Content-Type': 'text/plain;charset=UTF-8',
--                'Authorization': `Bearer ${serverKey}`,
--                'Content-Length': Buffer.byteLength(toolRequestBody)
--            }
--        };
--
--        const req = http.request(options, (res) => {
--            let data = '';
--            res.setEncoding('utf8');
--            res.on('data', (chunk) => {
--                data += chunk;
--            });
--
--            res.on('end', () => {
--                if (res.statusCode >= 200 && res.statusCode < 300) {
--                    try {
--                        const parsed = JSON.parse(data);
--                        resolve(parsed);
--                    } catch (e) {
--                        reject(new Error(`Failed to parse response: ${e.message}. Raw: ${data.substring(0, 100)}`));
--                    }
--                } else {
--                    let errorMessage = `HTTP Error ${res.statusCode}`;
--                    try {
--                        const parsed = JSON.parse(data);
--                        errorMessage = parsed.error || parsed.plugin_error || parsed.plugin_execution_error || errorMessage;
--                    } catch (e) { }
--                    reject(new Error(errorMessage));
--                }
--            });
--        });
--
--        req.on('error', (e) => {
--            reject(new Error(`Request failed: ${e.message}`));
--        });
--
--        req.on('timeout', () => {
--            req.destroy();
--            reject(new Error(`ScreenPilot request timed out after ${timeoutMs}ms.`));
--        });
--
--        req.write(toolRequestBody);
--        req.end();
--    });
--}
--
- /**
-  * 使用 ffmpeg 将图片分辨率降低一半
-  * @param {string} base64WithPrefix 带有 MIME 前缀的 base64 字符串
-@@ -267,8 +176,34 @@ class CapturePreprocessor {
-         return content;
-     }
- 
--    async processMessages(messages, requestConfig = {}) {
--        const currentConfig = { ...vcpConfig, ...requestConfig };
-+    async _callScreenPilot(params = {}) {
-+        if (!this.dispatchCapture) throw new Error('ScreenPilot dispatcher is unavailable.');
-+
-+        const command = params.command || 'ScreenCapture';
-+        const args = { command };
-+        if (command === 'ScreenCapture') {
-+            args.ocr = 'false';
-+            if (params.hwnd) args.hwnd = params.hwnd;
-+            else if (params.windowTitle) args.windowTitle = params.windowTitle;
-+        }
-+
-+        let timer;
-+        try {
-+            // Bound preprocessing latency; the dispatcher owns in-flight tool execution.
-+            const deadline = new Promise((_, reject) => {
-+                timer = setTimeout(() => reject(new Error(`ScreenPilot request timed out after ${this.timeoutMs}ms.`)), this.timeoutMs);
-+            });
-+            return await Promise.race([deadline, this.dispatchCapture(args)]);
-+        } catch (error) {
-+            let detail;
-+            try { detail = JSON.parse(error.message); } catch { /* plain dispatcher error */ }
-+            throw new Error(detail?.plugin_error || detail?.plugin_execution_error || detail?.error || error.message);
-+        } finally {
-+            clearTimeout(timer);
-+        }
-+    }
-+
-+    async processMessages(messages) {
-         let systemPrompt
-```
-
-**File**: `Plugin/CapturePreprocessor/plugin-manifest.json` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
-   "name": "CapturePreprocessor",
-   "version": "1.1.0",
-   "displayName": "捕获预处理器",
--  "description": "预消息处理器: 检测 {{VCPScreenShot}}, {{VCPScreenShotMini}}, {{VCPScreenShot:窗口标题}}, {{VCPScreenShotMini:窗口标题}}, {{VCPScreenShot:28182346}}, {{VCPScreenShot:[很长的标题带空格和标点]}}, {{VCPWindowList}}, {{VCPProcessList}} 和 {{VCPCameraCapture(N)}} 占位符。通过 /v1/human/tool 透明调用分布式 ScreenPilot，将截图或当前窗口状态注入为即时上下文；VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮自动去重，返回可枚举窗口及其关联进程、HWND和标题（不包含无窗口后台进程）。冒号后的纯数字截图目标会按 hwnd 精确定位，方括号目标用于兼容带空格、冒号、逗号等标点的长窗口标题。",
-+  "description": "预消息处理器：检测 {{VCPScreenShot}}、{{VCPScreenShotMini}}、{{VCPScreenShot:窗口标题}}、{{VCPScreenShotMini:窗口标题}}、{{VCPScreenShot:28182346}}、{{VCPScreenShot:[很长的标题带空格和标点]}}、{{VCPWindowList}} 和 {{VCPProcessList}}。通过后端内部调度调用分布式 ScreenPilot，将截图或窗口状态注入上下文。VCPWindowList 与 VCPProcessList 均调用 QueryWindows，同轮去重，仅返回可枚举窗口及关联进程、HWND 和标题。纯数字目标按 HWND 定位，方括号目标兼容带标点的长窗口标题。",
-   "author": "VCPToolBox",
-   "pluginType": "messagePreprocessor",
-   "entryPoint": {
-```
-
-**File**: `tests/capturePreprocessorDispatch.test.js` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+const assert = require('node:assert/strict');
-+const { test } = require('node:test');
-+const capture = require('../Plugin/CapturePreprocessor/CapturePreprocessor');
-+
-+function messages(system) {
-+    return [{ role: 'system', content: system }, { role: 'user', content: 'check' }];
-+}
-+
-+function init(processToolCall, config = {}) {
-+    capture.initialize(config, { pluginManager: { processToolCall } });
-+}
-+
-+test('dispatches screenshot and deduplicates window aliases without API credentials', async () => {
-+    const calls = [];
-+    const image = { type: 'image_url', image_url: { url: 'data:image/png;base64,AA==' } };
-+    const windows = { type: 'text', text: 'Window list' };
-+    init(async (...args) => {
-+        calls.push(args);
-+        return { content: [args[1].command === 'ScreenCapture' ? image : windows] };
-+    });
-+    const input = messages('Monitor {{VCPScreenShot:QQ}} {{VCPWindowList}} {{VCPProcessList}}');
-+    await capture.processMessages(input);
-+    assert.deepEqual(calls, [
-+        ['ScreenPilot', { command: 'ScreenCapture', ocr: 'false', windowTitle: 'QQ' }, null, 'CapturePreprocessor'],
-+        ['ScreenPilot', { command: 'QueryWindows' }, null, 'CapturePreprocessor']
-+    ]);
-+    assert.equal(input[0].content, 'Monitor');
-+    assert.deepEqual(input[1].content, [{ type: 'text', text: 'check' }, image, windows]);
-+});
-+
-+test('surfaces dispatcher failures and does not wait indefinitely for a node', async () => {
-+    init(async () => { throw new Error(JSON.stringify({ plugin_error: 'ScreenPilot offline' })); });
-+    const offline = messages('{{VCPScreenShot:QQ}}');
-+    await capture.processMessages(offline);
-+    assert.match(offline[1].content[0].text, /ScreenShot\(QQ\): ScreenPilot offline/);
-+
-+    init(() => new Promise(() => {}), { MONITOR_TIMEOUT_MS: '10' });
-+    const timeout = messages('{{VCPWindowList}}');
-+    await capture.processMessages(timeout);
-+    assert.match(timeout[1].content[0].text, /WindowList: ScreenPilot request timed out after 10ms/);
-+});
-```
-
----
-
-### Incident Patch 3: `dc8c548a` (2026-12-15)
-**Commit Message**: feat(loop): 流式响应提供每轮输入来源和存档生效通知
-
-按实际派发请求生成限量统计，仅随首个用量帧返回。存档拼接后给出分项估算，跨回复复用时只去重通知，保留请求重建。补充来源、原生图片、工具轮次和接续回归测试。
-
-**File**: `docs/LOOP_CONTEXT_COMPACTION.md` (modified, +10/-1)
-```diff
-@@ -78,4 +78,13 @@
- - 看存档事件的结果、耗时与缓存命中，再看等待、拼接、接续及跳过原因，区分“未达到压缩线”“存档失败”“历史不匹配”和“拼接没有收益”。
- - 观测模式不写存档正文；主动模式会把存档正文写入磁盘，接续记录也保存存档内容，可能包含对话、工具结果和工作区信息。请限制目录访问，并按部署要求管理日志和归档。七天清理随相关写入执行，不是独立定时清理；每日 JSONL 不参与该清理。
- 
--目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
-\ No newline at end of file
-+目录解析见 [`logDir()`](../modules/vcpLoop/breakpointCompaction.js:257)。
-+
-+## 流式响应中的上下文统计
-+
-+以下字段均在 SSE 的 JSON 顶层，客户端可忽略。非流式响应不变。
-+
-+- `vcp_input_audit: { items, truncated? }`：每次主模型派发在首个含 `usage` 对象的转发帧上附带一次，没有用量帧则不附带。统计对象为本次投影后的请求，不是历次请求的累计量。最多 200 项、16 KiB，省略时 `truncated: true`。
-+- `items` 按 `kind` 区分。`system`、`message`、`archive` 和其他可计量文本 `other` 汇总 `count`、`chars`、`tokensEstimate`。工具结果 `tool` 分段提供 `chars`、`tokensEstimate` 和可用的 `name`，图片 `image` 在可识别时提供 `width`、`height`。明细用 `source` 标注消息序号，有本次工具循环来源时附 `round`（从 1 开始）。未识别的内容块只记 `other` 和 `source`。不返回原文、图片地址或数据。
-+- `vcp_checkpoint: { tokensBefore, tokensAfter, triggerTokens, waitTokens, tokenParts }`：存档拼接实际生效后，在读取对应上游响应时发送空 `delta` 通知。前两项为拼接前后的消息估算，后两项为当前压缩线和等待线。`tokenParts` 将拼接后消息分为系统前缀 `system`、存档 `archive`、保留的原文及提示 `retained`、切点后消息 `tail`。这些估算不替代上游 `usage`。
-+- 同一进程记住最近 4096 个已写出通知的存档，复用时仍重建请求，不重复通知。重启或记录淘汰后可能再次通知。仅生成、未拼接的存档不会产生通知。
-\ No newline at end of file
-```
-
-**File**: `modules/chatCompletionHandler.js` (modified, +1/-0)
-```diff
-@@ -1570,6 +1570,7 @@ class ChatCompletionHandler {
-         ...this.config,
-         handoffGate,
-         loopCompaction,
-+        initialRequestBody: finalUpstreamBody,
-         touchRequestActivity,
-         pluginManager: toolScope || pluginManager,
-         toolExecutor: toolScope ? Object.assign(Object.create(this.toolExecutor), { pluginManager: toolScope }) : this.toolExecutor,
-```
-
-**File**: `modules/handlers/streamHandler.js` (modified, +46/-9)
-```diff
-@@ -5,6 +5,7 @@ const contextBudget = require('../contextBudget.js');
- const finalContextStore = require('../finalContextStore.js');
- const roleDivider = require('../roleDivider.js');
- const { formatToolResultBatch, projectToolBatchForUpstream, buildToolPayloadMessage } = require('../toolResultBatch.js');
-+const { buildInputAudit } = require('../inputAudit');
- const { NATIVE_CALL_ID, collectStreamToolCalls, admitNativeCalls, rejectionNotice, buildNativeToolMessages } = require('../nativeToolLoop');
- const protocolCorrection = require('../vcpLoop/protocolCorrection');
- const { gateBusyAt } = require('../vcpLoop/breakpointCompaction');
-@@ -130,6 +131,16 @@ class StreamHandler {
- 
-     let currentMessagesForLoop = originalBody.messages ? JSON.parse(JSON.stringify(originalBody.messages)) : [];
-     let recursionDepth = 0;
-+    // 来源只跟随消息对象，不写入历史或模型请求。
-+    const receipts = new WeakMap();
-+    let sentBody = this.context.initialRequestBody ?? projectToolBatchForUpstream(originalBody);
-+    const appendReceipts = (messages, groups) => {
-+      for (const message of messages) {
-+        const matched = message.role === 'tool' ? groups.filter(g => g.callId === message.tool_call_id) : groups;
-+        receipts.set(message, { round: recursionDepth + 1, groups: matched.map(g => ({ name: g.name })) });
-+      }
-+      currentMessagesForLoop.push(...messages);
-+    };
-     const maxRecursion = maxVCPLoopStream || 5;
-     const maxCorrectionRetries = protocolCorrection.getMaxCorrectionRetries(this.context.maxProtocolCorrectionRetries);
-     let correctionRetries = 0;
-@@ -193,6 +204,15 @@ class StreamHandler {
- 
-     // 辅助函数：处理 AI 响应流 (优化版：直通转发 + 后台解析 + chunk 空闲超时保护)
-     const readAIResponseStream = async (aiResponse, isInitialCall) => {
-+      let auditSent = false;
-+      if (!res.writableEnded && !res.destroyed) {
-+        try {
-+          this.context.loopCompaction?.sendNoticeOnce?.(vcp_checkpoint => {
-+            res.write(`data: ${JSON.stringify({ object: 'chat.completion.chunk', model: originalBody.model,
-+              choices: [{ index: 0, delta: {}, finish_reason: null }], vcp_checkpoint })}\n\n`);
-+          });
-+        } catch { /* 通知失败不影响正文，接续时可重试 */ }
-+      }
-       return new Promise((resolve, reject) => {
-         const decoder = new StringDecoder('utf8');
-         let collectedContentThisTurn = '';
-@@ -373,7 +393,20 @@ class StreamHandler {
-             invalidPayload = true;
-             return;
-           }
--          const transformed = transformParsedDataForClient(parsedData);
-+          let transformed = transformParsedDataForClient(parsedData);
-+          if (transformed && typeof transformed === 'object' && !Array.isArray(transformed)) {
-+            if ('vcp_checkpoint' in transformed || 'vcp_input_audit' in transformed) {
-+              transformed = { ...transformed };
-+              delete transformed.vcp_checkpoint;
-+              delete transformed.vcp_input_audit;
+-async function readCheckpointStream(body) {
++async function readCheckpointStream(body, progress = {}) {
+     const decoder = new TextDecoder();
+     const text = [];
+     const toolCalls = [];
+@@ -320,7 +324,10 @@ async function readCheckpointStream(body) {
+         if (chunk.usage) usage = chunk.usage;
+         for (const choice of chunk.choices ?? []) {
+             const { delta, finish_reason } = choice;
+-            if (typeof delta?.content === 'string') text.push(delta.content);
++            if (typeof delta?.content === 'string') {
++                text.push(delta.content);
++                progress.chars = (progress.chars ?? 0) + delta.content.length;
 +            }
-+            if (!auditSent && transformed.usage && typeof transformed.usage === 'object') {
-+              auditSent = true;
-+              try {
-+                transformed = { ...transformed, vcp_input_audit: buildInputAudit(sentBody, receipts) };
-+              } catch { /* 保留原始用量和正文 */ }
-+            }
-+          }
-           if (!Array.isArray(transformed?.choices) || !sawNativeToolCall) {
-             res.write(`data: ${JSON.stringify(transformed)}\n`);
-             return;
-@@ -416,7 +449,7 @@ class StreamHandler {
-           }
- 
-           if (pending.length && !nativeToolOverflow) {
--            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, choices: pending })}\n\n`;
-+            const frame = `data: ${JSON.stringify({ ...transformed, usage: undefined, vcp_input_audit: undefined, choices: pending })}\n\n`;
-             nativeToolBytes += Buffer.byteLength(frame);
-             if (nativeToolBytes > MAX_NATIVE_TOOL_BYTES) {
-               nativeToolOverflow = true;
-@@ -769,6 +802,7 @@ class StreamHandler {
-     };
- 
-     const noteLoopRequest = (body) => {
-+      sentBody = body;
-       budgetGuard?.noteRequest(body);
-       return body;
-     };
-@@ -793,9 +827,12 @@ class StreamHandler {
-     });
- 
-     const prepareLoopRequest = (roundStartIndex) => {
--      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true });
-+      const build = () => projectToolBatchForUpstream({ ...originalBody, messages: currentMessagesForLoop, stream: true }, receipts);
-       let body = build();
--      if (!budgetGuard?.active) return body;
-+      if (!budgetGuard?.active) {
-+        sentBody = body;
-+        return body;
-+      }
-       let check = budgetGuard.check(body, 'tool_loop', { silent: budgetGuard.enforcing });
-       if (check.over && budgetGuard.enforcing) {
-         const slimmed = contextBudget.slimToFit(currentMessagesForLoop, roundStartIndex, () => budgetGuard.check(build(), 'tool_loop', { silent: true }).over);
-@@ -869,7 
-```
-
-**File**: `modules/inputAudit.js` (added, +132/-0)
-```diff
-@@ -0,0 +1,132 @@
-+'use strict';
-+
-+const { estimateTextTokens, isToolResultMessage } = require('./contextBudget');
-+const MAX_ITEMS = 200;
-+const MAX_BYTES = 16 * 1024;
-+
-+// 仅读取内嵌图片的有限头部，不访问链接，不解码像素。
-+function dimensions(part) {
-+    const url = part.image_url?.url ?? part.image_url;
-+    if (typeof url !== 'string') return {};
-+    const prefix = /^data:image\/(?:png|gif|jpe?g|webp);base64,/i.exec(url.slice(0, 48));
-+    if (!prefix) return {};
-+    const b = Buffer.from(url.slice(prefix[0].length, prefix[0].length + 8192), 'base64');
-+    const size = (width, height) => width && height ? { width, height } : {};
-+    if (b.length >= 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString('latin1', 12, 16) === 'IHDR')
-+        return size(b.readUInt32BE(16), b.readUInt32BE(20));
-+    if (b.length >= 10 && /^GIF8[79]a/.test(b.toString('latin1', 0, 6)))
-+        return size(b.readUInt16LE(6), b.readUInt16LE(8));
-+    if (b.length >= 30 && b.toString('latin1', 8, 16) === 'WEBPVP8X')
-+        return size(1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3));
-+    if (b[0] === 255 && b[1] === 216) {
-+        for (let p = 2; p + 9 <= b.length && b[p] === 255;) {
-+            if ([192, 193, 194].includes(b[p + 1])) return size(b.readUInt16BE(p + 7), b.readUInt16BE(p + 5));
-+            if (b[p + 1] === 218) break;
-+            p += 2 + b.readUInt16BE(p + 2);
-+        }
-+    }
-+    return {};
-+}
-+
-+function toolFields(group) {
-+    const name = group?.name;
-+    return typeof name === 'string' && /^[a-zA-Z_][a-zA-Z0-9_-]{0,63}$/.test(name) ? { name } : {};
-+}
-+
-+// 历史标签只用于分段。多模态块之间补的换行用于匹配标签，不计入字符数。
-+function* toolSections(texts, groups) {
-+    const text = texts.join('\n');
-+    const offsets = new Set();
-+    let offset = 0;
-+    for (const part of texts) {
-+        offset += part.length;
-+        offsets.add(offset++);
-+    }
-+    const runtime = text.startsWith('<!-- VCP_TOOL_PAYLOAD -->');
-+    const pattern = runtime ? /^\[(\d+)\] [^\r\n]+$/gm : /\[\[VCP调用结果信息汇总[：:]\r?\n- 工具名称:/g;
-+    let index = 0;
-+    let start = 0;
-+    const section = end => ({
-+        text: text.slice(start, end).replace(/\n/g, (ch, pos) => offsets.has(start + pos) ? '' : ch),
-+        ...toolFields(groups?.[Math.max(0, index - 1)]),
-+    });
-+    for (const match of text.matchAll(pattern)) {
-+        if (runtime && Number(match[1]) !== index + 1) continue;
-+        if (runtime && groups) {
-+            if (index >= groups.length || groups.length === 1) continue;
-+            if (match[0] !== `[${index + 1}] ${String(groups[index].name || '工具').replace(/[\r\n]+/g, ' ')}`) continue;
-+        }
-+        if (index > 0) {
-+            yield section(match.index);
-+            start = match.index;
-+        }
-+        index++;
-+    }
-+    yield section(text.length);
-+}
-+
-+function buildInputAudit(body, receipts = new WeakMap()) {
-+    const items = [];
-+    const totals = new Map();
-+    let truncated = false;
-+    const add = item => {
-+        if (items.length >= MAX_ITEMS) truncated = true;
-+        else items.push(item);
-+    };
-+    const sum = (kind, text) => {
-+        const total = totals.get(kind) || { kind, count: 0, chars: 0, tokensEstimate: 0 };
-+        total.count++;
-+        total.chars += text.length;
-+        total.tokensEstimate += estimateTextTokens(text);
-+        totals.set(kind, total);
-+    };
-+    for (const [i, message] of (body.messages || []).entries()) {
-+        if (!message) continue;
-+        const source = `消息 ${i + 1}`;
-+        const receipt = receipts.get(message);
-+        const origin = receipt ? { source, round: receipt.round } : { source };
-+        const parts = Array.isArray(message.content) ? message.content : [message.content];
-+        const texts = [];
-+        for (const part of parts) {
-+            if (['image_url', 'image', 'input_image'].includes(part?.type)) {
-+                if (!truncated) add({ kind: 'image', ...origin, ...dimensions(part) });
-+            } else if (typeof part === 'string') texts.push(part);
-+            else if (typeof part?.text === 'string') texts.push(part.text);
-+            else if (part) add({ kind: 'other', source });
-+        }
-+        const text = texts.join('');
-+        if (receipt?.groups.length === 0) {
-+            sum('other', text);
-+        } else if (receipt || isToolResultMessage(message) || text.trimStart().startsWith('【工具返回批次开始｜')) {
-+            const native = ['tool', 'function'].includes(message.role);
-+            const sections = native ? [{ text, ...toolFields(receipt?.groups[0] ?? message) }]
-+                : toolSections(texts, receipt?.groups);
-+            for (const { text: section, ...fields } of sections) {
-+                if (truncated) break;
-+                add({ kind: 'tool', ...origin, ...fields, chars: section.length, tokensEstimate: estimateTextTokens(section) });
-+            }
-+        } else if (text) {
-+            const system = ['system', 'developer'].includes(message.role);
-+            sum(system ? 'system' : text.start
-```
-
-**File**: `modules/nativeToolResultMedia.js` (modified, +10/-3)
-```diff
-@@ -14,7 +14,7 @@ function normalizeToolImage(url, detail) {
-  * Chat's tool role carries text only. Lift images after the entire contiguous
-  * assistant/tool exchange, never between results or into the conversation history.
-  */
--function projectNativeToolResultMedia(body) {
-+function projectNativeToolResultMedia(body, receipts) {
-     const messages = body?.messages;
-     if (!Array.isArray(messages)) return body;
-     const projected = [];
-@@ -62,10 +62,17 @@ function projectNativeToolResultMedia(body) {
-             const notice = images.length
-                 ? `[${label}: ${images.length} image(s) attached after the tool batch.]`
-                 : `[${label}: no supported image payload.]`;
--            projected.push({ ...result, content: [...text.map(part => part.text), notice].join('\n') });
-+            const copy = { ...result, content: [...text.map(part => part.text), notice].join('\n') };
-+            if (receipts?.has(result)) receipts.set(copy, receipts.get(result));
-+            projected.push(copy);
-             if (images.length) media.push({ type: 'text', text: `${label} — image attachment(s):` }, ...images);
+             if (Array.isArray(delta?.tool_calls)) toolCalls.push(...delta.tool_calls);
+             if (finish_reason) finishReason = finish_reason;
          }
--        if (media.length) projected.push({ role: 'user', content: media });
-+        if (media.length) {
-+            const attachment = { role: 'user', content: media };
-+            const receipt = receipts?.get(results[0]);
-+            if (receipt) receipts.set(attachment, { round: receipt.round, groups: [] });
-+            projected.push(attachment);
-+        }
-         index = end - 1;
+@@ -336,6 +343,7 @@ async function readCheckpointStream(body) {
      }
  
-```
-
-**File**: `modules/toolResultBatch.js` (modified, +6/-2)
-```diff
-@@ -107,7 +107,7 @@ function projectBatchWrapperText(text, role) {
- const DISPLAY_NAME_ROLES = new Set(['system', 'developer', 'user', 'assistant']);
- 
- /** Request-only projection. Preserve native tool/function names and internal history. */
--function projectToolBatchForUpstream(body) {
-+function projectToolBatchForUpstream(body, receipts) {
-     if (!body || !Array.isArray(body.messages)) return body;
-     const projected = guardMarkdownDataImagesForUpstream(projectBatchWrappersForUpstream(body));
-     let changed = false;
-@@ -120,7 +120,11 @@ function projectToolBatchForUpstream(body) {
-         changed = true;
-         return outboundMessage;
-     });
--    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected);
-+    if (receipts) messages.forEach((message, i) => {
-+        const original = body.messages[i];
-+        if (message && message !== original && receipts.has(original)) receipts.set(message, receipts.get(original));
-+    });
-+    return projectNativeToolResultMedia(changed ? { ...projected, messages } : projected, receipts);
+     for await (const chunk of body ?? []) {
++        progress.onData?.();
+         buffer += decoder.decode(chunk, { stream: true });
+         if (readLines()) return { content: text.join(''), toolCalls, usage, finishReason };
+     }
+@@ -356,11 +364,25 @@ function checkpointResult({ content, toolCalls, finishReason }) {
+     return checkpoint?.[1].trim() ? 'success' : 'no_checkpoint';
  }
  
- function projectBatchWrappersForUpstream(body) {
+-async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
++// 卡住按“多久没收到数据”判断（idleMs），总时限（timeoutMs）只兜底。
++// 失败时记下收到了多少字，分得清是卡住还是写得慢。按“停止”仍和这条回复一起取消。
++async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs }, fetchCheckpoint, now = Date.now) {
+     const timeout = new AbortController();
+-    const signals = upstream.signal ? [upstream.signal, timeout.signal] : [timeout.signal];
+-    const signal = AbortSignal.any(signals);
++    const signal = upstream.signal ? AbortSignal.any([upstream.signal, timeout.signal]) : timeout.signal;
++    const startedAt = now();
++    const progress = { chars: 0, firstByteMs: null, stalled: false };
+     const timer = setTimeout(() => timeout.abort(), timeoutMs);
++    let idle = null;
++    const armIdle = () => {
++        clearTimeout(idle);
++        idle = setTimeout(() => { progress.stalled = true; timeout.abort(); }, idleMs);
++    };
++    progress.onData = () => {
++        if (progress.firstByteMs === null) progress.firstByteMs = now() - startedAt;
++        armIdle();
++    };
++    armIdle();
++    const fail = result => ({ result, chars: progress.chars, firstByteMs: progress.firstByteMs });
+ 
+     try {
+         signal.throwIfAborted();
+@@ -376,19 +398,28 @@ async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
+         if (!response.ok) {
+             await response.body?.cancel().catch(() => {});
+             signal.throwIfAborted();
+-            return { result: 'http_' + response.status };
++            return fail('http_' + response.status);
+         }
+ 
+-        const output = await readCheckpointStream(response.body);
++        const output = await readCheckpointStream(response.body, progress);
+         signal.throwIfAborted();
+-        return { ...output, result: checkpointResult(output) };
++        return { ...output, result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
+     } catch {
+-        return { result: upstream.signal?.aborted ? 'aborted' : timeout.signal.aborted ? 'timeout' : 'network' };
++        return fail(upstream.signal?.aborted ? 'aborted' : !timeout.signal.aborted ? 'network'
++            : progress.stalled ? 'stalled' : 'timeout');
+     } finally {
+         clearTimeout(timer);
++        clearTimeout(idle);
+     }
+ }
+ 
++// 哪些失败值得马上用同一份请求再试一次：卡住、超时、断网、限流、服务端错误，以及模型这次
 ```
 
-**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +35/-7)
+**File**: `tests/breakpointCompaction.test.js` (modified, +4/-4)
 ```diff
-@@ -24,6 +24,9 @@ const CARRY_SCAN_LIMIT = 64; // 每句最多往前看这么多个批次
+@@ -20,10 +20,10 @@ function observe({ env = {}, requestId = 'r1', write, now } = {}) {
+ 
+ test('解析默认值和绝对 token 数，每个非法配置项只告警一次', t => {
+     const warnings = t.mock.method(console, 'warn', () => {});
+-    assert.deepEqual(parseConfig({}), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000 });
++    assert.deepEqual(parseConfig({}), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     assert.deepEqual(parseConfig({
+         LoopCompaction: 'observe', LoopCompactionHardLine: '300001', LoopCompactionMaxPerReply: '7',
+-    }), { mode: 'observe', H: 300001, W: 450001, maxPerReply: 7, maxOutputTokens: 16000, timeoutMs: 300000 });
++    }), { mode: 'observe', H: 300001, W: 450001, maxPerReply: 7, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     // 压缩线本身就是开始存档的线，没有单独的预备线
+     assert.equal(parseConfig({ LoopCompactionHardLine: '12000', LoopCompactionPreLine: '5000' }).H, 12000);
+     assert.equal(parseConfig({ LoopCompaction: 'request' }).mode, 'request');
+@@ -33,15 +33,15 @@ test('解析默认值和绝对 token 数，每个非法配置项只告警一次'
+         LoopCompaction: 'enforce', LoopCompactionHardLine: '1e5', LoopCompactionMaxPerReply: '21',
+     };
+     for (let index = 0; index < 2; index++) {
+-        assert.deepEqual(parseConfig(bad), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000 });
++        assert.deepEqual(parseConfig(bad), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     }
+     assert.equal(warnings.mock.callCount(), 3);
+ });
+ 
+ test('Chat 设置随请求带来的开关和压缩线优先于 config.env，不认的值照 config.env', () => {
+     const env = { LoopCompaction: 'observe', LoopCompactionHardLine: '300000' };
+     assert.deepEqual(parseConfig(env, { mode: 'on', hardLine: 120000 }),
+-        { mode: 'on', H: 120000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000, fromChat: { mode: 'on', H: 120000 } });
++        { mode: 'on', H: 120000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2, fromChat: { mode: 'on', H: 120000 } });
+     // 等待线：默认 40 万和压缩线 1.5 倍取大；Chat 填了用 Chat 的，但不低于压缩线
+     assert.equal(parseConfig({}, { mode: 'on', hardLine: 300000 }).W, 450000);
+     assert.equal(parseConfig({}, { mode: 'on', hardLine: 150000, waitLine: 200000 }).W, 200000);
+```
+
+**File**: `tests/breakpointCompactionCarry.test.js` (modified, +54/-0)
+```diff
+@@ -263,6 +263,60 @@ test('回复先于存档结束：下一句进来接过在路上的存档，回
+     assert.ok(fs.existsSync(path.join(t.root, 'loop-compaction', 'carry', carryKey('A1') + '.json'))); // 回来后也记下了
+ });
+ 
++test('最新的存档还在路上：先拼上更早的现成记录；在路上那份失败了也不发完整历史', async () => {
++    const gate = deferred();
++    let n = 0;
++    const t = setup({ fetch: () => (++n === 1 ? Promise.resolve(archiveStream())
++        : gate.promise.then(() => new Response('busy', { status: 500 }))) });
++    const raw = history();
++    const first = await compactedReply(t, raw, { anchors: ['A1', 'A2'] });
++    const raw2 = [...raw, first, { role: 'user', content: '接着做' }];
++    const second = await compactedReply(t, raw2, { anchors: ['B1', 'B2'], tail: '第二条完毕。', wait: false });
++
++    const raw3 = [...raw2, second, { role: 'user', content: '第三句' }];
++    const loop = t.make();
++    loop.noteRequestIn(raw3);
++    const messages = structuredClone(raw3);
++    assert.equal(loop.carryInto(messages), true);
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX));
++    assert.ok(messages.length < raw3.length);
++    const carries = t.rows.filter(row => row.type === 'carry');
++    assert.equal(carries.at(-2).anchor, 'A1');
++    assert.equal(carries.at(-2).fallbackFor, 'B1');
++    assert.equal(carries.at(-1).anchor, 'B1');
++    assert.equal(carries.at(-1).pending, true);
++
++    gate.resolve();
++    await settle(t.rows, 'checkpoint', 2);
++    await loop.atRequestStart({ body: { model: 'm', messages }, messages });
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX)); // B1 那份失败了，A1 的拼接还在
++    assert.deepEqual(messages.at(-1), { role: 'user', content: '第三句' });
++});
++
++test('接过来的存档失败了：这一句马上自己重发，不停在“等待”，回来后拼上', async () => {
++    const gate = deferred();
++    let n = 0;
++    const t = setup({ fetch: () => (++n <= 2 ? gate.promise.then(() => new Response('busy', { status: 500 }))
++        : Promise.resolve(archiveStream())) });
++    const raw = history();
++    const stored = await compactedReply(t, raw, { wait: false });
++
++    const loop = t.make();
++    const raw2 = [...raw, stored, { role: 'user', content: '下一句' }];
++    loop.noteRequestIn(raw2);
++    const messages = structuredClone(raw2);
++    assert.equal(loop.carryInto(messages), false); // 没有更早的记录可退，只能先等在路上的
++    gate.resolve();
++    // 用量过等待线：先等接过来的那份（失败），再自己发一份、等它回来拼上
++    const big = { model: 'm', messages: [{ role: 'user', content: '字'.repeat(60000) }] };
++    assert.equal(await loop.atRequestStart({ body: big, messages }), true);
++    assert.equal(n, 3);
++    const starts = t.rows.filter(row => row.type === 'breakpoint' && row.kind === 'request_in');
++    assert.equal(starts.at(-1).decision, 'would_start');
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX));
++    assert.deepEqual(messages.at(-1), { role: 'user', content: '下一句' });
++});
++
+ test('新的一句是断点：过压缩线和首轮一起发存档，契约点取历史里最后一个批次；过等待线先等存档拼好再发', async () => {
+     const t = setup();
+     const raw = [SYSTEM, { role: 'user', content: '读文件' },
+```
+
+**File**: `tests/breakpointCompactionRequest.test.js` (modified, +54/-2)
+```diff
+@@ -114,7 +114,7 @@ test('成功时存档写文件，记录用户原话是否原样保留', async ()
+     assert.match(fs.readFileSync(file, 'utf8'), /context_checkpoint/);
+ });
+ 
+-test('返回工具调用记为失败、重试一次后放弃，本条回复不再发起，也绝不执行', async () => {
++test('返回工具调用记为失败、马上重试一次；下一个过线的断点再发一次，失败满两次后本条回复不再发起，也绝不执行', async () => {
+     let count = 0;
+     const fetch = async () => {
+         count++;
+@@ -132,10 +132,62 @@ test('返回工具调用记为失败、重试一次后放弃，本条回复不
+     assert.equal(count, 2);
+     // 模块里没有任何工具执行入口：只读输出、分类
+     assert.equal(/toolExecutor|processToolCall|executeAll/.test(fs.readFileSync(require.resolve('../modules/vcpLoop/breakpointCompaction'), 'utf8')), false);
+-    loop.noteSent({ round: 4, sentCount: 8, loopCount: 8, body: sentBody() });
++    // 第一次失败后，下一个过线的断点拿新的消息重发
++    loop.noteSent({ round: 2, sentCount: 4, loopCount: 4, body: sentBody() });
+     loop.noteUsage({ prompt_tokens: 19000, completion_tokens: 10 });
++    assert.equal(loop.atBreakpoint({ kind: 'tool', gateBusy: false }).decision, 'would_start');
++    for (let i = 0; i < 200 && rows.filter(r => r.type === 'checkpoint').length < 2; i++) await new Promise(r => setTimeout(r, 5));
++    assert.equal(count, 4);
++    // 失败满两次：不再发
++    loop.noteSent({ round: 3, sentCount: 6, loopCount: 6, body: sentBody() });
++    loop.noteUsage({ prompt_tokens: 20000, completion_tokens: 10 });
+     assert.equal(loop.atBreakpoint({ kind: 'tool', gateBusy: false }).decision, 'skipped_checkpoint_failure');
++    assert.equal(count, 4);
++});
++
++test('流在中途卡住（一段时间没数据）记 stalled 并重试，记下收到了多少字；写得慢但一直有数据的不截断', async () => {
++    const encoder = new TextEncoder();
++    const chunk = text => encoder.encode('data: ' + JSON.stringify({ choices: [{ index: 0, delta: { content: text }, finish_reason: null }] }) + '\n\n');
++    let count = 0;
++    // 先给一段，然后不再有数据
++    const stalls = async (_url, init) => {
++        count++;
++        const body = new ReadableStream({
++            start(controller) {
++                controller.enqueue(chunk('<context_checkpoint>写了一半'));
++                init.signal.addEventListener('abort', () => controller.error(init.signal.reason));
++            },
++        });
++        return new Response(body, { status: 200 });
++    };
++    const stalled = setup({ fetch: stalls, env: { LoopCompactionIdleMs: '40', LoopCompactionTimeoutMs: '5000' } });
++    runRound(stalled.loop);
++    await settle(stalled.rows);
++    const row = stalled.rows.find(r => r.type === 'checkpoint');
++    assert.deepEqual(row.attemptResults, ['stalled', 'stalled']);
++    assert.deepEqual(row.attemptChars, [24, 24]);
++    assert.equal(typeof row.firstByteMs, 'number');
+     assert.equal(count, 2);
++
++    // 每 20 毫秒来一点，总共 200 毫秒，超过空闲时限 60 毫秒的几倍：照样写完
++    const slowButSteady = async () => {
++        const parts = ['<context_checkpoint>\n', '### 1. 目标\n', '- 继续\n', ...Array(6).fill('…'), '\n</context_checkpoint>'];
++        const body = new ReadableStream({
++            async start(controller) {
++                for (const part of parts) {
++                    await new Promise(r => setTimeout(r, 20));
++                    controller.enqueue(chunk(part));
++                }
++                controller.enqueue(encoder.encode('data: [DONE]\n\n'));
++                controller.close();
++            },
++        });
++        return new Response(body, { status: 200 });
++    };
++    const steady = setup({ fetch: slowButSteady, env: { LoopCompactionIdleMs: '60', LoopCompactionTimeoutMs: '5000' } });
++    runRound(steady.loop);
++    await settle(steady.rows);
++    assert.equal(steady.rows.find(r => r.type === 'checkpoint').result, 'success');
+ });
+ 
+ test('失败分类：没有存档块、HTTP 错误', async () => {
+```
+
+---
+
+### Incident Patch 2: `e933a45f` (2026-12-16)
+**Commit Message**: Merge pull request #735 from CI-IISATO/fix/compaction-carry-scan
+
+fix(loop): 断点压缩跨回复接续找不到记录、存档失败后不重发
+
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +113/-33)
+```diff
+@@ -20,7 +20,6 @@ const warned = new Set();
+ // 之后的消息照 Chat 发来的保留。不需要会话 ID，后台重启也接得上；在契约点之后编辑、删除、重新生成都不影响它，
+ // 在它之前改过就往前找更早的契约点，都找不到就照 Chat 的完整历史发，到线了重新压缩。
+ const CARRY_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
+-const CARRY_SCAN_LIMIT = 64; // 每句最多往前看这么多个批次
  const BATCH_END_PATTERN = /<<<\[VCP_TOOL_BATCH_END:([^\]\r\n]+)\]>>>/g;
  // 还在路上的存档，按契约点记下，下一句进来可以接着等；只在内存里，后台重启就丢（下一句重新压缩）。
  const carryJobs = new Map();
-+// 同一份存档可能通过批次和原生调用两种契约接续。只去重通知，不跳过拼接。
-+const notified = new Set();
-+const MAX_NOTICES = 4096;
+@@ -72,6 +71,15 @@ function carryFile(env, key) {
+     return path.join(logDir(env), 'carry', key + '.json');
+ }
  
- function carryKey(anchor) {
-     return createHash('sha256').update(String(anchor)).digest('hex').slice(0, 32);
-@@ -502,6 +505,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-     // 跨回复接着用
-     let incoming = null; // Chat 发来的非 system 消息指纹
-     let incomingMessages = null; // 同上，消息本身：找契约点在 Chat 历史里的位置
-+    let pendingNotice = null;
-     let carryMatch = null; // 对得上的契约点：这一句可以接着用
-     let lastBatch = null; // 这条回复最近一次发给 Chat 的工具批次 { anchor, k }
-     let blocks = new Set(); // 这一句的伪系统块指纹（isRequestBlock）
-@@ -544,14 +548,14 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-                 console.warn('[BreakpointCompaction] 写入存档或清理过期文件失败:', error.message);
-             }
-             if (splices && headFingerprints && Number.isInteger(sent.loopCount)) {
--                ready = { k, B: job.B, sentB: B, content, headFingerprints };
-+                ready = { noticeId: job.noticeId, k, B: job.B, sentB: B, content, headFingerprints };
-             }
-             if (job) {
--                job.result = { k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
-+                job.result = { noticeId: job.noticeId, k, sentB: B, content }; // 回复结束后才回来的存档，由下一句接着用
-                 for (const { anchor, prefix, prefixLen } of job.contracts ?? []) {
-                     try {
-                         carryWrite(env, carryKey(anchor), {
--                            anchor, prefix, prefixLen, k, content, time: now(), requestId: id,
-+                            anchor, prefix, prefixLen, k, content, noticeId: job.noticeId, time: now(), requestId: id,
-                         }, now());
-                     } catch (error) {
-                         console.warn('[BreakpointCompaction] 写入接续记录失败:', error.message);
-@@ -643,7 +647,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-     }
++function carryKeys(env) {
++    try {
++        return new Set(fs.readdirSync(path.join(logDir(env), 'carry'))
++            .filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)));
++    } catch {
++        return new Set();
++    }
++}
++
+ function carryRead(env, key, now) {
+     try {
+         const file = carryFile(env, key);
+@@ -184,8 +192,12 @@ function parseConfig(env = process.env, override = null, prompt = null) {
+     const W = Math.max(H, prompt?.waitLine ?? chat?.waitLine ?? envW);
+     const maxPerReply = integer(env, 'LoopCompactionMaxPerReply', 3, 1, 20);
+     const maxOutputTokens = integer(env, 'LoopCompactionMaxOutputTokens', 16000, 1, Number.MAX_SAFE_INTEGER);
+-    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
+-    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
++    // 存档要写一万多 token，实测成功的中位 167 秒、最长 278 秒，300 秒总时限会把还在写的截掉。
++    // 改成“多久没收到数据”判断卡住，总时限只兜底。
++    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 900000, 1, 2_147_483_647);
++    const idleMs = integer(env, 'LoopCompactionIdleMs', 120000, 1, 2_147_483_647);
++    const maxFailures = integer(env, 'LoopCompactionMaxFailures', 2, 1, 20);
++    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs, idleMs, maxFailures };
+     if (chat) config.fromChat = { ...(chat.mode ? { mode: chat.mode } : {}), ...(chat.hardLine ? { H: chat.hardLine } : {}),
+         ...(chat.waitLine ? { W: chat.waitLine } : {}) };
+     if (prompt) config.fromPrompt = { mode: prompt.mode, ...(prompt.hardLine ? { H: prompt.hardLine } : {}),
+@@ -289,7 +301,7 @@ function usageFields(usage) {
+     };
+ }
  
-     function launch(k, B, sent, jobB, contracts = []) {
--        const job = { B: jobB, contracts };
-+        const job = { B: jobB, contracts, noticeId: randomUUID() };
-         inflight = job;
-         for (const { anchor } of contracts) carryJobs.set(anchor, job);
-         pending = startCheckpoint({ k, B, sent, upstream, observedModel: model, headFingerprints: headAtStart, job })
-@@ -696,10 +700,34 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-         const summary = { round: k, replaced: countBefore - kept, kept, tokensBefore, tokensAfter };
-         emit('splice', { k, checkpointK: checkpoint.k, B: checkpoint.B, sentB: checkpoint.sentB, countBefore,
-             countAfter: messages.length, usedBefore: used, tokensBefore, tokensAfter, quoteKept: result.quoteKept });
-+        const n = checkpoint.headFingerprints.length;
-+        const estimate = messages => estimateBodyTokens({ messages });
-+        pendingNotice = {
-+            key: checkpoint.noticeId ?? createHash('sha256').update(checkpoint.content).digest('hex'),
-+            payload: {
-+                tokensBefore, tokensAfter, triggerTokens: config.H, waitTokens: config.W,
-+                tokenParts: {
-+                    system: estimate(result.prefix.slice(0, n)),
-+                    archive: estimate(result.prefix.slice(n, n + 1)),
-+                    retained: estimate(result.prefix.slice(n + 1)),
-+                    tail: tokensAfter - estimate(result.prefix),
-+                },
-+            },
-+        };
-         return summary;
-     }
- 
-     return {
-+        sendNoticeOnce(writeNotice) {
-+            if (!pendingNotice) return;
-+            const { key, payload } = pendingNotice;
-+            if (!notified.has(key)) {
-+                writeNotice(payload);
-+                notified.add(key);
-+                if (notified.size > MAX_NOTICES) notified.delete(notified.values().next().value);
+-async function readCheckpointStream(body) {
++async function readCheckpointStream(body, progress = {}) {
+     const decoder = new TextDecoder();
+     const text = [];
+     const toolCalls = [];
+@@ -312,7 +324,10 @@ async function readCheckpointStream(body) {
+         if (chunk.usage) usage = chunk.usage;
+         for (const choice of chunk.choices ?? []) {
+             const { delta, finish_reason } = choice;
+-            if (typeof delta?.content === 'string') text.push(delta.content);
++            if (typeof delta?.content === 'string') {
++                text.push(delta.content);
++                progress.chars = (progress.chars ?? 0) + delta.content.length;
 +            }
-+            pendingNotice = null;
-+        },
-         bindUpstream(target) {
-             if (requestsCheckpoints) upstream = target;
-         },
-@@ -759,9 +787,9 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
-             const headFingerprints = leadingSystems(messages).map(fingerprint);
-             const countBefore = messages.length;
-             const tokensBefore = estimateBodyTokens({ messages });
--            const done = record ?? (waiting?.result ? { k: waiting.result.k, content: waiting.result.content } : null);
-+            const done = record ?? waiting?.result;
-             if (done) {
--                ready = { k: done.k ?? 0, anchor, sentB: null, content: done.content, headFingerprints };
-+                ready = { noticeId: done.noticeId, k: done.k ?? 0, an
+             if (Array.isArray(delta?.tool_calls)) toolCalls.push(...delta.tool_calls);
+             if (finish_reason) finishReason = finish_reason;
+         }
+@@ -328,6 +343,7 @@ async function readCheckpointStream(body) {
+     }
+ 
+     for await (const chunk of body ?? []) {
++        progress.onData?.();
+         buffer += decoder.decode(chunk, { stream: true });
+         if (readLines()) return { content: text.join(''), toolCalls, usage, finishReason };
+     }
+@@ -348,11 +364,26 @@ function checkpointResult({ content, toolCalls, finishReason }) {
+     return checkpoint?.[1].trim() ? 'success' : 'no_checkpoint';
+ }
+ 
+-async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
++// 卡住按“多久没收到数据”判断（idleMs），总时限（timeoutMs）只兜底。
++// 失败时记下收到了多少字，分得清是卡住还是写得慢。
++// 存档是旁路的异步请求，不跟这条回复的“停止”或打断一起取消：写完了下一句照样接着用。
++async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs }, fetchCheckpoint, now = Date.now) {
+     const timeout = new AbortController();
+-    const signals = upstream.signal ? [upstream.signal, timeout.signal] : [timeout.signal];
+-    const signal = AbortSignal.any(signals);
++    const signal = timeout.signal;
++    const startedAt = now();
++    const progress = { chars: 0, firstByteMs: null, stalled: false };
+     const timer = setTimeout(() => timeout.abort(), timeoutMs);
++    let idle = null;
++    const armIdle = () => {
++        clearTimeout(idle);
++        idle = setTimeout(() => { progress.stalled = true; timeout.abort(); }, idleMs);
++    };
++    progress.onData = () => {
++        if (progress.firstByteMs === null) progress.firstByteMs = now() - startedAt;
++        armIdle();
++    };
++    armIdle();
++    const fail = result => ({ result, chars: progress.chars, firstByteMs: progress.firstByteMs });
+ 
+     try {
+         signal.throwIfAborted();
+@@ -368,19 +399,27 @@ async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
+         if (!response.ok) {
+             await response.body?.cancel().catch(() => {});
+             signal.throwIfAborted();
+-            return { result: 'http_' + response.status };
++            return fai
 ```
 
-**File**: `tests/breakpointCompactionCarry.test.js` (modified, +11/-0)
+**File**: `tests/breakpointCompaction.test.js` (modified, +4/-4)
 ```diff
-@@ -119,6 +119,17 @@ test('存档按工具批次记下；下一句把契约点及之前换成存档
-     const carry = t.rows.find(row => row.type === 'carry');
-     assert.equal(carry.anchor, 'A1');
-     assert.ok(carry.tokensAfter < carry.tokensBefore);
-+    const notices = [];
-+    assert.throws(() => loop.sendNoticeOnce(() => { throw new Error('closed'); }), /closed/);
-+    loop.sendNoticeOnce(payload => notices.push(payload));
-+    const next = t.make();
-+    next.noteRequestIn(raw2);
-+    const rebuilt = structuredClone(raw2);
-+    assert.equal(next.carryInto(rebuilt), true);
-+    assert.deepEqual(rebuilt, messages);
-+    next.sendNoticeOnce(payload => notices.push(payload));
-+    assert.equal(notices.length, 1);
-+    assert.equal(notices[0].tokensAfter, carry.tokensAfter);
+@@ -20,10 +20,10 @@ function observe({ env = {}, requestId = 'r1', write, now } = {}) {
+ 
+ test('解析默认值和绝对 token 数，每个非法配置项只告警一次', t => {
+     const warnings = t.mock.method(console, 'warn', () => {});
+-    assert.deepEqual(parseConfig({}), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000 });
++    assert.deepEqual(parseConfig({}), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     assert.deepEqual(parseConfig({
+         LoopCompaction: 'observe', LoopCompactionHardLine: '300001', LoopCompactionMaxPerReply: '7',
+-    }), { mode: 'observe', H: 300001, W: 450001, maxPerReply: 7, maxOutputTokens: 16000, timeoutMs: 300000 });
++    }), { mode: 'observe', H: 300001, W: 450001, maxPerReply: 7, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     // 压缩线本身就是开始存档的线，没有单独的预备线
+     assert.equal(parseConfig({ LoopCompactionHardLine: '12000', LoopCompactionPreLine: '5000' }).H, 12000);
+     assert.equal(parseConfig({ LoopCompaction: 'request' }).mode, 'request');
+@@ -33,15 +33,15 @@ test('解析默认值和绝对 token 数，每个非法配置项只告警一次'
+         LoopCompaction: 'enforce', LoopCompactionHardLine: '1e5', LoopCompactionMaxPerReply: '21',
+     };
+     for (let index = 0; index < 2; index++) {
+-        assert.deepEqual(parseConfig(bad), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000 });
++        assert.deepEqual(parseConfig(bad), { mode: 'off', H: 150000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2 });
+     }
+     assert.equal(warnings.mock.callCount(), 3);
  });
  
- test('不只紧接的下一句：中间又聊了几句、上一条回复之后改过或重新生成过，契约点还在就接得上', async () => {
+ test('Chat 设置随请求带来的开关和压缩线优先于 config.env，不认的值照 config.env', () => {
+     const env = { LoopCompaction: 'observe', LoopCompactionHardLine: '300000' };
+     assert.deepEqual(parseConfig(env, { mode: 'on', hardLine: 120000 }),
+-        { mode: 'on', H: 120000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 300000, fromChat: { mode: 'on', H: 120000 } });
++        { mode: 'on', H: 120000, W: 400000, maxPerReply: 3, maxOutputTokens: 16000, timeoutMs: 900000, idleMs: 120000, maxFailures: 2, fromChat: { mode: 'on', H: 120000 } });
+     // 等待线：默认 40 万和压缩线 1.5 倍取大；Chat 填了用 Chat 的，但不低于压缩线
+     assert.equal(parseConfig({}, { mode: 'on', hardLine: 300000 }).W, 450000);
+     assert.equal(parseConfig({}, { mode: 'on', hardLine: 150000, waitLine: 200000 }).W, 200000);
+```
+
+**File**: `tests/breakpointCompactionCarry.test.js` (modified, +70/-0)
+```diff
+@@ -263,6 +263,60 @@ test('回复先于存档结束：下一句进来接过在路上的存档，回
+     assert.ok(fs.existsSync(path.join(t.root, 'loop-compaction', 'carry', carryKey('A1') + '.json'))); // 回来后也记下了
+ });
+ 
++test('最新的存档还在路上：先拼上更早的现成记录；在路上那份失败了也不发完整历史', async () => {
++    const gate = deferred();
++    let n = 0;
++    const t = setup({ fetch: () => (++n === 1 ? Promise.resolve(archiveStream())
++        : gate.promise.then(() => new Response('busy', { status: 500 }))) });
++    const raw = history();
++    const first = await compactedReply(t, raw, { anchors: ['A1', 'A2'] });
++    const raw2 = [...raw, first, { role: 'user', content: '接着做' }];
++    const second = await compactedReply(t, raw2, { anchors: ['B1', 'B2'], tail: '第二条完毕。', wait: false });
++
++    const raw3 = [...raw2, second, { role: 'user', content: '第三句' }];
++    const loop = t.make();
++    loop.noteRequestIn(raw3);
++    const messages = structuredClone(raw3);
++    assert.equal(loop.carryInto(messages), true);
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX));
++    assert.ok(messages.length < raw3.length);
++    const carries = t.rows.filter(row => row.type === 'carry');
++    assert.equal(carries.at(-2).anchor, 'A1');
++    assert.equal(carries.at(-2).fallbackFor, 'B1');
++    assert.equal(carries.at(-1).anchor, 'B1');
++    assert.equal(carries.at(-1).pending, true);
++
++    gate.resolve();
++    await settle(t.rows, 'checkpoint', 2);
++    await loop.atRequestStart({ body: { model: 'm', messages }, messages });
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX)); // B1 那份失败了，A1 的拼接还在
++    assert.deepEqual(messages.at(-1), { role: 'user', content: '第三句' });
++});
++
++test('接过来的存档失败了：这一句马上自己重发，不停在“等待”，回来后拼上', async () => {
++    const gate = deferred();
++    let n = 0;
++    const t = setup({ fetch: () => (++n <= 2 ? gate.promise.then(() => new Response('busy', { status: 500 }))
++        : Promise.resolve(archiveStream())) });
++    const raw = history();
++    const stored = await compactedReply(t, raw, { wait: false });
++
++    const loop = t.make();
++    const raw2 = [...raw, stored, { role: 'user', content: '下一句' }];
++    loop.noteRequestIn(raw2);
++    const messages = structuredClone(raw2);
++    assert.equal(loop.carryInto(messages), false); // 没有更早的记录可退，只能先等在路上的
++    gate.resolve();
++    // 用量过等待线：先等接过来的那份（失败），再自己发一份、等它回来拼上
++    const big = { model: 'm', messages: [{ role: 'user', content: '字'.repeat(60000) }] };
++    assert.equal(await loop.atRequestStart({ body: big, messages }), true);
++    assert.equal(n, 3);
++    const starts = t.rows.filter(row => row.type === 'breakpoint' && row.kind === 'request_in');
++    assert.equal(starts.at(-1).decision, 'would_start');
++    assert.ok(messages[1].content.startsWith(ARCHIVE_PREFIX));
++    assert.deepEqual(messages.at(-1), { role: 'user', content: '下一句' });
++});
++
+ test('新的一句是断点：过压缩线和首轮一起发存档，契约点取历史里最后一个批次；过等待线先等存档拼好再发', async () => {
+     const t = setup();
+     const raw = [SYSTEM, { role: 'user', content: '读文件' },
+@@ -355,3 +409,19 @@ test('原生调用：契约点所在回复之前的历史改过，不接', async
+     assert.equal(loop.carryInto(structuredClone(raw2)), false);
+     assert.equal(t.rows.findLast(row => row.type === 'carry_skipped').reason, 'history_changed');
+ });
++
++test('契约点之后又有几条长回复（上百个批次）：照样找到那条记录接上', async () => {
++    const t = setup();
++    const raw = history();
++    const stored = await compactedReply(t, raw);
++    const many = Array.from({ length: 120 }, (_, i) => `第 ${i} 轮。${batch('L' + i)}`).join('');
++    const later = [...raw, stored,
++        { role: 'user', content: '接着做' }, { role: 'assistant', content: many },
++        { role: 'user', content: '再接着' }];
++    const loop = t.make();
++    loop.noteRequestIn(later);
++    const messages = structuredClone(later);
++    assert.equal(loop.carryInto(messages), true);
++    assert.equal(t.rows.find(row => row.type === 'carry').anchor, 'A1');
++    assert.deepEqual(messages.slice(-3), later.slice(-3));
++});
+```
+
+**File**: `tests/breakpointCompactionRequest.test.js` (modified, +72/-5)
+```diff
+@@ -114,7 +114,7 @@ test('成功时存档写文件，记录用户原话是否原样保留', async ()
+     assert.match(fs.readFileSync(file, 'utf8'), /context_checkpoint/);
+ });
+ 
+-test('返回工具调用记为失败、重试一次后放弃，本条回复不再发起，也绝不执行', async () => {
++test('返回工具调用记为失败、马上重试一次；下一个过线的断点再发一次，失败满两次后本条回复不再发起，也绝不执行', async () => {
+     let count = 0;
+     const fetch = async () => {
+         count++;
+@@ -132,10 +132,62 @@ test('返回工具调用记为失败、重试一次后放弃，本条回复不
+     assert.equal(count, 2);
+     // 模块里没有任何工具执行入口：只读输出、分类
+     assert.equal(/toolExecutor|processToolCall|executeAll/.test(fs.readFileSync(require.resolve('../modules/vcpLoop/breakpointCompaction'), 'utf8')), false);
+-    loop.noteSent({ round: 4, sentCount: 8, loopCount: 8, body: sentBody() });
++    // 第一次失败后，下一个过线的断点拿新的消息重发
++    loop.noteSent({ round: 2, sentCount: 4, loopCount: 4, body: sentBody() });
+     loop.noteUsage({ prompt_tokens: 19000, completion_tokens: 10 });
++    assert.equal(loop.atBreakpoint({ kind: 'tool', gateBusy: false }).decision, 'would_start');
++    for (let i = 0; i < 200 && rows.filter(r => r.type === 'checkpoint').length < 2; i++) await new Promise(r => setTimeout(r, 5));
++    assert.equal(count, 4);
++    // 失败满两次：不再发
++    loop.noteSent({ round: 3, sentCount: 6, loopCount: 6, body: sentBody() });
++    loop.noteUsage({ prompt_tokens: 20000, completion_tokens: 10 });
+     assert.equal(loop.atBreakpoint({ kind: 'tool', gateBusy: false }).decision, 'skipped_checkpoint_failure');
++    assert.equal(count, 4);
++});
++
++test('流在中途卡住（一段时间没数据）记 stalled 并重试，记下收到了多少字；写得慢但一直有数据的不截断', async () => {
++    const encoder = new TextEncoder();
++    const chunk = text => encoder.encode('data: ' + JSON.stringify({ choices: [{ index: 0, delta: { content: text }, finish_reason: null }] }) + '\n\n');
++    let count = 0;
++    // 先给一段，然后不再有数据
++    const stalls = async (_url, init) => {
++        count++;
++        const body = new ReadableStream({
++            start(controller) {
++                controller.enqueue(chunk('<context_checkpoint>写了一半'));
++                init.signal.addEventListener('abort', () => controller.error(init.signal.reason));
++            },
++        });
++        return new Response(body, { status: 200 });
++    };
++    const stalled = setup({ fetch: stalls, env: { LoopCompactionIdleMs: '40', LoopCompactionTimeoutMs: '5000' } });
++    runRound(stalled.loop);
++    await settle(stalled.rows);
++    const row = stalled.rows.find(r => r.type === 'checkpoint');
++    assert.deepEqual(row.attemptResults, ['stalled', 'stalled']);
++    assert.deepEqual(row.attemptChars, [24, 24]);
++    assert.equal(typeof row.firstByteMs, 'number');
+     assert.equal(count, 2);
++
++    // 每 20 毫秒来一点，总共 200 毫秒，超过空闲时限 60 毫秒的几倍：照样写完
++    const slowButSteady = async () => {
++        const parts = ['<context_checkpoint>\n', '### 1. 目标\n', '- 继续\n', ...Array(6).fill('…'), '\n</context_checkpoint>'];
++        const body = new ReadableStream({
++            async start(controller) {
++                for (const part of parts) {
++                    await new Promise(r => setTimeout(r, 20));
++                    controller.enqueue(chunk(part));
++                }
++                controller.enqueue(encoder.encode('data: [DONE]\n\n'));
++                controller.close();
++            },
++        });
++        return new Response(body, { status: 200 });
++    };
++    const steady = setup({ fetch: slowButSteady, env: { LoopCompactionIdleMs: '60', LoopCompactionTimeoutMs: '5000' } });
++    runRound(steady.loop);
++    await settle(steady.rows);
++    assert.equal(steady.rows.find(r => r.type === 'checkpoint').result, 'success');
+ });
+ 
+ test('失败分类：没有存档块、HTTP 错误', async () => {
+@@ -151,19 +203,34 @@ test('失败分类：没有存档块、HTTP 错误', async () => {
+     }
+ });
+ 
+-test('按“停止”时存档请求一起中止，不重试；超时记 timeout', async () => {
++test('按“停止”不取消在跑的存档，写完照常记下；等存档的主回复按停止马上不等；超时记 timeout', async () => {
+     let count = 0;
+     const hang = async (_url, init) => {
+         count++;
+         return new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)));
+     };
+-    const stopped = setup({ fetch: hang });
++    let release;
++    const stopped = setup({ fetch: (_url, init) => {
++        count++;
++        return new Promise((resolve, reject) => {
++            release = () => resolve(okStream());
++            init.signal.addEventListener('abort', () => reject(init.signal.reason));
++        });
++    }, env: { LoopCompaction: 'on', LoopCompactionWaitLine: '20000' } });
+     runRound(stopped.loop);
+     await new Promise(r => setTimeout(r, 20));
++    // 过等待线、主回复在等存档时按停止：马上不等
++    stopped.loop.noteSent({ round: 2, sentCount: 4, loopCount: 4, body: sentBody() });
++    stopped.loop.noteUsage({ prompt_tokens: 25000, completion_tokens: 10 });
++    const waiting = stopped.loop.spliceAt([]);
+     stopped.controller.abort();
++    await waiting;
++    assert.equal(stopped.rows.some(r => r.type === 'checkpoint'), false); // 存档还在写
++    release();
+     await settle(stopped.rows);
+-    assert.equal(stopped.rows.find(r => r.type === 'checkpoint').result
+```
+
+---
+
+### Incident Patch 3: `c261e237` (2026-12-15)
+**Commit Message**: fix(loop): 按停止不再取消在跑的断点压缩存档
+
+存档是旁路的异步请求，写完了下一句照样接着用；主回复在等存档时按停止，主回复马上不等。
+
+**File**: `modules/vcpLoop/breakpointCompaction.js` (modified, +17/-9)
+```diff
+@@ -365,10 +365,11 @@ function checkpointResult({ content, toolCalls, finishReason }) {
+ }
+ 
+ // 卡住按“多久没收到数据”判断（idleMs），总时限（timeoutMs）只兜底。
+-// 失败时记下收到了多少字，分得清是卡住还是写得慢。按“停止”仍和这条回复一起取消。
++// 失败时记下收到了多少字，分得清是卡住还是写得慢。
++// 存档是旁路的异步请求，不跟这条回复的“停止”或打断一起取消：写完了下一句照样接着用。
+ async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs }, fetchCheckpoint, now = Date.now) {
+     const timeout = new AbortController();
+-    const signal = upstream.signal ? AbortSignal.any([upstream.signal, timeout.signal]) : timeout.signal;
++    const signal = timeout.signal;
+     const startedAt = now();
+     const progress = { chars: 0, firstByteMs: null, stalled: false };
+     const timer = setTimeout(() => timeout.abort(), timeoutMs);
+@@ -405,16 +406,15 @@ async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs },
+         signal.throwIfAborted();
+         return { ...output, result: checkpointResult(output), chars: progress.chars, firstByteMs: progress.firstByteMs };
+     } catch {
+-        return fail(upstream.signal?.aborted ? 'aborted' : !timeout.signal.aborted ? 'network'
+-            : progress.stalled ? 'stalled' : 'timeout');
++        return fail(!timeout.signal.aborted ? 'network' : progress.stalled ? 'stalled' : 'timeout');
+     } finally {
+         clearTimeout(timer);
+         clearTimeout(idle);
+     }
+ }
+ 
+ // 哪些失败值得马上用同一份请求再试一次：卡住、超时、断网、限流、服务端错误，以及模型这次没写出存档（随机，重试常能成）。
+-// 其他 4xx（如 400 请求太大）原样再发还是一样，不重试；按了停止也不重试。
++// 其他 4xx（如 400 请求太大）原样再发还是一样，不重试。
+ function retryable(result) {
+     return ['stalled', 'timeout', 'network', 'empty', 'no_checkpoint', 'tool_calls', 'http_429'].includes(result)
+         || /^http_5\d\d$/.test(result);
+@@ -570,7 +570,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+         let output = { result: 'aborted' };
+         const attemptResults = [];
+         const attemptChars = [];
+-        for (let index = 0; index < 2 && !target.signal?.aborted; index++) {
++        for (let index = 0; index < 2; index++) {
+             output = await sendCheckpoint(target, serialized, config, fetchCheckpoint, now);
+             attemptResults.push(output.result);
+             attemptChars.push(output.chars ?? 0);
+@@ -688,6 +688,14 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+         });
+     }
+ 
++    // 主回复等存档时，按“停止”就不等了（存档本身照样写完，留给下一句）。
++    function untilStopped(promise) {
++        const signal = upstream?.signal;
++        if (!signal) return promise;
++        if (signal.aborted) return Promise.resolve();
++        return Promise.race([promise, new Promise(resolve => signal.addEventListener('abort', resolve, { once: true }))]);
++    }
++
+     function launch(k, B, sent, jobB, contracts = []) {
+         const job = { B: jobB, contracts, noticeId: randomUUID() };
+         inflight = job;
+@@ -881,7 +889,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             let changed = false;
+             if (pending && used >= W) {
+                 const startedAt = now();
+-                await pending;
++                await untilStopped(pending);
+                 emit('wait', { k: 0, used, H, W, waitedMs: now() - startedAt, ready: ready !== null });
+             }
+             if (ready) {
+@@ -902,7 +910,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             launch(0, messages.length, { body, loopCount: messages.length }, messages.length, anchorAt(0, messages, messages.length));
+             if (used >= W) {
+                 const startedAt = now();
+-                await pending;
++                await untilStopped(pending);
+                 emit('wait', { k: 0, used, H, W, waitedMs: now() - startedAt, ready: ready !== null });
+                 if (ready && applySplice(messages, 0, used)) changed = true;
+             }
+@@ -921,7 +929,7 @@ function createLoopCompaction({ env = process.env, model = null, requestId, chat
+             const used = lastRound ? lastRound.prompt + lastRound.completion : null;
+             if (pending && used !== null && used >= config.W) {
+                 const startedAt = now();
+-                await pending;
++                await untilStopped(pending);
+                 emit('wait', { k, used, H: config.H, W: config.W, waitedMs: now() - startedAt, ready: ready !== null });
+             }
+             return applySplice(messages, k, used);
+```
+
+**File**: `tests/breakpointCompactionRequest.test.js` (modified, +18/-3)
+```diff
+@@ -203,19 +203,34 @@ test('失败分类：没有存档块、HTTP 错误', async () => {
+     }
+ });
+ 
+-test('按“停止”时存档请求一起中止，不重试；超时记 timeout', async () => {
++test('按“停止”不取消在跑的存档，写完照常记下；等存档的主回复按停止马上不等；超时记 timeout', async () => {
+     let count = 0;
+     const hang = async (_url, init) => {
+         count++;
+         return new Promise((_, reject) => init.signal.addEventListener('abort', () => reject(init.signal.reason)));
+     };
+-    const stopped = setup({ fetch: hang });
++    let release;
++    const stopped = setup({ fetch: (_url, init) => {
++        count++;
++        return new Promise((resolve, reject) => {
++            release = () => resolve(okStream());
++            init.signal.addEventListener('abort', () => reject(init.signal.reason));
++        });
++    }, env: { LoopCompaction: 'on', LoopCompactionWaitLine: '20000' } });
+     runRound(stopped.loop);
+     await new Promise(r => setTimeout(r, 20));
++    // 过等待线、主回复在等存档时按停止：马上不等
++    stopped.loop.noteSent({ round: 2, sentCount: 4, loopCount: 4, body: sentBody() });
++    stopped.loop.noteUsage({ prompt_tokens: 25000, completion_tokens: 10 });
++    const waiting = stopped.loop.spliceAt([]);
+     stopped.controller.abort();
++    await waiting;
++    assert.equal(stopped.rows.some(r => r.type === 'checkpoint'), false); // 存档还在写
++    release();
+     await settle(stopped.rows);
+-    assert.equal(stopped.rows.find(r => r.type === 'checkpoint').result, 'aborted');
++    assert.equal(stopped.rows.find(r => r.type === 'checkpoint').result, 'success');
+     assert.equal(count, 1);
++    count = 0;
+ 
+     const slow = setup({ fetch: hang, env: { LoopCompactionTimeoutMs: '30' } });
+     runRound(slow.loop);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #735** (2026-12-16): fix(loop): 断点压缩跨回复接续找不到记录、存档失败后不重发 (@CI-IISATO)
 - **PR #734** (2026-12-15): fix(stream): 支持上游 MALFORMED_RESPONSE 伴随思考空回的单次内存纠偏恢复 (@InSciTech)
 - **PR #733** (2026-12-15): feat(loop): 流式响应提供每轮输入来源和存档生效通知 (@CI-IISATO)
 - **PR #731** (2026-12-15): chore(git): 忽略首启自动生成的运行时配置 sarprompt.json (@infinite-vector)
 - **PR #730** (2026-12-14): fix(distributed): 修复路由模块重载后同名工具实例丢失及离线设备误判 (@Tallyclone)
 - **PR #729** (2026-12-14): 插件商店：防止从商店降级覆盖；显示「已废弃 / 被替代 / 需配置后启用」 (@sunusun-me)
-- **PR #727** (2026-12-13): feat(VCPToolBridge): 在工具清单中提供插件类型和执行超时 (@miaotouy)
 
 ---
 
@@ -2647,51 +2601,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复
+## X. loop): 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录
 
 **RULE**:
-When implementing operations in `modules/handlers/streamHandler.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `modules/vcpLoop/breakpointCompaction.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `148b6dfb`: stream): 支持对上游 MALFORMED_RESPONSE 伴随思考的畸形空回做单次内存纠偏恢复. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fb9c218`: loop): 断点压缩存档失败后能重发，最近存档在路上时先用更早的记录. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/handlers/streamHandler.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `modules/vcpLoop/breakpointCompaction.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-        let malformedReason = null;
-            content: collectedContentThisTurn, message, malformedFunctionCall, malformedReason,
-          const matchedMalformedReason = [choice?.native_finish_reason, choice?.finish_reason]
-            .find(reason => typeof reason === 'string' && ['malformed_function_call', 'malformed_response'].includes(reason.toLowerCase()));
-          if (matchedMalformedReason) {
-            malformedReason = matchedMalformedReason.toUpperCase();
-            malformedReason = 'MALFORMED_FUNCTION_CALL';
-      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} ${data.malformedReason || 'MALFORMED_FUNCTION_CALL'}，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
-      // Never replay visible body; only complete parsed body tools can survive malformed FC/response.
-      const isExplicitMalformedResponse = data.malformedReason === 'MALFORMED_RESPONSE';
-      if (!data.content.trim() && (
-        (isExplicitMalformedResponse && !data.hasPayloadError) ||
-        !data.message.reasoning_content
-      )) {
-        const reasonLabel = data.malformedReason || 'MALFORMED_FUNCTION_CALL';
-          content: isExplicitMalformedResponse
-
+    // 存档要写一万多 token，实测成功的中位 167 秒、最长 278 秒，300 秒总时限会把还在写的截掉。
+    // 改成“多久没收到数据”判断卡住，总时限只兜底。
+    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 900000, 1, 2_147_483_647);
+    const idleMs = integer(env, 'LoopCompactionIdleMs', 120000, 1, 2_147_483_647);
+    const maxFailures = integer(env, 'LoopCompactionMaxFailures', 2, 1, 20);
+    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs, idleMs, maxFailures };
+async function readCheckpointStream(body, progress = {}) {
+            if (typeof delta?.content === 'string') {
+                text.push(delta.content);
+                progress.chars = (progress.chars ?? 0) + delta.content.length;
+            }
+        progress.onData?.();
+// 卡住按“多久没收到数据”判断（idleMs），总时限（timeoutMs）只兜底。
+// 失败时记下收到了多少字，分得清是卡住还是写得慢。按“停止”仍和这条回复一起取消。
+async function sendCheckpoint(upstream, body, { timeoutMs, idleMs = timeoutMs }, fetchCheckpoint, now = Date.now) {
+    const signal = upstream.signal ? AbortSignal.any([upstream.signal, timeout.signal]) : timeout.signal;
+    const startedAt = now();
+    const progress = { chars: 0, firstByteMs: null, stalled: false };
+    let idle = null;
+    const armIdle = () => {
+        clearTimeout(idle
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-            content: collectedContentThisTurn, message, malformedFunctionCall,
-          if ([choice?.native_finish_reason, choice?.finish_reason]
-            .some(reason => typeof reason === 'string' && reason.toLowerCase() === 'malformed_function_call')) {
-      console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} MALFORMED_FUNCTION_CALL，但正文含 ${calls.length} 个可解析 VCP 工具请求；保留正文交由 ToolLoop 执行，不重生成、不执行原生 FC。`);
-      // Never replay visible body; only complete parsed body tools can survive malformed FC.
-      if (!data.content.trim() && !data.message.reasoning_content) {
-          content: '[系统提示]你的上一个回复在思维链里输出了call导致报错，不要在思维链里输出call啦，正常回复用户的回复吧！'
-          console.warn(`[VCP Stream Recovery] requestId=${id || 'unknown'} 上游 HTTP ${aiResponse.status} 返回 MALFORMED_FUNCTION_CALL；正在 ToolLoop 内追加 user 纠偏消息并直接补发上游（第 1/1 次，不经过预消息处理管线，不结束前端 SSE）。`);
+    const timeoutMs = integer(env, 'LoopCompactionTimeoutMs', 300000, 1, 2_147_483_647);
+    const config = { mode, H, W, maxPerReply, maxOutputTokens, timeoutMs };
+async function readCheckpointStream(body) {
+            if (typeof delta?.content === 'string') text.push(delta.content);
+async function sendCheckpoint(upstream, body, timeoutMs, fetchCheckpoint) {
+    const signals = upstream.signal ? [upstream.signal, timeout.signal] : [timeout.signal];
+    const signal = AbortSignal.any(signals);
+            return { result: 'http_' + response.status };
+        const output = await readCheckpointStream(response.body);
+        return { ...output, result: checkpointResult(output) };
+        return { result: upstream.signal?.aborted ? 'aborted' : timeout.signal.aborted ? 'timeout' : 'network' };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `148b6dfb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fb9c218` are properly handled with clean fallback behavior.

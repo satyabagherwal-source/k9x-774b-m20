@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T06:19:32.503Z",
-  "total_cycles_completed": 18495,
-  "total_learnings_persisted": 18495,
-  "total_rules_promoted": 15742,
+  "last_updated": "2026-12-17T06:31:34.942Z",
+  "total_cycles_completed": 18498,
+  "total_learnings_persisted": 18498,
+  "total_rules_promoted": 15744,
   "history": [
-    {
-      "timestamp": "2026-12-16T14:45:51.834Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T15:12:58.223Z",
-      "repository": "LiquidAI/LFM3-1.7B",
-      "learningId": "learn-huggingface-liquidai-lfm3-1-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T15:13:01.566Z",
-      "repository": "ratatui/ratatui",
-      "learningId": "learn-github-ratatui-ratatui",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T15:13:08.969Z",
       "repository": "projectcontour/contour",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T06:19:32.503Z",
       "repository": "tailscale/tailscale",
       "learningId": "learn-github-tailscale-tailscale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T06:31:18.774Z",
+      "repository": "meituan-longcat/LongCat-2.5",
+      "learningId": "learn-huggingface-meituan-longcat-longcat-2-5",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T06:31:28.161Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T06:31:34.942Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

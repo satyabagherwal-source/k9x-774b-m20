@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T06:19:32.507Z",
+  "last_updated": "2026-12-17T06:31:34.946Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4611,14 +4611,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lioensky-vcptoolbox",
-      "content_hash": "7be84b7fc1c1669fac977f44c699b5db699b2246bcf1e45ad36a7fb6453dcd82",
-      "verified_at": "2026-12-16T01:14:46.009Z",
+      "content_hash": "3e6c19a1f79c4ccef81aa4b66e99de7b8b34fbc26fe4121111e4fc126f99ce95",
+      "verified_at": "2026-12-17T06:31:34.945Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:14:46.009Z"
+      "last_updated": "2026-12-17T06:31:34.945Z"
     },
     "Megabit/Blazorise": {
       "repository": "Megabit/Blazorise",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "30137ae202d9c8afeb2887c59f8b9dc45a94e7055704026eed6a9c9a710b6540",
-      "verified_at": "2026-12-16T03:38:03.943Z",
+      "content_hash": "156e4d3869fc604c626edd3515f64754006bd0bae73c8526d0e642ff47a37734",
+      "verified_at": "2026-12-17T06:31:28.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T03:38:03.943Z"
+      "last_updated": "2026-12-17T06:31:28.164Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -18786,14 +18786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
-      "content_hash": "5e89ea96c03f680a6a781d946e64ac55bd49b3404db2379c887758ad7df0010a",
-      "verified_at": "2026-12-09T02:11:53.400Z",
+      "content_hash": "07361ac40ec4c64b1521c18a7006825522372c6c04951dfc3d1f255953a977f3",
+      "verified_at": "2026-12-17T06:31:18.784Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T02:11:53.400Z"
+      "last_updated": "2026-12-17T06:31:18.784Z"
     },
     "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized": {
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
