@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "1dcf87c4",
+    "sourceVersion": "d52a039b",
     "license": "NOASSERTION",
-    "contentHash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
-    "lastHarvestedAt": "2026-12-16T12:22:12.824Z",
+    "contentHash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
+    "lastHarvestedAt": "2026-12-17T12:17:30.771Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "e97a3e6b",
+    "sourceVersion": "03612c77",
     "license": "Apache-2.0",
-    "contentHash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
-    "lastHarvestedAt": "2026-12-13T20:32:27.535Z",
+    "contentHash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
+    "lastHarvestedAt": "2026-12-17T12:17:29.010Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "2de515af",
+    "sourceVersion": "c2c9a753",
     "license": "Apache-2.0",
-    "contentHash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
-    "lastHarvestedAt": "2026-12-16T07:39:46.116Z",
+    "contentHash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
+    "lastHarvestedAt": "2026-12-17T12:17:23.627Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -12795,8 +12795,8 @@
     "sourceUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
     "sourceVersion": "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic",
     "license": "Open-Source",
-    "contentHash": "5f700939af5f0adb2a43c81e5843b85f2c0a36d9d53dab0d90041d9f1965ca37",
-    "lastHarvestedAt": "2026-12-09T05:51:53.483Z",
+    "contentHash": "4b2b3ef686b08c66c5a516f53e9f7497d3a612f5320499fffe81765db5f63408",
+    "lastHarvestedAt": "2026-12-17T12:17:13.486Z",
     "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic"
   },
   "hf-sensenova-sensenova-loop-9b": {

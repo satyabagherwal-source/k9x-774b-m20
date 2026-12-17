@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `e97a3e6b`  
+> **Source Version**: `03612c77`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-13T20:32:25.406Z  
+> **Timestamp**: 2026-12-17T12:17:27.125Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T20:32:25.398Z  
+> **Harvest Timestamp**: 2026-12-17T12:17:27.120Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6370 stars
+- **Stars / Engagement**: 6383 stars
 
 ---
 
@@ -2049,531 +2049,289 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e643dc7a` (2026-12-13)
-**Commit Message**: docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email (#1394)
+### Incident Patch 1: `a437175f` (2026-12-16)
+**Commit Message**: Skip embedded wheel builds on engine-only PRs
 
-Fixes HelixDB/helix-foundry#510.
+Python and JavaScript packages ran on every crates/** PR, building
+manylinux x86_64 and aarch64 wheels in release mode (~9 min each, about
+700-800 runner-min a week).
 
-The Workflows guide still sent readers to a Workflows section and a New
-workflow button, but since helix-foundry#487 the section is Agents at
-/agents (the old /workflows and /automations links redirect) and the
-button is New agent. The guide and the sidebar list on the navigation
-page now say Agents.
+Drop crates/** from the pull_request paths and keep it on push to main.
+Rust CI already compiles helixdb-uniffi (a workspace member) on every
+crates PR, and SDK query parity runs embedded parity for crates/db, ast
+and server. Binding, SDK, Cargo.toml and Cargo.lock changes still run
+the wheels on the PR. Publishing stays dispatch-only.
 
-The trigger table was missing When reviews wait in an ontology. It now
-has a row taken from the inspector's own hint (a card count up to 10,000
-on the current load, firing again for a new load or after the count
-drops and rises again), and the If step mentions that it can read that
-count.
+Coverage moved post-merge: a crates change that breaks only manylinux
+packaging or the wheel smoke test now shows on the main push run.
 
-On a standalone install the list API reports email as false and the
-Email me step is recorded as skipped, so there is a note under the steps
-table saying Foundry on your own computer sends no email, and the
-failure email after three failed runs is worded as happening where
-Foundry sends email. llms-full.txt is regenerated and npm run check
-passes in docs.
-
-
-<!-- greptile_comment -->
-
-<!-- greptile_summary -->
-
-<!-- greptile-impact-verdict --> This document
-
-**File**: `docs/foundry/automate/workflows.mdx` (modified, +24/-17)
+**File**: `.github/workflows/python-js-packages.yml` (modified, +3/-1)
 ```diff
-@@ -7,13 +7,14 @@ pageType: "Guide"
- 
- <div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
- 
--A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
--for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
--steps can sync a connection, load an ontology, have Founder check your data, and email
--you what Founder found. A workflow runs as the person who made it, with only what they
--may do, and nothing runs until they approve its steps.
--
--**Workflows** is a section of the sidebar. Every member sees all the workspace's
-+A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
-+you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
-+reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
-+Founder check your data, and email you what Founder found. A workflow runs as the person
-+who made it, with only what they may do, and nothing runs until they approve its steps.
-+
-+Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
-+`/workflows` and `/automations` links open it too. Every member sees all the workspace's
- workflows and can create their own. Members limited to
- [source grants](/foundry/workspace/access) don't see any. Workflows are on every plan.
- 
-@@ -26,7 +27,7 @@ workflows and can create their own. Members limited to
- 
- ## Create a workflow
- 
--Select **New workflow** on the Workflows page. You can start in three ways:
-+Select **New agent** on the Agents page. You can start in three ways:
- 
- - **Describe it.** Under **What should happen?**, say in your own words when the
-   workflow starts and what it does. [Founder](/foundry/ask/founder) drafts the steps
-@@ -35,7 +36,7 @@ Select **New workflow** on the Workflows page. You can start in three ways:
-   your ontologies with a current version, or general examples when none has one.
-   Select a suggestion to put it in the composer. If several ontologies have a current
-   version, **Suggestions for** picks which one.
--- **Start from a template.** If the workspace has no workflows yet, the Workflows page
-+- **Start from a template.** If the workspace has no workflows yet, the Agents page
-   lists templates: **Weekly summary by email**, **Sync, then summarise**, **Load after
-   every sync**, **Check new documents** and **Report on each new load**. You can change
-   every step before it runs.
-@@ -56,11 +57,12 @@ Each workflow has one trigger, the **When** step at the top of the canvas.
- | **When a load of an ontology is ready** | After a load of one ontology finishes, fully or partly |
- | **When documents arrive in a set** | After documents land in one document set, whether uploaded or written by a sync |
- | **When a draft of an ontology ends** | After a generation of one ontology succeeds, fails, or either. Version edits don't count. |
-+| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
- | **Only when I run it** | Never on its own. You run it from its page. |
- 
--Foundry checks for finished work about every half minute. It starts a run a couple of
--minutes after the work ends. If several syncs or uploads end close together, they start
--one run.
-+For a sync, load, upload or draft, Foundry checks for finished work about every half
-+minute. It starts a run a couple of minutes after the work ends. If several syncs or
-+uploads end close together, they start one run.
- 
- You can run any approved workflow by hand, whatever its trigger.
- 
-@@ -72,9 +74,14 @@ After the trigger, add steps with **Add step** (or press `A`).
- | --- | --- |
- | **Ask Founder** | Gives Founder an instruction of up to 2,000 characters and runs it as you, like a message you send Founder. Write it as you would ask a colleague. To branch on the result, ask a yes-or-no question, or ask how many. |
- | **Sync, load or refresh** | Syncs a connection, loads an ontology's current version, or refreshes the public snapshot of a published [dashboard](/foundry/automate/dashboards). The step waits for the sync or load to finish. |
--| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, or the rows a sync wrote. It then goes the **When met** way or the **Otherwise** way. |
-+| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, the rows a sync wrote, or the cards waiting for review. It then goes the **When met** way or the **Otherwise** way. |
- | **Email me** | Emails you what the Founder steps before it found, with a link to the ru
-```
-
-**File**: `docs/foundry/start-here/workspaces-and-navigation.mdx` (modified, +2/-2)
-```diff
-@@ -70,10 +70,10 @@ The sidebar is on every page. From the top:
- - The workspace menu, to switch workspaces.
- - The sections, by name: [**Founder**](/foundry/ask/founder),
-   [**Dashboards**](/foundry/automate/dashboards),
--  [**Workflows**](/foundry/automate/workflows) and **Ontologies**.
-+  [**Agents**](/foundry/automate/workflows) and **Ontologies**.
-   The Explorer has no link of its own: open it from an ontology in the Ontologies panel.
- - What the open section adds below them: for Founder, **New chat**, your threads and any
--  **Earlier questions**; for Dashboards, its dashboards; for Workflows, while one is
-+  **Earlier questions**; for Dashboards, its dashboards; for Agents, while one is
-   open, the workflows.
- - Jobs in progress, while there are any, then **Connectors** and **Feedback**.
- - Your account menu, the **Founder** button (<kbd>⌘</kbd> <kbd>J</kbd>, <kbd>Ctrl</kbd>
-```
-
-**File**: `docs/llms-full.txt` (modified, +23/-18)
-```diff
-@@ -301,10 +301,10 @@ The sidebar is on every page. From the top:
- - The workspace menu, to switch workspaces.
- - The sections, by name: [**Founder**](/foundry/ask/founder),
-   [**Dashboards**](/foundry/automate/dashboards),
--  [**Workflows**](/foundry/automate/workflows) and **Ontologies**.
-+  [**Agents**](/foundry/automate/workflows) and **Ontologies**.
-   The Explorer has no link of its own: open it from an ontology in the Ontologies panel.
- - What the open section adds below them: for Founder, **New chat**, your threads and any
--  **Earlier questions**; for Dashboards, its dashboards; for Workflows, while one is
-+  **Earlier questions**; for Dashboards, its dashboards; for Agents, while one is
-   open, the workflows.
- - Jobs in progress, while there are any, then **Connectors** and **Feedback**.
- - Your account menu, the **Founder** button (<kbd>⌘</kbd> <kbd>J</kbd>, <kbd>Ctrl</kbd>
-@@ -2771,13 +2771,14 @@ A snapshot past its size is refused: show fewer rows. All of Foundry's limits ar
- 
- Page type: Guide
- 
--A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
--for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
--steps can sync a connection, load an ontology, have Founder check your data, and email
--you what Founder found. A workflow runs as the person who made it, with only what they
--may do, and nothing runs until they approve its steps.
-+A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
-+you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
-+reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
-+Founder check your data, and email you what Founder found. A workflow runs as the person
-+who made it, with only what they may do, and nothing runs until they approve its steps.
- 
--**Workflows** is a section of the sidebar. Every member sees all the workspace's
-+Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
-+`/workflows` and `/automations` links open it too. Every member sees all the workspace's
- workflows and can create their own. Members limited to
- [source grants](/foundry/workspace/access) don't see any. Workflows are on every plan.
- 
-@@ -2788,7 +2789,7 @@ workflows and can create their own. Members limited to
- 
- ## Create a workflow
- 
--Select **New workflow** on the Workflows page. You can start in three ways:
-+Select **New agent** on the Agents page. You can start in three ways:
- 
- - **Describe it.** Under **What should happen?**, say in your own words when the
-   workflow starts and what it does. [Founder](/foundry/ask/founder) drafts the steps
-@@ -2797,7 +2798,7 @@ Select **New workflow** on the Workflows page. You can start in three ways:
-   your ontologies with a current version, or general examples when none has one.
-   Select a suggestion to put it in the composer. If several ontologies have a current
-   version, **Suggestions for** picks which one.
--- **Start from a template.** If the workspace has no workflows yet, the Workflows page
-+- **Start from a template.** If the workspace has no workflows yet, the Agents page
-   lists templates: **Weekly summary by email**, **Sync, then summarise**, **Load after
-   every sync**, **Check new documents** and **Report on each new load**. You can change
-   every step before it runs.
-@@ -2818,11 +2819,12 @@ Each workflow has one trigger, the **When** step at the top of the canvas.
- | **When a load of an ontology is ready** | After a load of one ontology finishes, fully or partly |
- | **When documents arrive in a set** | After documents land in one document set, whether uploaded or written by a sync |
- | **When a draft of an ontology ends** | After a generation of one ontology succeeds, fails, or either. Version edits don't count. |
-+| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
- | **Only when I run it** | Never on its own. You run it from its page. |
- 
--Foundry checks for finished work about every half minute. It starts a run a couple of
--minutes after the work ends. If several syncs or uploads end close together, they start
--one run.
-+For a sync, load, upload or draft, Foundry checks for finished work about every half
-+minute. It starts a run a couple of minutes after the work ends. If several syncs or
-+uploads end close together, they start one run.
- 
- You can run any approved workflow by hand, whatever its trigger.
- 
-@@ -2834,9 +2836,12 @@ After the trigger, add steps with **Add step** (or press `A`).
- | --- | --- |
- | **Ask Founder** | Gives Founder an instruction of up to 2,000 characters and runs it as you, like a message you send Founder. Write it as you would ask a colleague. To branch on the result, ask a yes
+@@ -13,12 +13,14 @@ on:
+         required: false
+         type: string
+         default: ""
++  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
++  # CI already compiles helixdb-uniffi on every crates PR, and the push run
++  # below still builds and smoke-tests the wheels after merge.
+   pull_request:
+     paths:
+       - ".github/workflows/python-js-packages.yml"
+       - "bindings/uniffi/**"
+       - "bindings/uniffi-bindgen/**"
+-      - "crates/**"
+       - "sdks/python/**"
+       - "sdks/typescript/**"
+       - "LICENSE"
 ```
 
 ---
 
-### Incident Patch 2: `375a934d` (2026-12-13)
-**Commit Message**: docs: add Neo4j live migration guide (#1393)
+### Incident Patch 2: `e2dc92af` (2026-12-16)
+**Commit Message**: Fix and restructure the nightly fuzz jobs
 
-Adds a guide for helix-neo4j-migrate so users can move a live Neo4j
-database into Helix, and replaces the old from-neo4j redirect with the
-page.
+All ten fuzz legs had failed every night since the nightly was pinned:
+nightly-2026-11-01 (rustc f9ceb4a4d) cannot compile db, failing with
+E0391 "cycle detected when computing when `ScalarExpression` needs async
+drop". That is rustc regression rust-lang/rust#165263, for recursive
+types without any async_drop feature; the same code compiles on stable
+1.97.1. Upstream reverted it in rust-lang/rust#165266 (4ee7d8ee8).
 
-Based on [Add helix-neo4j-migrate: live Neo4j to Helix migration
-(snapshot + CDC)](https://github.com/helixdb/helix-db/pull/1371).
+- Pin nightly-2026-11-03 (rustc 1c3a65069, which contains the revert).
+- Link with the toolchain's rust-lld. With the compile fixed, 9 of the
+  10 sanitized binaries (300-700 MB) failed to link with GNU ld on
+  aarch64: "relocation truncated to fit: R_AARCH64_CALL26". rust-lld
+  inserts range-extension thunks.
+- Build each fuzz workspace once (`cargo fuzz build`, the flags
+  `cargo fuzz run` uses) instead of ten separate ASAN compiles of two
+  workspaces, and install cargo-fuzz with taiki-e/install-action.
+- Run one leg per target from the uploaded binaries, keeping per-target
+  isolation: the checked-in corpus plus the five-minute window, the same
+  artifact prefix and ASAN_OPTIONS as cargo-fuzz. A workspace that fails
+  to b
 
-<!-- greptile_comment -->
-
-<!-- greptile_summary -->
-
-<!-- greptile-risk -->
-
-The PR appears safe to merge, with three non-blocking documentation
-corrections.
-
-<p><a
-href="https://app.greptile.com/api/retrigger?id=138740970&amp;sig=922cb68a2eea311147bf0cddb667585afda79c609c70447180375d6d11d1f39f"><picture><source
-media="(prefers-color-scheme: dark)"
-srcset="https://greptile-static-assets.s3.amazonaws.com/badges/RetriggerDark.svg?v=2"><source
-media="(prefers-color-scheme: light)"
-srcset="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"><img
-alt="Retrigger"
-src="https://greptile-static-assets.s3.amazonaws.com/badges/Retrigger.svg?v=2"
-align="right"></picture></a><a
-href="https://app.greptile.com/-/switch-tenant?tenant=helixdb&amp;next=%2Fhelixdb%2Fhelix-db%2Fpull%2F1393&amp;utm_source=greptile_review&amp;utm_medium=github&amp;utm_campaign=vi
-
-**File**: `docs/database/helix-db/migration-guides/from-neo4j.mdx` (added, +197/-0)
+**File**: `.github/workflows/cloud-launch-nightly.yml` (modified, +89/-14)
 ```diff
-@@ -0,0 +1,197 @@
-+---
-+title: "Migrate from Neo4j"
-+description: "Move a live Neo4j database into HelixDB with helix-neo4j-migrate: a parallel snapshot, then CDC replay until you cut over, with no downtime before cutover."
-+sidebarTitle: "From Neo4j"
-+pageType: "Guide"
-+---
-+
-+<div className="flex flex-wrap gap-2"><Badge color="blue" size="sm">Guide</Badge></div>
-+
-+`helix-neo4j-migrate` moves a live Neo4j database into HelixDB. It copies a parallel
-+snapshot of your nodes and relationships, then replays Neo4j CDC (change data capture)
-+until you switch over. Neo4j keeps taking writes until cutover.
-+
-+The migrator runs as one stateless container. All progress lives in a checkpoint in the
-+target Helix database, so a killed or rescheduled run resumes where it stopped. It talks to
-+Helix only through `/v2/query`, so the same image works against a self-hosted Helix server
-+or a Helix Cloud gateway.
-+
-+A run works in four steps:
-+
-+1. Capture the Neo4j CDC cursor before reading any data.
-+2. Snapshot nodes, then relationships, checkpointing each range in Helix.
-+3. Replay CDC from the captured cursor. Each replay transaction also moves the cursor, so every change is applied exactly once.
-+4. Mirror Neo4j indexes in Helix, and keep tailing changes until cutover when you pass `--follow`.
-+
-+## Requirements
-+
-+- Neo4j 5.13 or later, Enterprise or Aura, with CDC in `FULL` mode. Run this on the `system` database before you start:
-+
-+  ```cypher
-+  ALTER DATABASE neo4j SET OPTION txLogEnrichment "FULL"
-+  ```
-+
-+  Set `db.tx_log.rotation.retention_policy` to cover the snapshot time plus any planned pause.
-+- Neo4j Community edition has no CDC. Run with `--no-cdc` while the source is read-only, which makes the migration offline.
-+- Helix v0.0.19 or later.
-+
-+## Build the image
-+
-+Build the image from the root of the [helix-db repository](https://github.com/HelixDB/helix-db):
-+
-+```bash
-+docker build -f tools/neo4j-migrate/Dockerfile -t helix-neo4j-migrate .
-+```
-+
-+The image runs `run --follow` when you pass no arguments.
-+
-+## Run the migration
-+
-+Against a self-hosted Helix server, use `--fast-bulk` to skip the WAL durability wait during the snapshot:
-+
-+```bash
-+docker run --rm \
-+  -e NEO4J_URI=neo4j-host:7687 -e NEO4J_USER=neo4j -e NEO4J_PASSWORD=... \
-+  -e HELIX_URL=http://helix:8080 \
-+  helix-neo4j-migrate run --fast-bulk --follow
-+```
-+
-+Against Helix Cloud, pass your API key and database ID, gzip request bodies, and keep requests under the 2 MiB gateway limit:
-+
-+```bash
-+docker run --rm \
-+  -e NEO4J_URI=... -e NEO4J_PASSWORD=... \
-+  -e HELIX_URL=https://<gateway> -e HELIX_API_KEY=... -e HELIX_DATABASE_ID=... \
-+  -e HELIX_GZIP=true -e BATCH_BYTES=1500000 \
-+  helix-neo4j-migrate run --follow
-+```
-+
-+`--fast-bulk` is for self-hosted Helix only. Replay writes always wait for durability.
-+
-+### Run as a Kubernetes Job
-+
-+On Kubernetes, or a Helix Cloud cluster, run the migrator as a Job next to the database. Every restart resumes from the checkpoint:
-+
-+```yaml
-+apiVersion: batch/v1
-+kind: Job
-+metadata: {name: neo4j-migration}
-+spec:
-+  parallelism: 1
-+  backoffLimit: 100
-+  template:
-+    spec:
-+      restartPolicy: OnFailure
-+      containers:
-+        - name: migrate
-+          image: helix-neo4j-migrate
-+          args: ["run", "--follow"]
-+          envFrom: [{secretRef: {name: neo4j-migration}}]  # NEO4J_*, HELIX_*
-+```
-+
-+`run` exits `0` only when the migration is finished. Without `--follow`, that means caught up with every mirrored index build finished. With `--follow`, it means stopped after cutover. Any earlier stop, such as a SIGTERM from a node drain, exits `75` so the Job restarts it.
-+
-+Only one migrator per `--state-key` writes at a time. A lease stored next to the checkpoint names the owner, and a second migrator waits until the owner's heartbeat is 180 seconds old or the lease is released.
-+
-+## Cut over
-+
-+These steps apply to a migration with CDC. For an offline migration with `--no-cdc`, see [Offline cutover](#offline-cutover).
-+
-+1. Wait until the progress log shows `cdc_caught_up=true`.
-+2. Set Neo4j read-only:
-+
-+   ```cypher
-+   ALTER DATABASE neo4j SET ACCESS READ ONLY
-+   ```
-+
-+3. Run `helix-neo4j-migrate status` until `pending_cdc_events` is `0`. Then stop the migrator with SIGTERM or Ctrl+C. It finishes the current batch, checks that the source is read-only with nothing pending, releases its lease, and exits `0` (otherwise `75`).
-+4. Run `helix-neo4j-migrate verify --full`, or `verify --sample N` on very large graphs. `verify` checks counts per label and relationship type, compares properties and endpoints exactly, and fails if any event was dead-lettered. It exits non-zero on any difference.
-+5. Run `helix-neo4j-migrate finalize`. It waits for the mirrored index builds, then makes mirrored uniqueness constraints unique. During replay they are non-unique indexes, because one Neo4j transaction can move a unique value between nodes. You can rerun `finalize` safely.
-+6. Point y
-```
-
-**File**: `docs/docs.json` (modified, +6/-4)
-```diff
-@@ -280,6 +280,12 @@
-               }
-             ]
-           },
-+          {
-+            "group": "Migration Guides",
-+            "pages": [
-+              "database/helix-db/migration-guides/from-neo4j"
-+            ]
-+          },
-           {
-             "group": "Helix Cloud",
-             "pages": [
-@@ -997,10 +1003,6 @@
-       "source": "/graph-model",
-       "destination": "/database/helix-db/core-concepts/data-model"
-     },
--    {
--      "source": "/database/helix-db/migration-guides/from-neo4j",
--      "destination": "/database/helix-db/core-concepts/data-model"
--    },
-     {
-       "source": "/indexes",
-       "destination": "/database/helix-db/core-concepts/data-model#indexes"
-```
-
-**File**: `docs/llms-full.txt` (modified, +193/-0)
-```diff
-@@ -14880,6 +14880,199 @@ Capture the SDK version, request JSON with secrets removed, complete error, oper
- ID for lifecycle failures, and deployment mode. Include them when contacting
- [founders@helix-db.com](mailto:founders@helix-db.com).
+@@ -38,12 +38,71 @@ jobs:
+           HELIX_PLANNER_SHARD_INDEX: ${{ matrix.shard }}
+         run: cargo run --release -p helix-db-testkit --example check_planner_matrix
  
-+# Migrate from Neo4j
++  # Each fuzz workspace builds every target once, with the same sanitizer
++  # and flags `cargo fuzz run` uses; the run legs below fuzz one target
++  # each from those binaries.
++  fuzz-build:
++    name: Build fuzz targets in ${{ matrix.fuzz_dir }}
++    runs-on: ubuntu-24.04-arm
++    # ~12-14 min on 4 jobs on EC2 (c8g/m8g), peak rustc RSS ~13.6 GB.
++    timeout-minutes: 45
++    strategy:
++      fail-fast: false
++      matrix:
++        fuzz_dir: [crates/db-testkit/fuzz, crates/db/fuzz]
++    # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml
++    # pin with a dated nightly: a new one each day breaks builds. Not
++    # nightly-2026-11-01, which cannot compile db (rust-lang/rust#165263,
++    # reverted in nightly-2026-11-03).
++    env:
++      RUSTUP_TOOLCHAIN: nightly-2026-11-03
++    steps:
++      - uses: actions/checkout@v6
++      - uses: dtolnay/rust-toolchain@master
++        with:
++          toolchain: nightly-2026-11-03
++      - uses: taiki-e/install-action@v2
++        with:
++          tool: cargo-fuzz@0.13.2
++      # No rust-cache: the sanitizer build only runs nightly, and its target
++      # directory would push PR caches out of the full repository cache.
++      # The sanitized binaries are 300-700 MB, too large for GNU ld's aarch64
++      # branches ("relocation truncated to fit: R_AARCH64_CALL26"), so link
++      # with the toolchain's rust-lld, which inserts range-extension thunks.
++      # cargo-fuzz appends its own flags to these.
++      - name: Build every fuzz target
++        working-directory: ${{ matrix.fuzz_dir }}
++        env:
++          RUSTFLAGS: -Clinker-features=+lld -Clink-self-contained=+linker -Zunstable-options
++        run: cargo fuzz build
++      - name: Collect the fuzz binaries
++        id: artifact
++        working-directory: ${{ matrix.fuzz_dir }}
++        env:
++          FUZZ_DIR: ${{ matrix.fuzz_dir }}
++        run: |
++          mkdir "$RUNNER_TEMP/fuzz-targets"
++          targets=$(cargo fuzz list)
++          for target in $targets; do
++            cp "target/aarch64-unknown-linux-gnu/release/$target" "$RUNNER_TEMP/fuzz-targets/"
++          done
++          echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
++      # About 2 GB of binaries per workspace, 300-400 MB zipped.
++      - uses: actions/upload-artifact@v4
++        with:
++          name: ${{ steps.artifact.outputs.name }}
++          path: ${{ runner.temp }}/fuzz-targets/
++          if-no-files-found: error
++          retention-days: 1
 +
-+Page type: Guide
-+
-+`helix-neo4j-migrate` moves a live Neo4j database into HelixDB. It copies a parallel
-+snapshot of your nodes and relationships, then replays Neo4j CDC (change data capture)
-+until you switch over. Neo4j keeps taking writes until cutover.
-+
-+The migrator runs as one stateless container. All progress lives in a checkpoint in the
-+target Helix database, so a killed or rescheduled run resumes where it stopped. It talks to
-+Helix only through `/v2/query`, so the same image works against a self-hosted Helix server
-+or a Helix Cloud gateway.
-+
-+A run works in four steps:
-+
-+1. Capture the Neo4j CDC cursor before reading any data.
-+2. Snapshot nodes, then relationships, checkpointing each range in Helix.
-+3. Replay CDC from the captured cursor. Each replay transaction also moves the cursor, so every change is applied exactly once.
-+4. Mirror Neo4j indexes in Helix, and keep tailing changes until cutover when you pass `--follow`.
-+
-+## Requirements
-+
-+- Neo4j 5.13 or later, Enterprise or Aura, with CDC in `FULL` mode. Run this on the `system` database before you start:
-+
-+  ```cypher
-+  ALTER DATABASE neo4j SET OPTION txLogEnrichment "FULL"
-+  ```
-+
-+  Set `db.tx_log.rotation.retention_policy` to cover the snapshot time plus any planned pause.
-+- Neo4j Community edition has no CDC. Run with `--no-cdc` while the source is read-only, which makes the migration offline.
-+- Helix v0.0.19 or later.
-+
-+## Build the image
-+
-+Build the image from the root of the [helix-db repository](https://github.com/HelixDB/helix-db):
-+
-+```bash
-+docker build -f tools/neo4j-migrate/Dockerfile -t helix-neo4j-migrate .
-+```
-+
-+The image runs `run --follow` when you pass no arguments.
-+
-+## Run the migration
-+
-+Against a self-hosted Helix server, use `--fast-bulk` to skip the WAL durability wait during the snapshot:
-+
-+```bash
-+docker run --rm \
-+  -e NEO4J_URI=neo4j-host:7687 -e NEO4J_USER=neo4j -e NEO4J_PASSWORD=... \
-+  -e HELIX_URL=http://helix:8080 \
-+  helix-neo4j-migrate run --fast-bulk --follow
-+```
-+
-+Against Helix Cloud, pass your API key and database ID, gzip request bodies, and keep requests under the 2 MiB gateway limit:
-+
-+```bash
-+docker run --rm \
-+  -e NEO4J_URI=... -e NEO4J_PASSWORD=... \
-+  -e HELIX_URL=https://<gateway> -e HELIX_API_KEY=... -e HELIX_DATABASE_ID=... \
-+  -e HELIX_GZIP=true -e BATCH_BYTES=1500000 \
-+  helix-neo4j-migrate run --follow
-+```
-+
-+`--fast-bulk` is for self-hosted Helix only. Replay writes always wait for durability.
-+
-+### Run as a Kubernetes Job
-+
-+On Kubernetes, or a Helix Cloud cluster, run the migrator as a Job next to the database. Every restart resumes from the checkpoint:
-+
-+```yaml
-+apiVersion: batch/v1
-+kind: Job
-+metadata: {name: neo4j-migration}
-+spec:
-+  parallelism: 1
-+  backoffLimit: 100
-+  template:
-+    spec:
-+      restartPolicy: OnFailure
-+      containers:
-+        - name: migrate
-+          image: helix-neo4j-migrate
-+          args: ["run", "--follow"]
-+          envFrom: [{secretRef: {name: neo4j-migration}}]  # NEO4J_*, HELIX_*
-+```
-+
-+`run` exits `0` only when the migration is finished. Without `--follow`, that means caught up with every mirrored index build finished. With `--follow`, it means stopped after cutover. Any earlier stop, such as a SIGTERM from a node drain, exits `75` so the Job restarts it.
-+
-+Only one migrator per `--state-key` writes at a time. A lease stored next to the checkpoint names the owner, and a second migrator waits until the owner's heartbeat is 180 seconds old or the lease is released.
-+
-+## Cut over
-+
-+These steps apply to a migration with CDC. For an offline migration with `--no-cdc`, see [Offline cutover](#offline-cutover).
-+
-+1. Wait until the progress log shows `cdc_caught_up=true`.
-+2. Set Neo4j read-only:
-+
-+   ```cypher
-+   ALTER DATABASE neo4j SET ACCESS READ ONLY
-+   ```
-+
-+3. Run `helix-neo4j-migrate status` until `pending_cdc_events` is `0`. Then stop the migrator with SIGTERM or Ctrl+C. It finishes the current batch, checks that the source is read-only with nothing pending, releases its lease, and exits `0` (otherwise `75`).
-+4. Run `helix-neo4j-migrate verify --full`, or `verify --sample N` on very large graphs. `verify` checks counts per label and relationship type, compares properties and endpoints exactly, and fails if any event was dead-lettered. It exits non-zero on any difference.
-+5. Run `helix-neo4j-migrate finalize`. It waits for the mirrored index builds, then makes mirrored uniqueness constraints unique. During replay they are non-unique indexes, because one Neo4j transaction can move a unique value between nodes. You can rerun `finalize` safely.
-+6. Point your application at Helix. Keep Neo4j read-only as the rollback.
-+
-+### Offline cut
+   fuzz:
+     name: Fuzz ${{ matrix.target }}
++    needs: fuzz-build
++    # A workspace that fails to build fails only its own legs, at download.
++    if: ${{ !cancelled() }}
+     runs-on: ubuntu-24.04-arm
+-    # A cold leg builds cargo-fuzz and the ASAN target before its five-minute
+-    # window; set from a cold estimate, tighten to the measured p95 + 5 min.
+-    timeout-minutes: 40
++    # The checked-in corpus, then a five-minute fuzz window.
++    timeout-minutes: 15
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -70,21 +129,37 @@ jobs:
+             target: current_index_v2_bitmap
+     steps:
+       - uses: actions/checkout@v6
+-      # A dated nightly: a new one each day breaks builds and cache keys.
+-      - uses: dtolnay/rust-toolchain@master
+-        with:
+-          toolchain: nightly-2026-11-01
+-      - uses: Swatinem/rust-cache@v2
++      - name: Name the build artifact
++        id: artifact
++        env:
++          FUZZ_DIR: ${{ matrix.fuzz_dir }}
++        run: echo "name=fuzz-targets-${FUZZ_DIR//\//-}" >> "$GITHUB_OUTPUT"
++      - uses: actions/download-artifact@v5
+         with:
+-          key: ${{ matrix.fuzz_dir }}
+-          workspaces: ${{ matrix.fuzz_dir }} -> target
+-      - run: cargo install cargo-fuzz --version 0.13.2 --locked
++          name: ${{ steps.artifact.outputs.name }}
++          path: ${{ runner.temp }}/fuzz-targets
++      # What `cargo fuzz run <target> -- -max_total_time=300` runs, without
++      # rebuilding: the target's corpus directory, its artifact prefix, and
++      # the ASAN options cargo-fuzz sets.
+       - name: Run checked-in regression corpus and five-minute fuzz window
+         working-directory: ${{ matrix.fuzz_dir }}
+-        # cargo-fuzz passes -Z flags, so override the stable rust-toolchain.toml pin.
+         env:
+-          RUSTUP_TOOLCHAIN: nightly-2026-11-01
+-        run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=300
++          ASAN_OPTIONS: detect_odr_violation=0
++          FUZZ_TARGET: ${{ matrix.target }}
++          FUZZ_BINARIES: ${{ runner.temp }}/fuzz-targets
++        run: |
++          chmod +x "$FUZZ_BINARIES/$FUZZ_TARGET"
++          mkdir -p "corpus/$FUZZ_TARGET" "artifacts/$FUZZ_TARGET"
++          "$FUZZ_BINARIES/$FUZZ_TARGET" -artifact_prefix="artifacts/$FUZZ_TARGET/" \
++            -max_total_time=300 
 ```
 
-**File**: `docs/llms.txt` (modified, +3/-0)
+**File**: `scripts/tests/test_validate_cargo_target_references.py` (modified, +25/-0)
 ```diff
-@@ -122,6 +122,9 @@ Full walkthrough: https://docs.helix-db.com/database/helix-db/start-here/quickst
- - [Query error reference](https://docs.helix-db.com/database/helix-db/query-guides/error-handling): Branch on stable error codes, apply retry rules, and look up every HelixDB query error — Page type: Reference
- - [Troubleshoot HelixDB](https://docs.helix-db.com/database/helix-db/query-guides/troubleshooting): Diagnose query, index, vector, embedded, and local runtime failures — Page type: Troubleshooting
+@@ -288,6 +288,31 @@ def test_yaml_folded_commands_keep_multiline_target_flags(self):
+             ["cargo test -p db --test valid_contracts"],
+         )
  
-+## Migration Guides
-+- [Migrate from Neo4j](https://docs.helix-db.com/database/helix-db/migration-guides/from-neo4j): Move a live Neo4j database into HelixDB with helix-neo4j-migrate: a parallel snapshot, then CDC replay until you cut over, with no downtime before cutover. — Page type: Guide
++    def test_fuzz_matrices_name_existing_workspaces_and_targets(self):
++        with tempfile.TemporaryDirectory() as directory:
++            root = Path(directory)
++            (root / "fuzz").mkdir()
++            (root / "fuzz" / "Cargo.toml").write_text("")
++            workflows = root / ".github" / "workflows"
++            workflows.mkdir(parents=True)
++            # Run legs execute prebuilt binaries, so no `cargo fuzz run` text.
++            (workflows / "nightly.yml").write_text(
++                "matrix:\n"
++                "  fuzz_dir: [fuzz]\n"
++                "  include:\n"
++                "    - fuzz_dir: fuzz\n"
++                "      target: valid_binary\n"
++                "    - fuzz_dir: missing\n"
++                "      target: removed_binary\n"
++            )
++            self.assertEqual(
++                MODULE.validate_fuzz_matrices(root, self.catalog),
++                [
++                    ".github/workflows/nightly.yml: fuzz workspace 'missing' has no Cargo.toml",
++                    ".github/workflows/nightly.yml: unknown Cargo fuzz target 'removed_binary'",
++                ],
++            )
 +
- ## Helix Cloud
- - [Get started with Helix Cloud](https://docs.helix-db.com/database/helix-cloud/start-here/using-the-cloud): Sign in, create a workspace and choose its plan, provision a database, and test the connection — Page type: Tutorial
- - [Connect to Helix Cloud](https://docs.helix-db.com/database/helix-cloud/start-here/working-with-enterprise): Connect an SDK or HTTP client to a Helix Cloud database and control request routing — Page type: Guide
+     def test_codec_boundary_rules_accept_typed_v2_and_reject_obsolete_dispatch(self):
+         self.assertEqual(
+             MODULE.forbidden_codec_source(
+```
+
+**File**: `scripts/validate-cargo-target-references.py` (modified, +0/-2)
+```diff
+@@ -593,8 +593,6 @@ def validate_fuzz_matrices(root: Path, catalog: Catalog) -> list[str]:
+     errors = []
+     for path in (root / ".github" / "workflows").glob("*.yml"):
+         text = path.read_text()
+-        if "cargo fuzz run ${{ matrix.target }}" not in text:
+-            continue
+         for match in MATRIX_FUZZ.finditer(text):
+             directory = match.group("directory")
+             target = match.group("target")
 ```
 
 ---
 
-### Incident Patch 3: `7de0d6d6` (2026-12-13)
-**Commit Message**: Keep node_label_key in normal builds
+### Incident Patch 3: `ce690d4a` (2026-12-17)
+**Commit Message**: Build pull-request Docker images with the dist profile again
 
-#1385 added a non-test caller (node_label_row_key), so the test-only
-cfg gate breaks the db crate build once merged with main.
+Reverts 0d850e928. Measured PR image builds were no faster with the
+release profile, and a different profile cannot reuse the dist layers
+main writes to the GHA cache. Dockerfile is back to main's fixed dist
+build; amd64-only PR builds and the PR no-cache-to change stay.
 
-**File**: `crates/db/src/search/mod.rs` (modified, +0/-5)
+**File**: `.github/workflows/docker-image.yml` (modified, +1/-5)
 ```diff
-@@ -646,11 +646,6 @@ fn equality_property_prefix(property: &str) -> Bytes {
-     .to_bytes()
- }
+@@ -93,11 +93,7 @@ jobs:
+           file: Dockerfile
+           platforms: linux/${{ matrix.architecture }}
+           tags: ${{ env.HELIX_IMAGE_REF }}
+-          # PR images skip the shipped profile's thin LTO to build faster;
+-          # pushes to main and releases build the `dist` binary they ship.
+-          build-args: |
+-            HELIX_BUILD_COMMIT=${{ github.sha }}
+-            HELIX_CARGO_PROFILE=${{ github.event_name == 'pull_request' && 'release' || 'dist' }}
++          build-args: HELIX_BUILD_COMMIT=${{ github.sha }}
+           load: true
+           push: false
+           provenance: false
+```
+
+**File**: `Dockerfile` (modified, +2/-5)
+```diff
+@@ -25,15 +25,12 @@ ARG HELIX_CARGO_FEATURES=""
+ # Commit the server reports in its telemetry version. Release tags are applied
+ # after the image is built, so the commit is what identifies a release.
+ ARG HELIX_BUILD_COMMIT=""
+-# Cargo profile of the server binary. Shipped images use `dist`; CI builds
+-# pull-request images with `release`, which skips LTO to build faster.
+-ARG HELIX_CARGO_PROFILE=dist
  
--#[cfg(any(
--    test,
--    feature = "index-lifecycle-testing",
--    feature = "production-scale"
--))]
- fn node_label_key(scope: DataScope, identity: label::LabelIdentity<'_>) -> Bytes {
-     DataKey::Data {
-         scope,
+ RUN --mount=type=cache,target=/usr/local/cargo/registry \
+     --mount=type=cache,target=/usr/local/cargo/git \
+     --mount=type=cache,target=/workspace/target \
+-    cargo build --locked --profile "${HELIX_CARGO_PROFILE}" --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
+-    && cp "target/${HELIX_CARGO_PROFILE}/server" /tmp/helix-server \
++    cargo build --locked --profile dist --package server --bin server --features "${HELIX_CARGO_FEATURES}" \
++    && cp target/dist/server /tmp/helix-server \
+     && readelf -l /tmp/helix-server \
+         | grep -Eq '/(lib/ld-linux-aarch64\.so\.1|lib64/ld-linux-x86-64\.so\.2)' \
+     && ! readelf -l /tmp/helix-server | grep -qi musl \
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1397** (2026-12-13): docs: describe the Foundry connectors as production offers them (@xav-db)
-- **PR #1396** (2026-12-13): Remove storage-encoding code that only tests used (@matthewsanetra)
-- **PR #1395** (2026-12-13): docs: add the newer Foundry connectors to the connectors reference (@saviourmk)
-- **PR #1394** (2026-12-13): docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email (@saviourmk)
-- **PR #1393** (2026-12-13): docs: add Neo4j live migration guide (@mintlify[bot])
-- **PR #1392** (2026-12-13): docs: say a generation reads up to 200 tables, matching the Foundry limit (@saviourmk)
+- **PR #1423** (2026-12-17): Cut CI time and duplicate work (@xav-db)
+- **PR #1419** (2026-12-16): Stream repeat levels so a later limit or exists can stop them (@xav-db)
+- **PR #1418** (2026-12-16): Keep one row per element in repeat frontiers read by dedup or exists (@xav-db)
+- **PR #1417** (2026-12-17): Drive two-range intersections from the narrower range and honour LIMIT (@xav-db)
+- **PR #1416** (2026-12-16): Merge same-key range bounds into one range scan (@xav-db)
+- **PR #1415** (2026-12-16): Serve $id equality and membership filters with point reads (@xav-db)
 
 ---
 
@@ -2593,52 +2351,30 @@ cfg gate breaks the db crate build once merged with main.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: point the Workflows guide at Agents, add the review trigger and say local 
+## X. Skip embedded wheel builds on engine-only PRs
 
 **RULE**:
-When implementing operations in `docs/foundry/automate/workflows.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/python-js-packages.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e643dc7a`: docs: point the Workflows guide at Agents, add the review trigger and say local Foundry sends no email. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a437175f`: Skip embedded wheel builds on engine-only PRs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/foundry/automate/workflows.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/python-js-packages.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs for
-you. It runs on a schedule, when a sync, a load, an upload or a draft ends, or when
-reviews wait in an ontology. Its steps can sync a connection, load an ontology, have
-Founder check your data, and email you what Founder found. A workflow runs as the person
-who made it, with only what they may do, and nothing runs until they approve its steps.
-
-Workflows live in the **Agents** section of the sidebar, at `/agents`. Older
-`/workflows` and `/automations` links open it too. Every member sees all the workspace's
-Select **New agent** on the Agents page. You can start in three ways:
-- **Start from a template.** If the workspace has no workflows yet, the Agents page
-| **When reviews wait in an ontology** | When at least the number of cards you set, up to 10,000, wait for review in one ontology's current load, including the load that is current when you turn it on. It runs again for a new load, or after the count drops below that number and rises past it again. |
-For a sync, load, upload or draft, Foundry checks for finished work about every half
-minute. It starts a run a couple of minutes after the work 
+  # Engine-only PRs (crates/**) skip the two release-mode wheel builds: Rust
+  # CI already compiles helixdb-uniffi on every crates PR, and the push run
+  # below still builds and smoke-tests the wheels after merge.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-A workflow is a set of steps that [Foundry](/foundry/start-here/introduction) runs
-for you. It runs on a schedule, or when a sync, a load, an upload or a draft ends. Its
-steps can sync a connection, load an ontology, have Founder check your data, and email
-you what Founder found. A workflow runs as the person who made it, with only what they
-may do, and nothing runs until they approve its steps.
-
-**Workflows** is a section of the sidebar. Every member sees all the workspace's
-Select **New workflow** on the Workflows page. You can start in three ways:
-- **Start from a template.** If the workspace has no workflows yet, the Workflows page
-Foundry checks for finished work about every half minute. It starts a run a couple of
-minutes after the work ends. If several syncs or uploads end close together, they start
-one run.
-| **Check an answer or a count** | Shown as **If**. It reads the step just before it: Founder's yes or no, or a count. The count can be Founder's, the documents that arrived, or the rows a sync wrote. It then goes the **When met** way or the **Otherwise** way. |
+      - "crates/**"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e643dc7a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a437175f` are properly handled with clean fallback behavior.

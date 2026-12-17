@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T11:58:40.218Z",
+  "last_updated": "2026-12-17T12:17:30.782Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
-      "verified_at": "2026-12-16T12:22:12.833Z",
+      "content_hash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
+      "verified_at": "2026-12-17T12:17:30.781Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:22:12.833Z"
+      "last_updated": "2026-12-17T12:17:30.781Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
-      "verified_at": "2026-12-13T20:32:27.547Z",
+      "content_hash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
+      "verified_at": "2026-12-17T12:17:29.020Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T20:32:27.547Z"
+      "last_updated": "2026-12-17T12:17:29.020Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
-      "verified_at": "2026-12-16T07:39:46.127Z",
+      "content_hash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
+      "verified_at": "2026-12-17T12:17:23.734Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:39:46.127Z"
+      "last_updated": "2026-12-17T12:17:23.734Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -19281,14 +19281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
-      "content_hash": "5f700939af5f0adb2a43c81e5843b85f2c0a36d9d53dab0d90041d9f1965ca37",
-      "verified_at": "2026-12-09T05:51:53.492Z",
+      "content_hash": "4b2b3ef686b08c66c5a516f53e9f7497d3a612f5320499fffe81765db5f63408",
+      "verified_at": "2026-12-17T12:17:13.503Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:51:53.492Z"
+      "last_updated": "2026-12-17T12:17:13.503Z"
     },
     "sensenova/SenseNova-Loop-9B": {
       "repository": "sensenova/SenseNova-Loop-9B",

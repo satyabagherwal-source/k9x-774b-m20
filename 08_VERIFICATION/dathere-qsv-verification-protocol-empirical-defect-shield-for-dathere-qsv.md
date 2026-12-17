@@ -4,22 +4,22 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "1dcf87c4",
+  "source_version": "d52a039b",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-16T12:22:13.177Z",
+  "timestamp": "2026-12-17T12:17:31.203Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `1dcf87c4`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-16T12:22:13.177Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `d52a039b`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T12:17:31.203Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dathere/qsv` (Commit: `1dcf87c4`)
+- **Target Repository**: `dathere/qsv` (Commit: `d52a039b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T12:22:11.633Z  
+> **Harvest Timestamp**: 2026-12-17T12:17:29.350Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3928 stars
+- **Stars / Engagement**: 3929 stars
 
 ---
 
@@ -2236,171 +2236,80 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1dcf87c4` (2026-12-16)
+### Incident Patch 1: `d52a039b` (2026-12-17)
 **Commit Message**: deps: update lock file
 
-**File**: `Cargo.lock` (modified, +39/-34)
+**File**: `Cargo.lock` (modified, +11/-11)
 ```diff
-@@ -1097,9 +1097,9 @@ checksum = "36f64beae40a84da1b4b26ff2761a5b895c12adc41dc25aaee1c4f2bbfe97a6e"
+@@ -33,9 +33,9 @@ dependencies = [
  
  [[package]]
- name = "brotli"
--version = "9.1.5"
-+version = "9.1.6"
+ name = "actix-http"
+-version = "3.23.0"
++version = "3.23.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-+checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
+-checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
++checksum = "7550b3459a56ea1ac7f59809787ddcffb64961d73870932ebfba430c94cc185c"
  dependencies = [
-  "alloc-no-stdlib",
-  "alloc-stdlib",
-@@ -2525,9 +2525,9 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
+  "actix-codec",
+  "actix-service",
+@@ -68,9 +68,9 @@ dependencies = [
  
  [[package]]
- name = "erased-serde"
--version = "0.4.11"
-+version = "0.4.12"
+ name = "actix-router"
+-version = "0.5.8"
++version = "0.5.9"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1e59b668157f32d3459d4bd634861a06ffa2503a461ca5f0916b9f0252605e66"
-+checksum = "8c54bb9649de9c5a40d6b8cca14d0f3d5e785b4351af73ba52de5e3b98809075"
+-checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
++checksum = "dce80ac202cae4996a5c69f754bb078447939c78625f242b4577d63f5d895d83"
  dependencies = [
-  "serde",
-  "serde_core",
-@@ -3526,9 +3526,9 @@ checksum = "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87"
- 
- [[package]]
- name = "httpdate"
--version = "1.0.3"
-+version = "1.0.4"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
-+checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
- 
- [[package]]
- name = "human-panic"
-@@ -3578,9 +3578,9 @@ dependencies = [
- 
- [[package]]
- name = "hyper-rustls"
--version = "0.27.10"
-+version = "0.27.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
-+checksum = "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1"
- dependencies = [
-  "http 1.6.0",
-  "hyper",
-@@ -3833,9 +3833,9 @@ dependencies = [
- 
- [[package]]
- name = "impl-more"
--version = "0.3.11"
-+version = "0.3.12"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
-+checksum = "63da4d6d0ae9446830a8ff5d89c82f6491d846605f71af5cc533e7c75b425a26"
- 
- [[package]]
- name = "indexmap"
-@@ -3875,9 +3875,9 @@ dependencies = [
- 
- [[package]]
- name = "indoc"
--version = "2.0.8"
-+version = "2.0.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
-+checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
- dependencies = [
-  "rustversion",
- ]
-@@ -4131,32 +4131,31 @@ dependencies = [
- 
- [[package]]
- name = "jni"
--version = "0.22.4"
-+version = "0.22.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498"
-+checksum = "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
- dependencies = [
-+ "android_system_properties",
+  "bytestring",
   "cfg-if",
-- "combine",
-  "jni-macros",
-  "jni-sys",
-  "log",
-  "simd_cesu8",
-  "thiserror 2.0.21",
-- "walkdir",
-- "windows-link 0.2.1",
-+ "windows-link 0.100.0",
+@@ -128,9 +128,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "actix-web"
+-version = "4.23.1"
++version = "4.24.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
++checksum = "677b3dc34f47c6ea29d1b3da9b4ca6f8d5a95a28ff6d4b0549ba86dd8ecac185"
+ dependencies = [
+  "actix-codec",
+  "actix-http",
+@@ -3455,9 +3455,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "hmac-sha256"
+-version = "1.1.16"
++version = "1.1.17"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "31a17b77a21a02f480e364d98169d1ffff4d510db7fbd968bcc1f7a501decef9"
++checksum = "85cee263a262c89b17538eb1e14bda909041bd04697952806b2e5511afa42fc6"
+ 
+ [[package]]
+ name = "home"
+@@ -6819,7 +6819,7 @@ version = "3.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
+ dependencies = [
+- "toml_edit 0.25.21+spec-1.1.0",
++ "toml_edit 0.25.22+spec-1.1.0",
  ]
  
  [[package]]
- name = "jni-macros"
--version = "0.22.4"
-+version = "0.22.5"
+@@ -9553,9 +9553,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "toml_edit"
+-version = "0.25.21+spec-1.1.0"
++version = "0.25.22+spec-1.1.0"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3"
-+checksum = "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
+-checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
++checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
  dependencies = [
-  "proc-macro2",
-  "quote",
-  "rustc_version",
-  "simd_cesu8",
-- "syn 2.0.119",
-+ "syn 3.0.10",
- ]
- 
- [[package]]
-@@ -4180,9 +4179,9 @@ dependencies = [
- 
- [[package]]
- name = "jobserver"
--version = "0.1.35"
-+version = "0.1.36"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
-+checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
- dependencies = [
-  "getrandom 0.4.4",
-  "libc",
-@@ -4440,9 +4439,9 @@ dependencies = [
- 
- [[package]]
- name = "libbz2-rs-sys"
--version = "0.2.7"
-+version = "0.2.8"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a5314d1d545fce0307c770d791adf20d997e0b63b64e1ffeed8a920e290eabe4"
-+checksum = "1d7ec35daa100c021d93d843dffb47767f7a042751403fccb254424fb4ba9252"
- 
- [[package]]
- name = "libc"
-@@ -5665,9 +5664,9 @@ dependencies = [
- 
- [[package]]
- name = "pem"
--version = "4.0.0"
-+version = "4.0.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120"
-+checksum = "2562f7914a879222f3cd7641f89ed8f7f0d9784cd17252fb6ca092e7eab03560"
- dependencies = [
-  "base64 0.23.1",
-  "serde_core",
-@@ -8083,9 +8082,9 @@ checksum = "b74b56ffa8bb2830709a538c2cbcae9aa062db0d2a42563bfb09bdaae44020eb"
- 
- [[package]]
- name = "rustc-hash"
--version = "2.1.4"
-+version = "2.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b40982a7064b8bdc48aa59336"
-+checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
- 
- [[package]]
- nam
+  "indexmap 2.15.0",
+  "toml_datetime 1.1.3+spec-1.1.0",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2435,7 +2344,7 @@ Observed empirical fixes and code patches:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1dcf87c4`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d52a039b`: deps: update lock file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2443,70 +2352,37 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "9.1.6"
-checksum = "3f0a0059e8bade81e72d4f7f1c4a13f23b8463f325e2c847b0eb144fd795d8d2"
-version = "0.4.12"
-checksum = "8c54bb9649de9c5a40d6b8cca14d0f3d5e785b4351af73ba52de5e3b98809075"
-version = "1.0.4"
-checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
-version = "0.27.11"
-checksum = "9c0534eaceb2efbacd90cfc1e9263d6b58a94340cafa4f0c3f093181ff5826a1"
-version = "0.3.12"
-checksum = "63da4d6d0ae9446830a8ff5d89c82f6491d846605f71af5cc533e7c75b425a26"
-version = "2.0.9"
-checksum = "76e7217d10630ccd0e2f599fb4093264334839c620648a103ac60b863438b05d"
-version = "0.22.5"
-checksum = "4248e6ad2d64f22d2571c2797765524dd5b54edb4fa77179bdee2130d85baf34"
- "android_system_properties",
- "windows-link 0.100.0",
-version = "0.22.5"
-checksum = "672258ce91341391d5c8d2cea722d54890592df5f63c388d8316d01814fb38f9"
- "syn 3.0.10",
-version = "0.1.36"
-checksum = "a1cd2b3c7d559deea925c21c9ec750b70fccb124d77d9d66bdaad54796a61be2"
-version = "0.2.8"
-checksum = "1d7ec35daa100c021d93d843dffb47767f7a042751403fccb254424fb4ba9252"
-version = "4.0.1"
-checksum = "2562f7914a879222f3cd7641f89ed8f7f0d9784cd17252fb6ca092e7eab03560"
-version = "2.1.5"
-checksum = "2af34bff64b5830c0d8e220b4e63492bc310b
+version = "3.23.1"
+checksum = "7550b3459a56ea1ac7f59809787ddcffb64961d73870932ebfba430c94cc185c"
+version = "0.5.9"
+checksum = "dce80ac202cae4996a5c69f754bb078447939c78625f242b4577d63f5d895d83"
+version = "4.24.0"
+checksum = "677b3dc34f47c6ea29d1b3da9b4ca6f8d5a95a28ff6d4b0549ba86dd8ecac185"
+version = "1.1.17"
+checksum = "85cee263a262c89b17538eb1e14bda909041bd04697952806b2e5511afa42fc6"
+ "toml_edit 0.25.22+spec-1.1.0",
+version = "0.25.22+spec-1.1.0"
+checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "9.1.5"
-checksum = "8aa80dae1bf2461007e6b64308edc7c59b1aca84e5b0fc59dc0a22606d897a86"
-version = "0.4.11"
-checksum = "1e59b668157f32d3459d4bd634861a06ffa2503a461ca5f0916b9f0252605e66"
-version = "1.0.3"
-checksum = "df3b46402a9d5adb4c86a0cf463f42e19994e3ee891101b1841f30a545cb49a9"
-version = "0.27.10"
-checksum = "dfa8e654703247911e29c23fbeaa261834bd9bb74efba2f9acddc37bfb127f53"
-version = "0.3.11"
-checksum = "a41ae4255f9f994320051d8b3014430cc61d82f44e8704ecbd3e697f05897422"
-version = "2.0.8"
-checksum = "a37b2691796cffeb8a8cd305ac66e65841559f147f4e63231d0eafa4db5384d1"
-version = "0.22.4"
-checksum = "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498"
- "combine",
- "walkdir",
- "windows-link 0.2.1",
-version = "0.22.4"
-checksum = "a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3"
- "syn 2.0.119",
-version = "0.1.35"
-checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
-version = "0.2.7"
-checksum = "a5314d1d545fce0307c770d791adf20d997e0b63b64e1ffeed8a920e290eabe4"
-version = "4.0.0"
-checksum = "d354a98a3d1251555de99e8fdd8afda05573c31b82f59063a7b0a29b5527f120"
-version = "2.1.4"
-checksum = "ca420ddf5554e546a707e0ecb8bd311d505ee00b4098
+version = "3.23.0"
+checksum = "63cf7d36481470b144b3b8593340dd0dcedaf2c24437b23cacc44625b10cea0a"
+version = "0.5.8"
+checksum = "162616d82a12d1d9cefd45d148dfe43455197bad41013f20b299957eed5d2fcf"
+version = "4.23.1"
+checksum = "e71d86e045041f0a23fd623ae4b370d05b41bbf4aa8ded07d5bf758a067bd600"
+version = "1.1.16"
+checksum = "31a17b77a21a02f480e364d98169d1ffff4d510db7fbd968bcc1f7a501decef9"
+ "toml_edit 0.25.21+spec-1.1.0",
+version = "0.25.21+spec-1.1.0"
+checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1dcf87c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d52a039b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

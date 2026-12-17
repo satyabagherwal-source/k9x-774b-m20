@@ -19750,3 +19750,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cf258172` | Multi-dimensional audit evidence | 2026-12-17T11:43:45.996Z |
 | `learn-huggingface-internlm-sage-s2-1-flash` | `https://huggingface.co/internlm/Sage-S2.1-Flash` | `hf-internl` | Multi-dimensional audit evidence | 2026-12-17T11:58:23.677Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `659d9148` | Multi-dimensional audit evidence | 2026-12-17T11:58:40.208Z |
+| `learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic` | `https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | `hf-xtools-` | Multi-dimensional audit evidence | 2026-12-17T12:17:13.486Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c2c9a753` | Multi-dimensional audit evidence | 2026-12-17T12:17:23.627Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `03612c77` | Multi-dimensional audit evidence | 2026-12-17T12:17:29.010Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d52a039b` | Multi-dimensional audit evidence | 2026-12-17T12:17:30.771Z |

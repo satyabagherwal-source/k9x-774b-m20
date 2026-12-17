@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T11:58:44.247Z",
-    "lastVerified": "2026-12-17T11:58:44.247Z",
+    "lastChecked": "2026-12-17T12:17:34.728Z",
+    "lastVerified": "2026-12-17T12:17:34.728Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -139,22 +139,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T11:04:00.375Z",
-    "lastVerified": "2026-12-17T11:04:00.375Z",
+    "lastChecked": "2026-12-17T12:17:29.350Z",
+    "lastVerified": "2026-12-17T12:17:29.350Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "a331cbcd1ee49ecd99ed69972612490966135a8dbf64b8650f5ebc1720f7ee09",
+    "contentHash": "e999a833874d45d113ed5480bfdaea60d59de77aaa5de9ab70c15446dfc59b24",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "1dcf87c4"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1493,9 +1492,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-17T04:33:23.488Z",
+    "lastChecked": "2026-12-17T12:17:19.231Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-17T04:33:23.488Z"
+    "lastVerified": "2026-12-17T12:17:19.231Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -4296,22 +4295,21 @@
     "lastVerified": "2026-12-17T03:28:53.177Z"
   },
   "helixdb-helix-db": {
-    "name": "helix-db",
+    "name": "HelixDB/helix-db",
     "officialUrl": "https://github.com/HelixDB/helix-db",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T05:17:30.188Z",
-    "lastVerified": "2026-12-16T05:17:30.188Z",
+    "lastChecked": "2026-12-17T12:17:27.120Z",
+    "lastVerified": "2026-12-17T12:17:27.120Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-helixdb-helix-db",
-    "contentHash": "67c99cbbe67f824c58a8d70c5894b4155e0b05d0d69817e244c44f7bf56e0385",
+    "contentHash": "bdce9d2947a63afa2f79f26a9aef35ac3d1657dbf26f9c7b4ce8b5653ab2b29c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e97a3e6b"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -6339,14 +6337,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T07:39:44.017Z",
-    "lastVerified": "2026-12-16T07:39:44.017Z",
+    "lastChecked": "2026-12-17T12:17:22.586Z",
+    "lastVerified": "2026-12-17T12:17:22.586Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "4281834373cf334f4e6831545838e3cf735bcde6217f62574d8fe52884e8d147",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "contentHash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6743,9 +6741,9 @@
   "iconoir-icons-iconoir": {
     "name": "iconoir",
     "officialUrl": "https://github.com/iconoir-icons/iconoir",
-    "lastChecked": "2026-12-14T04:24:00.633Z",
+    "lastChecked": "2026-12-17T12:17:14.390Z",
     "revisionIdentifier": "39834e3f",
-    "lastVerified": "2026-12-14T04:24:00.633Z"
+    "lastVerified": "2026-12-17T12:17:14.390Z"
   },
   "linkerd-linkerd2": {
     "name": "linkerd2",
@@ -7538,9 +7536,9 @@
   "bahdotsh-wrkflw": {
     "name": "wrkflw",
     "officialUrl": "https://github.com/bahdotsh/wrkflw",
-    "lastChecked": "2026-12-15T22:28:54.969Z",
+    "lastChecked": "2026-12-17T12:17:09.170Z",
     "revisionIdentifier": "7234f173",
-    "lastVerified": "2026-12-15T22:28:54.969Z"
+    "lastVerified": "2026-12-17T12:17:09.170Z"
   },
   "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
     "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
@@ -14458,6 +14456,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
     "contentHash": "8beacd1836047381affb704f09541862ee43f82934dbec597f8e2e1cba57f69c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic": {
+    "name": "xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+    "officialUrl": "https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T12:17:12.253Z",
+    "lastVerified": "2026-12-17T12:17:12.253Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-xtools-at-deepseek-v4-pro-qwen3-5-4b-uncensored-heretic",
+    "contentHash": "4b2b3ef686b08c66c5a516f53e9f7497d3a612f5320499fffe81765db5f63408",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

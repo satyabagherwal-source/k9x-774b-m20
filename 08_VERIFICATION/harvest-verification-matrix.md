@@ -19717,3 +19717,7 @@
 | `CYCLE-20261217-QZ46` | `2026-12-17T11:43:45.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14594` | Yes (`c1d1e7e6...`) |
 | `CYCLE-20261217-9SC7` | `2026-12-17T11:58:23.671Z` | `internlm/Sage-S2.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-internlm-sage-s2.1-flash-learnings.md` | Yes (`8beacd18...`) |
 | `CYCLE-20261217-A53E` | `2026-12-17T11:58:40.202Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14595` | Yes (`b84ca5e1...`) |
+| `CYCLE-20261217-Y03S` | `2026-12-17T12:17:13.480Z` | `xtools-at/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xtools-at-deepseek-v4-pro-qwen3.5-4b-uncensored-heretic-learnings.md` | Yes (`4b2b3ef6...`) |
+| `CYCLE-20261217-Y7XH` | `2026-12-17T12:17:23.621Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | Yes (`dfe39d57...`) |
+| `CYCLE-20261217-YC30` | `2026-12-17T12:17:29.004Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14596` | Yes (`bdce9d29...`) |
+| `CYCLE-20261217-YDFX` | `2026-12-17T12:17:30.765Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`e999a833...`) |
