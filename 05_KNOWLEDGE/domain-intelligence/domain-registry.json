@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T13:47:21.810Z",
+  "last_updated": "2026-12-17T14:11:56.980Z",
   "total_records": 4300,
   "domains": {
     "A": {
@@ -17649,8 +17649,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "639dd61d5c501b2747fe70d33c7330256e9ff962141ddafaa5379e5c08a0e5e1",
-      "created_at": "2026-12-17T05:55:24.550Z"
+      "content_hash": "be81ff83a7065d3d6411ab380f4217242a178fc6f97b8690e1d2f8bb2ff91903",
+      "created_at": "2026-12-17T14:11:47.977Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -18139,10 +18139,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "481f32679e54de71f16bb80a1129f6e2d5531ccc3547a87b66a1f020ce63a619",
-      "created_at": "2026-12-16T08:51:12.529Z"
+      "content_hash": "d416ed10894f343aba6fb37cc52ff708efe86e0cb1f718c284126078b45bd4d7",
+      "created_at": "2026-12-17T14:11:38.368Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -18150,8 +18150,8 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-learnings-architecture-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "b572709cd29d9a7eb53be929b80fbae89ede77c5a8b59a6201712847b87edef2",
-      "created_at": "2026-12-15T23:48:01.277Z"
+      "content_hash": "3b9207db611e959b32bc965142317aebc6ba458ce797296268e43b74aebaf841",
+      "created_at": "2026-12-17T14:11:53.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bingsu-adetailer-core-invariants",
@@ -22198,8 +22198,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "1c6afc5359450a126b1a57fc03ca80c2e03f322adc973b3f39c79cc09540b6aa",
-      "created_at": "2026-12-17T05:55:31.174Z"
+      "content_hash": "9a672eefcff2f13c9df502c63e1a16fe159ca8c4d11af97a304e75b09324d838",
+      "created_at": "2026-12-17T14:11:56.980Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -33273,8 +33273,8 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-research-knowledge-intelligence-kormo-vl-kormo-web-11b.md",
       "repository": "KORMo-VL/KORMo-Web-11B",
-      "content_hash": "399fa1a38170169ea61c404c9fe4a1cb2376171eff21755c3b081d4141f2aed8",
-      "created_at": "2026-12-09T07:00:27.506Z"
+      "content_hash": "1064cfe5eee005a74377d197fb2b36b92d5fa60c8065363b88c49da39fd97015",
+      "created_at": "2026-12-17T14:11:35.108Z"
     },
     "DOM-D-E01F5E82": {
       "record_id": "DOM-D-E01F5E82",
@@ -33324,8 +33324,8 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kormo-vl-kormo-web-11b-learnings-research-knowledge-intelligence-hf-kormo-vl-.md",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
-      "content_hash": "40cc796667538c3362312440b777199def9fcae4b6c10091dca99583deaca756",
-      "created_at": "2026-12-09T07:00:41.638Z"
+      "content_hash": "a849b05dc6bbf967a7cb2513a3fb966407988e414a603222ee0eba40333833a9",
+      "created_at": "2026-12-17T14:11:55.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",

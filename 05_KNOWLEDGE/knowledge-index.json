@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T13:47:22.126Z",
+  "last_updated": "2026-12-17T14:11:57.417Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37266,
+  "total_items": 37272,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -239271,8 +239271,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "7d6d688e",
-      "content_hash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
+      "source_version": "9af48519",
+      "content_hash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -239495,6 +239495,11 @@
           "number": 14497,
           "title": "offlinehttp,code): extract json and xpath from a saved body, and report a missin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14607,
+          "title": "fall back to encoding/json on CPUs sonic cannot run on",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239502,7 +239507,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:29:27.762Z",
+      "verified_at": "2026-12-17T14:11:46.531Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239544,10 +239549,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "842c9b74",
-      "content_hash": "639dd61d5c501b2747fe70d33c7330256e9ff962141ddafaa5379e5c08a0e5e1",
+      "source_version": "9af48519",
+      "content_hash": "be81ff83a7065d3d6411ab380f4217242a178fc6f97b8690e1d2f8bb2ff91903",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T05:55:24.550Z"
+      "persisted_at": "2026-12-17T14:11:47.977Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -239556,10 +239561,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "842c9b74",
-      "content_hash": "f602224d78967724f2ac77550f7bc3b9ea0940d0b66ac5036581277a378f34a8",
+      "source_version": "9af48519",
+      "content_hash": "2b2d0bc558e10f5ff03a7d739209ca4f5385c9e1e1c9dfbaa41560a7f2bf51ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T05:55:24.840Z"
+      "persisted_at": "2026-12-17T14:11:48.473Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -240395,13 +240400,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "0ce734e6",
-      "content_hash": "70f047915ad3a312b5e2d10d80911f680645ca61d057d6fff0ce656c1908a2bd",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "f8fdcac4",
+      "content_hash": "6093f1934dc645e9b7de5cf2322e5538edecf955d01b8c9159b872cd4375275a",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -240647,6 +240652,11 @@
           "number": 14373,
           "title": "Path Splitting Over Formatted User Text Must Pin Delimiters via Structural Precedence",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14606,
+          "title": "scope the rate-limit notice to the active provider",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240654,7 +240664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:51:10.436Z",
+      "verified_at": "2026-12-17T14:11:36.802Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240693,37 +240703,37 @@
       "item_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-codewhale-hq-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-inv.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "0ce734e6",
-      "content_hash": "481f32679e54de71f16bb80a1129f6e2d5531ccc3547a87b66a1f020ce63a619",
+      "source_version": "f8fdcac4",
+      "content_hash": "d416ed10894f343aba6fb37cc52ff708efe86e0cb1f718c284126078b45bd4d7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T08:51:12.529Z"
+      "persisted_at": "2026-12-17T14:11:38.368Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "0ce734e6",
-      "content_hash": "7f370e38b7f18d074fe7deb5dbf0fb3706842d308009242c8d90fc017ad6454e",
+      "source_version": "f8fdcac4",
+      "content_hash": "a74641f547247ca8618eecc28fd487ea27270536362df1c296cfa1984f8f40a4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T08:51:12.888Z"
+      "persisted_at": "2026-12-17T14:11:38.872Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "0ce734e6",
-      "content_hash": "bbe8b67432302a4064c7977c00836b96e1b337de373a12681b393ff96502e3d0",
+      "source_version": "f8fdcac4",
+      "content_hash": "8b9ce1a50e60afae700842307863eab46fed8f2d309d7b93a3f4767362d17baf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:51:13.172Z"
+      "persisted_at": "2026-12-17T14:11:39.251Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -240745,9 +240755,9 @@
       "title": "Architecture Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "b572709cd29d9a7eb53be929b80fbae89ede77c5a8b59a6201712847b87edef2",
+      "content_hash": "3b9207db611e959b32bc965142317aebc6ba458ce797296268e43b74aebaf841",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:48:01.277Z"
+      "persisted_at": "2026-12-17T14:11:53.535Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-learnings-autonomous-specialist-persona",
@@ -240757,9 +240767,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "05638ad500ea3bb1b1852fb01f438c392980d4d4da713d907b4d5c079e63aa8d",
+      "content_hash": "c94a5d2041b3201952fe3a7f32f1bcfa9ee054f5a8e410bfa0182f39a436bd2d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T23:48:01.530Z"
+      "persisted_at": "2026-12-17T14:11:53.983Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -240769,9 +240779,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6df2376b9654f42cc61c3300a92d8cb204eac57a9e228eeb98c9a45999e7c47d",
+      "content_hash": "3b2e84258b021d20827152a515e7764386829ebf443580234a3365a757a68136",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T23:48:01.762Z"
+      "persisted_at": "2026-12-17T14:11:54.408Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -258852,9 +258862,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c6afc5359450a126b1a57fc03ca80c2e03f322adc973b3f39c79cc09540b6aa",
+      "content_hash": "9a672eefcff2f13c9df502c63e1a16fe159ca8c4d11af97a304e75b09324d838",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T05:55:31.174Z"
+      "persisted_at": "2026-12-17T14:11:56.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -258864,9 +258874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "d628f99e0bf7af3df9aaec4429f4649fda2032716ae9e36209382aa9d56980fe",
+      "content_hash": "1c329a531706acc32c74c86fe6bbac129e98fd7635cb8461b65a869807bf3c30",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T05:55:31.447Z"
+      "persisted_at": "2026-12-17T14:11:57.417Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -309740,7 +309750,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "3b1b861f177961245f499833090118a96a3ab6aa28d342c397552dc6dd7b0e66",
+      "content_hash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
       "dossier_path": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md",
       "promoted_rules": [],
@@ -309749,7 +309759,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:00:26.833Z",
+      "verified_at": "2026-12-17T14:11:34.097Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309766,9 +309776,9 @@
       "title": "Research & Knowledge Intelligence: KORMo-VL/KORMo-Web-11B Core Invariants",
       "repository": "KORMo-VL/KORMo-Web-11B",
       "source_version": "hf-kormo-vl-kormo-web-11b",
-      "content_hash": "399fa1a38170169ea61c404c9fe4a1cb2376171eff21755c3b081d4141f2aed8",
+      "content_hash": "1064cfe5eee005a74377d197fb2b36b92d5fa60c8065363b88c49da39fd97015",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:00:27.506Z"
+      "persisted_at": "2026-12-17T14:11:35.108Z"
     },
     "candidate_directive-bump-the-all-dependencies-group-with-5-updates": {
       "item_id": "candidate_directive-bump-the-all-dependencies-group-with-5-updates",
@@ -309816,9 +309826,9 @@
       "title": "Research & Knowledge Intelligence: hf-kormo-vl-kormo-web-11b-learnings Core Invariants",
       "repository": "hf-kormo-vl-kormo-web-11b-learnings",
       "source_version": "HEAD",
-      "content_hash": "40cc796667538c3362312440b777199def9fcae4b6c10091dca99583deaca756",
+      "content_hash": "a849b05dc6bbf967a7cb2513a3fb966407988e414a603222ee0eba40333833a9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:00:41.638Z"
+      "persisted_at": "2026-12-17T14:11:55.323Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -522216,6 +522226,82 @@
       "content_hash": "81554355a9b18c577a4da3aa0a66513efb07efe19b7d11816e91c489b5506ec7",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T13:47:21.429Z"
+    },
+    "rule-14606": {
+      "learning_id": "rule-14606",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14606,
+      "title": "scope the rate-limit notice to the active provider",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "f8fdcac4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:11:36.802Z"
+    },
+    "candidate_directive-scope-the-rate-limit-notice-to-the-active-provider": {
+      "item_id": "candidate_directive-scope-the-rate-limit-notice-to-the-active-provider",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-14OE-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "title": "scope the rate-limit notice to the active provider",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "f8fdcac4",
+      "content_hash": "03b315dabeae5e6c6d062b401b2e0aafabac9cac11b3d6c1aaccdacb74641110",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T14:11:37.841Z"
+    },
+    "rule-14607": {
+      "learning_id": "rule-14607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14607,
+      "title": "fall back to encoding/json on CPUs sonic cannot run on",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "9af48519",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:11:46.531Z"
+    },
+    "candidate_directive-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on": {
+      "item_id": "candidate_directive-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1C4Z-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on.md",
+      "title": "fall back to encoding/json on CPUs sonic cannot run on",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "9af48519",
+      "content_hash": "909e8dd90c76f8049814e3476d70b1cbdfc1934970ff7ce5c87b1027788797f6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T14:11:47.509Z"
+    },
+    "candidate_directive-engine-scope-the-rate-limit-notice-to-the-active-provider": {
+      "item_id": "candidate_directive-engine-scope-the-rate-limit-notice-to-the-active-provider",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GEL-engine-scope-the-rate-limit-notice-to-the-active-provider.md",
+      "title": "engine): scope the rate-limit notice to the active provider",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "09b03dd581faa3ca8d0204591946c6d2d75419a58eec88320d62bac9b229135e",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-17T14:11:53.039Z"
+    },
+    "candidate_directive-json-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on": {
+      "item_id": "candidate_directive-json-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1J3A-json-fall-back-to-encoding-json-on-cpus-sonic-cannot-run-on.md",
+      "title": "json): fall back to encoding/json on CPUs sonic cannot run on",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11973893347448df5e11bacb7e25de9bab6d67d55f3822f2929563d8efaedb1a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T14:11:56.519Z"
     }
   },
   "ai-builder-brain": {

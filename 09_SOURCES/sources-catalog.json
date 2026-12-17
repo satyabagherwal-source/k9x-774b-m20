@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "842c9b74",
+    "sourceVersion": "9af48519",
     "license": "MIT",
-    "contentHash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
-    "lastHarvestedAt": "2026-12-17T05:55:23.863Z",
+    "contentHash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
+    "lastHarvestedAt": "2026-12-17T14:11:47.038Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "903acff1",
+    "sourceVersion": "f8fdcac4",
     "license": "MIT",
-    "contentHash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
-    "lastHarvestedAt": "2026-12-15T23:47:46.715Z",
+    "contentHash": "6093f1934dc645e9b7de5cf2322e5538edecf955d01b8c9159b872cd4375275a",
+    "lastHarvestedAt": "2026-12-17T14:11:37.354Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {
@@ -12875,8 +12875,8 @@
     "sourceUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
     "sourceVersion": "hf-kormo-vl-kormo-web-11b",
     "license": "Open-Source",
-    "contentHash": "3b1b861f177961245f499833090118a96a3ab6aa28d342c397552dc6dd7b0e66",
-    "lastHarvestedAt": "2026-12-09T07:00:27.193Z",
+    "contentHash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
+    "lastHarvestedAt": "2026-12-17T14:11:34.624Z",
     "learningId": "learn-huggingface-kormo-vl-kormo-web-11b"
   },
   "software-mansion-argent": {

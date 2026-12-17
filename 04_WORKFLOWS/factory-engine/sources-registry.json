@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T13:47:16.988Z",
-    "lastVerified": "2026-12-17T13:47:16.988Z",
+    "lastChecked": "2026-12-17T14:11:51.380Z",
+    "lastVerified": "2026-12-17T14:11:51.381Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T12:52:51.726Z",
-    "lastVerified": "2026-12-17T12:52:51.726Z",
+    "lastChecked": "2026-12-17T14:11:45.647Z",
+    "lastVerified": "2026-12-17T14:11:45.647Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -2010,14 +2010,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T05:55:22.016Z",
-    "lastVerified": "2026-12-17T05:55:22.016Z",
+    "lastChecked": "2026-12-17T14:11:44.864Z",
+    "lastVerified": "2026-12-17T14:11:44.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
+    "contentHash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4669,9 +4669,9 @@
   "cozodb-cozo": {
     "name": "cozo",
     "officialUrl": "https://github.com/cozodb/cozo",
-    "lastChecked": "2026-12-16T06:37:58.127Z",
+    "lastChecked": "2026-12-17T14:11:43.164Z",
     "revisionIdentifier": "481af058",
-    "lastVerified": "2026-12-16T06:37:58.127Z"
+    "lastVerified": "2026-12-17T14:11:43.164Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc",
@@ -6748,9 +6748,9 @@
   "linkerd-linkerd2": {
     "name": "linkerd2",
     "officialUrl": "https://github.com/linkerd/linkerd2",
-    "lastChecked": "2026-12-16T09:34:40.924Z",
+    "lastChecked": "2026-12-17T14:11:38.371Z",
     "revisionIdentifier": "106cccd0",
-    "lastVerified": "2026-12-16T09:34:40.924Z"
+    "lastVerified": "2026-12-17T14:11:38.371Z"
   },
   "genkit-ai-genkit": {
     "name": "genkit-ai/genkit",
@@ -7183,9 +7183,9 @@
   "hasaneyldrm-exercises-dataset": {
     "name": "exercises-dataset",
     "officialUrl": "https://github.com/hasaneyldrm/exercises-dataset",
-    "lastChecked": "2026-12-14T05:40:30.338Z",
+    "lastChecked": "2026-12-17T14:11:36.171Z",
     "revisionIdentifier": "7455efae",
-    "lastVerified": "2026-12-14T05:40:30.338Z"
+    "lastVerified": "2026-12-17T14:11:36.171Z"
   },
   "fabio-rovai-open-ontologies": {
     "name": "open-ontologies",
@@ -7892,14 +7892,14 @@
     "officialUrl": "https://github.com/codewhale-hq/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T23:47:44.979Z",
-    "lastVerified": "2026-12-15T23:47:44.979Z",
+    "lastChecked": "2026-12-17T14:11:34.966Z",
+    "lastVerified": "2026-12-17T14:11:34.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "47e714a5b6abc2c76e1298f53b22cd928d5e0f437af5db46ef3eae03eedfb6fc",
+    "contentHash": "6093f1934dc645e9b7de5cf2322e5538edecf955d01b8c9159b872cd4375275a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14570,6 +14570,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-tencent-hy4-flash",
     "contentHash": "4375b4ce809791dac69e7c493d5213ef939ca962b6baef12b0e114720ca02753",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-kormo-vl-kormo-web-11b": {
+    "name": "KORMo-VL/KORMo-Web-11B",
+    "officialUrl": "https://huggingface.co/KORMo-VL/KORMo-Web-11B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T14:11:33.310Z",
+    "lastVerified": "2026-12-17T14:11:33.310Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+    "contentHash": "764fd887209949d6cefb95ddc4778d6560dc14c3b58f77d698c6c6d107d899ee",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

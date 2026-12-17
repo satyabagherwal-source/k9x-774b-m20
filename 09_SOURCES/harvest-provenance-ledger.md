@@ -19770,3 +19770,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-17T13:46:58.844Z |
 | `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `ff69f27d` | Multi-dimensional audit evidence | 2026-12-17T13:47:08.658Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `4b810e12` | Multi-dimensional audit evidence | 2026-12-17T13:47:12.993Z |
+| `learn-huggingface-kormo-vl-kormo-web-11b` | `https://huggingface.co/KORMo-VL/KORMo-Web-11B` | `hf-kormo-v` | Multi-dimensional audit evidence | 2026-12-17T14:11:34.624Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `f8fdcac4` | Multi-dimensional audit evidence | 2026-12-17T14:11:37.354Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `9af48519` | Multi-dimensional audit evidence | 2026-12-17T14:11:47.038Z |

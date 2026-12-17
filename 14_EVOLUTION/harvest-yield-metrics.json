@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T13:47:13.000Z",
-  "total_cycles_completed": 18562,
-  "total_learnings_persisted": 18562,
-  "total_rules_promoted": 15804,
+  "last_updated": "2026-12-17T14:11:47.046Z",
+  "total_cycles_completed": 18565,
+  "total_learnings_persisted": 18565,
+  "total_rules_promoted": 15806,
   "history": [
-    {
-      "timestamp": "2026-12-16T19:45:50.043Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:45:55.071Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:59:26.927Z",
-      "repository": "LoyalAI/loyal-6gb",
-      "learningId": "learn-huggingface-loyalai-loyal-6gb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T19:59:30.043Z",
       "repository": "Edge0/Audio8-TTS-Realistic-Air",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T13:47:13.000Z",
       "repository": "cilium/cilium",
       "learningId": "learn-github-cilium-cilium",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:11:34.633Z",
+      "repository": "KORMo-VL/KORMo-Web-11B",
+      "learningId": "learn-huggingface-kormo-vl-kormo-web-11b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:11:37.363Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:11:47.046Z",
+      "repository": "projectdiscovery/nuclei",
+      "learningId": "learn-github-projectdiscovery-nuclei",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

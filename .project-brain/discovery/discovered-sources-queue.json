@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T13:47:20.914Z",
+  "updated_at": "2026-12-17T14:11:52.393Z",
   "stats": {
-    "total_discovered": 19709,
-    "approved_pending_harvest": 18752,
+    "total_discovered": 19710,
+    "approved_pending_harvest": 18753,
     "harvested_count": 0,
     "rejected_count": 957,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18704,
+      "COMMUNITY_AND_EXPERT": 18705,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -426929,6 +426929,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-7CA1FA200F1E": {
+      "id": "SRC-7CA1FA200F1E",
+      "url": "https://integrate.api.nvidia.com/v1",
+      "title": "https://integrate.api.nvidia.com/v1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T14:11:52.392Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+        "fileName": "codewhale-hq-codewhale-learnings.md"
       }
     }
   }

@@ -19737,3 +19737,6 @@
 | `CYCLE-20261217-5FH2` | `2026-12-17T13:46:58.838Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`4375b4ce...`) |
 | `CYCLE-20261217-5N1P` | `2026-12-17T13:47:08.653Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14604` | Yes (`85227994...`) |
 | `CYCLE-20261217-5QE4` | `2026-12-17T13:47:12.988Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14605` | Yes (`5f372dda...`) |
+| `CYCLE-20261217-126X` | `2026-12-17T14:11:34.617Z` | `KORMo-VL/KORMo-Web-11B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kormo-vl-kormo-web-11b-learnings.md` | Yes (`764fd887...`) |
+| `CYCLE-20261217-14AQ` | `2026-12-17T14:11:37.346Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14606` | Yes (`6093f193...`) |
+| `CYCLE-20261217-1BRR` | `2026-12-17T14:11:47.031Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14607` | Yes (`78c53cd7...`) |
