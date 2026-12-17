@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T10:09:38.811Z",
-    "lastVerified": "2026-12-17T10:09:38.811Z",
+    "lastChecked": "2026-12-17T10:27:57.424Z",
+    "lastVerified": "2026-12-17T10:27:57.424Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T08:46:56.530Z",
-    "lastVerified": "2026-12-17T08:46:56.530Z",
+    "lastChecked": "2026-12-17T10:27:57.416Z",
+    "lastVerified": "2026-12-17T10:27:57.416Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -989,8 +989,8 @@
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T03:17:15.192Z",
-    "lastVerified": "2026-12-17T03:17:15.192Z",
+    "lastChecked": "2026-12-17T10:27:52.585Z",
+    "lastVerified": "2026-12-17T10:27:52.585Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -3916,9 +3916,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-16T04:04:38.370Z",
+    "lastChecked": "2026-12-17T10:27:54.860Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-16T04:04:38.370Z"
+    "lastVerified": "2026-12-17T10:27:54.860Z"
   },
   "wasm-bindgen-wasm-pack": {
     "name": "wasm-bindgen/wasm-pack",
@@ -6018,9 +6018,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-16T06:26:06.788Z",
+    "lastChecked": "2026-12-17T10:27:49.939Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-16T06:26:06.788Z"
+    "lastVerified": "2026-12-17T10:27:49.939Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -6331,9 +6331,9 @@
   "insertkoinio-koin": {
     "name": "koin",
     "officialUrl": "https://github.com/InsertKoinIO/koin",
-    "lastChecked": "2026-12-14T03:11:57.409Z",
+    "lastChecked": "2026-12-17T10:27:47.411Z",
     "revisionIdentifier": "3f7ae497",
-    "lastVerified": "2026-12-14T03:11:57.409Z"
+    "lastVerified": "2026-12-17T10:27:47.411Z"
   },
   "argoproj-argo-workflows": {
     "name": "argoproj/argo-workflows",
@@ -7205,11 +7205,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ouch-org-ouch": {
-    "name": "ouch",
+    "name": "ouch-org/ouch",
     "officialUrl": "https://github.com/ouch-org/ouch",
-    "lastChecked": "2026-12-15T21:08:58.761Z",
-    "revisionIdentifier": "6df14b05",
-    "lastVerified": "2026-12-15T21:08:58.761Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-17T10:27:47.997Z",
+    "lastVerified": "2026-12-17T10:27:47.997Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ouch-org-ouch",
+    "contentHash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-google-embeddinggemma-2": {
     "name": "google/embeddinggemma-2",
@@ -14328,6 +14338,23 @@
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-n4ze3m-tiny-voca": {
+    "name": "n4ze3m/tiny-voca",
+    "officialUrl": "https://huggingface.co/n4ze3m/tiny-voca",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T10:27:45.225Z",
+    "lastVerified": "2026-12-17T10:27:45.225Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "7a0a6d8e07efc66e20dd7acd141395c3f10d49a338cf57eb06439094eca37aa0",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

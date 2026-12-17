@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T10:10:20.043Z",
+  "last_updated": "2026-12-17T10:28:00.852Z",
   "directives": [
     {
       "id": "CD-001",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-GRZ3",
+      "id": "CD-1K2B",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-GRZ3-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-1K2B-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159940,6 +159940,35 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "I"
+    },
+    {
+      "id": "CD-1IAZ",
+      "directive_title": "Update dependencies and fix zip functions",
+      "source_repo": "ouch-org-ouch-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1IAZ-update-dependencies-and-fix-zip-functions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-36536F",
+      "directive_title": "Update dependencies and fix zip functions",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ouch-org-ouch",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-36536F-update-dependencies-and-fix-zip-function.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-97BFD6",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-97BFD6-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

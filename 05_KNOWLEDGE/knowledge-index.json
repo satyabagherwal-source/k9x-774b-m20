@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T10:10:21.243Z",
-  "total_verified_learnings": 9339,
+  "last_updated": "2026-12-17T10:28:01.376Z",
+  "total_verified_learnings": 9340,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37196,
+  "total_items": 37203,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "15b7ac24d80b3cb9a40e4b72f7fb0443274aee9d2334800d70e1556b5f4ecfaa",
+      "content_hash": "8fba726f7ceaa2b557afe9b3292574a75f144027c8cd2bade77cbd7d3f896ee5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T09:43:52.408Z"
+      "persisted_at": "2026-12-17T10:28:01.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -277205,9 +277205,9 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "repository": "n4ze3m/tiny-voca",
       "source_version": "hf-n4ze3m-tiny-voca",
-      "content_hash": "81411aae2599ecd4e4b739212fe745c704287049175e2c4db3c66af73bef9ad2",
+      "content_hash": "f5d3721ce4940cafdbc64b70d959dbc3e02094fc1fe786c00ee990a81b56564c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:44:35.206Z"
+      "persisted_at": "2026-12-17T10:27:51.367Z"
     },
     "learn-github-yazinsai-openoats": {
       "learning_id": "learn-github-yazinsai-openoats",
@@ -277371,9 +277371,9 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee23cc6e2de435277d30168d345f6becd2825609a3e9bcf223f01105f62c6c61",
+      "content_hash": "c45461257c3eacf02909d8bd347356d49822a4f0542c1eb005c774fb465a6a36",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:44:56.362Z"
+      "persisted_at": "2026-12-17T10:27:59.714Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -518898,13 +518898,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GRZ3-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1K2B-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "273fcbdbc73c30ea790b5e6a347c31c089831ce65403141f5c14cd58471ac8d6",
+      "content_hash": "641331db59786df82ab92df85bbcd661215f3ccd1459a719f2b52bdb92f4f8f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T09:43:51.712Z"
+      "persisted_at": "2026-12-17T10:28:00.852Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -518914,9 +518914,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a595fba4db4c47a7d49958406e0ea679bc5986a5cbd0b22ec29ee1b045f1e0d7",
+      "content_hash": "5a8f19154fa7e5d7c45e04c47f9bb5c10a7833327c127c5408b92361478aacbf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T09:43:52.111Z"
+      "persisted_at": "2026-12-17T10:28:01.117Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -521181,6 +521181,113 @@
       "content_hash": "33cb5906e748fdaa4389eff2292b47adbd420de8bb29b2a28aa9def013c4f6a8",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T10:10:20.965Z"
+    },
+    "learn-github-ouch-org-ouch": {
+      "learning_id": "learn-github-ouch-org-ouch",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ouch-org/ouch",
+      "repository": "ouch-org/ouch",
+      "slug": "ouch-org-ouch",
+      "platform": "github",
+      "source_url": "https://github.com/ouch-org/ouch",
+      "source_version": "d2eda8ce",
+      "content_hash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
+      "dossier_path": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14586,
+          "title": "Update dependencies and fix zip functions",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T10:27:49.394Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14586": {
+      "learning_id": "rule-14586",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14586,
+      "title": "Update dependencies and fix zip functions",
+      "source_url": "https://github.com/ouch-org/ouch",
+      "source_version": "d2eda8ce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:27:49.394Z"
+    },
+    "candidate_directive-update-dependencies-and-fix-zip-functions": {
+      "item_id": "candidate_directive-update-dependencies-and-fix-zip-functions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1IAZ-update-dependencies-and-fix-zip-functions.md",
+      "title": "Update dependencies and fix zip functions",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fca2a19dfa3f73ad36b12a46791bca4976a387fd91584d76ba07eda6f1d9cd0f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:27:58.572Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
+      "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
+      "repository": "ouch-org/ouch",
+      "source_version": "d2eda8ce",
+      "content_hash": "fac773ce4f1d23a58f82072cced77da5ba8891752909cf32ad747067a2a91bea",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:27:50.429Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ouch-org-ouch-verification-protocol-empirical-defect-shield-for-ouch-org-ouch.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ouch-org/ouch",
+      "repository": "ouch-org/ouch",
+      "source_version": "d2eda8ce",
+      "content_hash": "2e0ab6c1e161692236d13e8f8972951c57ab5e06fbec5a906656892550729e57",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:27:50.777Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
+      "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea0f4ea7b3043452ae85576e8508623b5f323b46c420a8356ce421cbde02ae2a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:27:58.856Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ouch-org-ouch-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/ouch-org-ouch-learnings-verification-protocol-empirical-defect-shield-for-ouch-o.md",
+      "title": "Verification Protocol: Empirical Defect Shield for ouch-org-ouch-learnings",
+      "repository": "ouch-org-ouch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90177961543e6c36eac2ec4ba6888a3d4a99dd54901bb3d354ca004880bc3708",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:27:59.111Z"
     }
   },
   "ai-builder-brain": {

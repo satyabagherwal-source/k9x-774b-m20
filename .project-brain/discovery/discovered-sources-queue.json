@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T10:10:18.718Z",
+  "updated_at": "2026-12-17T10:27:58.026Z",
   "stats": {
-    "total_discovered": 19617,
-    "approved_pending_harvest": 18662,
+    "total_discovered": 19620,
+    "approved_pending_harvest": 18665,
     "harvested_count": 0,
     "rejected_count": 955,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18627,
+      "COMMUNITY_AND_EXPERT": 18630,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -424919,6 +424919,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
         "fileName": "amir1376-ab-download-manager-learnings.md"
+      }
+    },
+    "SRC-DF75CC1E8B31": {
+      "id": "SRC-DF75CC1E8B31",
+      "url": "https://github.com/ouch-org/ouch",
+      "title": "https://github.com/ouch-org/ouch",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T10:27:57.725Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-AE1B74A46FAF": {
+      "id": "SRC-AE1B74A46FAF",
+      "url": "https://gist.github.com/marcospb19/ebce5572be26397cf08bbd0fd3b65ac1",
+      "title": "https://gist.github.com/marcospb19/ebce5572be26397cf08bbd0fd3b65ac1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T10:27:57.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
+      }
+    },
+    "SRC-CA732CD9DB8C": {
+      "id": "SRC-CA732CD9DB8C",
+      "url": "https://github.com/ouch-org/ouch/issues/643",
+      "title": "https://github.com/ouch-org/ouch/issues/643",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T10:27:58.026Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ouch-org-ouch-learnings.md",
+        "fileName": "ouch-org-ouch-learnings.md"
       }
     }
   }

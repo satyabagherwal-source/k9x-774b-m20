@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-8FCC",
-    "timestamp": "2026-12-15T15:37:56.652Z",
-    "repository": "sindresorhus/got",
-    "learningId": "learn-github-sindresorhus-got",
-    "contentHash": "81bd3429f76c62fa61f4010889f698e731157e503ab40c68866caaa6133bd81b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-8JD9",
-    "timestamp": "2026-12-15T15:38:01.869Z",
-    "repository": "moby/buildkit",
-    "learningId": "learn-github-moby-buildkit",
-    "contentHash": "1c16e39dda565b570feef6f0c3c44ff84fbccae085827e76f6bcefbd0811f3b1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-8M3F",
     "timestamp": "2026-12-15T15:38:05.403Z",
     "repository": "Mintplex-Labs/anything-llm",
@@ -7492,6 +7462,36 @@
     "contentHash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1BHL",
+    "timestamp": "2026-12-17T10:27:49.737Z",
+    "repository": "ouch-org/ouch",
+    "learningId": "learn-github-ouch-org-ouch",
+    "contentHash": "0b51a94e0e3d85d2b9b9a4af39c0df07a99b49900476eeb8eb9655c4f9d9b98b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1CH3",
+    "timestamp": "2026-12-17T10:27:51.015Z",
+    "repository": "n4ze3m/tiny-voca",
+    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+    "contentHash": "7a0a6d8e07efc66e20dd7acd141395c3f10d49a338cf57eb06439094eca37aa0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

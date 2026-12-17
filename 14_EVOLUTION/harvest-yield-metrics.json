@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T10:09:34.019Z",
-  "total_cycles_completed": 18528,
-  "total_learnings_persisted": 18528,
-  "total_rules_promoted": 15782,
+  "last_updated": "2026-12-17T10:27:51.028Z",
+  "total_cycles_completed": 18530,
+  "total_learnings_persisted": 18530,
+  "total_rules_promoted": 15783,
   "history": [
-    {
-      "timestamp": "2026-12-16T17:30:53.288Z",
-      "repository": "zeromicro/go-zero",
-      "learningId": "learn-github-zeromicro-go-zero",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T17:30:54.375Z",
-      "repository": "trufflesecurity/trufflehog",
-      "learningId": "learn-github-trufflesecurity-trufflehog",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T17:43:20.037Z",
       "repository": "Diffuspace/Clover-35B-A3B-Preview",
@@ -1403,6 +1389,20 @@
       "repository": "amir1376/ab-download-manager",
       "learningId": "learn-github-amir1376-ab-download-manager",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:27:49.749Z",
+      "repository": "ouch-org/ouch",
+      "learningId": "learn-github-ouch-org-ouch",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:27:51.028Z",
+      "repository": "n4ze3m/tiny-voca",
+      "learningId": "learn-huggingface-n4ze3m-tiny-voca",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

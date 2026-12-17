@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T10:10:20.370Z",
-  "total_records": 4288,
+  "last_updated": "2026-12-17T10:28:01.117Z",
+  "total_records": 4290,
   "domains": {
     "A": {
       "total": 46,
@@ -3922,7 +3922,7 @@
       ]
     },
     "K": {
-      "total": 349,
+      "total": 351,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4272,7 +4272,9 @@
         "DOM-K-354850F2",
         "DOM-K-8DCD5E09",
         "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
-        "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag"
+        "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag",
+        "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants"
       ]
     },
     "L": {
@@ -26459,8 +26461,8 @@
       "title": "Research & Knowledge Intelligence: n4ze3m/tiny-voca Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invari.md",
       "repository": "n4ze3m/tiny-voca",
-      "content_hash": "81411aae2599ecd4e4b739212fe745c704287049175e2c4db3c66af73bef9ad2",
-      "created_at": "2026-12-09T04:44:35.206Z"
+      "content_hash": "f5d3721ce4940cafdbc64b70d959dbc3e02094fc1fe786c00ee990a81b56564c",
+      "created_at": "2026-12-17T10:27:51.367Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-core-invariants",
@@ -26519,8 +26521,8 @@
       "title": "Research & Knowledge Intelligence: hf-n4ze3m-tiny-voca-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-n4ze3m-tiny-voca-learnings-research-knowledge-intelligence-hf-n4ze3m-tiny-voc.md",
       "repository": "hf-n4ze3m-tiny-voca-learnings",
-      "content_hash": "ee23cc6e2de435277d30168d345f6becd2825609a3e9bcf223f01105f62c6c61",
-      "created_at": "2026-12-09T04:44:56.362Z"
+      "content_hash": "c45461257c3eacf02909d8bd347356d49822a4f0542c1eb005c774fb465a6a36",
+      "created_at": "2026-12-17T10:27:59.714Z"
     },
     "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-yazinsai-openoats-learnings-core-invariants",
@@ -76072,8 +76074,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a595fba4db4c47a7d49958406e0ea679bc5986a5cbd0b22ec29ee1b045f1e0d7",
-      "created_at": "2026-12-17T09:43:52.111Z"
+      "content_hash": "5a8f19154fa7e5d7c45e04c47f9bb5c10a7833327c127c5408b92361478aacbf",
+      "created_at": "2026-12-17T10:28:01.117Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -76768,6 +76770,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T10:10:18.503Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: ouch-org/ouch Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-quality-verification-intelligence-ouch-org-ouch-core-invariants.md",
+      "repository": "ouch-org/ouch",
+      "content_hash": "fac773ce4f1d23a58f82072cced77da5ba8891752909cf32ad747067a2a91bea",
+      "created_at": "2026-12-17T10:27:50.429Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-ouch-org-ouch-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: ouch-org-ouch-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-ouch-org-ouch-learnings-quality-verification-intelligence-ouch-org-ouch-learning.md",
+      "repository": "ouch-org-ouch-learnings",
+      "content_hash": "ea0f4ea7b3043452ae85576e8508623b5f323b46c420a8356ce421cbde02ae2a",
+      "created_at": "2026-12-17T10:27:58.856Z"
     }
   }
 }

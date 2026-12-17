@@ -19734,3 +19734,5 @@ Every entry in this ledger must capture:
 | `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `de5d591b` | Multi-dimensional audit evidence | 2026-12-17T10:07:21.965Z |
 | `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `7d7c9362` | Multi-dimensional audit evidence | 2026-12-17T10:09:34.013Z |
 | `learn-dom-i-9ff34626` | `project://amir1376-ab-download-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md` | 2026-12-17T10:10:18.566Z |
+| `learn-github-ouch-org-ouch` | `https://github.com/ouch-org/ouch` | `d2eda8ce` | Multi-dimensional audit evidence | 2026-12-17T10:27:49.743Z |
+| `learn-huggingface-n4ze3m-tiny-voca` | `https://huggingface.co/n4ze3m/tiny-voca` | `hf-n4ze3m-` | Multi-dimensional audit evidence | 2026-12-17T10:27:51.021Z |
