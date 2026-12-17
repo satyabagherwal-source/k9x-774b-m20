@@ -5373,10 +5373,10 @@
     "repository": "GreptimeTeam/greptimedb",
     "platform": "github",
     "sourceUrl": "https://github.com/GreptimeTeam/greptimedb",
-    "sourceVersion": "503451c4",
+    "sourceVersion": "df6e08dc",
     "license": "Apache-2.0",
-    "contentHash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
-    "lastHarvestedAt": "2026-12-16T13:19:44.769Z",
+    "contentHash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
+    "lastHarvestedAt": "2026-12-17T19:46:14.972Z",
     "learningId": "learn-github-greptimeteam-greptimedb"
   },
   "heroui-inc-heroui-native": {
@@ -7733,10 +7733,10 @@
     "repository": "pointfreeco/swift-composable-architecture",
     "platform": "github",
     "sourceUrl": "https://github.com/pointfreeco/swift-composable-architecture",
-    "sourceVersion": "bf66bd83",
+    "sourceVersion": "6bb56dad",
     "license": "MIT",
-    "contentHash": "67387360e56a3ffc02b75c2f7a768776ec53cb9856373bbfe22c8a0668370b90",
-    "lastHarvestedAt": "2026-11-08T01:03:12.799Z",
+    "contentHash": "7c417e0982de8c122e6d91134f394bcb8cc773dc332761fef43ce8eea4219b9e",
+    "lastHarvestedAt": "2026-12-17T19:46:01.767Z",
     "learningId": "learn-github-pointfreeco-swift-composable-architecture"
   },
   "pola-rs-polars": {
@@ -13175,8 +13175,8 @@
     "sourceUrl": "https://huggingface.co/Lakonik/pi-H3",
     "sourceVersion": "hf-lakonik-pi-h3",
     "license": "Open-Source",
-    "contentHash": "005807e498c7383c313171ffde081c2984c648ce6e577f406a136e6e31027861",
-    "lastHarvestedAt": "2026-12-09T13:46:59.398Z",
+    "contentHash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
+    "lastHarvestedAt": "2026-12-17T19:45:55.255Z",
     "learningId": "learn-huggingface-lakonik-pi-h3"
   },
   "abue-ammar-tinycast": {

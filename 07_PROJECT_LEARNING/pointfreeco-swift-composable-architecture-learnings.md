@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
 > **Source**: github ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
-> **Source Version**: `bf66bd83`  
+> **Source Version**: `6bb56dad`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-08T01:03:11.442Z  
+> **Timestamp**: 2026-12-17T19:46:00.619Z  
 > **Learning ID**: `learn-github-pointfreeco-swift-composable-architecture`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pointfreeco/swift-composable-architecture](https://github.com/pointfreeco/swift-composable-architecture))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-08T01:03:10.386Z  
+> **Harvest Timestamp**: 2026-12-17T19:46:00.613Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A library for building applications in a consistent and understandable way, with composition, testing, and ergonomics in mind.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 15007 stars
+- **Stars / Engagement**: 15047 stars
 
 ---
 
@@ -1654,100 +1654,179 @@ extension Three<Three<Player?>> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bf66bd83` (2026-11-05)
-**Commit Message**: Add init option to TestStore to disable forcing all tasks to run on the main actor. (#3975)
+### Incident Patch 1: `52ce147f` (2026-12-15)
+**Commit Message**: Delete Examples/CaseStudies/SwiftUICaseStudies/02-Effects-SystemEnvironment.swift
 
-* Add init option to TestStore to disable forcing all tasks to run on the main actor.
-
-* reorder
-
-* Reorder parameters in TestStore initialization
-
----------
-
-Co-authored-by: Stephen Celis <[REDACTED_EMAIL]>
-
-**File**: `Sources/ComposableArchitecture/TestStore.swift` (modified, +5/-1)
+**File**: `Examples/CaseStudies/SwiftUICaseStudies/02-Effects-SystemEnvironment.swift` (removed, +0/-243)
 ```diff
-@@ -512,6 +512,9 @@ public final class TestStore<State: Equatable, Action> {
-   ///
-   /// - Parameters:
-   ///   - initialState: The state the feature starts in.
-+  ///   - useMainSerialExecutor: Force all tasks while this TestStore is live to run on the main
-+  ///     actor. For historical reasons, this defaults to true. If possible, you should set this to
-+  ///     false.
-   ///   - reducer: The reducer that powers the runtime of the feature. Unlike
-   ///     ``Store/init(initialState:reducer:withDependencies:)``, this is _not_ a builder closure
-   ///     due to a [Swift bug](https://github.com/apple/swift/issues/72399) that is more likely to
-@@ -526,6 +529,7 @@ public final class TestStore<State: Equatable, Action> {
-   ///   - column: The column.
-   public init(
-     initialState: @autoclosure () -> State,
-+    useMainSerialExecutor: Bool = true,
-     reducer: () -> some Reducer<State, Action>,
-     withDependencies prepareDependencies: (inout DependencyValues) -> Void = { _ in },
-     fileID: StaticString = #fileID,
-@@ -549,7 +553,7 @@ public final class TestStore<State: Equatable, Action> {
-     self.store = Store(initialState: reducer.state) { reducer }
-     self.timeout = .seconds(1)
-     self.sharedChangeTracker = sharedChangeTracker
--    self.useMainSerialExecutor = true
-+    self.useMainSerialExecutor = useMainSerialExecutor
-     self.reducer.store = self
-   }
- 
-```
-
-**File**: `Tests/ComposableArchitectureTests/TestStoreTests.swift` (modified, +32/-0)
-```diff
-@@ -74,6 +74,38 @@ final class TestStoreTests: BaseTCATestCase {
-     }
-   }
- 
-+  func testSettingUseMainSerialExecutorToTrue() async {
-+    let store = await TestStore(initialState: 0, useMainSerialExecutor: true) {
-+      Reduce<Int, Void> { state, action in
-+        return .none
-+      }
-+    }
-+
-+    @concurrent func runOffMainThread() async {
-+      XCTAssert(Thread.isMainThread)
-+    }
-+
-+    await runOffMainThread()
-+
-+    _ = store
-+  }
-+
-+  func testSettingUseMainSerialExecutorToFalse() async {
-+    let store = await TestStore(initialState: 0, useMainSerialExecutor: false) {
-+      Reduce<Int, Void> { state, action in
-+        return .none
-+      }
-+    }
-+
-+    @concurrent func runOffMainThread() async {
-+      XCTAssertFalse(Thread.isMainThread)
-+    }
-+
-+    await runOffMainThread()
-+
-+    _ = store
-+  }
-+
-   func testExpectedStateEquality() async {
-     struct State: Equatable {
-       var count: Int = 0
+@@ -1,243 +0,0 @@
+-import ComposableArchitecture
+-import Foundation
+-import SwiftUI
+-
+-private let readMe = """
+-  This screen demonstrates how one can share system-wide dependencies across many features with \
+-  very little work. The idea is to create a `SystemEnvironment` generic type that wraps an \
+-  environment, and then implement dynamic member lookup so that you can seamlessly use the \
+-  dependencies in both environments.
+-
+-  Then, throughout your application you can wrap your environments in the `SystemEnvironment` \
+-  to get instant access to all of the shared dependencies. Some good candidates for dependencies \
+-  to share are things like date initializers, schedulers (especially `DispatchQueue.main`), `UUID` \
+-  initializers, and any other dependency in your application that you want every reducer to have \
+-  access to.
+-  """
+-
+-struct MultipleDependenciesState: Equatable {
+-  var alert: AlertState<MultipleDependenciesAction>?
+-  var dateString: String?
+-  var fetchedNumberString: String?
+-  var isFetchInFlight = false
+-  var uuidString: String?
+-}
+-
+-enum MultipleDependenciesAction: Equatable {
+-  case alertButtonTapped
+-  case alertDelayReceived
+-  case alertDismissed
+-  case dateButtonTapped
+-  case fetchNumberButtonTapped
+-  case fetchNumberResponse(Int)
+-  case uuidButtonTapped
+-}
+-
+-struct MultipleDependenciesEnvironment {
+-  var fetchNumber: @Sendable () async throws -> Int
+-}
+-
+-let multipleDependenciesReducer = Reducer<
+-  MultipleDependenciesState,
+-  MultipleDependenciesAction,
+-  SystemEnvironment<MultipleDependenciesEnvironment>
+-> { state, action, environment in
+-
+-  switch action {
+-  case .alertButtonTapped:
+-    return .task {
+-      try await environment.mainQueue.sleep(for: 1)
+-      return .alertDelayReceived
+-    }
+-
+-  case .alertDelayReceived:
+-    state.alert = AlertState(title: TextState("Here's an alert after a delay!"))
+-    return .none
+-
+-  case .alertDismissed:
+-    state.alert = nil
+-    return .none
+-
+-  case .dateButtonTapped:
+-    state.dateString = "\(environment.date())"
+-    return .none
+-
+-  case .fetchNumberButtonTapped:
+-    state.isFetchInFlight = true
+-    return .task { .fetchNumberResponse(try await environment.fetchNumber()) }
+-
+-  case .fetchNumberResponse(let number):
+-    state.isFetchInFlight = false
+-    state.fetchedNumberString = "\(number)"
+-    return .none
+-
+-  case .uuidButtonTapped:
+-    state.uuidString = "\(environment.uuid())"
+-    return .none
+-  }
+-}
+-
+-struct MultipleDependenciesView: View {
+-  let store: Store<MultipleDependenciesState, MultipleDependenciesAction>
+-
+-  var body: some View {
+-    WithViewStore(self.store, observe: { $0 }) { viewStore in
+-      Form {
+-        AboutView(readMe: readMe)
+-
+-        Section {
+-          HStack {
+-            Button("Date") { viewStore.send(.dateButtonTapped) }
+-            if let dateString = viewStore.dateString {
+-              Spacer()
+-              Text(dateString)
+-            }
+-          }
+-
+-          HStack {
+-            Button("UUID") { viewStore.send(.uuidButtonTapped) }
+-            if let uuidString = viewStore.uuidString {
+-              Spacer()
+-              Text(uuidString)
+-                .minimumScaleFactor(0.5)
+-                .lineLimit(1)
+-            }
+-          }
+-
+-          Button("Delayed Alert") { viewStore.send(.alertButtonTapped) }
+-            .alert(self.store.scope(state: \.alert), dismiss: .alertDismissed)
+-        } header: {
+-          Text(
+-            template: """
+-              The actions below make use of the dependencies in the `SystemEnvironment`.
+-              """, .caption
+-          )
+-          .textCase(.none)
+-        }
+-
+-        Section {
+-          HStack {
+-            Button("Fetch Number") { viewStore.send(.fetchNumberButtonTapped) }
+-              .disabled(viewStore.isFetchInFlight)
+-            Spacer()
+-
+-            if viewStore.isFetchInFlight {
+-              ProgressView()
+-            } else if let fetchedNumberString = viewStore.fetchedNumberString {
+-              Text(fetchedNumberString)
+-            }
+-          }
+-        } header: {
+-          Text(
+-            template: """
+-              The actions below make use of the custom environment for this screen, which holds a \
+-              dependency for fetching a random number.
+-              """, .caption
+-          )
+-          .textCase(.none)
+-        }
+-
+-      }
+-      .buttonStyle(.borderless)
+-    }
+-    .navigationTitle("System Environment")
+-  }
+-}
+-
+-struct MultipleDependenciesView_Previews: PreviewProvider {
+-  static var previews: some View {
+-    NavigationView {
+-      MultipleDependenciesView(
+-        store: Store(
+-          initialState: MultipleDependenciesState(),
+-          reducer: multipleDependenciesReducer,
+-          environment: .live(
+-            environment: MultipleDependenciesEnvironment(
+-              fetchNumber: {
+-                try await Task.sleep(nanoseconds: NSEC_PER_SEC)
+-                return Int.random
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3984** (2026-12-15): Update examples to use CasePaths' `ThrowingModify` trait (@stephencelis)
+- **PR #3983** (2026-12-15): Conditionally enable `CasePaths2Deprecations` (@stephencelis)
+- **PR #3982** (2026-12-15): More 2.0 migration preparation (@stephencelis)
 - **PR #3975** (2026-11-05): Add init option to TestStore to disable forcing all tasks to run on the main actor. (@younata)
 - **PR #3974** (closed): Support concurrent and parallel tests when using TestStore with Swift Testing. (@younata)
 - **PR #3973** (2026-11-04): Update Korean translation in README.md (@Jager-yoo)
-- **PR #3971** (2026-10-27): Deprecate `ReducerBuilder.buildArray` (@stephencelis)
-- **PR #3967** (2026-10-06): Make PresentationAction, IdentifiedAction and StackAction CasePathIterable (@heyltsjay)
-- **PR #3960** (closed): Issue 3950 - Backport Xcode 27 support to TCA 1.23 (@aryansk)
 
 ---
 
@@ -1761,38 +1840,3 @@ Co-authored-by: Stephen Celis <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Add init option to TestStore to disable forcing all tasks to run on the main act
-
-**RULE**:
-When implementing operations in `Sources/ComposableArchitecture/TestStore.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pointfreeco/swift-composable-architecture. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `bf66bd83`: Add init option to TestStore to disable forcing all tasks to run on the main actor. (#3975). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Sources/ComposableArchitecture/TestStore.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-  ///   - useMainSerialExecutor: Force all tasks while this TestStore is live to run on the main
-  ///     actor. For historical reasons, this defaults to true. If possible, you should set this to
-  ///     false.
-    useMainSerialExecutor: Bool = true,
-    self.useMainSerialExecutor = useMainSerialExecutor
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Anti-pattern to NEVER write (induced failure mode):
-    self.useMainSerialExecutor = true
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bf66bd83` are properly handled with clean fallback behavior.

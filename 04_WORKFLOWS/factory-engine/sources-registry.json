@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T18:42:51.116Z",
-    "lastVerified": "2026-12-17T18:42:51.116Z",
+    "lastChecked": "2026-12-17T19:46:04.953Z",
+    "lastVerified": "2026-12-17T19:46:04.953Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "257f20c8"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T19:30:21.792Z",
-    "lastVerified": "2026-12-17T19:30:21.792Z",
+    "lastChecked": "2026-12-17T19:46:19.226Z",
+    "lastVerified": "2026-12-17T19:46:19.226Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1135,9 +1136,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-12-16T16:53:56.075Z",
+    "lastChecked": "2026-12-17T19:45:57.480Z",
     "revisionIdentifier": "0bc04b2f",
-    "lastVerified": "2026-12-16T16:53:56.075Z"
+    "lastVerified": "2026-12-17T19:45:57.480Z"
   },
   "provablehq-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -1421,8 +1422,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T11:58:29.772Z",
-    "lastVerified": "2026-12-17T11:58:29.772Z",
+    "lastChecked": "2026-12-17T19:45:59.726Z",
+    "lastVerified": "2026-12-17T19:45:59.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -6037,14 +6038,14 @@
     "officialUrl": "https://github.com/GreptimeTeam/greptimedb",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T13:19:43.556Z",
-    "lastVerified": "2026-12-16T13:19:43.556Z",
+    "lastChecked": "2026-12-17T19:46:12.827Z",
+    "lastVerified": "2026-12-17T19:46:12.827Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 16,
+    "contentHash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8294,11 +8295,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pointfreeco-swift-composable-architecture": {
-    "name": "swift-composable-architecture",
+    "name": "pointfreeco/swift-composable-architecture",
     "officialUrl": "https://github.com/pointfreeco/swift-composable-architecture",
-    "lastChecked": "2026-12-14T11:20:44.759Z",
-    "revisionIdentifier": "bf66bd83",
-    "lastVerified": "2026-12-14T11:20:44.759Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-17T19:46:00.613Z",
+    "lastVerified": "2026-12-17T19:46:00.613Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pointfreeco-swift-composable-architecture",
+    "contentHash": "7c417e0982de8c122e6d91134f394bcb8cc773dc332761fef43ce8eea4219b9e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pola-rs-polars": {
     "name": "pola-rs/polars",
@@ -8796,9 +8807,9 @@
   "folkbench-folkbench": {
     "name": "folkbench",
     "officialUrl": "https://github.com/Folkbench/folkbench",
-    "lastChecked": "2026-12-16T03:52:22.527Z",
+    "lastChecked": "2026-12-17T19:45:49.643Z",
     "revisionIdentifier": "9474530f",
-    "lastVerified": "2026-12-16T03:52:22.527Z"
+    "lastVerified": "2026-12-17T19:45:49.643Z"
   },
   "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
     "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
@@ -15025,6 +15036,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sulphurai-sulphur-3",
     "contentHash": "ceec88028062765b758233a709b7f94f24d648eb01ea624e1a056fab18a3cfb7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-lakonik-pi-h3": {
+    "name": "Lakonik/pi-H3",
+    "officialUrl": "https://huggingface.co/Lakonik/pi-H3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T19:45:53.974Z",
+    "lastVerified": "2026-12-17T19:45:53.974Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `503451c4`  
+> **Source Version**: `df6e08dc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T13:19:43.564Z  
+> **Timestamp**: 2026-12-17T19:46:12.835Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:19:43.556Z  
+> **Harvest Timestamp**: 2026-12-17T19:46:12.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1760,11 +1760,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11304** (2026-12-16): **fix(sql): preserve WITH clauses when formatting SQL statements**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  When a repartition request fails, the frontend logs the formatted statement without its `WITH` clause. Operators cannot tell which timeout or wait mode the caller requested. Index DDL and queries with TQL common table expressions also lose information during formatting.  ### Change  - Share the trailing `WITH` formatter between `ALTER TABLE` and `TRUNCATE TABLE`. Keep credential masking and omit empty clauses. - Reuse the JSON2 index formatters for `SET FULLTEXT INDEX` and `SET SKIPPING INDEX`. - Render TQL and SQL CTEs in one `WITH` clause. Quote non-numeric TQL timestamps and the lookback duration and preserve the original TQL expressions when displaying stored flows.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | Partition, repartition, split and merge | The failure log ends at the partition list | Explicit options appear as `WITH (timeout = '25m', wait = 'true')` | | Bloom fulltext and skipping indexes | Formatting drops the false positive rate and Bloom fulltext granularity. Skipping indexes use the invalid key `index_type` | The SQL uses `type` for skipping indexes and retains the configured parameters | | TQL CTEs | Statement output omits TQL definitions | Both SQL and TQL definitions appear under one `WITH` |  ### Storage format 
+- **Issue #11364** (2026-12-17): **ci: refresh the v1.3 compatibility window for v1.3.2**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  #11362 and the [failed check on #11355](https://github.com/GreptimeTeam/greptimedb/actions/runs/50014965421/job/154173678667).  ## What's changed and what's your intention?  The compatibility updater on `release/v1.3` expects the latest published patch of each supported minor line. After v1.3.2 shipped, the check still found v1.3.1 in `tests/compatibility/ci.toml`.  Regenerate the PR window with `python3 .github/scripts/update-compat-versions.py --update --published-only`. This keeps v1.2.1 and replaces v1.3.1 with v1.3.2. The downgrade window and anchor checks stay unchanged.  ### Verification  - `python3 .github/scripts/update-compat-versions.py --check --published-only --check-anchors` reported the stale window before the update and passed afterward. - `python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'` passed all 36 tests.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backpor
+  **Post-Mortem & Fix Analysis**:
+  > <!-- pr-open-limit --> > [!WARNING] > @WenyXu has **8** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10263: docs\(rfc\)\: introduce explicit index build plans](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263) - [PR 10265: docs\(rfc\)\: propose a sketch reader framework](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265) - [PR 11234: feat\(query\)\: bind catalog\-backed table functions asynchronously](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11234) - [PR 11344: perf\(mito2\)\: reuse the committed local manifest for remapping](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11344) - [PR 11345: perf\(mito2\)\: stream remapped manifests into bounded staging uploads](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11345) - [PR 11346: perf\(mito2\)\: encode the file inventory once per regio
 
-- **Issue #11303** (2026-12-16): **refactor(build): narrow DataFusion dependencies in shared crates**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  Part of #11274.  ## What's changed and what's your intention?  ### Problem  `common-recordbatch`, `common-query`, and `table` wait for the full `datafusion` crate to compile. This also delays `store-api` and `common-meta`, even though they can build with DataFusion component crates.  ### Change  - Use component crates from the existing DataFusion revision in the three libraries. Keep the full crate for tests and the `common-query/testing` fixtures. - Move the S3 and OSS connection key checks to `object-store`. Keep their existing exports in `common-datasource` and call them directly from `table`. - Build the `current_timestamp` default expression with the DataFusion `now` factory. Compare it with the function registered in a default `SessionContext` in `test_collect_columns_defaults`.  ### Verification  - Nextest passed 580 tests across `common-recordbatch`, `common-query`, `table`, `object-store`, and `common-datasource`. Two subprocess helpers were skipped. Their parent tests passed. - Clippy passed for all targets in those five packages with `-D warnings`. Formatting, license headers, and `make check-udeps` passed. Both revisions report the same redundant `sqlparser` ignore entry. - `cargo check --locked -p cmd --bin greptime --all-features -j 10` passed. - The default and all-feature `greptime` builds retain the same sets of Cargo
+- **Issue #11361** (2026-12-17): **fix(mito2): allow series index compaction during ordinary edits**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  A normal direct ingest or `edit_region` puts a region in `Leader(Editing)` until its manifest update completes. Series-index maintenance skips that state, and `ManifestContext::publish_series_indexes()` returns `RegionBusy` after reading and merging the index inputs. The work is discarded and repeated on a later trigger even when the inputs have not changed.  ### Change  - Store the edit kind (`Ordinary` or `Staging`) with the region runtime state in `src/mito2/src/region.rs`. `Editing` records whether the edit belongs to a staging session, independently of `staging_partition_info()`. - Allow `ManifestContext::publish_series_indexes()` for `Leader(Writable)` and non-staging `Leader(Editing)`. The manifest write lock and existing checks on manager state, input metadata, region metadata, truncation, and pending tails remain in place. Staged `Editing` still returns `RegionBusy`. - Allow `SeriesIndexTask::maintain_region()` under the same predicate and skip while the region awaits its Leader lease. - Derive `MitoRegion::in_staging_session()` from the recorded edit kind.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | Series-index maintenance runs while a normal edit has the region in `Leader(Editing)` | Maintenance returns early. A merge that
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1781,1009 +1783,1448 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f49d3b7` (2026-12-15)
-**Commit Message**: fix(common-datasource): split PackedWriter locks around Upload::open (#11142)
+### Incident Patch 1: `a4309cef` (2026-12-17)
+**Commit Message**: fix(meta-srv): stop acknowledging skipped GCs as fully listed (#10602)
 
-* fix(common-datasource): split PackedWriter locks around Upload::open
+* fix(meta-srv): stop acknowledging skipped GCs as fully listed
 
-Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
+A full-listing GC pass that bailed out at the entry safety checks still
+returned needs_retry: false, so the metasrv handler treated the region as
+fully listed and reset last_full_listing_time. Regions that kept hitting
+those checks (pending WAL tails, a newer manifest, a manifest version
+mismatch, or a failed manifest update probe) could therefore postpone
+orphan reclamation indefinitely.
 
-* test(common-datasource): prevent packed writer regression test from hanging
+- mito2: distinguish 'skipped at the entry checks' from 'ran to the end'
+  via RegionGcOutcome::completed, and only acknowledge processed regions
+  that actually completed. The manifest update probe error no longer uses
+  needs_retry, which is consumed by repartition cleanup and would create
+  an empty tombstone for an active region. Count skipped passes under
+  GC_ERRORS_TOTAL with a dedicated label and stop counting them in
+  GC_RUNS_TOTAL.
+- meta-srv: require processed_regions when advancing the full listing
+  time, and stop pre-stamping last_full_listing_time on the force path so
+  a failed RPC no longer burns a whole interval.
 
-Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
+Signed-off-by: discord9 <[RED
+
+**File**: `src/meta-srv/src/gc/handler.rs` (modified, +131/-1)
+```diff
+@@ -401,7 +401,10 @@ impl GcScheduler {
+             }
+             let fully_listed_regions = need_full_list_regions
+                 .into_iter()
+-                .filter(|r| !combined_report.need_retry_regions.contains(r))
++                .filter(|r| {
++                    combined_report.processed_regions.contains(r)
++                        && !combined_report.need_retry_regions.contains(r)
++                })
+                 .collect::<HashSet<_>>();
+ 
+             (combined_report, fully_listed_regions)
+@@ -511,3 +514,130 @@ fn dropped_region_stat(region_id: RegionId) -> RegionStat {
+         has_pending_tails: false,
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::time::Duration;
++
++    use super::*;
++    use crate::gc::mock::{TestEnv, new_empty_report_with};
++
++    async fn process_regions(env: &TestEnv, regions: &[RegionId]) -> GcReport {
++        env.scheduler
++            .process_datanode_gc(
++                Peer::new(1, ""),
++                regions
++                    .iter()
++                    .map(|&region| (region.table_id(), dropped_candidate(region)))
++                    .collect(),
++                HashSet::new(),
++                HashMap::new(),
++                ProcedureContext::default(),
++            )
++            .await
++            .unwrap()
++    }
++
++    #[tokio::test]
++    async fn test_gc_skipped_full_listing_does_not_reset_timer() {
++        let mut env = TestEnv::new();
++        env.scheduler.config.full_file_listing_interval = Duration::ZERO;
++        let region = RegionId::new(1, 1);
++        let old = Instant::now();
++        env.scheduler.region_gc_tracker.lock().await.insert(
++            region,
++            RegionGcInfo {
++                last_gc_time: old,
++                last_full_listing_time: Some(old),
++            },
++        );
++        // A skipped region can still have an empty deleted-files entry, but is not processed.
++        env.ctx.gc_reports.lock().unwrap().insert(
++            region,
++            GcReport {
++                deleted_files: HashMap::from([(region, vec![])]),
++                ..Default::default()
++            },
++        );
++
++        let report = process_regions(&env, &[region]).await;
++        assert!(!report.processed_regions.contains(&region));
++        assert!(!report.need_retry_regions.contains(&region));
++        let tracker = env.scheduler.region_gc_tracker.lock().await;
++        assert_eq!(tracker[&region].last_full_listing_time, Some(old));
++        assert!(tracker[&region].last_gc_time > old);
++    }
++
++    /// Only a full listing that is processed *and* does not need retry advances the
++    /// full-listing timer; fast listings never touch it.
++    #[tokio::test]
++    async fn test_gc_full_listing_timer_only_advances_when_fully_listed() {
++        let mut env = TestEnv::new();
++        env.scheduler.config.full_file_listing_interval = Duration::from_secs(3600);
++        let full = RegionId::new(1, 1);
++        let retry = RegionId::new(1, 2);
++        let fast = RegionId::new(1, 3);
++        // Past the interval, so both regions are listed fully without forcing.
++        let due = Instant::now() - Duration::from_secs(7200);
++        let recent = Instant::now();
++        {
++            let mut tracker = env.scheduler.region_gc_tracker.lock().await;
++            tracker.insert(
++                full,
++                RegionGcInfo {
++                    last_gc_time: due,
++                    last_full_listing_time: Some(due),
++                },
++            );
++            tracker.insert(
++                retry,
++                RegionGcInfo {
++                    last_gc_time: due,
++                    last_full_listing_time: Some(due),
++                },
++            );
++            // Full listed recently, so it is fast listed this round.
++            tracker.insert(
++                fast,
++                RegionGcInfo {
++                    last_gc_time: recent,
++                    last_full_listing_time: Some(recent),
++                },
++            );
++        }
++        {
++            let mut reports = env.ctx.gc_reports.lock().unwrap();
++            reports.insert(full, new_empty_report_with([full]));
++            reports.insert(
++                retry,
++                GcReport {
++                    processed_regions: HashSet::from([retry]),
++                    need_retry_regions: HashSet::from([retry]),
++                    ..Default::default()
++                },
++            );
++            reports.insert(fast, new_empty_report_with([fast]));
++        }
++
++        let report = process_regions(&env, &[full, retry, fast]).await;
++        assert_eq!(report.processed_regions, HashSet::from([full, retry, fast]));
++        assert_eq!(report.need_retry_regions, HashSet::from([retry]));
++        // One fast batch and one full batch.
++        assert_eq!(*env.ctx.gc_regions_calls.lock().unwrap(), 2);
++        {
++            let tracker = env.scheduler.region_gc_tracker.lock().await;
++            assert!(tra
+```
+
+**File**: `src/meta-srv/src/gc/mock/basic.rs` (modified, +5/-3)
+```diff
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex};
+ use std::time::Instant;
+ 
+@@ -26,6 +26,7 @@ use store_api::storage::{FileId, FileRefsManifest, GcReport, RegionId};
+ 
+ use crate::gc::mock::{
+     MockSchedulerCtx, TEST_REGION_SIZE_200MB, TestEnv, mock_region_stat, new_candidate,
++    new_empty_report_with,
+ };
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
+ 
+@@ -71,6 +72,7 @@ async fn test_parallel_process_datanodes_with_candidates() {
+         region_id,
+         GcReport {
+             deleted_files: HashMap::from([(region_id, deleted_files.clone())]),
++            processed_regions: HashSet::from([region_id]),
+             ..Default::default()
+         },
+     );
+@@ -135,7 +137,7 @@ async fn test_handle_tick() {
+     let candidates = HashMap::from([(table_id, vec![new_candidate(region_id, 1.0)])]);
+ 
+     let mut gc_reports = HashMap::new();
+-    gc_reports.insert(region_id, GcReport::default());
++    gc_reports.insert(region_id, new_empty_report_with([region_id]));
+     let file_refs = FileRefsManifest {
+         manifest_version: HashMap::from([(region_id, 1)]),
+         ..Default::default()
+@@ -227,7 +229,7 @@ async fn test_handle_manual_gc_without_regions_records_manual_event_context() {
+             )])))),
+             gc_reports: Arc::new(Mutex::new(HashMap::from([(
+                 region_id,
+-                GcReport::default(),
++                new_empty_report_with([region_id]),
+             )]))),
+             candidates: Arc::new(Mutex::new(Some(candidates))),
+             file_refs: Arc::new(Mutex::new(Some(file_refs))),
+```
+
+**File**: `src/meta-srv/src/gc/mock/concurrent.rs` (modified, +6/-5)
+```diff
+@@ -26,6 +26,7 @@ use store_api::storage::{FileId, FileRefsManifest, GcReport, RegionId};
+ 
+ use crate::gc::mock::{
+     MockSchedulerCtx, TEST_REGION_SIZE_200MB, mock_candidate, mock_region_stat, new_candidate,
++    new_empty_report_with,
+ };
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
+ 
+@@ -45,6 +46,7 @@ async fn test_concurrent_table_processing_limits() {
+             region_id,
+             GcReport {
+                 deleted_files: HashMap::from([(region_id, vec![FileId::random()])]),
++                processed_regions: HashSet::from([region_id]),
+                 ..Default::default()
+             },
+         );
+@@ -141,6 +143,7 @@ async fn test_datanode_processes_tables_with_partial_gc_failures() {
+         region1,
+         GcReport {
+             deleted_files: HashMap::from([(region1, vec![])]),
++            processed_regions: HashSet::from([region1]),
+             ..Default::default()
+         },
+     );
+@@ -241,6 +244,7 @@ async fn test_region_gc_concurrency_limit() {
+                     region_id,
+                     vec![FileId::random(), FileId::random()],
+                 )]),
++                processed_regions: HashSet::from([region_id]),
+                 ..Default::default()
+             },
+         );
+@@ -352,6 +356,7 @@ async fn test_region_gc_concurrency_with_partial_failures() {
+                         region_id,
+                         vec![FileId::random(), FileId::random()],
+                     )]),
++                    processed_regions: HashSet::from([region_id]),
+                     ..Default::default()
+                 },
+             );
+@@ -505,11 +510,7 @@ async fn test_region_gc_concurrency_with_retryable_errors() {
+             (
+                 region_id,
+                 // mock the actual gc report with deleted files when succeeded(even no files to delete)
+-                GcReport::new(
+-                    HashMap::from([(region_id, vec![])]),
+-                    Default::default(),
+-                    HashSet::new(),
+-                ),
++                new_empty_report_with([region_id]),
+             )
+         })
+         .collect();
+```
+
+**File**: `src/meta-srv/src/gc/mock/full_list.rs` (modified, +3/-0)
+```diff
+@@ -40,6 +40,7 @@ async fn test_full_file_listing_first_time_gc() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
+ 
+@@ -114,6 +115,7 @@ async fn test_full_file_listing_interval_enforcement() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
+ 
+@@ -217,6 +219,7 @@ async fn test_full_file_listing_no_interval_passed() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
+ 
+```
+
+**File**: `src/meta-srv/src/gc/mock/integration.rs` (modified, +2/-1)
+```diff
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex};
+ use std::time::Instant;
+ 
+@@ -52,6 +52,7 @@ async fn test_full_gc_workflow() {
+         region_id,
+         GcReport {
+             deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++            processed_regions: HashSet::from([region_id]),
+             ..Default::default()
+         },
+     );
+```
+
+**File**: `src/meta-srv/src/gc/mock/misc.rs` (modified, +5/-5)
+```diff
+@@ -19,9 +19,9 @@ use std::time::Instant;
+ use common_meta::peer::Peer;
+ use common_procedure::ProcedureContext;
+ use common_telemetry::init_default_ut_logging;
+-use store_api::storage::{FileRefsManifest, GcReport, RegionId};
++use store_api::storage::{FileRefsManifest, RegionId};
+ 
+-use crate::gc::mock::{MockSchedulerCtx, new_candidate};
++use crate::gc::mock::{MockSchedulerCtx, new_candidate, new_empty_report_with};
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
+ 
+ /// Edge Case Tests
+@@ -115,9 +115,9 @@ async fn test_multiple_regions_per_table() {
+     )]);
+ 
+     let mut gc_reports = HashMap::new();
+-    gc_reports.insert(region1, GcReport::default());
+-    gc_reports.insert(region2, GcReport::default());
+-    gc_reports.insert(region3, GcReport::default());
++    gc_reports.insert(region1, new_empty_report_with([region1]));
++    gc_reports.insert(region2, new_empty_report_with([region2]));
++    gc_reports.insert(region3, new_empty_report_with([region3]));
+ 
+     let file_refs = FileRefsManifest {
+         manifest_version: HashMap::from([(region1, 1), (region2, 1), (region3, 1)]),
+```
+
+**File**: `src/mito2/src/gc.rs` (modified, +44/-26)
+```diff
+@@ -390,6 +390,7 @@ impl LocalGcWorker {
+                 removed_files,
+                 extension_cleanup_failed,
+                 snapshot_changed,
++                completed,
+             } = outcome;
+             let index_files = removed_files
+                 .iter()
+@@ -410,7 +411,9 @@ impl LocalGcWorker {
+             } else {
+                 deleted_files.insert(*region_id, data_files);
+                 deleted_indexes.insert(*region_id, index_files);
+-                processed_regions.insert(*region_id);
++                if completed {
++                    processed_regions.insert(*region_id);
++                }
+             }
+             debug!(
+                 "GC for region {} took {} secs.",
+@@ -434,9 +437,8 @@ impl LocalGcWorker {
+ 
+ /// Per-region outcome of [`LocalGcWorker::do_region_gc`].
+ ///
+-/// `extension_cleanup_failed` records whether a registered extension's
+-/// [`RegionHook::on_region_gc`] could not finish; the caller must then keep the
+-/// region un-acknowledged (retry set) so the next GC pass replays the callback.
++/// An entry safety skip is neither completed nor retried; other unfinished
++/// work is retried through `extension_cleanup_failed` or `snapshot_changed`.
+ pub(crate) struct RegionGcOutcome {
+     /// Files physically deleted this pass.
+     pub removed_files: Vec<RemovedFile>,
+@@ -450,6 +452,9 @@ pub(crate) struct RegionGcOutcome {
+     /// `true` if the manifest snapshot or leadership changed before deletion;
+     /// the caller retries the region next pass.
+     pub snapshot_changed: bool,
++    /// Whether GC proceeded past the entry safety checks. A skipped pass
++    /// reports `false` so the metasrv does not acknowledge it as fully listed.
++    pub completed: bool,
+ }
+ 
+ impl LocalGcWorker {
+@@ -479,12 +484,6 @@ impl LocalGcWorker {
+         region: Option<MitoRegionRef>,
+         tmp_ref_files: &HashSet<FileRef>,
+     ) -> Result<RegionGcOutcome> {
+-        let mode = if self.full_file_listing {
+-            "full_listing"
+-        } else {
+-            "fast"
+-        };
+-        GC_RUNS_TOTAL.with_label_values(&[mode]).inc();
+         debug!(
+             "Doing gc for region {}, {}",
+             region_id,
+@@ -531,26 +530,38 @@ impl LocalGcWorker {
+                     removed_files: vec![],
+                     extension_cleanup_failed: file_ref_manifest_version.is_none(),
+                     snapshot_changed: false,
++                    completed: false,
+                 });
+             }
+             // SSTs written for pending tails but not committed yet, and SSTs of a newer
+             // manifest, are not in this snapshot, so a full listing would take them for orphans.
+-            if self.full_file_listing
+-                && (!manifest.pending_tails.is_empty()
+-                    || manager.has_update().await.unwrap_or_else(|e| {
+-                        warn!(e; "Failed to check manifest updates of region {}", region_id);
+-                        true
+-                    }))
+-            {
+-                info!(
+-                    "Skip full listing GC for region {}: it has pending WAL tails or a newer manifest may exist",
+-                    region_id
+-                );
+-                return Ok(RegionGcOutcome {
+-                    removed_files: vec![],
+-                    extension_cleanup_failed: false,
+-                    snapshot_changed: false,
+-                });
++            if self.full_file_listing {
++                let skip_reason = if !manifest.pending_tails.is_empty() {
++                    Some("pending_tails")
++                } else {
++                    match manager.has_update().await {
++                        Ok(true) => Some("newer_manifest"),
++                        Ok(false) => None,
++                        Err(e) => {
++                            warn!(e; "Failed to check manifest updates of region {}", region_id);
++                            Some("list_failed")
++                        }
++                    }
++                };
++                if let Some(reason) = skip_reason {
++                    info!("Skip full listing GC for region {}: {}", region_id, reason);
++                    GC_ERRORS_TOTAL.with_label_values(&[reason]).inc();
++                    // Leaving full listing unacknowledged keeps its previous timestamp,
++                    // so the next selected GC retries it. Reporting the region in
++                    // `need_retry_regions` instead would keep a repartition tombstone
++                    // for an active region that has never been repartitioned.
++                    return Ok(RegionGcOutcome {
++                        removed_files: vec![],
++                        extension_cleanup_failed: false,
++                        snapshot_changed: false,
++                        completed: false,
++                    });
++                }
+             }
+             Some(manifest)
+         } else {
+@@ -573,6 +584,12 @@ impl LocalGcWorker {
+         } else {
+             vec
+```
+
+**File**: `src/mito2/src/gc/worker_test.rs` (modified, +44/-8)
+```diff
+@@ -44,7 +44,7 @@ use crate::error::UnexpectedSnafu;
+ use crate::gc::{DeletableFiles, GcConfig, LocalGcWorker, should_delete_file};
+ use crate::manifest::action::{RegionEdit, RegionMetaAction, RegionMetaActionList, RemovedFile};
+ use crate::manifest::storage::{delta_file, gen_path};
+-use crate::metrics::GC_SKIPPED_UNPARSABLE_FILES;
++use crate::metrics::{GC_ERRORS_TOTAL, GC_SKIPPED_UNPARSABLE_FILES};
+ use crate::region::{MitoRegionRef, RegionLeaderState};
+ use crate::sst::file::{ColumnIndexMetadata, FileHandle, FileMeta, IndexType, RegionIndexId};
+ use crate::sst::location;
+@@ -663,6 +663,7 @@ impl oio::List for BlockingLister {
+ #[case::pending_tails("pending_tails")]
+ #[case::newer_manifest("newer_manifest")]
+ #[case::manifest_list_failure("manifest_list_failure")]
++#[case::manifest_mismatch("manifest_mismatch")]
+ #[tokio::test]
+ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+     let fail_manifest_lists = Arc::new(AtomicBool::new(false));
+@@ -698,17 +699,30 @@ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+         .await
+         .unwrap();
+     let region = engine.get_region(region_id).unwrap();
+-    let run_gc = async || {
+-        let file_ref_manifest = FileRefsManifest {
++    let run_gc = async |full_file_listing, mismatch| {
++        let mut file_ref_manifest = FileRefsManifest {
+             file_refs: Default::default(),
+             manifest_version: [(region_id, region.manifest_ctx.manifest_version().await)].into(),
+             cross_region_refs: HashMap::new(),
+         };
++        if mismatch {
++            let version = region.manifest_ctx.manifest_version().await;
++            file_ref_manifest
++                .manifest_version
++                .insert(region_id, version + 1);
++        }
+         let regions = BTreeMap::from([(region_id, Some(region.clone()))]);
+-        let gc_worker = create_gc_worker(&engine, regions, &file_ref_manifest, true).await;
+-        gc_worker.run().await.unwrap();
++        let gc_worker =
++            create_gc_worker(&engine, regions, &file_ref_manifest, full_file_listing).await;
++        gc_worker.run().await.unwrap()
+     };
+-    run_gc().await;
++    let report = run_gc(true, false).await;
++    assert!(report.processed_regions.contains(&region_id));
++    let fast_report = run_gc(false, false).await;
++    assert!(
++        fast_report.processed_regions.contains(&region_id),
++        "a successful fast GC must still acknowledge the region as processed"
++    );
+     assert_eq!(1, hook.gc_calls.load(Ordering::Relaxed));
+ 
+     match cause {
+@@ -724,11 +738,33 @@ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+             let object_store = region.access_layer.object_store();
+             object_store.write(&path, b"".as_slice()).await.unwrap();
+         }
+-        _ => fail_manifest_lists.store(true, Ordering::Relaxed),
++        "manifest_list_failure" => fail_manifest_lists.store(true, Ordering::Relaxed),
++        "manifest_mismatch" => {}
++        _ => unreachable!(),
+     }
+-    run_gc().await;
++    let error_label = match cause {
++        "pending_tails" => "pending_tails",
++        "newer_manifest" => "newer_manifest",
++        "manifest_list_failure" => "list_failed",
++        "manifest_mismatch" => "manifest_mismatch",
++        _ => unreachable!(),
++    };
++    let errors = GC_ERRORS_TOTAL.with_label_values(&[error_label]).get();
++    let report = run_gc(true, cause == "manifest_mismatch").await;
+ 
+     assert_eq!(1, hook.gc_calls.load(Ordering::Relaxed));
++    assert!(
++        !report.processed_regions.contains(&region_id),
++        "an incomplete GC must not acknowledge the region as processed"
++    );
++    assert!(
++        !report.need_retry_regions.contains(&region_id),
++        "only a missing manifest version sends a region through repartition retry"
++    );
++    assert!(
++        GC_ERRORS_TOTAL.with_label_values(&[error_label]).get() > errors,
++        "the matching error counter must increment"
++    );
+ }
+ 
+ /// A manifest edit committed while GC is listing objects (for example an
+```
+
+---
+
+### Incident Patch 2: `c1c84d49` (2026-12-17)
+**Commit Message**: fix(meta-srv): serialize batch GC with same-table repartition (#11350)
+
+* fix(meta-srv): hold physical table read locks during batch GC
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* refactor(meta-srv): reuse the locked batch route snapshot for GC
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* refactor(meta-srv): share logical table GC errors and clarify lock scope
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: Sisyphus <[REDACTED_EMAIL]>
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-**File**: `src/cli/src/data/export_v2/coordinator.rs` (modified, +0/-1)
+**File**: `src/meta-srv/src/gc/mock/basic.rs` (modified, +72/-0)
 ```diff
-@@ -984,7 +984,6 @@ mod tests {
-                 &crate::data::progress::NoopProgress,
-                 &mut stats,
-                 |_, _| async {
--                    let mut packed = packed.lock().await;
-                     let result = packed.finish(&token).await;
-                     if result.is_err() {
-                         packed.abort().await.unwrap();
-```
-
-**File**: `src/common/datasource/src/packed_writer.rs` (modified, +191/-62)
-```diff
-@@ -28,8 +28,8 @@ use crate::packed_snapshot::{ObjectKind, PACK_INDEX_FILE, PackIndex, PackObject,
- pub const WRITE_BYTES: usize = 8 * 1024 * 1024;
- 
- /// One request owns this sink. Finishers retain their encoder admission while
--/// waiting on the mutex, bounding both completed buffers and pending appends.
--pub type PackedWriterRef = Arc<Mutex<PackedWriter>>;
-+/// waiting on the pack mutex, bounding both completed buffers and pending appends.
-+pub type PackedWriterRef = Arc<PackedWriter>;
- 
- #[derive(Clone, Copy)]
- struct UploadLimits {
-@@ -182,66 +182,78 @@ impl Upload {
-     }
+@@ -267,3 +267,75 @@ async fn test_handle_manual_gc_without_regions_records_manual_event_context() {
+         &[PersistentEventContext::new(TriggerReason::Manual)]
+     );
  }
- 
-+struct PackState {
-+    pack: Option<Upload>,
-+    next_pack: usize,
-+}
 +
- /// Pack/index metadata is accounted separately from retained Arrow payloads.
- pub struct PackedWriter {
-     store: ObjectStore,
-     limits: UploadLimits,
--    pack: Option<Upload>,
--    index: PackIndex,
--    next_pack: usize,
-+    /// When both locks are needed, [`Self::pack`] is always acquired before [`Self::index`].
-+    pack: Mutex<PackState>,
-+    index: Mutex<PackIndex>,
- }
- 
- impl PackedWriter {
-     pub fn new(store: ObjectStore) -> Result<PackedWriterRef> {
-         let limits = UploadLimits::for_store(&store)?;
--        Ok(Arc::new(Mutex::new(Self {
-+        Ok(Self::with_limits(store, limits))
-+    }
++#[tokio::test]
++async fn test_manual_gc_rejects_logical_table_regions_before_submission() {
++    use std::time::Duration;
 +
-+    fn with_limits(store: ObjectStore, limits: UploadLimits) -> PackedWriterRef {
-+        Arc::new(Self {
-             store,
-             limits,
--            pack: None,
--            index: PackIndex {
-+            pack: Mutex::new(PackState {
-+                pack: None,
-+                next_pack: 0,
-+            }),
-+            index: Mutex::new(PackIndex {
-                 version: 1,
-                 objects: vec![],
-                 tables: vec![],
--            },
--            next_pack: 0,
--        })))
-+            }),
-+        })
-     }
- 
--    async fn close_pack(&mut self) -> Result<()> {
--        if let Some(pack) = &mut self.pack {
-+    async fn close_pack(&self, state: &mut PackState) -> Result<()> {
-+        if let Some(pack) = &mut state.pack {
-             pack.close().await?;
--            self.index.objects.push(PackObject {
-+            self.index.lock().await.objects.push(PackObject {
-                 path: pack.path.clone(),
-                 kind: ObjectKind::Pack,
-                 length: pack.length,
-             });
--            self.pack = None;
-+            state.pack = None;
-         }
-         Ok(())
-     }
- 
-     async fn append(
--        &mut self,
-+        &self,
-         name: String,
-         bytes: Bytes,
-         rows: u64,
-         token: Option<&CancellationToken>,
-     ) -> Result<()> {
-+        let mut state = self.pack.lock().await;
-         check_cancelled(token)?;
--        if self
-+        if state
-             .pack
-             .as_ref()
-             .is_some_and(|p| bytes.len() as u64 > self.limits.object.saturating_sub(p.length))
-         {
--            self.close_pack().await?;
-+            self.close_pack(&mut state).await?;
-         }
-         check_cancelled(token)?;
--        if self.pack.is_none() {
--            let path = format!("pack-{:06}.bin", self.next_pack);
--            self.next_pack += 1;
--            self.pack = Some(Upload::open(&self.store, path, self.limits).await?);
-+        if state.pack.is_none() {
-+            let path = format!("pack-{:06}.bin", state.next_pack);
-+            state.next_pack += 1;
-+            state.pack = Some(Upload::open(&self.store, path, self.limits).await?);
-         }
--        let pack = self.pack.as_mut().ok_or_else(|| {
-+        let pack = state.pack.as_mut().ok_or_else(|| {
-             error::InvalidPackedSnapshotSnafu {
-                 reason: "missing pack writer",
-             }
-@@ -256,27 +268,32 @@ impl PackedWriter {
-         };
-         pack.write(bytes).await?;
-         check_cancelled(token)?;
--        self.index.tables.push(table);
-+        self.index.lock().await.tables.push(table);
-         Ok(())
-     }
- 
-     /// Publish the index only after every data object has closed successfully.
--    pub async fn finish(&mut self, token: &CancellationToken) -> Result<Vec<String>> {
-+    pub async fn finish(&self, token: &CancellationToken) -> Result<Vec<String>> {
-         check_cancelled(Some(token))?;
--        self.close_pack().await?;
-+        {
-+            let mut state = self.pack.lock().await;
-+            check_cancelled(Some(token))?;
-+            self.close_pack(&mut state).await?;
++    init_default_ut_logging();
++
++    let physical_table_id = 1024;
++    let logical_table_id = 2048;
++    let physical_region = RegionId::new(physical_table_id, 1);
++    let logical_region = RegionId::new(logical_table_id, 1);
++    let peer = Peer::new(1, "");
++
++    let ctx = Arc::new(
++        MockSchedulerCtx {
++            gc_reports: Arc::new(Mutex::new(HashMap::from([(
++                physical_region,
++                new_empty_report_with([physical_region]),
++            )]))),
++            ..Default::default()
 +        }
-+        let mut index = self.index.lock().await;
-         check_cancelled(Some(token))?;
--        self.index
-+        index
-             .tables
-             .sort_unstable_by(|a, b| a.table_name.cmp(&b.table_name));
--        self.index.validate()?;
-+        index.validate()?;
-         let mut upload = Upload::open(&self.store, PACK_INDEX_FILE.into(), self.limits).await?;
-         let result = async {
-             upload
-                 .write(Bytes::from_static(b"{\"version\":1,\"objects\":"))
-                 .await?;
--            up
-```
-
-**File**: `src/operator/src/statement/export_database.rs` (modified, +0/-1)
-```diff
-@@ -281,7 +281,6 @@ impl StatementExecutor {
-         })
-         .await;
-         if let Some(packed) = packed {
--            let mut packed = packed.lock().await;
-             let result = match rows {
-                 Ok(rows) => packed
-                     .finish(cancellation)
-```
-
-**File**: `src/operator/src/statement/export_logical_tables/tests.rs` (modified, +3/-8)
-```diff
-@@ -360,7 +360,7 @@ async fn packed_destination_reuses_backend_with_local_access_disabled() {
-     .unwrap();
-     assert_eq!(summary.rows, 1);
-     assert_eq!(summary.files, 3);
--    packed.lock().await.finish(&token).await.unwrap();
-+    packed.finish(&token).await.unwrap();
-     let index: PackIndex =
-         serde_json::from_slice(&store.read(PACK_INDEX_FILE).await.unwrap().to_bytes()).unwrap();
-     index
-@@ -689,12 +689,7 @@ async fn supported_metric_types_parquet_roundtrip() {
-                 .unwrap();
-                 assert_eq!(summary.rows, 2);
-                 let batches = if let Some(writer) = writer {
--                    writer
--                        .lock()
--                        .await
--                        .finish(&CancellationToken::new())
--                        .await
--                        .unwrap();
-+                    writer.finish(&CancellationToken::new()).await.unwrap();
-                     let index: PackIndex = serde_json::from_slice(
-                         &store.read(PACK_INDEX_FILE).await.unwrap().to_bytes(),
-                     )
-@@ -898,7 +893,7 @@ async fn cancellation_drains_storage_and_preserves_committed_files() {
-             Err(error::Error::LogicalTableExportCancelled { .. })
-         ));
-         if let Some(packed) = &packed {
--            packed.lock().await.abort().await.unwrap();
-+            packed.abort().await.unwrap();
-             assert!(!store.exists("pack-000000.bin").await.unwrap());
-             assert!(!store.exists("pack-index.json").await.unwrap());
-         }
-```
-
----
-
-### Incident Patch 2: `0e6dfe1f` (2026-12-15)
-**Commit Message**: fix: return an error for invalid decimal types in gRPC column types (#10951)
-
-* test: cover invalid decimals in gRPC column type conversion
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix: convert gRPC column types to ConcreteDataType with TryFrom
-
-Replace From<ColumnDataTypeWrapper> for ConcreteDataType with TryFrom so an out-of-range decimal precision or scale, including inside list, struct, dictionary and JSON native types and in modify column type, returns InvalidDecimalType instead of panicking. Callers use try_into() with their existing error context.
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test: cover invalid nested decimals in gRPC value decoding
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix: return an error from pb_value_to_value_ref for invalid type extensions
-
-Decimal, list and struct values with an invalid or missing type extension now return an error instead of panicking. Frontend, flow, partition and metric-engine callers propagate it; mito2 WriteRequest::new decodes list and struct values once so KeyValues only reads validated rows.
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test: cover a sparse put with an invalid decimal type
-
-A sparse-hi
-
-**File**: `src/api/src/error.rs` (modified, +27/-2)
-```diff
-@@ -89,20 +89,45 @@ pub enum Error {
-         #[snafu(implicit)]
-         location: Location,
-     },
++        .with_table_routes(HashMap::from([
++            (
++                physical_table_id,
++                (physical_table_id, vec![(physical_region, peer.clone())]),
++            ),
++            (
++                logical_table_id,
++                (physical_table_id, vec![(physical_region, peer)]),
++            ),
++        ])),
++    );
++    let scheduler = GcScheduler {
++        ctx: ctx.clone(),
++        runtime_switch_manager: crate::gc::scheduler::new_test_runtime_switch_manager(),
++        receiver: GcScheduler::channel().1,
++        config: GcSchedulerOptions::default(),
++        region_gc_tracker: Arc::new(tokio::sync::Mutex::new(HashMap::new())),
++        last_tracker_cleanup: Arc::new(tokio::sync::Mutex::new(Instant::now())),
++    };
 +
-+    #[snafu(display("Invalid decimal precision {} or scale {}", precision, scale))]
-+    InvalidDecimalType {
-+        precision: i32,
-+        scale: i32,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
-+
-+    #[snafu(display("Invalid native JSON type: {source}"))]
-+    InvalidJsonNativeType {
-+        #[snafu(implicit)]
-+        location: Location,
-+        source: datatypes::error::Error,
-+    },
-+
-+    #[snafu(display("Missing type extension for {} value", value_type))]
-+    MissingTypeExtension {
-+        value_type: &'static str,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
- }
- 
- impl ErrorExt for Error {
-     fn status_code(&self) -> StatusCode {
-         match self {
-             Error::UnknownColumnDataType { .. }
-             | Error::InvalidTimeUnit { .. }
--            | Error::InconsistentTimeUnit { .. } => StatusCode::InvalidArguments,
-+            | Error::InconsistentTimeUnit { .. }
-+            | Error::InvalidDecimalType { .. }
-+            | Error::MissingTypeExtension { .. } => StatusCode::InvalidArguments,
-             Error::IntoColumnDataType { .. } | Error::SerializeJson { .. } => {
-                 StatusCode::Unexpected
-             }
-             Error::ConvertColumnDefaultConstraint { source, .. }
-             | Error::InvalidColumnDefaultConstraint { source, .. }
--            | Error::InvalidColumnCompression { source, .. } => source.status_code(),
-+            | Error::InvalidColumnCompression { source, .. }
-+            | Error::InvalidJsonNativeType { source, .. } => source.status_code(),
-         }
-     }
- 
-```
-
-**File**: `src/api/src/helper.rs` (modified, +195/-64)
-```diff
-@@ -24,7 +24,8 @@ use datatypes::json::value::{JsonNumber, JsonValue, JsonValueRef, JsonVariant, J
- use datatypes::prelude::{ConcreteDataType, ValueRef};
- use datatypes::types::json_type::JsonNativeType;
- use datatypes::types::{
--    IntervalType, JsonFormat, JsonType, StructField, StructType, TimeType, TimestampType,
-+    Decimal128Type, IntervalType, JsonFormat, JsonType, StructField, StructType, TimeType,
-+    TimestampType,
- };
- use datatypes::value::{ListValueRef, OrderedF32, OrderedF64, StructValueRef, Value};
- use datatypes::vectors::VectorRef;
-@@ -109,9 +110,11 @@ pub fn timestamp_datatype(unit: TimeUnit) -> ColumnDataType {
-     }
- }
- 
--impl From<ColumnDataTypeWrapper> for ConcreteDataType {
--    fn from(datatype_wrapper: ColumnDataTypeWrapper) -> Self {
--        match datatype_wrapper.datatype {
-+impl TryFrom<ColumnDataTypeWrapper> for ConcreteDataType {
-+    type Error = error::Error;
-+
-+    fn try_from(datatype_wrapper: ColumnDataTypeWrapper) -> Result<Self> {
-+        Ok(match datatype_wrapper.datatype {
-             ColumnDataType::Boolean => ConcreteDataType::boolean_datatype(),
-             ColumnDataType::Int8 => ConcreteDataType::int8_datatype(),
-             ColumnDataType::Int16 => ConcreteDataType::int16_datatype(),
-@@ -150,9 +153,10 @@ impl From<ColumnDataTypeWrapper> for ConcreteDataType {
-                             datatype: type_ext.datatype(),
-                             datatype_ext: type_ext.datatype_extension.clone().map(|d| *d),
-                         };
--                        ConcreteDataType::json2(JsonNativeType::from(&ConcreteDataType::from(
--                            inner_type,
--                        )))
-+                        let inner_type = ConcreteDataType::try_from(inner_type)?;
-+                        let native_type = JsonNativeType::try_from(&inner_type)
-+                            .context(error::InvalidJsonNativeTypeSnafu)?;
-+                        ConcreteDataType::json2(native_type)
-                     }
-                     None => ConcreteDataType::Json(JsonType::null()),
-                     _ => {
-@@ -189,7 +193,13 @@ impl From<ColumnDataTypeWrapper> for ConcreteDataType {
-                     .as_ref()
-                     .and_then(|datatype_ext| datatype_ext.type_ext.as_ref())
-                 {
--                    ConcreteDataType::decimal128_datatype(d.precision as u8, d.scale as i8)
-+                    let decimal = Decimal128Type::try_new(d.precision, d.scale).context(
-+                        error::InvalidDecimalTypeSnafu {
-+                            precision: d.precision,
-+                            scale: d.scale,
-+                        },
-+                    )?;
-+                    ConcreteDataType::Decimal128(decimal)
-                 } else {
-                     ConcreteDataType::decimal128_default_datatype()
-                 }
-@@ -215,7 +225,8 @@ impl From<ColumnDataTypeWrapper> for ConcreteDataType {
-                         datatype: d.datatype(),
-                         datatype_ext: d.datatype_extension.clone().map(|d| *d),
-                     };
--                    ConcreteDataType::list_datatype(Arc::new(item_type.into()))
-+                    let item_type = ConcreteDataType::try_from(item_type)?;
-+                    ConcreteDataType::list_datatype(Arc::new(item_type))
-                 } else {
-                     // invalid state: type extension not found
-                     ConcreteDataType::null_datatype()
-@@ -235,9 +246,10 @@ impl From<ColumnDataTypeWrapper> for ConcreteDataType {
-                                 datatype: f.datatype(),
-                                 datatype_ext: f.datatype_extension.clone(),
-                             };
--                            StructField::new(f.name.clone(), field_type.into(), true)
-+                            let field_type = ConcreteDataType::try_from(field_type)?;
-+                            Ok(StructField::new(f.name.clone(), field_type, true))
-                         })
--                        .collect::<Vec<_>>();
-+                        .collect::<Result<Vec<_>>>()?;
-                     ConcreteDataType::struct_datatype(StructType::new(Arc::new(fields)))
-                 } else {
-                     // invalid state: type extension not found
-@@ -258,13 +270,16 @@ impl From<ColumnDataTypeWrapper> for ConcreteDataType {
-                         datatype: d.value_datatype(),
-                         datatype_ext: d.value_datatype_extension.clone().map(|ext| *ext),
-                     };
--                    ConcreteDataType::dictionary_datatype(key_type.into(), value_type.into())
-+                    ConcreteDataType::dictionary_datatype(
-+                        ConcreteDataType::try_from(key_type)?,
-+                        ConcreteDataType::try_from(value_type)?,
-+                    )
-                 } else {
-                     // invalid state: type extension not found
-                     ConcreteDataType::null_datatype()
-        
-```
-
-**File**: `src/api/src/v1/column_def.rs` (modified, +3/-2)
-```diff
-@@ -59,7 +59,8 @@ pub fn try_as_column_schema(column_def: &ColumnDef) -> Result<ColumnSchema> {
-     let data_type = ColumnDataTypeWrapper::try_new(
-         column_def.data_type,
-         column_def.datatype_extension.clone(),
--    )?;
-+    )?
-+    .try_into()?;
- 
-     let constraint = if column_def.default_constraint.is_empty() {
-         None
-@@ -77,7 +78,7 @@ pub fn try_as_column_schema(column_def: &ColumnDef) -> Result<ColumnSchema> {
-     if !column_def.comment.is_empty() {
-         metadata.insert(COMMENT_KEY.to_string(), column_def.comment.clone());
-     }
--    let schema = ColumnSchema::new(&column_def.name, data_type.into(), column_def.is_nullable)
-+    let schema = ColumnSchema::new(&column_def.name, data_type, column_def.is_nullable)
-         .with_metadata(metadata);
-     schema
-         .compression_options()
-```
-
-**File**: `src/common/grpc-expr/src/alter.rs` (modified, +54/-7)
-```diff
-@@ -67,10 +67,14 @@ fn json_settings_from_proto(settings: api::v1::JsonSettings) -> Result<JsonSetti
-         .type_hints
-         .into_iter()
-         .map(|hint| {
--            let data_type = ConcreteDataType::from(
--                ColumnDataTypeWrapper::try_new(hint.data_type, hint.datatype_extension)
--                    .context(error::ColumnDataTypeSnafu)?,
--            );
-+            let data_type = ColumnDataTypeWrapper::try_new(hint.data_type, hint.datatype_extension)
-+                .and_then(ConcreteDataType::try_from)
-+                .map_err(|err| {
-+                    InvalidJsonSettingsSnafu {
-+                        err: err.to_string(),
-+                    }
-+                    .build()
-+                })?;
- 
-             Ok(JsonTypeHint {
-                 path: hint.path,
-@@ -239,9 +243,13 @@ pub fn alter_expr_to_request(
-             let modify_column_type_requests = modify_column_types
-                 .into_iter()
-                 .map(|cct| {
--                    let target_type =
--                        ColumnDataTypeWrapper::new(cct.target_type(), cct.target_type_extension)
--                            .into();
-+                    let target_type = ConcreteDataType::try_from(ColumnDataTypeWrapper::new(
-+                        cct.target_type(),
-+                        cct.target_type_extension,
-+                    ))
-+                    .context(InvalidColumnDefSnafu {
-+                        column: &cct.column_name,
-+                    })?;
- 
-                     Ok(ModifyColumnTypeRequest {
-                         column_name: cct.column_name,
-@@ -450,6 +458,8 @@ mod tests {
-         AddColumn, AddColumns, ColumnDataType, ColumnDef, DropColumn, ModifyColumnType,
-         Option as PbOption, SemanticType, SetTableOptions, UnsetTableOptions,
-     };
-+    use common_error::ext::ErrorExt;
-+    use common_error::status_code::StatusCode;
-     use datatypes::prelude::ConcreteDataType;
-     use table::requests::REPARTITION_COLUMN_HINT_KEY;
- 
-@@ -474,6 +484,22 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn test_json_settings_invalid_decimal_type_hint() {
-+        let (_, decimal_extension) = ColumnDataTypeWrapper::decimal128_datatype(65, 30).to_parts();
-+        let err = json_settings_from_proto(api::v1::JsonSettings {
-+            type_hints: vec![api::v1::JsonTypeHint {
-+                path: vec!["latency".into()],
-+                data_type: ColumnDataType::Decimal128 as i32,
-+                datatype_extension: decimal_extension,
-+                ..Default::default()
-+            }],
-+            max_auto_expanded_paths: Some(0),
-+        })
-+        .unwrap_err();
-+        assert_eq!(StatusCode::InvalidArguments, err.status_code(), "{err:?}");
-+    }
-+
-     #[test]
-     fn test_json_settings_skipping_options_from_proto() {
-         for (granularity, rate, index_type, valid) in [
-@@ -707,6 +733,27 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn test_modify_column_type_invalid_decimal_expr() {
-+        let (_, decimal_extension) = ColumnDataTypeWrapper::decimal128_datatype(65, 30).to_parts();
-+        let expr = AlterTableExpr {
-+            catalog_name: "test_catalog".to_string(),
-+            schema_name: "test_schema".to_string(),
-+            table_name: "monitor".to_string(),
-+
-+            kind: Some(Kind::ModifyColumnTypes(ModifyColumnTypes {
-+                modify_column_types: vec![ModifyColumnType {
-+                    column_name: "mem_usage".to_string(),
-+                    target_type: ColumnDataType::Decimal128 as i32,
-+                    target_type_extension: decimal_extension,
-+                }],
-+            })),
-+        };
-+
-+        let err = alter_expr_to_request(1, expr, None).unwrap_err();
-+        assert_eq!(StatusCode::InvalidArguments, err.status_code(), "{err:?}");
-+    }
-+
-     #[test]
-     fn test_drop_column_expr() {
-         let expr = AlterTableExpr {
-```
-
-**File**: `src/common/grpc-expr/src/util.rs` (modified, +28/-19)
-```diff
-@@ -266,14 +266,11 @@ mod tests {
-         datatype: i32,
-         nullable: bool,
-     ) -> error::Result<ColumnSchema> {
--        let datatype_wrapper =
--            ColumnDataTypeWrapper::try_new(datatype, None).context(ColumnDataTypeSnafu)?;
-+        let data_type = ColumnDataTypeWrapper::try_new(datatype, None)
-+            .and_then(ConcreteDataType::try_from)
-+            .context(ColumnDataTypeSnafu)?;
- 
--        Ok(ColumnSchema::new(
--            column_name,
--            datatype_wrapper.into(),
--            nullable,
--        ))
-+        Ok(ColumnSchema::new(column_name, data_type, nullable))
-     }
- 
-     fn build_create_expr_from_insertion(
-@@ -346,7 +343,7 @@ mod tests {
- 
-         assert_eq!(
-             ConcreteDataType::string_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -357,11 +354,12 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         assert_eq!(
-             ConcreteDataType::float64_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -372,11 +370,12 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         assert_eq!(
-             ConcreteDataType::float64_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -387,11 +386,12 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         assert_eq!(
-             ConcreteDataType::time_datatype(TimeUnit::Millisecond),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -402,11 +402,12 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         assert_eq!(
-             ConcreteDataType::interval_datatype(IntervalUnit::MonthDayNano),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -417,11 +418,12 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         assert_eq!(
-             ConcreteDataType::timestamp_millisecond_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     column_defs
-                         .iter()
-@@ -432,18 +434,20 @@ mod tests {
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
- 
-         let decimal_column = column_defs.iter().find(|c| c.name == "decimals").unwrap();
-         assert_eq!(
-             ConcreteDataType::decimal128_datatype(38, 10),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     decimal_column.data_type,
-                     decimal_column.datatype_extension.clone(),
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
-     }
- 
-@@ -475,59 +479,63 @@ mod tests {
-         let host_column = &add_columns.add_columns[0];
-         assert_eq!(
-             ConcreteDataType::string_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     host_column.column_def.as_ref().unwrap().data_type,
-                     None
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
-         assert!(host_column.add_if_not_exists);
- 
-         let memory_column = &add_columns.add_columns[1];
-         assert_eq!(
-             ConcreteDataType::float64_datatype(),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     memory_column.column_def.as_ref().unwrap().data_type,
-                     None
-                 )
-                 .unwrap()
-             )
-+            .unwrap()
-         );
-         assert!(host_column.add_if_not_exists);
- 
-         let time_column = &add_columns.add_columns[2];
-         assert_eq!(
-             ConcreteDataType::time_datatype(TimeUnit::Millisecond),
--            ConcreteDataType::from(
-+            ConcreteDataType::try_from(
-                 ColumnDataTypeWrapper::try_new(
-                     time_column.colum
-```
-
-**File**: `src/common/query/src/native_histogram.rs` (modified, +9/-6)
-```diff
-@@ -158,12 +158,15 @@ pub mod testing {
-         let rows = values
-             .iter()
-             .map(|value_data| {
--                datatypes::value::Value::from(pb_value_to_value_ref(
--                    &Value {
--                        value_data: value_data.clone(),
--                    },
--                    schema.datatype_extension.as_ref(),
--                ))
-+                datatypes::value::Value::from(
-+                    pb_value_to_value_ref(
-+                        &Value {
-+                            value_data: value_data.clone(),
-+                        },
-+                        schema.datatype_extension.as_ref(),
-+                    )
-+                    .unwrap(),
-+                )
-             })
-             .collect::<Vec<_>>();
-         Helper::try_from_row_into_vector(&rows, native_histogram_value_type())
-```
-
-**File**: `src/datatypes/src/error.rs` (modified, +8/-0)
-```diff
-@@ -343,6 +343,13 @@ pub enum Error {
-         location: Location,
-     },
- 
-+    #[snafu(display("Type {data_type} can't be held by a native JSON type"))]
-+    UnsupportedJsonNativeType {
-+        data_type: ConcreteDataType,
-+        #[snafu(implicit)]
-+        location: Location,
-+    },
-+
-     #[snafu(display("Invalid series: {reason}"))]
-     InvalidSeries {
-         reason: String,
-@@ -379,6 +386,7 @@ impl ErrorExt for Error {
-             | InvalidJson { .. }
-             | InvalidJson2Layout { .. }
-             | InvalidJson2Settings { .. }
-+            | UnsupportedJsonNativeType { .. }
-             | InvalidJsonb { .. }
-             | InvalidVector { .. }
-             | InvalidFulltextOption { .. }
-```
-
-**File**: `src/datatypes/src/json.rs` (modified, +13/-1)
-```diff
-@@ -102,6 +102,18 @@ pub struct JsonTypeHint {
-     pub fulltext_index: Option<FulltextOptions>,
- }
- 
-+impl JsonTypeHint {
-+    /// Returns the hint's data type as a native JSON type.
-+    ///
-+    /// # Panics
-+    /// Panics for a data type that [`JsonSettings::try_new`] rejects; the hints of a
-+    /// [`JsonSettings`] always convert.
-+    pub fn native_type(&self) -> JsonNativeType {
-+        JsonNativeType::try_from(&self.data_type)
-+            .expect("JsonSettings::try_new only accepts scalar type hints")
-+    }
-+}
-+
- /// Specifies how encoding handles a value that does not match its JSON2 type hint.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum TypeHintMismatchPolicy {
-@@ -274,7 +286,7 @@ fn validate_type_hints(type_hints: &[JsonTypeHint]) -> Result<()> {
-             | ConcreteDataType::UInt64(_)
-             | ConcreteDataType::Int64(_)
-             | ConcreteDataType::Float64(_)
--            | ConcreteDataType::String(_) => (&hint.data_type).into(),
-+            | ConcreteDataType::String(_) => hint.native_type(),
-             data_type => {
-                 return InvalidJson2SettingsSnafu {
-                     reason: format!("unsupported JSON2 type hint data type: {data_type}"),
-```
-
----
-
-### Incident Patch 3: `f9a49e56` (2026-12-15)
-**Commit Message**: fix(promql): order equal instant values by label set (#11194)
-
-* fix(promql): order nonzero instant value ties by label set
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* refactor(promql): compare borrowed labels and reserve tie sorting scratch
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* test(promql): reproduce excess sort reservations without ties
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* fix(promql): sort equal values in place without extra reservations
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* fix(promql): order zero and signed-zero instant ties by label
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* refactor(promql): compare instant ties with ordered label iterators
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* refactor(promql): keep grouping label collection unchanged
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* test(promql): expect Host before __name__ in rendered labels
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* refactor(promql): elide label iterator lifetimes
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* fix(promql): order NaN ties independently of arrival order
-
-Signed-off-by: discord9 <[REDACTED_EMAIL]>
-
-* docs(promql): state the label iterator precon
-
-**File**: `src/promql/src/select.rs` (modified, +34/-1)
-```diff
-@@ -501,6 +501,7 @@ pub fn sort_instant(
-             go_sort::sort_by(&mut keyed, |(a, _), (b, _)| {
-                 b.is_nan() || if descending { b < a } else { b > a }
-             });
-+            order_equal_runs(&mut keyed);
-             Ok(keyed.into_iter().map(|(_, item)| item).collect())
-         }
-         SortOrder::ByLabel(labels) | SortOrder::ByLabelDesc(labels) => {
-@@ -528,6 +529,23 @@ pub fn sort_instant(
-     }
- }
- 
-+/// Orders each run of equal values by the full label set: both zero signs form one run, and NaNs
-+/// form one too, ordered descending by label in both sort directions. Prometheus leaves a tie to
-+/// the storage order; the label order keeps the result from changing with the order its series
-+/// arrived in.
-+fn order_equal_runs(keyed: &mut [(f64, Series)]) {
-+    for run in keyed.chunk_by_mut(|(a, _), (b, _)| (a.is_nan() && b.is_nan()) || a == b) {
-+        let descending = run[0].0.is_nan();
-+        run.sort_unstable_by(|(_, a), (_, b)| {
-+            if descending {
-+                compare_labels(&b.metric, &a.metric)
-+            } else {
-+                compare_labels(&a.metric, &b.metric)
-+            }
-+        });
-+    }
-+}
-+
- /// `series` without its histogram samples, `None` when nothing else is left. One field, as `sort`
- /// reads.
- fn float_samples(schema: &SeriesSchema, series: Series) -> Result<Option<Series>> {
-@@ -659,7 +677,22 @@ fn labels_with_name(metric: &SeriesLabels) -> Vec<(Arc<str>, Arc<str>)> {
- 
- /// Prometheus `labels.Compare`: label pairs in name order, then the shorter set first.
- fn compare_labels(a: &SeriesLabels, b: &SeriesLabels) -> Ordering {
--    labels_with_name(a).cmp(&labels_with_name(b))
-+    labels_in_name_order(a).cmp(labels_in_name_order(b))
-+}
-+
-+/// `SeriesLabels::tags` is sorted by name and excludes `__name__`.
-+fn labels_in_name_order(metric: &SeriesLabels) -> impl Iterator<Item = (&str, &str)> {
-+    let tags = metric.tags();
-+    let at = tags.partition_point(|tag| tag.name.as_ref() < "__name__");
-+    tags[..at]
-+        .iter()
-+        .map(|tag| (tag.name.as_ref(), tag.value.as_ref()))
-+        .chain(metric.name().map(|name| ("__name__", name)))
-+        .chain(
-+            tags[at..]
-+                .iter()
-+                .map(|tag| (tag.name.as_ref(), tag.value.as_ref())),
++    let err = scheduler
++        .handle_manual_gc(
++            Some(vec![physical_region, logical_region]),
++            Some(false),
++            Some(Duration::from_secs(1)),
++            ProcedureContext::default(),
 +        )
- }
- 
- /// `github.com/facette/natsort.Compare`, which `sort_by_label` uses: digit runs compare as
++        .await
++        .unwrap_err();
++    assert!(
++        matches!(err, crate::error::Error::InvalidArguments { .. }),
++        "expected invalid arguments, got: {err:?}"
++    );
++    assert!(err.to_string().contains("logical table"), "{err}");
++    assert_eq!(
++        *ctx.gc_regions_calls.lock().unwrap(),
++        0,
++        "invalid logical region must be rejected before submitting GC"
++    );
++
++    scheduler
++        .handle_manual_gc(
++            Some(vec![physical_region]),
++            Some(false),
++            Some(Duration::from_secs(1)),
++            ProcedureContext::default(),
++        )
++        .await
++        .unwrap();
++    assert_eq!(*ctx.gc_regions_calls.lock().unwrap(), 1);
++}
 ```
 
-**File**: `src/promql/src/select/tests.rs` (modified, +99/-4)
+**File**: `src/meta-srv/src/gc/procedure.rs` (modified, +411/-136)
 ```diff
-@@ -968,11 +968,13 @@ fn sorts_instant_results_like_prometheus() {
-     let descending = sort_instant(&SortOrder::Desc, &schema, series).unwrap();
-     assert_eq!(rendered(&descending), ["host=a", "host=c", "host=b"]);
+@@ -27,7 +27,7 @@ use common_meta::instruction::{
+ use common_meta::key::TableMetadataManagerRef;
+ use common_meta::key::runtime_switch::RuntimeSwitchManagerRef;
+ use common_meta::key::table_repart::TableRepartValue;
+-use common_meta::key::table_route::PhysicalTableRouteValue;
++use common_meta::key::table_route::{PhysicalTableRouteValue, TableRouteValue};
+ use common_meta::lock_key::{RegionLock, TableLock};
+ use common_meta::peer::Peer;
+ use common_meta::rpc::ddl::TriggerReason;
+@@ -49,8 +49,8 @@ use table::metadata::TableId;
  
--    // Go compares with `<`, so the zeros tie and keep their order, and `Less` holds for every
--    // NaN on its left, so NaNs come out reversed.
--    let (schema, series) = instant(&[("host=a", Some(0.0)), ("host=b", Some(-0.0))]);
--    let ascending = sort_instant(&SortOrder::Asc, &schema, series).unwrap();
-+    // Go compares with `<`, so a zero ties with its negative and the label set decides, and NaN
-+    // ranks last for both directions.
-+    let (schema, series) = instant(&[("host=b", Some(-0.0)), ("host=a", Some(0.0))]);
-+    let ascending = sort_instant(&SortOrder::Asc, &schema, series.clone()).unwrap();
-     assert_eq!(rendered(&ascending), ["host=a", "host=b"]);
-+    let descending = sort_instant(&SortOrder::Desc, &schema, series).unwrap();
-+    assert_eq!(rendered(&descending), ["host=a", "host=b"]);
-     let (schema, series) = instant(&[
-         ("host=a", Some(f64::NAN)),
-         ("host=b", Some(1.0)),
-@@ -1029,6 +1031,99 @@ fn sort_by_label_accepts_inconsistent_natural_order() {
+ use crate::error::{self, KvBackendSnafu, Result, SerializeToJsonSnafu, TableMetadataManagerSnafu};
+ use crate::event::gc::{BATCH_GC_EVENT_TYPE, BatchGcEvent};
+-use crate::gc::util::table_route_to_region;
+-use crate::gc::{Peer2Regions, Region2Peers};
++use crate::gc::Region2Peers;
++use crate::gc::util::{logical_table_gc_error, table_route_to_region};
+ use crate::handler::HeartbeatMailbox;
+ use crate::metrics::{METRIC_META_GC_DATANODE_CALLS_TOTAL, METRIC_META_GC_FAILED_REGIONS_TOTAL};
+ use crate::procedure::utils::{instruction_error_result, instruction_to_error};
+@@ -390,74 +390,40 @@ impl BatchGcProcedure {
+         self.data.gc_report = Some(report);
+     }
+ 
+-    async fn get_table_route(
++    /// Loads physical routes for the given tables and rejects missing or logical routes.
++    async fn load_physical_table_routes(
+         &self,
+-        table_id: TableId,
+-    ) -> Result<(TableId, PhysicalTableRouteValue)> {
+-        self.table_metadata_manager
+-            .table_route_manager()
+-            .get_physical_table_route(table_id)
+-            .await
+-            .context(TableMetadataManagerSnafu)
+-    }
+-
+-    /// Return related regions for the given regions.
+-    /// The returned map uses the input region as key, and all other regions
+-    /// from the same table as values (excluding the input region itself).
+-    async fn find_related_regions(
+-        &self,
+-        regions: &[RegionId],
+-    ) -> Result<HashMap<RegionId, HashSet<RegionId>>> {
+-        let table_ids: HashSet<TableId> = regions.iter().map(|r| r.table_id()).collect();
+-        let table_ids = table_ids.into_iter().collect::<Vec<_>>();
+-
++        table_ids: &[TableId],
++    ) -> Result<HashMap<TableId, PhysicalTableRouteValue>> {
+         let table_routes = self
+             .table_metadata_manager
+             .table_route_manager()
+-            .batch_get_physical_table_routes(&table_ids)
++            .table_route_storage()
++            .batch_get(table_ids)
+             .await
+             .context(TableMetadataManagerSnafu)?;
+ 
+-        if table_routes.len() != table_ids.len() {
+-            // batch_get_physical_table_routes returns a subset on misses; treat that as error
+-            for table_id in &table_ids {
+-                if !table_routes.contains_key(table_id) {
+-                    // indicate is a logical table id
+-                    return error::InvalidArgumentsSnafu {
+-                    err_msg: format!(
+-                        "Unexpected logical table route: table {} resolved to physical table regions",
+-                        table_id
+-                    ),
++        let mut physical_routes = HashMap::with_capacity(table_ids.len());
++        for (table_id, table_route) in table_ids.iter().copied().zip(table_routes) {
++            let table_route = match table_route {
++                Some(TableRouteValue::Physical(table_route)) => table_route,
++                Some(TableRouteValue::Logical(logical)) => {
++                    return Err(logical_table_gc_error(
++                        table_id,
++                        logical.physical_table_id(),
++                    ));
+                 }
++                None => {
++                    return error::InvalidArgumentsSnafu {
++                        err_msg: format!("Table route not found for table {table_id}"),
++                    }
+                     .fail();
+                 }
+-            }
+-        }
+-
+-        let mut table_all_regions: HashMap<TableId, HashSet<RegionId>> = HashMap::new();
+-        for (table_id, table_route) in table_routes {
+-            let all_regions: HashSet<RegionId> = table_route
+-                .region_routes
+-                .iter()
+-                .map(|r| r.region.id)
+-                .collect();
+-
+-            table_all_regions.insert(table_id, all_regions);
+-        }
+-
+-        let mut related_regions: HashMap<RegionId, HashSet<RegionId>> = HashMap::new();
+-        for region_id in regions {
+-            let table_id = region_id.table_id();
+-            if let Some(all_regions) = table_all_regions.get(&table_id) {
+-                let mut related: HashSet<RegionId> = all_regions.clone();
+-                related.remove(region_id);
+-                related_regions.insert(*region_id, related);
+-            } else {
+-                related_regions.insert(*region_id, Default::default());
+-            }
++            };
++            physical_routes.insert(table_id, table_route);
+         }
+ 
+-  
+```
+
+**File**: `src/meta-srv/src/gc/scheduler.rs` (modified, +5/-2)
+```diff
+@@ -39,6 +39,7 @@ use crate::gc::ctx::SchedulerCtx;
+ use crate::gc::dropped::DroppedRegionCollector;
+ use crate::gc::options::{GcSchedulerOptions, TICKER_INTERVAL};
+ use crate::gc::tracker::RegionGcTracker;
++use crate::gc::util::validate_physical_regions;
+ #[cfg(feature = "enterprise")]
+ use crate::metrics::METRIC_META_GC_SOFT_DROP_PURGES_TOTAL;
+ use crate::metrics::{
+@@ -326,6 +327,8 @@ impl GcScheduler {
+         let full_listing = full_file_listing.unwrap_or(false);
+         let gc_timeout = timeout.unwrap_or(self.config.mailbox_timeout);
+ 
++        validate_physical_regions(self.ctx.as_ref(), &regions).await?;
++
+         let region_set: HashSet<RegionId> = regions.iter().copied().collect();
+         let table_reparts = self.ctx.get_table_reparts().await?;
+         let dropped_collector =
+@@ -889,9 +892,9 @@ mod tests {
+ 
+         async fn get_table_route(
+             &self,
+-            _table_id: TableId,
++            table_id: TableId,
+         ) -> Result<(TableId, PhysicalTableRouteValue)> {
+-            unreachable!("get_table_route should not be called in this test")
++            Ok((table_id, PhysicalTableRouteValue::default()))
+         }
+ 
+         async fn batch_get_table_route(
+```
+
+**File**: `src/meta-srv/src/gc/util.rs` (modified, +42/-0)
+```diff
+@@ -12,12 +12,54 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::collections::BTreeSet;
++
+ use common_meta::key::table_route::PhysicalTableRouteValue;
+ use common_telemetry::warn;
+ use store_api::storage::RegionId;
++use table::metadata::TableId;
+ 
++use crate::error::{self, Result};
++use crate::gc::ctx::SchedulerCtx;
+ use crate::gc::{Peer2Regions, Region2Peers};
+ 
++/// Builds the error rejecting GC for regions of a logical table.
++pub(crate) fn logical_table_gc_error(
++    table_id: TableId,
++    physical_table_id: TableId,
++) -> error::Error {
++    error::InvalidArgumentsSnafu {
++        err_msg: format!(
++            "Cannot GC regions of logical table {table_id}: its regions belong to physical table {physical_table_id}"
++        ),
++    }
++    .build()
++}
++
++/// Rejects region table IDs that resolve to a different physical table.
++pub(crate) fn ensure_physical_table_id(
++    table_id: TableId,
++    physical_table_id: TableId,
++) -> Result<()> {
++    if table_id != physical_table_id {
++        return Err(logical_table_gc_error(table_id, physical_table_id));
++    }
++    Ok(())
++}
++
++/// Validates that every region belongs to a physical table before GC submission.
++pub(crate) async fn validate_physical_regions(
++    ctx: &dyn SchedulerCtx,
++    region_ids: &[RegionId],
++) -> Result<()> {
++    let table_ids: BTreeSet<TableId> = region_ids.iter().map(|region| region.table_id()).collect();
++    for table_id in table_ids {
++        let (physical_table_id, _) = ctx.get_table_route(table_id).await?;
++        ensure_physical_table_id(table_id, physical_table_id)?;
++    }
++    Ok(())
++}
++
+ pub fn table_route_to_region(
+     table_route: &PhysicalTableRouteValue,
+     table_regions: &[RegionId],
+```
+
+---
+
+### Incident Patch 3: `15f84c43` (2026-12-16)
+**Commit Message**: fix(common-recordbatch): push down literal IN on tag and timestamp columns (#11085)
+
+* fix(common-recordbatch): treat IN list as an equality chain
+
+`tag IN ('a','b')` now produces the same `SimplePredicate::OrEqChain` as
+the equivalent `OR` of equalities, so it reaches the encoded-primary-key
+fast path (`CompiledFastPath::InList`) instead of falling through to no
+pruning at all. Only non-negated lists of non-NULL literals on a single
+resolvable column are accepted; anything else keeps the previous behaviour.
+
+Because the datanode pushdown classification is derived from the same
+recognizer, a tag/timestamp IN list becomes Exact. That is sound: the gate
+is restricted to Tag/Timestamp, where the OR form is already Exact, and the
+two forms now produce an identical predicate and evaluation mask. Field
+columns remain Inexact.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* fix(common-recordbatch): decline IN lists the equality chain cannot reproduce
+
+Two shapes reached the new `Expr::InList` lowering but are not equivalent to an
+`OrEqChain`, so they now fall back to the residual filter:
+
+* Floating point membership. DataFusion's physical `InList` compares float bit
+  patterns, while the c
+
+**File**: `.github/scripts/query-regression-run.py` (modified, +1/-0)
+```diff
+@@ -44,6 +44,7 @@
+     "tests/perf/query_cases/promql_range_boundary/case.toml",
+     "tests/perf/query_cases/promql_instant_last_row_9034/case.toml",
+     "tests/perf/query_cases/mito_prefilter_all_match/case.toml",
++    "tests/perf/query_cases/sql_in_list_filter/case.toml",
+ ]
+ 
+ HEAVY_CASES = [
+```
+
+**File**: `src/common/recordbatch/src/filter.rs` (modified, +16/-10)
+```diff
+@@ -210,17 +210,23 @@ impl SimpleFilterEvaluator {
+         Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
+     }
+ 
+-    /// Returns equality-OR literals, or None for other predicates or unsupported values.
++    /// Returns the literals of an equality `OR` chain or a standalone `IN` list, and none for a
++    /// mixed disjunction or any other predicate.
+     pub fn literal_list_values(&self) -> Option<Vec<Value>> {
+-        let SimplePredicate::OrEqChain { literals } = &self.predicate else {
+-            return None;
+-        };
+-        literals
+-            .iter()
+-            .map(|literal| {
+-                Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
+-            })
+-            .collect()
++        match &self.predicate {
++            SimplePredicate::OrEqChain { literals } => literals
++                .iter()
++                .map(|literal| {
++                    Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
++                })
++                .collect(),
++            SimplePredicate::InList(in_list) => in_list
++                .literals()
++                .iter()
++                .map(|literal| Value::try_from(literal.clone()).ok())
++                .collect(),
++            _ => None,
++        }
+     }
+ 
+     pub fn evaluate_scalar(&self, input: &ScalarValue) -> Result<bool> {
+```
+
+**File**: `src/common/recordbatch/src/filter/predicate.rs` (modified, +561/-12)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ //! Predicate recognition, execution, and lazily compiled regular expressions.
+ 
++use std::collections::HashSet;
+ use std::fmt;
+ #[cfg(test)]
+ use std::sync::atomic::{AtomicUsize, Ordering};
+@@ -25,11 +26,13 @@ use datafusion_common::arrow::buffer::BooleanBuffer;
+ use datafusion_common::arrow::compute::kernels::cmp;
+ use datafusion_common::cast::as_string_array;
+ use datafusion_expr::{Expr, Operator};
++use datafusion_physical_expr::PhysicalExpr;
++use datafusion_physical_expr::expressions::{Column as PhysicalColumn, InListExpr};
+ use datatypes::arrow::array::{
+     Array, ArrayAccessor, ArrayData, BooleanArray, BooleanBufferBuilder, DictionaryArray,
+-    StringArrayType,
++    RecordBatch, StringArrayType,
+ };
+-use datatypes::arrow::datatypes::{DataType, UInt32Type};
++use datatypes::arrow::datatypes::{DataType, Field, Schema, UInt32Type};
+ use datatypes::arrow::error::ArrowError;
+ use datatypes::compute::or_kleene;
+ use regex_automata::Input;
+@@ -50,6 +53,7 @@ pub(crate) enum SimplePredicate {
+     OrEqChain {
+         literals: Vec<Scalar<ArrayRef>>,
+     },
++    InList(InList),
+     IsNull {
+         negated: bool,
+     },
+@@ -113,6 +117,19 @@ impl SimplePredicate {
+                     regex_negative,
+                 })
+             }
++            Expr::InList(in_list) if !in_list.negated => {
++                Self::check_column(&in_list.expr, column_type)?;
++                let mut literals = Vec::with_capacity(in_list.list.len());
++                for member in &in_list.list {
++                    let Expr::Literal(literal, _) = member else {
++                        return None;
++                    };
++                    literals.push(literal.clone());
++                }
++                // Standalone IN only: a list nested in an `OR` stays an `Or` node, so a mixed
++                // disjunction never exposes a partial literal list to the primary-key codec.
++                Some(Self::InList(InList::try_new(literals, column_type)?))
++            }
+             Expr::IsNull(column) | Expr::IsNotNull(column) => {
+                 Self::check_column(column, column_type)?;
+                 Some(Self::IsNull {
+@@ -193,6 +210,7 @@ impl SimplePredicate {
+                 }
+                 Ok(result)
+             }
++            Self::InList(in_list) => in_list.evaluate(input, len),
+             Self::IsNull { negated } => {
+                 let values = match input.get().0.logical_nulls() {
+                     Some(nulls) if *negated => nulls.inner().clone(),
+@@ -286,6 +304,193 @@ impl SimplePredicate {
      }
  }
  
-+/// NaNs form one run after the numbers in both directions and follow descending label order, so
-+/// their arrival order does not change the result.
-+#[test]
-+fn sort_orders_nan_runs_by_descending_labels_whatever_the_input_order() {
-+    let values: Vec<(&str, Option<f64>)> = vec![
-+        ("host=a", Some(f64::NAN)),
-+        ("host=b", Some(2.0)),
-+        ("host=c", Some(f64::NAN)),
-+        ("host=d", Some(-0.0)),
-+        ("host=e", Some(0.0)),
-+        ("host=f", Some(f64::NAN)),
-+        ("host=g", Some(1.0)),
-+    ];
-+    let mut reversed = values.clone();
-+    reversed.reverse();
++/// A standalone `col IN (...)` list, answered from a hash set of its literals.
++///
++/// Only value types whose equality is exact set membership are admitted: the integers, dates,
++/// booleans, the string variants and timestamps. Floats are declined because this evaluator
++/// treats `-0.0` and `+0.0` as equal while a `to_bits()` set would not; binary and nested types
++/// are declined as well, and so is any list with a `NULL` member, which would leave unmatched
++/// rows `NULL` instead of `false`.
++#[derive(Debug, Clone)]
++pub(crate) struct InList {
++    /// The admitted literals in SQL order.
++    literals: Vec<ScalarValue>,
++    /// The distinct literals, keyed for the single-value probes of metadata pruning and scalar
++    /// evaluation.
++    members: Arc<HashSet<ScalarValue>>,
++    /// The batch evaluator, built once from the literals in SQL order.
++    expr: Arc<InListExpr>,
++    /// Schema of a plain batch holding the list's value type.
++    schema: Arc<Schema>,
++}
 +
-+    for (order, expected) in [
-+        (
-+            SortOrder::Asc,
-+            vec![
-+                "host=d", "host=e", "host=g", "host=b", "host=f", "host=c", "host=a",
-+            ],
-+        ),
-+        (
-+            SortOrder::Desc,
-+            vec![
-+                "host=b", "host=g", "host=d", "host=e", "host=f", "host=c", "host=a",
-+            ],
-+        ),
-+    ] {
-+        let (schema, series) = instant(&values);
-+        let forward = sort_instant(&order, &schema, series).unwrap();
-+        let (schema, series) = instant(&reversed);
-+        let backward = sort_instant(&order, &schema, series).unwrap();
-+
-+        assert_eq!(rendered(&forward), expected, "{order:?}");
-+        assert_eq!(rendered(&backward), expected, "{order:?}");
++impl InList {
++    /// Builds an IN list, or `None` when the list cannot be answered from a hash set.
++    ///
++    /// `column_type` is the column's resolved type when the caller knows it; a dictionary column
++    /// matches through its value type, and the literals must then hold that type.
++    pub(crate) fn try_new(
++        literals: Vec<ScalarValue>,
++        column_type: Option<&DataType>,
++    ) -> Option<Self> {
++        let mut values = Vec::with_capacity(literals.len());
++        let mut value_type = None;
++        for literal in literals {
++            let value = match literal {
++                ScalarValue::Dictionary(_, value) => *value,
++                value => value,
++            };
++            if value.is_null() || !Self::supports(&value.data_type()) {
++                return None;
++            }
++            match &value_type {
++                Some(value_type) => {
++                    if value_type != &value.data_type() {
++                        return None;
++                    }
++                }
++                None => value_type = Some(value.data_type()),
++            }
++            values.push(value);
++        }
++        let value_type = value_type?;
++        if let Some(column_type) = column_type
++            && Self::value_type_of(column_type) != &value_type
++        {
++            return None;
++        }
++        let array = ScalarValue::iter_to_array(values.iter().
+```
+
+**File**: `src/common/recordbatch/src/filter/timestamp.rs` (modified, +57/-14)
+```diff
+@@ -18,9 +18,9 @@ use common_time::timestamp::div_mod_units;
+ use datafusion_common::ScalarValue;
+ use datafusion_common::arrow::array::{ArrayRef, Datum, Scalar};
+ use datafusion_expr::Operator;
+-use datatypes::arrow::datatypes::TimeUnit;
++use datatypes::arrow::datatypes::{DataType, TimeUnit};
+ 
+-use crate::filter::predicate::SimplePredicate;
++use crate::filter::predicate::{InList, SimplePredicate};
+ 
+ /// Builds a tz-naive timestamp literal for `value` in `unit`.
+ pub fn timestamp_scalar_value(value: i64, unit: TimeUnit) -> ScalarValue {
+@@ -70,25 +70,31 @@ impl SimplePredicate {
+             Self::IsNull { .. } => Some(self.clone()),
+             Self::Constant(value) => Some(Self::Constant(Some(value.unwrap_or(false)))),
+             Self::OrEqChain { literals } => {
+-                let mut converted = Vec::with_capacity(literals.len());
+-                for literal in literals {
+-                    let scalar = ScalarValue::try_from_array(literal.get().0, 0).ok()?;
+-                    let (value, unit) = timestamp_scalar_parts(&scalar)?;
+-                    let Some(value) = value else {
+-                        continue;
+-                    };
+-                    let cast = div_mod_units(value, unit.into(), target_unit.into())?;
+-                    if cast.remainder == 0 {
+-                        converted.push(timestamp_scalar(cast.quotient, target_unit)?);
+-                    }
+-                }
++                let scalars = literals
++                    .iter()
++                    .map(|literal| ScalarValue::try_from_array(literal.get().0, 0).ok())
++                    .collect::<Option<Vec<_>>>()?;
++                let converted = cast_timestamp_literals(scalars.into_iter(), target_unit)?;
+                 if converted.is_empty() {
+                     return Some(Self::Constant(Some(false)));
+                 }
++                let converted = converted
++                    .into_iter()
++                    .map(|literal| literal.to_scalar().ok())
++                    .collect::<Option<Vec<_>>>()?;
+                 Some(Self::OrEqChain {
+                     literals: converted,
+                 })
+             }
++            Self::InList(in_list) => {
++                let converted =
++                    cast_timestamp_literals(in_list.literals().iter().cloned(), target_unit)?;
++                if converted.is_empty() {
++                    return Some(Self::Constant(Some(false)));
++                }
++                let target = DataType::Timestamp(target_unit, None);
++                Some(Self::InList(InList::try_new(converted, Some(&target))?))
++            }
+             Self::Comparison { literal, op, .. } => {
+                 let scalar = ScalarValue::try_from_array(literal.get().0, 0).ok()?;
+                 let (value, unit) = timestamp_scalar_parts(&scalar)?;
+@@ -129,6 +135,29 @@ impl SimplePredicate {
+     }
+ }
+ 
++/// Converts the literals of a membership predicate to `target_unit`, dropping the ones no value
++/// stored in that unit can equal.
++///
++/// A literal that is not a tz-naive timestamp returns `None`: it doesn't compare against a
++/// tz-naive timestamp column at all.
++fn cast_timestamp_literals(
++    literals: impl Iterator<Item = ScalarValue>,
++    target_unit: TimeUnit,
++) -> Option<Vec<ScalarValue>> {
++    let mut converted = Vec::new();
++    for literal in literals {
++        let (value, unit) = timestamp_scalar_parts(&literal)?;
++        let Some(value) = value else {
++            continue;
++        };
++        let cast = div_mod_units(value, unit.into(), target_unit.into())?;
++        if cast.remainder == 0 {
++            converted.push(timestamp_scalar_value(cast.quotient, target_unit));
++        }
 +    }
++    Some(converted)
 +}
 +
-+/// Only the ties move: the distinct values keep their ranks, and each run of equal values comes out
-+/// in label order rather than in the order its members arrived in.
-+#[test]
-+fn sort_breaks_only_the_ties_between_equal_values() {
-+    let (schema, series) = instant(&[
-+        ("host=d", Some(2.0)),
-+        ("host=b", Some(3.0)),
-+        ("host=c", Some(2.0)),
-+        ("host=a", Some(3.0)),
-+        ("host=f", Some(1.0)),
-+    ]);
-+    let ascending = sort_instant(&SortOrder::Asc, &schema, series.clone()).unwrap();
-+    assert_eq!(
-+        rendered(&ascending),
-+        ["host=f", "host=c", "host=d", "host=a", "host=b"]
-+    );
-+    let descending = sort_instant(&SortOrder::Desc, &schema, series).unwrap();
-+    assert_eq!(
-+        rendered(&descending),
-+        ["host=a", "host=b", "host=c", "host=d", "host=f"]
-+    );
-+}
+ /// Extracts the value and unit from a tz-naive timestamp scalar.
+ fn timestamp_scalar_parts(scalar: &ScalarValue) -> Option<(Option<i64>, TimeUnit)> {
+     let (value, unit, timezone) = match scalar {
+@@ -372,6 +401,20 @@ mod tests {
+         assert!(matches!(cast_to_ms(&expr), Some(TimestampUnitCast::Pruned)));
+     }
+ 
++    #[test]
++    fn cast_timestamp_unit_in_list_drops_unrepresentable_literals() {
++        // Only 7_000_000us is a whole millisecond; 7_000_500us cannot equal any ms row.
++        let expr = col("ts").in_list(vec![lit(ts_us(7_000_500)), lit(ts_us(7_000_000))], false);
++        assert_eq!(
++            vec![false, true],
++            eval_ms_mask(cast_to_ms(&expr), &[6_999, 7_000])
++        );
 +
-+/// A tie is decided by the whole label set `labels.Compare` reads, `__name__` included and the
-+/// shorter set first, not by whichever label happens to differ.
-+#[test]
-+fn sort_breaks_ties_by_the_full_label_set() {
-+    let (schema, series) = instant(&[
-+        ("host=a,job=y", Some(1.0)),
-+        ("host=b", Some(1.0)),
-+        ("host=a,job=x", Some(1.0)),
-+        ("__name__=n,host=a", Some(1.0)),
-+        ("__name__=m,host=a", Some(1.0)),
-+        ("__name__=m,Host=a", Some(1.0)),
-+        ("Host=b", Some(1.0)),
-+        ("host=a", Some(1.0)),
-+    ]);
-+    let ascending = sort_instant(&SortOrder::Asc, &schema, series).unwrap();
-+    assert_eq!(
-+        rendered(&ascending),
-+        [
-+            "Host=a,__name__=m",
-+            "Host=b",
-+            "__name__=m,host=a",
-+            "__name__=n,host=a",
-+            "host=a",
-+            "host=a,job=x",
-+            "host=a,job=y",
-+            "host=b",
-+        ]
-+    );
-+}
++        // A list where no literal is representable matches nothing.
++        let expr = col("ts").in_list(vec![lit(ts_us(7_000_500)), lit(ts_us(6_000_500))], false);
++        assert!(matches!(cast_to_ms(&expr), Some(TimestampUnitCast::Pruned)));
++    }
 +
- #[test]
- fn natural_order_follows_natsort() {
-     assert!(natural_less("a", "a1"));
+     #[test]
+     fn cast_timestamp_unit_null_literal_prunes() {
+         // A NULL literal never compares true.
+```
+
+**File**: `src/mito-codec/src/primary_key_filter.rs` (modified, +61/-8)
+```diff
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::collections::HashSet;
+ use std::sync::Arc;
+ 
+ use api::v1::SemanticType;
+@@ -131,7 +132,9 @@ enum CompiledFastPath {
+     LtEq(Vec<u8>),
+     Gt(Vec<u8>),
+     GtEq(Vec<u8>),
+-    InList(Vec<Vec<u8>>),
++    /// Encoded literals of `col IN (...)` or an equality disjunction, keyed for one lookup per
++    /// distinct primary key.
++    InList(HashSet<Vec<u8>>),
+ }
+ 
+ impl CompiledFastPath {
+@@ -170,16 +173,15 @@ impl CompiledFastPath {
+         } else if filter.is_gt_eq() {
+             let value = filter.literal_value()?;
+             Some(Self::GtEq(encoded(&value)?))
+-        } else if filter.is_or_eq_chain() {
+-            let values = filter.literal_list_values()?;
+-            let mut list = Vec::with_capacity(values.len());
++        } else if let Some(values) = filter.literal_list_values() {
++            let mut list = HashSet::with_capacity(values.len());
+             for value in values {
+                 let bytes = encoded(&value)?;
+                 // `NULL` never matches in equality comparisons (`NULL = x` is NULL).
+                 if bytes.first() == Some(&0) {
+                     continue;
+                 }
+-                list.push(bytes);
++                list.insert(bytes);
+             }
+             Some(Self::InList(list))
+         } else {
+@@ -216,9 +218,7 @@ impl CompiledFastPath {
+             CompiledFastPath::GtEq(encoded_literal) => {
+                 encoded_literal.first() != Some(&0) && encoded_value >= &encoded_literal[..]
+             }
+-            CompiledFastPath::InList(encoded_literals) => {
+-                encoded_literals.iter().any(|lit| encoded_value == &lit[..])
+-            }
++            CompiledFastPath::InList(encoded_literals) => encoded_literals.contains(encoded_value),
+         }
+     }
+ }
+@@ -605,6 +605,59 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_dense_primary_key_filter_in_list_fast_path() {
++        let metadata = setup_metadata();
++        let pk = encode_dense_pk(&metadata, create_test_row());
++        let codec = DensePrimaryKeyCodec::new(&metadata);
++        let pod = || Expr::Column(Column::from_name("pod"));
++
++        let matching = pod().in_list(
++            vec![
++                "greptime-frontend-6989d9899-22221".lit(),
++                "greptime-frontend-6989d9899-22222".lit(),
++            ],
++            false,
++        );
++        let filter = SimpleFilterEvaluator::try_new(&matching).unwrap();
++        let fast_path =
++            CompiledFastPath::try_new(&filter, &ConcreteDataType::string_datatype()).unwrap();
++        let CompiledFastPath::InList(encoded) = &fast_path else {
++            panic!("an IN list must compile to the encoded-key fast path");
++        };
++        assert_eq!(2, encoded.len());
++
++        let mut filter =
++            DensePrimaryKeyFilter::new(metadata.clone(), Arc::new(vec![filter]), codec.clone());
++        assert!(filter.matches(&pk).unwrap());
++
++        let non_matching = pod().in_list(
++            vec![
++                "greptime-frontend-6989d9899-22221".lit(),
++                "greptime-frontend-6989d9899-22223".lit(),
++            ],
++            false,
++        );
++        let filters = Arc::new(vec![SimpleFilterEvaluator::try_new(&non_matching).unwrap()]);
++        let mut filter = DensePrimaryKeyFilter::new(metadata, filters, codec);
++        assert!(!filter.matches(&pk).unwrap());
++
++        // A disjunction that mixes the list with a comparison exposes no literal list, so the
++        // codec has to evaluate the disjunction value by value.
++        let mixed = pod()
++            .in_list(
++                vec![
++                    "greptime-frontend-6989d9899-22221".lit(),
++                    "greptime-frontend-6989d9899-22222".lit(),
++                ],
++                false,
++            )
++            .or(pod().eq("greptime-frontend-6989d9899-22223".lit()));
++        let filter = SimpleFilterEvaluator::try_new(&mixed).unwrap();
++        assert!(filter.literal_list_values().is_none());
++        assert!(CompiledFastPath::try_new(&filter, &ConcreteDataType::string_datatype()).is_none());
++    }
++
+     #[test]
+     fn test_dense_primary_key_filter_float_eq_fallback() {
+         let mut builder = RegionMetadataBuilder::new(RegionId::new(1, 1));
+```
+
+**File**: `src/query/src/dummy_catalog.rs` (modified, +1/-1)
+```diff
+@@ -800,7 +800,7 @@ mod tests {
+                 TableProviderFilterPushDown::Exact,
+                 TableProviderFilterPushDown::Inexact,
+                 TableProviderFilterPushDown::Inexact,
+-                TableProviderFilterPushDown::Inexact,
++                TableProviderFilterPushDown::Exact,
+                 TableProviderFilterPushDown::Inexact,
+             ]
+         );
+```
+
+**File**: `tests/cases/standalone/common/filter/in_list_tag.result` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++-- A five-value tag `IN` stays one scan filter (no `FilterExec` above the stage 1 scan),
++-- never matches a `NULL` tag, and sees those `NULL`s on both sides of the flush.
++CREATE TABLE in_list_tag (
++  host STRING,
++  ts TIMESTAMP(9) TIME INDEX,
++  v INTEGER,
++  PRIMARY KEY (host)
++);
++
++Affected Rows: 0
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host1', 0, 1),
++    ('host2', 1000000000, 2),
++    ('host9', 2000000000, 3),
++    (NULL, 3000000000, 4);
++
++Affected Rows: 4
++
++ADMIN flush_table('in_list_tag');
++
+++----------------------------------+
++| ADMIN flush_table('in_list_tag') |
+++----------------------------------+
++| 0                                |
+++----------------------------------+
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host3', 0, 5),
++    ('host10', 1000000000, 6),
++    (NULL, 2000000000, 7);
++
++Affected Rows: 3
++
++SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5')
++ORDER BY v;
++
+++-------+---+
++| host  | v |
+++-------+---+
++| host1 | 1 |
++| host2 | 2 |
++| host3 | 5 |
+++-------+---+
++
++SELECT host, v FROM in_list_tag
++WHERE host IS NULL
++ORDER BY v;
++
+++------+---+
++| host | v |
+++------+---+
++|      | 4 |
++|      | 7 |
+++------+---+
++
++-- SQLNESS REPLACE (metrics.*) REDACTED
++-- SQLNESS REPLACE (RoundRobinBatch.*) REDACTED
++-- SQLNESS REPLACE (-+) -
++-- SQLNESS REPLACE (\s\s+) _
++-- SQLNESS REPLACE (peers.*) REDACTED
++-- SQLNESS REPLACE region=\d+\(\d+,\s+\d+\) region=REDACTED
++-- SQLNESS REPLACE \\?"(dyn_filters|time_range|file_summary|max_part_range)\\?":.* "$1":REDACTED
++EXPLAIN ANALYZE SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5');
++
+++-+-+-+
++| stage | node | plan_|
+++-+-+-+
++| 0_| 0_|_CooperativeExec REDACTED
++|_|_|_MergeScanExec: REDACTED
++|_|_|_|
++| 1_| 0_|_CooperativeExec REDACTED
++|_|_|_SeqScan: region=REDACTED, "partition_count":{"count":1, "mem_ranges":1, "files":1, "file_ranges":1}, "projection": ["host", "v"], "filters": ["host IN ([Dictionary(UInt32, Utf8(\"host1\")), Dictionary(UInt32, Utf8(\"host2\")), Dictionary(UInt32, Utf8(\"host3\")), Dictionary(UInt32, Utf8(\"host4\")), Dictionary(UInt32, Utf8(\"host5\"))])"], "time_range":REDACTED
++|_|_|_|
++|_|_| Total rows: 3_|
+++-+-+-+
++
++DROP TABLE in_list_tag;
++
++Affected Rows: 0
++
+```
+
+**File**: `tests/cases/standalone/common/filter/in_list_tag.sql` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++-- A five-value tag `IN` stays one scan filter (no `FilterExec` above the stage 1 scan),
++-- never matches a `NULL` tag, and sees those `NULL`s on both sides of the flush.
++
++CREATE TABLE in_list_tag (
++  host STRING,
++  ts TIMESTAMP(9) TIME INDEX,
++  v INTEGER,
++  PRIMARY KEY (host)
++);
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host1', 0, 1),
++    ('host2', 1000000000, 2),
++    ('host9', 2000000000, 3),
++    (NULL, 3000000000, 4);
++
++ADMIN flush_table('in_list_tag');
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host3', 0, 5),
++    ('host10', 1000000000, 6),
++    (NULL, 2000000000, 7);
++
++SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5')
++ORDER BY v;
++
++SELECT host, v FROM in_list_tag
++WHERE host IS NULL
++ORDER BY v;
++
++-- SQLNESS REPLACE (metrics.*) REDACTED
++-- SQLNESS REPLACE (RoundRobinBatch.*) REDACTED
++-- SQLNESS REPLACE (-+) -
++-- SQLNESS REPLACE (\s\s+) _
++-- SQLNESS REPLACE (peers.*) REDACTED
++-- SQLNESS REPLACE region=\d+\(\d+,\s+\d+\) region=REDACTED
++-- SQLNESS REPLACE \\?"(dyn_filters|time_range|file_summary|max_part_range)\\?":.* "$1":REDACTED
++EXPLAIN ANALYZE SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5');
++
++DROP TABLE in_list_tag;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11304** (2026-12-16): fix(sql): preserve WITH clauses when formatting SQL statements (@WenyXu)
-- **PR #11303** (2026-12-16): refactor(build): narrow DataFusion dependencies in shared crates (@WenyXu)
-- **PR #11298** (2026-12-16): refactor(meta-client): decouple plugin traits from common-options (@WenyXu)
-- **PR #11297** (2026-12-16): feat(mito2): gate SST preloading on ingest with an environment variable (@paomian)
-- **PR #11296** (2026-12-16): test(log-store): drop redundant object store WAL tests and fix a flaky one (@fengjiachun)
-- **PR #11288** (2026-12-16): refactor(servers): decouple logical table writes from metric-engine (@WenyXu)
+- **PR #11364** (2026-12-17): ci: refresh the v1.3 compatibility window for v1.3.2 (@WenyXu)
+- **PR #11361** (2026-12-17): fix(mito2): allow series index compaction during ordinary edits (@v0y4g3r)
+- **PR #11360** (2026-12-17): perf(mito2): replay each object of the object store WAL with one read (@fengjiachun)
+- **PR #11358** (2026-12-17): perf(mito): reuse parquet footer reads for deferred offset indexes [Backport release/v1.4] (@killme2008)
+- **PR #11356** (2026-12-17): fix(meta-srv): consider small regions with pending file removals for GC [Backport release/v1.4] (@killme2008)
+- **PR #11355** (2026-12-17): fix(meta-srv): consider small regions with pending file removals for GC [Backport release/v1.3] (@killme2008)
 
 ---
 
@@ -2797,3 +3238,70 @@ Signed-off-by: discord9 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. meta-srv): stop acknowledging skipped GCs as fully listed
+
+**RULE**:
+When implementing operations in `src/meta-srv/src/gc/handler.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a4309cef`: meta-srv): stop acknowledging skipped GCs as fully listed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta-srv/src/gc/handler.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+                .filter(|r| {
+                    combined_report.processed_regions.contains(r)
+                        && !combined_report.need_retry_regions.contains(r)
+                })
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use super::*;
+    use crate::gc::mock::{TestEnv, new_empty_report_with};
+
+    async fn process_regions(env: &TestEnv, regions: &[RegionId]) -> GcReport {
+        env.scheduler
+            .process_datanode_gc(
+                Peer::new(1, ""),
+                regions
+                    .iter()
+                    .map(|&region| (region.table_id(), dropped_candidate(region)))
+                    .collect(),
+                HashSet::new(),
+                HashMap::new(),
+                ProcedureContext::default(),
+            )
+            .await
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn test_gc_skipped_full_listing_does_not_reset_timer() {
+        let mut env = TestEnv::new();
+        env.scheduler.config.full_file_listing_interval = Duration::ZERO;
+        let region = RegionId::new(1, 1);
+        let old = Instant::now();
+        env.scheduler.region_gc_tracker.lock().await.insert(
+            region,
+            R
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+                .filter(|r| !combined_report.need_retry_regions.contains(r))
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a4309cef` are properly handled with clean fallback behavior.

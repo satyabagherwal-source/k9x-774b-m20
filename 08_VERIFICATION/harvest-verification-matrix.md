@@ -19814,3 +19814,6 @@
 | `CYCLE-20261217-EJY1` | `2026-12-17T19:29:59.929Z` | `SulphurAI/Sulphur-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sulphurai-sulphur-3-learnings.md` | Yes (`ceec8802...`) |
 | `CYCLE-20261217-EMHL` | `2026-12-17T19:30:03.225Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14651` | Yes (`40cf3e4b...`) |
 | `CYCLE-20261217-EXX1` | `2026-12-17T19:30:18.037Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14652` | Yes (`3d49f4fd...`) |
+| `CYCLE-20261217-Z12P` | `2026-12-17T19:45:55.249Z` | `Lakonik/pi-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md` | Yes (`97f09c71...`) |
+| `CYCLE-20261217-Z63L` | `2026-12-17T19:46:01.761Z` | `pointfreeco/swift-composable-architecture` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md` | Yes (`7c417e09...`) |
+| `CYCLE-20261217-ZGAE` | `2026-12-17T19:46:14.966Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14653` | Yes (`32117911...`) |

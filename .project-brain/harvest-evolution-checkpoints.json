@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T19:30:26.833Z",
+  "last_updated": "2026-12-17T19:46:25.072Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -838,7 +838,7 @@
       "staged_for_review": 1
     },
     "greptimeteam-greptimedb-learnings.md": {
-      "processed_at": "2026-12-15T06:11:40.528Z",
+      "processed_at": "2026-12-17T19:46:22.066Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3708,7 +3708,7 @@
       "staged_for_review": 1
     },
     "hf-lakonik-pi-h3-learnings.md": {
-      "processed_at": "2026-12-09T13:47:21.807Z",
+      "processed_at": "2026-12-17T19:46:19.512Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5006,9 +5006,14 @@
       "processed_at": "2026-12-17T18:30:22.763Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
+    },
+    "pointfreeco-swift-composable-architecture-learnings.md": {
+      "processed_at": "2026-12-17T19:46:20.589Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11655,
+  "total_dossiers_evaluated": 11658,
   "total_canonical_promoted": 1045,
-  "total_staged_for_review": 8651
+  "total_staged_for_review": 8653
 }

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-8VEO",
-    "timestamp": "2026-12-16T01:54:09.024Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "a5f992ae6e3aff2f7a0a66b12de3a2b55be78cfe16b4de3439c91290ca53d6fb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-8W3F",
-    "timestamp": "2026-12-16T01:54:09.915Z",
-    "repository": "rmax/scrapy-redis",
-    "learningId": "learn-github-rmax-scrapy-redis",
-    "contentHash": "b0da908e04453feb146375413641e7ef081b7f33abc7321d5d40f37ef3783003",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-9113",
-    "timestamp": "2026-12-16T01:54:16.311Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "3048733c10de4552fe6d69fc314ecaf95b4d33cb68ff73c15ab5679a95cc97a5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-O0BY",
     "timestamp": "2026-12-16T02:05:55.246Z",
     "repository": "google/tcmalloc",
@@ -7490,6 +7445,51 @@
     "repository": "yugabyte/yugabyte-db",
     "learningId": "learn-github-yugabyte-yugabyte-db",
     "contentHash": "3d49f4fd643d957131f5c9d84938860f936b38d498d6f7f940eb035716aba975",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-Z12P",
+    "timestamp": "2026-12-17T19:45:55.249Z",
+    "repository": "Lakonik/pi-H3",
+    "learningId": "learn-huggingface-lakonik-pi-h3",
+    "contentHash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-Z63L",
+    "timestamp": "2026-12-17T19:46:01.761Z",
+    "repository": "pointfreeco/swift-composable-architecture",
+    "learningId": "learn-github-pointfreeco-swift-composable-architecture",
+    "contentHash": "7c417e0982de8c122e6d91134f394bcb8cc773dc332761fef43ce8eea4219b9e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZGAE",
+    "timestamp": "2026-12-17T19:46:14.966Z",
+    "repository": "GreptimeTeam/greptimedb",
+    "learningId": "learn-github-greptimeteam-greptimedb",
+    "contentHash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

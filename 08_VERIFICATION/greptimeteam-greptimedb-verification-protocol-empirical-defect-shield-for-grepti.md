@@ -4,22 +4,22 @@
 {
   "source_repository": "GreptimeTeam/greptimedb",
   "source_url": "https://github.com/GreptimeTeam/greptimedb",
-  "source_version": "8ddcc04b",
+  "source_version": "df6e08dc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T06:11:34.609Z",
+  "timestamp": "2026-12-17T19:46:15.471Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-greptimeteam-greptimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `8ddcc04b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T06:11:34.609Z`  
+> **Provenance**: Harvested from [GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb) (Revision: `df6e08dc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T19:46:15.471Z`  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `8ddcc04b`)
+- **Target Repository**: `GreptimeTeam/greptimedb` (Commit: `df6e08dc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:11:32.825Z  
+> **Harvest Timestamp**: 2026-12-17T19:46:12.827Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6897 stars
+- **Stars / Engagement**: 6902 stars
 
 ---
 
@@ -1771,13 +1771,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #11223** (2026-12-15): **fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  [RUSTSEC-2026-0386](https://rustsec.org/advisories/RUSTSEC-2026-0386.html)  ## What's changed and what's your intention?  ### Problem  Tokio 1.52.3 is affected by RUSTSEC-2026-0386, an I/O safety issue in `AsyncFd::new` and related constructors.  ### Change  Upgrade `tokio` from 1.52.3 to 1.53.3 in `Cargo.lock`.  ### Verification  - `cargo nextest run -p common-runtime` passed all 23 tests. - `cargo clippy -p common-runtime --all-targets -- -D warnings` passed.  ## PR Checklist  Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
-
-- **Issue #11222** (2026-12-15): **Workflow run 'GreptimeDB Development Build' failed**
-  *Symptoms*: @GreptimeTeam/db-approver New failure: https://github.com/GreptimeTeam/greptimedb/actions/runs/49425260328 
+- **Issue #11364** (2026-12-17): **ci: refresh the v1.3 compatibility window for v1.3.2**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  #11362 and the [failed check on #11355](https://github.com/GreptimeTeam/greptimedb/actions/runs/50014965421/job/154173678667).  ## What's changed and what's your intention?  The compatibility updater on `release/v1.3` expects the latest published patch of each supported minor line. After v1.3.2 shipped, the check still found v1.3.1 in `tests/compatibility/ci.toml`.  Regenerate the PR window with `python3 .github/scripts/update-compat-versions.py --update --published-only`. This keeps v1.2.1 and replaces v1.3.1 with v1.3.2. The downgrade window and anchor checks stay unchanged.  ### Verification  - `python3 .github/scripts/update-compat-versions.py --check --published-only --check-anchors` reported the stale window before the update and passed afterward. - `python3 -m unittest discover -s .github/scripts/tests -p 'test_*.py'` passed all 36 tests.  ## PR Checklist Please convert it to a draft if some of the following conditions are not met.  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [ ] API changes are backward compatible. - [ ] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backpor
   **Post-Mortem & Fix Analysis**:
-  > @GreptimeTeam/db-approver Back to success: https://github.com/GreptimeTeam/greptimedb/actions/runs/49429688617
+  > <!-- pr-open-limit --> > [!WARNING] > @WenyXu has **8** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 10263: docs\(rfc\)\: introduce explicit index build plans](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10263) - [PR 10265: docs\(rfc\)\: propose a sketch reader framework](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10265) - [PR 11234: feat\(query\)\: bind catalog\-backed table functions asynchronously](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11234) - [PR 11344: perf\(mito2\)\: reuse the committed local manifest for remapping](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11344) - [PR 11345: perf\(mito2\)\: stream remapped manifests into bounded staging uploads](https://redirect.github.com/GreptimeTeam/greptimedb/pull/11345) - [PR 11346: perf\(mito2\)\: encode the file inventory once per regio
+
+- **Issue #11361** (2026-12-17): **fix(mito2): allow series index compaction during ordinary edits**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Related issue or discussion  No prior issue  ## What's changed and what's your intention?  ### Problem  A normal direct ingest or `edit_region` puts a region in `Leader(Editing)` until its manifest update completes. Series-index maintenance skips that state, and `ManifestContext::publish_series_indexes()` returns `RegionBusy` after reading and merging the index inputs. The work is discarded and repeated on a later trigger even when the inputs have not changed.  ### Change  - Store the edit kind (`Ordinary` or `Staging`) with the region runtime state in `src/mito2/src/region.rs`. `Editing` records whether the edit belongs to a staging session, independently of `staging_partition_info()`. - Allow `ManifestContext::publish_series_indexes()` for `Leader(Writable)` and non-staging `Leader(Editing)`. The manifest write lock and existing checks on manager state, input metadata, region metadata, truncation, and pending tails remain in place. Staged `Editing` still returns `RegionBusy`. - Allow `SeriesIndexTask::maintain_region()` under the same predicate and skip while the region awaits its Leader lease. - Derive `MitoRegion::in_staging_session()` from the recorded edit kind.  ### Behavior changes  | Case | Before | After | | --- | --- | --- | | Series-index maintenance runs while a normal edit has the region in `Leader(Editing)` | Maintenance returns early. A merge that
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1794,445 +1794,1448 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c8f3a80b` (2026-12-14)
-**Commit Message**: fix(promql): reject invalid query_range steps and an end before start (#11052)
+### Incident Patch 1: `a4309cef` (2026-12-17)
+**Commit Message**: fix(meta-srv): stop acknowledging skipped GCs as fully listed (#10602)
 
-* test(promql): cover invalid query_range steps and an end before start
+* fix(meta-srv): stop acknowledging skipped GCs as fully listed
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
+A full-listing GC pass that bailed out at the entry safety checks still
+returned needs_retry: false, so the metasrv handler treated the region as
+fully listed and reset last_full_listing_time. Regions that kept hitting
+those checks (pending WAL tails, a newer manifest, a manifest version
+mismatch, or a failed manifest update probe) could therefore postpone
+orphan reclamation indefinitely.
 
-* fix(promql): reject invalid query_range steps and an end before start
+- mito2: distinguish 'skipped at the entry checks' from 'ran to the end'
+  via RegionGcOutcome::completed, and only acknowledge processed regions
+  that actually completed. The manifest update probe error no longer uses
+  needs_retry, which is consumed by repartition cleanup and would create
+  an empty tombstone for an active region. Count skipped passes under
+  GC_ERRORS_TOTAL with a dedicated label and stop counting them in
+  GC_RUNS_TOTAL.
+- meta-srv: require processed_regions when advancing the full listing
+  time, and stop pre-stamping last_full_listing_time on the force path so
+  a failed RPC no longer burns a whole interval.
 
-A zero or sub-millisecond step panicked during execution, and a negative step panicked in parse_duration. Validate the step in parse_promql, and return Prometheus' error when query_range gets an end before its start instead of an empty result.
+Signed-off-by: discord9 <[RED
 
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* refactor(promql): drop the unreachable planner step check and duplicate HTTP step cases
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test(promql): cover a step duration component that overflows u32
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix(promql): reject a step duration component that overflows u32
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* test(promql): accept a step duration unit count above u32::MAX
-
-Signed-off-by: dayan02dev <[REDACTED_EMAIL]>
-
-* fix(promql): parse step duration strings with parse_duration_string
-
-#11056 added parse_duration_string for lookback, which adds unit counts
-with overflow che
-
-**File**: `src/query/src/parser.rs` (modified, +83/-5)
+**File**: `src/meta-srv/src/gc/handler.rs` (modified, +131/-1)
 ```diff
-@@ -45,6 +45,8 @@ pub const EXPLAIN_VERBOSE_NODE_NAME: &str = "EXPLAIN VERBOSE";
- pub const ANALYZE_NODE_NAME: &str = "ANALYZE";
- pub const ANALYZE_VERBOSE_NODE_NAME: &str = "ANALYZE VERBOSE";
- pub const ALIAS_NODE_NAME: &str = "ALIAS";
-+/// The smallest step the PromQL planner can evaluate, as it works in milliseconds.
-+const MIN_PROMQL_STEP: Duration = Duration::from_millis(1);
+@@ -401,7 +401,10 @@ impl GcScheduler {
+             }
+             let fully_listed_regions = need_full_list_regions
+                 .into_iter()
+-                .filter(|r| !combined_report.need_retry_regions.contains(r))
++                .filter(|r| {
++                    combined_report.processed_regions.contains(r)
++                        && !combined_report.need_retry_regions.contains(r)
++                })
+                 .collect::<HashSet<_>>();
  
- #[derive(Debug, Clone)]
- pub enum QueryStatement {
-@@ -245,11 +247,7 @@ impl QueryLanguageParser {
-                 query: &query.query,
-             })?;
- 
--        let step = query
--            .step
--            .parse::<u64>()
--            .map(Duration::from_secs)
--            .or_else(|_| promql_parser::util::parse_duration(&query.step))
-+        let step = Self::parse_promql_step(&query.step)
-             .map_err(|msg| BoxedError::new(PlainError::new(msg, StatusCode::InvalidArguments)))
-             .context(QueryParseSnafu {
-                 query: &query.query,
-@@ -286,6 +284,36 @@ impl QueryLanguageParser {
-         eval_stmt
+             (combined_report, fully_listed_regions)
+@@ -511,3 +514,130 @@ fn dropped_region_stat(region_id: RegionId) -> RegionStat {
+         has_pending_tails: false,
      }
- 
-+    /// Parses the evaluation step like Prometheus: a number of seconds or a duration string.
-+    /// The planner evaluates in whole milliseconds, so a step below 1ms is rejected rather
-+    /// than truncated to zero.
-+    fn parse_promql_step(step: &str) -> std::result::Result<Duration, String> {
-+        // A plain number is a count of seconds, as in Prometheus.
-+        let duration = match step.parse::<f64>() {
-+            Ok(secs) if secs <= 0.0 => {
-+                return Err(
-+                    "zero or negative query resolution step widths are not accepted. Try a positive integer"
-+                        .to_string(),
-+                );
-+            }
-+            Ok(secs) => Duration::try_from_secs_f64(secs)
-+                .map_err(|e| format!("cannot parse {step:?} to a valid duration: {e}"))?,
-+            Err(_) => parse_duration_string(step)?,
-+        };
-+        if duration < MIN_PROMQL_STEP {
-+            return Err(format!(
-+                "query resolution step width {step} is not supported, it must be at least 1ms"
-+            ));
-+        }
-+        // Prometheus keeps the step in int64 nanoseconds; a larger one would wrap in the planner.
-+        if i64::try_from(duration.as_nanos()).is_err() {
-+            return Err(format!(
-+                "cannot parse {step:?} to a valid duration. It overflows int64"
-+            ));
-+        }
-+        Ok(duration)
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::time::Duration;
++
++    use super::*;
++    use crate::gc::mock::{TestEnv, new_empty_report_with};
++
++    async fn process_regions(env: &TestEnv, regions: &[RegionId]) -> GcReport {
++        env.scheduler
++            .process_datanode_gc(
++                Peer::new(1, ""),
++                regions
++                    .iter()
++                    .map(|&region| (region.table_id(), dropped_candidate(region)))
++                    .collect(),
++                HashSet::new(),
++                HashMap::new(),
++                ProcedureContext::default(),
++            )
++            .await
++            .unwrap()
 +    }
 +
-     pub fn parse_promql_timestamp(timestamp: &str) -> Result<SystemTime> {
-         // try rfc3339 format
-         let rfc3339_result = DateTime::parse_from_rfc3339(timestamp)
-@@ -608,6 +636,56 @@ mod test {
-         assert_eq!(format!("{result:?}"), expected);
-     }
- 
-+    #[test]
-+    fn parse_promql_validates_step() {
-+        let parse = |step: &str| {
-+            let promql = PromQuery {
-+                query: "vector(1)".to_string(),
-+                start: "0".to_string(),
-+                end: "10".to_string(),
-+                step: step.to_string(),
-+                ..Default::default()
-+            };
-+            QueryLanguageParser::parse_promql(&promql, &QueryContext::arc())
-+        };
-+
-+        for (step, expected) in [
-+            ("1", Duration::from_secs(1)),
-+            ("0.5", Duration::from_millis(500)),
-+            ("0.001", Duration::from_millis(1)),
-+            ("15s", Duration::from_secs(15)),
-+            // Unit counts above u32::MAX are kept, as in Prometheus.
-+            ("4294967296s", Duration::from_secs(4_294_967_296)),
-+        ] {
-+            let Ok(QueryStatement::Promql(eval_stmt, _)) = parse(step) else {
-+                panic!("step {step} should parse");
-+            };
-+            assert_eq!(expected, eval_stmt.interval, "{step}");
-+        }
-+
-+        let non_positive = "zero or negative query resolution step widths are not accepted";
-+        for (step, error) in [
-+            ("0", non_positive),
-+            ("-1", non_positive),
-+            ("-0.5", non_positive),
-+            ("0.0001", "it must be at least 1ms"),
-+            ("NaN", "cannot parse \"NaN\" to a valid duration"),
-+            ("1e30", "cannot parse \"1e30\" to a valid duration"),
-+            ("inf", "cannot parse \"inf\" to a valid duration"),
-+            (
-+                "2305843009213693952",
-+                "cannot parse \"2305843009213693952\" to a valid duration. It overflows int64",
-+            ),
-+            (
-+                "4294967296y1s",
-+                "cannot parse \"4294967296y1s\" to a valid duration",
-+            ),
-+        ] {
-+            let error_msg = common_error::ext::ErrorExt::output_msg(&parse(step).unwrap_err());
-+            assert!(error_msg.contains(error), "{step}: {error_msg}");
-+        }
-+    }
-+
-     #[test]
-     fn test_parse_promql_lookback() {
-         let parse = |lookback: &str| {
-```
-
-**File**: `src/servers/src/http/prometheus.rs` (modified, +49/-0)
-```diff
-@@ -680,6 +680,14 @@ pub async fn range_query(
-         @output_msg ParsedPromQuery::parse(prom_query, &query_ctx),
-         StatusCode::InvalidArguments
-     );
-+    if let QueryStatement::Promql(eval_stmt, _) = prom_query.statement()
-+        && eval_stmt.end < eval_stmt.start
-+    {
-+        return PrometheusJsonResponse::error(
-+            StatusCode::InvalidArguments,
-+            "end timestamp must not be before start time",
-+        );
-+    }
-     let promql_expr = prom_query.expr();
-     // Prometheus rejects a range-vector expression in a range query even when start == end,
-     // which the planner cannot tell apart from an instant query.
-@@ -3236,6 +3244,47 @@ mod tests {
-         assert!(handler.queries.lock().unwrap().is_empty());
-     }
- 
 +    #[tokio::test]
-+    async fn range_query_rejects_reversed_range() {
-+        let handler = Arc::new(TestPrometheusHandler {
-+            catalog_manager: MemoryCatalogManager::new(),
-+            deny_operation: false,
-+            denied_table: None,
-+            metric_names: Vec::new(),
-+            label_metric_names: Vec::new(),
-+            label_lookups: Mutex::new(Vec::new()),
-+            queries: Mutex::new(Vec::new()),
-+            ordered_outputs: Mutex::new(Vec::new()),
-+            nocache: Mutex::new(Vec::new()),
-+        });
-+        let response = range_query(
-+            None,
-+            State(handler.clone() as PrometheusHandlerRef),
-+            Query(RangeQuery {
-+                query: Some("vector(1)".to_string()),
-+                start: Some("10".to_string()),
-+                end: Some("0".to_string()),
-+                step: Some("1".to_string()),
-+                ..Default::default()
-+            }),
-+            Extension(QueryContext::with(
-+                DEFAULT_CATALOG_NAME,
-+                DEFAULT_SCHEMA_NAME,
-+            )),
-+            Form(RangeQuery::default()),
-+        )
-+        .await;
-+
-+        assert_eq!(Some(StatusCode::InvalidArguments), response.status_code);
-+        // The message is the one Prometheus' `queryRange` returns.
-+        let error_msg = response.error.unwrap_or_default();
-+        assert!(
-+            error_msg.contains("end timestamp must not be before start time"),
-+            "{error_msg}"
++    async fn test_gc_skipped_full_listing_does_not_reset_timer() {
++        let mut env = TestEnv::new();
++        env.scheduler.config.full_file_listing_interval = Duration::ZERO;
++        let region = RegionId::new(1, 1);
++        let old = Instant::now();
++        env.scheduler.region_gc_tracker.lock().await.insert(
++            region,
++            RegionGcInfo {
++                last_gc_time: old,
++                last_full_listing_time: Some(old),
++            },
 +        );
-+        assert!(handler.queries.lock().unwrap().is_empty());
++        // A skipped region can still have an empty deleted-files entry, but is not processed.
++        env.ctx.gc_reports.lock().unwrap().insert(
++            region,
++            GcReport {
++                deleted_files: HashMap::from([(region, vec![])]),
++                ..Default::default()
++            },
++        );
++
++        let report = process_regions(&env, &[region]).await;
++        assert!(!report.processed_regions.contains(&region));
++        assert!(!report.need_retry_regions.contains(&region));
++        let tracker = env.scheduler.region_gc_tracker.lock().await;
++        assert_eq!(tracker[&region].last_full_listing_time, Some(old));
++        assert!(tracker[&region].last_gc_time > old);
 +    }
 +
-     #[tokio::test]
-     async fn test_promql_timer_records_parse_errors() {
-         let handler: PrometheusHandlerRef = Arc::new(TestPrometheusHandler {
++    /// Only a full listing that is processed *and* does not need retry advances the
++    /// full-listing timer; fast listings never touch it.
++    #[tokio::test]
++    async fn test_gc_full_listing_timer_only_advances_when_fully_listed() {
++        let mut env = TestEnv::new();
++        env.scheduler.config.full_file_listing_interval = Duration::from_secs(3600);
++        let full = RegionId::new(1, 1);
++        let retry = RegionId::new(1, 2);
++        let fast = RegionId::new(1, 3);
++        // Past the interval, so both regions are listed fully without forcing.
++        let due = Instant::now() - Duration::from_secs(7200);
++        let recent = Instant::now();
++        {
++            let mut tracker = env.scheduler.region_gc_tracker.lock().await;
++            tracker.insert(
++                full,
++                RegionGcInfo {
++                    last_gc_time: due,
++                    last_full_listing_time: Some(due),
++                },
++            );
++            tracker.insert(
++                retry,
++                RegionGcInfo {
++                    last_gc_time: due,
++                    last_full_listing_time: Some(due),
++                },
++            );
++            // Full listed recently, so it is fast listed this round.
++            tracker.insert(
++                fast,
++                RegionGcInfo {
++                    last_gc_time: recent,
++                    last_full_listing_time: Some(recent),
++                },
++            );
++        }
++        {
++            let mut reports = env.ctx.gc_reports.lock().unwrap();
++            reports.insert(full, new_empty_report_with([full]));
++            reports.insert(
++                retry,
++                GcReport {
++                    processed_regions: HashSet::from([retry]),
++                    need_retry_regions: HashSet::from([retry]),
++                    ..Default::default()
++                },
++            );
++            reports.insert(fast, new_empty_report_with([fast]));
++        }
++
++        let report = process_regions(&env, &[full, retry, fast]).await;
++        assert_eq!(report.processed_regions, HashSet::from([full, retry, fast]));
++        assert_eq!(report.need_retry_regions, HashSet::from([retry]));
++        // One fast batch and one full batch.
++        assert_eq!(*env.ctx.gc_regions_calls.lock().unwrap(), 2);
++        {
++            let tracker = env.scheduler.region_gc_tracker.lock().await;
++            assert!(tra
 ```
 
-**File**: `tests/cases/standalone/common/tql/basic.result` (modified, +13/-0)
+**File**: `src/meta-srv/src/gc/mock/basic.rs` (modified, +5/-3)
 ```diff
-@@ -256,6 +256,19 @@ TQL EVAL (0, 10, 0.5) test;
- | 2.0 | 1970-01-01T00:00:10     | a |
- +-----+-------------------------+---+
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
-+-- zero, negative and sub-millisecond steps are rejected
-+TQL EVAL (0, 10, 0) test;
-+
-+Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
-+
-+TQL EVAL (0, 10, '-1') test;
-+
-+Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
-+
-+TQL EVAL (0, 10, '0.0001') test;
-+
-+Error: 2000(InvalidSyntax), query resolution step width 0.0001 is not supported, it must be at least 1ms
-+
- TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex};
+ use std::time::Instant;
  
- +-----+---------------------+---+
+@@ -26,6 +26,7 @@ use store_api::storage::{FileId, FileRefsManifest, GcReport, RegionId};
+ 
+ use crate::gc::mock::{
+     MockSchedulerCtx, TEST_REGION_SIZE_200MB, TestEnv, mock_region_stat, new_candidate,
++    new_empty_report_with,
+ };
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
+ 
+@@ -71,6 +72,7 @@ async fn test_parallel_process_datanodes_with_candidates() {
+         region_id,
+         GcReport {
+             deleted_files: HashMap::from([(region_id, deleted_files.clone())]),
++            processed_regions: HashSet::from([region_id]),
+             ..Default::default()
+         },
+     );
+@@ -135,7 +137,7 @@ async fn test_handle_tick() {
+     let candidates = HashMap::from([(table_id, vec![new_candidate(region_id, 1.0)])]);
+ 
+     let mut gc_reports = HashMap::new();
+-    gc_reports.insert(region_id, GcReport::default());
++    gc_reports.insert(region_id, new_empty_report_with([region_id]));
+     let file_refs = FileRefsManifest {
+         manifest_version: HashMap::from([(region_id, 1)]),
+         ..Default::default()
+@@ -227,7 +229,7 @@ async fn test_handle_manual_gc_without_regions_records_manual_event_context() {
+             )])))),
+             gc_reports: Arc::new(Mutex::new(HashMap::from([(
+                 region_id,
+-                GcReport::default(),
++                new_empty_report_with([region_id]),
+             )]))),
+             candidates: Arc::new(Mutex::new(Some(candidates))),
+             file_refs: Arc::new(Mutex::new(Some(file_refs))),
 ```
 
-**File**: `tests/cases/standalone/common/tql/basic.sql` (modified, +7/-0)
+**File**: `src/meta-srv/src/gc/mock/concurrent.rs` (modified, +6/-5)
 ```diff
-@@ -56,6 +56,13 @@ TQL EVAL (0, 10, '0.5') test;
- -- SQLNESS SORT_RESULT 2 1
- TQL EVAL (0, 10, 0.5) test;
+@@ -26,6 +26,7 @@ use store_api::storage::{FileId, FileRefsManifest, GcReport, RegionId};
  
-+-- zero, negative and sub-millisecond steps are rejected
-+TQL EVAL (0, 10, 0) test;
-+
-+TQL EVAL (0, 10, '-1') test;
-+
-+TQL EVAL (0, 10, '0.0001') test;
-+
+ use crate::gc::mock::{
+     MockSchedulerCtx, TEST_REGION_SIZE_200MB, mock_candidate, mock_region_stat, new_candidate,
++    new_empty_report_with,
+ };
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
  
- TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+@@ -45,6 +46,7 @@ async fn test_concurrent_table_processing_limits() {
+             region_id,
+             GcReport {
+                 deleted_files: HashMap::from([(region_id, vec![FileId::random()])]),
++                processed_regions: HashSet::from([region_id]),
+                 ..Default::default()
+             },
+         );
+@@ -141,6 +143,7 @@ async fn test_datanode_processes_tables_with_partial_gc_failures() {
+         region1,
+         GcReport {
+             deleted_files: HashMap::from([(region1, vec![])]),
++            processed_regions: HashSet::from([region1]),
+             ..Default::default()
+         },
+     );
+@@ -241,6 +244,7 @@ async fn test_region_gc_concurrency_limit() {
+                     region_id,
+                     vec![FileId::random(), FileId::random()],
+                 )]),
++                processed_regions: HashSet::from([region_id]),
+                 ..Default::default()
+             },
+         );
+@@ -352,6 +356,7 @@ async fn test_region_gc_concurrency_with_partial_failures() {
+                         region_id,
+                         vec![FileId::random(), FileId::random()],
+                     )]),
++                    processed_regions: HashSet::from([region_id]),
+                     ..Default::default()
+                 },
+             );
+@@ -505,11 +510,7 @@ async fn test_region_gc_concurrency_with_retryable_errors() {
+             (
+                 region_id,
+                 // mock the actual gc report with deleted files when succeeded(even no files to delete)
+-                GcReport::new(
+-                    HashMap::from([(region_id, vec![])]),
+-                    Default::default(),
+-                    HashSet::new(),
+-                ),
++                new_empty_report_with([region_id]),
+             )
+         })
+         .collect();
+```
+
+**File**: `src/meta-srv/src/gc/mock/full_list.rs` (modified, +3/-0)
+```diff
+@@ -40,6 +40,7 @@ async fn test_full_file_listing_first_time_gc() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
+ 
+@@ -114,6 +115,7 @@ async fn test_full_file_listing_interval_enforcement() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
+ 
+@@ -217,6 +219,7 @@ async fn test_full_file_listing_no_interval_passed() {
+ 
+     let gc_report = GcReport {
+         deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++        processed_regions: HashSet::from([region_id]),
+         ..Default::default()
+     };
  
 ```
 
-**File**: `tests/narthex-native-results/standalone/common/tql/basic.result` (modified, +13/-0)
+**File**: `src/meta-srv/src/gc/mock/integration.rs` (modified, +2/-1)
 ```diff
-@@ -259,6 +259,19 @@ TQL EVAL (0, 10, 0.5) test;
- | 1970-01-01T00:00:10     | 2.0  | a | test     |
- +-------------------------+------+---+----------+
+@@ -12,7 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
-+-- zero, negative and sub-millisecond steps are rejected
-+TQL EVAL (0, 10, 0) test;
-+
-+Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
-+
-+TQL EVAL (0, 10, '-1') test;
-+
-+Error: 2000(InvalidSyntax), zero or negative query resolution step widths are not accepted. Try a positive integer
-+
-+TQL EVAL (0, 10, '0.0001') test;
-+
-+Error: 2000(InvalidSyntax), query resolution step width 0.0001 is not supported, it must be at least 1ms
-+
- TQL EVAL ('1970-01-01T00:00:00'::timestamp, '1970-01-01T00:00:00'::timestamp + '10 seconds'::interval, '1s') test{k="a"};
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ use std::sync::{Arc, Mutex};
+ use std::time::Instant;
  
- +---------------------+-------------+---+----------+
+@@ -52,6 +52,7 @@ async fn test_full_gc_workflow() {
+         region_id,
+         GcReport {
+             deleted_files: HashMap::from([(region_id, vec![FileId::random(), FileId::random()])]),
++            processed_regions: HashSet::from([region_id]),
+             ..Default::default()
+         },
+     );
+```
+
+**File**: `src/meta-srv/src/gc/mock/misc.rs` (modified, +5/-5)
+```diff
+@@ -19,9 +19,9 @@ use std::time::Instant;
+ use common_meta::peer::Peer;
+ use common_procedure::ProcedureContext;
+ use common_telemetry::init_default_ut_logging;
+-use store_api::storage::{FileRefsManifest, GcReport, RegionId};
++use store_api::storage::{FileRefsManifest, RegionId};
+ 
+-use crate::gc::mock::{MockSchedulerCtx, new_candidate};
++use crate::gc::mock::{MockSchedulerCtx, new_candidate, new_empty_report_with};
+ use crate::gc::{GcScheduler, GcSchedulerOptions};
+ 
+ /// Edge Case Tests
+@@ -115,9 +115,9 @@ async fn test_multiple_regions_per_table() {
+     )]);
+ 
+     let mut gc_reports = HashMap::new();
+-    gc_reports.insert(region1, GcReport::default());
+-    gc_reports.insert(region2, GcReport::default());
+-    gc_reports.insert(region3, GcReport::default());
++    gc_reports.insert(region1, new_empty_report_with([region1]));
++    gc_reports.insert(region2, new_empty_report_with([region2]));
++    gc_reports.insert(region3, new_empty_report_with([region3]));
+ 
+     let file_refs = FileRefsManifest {
+         manifest_version: HashMap::from([(region1, 1), (region2, 1), (region3, 1)]),
+```
+
+**File**: `src/mito2/src/gc.rs` (modified, +44/-26)
+```diff
+@@ -390,6 +390,7 @@ impl LocalGcWorker {
+                 removed_files,
+                 extension_cleanup_failed,
+                 snapshot_changed,
++                completed,
+             } = outcome;
+             let index_files = removed_files
+                 .iter()
+@@ -410,7 +411,9 @@ impl LocalGcWorker {
+             } else {
+                 deleted_files.insert(*region_id, data_files);
+                 deleted_indexes.insert(*region_id, index_files);
+-                processed_regions.insert(*region_id);
++                if completed {
++                    processed_regions.insert(*region_id);
++                }
+             }
+             debug!(
+                 "GC for region {} took {} secs.",
+@@ -434,9 +437,8 @@ impl LocalGcWorker {
+ 
+ /// Per-region outcome of [`LocalGcWorker::do_region_gc`].
+ ///
+-/// `extension_cleanup_failed` records whether a registered extension's
+-/// [`RegionHook::on_region_gc`] could not finish; the caller must then keep the
+-/// region un-acknowledged (retry set) so the next GC pass replays the callback.
++/// An entry safety skip is neither completed nor retried; other unfinished
++/// work is retried through `extension_cleanup_failed` or `snapshot_changed`.
+ pub(crate) struct RegionGcOutcome {
+     /// Files physically deleted this pass.
+     pub removed_files: Vec<RemovedFile>,
+@@ -450,6 +452,9 @@ pub(crate) struct RegionGcOutcome {
+     /// `true` if the manifest snapshot or leadership changed before deletion;
+     /// the caller retries the region next pass.
+     pub snapshot_changed: bool,
++    /// Whether GC proceeded past the entry safety checks. A skipped pass
++    /// reports `false` so the metasrv does not acknowledge it as fully listed.
++    pub completed: bool,
+ }
+ 
+ impl LocalGcWorker {
+@@ -479,12 +484,6 @@ impl LocalGcWorker {
+         region: Option<MitoRegionRef>,
+         tmp_ref_files: &HashSet<FileRef>,
+     ) -> Result<RegionGcOutcome> {
+-        let mode = if self.full_file_listing {
+-            "full_listing"
+-        } else {
+-            "fast"
+-        };
+-        GC_RUNS_TOTAL.with_label_values(&[mode]).inc();
+         debug!(
+             "Doing gc for region {}, {}",
+             region_id,
+@@ -531,26 +530,38 @@ impl LocalGcWorker {
+                     removed_files: vec![],
+                     extension_cleanup_failed: file_ref_manifest_version.is_none(),
+                     snapshot_changed: false,
++                    completed: false,
+                 });
+             }
+             // SSTs written for pending tails but not committed yet, and SSTs of a newer
+             // manifest, are not in this snapshot, so a full listing would take them for orphans.
+-            if self.full_file_listing
+-                && (!manifest.pending_tails.is_empty()
+-                    || manager.has_update().await.unwrap_or_else(|e| {
+-                        warn!(e; "Failed to check manifest updates of region {}", region_id);
+-                        true
+-                    }))
+-            {
+-                info!(
+-                    "Skip full listing GC for region {}: it has pending WAL tails or a newer manifest may exist",
+-                    region_id
+-                );
+-                return Ok(RegionGcOutcome {
+-                    removed_files: vec![],
+-                    extension_cleanup_failed: false,
+-                    snapshot_changed: false,
+-                });
++            if self.full_file_listing {
++                let skip_reason = if !manifest.pending_tails.is_empty() {
++                    Some("pending_tails")
++                } else {
++                    match manager.has_update().await {
++                        Ok(true) => Some("newer_manifest"),
++                        Ok(false) => None,
++                        Err(e) => {
++                            warn!(e; "Failed to check manifest updates of region {}", region_id);
++                            Some("list_failed")
++                        }
++                    }
++                };
++                if let Some(reason) = skip_reason {
++                    info!("Skip full listing GC for region {}: {}", region_id, reason);
++                    GC_ERRORS_TOTAL.with_label_values(&[reason]).inc();
++                    // Leaving full listing unacknowledged keeps its previous timestamp,
++                    // so the next selected GC retries it. Reporting the region in
++                    // `need_retry_regions` instead would keep a repartition tombstone
++                    // for an active region that has never been repartitioned.
++                    return Ok(RegionGcOutcome {
++                        removed_files: vec![],
++                        extension_cleanup_failed: false,
++                        snapshot_changed: false,
++                        completed: false,
++                    });
++                }
+             }
+             Some(manifest)
+         } else {
+@@ -573,6 +584,12 @@ impl LocalGcWorker {
+         } else {
+             vec
+```
+
+**File**: `src/mito2/src/gc/worker_test.rs` (modified, +44/-8)
+```diff
+@@ -44,7 +44,7 @@ use crate::error::UnexpectedSnafu;
+ use crate::gc::{DeletableFiles, GcConfig, LocalGcWorker, should_delete_file};
+ use crate::manifest::action::{RegionEdit, RegionMetaAction, RegionMetaActionList, RemovedFile};
+ use crate::manifest::storage::{delta_file, gen_path};
+-use crate::metrics::GC_SKIPPED_UNPARSABLE_FILES;
++use crate::metrics::{GC_ERRORS_TOTAL, GC_SKIPPED_UNPARSABLE_FILES};
+ use crate::region::{MitoRegionRef, RegionLeaderState};
+ use crate::sst::file::{ColumnIndexMetadata, FileHandle, FileMeta, IndexType, RegionIndexId};
+ use crate::sst::location;
+@@ -663,6 +663,7 @@ impl oio::List for BlockingLister {
+ #[case::pending_tails("pending_tails")]
+ #[case::newer_manifest("newer_manifest")]
+ #[case::manifest_list_failure("manifest_list_failure")]
++#[case::manifest_mismatch("manifest_mismatch")]
+ #[tokio::test]
+ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+     let fail_manifest_lists = Arc::new(AtomicBool::new(false));
+@@ -698,17 +699,30 @@ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+         .await
+         .unwrap();
+     let region = engine.get_region(region_id).unwrap();
+-    let run_gc = async || {
+-        let file_ref_manifest = FileRefsManifest {
++    let run_gc = async |full_file_listing, mismatch| {
++        let mut file_ref_manifest = FileRefsManifest {
+             file_refs: Default::default(),
+             manifest_version: [(region_id, region.manifest_ctx.manifest_version().await)].into(),
+             cross_region_refs: HashMap::new(),
+         };
++        if mismatch {
++            let version = region.manifest_ctx.manifest_version().await;
++            file_ref_manifest
++                .manifest_version
++                .insert(region_id, version + 1);
++        }
+         let regions = BTreeMap::from([(region_id, Some(region.clone()))]);
+-        let gc_worker = create_gc_worker(&engine, regions, &file_ref_manifest, true).await;
+-        gc_worker.run().await.unwrap();
++        let gc_worker =
++            create_gc_worker(&engine, regions, &file_ref_manifest, full_file_listing).await;
++        gc_worker.run().await.unwrap()
+     };
+-    run_gc().await;
++    let report = run_gc(true, false).await;
++    assert!(report.processed_regions.contains(&region_id));
++    let fast_report = run_gc(false, false).await;
++    assert!(
++        fast_report.processed_regions.contains(&region_id),
++        "a successful fast GC must still acknowledge the region as processed"
++    );
+     assert_eq!(1, hook.gc_calls.load(Ordering::Relaxed));
+ 
+     match cause {
+@@ -724,11 +738,33 @@ async fn test_full_listing_gc_skips_region(#[case] cause: &str) {
+             let object_store = region.access_layer.object_store();
+             object_store.write(&path, b"".as_slice()).await.unwrap();
+         }
+-        _ => fail_manifest_lists.store(true, Ordering::Relaxed),
++        "manifest_list_failure" => fail_manifest_lists.store(true, Ordering::Relaxed),
++        "manifest_mismatch" => {}
++        _ => unreachable!(),
+     }
+-    run_gc().await;
++    let error_label = match cause {
++        "pending_tails" => "pending_tails",
++        "newer_manifest" => "newer_manifest",
++        "manifest_list_failure" => "list_failed",
++        "manifest_mismatch" => "manifest_mismatch",
++        _ => unreachable!(),
++    };
++    let errors = GC_ERRORS_TOTAL.with_label_values(&[error_label]).get();
++    let report = run_gc(true, cause == "manifest_mismatch").await;
+ 
+     assert_eq!(1, hook.gc_calls.load(Ordering::Relaxed));
++    assert!(
++        !report.processed_regions.contains(&region_id),
++        "an incomplete GC must not acknowledge the region as processed"
++    );
++    assert!(
++        !report.need_retry_regions.contains(&region_id),
++        "only a missing manifest version sends a region through repartition retry"
++    );
++    assert!(
++        GC_ERRORS_TOTAL.with_label_values(&[error_label]).get() > errors,
++        "the matching error counter must increment"
++    );
+ }
+ 
+ /// A manifest edit committed while GC is listing objects (for example an
 ```
 
 ---
 
-### Incident Patch 2: `7882c9cc` (2026-12-14)
-**Commit Message**: fix(meta-srv): reject sub-millisecond failure detector min_std_deviation (#11144)
+### Incident Patch 2: `c1c84d49` (2026-12-17)
+**Commit Message**: fix(meta-srv): serialize batch GC with same-table repartition (#11350)
 
-* fix(meta-srv): reject sub-millisecond failure detector min_std_deviation
+* fix(meta-srv): hold physical table read locks during batch GC
 
-The phi accrual failure detector converts `min_std_deviation` to whole
-milliseconds, so `0s` or any sub-millisecond value becomes a zero floor.
-Once every interval in the heartbeat history is identical, the observed
-standard deviation is also zero and `phi()` hits its non-zero assertion,
-panicking the region supervisor task and silently stopping region
-failover.
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Reject such values in `MetasrvBuilder::build`, next to the GC options
-validation, so every construction path fails fast at startup instead.
+* refactor(meta-srv): reuse the locked batch route snapshot for GC
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-* fix(meta-srv): gate min_std_deviation check on region failover and document minimum
+* refactor(meta-srv): share logical table GC errors and clarify lock scope
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
 ---------
 
-Signed-off-by: jeremyhi <[REDACTED_EMAIL]>
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-**File**: `config/config.md` (modified, +1/-1)
+**File**: `src/meta-srv/src/gc/mock/basic.rs` (modified, +72/-0)
 ```diff
-@@ -538,7 +538,7 @@
- | `procedure.max_running_procedures` | Integer | `128` | Max running procedures.<br/>The maximum number of procedures that can be running at the same time.<br/>If the number of running procedures exceeds this limit, the procedure will be rejected. |
- | `failure_detector` | -- | -- | -- |
- | `failure_detector.threshold` | Float | `8.0` | Maximum acceptable φ before the peer is treated as failed.<br/>Lower values react faster but yield more false positives. |
--| `failure_detector.min_std_deviation` | String | `100ms` | The minimum standard deviation of the heartbeat intervals.<br/>So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary. |
-+| `failure_detector.min_std_deviation` | String | `100ms` | The minimum standard deviation of the heartbeat intervals.<br/>So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary.<br/>Must be at least `1ms` when `enable_region_failover` is enabled. |
- | `failure_detector.acceptable_heartbeat_pause` | String | `10000ms` | The acceptable pause duration between heartbeats.<br/>Additional extra grace period to the learned mean interval before φ rises, absorbing temporary network hiccups or GC pauses. |
- | `datanode` | -- | -- | Datanode options. |
- | `datanode.client` | -- | -- | Datanode client options. |
-```
-
-**File**: `config/metasrv.example.toml` (modified, +1/-0)
-```diff
-@@ -267,6 +267,7 @@ max_running_procedures = 128
- threshold = 8.0
- ## The minimum standard deviation of the heartbeat intervals.
- ## So tiny variations don’t make φ explode. Prevents hypersensitivity when heartbeat intervals barely vary.
-+## Must be at least `1ms` when `enable_region_failover` is enabled.
- min_std_deviation = "100ms"
- ## The acceptable pause duration between heartbeats.
- ## Additional extra grace period to the learned mean interval before φ rises, absorbing temporary network hiccups or GC pauses.
-```
-
-**File**: `src/meta-srv/src/metasrv/builder.rs` (modified, +50/-0)
-```diff
-@@ -232,6 +232,17 @@ impl MetasrvBuilder {
- 
-         let options = options.unwrap_or_default();
-         options.gc.validate()?;
-+        if options.enable_region_failover {
-+            // `PhiAccrualFailureDetector::from_options` truncates `min_std_deviation` to
-+            // whole milliseconds, so a sub-millisecond floor becomes `0.0` and `phi()`
-+            // panics once every recent heartbeat interval is identical.
-+            ensure!(
-+                options.failure_detector.min_std_deviation >= Duration::from_millis(1),
-+                error::InvalidArgumentsSnafu {
-+                    err_msg: "failure_detector.min_std_deviation must be at least 1ms",
-+                }
-+            );
+@@ -267,3 +267,75 @@ async fn test_handle_manual_gc_without_regions_records_manual_event_context() {
+         &[PersistentEventContext::new(TriggerReason::Manual)]
+     );
+ }
++
++#[tokio::test]
++async fn test_manual_gc_rejects_logical_table_regions_before_submission() {
++    use std::time::Duration;
++
++    init_default_ut_logging();
++
++    let physical_table_id = 1024;
++    let logical_table_id = 2048;
++    let physical_region = RegionId::new(physical_table_id, 1);
++    let logical_region = RegionId::new(logical_table_id, 1);
++    let peer = Peer::new(1, "");
++
++    let ctx = Arc::new(
++        MockSchedulerCtx {
++            gc_reports: Arc::new(Mutex::new(HashMap::from([(
++                physical_region,
++                new_empty_report_with([physical_region]),
++            )]))),
++            ..Default::default()
 +        }
-         if let Some(plugins) = &plugins
-             && plugins.get::<auth::UserProviderRef>().is_some()
-         {
-@@ -1039,6 +1050,45 @@ mod tests {
-         );
++        .with_table_routes(HashMap::from([
++            (
++                physical_table_id,
++                (physical_table_id, vec![(physical_region, peer.clone())]),
++            ),
++            (
++                logical_table_id,
++                (physical_table_id, vec![(physical_region, peer)]),
++            ),
++        ])),
++    );
++    let scheduler = GcScheduler {
++        ctx: ctx.clone(),
++        runtime_switch_manager: crate::gc::scheduler::new_test_runtime_switch_manager(),
++        receiver: GcScheduler::channel().1,
++        config: GcSchedulerOptions::default(),
++        region_gc_tracker: Arc::new(tokio::sync::Mutex::new(HashMap::new())),
++        last_tracker_cleanup: Arc::new(tokio::sync::Mutex::new(Instant::now())),
++    };
++
++    let err = scheduler
++        .handle_manual_gc(
++            Some(vec![physical_region, logical_region]),
++            Some(false),
++            Some(Duration::from_secs(1)),
++            ProcedureContext::default(),
++        )
++        .await
++        .unwrap_err();
++    assert!(
++        matches!(err, crate::error::Error::InvalidArguments { .. }),
++        "expected invalid arguments, got: {err:?}"
++    );
++    assert!(err.to_string().contains("logical table"), "{err}");
++    assert_eq!(
++        *ctx.gc_regions_calls.lock().unwrap(),
++        0,
++        "invalid logical region must be rejected before submitting GC"
++    );
++
++    scheduler
++        .handle_manual_gc(
++            Some(vec![physical_region]),
++            Some(false),
++            Some(Duration::from_secs(1)),
++            ProcedureContext::default(),
++        )
++        .await
++        .unwrap();
++    assert_eq!(*ctx.gc_regions_calls.lock().unwrap(), 1);
++}
+```
+
+**File**: `src/meta-srv/src/gc/procedure.rs` (modified, +411/-136)
+```diff
+@@ -27,7 +27,7 @@ use common_meta::instruction::{
+ use common_meta::key::TableMetadataManagerRef;
+ use common_meta::key::runtime_switch::RuntimeSwitchManagerRef;
+ use common_meta::key::table_repart::TableRepartValue;
+-use common_meta::key::table_route::PhysicalTableRouteValue;
++use common_meta::key::table_route::{PhysicalTableRouteValue, TableRouteValue};
+ use common_meta::lock_key::{RegionLock, TableLock};
+ use common_meta::peer::Peer;
+ use common_meta::rpc::ddl::TriggerReason;
+@@ -49,8 +49,8 @@ use table::metadata::TableId;
+ 
+ use crate::error::{self, KvBackendSnafu, Result, SerializeToJsonSnafu, TableMetadataManagerSnafu};
+ use crate::event::gc::{BATCH_GC_EVENT_TYPE, BatchGcEvent};
+-use crate::gc::util::table_route_to_region;
+-use crate::gc::{Peer2Regions, Region2Peers};
++use crate::gc::Region2Peers;
++use crate::gc::util::{logical_table_gc_error, table_route_to_region};
+ use crate::handler::HeartbeatMailbox;
+ use crate::metrics::{METRIC_META_GC_DATANODE_CALLS_TOTAL, METRIC_META_GC_FAILED_REGIONS_TOTAL};
+ use crate::procedure::utils::{instruction_error_result, instruction_to_error};
+@@ -390,74 +390,40 @@ impl BatchGcProcedure {
+         self.data.gc_report = Some(report);
      }
  
-+    #[tokio::test]
-+    async fn test_builder_rejects_sub_millisecond_min_std_deviation() {
-+        for min_std_deviation in ["0s", "500us"] {
-+            let options: MetasrvOptions = toml::from_str(&format!(
-+                "enable_region_failover = true\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"{min_std_deviation}\"\n"
-+            ))
-+            .unwrap();
+-    async fn get_table_route(
++    /// Loads physical routes for the given tables and rejects missing or logical routes.
++    async fn load_physical_table_routes(
+         &self,
+-        table_id: TableId,
+-    ) -> Result<(TableId, PhysicalTableRouteValue)> {
+-        self.table_metadata_manager
+-            .table_route_manager()
+-            .get_physical_table_route(table_id)
+-            .await
+-            .context(TableMetadataManagerSnafu)
+-    }
+-
+-    /// Return related regions for the given regions.
+-    /// The returned map uses the input region as key, and all other regions
+-    /// from the same table as values (excluding the input region itself).
+-    async fn find_related_regions(
+-        &self,
+-        regions: &[RegionId],
+-    ) -> Result<HashMap<RegionId, HashSet<RegionId>>> {
+-        let table_ids: HashSet<TableId> = regions.iter().map(|r| r.table_id()).collect();
+-        let table_ids = table_ids.into_iter().collect::<Vec<_>>();
+-
++        table_ids: &[TableId],
++    ) -> Result<HashMap<TableId, PhysicalTableRouteValue>> {
+         let table_routes = self
+             .table_metadata_manager
+             .table_route_manager()
+-            .batch_get_physical_table_routes(&table_ids)
++            .table_route_storage()
++            .batch_get(table_ids)
+             .await
+             .context(TableMetadataManagerSnafu)?;
+ 
+-        if table_routes.len() != table_ids.len() {
+-            // batch_get_physical_table_routes returns a subset on misses; treat that as error
+-            for table_id in &table_ids {
+-                if !table_routes.contains_key(table_id) {
+-                    // indicate is a logical table id
+-                    return error::InvalidArgumentsSnafu {
+-                    err_msg: format!(
+-                        "Unexpected logical table route: table {} resolved to physical table regions",
+-                        table_id
+-                    ),
++        let mut physical_routes = HashMap::with_capacity(table_ids.len());
++        for (table_id, table_route) in table_ids.iter().copied().zip(table_routes) {
++            let table_route = match table_route {
++                Some(TableRouteValue::Physical(table_route)) => table_route,
++                Some(TableRouteValue::Logical(logical)) => {
++                    return Err(logical_table_gc_error(
++                        table_id,
++                        logical.physical_table_id(),
++                    ));
+                 }
++                None => {
++                    return error::InvalidArgumentsSnafu {
++                        err_msg: format!("Table route not found for table {table_id}"),
++                    }
+                     .fail();
+                 }
+-            }
+-        }
+-
+-        let mut table_all_regions: HashMap<TableId, HashSet<RegionId>> = HashMap::new();
+-        for (table_id, table_route) in table_routes {
+-            let all_regions: HashSet<RegionId> = table_route
+-                .region_routes
+-                .iter()
+-                .map(|r| r.region.id)
+-                .collect();
+-
+-            table_all_regions.insert(table_id, all_regions);
+-        }
+-
+-        let mut related_regions: HashMap<RegionId, HashSet<RegionId>> = HashMap::new();
+-        for region_id in regions {
+-            let table_id = region_id.table_id();
+-            if let Some(all_regions) = table_all_regions.get(&table_id) {
+-                let mut related: HashSet<RegionId> = all_regions.clone();
+-                related.remove(region_id);
+-                related_regions.insert(*region_id, related);
+-            } else {
+-                related_regions.insert(*region_id, Default::default());
+-            }
++            };
++            physical_routes.insert(table_id, table_route);
+         }
+ 
+-  
+```
+
+**File**: `src/meta-srv/src/gc/scheduler.rs` (modified, +5/-2)
+```diff
+@@ -39,6 +39,7 @@ use crate::gc::ctx::SchedulerCtx;
+ use crate::gc::dropped::DroppedRegionCollector;
+ use crate::gc::options::{GcSchedulerOptions, TICKER_INTERVAL};
+ use crate::gc::tracker::RegionGcTracker;
++use crate::gc::util::validate_physical_regions;
+ #[cfg(feature = "enterprise")]
+ use crate::metrics::METRIC_META_GC_SOFT_DROP_PURGES_TOTAL;
+ use crate::metrics::{
+@@ -326,6 +327,8 @@ impl GcScheduler {
+         let full_listing = full_file_listing.unwrap_or(false);
+         let gc_timeout = timeout.unwrap_or(self.config.mailbox_timeout);
+ 
++        validate_physical_regions(self.ctx.as_ref(), &regions).await?;
 +
-+            let err = MetasrvBuilder::new()
-+                .options(options)
-+                .build()
-+                .await
-+                .err()
-+                .unwrap();
-+            assert!(matches!(err, error::Error::InvalidArguments { .. }));
-+            assert!(err.to_string().contains("min_std_deviation"));
-+        }
+         let region_set: HashSet<RegionId> = regions.iter().copied().collect();
+         let table_reparts = self.ctx.get_table_reparts().await?;
+         let dropped_collector =
+@@ -889,9 +892,9 @@ mod tests {
+ 
+         async fn get_table_route(
+             &self,
+-            _table_id: TableId,
++            table_id: TableId,
+         ) -> Result<(TableId, PhysicalTableRouteValue)> {
+-            unreachable!("get_table_route should not be called in this test")
++            Ok((table_id, PhysicalTableRouteValue::default()))
+         }
+ 
+         async fn batch_get_table_route(
+```
+
+**File**: `src/meta-srv/src/gc/util.rs` (modified, +42/-0)
+```diff
+@@ -12,12 +12,54 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::collections::BTreeSet;
 +
-+        let options: MetasrvOptions = toml::from_str(
-+            "enable_region_failover = true\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"1ms\"\n",
-+        )
-+        .unwrap();
-+        MetasrvBuilder::new()
-+            .options(options)
-+            .build()
-+            .await
-+            .unwrap();
-+
-+        let options: MetasrvOptions = toml::from_str(
-+            "enable_region_failover = false\nallow_region_failover_on_local_wal = true\n[failure_detector]\nmin_std_deviation = \"0s\"\n",
-+        )
-+        .unwrap();
-+        MetasrvBuilder::new()
-+            .options(options)
-+            .build()
-+            .await
-+            .unwrap();
+ use common_meta::key::table_route::PhysicalTableRouteValue;
+ use common_telemetry::warn;
+ use store_api::storage::RegionId;
++use table::metadata::TableId;
+ 
++use crate::error::{self, Result};
++use crate::gc::ctx::SchedulerCtx;
+ use crate::gc::{Peer2Regions, Region2Peers};
+ 
++/// Builds the error rejecting GC for regions of a logical table.
++pub(crate) fn logical_table_gc_error(
++    table_id: TableId,
++    physical_table_id: TableId,
++) -> error::Error {
++    error::InvalidArgumentsSnafu {
++        err_msg: format!(
++            "Cannot GC regions of logical table {table_id}: its regions belong to physical table {physical_table_id}"
++        ),
 +    }
++    .build()
++}
 +
-     #[tokio::test]
-     async fn test_builder_skips_gc_validation_when_gc_is_disabled() {
-         let mut options = MetasrvOptions::default();
++/// Rejects region table IDs that resolve to a different physical table.
++pub(crate) fn ensure_physical_table_id(
++    table_id: TableId,
++    physical_table_id: TableId,
++) -> Result<()> {
++    if table_id != physical_table_id {
++        return Err(logical_table_gc_error(table_id, physical_table_id));
++    }
++    Ok(())
++}
++
++/// Validates that every region belongs to a physical table before GC submission.
++pub(crate) async fn validate_physical_regions(
++    ctx: &dyn SchedulerCtx,
++    region_ids: &[RegionId],
++) -> Result<()> {
++    let table_ids: BTreeSet<TableId> = region_ids.iter().map(|region| region.table_id()).collect();
++    for table_id in table_ids {
++        let (physical_table_id, _) = ctx.get_table_route(table_id).await?;
++        ensure_physical_table_id(table_id, physical_table_id)?;
++    }
++    Ok(())
++}
++
+ pub fn table_route_to_region(
+     table_route: &PhysicalTableRouteValue,
+     table_regions: &[RegionId],
 ```
 
 ---
 
-### Incident Patch 3: `4ef8e6c0` (2026-12-15)
-**Commit Message**: fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386 (#11223)
+### Incident Patch 3: `15f84c43` (2026-12-16)
+**Commit Message**: fix(common-recordbatch): push down literal IN on tag and timestamp columns (#11085)
 
-fix(deps): bump locked tokio to 1.53.3
+* fix(common-recordbatch): treat IN list as an equality chain
 
-Signed-off-by: fys <[REDACTED_EMAIL]>
+`tag IN ('a','b')` now produces the same `SimplePredicate::OrEqChain` as
+the equivalent `OR` of equalities, so it reaches the encoded-primary-key
+fast path (`CompiledFastPath::InList`) instead of falling through to no
+pruning at all. Only non-negated lists of non-NULL literals on a single
+resolvable column are accepted; anything else keeps the previous behaviour.
 
-**File**: `Cargo.lock` (modified, +2/-2)
+Because the datanode pushdown classification is derived from the same
+recognizer, a tag/timestamp IN list becomes Exact. That is sound: the gate
+is restricted to Tag/Timestamp, where the OR form is already Exact, and the
+two forms now produce an identical predicate and evaluation mask. Field
+columns remain Inexact.
+
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
+
+* fix(common-recordbatch): decline IN lists the equality chain cannot reproduce
+
+Two shapes reached the new `Expr::InList` lowering but are not equivalent to an
+`OrEqChain`, so they now fall back to the residual filter:
+
+* Floating point membership. DataFusion's physical `InList` compares float bit
+  patterns, while the c
+
+**File**: `.github/scripts/query-regression-run.py` (modified, +1/-0)
 ```diff
-@@ -15773,9 +15773,9 @@ dependencies = [
+@@ -44,6 +44,7 @@
+     "tests/perf/query_cases/promql_range_boundary/case.toml",
+     "tests/perf/query_cases/promql_instant_last_row_9034/case.toml",
+     "tests/perf/query_cases/mito_prefilter_all_match/case.toml",
++    "tests/perf/query_cases/sql_in_list_filter/case.toml",
+ ]
  
- [[package]]
- name = "tokio"
--version = "1.52.3"
-+version = "1.53.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8fc7f01b389ac15039e4dc9531aa973a135d7a4135281b12d7c1bc79fd57fffe"
-+checksum = "ce3335fa71841cda333a58d7615b03901380ecf09d59b3296d21f8bbac0dde4e"
- dependencies = [
-  "bytes",
-  "libc",
+ HEAVY_CASES = [
+```
+
+**File**: `src/common/recordbatch/src/filter.rs` (modified, +16/-10)
+```diff
+@@ -210,17 +210,23 @@ impl SimpleFilterEvaluator {
+         Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
+     }
+ 
+-    /// Returns equality-OR literals, or None for other predicates or unsupported values.
++    /// Returns the literals of an equality `OR` chain or a standalone `IN` list, and none for a
++    /// mixed disjunction or any other predicate.
+     pub fn literal_list_values(&self) -> Option<Vec<Value>> {
+-        let SimplePredicate::OrEqChain { literals } = &self.predicate else {
+-            return None;
+-        };
+-        literals
+-            .iter()
+-            .map(|literal| {
+-                Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
+-            })
+-            .collect()
++        match &self.predicate {
++            SimplePredicate::OrEqChain { literals } => literals
++                .iter()
++                .map(|literal| {
++                    Value::try_from(ScalarValue::try_from_array(literal.get().0, 0).ok()?).ok()
++                })
++                .collect(),
++            SimplePredicate::InList(in_list) => in_list
++                .literals()
++                .iter()
++                .map(|literal| Value::try_from(literal.clone()).ok())
++                .collect(),
++            _ => None,
++        }
+     }
+ 
+     pub fn evaluate_scalar(&self, input: &ScalarValue) -> Result<bool> {
+```
+
+**File**: `src/common/recordbatch/src/filter/predicate.rs` (modified, +561/-12)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ //! Predicate recognition, execution, and lazily compiled regular expressions.
+ 
++use std::collections::HashSet;
+ use std::fmt;
+ #[cfg(test)]
+ use std::sync::atomic::{AtomicUsize, Ordering};
+@@ -25,11 +26,13 @@ use datafusion_common::arrow::buffer::BooleanBuffer;
+ use datafusion_common::arrow::compute::kernels::cmp;
+ use datafusion_common::cast::as_string_array;
+ use datafusion_expr::{Expr, Operator};
++use datafusion_physical_expr::PhysicalExpr;
++use datafusion_physical_expr::expressions::{Column as PhysicalColumn, InListExpr};
+ use datatypes::arrow::array::{
+     Array, ArrayAccessor, ArrayData, BooleanArray, BooleanBufferBuilder, DictionaryArray,
+-    StringArrayType,
++    RecordBatch, StringArrayType,
+ };
+-use datatypes::arrow::datatypes::{DataType, UInt32Type};
++use datatypes::arrow::datatypes::{DataType, Field, Schema, UInt32Type};
+ use datatypes::arrow::error::ArrowError;
+ use datatypes::compute::or_kleene;
+ use regex_automata::Input;
+@@ -50,6 +53,7 @@ pub(crate) enum SimplePredicate {
+     OrEqChain {
+         literals: Vec<Scalar<ArrayRef>>,
+     },
++    InList(InList),
+     IsNull {
+         negated: bool,
+     },
+@@ -113,6 +117,19 @@ impl SimplePredicate {
+                     regex_negative,
+                 })
+             }
++            Expr::InList(in_list) if !in_list.negated => {
++                Self::check_column(&in_list.expr, column_type)?;
++                let mut literals = Vec::with_capacity(in_list.list.len());
++                for member in &in_list.list {
++                    let Expr::Literal(literal, _) = member else {
++                        return None;
++                    };
++                    literals.push(literal.clone());
++                }
++                // Standalone IN only: a list nested in an `OR` stays an `Or` node, so a mixed
++                // disjunction never exposes a partial literal list to the primary-key codec.
++                Some(Self::InList(InList::try_new(literals, column_type)?))
++            }
+             Expr::IsNull(column) | Expr::IsNotNull(column) => {
+                 Self::check_column(column, column_type)?;
+                 Some(Self::IsNull {
+@@ -193,6 +210,7 @@ impl SimplePredicate {
+                 }
+                 Ok(result)
+             }
++            Self::InList(in_list) => in_list.evaluate(input, len),
+             Self::IsNull { negated } => {
+                 let values = match input.get().0.logical_nulls() {
+                     Some(nulls) if *negated => nulls.inner().clone(),
+@@ -286,6 +304,193 @@ impl SimplePredicate {
+     }
+ }
+ 
++/// A standalone `col IN (...)` list, answered from a hash set of its literals.
++///
++/// Only value types whose equality is exact set membership are admitted: the integers, dates,
++/// booleans, the string variants and timestamps. Floats are declined because this evaluator
++/// treats `-0.0` and `+0.0` as equal while a `to_bits()` set would not; binary and nested types
++/// are declined as well, and so is any list with a `NULL` member, which would leave unmatched
++/// rows `NULL` instead of `false`.
++#[derive(Debug, Clone)]
++pub(crate) struct InList {
++    /// The admitted literals in SQL order.
++    literals: Vec<ScalarValue>,
++    /// The distinct literals, keyed for the single-value probes of metadata pruning and scalar
++    /// evaluation.
++    members: Arc<HashSet<ScalarValue>>,
++    /// The batch evaluator, built once from the literals in SQL order.
++    expr: Arc<InListExpr>,
++    /// Schema of a plain batch holding the list's value type.
++    schema: Arc<Schema>,
++}
++
++impl InList {
++    /// Builds an IN list, or `None` when the list cannot be answered from a hash set.
++    ///
++    /// `column_type` is the column's resolved type when the caller knows it; a dictionary column
++    /// matches through its value type, and the literals must then hold that type.
++    pub(crate) fn try_new(
++        literals: Vec<ScalarValue>,
++        column_type: Option<&DataType>,
++    ) -> Option<Self> {
++        let mut values = Vec::with_capacity(literals.len());
++        let mut value_type = None;
++        for literal in literals {
++            let value = match literal {
++                ScalarValue::Dictionary(_, value) => *value,
++                value => value,
++            };
++            if value.is_null() || !Self::supports(&value.data_type()) {
++                return None;
++            }
++            match &value_type {
++                Some(value_type) => {
++                    if value_type != &value.data_type() {
++                        return None;
++                    }
++                }
++                None => value_type = Some(value.data_type()),
++            }
++            values.push(value);
++        }
++        let value_type = value_type?;
++        if let Some(column_type) = column_type
++            && Self::value_type_of(column_type) != &value_type
++        {
++            return None;
++        }
++        let array = ScalarValue::iter_to_array(values.iter().
+```
+
+**File**: `src/common/recordbatch/src/filter/timestamp.rs` (modified, +57/-14)
+```diff
+@@ -18,9 +18,9 @@ use common_time::timestamp::div_mod_units;
+ use datafusion_common::ScalarValue;
+ use datafusion_common::arrow::array::{ArrayRef, Datum, Scalar};
+ use datafusion_expr::Operator;
+-use datatypes::arrow::datatypes::TimeUnit;
++use datatypes::arrow::datatypes::{DataType, TimeUnit};
+ 
+-use crate::filter::predicate::SimplePredicate;
++use crate::filter::predicate::{InList, SimplePredicate};
+ 
+ /// Builds a tz-naive timestamp literal for `value` in `unit`.
+ pub fn timestamp_scalar_value(value: i64, unit: TimeUnit) -> ScalarValue {
+@@ -70,25 +70,31 @@ impl SimplePredicate {
+             Self::IsNull { .. } => Some(self.clone()),
+             Self::Constant(value) => Some(Self::Constant(Some(value.unwrap_or(false)))),
+             Self::OrEqChain { literals } => {
+-                let mut converted = Vec::with_capacity(literals.len());
+-                for literal in literals {
+-                    let scalar = ScalarValue::try_from_array(literal.get().0, 0).ok()?;
+-                    let (value, unit) = timestamp_scalar_parts(&scalar)?;
+-                    let Some(value) = value else {
+-                        continue;
+-                    };
+-                    let cast = div_mod_units(value, unit.into(), target_unit.into())?;
+-                    if cast.remainder == 0 {
+-                        converted.push(timestamp_scalar(cast.quotient, target_unit)?);
+-                    }
+-                }
++                let scalars = literals
++                    .iter()
++                    .map(|literal| ScalarValue::try_from_array(literal.get().0, 0).ok())
++                    .collect::<Option<Vec<_>>>()?;
++                let converted = cast_timestamp_literals(scalars.into_iter(), target_unit)?;
+                 if converted.is_empty() {
+                     return Some(Self::Constant(Some(false)));
+                 }
++                let converted = converted
++                    .into_iter()
++                    .map(|literal| literal.to_scalar().ok())
++                    .collect::<Option<Vec<_>>>()?;
+                 Some(Self::OrEqChain {
+                     literals: converted,
+                 })
+             }
++            Self::InList(in_list) => {
++                let converted =
++                    cast_timestamp_literals(in_list.literals().iter().cloned(), target_unit)?;
++                if converted.is_empty() {
++                    return Some(Self::Constant(Some(false)));
++                }
++                let target = DataType::Timestamp(target_unit, None);
++                Some(Self::InList(InList::try_new(converted, Some(&target))?))
++            }
+             Self::Comparison { literal, op, .. } => {
+                 let scalar = ScalarValue::try_from_array(literal.get().0, 0).ok()?;
+                 let (value, unit) = timestamp_scalar_parts(&scalar)?;
+@@ -129,6 +135,29 @@ impl SimplePredicate {
+     }
+ }
+ 
++/// Converts the literals of a membership predicate to `target_unit`, dropping the ones no value
++/// stored in that unit can equal.
++///
++/// A literal that is not a tz-naive timestamp returns `None`: it doesn't compare against a
++/// tz-naive timestamp column at all.
++fn cast_timestamp_literals(
++    literals: impl Iterator<Item = ScalarValue>,
++    target_unit: TimeUnit,
++) -> Option<Vec<ScalarValue>> {
++    let mut converted = Vec::new();
++    for literal in literals {
++        let (value, unit) = timestamp_scalar_parts(&literal)?;
++        let Some(value) = value else {
++            continue;
++        };
++        let cast = div_mod_units(value, unit.into(), target_unit.into())?;
++        if cast.remainder == 0 {
++            converted.push(timestamp_scalar_value(cast.quotient, target_unit));
++        }
++    }
++    Some(converted)
++}
++
+ /// Extracts the value and unit from a tz-naive timestamp scalar.
+ fn timestamp_scalar_parts(scalar: &ScalarValue) -> Option<(Option<i64>, TimeUnit)> {
+     let (value, unit, timezone) = match scalar {
+@@ -372,6 +401,20 @@ mod tests {
+         assert!(matches!(cast_to_ms(&expr), Some(TimestampUnitCast::Pruned)));
+     }
+ 
++    #[test]
++    fn cast_timestamp_unit_in_list_drops_unrepresentable_literals() {
++        // Only 7_000_000us is a whole millisecond; 7_000_500us cannot equal any ms row.
++        let expr = col("ts").in_list(vec![lit(ts_us(7_000_500)), lit(ts_us(7_000_000))], false);
++        assert_eq!(
++            vec![false, true],
++            eval_ms_mask(cast_to_ms(&expr), &[6_999, 7_000])
++        );
++
++        // A list where no literal is representable matches nothing.
++        let expr = col("ts").in_list(vec![lit(ts_us(7_000_500)), lit(ts_us(6_000_500))], false);
++        assert!(matches!(cast_to_ms(&expr), Some(TimestampUnitCast::Pruned)));
++    }
++
+     #[test]
+     fn cast_timestamp_unit_null_literal_prunes() {
+         // A NULL literal never compares true.
+```
+
+**File**: `src/mito-codec/src/primary_key_filter.rs` (modified, +61/-8)
+```diff
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
+ 
++use std::collections::HashSet;
+ use std::sync::Arc;
+ 
+ use api::v1::SemanticType;
+@@ -131,7 +132,9 @@ enum CompiledFastPath {
+     LtEq(Vec<u8>),
+     Gt(Vec<u8>),
+     GtEq(Vec<u8>),
+-    InList(Vec<Vec<u8>>),
++    /// Encoded literals of `col IN (...)` or an equality disjunction, keyed for one lookup per
++    /// distinct primary key.
++    InList(HashSet<Vec<u8>>),
+ }
+ 
+ impl CompiledFastPath {
+@@ -170,16 +173,15 @@ impl CompiledFastPath {
+         } else if filter.is_gt_eq() {
+             let value = filter.literal_value()?;
+             Some(Self::GtEq(encoded(&value)?))
+-        } else if filter.is_or_eq_chain() {
+-            let values = filter.literal_list_values()?;
+-            let mut list = Vec::with_capacity(values.len());
++        } else if let Some(values) = filter.literal_list_values() {
++            let mut list = HashSet::with_capacity(values.len());
+             for value in values {
+                 let bytes = encoded(&value)?;
+                 // `NULL` never matches in equality comparisons (`NULL = x` is NULL).
+                 if bytes.first() == Some(&0) {
+                     continue;
+                 }
+-                list.push(bytes);
++                list.insert(bytes);
+             }
+             Some(Self::InList(list))
+         } else {
+@@ -216,9 +218,7 @@ impl CompiledFastPath {
+             CompiledFastPath::GtEq(encoded_literal) => {
+                 encoded_literal.first() != Some(&0) && encoded_value >= &encoded_literal[..]
+             }
+-            CompiledFastPath::InList(encoded_literals) => {
+-                encoded_literals.iter().any(|lit| encoded_value == &lit[..])
+-            }
++            CompiledFastPath::InList(encoded_literals) => encoded_literals.contains(encoded_value),
+         }
+     }
+ }
+@@ -605,6 +605,59 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_dense_primary_key_filter_in_list_fast_path() {
++        let metadata = setup_metadata();
++        let pk = encode_dense_pk(&metadata, create_test_row());
++        let codec = DensePrimaryKeyCodec::new(&metadata);
++        let pod = || Expr::Column(Column::from_name("pod"));
++
++        let matching = pod().in_list(
++            vec![
++                "greptime-frontend-6989d9899-22221".lit(),
++                "greptime-frontend-6989d9899-22222".lit(),
++            ],
++            false,
++        );
++        let filter = SimpleFilterEvaluator::try_new(&matching).unwrap();
++        let fast_path =
++            CompiledFastPath::try_new(&filter, &ConcreteDataType::string_datatype()).unwrap();
++        let CompiledFastPath::InList(encoded) = &fast_path else {
++            panic!("an IN list must compile to the encoded-key fast path");
++        };
++        assert_eq!(2, encoded.len());
++
++        let mut filter =
++            DensePrimaryKeyFilter::new(metadata.clone(), Arc::new(vec![filter]), codec.clone());
++        assert!(filter.matches(&pk).unwrap());
++
++        let non_matching = pod().in_list(
++            vec![
++                "greptime-frontend-6989d9899-22221".lit(),
++                "greptime-frontend-6989d9899-22223".lit(),
++            ],
++            false,
++        );
++        let filters = Arc::new(vec![SimpleFilterEvaluator::try_new(&non_matching).unwrap()]);
++        let mut filter = DensePrimaryKeyFilter::new(metadata, filters, codec);
++        assert!(!filter.matches(&pk).unwrap());
++
++        // A disjunction that mixes the list with a comparison exposes no literal list, so the
++        // codec has to evaluate the disjunction value by value.
++        let mixed = pod()
++            .in_list(
++                vec![
++                    "greptime-frontend-6989d9899-22221".lit(),
++                    "greptime-frontend-6989d9899-22222".lit(),
++                ],
++                false,
++            )
++            .or(pod().eq("greptime-frontend-6989d9899-22223".lit()));
++        let filter = SimpleFilterEvaluator::try_new(&mixed).unwrap();
++        assert!(filter.literal_list_values().is_none());
++        assert!(CompiledFastPath::try_new(&filter, &ConcreteDataType::string_datatype()).is_none());
++    }
++
+     #[test]
+     fn test_dense_primary_key_filter_float_eq_fallback() {
+         let mut builder = RegionMetadataBuilder::new(RegionId::new(1, 1));
+```
+
+**File**: `src/query/src/dummy_catalog.rs` (modified, +1/-1)
+```diff
+@@ -800,7 +800,7 @@ mod tests {
+                 TableProviderFilterPushDown::Exact,
+                 TableProviderFilterPushDown::Inexact,
+                 TableProviderFilterPushDown::Inexact,
+-                TableProviderFilterPushDown::Inexact,
++                TableProviderFilterPushDown::Exact,
+                 TableProviderFilterPushDown::Inexact,
+             ]
+         );
+```
+
+**File**: `tests/cases/standalone/common/filter/in_list_tag.result` (added, +83/-0)
+```diff
+@@ -0,0 +1,83 @@
++-- A five-value tag `IN` stays one scan filter (no `FilterExec` above the stage 1 scan),
++-- never matches a `NULL` tag, and sees those `NULL`s on both sides of the flush.
++CREATE TABLE in_list_tag (
++  host STRING,
++  ts TIMESTAMP(9) TIME INDEX,
++  v INTEGER,
++  PRIMARY KEY (host)
++);
++
++Affected Rows: 0
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host1', 0, 1),
++    ('host2', 1000000000, 2),
++    ('host9', 2000000000, 3),
++    (NULL, 3000000000, 4);
++
++Affected Rows: 4
++
++ADMIN flush_table('in_list_tag');
++
+++----------------------------------+
++| ADMIN flush_table('in_list_tag') |
+++----------------------------------+
++| 0                                |
+++----------------------------------+
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host3', 0, 5),
++    ('host10', 1000000000, 6),
++    (NULL, 2000000000, 7);
++
++Affected Rows: 3
++
++SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5')
++ORDER BY v;
++
+++-------+---+
++| host  | v |
+++-------+---+
++| host1 | 1 |
++| host2 | 2 |
++| host3 | 5 |
+++-------+---+
++
++SELECT host, v FROM in_list_tag
++WHERE host IS NULL
++ORDER BY v;
++
+++------+---+
++| host | v |
+++------+---+
++|      | 4 |
++|      | 7 |
+++------+---+
++
++-- SQLNESS REPLACE (metrics.*) REDACTED
++-- SQLNESS REPLACE (RoundRobinBatch.*) REDACTED
++-- SQLNESS REPLACE (-+) -
++-- SQLNESS REPLACE (\s\s+) _
++-- SQLNESS REPLACE (peers.*) REDACTED
++-- SQLNESS REPLACE region=\d+\(\d+,\s+\d+\) region=REDACTED
++-- SQLNESS REPLACE \\?"(dyn_filters|time_range|file_summary|max_part_range)\\?":.* "$1":REDACTED
++EXPLAIN ANALYZE SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5');
++
+++-+-+-+
++| stage | node | plan_|
+++-+-+-+
++| 0_| 0_|_CooperativeExec REDACTED
++|_|_|_MergeScanExec: REDACTED
++|_|_|_|
++| 1_| 0_|_CooperativeExec REDACTED
++|_|_|_SeqScan: region=REDACTED, "partition_count":{"count":1, "mem_ranges":1, "files":1, "file_ranges":1}, "projection": ["host", "v"], "filters": ["host IN ([Dictionary(UInt32, Utf8(\"host1\")), Dictionary(UInt32, Utf8(\"host2\")), Dictionary(UInt32, Utf8(\"host3\")), Dictionary(UInt32, Utf8(\"host4\")), Dictionary(UInt32, Utf8(\"host5\"))])"], "time_range":REDACTED
++|_|_|_|
++|_|_| Total rows: 3_|
+++-+-+-+
++
++DROP TABLE in_list_tag;
++
++Affected Rows: 0
++
+```
+
+**File**: `tests/cases/standalone/common/filter/in_list_tag.sql` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++-- A five-value tag `IN` stays one scan filter (no `FilterExec` above the stage 1 scan),
++-- never matches a `NULL` tag, and sees those `NULL`s on both sides of the flush.
++
++CREATE TABLE in_list_tag (
++  host STRING,
++  ts TIMESTAMP(9) TIME INDEX,
++  v INTEGER,
++  PRIMARY KEY (host)
++);
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host1', 0, 1),
++    ('host2', 1000000000, 2),
++    ('host9', 2000000000, 3),
++    (NULL, 3000000000, 4);
++
++ADMIN flush_table('in_list_tag');
++
++INSERT INTO in_list_tag (host, ts, v) VALUES
++    ('host3', 0, 5),
++    ('host10', 1000000000, 6),
++    (NULL, 2000000000, 7);
++
++SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5')
++ORDER BY v;
++
++SELECT host, v FROM in_list_tag
++WHERE host IS NULL
++ORDER BY v;
++
++-- SQLNESS REPLACE (metrics.*) REDACTED
++-- SQLNESS REPLACE (RoundRobinBatch.*) REDACTED
++-- SQLNESS REPLACE (-+) -
++-- SQLNESS REPLACE (\s\s+) _
++-- SQLNESS REPLACE (peers.*) REDACTED
++-- SQLNESS REPLACE region=\d+\(\d+,\s+\d+\) region=REDACTED
++-- SQLNESS REPLACE \\?"(dyn_filters|time_range|file_summary|max_part_range)\\?":.* "$1":REDACTED
++EXPLAIN ANALYZE SELECT host, v FROM in_list_tag
++WHERE host IN ('host1', 'host2', 'host3', 'host4', 'host5');
++
++DROP TABLE in_list_tag;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11223** (2026-12-15): fix(deps): upgrade tokio to 1.53.3 to resolve RUSTSEC-2026-0386 (@fengys1996)
-- **PR #11217** (2026-12-15): fix(servers): omit NULL tags from Prometheus series results [Backport release/v1.4] (@killme2008)
-- **PR #11211** (2026-12-15): fix(servers): describe the procedure id row of ddl submitted with wait = false [Backport release/v1.4] (@killme2008)
-- **PR #11199** (2026-12-14): ci(perf): scrape Mito write metrics in the object store WAL bench (@fengjiachun)
-- **PR #11198** (2026-12-14): feat(store-api): query sketch items and share group diagnostics (@WenyXu)
-- **PR #11197** (2026-12-14): fix(mito2): fail compaction on a missing input SST (@v0y4g3r)
+- **PR #11364** (2026-12-17): ci: refresh the v1.3 compatibility window for v1.3.2 (@WenyXu)
+- **PR #11361** (2026-12-17): fix(mito2): allow series index compaction during ordinary edits (@v0y4g3r)
+- **PR #11360** (2026-12-17): perf(mito2): replay each object of the object store WAL with one read (@fengjiachun)
+- **PR #11358** (2026-12-17): perf(mito): reuse parquet footer reads for deferred offset indexes [Backport release/v1.4] (@killme2008)
+- **PR #11356** (2026-12-17): fix(meta-srv): consider small regions with pending file removals for GC [Backport release/v1.4] (@killme2008)
+- **PR #11355** (2026-12-17): fix(meta-srv): consider small regions with pending file removals for GC [Backport release/v1.3] (@killme2008)
 
 ---
 
@@ -2252,56 +3255,67 @@ Signed-off-by: fys <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. promql): reject invalid query_range steps and an end before start
+## X. meta-srv): stop acknowledging skipped GCs as fully listed
 
 **RULE**:
-When implementing operations in `src/query/src/parser.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/meta-srv/src/gc/handler.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c8f3a80b`: promql): reject invalid query_range steps and an end before start. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a4309cef`: meta-srv): stop acknowledging skipped GCs as fully listed. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/src/parser.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/meta-srv/src/gc/handler.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The smallest step the PromQL planner can evaluate, as it works in milliseconds.
-const MIN_PROMQL_STEP: Duration = Duration::from_millis(1);
-        let step = Self::parse_promql_step(&query.step)
-    /// Parses the evaluation step like Prometheus: a number of seconds or a duration string.
-    /// The planner evaluates in whole milliseconds, so a step below 1ms is rejected rather
-    /// than truncated to zero.
-    fn parse_promql_step(step: &str) -> std::result::Result<Duration, String> {
-        // A plain number is a count of seconds, as in Prometheus.
-        let duration = match step.parse::<f64>() {
-            Ok(secs) if secs <= 0.0 => {
-                return Err(
-                    "zero or negative query resolution step widths are not accepted. Try a positive integer"
-                        .to_string(),
-                );
-            }
-            Ok(secs) => Duration::try_from_secs_f64(secs)
-                .map_err(|e| format!("cannot parse {step:?} to a valid duration: {e}"))?,
-            Err(_) => parse_duration_string(step)?,
-        };
-        if duration < MIN_PROMQL_STEP {
-            return Err(format!(
-                "query resolution step width {step} 
+                .filter(|r| {
+                    combined_report.processed_regions.contains(r)
+                        && !combined_report.need_retry_regions.contains(r)
+                })
+
+#[cfg(test)]
+mod tests {
+    use std::time::Duration;
+
+    use super::*;
+    use crate::gc::mock::{TestEnv, new_empty_report_with};
+
+    async fn process_regions(env: &TestEnv, regions: &[RegionId]) -> GcReport {
+        env.scheduler
+            .process_datanode_gc(
+                Peer::new(1, ""),
+                regions
+                    .iter()
+                    .map(|&region| (region.table_id(), dropped_candidate(region)))
+                    .collect(),
+                HashSet::new(),
+                HashMap::new(),
+                ProcedureContext::default(),
+            )
+            .await
+            .unwrap()
+    }
+
+    #[tokio::test]
+    async fn test_gc_skipped_full_listing_does_not_reset_timer() {
+        let mut env = TestEnv::new();
+        env.scheduler.config.full_file_listing_interval = Duration::ZERO;
+        let region = RegionId::new(1, 1);
+        let old = Instant::now();
+        env.scheduler.region_gc_tracker.lock().await.insert(
+            region,
+            R
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let step = query
-            .step
-            .parse::<u64>()
-            .map(Duration::from_secs)
-            .or_else(|_| promql_parser::util::parse_duration(&query.step))
+                .filter(|r| !combined_report.need_retry_regions.contains(r))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c8f3a80b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a4309cef` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

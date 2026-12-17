@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T19:30:26.297Z",
-  "total_records": 4316,
+  "last_updated": "2026-12-17T19:46:24.338Z",
+  "total_records": 4318,
   "domains": {
     "A": {
       "total": 47,
@@ -1751,7 +1751,7 @@
       ]
     },
     "G": {
-      "total": 663,
+      "total": 665,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2415,7 +2415,9 @@
         "domain_intelligence-architecture-intelligence-higurashi-ai-haru-4b-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants",
-        "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar"
+        "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar",
+        "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-core-invaria",
+        "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co"
       ]
     },
     "H": {
@@ -19303,8 +19305,8 @@
       "title": "Architecture Intelligence: GreptimeTeam/greptimedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-architecture-intelligence-greptimeteam-greptimedb-core-i.md",
       "repository": "GreptimeTeam/greptimedb",
-      "content_hash": "72ae6a36700ac7cf7ebf6c8341725623ec1ffa946dc2164c234ed50afc106a23",
-      "created_at": "2026-12-16T13:19:45.281Z"
+      "content_hash": "79827fdb9febcd2a34e0879be17134c8ed627e143495510324b1128216f5341f",
+      "created_at": "2026-12-17T19:46:15.886Z"
     },
     "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-apache-arrow-learnings-core-invariants",
@@ -19372,8 +19374,8 @@
       "title": "Architecture Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-greptimeteam-greptimedb-learnings-architecture-intelligence-greptimeteam-greptim.md",
       "repository": "greptimeteam-greptimedb-learnings",
-      "content_hash": "9bc1b2ee1f80fc88ccf35c4126ad052ba0a43088a1f977daf3200c99e4028872",
-      "created_at": "2026-12-15T06:11:41.666Z"
+      "content_hash": "dce52e98419d2abf3af6263ff582b98ed4da3f2ffcfc74c313285f8dddadc591",
+      "created_at": "2026-12-17T19:46:24.338Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-glm5-3-flash-e224-dgx-spark-core-invar",
@@ -41384,8 +41386,8 @@
       "title": "Research & Knowledge Intelligence: Lakonik/pi-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-research-knowledge-intelligence-lakonik-pi-h3-core-invariants.md",
       "repository": "Lakonik/pi-H3",
-      "content_hash": "ba2b4123e1f9789faf886f07b445514ace37a099afd56f94fc0223a3f664f3ee",
-      "created_at": "2026-12-09T13:46:59.817Z"
+      "content_hash": "3c7af9034538f227808098dcba70682055c854b22a42244dfa85bc97ba8e04c4",
+      "created_at": "2026-12-17T19:45:55.743Z"
     },
     "DOM-D-1DB76912": {
       "record_id": "DOM-D-1DB76912",
@@ -41435,8 +41437,8 @@
       "title": "Research & Knowledge Intelligence: hf-lakonik-pi-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lakonik-pi-h3-learnings-research-knowledge-intelligence-hf-lakonik-pi-h3-lear.md",
       "repository": "hf-lakonik-pi-h3-learnings",
-      "content_hash": "209a3cb69142a539020d62eefb71c0e035c4450c44a7fa5d404580753d12370a",
-      "created_at": "2026-12-09T13:47:22.245Z"
+      "content_hash": "1eadf3bb14f61c1496bbb05d25354cf188bbadb78c818d8f70d8ddb36e07fc7e",
+      "created_at": "2026-12-17T19:46:20.099Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-learnings-core-invariants",
@@ -77197,6 +77199,24 @@
       "repository": "touchlab-kampkit-learnings",
       "content_hash": "eb4c55a3f9809931f3483e9d2a0776743ffd5955497b6a4f3d1ba7348897a613",
       "created_at": "2026-12-17T18:30:24.081Z"
+    },
+    "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-core-invaria": {
+      "record_id": "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-core-invaria",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pointfreeco/swift-composable-architecture Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pointfreeco-swift-composable-architecture-architecture-intelligence-pointfreeco-.md",
+      "repository": "pointfreeco/swift-composable-architecture",
+      "content_hash": "459d85e922fd4b7b3f48e6750c70d97d3b4c9e32eb2bc77ee74dfe6a17bc62b1",
+      "created_at": "2026-12-17T19:46:02.308Z"
+    },
+    "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co": {
+      "record_id": "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: pointfreeco-swift-composable-architecture-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-pointfreeco-swift-composable-architecture-learnings-architecture-intelligence-po.md",
+      "repository": "pointfreeco-swift-composable-architecture-learnings",
+      "content_hash": "3b5a032b884f29917e5bbd0e086be44c66f257a07141f6277510b6411ccf6f47",
+      "created_at": "2026-12-17T19:46:21.601Z"
     }
   }
 }

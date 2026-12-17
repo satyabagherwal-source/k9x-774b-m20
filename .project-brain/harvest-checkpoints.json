@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T19:30:18.053Z",
+  "last_updated": "2026-12-17T19:46:14.985Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "166c39defcd73a23fc11b1c9604ac9d257abbbcce7bcb45b6f2b585e489c0070",
-      "verified_at": "2026-12-16T13:19:44.781Z",
+      "content_hash": "32117911fe918d29f4824fa142dd8dc1519e2dbd476aaa6c392ee18fe44fdad0",
+      "verified_at": "2026-12-17T19:46:14.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:19:44.781Z"
+      "last_updated": "2026-12-17T19:46:14.985Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",
@@ -11646,14 +11646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pointfreeco-swift-composable-architecture",
-      "content_hash": "67387360e56a3ffc02b75c2f7a768776ec53cb9856373bbfe22c8a0668370b90",
-      "verified_at": "2026-11-08T01:03:12.807Z",
+      "content_hash": "7c417e0982de8c122e6d91134f394bcb8cc773dc332761fef43ce8eea4219b9e",
+      "verified_at": "2026-12-17T19:46:01.780Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-08T01:03:12.807Z"
+      "last_updated": "2026-12-17T19:46:01.780Z"
     },
     "pola-rs/polars": {
       "repository": "pola-rs/polars",
@@ -19881,14 +19881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lakonik-pi-h3",
-      "content_hash": "005807e498c7383c313171ffde081c2984c648ce6e577f406a136e6e31027861",
-      "verified_at": "2026-12-09T13:46:59.414Z",
+      "content_hash": "97f09c7188a630080a0f0ce52725ba804aae3893a175a632a96d5ee8597ceace",
+      "verified_at": "2026-12-17T19:45:55.276Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:46:59.414Z"
+      "last_updated": "2026-12-17T19:45:55.276Z"
     },
     "abue-ammar/tinycast": {
       "repository": "abue-ammar/tinycast",

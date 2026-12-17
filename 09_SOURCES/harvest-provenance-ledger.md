@@ -19847,3 +19847,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sulphurai-sulphur-3` | `https://huggingface.co/SulphurAI/Sulphur-3` | `hf-sulphur` | Multi-dimensional audit evidence | 2026-12-17T19:29:59.935Z |
 | `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `ca3b511c` | Multi-dimensional audit evidence | 2026-12-17T19:30:03.230Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `b1d8c1b8` | Multi-dimensional audit evidence | 2026-12-17T19:30:18.044Z |
+| `learn-huggingface-lakonik-pi-h3` | `https://huggingface.co/Lakonik/pi-H3` | `hf-lakonik` | Multi-dimensional audit evidence | 2026-12-17T19:45:55.255Z |
+| `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `6bb56dad` | Multi-dimensional audit evidence | 2026-12-17T19:46:01.767Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `df6e08dc` | Multi-dimensional audit evidence | 2026-12-17T19:46:14.972Z |
