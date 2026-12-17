@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "ff83827f",
+    "sourceVersion": "4d63d9a6",
     "license": "NOASSERTION",
-    "contentHash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
-    "lastHarvestedAt": "2026-12-17T09:20:30.966Z",
+    "contentHash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
+    "lastHarvestedAt": "2026-12-17T17:40:45.347Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "ddc7c72e",
+    "sourceVersion": "e3eeabde",
     "license": "NOASSERTION",
-    "contentHash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
-    "lastHarvestedAt": "2026-12-12T13:18:31.338Z",
+    "contentHash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
+    "lastHarvestedAt": "2026-12-17T17:40:39.800Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {
@@ -13075,8 +13075,8 @@
     "sourceUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
     "sourceVersion": "hf-angelslim-hy4-flash-gguf",
     "license": "Open-Source",
-    "contentHash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
-    "lastHarvestedAt": "2026-12-09T12:02:50.565Z",
+    "contentHash": "67fca86b731ff8a639339ab0b273d7b5cbbae911255afb29d0fd682eb90e3528",
+    "lastHarvestedAt": "2026-12-17T17:40:30.841Z",
     "learningId": "learn-huggingface-angelslim-hy4-flash-gguf"
   },
   "hf-apple-depthpro2": {

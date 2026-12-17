@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T17:24:48.438Z",
-  "total_records": 4310,
+  "last_updated": "2026-12-17T17:40:54.322Z",
+  "total_records": 4311,
   "domains": {
     "A": {
-      "total": 46,
+      "total": 47,
       "record_ids": [
         "DOM-A-DD59FA01",
         "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -52,7 +52,8 @@
         "domain_intelligence-human-need-intelligence-authzed-spicedb-core-invariants",
         "domain_intelligence-human-need-intelligence-authzed-spicedb-learnings-core-invariants",
         "domain_intelligence-human-need-intelligence-neuron-core-neuron-ai-core-invariants",
-        "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants"
+        "domain_intelligence-human-need-intelligence-goharbor-harbor-core-invariants",
+        "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants"
       ]
     },
     "B": {
@@ -21863,8 +21864,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "df1697d192d3b000da4a22bb34444e08bc240f3bfd8b86248a7813681394a9ab",
-      "created_at": "2026-12-12T13:18:31.936Z"
+      "content_hash": "c487c6927db77bff7e7854508c436a1aee2c236bd3845b7b01b5665cba2ee3f9",
+      "created_at": "2026-12-17T17:40:40.673Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -21965,8 +21966,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "a7329d79a871d0605ebdd8e5f77ef5ce7ea39ab497c88f7b61be8f4080135a6c",
-      "created_at": "2026-12-12T13:18:46.476Z"
+      "content_hash": "cd9d9524415899960ed5216c8a1a57361dfc92abe802f79e005c9bf29a375e6e",
+      "created_at": "2026-12-17T17:40:52.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -22568,8 +22569,8 @@
       "title": "Human & Need Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gravitl-netmaker-human-need-intelligence-gravitl-netmaker-core-invariants.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "88d0cb8f131cd112a37dcac36ecaaab87adc66a441952f6835e446dccddd3481",
-      "created_at": "2026-11-15T07:41:59.093Z"
+      "content_hash": "2a45cc4d9c2964e24362f8502e78d4ce539be570d2428b87734bfcadb8bbb6af",
+      "created_at": "2026-12-17T17:40:46.243Z"
     },
     "DOM-D-BDC1BDD2": {
       "record_id": "DOM-D-BDC1BDD2",
@@ -38250,8 +38251,8 @@
       "title": "Research & Knowledge Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-angelslim-hy4-flash-gguf-research-knowledge-intelligence-angelslim-hy4-flash-.md",
       "repository": "AngelSlim/Hy4-flash-GGUF",
-      "content_hash": "2d84cd8bf0448068304732e03630ca1ba19a4c2709bf06d9b42817dd4b9727dc",
-      "created_at": "2026-12-09T12:02:51.021Z"
+      "content_hash": "c45032df9b445920b7522e87853e52b690850c876a9333ede3242af2b78f9d0c",
+      "created_at": "2026-12-17T17:40:31.358Z"
     },
     "DOM-D-981F2664": {
       "record_id": "DOM-D-981F2664",
@@ -38301,8 +38302,8 @@
       "title": "Research & Knowledge Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-angelslim-hy4-flash-gguf-learnings-research-knowledge-intelligence-hf-angelsl.md",
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
-      "content_hash": "5393c43db3a6ce868937e24a9318deff4da59b0da6391284ab2aa0ed9f1b39a2",
-      "created_at": "2026-12-09T12:03:12.474Z"
+      "content_hash": "2e15b00c1f66b0f4babc18b2c273fefec69e699375ab44a4ba08dc910d59a4a7",
+      "created_at": "2026-12-17T17:40:50.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants",
@@ -77104,6 +77105,15 @@
       "repository": "oblador-react-native-vector-icons-learnings",
       "content_hash": "b75c363953a3df724723c46dc6d051d7e5590436cca9bc962dd941985391ad38",
       "created_at": "2026-12-17T17:24:48.438Z"
+    },
+    "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants": {
+      "record_id": "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants",
+      "domain_letter": "A",
+      "title": "Human & Need Intelligence: gravitl-netmaker-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gravitl-netmaker-learnings-human-need-intelligence-gravitl-netmaker-learnings-co.md",
+      "repository": "gravitl-netmaker-learnings",
+      "content_hash": "83828cded9bcd277b728052d496e267d15b6227a3f5e0c656f4bc3e7e01e35d8",
+      "created_at": "2026-12-17T17:40:54.322Z"
     }
   }
 }

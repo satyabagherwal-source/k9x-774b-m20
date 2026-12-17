@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T17:24:37.848Z",
+  "last_updated": "2026-12-17T17:40:45.359Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
-      "verified_at": "2026-12-17T09:20:30.979Z",
+      "content_hash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
+      "verified_at": "2026-12-17T17:40:45.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T09:20:30.979Z"
+      "last_updated": "2026-12-17T17:40:45.358Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -11346,14 +11346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-react-native-windows",
-      "content_hash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
-      "verified_at": "2026-12-12T13:18:31.346Z",
+      "content_hash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
+      "verified_at": "2026-12-17T17:40:39.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T13:18:31.346Z"
+      "last_updated": "2026-12-17T17:40:39.812Z"
     },
     "paradedb/paradedb": {
       "repository": "paradedb/paradedb",
@@ -19701,14 +19701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-angelslim-hy4-flash-gguf",
-      "content_hash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
-      "verified_at": "2026-12-09T12:02:50.579Z",
+      "content_hash": "67fca86b731ff8a639339ab0b273d7b5cbbae911255afb29d0fd682eb90e3528",
+      "verified_at": "2026-12-17T17:40:30.861Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:02:50.579Z"
+      "last_updated": "2026-12-17T17:40:30.861Z"
     },
     "apple/DepthPro2": {
       "repository": "apple/DepthPro2",

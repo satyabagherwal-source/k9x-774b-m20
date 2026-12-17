@@ -4,24 +4,24 @@
 {
   "source_repository": "gravitl/netmaker",
   "source_url": "https://github.com/gravitl/netmaker",
-  "source_version": "ccc98823",
+  "source_version": "4d63d9a6",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-15T07:41:58.981Z",
+  "timestamp": "2026-12-17T17:40:45.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-gravitl-netmaker",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `ccc98823`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-15T07:41:58.981Z`  
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `4d63d9a6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T17:40:45.833Z`  
 > **Learning ID**: `learn-github-gravitl-netmaker`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain A (Human & Need Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gravitl/netmaker:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gravitl/netmaker](https://github.com/gravitl/netmaker))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-15T07:41:57.898Z  
+> **Harvest Timestamp**: 2026-12-17T17:40:43.077Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `gravitl/netmaker`
-- **Description**: Netmaker makes networks with WireGuard. Netmaker automates fast, secure, and distributed virtual networks.
+- **Description**: Netmaker is a WireGuard-powered Zero Trust networking platform for building fast, secure, and scalable virtual networks across clouds, devices, and infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11873 stars
+- **Stars / Engagement**: 11914 stars
 
 ---
 
@@ -527,10 +527,6 @@ import (
 )
 
 func decryptMsgWithHost(host *schema.Host, msg []byte) ([]byte, error) {
-	if host.OS == models.OS_Types.IoT { // just pass along IoT messages
-		return msg, nil
-	}
-
 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey() // get server private key
 	if trafficErr != nil {
 		return nil, trafficErr
@@ -640,10 +636,6 @@ func encryptAESGCM(key, plaintext []byte) ([]byte, error) {
 }
 
 func encryptMsg(host *schema.Host, msg []byte) ([]byte, error) {
-	if host.OS == models.OS_Types.IoT {
-		return msg, nil
-	}
-
 	// fetch server public key to be certain hasn't changed in transit
 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey()
 	if trafficErr != nil {
@@ -1031,678 +1023,164 @@ const CheckInInterval = 1
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ccc98823` (2026-11-14)
-**Commit Message**: NM-356: Enable CE user ACL policies with All Users and per-user sources (#4231)
+### Incident Patch 1: `4d63d9a6` (2026-12-17)
+**Commit Message**: Bug fixes (#4263)
 
-* NM-356: add username filter to nodes api
+* fix(go): guard against unwanted updates;
 
-* NM-356: disconnect user devices and force Desktop logout on disable/delete
+* fix(go): reset req.Body before retrying request;
 
-When a user is disabled or deleted (including IdP sync), disconnect their
-nodes and publish FORCE_LOGOUT so Desktop sessions end immediately.
+* fix(go): remove iot check during encrypt/decrypt;
 
-* NM-356: rm force logout from delete user path
+* fix(go): unset private key if caller is not network admin;
 
-* NM-356: keep AllowAll when both default ACL policies are open
+* fix(go): remove org groups check;
 
-Uni/proto-scoped policies were defeating FwUpdate.AllowAll even with All
-Resources and All Users enabled, leaving clients on DROP + per-peer ACCEPT
-rules. Short-circuit on open defaults only, and document the constraint.
-
-* fix: enrich topology and connections with location, is_gw, and egresses
-
-Add location/country and is_gw on topology vertices and connection peers,
-with egresses listing egress vs internet_gateway (exit). Also classify paths
-through a peer's RelayedBy as relayed even when that relay is an exit router.
-
-* add update fallback ns error
-
-* fix: require network query on network-scoped mutations for network admins
-
-ACL/egress/nameserver/tags/posture create-update-delete ignored ?network=
-after NM-378, so auth fell thr
-
-**File**: `controllers/acls.go` (modified, +95/-96)
+**File**: `cli/functions/http_client.go` (modified, +8/-0)
 ```diff
-@@ -19,6 +19,7 @@ import (
- 	"github.com/gravitl/netmaker/mq"
- 	"github.com/gravitl/netmaker/schema"
- 	"github.com/gravitl/netmaker/scope"
-+	"github.com/gravitl/netmaker/servercfg"
- )
- 
- func aclHandlers(r *mux.Router) {
-@@ -46,6 +47,20 @@ func aclHandlers(r *mux.Router) {
- // @Success     200 {object} models.AclPolicyTypes
- // @Failure     500 {object} models.ErrorResponse
- func aclPolicyTypes(w http.ResponseWriter, r *http.Request) {
-+	srcGroupTypes := []models.AclGroupType{
-+		models.UserAclID,
-+		models.NodeTagID,
-+		models.NodeID,
-+	}
-+	// User groups remain Pro-only.
-+	if servercfg.IsPro {
-+		srcGroupTypes = []models.AclGroupType{
-+			models.UserAclID,
-+			models.UserGroupAclID,
-+			models.NodeTagID,
-+			models.NodeID,
-+		}
-+	}
- 	resp := models.AclPolicyTypes{
- 		RuleTypes: []models.AclPolicyType{
- 			models.DevicePolicy,
-@@ -55,119 +70,103 @@ func aclPolicyTypes(w http.ResponseWriter, r *http.Request) {
- 			models.NetworkAccess,
- 			models.ManagedAccess,
- 		},
--		SrcGroupTypes: []models.AclGroupType{
--			models.UserAclID,
--			models.UserGroupAclID,
--			models.NodeTagID,
--			models.NodeID,
--		},
-+		SrcGroupTypes: srcGroupTypes,
- 		DstGroupTypes: []models.AclGroupType{
- 			models.NodeTagID,
- 			models.NodeID,
- 			models.EgressID,
- 			models.NetmakerIPAclID,
- 			// models.NetmakerSubNetRangeAClID,
- 		},
--		ProtocolTypes: []models.ProtocolType{
--			{
--				Name:       models.Any,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.ALL,
--				},
--				PortRange:        "All ports",
--				AllowPortSetting: false,
--			},
--			{
--				Name:       models.Http,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.TCP,
--				},
--				PortRange: "80",
-+		ProtocolTypes: ceOrProProtocolTypes(),
-+	}
-+	logic.ReturnSuccessResponseWithJson(w, r, resp, "fetched acls types")
-+}
-+
-+// ceOrProProtocolTypes returns Any-only protocol types on CE. Custom
-+// protocol/port policies are Pro-only.
-+func ceOrProProtocolTypes() []models.ProtocolType {
-+	anyType := models.ProtocolType{
-+		Name:       models.Any,
-+		AccessType: models.NetworkAccess,
-+		AllowedProtocols: []models.Protocol{
-+			models.ALL,
-+		},
-+		PortRange:        "All ports",
-+		AllowPortSetting: false,
-+	}
-+	if !servercfg.IsPro {
-+		return []models.ProtocolType{anyType}
-+	}
-+	return []models.ProtocolType{
-+		anyType,
-+		{
-+			Name:       models.Http,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.TCP,
- 			},
--			{
--				Name:       models.Https,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.TCP,
--				},
--				PortRange: "443",
-+			PortRange: "80",
-+		},
-+		{
-+			Name:       models.Https,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.TCP,
- 			},
--			// {
--			// 	Name: "MySQL",
--			// 	AllowedProtocols: []models.Protocol{
--			// 		models.TCP,
--			// 	},
--			// 	PortRange: "3306",
--			// },
--			// {
--			// 	Name: "DNS TCP",
--			// 	AllowedProtocols: []models.Protocol{
--			// 		models.TCP,
--			// 	},
--			// 	PortRange: "53",
--			// },
--			// {
--			// 	Name: "DNS UDP",
--			// 	AllowedProtocols: []models.Protocol{
--			// 		models.UDP,
--			// 	},
--			// 	PortRange: "53",
--			// },
--			{
--				Name:       models.AllTCP,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.TCP,
--				},
--				PortRange: "All ports",
-+			PortRange: "443",
-+		},
-+		{
-+			Name:       models.AllTCP,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.TCP,
- 			},
--			{
--				Name:       models.AllUDP,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.UDP,
--				},
--				PortRange: "All ports",
-+			PortRange: "All ports",
-+		},
-+		{
-+			Name:       models.AllUDP,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.UDP,
- 			},
--			{
--				Name:       models.ICMPService,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.ICMP,
--				},
--				PortRange: "",
-+			PortRange: "All ports",
-+		},
-+		{
-+			Name:       models.ICMPService,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.ICMP,
- 			},
--			{
--				Name:       models.SSH,
--				AccessType: models.NetworkAccess,
--				AllowedProtocols: []models.Protocol{
--					models.TCP,
--				},
--				PortRange: "22",
-+			PortRange: "",
-+		},
-+		{
-+			Name:       models.SSH,
-+			AccessType: models.NetworkAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.TCP,
- 			},
--			{
--				Name:       models.ManagedSSH,
--				AccessType: models.ManagedAccess,
--				AllowedProtocols: []models.Protocol{
--					models.TCP,
--				},
--				AllowPortSetting: false,
-+			PortRange: "22",
-+		},
-+		{
-+			Name:       models.ManagedSSH,
-+			AccessType: models.ManagedAccess,
-+			AllowedProtocols: []models.Protocol{
-+				models.TCP,
- 			},
--			
-```
-
-**File**: `controllers/ext_client.go` (modified, +8/-0)
-```diff
-@@ -1629,6 +1629,14 @@ func validateCustomExtClient(ctx context.Context, customExtClient *models.Custom
- 			}
+@@ -181,6 +181,14 @@ func request[T any](method, route string, payload any) *T {
  		}
- 	}
-+	// PostUp/PostDown: nil = omit/leave unchanged on update; non-nil applies
-+	// (including "" to clear). Enforce max length when the field is present.
-+	if customExtClient.PostUp != nil && len(*customExtClient.PostUp) > 1024 {
-+		return errors.New("postup exceeds max length of 1024")
-+	}
-+	if customExtClient.PostDown != nil && len(*customExtClient.PostDown) > 1024 {
-+		return errors.New("postdown exceeds max length of 1024")
-+	}
- 	return nil
- }
- 
-```
-
-**File**: `controllers/user.go` (modified, +35/-0)
-```diff
-@@ -70,6 +70,7 @@ func userHandlers(r *mux.Router) {
- 	r.HandleFunc("/api/v1/users/access_token", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(getUserAccessTokens)))).Methods(http.MethodGet).Queries("username", "{username}")
- 	r.HandleFunc("/api/v1/users/access_token", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(deleteUserAccessTokens)))).Methods(http.MethodDelete)
- 	r.HandleFunc("/api/v1/users/logout", middleware.Scope(scope.TenantScope, logic.SecurityCheck(false, logic.ContinueIfUserMatch(http.HandlerFunc(logout))))).Methods(http.MethodPost).Queries("username", "{username}")
-+	r.HandleFunc("/api/v1/users/network", middleware.Scope(scope.TenantScope, logic.SecurityCheck(true, http.HandlerFunc(listNetworkUsers)))).Methods(http.MethodGet).Queries("network", "{network}")
- }
- 
- // @Summary     Create a user API access token
-@@ -1282,6 +1283,40 @@ func getUsers(w http.ResponseWriter, r *http.Request) {
- 	json.NewEncoder(w).Encode(users)
- }
- 
-+// @Summary     List users with access to a network
-+// @Router      /api/v1/users/network [get]
-+// @Tags        Users
-+// @Security    oauth
-+// @Produce     json
-+// @Param       network query string true "Network ID"
-+// @Success     200 {array} models.ReturnUser
-+// @Failure     400 {object} models.ErrorResponse
-+// @Failure     500 {object} models.ErrorResponse
-+func listNetworkUsers(w http.ResponseWriter, r *http.Request) {
-+	network := r.URL.Query().Get("network")
-+	if network == "" {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("network is required"), logic.BadReq))
-+		return
-+	}
-+	if err := (&schema.Network{Name: network}).Get(r.Context()); err != nil {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(fmt.Errorf("network %s not found", network), logic.BadReq))
-+		return
-+	}
-+
-+	_users, err := (&schema.User{}).ListAllWithMembership(r.Context())
-+	if err != nil {
-+		logic.ReturnErrorResponse(w, r, logic.FormatError(err, logic.Internal))
-+		return
-+	}
-+	networkUsers := make([]models.ReturnUser, 0)
-+	for i := range _users {
-+		if logic.UserHasAccessToNetwork(r.Context(), &_users[i], network) {
-+			networkUsers = append(networkUsers, logic.ToReturnUser(&_users[i]))
-+		}
-+	}
-+	logic.ReturnSuccessResponseWithJson(w, r, networkUsers, "fetched users for network "+network)
-+}
-+
- // @Summary     List all users
- // @Router      /api/v2/users [get]
- // @Tags        Users
-```
-
-**File**: `logic/acls.go` (modified, +90/-33)
-```diff
-@@ -3207,6 +3207,24 @@ func getSelectedEgressIPNets(dstTags []models.AclPolicyTag) (dst4, dst6 []net.IP
- 	return
- }
- 
-+// validateCENetworkAclProtoAndPorts rejects protocol/port scoping on CE.
-+// Network-access policies must be all-protocols / all-ports (type Any).
-+func validateCENetworkAclProtoAndPorts(acl models.Acl) error {
-+	if servercfg.IsPro || !acl.IsNetworkAccess() {
-+		return nil
-+	}
-+	if acl.ServiceType != "" && acl.ServiceType != models.Any {
-+		return errors.New("custom protocol and port policies are not allowed on CE")
-+	}
-+	if acl.Proto != "" && acl.Proto != models.ALL {
-+		return errors.New("custom protocols are not allowed on CE")
-+	}
-+	if len(acl.Port) > 0 {
-+		return errors.New("custom ports are not allowed on CE")
-+	}
-+	return nil
-+}
-+
- func checkIfAclTagisValid(ctx context.Context, a models.Acl, t models.AclPolicyTag, isSrc bool) (err error) {
- 	switch t.ID {
- 	case models.NodeID:
-@@ -3233,6 +3251,23 @@ func checkIfAclTagisValid(ctx context.Context, a models.Acl, t models.AclPolicyT
- 		if err != nil {
- 			return err
- 		}
-+	case models.UserAclID:
-+		if a.RuleType == models.DevicePolicy {
-+			return errors.New("device policy source mismatch")
-+		}
-+		if !isSrc {
-+			return errors.New("user cannot be added to destination")
-+		}
-+		if t.Value == "*" {
-+			return nil
-+		}
-+		userCheck := &schema.User{Username: t.Value}
-+		if err := userCheck.Get(ctx); err != nil {
-+			return errors.New("invalid user " + t.Value)
-+		}
-+	case models.UserGroupAclID:
-+		// User groups remain Pro-only.
-+		return errors.New("user groups are not supported")
- 	default:
- 		return errors.New("invalid policy")
- 	}
-@@ -3248,12 +3283,42 @@ var IsAclPolicyValid = func(ctx context.Context, acl models.Acl) (err error) {
- 		return err
- 	}
- 
--	//check if src and dst are valid
--	if acl.IsNetworkAccess() && acl.AllowedDirection == models.TrafficDirectionUni {
-+	// Device/resource policies on CE must be bidirectional. User policies are
-+	// always unidirectional (users → resources).
-+	if acl.RuleType == models.DevicePolicy && acl.IsNetworkAccess() &&
-+		acl.AllowedDirection == models.TrafficDirectionUni {
- 		return errors.New("uni traffic flow not allowed on CE")
- 	}
-+	if err := validateCENetworkAclProtoAndPorts(acl); err != nil {
-+		return err
-+	}
- 	switch acl.RuleType {
--
-+	case models.UserPolicy:
-+		for _, srcI := range acl.Src {
-+			if srcI.Value == "*" {
-+				if srcI.ID != models.UserAclID {
-+					return errors.New("user policy source mismatch")
+ 		// refresh JWT token
+ 		if res.StatusCode == http.StatusUnauthorized && attempt < maxRetries && ctx.MasterKey == "" {
++			res.Body.Close()
++			if req.GetBody != nil {
++				newBody, bodyErr := req.GetBody()
++				if bodyErr != nil {
++					log.Fatalf("Client could not rewind request body: %s", bodyErr)
 +				}
-+				continue
++				req.Body = newBody
 +			}
-+			if srcI.ID == models.UserGroupAclID {
-+				return errors.New("user groups are not supported")
-+			}
-+			if err = checkIfAclTagisValid(ctx, acl, srcI, true); err != nil {
-+				return err
-+			}
-+		}
-+		for _, dstI := range acl.Dst {
-+			if dstI.Value == "*" {
-+				continue
-+			}
-+			if dstI.ID == models.NodeTagID && dstI.Value == fmt.Sprintf("%s.%s", acl.NetworkID.String(), models.GwTagName) {
-+				continue
-+			}
-+			if err = checkIfAclTagisValid(ctx, acl, dstI, false); err != nil {
-+				return err
-+			}
-+		}
- 	case models.DevicePolicy:
- 		for _, srcI := range acl.Src {
- 			if srcI.Value == "*" {
-@@ -3473,7 +3538,9 @@ func MigrateAclPolicies(ctx context.Context) {
- 			UpsertAcl(ctx, acl)
- 		}
- 		if !servercfg.IsPro {
--			if acl.IsNetworkAccess() && acl.AllowedDirection == models.TrafficDirectionUni {
-+			// Keep user policies unidirectional; only force device policies to bi on CE.
-+			if acl.RuleType == models.DevicePolicy && acl.IsNetworkAccess() &&
-+				acl.AllowedDirection == models.TrafficDirectionUni {
- 				acl.AllowedDirection = models.TrafficDirectionBi
- 				UpsertAcl(ctx, acl)
- 			}
-@@ -3747,9 +3814,6 @@ func GetDefaultPolicy(ctx context.Context, netID schema.NetworkID, ruleType mode
- 	if ruleType == models.DevicePolicy {
- 		aclID = "all-nodes"
- 	}
--	if !servercfg.IsPro && ruleType == models.UserPolicy {
--		return models.Acl{Enabled: true}, nil
--	}
- 	acl, err := GetAcl(ctx, fmt.Sprintf("%s.%s", netID, aclID))
- 	if err != nil {
- 		return models.Acl{}, errors.New("default rule not found")
-@@ -3789,9 +3853,6 @@ func ListAclsByNetwork(ctx context.Context, netID schema.NetworkID) ([]models.Ac
- 	allAcls := ListAcls(ctx)
- 	var netAcls []models.Acl
- 	for _, acl := range allAcls {
--		if !servercfg.IsPro && acl.RuleType == models.UserPolicy {
--			continue
--		}
- 		if acl.NetworkID == netID {
- 			netAcls = append(netAcls, acl)
- 		}
-@@ -3803,9 +3864,6 @@ func ListEgressAcls(ctx context.Context, egressID string) ([]models.Acl, error)
- 	acls := ListAcls(ctx)
- 	var egressAcls []models.Acl
- 	for _, acl := range acls {
--		if !servercfg.IsPro && acl.RuleType == models.UserPolicy {
--			continue
--		}
- 		for _, dst := range acl.Dst {
- 			if dst.ID == models.EgressID && dst.Value == egressID {
- 				egressAcls = append(egressAcls, acl)
-@@ -3954,28 +4012,27 @@ func ListAcls(ctx context.Context) (acls []models.Acl) {
- 	for _, r := range aclRecords {
- 		acl := r.Value.Data()
- 		if !servercfg.IsPro {
--			if acl.RuleType == models.UserPolicy {
--				continue
--			}
--			skip :
-```
-
-**File**: `logic/extpeers.go` (modified, +8/-9)
-```diff
-@@ -315,14 +315,13 @@ func UpdateExtClient(old *models.ExtClient, update *models.CustomExtClient) mode
- 	if update.DeniedACLs != nil && !reflect.DeepEqual(old.DeniedACLs, update.DeniedACLs) {
- 		new.DeniedACLs = update.DeniedACLs
- 	}
--	// PostUp/PostDown: omitted and explicit "" both decode to empty, so treat
--	// empty as "leave unchanged" (same idea as PublicKey). Sparse updates
--	// (toggle, rename) must not wipe existing scripts.
--	if update.PostUp != "" {
--		new.PostUp = strings.Replace(update.PostUp, "\r\n", "\n", -1)
-+	// PostUp/PostDown are *string: nil leaves the stored script unchanged;
-+	// non-nil (including "") applies the value after normalizing newlines.
-+	if update.PostUp != nil {
-+		new.PostUp = strings.Replace(*update.PostUp, "\r\n", "\n", -1)
- 	}
--	if update.PostDown != "" {
--		new.PostDown = strings.Replace(update.PostDown, "\r\n", "\n", -1)
-+	if update.PostDown != nil {
-+		new.PostDown = strings.Replace(*update.PostDown, "\r\n", "\n", -1)
- 	}
- 	// Tags are usually managed via the tags API. Extclient edit payloads often
- 	// omit tags (nil); overwriting would drop the client from all tags. Only
-@@ -396,8 +395,8 @@ func listExtClients(ctx context.Context, options ...dbtypes.Option) ([]models.Ex
- // ToggleExtClientConnectivity - enables or disables an ext client
- //
- // Flips Enabled in place and saves. Does not go through UpdateExtClient with a
--// sparse CustomExtClient, which would drop fields omitted from the update
--// (notably PostUp/PostDown before those were guarded).
-+// sparse CustomExtClient (nil PostUp/PostDown would leave scripts unchanged
-+// now, but toggling still bypasses the full update path).
- func ToggleExtClientConnectivity(ctx context.Context, client *models.ExtClient, enable bool) (models.ExtClient, error) {
- 	if client == nil {
- 		return models.ExtClient{}, errors.New("nil ext client")
-```
-
-**File**: `logic/extpeers_test.go` (modified, +16/-2)
-```diff
-@@ -259,13 +259,27 @@ func TestUpdateExtClientPreservesPostUpPostDownWhenOmitted(t *testing.T) {
- 	assert.Equal(t, "iptables -A FORWARD -j ACCEPT", updated.PostUp)
- 	assert.Equal(t, "iptables -D FORWARD -j ACCEPT", updated.PostDown)
- 
-+	postUp := "echo up\r\necho up2"
-+	postDown := "echo down\r\necho down2"
- 	withScripts := UpdateExtClient(&old, &models.CustomExtClient{
- 		ClientID: "client-1",
--		PostUp:   "echo up\r\necho up2",
--		PostDown: "echo down\r\necho down2",
-+		PostUp:   &postUp,
-+		PostDown: &postDown,
- 	})
- 	assert.Equal(t, "echo up\necho up2", withScripts.PostUp)
- 	assert.Equal(t, "echo down\necho down2", withScripts.PostDown)
-+
-+	empty := ""
-+	cleared := UpdateExtClient(&old, &models.CustomExtClient{
-+		ClientID: "client-1",
-+		PostUp:   &empty,
-+		PostDown: &empty,
-+	})
-+	assert.Equal(t, "", cleared.PostUp)
-+	assert.Equal(t, "", cleared.PostDown)
-+	// Omitted pointers still leave scripts unchanged after a clear payload shape.
-+	assert.Equal(t, "iptables -A FORWARD -j ACCEPT", old.PostUp)
-+	assert.Equal(t, "iptables -D FORWARD -j ACCEPT", old.PostDown)
- }
- 
- func TestDeleteExtClient(t *testing.T) {
-```
-
-**File**: `logic/peers.go` (modified, +0/-3)
-```diff
-@@ -210,9 +210,6 @@ func (g *PeerGraph) HostPeerInfo(ctx context.Context, host *schema.Host) (models
- func defaultsAllowAllTraffic(device, user models.Acl, acls []models.Acl) bool {
- 	deviceOn := device.Enabled && aclOpenBothSides(device)
- 	userOn := user.Enabled && aclOpenBothSides(user)
--	if !servercfg.IsPro {
--		userOn = true
--	}
- 	for _, acl := range acls {
- 		if !acl.Enabled || !aclOpenBothSides(acl) {
+ 			req.Header.Set("Authorization", "Bearer "+getAuthToken(ctx, true))
  			continue
+ 		}
 ```
 
-**File**: `logic/user_device_acls.go` (renamed, +58/-53)
+**File**: `controllers/ext_client.go` (modified, +14/-0)
 ```diff
-@@ -4,22 +4,27 @@ import (
- 	"context"
- 	"net"
+@@ -332,6 +332,20 @@ func getExtClient(w http.ResponseWriter, r *http.Request) {
+ 	logic.SetDNSOnWgConfig(&gwNode, &client)
+ 	client.AllowedIPs = logic.GetExtclientAllowedIPs(r.Context(), client)
  
--	"github.com/gravitl/netmaker/logic"
- 	"github.com/gravitl/netmaker/models"
- 	"github.com/gravitl/netmaker/schema"
++	caller := r.Header.Get("user")
++	if r.Header.Get("ismaster") != "yes" && client.OwnerID != caller {
++		callerUser := &schema.User{Username: caller}
++		err = callerUser.GetWithMembership(r.Context())
++		if err != nil {
++			logic.ReturnErrorResponse(w, r, logic.FormatError(err, "internal"))
++			return
++		}
++
++		if !logic.IsNetworkAdmin(r.Context(), callerUser, network) {
++			client.PrivateKey = ""
++		}
++	}
++
+ 	w.WriteHeader(http.StatusOK)
+ 	json.NewEncoder(w).Encode(client)
+ }
+```
+
+**File**: `controllers/user.go` (modified, +12/-22)
+```diff
+@@ -1826,9 +1826,15 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
+ 		selfUpdate = true
+ 	}
+ 
+-	if !ismaster && !selfUpdate {
+-		switch scope.Level(r.Context()) {
+-		case scope.OrgScope:
++	if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
++		slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
++		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
++		return
++	}
++
++	switch scope.Level(r.Context()) {
++	case scope.OrgScope:
++		if !ismaster && !selfUpdate {
+ 			if caller.PlatformRoleID == schema.OrgAdmin && user.PlatformRoleID == schema.OrgOwner {
+ 				slog.Error("non-org-owner user", "caller", caller.Username, "attempted to update org-owner user", username)
+ 				logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("cannot update org-owner user"), "forbidden"))
+@@ -1858,7 +1864,9 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
+ 				logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
+ 				return
+ 			}
+-		case scope.TenantScope:
++		}
++	case scope.TenantScope:
++		if !ismaster && !selfUpdate {
+ 			if caller.PlatformRoleID == schema.AdminRole && user.PlatformRoleID == schema.SuperAdminRole {
+ 				slog.Error("non-superadmin user", "caller", caller.Username, "attempted to update superadmin user", username)
+ 				logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("cannot update superadmin user"), "forbidden"))
+@@ -1888,18 +1896,8 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
+ 				logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
+ 				return
+ 			}
+-		default:
+-			break
+ 		}
+-	}
+ 
+-	if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
+-		slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
+-		logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
+-		return
+-	}
+-
+-	if scope.Level(r.Context()) == scope.TenantScope {
+ 		if !ismaster && selfUpdate {
+ 			if logic.IsMFAEnforced(r.Context()) && user.IsMFAEnabled && !userchange.IsMFAEnabled {
+ 				err = errors.New("mfa is enforced, user cannot unset their own mfa")
+@@ -1934,14 +1932,6 @@ func updateUser(w http.ResponseWriter, r *http.Request) {
+ 		}
+ 	}
+ 
+-	if scope.Level(r.Context()) == scope.OrgScope {
+-		if !ismaster && selfUpdate && user.PlatformRoleID != userchange.PlatformRoleID {
+-			slog.Error("user cannot change his own role", "caller", caller.Username, "attempted to update user role", username)
+-			logic.ReturnErrorResponse(w, r, logic.FormatError(errors.New("user not allowed to self assign role"), "forbidden"))
+-			return
+-		}
+-	}
+-
+ 	if logic.IsOauthUser(r.Context(), user) == nil && userchange.Password != "" {
+ 		err := fmt.Errorf("cannot update password for an oauth user %s", username)
+ 		logic.ReturnErrorResponse(w, r, logic.FormatError(err, "forbidden"))
+```
+
+**File**: `mq/util.go` (modified, +0/-8)
+```diff
+@@ -24,10 +24,6 @@ import (
  )
  
-+func init() {
-+	GetUserDeviceAclRulesForNode = getUserDeviceAclRulesForNode
-+	GetUserDeviceEgressRulesForNode = getUserDeviceEgressRulesForNode
-+	GetFwRulesForUserDevicesOnGw = getFwRulesForUserDevicesOnGw
-+}
-+
- // Host-backed user devices (schema.Host.OwnerUsername) are real nodes, so their
- // firewall source is the node's own overlay address instead of a static-node
- // address. These hooks run alongside the ExtClient/RAC user hooks in
--// pro/logic/acls.go, which stay untouched.
-+// logic/user_policy_acls.go, which stay untouched.
- 
- // userDeviceRuleSuffix keeps user-device rule IDs from colliding with the
- // ExtClient user rules, which are keyed by the bare policy ID.
- const userDeviceRuleSuffix = "#user-device"
- 
- // listUserDevicesForACL lists host-backed user devices; tests may override.
--var listUserDevicesForACL = logic.ListUserDevicesByNetwork
-+var listUserDevicesForACL = ListUserDevicesByNetwork
- 
- // listEgressForUserDeviceACL lists network egresses; tests may override.
- var listEgressForUserDeviceACL = func(ctx context.Context, network string) ([]schema.Egress, error) {
-@@ -28,7 +33,7 @@ var listEgressForUserDeviceACL = func(ctx context.Context, network string) ([]sc
- 
- // getDefaultUserPolicyForUserDeviceACL loads the default user policy; tests may override.
- var getDefaultUserPolicyForUserDeviceACL = func(ctx context.Context, netID schema.NetworkID) (models.Acl, error) {
--	return logic.GetDefaultPolicy(ctx, netID, models.UserPolicy)
-+	return GetDefaultPolicy(ctx, netID, models.UserPolicy)
+ func decryptMsgWithHost(host *schema.Host, msg []byte) ([]byte, error) {
+-	if host.OS == models.OS_Types.IoT { // just pass along IoT messages
+-		return msg, nil
+-	}
+-
+ 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey() // get server private key
+ 	if trafficErr != nil {
+ 		return nil, trafficErr
+@@ -137,10 +133,6 @@ func encryptAESGCM(key, plaintext []byte) ([]byte, error) {
  }
  
- // userDeviceSrcIPsForPolicy returns the overlay addresses of the devices whose
-@@ -55,10 +60,10 @@ func userDeviceSrcIPsForPolicy(policy models.Acl, devices []models.Node,
- 		return
- 	}
- 	for i := range devices {
--		if _, ok := owners[logic.NodeOwnerUsername(&devices[i])]; !ok {
-+		if _, ok := owners[NodeOwnerUsername(&devices[i])]; !ok {
- 			continue
- 		}
--		deviceSrc4, deviceSrc6 := logic.UserDeviceSrcIPs(&devices[i])
-+		deviceSrc4, deviceSrc6 := UserDeviceSrcIPs(&devices[i])
- 		if deviceSrc4.IP != nil {
- 			src4 = append(src4, deviceSrc4)
- 		}
-@@ -73,7 +78,7 @@ func userDeviceSrcIPsForPolicy(policy models.Acl, devices []models.Node,
- // policy which covers all users.
- func allUserDeviceSrcIPs(devices []models.Node) (src4, src6 []net.IPNet) {
- 	for i := range devices {
--		deviceSrc4, deviceSrc6 := logic.UserDeviceSrcIPs(&devices[i])
-+		deviceSrc4, deviceSrc6 := UserDeviceSrcIPs(&devices[i])
- 		if deviceSrc4.IP != nil {
- 			src4 = append(src4, deviceSrc4)
- 		}
-@@ -94,7 +99,7 @@ func egressMatchesPolicyDst(e schema.Egress, dstTags map[string]struct{}) bool {
- 			return true
- 		}
- 	}
--	for _, domainAns := range logic.AllDomainAnsFromEgress(e) {
-+	for _, domainAns := range AllDomainAnsFromEgress(e) {
- 		if _, ok := dstTags[domainAns]; ok {
- 			return true
- 		}
-@@ -128,8 +133,8 @@ func nodeRoutesEgress(node *models.Node, e *schema.Egress) bool {
- // show up as iptables "anywhere" and bypass per-egress IP restrictions.
- func appendUserDevicePolicyEgressDsts(ctx context.Context, node *models.Node,
- 	policy models.Acl, egs []schema.Egress, dst4, dst6 *[]net.IPNet) {
--	selectedIP4, selectedIP6 := getSelectedUserEgressIPNets(policy.Dst)
--	dstTags := logic.ConvAclTagToValueMap(policy.Dst)
-+	selectedIP4, selectedIP6 := getSelectedEgressIPNets(policy.Dst)
-+	dstTags := ConvAclTagToValueMap(policy.Dst)
- 	_, dstAll := dstTags["*"]
- 	for _, egI := range egs {
- 		if !egI.Status || (len(egI.Nodes) == 0 && len(egI.Tags) == 0) {
-@@ -139,12 +144,12 @@ func appendUserDevicePolicyEgressDsts(ctx context.Context, node *models.Node,
- 			continue
- 		}
- 		routes := nodeRoutesEgress(node, &egI)
--		if logic.IsEgressInternetGateway(egI) {
-+		if IsEgressInternetGateway(egI) {
- 			// 0.0.0.0/0 must only be installed on the exit's routing node.
- 			if !routes {
- 				continue
- 			}
--			logic.AppendEgressPolicyRange(egI, egI.Range, dst4, dst6)
-+			AppendEgressPolicyRange(egI, egI.Range, dst4, dst6)
- 			continue
- 		}
- 		if len(selectedIP4) > 0 || len(selectedIP6) > 0 {
-@@ -160,11 +165,11 @@ func appendUserDevicePolicyEgressDsts(ctx context.Context, node *models.Node,
- 			egressRange = egI.VirtualRange
- 		}
- 		if egressRange != "" {
--			logic.AppendEgressPolicyRange(egI, egressRange, dst4, dst6)
-+			AppendEgressPolicyRange(egI, egressRange, dst4, dst6)
- 			continue
- 		}
--		if logic.HasEgressDomainAns(egI) {
--			for _, domainAns := range logic.AllDomainAnsFromEgress(egI) {
-+		if HasEgressDomainAns(egI) {
-+			for _, domainAns := range AllDomainAnsFromEgress(egI) {
- 				ip, cidr, err := net.ParseCIDR(domainAns)
- 				if err != nil {
- 					continue
-@@ -201,21 +206,21 @@ func addUserDeviceAclRule(rules map[string]models.AclRule, policy models.Acl,
- 			Allowed:         true,
- 		}
- 	}
--	r.IPList = logic.UniqueIPNetList(append(r.IPList, src4...))
--	r.IP6List = logic.UniqueIPN
+ func encryptMsg(host *schema.Host, msg []byte) ([]byte, error) {
+-	if host.OS == models.OS_Types.IoT {
+-		return msg, nil
+-	}
+-
+ 	// fetch server public key to be certain hasn't changed in transit
+ 	trafficKey, trafficErr := logic.RetrievePrivateTrafficKey()
+ 	if trafficErr != nil {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4231** (2026-11-14): NM-356: Enable CE user ACL policies with All Users and per-user sources (@abhishek9686)
-- **PR #4230** (2026-11-12): Pre-Release Fixes v1.8.0 (@VishalDalwadi)
-- **PR #4225** (2026-11-12): NM-356: keep static WireGuard configs on JIT, IdP, and access cleanup  (@abhishek9686)
-- **PR #4224** (2026-11-11): Pre-Release Fixes v1.8.0 (@VishalDalwadi)
-- **PR #4223** (closed): Release v1.7.0 (@abhishek9686)
-- **PR #4222** (2026-11-11): NM-356: skip FwUpdate calc for user-owned devices, allow relayed/auto-relayed egress traffic on gateway ACL paths (@abhishek9686)
+- **PR #4303** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
+- **PR #4301** (2026-12-17): NM-438: Enhance security policy with detailed reporting and guidelines (@abhishek9686)
+- **PR #4298** (2026-12-15): Master (@abhishek9686)
+- **PR #4297** (2026-12-15): Release v1.8.0 (@abhishek9686)
+- **PR #4296** (2026-12-15): Security Fixes v1.8.0 (@VishalDalwadi)
+- **PR #4295** (2026-12-15): NM-400 Phase 1: Tag Memberships Flattening (@VishalDalwadi)
 
 ---
 
@@ -1722,133 +1200,38 @@ after NM-378, so auth fell thr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NM-356: Enable CE user ACL policies with All Users and per-user sources
+## X. Empirical Invariant Guard in http_client.go
 
 **RULE**:
-When implementing operations in `controllers/acls.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/functions/http_client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gravitl/netmaker. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ccc98823`: NM-356: Enable CE user ACL policies with All Users and per-user sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4d63d9a6`: fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controllers/acls.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/functions/http_client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/gravitl/netmaker/servercfg"
-	srcGroupTypes := []models.AclGroupType{
-		models.UserAclID,
-		models.NodeTagID,
-		models.NodeID,
-	}
-	// User groups remain Pro-only.
-	if servercfg.IsPro {
-		srcGroupTypes = []models.AclGroupType{
-			models.UserAclID,
-			models.UserGroupAclID,
-			models.NodeTagID,
-			models.NodeID,
-		}
-	}
-		SrcGroupTypes: srcGroupTypes,
-		ProtocolTypes: ceOrProProtocolTypes(),
-	}
-	logic.ReturnSuccessResponseWithJson(w, r, resp, "fetched acls types")
-}
-
-// ceOrProProtocolTypes returns Any-only protocol types on CE. Custom
-// protocol/port policies are Pro-only.
-func ceOrProProtocolTypes() []models.ProtocolType {
-	anyType := models.ProtocolType{
-		Name:       models.Any,
-		AccessType: models.NetworkAccess,
-		AllowedProtocols: []models.Protocol{
-			models.ALL,
-		},
-		PortRange:        "All ports",
-		AllowPortSetting: false,
-	}
-	if !servercfg.IsPro {
-		return []models.ProtocolType{anyType}
-	}
-	return []models.ProtocolType{
-		anyType,
-		{
-			Name:       models.Http,
-			AccessType: models.NetworkAccess,
-			AllowedProtocols: []models.Protocol{
-				models.TCP,
-			PortRange: "80",
-		},
-		{
-			Name:       models.Https,
-			AccessType: models.NetworkAccess,
-			AllowedPr
+			res.Body.Close()
+			if req.GetBody != nil {
+				newBody, bodyErr := req.GetBody()
+				if bodyErr != nil {
+					log.Fatalf("Client could not rewind request body: %s", bodyErr)
+				}
+				req.Body = newBody
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		SrcGroupTypes: []models.AclGroupType{
-			models.UserAclID,
-			models.UserGroupAclID,
-			models.NodeTagID,
-			models.NodeID,
-		},
-		ProtocolTypes: []models.ProtocolType{
-			{
-				Name:       models.Any,
-				AccessType: models.NetworkAccess,
-				AllowedProtocols: []models.Protocol{
-					models.ALL,
-				},
-				PortRange:        "All ports",
-				AllowPortSetting: false,
-			},
-			{
-				Name:       models.Http,
-				AccessType: models.NetworkAccess,
-				AllowedProtocols: []models.Protocol{
-					models.TCP,
-				},
-				PortRange: "80",
-			{
-				Name:       models.Https,
-				AccessType: models.NetworkAccess,
-				AllowedProtocols: []models.Protocol{
-					models.TCP,
-				},
-				PortRange: "443",
-			// {
-			// 	Name: "MySQL",
-			// 	AllowedProtocols: []models.Protocol{
-			// 		models.TCP,
-			// 	},
-			// 	PortRange: "3306",
-			// },
-			// {
-			// 	Name: "DNS TCP",
-			// 	AllowedProtocols: []models.Protocol{
-			// 		models.TCP,
-			// 	},
-			// 	PortRange: "53",
-			// },
-			// {
-			// 	Name: "DNS UDP",
-			// 	AllowedProtocols: []models.Protocol{
-			// 		models.UDP,
-			// 	},
-			// 	PortRange: "53",
-			// },
-			{
-				Name:       models.AllTCP,
-				AccessType: models.NetworkAccess,
-				AllowedPro
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ccc98823` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4d63d9a6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

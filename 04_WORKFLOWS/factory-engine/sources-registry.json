@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T16:44:55.550Z",
-    "lastVerified": "2026-12-17T16:44:55.550Z",
+    "lastChecked": "2026-12-17T17:40:42.266Z",
+    "lastVerified": "2026-12-17T17:40:42.266Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T17:24:42.128Z",
-    "lastVerified": "2026-12-17T17:24:42.128Z",
+    "lastChecked": "2026-12-17T17:40:49.536Z",
+    "lastVerified": "2026-12-17T17:40:49.536Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -109,13 +109,13 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T09:15:42.210Z",
-    "lastVerified": "2026-12-17T09:15:42.210Z",
+    "lastChecked": "2026-12-17T17:40:43.077Z",
+    "lastVerified": "2026-12-17T17:40:43.077Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
-    "contentHash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
-    "promotedRulesCount": 2,
+    "contentHash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
+    "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
@@ -460,12 +460,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
-    "name": "kubernetes-sigs/aws-load-balancer-controller",
+    "name": "aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T14:21:07.402Z",
-    "lastVerified": "2026-12-16T14:21:07.402Z",
+    "lastChecked": "2026-12-17T17:40:34.404Z",
+    "lastVerified": "2026-12-17T17:40:34.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
@@ -474,7 +474,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6915c742"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -5477,12 +5478,12 @@
     "lastVerified": "2026-12-17T07:34:22.480Z"
   },
   "rqlite-rqlite": {
-    "name": "rqlite/rqlite",
+    "name": "rqlite",
     "officialUrl": "https://github.com/rqlite/rqlite",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T10:12:47.940Z",
-    "lastVerified": "2026-12-16T10:12:47.940Z",
+    "lastChecked": "2026-12-17T17:40:39.207Z",
+    "lastVerified": "2026-12-17T17:40:39.207Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rqlite-rqlite",
@@ -5491,7 +5492,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c41f4817"
   },
   "nezhahq-nezha": {
     "name": "nezhahq/nezha",
@@ -7914,11 +7916,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "microsoft-react-native-windows": {
-    "name": "react-native-windows",
+    "name": "microsoft/react-native-windows",
     "officialUrl": "https://github.com/microsoft/react-native-windows",
-    "lastChecked": "2026-12-14T08:40:13.628Z",
-    "revisionIdentifier": "ddc7c72e",
-    "lastVerified": "2026-12-14T08:40:13.628Z"
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-17T17:40:37.570Z",
+    "lastVerified": "2026-12-17T17:40:37.570Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-react-native-windows",
+    "contentHash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "codewhale-hq-codewhale": {
     "name": "codewhale-hq/Codewhale",
@@ -8446,9 +8458,9 @@
   "nguyenphutrong-quotio": {
     "name": "quotio",
     "officialUrl": "https://github.com/nguyenphutrong/quotio",
-    "lastChecked": "2026-12-16T02:17:45.104Z",
+    "lastChecked": "2026-12-17T17:40:26.694Z",
     "revisionIdentifier": "2afa673a",
-    "lastVerified": "2026-12-16T02:17:45.104Z"
+    "lastVerified": "2026-12-17T17:40:26.694Z"
   },
   "hf-fishaudio-drama-3": {
     "name": "fishaudio/drama-3",
@@ -14841,6 +14853,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sentinel7-h3",
     "contentHash": "aaf2fe93cdd6e24900546f74e30fb6aa3f873efcf45f5909e27b1a1381aa974e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-angelslim-hy4-flash-gguf": {
+    "name": "AngelSlim/Hy4-flash-GGUF",
+    "officialUrl": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T17:40:29.538Z",
+    "lastVerified": "2026-12-17T17:40:29.538Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
+    "contentHash": "67fca86b731ff8a639339ab0b273d7b5cbbae911255afb29d0fd682eb90e3528",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

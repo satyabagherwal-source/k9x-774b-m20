@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:24:49.272Z",
+  "last_updated": "2026-12-17T17:40:55.014Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -178,7 +178,7 @@
       "staged_for_review": 1
     },
     "gravitl-netmaker-learnings.md": {
-      "processed_at": "2026-12-17T09:21:18.299Z",
+      "processed_at": "2026-12-17T17:40:53.271Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -443,7 +443,7 @@
       "staged_for_review": 1
     },
     "microsoft-react-native-windows-learnings.md": {
-      "processed_at": "2026-12-12T13:18:45.437Z",
+      "processed_at": "2026-12-17T17:40:50.845Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3593,7 +3593,7 @@
       "staged_for_review": 0
     },
     "hf-angelslim-hy4-flash-gguf-learnings.md": {
-      "processed_at": "2026-12-09T12:03:12.014Z",
+      "processed_at": "2026-12-17T17:40:49.822Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4998,7 +4998,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11631,
+  "total_dossiers_evaluated": 11634,
   "total_canonical_promoted": 1044,
-  "total_staged_for_review": 8636
+  "total_staged_for_review": 8638
 }

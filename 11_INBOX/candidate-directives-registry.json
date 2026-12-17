@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T17:24:48.023Z",
+  "last_updated": "2026-12-17T17:40:53.913Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160998,6 +160998,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-I7JV",
+      "directive_title": "image events for image change during image load",
+      "source_repo": "microsoft-react-native-windows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I7JV-image-events-for-image-change-during-image-load.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I909",
+      "directive_title": "Empirical Invariant Guard in http_client.go",
+      "source_repo": "gravitl-netmaker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I909-empirical-invariant-guard-in-http_client-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-224250",
+      "directive_title": "image events for image change during image load",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "microsoft-react-native-windows",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-224250-image-events-for-image-change-during-ima.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-CC8FEE",
+      "directive_title": "Empirical Invariant Guard in http_client.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gravitl-netmaker",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CC8FEE-empirical-invariant-guard-in-http-client.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

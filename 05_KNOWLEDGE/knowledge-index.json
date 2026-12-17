@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T17:24:48.883Z",
+  "last_updated": "2026-12-17T17:40:54.692Z",
   "total_verified_learnings": 9344,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37347,
+  "total_items": 37352,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -258072,8 +258072,8 @@
       "slug": "microsoft-react-native-windows",
       "platform": "github",
       "source_url": "https://github.com/microsoft/react-native-windows",
-      "source_version": "ddc7c72e",
-      "content_hash": "9ae1f680a338acfa248937d895aa6a6929062cc38a255f9da3f84216bb1dba35",
+      "source_version": "e3eeabde",
+      "content_hash": "f65012c4c4563e0f79aa6dfeebabc39b5d1d108ca6fbf29fd3450f6649bea6e4",
       "dossier_path": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md",
       "promoted_rules": [
@@ -258126,6 +258126,11 @@
           "number": 13696,
           "title": "Upgrade to V8-JSI 0.79.59",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14633,
+          "title": "image events for image change during image load",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258133,7 +258138,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T13:18:31.005Z",
+      "verified_at": "2026-12-17T17:40:39.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258175,10 +258180,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "repository": "microsoft/react-native-windows",
-      "source_version": "ddc7c72e",
-      "content_hash": "df1697d192d3b000da4a22bb34444e08bc240f3bfd8b86248a7813681394a9ab",
+      "source_version": "e3eeabde",
+      "content_hash": "c487c6927db77bff7e7854508c436a1aee2c236bd3845b7b01b5665cba2ee3f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:18:31.936Z"
+      "persisted_at": "2026-12-17T17:40:40.673Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-react-native-windows",
@@ -258188,9 +258193,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for microsoft-react-native-windows-learnings",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "914ae92dd4458e52f2ae3c38c85815bc8acb78bff87f4bb7e1cd5353e82b4cb6",
+      "content_hash": "9b7e6f8af518baefd52e0b4da0751c8713b35ae8152dcaf3efeb8051dab4fce3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T13:18:46.759Z"
+      "persisted_at": "2026-12-17T17:40:52.873Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings",
@@ -258212,9 +258217,9 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "repository": "microsoft-react-native-windows-learnings",
       "source_version": "HEAD",
-      "content_hash": "a7329d79a871d0605ebdd8e5f77ef5ce7ea39ab497c88f7b61be8f4080135a6c",
+      "content_hash": "cd9d9524415899960ed5216c8a1a57361dfc92abe802f79e005c9bf29a375e6e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-12T13:18:46.476Z"
+      "persisted_at": "2026-12-17T17:40:52.430Z"
     },
     "learn-huggingface-openmoss-team-moss-image-base": {
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
@@ -259869,8 +259874,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "ff83827f",
-      "content_hash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
+      "source_version": "4d63d9a6",
+      "content_hash": "3069f9eb3f29dcfe9f14b930f3ac35362705f59554e790e80cb0ddc978c1f9f6",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -259948,6 +259953,11 @@
           "number": 14574,
           "title": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14634,
+          "title": "Empirical Invariant Guard in http_client.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259955,7 +259965,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T09:20:30.507Z",
+      "verified_at": "2026-12-17T17:40:44.879Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259997,10 +260007,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gravitl-netmaker-human-need-intelligence-gravitl-netmaker-core-invariants.md",
       "title": "Human & Need Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "ccc98823",
-      "content_hash": "88d0cb8f131cd112a37dcac36ecaaab87adc66a441952f6835e446dccddd3481",
+      "source_version": "4d63d9a6",
+      "content_hash": "2a45cc4d9c2964e24362f8502e78d4ce539be570d2428b87734bfcadb8bbb6af",
       "domain_letter": "A",
-      "persisted_at": "2026-11-15T07:41:59.093Z"
+      "persisted_at": "2026-12-17T17:40:46.243Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gravitl-netmaker",
@@ -260009,10 +260019,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "ff83827f",
-      "content_hash": "ffa84d2a80133a7e578361bd59f0a17539b5dc7c5bcc57042a1d18e0533d0458",
+      "source_version": "4d63d9a6",
+      "content_hash": "60282617d148e9a37b41a7f8402bef3d63edf583e06ca7cbe1375e35bd793287",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T09:20:33.449Z"
+      "persisted_at": "2026-12-17T17:40:46.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -260082,9 +260092,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "3df497d04aec6b8c6fe46775209c5248aabf4d88dd9be542d1e525d8b39fc70b",
+      "content_hash": "5d3dc27e15229b9abfe9ef025328239eb8e8bd43bb976ad7d4512afd5d84d422",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T09:21:21.113Z"
+      "persisted_at": "2026-12-17T17:40:54.692Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -327794,7 +327804,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "02f4c0319ed7047d7b000bb3e54a7d1d30f0526c5ee4a3a0eb53e4c7ec2f8d37",
+      "content_hash": "67fca86b731ff8a639339ab0b273d7b5cbbae911255afb29d0fd682eb90e3528",
       "dossier_path": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-angelslim-hy4-flash-gguf-learnings.md",
       "promoted_rules": [],
@@ -327803,7 +327813,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T12:02:50.113Z",
+      "verified_at": "2026-12-17T17:40:30.361Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327820,9 +327830,9 @@
       "title": "Research & Knowledge Intelligence: AngelSlim/Hy4-flash-GGUF Core Invariants",
       "repository": "AngelSlim/Hy4-flash-GGUF",
       "source_version": "hf-angelslim-hy4-flash-gguf",
-      "content_hash": "2d84cd8bf0448068304732e03630ca1ba19a4c2709bf06d9b42817dd4b9727dc",
+      "content_hash": "c45032df9b445920b7522e87853e52b690850c876a9333ede3242af2b78f9d0c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T12:02:51.021Z"
+      "persisted_at": "2026-12-17T17:40:31.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-angelslim-hy4-flash-gguf-learnings-core-invar",
@@ -327832,9 +327842,9 @@
       "title": "Research & Knowledge Intelligence: hf-angelslim-hy4-flash-gguf-learnings Core Invariants",
       "repository": "hf-angelslim-hy4-flash-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "5393c43db3a6ce868937e24a9318deff4da59b0da6391284ab2aa0ed9f1b39a2",
+      "content_hash": "2e15b00c1f66b0f4babc18b2c273fefec69e699375ab44a4ba08dc910d59a4a7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T12:03:12.474Z"
+      "persisted_at": "2026-12-17T17:40:50.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-core-invariants",
@@ -523410,6 +523420,70 @@
       "content_hash": "b75c363953a3df724723c46dc6d051d7e5590436cca9bc962dd941985391ad38",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T17:24:48.438Z"
+    },
+    "rule-14633": {
+      "learning_id": "rule-14633",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14633,
+      "title": "image events for image change during image load",
+      "source_url": "https://github.com/microsoft/react-native-windows",
+      "source_version": "e3eeabde",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T17:40:39.337Z"
+    },
+    "candidate_directive-image-events-for-image-change-during-image-load": {
+      "item_id": "candidate_directive-image-events-for-image-change-during-image-load",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I7JV-image-events-for-image-change-during-image-load.md",
+      "title": "image events for image change during image load",
+      "repository": "microsoft-react-native-windows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9f44c5a0dd5b248fcc938cc1e3e100ed5c3fd2d8c781045a98d304bb8d65904",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T17:40:52.028Z"
+    },
+    "rule-14634": {
+      "learning_id": "rule-14634",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14634,
+      "title": "Empirical Invariant Guard in http_client.go",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "4d63d9a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T17:40:44.879Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-http_client-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-http_client-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I909-empirical-invariant-guard-in-http_client-go.md",
+      "title": "Empirical Invariant Guard in http_client.go",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "36842492bb8187fa5c674283baf3e8fc91cb538025068829a35303e892860a49",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T17:40:53.913Z"
+    },
+    "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants": {
+      "item_id": "domain_intelligence-human-need-intelligence-gravitl-netmaker-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-gravitl-netmaker-learnings-human-need-intelligence-gravitl-netmaker-learnings-co.md",
+      "title": "Human & Need Intelligence: gravitl-netmaker-learnings Core Invariants",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83828cded9bcd277b728052d496e267d15b6227a3f5e0c656f4bc3e7e01e35d8",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-17T17:40:54.322Z"
     }
   },
   "ai-builder-brain": {

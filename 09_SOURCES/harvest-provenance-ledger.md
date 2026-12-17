@@ -19816,3 +19816,6 @@ Every entry in this ledger must capture:
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `586500ee` | Multi-dimensional audit evidence | 2026-12-17T17:24:29.587Z |
 | `learn-github-defguard-defguard` | `https://github.com/DefGuard/defguard` | `b6322f7e` | Multi-dimensional audit evidence | 2026-12-17T17:24:31.074Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a57b0337` | Multi-dimensional audit evidence | 2026-12-17T17:24:37.835Z |
+| `learn-huggingface-angelslim-hy4-flash-gguf` | `https://huggingface.co/AngelSlim/Hy4-flash-GGUF` | `hf-angelsl` | Multi-dimensional audit evidence | 2026-12-17T17:40:30.841Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `e3eeabde` | Multi-dimensional audit evidence | 2026-12-17T17:40:39.800Z |
+| `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `4d63d9a6` | Multi-dimensional audit evidence | 2026-12-17T17:40:45.347Z |

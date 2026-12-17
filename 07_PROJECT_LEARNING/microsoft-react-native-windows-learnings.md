@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `ddc7c72e`  
+> **Source Version**: `e3eeabde`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-12T13:18:29.747Z  
+> **Timestamp**: 2026-12-17T17:40:37.577Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-12T13:18:29.742Z  
+> **Harvest Timestamp**: 2026-12-17T17:40:37.570Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A framework for building native Windows apps with React.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 17394 stars
+- **Stars / Engagement**: 17398 stars
 
 ---
 
@@ -1570,499 +1570,339 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ddc7c72e` (2026-12-12)
-**Commit Message**: Upgrade to V8-JSI 0.79.59 (#16728)
+### Incident Patch 1: `08b0ef91` (2026-12-16)
+**Commit Message**: Fix image events for image change during image load (#16721)
 
-* Upgrade to V8-JSI 0.79.59
+* Possible leaks in text a11y
 
-* Update UNIX permissions
+* Fix image events for image change during image load
 
-**File**: `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json` (added, +7/-0)
+* Change files
+
+* Clear previous image on didReceiveFailureFromObserver
+
+**File**: `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Upgrade to V8-JSI 0.79.59",
++  "comment": "Fix image events for image change during image load",
 +  "packageName": "react-native-windows",
-+  "email": "julio.rocha@microsoft.com",
++  "email": "30809111+acoates-ms@users.noreply.github.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `vnext/Desktop.DLL/packages.lock.json` (modified, +4/-4)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionTextProvider.cpp` (modified, +13/-2)
 ```diff
-@@ -26,9 +26,9 @@
-       },
-       "ReactNative.V8Jsi.Windows": {
-         "type": "Direct",
--        "requested": "[0.79.5, )",
--        "resolved": "0.79.5",
--        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-+        "requested": "[0.79.59, )",
-+        "resolved": "0.79.59",
-+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
-       },
-       "Microsoft.Build.Tasks.Git": {
-         "type": "Transitive",
-@@ -164,7 +164,7 @@
-           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
-           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-           "ReactCommon": "[1.0.0, )",
--          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
-+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
-           "boost": "[1.84.0, )"
-         }
-       },
-```
-
-**File**: `vnext/Desktop.IntegrationTests/packages.lock.json` (modified, +5/-5)
-```diff
-@@ -22,9 +22,9 @@
-       },
-       "ReactNative.V8Jsi.Windows": {
-         "type": "Direct",
--        "requested": "[0.79.5, )",
--        "resolved": "0.79.5",
--        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-+        "requested": "[0.79.59, )",
-+        "resolved": "0.79.59",
-+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
-       },
-       "Microsoft.Build.Tasks.Git": {
-         "type": "Transitive",
-@@ -169,7 +169,7 @@
-           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
-           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-           "ReactCommon": "[1.0.0, )",
--          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
-+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
-           "boost": "[1.84.0, )"
-         }
-       },
-@@ -179,7 +179,7 @@
-           "Microsoft.JavaScript.Hermes": "[0.0.0-2608.12001-35d34796, )",
-           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
-           "React.Windows.Desktop": "[1.0.0, )",
--          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
-+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
-           "boost": "[1.84.0, )"
-         }
-       },
-```
-
-**File**: `vnext/Desktop.UnitTests/packages.lock.json` (modified, +3/-3)
-```diff
-@@ -150,8 +150,8 @@
-       },
-       "ReactNative.V8Jsi.Windows": {
-         "type": "Transitive",
--        "resolved": "0.79.5",
--        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-+        "resolved": "0.79.59",
-+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
-       },
-       "common": {
-         "type": "Project",
-@@ -167,7 +167,7 @@
-           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
-           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-           "ReactCommon": "[1.0.0, )",
--          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
-+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
-           "boost": "[1.84.0, )"
-         }
-       },
-```
-
-**File**: `vnext/Desktop/packages.lock.json` (modified, +3/-3)
-```diff
-@@ -49,9 +49,9 @@
-       },
-       "ReactNative.V8Jsi.Windows": {
-         "type": "Direct",
--        "requested": "[0.79.5, )",
--        "resolved": "0.79.5",
--        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-+        "requested": "[0.79.59, )",
-+        "resolved": "0.79.59",
-+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
-       },
-       "Microsoft.Build.Tasks.Git": {
-         "type": "Transitive",
-```
-
-**File**: `vnext/PropertySheets/JSEngine.props` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
-     <EnableDevServerHBCBundles Condition="'$(EnableDevServerHBCBundles)' == ''">false</EnableDevServerHBCBundles>
+@@ -74,11 +74,22 @@ HRESULT __stdcall CompositionTextProvider::GetSelection(SAFEARRAY **pRetVal) {
+ }
  
-     <UseV8 Condition="'$(UseV8)' == ''">false</UseV8>
--    <V8Version Condition="'$(V8Version)' == ''">0.79.5</V8Version>
-+    <V8Version Condition="'$(V8Version)' == ''">0.79.59</V8Version>
-     <V8PackageName>ReactNative.V8Jsi.Windows</V8PackageName>
-     <V8PackageName Condition="'$(V8AppPlatform)' != 'win32'">$(V8PackageName).UWP</V8PackageName>
-     <V8Package>$(NuGetPackageRoot)\$(V8PackageName).$(V8Version)</V8Package>
+ HRESULT __stdcall CompositionTextProvider::GetVisibleRanges(SAFEARRAY **pRetVal) {
+-  *pRetVal = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
++  if (!pRetVal)
++    return E_POINTER;
++  *pRetVal = nullptr;
+   if (m_textRangeProvider == nullptr)
+     return UIA_E_ELEMENTNOTAVAILABLE;
++  auto ranges = SafeArrayCreateVector(VT_UNKNOWN, 0, 1);
++  if (!ranges)
++    return E_OUTOFMEMORY;
+   LONG pos = 0;
+-  return SafeArrayPutElement(*pRetVal, &pos, m_textRangeProvider.get());
++  auto hr = SafeArrayPutElement(ranges, &pos, m_textRangeProvider.get());
++  if (FAILED(hr)) {
++    SafeArrayDestroy(ranges);
++    return hr;
++  }
++  *pRetVal = ranges;
++  return S_OK;
+ }
+ 
+ HRESULT __stdcall CompositionTextProvider::RangeFromChild(
 ```
 
-**File**: `vnext/ReactCommon.UnitTests/packages.lock.json` (modified, +4/-4)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/CompositionTextRangeProvider.cpp` (modified, +6/-8)
 ```diff
-@@ -22,9 +22,9 @@
-       },
-       "ReactNative.V8Jsi.Windows": {
-         "type": "Direct",
--        "requested": "[0.79.5, )",
--        "resolved": "0.79.5",
--        "contentHash": "vALvfthnspzQRibFCGk+MgaYroVt0VHFAajjFuBIrPrLjjUp/7qynU3sJPjBoYecQVZh9YG3w1PGQUwJlxJD8w=="
-+        "requested": "[0.79.59, )",
-+        "resolved": "0.79.59",
-+        "contentHash": "hizyFFFLbTQlZbkyiC5iy7U1NMtQJ/0XvwPPayv/h7vyQ1yPcgOoF0FvfNGYTWbO2+KK6/CW2XikodPxkMplLA=="
-       },
-       "Microsoft.Build.Tasks.Git": {
-         "type": "Transitive",
-@@ -174,7 +174,7 @@
-           "Microsoft.SourceLink.GitHub": "[1.1.1, )",
-           "Microsoft.WindowsAppSDK": "[1.8.260508005, )",
-           "ReactCommon": "[1.0.0, )",
--          "ReactNative.V8Jsi.Windows": "[0.79.5, )",
-+          "ReactNative.V8Jsi.Windows": "[0.79.59, )",
-           "boost": "[1.84.0, )"
-         }
-       },
+@@ -217,6 +217,7 @@ HRESULT __stdcall CompositionTextRangeProvider::GetAttributeValue(TEXTATTRIBUTEI
+ HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY **pRetVal) {
+   if (pRetVal == nullptr)
+     return E_POINTER;
++  *pRetVal = nullptr;
+   UiaRect rect;
+ 
+   auto strongView = m_view.view();
+@@ -232,18 +233,15 @@ HRESULT __stdcall CompositionTextRangeProvider::GetBoundingRectangles(SAFEARRAY
+   auto hr = repf->get_BoundingRectangle(&rect);
+   if (FAILED(hr))
+     return hr;
+-  *pRetVal = SafeArrayCreateVector(VT_R8, 0, 4);
+-  double *pData = nullptr;
+-  hr = SafeArrayAccessData(*pRetVal, reinterpret_cast<void **>(&pData));
+-  if (FAILED(hr))
+-    return hr;
++  auto bounds = SafeArrayCreateVector(VT_R8, 0, 4);
++  if (!bounds)
++    return E_OUTOFMEMORY;
++  auto pData = static_cast<double *>(bounds->pvData);
+   pData[0] = rect.left;
+   pData[1] = rect.top;
+   pData[2] = rect.width;
+   pData[3] = rect.height;
+-  hr = SafeArrayUnaccessData(*pRetVal);
+-  if (FAILED(hr))
+-    return hr;
++  *pRetVal = bounds;
+   return S_OK;
+ }
+ 
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.cpp` (modified, +23/-19)
+```diff
+@@ -36,28 +36,18 @@ void ImageComponentView::WindowsImageResponseObserver::didReceiveProgress(float
+     const {
+   int loadedInt = static_cast<int>(loaded);
+   int totalInt = static_cast<int>(total);
+-  m_reactContext.UIDispatcher().Post([progress, wkImage = m_wkImage, loadedInt, totalInt]() {
+-    if (auto image = wkImage.get()) {
+-      image->didReceiveProgress(progress, loadedInt, totalInt);
+-    }
+-  });
++  PostToView([progress, loadedInt, totalInt](auto &view) { view.didReceiveProgress(progress, loadedInt, totalInt); });
+ }
+ 
+ void ImageComponentView::WindowsImageResponseObserver::didReceiveImage(
+     facebook::react::ImageResponse const &imageResponse) const {
+   auto imageResponseImage = std::static_pointer_cast<ImageResponseImage>(imageResponse.getImage());
+-  m_reactContext.UIDispatcher().Post([imageResponseImage, wkImage = m_wkImage]() {
+-    if (auto image{wkImage.get()}) {
+-      image->didReceiveImage(imageResponseImage);
+-    }
+-  });
++  PostToView([imageResponseImage](auto &view) { view.didReceiveImage(imageResponseImage); });
+ }
+ 
+ void ImageComponentView::WindowsImageResponseObserver::didReceiveFailure(
+     facebook::react::ImageLoadError const &error) const {
+-  if (auto imgComponentView{m_wkImage.get()}) {
+-    imgComponentView->didReceiveFailureFromObserver(error);
+-  }
++  PostToView([error](auto &view) { view.didReceiveFailureFromObserver(error); });
+ }
+ 
+ facebook::react::SharedViewProps ImageComponentView::defaultProps() noexcept {
+@@ -113,8 +103,6 @@ void ImageComponentView::didReceiveProgress(float progress, int loaded, int tota
+ }
+ 
+ void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImage> &imageResponseImage) noexcept {
+-  // TODO check for recycled?
+-
+   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
+   if (imageEventEmitter) {
+     imageEventEmitter->onLoad(m_state->getData().getImageSource());
+@@ -128,12 +116,19 @@ void ImageComponentView::didReceiveImage(const std::shared_ptr<ImageResponseImag
+   assert(uiDispatcher.HasThreadAccess());
+ #endif
+ 
++  if (m_imageResponseImage != imageResponseImage) {
++    m_drawingSurface = nullptr;
++  }
+   m_imageResponseImage = imageResponseImage;
+   m_requiresImageRedraw = true;
+   ensureDrawingSurface();
+ }
+ 
+ void ImageComponentView::didReceiveFailureFromObserver(const facebook::react::ImageLoadError &error) noexcept {
++  m_imageResponseImage.reset();
++  m_drawingSurface = nullptr;
++  ensureDrawingSurface();
++
+   auto imageEventEmitter = std::static_pointer_cast<facebook::react::ImageEventEmitter const>(m_eventEmitter);
+   if (imageEventEmitter) {
+     std::shared_ptr<facebook::react::ImageErrorInfo> errorInfo =
+@@ -169,10 +164,6 @@ void ImageComponentView::updateState(
+   auto oldImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(m_state);
+   auto newImageState = std::static_pointer_cast<facebook::react::ImageShadowNode::ConcreteState const>(state);
+ 
+-  if (!m_imageResponseObserver) {
+-    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(this->m_reactContext, get_weak());
+-  }
+-
+   setStateAndResubscribeImageResponseObserver(newImageState);
+   bool havePreviousData = oldImageState && oldImageState->getData().getImageSource() != facebook::react::ImageSource{};
+ 
+@@ -186,21 +177,34 @@ void ImageComponentView::updateState(
+ 
+ void ImageComponentView::setStateAndResubscribeImageResponseObserver(
+     facebook::react::ImageShadowNode::ConcreteState::Shared const &state) noexcept {
++  if (state && m_state &&
++      &state->getData().getImageRequest().getObserverCoordinator() ==
++          &m_state->getData().getImageRequest().getObserverCoordinator()) {
++    m_state = state;
++    return;
++  }
+   if (m_state) {
+     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
+     observerCoordinator.removeObserver(m_imageResponseObserver);
++    m_imageResponseObserver.reset();
+   }
+ 
+   m_state = state;
+ 
+   if (m_state) {
++    m_imageResponseObserver = std::make_shared<WindowsImageResponseObserver>(m_reactContext, get_weak());
+     auto &observerCoordinator = m_state->getData().getImageRequest().getObserverCoordinator();
+     observerCoordinator.addObserver(m_imageResponseObserver);
+   }
+ }
+ 
+ void ImageComponentView::prepareForRecycle() noexcept {
+   setStateAndResubscribeImageResponseObserver(nullptr);
++  if (m_imageResponseImage) {
++    Visual().as<Experimental::ISpriteVisual>().Brush(nullptr);
++    m_imageResponseImage.reset();
++    m_drawingSurface = nullptr;
++  }
+ }
+ 
+ winrt::Microsoft::ReactNative::ImageProps ImageComponentView::ImageProps() noexcept {
+```
+
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/ImageComponentView.h` (modified, +14/-1)
+```diff
+@@ -65,7 +65,8 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
+   winrt::Microsoft::ReactNative::ViewProps ViewPropsInner() noexcept override;
+ 
+  private:
+-  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver {
++  struct WindowsImageResponseObserver : facebook::react::ImageResponseObserver,
++                                        std::enable_shared_from_this<WindowsImageResponseObserver> {
+    public:
+     WindowsImageResponseObserver(
+         winrt::Microsoft::ReactNative::ReactContext const &reactContext,
+@@ -75,6 +76,18 @@ struct ImageComponentView : ImageComponentViewT<ImageComponentView, ViewComponen
+     void didReceiveFailure(const facebook::react::ImageLoadError &error) const override;
+ 
+    private:
++    template <typename Callback>
++    void PostToView(Callback callback) const {
++      m_reactContext.UIDispatcher().Post(
++          [observer = weak_from_this(), wkImage = m_wkImage, callback = std::move(callback)] {
++            if (auto current = observer.lock()) {
++              if (auto view = wkImage.get(); view && view->m_imageResponseObserver == current) {
++                callback(*view);
++              }
++            }
++          });
++    }
++
+     winrt::weak_ref<winrt::Microsoft::ReactNative::Composition::implementation::ImageComponentView> m_wkImage;
+     winrt::Microsoft::ReactNative::ReactContext m_reactContext;
+   };
 ```
 
 ---
 
-### Incident Patch 2: `24a4d9c8` (2026-12-11)
-**Commit Message**: Use native VS PackageReference support for C++ projects (#16724)
+### Incident Patch 2: `21574208` (2026-12-16)
+**Commit Message**: Fix Fabric TextInput crash when composing with the Japanese IME (#16739)
 
-* Use native VS PackageReference support for C++ projects
+RichEdit's TxDrawD2D can transiently return E_UNEXPECTED while a TSF/IME
+composition is being updated (EN_UPDATE raised synchronously from inside the
+IME edit session, e.g. Japanese IME replacing selected text). DrawText is
+noexcept and passed the HRESULT to winrt::check_hresult, so the exception
+terminated the process. Keep the redraw pending and retry it asynchronously
+instead.
 
-Visual Studio 18.7 added native NuGet PackageReference support for
-.vcxproj projects (EnableNativePackageReferenceSupport). Opt in from
-Microsoft.ReactNative.WindowsSdk.Default.props and remove the manual
-harnessing that made PackageReference work before native support:
+Fixes #16088
 
-- Remove in-repo BeforeResolveReferences IDE restore target.
-- Remove RestoreUseStaticGraphEvaluation settings.
-- Remove NuGet restore from `yarn build` (nuget-restore-task.js).
-- Remove unused VSProjectUtils.ps1.
-- Remove stale packages.config project items.
-- Keep legacy workarounds only for projects with packages.config.
-- Bump minimum Visual Studio version to 18.7.
-- Regenerate lock files (native support drops unused .NET RID graphs).
-
+Co-authored-by: Anukrati Agrawal <[REDACTED_EMAIL]>
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
-Copilot-Session: 2325a0d8-417f-4f61-aec9-491976e3725f
+Copilot-Session: 257e1b2a-a710-4e98-835c-b97d914ca4ac
 
-* Restore playground and SampleCustomComponent lock files
-
-These were regenerated from a warm ProjectExtensions state, which baked
-package-import RIDs and project-reference dependencies into the locks and
-broke cold locked restore in CI (NU1004).
-
-Co-authored-b
-
-**File**: `Directory.Build.targets` (modified, +2/-0)
-```diff
-@@ -129,6 +129,8 @@
-         V8AppPlatform;
-       " />
-       <_VarsNuGet Include="
-+        EnableNativePackageReferenceSupport;
-+        SkipImportNuGetBuildTargets;
-         AssetTargetFallback;
-         IncludeFrameworkReferencesFromNuGet;
-         NuGetPackageRoot;
-```
-
-**File**: `change/@react-native-windows-cli-836ee886-e9d0-41a2-9e14-89f3eebd1f03.json` (added, +7/-0)
+**File**: `change/react-native-windows-70946006-04f7-4ab2-adee-10c14a07c3c1.json` (added, +7/-0)
 ```diff
 @@ -0,0 +1,7 @@
 +{
 +  "type": "prerelease",
-+  "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)",
-+  "packageName": "@react-native-windows/cli",
-+  "email": "julio.rocha@microsoft.com",
-+  "dependentChangeType": "patch"
-+}
-```
-
-**File**: `change/react-native-windows-efd4a166-81cc-4d84-a35a-d9568f23de74.json` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+{
-+  "type": "prerelease",
-+  "comment": "Remove C++ PackageReference workarounds in favor of native VS 18.7+ support (EnableNativePackageReferenceSupport)",
++  "comment": "Fix crash in Fabric TextInput when typing with the Japanese IME over selected text (TxDrawD2D failure during composition no longer terminates the app)",
 +  "packageName": "react-native-windows",
-+  "email": "julio.rocha@microsoft.com",
++  "email": "anuagra@microsoft.com",
 +  "dependentChangeType": "patch"
 +}
 ```
 
-**File**: `docs/testing-nuget-packages.md` (modified, +1/-2)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.cpp` (modified, +21/-4)
 ```diff
-@@ -24,8 +24,7 @@ Today we support the following projects as a NuGet package:
-    1. yarn
-    1. yarn build
-    1. pushd vnext
--   1. NuGet restore Microsoft.ReactNative.sln
--   1. msbuild Microsoft.ReactNative.sln /bl /m /p:Configuration=Debug /p:Platform=x64
-+   1. msbuild Microsoft.ReactNative.sln /restore /bl /m /p:Configuration=Debug /p:Platform=x64
-    1. Repeat the preivous msbuild step for any other slices you might want to include
- 1. Publish the NuGet packages
-    1. open terminal for your enlistment
+@@ -2118,6 +2118,7 @@ void WindowsTextInputComponentView::DrawText() noexcept {
+     return;
+ 
+   POINT offset;
++  HRESULT hrDraw = S_OK;
+ 
+   assert(m_reactContext.UIDispatcher().HasThreadAccess());
+ 
+@@ -2160,12 +2161,11 @@ void WindowsTextInputComponentView::DrawText() noexcept {
+       // TODO keep track of proper invalid rect
+       // Prevent reentrancy: TxDrawD2D may call TxViewChange -> DrawText
+       m_cDrawBlock++;
+-      auto hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
++      hrDraw = m_textServices->TxDrawD2D(d2dDeviceContext, &rc, nullptr, TXTVIEW_ACTIVE);
+       m_cDrawBlock--;
+-      winrt::check_hresult(hrDraw);
+ 
+-      // draw placeholder text if needed
+-      if (!props.placeholder.empty() && GetTextFromRichEdit().empty()) {
++      // draw placeholder text if needed (skip if RichEdit failed to draw; we will redraw later)
++      if (SUCCEEDED(hrDraw) && !props.placeholder.empty() && GetTextFromRichEdit().empty()) {
+         // set brush color
+         winrt::com_ptr<ID2D1SolidColorBrush> brush;
+         if (props.placeholderTextColor) {
+@@ -2203,6 +2203,23 @@ void WindowsTextInputComponentView::DrawText() noexcept {
+     }
+   }
+   m_drawing = false;
++
++  if (FAILED(hrDraw)) {
++    // RichEdit can transiently fail TxDrawD2D (E_UNEXPECTED) while an IME composition is being updated
++    // (e.g. Japanese IME replacing selected text). Throwing here would terminate the app, so retry later.
++    if (!m_redrawQueued) {
++      m_redrawQueued = true;
++      m_reactContext.UIDispatcher().Post([wkThis = get_weak()]() {
++        if (auto strongThis = wkThis.get()) {
++          if (strongThis->m_needsRedraw) {
++            strongThis->DrawText();
++          }
++          strongThis->m_redrawQueued = false;
++        }
++      });
++    }
++    return;
++  }
+   m_needsRedraw = false;
+ }
+ 
 ```
 
-**File**: `packages/@react-native-windows/cli/src/commands/healthCheck/healthCheckList.ts` (modified, +1/-1)
+**File**: `vnext/Microsoft.ReactNative/Fabric/Composition/TextInput/WindowsTextInputComponentView.h` (modified, +1/-0)
 ```diff
-@@ -11,7 +11,7 @@ export const HealthCheckList = [
-   [true, 'WindowsVersion', 'Windows version >= 10.0.17763.0'],
-   [true, 'DeveloperMode', 'Developer mode is on'],
-   [true, 'LongPath', 'Long path support is enabled'],
--  [true, 'VSUWP', 'Visual Studio 2026 (>= 18.6.1) & req. components'],
-+  [true, 'VSUWP', 'Visual Studio 2026 (>= 18.7) & req. components'],
-   [true, 'Node', 'Node.js (LTS, >= 22.0)'],
-   [true, 'Yarn', 'Yarn'],
-   [true, 'DotNetCore', '.NET SDK (LTS, = 10.0)'],
-```
-
-**File**: `packages/@react-native-windows/cli/src/utils/msbuildtools.ts` (modified, +1/-1)
-```diff
-@@ -202,7 +202,7 @@ export default class MSBuildTools {
-     const minVersion =
-       process.env.MinimumVisualStudioVersion ||
-       process.env.VisualStudioVersion ||
--      '18.6.0';
-+      '18.7.0';
-     const vsInstallation = findLatestVsInstall({
-       requires,
-       minVersion,
-```
-
-**File**: `packages/@rnw-scripts/just-task/nuget-restore-task.js` (removed, +0/-239)
-```diff
-@@ -1,239 +0,0 @@
--/**
-- * Copyright (c) Microsoft Corporation.
-- * Licensed under the MIT License.
-- *
-- * @format
-- */
--
--const fs = require('fs');
--const path = require('path');
--const {execSync, spawnSync} = require('child_process');
--const {task} = require('just-scripts');
--const {findPowerShell} = require('@react-native-windows/find-dotnet-tools');
--
--function registerNuGetRestoreTask(options) {
--  const config = normalizeOptions(options);
--  task(config.taskName, () => executeNuGetRestore(config));
--}
--
--function runNuGetRestore(options) {
--  const config = normalizeOptions(options);
--  executeNuGetRestore(config);
--}
--
--function executeNuGetRestore(config) {
--  if (process.platform !== 'win32') {
--    console.log('Skipping NuGet restore on non-Windows host');
--    return;
--  }
--
--  if (process.env.TF_BUILD) {
--    console.log('Skipping NuGet restore in CI (MSBuild handles restore)');
--    return;
--  }
--
--  if (!fs.existsSync(config.scriptPath)) {
--    console.warn(`NuGet restore script not found: ${config.scriptPath}`);
--    return;
--  }
--
--  const vsDevCmd = findVsDevCmd();
--
--  fs.mkdirSync(config.logDirectory, {recursive: true});
--  pruneRestoreLogs(config.logDirectory, config.maxLogCount);
--
--  const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
--  const logPath = path.join(
--    config.logDirectory,
--    `NuGetRestore-${timestamp}.log`,
--  );
--
--  console.log(
--    `Restoring NuGet packages (log: ${path.relative(process.cwd(), logPath)})`,
--  );
--
--  const powershell = findPowerShell();
--
--  const scriptArgs = config.scriptArguments.length
--    ? ` ${config.scriptArguments.join(' ')}`
--    : '';
--  const restoreCommand = `call ${quote(
--    vsDevCmd,
--  )} && "${powershell}" -NoProfile -ExecutionPolicy Bypass -File ${quote(
--    config.scriptPath,
--  )}${scriptArgs}`;
--  const wrappedCommand = `${restoreCommand}`;
--
--  writeLogHeader(
--    logPath,
--    restoreCommand,
--    config.workingDirectory,
--    config.scriptArguments,
--  );
--
--  const result = spawnSync('cmd.exe', ['/d', '/s', '/c', wrappedCommand], {
--    encoding: 'utf8',
--    windowsHide: true,
--    cwd: config.workingDirectory,
--    windowsVerbatimArguments: true,
--  });
--
--  appendProcessOutput(logPath, result);
--
--  if (result.error) {
--    throw new Error(`Failed to start NuGet restore: ${result.error.message}`);
--  }
--
--  if (result.status !== 0) {
--    const tail = readLogTail(logPath);
--    throw new Error(
--      `NuGet restore failed. See ${path.relative(
--        process.cwd(),
--        logPath,
--      )} for details.\n${tail}`,
--    );
--  }
--
--  console.log('NuGet restore completed');
--}
--
--function findVsDevCmd() {
--  const programFilesX86 =
--    process.env['ProgramFiles(x86)'] || process.env.ProgramFiles;
--
--  if (!programFilesX86) {
--    throw new Error('Program Files directory not found in environment');
--  }
--
--  const vsWherePath = path.join(
--    programFilesX86,
--    'Microsoft Visual Studio',
--    'Installer',
--    'vswhere.exe',
--  );
--
--  if (!fs.existsSync(vsWherePath)) {
--    throw new Error(
--      'vswhere.exe not found. Install Visual Studio 2026 (or Build Tools).',
--    );
--  }
--
--  let installationRoot = '';
--  try {
--    installationRoot = execSync(
--      `${quote(vsWherePath)} -latest -products * -requires Microsoft.Component.MSBuild -property installationPath -format value`,
--      {encoding: 'utf8'},
--    )
--      .split(/\r?\n/)
--      .find(Boolean);
--  } catch (error) {
--    throw new Error(`vswhere.exe failed: ${error.message}`);
--  }
--
--  if (!installationRoot) {
--    throw new Error('No Visual Studio installation with MSBuild found');
--  }
--
--  const vsDevCmd = path.join(
--    installationRoot.trim(),
--    'Common7',
--    'Tools',
--    'VsDevCmd.bat',
--  );
--
--  if (!fs.existsSync(vsDevCmd)) {
--    throw new Error(`VsDevCmd.bat not found at ${vsDevCmd}`);
--  }
--
--  return vsDevCmd;
--}
--
--function pruneRestoreLogs(logDir, maxLogCount) {
--  const files = fs
--    .readdirSync(logDir)
--    .filter(file => file.startsWith('NuGetRestore-') && file.endsWith('.log'))
--    .sort();
--
--  while (files.length > maxLogCount) {
--    const oldest = files.shift();
--    if (oldest) {
--      fs.rmSync(path.join(logDir, oldest), {force: true});
--    }
--  }
--}
--
--function writeLogHeader(logPath, command, cwd, scriptArguments) {
--  const header = [
--    `Command line : ${command}`,
--    `Working dir  : ${cwd}`,
--    `Script args  : ${
--      scriptArguments && scriptArguments.length
--        ? scriptArguments.join(' ')
--        : '(none)'
--    }`,
--    `Timestamp    : ${new Date().toISOString()}`,
--    '',
--  ].join('\n');
--
--  fs.writeFileSync(logPath, `${header}\n`, {encoding: 'utf8'});
--}
--
--function appendProcessOutput(logPath, result) {
--  let output = '';
--
--  if (result.stdout) {
--    output += result.stdout;
--  }
--  if (result.stderr) {
--    output += result.stderr;
--  }
--
--  if (!output) {
--    return;
--  }
--
--  fs.appendFileSync(logPath, output, {encoding: 'utf8'});
--}
--
--function readLogT
-```
-
-**File**: `packages/e2e-test-app-fabric/windows/RNTesterApp-Fabric/RNTesterApp-Fabric.vcxproj` (modified, +0/-3)
-```diff
-@@ -119,9 +119,6 @@
-   <ItemGroup>
-     <Image Include="RNTesterApp-Fabric.ico" />
-     <Image Include="small.ico" />
--  </ItemGroup>
--    <ItemGroup>
--    <None Include="packages.config" />
-   </ItemGroup>
-   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-   <ImportGroup Label="ReactNativeWindowsTargets">
+@@ -174,6 +174,7 @@ struct WindowsTextInputComponentView
+   bool m_comingFromState{false};
+   int m_cDrawBlock{0};
+   bool m_needsRedraw{false};
++  bool m_redrawQueued{false};
+   bool m_drawing{false};
+   bool m_hasFocus{false};
+   bool m_clearTextOnSubmit{false};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16732** (2026-12-12): [0.85] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
-- **PR #16731** (closed): [0.81] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
-- **PR #16730** (2026-12-12): [0.81] Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
-- **PR #16728** (2026-12-12): Upgrade to V8-JSI 0.79.59 (@JunielKatarn)
-- **PR #16726** (2026-12-12): [0.81] Use native VS PackageReference support for C++ projects (#16724) (@JunielKatarn)
-- **PR #16725** (2026-12-12): [0.85] Use native VS PackageReference support for C++ projects (#16724) (@JunielKatarn)
+- **PR #16756** (2026-12-17): [0.85] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
+- **PR #16754** (closed): [0.82] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
+- **PR #16749** (2026-12-17): [0.81] Build the managed codegen tool with .NET SDK 11.0.101 and runtime 10.0.16 (@vmoroz)
+- **PR #16748** (2026-12-17): [0.81] Update npm dependencies for Component Governance alerts (@vmoroz)
+- **PR #16742** (2026-12-16): [0.81] Fix Fabric TextInput crash when composing with the Japanese IME (@anuagragith)
+- **PR #16739** (2026-12-16): Fix Fabric TextInput crash when typing with the Japanese IME over selected text (@anuagragith)
 
 ---
 
@@ -2082,25 +1922,25 @@ Co-authored-b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade to V8-JSI 0.79.59
+## X. image events for image change during image load
 
 **RULE**:
-When implementing operations in `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ddc7c72e`: Upgrade to V8-JSI 0.79.59. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `08b0ef91`: image events for image change during image load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-a8b01a23-bacd-4856-b6f4-3f858dc6d7db.json`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `change/react-native-windows-d2ccb94d-7fa9-4ad9-8fd2-72e2854b685c.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
 {
   "type": "prerelease",
-  "comment": "Upgrade to V8-JSI 0.79.59",
+  "comment": "Fix image events for image change during image load",
   "packageName": "react-native-windows",
-  "email": "julio.rocha@microsoft.com",
+  "email": "30809111+acoates-ms@users.noreply.github.com",
   "dependentChangeType": "patch"
 }
 ```
@@ -2112,4 +1952,4 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ddc7c72e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `08b0ef91` are properly handled with clean fallback behavior.
