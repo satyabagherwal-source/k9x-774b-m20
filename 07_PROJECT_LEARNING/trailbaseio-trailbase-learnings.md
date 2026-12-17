@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source**: github ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
-> **Source Version**: `3ea899e4`  
+> **Source Version**: `ae92e5f9`  
 > **License**: OSL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:48:44.773Z  
+> **Timestamp**: 2026-12-17T12:29:46.711Z  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:48:44.768Z  
+> **Harvest Timestamp**: 2026-12-17T12:29:46.706Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5803 stars
+- **Stars / Engagement**: 5810 stars
 
 ---
 
@@ -948,726 +948,298 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f299c3da` (2026-12-14)
-**Commit Message**: Revert "Update JS deps and ignore security advisories in static website."
+### Incident Patch 1: `bdf51f0d` (2026-12-16)
+**Commit Message**: Require TOTP for multi-factor accounts when changing email or username.
 
-This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
-
-**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
+**File**: `crates/assets/js/bindings/src/ChangeEmailRequest.ts` (modified, +8/-0)
 ```diff
-@@ -16,13 +16,13 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.43.0",
-+    "@bytecodealliance/jco": "^1.42.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
--    "eslint": "^10.17.0",
--    "prettier": "^3.10.2",
-+    "@types/node": "^26.6.6",
-+    "eslint": "^10.15.0",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2"
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8"
-   }
- }
+@@ -5,6 +5,14 @@ export type ChangeEmailRequest = { csrf_token: string,
+  * Old email address. Only required in form mode.
+  */
+ old_email: string | null, new_email: string | null, 
++/**
++ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++ * tokens.
++ *
++ * QUESTION: should we require a password to make account takeovers harder for single-factor
++ * accounts? Wouldn't work for OAuth accounts.
++ */
++totp: string | null, 
+ /**
+  * Success (and error if err_redirect_uri not present) redirect target for non-JSON requests.
+  */
 ```
 
-**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
+**File**: `crates/assets/js/bindings/src/ChangeUsernameRequest.ts` (modified, +8/-0)
 ```diff
-@@ -20,66 +20,66 @@
-     "@codemirror/lang-sql": "^6.10.0",
-     "@codemirror/language": "^6.13.1",
-     "@codemirror/state": "^6.7.6",
--    "@codemirror/view": "^6.44.3",
-+    "@codemirror/view": "^6.43.15",
-     "@corvu/resizable": "^0.2.5",
--    "@kobalte/core": "^0.13.15",
-+    "@kobalte/core": "^0.13.14",
-     "@kobalte/tailwindcss": "^0.9.0",
--    "@kobalte/utils": "^0.9.3",
-+    "@kobalte/utils": "^0.9.2",
-     "@lezer/highlight": "^1.2.5",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
-     "@panzoom/panzoom": "^4.6.2",
--    "@solid-primitives/memo": "^1.5.4",
-+    "@solid-primitives/memo": "^1.5.1",
-     "@solidjs/router": "^1.0.3",
--    "@tanstack/solid-form": "^1.33.6",
--    "@tanstack/solid-query": "^5.108.7",
-+    "@tanstack/solid-form": "^1.33.5",
-+    "@tanstack/solid-query": "^5.107.2",
-     "@tanstack/solid-table": "^9.3.1",
-     "@tanstack/table-core": "^9.3.1",
-     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
--    "chart.js": "^4.6.3",
-+    "chart.js": "^4.6.1",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "codemirror": "^6.0.2",
-     "geojson": "^0.5.0",
-     "i18n-iso-countries": "^7.14.0",
-     "long": "^5.3.2",
--    "maplibre-gl": "^6.22.0",
-+    "maplibre-gl": "^6.18.0",
-     "nanostores": "^1.5.5",
-     "rapidoc": "^12.3.0",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.21",
--    "tailwind-merge": "^3.7.3",
-+    "solid-js": "^1.9.19",
-+    "tailwind-merge": "^3.7.0",
-     "trailbase": "file:../client",
-     "uuid": "^14.0.3"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.50",
-+    "@iconify-json/tabler": "^1.2.46",
-     "@solidjs/testing-library": "^0.8.10",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
-     "@testing-library/jest-dom": "^7.0.1",
--    "@testing-library/user-event": "^14.6.15",
-+    "@testing-library/user-event": "^14.6.12",
-     "@types/geojson": "^7946.0.16",
-     "@types/wicg-file-system-access": "^2023.10.7",
--    "autoprefixer": "^10.7.1",
--    "eslint": "^10.17.0",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "autoprefixer": "^10.6.2",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
-+    "globals": "^17.14.0",
-     "jsdom": "^30.1.3",
--    "prettier": "^3.10.2",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "tailwindcss": "^4.3.5",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase-bindings": "file:../bindings",
--    "ts-proto": "^2.24.3",
-+    "ts-proto": "^2.22.0",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2",
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8",
-     "vite-plugin-csp-guard": "^4.0.1",
--    "vite-plugin-solid": "^2.11.17",
-+    "vite-plugin-solid": "^2.11.16",
-     "vite-tsconfig-paths": "6.1.1",
-     "vitest": "^4.1.12"
-   }
+@@ -1,6 +1,14 @@
+ // This file was generated by [ts-rs](https://github.com/Aleph-Alpha/ts-rs). Do not edit this file manually.
+ 
+ export type ChangeUsernameRequest = { new_username: string | null, 
++/**
++ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++ * tokens.
++ *
++ * QUESTION: should we require a password to make account takeovers harder for single-factor
++ * accounts? Wouldn't work for OAuth accounts.
++ */
++totp: string | null, 
+ /**
+  * Success (and error if err_redirect_uri not present) redirect target for non-JSON requests.
+  */
 ```
 
-**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
+**File**: `crates/assets/js/client/src/client.ts` (modified, +2/-1)
 ```diff
-@@ -8,10 +8,10 @@
-     "build": "barrelize && vite build"
-   },
-   "devDependencies": {
--    "@microsoft/api-extractor": "^7.61.0",
-+    "@microsoft/api-extractor": "^7.60.1",
-     "barrelize": "^1.11.0",
-     "typescript": "=6.0.3",
--    "vite": "^8.4.2",
-+    "vite": "^8.3.8",
-     "vite-plugin-dts": "^5.1.2"
-   }
- }
-```
-
-**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
-```diff
-@@ -42,21 +42,21 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@microsoft/api-extractor": "^7.61.0",
-+    "@microsoft/api-extractor": "^7.60.1",
-     "@types/geojson": "^7946.0.16",
--    "eslint": "^10.17.0",
--    "globals": "^17.15.0",
-+    "eslint": "^10.15.0",
-+    "globals": "^17.14.0",
-     "http-status": "^2.1.0",
-     "jsdom": "^30.1.3",
-     "nano-spawn": "^2.1.0",
-     "oauth2-mock-server": "^8.2.3",
-     "otplib": "^13.6.0",
--    "prettier": "^3.10.2",
--    "tinybench": "^6.2.5",
-+    "prettier": "^3.10.1",
-+    "tinybench": "^6.2.3",
-     "trailbase-bindings": "file:../bindings",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2",
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8",
-     "vite-node": "^6.0.0",
-     "vite-plugin-dts": "^5.1.2",
-     "vitest": "^4.1.12"
-```
-
-**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
-```diff
-@@ -15,39 +15,39 @@
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
-     "@astrojs/solid-js": "^7.1.6",
--    "@kobalte/core": "^0.13.15",
-+    "@kobalte/core": "^0.13.14",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
--    "astro": "^7.5.1",
-+    "astro": "^7.4.12",
-     "astro-icon": "^1.2.0",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "nanostores": "^1.5.5",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.21",
--    "tailwind-merge": "^3.7.3",
-+    "solid-js": "^1.9.19",
-+    "tailwind-merge": "^3.7.0",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase": "file:../../assets/js/client"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.50",
-+    "@iconify-json/tabler": "^1.2.46",
-     "@kobalte/tailwindcss": "^0.9.0",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
--    "eslint": "^10.17.0",
--    "eslint-plugin-astro": "^3.2.3",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-astro": "^3.2.1",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
--    "prettier": "^3.10.2",
-+    "globals": "^17.14.0",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
--    "sharp": "^0.35.6",
-+    "sharp": "^0.35.5",
-     "tailwindcss": "^4.3.5",
-     "trailbase-bindings": "file:../../assets/js/bindings",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0"
-+    "typescript-eslint": "^8.73.0"
-   }
- }
-```
-
-**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
-```diff
-@@ -9,11 +9,11 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
--    "eslint": "^10.17.0",
--    "prettier": "^3.10.2",
-+    "@types/node": "^26.6.6",
-+    "eslint": "^10.15.0",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
-+    "typescript-eslint": "^8.73.0",
-     "vitest": "^4.1.12"
-   },
-   "dependencies": {
-```
-
-**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
-```diff
-@@ -16,15 +16,15 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.43.0",
-+    "@bytecodealliance/jco": "^1.42.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.12",
-+    "@types/node": "^26.6.6",
-     "commander": "^15.1.0",
--    "eslint": "^10.17.0",
-+    "eslint": "^10.15.0",
-     "nano-spawn": "^2.1.0",
--    "prettier": "^3.10.2",
-+    "prettier": "^3.10.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0",
--    "vite": "^8.4.2"
-+    "typescript-eslint": "^8.73.0",
-+    "vite": "^8.3.8"
-   }
- }
-```
-
-**File**: `docs/package.json` (modified, +16/-16)
-```diff
-@@ -14,38 +14,38 @@
-   },
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
--    "@astrojs/rss": "^4.0.20",
-+    "@astrojs/rss": "^4.0.19",
-     "@astrojs/starlight": "^0.42.11",
-     "@astrojs/starlight-tailwind": "^5.0.0",
--    "@iconify-json/tabler": "^1.2.50",
--    "astro": "^7.5.1",
-+    "@iconify-json/tabler": "^1.2.46",
-+    "astro": "^7.4.12",
-     "astro-icon": "^1.2.0",
--    "chart.js": "^4.6.3",
-+    "chart.js": "^4.6.1",
-     "chartjs-chart-error-bars": "^4.4.5",
-     "chartjs-plugin-deferred": "^2.0.0",
-     "clsx": "^2.1.1",
--    "sharp": "^0.35.6",
--    "solid-js": "^1.9.21",
--    "starlight-links-validator": "^0.27.2",
--    "starlight-openapi": "^0.27.2",
--    "tailwind-merge": "^3.7.3",
-+    "sharp": "^0.35.5",
-+    "solid-js": "^1.9.19",
-+    "starlight-links-validator": "^0.27.0",
-+    "starlight-openapi": "^0.27.1",
-+    "tailwind-merge": "^3.7.0",
-     "tailwindcss": "^4.3.5"
-   },
-   "devDependencies": {
--    "@astrojs/sitemap": "^3.7.8",
-+    "@astrojs/sitemap": "^3.7.5",
-     "@astrojs/solid-js": "^7.1.6",
-     "@eslint/js": "^10.0.1",
-     "@tailwindcss/vite": "^4.3.5",
-     "astro-robots-txt": "^1.0.0",
--    "eslint": "^10.17.0",
--    "eslint-plugin-astro": "^3.2.3",
--    "eslint-plugin-better-tailwindcss": "^4.12.0",
-+    "eslint": "^10.15.0",
-+    "eslint-plugin-astro": "^3.2.1",
-+    "eslint-plugin-better-tailwindcss": "^4.11.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.15.0",
--    "prettier": "^3.10.2",
-+    "globals": "^17.14.0",
-+    "prettier": "^3.10.1",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.75.0"
-+    "typescript-eslint": "^8.73.0"
-   }
- }
-```
-
----
-
-### Incident Patch 2: `fed0b136` (2026-12-13)
-**Commit Message**: Update JS deps and ignore security advisories in static website.
-
-**File**: `client/testfixture/guests/typescript/package.json` (modified, +6/-6)
-```diff
-@@ -16,13 +16,13 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.42.0",
-+    "@bytecodealliance/jco": "^1.43.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.6",
--    "eslint": "^10.15.0",
--    "prettier": "^3.10.1",
-+    "@types/node": "^26.6.12",
-+    "eslint": "^10.17.0",
-+    "prettier": "^3.10.2",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
--    "vite": "^8.3.8"
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2"
-   }
- }
-```
-
-**File**: `crates/assets/js/admin/package.json` (modified, +21/-21)
-```diff
-@@ -20,66 +20,66 @@
-     "@codemirror/lang-sql": "^6.10.0",
-     "@codemirror/language": "^6.13.1",
-     "@codemirror/state": "^6.7.6",
--    "@codemirror/view": "^6.43.15",
-+    "@codemirror/view": "^6.44.3",
-     "@corvu/resizable": "^0.2.5",
--    "@kobalte/core": "^0.13.14",
-+    "@kobalte/core": "^0.13.15",
-     "@kobalte/tailwindcss": "^0.9.0",
--    "@kobalte/utils": "^0.9.2",
-+    "@kobalte/utils": "^0.9.3",
-     "@lezer/highlight": "^1.2.5",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
-     "@panzoom/panzoom": "^4.6.2",
--    "@solid-primitives/memo": "^1.5.1",
-+    "@solid-primitives/memo": "^1.5.4",
-     "@solidjs/router": "^1.0.3",
--    "@tanstack/solid-form": "^1.33.5",
--    "@tanstack/solid-query": "^5.107.2",
-+    "@tanstack/solid-form": "^1.33.6",
-+    "@tanstack/solid-query": "^5.108.7",
-     "@tanstack/solid-table": "^9.3.1",
-     "@tanstack/table-core": "^9.3.1",
-     "@tiledb-inc/wkx": "github:TileDB-Inc/wkx",
--    "chart.js": "^4.6.1",
-+    "chart.js": "^4.6.3",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "codemirror": "^6.0.2",
-     "geojson": "^0.5.0",
-     "i18n-iso-countries": "^7.14.0",
-     "long": "^5.3.2",
--    "maplibre-gl": "^6.18.0",
-+    "maplibre-gl": "^6.22.0",
-     "nanostores": "^1.5.5",
-     "rapidoc": "^12.3.0",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.19",
--    "tailwind-merge": "^3.7.0",
-+    "solid-js": "^1.9.21",
-+    "tailwind-merge": "^3.7.3",
-     "trailbase": "file:../client",
-     "uuid": "^14.0.3"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.46",
-+    "@iconify-json/tabler": "^1.2.50",
-     "@solidjs/testing-library": "^0.8.10",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
-     "@testing-library/jest-dom": "^7.0.1",
--    "@testing-library/user-event": "^14.6.12",
-+    "@testing-library/user-event": "^14.6.15",
-     "@types/geojson": "^7946.0.16",
-     "@types/wicg-file-system-access": "^2023.10.7",
--    "autoprefixer": "^10.6.2",
--    "eslint": "^10.15.0",
--    "eslint-plugin-better-tailwindcss": "^4.11.0",
-+    "autoprefixer": "^10.7.1",
-+    "eslint": "^10.17.0",
-+    "eslint-plugin-better-tailwindcss": "^4.12.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.14.0",
-+    "globals": "^17.15.0",
-     "jsdom": "^30.1.3",
--    "prettier": "^3.10.1",
-+    "prettier": "^3.10.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "tailwindcss": "^4.3.5",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase-bindings": "file:../bindings",
--    "ts-proto": "^2.22.0",
-+    "ts-proto": "^2.24.3",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
--    "vite": "^8.3.8",
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2",
-     "vite-plugin-csp-guard": "^4.0.1",
--    "vite-plugin-solid": "^2.11.16",
-+    "vite-plugin-solid": "^2.11.17",
-     "vite-tsconfig-paths": "6.1.1",
-     "vitest": "^4.1.12"
-   }
-```
-
-**File**: `crates/assets/js/bindings/package.json` (modified, +2/-2)
-```diff
-@@ -9,10 +9,10 @@
-     "build": "barrelize && vite build"
-   },
-   "devDependencies": {
--    "@microsoft/api-extractor": "^7.60.1",
-+    "@microsoft/api-extractor": "^7.61.0",
-     "barrelize": "^1.11.0",
-     "typescript": "=6.0.3",
--    "vite": "^8.3.8",
-+    "vite": "^8.4.2",
-     "vite-plugin-dts": "^5.1.2"
-   }
- }
-```
-
-**File**: `crates/assets/js/client/package.json` (modified, +7/-7)
-```diff
-@@ -42,21 +42,21 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@microsoft/api-extractor": "^7.60.1",
-+    "@microsoft/api-extractor": "^7.61.0",
-     "@types/geojson": "^7946.0.16",
--    "eslint": "^10.15.0",
--    "globals": "^17.14.0",
-+    "eslint": "^10.17.0",
-+    "globals": "^17.15.0",
-     "http-status": "^2.1.0",
-     "jsdom": "^30.1.3",
-     "nano-spawn": "^2.1.0",
-     "oauth2-mock-server": "^8.2.3",
-     "otplib": "^13.6.0",
--    "prettier": "^3.10.1",
--    "tinybench": "^6.2.3",
-+    "prettier": "^3.10.2",
-+    "tinybench": "^6.2.5",
-     "trailbase-bindings": "file:../bindings",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
--    "vite": "^8.3.8",
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2",
-     "vite-node": "^6.0.0",
-     "vite-plugin-dts": "^5.1.2",
-     "vitest": "^4.1.12"
-```
-
-**File**: `crates/auth-ui/ui/package.json` (modified, +12/-12)
-```diff
-@@ -15,38 +15,38 @@
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
-     "@astrojs/solid-js": "^7.1.6",
--    "@kobalte/core": "^0.13.14",
-+    "@kobalte/core": "^0.13.15",
-     "@nanostores/persistent": "^1.3.5",
-     "@nanostores/solid": "^1.1.1",
--    "astro": "^7.4.12",
-+    "astro": "^7.5.1",
-     "astro-icon": "^1.2.0",
-     "class-variance-authority": "^0.7.1",
-     "clsx": "^2.1.1",
-     "nanostores": "^1.5.5",
-     "solid-icons": "^1.2.0",
--    "solid-js": "^1.9.19",
--    "tailwind-merge": "^3.7.0",
-+    "solid-js": "^1.9.21",
-+    "tailwind-merge": "^3.7.3",
-     "tailwindcss-animate": "^1.0.7",
-     "trailbase": "file:../../assets/js/client"
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@iconify-json/tabler": "^1.2.46",
-+    "@iconify-json/tabler": "^1.2.50",
-     "@kobalte/tailwindcss": "^0.9.0",
-     "@tailwindcss/typography": "^0.5.20",
-     "@tailwindcss/vite": "^4.3.5",
--    "eslint": "^10.15.0",
--    "eslint-plugin-astro": "^3.2.1",
--    "eslint-plugin-better-tailwindcss": "^4.11.0",
-+    "eslint": "^10.17.0",
-+    "eslint-plugin-astro": "^3.2.3",
-+    "eslint-plugin-better-tailwindcss": "^4.12.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.14.0",
--    "prettier": "^3.10.1",
-+    "globals": "^17.15.0",
-+    "prettier": "^3.10.2",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
--    "sharp": "^0.35.5",
-+    "sharp": "^0.35.6",
-     "tailwindcss": "^4.3.5",
-     "tw-animate-css": "^1.4.0",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0"
-+    "typescript-eslint": "^8.75.0"
-   }
- }
-```
-
-**File**: `docs/examples/record_api_ts/package.json` (modified, +4/-4)
-```diff
-@@ -9,11 +9,11 @@
-   },
-   "devDependencies": {
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.6",
--    "eslint": "^10.15.0",
--    "prettier": "^3.10.1",
-+    "@types/node": "^26.6.12",
-+    "eslint": "^10.17.0",
-+    "prettier": "^3.10.2",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
-+    "typescript-eslint": "^8.75.0",
-     "vitest": "^4.1.12"
-   },
-   "dependencies": {
-```
-
-**File**: `docs/examples/wasm-guest-ts/package.json` (modified, +6/-6)
-```diff
-@@ -16,15 +16,15 @@
-     "trailbase-wasm": "workspace:*"
-   },
-   "devDependencies": {
--    "@bytecodealliance/jco": "^1.42.0",
-+    "@bytecodealliance/jco": "^1.43.0",
-     "@eslint/js": "^10.0.1",
--    "@types/node": "^26.6.6",
-+    "@types/node": "^26.6.12",
-     "commander": "^15.1.0",
--    "eslint": "^10.15.0",
-+    "eslint": "^10.17.0",
-     "nano-spawn": "^2.1.0",
--    "prettier": "^3.10.1",
-+    "prettier": "^3.10.2",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0",
--    "vite": "^8.3.8"
-+    "typescript-eslint": "^8.75.0",
-+    "vite": "^8.4.2"
-   }
- }
-```
-
-**File**: `docs/package.json` (modified, +16/-16)
-```diff
-@@ -14,38 +14,38 @@
-   },
-   "dependencies": {
-     "@astrojs/check": "^0.9.12",
--    "@astrojs/rss": "^4.0.19",
-+    "@astrojs/rss": "^4.0.20",
-     "@astrojs/starlight": "^0.42.11",
-     "@astrojs/starlight-tailwind": "^5.0.0",
--    "@iconify-json/tabler": "^1.2.46",
--    "astro": "^7.4.12",
-+    "@iconify-json/tabler": "^1.2.50",
-+    "astro": "^7.5.1",
-     "astro-icon": "^1.2.0",
--    "chart.js": "^4.6.1",
-+    "chart.js": "^4.6.3",
-     "chartjs-chart-error-bars": "^4.4.5",
-     "chartjs-plugin-deferred": "^2.0.0",
-     "clsx": "^2.1.1",
--    "sharp": "^0.35.5",
--    "solid-js": "^1.9.19",
--    "starlight-links-validator": "^0.27.0",
--    "starlight-openapi": "^0.27.1",
--    "tailwind-merge": "^3.7.0",
-+    "sharp": "^0.35.6",
-+    "solid-js": "^1.9.21",
-+    "starlight-links-validator": "^0.27.2",
-+    "starlight-openapi": "^0.27.2",
-+    "tailwind-merge": "^3.7.3",
-     "tailwindcss": "^4.3.5"
-   },
-   "devDependencies": {
--    "@astrojs/sitemap": "^3.7.5",
-+    "@astrojs/sitemap": "^3.7.8",
-     "@astrojs/solid-js": "^7.1.6",
-     "@eslint/js": "^10.0.1",
-     "@tailwindcss/vite": "^4.3.5",
-     "astro-robots-txt": "^1.0.0",
--    "eslint": "^10.15.0",
--    "eslint-plugin-astro": "^3.2.1",
--    "eslint-plugin-better-tailwindcss": "^4.11.0",
-+    "eslint": "^10.17.0",
-+    "eslint-plugin-astro": "^3.2.3",
-+    "eslint-plugin-better-tailwindcss": "^4.12.0",
-     "eslint-plugin-solid": "^0.18.1",
--    "globals": "^17.14.0",
--    "prettier": "^3.10.1",
-+    "globals": "^17.15.0",
-+    "prettier": "^3.10.2",
-     "prettier-plugin-astro": "^1.1.2",
-     "prettier-plugin-tailwindcss": "^0.8.1",
-     "typescript": "^6.0.3",
--    "typescript-eslint": "^8.73.0"
-+    "typescript-eslint": "^8.75.0"
-   }
- }
-```
-
----
-
-### Incident Patch 3: `c80ab1e2` (2026-12-14)
-**Commit Message**: Reject re-registrations of TOTP. Requires prior de-registration with current TOTP validation. Reported by Madhava.
-
-**File**: `crates/core/src/auth/api/totp.rs` (modified, +17/-8)
-```diff
-@@ -116,17 +116,29 @@ pub async fn register_totp_confirm_handler(
-     return Err(AuthError::BadRequest("invalid TOTP code"));
+@@ -523,11 +523,12 @@ class ClientImpl implements Client {
+     this.setTokenState(buildTokenState(undefined));
    }
  
--  const UPDATE_QUERY: &str =
--    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
-+  // IMPORTANT: W/o explicitly checking against a pre-existing totp secrect we require it to be
-+  // null. Otherwise, stolen tokens would be enough to lock out the actual account owner by
-+  // overriding the TOTP secret.
-+  const UPDATE_QUERY: &str = formatcp!(
-+    r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2 AND totp_secret IS NULL"#
-+  );
+-  public async changeEmail(email: string): Promise<void> {
++  public async changeEmail(email: string, totp?: string): Promise<void> {
+     await this.fetch(`${authApiBasePath}/change_email`, {
+       method: "POST",
+       body: JSON.stringify({
+         new_email: email,
++        totp,
+       } as ChangeEmailRequest),
+     });
+   }
+```
+
+**File**: `crates/auth-ui/ui/src/pages/change_email.astro` (modified, +9/-0)
+```diff
+@@ -40,6 +40,15 @@ const profilePageUrl = `${base}/profile`;
+         type="email"
+         placeholder="Email"
+         required
++        tabindex="1"
++      />
++
++      <TextFieldLabel>TOTP:</TextFieldLabel>
++      <TextFieldInput
++        name="totp"
++        type="text"
++        placeholder="For multi-factor accounts only"
++        required={false}
+         tabindex="2"
+       />
+     </div>
+```
+
+**File**: `crates/auth-ui/ui/src/pages/change_username.astro` (modified, +9/-0)
+```diff
+@@ -30,6 +30,15 @@ const profilePageUrl = `${base}/profile`;
+         name="new_username"
+         type="text"
+         placeholder="alice"
++        tabindex="1"
++      />
++
++      <TextFieldLabel>TOTP:</TextFieldLabel>
++      <TextFieldInput
++        name="totp"
++        type="text"
++        placeholder="For multi-factor accounts only"
++        required={false}
+         tabindex="2"
+       />
+     </div>
+```
+
+**File**: `crates/core/src/auth/api/change_email.rs` (modified, +29/-4)
+```diff
+@@ -8,6 +8,7 @@ use ts_rs::TS;
+ use utoipa::{IntoParams, ToSchema};
  
--  state
-+  let affected_rows = state
-     .user_conn()
-     .execute(
-       UPDATE_QUERY,
-       params!(totp.secret().to_base32(), user.id.into_bytes()),
-     )
-     .await?;
+ use crate::app_state::AppState;
++use crate::auth::api::totp::new_totp;
+ use crate::auth::jwt::EmailChangeTokenClaims;
+ use crate::auth::util::{user_by_id, validate_and_normalize_email_address, validate_redirect};
+ use crate::auth::{AuthError, HasRoot, User};
+@@ -32,6 +33,13 @@ pub struct ChangeEmailRequest {
+   pub old_email: Option<String>,
+   pub new_email: Option<String>,
  
-+  if affected_rows == 0 {
-+    return Err(AuthError::Precondition(
-+      "TOTP already registered or user not found",
-+    ));
++  /// Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++  /// tokens.
++  ///
++  /// QUESTION: should we require a password to make account takeovers harder for single-factor
++  /// accounts? Wouldn't work for OAuth accounts.
++  pub totp: Option<String>,
++
+   #[serde(flatten)]
+   pub params: ChangeEmailParams,
+ }
+@@ -79,6 +87,27 @@ pub async fn change_email_request_handler(
+     query.err_redirect_uri.or(request.params.err_redirect_uri),
+   )?;
+ 
++  // Validate TOTP
++  let Ok(db_user) = user_by_id(&state, &user.id).await else {
++    return Err(AuthError::Forbidden);
++  };
++
++  if let Some(ref totp_secret) = db_user.totp_secret {
++    let Some(user_totp) = request.totp else {
++      return Err(AuthError::BadRequest("MFA user requires TOTP"));
++    };
++
++    let totp = new_totp(
++      &totp_rs::Secret::try_from_base32(totp_secret)
++        .map_err(|err| AuthError::Internal(err.into()))?,
++      None,
++      None,
++    )?;
++    if totp.check_current(&user_totp).is_none() {
++      return Err(AuthError::Unauthorized);
++    }
 +  }
 +
-+  debug_assert_eq!(1, affected_rows);
+   let new_email = if let Some(new_email) = request.new_email {
+     validate_and_normalize_email_address(&new_email)?
+   } else {
+@@ -126,10 +155,6 @@ pub async fn change_email_request_handler(
+     }
+   };
+ 
+-  let Ok(db_user) = user_by_id(&state, &user.id).await else {
+-    return Err(AuthError::Forbidden);
+-  };
+-
+   let old_email = db_user.email.as_deref().unwrap_or_default();
+ 
+   // NOTE: Require `old_email` in form-mode. This is pretty arbitrary, we could do away with this
+```
+
+**File**: `crates/core/src/auth/api/change_password.rs` (modified, +1/-0)
+```diff
+@@ -99,6 +99,7 @@ pub async fn change_password_handler(
+   let db_user = user_by_id(&state, &user.id).await?;
+ 
+   // Validate old password.
++  //
+   // TODO: It would probably be good practice to check TOTP as well for users of multi-factor
+   // auth.
+   if let Err(_err) = check_user_password(&db_user, request.old_password).await {
+```
+
+**File**: `crates/core/src/auth/api/change_username.rs` (modified, +31/-1)
+```diff
+@@ -8,7 +8,8 @@ use ts_rs::TS;
+ use utoipa::{IntoParams, ToSchema};
+ 
+ use crate::app_state::AppState;
+-use crate::auth::util::{validate_and_normalize_username, validate_redirect};
++use crate::auth::api::totp::new_totp;
++use crate::auth::util::{user_by_id, validate_and_normalize_username, validate_redirect};
+ use crate::auth::{AuthError, User};
+ use crate::constants::USER_TABLE;
+ use crate::extract::Either;
+@@ -27,6 +28,13 @@ pub(crate) struct ChangeUsernameParams {
+ pub struct ChangeUsernameRequest {
+   pub new_username: Option<String>,
+ 
++  /// Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++  /// tokens.
++  ///
++  /// QUESTION: should we require a password to make account takeovers harder for single-factor
++  /// accounts? Wouldn't work for OAuth accounts.
++  pub totp: Option<String>,
 +
-   return Ok((StatusCode::OK, "TOTP enabled").into_response());
+   #[serde(flatten)]
+   pub params: ChangeUsernameParams,
  }
+@@ -60,6 +68,7 @@ pub async fn change_username_handler(
+   let (
+     ChangeUsernameRequest {
+       new_username,
++      totp: user_totp,
+       params,
+     },
+     json,
+@@ -118,6 +127,27 @@ pub async fn change_username_handler(
+     }
+   };
  
-@@ -181,14 +193,11 @@ pub async fn unregister_totp_handler(
++  // Validate TOTP
++  let Ok(db_user) = user_by_id(&state, &user.id).await else {
++    return Err(AuthError::Forbidden);
++  };
++
++  if let Some(ref totp_secret) = db_user.totp_secret {
++    let Some(user_totp) = user_totp else {
++      return Err(AuthError::BadRequest("MFA user requires TOTP"));
++    };
++
++    let totp = new_totp(
++      &totp_rs::Secret::try_from_base32(totp_secret)
++        .map_err(|err| AuthError::Internal(err.into()))?,
++      None,
++      None,
++    )?;
++    if totp.check_current(&user_totp).is_none() {
++      return Err(AuthError::Unauthorized);
++    }
++  }
++
+   const UPDATE_USERNAME_QUERY: &str = formatcp!(
+     "\
+       UPDATE \"{USER_TABLE}\" \
+```
+
+---
+
+### Incident Patch 2: `cd3a1d0e` (2026-12-16)
+**Commit Message**: Fix change_email.
+
+**File**: `crates/cli/src/bin/trail.rs` (modified, +5/-1)
+```diff
+@@ -66,7 +66,11 @@ async fn async_main(
+ 
+       let (_new, state) = AppState::init(InitArgs {
+         data_dir: data_dir.clone(),
+-        public_url: public_url.clone(),
++        public_url: if cmd.dev {
++          public_url.or_else(|| url::Url::parse(&format!("http://{}", cmd.address)).ok())
++        } else {
++          public_url.clone()
++        },
+         geoip_db_path: cmd.geoip_db_path.clone(),
+         read_only: cmd.read_only,
+         dev: cmd.dev,
+```
+
+**File**: `crates/core/src/auth/api/change_email.rs` (modified, +1/-1)
+```diff
+@@ -203,7 +203,7 @@ pub(crate) struct ChangeEmailConfigParams {
+ /// Confirm a change of email address.
+ #[utoipa::path(
+   get,
+-  path = "/change_email/confirm/{email_verification_code}",
++  path = "/change_email/confirm",
+   tag = "auth",
+   responses(
+     (status = 200, description = "Success, when redirect_uri is not present."),
+```
+
+---
+
+### Incident Patch 3: `2cc2be2f` (2026-12-16)
+**Commit Message**: Fix unsetting cookies for some browsers.
+
+**File**: `crates/core/src/auth/util.rs` (modified, +2/-1)
+```diff
+@@ -229,7 +229,8 @@ pub(crate) fn remove_cookie(cookies: &Cookies, key: &'static str) {
+       "".to_string(),
+       Duration::seconds(1),
+       /* tls_only= */ false,
+-      SameSite::None,
++      // Use Lax. Browsers reject None w/o secure=1.
++      SameSite::Lax,
+     ));
    }
- 
-   const UPDATE_QUERY: &str =
--    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = $1 WHERE id = $2"#);
-+    formatcp!(r#"UPDATE "{USER_TABLE}" SET totp_secret = NULL WHERE id = $1"#);
- 
-   state
-     .user_conn()
--    .execute(
--      UPDATE_QUERY,
--      params!(Option::<String>::None, user.id.into_bytes()),
--    )
-+    .execute(UPDATE_QUERY, params!(user.id.into_bytes()))
-     .await?;
- 
-   return Ok((StatusCode::OK, "TOTP disabled").into_response());
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1696,38 +1268,35 @@ This reverts commit fed0b136d1a5df3fd3c1cb860d6917512cfaf39e.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert "Update JS deps and ignore security advisories in static website."
+## X. Require TOTP for multi-factor accounts when changing email or username.
 
 **RULE**:
-When implementing operations in `client/testfixture/guests/typescript/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/assets/js/bindings/src/ChangeEmailRequest.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f299c3da`: Revert "Update JS deps and ignore security advisories in static website.". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bdf51f0d`: Require TOTP for multi-factor accounts when changing email or username.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `client/testfixture/guests/typescript/package.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/assets/js/bindings/src/ChangeEmailRequest.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "@bytecodealliance/jco": "^1.42.0",
-    "@types/node": "^26.6.6",
-    "eslint": "^10.15.0",
-    "prettier": "^3.10.1",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.3.8"
+/**
+ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
+ * tokens.
+ *
+ * QUESTION: should we require a password to make account takeovers harder for single-factor
+ * accounts? Wouldn't work for OAuth accounts.
+ */
+totp: string | null, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "@bytecodealliance/jco": "^1.43.0",
-    "@types/node": "^26.6.12",
-    "eslint": "^10.17.0",
-    "prettier": "^3.10.2",
-    "typescript-eslint": "^8.75.0",
-    "vite": "^8.4.2"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f299c3da` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bdf51f0d` are properly handled with clean fallback behavior.

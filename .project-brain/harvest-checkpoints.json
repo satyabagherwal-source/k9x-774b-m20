@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T12:17:30.782Z",
+  "last_updated": "2026-12-17T12:29:48.367Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6156,14 +6156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trailbaseio-trailbase",
-      "content_hash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
-      "verified_at": "2026-12-15T00:48:46.611Z",
+      "content_hash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
+      "verified_at": "2026-12-17T12:29:48.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:48:46.611Z"
+      "last_updated": "2026-12-17T12:29:48.366Z"
     },
     "tremorlabs/tremor-npm": {
       "repository": "tremorlabs/tremor-npm",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "fc435b618404b472ea633e444f514debe5c9a04374d21ee6072abd28083c26fb",
-      "verified_at": "2026-12-16T07:58:29.270Z",
+      "content_hash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
+      "verified_at": "2026-12-17T12:29:44.347Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:58:29.270Z"
+      "last_updated": "2026-12-17T12:29:44.347Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",
@@ -10446,14 +10446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-onejs-one",
-      "content_hash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
-      "verified_at": "2026-12-14T04:37:35.113Z",
+      "content_hash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
+      "verified_at": "2026-12-17T12:29:40.776Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:37:35.113Z"
+      "last_updated": "2026-12-17T12:29:40.776Z"
     },
     "influxdata/influxdb": {
       "repository": "influxdata/influxdb",
@@ -11211,14 +11211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-of-empires-agent-of-empires",
-      "content_hash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
-      "verified_at": "2026-12-15T22:41:43.428Z",
+      "content_hash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
+      "verified_at": "2026-12-17T12:29:35.569Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T22:41:43.428Z"
+      "last_updated": "2026-12-17T12:29:35.569Z"
     },
     "NativeScript/NativeScript": {
       "repository": "NativeScript/NativeScript",
@@ -19296,14 +19296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sensenova-sensenova-loop-9b",
-      "content_hash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
-      "verified_at": "2026-12-09T06:03:25.654Z",
+      "content_hash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
+      "verified_at": "2026-12-17T12:29:32.230Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:03:25.654Z"
+      "last_updated": "2026-12-17T12:29:32.230Z"
     },
     "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored": {
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",

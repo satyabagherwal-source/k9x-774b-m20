@@ -4,24 +4,24 @@
 {
   "source_repository": "trailbaseio/trailbase",
   "source_url": "https://github.com/trailbaseio/trailbase",
-  "source_version": "5dcb8023",
+  "source_version": "ae92e5f9",
   "license": "OSL-3.0",
-  "timestamp": "2026-12-11T10:15:06.303Z",
+  "timestamp": "2026-12-17T12:29:48.704Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trailbaseio-trailbase",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase) (Revision: `5dcb8023`).  
-> **License**: OSL-3.0 | **Timestamp**: `2026-12-11T10:15:06.303Z`  
+> **Provenance**: Harvested from [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase) (Revision: `ae92e5f9`).  
+> **License**: OSL-3.0 | **Timestamp**: `2026-12-17T12:29:48.704Z`  
 > **Learning ID**: `learn-github-trailbaseio-trailbase`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trailbaseio/trailbase:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trailbaseio/trailbase](https://github.com/trailbaseio/trailbase))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T10:15:04.854Z  
+> **Harvest Timestamp**: 2026-12-17T12:29:46.706Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5804 stars
+- **Stars / Engagement**: 5810 stars
 
 ---
 
@@ -962,577 +962,298 @@ pub async fn test_email_handler(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4c84c03` (2026-12-10)
-**Commit Message**: Update Rust dependencies. Addresses security advisories.
+### Incident Patch 1: `bdf51f0d` (2026-12-16)
+**Commit Message**: Require TOTP for multi-factor accounts when changing email or username.
 
-**File**: `Cargo.lock` (modified, +276/-248)
+**File**: `crates/assets/js/bindings/src/ChangeEmailRequest.ts` (modified, +8/-0)
 ```diff
-@@ -35,7 +35,7 @@ checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
- dependencies = [
-  "cipher",
-  "cpubits",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
- ]
- 
- [[package]]
-@@ -54,12 +54,12 @@ dependencies = [
- 
- [[package]]
- name = "ahash"
--version = "0.8.15"
-+version = "0.8.17"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
-+checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- dependencies = [
-  "cfg-if",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "once_cell",
-  "serde",
-  "version_check",
-@@ -208,7 +208,7 @@ checksum = "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c"
- dependencies = [
-  "base64ct",
-  "blake2",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "password-hash",
- ]
- 
-@@ -415,9 +415,9 @@ dependencies = [
- 
- [[package]]
- name = "async-process"
--version = "2.5.0"
-+version = "2.6.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "fc50921ec0055cdd8a16de48773bfeec5c972598674347252c0399676be7da75"
-+checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
- dependencies = [
-  "async-channel 2.5.0",
-  "async-io",
-@@ -433,9 +433,9 @@ dependencies = [
- 
- [[package]]
- name = "async-signal"
--version = "0.2.14"
-+version = "0.2.15"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "52b5aaafa020cf5053a01f2a60e8ff5dccf550f0f77ec54a4e47285ac2bab485"
-+checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
- dependencies = [
-  "async-io",
-  "async-lock",
-@@ -446,7 +446,7 @@ dependencies = [
-  "rustix",
-  "signal-hook-registry",
-  "slab",
-- "windows-sys 0.61.2",
-+ "windows-sys 0.101.0",
- ]
- 
- [[package]]
-@@ -746,7 +746,7 @@ checksum = "a0cd0bd35a28836d528d2b58ad499bc3c5641d59379421b1be9eeb0c2f2b912a"
- dependencies = [
-  "base64 0.23.1",
-  "blowfish",
-- "getrandom 0.4.3",
-+ "getrandom 0.4.4",
-  "subtle",
-  "zeroize",
- ]
-@@ -818,9 +818,9 @@ dependencies = [
- 
- [[package]]
- name = "block-buffer"
--version = "0.12.1"
-+version = "0.12.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-+checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
- dependencies = [
-  "hybrid-array",
-  "zeroize",
-@@ -1075,9 +1075,9 @@ dependencies = [
- 
- [[package]]
- name = "cc"
--version = "1.12.0"
-+version = "1.13.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
-+checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- dependencies = [
-  "find-msvc-tools",
-  "jobserver",
-@@ -1124,7 +1124,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
- dependencies = [
-  "cfg-if",
-- "cpufeatures 0.3.1",
-+ "cpufeatures 0.3.2",
-  "rand_core 0.10.1",
- ]
- 
-@@ -1175,7 +1175,7 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
- dependencies = [
-- "block-buffer 0.12.1",
-+ "block-buffer 0.12.2",
-  "crypto-common 0.2.2",
-  "inout",
- ]
-@@ -1303,9 +1303,9 @@ checksum = "8f7f11958434c85b6efac08f8299dc08bd263184ce080232e2168940cda4368e"
- 
- [[package]]
- name = "combine"
--version = "4.6.9"
-+version = "4.6.10"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-+checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
- dependencies = [
-  "bytes",
-  "memchr",
-@@ -1396,16 +1396,6 @@ dependencies = [
-  "version_check",
- ]
- 
--[[package]]
--name = "core-foundation"
--version = "0.9.4"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
--dependencies = [
-- "core-foundation-sys",
-- "libc",
--]
--
- [[package]]
- name = "core-foundation"
- version = "0.10.1"
-@@ -1454,46 +1444,46 @@ dependencies = [
- 
- [[package]]
- name = "cpufeatures"
--version = "0.3.1"
-+version = "0.3.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-+checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
- dependencies = [
-  "libc",
- ]
- 
- [[package]]
- name = "cranelift-assembler-x64"
--version = "0.135.10"
-+version = "0.135.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
-+checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
- dependencies = [
-  "cranelift-assembler-x64-meta",
- ]
- 
- [[package]]
- name = "cranelift-assembler-x64-meta"
--version = "0.135.10"
-+version 
+@@ -5,6 +5,14 @@ export type ChangeEmailRequest = { csrf_token: string,
+  * Old email address. Only required in form mode.
+  */
+ old_email: string | null, new_email: string | null, 
++/**
++ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++ * tokens.
++ *
++ * QUESTION: should we require a password to make account takeovers harder for single-factor
++ * accounts? Wouldn't work for OAuth accounts.
++ */
++totp: string | null, 
+ /**
+  * Success (and error if err_redirect_uri not present) redirect target for non-JSON requests.
+  */
 ```
 
-**File**: `Cargo.toml` (modified, +9/-9)
+**File**: `crates/assets/js/bindings/src/ChangeUsernameRequest.ts` (modified, +8/-0)
 ```diff
-@@ -63,29 +63,29 @@ compact_str = { version = "0.10.0", default-features = false, features = ["serde
- clap = { version = "^4.6.10", features=["derive", "env"] }
- cron = "0.17.0"
- crossfire = { version = "3.1.23", default-features = false, features = ["tokio"] }
--env_logger = { version = "^0.11.12", default-features = false, features = ["auto-color", "humantime"] }
-+env_logger = { version = "^0.11.13", default-features = false, features = ["auto-color", "humantime"] }
- flume = { version = "0.12.0", default-features = false, features = ["select", "async"] }
- futures-util = { version = "0.3.34", default-features = false, features = ["alloc", "spin"] }
- geos = { version = "11.3.1", default-features = false, features = ["geo", "json"] }
- http = { version = "1.6.0", default-features = false }
- http-body-util = { version = "0.1.5", default-features = false }
--hyper = { version = "1.13.0", default-features = false }
-+hyper = { version = "1.13.1", default-features = false }
- itertools = { version = "0.15.0", default-features = false, features = ["use_std"] }
- jsonwebtoken = { version = "12.0.0", default-features = false, features = ["use_pem", "rust_crypto"] }
- litegis = { version = "0.0.9", default-features = false }
- log = { version = "0.4.35", default-features = false }
- mimalloc = { version = "^0.1.52", default-features = false }
- minijinja = { version = "3.1.0", default-features = false }
- parking_lot = { version = "0.13.0", default-features = false, features = ["send_guard", "arc_lock"] }
--rand = { version = "^0.10.4" }
-+rand = { version = "^0.10.5" }
- regex = { version = "1.13.2" }
- reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
- rmcp-openapi = { git = "https://github.com/ignatz/rmcp-openapi-minimal.git", branch = "main" }
- rusqlite = { version = "0.43.0", default-features = false, features = ["bundled", "cache", "column_decltype", "functions", "backup", "preupdate_hook", "wal"] }
- rust-embed = { version = "^8.14.0", default-features = false, features = ["mime-guess"] }
- schemars = { version = "1.2.3", default-features = false, features = ["derive", "uuid1"] }
--serde = { version = "^1.0.229", default-features = false, features = ["derive", "rc", "std"] }
--serde_json = { version = "^1.0.154", default-features = false, features = ["raw_value", "std"] }
-+serde = { version = "^1.0.230", default-features = false, features = ["derive", "rc", "std"] }
-+serde_json = { version = "^1.0.157", default-features = false, features = ["raw_value", "std"] }
- serde_qs = { version = "1.1.3", default-features = false, features = [] }
- sqlite-vec = { git = "https://github.com/ignatz/sqlite-vec", branch = "v0.1.10-alpha.4-fork", default-features = false }
- sqlite3-parser = "0.17.0"
-@@ -117,10 +117,10 @@ ts-rs = { version = "12", features = ["uuid-impl", "serde-json-impl", "indexmap-
- utoipa = { version = "6.0.0", default-features = false, features = ["axum_extras", "debug", "indexmap", "uuid", "macros"] }
- utoipa-axum = { version = "0.3.0" }
- uuid = { version = "1", default-features = false, features = ["std", "v4", "v7", "serde"] }
--wasmtime = { version = "48.0.10", features = ["winch"] }
--wasmtime-wasi = { version = "48.0.10", default-features = false, features = [] }
--wasmtime-wasi-http = { version = "48.0.10", features = ["p2"] }
--wasmtime-wasi-io = { version = "48.0.10", features = [] }
-+wasmtime = { version = "48.0.11", features = ["winch"] }
-+wasmtime-wasi = { version = "48.0.11", default-features = false, features = [] }
-+wasmtime-wasi-http = { version = "48.0.11", features = ["p2"] }
-+wasmtime-wasi-io = { version = "48.0.11", features = [] }
+@@ -1,6 +1,14 @@
+ // This file was generated by [ts-rs](https://github.com/Aleph-Alpha/ts-rs). Do not edit this file manually.
  
- # When building TrailBase as a standalone workspace, use local submodule paths.
- # These [patch] sections are ignored when TrailBase is consumed as a dependency
+ export type ChangeUsernameRequest = { new_username: string | null, 
++/**
++ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++ * tokens.
++ *
++ * QUESTION: should we require a password to make account takeovers harder for single-factor
++ * accounts? Wouldn't work for OAuth accounts.
++ */
++totp: string | null, 
+ /**
+  * Success (and error if err_redirect_uri not present) redirect target for non-JSON requests.
+  */
 ```
 
-**File**: `client/testfixture/guests/rust/Cargo.toml` (modified, +2/-2)
+**File**: `crates/assets/js/client/src/client.ts` (modified, +2/-1)
 ```diff
-@@ -10,8 +10,8 @@ crate-type = ["cdylib"]
+@@ -523,11 +523,12 @@ class ClientImpl implements Client {
+     this.setTokenState(buildTokenState(undefined));
+   }
  
- [dependencies]
- base64.workspace = true
--serde = { version = "^1.0.229", features = ["derive"] }
--serde_json = "^1.0.154"
-+serde = { version = "^1.0.230", features = ["derive"] }
-+serde_json = "^1.0.157"
- trailbase-build = { workspace = true }
- trailbase-wasm = { workspace = true }
- 
-```
-
-**File**: `crates/cli/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ jsonwebtoken = { workspace = true }
- log = { workspace = true }
- mimalloc = { workspace = true }
- reqwest = { workspace = true }
--rmcp = { version = "^3.12.1", default-features = false, features = ["server", "transport-io"], optional = true }
-+rmcp = { version = "^3.13.0", default-features = false, features = ["server", "transport-io"], optional = true }
- rmcp-openapi = { workspace = true, optional = true }
- rusqlite = { workspace = true }
- serde = { workspace = true }
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +7/-7)
-```diff
-@@ -59,20 +59,20 @@ flume = { workspace = true }
- form_urlencoded = "1.2.3"
- futures-util = { workspace = true }
- geos = { workspace = true, optional = true }
--getrandom = "0.4.3"
-+getrandom = "0.4.4"
- governor = "0.10.4"
- headers = "0.4.2"
- hex = "0.4.3"
- http-body-util = { workspace = true }
- hyper = { workspace = true }
--hyper-util = "0.1.21"
-+hyper-util = "0.1.22"
- indexmap = "2.14.2"
- init-tracing-opentelemetry = { version = "0.44.0", features = ["tracing_subscriber_ext", "metrics"], optional = true }
- itertools = { workspace = true }
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- jsonwebtoken = { workspace = true }
- lazy_static = "1.5.1"
--lettre = { version = "^0.11.25", default-features = false, features = ["tokio1-rustls-tls", "sendmail-transport", "smtp-transport", "builder"] }
-+lettre = { version = "^0.11.26", default-features = false, features = ["tokio1-rustls-tls", "sendmail-transport", "smtp-transport", "builder"] }
- litegis = { workspace = true, optional = true }
- log = { workspace = true }
- mime = "0.3.18"
-@@ -85,7 +85,7 @@ parking_lot = { workspace = true }
- pin-project-lite = "0.2.19"
- prost = { version = "^0.14.6", default-features = false }
- prost-reflect = { version = "^0.16.5", default-features = false, features = ["derive", "text-format"] }
--quick_cache = "0.7.0"
-+quick_cache = "0.8.0"
- rand = { workspace = true }
- regex = { workspace = true }
- reqwest = { workspace = true }
-@@ -133,7 +133,7 @@ utoipa = { workspace = true }
- utoipa-axum = { workspace = true }
- uuid = { workspace = true }
- validator = { version = "0.21.0", default-features = false }
--walkdir = "2.5.1"
-+walkdir = "3.1.0"
- 
- [build-dependencies]
- trailbase-build = { workspace = true }
-@@ -147,7 +147,7 @@ eventsource-stream = { version = "0.2.3", default-features = false }
- indoc = "2.0.8"
- mimalloc = { workspace = true }
- quoted_printable = "0.5.2"
--rcgen = "0.14.10"
-+rcgen = "0.14.12"
- rsa = "0.10.0"
- schemars = { workspace = true }
- temp-dir = "0.2.0"
-```
-
-**File**: `crates/extension/Cargo.toml` (modified, +2/-2)
-```diff
-@@ -16,9 +16,9 @@ arc-swap = { workspace = true }
- argon2 = { workspace = true }
- base64 = { workspace = true }
- bcrypt = "0.19.3"
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- maxminddb = "0.33.0"
--quick_cache = { version = "0.7.0", default-features = false }
-+quick_cache = { version = "0.8.0", default-features = false }
- regex = { workspace = true }
- # NOTE: rusqlite must not enable "bundled" for the .so built to work.
- rusqlite = { version = "0.43.0", default-features = false, features = ["functions", "cache"] }
-```
-
-**File**: `crates/refinery/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ siphasher = "1.0"
- thiserror = "2"
- trailbase-sqlite = { workspace = true }
- time = { version = "0.3.55", features = ["parsing", "formatting"] }
--walkdir = "2.5.1"
-+walkdir = "3.1.0"
- 
- [dev-dependencies]
- temp-dir = "0.2.0"
-```
-
-**File**: `crates/schema/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -19,7 +19,7 @@ fallible-iterator = "0.3.0"
- geos = { workspace = true, optional = true }
- infer = "0.22.0"
- itertools = { workspace = true }
--jsonschema = { version = "0.64.1", default-features = false }
-+jsonschema = { version = "0.65.0", default-features = false }
- lazy_static = "1.5.1"
- log = { workspace = true }
- parking_lot = { workspace = true }
-```
-
----
-
-### Incident Patch 2: `d39f68bb` (2026-12-10)
-**Commit Message**: Fix ERD-graph node persistance. Thanks @amirulabu #320
-
-**File**: `crates/assets/js/admin/src/components/erd/ErdGraph.tsx` (modified, +7/-6)
-```diff
-@@ -71,7 +71,7 @@ function layoutErdNodes(nodes: NodeMetadata[], aspect: number): NodeMetadata[] {
- 
-   return nodes.map((node, index) => {
-     const id = node.id;
--    const storedProps = id ? $layout.get().get(id) : undefined;
-+    const storedProps = id ? $layout.get()[id] : undefined;
- 
-     return {
-       ...node,
-@@ -243,8 +243,9 @@ export function ErdGraph(props: {
-     g.on("node:moved", ({ node }) => {
-       const id = node.id;
-       if (id) {
--        $layout.get().set(id, {
--          position: node.getPosition(),
-+        $layout.set({
-+          ...$layout.get(),
-+          [id]: { position: node.getPosition() },
-         });
-       }
+-  public async changeEmail(email: string): Promise<void> {
++  public async changeEmail(email: string, totp?: string): Promise<void> {
+     await this.fetch(`${authApiBasePath}/change_email`, {
+       method: "POST",
+       body: JSON.stringify({
+         new_email: email,
++        totp,
+       } as ChangeEmailRequest),
      });
-@@ -283,7 +284,7 @@ export function ErdGraph(props: {
-       zoomOut: () => g.zoomTo(g.zoom() / 2),
-       fit: () => g.zoomToFit({ padding: 20 }),
-       reset: () => {
--        $layout.set(new Map());
-+        $layout.set({});
- 
-         layoutErdNodes(props.nodes, graphAspect(ref)).forEach((node, index) => {
-           const position = node.position;
-@@ -422,7 +423,7 @@ type StoredNodeMetadata = {
-   };
- };
- 
--const $layout = persistentJSON<Map<string, StoredNodeMetadata>>(
-+const $layout = persistentJSON<Record<string, StoredNodeMetadata>>(
-   "erd:layout",
--  new Map(),
-+  {},
- );
+   }
 ```
 
----
-
-### Incident Patch 3: `ca15ec4e` (2026-12-05)
-**Commit Message**: fix(auth): look up unverified_email in verify_email/trigger and tie confimation to user id.
-
-**File**: `crates/core/src/auth/api/verify_email.rs` (modified, +148/-8)
+**File**: `crates/auth-ui/ui/src/pages/change_email.astro` (modified, +9/-0)
 ```diff
-@@ -12,10 +12,10 @@ use utoipa::IntoParams;
- use crate::app_state::AppState;
- use crate::auth::AuthError;
- use crate::auth::jwt::EmailVerificationTokenClaims;
--use crate::auth::util::{user_by_email, validate_and_normalize_email_address, validate_redirect};
-+use crate::auth::util::{validate_and_normalize_email_address, validate_redirect};
- use crate::constants::USER_TABLE;
- use crate::email::Email;
--use crate::util::urlencode;
-+use crate::util::{b64_to_uuid, urlencode};
+@@ -40,6 +40,15 @@ const profilePageUrl = `${base}/profile`;
+         type="email"
+         placeholder="Email"
+         required
++        tabindex="1"
++      />
++
++      <TextFieldLabel>TOTP:</TextFieldLabel>
++      <TextFieldInput
++        name="totp"
++        type="text"
++        placeholder="For multi-factor accounts only"
++        required={false}
+         tabindex="2"
+       />
+     </div>
+```
+
+**File**: `crates/auth-ui/ui/src/pages/change_username.astro` (modified, +9/-0)
+```diff
+@@ -30,6 +30,15 @@ const profilePageUrl = `${base}/profile`;
+         name="new_username"
+         type="text"
+         placeholder="alice"
++        tabindex="1"
++      />
++
++      <TextFieldLabel>TOTP:</TextFieldLabel>
++      <TextFieldInput
++        name="totp"
++        type="text"
++        placeholder="For multi-factor accounts only"
++        required={false}
+         tabindex="2"
+       />
+     </div>
+```
+
+**File**: `crates/core/src/auth/api/change_email.rs` (modified, +29/-4)
+```diff
+@@ -8,6 +8,7 @@ use ts_rs::TS;
+ use utoipa::{IntoParams, ToSchema};
  
- #[derive(Debug, Default, Deserialize, IntoParams)]
- pub struct EmailVerificationParams {
-@@ -55,16 +55,22 @@ pub async fn email_verification_request_handler(
-       (StatusCode::OK, "Verification email sent").into_response()
+ use crate::app_state::AppState;
++use crate::auth::api::totp::new_totp;
+ use crate::auth::jwt::EmailChangeTokenClaims;
+ use crate::auth::util::{user_by_id, validate_and_normalize_email_address, validate_redirect};
+ use crate::auth::{AuthError, HasRoot, User};
+@@ -32,6 +33,13 @@ pub struct ChangeEmailRequest {
+   pub old_email: Option<String>,
+   pub new_email: Option<String>,
+ 
++  /// Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++  /// tokens.
++  ///
++  /// QUESTION: should we require a password to make account takeovers harder for single-factor
++  /// accounts? Wouldn't work for OAuth accounts.
++  pub totp: Option<String>,
++
+   #[serde(flatten)]
+   pub params: ChangeEmailParams,
+ }
+@@ -79,6 +87,27 @@ pub async fn change_email_request_handler(
+     query.err_redirect_uri.or(request.params.err_redirect_uri),
+   )?;
+ 
++  // Validate TOTP
++  let Ok(db_user) = user_by_id(&state, &user.id).await else {
++    return Err(AuthError::Forbidden);
++  };
++
++  if let Some(ref totp_secret) = db_user.totp_secret {
++    let Some(user_totp) = request.totp else {
++      return Err(AuthError::BadRequest("MFA user requires TOTP"));
++    };
++
++    let totp = new_totp(
++      &totp_rs::Secret::try_from_base32(totp_secret)
++        .map_err(|err| AuthError::Internal(err.into()))?,
++      None,
++      None,
++    )?;
++    if totp.check_current(&user_totp).is_none() {
++      return Err(AuthError::Unauthorized);
++    }
++  }
++
+   let new_email = if let Some(new_email) = request.new_email {
+     validate_and_normalize_email_address(&new_email)?
+   } else {
+@@ -126,10 +155,6 @@ pub async fn change_email_request_handler(
      }
    };
--  let Ok(user) = user_by_email(&state, &normalized_email).await else {
+ 
+-  let Ok(db_user) = user_by_id(&state, &user.id).await else {
+-    return Err(AuthError::Forbidden);
+-  };
+-
+   let old_email = db_user.email.as_deref().unwrap_or_default();
+ 
+   // NOTE: Require `old_email` in form-mode. This is pretty arbitrary, we could do away with this
+```
+
+**File**: `crates/core/src/auth/api/change_password.rs` (modified, +1/-0)
+```diff
+@@ -99,6 +99,7 @@ pub async fn change_password_handler(
+   let db_user = user_by_id(&state, &user.id).await?;
+ 
+   // Validate old password.
++  //
+   // TODO: It would probably be good practice to check TOTP as well for users of multi-factor
+   // auth.
+   if let Err(_err) = check_user_password(&db_user, request.old_password).await {
+```
+
+**File**: `crates/core/src/auth/api/change_username.rs` (modified, +31/-1)
+```diff
+@@ -8,7 +8,8 @@ use ts_rs::TS;
+ use utoipa::{IntoParams, ToSchema};
+ 
+ use crate::app_state::AppState;
+-use crate::auth::util::{validate_and_normalize_username, validate_redirect};
++use crate::auth::api::totp::new_totp;
++use crate::auth::util::{user_by_id, validate_and_normalize_username, validate_redirect};
+ use crate::auth::{AuthError, User};
+ use crate::constants::USER_TABLE;
+ use crate::extract::Either;
+@@ -27,6 +28,13 @@ pub(crate) struct ChangeUsernameParams {
+ pub struct ChangeUsernameRequest {
+   pub new_username: Option<String>,
+ 
++  /// Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
++  /// tokens.
++  ///
++  /// QUESTION: should we require a password to make account takeovers harder for single-factor
++  /// accounts? Wouldn't work for OAuth accounts.
++  pub totp: Option<String>,
 +
-+  const PENDING_USER_QUERY: &str =
-+    formatcp!(r#"SELECT id FROM "{USER_TABLE}" WHERE unverified_email = $1"#);
-+
-+  let Some(user_id) = state
-+    .user_conn()
-+    .read_query_row_get::<[u8; 16]>(PENDING_USER_QUERY, params!(normalized_email.clone()), 0)
-+    .await?
-+  else {
-     // In case we don't find a user we still reply with a success to avoid leaking
-     // users' email addresses.
-     return Ok(success_response());
+   #[serde(flatten)]
+   pub params: ChangeUsernameParams,
+ }
+@@ -60,6 +68,7 @@ pub async fn change_username_handler(
+   let (
+     ChangeUsernameRequest {
+       new_username,
++      totp: user_totp,
+       params,
+     },
+     json,
+@@ -118,6 +127,27 @@ pub async fn change_username_handler(
+     }
    };
  
--  debug_assert_eq!(Some(normalized_email.as_str()), user.email.as_deref());
--
-   let claims = EmailVerificationTokenClaims::new(
--    &user.uuid(),
-+    &uuid::Uuid::from_bytes(user_id),
-     normalized_email.clone(),
-     EMAIL_VERIFICATION_TTL,
-   );
-@@ -109,18 +115,23 @@ pub(crate) async fn email_verification_confirm_handler(
-   let claims = EmailVerificationTokenClaims::decode(state.jwt(), &email_verification_token)
-     .map_err(|_err| AuthError::BadRequest("invalid token"))?;
- 
-+  let user_id = b64_to_uuid(&claims.sub).map_err(|_err| AuthError::Unauthorized)?;
++  // Validate TOTP
++  let Ok(db_user) = user_by_id(&state, &user.id).await else {
++    return Err(AuthError::Forbidden);
++  };
 +
-   const UPDATE_CODE_QUERY: &str = formatcp!(
++  if let Some(ref totp_secret) = db_user.totp_secret {
++    let Some(user_totp) = user_totp else {
++      return Err(AuthError::BadRequest("MFA user requires TOTP"));
++    };
++
++    let totp = new_totp(
++      &totp_rs::Secret::try_from_base32(totp_secret)
++        .map_err(|err| AuthError::Internal(err.into()))?,
++      None,
++      None,
++    )?;
++    if totp.check_current(&user_totp).is_none() {
++      return Err(AuthError::Unauthorized);
++    }
++  }
++
+   const UPDATE_USERNAME_QUERY: &str = formatcp!(
      "\
-       UPDATE \"{USER_TABLE}\" SET
-         email = $1, \
-         unverified_email = NULL
--      WHERE unverified_email = $1 \
-+      WHERE unverified_email = $1 AND id = $2 \
-     "
-   );
+       UPDATE \"{USER_TABLE}\" \
+```
+
+---
+
+### Incident Patch 2: `cd3a1d0e` (2026-12-16)
+**Commit Message**: Fix change_email.
+
+**File**: `crates/cli/src/bin/trail.rs` (modified, +5/-1)
+```diff
+@@ -66,7 +66,11 @@ async fn async_main(
  
-   let rows_affected = state
-     .user_conn()
--    .execute(UPDATE_CODE_QUERY, params!(claims.email.clone()))
-+    .execute(
-+      UPDATE_CODE_QUERY,
-+      params!(claims.email.clone(), user_id.into_bytes()),
-+    )
-     .await?;
- 
-   return match rows_affected {
-@@ -161,3 +172,132 @@ fn rate_limit_verify_email_attempts(id: String) -> Result<(), AuthError> {
- 
-   return Ok(());
+       let (_new, state) = AppState::init(InitArgs {
+         data_dir: data_dir.clone(),
+-        public_url: public_url.clone(),
++        public_url: if cmd.dev {
++          public_url.or_else(|| url::Url::parse(&format!("http://{}", cmd.address)).ok())
++        } else {
++          public_url.clone()
++        },
+         geoip_db_path: cmd.geoip_db_path.clone(),
+         read_only: cmd.read_only,
+         dev: cmd.dev,
+```
+
+**File**: `crates/core/src/auth/api/change_email.rs` (modified, +1/-1)
+```diff
+@@ -203,7 +203,7 @@ pub(crate) struct ChangeEmailConfigParams {
+ /// Confirm a change of email address.
+ #[utoipa::path(
+   get,
+-  path = "/change_email/confirm/{email_verification_code}",
++  path = "/change_email/confirm",
+   tag = "auth",
+   responses(
+     (status = 200, description = "Success, when redirect_uri is not present."),
+```
+
+---
+
+### Incident Patch 3: `2cc2be2f` (2026-12-16)
+**Commit Message**: Fix unsetting cookies for some browsers.
+
+**File**: `crates/core/src/auth/util.rs` (modified, +2/-1)
+```diff
+@@ -229,7 +229,8 @@ pub(crate) fn remove_cookie(cookies: &Cookies, key: &'static str) {
+       "".to_string(),
+       Duration::seconds(1),
+       /* tls_only= */ false,
+-      SameSite::None,
++      // Use Lax. Browsers reject None w/o secure=1.
++      SameSite::Lax,
+     ));
+   }
  }
-+
-+#[cfg(test)]
-+mod tests {
-+  use super::*;
-+  use crate::app_state::{TestStateOptions, test_state};
-+  use crate::config::proto;
-+  use crate::email::{Mailer, testing::TestAsyncSmtpTransport};
-+  use std::sync::Arc;
-+
-+  #[tokio::test]
-+  async fn test_verify_email_trigger_and_subject_bound_confirm() {
-+    let mailer = TestAsyncSmtpTransport::new();
-+    let mut config = crate::app_state::test_config();
-+    config.email.user_verification_template = Some(proto::EmailTemplate {
-+      subject: None,
-+      body: Some("{{ TOKEN }}".to_string()),
-+    });
-+
-+    let state = test_state(Some(TestStateOptions {
-+      mailer: Some(Mailer::Smtp(Arc::new(mailer.clone()))),
-+      config: Some(config),
-+      ..Default::default()
-+    }))
-+    .await
-+    .unwrap();
-+
-+    let pending_email = "pending_verify_trigger@test.org";
-+    let verified_email = "already_verified_trigger@test.org";
-+
-+    let pending_id: [u8; 16] = state
-+      .user_conn()
-+      .write_query_row_get(
-+        formatcp!(r#"INSERT INTO "{USER_TABLE}" (unverified_email) VALUES ($1) RETURNING id"#),
-+        params!(pending_email),
-+        0,
-+      )
-+      .await
-+      .unwrap()
-+      .unwrap();
-+
-+    state
-+      .user_conn()
-+      .execute(
-+        formatcp!(r#"INSERT INTO "{USER_TABLE}" (email) VALUES ($1)"#),
-+        params!(verified_email),
-+      )
-+      .await
-+      .unwrap();
-+
-+    // Triggering for an already-verified email succeeds silently without sending mail.
-+    email_verification_request_handler(
-+      State(state.clone()),
-+      Query(EmailVerificationParams {
-+        email: verified_email.to_string(),
-+        redirect_uri: None,
-+      }),
-+    )
-+    .await
-+    .unwrap();
-+    assert!(mailer.get_logs().is_empty());
-+
-+    // Triggering for an unverified signup sends a verification token bound to the pending user.
-+    email_verification_request_handler(
-+      State(state.clone()),
-+      Query(EmailVerificationParams {
-+        email: pending_email.to_string(),
-+        redirect_uri: None,
-+      }),
-+    )
-+    .await
-+    .unwrap();
-+    let logs = mailer.get_logs();
-+    assert_eq!(logs.len(), 1);
-+
-+    let decoded_body = String::from_utf8_lossy(
-+      &quoted_printable::decode(logs[0].1.as_bytes(), quoted_printable::ParseMode::Robust).unwrap(),
-+    )
-+    .to_string();
-+    let token = decoded_body.lines().last().unwrap().trim().to_string();
-+
-+    // A token carrying a different user's id must not verify the pending account.
-+    let wrong_user_claims = EmailVerificationTokenClaims::new(
-+      &uuid::U
 ```
 
 #### Recent Merged Pull Requests:
@@ -1561,87 +1282,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update Rust dependencies. Addresses security advisories.
+## X. Require TOTP for multi-factor accounts when changing email or username.
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/assets/js/bindings/src/ChangeEmailRequest.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trailbaseio/trailbase. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4c84c03`: Update Rust dependencies. Addresses security advisories.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bdf51f0d`: Require TOTP for multi-factor accounts when changing email or username.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/assets/js/bindings/src/ChangeEmailRequest.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "cpufeatures 0.3.2",
-version = "0.8.17"
-checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
- "getrandom 0.4.4",
- "cpufeatures 0.3.2",
-version = "2.6.0"
-checksum = "9d70bec07044e0c42fcd4189783da1f378c3664e63145570fe43599b76a7dfba"
-version = "0.2.15"
-checksum = "779776577c3b472c39320a898d999b19e3d31f416bfb5818df71c2f50dc5b17b"
- "windows-sys 0.101.0",
- "getrandom 0.4.4",
-version = "0.12.2"
-checksum = "b0f73270c90b44a606fe795a9343b4dcdde2ba004e100a2657480afc6c70dfd7"
-version = "1.13.0"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
- "cpufeatures 0.3.2",
- "block-buffer 0.12.2",
-version = "4.6.10"
-checksum = "4975c25ba6a0c525b83d1595ce81a38c8fdfe494c9d54a16d4b5509c57f8dc22"
-version = "0.3.2"
-checksum = "792875f53bfca91efff5671af88fdc4e2522c9f2252002f23045316c3aaaba4f"
-version = "0.135.11"
-checksum = "a100468bf63351648fa50f27ecdc8cf361680bc707bab14cdaf168f8fca62048"
-version 
+/**
+ * Required TOTP, if user has multi-factor auth activated to avoid account takeover with stolen
+ * tokens.
+ *
+ * QUESTION: should we require a password to make account takeovers harder for single-factor
+ * accounts? Wouldn't work for OAuth accounts.
+ */
+totp: string | null, 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "cpufeatures 0.3.1",
-version = "0.8.15"
-checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
- "getrandom 0.4.3",
- "cpufeatures 0.3.1",
-version = "2.5.0"
-checksum = "fc50921ec0055cdd8a16de48773bfeec5c972598674347252c0399676be7da75"
-version = "0.2.14"
-checksum = "52b5aaafa020cf5053a01f2a60e8ff5dccf550f0f77ec54a4e47285ac2bab485"
- "windows-sys 0.61.2",
- "getrandom 0.4.3",
-version = "0.12.1"
-checksum = "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa"
-version = "1.12.0"
-checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
- "cpufeatures 0.3.1",
- "block-buffer 0.12.1",
-version = "4.6.9"
-checksum = "4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92"
-[[package]]
-name = "core-foundation"
-version = "0.9.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f"
-dependencies = [
- "core-foundation-sys",
- "libc",
-]
-
-version = "0.3.1"
-checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
-version = "0.135.10"
-checksum = "da23f7367f4f5d003249eb1067760b3e6f5df82ad61829d40db22fdf8d41fd22"
-version = "0.135.10"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4c84c03` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bdf51f0d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

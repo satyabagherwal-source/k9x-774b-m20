@@ -4023,10 +4023,10 @@
     "repository": "trailbaseio/trailbase",
     "platform": "github",
     "sourceUrl": "https://github.com/trailbaseio/trailbase",
-    "sourceVersion": "3ea899e4",
+    "sourceVersion": "ae92e5f9",
     "license": "OSL-3.0",
-    "contentHash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
-    "lastHarvestedAt": "2026-12-15T00:48:46.601Z",
+    "contentHash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
+    "lastHarvestedAt": "2026-12-17T12:29:48.358Z",
     "learningId": "learn-github-trailbaseio-trailbase"
   },
   "tremorlabs-tremor-npm": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "60f8f6af",
+    "sourceVersion": "508114aa",
     "license": "Apache-2.0",
-    "contentHash": "fc435b618404b472ea633e444f514debe5c9a04374d21ee6072abd28083c26fb",
-    "lastHarvestedAt": "2026-12-16T07:58:29.258Z",
+    "contentHash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
+    "lastHarvestedAt": "2026-12-17T12:29:44.338Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {
@@ -6923,10 +6923,10 @@
     "repository": "onejs/one",
     "platform": "github",
     "sourceUrl": "https://github.com/onejs/one",
-    "sourceVersion": "8134c661",
+    "sourceVersion": "bd49b77c",
     "license": "MIT",
-    "contentHash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
-    "lastHarvestedAt": "2026-12-14T04:37:35.101Z",
+    "contentHash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
+    "lastHarvestedAt": "2026-12-17T12:29:40.763Z",
     "learningId": "learn-github-onejs-one"
   },
   "influxdata-influxdb": {
@@ -7443,10 +7443,10 @@
     "repository": "agent-of-empires/agent-of-empires",
     "platform": "github",
     "sourceUrl": "https://github.com/agent-of-empires/agent-of-empires",
-    "sourceVersion": "ab064269",
+    "sourceVersion": "9ff0e434",
     "license": "MIT",
-    "contentHash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
-    "lastHarvestedAt": "2026-12-15T22:41:43.419Z",
+    "contentHash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
+    "lastHarvestedAt": "2026-12-17T12:29:35.559Z",
     "learningId": "learn-github-agent-of-empires-agent-of-empires"
   },
   "nativescript-nativescript": {
@@ -12805,8 +12805,8 @@
     "sourceUrl": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
     "sourceVersion": "hf-sensenova-sensenova-loop-9b",
     "license": "Open-Source",
-    "contentHash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
-    "lastHarvestedAt": "2026-12-09T06:03:25.644Z",
+    "contentHash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
+    "lastHarvestedAt": "2026-12-17T12:29:32.214Z",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b"
   },
   "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {

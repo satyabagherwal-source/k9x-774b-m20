@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T12:17:40.708Z",
+  "last_updated": "2026-12-17T12:29:53.002Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160206,6 +160206,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AFBC02-skip-embedded-wheel-builds-on-engine-onl.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-DWZE",
+      "directive_title": "open live send after a request error",
+      "source_repo": "agent-of-empires/agent-of-empires",
+      "source_commit": "9ff0e434",
+      "staged_file": "11_INBOX/candidate-directives/CD-DWZE-open-live-send-after-a-request-error.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-E3QD",
+      "directive_title": "retry clone summary checks on mismatch",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "508114aa",
+      "staged_file": "11_INBOX/candidate-directives/CD-E3QD-retry-clone-summary-checks-on-mismatch.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-E6U8",
+      "directive_title": "Require TOTP for multi-factor accounts when changing email or username.",
+      "source_repo": "trailbaseio/trailbase",
+      "source_commit": "ae92e5f9",
+      "staged_file": "11_INBOX/candidate-directives/CD-E6U8-require-totp-for-multi-factor-accounts-when-changing-email-or-username.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EA5L",
+      "directive_title": "tui): open live send after a request error",
+      "source_repo": "agent-of-empires-agent-of-empires-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EA5L-tui-open-live-send-after-a-request-error.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T12:17:41.453Z",
+  "last_updated": "2026-12-17T12:30:23.863Z",
   "total_verified_learnings": 9341,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37238,
+  "total_items": 37247,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213038,8 +213038,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "60f8f6af",
-      "content_hash": "fc435b618404b472ea633e444f514debe5c9a04374d21ee6072abd28083c26fb",
+      "source_version": "508114aa",
+      "content_hash": "ce88ea1296823f55f8de355470a41bc5ae520d8dab0d9f31a3c2eb81d9e71654",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -213162,6 +213162,11 @@
           "number": 14342,
           "title": "validate multipart upload IDs against object keys",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14598,
+          "title": "retry clone summary checks on mismatch",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213169,7 +213174,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:58:28.721Z",
+      "verified_at": "2026-12-17T12:29:43.988Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213197,10 +213202,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "60f8f6af",
-      "content_hash": "49edbd928be982449751f4b843d9f9814cf9412ebd83cbe9f5b3465e97c77313",
+      "source_version": "508114aa",
+      "content_hash": "412c11e1dc27759867e1c5813444656bee49ad389e2f6feece66efca60af0eda",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T07:58:30.156Z"
+      "persisted_at": "2026-12-17T12:29:44.971Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213221,10 +213226,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "60f8f6af",
-      "content_hash": "76b50738e6adee6c3444b3bac4e68fa8861b91e2dc567eb5f9ab734a43d95e87",
+      "source_version": "508114aa",
+      "content_hash": "61c26bb0a47e70a78c6a6226c839496a4b3b238196bcb0ab483f3c8fc9da00cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:58:30.605Z"
+      "persisted_at": "2026-12-17T12:29:45.306Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -238893,8 +238898,8 @@
       "slug": "agent-of-empires-agent-of-empires",
       "platform": "github",
       "source_url": "https://github.com/agent-of-empires/agent-of-empires",
-      "source_version": "ab064269",
-      "content_hash": "393b73e49de23eacd02f2cc0d87662899e743401967cf659e21c9b442a41c1ca",
+      "source_version": "9ff0e434",
+      "content_hash": "7e40e485028d147591e2c3f227e3b400e064bd43f05a1cb50426d71213894359",
       "dossier_path": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-of-empires-agent-of-empires-learnings.md",
       "promoted_rules": [
@@ -239007,6 +239012,11 @@
           "number": 14243,
           "title": "preserve runtimes on indeterminate probes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14597,
+          "title": "open live send after a request error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239014,7 +239024,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:41:43.041Z",
+      "verified_at": "2026-12-17T12:29:35.206Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239069,9 +239079,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for agent-of-empires-agent-of-empires-learnings",
       "repository": "agent-of-empires-agent-of-empires-learnings",
       "source_version": "HEAD",
-      "content_hash": "5ad5f7ddbb17b6c5f78fcfe5c3dd38e0925bf8ff392ab8fde0c37eae5b8257a9",
+      "content_hash": "836625b94bd144b6f1f41a43e9e26214d4435b35910c2936e57a7815b1585994",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:42:28.038Z"
+      "persisted_at": "2026-12-17T12:29:53.556Z"
     },
     "learn-github-koderover-zadig": {
       "learning_id": "learn-github-koderover-zadig",
@@ -251487,8 +251497,8 @@
       "slug": "onejs-one",
       "platform": "github",
       "source_url": "https://github.com/onejs/one",
-      "source_version": "8134c661",
-      "content_hash": "8d066789bf2fc06412d1e6e62ddef8edc02e03ad9e779adef91dd05f55858c2e",
+      "source_version": "bd49b77c",
+      "content_hash": "e29060b1e03f63bcad7e1004da37b4ba5ca48c9d6c83c2cf5f07f072ae3deae6",
       "dossier_path": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/onejs-one-learnings.md",
       "promoted_rules": [
@@ -251538,7 +251548,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:37:34.603Z",
+      "verified_at": "2026-12-17T12:29:40.377Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296777,7 +296787,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "301cebb88c16a206cada8825b2a7aea118ff96ce63099854a6ca6944bced2f35",
+      "content_hash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
       "dossier_path": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md",
       "promoted_rules": [],
@@ -296786,7 +296796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:03:25.168Z",
+      "verified_at": "2026-12-17T12:29:31.863Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -296803,9 +296813,9 @@
       "title": "Research & Knowledge Intelligence: sensenova/SenseNova-Loop-9B Core Invariants",
       "repository": "sensenova/SenseNova-Loop-9B",
       "source_version": "hf-sensenova-sensenova-loop-9b",
-      "content_hash": "a2f6c2fa9b8d0c03cd1c94c253140953eb2411bb5e88c17620793627ac67c958",
+      "content_hash": "49358c7cc8bce40aa08bdb69132c8e9f73536002063904e521223b8c793f9557",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:03:26.005Z"
+      "persisted_at": "2026-12-17T12:29:32.572Z"
     },
     "learn-huggingface-internscience-sage-a1-5": {
       "learning_id": "learn-huggingface-internscience-sage-a1-5",
@@ -296986,9 +296996,9 @@
       "title": "Research & Knowledge Intelligence: hf-sensenova-sensenova-loop-9b-learnings Core Invariants",
       "repository": "hf-sensenova-sensenova-loop-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "7298f0aac85cfcda7e053850eced9817671d539e364d38cf981055115e9d1152",
+      "content_hash": "9b0d9a93593a67749ca7f89117998c599a8290abfba974fbd1a81f6ed8417592",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:03:47.717Z"
+      "persisted_at": "2026-12-17T12:29:54.185Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internscience-sage-a1-5-learnings-core-invari",
@@ -304836,8 +304846,8 @@
       "slug": "trailbaseio-trailbase",
       "platform": "github",
       "source_url": "https://github.com/trailbaseio/trailbase",
-      "source_version": "3ea899e4",
-      "content_hash": "62570401f1f054f10ba4ba896166fd5f2540d770d2db6598c7c7956670b44286",
+      "source_version": "ae92e5f9",
+      "content_hash": "30e1693ac932e8a120f5157ffd2184b4b2772b9793a8f7530974d389ea111c75",
       "dossier_path": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/trailbaseio-trailbase-learnings.md",
       "promoted_rules": [
@@ -304880,6 +304890,11 @@
           "number": 14080,
           "title": "Revert \"Update JS deps and ignore security advisories in static website.\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14599,
+          "title": "Require TOTP for multi-factor accounts when changing email or username.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304887,7 +304902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T00:48:46.116Z",
+      "verified_at": "2026-12-17T12:29:48.013Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304927,10 +304942,10 @@
       "relative_path": "08_VERIFICATION/trailbaseio-trailbase-verification-protocol-empirical-defect-shield-for-trailbas.md",
       "title": "Verification Protocol: Empirical Defect Shield for trailbaseio/trailbase",
       "repository": "trailbaseio/trailbase",
-      "source_version": "5dcb8023",
-      "content_hash": "cb9b77156de54aaf00b0f380ac0eb28100b0cdf5a54614475ab8933a13922377",
+      "source_version": "ae92e5f9",
+      "content_hash": "4e541d9513c459b184dbe0930a5493abde16057c4519e6035a268e8e81eb618d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T10:15:06.847Z"
+      "persisted_at": "2026-12-17T12:29:49.333Z"
     },
     "candidate_directive-matchers-report-honest-failure-messages-from-matchinorder-matchinordersubset-o": {
       "item_id": "candidate_directive-matchers-report-honest-failure-messages-from-matchinorder-matchinordersubset-o",
@@ -312976,10 +312991,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trailbaseio-trailbase-architecture-intelligence-trailbaseio-trailbase-core-invar.md",
       "title": "Architecture Intelligence: trailbaseio/trailbase Core Invariants",
       "repository": "trailbaseio/trailbase",
-      "source_version": "5dcb8023",
-      "content_hash": "d320dfc426159a75d8f0eae00da534fd5c1aed539d9725c5e4048e6cc2db05c2",
+      "source_version": "ae92e5f9",
+      "content_hash": "303560133ac06e262b97dec2e2c5455e9e88c7de362edfb045601f86877f8b25",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T10:15:06.582Z"
+      "persisted_at": "2026-12-17T12:29:49.000Z"
     },
     "candidate_directive-deny-ignore-the-unmaintained-chrono-advisory": {
       "item_id": "candidate_directive-deny-ignore-the-unmaintained-chrono-advisory",
@@ -315671,10 +315686,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-onejs-one-technical-construction-intelligence-onejs-one-core-invariants.md",
       "title": "Technical Construction Intelligence: onejs/one Core Invariants",
       "repository": "onejs/one",
-      "source_version": "8134c661",
-      "content_hash": "4784013ac7cc3cc5a818d13d9928a08315c9794cd6980318d6fffff5b0d714ea",
+      "source_version": "bd49b77c",
+      "content_hash": "41bf2cb7d23b7ee1a5ea13e663426dcdb18749b7221737af4453f28c9585df42",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:37:36.038Z"
+      "persisted_at": "2026-12-17T12:29:41.132Z"
     },
     "rule-9335": {
       "learning_id": "rule-9335",
@@ -315748,9 +315763,9 @@
       "title": "Technical Construction Intelligence: onejs-one-learnings Core Invariants",
       "repository": "onejs-one-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5b81156af387658b28b8f52f7fc96023223f52d6917407a027e11ab73d55ff3",
+      "content_hash": "d1114c90cc1be48d8abdb9abb1e1d1329087aeb8a8a4581919f9b68becc5eb1f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T04:37:48.647Z"
+      "persisted_at": "2026-12-17T12:30:23.863Z"
     },
     "rule-9337": {
       "learning_id": "rule-9337",
@@ -521801,6 +521816,120 @@
       "content_hash": "477d7ff51888c94cfe97730ec1d5fcb2cd2a9bb93533f5313754f16c5f4ff9ba",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T12:17:39.239Z"
+    },
+    "rule-14597": {
+      "learning_id": "rule-14597",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14597,
+      "title": "open live send after a request error",
+      "source_url": "https://github.com/agent-of-empires/agent-of-empires",
+      "source_version": "9ff0e434",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T12:29:35.206Z"
+    },
+    "candidate_directive-open-live-send-after-a-request-error": {
+      "item_id": "candidate_directive-open-live-send-after-a-request-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DWZE-open-live-send-after-a-request-error.md",
+      "title": "open live send after a request error",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "9ff0e434",
+      "content_hash": "0c73cf7a36ff75da4b21a99d10fdb0c355e4f91214edb9d3430e2cac0ddb0435",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T12:29:35.931Z"
+    },
+    "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian": {
+      "item_id": "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-agent-of-empires-agent-of-empires-content-information-intelligence-agent-of-empi.md",
+      "title": "Content & Information Intelligence: agent-of-empires/agent-of-empires Core Invariants",
+      "repository": "agent-of-empires/agent-of-empires",
+      "source_version": "9ff0e434",
+      "content_hash": "5ccffc36a715dca81da6bcd690f8b5b48904f17548f0fdc517e2406c58f19c7e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T12:29:36.228Z"
+    },
+    "rule-14598": {
+      "learning_id": "rule-14598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14598,
+      "title": "retry clone summary checks on mismatch",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "508114aa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T12:29:43.988Z"
+    },
+    "candidate_directive-retry-clone-summary-checks-on-mismatch": {
+      "item_id": "candidate_directive-retry-clone-summary-checks-on-mismatch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E3QD-retry-clone-summary-checks-on-mismatch.md",
+      "title": "retry clone summary checks on mismatch",
+      "repository": "juicedata/juicefs",
+      "source_version": "508114aa",
+      "content_hash": "d3dbfb5b0180796b3969eca201b3e82a9d4844b549dfe1c638679bc74a19e3a9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T12:29:44.678Z"
+    },
+    "rule-14599": {
+      "learning_id": "rule-14599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14599,
+      "title": "Require TOTP for multi-factor accounts when changing email or username.",
+      "source_url": "https://github.com/trailbaseio/trailbase",
+      "source_version": "ae92e5f9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T12:29:48.013Z"
+    },
+    "candidate_directive-require-totp-for-multi-factor-accounts-when-changing-email-or-username": {
+      "item_id": "candidate_directive-require-totp-for-multi-factor-accounts-when-changing-email-or-username",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-E6U8-require-totp-for-multi-factor-accounts-when-changing-email-or-username.md",
+      "title": "Require TOTP for multi-factor accounts when changing email or username.",
+      "repository": "trailbaseio/trailbase",
+      "source_version": "ae92e5f9",
+      "content_hash": "32ea240036dbcd62ee20c4ace85a500579faae6aab481e484ca9357e5cb9b414",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T12:29:48.705Z"
+    },
+    "candidate_directive-tui-open-live-send-after-a-request-error": {
+      "item_id": "candidate_directive-tui-open-live-send-after-a-request-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EA5L-tui-open-live-send-after-a-request-error.md",
+      "title": "tui): open live send after a request error",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "815869770dc390fe43920297a4bd0d94d25296ffbcdc09711ec997c83976bb0e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T12:29:53.002Z"
+    },
+    "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-learnings-cor": {
+      "item_id": "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-learnings-cor",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-agent-of-empires-agent-of-empires-learnings-content-information-intelligence-age.md",
+      "title": "Content & Information Intelligence: agent-of-empires-agent-of-empires-learnings Core Invariants",
+      "repository": "agent-of-empires-agent-of-empires-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81798198e71ec552571f4c471093eab1402b1b9495da5873019b6da1be44a763",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T12:29:53.282Z"
     }
   },
   "ai-builder-brain": {

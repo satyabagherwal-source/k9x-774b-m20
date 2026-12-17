@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T04:37:48.001Z",
+  "timestamp": "2026-12-17T12:30:23.675Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-onejs-one-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [onejs-one-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T04:37:48.001Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T12:30:23.675Z`  
 > **Learning ID**: `LEARN-EVO-onejs-one-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from onejs-one-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source**: github ([https://github.com/onejs/one](https://github.com/onejs/one))  
-> **Source Version**: `8134c661`  
+> **Source Version**: `bd49b77c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T04:37:33.082Z  
+> **Timestamp**: 2026-12-17T12:29:39.955Z  
 > **Learning ID**: `learn-github-onejs-one`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/onejs-one-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/onejs/one](https://github.com/onejs/one))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:37:33.075Z  
+> **Harvest Timestamp**: 2026-12-17T12:29:39.951Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The fastest cross-platform framework: native apps and the web from one binary.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4744 stars
+- **Stars / Engagement**: 4773 stars
 
 ---
 
@@ -196,7 +196,7 @@ export type NativeSocketData = {
     kind: 'native';
     epoch: string | null;
     sequence: string | null;
-    peach: boolean;
+    peach: 'ios' | 'android' | false;
 };
 export declare function nativeDevStatus(root: string): Response;
 export declare function isNativeDevRequest({ pathname, searchParams }: URL): boolean;
@@ -1102,179 +1102,124 @@ export declare const AttributeSet: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8134c661` (2026-12-14)
-**Commit Message**: Merge pull request #1400 from onejs/oss-fixer/agent-native-components
+### Incident Patch 1: `7013f577` (2026-12-16)
+**Commit Message**: fix(site): rebuild the Tidekeep demo on One 3.10.0
 
-docs(site): point agents at native components and fix the one/ui name
+The live demo was built before the latest gameplay changes in examples/tidekeep. build-demos.ts also failed after the 3.10.0 export dropped the unused key-art.webp; the site's hero images are committed separately, so the copy is removed.
 
-**File**: `site/app/index.tsx` (modified, +7/-5)
+Team-Machine-Session: p353638
+Team-Machine-Model: claude-opus-5-5
+
+**File**: `site/public/demos/tidekeep/c/12890zf7.js` (removed, +0/-2)
 ```diff
-@@ -589,12 +589,12 @@ const card = style({
-     label: 'One.UI',
-     caption: 'Adaptive native primitives: UIKit sheets, Liquid Glass, Material 3, virtualized 120 fps lists, and system haptics from one API.',
-     code: `import { One } from 'one'
--import { Dialog } from 'one/ui'
-+import { Dialog, VirtualList } from 'one/ui'
- 
- export function Inbox({ rows, open, setOpen }: Props) {
-   return (
-     <>
--      <One.UI.VirtualList
-+      <VirtualList
-         items={rows}
-         itemKey={(r) => r.id}
-         estimatedRowHeight={56}
-@@ -622,6 +622,7 @@ export function Inbox({ rows, open, setOpen }: Props) {
-     label: 'Native & Workers',
-     caption: 'Move heavy work off the UI thread with one directive, call 60+ OS services, or drop into typed Swift, Objective-C, and Kotlin anywhere.',
-     code: `import { One } from 'one'
-+import { Glass } from 'one/ui'
- 
- export async function summarizeThread(text: string) {
-   'use background'
-@@ -632,13 +633,13 @@ export async function summarizeThread(text: string) {
- 
- export function GlassToolbar({ children }: Props) {
-   return (
--    <One.UI.Glass
-+    <Glass
-       variant="regular"
-       interactive
-       style={{ borderRadius: 20 }}
-     >
-       {children}
--    </One.UI.Glass>
-+    </Glass>
-   )
- }`,
-   },
-@@ -880,8 +881,9 @@ Add \`.mcp.json\` to the project root so you can query bundled local docs and ru
- 
- ## 5. One coding conventions
- 
--- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`One.UI.*\` native controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect), and \`One.*\` device services (haptics, notifications, passkeys, camera, secure storage).
-+- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`one/ui\` controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect, Camera), and \`One.*\` device services (haptics, notifications, passkeys, secure storage).
- - Never import React Native UI primitives (\`View\`, \`Text\`, \`StyleSheet\`) or One v2 / Vite / Metro APIs unless migrating an existing RN screen with \`native.reactNative: true\`.
-+- When an app should look like a Mac, iPhone, or Android app, use \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in \`*.macos.tsx\`, \`*.ios.tsx\`, and \`*.android.tsx\` files for its chrome and controls.
- - Put heavy CPU work in a top-level \`export async function\` whose first statement is \`'use background'\`.
- 
- Example component:
+@@ -1,2 +0,0 @@
+-import{Ut,_r,P,wn,b,se,Ne,Ie,Pr,Ye,Ae,An,Ti,Rr,It,ge,Ur,Mn,Kn,K,Cn,Bt}from"/demos/tidekeep/c/client-awamr04r.js";import{Xe,Xn}from"/demos/tidekeep/c/545yzrj6.js";var Z=Ut;var le=function(t){return Z.H.useMemoCache(t)};function tt(t,e){return t?`${t.pattern}:${e??""}`:"/:"}function j(t,e,a,r){let i=(a?It(t,a,e,r):[]).map((s)=>{let{href:u,params:c}=s.entry.location,g=s.chain[s.depth];return{key:String(s.key),name:s.name,path:u,params:c,state:s.depth<s.chain.length-1?j(t,s.entry,g,s.key):void 0}});if(!a){let s=t.entries.indexOf(e);for(let u of t.entries.slice(0,s+1))i.push({key:String(u.key),name:(u.location.match?.route.pattern??u.location.pathname).slice(1)||"index",path:u.location.href,params:u.location.params})}let p=a?Ti(t.routes,a):[...new Set(t.routes.map((s)=>s.pattern.slice(1)||"index"))];return{key:tt(a,r),type:"stack",stale:!1,index:Math.max(0,i.length-1),routeNames:p,routes:i}}var B=new WeakMap;function k(t){let e=B.get(t);if(e)return e;let a=t.entries[t.index],r=a.location.match?.route.layouts[0],i=j(t,a,r);return B.set(t,i),i}function E(t,e){let a=t.getSnapshot();if(e.source!==void 0&&!a.entries.some((o,l)=>l<=a.index&&String(o.key)===e.source))return;let r=t.entry(),i=r.location.match?.route.layouts??[],p=0,s;if(e.target){let o=k(a);for(;o&&o.key!==e.target;){let l=o.routes[o.index];s=l?Number(l.key):void 0,o=l?.state,p++}if(!o)return}let u=i[p];if(e.type==="GO_BACK")return t.back();if(e.type==="POP"||e.type==="POP_TO_TOP"){if(!u)return e.type==="POP"?t.dismiss(e.payload?.count):t.dismissAll();let o=It(a,u,r,s),l=e.type==="POP"&&e.target&&e.source?o.findIndex((R)=>String(R.key)===e.source):o.length-1,S=Math.max(0,Math.trunc(e.payload?.count??1)),w=e.type==="POP_TO_TOP"?0:Math.max(0,l-S),O=o[w];if(!O||w>=l)return;let A=a.entries.indexOf(O.entry);return A>=0?t.dismiss(a.index-A):void 0}if(e.type==="SET_PARAMS")return t.setParams(e.payload?.params);if(e.type==="REPLACE_PARAMS"){let{href:o,hash:l}=r.location,S=o.split(/[?#]/,1)[0]+l;return t.replaceCurrent(Ne(S,e.payload?.params))}let c=e.payload;if(!c||!["NAVIGATE","PUSH","REPLACE","JUMP_TO"].includes(e.type))return;if(e.type==="NAVIGATE"&&c.pop&&c.name&&u){let o=It(a,u,r,s).findLast((S)=>{if(S.name!==c.name)return!1;let w=S.chain[S.depth],O=S.entry.location.match;return w.segments.every((A)=>{if(!("name"in A))return!0;let R=c.params?.[A.name],T=O?.params[A.name];return R===void 0||(Array.isArray(R)?Array.isArray(T)&&T.length===R.length&&R.every((Q,X)=>Q===T[X]):R===T)})}),l=o?a.entries.indexOf(o.entry):-1;if(l>=0&&l<a.index)return t.dismiss(a.index-l)}let g={...r.location.match?.params,...c.params},n=c.path??(c.name&&Rr(a.routes,u,g).get(c.name));if(!n)return;let m=e.type==="REPLACE"?t.replace:e.type==="PUSH"?t.push:t.navigate;if(c.path)return m({pathname:n,params:c.params});let f=t.resolve(n),h=f?.match?.params??{},d=Object.fromEntries(Object.entries(c.params??{}).filter(([o])=>!Object.hasOwn(h,o)));if(e.type==="NAVIGATE"&&f?.match){let{location:o}=r;if(f.match.route===o.match?.route&&f.pathname===o.pathname){let l=c.merge?{...Ie(o.search),...d}:d;return t.replaceCurrent(Ne(n+o.hash,l))}}return m(Ne(n,d))}function N(t){return"navigation"in t?t:t.activate(Xn)}function C(){return K&&N(K)}function gt(){return N(Ye())}function ot(){let t=P(Pr),e=t&&ge(t);return se(e?.subscribeValidation??Y,e?.getValidationState??L,e?.getValidationState??(()=>G))}function y(){if(!K)throw Error("One routing requires a mounted Root");return N(K).navigation}var x={get current(){return K?x:null},isReady:()=>!!K,getRootState:()=>K&&k(N(K).navigation.getSnapshot()),canGoBack:()=>C()?.navigation.canGoBack()??!1,goBack:()=>C()?.navigation.back(),dispatch:(t)=>K&&E(N(K).navigation,t)};function V(t,e){return t.subscribe(()=>e(k(t.getSnapshot())))}var v={push:(...t)=>y().push(...t),replace:(...t)=>y().replace(...t),navigate:(...t)=>y().navigate(...t),back:()=>y().back(),canGoBack:()=>C()?.navigation.canGoBack()??!1,canDismiss:()=>C()?.navigation.canDismiss()??!1,dismiss:(t)=>y().dismiss(t),dismissAll:()=>y().dismissAll(),clearHistory:()=>y().clearHistory(),setParams:(...t)=>y().setParams(...t),subscribe:(t)=>V(y(),t),onLoadState:(t)=>y().onLoadState(t)};function _(t,e,a){let r=y();return(e==="PUSH"?r.push:e==="REPLACE"?r.replace:r.navigate)(t,a)}var _t={navigationRef:x,navigate:v.navigate,push:v.push,replace:v.replace,goBack:v.back,canGoBack:v.canGoBack,dismiss:v.dismiss,dismissAll:v.dismissAll,canDismiss:v.canDismiss,setParams:v.setParams,subscribeToStore:Cn,subscribeToCommit:ct,subscribeToRootState:v.subscribe,subscribeToLoadingState:v.onLoadState,get rootState(){return x.getRootState()},get routeInfo(){return H()},rootStateSnapshot:x.getRootState,routeInfoSnapshot:H,snapshot:z,useOneRouter:ut,useStoreRootState:st,useStoreRouteInfo:it,getValidationState:L,subscribeToValidationState:Y,useValidationState:ot,preloadRoute(t,e=!1){let a=C(),r=a?.navigation.resolve(t);if(r?.match)return a?.preload(r,e)},linkTo:_},D=new WeakMap;function H(){let t=C()?.navigation.entr
 ```
 
-**File**: `site/features/docs/rawMarkdown.ts` (modified, +2/-1)
+**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (added, +1/-0)
 ```diff
-@@ -124,7 +124,8 @@ ${overview}
- - Start a project: \`one create my-app && cd my-app && one dev\` (or drop a single \`index.tsx\` in an empty directory and run \`one dev\`).
- - Native builds: \`one build --target ios-simulator\`, \`one build --target macos\`, \`one build --target android\`, and \`one build --target linux\`.
- - Point your editor or coding agent at \`one mcp\` over stdio, or read bundled local docs in \`.one/docs/README.md\`.
--- Always write standard HTML, CSS, \`style()\`, \`One.UI.*\`, and \`One.*\` services. Never import React Native UI primitives or One v2 / Vite / Metro APIs.
-+- Always write standard HTML, CSS, \`style()\`, \`one/ui\` controls, and \`One.*\` services. Never import React Native UI primitives or One v2 / Vite / Metro APIs.
-+- When an app should look like a Mac, iPhone, or Android app, build its chrome and controls from \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in platform files. See [Native components](${origin}/docs/native-components.md).
- - Put heavy CPU work in a top-level \`export async function\` starting with \`'use background'\`.
- - Verify changes with \`one check\`, \`one test\`, and \`one verify\`.
- - Full single-file reference: ${origin}/llms-full.txt
+@@ -0,0 +1 @@
++import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
+```
+
+**File**: `site/public/demos/tidekeep/c/37cydffe.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{ee,te}from"/demos/tidekeep/c/client-ebcaxvxw.js";var o=te(function(r,e){e.exports="/demos/tidekeep/c/94b4109ec38a84ef-world-environment.wasm"});var m=ee(o(),1);function t(){return WebAssembly.compileStreaming(fetch(m.default))}export{t as load};
+```
+
+**File**: `site/public/demos/tidekeep/c/3ynaqemx.css` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++@property --one-hit-slop{syntax:"<length>+";inherits:false;initial-value:0}@property --one-hit-slop-top{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-right{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-bottom{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-left{syntax:"<length>";inherits:false;initial-value:0}:where(.one-hit-slop):not(img):not(:where(input,textarea,select,video,audio,canvas,svg,iframe,embed,object)):after{content:"";position:absolute;--one-hit-slop-top:inherit;--one-hit-slop-right:inherit;--one-hit-slop-bottom:inherit;--one-hit-slop-left:inherit;--_one-hit-top:max(0px,var(--one-hit-slop-top));--_one-hit-right:max(0px,var(--one-hit-slop-right));--_one-hit-bottom:max(0px,var(--one-hit-slop-bottom));--_one-hit-left:max(0px,var(--one-hit-slop-left));top:calc(-1*var(--_one-hit-top));right:calc(-1*var(--_one-hit-right));bottom:calc(-1*var(--_one-hit-bottom));left:calc(-1*var(--_one-hit-left));clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--_one-hit-left)var(--_one-hit-top),var(--_one-hit-left)calc(100% - var(--_one-hit-bottom)),calc(100% - var(--_one-hit-right))calc(100% - var(--_one-hit-bottom)),calc(100% - var(--_one-hit-right))var(--_one-hit-top),var(--_one-hit-left)var(--_one-hit-top))}:root{--ink:#fff8ea;--ink-muted:#fff8eaa3;--ink-faint:#fff8ea66;--lamp:#ffd27a;--lamp-deep:#f2a93b;--lamp-ink:#2a1c08;--night-glass:#090e1e94;--night-glass-strong:#070b18c7;--hairline:#ffffff1f;--danger:#ff8f7d}.screen{position:absolute;overflow:hidden;color:var(--ink);user-select:none;background-color:#070c1a;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;top:0;bottom:0;left:0;right:0}.glass{background-color:var(--night-glass);backdrop-filter:blur(20px)saturate(1.5);border:1px solid var(--hairline);box-shadow:0 10px 30px #00000047}.top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);display:flex;align-items:flex-start;gap:8px;left:12px;right:12px}.status{display:flex;border-radius:26px;flex:0 480px;align-items:center;gap:16px;min-width:0;height:52px;margin-right:auto;padding:0 18px}.night{display:flex;flex-direction:column;flex:1;gap:5px;min-width:0}.night-title{overflow:hidden;white-space:nowrap;font-size:15px;font-weight:600;line-height:18px}.night-title-count{color:var(--ink-muted);font-weight:500}@media (max-width:400px){.status{gap:12px;padding:0 14px}.night-title-count{display:none}}.track{overflow:hidden;background-color:#ffffff24;border-radius:2px;height:4px}.track-fill{background-color:var(--lamp);border-radius:2px;height:4px;transition:width .3s ease-out}.stat{display:flex;font-variant-numeric:tabular-nums;white-space:nowrap;align-items:center;gap:7px;font-size:17px;font-weight:600;line-height:22px}.stat-hurt{color:var(--danger)}.stat-hit{animation:.45s ease-out hit}.lamp-icon{background-color:#fff1c9;border-radius:4px;width:8px;height:14px;box-shadow:0 0 8px 3px #ffc45ccc}.coin-icon{background-color:var(--lamp-deep);border:2.5px solid var(--lamp);box-sizing:border-box;border-radius:7px;width:14px;height:14px}.round{display:flex;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:26px;flex-shrink:0;justify-content:center;align-items:center;width:52px;height:52px;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;font-size:16px;font-weight:600}.round,.slot,.action,.cta,.card-button,.tide{cursor:pointer}.round:active,.slot:active,.action:active,.cta:active{scale:.96}.pause-icon{display:flex;gap:5px}.pause-bar{background-color:var(--ink);border-radius:2px;width:4px;height:16px}.bottom{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;align-items:center;gap:10px}.column{width:100%;max-width:460px}.cta{display:flex;background-color:var(--lamp);color:var(--lamp-ink);border:none;border-radius:28px;justify-content:center;align-items:center;width:100%;max-width:460px;height:56px;transition:opacity .35s ease-out,translate .35s ease-out;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;font-size:17px;font-weight:600;box-shadow:0 0 28px #ffc45c73,0 8px 20px #0000004d}.cta-hidden{opacity:0;pointer-events:none;translate:0 12px}.dock{display:flex;border-radius:28px;gap:4px;width:100%;max-width:460px;padding:6px}.slot{display:flex;color:var(--ink);background-color:#0000;border:none;border-radius:22px;flex-direction:column;flex:1;justify-content:center;align-items:center;gap:2px;min-width:0;height:104px;padding:0;transition:background-color .2s ease-out;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue}.slot-selected{background-color:#ffd27a33}.slot-art{width:56px;height:56px;transition:opacity .2s ease-out}.slot-name{white-space:nowrap;font-size:13px;
+```
+
+**File**: `site/public/demos/tidekeep/c/43mvz9r3.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{ee,te}from"/demos/tidekeep/c/client-ebcaxvxw.js";var o=te(function(t,e){e.exports="/demos/tidekeep/c/27d9857d4031f1d8-world-animation.wasm"});var m=ee(o(),1);function r(){return WebAssembly.compileStreaming(fetch(m.default))}export{r as load};
+```
+
+**File**: `site/public/demos/tidekeep/c/4mdep0mk.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{gn,br}from"/demos/tidekeep/c/fmarh958.js";export{gn as materialTextures,br as textureShader};
+```
+
+**File**: `site/public/demos/tidekeep/c/4rjbrtx0.js` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-import{Me,q,u,ce,ee,vt,G,Z,Tr,sr}from"/demos/tidekeep/c/dw7hg8x0.js";var T=new ce("clip",(e)=>e.byteLength),F=new ce("skeleton",(e)=>e.byteLength),W=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];function U(e,f,c){for(let s=f;s<f+c;s++)if(!Number.isFinite(e[s]))throw RangeError("animation values must be finite")}function j({nodes:e,joints:f,inverseBindMatrices:c}){let s=e.length,i=f??e.map((t,n)=>n);if(!s||!i.length||i.length>65536||c&&c.length!==i.length*16)throw RangeError("invalid animation skeleton");let m=new Uint32Array(3+s*12+i.length*17),o=new Float32Array(m.buffer);m.set([2,s,i.length]);let a=3,g=new Uint8Array(s),p=[];for(let t=0;t<s;t++){let n=t;for(;n!==-1&&g[n]!==2;){if(!Number.isInteger(n)||n<0||n>=s||g[n]===1)throw RangeError("invalid animation skeleton hierarchy");p.push(n),g[n]=1,n=e[n].parent??-1}for(;p.length;){let h=p.pop(),{parent:y,translation:A,rotation:d,scale:x}=e[h];m.set([h,y??4294967295],a),o.set(A??[0,0,0],a+2),o.set(d??[0,0,0,1],a+5),o.set(x??[1,1,1],a+9),U(o,a+2,10),a+=12,g[h]=2}}for(let t=0;t<i.length;t++){let n=i[t];if(!Number.isInteger(n)||n<0||n>=s)throw RangeError("invalid animation joint");m[a]=n;for(let h=0;h<16;h++)o[a+1+h]=c?.[t*16+h]??W[h];U(o,a+1,16),a+=17}return m}var E={type:"f32"},S=u({skeleton:q},{},"Animation.Skin"),R=u({clip:q,time:E,speed:E,weight:E,loop:Me,playing:Me},{speed:1,weight:1,loop:!0,playing:!0},"Animation.Player"),b=u({to:q,duration:E,elapsed:E},{},"Animation.Blend"),B=new WeakMap;function P(){Z.late.add(_)}var I=8,C=3,z=4294967295,H=1048575,J=new Uint32Array;function _(e){let f=e.nativeWorld;if(!f)return;let c=e.dense(R),s=e.dense(S),i=B.get(e);if(!c.length&&!s.length&&!i)return;if(!i){let r=new Uint32Array(2);i={ready:!1,time:e.time,activeAssets:new Map,resolved:new Map,controllers:new Map,players:[],words:r,floats:new Float32Array(r.buffer)},B.set(e,i);let v=i,w=()=>{v.ready=!0,v.time=e.time;let k=Z.animated??=new WeakSet;k.has(e)||(k.add(e),vt(G)),e.requestRender()},l=f(6,0);l?l.then(w,(k)=>console.error("one/game animation failed to load",k)):w()}if(!i.ready)return;let{activeAssets:m,resolved:o,controllers:a,players:g}=i;o.clear(),a.clear(),g.length=0;let p=2+c.length*I+s.length*C;i.words.length<p&&(i.words=new Uint32Array(p*2),i.floats=new Float32Array(i.words.buffer));let{words:t,floats:n}=i,h=(r,v)=>{if(!r)return 0;let w=o.get(r);if(w!==void 0)return w;let l=ee(r)?.kind===v.kind?v.resolve(r):void 0;return o.set(r,l?.id??0),l?(o.set(l.id,l.id),m.get(l.id)!==l.record.version&&(f(4,l.id,l.value),m.set(l.id,l.record.version)),l.id):0},y=e.columns(R,"read"),A=e.columns(b,"read"),d=2;for(let r of c){if(e.dying[r])continue;let v=e.idOf(r),w=e.has(v,b);a.set(v,g.length),g.push(v),t[d]=h(y.clip[r],T),t[d+1]=w?h(A.to[r],T):0,n[d+2]=y.time[r],n[d+3]=y.speed[r],n[d+4]=y.weight[r],t[d+5]=y.playing[r]|y.loop[r]<<1,n[d+6]=w?A.duration[r]:0,n[d+7]=w?A.elapsed[r]:0,d+=I}t[0]=g.length,t[1]=0;let x=e.columns(S,"read");for(let r of s){if(e.dying[r])continue;let v=h(x.skeleton[r],F);if(!v)continue;let w=e.idOf(r),l=w;for(;l&&!a.has(l);)l=e.parent(l);t[d]=w,t[d+1]=v,t[d+2]=a.get(l)??z,d+=C,t[1]++}for(let r of m.keys())o.get(r)!==r&&(f(4,r,J),m.delete(r));let O=e.paused?0:Math.max(0,e.time-i.time);f(5,O,t.subarray(0,d)),i.time=e.time,d=2;let M=!1;for(let r of g){let v=r&H,w=t[d+5];if(M||=(w&1)!==0,y.time[v]!==n[d+2]||e.has(r,b)){let l=e.entity(r),k=l.get(R);if(k.time=n[d+2],l.has(b)){let N=l.get(b);w&2?(k.clip=N.to,e.remove(r,b)):N.elapsed=n[d+7]}}d+=I}M&&!e.paused&&e.speed>0&&e.requestRender(),!c.length&&!s.length&&B.delete(e)}function L(e,f){return P(),F.register(j(e),f)}var D={LINEAR:"linear",STEP:"step",CUBICSPLINE:"cubicSpline"};function pe(e,f){let{gltf:c,read:s}=sr(e),i=typeof f=="number"?c.animations?.[f]:c.animations?.find(({name:o})=>o===f);if(!i)throw RangeError(`glTF animation ${f} does not exist`);let m=[];for(let{sampler:o,target:a}of i.channels){let{node:g,path:p}=a;if(g===void 0||p==="weights")continue;let t=i.samplers[o],n=D[t.interpolation??"LINEAR"],h=s(t.input),y=s(t.output);if(!c.nodes[g]||!n||h.width!==1||h.componentType!==5126||y.width!==(p==="rotation"?4:3))throw Error("invalid glTF animation");m.push({node:g,path:p,times:h.values,values:y.values,interpolation:n})}return m}function me({gltf:e,read:f},c){let s=[];for(let[m,o]of e.nodes.entries())for(let a of o.children??[])s[a]=m;let i=e.nodes.map((m,o)=>{let{position:a,rotation:g,scale:p}=Tr(m);return{parent:s[o],translation:a,rotation:g,scale:p}});return(m)=>{let o=e.skins?.[m];if(!o)throw Error("invalid glTF skin index");let a;if(o.inverseBindMatrices!==void 0){let p=f(o.inverseBindMatrices),t=o.joints.length*16;if(p.width!==16||p.componentType!==5126||p.values.length<t)throw Error("invalid glTF inverse bind matrices");a=p.values.subarray(0,t)}let g=L({nodes:i,joints:o.joints,inverseBindMatrices:a},{pool:c});return{id:g,bundle:S({skeleton:g}),vertices(p){let t=f(p.JOINTS_0),n=f(p.WEIGHTS_0);if(t.width!==4||n.width!==4||t.values.length!==n.values.length||t.normalized||![5121,5123].incl
+```
+
+**File**: `site/public/demos/tidekeep/c/5p4tsgm6.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{xr,ve,Sr,g,x,re,T,j,gt,Er,y,m,M,u,X,on,be,we,r,c,cn,fn,dn,vt,Qr,bt,Rr,mn}from"/demos/tidekeep/c/client-ebcaxvxw.js";import{Be}from"/demos/tidekeep/c/7yq7y69v.js";import{Q,De,er,tr}from"/demos/tidekeep/c/j3f4c9c6.js";var Ie=g(!1),ae=g(void 0),Fe=g(void 0);var z=g(null),ie={unmount:0,pause:1,keep:2},Le=new Map,R=new Map;globalThis.peachMemoryWarning=()=>{for(let[e,t]of[...R])R.delete(e),t()};function Oe(e){let t=T(z),i=Er(),l=t?.request;return y(()=>{if(l&&e)return l(i,e)},[l,i,e]),{hidden:t?.hidden??!1}}function Ae(e,t){let i=T(z),[l,d]=u(Le),n=re((v,S)=>(d((C)=>C.get(v)===S?C:new Map(C).set(v,S)),()=>d((C)=>{if(!C.has(v))return C;let k=new Map(C);return k.delete(v),k})),[]),a;for(let v of l.values())(!a||ie[v]>ie[a])&&(a=v);Oe(e?void 0:a);let p=a??t,[s,o]=u(null),[f,b]=u(!1);e&&s===null&&o(p),!e&&s!==null&&o(null),!e&&f&&b(!1);let h=e?s??p:p;return y(()=>{if(!e||h!=="pause"||f)return;let v=Symbol();return R.set(v,()=>b(!0)),()=>{R.delete(v)}},[e,h,f]),{value:m(()=>({hidden:e||(i?.hidden??!1),request:n}),[e,i?.hidden,n]),mode:h,mounted:!e||h!=="unmount"&&!f}}function se({hidden:e,inactive:t="pause",children:i}){let{value:l,mode:d,mounted:n}=Ae(e,t);return r(z,{value:l,children:r(xr,{mode:e&&d==="pause"?"hidden":"visible",children:n&&r("div",{style:{display:e&&d==="keep"?"none":"contents"},children:i})})})}var Pe=g(void 0);function W(e){if(!(!e||e==="card"||e==="push"))return e==="sheet"||e==="formSheet"||e==="pageSheet"?"sheet":"modal"}function oe({screen:e,dismiss:t}){let i=T(Pe),l=W(e.options.presentation),d=l&&i?.[l],[n,a]=u(!1);return j(()=>a(!0),[]),d?r(d,{open:n,onOpenChange:(p)=>{p||t()},options:e.options,screen:e,children:e.element}):e.element}function O(e){if(e===null||typeof e!="object")return;if(!Array.isArray(e))return e;let t={};for(let i of e)Object.assign(t,O(i));return t}function G(e){return null}function le(e){return null}function de(e){return null}function ce(e){return null}function Ke(e){return null}function A(e){return null}var P=Object.assign(Ke,{Title:ce,Left:G,Right:le,BackButton:de,SearchBar:A});function ue(e,t){let{children:i,hidden:l,blurEffect:d}=t;if(l)return{...e,headerShown:!1};let n=O(t.style),a=O(t.largeStyle),p={...e,headerShown:!0};return d!==void 0&&(p.headerBlurEffect=d),n&&"backgroundColor"in n&&n.backgroundColor!==void 0&&(p.headerStyle={backgroundColor:n.backgroundColor},n.backgroundColor==="transparent"&&(p.headerTransparent=!0)),n&&"shadowColor"in n&&(p.headerShadowVisible=n.shadowColor!=="transparent"),a&&"backgroundColor"in a&&a.backgroundColor!==void 0&&(p.headerLargeStyle={backgroundColor:a.backgroundColor}),a&&"shadowColor"in a&&(p.headerLargeTitleShadowVisible=a.shadowColor!=="transparent"),ve.forEach(i,(s)=>{if(x(s)&&s.type===A){p.headerSearchBarOptions=s.props;return}if(x(s)&&(s.type===G||s.type===le)){s.props.asChild&&(p[s.type===G?"headerLeft":"headerRight"]=()=>s.props.children);return}if(x(s)&&s.type===de){let{children:b,style:h,src:v,withMenu:S,displayMode:C,hidden:k}=s.props;p.headerBackTitle=b,p.headerBackTitleStyle=h,p.headerBackIcon=v?{type:"image",source:v}:void 0,p.headerBackButtonMenuEnabled=S,p.headerBackButtonDisplayMode=C,p.headerBackVisible=k===void 0?void 0:!k;return}if(!x(s)||s.type!==ce)return;let o=O(s.props.style),f=O(s.props.largeStyle);if(s.props.children!==void 0&&(p.title=s.props.children),s.props.large!==void 0&&(p.headerLargeTitleEnabled=s.props.large),s.props.large&&(p.headerTransparent=!0),o){let{textAlign:b,...h}="textAlign"in o?o:{...o,textAlign:void 0};b!==void 0&&(p.headerTitleAlign=b),Object.keys(h).length&&(p.headerTitleStyle=h)}f&&(p.headerLargeTitleStyle=f)}),p}var Re=g(null);function pe(e){return null}function Z(e){return null}function N(e){return null}function fe(e){return null}function ye(e){return null}function he(e){return null}function me(e){return null}function ge(e){return null}function Ne(e){return null}function H({children:e,icon:t,image:i,iconRenderingMode:l}){let d,n,a,p=[];ve.forEach(e,(f)=>{typeof f=="string"||typeof f=="number"?p.push(f):x(f)&&f.type===ye?d??=f.props.children:x(f)&&f.type===he?n??=f.props:x(f)&&f.type===me&&(a??=f.props)});let s=i??(typeof t=="string"?void 0:t),o=n??(typeof t=="string"?{sf:t}:s&&{src:s,renderingMode:l});return{label:d??p.join(""),icon:o,badge:a}}function V(e){if(e)return"sf"in e?{type:"sfSymbol",name:e.sf}:("xcasset"in e)?{type:"xcasset",name:e.xcasset,renderingMode:e.renderingMode}:{type:"image",source:e.src,renderingMode:e.renderingMode}}function ke(e){return ve.toArray(e).flatMap((t)=>{if(x(t)&&t.type===N&&!t.props.hidden){let{label:d,icon:n}=H(t.props);return[{type:"submenu",label:t.props.title??d,icon:V(n),destructive:t.props.destructive,inline:t.props.inline,layout:t.props.palette?"palette":void 0,items:ke(t.props.children)}]}if(!x(t)||t.type!==fe)return[];let{label:i,icon:l}=H(t.props);return[{type:"action",label:i,icon:V(l),onClick:()=>t.props.onClick?.(),state:t.props.isOn?"on":void 0,disabled:t.props.disabled,destructive:t.props.destructive,hid
 ```
 
 ---
 
-### Incident Patch 2: `b81c755b` (2026-12-14)
-**Commit Message**: docs(site): import VirtualList, Glass and Camera from one/ui in the homepage samples
+### Incident Patch 2: `932660a6` (2026-12-16)
+**Commit Message**: Merge pull request #1404 from onejs/oss-fixer/one-2026-12-15
 
-**File**: `site/app/index.tsx` (modified, +6/-5)
+fix(site): rebuild the Tidekeep demo on One 3.10.0
+
+**File**: `site/public/demos/tidekeep/c/12890zf7.js` (removed, +0/-2)
 ```diff
-@@ -589,12 +589,12 @@ const card = style({
-     label: 'One.UI',
-     caption: 'Adaptive native primitives: UIKit sheets, Liquid Glass, Material 3, virtualized 120 fps lists, and system haptics from one API.',
-     code: `import { One } from 'one'
--import { Dialog } from 'one/ui'
-+import { Dialog, VirtualList } from 'one/ui'
- 
- export function Inbox({ rows, open, setOpen }: Props) {
-   return (
-     <>
--      <One.UI.VirtualList
-+      <VirtualList
-         items={rows}
-         itemKey={(r) => r.id}
-         estimatedRowHeight={56}
-@@ -622,6 +622,7 @@ export function Inbox({ rows, open, setOpen }: Props) {
-     label: 'Native & Workers',
-     caption: 'Move heavy work off the UI thread with one directive, call 60+ OS services, or drop into typed Swift, Objective-C, and Kotlin anywhere.',
-     code: `import { One } from 'one'
-+import { Glass } from 'one/ui'
- 
- export async function summarizeThread(text: string) {
-   'use background'
-@@ -632,13 +633,13 @@ export async function summarizeThread(text: string) {
- 
- export function GlassToolbar({ children }: Props) {
-   return (
--    <One.UI.Glass
-+    <Glass
-       variant="regular"
-       interactive
-       style={{ borderRadius: 20 }}
-     >
-       {children}
--    </One.UI.Glass>
-+    </Glass>
-   )
- }`,
-   },
-@@ -880,7 +881,7 @@ Add \`.mcp.json\` to the project root so you can query bundled local docs and ru
- 
- ## 5. One coding conventions
- 
--- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`one/ui\` controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect), and \`One.*\` device services (haptics, notifications, passkeys, camera, secure storage).
-+- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`one/ui\` controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect, Camera), and \`One.*\` device services (haptics, notifications, passkeys, secure storage).
- - Never import React Native UI primitives (\`View\`, \`Text\`, \`StyleSheet\`) or One v2 / Vite / Metro APIs unless migrating an existing RN screen with \`native.reactNative: true\`.
- - When an app should look like a Mac, iPhone, or Android app, use \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in \`*.macos.tsx\`, \`*.ios.tsx\`, and \`*.android.tsx\` files for its chrome and controls.
- - Put heavy CPU work in a top-level \`export async function\` whose first statement is \`'use background'\`.
+@@ -1,2 +0,0 @@
+-import{Ut,_r,P,wn,b,se,Ne,Ie,Pr,Ye,Ae,An,Ti,Rr,It,ge,Ur,Mn,Kn,K,Cn,Bt}from"/demos/tidekeep/c/client-awamr04r.js";import{Xe,Xn}from"/demos/tidekeep/c/545yzrj6.js";var Z=Ut;var le=function(t){return Z.H.useMemoCache(t)};function tt(t,e){return t?`${t.pattern}:${e??""}`:"/:"}function j(t,e,a,r){let i=(a?It(t,a,e,r):[]).map((s)=>{let{href:u,params:c}=s.entry.location,g=s.chain[s.depth];return{key:String(s.key),name:s.name,path:u,params:c,state:s.depth<s.chain.length-1?j(t,s.entry,g,s.key):void 0}});if(!a){let s=t.entries.indexOf(e);for(let u of t.entries.slice(0,s+1))i.push({key:String(u.key),name:(u.location.match?.route.pattern??u.location.pathname).slice(1)||"index",path:u.location.href,params:u.location.params})}let p=a?Ti(t.routes,a):[...new Set(t.routes.map((s)=>s.pattern.slice(1)||"index"))];return{key:tt(a,r),type:"stack",stale:!1,index:Math.max(0,i.length-1),routeNames:p,routes:i}}var B=new WeakMap;function k(t){let e=B.get(t);if(e)return e;let a=t.entries[t.index],r=a.location.match?.route.layouts[0],i=j(t,a,r);return B.set(t,i),i}function E(t,e){let a=t.getSnapshot();if(e.source!==void 0&&!a.entries.some((o,l)=>l<=a.index&&String(o.key)===e.source))return;let r=t.entry(),i=r.location.match?.route.layouts??[],p=0,s;if(e.target){let o=k(a);for(;o&&o.key!==e.target;){let l=o.routes[o.index];s=l?Number(l.key):void 0,o=l?.state,p++}if(!o)return}let u=i[p];if(e.type==="GO_BACK")return t.back();if(e.type==="POP"||e.type==="POP_TO_TOP"){if(!u)return e.type==="POP"?t.dismiss(e.payload?.count):t.dismissAll();let o=It(a,u,r,s),l=e.type==="POP"&&e.target&&e.source?o.findIndex((R)=>String(R.key)===e.source):o.length-1,S=Math.max(0,Math.trunc(e.payload?.count??1)),w=e.type==="POP_TO_TOP"?0:Math.max(0,l-S),O=o[w];if(!O||w>=l)return;let A=a.entries.indexOf(O.entry);return A>=0?t.dismiss(a.index-A):void 0}if(e.type==="SET_PARAMS")return t.setParams(e.payload?.params);if(e.type==="REPLACE_PARAMS"){let{href:o,hash:l}=r.location,S=o.split(/[?#]/,1)[0]+l;return t.replaceCurrent(Ne(S,e.payload?.params))}let c=e.payload;if(!c||!["NAVIGATE","PUSH","REPLACE","JUMP_TO"].includes(e.type))return;if(e.type==="NAVIGATE"&&c.pop&&c.name&&u){let o=It(a,u,r,s).findLast((S)=>{if(S.name!==c.name)return!1;let w=S.chain[S.depth],O=S.entry.location.match;return w.segments.every((A)=>{if(!("name"in A))return!0;let R=c.params?.[A.name],T=O?.params[A.name];return R===void 0||(Array.isArray(R)?Array.isArray(T)&&T.length===R.length&&R.every((Q,X)=>Q===T[X]):R===T)})}),l=o?a.entries.indexOf(o.entry):-1;if(l>=0&&l<a.index)return t.dismiss(a.index-l)}let g={...r.location.match?.params,...c.params},n=c.path??(c.name&&Rr(a.routes,u,g).get(c.name));if(!n)return;let m=e.type==="REPLACE"?t.replace:e.type==="PUSH"?t.push:t.navigate;if(c.path)return m({pathname:n,params:c.params});let f=t.resolve(n),h=f?.match?.params??{},d=Object.fromEntries(Object.entries(c.params??{}).filter(([o])=>!Object.hasOwn(h,o)));if(e.type==="NAVIGATE"&&f?.match){let{location:o}=r;if(f.match.route===o.match?.route&&f.pathname===o.pathname){let l=c.merge?{...Ie(o.search),...d}:d;return t.replaceCurrent(Ne(n+o.hash,l))}}return m(Ne(n,d))}function N(t){return"navigation"in t?t:t.activate(Xn)}function C(){return K&&N(K)}function gt(){return N(Ye())}function ot(){let t=P(Pr),e=t&&ge(t);return se(e?.subscribeValidation??Y,e?.getValidationState??L,e?.getValidationState??(()=>G))}function y(){if(!K)throw Error("One routing requires a mounted Root");return N(K).navigation}var x={get current(){return K?x:null},isReady:()=>!!K,getRootState:()=>K&&k(N(K).navigation.getSnapshot()),canGoBack:()=>C()?.navigation.canGoBack()??!1,goBack:()=>C()?.navigation.back(),dispatch:(t)=>K&&E(N(K).navigation,t)};function V(t,e){return t.subscribe(()=>e(k(t.getSnapshot())))}var v={push:(...t)=>y().push(...t),replace:(...t)=>y().replace(...t),navigate:(...t)=>y().navigate(...t),back:()=>y().back(),canGoBack:()=>C()?.navigation.canGoBack()??!1,canDismiss:()=>C()?.navigation.canDismiss()??!1,dismiss:(t)=>y().dismiss(t),dismissAll:()=>y().dismissAll(),clearHistory:()=>y().clearHistory(),setParams:(...t)=>y().setParams(...t),subscribe:(t)=>V(y(),t),onLoadState:(t)=>y().onLoadState(t)};function _(t,e,a){let r=y();return(e==="PUSH"?r.push:e==="REPLACE"?r.replace:r.navigate)(t,a)}var _t={navigationRef:x,navigate:v.navigate,push:v.push,replace:v.replace,goBack:v.back,canGoBack:v.canGoBack,dismiss:v.dismiss,dismissAll:v.dismissAll,canDismiss:v.canDismiss,setParams:v.setParams,subscribeToStore:Cn,subscribeToCommit:ct,subscribeToRootState:v.subscribe,subscribeToLoadingState:v.onLoadState,get rootState(){return x.getRootState()},get routeInfo(){return H()},rootStateSnapshot:x.getRootState,routeInfoSnapshot:H,snapshot:z,useOneRouter:ut,useStoreRootState:st,useStoreRouteInfo:it,getValidationState:L,subscribeToValidationState:Y,useValidationState:ot,preloadRoute(t,e=!1){let a=C(),r=a?.navigation.resolve(t);if(r?.match)return a?.preload(r,e)},linkTo:_},D=new WeakMap;function H(){let t=C()?.navigation.entr
 ```
 
----
-
-### Incident Patch 3: `4913a4c9` (2026-12-14)
-**Commit Message**: docs(site): point agents at native components and fix the one/ui name
-
-The agent skill and the homepage's agent prompt named a One.UI namespace that does not exist and never mentioned one/macos, one/ios or one/android, so agents asked for a Mac app built it from HTML.
-
-**File**: `site/app/index.tsx` (modified, +2/-1)
+**File**: `site/public/demos/tidekeep/c/1gabcqhh.js` (added, +1/-0)
 ```diff
-@@ -880,8 +880,9 @@ Add \`.mcp.json\` to the project root so you can query bundled local docs and ru
- 
- ## 5. One coding conventions
- 
--- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`One.UI.*\` native controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect), and \`One.*\` device services (haptics, notifications, passkeys, camera, secure storage).
-+- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`one/ui\` controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect), and \`One.*\` device services (haptics, notifications, passkeys, camera, secure storage).
- - Never import React Native UI primitives (\`View\`, \`Text\`, \`StyleSheet\`) or One v2 / Vite / Metro APIs unless migrating an existing RN screen with \`native.reactNative: true\`.
-+- When an app should look like a Mac, iPhone, or Android app, use \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in \`*.macos.tsx\`, \`*.ios.tsx\`, and \`*.android.tsx\` files for its chrome and controls.
- - Put heavy CPU work in a top-level \`export async function\` whose first statement is \`'use background'\`.
- 
- Example component:
+@@ -0,0 +1 @@
++import{Zr,Pr}from"/demos/tidekeep/c/z8jqgcp7.js";export{Zr as ZoomLayer,Pr as ZoomPresentation};
 ```
 
-**File**: `site/features/docs/rawMarkdown.ts` (modified, +2/-1)
+**File**: `site/public/demos/tidekeep/c/37cydffe.js` (added, +1/-0)
 ```diff
-@@ -124,7 +124,8 @@ ${overview}
- - Start a project: \`one create my-app && cd my-app && one dev\` (or drop a single \`index.tsx\` in an empty directory and run \`one dev\`).
- - Native builds: \`one build --target ios-simulator\`, \`one build --target macos\`, \`one build --target android\`, and \`one build --target linux\`.
- - Point your editor or coding agent at \`one mcp\` over stdio, or read bundled local docs in \`.one/docs/README.md\`.
--- Always write standard HTML, CSS, \`style()\`, \`One.UI.*\`, and \`One.*\` services. Never import React Native UI primitives or One v2 / Vite / Metro APIs.
-+- Always write standard HTML, CSS, \`style()\`, \`one/ui\` controls, and \`One.*\` services. Never import React Native UI primitives or One v2 / Vite / Metro APIs.
-+- When an app should look like a Mac, iPhone, or Android app, build its chrome and controls from \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in platform files. See [Native components](${origin}/docs/native-components.md).
- - Put heavy CPU work in a top-level \`export async function\` starting with \`'use background'\`.
- - Verify changes with \`one check\`, \`one test\`, and \`one verify\`.
- - Full single-file reference: ${origin}/llms-full.txt
+@@ -0,0 +1 @@
++import{ee,te}from"/demos/tidekeep/c/client-ebcaxvxw.js";var o=te(function(r,e){e.exports="/demos/tidekeep/c/94b4109ec38a84ef-world-environment.wasm"});var m=ee(o(),1);function t(){return WebAssembly.compileStreaming(fetch(m.default))}export{t as load};
+```
+
+**File**: `site/public/demos/tidekeep/c/3ynaqemx.css` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++@property --one-hit-slop{syntax:"<length>+";inherits:false;initial-value:0}@property --one-hit-slop-top{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-right{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-bottom{syntax:"<length>";inherits:false;initial-value:0}@property --one-hit-slop-left{syntax:"<length>";inherits:false;initial-value:0}:where(.one-hit-slop):not(img):not(:where(input,textarea,select,video,audio,canvas,svg,iframe,embed,object)):after{content:"";position:absolute;--one-hit-slop-top:inherit;--one-hit-slop-right:inherit;--one-hit-slop-bottom:inherit;--one-hit-slop-left:inherit;--_one-hit-top:max(0px,var(--one-hit-slop-top));--_one-hit-right:max(0px,var(--one-hit-slop-right));--_one-hit-bottom:max(0px,var(--one-hit-slop-bottom));--_one-hit-left:max(0px,var(--one-hit-slop-left));top:calc(-1*var(--_one-hit-top));right:calc(-1*var(--_one-hit-right));bottom:calc(-1*var(--_one-hit-bottom));left:calc(-1*var(--_one-hit-left));clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,var(--_one-hit-left)var(--_one-hit-top),var(--_one-hit-left)calc(100% - var(--_one-hit-bottom)),calc(100% - var(--_one-hit-right))calc(100% - var(--_one-hit-bottom)),calc(100% - var(--_one-hit-right))var(--_one-hit-top),var(--_one-hit-left)var(--_one-hit-top))}:root{--ink:#fff8ea;--ink-muted:#fff8eaa3;--ink-faint:#fff8ea66;--lamp:#ffd27a;--lamp-deep:#f2a93b;--lamp-ink:#2a1c08;--night-glass:#090e1e94;--night-glass-strong:#070b18c7;--hairline:#ffffff1f;--danger:#ff8f7d}.screen{position:absolute;overflow:hidden;color:var(--ink);user-select:none;background-color:#070c1a;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;top:0;bottom:0;left:0;right:0}.glass{background-color:var(--night-glass);backdrop-filter:blur(20px)saturate(1.5);border:1px solid var(--hairline);box-shadow:0 10px 30px #00000047}.top{position:absolute;top:calc(env(safe-area-inset-top) + 10px);display:flex;align-items:flex-start;gap:8px;left:12px;right:12px}.status{display:flex;border-radius:26px;flex:0 480px;align-items:center;gap:16px;min-width:0;height:52px;margin-right:auto;padding:0 18px}.night{display:flex;flex-direction:column;flex:1;gap:5px;min-width:0}.night-title{overflow:hidden;white-space:nowrap;font-size:15px;font-weight:600;line-height:18px}.night-title-count{color:var(--ink-muted);font-weight:500}@media (max-width:400px){.status{gap:12px;padding:0 14px}.night-title-count{display:none}}.track{overflow:hidden;background-color:#ffffff24;border-radius:2px;height:4px}.track-fill{background-color:var(--lamp);border-radius:2px;height:4px;transition:width .3s ease-out}.stat{display:flex;font-variant-numeric:tabular-nums;white-space:nowrap;align-items:center;gap:7px;font-size:17px;font-weight:600;line-height:22px}.stat-hurt{color:var(--danger)}.stat-hit{animation:.45s ease-out hit}.lamp-icon{background-color:#fff1c9;border-radius:4px;width:8px;height:14px;box-shadow:0 0 8px 3px #ffc45ccc}.coin-icon{background-color:var(--lamp-deep);border:2.5px solid var(--lamp);box-sizing:border-box;border-radius:7px;width:14px;height:14px}.round{display:flex;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:26px;flex-shrink:0;justify-content:center;align-items:center;width:52px;height:52px;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;font-size:16px;font-weight:600}.round,.slot,.action,.cta,.card-button,.tide{cursor:pointer}.round:active,.slot:active,.action:active,.cta:active{scale:.96}.pause-icon{display:flex;gap:5px}.pause-bar{background-color:var(--ink);border-radius:2px;width:4px;height:16px}.bottom{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;flex-direction:column;align-items:center;gap:10px}.column{width:100%;max-width:460px}.cta{display:flex;background-color:var(--lamp);color:var(--lamp-ink);border:none;border-radius:28px;justify-content:center;align-items:center;width:100%;max-width:460px;height:56px;transition:opacity .35s ease-out,translate .35s ease-out;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue;font-size:17px;font-weight:600;box-shadow:0 0 28px #ffc45c73,0 8px 20px #0000004d}.cta-hidden{opacity:0;pointer-events:none;translate:0 12px}.dock{display:flex;border-radius:28px;gap:4px;width:100%;max-width:460px;padding:6px}.slot{display:flex;color:var(--ink);background-color:#0000;border:none;border-radius:22px;flex-direction:column;flex:1;justify-content:center;align-items:center;gap:2px;min-width:0;height:104px;padding:0;transition:background-color .2s ease-out;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue}.slot-selected{background-color:#ffd27a33}.slot-art{width:56px;height:56px;transition:opacity .2s ease-out}.slot-name{white-space:nowrap;font-size:13px;
+```
+
+**File**: `site/public/demos/tidekeep/c/43mvz9r3.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{ee,te}from"/demos/tidekeep/c/client-ebcaxvxw.js";var o=te(function(t,e){e.exports="/demos/tidekeep/c/27d9857d4031f1d8-world-animation.wasm"});var m=ee(o(),1);function r(){return WebAssembly.compileStreaming(fetch(m.default))}export{r as load};
+```
+
+**File**: `site/public/demos/tidekeep/c/4mdep0mk.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{gn,br}from"/demos/tidekeep/c/fmarh958.js";export{gn as materialTextures,br as textureShader};
+```
+
+**File**: `site/public/demos/tidekeep/c/4rjbrtx0.js` (removed, +0/-1)
+```diff
+@@ -1 +0,0 @@
+-import{Me,q,u,ce,ee,vt,G,Z,Tr,sr}from"/demos/tidekeep/c/dw7hg8x0.js";var T=new ce("clip",(e)=>e.byteLength),F=new ce("skeleton",(e)=>e.byteLength),W=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];function U(e,f,c){for(let s=f;s<f+c;s++)if(!Number.isFinite(e[s]))throw RangeError("animation values must be finite")}function j({nodes:e,joints:f,inverseBindMatrices:c}){let s=e.length,i=f??e.map((t,n)=>n);if(!s||!i.length||i.length>65536||c&&c.length!==i.length*16)throw RangeError("invalid animation skeleton");let m=new Uint32Array(3+s*12+i.length*17),o=new Float32Array(m.buffer);m.set([2,s,i.length]);let a=3,g=new Uint8Array(s),p=[];for(let t=0;t<s;t++){let n=t;for(;n!==-1&&g[n]!==2;){if(!Number.isInteger(n)||n<0||n>=s||g[n]===1)throw RangeError("invalid animation skeleton hierarchy");p.push(n),g[n]=1,n=e[n].parent??-1}for(;p.length;){let h=p.pop(),{parent:y,translation:A,rotation:d,scale:x}=e[h];m.set([h,y??4294967295],a),o.set(A??[0,0,0],a+2),o.set(d??[0,0,0,1],a+5),o.set(x??[1,1,1],a+9),U(o,a+2,10),a+=12,g[h]=2}}for(let t=0;t<i.length;t++){let n=i[t];if(!Number.isInteger(n)||n<0||n>=s)throw RangeError("invalid animation joint");m[a]=n;for(let h=0;h<16;h++)o[a+1+h]=c?.[t*16+h]??W[h];U(o,a+1,16),a+=17}return m}var E={type:"f32"},S=u({skeleton:q},{},"Animation.Skin"),R=u({clip:q,time:E,speed:E,weight:E,loop:Me,playing:Me},{speed:1,weight:1,loop:!0,playing:!0},"Animation.Player"),b=u({to:q,duration:E,elapsed:E},{},"Animation.Blend"),B=new WeakMap;function P(){Z.late.add(_)}var I=8,C=3,z=4294967295,H=1048575,J=new Uint32Array;function _(e){let f=e.nativeWorld;if(!f)return;let c=e.dense(R),s=e.dense(S),i=B.get(e);if(!c.length&&!s.length&&!i)return;if(!i){let r=new Uint32Array(2);i={ready:!1,time:e.time,activeAssets:new Map,resolved:new Map,controllers:new Map,players:[],words:r,floats:new Float32Array(r.buffer)},B.set(e,i);let v=i,w=()=>{v.ready=!0,v.time=e.time;let k=Z.animated??=new WeakSet;k.has(e)||(k.add(e),vt(G)),e.requestRender()},l=f(6,0);l?l.then(w,(k)=>console.error("one/game animation failed to load",k)):w()}if(!i.ready)return;let{activeAssets:m,resolved:o,controllers:a,players:g}=i;o.clear(),a.clear(),g.length=0;let p=2+c.length*I+s.length*C;i.words.length<p&&(i.words=new Uint32Array(p*2),i.floats=new Float32Array(i.words.buffer));let{words:t,floats:n}=i,h=(r,v)=>{if(!r)return 0;let w=o.get(r);if(w!==void 0)return w;let l=ee(r)?.kind===v.kind?v.resolve(r):void 0;return o.set(r,l?.id??0),l?(o.set(l.id,l.id),m.get(l.id)!==l.record.version&&(f(4,l.id,l.value),m.set(l.id,l.record.version)),l.id):0},y=e.columns(R,"read"),A=e.columns(b,"read"),d=2;for(let r of c){if(e.dying[r])continue;let v=e.idOf(r),w=e.has(v,b);a.set(v,g.length),g.push(v),t[d]=h(y.clip[r],T),t[d+1]=w?h(A.to[r],T):0,n[d+2]=y.time[r],n[d+3]=y.speed[r],n[d+4]=y.weight[r],t[d+5]=y.playing[r]|y.loop[r]<<1,n[d+6]=w?A.duration[r]:0,n[d+7]=w?A.elapsed[r]:0,d+=I}t[0]=g.length,t[1]=0;let x=e.columns(S,"read");for(let r of s){if(e.dying[r])continue;let v=h(x.skeleton[r],F);if(!v)continue;let w=e.idOf(r),l=w;for(;l&&!a.has(l);)l=e.parent(l);t[d]=w,t[d+1]=v,t[d+2]=a.get(l)??z,d+=C,t[1]++}for(let r of m.keys())o.get(r)!==r&&(f(4,r,J),m.delete(r));let O=e.paused?0:Math.max(0,e.time-i.time);f(5,O,t.subarray(0,d)),i.time=e.time,d=2;let M=!1;for(let r of g){let v=r&H,w=t[d+5];if(M||=(w&1)!==0,y.time[v]!==n[d+2]||e.has(r,b)){let l=e.entity(r),k=l.get(R);if(k.time=n[d+2],l.has(b)){let N=l.get(b);w&2?(k.clip=N.to,e.remove(r,b)):N.elapsed=n[d+7]}}d+=I}M&&!e.paused&&e.speed>0&&e.requestRender(),!c.length&&!s.length&&B.delete(e)}function L(e,f){return P(),F.register(j(e),f)}var D={LINEAR:"linear",STEP:"step",CUBICSPLINE:"cubicSpline"};function pe(e,f){let{gltf:c,read:s}=sr(e),i=typeof f=="number"?c.animations?.[f]:c.animations?.find(({name:o})=>o===f);if(!i)throw RangeError(`glTF animation ${f} does not exist`);let m=[];for(let{sampler:o,target:a}of i.channels){let{node:g,path:p}=a;if(g===void 0||p==="weights")continue;let t=i.samplers[o],n=D[t.interpolation??"LINEAR"],h=s(t.input),y=s(t.output);if(!c.nodes[g]||!n||h.width!==1||h.componentType!==5126||y.width!==(p==="rotation"?4:3))throw Error("invalid glTF animation");m.push({node:g,path:p,times:h.values,values:y.values,interpolation:n})}return m}function me({gltf:e,read:f},c){let s=[];for(let[m,o]of e.nodes.entries())for(let a of o.children??[])s[a]=m;let i=e.nodes.map((m,o)=>{let{position:a,rotation:g,scale:p}=Tr(m);return{parent:s[o],translation:a,rotation:g,scale:p}});return(m)=>{let o=e.skins?.[m];if(!o)throw Error("invalid glTF skin index");let a;if(o.inverseBindMatrices!==void 0){let p=f(o.inverseBindMatrices),t=o.joints.length*16;if(p.width!==16||p.componentType!==5126||p.values.length<t)throw Error("invalid glTF inverse bind matrices");a=p.values.subarray(0,t)}let g=L({nodes:i,joints:o.joints,inverseBindMatrices:a},{pool:c});return{id:g,bundle:S({skeleton:g}),vertices(p){let t=f(p.JOINTS_0),n=f(p.WEIGHTS_0);if(t.width!==4||n.width!==4||t.values.length!==n.values.length||t.normalized||![5121,5123].incl
+```
+
+**File**: `site/public/demos/tidekeep/c/5p4tsgm6.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++import{xr,ve,Sr,g,x,re,T,j,gt,Er,y,m,M,u,X,on,be,we,r,c,cn,fn,dn,vt,Qr,bt,Rr,mn}from"/demos/tidekeep/c/client-ebcaxvxw.js";import{Be}from"/demos/tidekeep/c/7yq7y69v.js";import{Q,De,er,tr}from"/demos/tidekeep/c/j3f4c9c6.js";var Ie=g(!1),ae=g(void 0),Fe=g(void 0);var z=g(null),ie={unmount:0,pause:1,keep:2},Le=new Map,R=new Map;globalThis.peachMemoryWarning=()=>{for(let[e,t]of[...R])R.delete(e),t()};function Oe(e){let t=T(z),i=Er(),l=t?.request;return y(()=>{if(l&&e)return l(i,e)},[l,i,e]),{hidden:t?.hidden??!1}}function Ae(e,t){let i=T(z),[l,d]=u(Le),n=re((v,S)=>(d((C)=>C.get(v)===S?C:new Map(C).set(v,S)),()=>d((C)=>{if(!C.has(v))return C;let k=new Map(C);return k.delete(v),k})),[]),a;for(let v of l.values())(!a||ie[v]>ie[a])&&(a=v);Oe(e?void 0:a);let p=a??t,[s,o]=u(null),[f,b]=u(!1);e&&s===null&&o(p),!e&&s!==null&&o(null),!e&&f&&b(!1);let h=e?s??p:p;return y(()=>{if(!e||h!=="pause"||f)return;let v=Symbol();return R.set(v,()=>b(!0)),()=>{R.delete(v)}},[e,h,f]),{value:m(()=>({hidden:e||(i?.hidden??!1),request:n}),[e,i?.hidden,n]),mode:h,mounted:!e||h!=="unmount"&&!f}}function se({hidden:e,inactive:t="pause",children:i}){let{value:l,mode:d,mounted:n}=Ae(e,t);return r(z,{value:l,children:r(xr,{mode:e&&d==="pause"?"hidden":"visible",children:n&&r("div",{style:{display:e&&d==="keep"?"none":"contents"},children:i})})})}var Pe=g(void 0);function W(e){if(!(!e||e==="card"||e==="push"))return e==="sheet"||e==="formSheet"||e==="pageSheet"?"sheet":"modal"}function oe({screen:e,dismiss:t}){let i=T(Pe),l=W(e.options.presentation),d=l&&i?.[l],[n,a]=u(!1);return j(()=>a(!0),[]),d?r(d,{open:n,onOpenChange:(p)=>{p||t()},options:e.options,screen:e,children:e.element}):e.element}function O(e){if(e===null||typeof e!="object")return;if(!Array.isArray(e))return e;let t={};for(let i of e)Object.assign(t,O(i));return t}function G(e){return null}function le(e){return null}function de(e){return null}function ce(e){return null}function Ke(e){return null}function A(e){return null}var P=Object.assign(Ke,{Title:ce,Left:G,Right:le,BackButton:de,SearchBar:A});function ue(e,t){let{children:i,hidden:l,blurEffect:d}=t;if(l)return{...e,headerShown:!1};let n=O(t.style),a=O(t.largeStyle),p={...e,headerShown:!0};return d!==void 0&&(p.headerBlurEffect=d),n&&"backgroundColor"in n&&n.backgroundColor!==void 0&&(p.headerStyle={backgroundColor:n.backgroundColor},n.backgroundColor==="transparent"&&(p.headerTransparent=!0)),n&&"shadowColor"in n&&(p.headerShadowVisible=n.shadowColor!=="transparent"),a&&"backgroundColor"in a&&a.backgroundColor!==void 0&&(p.headerLargeStyle={backgroundColor:a.backgroundColor}),a&&"shadowColor"in a&&(p.headerLargeTitleShadowVisible=a.shadowColor!=="transparent"),ve.forEach(i,(s)=>{if(x(s)&&s.type===A){p.headerSearchBarOptions=s.props;return}if(x(s)&&(s.type===G||s.type===le)){s.props.asChild&&(p[s.type===G?"headerLeft":"headerRight"]=()=>s.props.children);return}if(x(s)&&s.type===de){let{children:b,style:h,src:v,withMenu:S,displayMode:C,hidden:k}=s.props;p.headerBackTitle=b,p.headerBackTitleStyle=h,p.headerBackIcon=v?{type:"image",source:v}:void 0,p.headerBackButtonMenuEnabled=S,p.headerBackButtonDisplayMode=C,p.headerBackVisible=k===void 0?void 0:!k;return}if(!x(s)||s.type!==ce)return;let o=O(s.props.style),f=O(s.props.largeStyle);if(s.props.children!==void 0&&(p.title=s.props.children),s.props.large!==void 0&&(p.headerLargeTitleEnabled=s.props.large),s.props.large&&(p.headerTransparent=!0),o){let{textAlign:b,...h}="textAlign"in o?o:{...o,textAlign:void 0};b!==void 0&&(p.headerTitleAlign=b),Object.keys(h).length&&(p.headerTitleStyle=h)}f&&(p.headerLargeTitleStyle=f)}),p}var Re=g(null);function pe(e){return null}function Z(e){return null}function N(e){return null}function fe(e){return null}function ye(e){return null}function he(e){return null}function me(e){return null}function ge(e){return null}function Ne(e){return null}function H({children:e,icon:t,image:i,iconRenderingMode:l}){let d,n,a,p=[];ve.forEach(e,(f)=>{typeof f=="string"||typeof f=="number"?p.push(f):x(f)&&f.type===ye?d??=f.props.children:x(f)&&f.type===he?n??=f.props:x(f)&&f.type===me&&(a??=f.props)});let s=i??(typeof t=="string"?void 0:t),o=n??(typeof t=="string"?{sf:t}:s&&{src:s,renderingMode:l});return{label:d??p.join(""),icon:o,badge:a}}function V(e){if(e)return"sf"in e?{type:"sfSymbol",name:e.sf}:("xcasset"in e)?{type:"xcasset",name:e.xcasset,renderingMode:e.renderingMode}:{type:"image",source:e.src,renderingMode:e.renderingMode}}function ke(e){return ve.toArray(e).flatMap((t)=>{if(x(t)&&t.type===N&&!t.props.hidden){let{label:d,icon:n}=H(t.props);return[{type:"submenu",label:t.props.title??d,icon:V(n),destructive:t.props.destructive,inline:t.props.inline,layout:t.props.palette?"palette":void 0,items:ke(t.props.children)}]}if(!x(t)||t.type!==fe)return[];let{label:i,icon:l}=H(t.props);return[{type:"action",label:i,icon:V(l),onClick:()=>t.props.onClick?.(),state:t.props.isOn?"on":void 0,disabled:t.props.disabled,destructive:t.props.destructive,hid
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1404** (2026-12-16): fix(site): rebuild the Tidekeep demo on One 3.10.0 (@natew)
 - **PR #1400** (2026-12-14): docs(site): point agents at native components and fix the one/ui name (@natew)
+- **PR #1388** (closed): feat(ui): inspect and cancel TextArea paste on web, macOS and Android (@aleclarson)
 - **PR #1381** (2026-12-12): perf(site): speed up Tidekeep startup in WebKit (@natew)
 - **PR #1377** (closed): Expose synchronous Android text measurement (@aleclarson)
 - **PR #1373** (2026-12-12): fix(site): rebuild the Tidekeep demo so the repo checks out on Windows (@natew)
-- **PR #1369** (2026-12-11): docs(site): combine camera shaders and background frame processing (@natew)
-- **PR #1368** (2026-12-11): feat(site): link Tidekeep from its release-exported examples/ folder (@natew)
 
 ---
 
@@ -1288,47 +1233,6 @@ The agent skill and the homepage's agent prompt named a One.UI namespace that do
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Empirical Invariant Guard in index.tsx
-
-**RULE**:
-When implementing operations in `site/app/index.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in onejs/one. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `8134c661`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/app/index.tsx`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```c++
-// Verified production-grade fix pattern:
-import { Dialog, VirtualList } from 'one/ui'
-      <VirtualList
-import { Glass } from 'one/ui'
-    <Glass
-    </Glass>
-- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`one/ui\` controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect, Camera), and \`One.*\` device services (haptics, notifications, passkeys, secure storage).
-- When an app should look like a Mac, iPhone, or Android app, use \`one/macos\` (AppKit), \`one/ios\` (SwiftUI), and \`one/android\` (Compose) components in \`*.macos.tsx\`, \`*.ios.tsx\`, and \`*.android.tsx\` files for its chrome and controls.
-```
-
-**NEGATIVE CONSTRAINT**:
-```c++
-// Induced defect failure mode:
-import { Dialog } from 'one/ui'
-      <One.UI.VirtualList
-    <One.UI.Glass
-    </One.UI.Glass>
-- Use semantic HTML (\`main\`, \`section\`, \`button\`, \`input\`), CSS / \`style()\` from \`one\`, \`One.UI.*\` native controls (lists, sheets, menus, dialogs, tabs, popovers, Canvas, ShaderEffect), and \`One.*\` device services (haptics, notifications, passkeys, camera, secure storage).
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8134c661` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

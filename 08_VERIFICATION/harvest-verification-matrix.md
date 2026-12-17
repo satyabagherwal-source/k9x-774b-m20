@@ -19721,3 +19721,9 @@
 | `CYCLE-20261217-Y7XH` | `2026-12-17T12:17:23.621Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md` | Yes (`dfe39d57...`) |
 | `CYCLE-20261217-YC30` | `2026-12-17T12:17:29.004Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14596` | Yes (`bdce9d29...`) |
 | `CYCLE-20261217-YDFX` | `2026-12-17T12:17:30.765Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`e999a833...`) |
+| `CYCLE-20261217-DU40` | `2026-12-17T12:29:32.208Z` | `sensenova/SenseNova-Loop-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sensenova-sensenova-loop-9b-learnings.md` | Yes (`5abc7a91...`) |
+| `CYCLE-20261217-DWOY` | `2026-12-17T12:29:35.554Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14597` | Yes (`7e40e485...`) |
+| `CYCLE-20261217-E0PH` | `2026-12-17T12:29:40.757Z` | `onejs/one` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/onejs-one-learnings.md` | Yes (`e29060b1...`) |
+| `CYCLE-20261217-E3GS` | `2026-12-17T12:29:44.332Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14598` | Yes (`ce88ea12...`) |
+| `CYCLE-20261217-E6KG` | `2026-12-17T12:29:48.352Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14599` | Yes (`30e1693a...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T12:30:23.328Z` | `onejs-one` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31CF0B6B` [Domain D] | Yes (`ca55c975...`) |

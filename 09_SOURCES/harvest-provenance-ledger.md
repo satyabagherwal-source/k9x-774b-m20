@@ -19754,3 +19754,9 @@ Every entry in this ledger must capture:
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c2c9a753` | Multi-dimensional audit evidence | 2026-12-17T12:17:23.627Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `03612c77` | Multi-dimensional audit evidence | 2026-12-17T12:17:29.010Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `d52a039b` | Multi-dimensional audit evidence | 2026-12-17T12:17:30.771Z |
+| `learn-huggingface-sensenova-sensenova-loop-9b` | `https://huggingface.co/sensenova/SenseNova-Loop-9B` | `hf-senseno` | Multi-dimensional audit evidence | 2026-12-17T12:29:32.214Z |
+| `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `9ff0e434` | Multi-dimensional audit evidence | 2026-12-17T12:29:35.559Z |
+| `learn-github-onejs-one` | `https://github.com/onejs/one` | `bd49b77c` | Multi-dimensional audit evidence | 2026-12-17T12:29:40.763Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `508114aa` | Multi-dimensional audit evidence | 2026-12-17T12:29:44.338Z |
+| `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `ae92e5f9` | Multi-dimensional audit evidence | 2026-12-17T12:29:48.358Z |
+| `learn-dom-d-31cf0b6b` | `project://onejs-one` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md` | 2026-12-17T12:30:23.328Z |
