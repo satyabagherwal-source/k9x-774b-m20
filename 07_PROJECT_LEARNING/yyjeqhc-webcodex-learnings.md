@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source**: github ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
-> **Source Version**: `27701781`  
+> **Source Version**: `816c81d2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T03:21:00.622Z  
+> **Timestamp**: 2026-12-17T19:13:46.694Z  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T03:21:00.433Z  
+> **Harvest Timestamp**: 2026-12-17T19:13:46.688Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2636 stars
+- **Stars / Engagement**: 2646 stars
 
 ---
 
@@ -2198,931 +2198,1006 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27701781` (2026-12-15)
-**Commit Message**: feat(cloudflare): allow Named tunnels to select HTTP/2 or QUIC (#1503)
+### Incident Patch 1: `ab459330` (2026-12-17)
+**Commit Message**: fix(cloudflare): report forwarding probe and version check failures (#1504)
 
 Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
 
-**File**: `apps/desktop/src/features/connection/CloudflareConnections.test.tsx` (modified, +16/-2)
+**File**: `apps/desktop/src-tauri/src/error.rs` (modified, +9/-0)
 ```diff
-@@ -20,7 +20,11 @@ describe("Cloudflare connection configuration",()=>{
-     let saved:TunnelProfileRequest|undefined;
-     api.saveTunnelProfile.mockImplementation(async request=>{saved=structuredClone(request);return {};});
-     render(wrap(<ConnectionEditor profile={null} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
-+    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
-     selectOption(screen.getByRole("combobox", { name: "Connection provider" }), "cloudflare_named");
-+    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
-+    expect(protocol).toHaveValue("Automatic");
-+    selectOption(protocol, "http2");
-     expect(screen.getByText(/Save the planned HTTPS hostname/)).toBeVisible();
-     expect(screen.getByText("Save the connection to prepare the local address.")).toBeVisible();
-     expect(screen.queryByRole("button", {name:"Copy Service URL"})).toBeNull();
-@@ -29,7 +33,7 @@ describe("Cloudflare connection configuration",()=>{
-     fireEvent.change(screen.getByLabelText("Fixed HTTPS origin"),{target:{value:"https://mcp.example/"}});
-     fireEvent.change(screen.getByLabelText("Tunnel token"),{target:{value:"private-named-token"}});
-     fireEvent.click(screen.getByRole("button",{name:"Save"}));
--    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id"}));
-+    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id",protocol:"http2"}));
-     expect(saved).toMatchObject({cloudflare_token:"private-named-token",api_key:null,host_mode:"embedded",expected_revision:null});
-     expect(screen.getByLabelText("Tunnel token")).toHaveValue("");
-     expect(api.saveTunnelProfile.mock.calls[0][0].cloudflare_token).toBeNull();
-@@ -39,6 +43,7 @@ describe("Cloudflare connection configuration",()=>{
-     api.saveTunnelProfile.mockImplementation(async request=>{saved=structuredClone(request);return {};});
-     render(wrap(<ConnectionEditor profile={null} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
-     selectOption(screen.getByRole("combobox", { name: "Connection provider" }), "cloudflare_quick");
-+    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
-     expect(screen.queryByLabelText("API key")).toBeNull();expect(screen.queryByLabelText("Tunnel ID")).toBeNull();expect(screen.queryByLabelText("Tunnel token")).toBeNull();
-     expect(screen.getByText(/addresses change on reconnect/)).toBeInTheDocument();
-     fireEvent.change(screen.getByLabelText("Name"),{target:{value:"Quick"}});
-@@ -61,7 +66,16 @@ describe("Cloudflare connection configuration",()=>{
-     render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
-     expect(screen.getByLabelText("Tunnel token")).toHaveValue("");expect(screen.getByRole("combobox", { name: "Connection provider" })).toBeDisabled();expect(screen.getByLabelText("Tunnel ID")).toBeDisabled();
-     fireEvent.click(screen.getByRole("button",{name:"Save"}));
--    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null}));
-+    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null,provider:{protocol:"auto"}}));
+@@ -248,6 +248,7 @@ impl ErrorDiagnostic {
+             "cloudflare_proxy_invalid" => (Tunnel, UserAction, OpenNetworkSettings, false),
+             "cloudflare_storage_unavailable"
+             | "cloudflare_verification_failed"
++            | "cloudflare_version_check_failed"
+             | "cloudflare_version_unsupported"
+             | "cloudflare_platform_unsupported"
+             | "cloudflare_extraction_failed" => (Tunnel, UserAction, OpenDiagnostics, false),
+@@ -256,6 +257,14 @@ impl ErrorDiagnostic {
+             | "cloudflare_start_failed"
+             | "cloudflare_binary_unavailable"
+             | "cloudflare_discovery_unavailable"
++            | "cloudflare_probe_unavailable"
++            | "cloudflare_probe_redirect"
++            | "cloudflare_probe_denied"
++            | "cloudflare_probe_http_404"
++            | "cloudflare_probe_http_502"
++            | "cloudflare_probe_http_503"
++            | "cloudflare_probe_http_530"
++            | "cloudflare_probe_http_error"
+             | "cloudflare_forwarding_timeout"
+             | "cloudflare_forwarding_mismatch" => (Tunnel, UserAction, CheckConnection, true),
+             "cloudflare_environment_required" => (Tunnel, UserAction, OpenSetup, false),
+```
+
+**File**: `apps/desktop/src/features/connection/CloudflareConnectionCard.tsx` (modified, +10/-4)
+```diff
+@@ -121,7 +121,13 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
+   const reason = status?.reason_code ?? failureCode;
+   const safeReason = safeIdentifier(reason);
+   const identityRepair = reason === "cloudflare_identity_repair_required" || reason === "cloudflare_owner_repair_required" || reason === "cloudflare_runner_unavailable";
+-  const routeMismatch = reason === "cloudflare_forwarding_mismatch" || reason === "cloudflare_forwarding_timeout";
++  const probeStatus = /^cloudflare_probe_http_(404|502|503|530)$/.exec(reason ?? "")?.[1];
++  const diagnostic = probeStatus ? c("probeHttp").replace("{status}", probeStatus)
++    : reason === "cloudflare_probe_denied" || reason === "cloudflare_probe_redirect" ? c("probeAccess")
++    : reason === "cloudflare_version_check_failed" ? c("versionCheckFailed")
++    : reason === "cloudflare_probe_unavailable" || reason === "cloudflare_probe_http_error"
++      || reason === "cloudflare_forwarding_mismatch" || reason === "cloudflare_forwarding_timeout" ? t("gemini.forwardFailure")
++    : null;
+   const discoveryRetry = reason === "cloudflare_discovery_unavailable";
+   const verifying = reason === "cloudflare_discovery_pending";
+   const registrationUnavailable = dcr && running && !verifying && !status.registration_available;
+@@ -134,20 +140,19 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
+     </div>;
+   const advanced = dcr || Boolean(onEnableRegistration);
+   const awaitingGeminiUrl = Boolean(onEnableRegistration || dcr) && !origin;
+-  const missingUrlReason = reason && cloudflarePreparationMessages[reason] ? t(cloudflarePreparationMessages[reason])
++  const missingUrlReason = diagnostic ?? (reason && cloudflarePreparationMessages[reason] ? t(cloudflarePreparationMessages[reason])
+     : reason === "cloudflare_revision_conflict" ? t("gemini.applyConnection")
+     : onEnableRegistration && !dcr ? c("publicUrlRegistration")
+     : !canStart ? c("publicUrlServer")
+     : ingressNotApplied || profile.server_restart_required ? c("serverRestartHelp")
+-    : routeMismatch ? t("gemini.forwardFailure")
+     : reason === "cloudflare_runner_unavailable" ? t("gemini.runnerOffline")
+     : identityRepair ? c("cloudflareIdentityRepair")
+     : reason === "cloudflare_binary_unavailable" ? c("installCloudflared")
+     : reason === "cloudflare_discovery_unavailable" || verifying || status?.lifecycle === "starting" || actionPending ? c("publicUrlPending")
+     : registrationUnavailable ? c("registrationUnavailable")
+     : status?.lifecycle === "disconnected" ? c("publicUrlDisconnected")
+     : status?.lifecycle === "stopped" ? c("publicUrlStopped")
+-    : c("publicUrlWaiting");
++    : c("publicUrlWaiting"));
+   const stateText = actionPending === "stop" ? c("stopping")
+     : actionPending || verifying || status?.lifecycle === "starting" ? p("starting")
+     : profile.server_restart_required || ingressNotApplied ? c("pendingServerRestart")
+@@ -176,6 +181,7 @@ function CloudflareProfile({ ingressPort, profile, canStart, busy, onEdit, onDel
+     {!(origin && status?.observed_tool_call) && ((origin && dcr) || !advanced) && <p>{status?.observed_authorization ? c("oauthObserved") : c(dcr ? "awaitAuthorization" : "oauthNotObserved")}</p>}
+     {origin && status?.observed_tool_call && <p>{c("toolObserved")}</p>}
+     {registrationUnavailable && <p role="status">{c(discoveryRetry ? "discoveryRetry" : "registrationUnavailable")}</p>}
++    {!awaitingGeminiUrl && diagnostic && <p role="alert">{diagnostic}</p>}
+     {!awaitingGeminiUrl && reason === "cloudflare_binary_unavailable" && <p role="alert">{c("installCloudflared")}</p>}
+     {reason === "cloudflare_already_active" && <p role="alert">{c("otherCloudflareActive")}</p>}
+     {profile.server_restart_required && <p role="status">{c("profileRestartHelp")}</p>}
+```
+
+**File**: `apps/desktop/src/features/connection/CloudflareConnections.test.tsx` (modified, +16/-0)
+```diff
+@@ -93,6 +93,16 @@ describe("Cloudflare connection configuration",()=>{
+ });
+ 
+ describe("Cloudflare private native controls and OAuth handoff",()=>{
++  it.each([
++    ["cloudflare_probe_http_503", "HTTP 503"],
++    ["cloudflare_probe_denied", "/.well-known/webcodex-connection"],
++    ["cloudflare_version_check_failed", "WEBCODEX_CLOUDFLARED_BIN"],
++  ])("explains %s without publishing a URL", async (reason_code, hint) => {
++    api.cloudflareConnection.mockResolvedValue({...status, lifecycle:"error", public_origin:null, reason_code});
++    render(wrap(<CloudflareConnectionCard profile={connectionFixture({id:"cf",revision:4,provider:{kind:"cloudflare_quick"}})} canStart busy={false} onEdit={vi.fn()} onDelete={vi.fn()} />));
++    expect(await screen.findByRole("alert")).toHaveTextContent(hint);
++    expect(screen.queryByRole("button", {name:"Copy MCP address"})).toBeNull();
 +  });
-+  it("loads a saved QUIC preference and allows an explicit return to automatic", async () => {
-+    const profile = connectionFixture({ id: "cf", revision: 5, provider: { kind: "cloudflare_named", public_origin: "https://current.example", tunnel_id: "named", protocol: "quic" }, tunnel_id: "named", source: "environment", host_mode: "embedded" });
-+    render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
-+    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
-+    expect(protocol).toHaveValue("QUIC");
-+    selectOption(protocol, "auto");
-+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
-+    await waitFor(() => expect(api.saveTunnelProfile.mock.calls[0][0]).toMatchObject({ expected_revision: 5, cloudflare_token: null, provider: { protocol: "auto" } }));
+   it("routes an incorrect Runner owner to explicit Runtime repair",async()=>{
+     const repair=vi.fn();
+     api.cloudflareConnection.mockResolvedValue({...status,lifecycle:"error",public_origin:null,reason_code:"cloudflare_owner_repair_required"});
+@@ -291,6 +301,12 @@ describe("Cloudflare private native controls and OAuth handoff",()=>{
+     await waitFor(() => expect(screen.queryByText("https://current.example/mcp")).toBeNull());
+     expect(clipboard.writeText).not.toHaveBeenCalled();
    });
-   it("omits an untouched DCR policy on edit and explains explicit revocation", async () => {
-     const profile = connectionFixture({ provider: {kind:"cloudflare_quick"}, oauth_dynamic_registration_enabled: true });
++  it("shows the probe status in Gemini setup without offering a public URL", async () => {
++    api.cloudflareConnection.mockResolvedValue({...status, lifecycle: "error", public_origin: null, reason_code: "cloudflare_probe_http_502"});
++    render(wrap(<CloudflareConnectionCard profile={gemini} canStart busy={false} onEdit={vi.fn()} onDelete={vi.fn()} onEnableRegistration={vi.fn()} />));
++    expect(await screen.findByText(/forwarding probe returned HTTP 502/)).toBeInTheDocument();
++    expect(screen.queryByRole("button", {name:"Copy MCP address"})).toBeNull();
++  });
+   it("provides a concrete Runtime owner-repair reason instead of implying that a public URL exists", async () => {
+     const repair = vi.fn();
+     api.cloudflareConnection.mockResolvedValue({...status, lifecycle: "error", public_origin: null, reason_code: "cloudflare_owner_repair_required"});
 ```
 
-**File**: `apps/desktop/src/features/connection/ConnectionEditor.tsx` (modified, +17/-2)
+**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +27/-0)
 ```diff
-@@ -3,7 +3,7 @@ import { Alert, Button, Checkbox, Select, PasswordInput, TextInput } from "@mant
- import { desktopApi } from "../../lib/desktop-api";
- import type { DesktopError, DesktopState } from "../../models/topology";
- import { DesktopErrorAlert } from "../../components/DesktopErrorAlert";
--import type { TunnelConnection, TunnelHostMode, TunnelProfileRequest, TunnelProvider } from "../../models/connections-tools";
-+import type { CloudflareProtocol, TunnelConnection, TunnelHostMode, TunnelProfileRequest, TunnelProvider } from "../../models/connections-tools";
- import { normalizeDesktopError } from "../../i18n/presentation";
- import { useProduct } from "../../i18n/product";
- import { useLocale } from "../../i18n/locale";
-@@ -31,6 +31,9 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
-   const [apiKey, setApiKey] = useState("");
-   const [providerKind, setProviderKind] = useState<TunnelProvider["kind"]>(profile?.provider?.kind ?? (geminiNamed ? "cloudflare_named" : "openai"));
-   const [publicOrigin, setPublicOrigin] = useState(profile?.provider?.kind === "cloudflare_named" ? profile.provider.public_origin : "");
-+  const [protocol, setProtocol] = useState<CloudflareProtocol>(
-+    profile?.provider?.kind === "cloudflare_named" ? profile.provider.protocol ?? "auto" : "auto",
-+  );
-   const [cloudflareToken, setCloudflareToken] = useState("");
-   const cloudflare = providerKind !== "openai";
-   const named = providerKind === "cloudflare_named";
-@@ -64,7 +67,7 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
-     if (cloudflare) {
-       if (environmentId) request.expected_target = {environment_id: environmentId, configuration_id: profile?.configuration_id ?? null};
-       if (!profile || dcr !== savedDcr) request.oauth_dynamic_registration_enabled = dcr;
--      request.provider = named ? {kind:"cloudflare_named",public_origin:publicOrigin.trim().replace(/\/$/, ""),tunnel_id:tunnelId.trim()} : {kind:"cloudflare_quick"};
-+      request.provider = named ? {kind:"cloudflare_named",public_origin:publicOrigin.trim().replace(/\/$/, ""),tunnel_id:tunnelId.trim(),protocol} : {kind:"cloudflare_quick"};
-       request.cloudflare_token = named ? cloudflareToken || null : null;
-       request.api_key = null;
-     }
-@@ -107,6 +110,18 @@ export function ConnectionEditor({ ingressPort, profile, geminiNamed = false, ch
-       {(!cloudflare || named) && <TextInput className="field-group" id="connection-profile-tunnel-id" label="Tunnel ID" aria-label="Tunnel ID" name="tunnel_id" value={tunnelId} onChange={event => setTunnelId(event.currentTarget.value)} required maxLength={256} pattern="(?:[A-Za-z0-9_]|-)+" spellCheck={false} autoCapitalize="none" autoFocus={simpleChatgpt} disabled={busy || identityLocked} description={identityLocked ? c("tunnelIdentityLocked") : undefined} />}
-       {!cloudflare && <PasswordInput className="field-group" id="connection-profile-api-key" label="API key" aria-label="API key" name="api_key" value={apiKey} onChange={event => setApiKey(event.currentTarget.value)} required={!profile?.credential_present} maxLength={8192} autoComplete="new-password" spellCheck={false} disabled={busy} description={profile?.credential_present ? p("savedKey") : undefined} />}
-       {named && <><TextInput label={c("publicOrigin")} aria-label={c("publicOrigin")} type="url" maxLength={2048} required value={publicOrigin} onChange={event => setPublicOrigin(event.currentTarget.value)} placeholder="https://mcp.example.com" disabled={busy} /><PasswordInput label={c("cloudflareToken")} aria-label={c("cloudflareToken")} value={cloudflareToken} onChange={event => setCloudflareToken(event.currentTarget.value)} required={!profile?.credential_present} maxLength={8192} autoComplete="new-password" disabled={busy} description={profile?.credential_present ? p("savedKey") : undefined} /></>}
-+      {named && persistentLocal && <Select
-+        label={c("tunnelProtocol")}
-+        aria-label={c("tunnelProtocol")}
-+        description={c("tunnelProtocolHelp")}
-+        value={protocol}
-+        allowDeselect={false}
-+        disabled={busy}
-+        data={[{ value: "auto", label: c("protocolAuto") }, { value: "http2", label: "HTTP/2" }, { value: "quic", label: "QUIC" }]}
-+        onChange={value => {
-+          if (value === "auto" || value === "http2" || value === "quic") setProtocol(value);
-+        }}
-+      />}
-       {cloudflare && <Checkbox label={c("dcrLabel")} description={savedDcr && !dcr ? c("dcrDisable") : c("dcrHelp")} checked={dcr} onChange={event => setDcr(event.currentTarget.checked)} disabled={busy} />}
-       {providerKind === "cloudflare_quick" && <p className="workspace-notice">{c("quickReauthorize")}</p>}
-       {!simpleChatgpt && (cloudflare || !persistentLocal || hostMode === "embedded") && <Checkbox className="profile-checkbox" id="connection-profile-autostart" label={hostMode === "embedded" ? c("serverAutostart") : c("autostart")} checked={autos
-```
-
-**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +11/-0)
-```diff
-@@ -69,6 +69,17 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
-   cloudflareSelectService: ["Enable Start automatically in Edit to select this standalone Cloudflare service before starting it.", "请在编辑中启用自动启动，以选择此独立 Cloudflare 服务后再启动。", "Vor dem Start unter Bearbeiten den automatischen Start aktivieren, um diesen eigenständigen Cloudflare-Dienst auszuwählen.", "Activez le démarrage automatique dans Modifier pour sélectionner ce service Cloudflare indépendant avant de le démarrer.", "起動前に編集で自動起動を有効にし、この個別の Cloudflare サービスを選択してください。", "시작하기 전에 편집에서 자동 시작을 켜 이 독립 Cloudflare 서비스를 선택하세요.", "請在編輯中啟用自動啟動，以選取此獨立 Cloudflare 服務後再啟動。"],
-   copyCredentials: ["Copy credentials", "复制凭据", "Zugangsdaten kopieren", "Copier les identifiants", "認証情報をコピー", "자격 증명 복사", "複製憑據"],
-   provider: ["Connection provider", "连接提供方", "Verbindungsanbieter", "Fournisseur de connexion", "接続プロバイダー", "연결 공급자", "連線提供方"],
-+  tunnelProtocol: ["Tunnel protocol", "隧道传输协议", "Tunnelprotokoll", "Protocole du tunnel", "トンネルのプロトコル", "터널 프로토콜", "隧道傳輸協定"],
-+  protocolAuto: ["Automatic", "自动", "Automatisch", "Automatique", "自動", "자동", "自動"],
-+  tunnelProtocolHelp: [
-+    "If UDP is unreliable, try HTTP/2. Changes take effect on the next tunnel start.",
-+    "若 UDP 连接不稳定，可尝试 HTTP/2。更改将在下次启动隧道时生效。",
-+    "Bei instabilem UDP hilft möglicherweise HTTP/2. Änderungen gelten ab dem nächsten Tunnelstart.",
-+    "Si la connexion UDP est instable, essayez HTTP/2. La modification prendra effet au prochain démarrage du tunnel.",
-+    "UDP が不安定な場合は HTTP/2 をお試しください。変更は次回のトンネル起動時に反映されます。",
-+    "UDP 연결이 불안정하면 HTTP/2를 사용해 보세요. 변경 사항은 다음 터널 시작 시 적용됩니다.",
-+    "若 UDP 連線不穩定，可嘗試 HTTP/2。變更會在下次啟動隧道時生效。",
+@@ -13,6 +13,33 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
+   sharedRuntimeHelp: ["ChatGPT and Gemini share one local Server and Runner. Set up this computer once, then connect either app or both.","可以连接 ChatGPT、Gemini，或同时使用两者。","ChatGPT und Gemini teilen sich einen lokalen Server und Runner. Richte diesen Computer einmal ein und verbinde danach eine oder beide Apps.","ChatGPT et Gemini partagent un Server et un Runner locaux. Préparez cet ordinateur une fois, puis connectez une ou les deux applis.","ChatGPT と Gemini は同じローカル Server と Runner を共有します。このコンピューターを一度準備すれば、片方または両方に接続できます。","ChatGPT와 Gemini는 로컬 Server와 Runner 한 쌍을 공유합니다. 이 컴퓨터를 한 번 준비한 뒤 원하는 앱 하나 또는 둘 다 연결하세요.","ChatGPT 和 Gemini 共用本機的一組 Server 與 Runner。只需準備一次本機環境，即可連線其中一個或同時連線兩個應用程式。"],
+   registrationOff: ["App registration is off", "应用注册已关闭", "App-Registrierung deaktiviert", "Inscription des applis désactivée", "アプリ登録は無効です", "앱 등록 꺼짐", "應用程式註冊已關閉"],
+   preparingConnection: ["Preparing connection…", "正在准备连接…", "Verbindung wird vorbereitet…", "Préparation de la connexion…", "接続を準備中…", "연결 준비 중…", "正在準備連線…"],
++  probeHttp: [
++    "The forwarding probe returned HTTP {status}. Check the tunnel and its local target.",
++    "转发探针收到 HTTP {status}。请检查隧道和本地转发目标。",
++    "Die Weiterleitungsprüfung ergab HTTP {status}. Prüfe Tunnel und lokales Ziel.",
++    "La vérification du transfert a renvoyé HTTP {status}. Vérifiez le tunnel et sa destination locale.",
++    "転送確認で HTTP {status} が返されました。トンネルとローカル転送先を確認してください。",
++    "전달 검사에서 HTTP {status} 응답을 받았습니다. 터널과 로컬 대상을 확인하세요.",
++    "轉送探針收到 HTTP {status}。請檢查通道和本機轉送目標。",
 +  ],
-   cloudflareNamed: ["Cloudflare Named Tunnel", "Cloudflare 固定隧道", "Cloudflare Named Tunnel", "Tunnel Cloudflare fixe", "Cloudflare 固定 Tunnel", "Cloudflare 고정 Tunnel", "Cloudflare 固定 Tunnel"],
-   cloudflareQuick: ["Cloudflare Quick Tunnel", "Cloudflare 临时隧道", "Cloudflare Quick Tunnel", "Tunnel Cloudflare temporaire", "Cloudflare 一時 Tunnel", "Cloudflare 임시 Tunnel", "Cloudflare 臨時 Tunnel"],
-   cloudflareHelp: ["Cloudflare exposes this Server through OAuth. Enter the Tunnel token only when saving or replacing it.", "Cloudflare 通过 OAuth 公开此 Server。仅保存或替换时输入 Tunnel 令牌。", "Cloudflare stellt diesen Server über OAuth bereit. Tunnel-Token nur beim Speichern oder Ersetzen eingeben.", "Cloudflare expose ce Server via OAuth. Saisissez le jeton uniquement pour l’enregistrer ou le remplacer.", "Cloudflare は OAuth でこの Server を公開します。保存または置換時にのみ Tunnel トークンを入力してください。", "Cloudflare는 OAuth로 이 Server를 공개합니다. 저장 또는 교체할 때만 Tunnel 토큰을 입력하세요.", "Cloudflare 透過 OAuth 公開此 Server。僅儲存或替換時輸入 Tunnel 令牌。"],
++  probeAccess: [
++    "Check access rules and redirects for /.well-known/webcodex-connection.",
++    "请检查 /.well-known/webcodex-connection 的访问规则和重定向。",
++    "Prüfe Zugriffsregeln und Weiterleitungen für /.well-known/webcodex-connection.",
++    "Vérifiez les règles d’accès et les redirections pour /.well-known/webcodex-connection.",
++    "/.well-known/webcodex-connection のアクセス規則とリダイレクトを確認してください。",
++    "/.well-known/webcodex-connection 접근 규칙과 리디렉션을 확인하세요.",
++    "請檢查 /.well-known/webcodex-connection 的存取規則和重新導向。",
++  ],
++  versionCheckFailed: [
++    "Could not check the cloudflared version. Check execution permissions and WEBCODEX_CLOUDFLARED_BIN.",
++    "无法检查 cloudflared 版本。请检查执行权限和 WEBCODEX_CLOUDFLARED_BIN 设置。",
++    "Die cloudflared-Version konnte nicht geprüft werden. Prüfe Ausführungsrechte und WEBCODEX_CLOUDFLARED_BIN.",
++    "Impossible de vérifier la version de cloudflared. Vérifiez les droits d’exécution et WEBCODEX_CLOUDFLARED_BIN.",
++    "cloudflared のバージョンを確認できません。実行権限と WEBCODEX_CLOUDFLARED_BIN を確認してください。",
++    "cloudflared 버전을 확인할 수 없습니다. 실행 권한과 WEBCODEX_CLOUDFLARED_BIN 설정을 확인하세요.",
++    "無法檢查 cloudflared 版本。請檢查執行權限和 WEBCODEX_CLOUDFLARED_BIN 設定。",
++  ],
+   publicUrlMissing: ["No verified public MCP address yet", "尚无可用于 Gemini 的公网 MCP 地址", "Noch keine verifizierte öffentliche MCP-Adresse", "Aucune adresse MCP publique vérifiée", "検証済みの公開 MCP アドレスはまだありません", "검증된 공개 MCP 주소가 아직 없습니다", "尚無可用於 Gemini 的公網 MCP 位址"],
+   publicUrlReadyLabel: ["Gemini MCP address (copy the full URL)", "Gemini MCP 地址（复制完整网址）", "Gemini MCP-Adresse (vollständige URL kopieren)", "Adresse MCP Gemini (copier l’URL entière)", "Gemini MCP アドレス（URL 全体をコピー）", "Gemini MCP 주소 (전체 URL 복사)", "Gemini MCP 位址（複製完整網址）"],
+   startPublicTunnel: ["Start public connection", "启动公网连接", "Öffentliche Verbindung starten", "Démarrer la connexion publique", "公開接続を開始", "공개 연결 시작", "啟動公網連線"],
 ```
 
-**File**: `apps/desktop/src/models/connections-tools.ts` (modified, +2/-1)
+**File**: `docs/CLOUDFLARE_CONNECTIONS.md` (modified, +15/-0)
 ```diff
-@@ -1,4 +1,5 @@
--export type TunnelProvider = { kind: "openai" } | { kind: "cloudflare_named"; public_origin: string; tunnel_id: string } | { kind: "cloudflare_quick" };
-+export type CloudflareProtocol = "auto" | "http2" | "quic";
-+export type TunnelProvider = { kind: "openai" } | { kind: "cloudflare_named"; public_origin: string; tunnel_id: string; protocol?: CloudflareProtocol } | { kind: "cloudflare_quick" };
- export interface CloudflareConnectionStatus {
-   profile_id: string; configuration_id: string; server_instance_id: string; process_generation: number;
-   lifecycle: "stopped" | "starting" | "running" | "disconnected" | "error";
-```
-
-**File**: `crates/webcodex-cli/src/environment.rs` (modified, +10/-1)
-```diff
-@@ -7,7 +7,7 @@ mod cloudflare;
- mod commands;
- mod update;
+@@ -69,6 +69,21 @@ routing. Activation requires a round-trip probe proving the exact Server,
+ profile, process generation and unpredictable nonce. A different WebCodex Server
+ or a generic successful HTTP response cannot satisfy the probe.
  
--const USAGE: &str = "webcodex environment <COMMAND>\n\nconfigure [--create | --join URL] [--runner] [--runner-name NAME] [--project PATH | --no-project]\n          [--scope user|system]\n          [--code-stdin | --token-file PATH] [--new-pairing-code]\nresume    [--code-stdin] [--new-pairing-code] [--token-file PATH]\ninvite\nadd-project PATH [--code-stdin] [--new-pairing-code]\nremove-project PROJECT_ID\nstatus|doctor\npaths|backup-manifest (read-only metadata; no files or restore)\nstart|stop|restart <server|runner|tunnel> [--profile PROFILE]\nrepair-credential runner\nrepair-user-credential [--token-file PATH]\nuninstall-service <server|runner|tunnel> [--profile PROFILE]\nconfigure-tunnel [PROFILE] [--provider openai|cloudflare_named|cloudflare_quick]\n                 [--host embedded|standalone] [--name NAME] [--autostart true|false]\n                 [--expected-revision N] [--credentials-file PATH | --token-file PATH]\n                 [--public-origin HTTPS_ORIGIN --tunnel-id ID] [--ingress-port PORT] [--oauth-dcr true|false]\nprepare-cloudflared --json (prepare and verify the component for the current user)\ncloudflare-status|cloudflare-start|cloudflare-stop PROFILE\ncloudflare-oauth PROFILE --redirect-uri URL [--scopes JSON_ARRAY] [--replace]\ntunnel-status [PROFILE]\ntunnel-diagnose PROFILE --environment-dir PATH (read-only, including catalog-only configurations)\nrecover-tunnel PROFILE --environment-dir PATH [--apply --accept-uncertain-effects\n               --expected-environment-id ID --expected-revision N --expected-run-id ID]\ntunnel-host PROFILE --host embedded|standalone\nremove-tunnel [PROFILE] [--expected-revision N]\nupdate status|check|download|apply|resume|rollback (use update --help)\nupgrade-preflight|upgrade-prepare --candidate-dir PATH [--development-build]\nupgrade-finish|upgrade-rollback\ninstaller-authorize --upgrade-receipt PATH --candidate-dir PATH\ninstaller-apply --upgrade-receipt PATH --candidate-dir PATH --installer-file PATH --installer-target TARGET (OS authorization required)\ninstaller-verify --candidate-dir PATH [--installer-target TARGET]\ninstaller-verify-same --candidate-dir PATH --expected-runtime-dir PATH [--installer-target TARGET]\ninstaller-classify --expected-runtime-dir PATH (Windows)\npackage-upgrade-preflight|package-upgrade-prepare|package-upgrade-verify --candidate-dir PATH --expected-runtime-dir PATH (Windows)\npackage-upgrade-finish|package-upgrade-rollback --expected-runtime-dir PATH (Windows)\ninstaller-finish|installer-cancel\n\nPublic environment commands accept --json and --environment-dir PATH.\nInstaller finalization uses only the fixed owner authorization.\nAdvanced: --bin-dir PATH (configure only).\n--runner enables local work without requiring an initial project.\nNew environments default to user services; saved environments retain their manager.\nUser scope: Linux systemd user manager (linger-dependent), macOS login LaunchAgent, Windows signed-in user task.\nSystem scope: boot services with explicit OS authorization; no automatic fallback.\nSame-machine creation issues separate local credentials automatically, without pairing input.\nViewer-only uses a user credential; pairing codes are only for Runner machines.\nOpenAI credentials use hidden input or protected JSON with tunnel_id and api_key.\nNamed Cloudflare uses protected JSON with tunnel_id, public_origin and token, or --token-file plus identity/origin options. Quick Tunnel takes no credentials or saved origin.\nNew Cloudflare profiles default to embedded Server ownership; OpenAI retains its standalone default.\nExisting Cloudflare edits require --expected-revision. Separate Cloudflare services must be selected for startup before installation; stop and uninstall before deselecting them.\nCloudflare OAuth configuration returns a newly issued client secret once; repeat configuration retains the existing secret. Use --replace explicitly to recover a lost secret or change the callback; replacement revokes the previous client authorization.\nRuntime Join: configure --join URL --runner --no-project (hidden terminal pairing input, or --code-stdin).\nJoining starts only this machine’s Runner; it never creates or starts the central Server.\n";
-+const USAGE: &str = "webcodex environment <COMMAND>\n\nconfigure [--create | --join URL] [--runner] [--runner-name NAME] [--project PATH | --no-project]\n          [--scope user|system]\n          [--code-stdin | --token-file PATH] [--new-pairing-code]\nresume    [--code-stdin] [--new-pairing-code] [--token-file PATH]\ninvite\nadd-project PATH [--code-stdin] [--new-pairing-code]\nremove-project PROJECT_ID\nstatus|doctor\npaths|backup-manifest (read-only metadata; no files or restore)\nstart|stop|restart <server|runner|tunnel> [--profile PROFILE]\nrepair-credential runner\nrepair-user-credential [--token-file PATH]\nuninstall-service <server|runner|tunnel> [--profile PROFILE]\nconfigure-tunn
-```
-
-**File**: `crates/webcodex-cli/src/environment/cloudflare.rs` (modified, +25/-7)
-```diff
-@@ -8,7 +8,15 @@ const CONTROL_ACTION_REJECTED: &str = "The owning Server rejected the Cloudflare
- const INGRESS_RESTART_REQUIRED: &str = "The owning Server has not applied its Cloudflare ingress configuration; restart that Server, then refresh its profile status and retry";
++During startup, HTTP 503 on `/mcp` or OAuth discovery is expected until
++admission opens. WebCodex checks `/.well-known/webcodex-connection` separately.
++Use `cloudflare-status PROFILE --json` to inspect the embedded attempt's
++`reason_code`. Avoid sharing the probe response, which contains a nonce.
++
++| Reason | What to check |
++| --- | --- |
++| `cloudflare_probe_http_404`, `_502`, `_503`, `_530` | The last completed probe received that HTTP status. Check the public hostname, connector and local target. A 503 alone does not identify which service returned it. |
++| `cloudflare_probe_redirect`, `cloudflare_probe_denied` | Check redirect and access rules for the probe path. The probe does not follow redirects. |
++| `cloudflare_probe_http_error` | The probe received another unsuccessful HTTP status. Check the upstream service. |
++| `cloudflare_probe_unavailable` | Check DNS, TLS and connectivity from the Server account. The probe could not complete the request or read the response. |
++| `cloudflare_forwarding_timeout` | No probe completed within the startup window. Check connectivity from the Server. |
++| `cloudflare_forwarding_mismatch` | Check for a wrong target, cached reply or invalid response. WebCodex stops immediately when the response fails validation. |
++| `cloudflare_version_check_failed` | The isolated version check failed before tunnel launch. Check execution permissions and any `WEBCODEX_CLOUDFLARED_BIN` override under the service account. |
++
+ For Gemini, follow [Connect Gemini on the web](desktop-guide.md#connect-gemini-on-the-web), or enable DCR on this profile with `--oauth-dcr true` at configuration time. New and legacy profiles default to disabled. The native `save_tunnel_profile` request accepts optional `oauth_dynamic_registration_enabled` and the observed `expected_revision`. Omitting the flag on edit retains its value. Read the saved selection from the profile snapshot (an absent flag means false). Apply the returned owner action, then connect Gemini using the public MCP URL. [Desktop Cloudflare setup and registration limits](MCP.md#desktop-cloudflare-setup)
  
- pub(super) fn validate_input(input: &Input) -> Result<(), String> {
-+    if input.protocol.is_some()
-+        && input
-+            .tunnel_provider
-+            .is_some_and(|kind| kind != ServerTunnelProvider::CloudflareNamed)
-+    {
-+        return Err("--protocol requires a Cloudflare Named Tunnel".into());
-+    }
-     if (input.tunnel_provider.is_some()
-+        || input.protocol.is_some()
-         || input.public_origin.is_some()
-         || input.tunnel_id.is_some()
-         || input.name.is_some()
-@@ -99,6 +107,9 @@ pub(super) fn selected_provider(
-             _ => ServerTunnelProvider::Openai,
-         }
-     });
-+    if input.protocol.is_some() && provider != ServerTunnelProvider::CloudflareNamed {
-+        return Err("--protocol requires a Cloudflare Named Tunnel".into());
-+    }
-     if provider == ServerTunnelProvider::Openai
-         && (input.token_file.is_some()
-             || input.public_origin.is_some()
-@@ -155,15 +166,22 @@ pub(super) async fn configure(
-         .map(|path| read_named_credentials(&absolute(path)?))
-         .transpose()?;
-     let kind = selected_provider(store, input)?;
--    let (saved_origin, saved_identity) = match saved.map(|profile| &profile.provider) {
--        Some(TunnelProvider::CloudflareNamed {
--            public_origin,
--            tunnel_id,
--        }) => (Some(public_origin.as_str()), Some(tunnel_id.as_str())),
--        _ => (None, None),
--    };
-+    let (saved_origin, saved_identity, saved_protocol) =
-+        match saved.map(|profile| &profile.provider) {
-+            Some(TunnelProvider::CloudflareNamed {
-+                public_origin,
-+                tunnel_id,
-+                protocol,
-+            }) => (
-+                Some(public_origin.as_str()),
-+                Some(tunnel_id.as_str()),
-+                *protocol,
-+            ),
-+            _ => (None, None, CloudflareProtocol::Auto),
-+        };
-     let provider = match kind {
-         ServerTunnelProvider::CloudflareNamed => TunnelProvider::CloudflareNamed {
-+            protocol: input.protocol.unwrap_or(saved_protocol),
-             public_origin: one_value(
-                 input.public_origin.as_deref(),
-                 credentials
+ For manual OAuth, copy the ready MCP address (`https://<origin>/mcp`) into ChatGPT's OAuth connection
 ```
 
-**File**: `crates/webcodex-cli/src/environment/cloudflare/tests.rs` (modified, +43/-0)
+**File**: `src/cloudflare_host.rs` (modified, +5/-3)
 ```diff
-@@ -29,6 +29,49 @@ fn profile() -> CloudflareTunnelRuntimeProfile {
+@@ -1,5 +1,7 @@
+ //! Standalone transport owner. Admission and grants remain in the Server.
+-use crate::project_entry::cloudflare_transport::{prepare_cloudflared, CloudflareTransport};
++use crate::project_entry::cloudflare_transport::{
++    prepare_cloudflared, start_failure_code, CloudflareTransport,
++};
+ use serde_json::{json, Value};
+ use std::{
+     path::PathBuf,
+@@ -107,12 +109,12 @@ pub async fn run_cloudflare_tunnel_with_stop(
+                     deadline,
+                 )
+                 .await
+-                .map_err(|_| "cloudflare_start_failed".to_owned())?,
++                .map_err(|error| start_failure_code(error).to_owned())?,
+             ),
+             TunnelProvider::CloudflareQuick => {
+                 CloudflareTransport::start_quick(&binary, &profile.local_target, deadline)
+                     .await
+-                    .map_err(|_| "cloudflare_start_failed".to_owned())?
++                    .map_err(|error| start_failure_code(error).to_owned())?
+             }
+             _ => return Err("cloudflare_provider_invalid".to_owned()),
+         };
+```
+
+**File**: `src/cloudflare_ingress.rs` (modified, +36/-42)
+```diff
+@@ -1,6 +1,6 @@
+ //! The Server owns public admission even when a separate service owns cloudflared.
+ use crate::project_entry::cloudflare_transport::{
+-    prepare_cloudflared, prepare_cloudflared_interactive, CloudflareTransport,
++    prepare_cloudflared, prepare_cloudflared_interactive, start_failure_code, CloudflareTransport,
+ };
+ use crate::public_ingress_auth::{ClientIngressGate, PublicIngressRequest};
+ use salvo::conn::{Listener, TcpListener};
+@@ -15,7 +15,8 @@ use webcodex_environment::EnvironmentStore;
+ use webcodex_environment::{CloudflareTunnelRuntimeProfile, TunnelHostMode, TunnelProvider};
+ use webcodex_store::{PublicIngressEntry, PublicIngressEntrySpec, PublicIngressMode};
+ 
+-const PROBE_PATH: &str = "/.well-known/webcodex-connection";
++const FORWARDING_PROBE_ROUTE: crate::route_metadata::RouteId =
++    crate::route_metadata::RouteId::CloudflareForwardingProbe;
+ const START_TIMEOUT: Duration = Duration::from_secs(60);
+ // A fresh Quick hostname may remain unavailable to the local resolver after
+ // the connector registers. Keep its exact forwarding proof pending long enough
+@@ -702,24 +703,12 @@ impl CloudflareControl {
+                             deadline,
+                         )
+                         .await
+-                        .map_err(|error| {
+-                            if error.code == "tunnel_unavailable" {
+-                                "cloudflare_start_failed"
+-                            } else {
+-                                error.code
+-                            }
+-                        })?,
++                        .map_err(start_failure_code)?,
+                     ),
+                     TunnelProvider::CloudflareQuick => {
+                         CloudflareTransport::start_quick(&binary, &profile.local_target, deadline)
+                             .await
+-                            .map_err(|error| {
+-                                if error.code == "tunnel_unavailable" {
+-                                    "cloudflare_start_failed"
+-                                } else {
+-                                    error.code
+-                                }
+-                            })?
++                            .map_err(start_failure_code)?
+                     }
+                     _ => return Err("cloudflare_provider_invalid"),
+                 };
+@@ -767,14 +756,24 @@ async fn probe_json<T: serde::de::DeserializeOwned>(
+     origin: &str,
+     path: &str,
+     limit: usize,
+-) -> Result<Option<T>, &'static str> {
++) -> Result<T, &'static str> {
+     let mut response = client
+         .get(format!("{origin}{path}"))
+         .send()
+         .await
+         .map_err(|_| "cloudflare_probe_unavailable")?;
+     if !response.status().is_success() {
+-        return Ok(None);
++        // A status is evidence about this request only. Never retain the
++        // response body, redirect target or arbitrary upstream text.
++        return Err(match response.status().as_u16() {
++            300..=399 => "cloudflare_probe_redirect",
++            401 | 403 => "cloudflare_probe_denied",
++            404 => "cloudflare_probe_http_404",
++            502 => "cloudflare_probe_http_502",
++            503 => "cloudflare_probe_http_503",
++            530 => "cloudflare_probe_http_530",
++            _ => "cloudflare_probe_http_error",
++        });
      }
+     if response
+         .content_length()
+@@ -793,9 +792,7 @@ async fn probe_json<T: serde::de::DeserializeOwned>(
+         }
+         bytes.extend_from_slice(&chunk);
+     }
+-    serde_json::from_slice(&bytes)
+-        .map(Some)
+-        .map_err(|_| "cloudflare_forwarding_mismatch")
++    serde_json::from_slice(&bytes).map_err(|_| "cloudflare_forwarding_mismatch")
  }
  
-+#[test]
-+fn cloudflare_protocol_is_closed_and_named_only() {
-+    for (arg, expected) in [
-+        ("auto", CloudflareProtocol::Auto),
-+        ("http2", CloudflareProtocol::Http2),
-+        ("quic", CloudflareProtocol::Quic),
+ fn discovery_matches(
+@@ -829,18 +826,16 @@ async fn verify_discovery(origin: &str) -> bool {
+             16 * 1024
+         ),
+     );
+-    matches!((resource, server), (Ok(Some(resource)), Ok(Some(server))) if discovery_matches(origin, &resource, &server))
++    matches!((resource, server), (Ok(resource), Ok(server)) if discovery_matches(origin, &resource, &server))
+ }
+ 
+ async fn forwarding_matches(
+     client: &reqwest::Client,
+     origin: &str,
+     prepared: &PreparedIngress,
+-) -> Result<bool, &'static str> {
+-    let Some(observed) = probe_json::<PreparedIngress>(client, origin, PROBE_PATH, 4096).await?
+-    else {
+-        return Ok(false);
+-    };
++) -> Result<(), &'static str> {
++    let path = crate::route_metadata::spec(FORWARDING_PROBE_ROUTE).path;
++    let observed = probe_json::<PreparedIngress>(client, origin, path, 4096).await?;
+     if observed.profile_id != prepared.profile_id
+         || observed.server_instance_id != prepared.server_instance_id
+         || observed.process_generation != prepared.process_generation
+@@ -851,7 +846,7 @@ async fn forwarding_matches(
+     {
+         return Err("cloudflare_forwarding_mismatch");
+     }
+-    Ok(true)
++    Ok(())
+ }
+ 
+ fn forwarding_timeout(provider: &TunnelProvider, host_mode: &T
+```
+
+**File**: `src/cloudflare_ingress/tests.rs` (modified, +94/-11)
+```diff
+@@ -458,15 +458,19 @@ async fn oauth_configuration_rejects_recreated_profile_before_old_lease_expires(
+     assert_stale_oauth_configuration_preserves_current_grants(true).await;
+ }
+ 
+-async fn probe_response(body: Vec<u8>, prepared: &PreparedIngress) -> Result<bool, &'static str> {
++async fn probe_response(
++    status: u16,
++    body: Vec<u8>,
++    prepared: &PreparedIngress,
++) -> Result<(), &'static str> {
+     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+     let addr = listener.local_addr().unwrap();
+     let task = tokio::spawn(async move {
+         let (mut stream, _) = listener.accept().await.unwrap();
+         let mut request = [0u8; 2048];
+         let _ = stream.read(&mut request).await.unwrap();
+         let header = format!(
+-            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
++            "HTTP/1.1 {status} Test\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+             body.len()
+         );
+         stream.write_all(header.as_bytes()).await.unwrap();
+@@ -492,9 +496,23 @@ async fn probe_requires_exact_server_profile_generation_and_nonce_and_bounds_bod
+         probe_nonce: "random-nonce".into(),
+     };
+     assert_eq!(
+-        probe_response(serde_json::to_vec(&prepared).unwrap(), &prepared).await,
+-        Ok(true)
++        probe_response(200, serde_json::to_vec(&prepared).unwrap(), &prepared).await,
++        Ok(())
+     );
++    for (status, reason) in [
++        (302, "cloudflare_probe_redirect"),
++        (403, "cloudflare_probe_denied"),
++        (404, "cloudflare_probe_http_404"),
++        (502, "cloudflare_probe_http_502"),
++        (503, "cloudflare_probe_http_503"),
++        (530, "cloudflare_probe_http_530"),
++        (599, "cloudflare_probe_http_error"),
 +    ] {
 +        assert_eq!(
-+            input(&[
-+                "configure-tunnel",
-+                "named",
-+                "--protocol",
-+                arg,
-+                "--expected-revision",
-+                "4"
-+            ])
-+            .unwrap()
-+            .protocol,
-+            Some(expected)
++            probe_response(status, b"untrusted".to_vec(), &prepared).await,
++            Err(reason)
 +        );
 +    }
-+    for provider in ["cloudflare_quick", "openai"] {
-+        assert!(input(&[
-+            "configure-tunnel",
-+            "--provider",
-+            provider,
-+            "--protocol",
-+            "http2"
-+        ])
-+        .is_err());
-+    }
-+    assert!(input(&["cloudflare-start", "named", "--protocol", "quic"]).is_err());
-+    assert!(input(&["configure-tunnel", "--protocol", "http3"]).is_err());
-+    assert!(input(&[
-+        "configure-tunnel",
-+        "--protocol",
-+        "auto",
-+        "--protocol",
-+        "quic"
-+    ])
-+    .is_err());
-+}
-+
- #[test]
- fn cloudflare_configuration_is_explicit_and_credential_inputs_are_files() {
-     let named = input(&[
-```
-
-**File**: `crates/webcodex-environment/src/cloudflare_tunnel.rs` (modified, +19/-0)
-```diff
-@@ -7,6 +7,22 @@ use crate::*;
- use serde::{Deserialize, Serialize};
- use std::path::{Path, PathBuf};
- 
-+/// Desired cloudflared edge transport. The connector negotiates Auto.
-+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq)]
-+#[serde(rename_all = "lowercase")]
-+pub enum CloudflareProtocol {
-+    #[default]
-+    Auto,
-+    Http2,
-+    Quic,
-+}
-+
-+impl CloudflareProtocol {
-+    fn is_auto(&self) -> bool {
-+        *self == Self::Auto
-+    }
-+}
-+
- #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
- #[serde(tag = "kind", rename_all = "snake_case")]
- pub enum TunnelProvider {
-@@ -15,6 +31,8 @@ pub enum TunnelProvider {
-     CloudflareNamed {
-         public_origin: String,
-         tunnel_id: String,
-+        #[serde(default, skip_serializing_if = "CloudflareProtocol::is_auto")]
-+        protocol: CloudflareProtocol,
-     },
-     CloudflareQuick,
+     for field in [
+         "profile_id",
+         "server_instance_id",
+@@ -508,12 +526,12 @@ async fn probe_requires_exact_server_profile_generation_and_nonce_and_bounds_bod
+             json!("stale")
+         };
+         assert_eq!(
+-            probe_response(serde_json::to_vec(&value).unwrap(), &prepared).await,
++            probe_response(200, serde_json::to_vec(&value).unwrap(), &prepared).await,
+             Err("cloudflare_forwarding_mismatch")
+         );
+     }
+     assert_eq!(
+-        probe_response(vec![b'x'; 4097], &prepared).await,
++        probe_response(200, vec![b'x'; 4097], &prepared).await,
+         Err("cloudflare_forwarding_mismatch")
+     );
  }
-@@ -349,6 +367,7 @@ pub(crate) fn validate_provider(provider: &TunnelProvider) -> SetupResultValue<(
-     if let TunnelProvider::CloudflareNamed {
-         public_origin,
-         tunnel_id,
-+        ..
-     } = provider
-     {
-         let parsed = url::Url::parse(public_origin)
+@@ -535,27 +553,27 @@ async fn embedded_quick_forwarding_waits_for_resolution_without_extending_other_
+         (
+             named.clone(),
+             TunnelHostMode::Embedded,
+-            Err("cloudflare_forwarding_timeout"),
++            Err("cloudflare_probe_unavailable"),
+             60,
+         ),
+         (
+             TunnelProvider::CloudflareQuick,
+             TunnelHostMode::Standalone,
+-            Err("cloudflare_forwarding_timeout"),
++            Err("cloudflare_probe_unavailable"),
+             60,
+         ),
+         (
+             named,
+             TunnelHostMode::Standalone,
+-            Err("cloudflare_forwarding_timeout"),
++            Err("cloudflare_probe_unavailable"),
+             60,
+         ),
+     ] {
+         let started = tokio::time::Instant::now();
+         let ready_at = started + Duration::from_secs(75);
+         let result = wait_for_forwarding(forwarding_timeout(&provider, &host_mode), || {
+             std::future::ready(if tokio::time::Instant::now() >= ready_at {
+-                Ok(true)
++                Ok(())
+             } else {
+                 Err("cloudflare_probe_unavailable")
+             })
+@@ -581,7 +599,7 @@ async fn quick_forwarding_deadline_cancels_a_pending_probe() {
+             forwarding_timeout(&TunnelProvider::CloudflareQuick, &TunnelHostMode::Embedded),
+             || async {
+                 let _drop = ProbeDrop(&dropped);
+-                std::future::pending::<Result<bool, &'static str>>().await
++                std::future::pending::<Result<(), &'static str>>().await
+             }
+         )
+         .await,
+@@ -958,3 +976,68 @@ async fn configured_listener_port_conflict_is_explicit_and_never_reallocated() {
+ }
+ 
+ mod registration;
++
++#[tokio::test]
++async fn starting_exposes_only_the_current_probe_before_admission() {
++    use salvo::test::{ResponseExt, TestClient};
++    let fixture = Fixture::new();
++    let control = &fixture.control;
++    let service = Service::new(CloudflareOwner::router(
++        control.clone(),
++        Arc::new(crate::tool_runtime::ToolRuntime::new_for_tests()),
++        Arc::new(crate::oauth_http::AuthorizeSessionStore::new()),
++        Arc::new(crate::server_shutdown::ShutdownCoordinator::default()),
++    ));
++    let url = "https://fixture.trycloudflare.com/.well-known/webcodex-connection";
++    assert_eq!(
++        TestClient::get(url).send(&
 ```
 
 ---
 
-### Incident Patch 2: `2a393753` (2026-12-15)
-**Commit Message**: fix(hygiene): keep Git status independent of tracked inventory capture (#1502)
+### Incident Patch 2: `816c81d2` (2026-12-17)
+**Commit Message**: fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (#1506)
 
 Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
 
-**File**: `crates/webcodex-tool-contracts/src/registry/output_schemas/hygiene.rs` (modified, +2/-2)
+**File**: `crates/webcodex-runner/src/webcodex_runner/job_manager_tests.rs` (modified, +21/-13)
 ```diff
-@@ -20,7 +20,7 @@ pub(super) fn output_schema_for_tool(name: &str) -> Option<Value> {
-                 "clean",
-                 nullable_schema(
-                     "boolean",
--                    "True when Git is available and no findings were reported; null when Git hygiene is not applicable.",
-+                    "True after a complete Git inspection without findings. False for observed findings. Null for non-Git projects or incomplete inspection without findings.",
-                 ),
-             ),
-             (
-@@ -36,7 +36,7 @@ pub(super) fn output_schema_for_tool(name: &str) -> Option<Value> {
-             ),
-             (
-                 "truncated",
--                schema_type("boolean", "Present as true when findings were truncated to max_findings; omitted otherwise."),
-+                schema_type("boolean", "True when inspection was incomplete or max_findings limited the result. See verdict.warning_reasons for inspection_incomplete or truncated_by_limit. Omitted otherwise."),
-             ),
-             (
-                 "warnings",
-```
-
-**File**: `crates/webcodex-tool-contracts/src/tool_definition/hygiene.rs` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ pub(super) const DEFINITIONS: &[ToolDefinition] = &[model_spec(
-             shell_like: false,
-             session_evidence: super::ToolSessionEvidencePolicy::NONE.review(super::ToolReviewEvidence::HygieneReview),
-         }.define(),
--        "Default pre-final workspace hygiene review; read-only. Detects dirty worktree, untracked temp/smoke files, cache dirs, secret-like names, and large untracked files before validation or handoff. Never reads file contents.",
-+        "Default pre-final workspace hygiene review; read-only. Detects dirty worktree, untracked temp/smoke files, cache dirs, secret-like names, and large untracked files before validation or handoff. Never reads file contents. include_tracked adds a bounded tracked-name scan. inspection_incomplete means coverage is partial even when no findings are shown. Review remaining paths separately. Increasing max_findings only helps truncated_by_limit.",
- )];
+@@ -6036,6 +6036,26 @@ fn job_manager_stop_all_clears_queue_and_requests_running_stop() {
+         "queued job started during shutdown"
+     );
  
- pub(super) const CLEANUP_DEFINITIONS: &[ToolDefinition] = &[
-```
-
-**File**: `src/tool_runtime/closeout_facts.rs` (modified, +9/-0)
-```diff
-@@ -81,6 +81,15 @@ impl CloseoutFacts {
-     pub(crate) fn workspace_conflicts(&self) -> Option<u64> {
-         self.workspace.observed().and_then(|facts| facts.conflicts)
-     }
-+    // Compact closeout uses a boolean. Preserve the existing default for
-+    // inapplicable checks, but never treat incomplete coverage as clean.
-+    pub(crate) fn hygiene_clean(&self) -> bool {
-+        match self.hygiene.as_ref() {
-+            Some(Observation::Failed) => false,
-+            Some(Observation::Observed(h)) => h.clean.unwrap_or(!h.truncated),
-+            None | Some(Observation::NotChecked) => true,
-+        }
-+    }
-     pub(crate) fn hygiene_observed(&self) -> Option<&HygieneFacts> {
-         self.hygiene.as_ref().and_then(Observation::observed)
-     }
-```
-
-**File**: `src/tool_runtime/closeout_facts/tests.rs` (modified, +15/-0)
-```diff
-@@ -82,6 +82,7 @@ fn omitted_hygiene_is_not_a_failed_or_unrequested_assessment() {
-         .advisories
-         .contains(&"hygiene_not_checked"));
-     facts.hygiene = Some(Observation::Failed);
-+    assert!(!facts.hygiene_clean());
-     let failed = evaluate_closeout(&facts, &[]);
-     assert!(failed.advisories.contains(&"hygiene_observation_failed"));
-     assert_eq!(failed.task_status, TaskStatus::Warn);
-@@ -230,3 +231,17 @@ fn guidance_deduplicates_against_captured_initial_actions() {
-     let result = evaluate_closeout(&facts, &initial);
-     assert_eq!(result.actions, initial);
- }
-+
-+#[test]
-+fn incomplete_hygiene_without_findings_is_not_a_clean_closeout() {
-+    let mut facts = clean_facts();
-+    facts.hygiene = Some(Observation::Observed(HygieneFacts {
-+        clean: None,
-+        secret_like_paths: 0,
-+        truncated: true,
-+    }));
-+    assert!(!facts.hygiene_clean());
-+    assert!(evaluate_closeout(&facts, &[])
-+        .advisories
-+        .contains(&"workspace_hygiene_truncated"));
-+}
-```
-
-**File**: `src/tool_runtime/closeout_projection.rs` (modified, +1/-1)
-```diff
-@@ -74,7 +74,7 @@ pub(crate) fn project_closeout_decision(
-             "workspace_state": {
-                 "checked": facts.workspace.was_checked(), "clean": facts.workspace_clean(), "conflicts": facts.workspace_conflicts().unwrap_or(0),
-                 "hygiene_checked": facts.hygiene.as_ref().map(Observation::was_checked),
--                "hygiene_clean": facts.hygiene_observed().and_then(|h| h.clean).unwrap_or(true),
-+                "hygiene_clean": facts.hygiene_clean(),
-             },
-             "active_jobs": display.get("jobs").cloned().unwrap_or_else(|| json!({})),
-             "evidence_integrity": integrity,
-```
-
-**File**: `src/tool_runtime/coding_task/closeout.rs` (modified, +1/-1)
-```diff
-@@ -573,7 +573,7 @@ pub(super) fn finish_decision_output(
-     let mut decision = json!({
-         "workspace_clean": facts.workspace_clean(),
-         "workspace_conflicts": facts.workspace_conflicts().unwrap_or(0),
--        "hygiene_clean": hygiene.and_then(|h| h.clean).unwrap_or(true),
-+        "hygiene_clean": facts.hygiene_clean(),
-         "hygiene_secret_like_paths": hygiene.map(|h| h.secret_like_paths).unwrap_or(0),
-         "hygiene_truncated": hygiene.is_some_and(|h| h.truncated),
-         "jobs": compact_jobs(presentation.get("jobs").unwrap_or(&Value::Null)),
-```
-
-**File**: `src/tool_runtime/hygiene.rs` (modified, +198/-193)
-```diff
-@@ -12,15 +12,16 @@ use serde_json::{json, Value};
- use std::collections::{HashMap, HashSet};
- 
- use super::helpers::{shell_escape_simple, validate_project_relative_path};
-+use super::shell::ProjectCommandOutput;
- use super::tool_result::ToolResult;
- use super::ToolRuntime;
-+use crate::runner_protocol::ShellCommandExecutionState;
- 
- const DEFAULT_MAX_FINDINGS: usize = 50;
- const MAX_MAX_FINDINGS: usize = 200;
- const LARGE_UNTRACKED_BYTES: u64 = 5 * 1024 * 1024; // 5 MiB
- const HYGIENE_SCRIPT_TIMEOUT_SECS: u64 = 30;
- const HYGIENE_MAX_SCRIPT_ENTRIES: usize = 500;
--const HYGIENE_DIAGNOSTIC_SENTINEL: &str = "@@WEBCODEX_HYGIENE_STATUS@@";
- const HYGIENE_MAX_SIZE_PROBE_COMMAND_LEN: usize = 7_000;
- 
- /// Kind of hygiene risk identified for a path or the worktree.
-@@ -372,14 +373,19 @@ fn suggested_hygiene_actions(findings: &[HygieneFinding]) -> Vec<Value> {
-     actions
- }
- 
--/// Build the structured hygiene summary JSON from the resolved inputs.
--pub(crate) fn build_hygiene_summary(
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+enum Coverage {
-+    NonGit,
-+    Complete,
-+    Incomplete,
-+}
-+
-+fn build_hygiene_summary(
-     project: &str,
-     resolved_project: Option<&str>,
--    git_available: bool,
-+    coverage: Coverage,
-     findings: &[HygieneFinding],
-     truncated: bool,
--    warnings: &[String],
- ) -> Value {
-     let mut critical = 0u64;
-     let mut high = 0u64;
-@@ -412,7 +418,11 @@ pub(crate) fn build_hygiene_summary(
-         }
-     }
- 
--    let clean = git_available.then_some(findings.is_empty());
-+    let clean = match coverage {
-+        Coverage::NonGit => None,
-+        Coverage::Incomplete if findings.is_empty() => None,
-+        _ => Some(findings.is_empty()),
++    // Delivery uses the current sink asynchronously. Observe the queued
++    // job's terminal update before enqueue replaces that sink.
++    let assert_shutdown = |rx: &mut tokio::sync::mpsc::Receiver<RunnerEnvelope>,
++                           expected_id: &str| {
++        let rejected = (0..2)
++            .find_map(
++                |_| match wait_for_job_envelope(rx, "shutdown update was sent") {
++                    RunnerEnvelope::JobUpdate { payload } if payload.finished => Some(payload),
++                    RunnerEnvelope::JobUpdate { .. } => None,
++                    other => panic!("expected job_update, got {:?}", other.kind()),
++                },
++            )
++            .expect("shutdown rejection terminal update was sent");
++        assert_eq!(rejected.job_id, expected_id);
++        assert_eq!(rejected.status, "failed");
++        assert!(rejected.finished);
++        assert_eq!(rejected.error.as_deref(), Some("runner is shutting down"));
 +    };
- 
-     let findings_json: Vec<Value> = findings
-         .iter()
-@@ -429,7 +439,7 @@ pub(crate) fn build_hygiene_summary(
-         .collect();
- 
-     let suggested_next_actions = suggested_hygiene_actions(findings);
--    let verdict = hygiene_verdict(git_available, findings, truncated, &suggested_next_actions);
-+    let verdict = hygiene_verdict(coverage, findings, truncated, &suggested_next_actions);
-     let counts = [
-         ("findings", findings.len() as u64),
-         ("critical", critical),
-@@ -453,7 +463,7 @@ pub(crate) fn build_hygiene_summary(
-     let mut summary = json!({
-         "project": project,
-         "resolved_project": resolved_project,
--        "git_available": git_available,
-+        "git_available": coverage != Coverage::NonGit,
-         "clean": clean,
-         "verdict": verdict,
-     });
-@@ -463,17 +473,17 @@ pub(crate) fn build_hygiene_summary(
-     if !findings_json.is_empty() {
-         summary["findings"] = Value::Array(findings_json);
-     }
--    if truncated {
-+    if truncated || coverage == Coverage::Incomplete {
-         summary["truncated"] = Value::Bool(true);
-     }
--    if !warnings.is_empty() {
--        summary["warnings"] = json!(warnings);
-+    if coverage == Coverage::NonGit {
-+        summary["warnings"] = json!(["non_git_project"]);
-     }
-     summary
- }
- 
- fn hygiene_verdict(
--    git_available: bool,
-+    coverage: Coverage,
-     findings: &[HygieneFinding],
-     truncated: bool,
-     suggested_next_actions: &[Value],
-@@ -486,7 +496,14 @@ fn hygiene_verdict(
-         .map(ToString::to_string)
-         .collect::<Vec<_>>();
- 
--    if !git_available {
-+    if coverage == Coverage::Incomplete {
-+        push_unique_reason(&mut warning_reasons, "inspection_incomplete");
-+        push_unique_action(
-+            &mut actions,
-+            "review remaining Git status and tracked paths before closeout",
-+        );
-+    }
-+    if coverage == Coverage::NonGit {
-         push_unique_reason(&mut warning_reasons, "git_unavailable");
-         push_unique_action(
-             &mut actions,
-@@ -549,15 +566,13 @@ fn push_unique_action(actions: &mut Vec<String>, action: &str) {
- // Fixed read-only diagnostic commands
- // =========================================================================
- 
--pub(crate) fn hygiene_diagnostic_command() -> String {
--    format!(
--        "git status --porcelain=v1 2>/dev/null; \
--         status=$?; \
--         printf '\\n{sentinel}%s\\n' \"$status\"; \
--         if [ \"$status\" -eq 0 ]; then git ls-files 2>/dev/null; fi; \
--         exit 0",
--        sentinel = HYGIENE_DIAGNOSTIC_SENTINEL,
--    )
-+// Keep status and inventory on separate bounded captures. File names cannot
-+// displace or impersonate the Runner's structured exit status.
-+pub(crate) const HYGIENE_STATUS: &str = "LC_ALL=C git status --porcelain=v1";
-+const HYGIENE_TRACKED: &str = "git ls-files";
++    assert_shutdown(&mut rx, "queued-job");
 +
-+fn completed(output: &ProjectCommandOutput) -> bool {
-+    output.execution_state == ShellCommandExecutionState::Completed && output.error.is_none()
+     let (rejected_sink, mut rejected_rx) = ws_sink("ws-client");
+     jobs.enqueue(
+         rejected_sink,
+@@ -6049,19 +6069,7 @@ fn job_manager_stop_all_clears_queue_and_requests_running_stop() {
+         ),
+     );
+     assert!(jobs.queued.lock().unwrap().is_empty());
+-    let rejected = (0..2)
+-        .find_map(
+-            |_| match wait_for_job_envelope(&mut rejected_rx, "shutdown update was sent") {
+-                RunnerEnvelope::JobUpdate { payload } if payload.finished => Some(payload),
+-                RunnerEnvelope::JobUpdate { .. } => None,
+-                other => panic!("expected job_update, got {:?}", other.kind()),
+-            },
+-        )
+-        .expect("shutdown rejection terminal update was sent");
+-    assert_eq!(rejected.job_id, "job-after-shutdown");
+-    assert_eq!(rejected.status, "failed");
+-    assert!(rejected.finished);
+-    assert_eq!(rejected.error.as_deref(), Some("runner is shutting down"));
++    assert_shutdown(&mut rejected_rx, "job-after-shutdown");
  }
  
- fn decode_hygiene_porcelain_path(path: &str) -> String {
-@@ -579,72 +594,79 @@ fn hygiene_path_is_metadata_safe(path: &str) -> bool {
-         && !trimmed.split('/').any(|part| part.is_empty())
- }
- 
--fn parse_hygiene_diagnostic_stdout(stdout: &str) -
+ fn decoded_job_operation(request: RunnerRequest) -> RunnerJobOperation {
 ```
 
-**File**: `src/tool_runtime/tests/hygiene.rs` (modified, +176/-3)
+**File**: `docs/compatibility-policy.md` (modified, +12/-1)
 ```diff
-@@ -3,7 +3,7 @@
- use super::super::*;
- use super::support::*;
- use crate::tool_runtime::tool_audit::ToolCallAuditProjection;
--use serde_json::json;
-+use serde_json::{json, Value};
- use std::fs;
- use tempfile::TempDir;
+@@ -20,7 +20,18 @@ coverage. State intentional surface changes in upgrade notes; MCP clients refres
  
-@@ -66,7 +66,24 @@ async fn dispatch_hygiene_with_agent(
-                 "hygiene diagnostics must not enqueue a Python helper: {}",
-                 payload.script
-             );
--            complete_agent_request_by_running_locally(runtime, client_id, req).await;
-+            if !include_tracked.unwrap_or(false) {
-+                assert!(!payload.script.contains("git ls-files"));
-+            }
-+            // Reproduce the Runner's retained tail even with a local test shell.
-+            let (exit, stdout, stderr) = run_runner_shell_request_locally(&req);
-+            let start = stdout.len().saturating_sub(16 * 1024);
-+            let tail = String::from_utf8_lossy(&stdout.as_bytes()[start..]);
-+            complete_patch_agent_request_with_truncation(
-+                runtime,
-+                client_id,
-+                &req.request_id,
-+                exit,
-+                &tail,
-+                &stderr,
-+                start > 0,
-+                false,
-+            )
-+            .await;
-         } else {
-             tokio::time::sleep(std::time::Duration::from_millis(5)).await;
-         }
-@@ -151,9 +168,165 @@ fn workspace_hygiene_check_stays_long_tail() {
+ This rule does not preserve every old model tool name. v0.5 intentionally changes
+ the model/API surface: clients refresh the advertised MCP schema and use the new
+-canonical tools. Retired tool names and App resource versions fail closed.
++canonical tools. Retired tool names and App resource versions fail closed
++except for the following narrow MCP input compatibility case.
++
++[ChatGPT sessions with cached diagnostic names](https://github.com/yyjeqhc/webcodex/pull/1506)
++can send `runtime_status` or `tool_manifest` after a schema refresh becomes
++unavailable within a session. Adaptive MCP accepts these two spellings for
++direct calls and exact manifest lookups from any client on that surface.
++It resolves them to `get_runtime_status` and `read_tool_manifest` before
++the usual admission and validation checks. Discovery, CLI and gateway targets
++remain canonical. Revisit this exception when affected clients refresh their
++tool inventory within the session.
++
+ Persisted installation identity, credentials, saved history, Runner wire
+ contracts, and negotiated Desktop management contracts are separate concerns.
+ See [the API transition](implementation/v05-tool-surface.md) and
+```
+
+**File**: `docs/implementation/v05-tool-surface.md` (modified, +7/-6)
+```diff
+@@ -6,9 +6,10 @@
+ 
+ This is a breaking model/API contract change, not a published release. Existing
+ package versions and the separate v0.4.4 release branch are not changed here.
+-There is no production old-name map, alias registry, redirect, downgrade mode or
+-compatibility Cargo feature. Clients must refresh the advertised MCP schema and
+-use the new canonical names. Cached old tool invocations fail closed.
++Clients must refresh the advertised MCP schema and use the new canonical names.
++The [compatibility policy](../compatibility-policy.md#rule-and-support-boundary)
++documents the two cached diagnostic names accepted by direct Adaptive MCP calls
++and exact manifest lookups. Other cached old tool invocations fail closed.
+ 
+ ## Removed integration
+ 
+@@ -50,11 +51,11 @@ argument/result field names are separate contracts and are not globally renamed.
+ For example `ssh_resource` remains an argument field; `manage_ssh_resource` is
+ its tool. Native wire `job_write_input` remains distinct from the model tool
+ `write_job_input`, which keeps its existing **Direct** policy and effect hints.
+-This preserves transport semantics without accepting old model tool names.
++This preserves transport semantics independently of MCP naming.
+ 
+ Historical audit/measurement reports describe their original versions and are
+ not silently rewritten as observations of v0.5. Retained old recipe text is not
+-an executable alias; current parser/admission still rejects retired tool names.
++an executable alias. The runtime parser still requires canonical names.
+ No migration of saved Jobs, request intent, context, or input replay IDs occurs.
+ 
+ ## Rename table
+@@ -214,7 +215,7 @@ Two disposable real MCP/WebSocket smoke scripts passed:
+ - `e2e_job_input_ws.py`: new Direct input and exact gateway replay, short Project
+   and Session references, batch read/edit and revision rejection, compound search,
+   native PNG delivery, keyed input/EOF, cancellation/timeout, Server-only recovery,
+-  and Runner replacement. Old names are absent/rejected; the three retired HTTP
++  and Runner replacement. Discovery omits old names, the gateway rejects them, and the three retired HTTP
+   routes return 404. No production process or configuration is involved.
+ - `e2e_session_continuity_ws.py`: saved notes survive a temporary Server restart,
+   exact authorized Session recovery works, both model API modes run through the
+```
+
+**File**: `src/mcp/tools/call.rs` (modified, +22/-0)
+```diff
+@@ -203,6 +203,16 @@ pub(in crate::mcp) async fn handle_call(
+     prepared.run(&context, &mut diagnostics).await
  }
  
- // =========================================================================
--// 2. Clean git repo
-+// 2. Git status and inspection coverage
- // =========================================================================
++// Some ChatGPT sessions retain diagnostic names after discovery changes.
++// Only direct Adaptive calls and their exact manifest lookups use this map.
++fn cached_diagnostic_name(name: &str) -> Option<&'static str> {
++    match name {
++        "runtime_status" => Some("get_runtime_status"),
++        "tool_manifest" => Some("read_tool_manifest"),
++        _ => None,
++    }
++}
++
+ impl ParsedCall {
+     async fn prepare(
+         context: &CallContext<'_>,
+@@ -262,6 +272,18 @@ impl ParsedCall {
+         // adapter-owned invocation metadata is removed. Specialized gateways keep
+         // their existing bounded audit projections below.
+         let raw_mcp_arguments = params.arguments.clone();
++        if context.surface == crate::mcp::request_policy::McpSurface::Adaptive {
++            if let Some(name) = cached_diagnostic_name(&params.name) {
++                params.name = name.into();
++            }
++            if params.name == "read_tool_manifest" {
++                if let Some(Value::String(target)) = params.arguments.get_mut("tool_name") {
++                    if let Some(name) = cached_diagnostic_name(target) {
++                        *target = name.into();
++                    }
++                }
++            }
++        }
+         let via_adaptive_runtime_gateway = params.name == ADAPTIVE_RUNTIME_GATEWAY_TOOL_NAME;
+         if cli && params.arguments.get("_wc").is_some() {
+             return Err(McpOutcome::BadRequest(rpc_error(
+```
+
+**File**: `src/mcp_tests/cli.rs` (modified, +2/-0)
+```diff
+@@ -499,6 +499,8 @@ async fn cli_rejects_apps_hidden_tools_and_sidecars_through_both_routes() {
+         Arc::new(test_runtime()),
+     ));
+     for name in [
++        "runtime_status",
++        "tool_manifest",
+         "present_work_result",
+         "present_agent_continuation",
+         "open_webcodex_workbench",
+```
+
+**File**: `src/mcp_tests/http_transport.rs` (modified, +30/-0)
+```diff
+@@ -605,6 +605,36 @@ async fn stateless_full_trace_correlates_only_hashed_openai_window_body() {
+     );
+ }
  
 +#[tokio::test]
-+async fn workspace_hygiene_large_inventory_cannot_displace_status() {
-+    let runtime = test_runtime();
-+    let client = "hyc-inventory";
-+    let (tmp, project) = setup_clean_git_repo(&runtime, client, "demo").await;
-+    for n in 0..350 {
-+        fs::write(
-+            tmp.path().join(format!(
-+                "fixture-{n:05}-abcdefghijklmnopqrstuvwxyz0123456789.txt"
-+            )),
-+            "",
-+        )
-+        .unwrap();
-+    }
-+    let (code, _, _, _) = crate::tool_runtime::helpers::run_command_sync(
-+        "git add . && git commit -qm inventory",
-+        tmp.path(),
-+        30,
-+    );
-+    assert_eq!(code, 0);
-+
-+    for dirty in [false, true] {
-+        if dirty {
-+            fs::write(tmp.path().join("untracked.txt"), "ordinary").unwrap();
-+        }
-+        for tracked in [false, true] {
-+            let result = dispatch_hygiene_with_agent(
-+                &runtime,
-+                client,
-+                project.clone(),
-+                None,
-+                Some(tracked),
-+                None,
-+            )
-+            .await;
-+            assert!(result.success, "{:?}", result.error);
-+            let out = &result.output;
-+            assert_eq!(out["git_available"], true);
++async fn chatgpt_cached_diagnostic_names_use_canonical_tools() {
++    let (_tmp, db) = test_db();
++    let service = Service::new(build_test_router(
++        test_config(Some("secret")),
++        db,
++        Arc::new(test_runtime()),
++    ));
++    for (name, args) in [
++        ("runtime_status", json!({"compact":true})),
++        ("tool_manifest", json!({"tool_name":"runtime_status"})),
++    ] {
++        let mut resp = TestClient::post("http://localhost/mcp")
++            .bearer_auth("secret")
++            .json(&json!({"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":name,"arguments":args}}))
++            .send(&service).await;
++        let body: Value = resp.take_json().await.unwrap();
++        assert_eq!(
++            body["result"]["structuredContent"]["success"], true,
++            "{name}: {body}"
++        );
++        if name == "tool_manifest" {
 +            assert_eq!(
-+                out["clean"],
-+                match (dirty, tracked) {
-+                    (true, _) => json!(false),
-+                    (false, true) => Value::Null,
-+                    (false, false) => json!(true),
-+                }
++                body["result"]["structuredContent"]["output"]["name"],
++                "get_runtime_status"
 +            );
-+            if dirty {
-+                assert_eq!(out["findings"][0]["kind"], "dirty_worktree");
-+            }
-+            if tracked {
-+                assert_eq!(out["truncated"], true);
-+                assert_eq!(out["verdict"]["status"], "warn");
-+                assert_reason_list_contains(
-+                    &out["verdict"],
-+                    "warning_reasons",
-+                    "inspection_incomplete",
-+                );
-+            } else {
-+                assert!(out.get("truncated").is_none());
-+            }
 +        }
 +    }
 +}
 +
+ #[tokio::test]
+ async fn mcp_tools_call_writes_a_summary_action_audit_row() {
+     // Use a canonical Adaptive direct tool so this test isolates ActionAudit behavior.
+```
+
+**File**: `src/mcp_tests/tools.rs` (modified, +39/-2)
+```diff
+@@ -47,8 +47,8 @@ async fn mcp_route_recovery_rejects_unavailable_tools_without_gateway_retry() {
+     let runtime = test_runtime_with_mcp_settings(true, false);
+     for stateless in [false, true] {
+         for name in [
+-            "tool_manifest",
+-            "runtime_status",
++            "job_write_input",
++            "session_handoff_summary",
+             "unknown_tool_name",
+             "get_work_result_state",
+         ] {
+@@ -73,6 +73,43 @@ async fn mcp_route_recovery_rejects_unavailable_tools_without_gateway_retry() {
+     }
+ }
+ 
 +#[tokio::test]
-+async fn workspace_hygiene_partial_status_and_entry_limits_preserve_evidence() {
-+    let runtime = test_runtime();
-+    let client = "hyc-tail";
-+    let (_tmp, project) = setup_clean_git_repo(&runtime, client, "demo").await;
-+    for (stdout, truncated, expected) in [
-+        ("?? .env\n".to_string(), true, Value::Null),
-+        ("切断\n M README.md\n".to_string(), true, json!(false)),
-+        (
-+            (0..501).map(|n| format!(" M path-{n}\n")).collect(),
-+            false,
-+            json!(false),
-+        ),
-+    ] {
-+        let check = runtime.workspace_hygiene_check(project.clone(), None, None, None);
-+        let respond = async {
-+            let request = wait_for_patch_agent_request(&runtime, client).await;
-+            assert_internal_posix_script_contains(&request, "git status --porcelain=v1");
-+            complete_patch_agent_request_with_truncation(
-+                &runtime,
-+                client,
-+                &request.request_id,
-+                0,
-+                &stdout,
-+                "",
-+                truncated,
-+                false,
-+            )
-+            .await;
-+        };
-+        let (result, ()) = tokio::join!(check, respond);
-+        assert!(result.success);
-+     
++async fn cached_diagnostic_names_are_direct_only_in_both_protocols() {
++    let runtime = test_runtime_with_mcp_settings(true, false);
++    for stateless in [false, true] {
++        for (name, canonical) in [
++            ("runtime_status", "get_runtime_status"),
++            ("tool_manifest", "read_tool_manifest"),
++        ] {
++            let call = |params| {
++                let params = if stateless {
++                    mcp_2026_params(params)
++                } else {
++                    params
++                };
++                handle_mcp_request(&runtime, rpc("tools/call", Some(json!(8100)), params), None)
++            };
++            let McpOutcome::Ok(value) = call(json!({
++                "name": "read_tool_manifest", "arguments": {"tool_name": name}
++            }))
++            .await
++            else {
++                panic!("manifest lookup failed for {name}")
++            };
++            assert_eq!(
++                value["result"]["structuredContent"]["output"]["name"],
++                canonical
++            );
++            let McpOutcome::Ok(value) =
++                call(adaptive_runtime_gateway_params(name, json!({}))).await
++            else {
++                panic!("expected gateway rejection for {name}")
++            };
++            assert_eq!(value["result"]["structuredContent"]["success"], false);
++        }
++    }
++}
++
+ #[tokio::test]
+ async fn mcp_route_recovery_suggests_gateway_only_with_current_scope() {
+     let runtime = test_runtime_with_mcp_settings(true, false);
 ```
 
 ---
 
-### Incident Patch 3: `0e1ad14e` (2026-12-15)
-**Commit Message**: Improve Desktop navigation and status feedback, guide Cloudflare Named setup (#1495)
+### Incident Patch 3: `c6ae9395` (2026-12-17)
+**Commit Message**: fix(tunnel): distinguish reused macOS PIDs during durable tunnel recovery (#1505)
 
-Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src-tauri/src/connections.rs` (modified, +2/-0)
+**File**: `crates/webcodex-environment/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -117,6 +117,8 @@ pub struct TunnelConnectionSnapshot {
- }
- #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
- pub struct ConnectionsSnapshot {
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub cloudflare_ingress_port: Option<u16>,
-     pub profiles: Vec<TunnelConnectionSnapshot>,
-     pub running: usize,
-     pub needs_attention: usize,
+@@ -41,6 +41,7 @@ pub mod service;
+ pub mod session_service;
+ mod storage;
+ mod tunnel;
++pub mod tunnel_process;
+ mod tunnel_recovery;
+ pub use tunnel_recovery::{TunnelRecoveryObservation, TunnelRecoveryRequest};
+ mod types;
 ```
 
-**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +1/-0)
+**File**: `crates/webcodex-environment/src/tunnel_process.rs` (added, +54/-0)
 ```diff
-@@ -285,6 +285,7 @@ impl AppState {
-                 core.snapshot.connections = connections::observed_connections(
-                     &core.tunnel_config,
-                     profiles.map_err(environment::desktop_error),
-+                    connections::configured_ingress(&store, Some(&environment_id)),
-                 );
-                 operation_completion::reconcile_runtime_errors_after_observation(
-                     &mut core.snapshot,
-```
-
-**File**: `apps/desktop/src-tauri/src/state/connections.rs` (modified, +34/-5)
-```diff
-@@ -501,11 +501,20 @@ impl DesktopCore {
-     }
- 
-     fn project_persistent_connections(&mut self) {
--        let profiles = super::environment::store().and_then(|store| {
--            webcodex_environment::tunnel_profile_observations(&store)
--                .map_err(super::environment::desktop_error)
--        });
--        self.snapshot.connections = observed_connections(&self.tunnel_config, profiles);
-+        let Ok(store) = super::environment::store() else {
-+            self.snapshot.connections = ConnectionsSnapshot {
-+                config_error: true,
-+                ..Default::default()
-+            };
-+            return;
-+        };
-+        let profiles = webcodex_environment::tunnel_profile_observations(&store)
-+            .map_err(super::environment::desktop_error);
-+        self.snapshot.connections = observed_connections(
-+            &self.tunnel_config,
-+            profiles,
-+            configured_ingress(&store, self.config.persistent_environment.as_deref()),
-+        );
-     }
- 
-     pub(super) async fn start_connection_process(
-@@ -752,9 +761,28 @@ impl DesktopCore {
-     }
- }
- 
-+pub(super) fn configured_ingress(
-+    store: &webcodex_environment::EnvironmentStore,
-+    expected: Option<&str>,
-+) -> Option<u16> {
-+    let record = store.load_environment().ok()??;
-+    if record.environment_id != expected?
-+        || !matches!(
-+            record.request.mode,
-+            webcodex_environment::EnvironmentMode::Create { .. }
+@@ -0,0 +1,54 @@
++//! Process identity shared by embedded restart and explicit tunnel recovery.
++/// Darwin process birth time in microseconds. Missing or incomplete BSD
++/// information is never evidence that an owner has exited.
++#[cfg(target_os = "macos")]
++pub fn macos_process_start(pid: u32) -> Option<u64> {
++    let native = i32::try_from(pid).ok().filter(|v| *v > 0)?;
++    let mut info = std::mem::MaybeUninit::<libc::proc_bsdinfo>::uninit();
++    let size = std::mem::size_of_val(&info) as libc::c_int;
++    // SAFETY: the buffer is sized and aligned for PROC_PIDTBSDINFO.
++    let bytes = unsafe {
++        libc::proc_pidinfo(
++            native,
++            libc::PROC_PIDTBSDINFO,
++            0,
++            info.as_mut_ptr().cast(),
++            size,
 +        )
-+    {
++    };
++    if bytes != size {
 +        return None;
 +    }
-+    webcodex_environment::cloudflare_ingress_port(store)
-+        .ok()
-+        .flatten()
++    // SAFETY: Darwin returned the entire requested structure.
++    let info = unsafe { info.assume_init() };
++    if info.pbi_pid != pid || info.pbi_start_tvsec == 0 || info.pbi_start_tvusec >= 1_000_000 {
++        return None;
++    }
++    info.pbi_start_tvsec
++        .checked_mul(1_000_000)?
++        .checked_add(info.pbi_start_tvusec)
 +}
 +
- pub(super) fn observed_connections(
-     config: &TunnelConfig,
-     profiles: DesktopResult<webcodex_environment::ObservedTunnelProfiles>,
-+    cloudflare_ingress_port: Option<u16>,
- ) -> ConnectionsSnapshot {
-     let profiles = profiles.and_then(|profiles| {
-         config.ensure_observed_catalog_compatible(profiles.iter().map(|(profile, _)| profile))?;
-@@ -767,6 +795,7 @@ pub(super) fn observed_connections(
-         };
-     };
-     let mut snapshot = ConnectionsSnapshot {
-+        cloudflare_ingress_port,
-         profiles: profiles
-             .into_iter()
-             .map(|(profile, observation)| persistent_connection_projection(profile, observation))
++#[cfg(unix)]
++pub fn unix_owner_absent(pid: u32, started: Option<u64>) -> bool {
++    let Ok(native) = i32::try_from(pid) else {
++        return false;
++    };
++    if native <= 0 {
++        return false;
++    }
++    // Signal zero probes existence only. EPERM and other errors are inconclusive.
++    if unsafe { libc::kill(native, 0) } == -1 {
++        return std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH);
++    }
++    #[cfg(target_os = "macos")]
++    return started
++        .filter(|v| *v != 0)
++        .zip(macos_process_start(pid))
++        .is_some_and(|(old, now)| old != now);
++    #[cfg(not(target_os = "macos"))]
++    {
++        let _ = started;
++        false
++    }
++}
 ```
 
-**File**: `apps/desktop/src-tauri/src/state/connections/tests.rs` (modified, +2/-0)
+**File**: `crates/webcodex-environment/src/tunnel_recovery.rs` (modified, +15/-20)
 ```diff
-@@ -256,7 +256,9 @@ fn persistent_display_preserves_completed_connections_and_clears_only_the_recove
-                 (first.clone(), Ok(ready(&first))),
-                 (last.clone(), outcome),
-             ]),
-+            Some(39415),
-         );
-+        assert_eq!(view.cloudflare_ingress_port, Some(39415));
-         assert!(!view.config_error);
-         assert!(view.profiles[0].runtime.ready);
-         assert_eq!(view.profiles[1].runtime.ready, !stalled);
-```
-
-**File**: `apps/desktop/src/App.test.tsx` (modified, +16/-0)
-```diff
-@@ -314,6 +314,22 @@ beforeEach(() => {
-     expect(api.resumeSavedConnections).not.toHaveBeenCalled();
-   });
+@@ -38,21 +38,14 @@ fn error(code: &str) -> SetupDiagnostic {
+         _ => "Re-run read-only recovery diagnosis for this Environment and Profile; retain the fence/archive and do not replay uncertain writes",
+     })
+ }
+-fn owner_absent(pid: u32) -> bool {
++fn owner_absent(pid: u32, started: Option<u64>) -> bool {
+     #[cfg(unix)]
+     {
+-        let Ok(pid) = i32::try_from(pid) else {
+-            return false;
+-        };
+-        // EPERM, a reused PID, or any unknown result must remain occupied.
+-        unsafe {
+-            libc::kill(pid, 0) == -1
+-                && std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
+-        }
++        crate::tunnel_process::unix_owner_absent(pid, started)
+     }
+     #[cfg(not(unix))]
+     {
+-        let _ = pid;
++        let _ = (pid, started);
+         false
+     }
+ }
+@@ -72,7 +65,7 @@ trait RecoveryServices {
+         &self,
+         spec: &service::ServiceSpec,
+     ) -> Result<Option<u32>, service::ServiceError>;
+-    fn owner_absent(&self, pid: u32) -> bool;
++    fn owner_absent(&self, pid: u32, started: Option<u64>) -> bool;
+ }
+ struct NativeRecoveryServices;
+ impl RecoveryServices for NativeRecoveryServices {
+@@ -94,8 +87,8 @@ impl RecoveryServices for NativeRecoveryServices {
+     ) -> Result<Option<u32>, service::ServiceError> {
+         ServiceManager::running_pid(spec)
+     }
+-    fn owner_absent(&self, pid: u32) -> bool {
+-        owner_absent(pid)
++    fn owner_absent(&self, pid: u32, started: Option<u64>) -> bool {
++        owner_absent(pid, started)
+     }
+ }
  
-+  it("opens the relevant activity tab from home and projects without changing normal navigation", async () => {
-+    api.getState.mockResolvedValue(readyState);
-+    renderApp();
-+    fireEvent.click(await screen.findByRole("button", {name: /服务事件/}));
-+    expect(screen.getByRole("tab", {name: "服务事件", selected: true})).toBeVisible();
-+    fireEvent.click(screen.getByRole("button", {name: "项目"}));
-+    fireEvent.click(await screen.findByRole("button", {name: "repo · 工作会话"}));
-+    expect(screen.getByRole("button", {name: /项目.*repo/})).toBeVisible();
-+    fireEvent.click(screen.getByRole("button", {name: "项目"}));
-+    fireEvent.click(screen.getByRole("button", {name: "工作会话"}));
-+    expect(screen.getByRole("tab", {name: "工作会话", selected: true})).toBeVisible();
-+    fireEvent.click(screen.getByRole("button", {name: "首页"}));
-+    fireEvent.click(screen.getByRole("button", {name: "活动"}));
-+    expect(screen.getByRole("tab", {name: "工具调用", selected: true})).toBeVisible();
-+  });
+@@ -144,12 +137,13 @@ async fn recover(
+         Ok(Some(identity)) => {
+             observation.run_id = Some(identity.run_id.clone());
+             observation.owner_pid = Some(identity.owner_pid);
+-            observation.status = if services.owner_absent(identity.owner_pid) {
+-                "tunnel_restart_uncertain"
+-            } else {
+-                "tunnel_owner_active"
+-            }
+-            .into();
++            observation.status =
++                if services.owner_absent(identity.owner_pid, identity.owner_started) {
++                    "tunnel_restart_uncertain"
++                } else {
++                    "tunnel_owner_active"
++                }
++                .into();
+             observation.next_action = "Reconcile prior effects, stop the exact owner using the existing service lifecycle, then apply with the observed Environment ID, revision, run ID and --accept-uncertain-effects".into();
+         }
+         Err(code) => {
+@@ -220,7 +214,8 @@ async fn recover(
+         binding.tunnel_id.expose(),
+         &identity.run_id,
+         |pid| {
+-            services.owner_absent(pid)
++            pid == identity.owner_pid
++                && services.owner_absent(pid, identity.owner_started)
+                 && services.inspect(&owner).is_ok_and(|s| stopped_owned(&s))
+                 && (profile.host_mode != TunnelHostMode::Embedded
+                     || services
+```
+
+**File**: `crates/webcodex-environment/src/tunnel_recovery/tests.rs` (modified, +2/-2)
+```diff
+@@ -52,7 +52,7 @@ impl RecoveryServices for FixtureServices {
+             .get()
+             .then(|| std::process::id() + u32::from(self.change_pid && calls > 0)))
+     }
+-    fn owner_absent(&self, _: u32) -> bool {
++    fn owner_absent(&self, _: u32, _: Option<u64>) -> bool {
+         true
+     }
+ }
+@@ -214,5 +214,5 @@ async fn changed_pid_during_readiness_verification_cannot_report_success() {
+     assert_eq!(error.code, "tunnel_recovery_owner_changed");
+     assert_eq!(services.starts.get(), 1);
+     assert!(!marker_present(&root)); // Original evidence remains in the archive.
+-    assert!(!owner_absent(std::process::id()));
++    assert!(!owner_absent(std::process::id(), None));
+ }
+```
+
+**File**: `src/project_entry_openai_tunnel.rs` (modified, +6/-8)
+```diff
+@@ -351,7 +351,11 @@ fn current_owner_started() -> Option<u64> {
+     {
+         process_instance(std::process::id()).ok().flatten()
+     }
+-    #[cfg(not(windows))]
++    #[cfg(target_os = "macos")]
++    {
++        webcodex_environment::tunnel_process::macos_process_start(std::process::id())
++    }
++    #[cfg(not(any(windows, target_os = "macos")))]
+     {
+         None
+     }
+@@ -374,13 +378,7 @@ fn owner_absent(identity: &webcodex_openai_tunnel::run_fence::RunIdentity) -> bo
+     }
+     #[cfg(unix)]
+     {
+-        let Ok(pid) = i32::try_from(pid) else {
+-            return false;
+-        };
+-        unsafe {
+-            libc::kill(pid, 0) == -1
+-                && std::io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
+-        }
++        webcodex_environment::tunnel_process::unix_owner_absent(pid, identity.owner_started)
+     }
+     #[cfg(not(any(windows, unix)))]
+     {
+```
+
+**File**: `src/project_entry_openai_tunnel_tests.rs` (modified, +40/-0)
+```diff
+@@ -235,6 +235,15 @@ fn automatic_recovery_never_treats_the_live_host_or_zero_pid_as_absent() {
+     assert!(!owner_absent(&identity));
+     identity.owner_pid = std::process::id();
+     assert!(!owner_absent(&identity));
++    #[cfg(target_os = "macos")]
++    {
++        let started = identity.owner_started.take().expect("Darwin birth time");
++        assert!(!owner_absent(&identity), "legacy marker without birth time");
++        identity.owner_started = Some(started - 1);
++        assert!(owner_absent(&identity), "reused PID");
++        identity.owner_pid = u32::MAX;
++        assert!(!owner_absent(&identity), "invalid PID");
++    }
+     #[cfg(windows)]
+     {
+         let started = identity
+@@ -462,3 +471,34 @@ async fn dropping_owner_retains_restart_marker() {
+         "tunnel_restart_uncertain"
+     );
+ }
 +
-   it("does not enable lightweight until one-time Runtime autostart settles", async () => {
-     const resumed = deferred<DesktopState>();
-     api.getState.mockResolvedValue({ ...readyState, runtime_autostart: true });
-```
-
-**File**: `apps/desktop/src/App.tsx` (modified, +3/-3)
-```diff
-@@ -33,7 +33,7 @@ function DesktopApp() {
-   const [connectionFocus, setConnectionFocus] = useState<"chatgpt" | "gemini">();
-   const [extensionTab, setExtensionTab] = useState<ExtensionTab>();
-   const [settingsSection, setSettingsSection] = useState<"diagnostics" | "runtime" | "network" | "access" | undefined>();
--  const { state, activity, chatgptActivityQueryStatus, navigation, previousPage, setNavigation, refreshing, preserveWorkspacePollDeadline, error, setError, cancelSubmittingId, showSetup, setupOrigin, closeSetup, setStartupAttempt, mainRef, commitState, openSetup, refresh, resumeRuntime, cancelCurrentOperation, runStateOperation } = useDesktopWorkspace();
-+  const { state, activity, chatgptActivityQueryStatus, navigation, previousPage, activityTarget, setNavigation, refreshing, preserveWorkspacePollDeadline, error, setError, cancelSubmittingId, showSetup, setupOrigin, closeSetup, setStartupAttempt, mainRef, commitState, openSetup, refresh, resumeRuntime, cancelCurrentOperation, runStateOperation } = useDesktopWorkspace();
-   const coreFailure = state?.runtime_error?.code === "desktop_core_unavailable" ? state.runtime_error : null;
-   const updates = useRuntimeUpdates(Boolean(state && !state.current_operation && !state.configuration_issue && !coreFailure));
-   const openSettings = (section: "diagnostics" | "runtime" | "network" | "access") => { setSettingsSection(section); setNavigation("settings"); };
-@@ -171,10 +171,10 @@ function DesktopApp() {
-           />
-         ))}
-         {navigation === "projects" && (
--          <ProjectsPanel onComputerSettings={() => openSettings("access")} onState={commitState} />
-+          <ProjectsPanel onSessions={target => setNavigation("activity", target ?? "sessions")} onComputerSettings={() => openSettings("access")} onState={commitState} />
-         )}
-         {navigation === "connection" && <ConnectionPanel initialClient={connectionFocus} key={state.persistent_environment} state={state} chatgptActivityQueryStatus={chatgptActivityQueryStatus} onState={commitState} onSettings={openSettings} />}
--        {navigation === "activity" && <ActivityPanel activity={activity} />}
-+        {navigation === "activity" && <ActivityPanel target={activityTarget} activity={activity} />}
-         {navigation === "extensions" && <ExtensionsPanel state={state} onState={commitState} initialTab={extensionTab} />}
-         {navigation === "console" && <RuntimeConsolePanel state={state} onSettings={() => openSettings("runtime")} />}
-         {navigation === "settings" && <SettingsPanel state={state} onState={commitState} onChangeSetup={() => { setSettingsSection("runtime"); openSetup(); }} onStopRuntime={() => void runStateOperation(desktopApi.stopLocalRuntime)} initialSection={settingsSection} onActivity={() => setNavigation("activity")} onConnection={() => setNavigation("connection")} updates={updates} />}
-```
-
-**File**: `apps/desktop/src/components/Sidebar.tsx` (modified, +2/-2)
-```diff
-@@ -14,8 +14,8 @@ import { Languages } from "lucide-react";
- export type Navigation = "home" | "projects" | "connection" | "extensions" | "activity" | "settings" | "console";
- export const NAVIGATION: Navigation[] = ["home", "projects", "activity", "connection", "extensions", "settings", "console"];
- const NAVIGATION_GROUPS: Array<{ label: "nav.work" | "nav.configure"; items: Navigation[] }> = [
--  { label: "nav.work", items: ["home", "projects", "activity", "console"] },
--  { label: "nav.configure", items: ["connection", "extensions", "settings"] },
-+  { label: "nav.work", items: ["home", "projects", "activity"] },
-+  { label: "nav.configure", items: ["connection", "extensions", "settings", "console"] },
- ];
- export function Sidebar({ state, navigation, setNavigation }: { state: DesktopState; navigation: Navigation; setNavigation: (page: Navigation) => void }) {
-   const selectionRef = useRef<HTMLElement | null>(null);
-```
-
-**File**: `apps/desktop/src/features/ConnectionsTools.test.tsx` (modified, +4/-1)
-```diff
-@@ -99,6 +99,7 @@ describe("Connections + Tools control surfaces", () => {
-     expect(api.diagnostics).not.toHaveBeenCalled();
-     api.diagnostics.mockResolvedValue({resources: ["runtime_console"], can_copy_console_credential: true, credential_copy_fence: "gemini-owner-fence"});
-     api.copyRuntimeConsoleCredential.mockResolvedValue(undefined);
-+    fireEvent.click(screen.getByText("Connection steps"));
-     fireEvent.click(screen.getByRole("button", {name: "Copy WebCodex sign-in credential"}));
-     const confirmCopy = await screen.findByRole("button", {name: "Copy sensitive credential"});
-     await waitFor(() => expect(confirmCopy).toBeEnabled());
-@@ -145,8 +146,10 @@ describe("Connections + Tools control surfaces", () => {
-   });
- 
-   it("opens the existing Named editor with app registration and Server ownership selected", () => {
--    render(<Harness mode="connections" initial={{ ...state(), persistent_environment:"local", connections:connectionSnapshot() }} />);
-+    render(<Harness mode="connections" initial={{ ...state(), persistent_environment:"local", connections:{...connectionSnapshot(), cloudflare_ingress_port: 37168} }} />);
-     fireEvent.click(screen.getByRole("button", {name:"Use a fixed address"}));
-+    expect(screen.getByText("http://127.0.0.1:37168")).toBeVisible();
-+    expect(screen.queryByRole("button", {name: "Copy MCP address"})).toBeNull();
-     expect(screen.getByLabelText("Fixed HTTPS origin")).toBeInTheDocument();
-     expect(screen.getByRole("checkbox", {name:"Allow automatic OAuth client registration"})).toBeChecked();
-     expect(screen.getByDisplayValue("embedded")).toBeChecked();
++#[cfg(target_os = "macos")]
++#[test]
++fn durable_restart_archives_reused_pid_only_after_lock_release() {
++    use webcodex_openai_tunnel::run_fence::RunIdentity;
++    let tmp = tempfile::tempdir().unwrap();
++    let root = tmp.path().canonicalize().unwrap();
++    let start = || prepared_client(&root, "fixture-local", OpenAiTunnelRecovery::Durable);
++    let (client, guard) = start().unwrap();
++    let marker = guard.path().to_owned();
++    let read = || serde_json::from_slice::<RunIdentity>(&std::fs::read(&marker).unwrap()).unwrap();
++    let mut prior = read();
++    let birth = prior.owner_started.unwrap();
++    assert_eq!(Some(birth), current_owner_started());
++    drop(client);
++    drop(guard);
++    assert!(start().is_err(), "same live process still owns the marker");
++    prior.owner_started = Some(birth - 1);
++    let stale = serde_json::to_vec(&prior).unwrap();
++    std::fs::write(&marker, &stale).unwrap();
++    let (client, guard) = start().unwrap();
++    assert_ne!(read().run_id, prior.run_id);
++    assert_eq!(read().owner_started, Some(birth));
++    assert_eq!(
++        std::fs::read(marker.with_extension("active.recovered").join(prior.run_id)).unwrap(),
++        stale
++    );
++    assert!(start().is_err(), "another owner cannot acquire the lock");
++    drop(client);
++    guard.finish().unwrap();
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1506** (2026-12-17): fix(mcp): accept cached ChatGPT diagnostic names before canonical admission (@qbcyt)
+- **PR #1505** (2026-12-17): fix(tunnel): distinguish reused macOS PIDs during durable tunnel recovery (@qbcyt)
+- **PR #1504** (2026-12-17): fix(cloudflare): report forwarding probe and version check failures (@swjnxyf)
 - **PR #1503** (2026-12-15): feat(cloudflare): allow Named tunnels to select HTTP/2 or QUIC (@swjnxyf)
 - **PR #1502** (2026-12-15): fix(hygiene): keep Git status independent of tracked inventory capture (@swjnxyf)
 - **PR #1501** (2026-12-15): feat(audit): clean up historical runtime status snapshots offline (@swjnxyf)
-- **PR #1500** (2026-12-15): fix(audit): bound get_runtime_status receipts to runner counts (@swjnxyf)
-- **PR #1498** (2026-12-15): feat(tunnel): retain the last failed startup poll in runtime diagnostics (@ccj-bot)
-- **PR #1495** (2026-12-15): Improve Desktop navigation and status feedback, guide Cloudflare Named setup (@swjnxyf)
 
 ---
 
@@ -3142,41 +3217,36 @@ Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cloudflare): allow Named tunnels to select HTTP/2 or QUIC
+## X. cloudflare): report forwarding probe and version check failures
 
 **RULE**:
-When implementing operations in `apps/desktop/src/features/connection/CloudflareConnections.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/desktop/src-tauri/src/error.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27701781`: cloudflare): allow Named tunnels to select HTTP/2 or QUIC. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab459330`: cloudflare): report forwarding probe and version check failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/features/connection/CloudflareConnections.test.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src-tauri/src/error.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
-    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
-    expect(protocol).toHaveValue("Automatic");
-    selectOption(protocol, "http2");
-    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id",protocol:"http2"}));
-    expect(screen.queryByRole("combobox", { name: "Tunnel protocol" })).toBeNull();
-    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null,provider:{protocol:"auto"}}));
-  });
-  it("loads a saved QUIC preference and allows an explicit return to automatic", async () => {
-    const profile = connectionFixture({ id: "cf", revision: 5, provider: { kind: "cloudflare_named", public_origin: "https://current.example", tunnel_id: "named", protocol: "quic" }, tunnel_id: "named", source: "environment", host_mode: "embedded" });
-    render(wrap(<ConnectionEditor profile={profile} persistentLocal onState={vi.fn()} onClose={vi.fn()} />));
-    const protocol = screen.getByRole("combobox", { name: "Tunnel protocol" });
-    expect(protocol).toHaveValue("QU
+            | "cloudflare_version_check_failed"
+            | "cloudflare_probe_unavailable"
+            | "cloudflare_probe_redirect"
+            | "cloudflare_probe_denied"
+            | "cloudflare_probe_http_404"
+            | "cloudflare_probe_http_502"
+            | "cloudflare_probe_http_503"
+            | "cloudflare_probe_http_530"
+            | "cloudflare_probe_http_error"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    await waitFor(()=>expect(saved?.provider).toEqual({kind:"cloudflare_named",public_origin:"https://mcp.example",tunnel_id:"named-id"}));
-    await waitFor(()=>expect(saved).toMatchObject({id:"cf",expected_revision:4,cloudflare_token:null}));
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27701781` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab459330` are properly handled with clean fallback behavior.

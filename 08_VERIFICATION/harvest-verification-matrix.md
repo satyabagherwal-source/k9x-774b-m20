@@ -19809,3 +19809,5 @@
 | `CYCLE-20261217-8NH5` | `2026-12-17T18:57:24.953Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`109c8586...`) |
 | `CYCLE-20261217-8TTP` | `2026-12-17T18:57:33.181Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`967dd255...`) |
 | `CYCLE-20261217-8X6V` | `2026-12-17T18:57:37.543Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14649` | Yes (`51a50cd4...`) |
+| `CYCLE-20261217-TORK` | `2026-12-17T19:13:46.400Z` | `AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-inkling-2-mini-uncensored-gguf-learnings.md` | Yes (`a94869d6...`) |
+| `CYCLE-20261217-TQG8` | `2026-12-17T19:13:48.584Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14650` | Yes (`126b58f3...`) |

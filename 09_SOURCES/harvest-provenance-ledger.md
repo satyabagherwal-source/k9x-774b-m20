@@ -19842,3 +19842,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-17T18:57:24.960Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `25b224ee` | Multi-dimensional audit evidence | 2026-12-17T18:57:33.188Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6b909931` | Multi-dimensional audit evidence | 2026-12-17T18:57:37.550Z |
+| `learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf` | `https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-17T19:13:46.406Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `816c81d2` | Multi-dimensional audit evidence | 2026-12-17T19:13:48.589Z |

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-9LI7",
-    "timestamp": "2026-12-16T01:26:43.231Z",
-    "repository": "nitrictech/nitric",
-    "learningId": "learn-github-nitrictech-nitric",
-    "contentHash": "0bd714b38ebe369c316fbe2dfcfc39ec099609ffcf36abfa556747c61bbbea04",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-9N5T",
-    "timestamp": "2026-12-16T01:26:45.377Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "4920b15f9ce540933397f5c957113112d9e4ce0f53b7d0b9c6df70542a15a6b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-RFOA",
     "timestamp": "2026-12-16T01:40:35.482Z",
     "repository": "apache/arrow",
@@ -7490,6 +7460,36 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-TORK",
+    "timestamp": "2026-12-17T19:13:46.400Z",
+    "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+    "contentHash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-TQG8",
+    "timestamp": "2026-12-17T19:13:48.584Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "126b58f3239752db622e76c703d1f7c4f77a4e4d0329f2c2c7c6afab0cc38238",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

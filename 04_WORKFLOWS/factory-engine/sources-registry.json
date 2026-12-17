@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T18:57:41.318Z",
-    "lastVerified": "2026-12-17T18:57:41.318Z",
+    "lastChecked": "2026-12-17T19:13:57.580Z",
+    "lastVerified": "2026-12-17T19:13:57.580Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -229,9 +229,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T18:14:16.572Z",
+    "lastChecked": "2026-12-17T19:13:57.569Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T18:14:16.572Z"
+    "lastVerified": "2026-12-17T19:13:57.569Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -976,12 +976,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kong-kubernetes-ingress-controller": {
-    "name": "Kong/kubernetes-ingress-controller",
+    "name": "kubernetes-ingress-controller",
     "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T16:23:29.199Z",
-    "lastVerified": "2026-12-16T16:23:29.199Z",
+    "lastChecked": "2026-12-17T19:13:50.583Z",
+    "lastVerified": "2026-12-17T19:13:50.583Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kong-kubernetes-ingress-controller",
@@ -990,7 +990,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7e58e334"
   },
   "rustls-rustls": {
     "name": "rustls",
@@ -1245,8 +1246,8 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T11:24:04.960Z",
-    "lastVerified": "2026-12-17T11:24:04.960Z",
+    "lastChecked": "2026-12-17T19:13:52.792Z",
+    "lastVerified": "2026-12-17T19:13:52.792Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
@@ -5923,9 +5924,9 @@
   "pingcap-talent-plan": {
     "name": "talent-plan",
     "officialUrl": "https://github.com/pingcap/talent-plan",
-    "lastChecked": "2026-12-16T12:22:03.999Z",
+    "lastChecked": "2026-12-17T19:13:55.081Z",
     "revisionIdentifier": "8e91311a",
-    "lastVerified": "2026-12-16T12:22:03.999Z"
+    "lastVerified": "2026-12-17T19:13:55.081Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -8213,9 +8214,9 @@
   "russhwolf-multiplatform-settings": {
     "name": "multiplatform-settings",
     "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
-    "lastChecked": "2026-12-14T10:44:23.584Z",
+    "lastChecked": "2026-12-17T19:13:47.904Z",
     "revisionIdentifier": "f95cdff4",
-    "lastVerified": "2026-12-14T10:44:23.584Z"
+    "lastVerified": "2026-12-17T19:13:47.904Z"
   },
   "oven-sh-bun": {
     "name": "oven-sh/bun",
@@ -8715,14 +8716,14 @@
     "officialUrl": "https://github.com/yyjeqhc/webcodex",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T03:21:00.433Z",
-    "lastVerified": "2026-12-16T03:21:00.433Z",
+    "lastChecked": "2026-12-17T19:13:46.688Z",
+    "lastVerified": "2026-12-17T19:13:46.688Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "f42884bdb79a97d6a3c9537b3e3fcbd7062f21780be765b13da776e3023a63a7",
+    "contentHash": "126b58f3239752db622e76c703d1f7c4f77a4e4d0329f2c2c7c6afab0cc38238",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14990,6 +14991,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14",
     "contentHash": "109c85869e9d23d40bfc6a9f8434c6165a5bb13c075cea9fd3c3e6ace8a7e02b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-atomicchat-inkling-2-mini-uncensored-gguf": {
+    "name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T19:13:45.154Z",
+    "lastVerified": "2026-12-17T19:13:45.154Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+    "contentHash": "a94869d6a7ae172a034ff78006bf2ed21658f5ba89f9ba0ab6a36c143061db58",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

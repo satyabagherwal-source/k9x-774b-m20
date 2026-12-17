@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T18:57:37.556Z",
-  "total_cycles_completed": 18631,
-  "total_learnings_persisted": 18631,
-  "total_rules_promoted": 15853,
+  "last_updated": "2026-12-17T19:13:48.597Z",
+  "total_cycles_completed": 18633,
+  "total_learnings_persisted": 18633,
+  "total_rules_promoted": 15854,
   "history": [
-    {
-      "timestamp": "2026-12-17T01:22:22.143Z",
-      "repository": "nativewind/nativewind",
-      "learningId": "learn-github-nativewind-nativewind",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T01:22:32.229Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T01:25:41.491Z",
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T18:57:37.556Z",
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T19:13:46.414Z",
+      "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "learningId": "learn-huggingface-atomicchat-inkling-2-mini-uncensored-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T19:13:48.597Z",
+      "repository": "yyjeqhc/webcodex",
+      "learningId": "learn-github-yyjeqhc-webcodex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
