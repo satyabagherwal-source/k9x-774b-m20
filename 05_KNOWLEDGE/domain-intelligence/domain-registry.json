@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T18:15:02.799Z",
-  "total_records": 4314,
+  "last_updated": "2026-12-17T18:30:25.726Z",
+  "total_records": 4316,
   "domains": {
     "A": {
       "total": 47,
@@ -1548,7 +1548,7 @@
       ]
     },
     "F": {
-      "total": 196,
+      "total": 198,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1745,7 +1745,9 @@
         "DOM-F-91AF718A",
         "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants",
         "DOM-F-F0BE80AF",
-        "DOM-F-51F59368"
+        "DOM-F-51F59368",
+        "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants",
+        "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants"
       ]
     },
     "G": {
@@ -18572,8 +18574,8 @@
       "title": "Architecture Intelligence: trinodb/trino Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trinodb-trino-architecture-intelligence-trinodb-trino-core-invariants.md",
       "repository": "trinodb/trino",
-      "content_hash": "fa4283da7a64179df9bd4c35ec053c81b4b635204dd41669874b7a85338c2221",
-      "created_at": "2026-12-16T11:13:14.479Z"
+      "content_hash": "21d95cee92b7615066f162381d3610c6ee06d70ddce53c90f6c72f9c3b2c99e2",
+      "created_at": "2026-12-17T18:30:18.776Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -38695,8 +38697,8 @@
       "title": "Research & Knowledge Intelligence: thinkingmachines/Inkling-2-Mini Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-research-knowledge-intelligence-thinkingmachi.md",
       "repository": "thinkingmachines/Inkling-2-Mini",
-      "content_hash": "0a2e9ccecfad42c81734692a288068ab404ae878618c413c9c24309959fd8d3d",
-      "created_at": "2026-12-09T12:38:21.074Z"
+      "content_hash": "9388350c452bf7632c95bfe9cbab3e77bee5262ed3106f0bd670a1377b6071de",
+      "created_at": "2026-12-17T18:30:01.290Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-core-invariants",
@@ -38755,8 +38757,8 @@
       "title": "Research & Knowledge Intelligence: hf-thinkingmachines-inkling-2-mini-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-thinkingmachines-inkling-2-mini-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-thinkingmachines-inkling-2-mini-learnings",
-      "content_hash": "fe9fc9cc5cf9ed31e306bc5d600ddbbddd28fd9f2f310ba327f39fb2c6049333",
-      "created_at": "2026-12-09T12:38:41.695Z"
+      "content_hash": "dbadabaaa8c8a23c6c894824fb1179ee1471d022027e36c795c2b7e26a396249",
+      "created_at": "2026-12-17T18:30:22.407Z"
     },
     "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kgateway-dev-kgateway-learnings-core-invaria",
@@ -44375,8 +44377,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "e2ca415163a571a5bfcd0b9e9f1ca23ec39769e64f0d9d7478d653ce27937c02",
-      "created_at": "2026-12-06T17:42:54.830Z"
+      "content_hash": "b65a66462030955562855c65b892177b5ed928d5656ba50079aec8feec2d25ca",
+      "created_at": "2026-12-17T18:30:12.871Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -44426,8 +44428,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "35c8e800114c0657093d23e55757cd3b4f64afe14a793731c80934e5b1ceb5ab",
-      "created_at": "2026-12-06T17:43:01.207Z"
+      "content_hash": "8855ffed35631ee058bd1440b833320758c8a5134e8bd320413a2b563b9a4046",
+      "created_at": "2026-12-17T18:30:25.726Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -77177,6 +77179,24 @@
       "repository": "hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings",
       "content_hash": "0bc82d588eeca6c4cc4a4b6167c96afd0c94c3a2d8229af1e75f3947364df209",
       "created_at": "2026-12-17T18:14:58.251Z"
+    },
+    "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-touchlab-kampkit-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: touchlab/KaMPKit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-touchlab-kampkit-design-intelligence-touchlab-kampkit-core-invariants.md",
+      "repository": "touchlab/KaMPKit",
+      "content_hash": "0690d27e0a94e4824655165a35a3d81854f4c875c95ff6bcd8a5a5aff73e698c",
+      "created_at": "2026-12-17T18:30:12.124Z"
+    },
+    "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-touchlab-kampkit-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: touchlab-kampkit-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-touchlab-kampkit-learnings-design-intelligence-touchlab-kampkit-learnings-core-i.md",
+      "repository": "touchlab-kampkit-learnings",
+      "content_hash": "eb4c55a3f9809931f3483e9d2a0776743ffd5955497b6a4f3d1ba7348897a613",
+      "created_at": "2026-12-17T18:30:24.081Z"
     }
   }
 }

@@ -5073,10 +5073,10 @@
     "repository": "trinodb/trino",
     "platform": "github",
     "sourceUrl": "https://github.com/trinodb/trino",
-    "sourceVersion": "55cd55e0",
+    "sourceVersion": "997d6bfc",
     "license": "Apache-2.0",
-    "contentHash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
-    "lastHarvestedAt": "2026-12-16T11:13:13.826Z",
+    "contentHash": "b7d691a14441fe854f4c95150b268872767c093ad6bd6dbdc6adfe8efd0d5278",
+    "lastHarvestedAt": "2026-12-17T18:30:18.192Z",
     "learningId": "learn-github-trinodb-trino"
   },
   "pinterest-gestalt": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "7ebcf95c",
+    "sourceVersion": "5bb9cab3",
     "license": "Apache-2.0",
-    "contentHash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
-    "lastHarvestedAt": "2026-12-06T17:42:54.208Z",
+    "contentHash": "9cde709ff1d22534b00cf517e6f724f9b3a34d75933ca13bfe6943e2e61af10d",
+    "lastHarvestedAt": "2026-12-17T18:30:12.048Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {
@@ -7633,10 +7633,10 @@
     "repository": "touchlab/KaMPKit",
     "platform": "github",
     "sourceUrl": "https://github.com/touchlab/KaMPKit",
-    "sourceVersion": "4af02006",
+    "sourceVersion": "168982d9",
     "license": "Apache-2.0",
-    "contentHash": "6809f2f82f2309298e634d1f29414d7f5219e60b690741c4b4c2827f17e75647",
-    "lastHarvestedAt": "2026-10-19T10:03:42.815Z",
+    "contentHash": "9b443deaccf6d2e22b4deee31adbf9ec805d26e821e7717076940b4059bcd604",
+    "lastHarvestedAt": "2026-12-17T18:30:11.493Z",
     "learningId": "learn-github-touchlab-kampkit"
   },
   "biomejs-biome": {
@@ -13105,8 +13105,8 @@
     "sourceUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
     "sourceVersion": "hf-thinkingmachines-inkling-2-mini",
     "license": "Open-Source",
-    "contentHash": "3d6410676612e7f07b9911b08fd867ef189db6fe177ee6061df1338331aaaca2",
-    "lastHarvestedAt": "2026-12-09T12:38:20.772Z",
+    "contentHash": "43e8e9335e50b7c7ace59d61ab2988c373eae7376e2efd40ae2f8ece2c22b24e",
+    "lastHarvestedAt": "2026-12-17T18:30:00.956Z",
     "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini"
   },
   "hf-unsloth-inkling-2-mini-gguf": {

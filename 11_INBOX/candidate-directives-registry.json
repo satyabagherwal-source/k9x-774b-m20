@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T18:15:02.367Z",
+  "last_updated": "2026-12-17T18:30:25.395Z",
   "directives": [
     {
       "id": "CD-001",
@@ -161133,6 +161133,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-71E243-add-a-note-for-max-request-body-size-lim.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-9WLR",
+      "directive_title": "Empirical Invariant Guard in libs.versions.toml",
+      "source_repo": "touchlab-kampkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9WLR-empirical-invariant-guard-in-libs-versions-toml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-9NVE",
+      "directive_title": "Handle null verbs in aggregated API discovery",
+      "source_repo": "kube-rs/kube",
+      "source_commit": "5bb9cab3",
+      "staged_file": "11_INBOX/candidate-directives/CD-9NVE-handle-null-verbs-in-aggregated-api-discovery.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9SID",
+      "directive_title": "columnar element_at for Long.MIN_VALUE index",
+      "source_repo": "trinodb/trino",
+      "source_commit": "997d6bfc",
+      "staged_file": "11_INBOX/candidate-directives/CD-9SID-columnar-element_at-for-long-min_value-index.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-FC6D9A",
+      "directive_title": "Empirical Invariant Guard in libs.versions.toml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "touchlab-kampkit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FC6D9A-empirical-invariant-guard-in-libs-versio.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-9XTE",
+      "directive_title": "core): Handle null verbs in aggregated API discovery",
+      "source_repo": "kube-rs-kube-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9XTE-core-handle-null-verbs-in-aggregated-api-discovery.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
     }
   ]
 }

@@ -19829,3 +19829,7 @@ Every entry in this ledger must capture:
 | `learn-github-projectcontour-contour` | `https://github.com/projectcontour/contour` | `81d8b19d` | Multi-dimensional audit evidence | 2026-12-17T18:14:17.075Z |
 | `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `bdda1228` | Multi-dimensional audit evidence | 2026-12-17T18:14:22.688Z |
 | `learn-dom-d-ac8b8d93` | `project://hf-mistralai-nemochonk-nano-95b-a7b-preview` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-nemochonk-nano-95b-a7b-preview-learnings.md` | 2026-12-17T18:14:57.558Z |
+| `learn-huggingface-thinkingmachines-inkling-2-mini` | `https://huggingface.co/thinkingmachines/Inkling-2-Mini` | `hf-thinkin` | Multi-dimensional audit evidence | 2026-12-17T18:30:00.956Z |
+| `learn-github-touchlab-kampkit` | `https://github.com/touchlab/KaMPKit` | `168982d9` | Multi-dimensional audit evidence | 2026-12-17T18:30:11.493Z |
+| `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `5bb9cab3` | Multi-dimensional audit evidence | 2026-12-17T18:30:12.048Z |
+| `learn-github-trinodb-trino` | `https://github.com/trinodb/trino` | `997d6bfc` | Multi-dimensional audit evidence | 2026-12-17T18:30:18.192Z |

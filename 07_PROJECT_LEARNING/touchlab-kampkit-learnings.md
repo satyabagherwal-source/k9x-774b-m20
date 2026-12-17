@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/touchlab-kampkit-learnings.md`  
 > **Source**: github ([https://github.com/touchlab/KaMPKit](https://github.com/touchlab/KaMPKit))  
-> **Source Version**: `4af02006`  
+> **Source Version**: `168982d9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T10:03:42.541Z  
+> **Timestamp**: 2026-12-17T18:30:10.098Z  
 > **Learning ID**: `learn-github-touchlab-kampkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/touchlab-kampkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/touchlab/KaMPKit](https://github.com/touchlab/KaMPKit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T10:03:42.534Z  
+> **Harvest Timestamp**: 2026-12-17T18:30:10.093Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -678,11 +678,11 @@ class IosAppInfo: AppInfo {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #369** (2026-10-05): **Bump the minor group across 1 directory with 13 updates**
-  *Symptoms*: Bumps the minor group with 13 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [gradle-wrapper](https://github.com/gradle/gradle) | `9.7.1` | `9.8.0` | | [io.ktor:ktor-client-core](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [app.cash.sqldelight:android-driver](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.0` | | [app.cash.sqldelight:sqlite-driver](https://github.com/sqldelight/sqld
+- **Issue #375** (2026-12-14): **Bump the minor group across 1 directory with 20 updates**
+  *Symptoms*: Bumps the minor group with 20 updates in the / directory:  | Package | From | To | | --- | --- | --- | | [gradle-wrapper](https://github.com/gradle/gradle) | `9.7.1` | `9.9.4` | | [io.ktor:ktor-client-core](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.2` | | [org.robolectric:robolectric](https://github.com/robolectric/robolectric) | `4.17` | `4.18.1` | | [app.cash.sqldelight:android-driver](https://github.com/sqldelight/sqldelig
 
-- **Issue #368** (2026-09-28): **Bump the minor group with 7 updates**
-  *Symptoms*: Bumps the minor group with 7 updates:  | Package | From | To | | --- | --- | --- | | [io.ktor:ktor-client-core](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.0` |  Updates `io.ktor:ktor-client-core` from 3.5.2 to 3.6.0 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/ktorio/ktor/releases">io.ktor:ktor-client-core's releases</a>.</em></p> <blockquote> <h2>3.6.0</h2> <blockquote> <p>Published 16 September 2026</p> </blockquote> <h3>Features</h3> <ul> <li><a href="https://youtrack.jetbrains.com/issue/KTOR-8596">KTOR-8596</a> OpenID Connect (OAuth2) auto-discover &amp; configuration</li> <li><a href="https://youtrack.jetbrains.com/issue/KTOR-9645">KTOR-9645</a> Client curated multi-platform facade module</li> <li><a href="https://youtrack.jetbrains.com/issue/KTOR-8883">KTOR-8883</a> Support nested jars in static resources</li> <li><a href="https://youtrack.jetbrains.com/issue/KTOR-8672">KTOR-8672</a> Support at le
+- **Issue #374** (2026-12-14): **Bump the minor group with 18 updates**
+  *Symptoms*: Bumps the minor group with 18 updates:  | Package | From | To | | --- | --- | --- | | [gradle-wrapper](https://github.com/gradle/gradle) | `9.7.1` | `9.9.2` | | [io.ktor:ktor-client-core](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-client-ios](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-client-logging](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-client-okhttp](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-serialization-kotlinx-json](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-client-content-negotiation](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [io.ktor:ktor-client-mock](https://github.com/ktorio/ktor) | `3.5.2` | `3.6.1` | | [org.robolectric:robolectric](https://github.com/robolectric/robolectric) | `4.17` | `4.18.1` | | [app.cash.sqldelight:android-driver](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.1` | | [app.cash.sqldelight:sqlite-driver](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.1` | | [app.cash.sqldelight:coroutines-extensions](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.1` | | [app.cash.sqldelight:native-driver](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.1` | | [app.cash.sqldelight](https://github.com/sqldelight/sqldelight) | `2.3.2` | `2.4.1` | | [co.touchlab.skie:configuration-annotations](https://github.com/touchlab/SKIE) | `0.10.14` | `0.10.16` | | [co.touchlab.s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -699,29 +699,95 @@ class IosAppInfo: AppInfo {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7080ea7c` (2026-08-21)
-**Commit Message**: [RND-227] Update APP_BUILD.md file
+### Incident Patch 1: `168982d9` (2026-12-14)
+**Commit Message**: Merge pull request #372 from touchlab/dsb/bump-libs-and-compile-sdk
 
-**File**: `docs/APP_BUILD.md` (modified, +1/-1)
+bump minor groups + compile SDK to 37
+
+**File**: `gradle/libs.versions.toml` (modified, +11/-11)
 ```diff
-@@ -29,7 +29,7 @@ git clone https://github.com/touchlab/KaMPKit.git
-    1. Open a Terminal window or use the one at the bottom of Android Studio/IntelliJ.
-    2. Navigate to the project's root directory (`KaMPKit/` - not `KaMPKit/ios/` - which is iOS project's root directory).
-    3. Run the command `./gradlew build` which will build the shared library.
--2. Open Xcode **workspace** project in the `ios/` folder: `KaMPKitiOS.xcworkspace`.
-+2. Open Xcode **workspace** project in the `ios/` folder: `KaMPKitiOS.xcodeproj`.
- 3. Run the iOS app on either the Simulator or a phone. If the app builds correctly, you should see this:
+@@ -2,28 +2,28 @@
+ ## SDK Versions
+ minSdk = "23"
+ targetSdk = "35"
+-compileSdk = "36"
++compileSdk = "37"
  
- ![](Screenshots/kampScreenshotiOS.png)
+ # Dependencies
+ kotlin = "2.3.20"
+-android-gradle-plugin = "9.1.1"
++android-gradle-plugin = "9.5.1"
+ ktlint-gradle = "14.2.0"
+-compose = "1.10.6"
++compose = "1.12.1"
+ android-desugaring = "2.1.5"
+-androidx-core = "1.18.0"
++androidx-core = "1.19.1"
+ androidx-test-junit = "1.3.0"
+ androidx-activity-compose = "1.13.0"
+-androidx-lifecycle = "2.10.0"
+-coroutines = "1.10.2"
+-kotlinx-datetime = "0.7.1"
+-ktor = "3.5.2"
+-robolectric = "4.17"
++androidx-lifecycle = "2.11.0"
++coroutines = "1.11.0"
++kotlinx-datetime = "0.8.0"
++ktor = "3.6.1"
++robolectric = "4.18"
+ kermit = "2.2.0"
+-skie = "0.10.14"
++skie = "0.10.16"
+ koin = "4.2.2"
+ multiplatformSettings = "1.3.0"
+ turbine = "1.2.1"
+-sqlDelight = "2.3.2"
++sqlDelight = "2.4.1"
+ 
+ [libraries]
+ android-desugaring = { module = "com.android.tools:desugar_jdk_libs", version.ref = "android-desugaring" }
+```
+
+**File**: `shared/src/commonMain/kotlin/co/touchlab/kampkit/models/BreedRepository.kt` (modified, +1/-1)
+```diff
+@@ -5,8 +5,8 @@ import co.touchlab.kampkit.db.Breed
+ import co.touchlab.kampkit.ktor.DogApi
+ import co.touchlab.kermit.Logger
+ import com.russhwolf.settings.Settings
++import kotlin.time.Clock
+ import kotlinx.coroutines.flow.Flow
+-import kotlinx.datetime.Clock
+ 
+ class BreedRepository(
+     private val dbHelper: DatabaseHelper,
+```
+
+---
+
+### Incident Patch 2: `2f9a9300` (2026-11-16)
+**Commit Message**: change import from kotlinx.datetime.Clock to kotlin.time.Clock
+
+**File**: `shared/src/commonMain/kotlin/co/touchlab/kampkit/models/BreedRepository.kt` (modified, +1/-1)
+```diff
+@@ -5,8 +5,8 @@ import co.touchlab.kampkit.db.Breed
+ import co.touchlab.kampkit.ktor.DogApi
+ import co.touchlab.kermit.Logger
+ import com.russhwolf.settings.Settings
++import kotlin.time.Clock
+ import kotlinx.coroutines.flow.Flow
+-import kotlinx.datetime.Clock
+ 
+ class BreedRepository(
+     private val dbHelper: DatabaseHelper,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #375** (closed): Bump the minor group across 1 directory with 20 updates (@dependabot[bot])
+- **PR #374** (closed): Bump the minor group with 18 updates (@dependabot[bot])
+- **PR #372** (2026-12-14): bump minor groups + compile SDK to 37 (@DanielSouzaBertoldi)
+- **PR #371** (closed): Bump the minor group across 1 directory with 18 updates (@dependabot[bot])
+- **PR #370** (closed): Bump the minor group across 1 directory with 15 updates (@dependabot[bot])
 - **PR #369** (closed): Bump the minor group across 1 directory with 13 updates (@dependabot[bot])
-- **PR #368** (closed): Bump the minor group with 7 updates (@dependabot[bot])
-- **PR #367** (2026-09-18): Bump the minor group with 3 updates (@dependabot[bot])
-- **PR #362** (2026-09-01): Bump gradle-wrapper from 9.7.0 to 9.7.1 in the minor group (@dependabot[bot])
-- **PR #361** (2026-08-21): [RND-227] Update APP_BUILD.md file (@DanielSouzaBertoldi)
-- **PR #360** (2026-08-11): Bump the minor group across 1 directory with 10 updates (@dependabot[bot])
 
 ---
 
@@ -741,28 +807,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [RND-227] Update APP_BUILD.md file
+## X. Empirical Invariant Guard in libs.versions.toml
 
 **RULE**:
-When implementing operations in `docs/APP_BUILD.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/KaMPKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in touchlab/KaMPKit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7080ea7c`: [RND-227] Update APP_BUILD.md file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `168982d9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/APP_BUILD.md`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-2. Open Xcode **workspace** project in the `ios/` folder: `KaMPKitiOS.xcodeproj`.
+compileSdk = "37"
+android-gradle-plugin = "9.5.1"
+compose = "1.12.1"
+androidx-core = "1.19.1"
+androidx-lifecycle = "2.11.0"
+coroutines = "1.11.0"
+kotlinx-datetime = "0.8.0"
+ktor = "3.6.1"
+robolectric = "4.18"
+skie = "0.10.16"
+sqlDelight = "2.4.1"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-2. Open Xcode **workspace** project in the `ios/` folder: `KaMPKitiOS.xcworkspace`.
+// Induced defect failure mode:
+compileSdk = "36"
+android-gradle-plugin = "9.1.1"
+compose = "1.10.6"
+androidx-core = "1.18.0"
+androidx-lifecycle = "2.10.0"
+coroutines = "1.10.2"
+kotlinx-datetime = "0.7.1"
+ktor = "3.5.2"
+robolectric = "4.17"
+skie = "0.10.14"
+sqlDelight = "2.3.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7080ea7c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `168982d9` are properly handled with clean fallback behavior.

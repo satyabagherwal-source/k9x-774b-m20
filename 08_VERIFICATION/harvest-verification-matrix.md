@@ -19796,3 +19796,7 @@
 | `CYCLE-20261217-P6NH` | `2026-12-17T18:14:17.069Z` | `projectcontour/contour` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14639` | Yes (`08940f03...`) |
 | `CYCLE-20261217-PAZE` | `2026-12-17T18:14:22.682Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14640` | Yes (`c7017fb9...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T18:14:57.558Z` | `hf-mistralai-nemochonk-nano-95b-a7b-preview` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-AC8B8D93` [Domain D] | Yes (`b8dad50a...`) |
+| `CYCLE-20261217-9EYG` | `2026-12-17T18:30:00.952Z` | `thinkingmachines/Inkling-2-Mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thinkingmachines-inkling-2-mini-learnings.md` | Yes (`43e8e933...`) |
+| `CYCLE-20261217-9N35` | `2026-12-17T18:30:11.489Z` | `touchlab/KaMPKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14641` | Yes (`9b443dea...`) |
+| `CYCLE-20261217-9NII` | `2026-12-17T18:30:12.042Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14642` | Yes (`9cde709f...`) |
+| `CYCLE-20261217-9S98` | `2026-12-17T18:30:18.188Z` | `trinodb/trino` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14643` | Yes (`b7d691a1...`) |

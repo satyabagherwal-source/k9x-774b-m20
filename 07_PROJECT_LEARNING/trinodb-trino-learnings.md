@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source**: github ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
-> **Source Version**: `55cd55e0`  
+> **Source Version**: `997d6bfc`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T11:13:12.147Z  
+> **Timestamp**: 2026-12-17T18:30:16.730Z  
 > **Learning ID**: `learn-github-trinodb-trino`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trinodb-trino-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trinodb/trino](https://github.com/trinodb/trino))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T11:13:12.142Z  
+> **Harvest Timestamp**: 2026-12-17T18:30:16.726Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Official repository of Trino, the distributed SQL query engine for big data, formerly known as PrestoSQL (https://trino.io)
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13607 stars
+- **Stars / Engagement**: 13608 stars
 
 ---
 
@@ -1854,915 +1854,865 @@ export const SqlBlock = ({ language, code }) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23a39d7f` (2026-12-11)
-**Commit Message**: Time out SQL Server test fixture statements
+### Incident Patch 1: `bdee9f3b` (2026-12-15)
+**Commit Message**: Fix columnar element_at for Long.MIN_VALUE index
 
-A blocked ALTER DATABASE waits forever because it ignores lockTimeout.
-The timeout covers every statement run through TestingSqlServer.
+ArrayElementBlockProjection.elementPosition checked Math.abs(index) >
+length. Because Math.abs(Long.MIN_VALUE) overflows to Long.MIN_VALUE,
+the check did not reject it and toIntExact(length + index) threw
+ArithmeticException.
 
-**File**: `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java` (modified, +3/-0)
+Check index < -length || index > length instead, matching
+ArrayElementAtFunction.
+
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java` (modified, +1/-1)
 ```diff
-@@ -235,6 +235,9 @@ private static SqlExecutor sqlExecutorForContainer(MSSQLServerContainer containe
-         return sql -> {
-             try (Connection connection = container.createConnection("");
-                     Statement statement = connection.createStatement()) {
-+                // lockTimeout is not set during setup, and CREATE/ALTER DATABASE ignore it anyway
-+                // https://learn.microsoft.com/en-us/sql/t-sql/statements/set-lock-timeout-transact-sql
-+                statement.setQueryTimeout(120);
-                 statement.execute(sql);
+@@ -223,7 +223,7 @@ private static int elementPosition(int length, long index, Selection selection)
              }
-             catch (Exception e) {
+             return toIntExact(index - 1);
+         }
+-        if (Math.abs(index) > length) {
++        if (index < -length || index > length) {
+             return -1;
+         }
+         if (index > 0) {
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/type/TestArrayOperators.java` (modified, +3/-0)
+```diff
+@@ -3135,6 +3135,9 @@ public void testElementAt()
+         assertThat(assertions.function("element_at", "ARRAY[1, 2, 3]", "BIGINT '-9223372036854775808'"))
+                 .isNull(INTEGER);
+ 
++        assertThat(assertions.function("element_at", "ARRAY[ARRAY[1], ARRAY[2]]", "BIGINT '-9223372036854775808'"))
++                .isNull(new ArrayType(INTEGER));
++
+         assertThat(assertions.function("element_at", "ARRAY[NULL]", "1"))
+                 .isNull(UNKNOWN);
+ 
 ```
 
 ---
 
-### Incident Patch 2: `4d8339e5` (2026-12-11)
-**Commit Message**: Read nullable filter arguments from raw arrays
+### Incident Patch 2: `716c46cc` (2026-12-15)
+**Commit Message**: Fix wraparound of out-of-range timestamps parsed from text
 
-Nullable primitive arguments still went through a value block and
-position call. Pass them as a raw value with a null flag, and read the
-value only at non-null positions.
+Casting varchar or char to timestamp computed epoch micros without
+overflow checks, so values past either end of the range silently
+wrapped around: CAST('300000-01-01' AS timestamp(6)) returned a year
+-284555 value. The timestamp literal parser checked the multiplication
+but not the addition of the fraction, so one microsecond past the
+maximum became the minimum. Both now fail instead.
 
-BenchmarkColumnarFilter, IDENTICAL_TWO_COLUMNS, BIGINT, MIXED pages,
-10% nulls: 907.1 to 1112.3 ops/s.
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/CallColumnarFilterGenerator.java` (modified, +18/-1)
+**File**: `core/trino-main/src/main/java/io/trino/operator/scalar/timestamp/VarcharToTimestampCast.java` (modified, +25/-5)
 ```diff
-@@ -62,10 +62,13 @@
- import static io.airlift.bytecode.Parameter.arg;
- import static io.airlift.bytecode.ParameterizedType.type;
- import static io.airlift.bytecode.expression.BytecodeExpressions.constantBoolean;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.defaultValue;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
- import static io.trino.metadata.GlobalFunctionCatalog.isBuiltinFunctionName;
- import static io.trino.metadata.OperatorNameUtil.isOperatorName;
- import static io.trino.metadata.OperatorNameUtil.unmangleOperator;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
-+import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NULL_FLAG;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.DEFAULT_ON_NULL;
-@@ -176,6 +179,9 @@ private InvocationConvention invocationConvention(List<Boolean> argumentNullable
-             if (argument instanceof Constant || (rawArgument && !argumentNullable.get(i))) {
-                 conventions.add(NEVER_NULL);
-             }
-+            else if (rawArgument) {
-+                conventions.add(NULL_FLAG);
-+            }
-             else if (argumentNullable.get(i)) {
-                 conventions.add(VALUE_BLOCK_POSITION);
-             }
-@@ -200,7 +206,8 @@ private FunctionCall resolveFunctionCall(List<Boolean> argumentNullable)
-             return new FunctionCall(rawConvention, functionManager.getScalarFunctionImplementation(function, rawConvention));
-         }
-         catch (RuntimeException _) {
--            // The function may accept only a value block and position. A real resolution failure repeats in the lookup below.
-+            // The raw form fails when the function accepts only a value block and position, or when it exceeds the 255 parameter slot limit.
-+            // A real resolution failure repeats in the lookup below.
-         }
-         InvocationConvention valueBlockConvention = invocationConvention(argumentNullable, false);
-         return new FunctionCall(valueBlockConvention, functionManager.getScalarFunctionImplementation(function, valueBlockConvention));
-@@ -258,6 +265,16 @@ else if (parameterType == ConnectorSession.class) {
-         for (int i = 0; i < arguments.size(); i++) {
-             switch (convention.getArgumentConvention(i)) {
-                 case NEVER_NULL -> block.append(argumentValue(i, scope, row));
-+                case NULL_FLAG -> {
-+                    int field = fieldOf((Reference) arguments.get(i), layout);
-+                    // The value is read only for a non-null position
-+                    Variable isNull = scope.getOrCreateTempVariable(boolean.class);
-+                    BytecodeExpression value = row.rawValue(field);
-+                    block.append(isNull.set(row.rawValueIsNull(field)));
-+                    block.append(inlineIf(isNull, defaultValue(value.getType()), value));
-+                    block.append(isNull);
-+                    scope.releaseTempVariableForReuse(isNull);
-+                }
-                 case VALUE_BLOCK_POSITION, VALUE_BLOCK_POSITION_NOT_NULL -> {
-                     int field = fieldOf((Reference) arguments.get(i), layout);
-                     block.append(row.valueBlock(field));
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterLoopGenerator.java` (modified, +10/-3)
-```diff
-@@ -70,6 +70,7 @@
- import static io.airlift.bytecode.expression.BytecodeExpressions.isNotNull;
- import static io.airlift.bytecode.expression.BytecodeExpressions.isNull;
- import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.not;
- import static io.airlift.bytecode.expression.BytecodeExpressions.or;
- import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
- import static io.trino.sql.gen.BytecodeUtils.fitsJitCompilableMethod;
-@@ -224,6 +225,14 @@ BytecodeExpression rawValue(int field)
-             return kind.readValue(scope.getVariable("values_" + field), scope.getVariable("valuesOffset_" + field), valuePosition(field));
+@@ -35,11 +35,11 @@
+ import static io.trino.spi.function.OperatorType.CAST;
+ import static io.trino.spi.type.TimestampType.MAX_PRECISION;
+ import static io.trino.spi.type.TimestampType.MAX_SHORT_PRECISION;
+-import static io.trino.spi.type.Timestamps.MICROSECONDS_PER_SECOND;
+ import static io.trino.spi.type.Timestamps.round;
+ import static io.trino.type.DateTimes.longTimestamp;
+ import static io.trino.type.DateTimes.parsePlainDateTime;
+ import static io.trino.type.DateTimes.rescale;
++import static io.trino.type.DateTimes.toEpochMicros;
+ import static java.time.ZoneOffset.UTC;
+ 
+ // fallible
+@@ -90,7 +90,12 @@ public static long castToShortTimestamp(int precision, Slice value)
          }
  
-+        BytecodeExpression rawValueIsNull(int field)
-+        {
-+            Variable validity = scope.getVariable("validity_" + field);
-+            return and(
-+                    isNotNull(validity),
-+                    not(invokeStatic(Bitmap.class, "isSet", boolean.class, validity, channels.get(field).validityOffset(scope), valuePosition(field))));
+         // scale to micros
+-        return epochSecond * MICROSECONDS_PER_SECOND + rescale(fractionValue, actualPrecision, 6);
++        try {
++            return toEpochMicros(epochSecond, rescale(fractionValue, actualPrecision, 6));
 +        }
-+
-         BytecodeExpression valueBlock(int field)
-         {
-             return scope.getVariable("valueBlock_" + field);
-@@ -384,9 +393,7 @@ private static void declareChannelVariables(InputChannel channel, Parameter page
-         if (rawBlockKind.isPresent()) {
-             scope.declareVariable("values_" + field, body, valueBlock.invoke("getRawValues", rawBlockKind.get().arrayClass));
-             scope.declareVariable("valuesOffset_" + field, body, valueBlock.invoke("getRawValuesOffset", int.class));
--            if (channel.nullChecked()) {
--                scope.declareVariable("validity_" + field, body, valueBlock.invoke("getRawValueIsValid", long[].class));
--            }
-+            scope.declareVariable("validity_" + field, body, valueBlock.invoke("getRawValueIsValid", long[].class));
++        catch (ArithmeticException e) {
++            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value.toStringUtf8(), e);
++        }
+     }
+ 
+     public static LongTimestamp castToLongTimestamp(int precision, Slice value)
+@@ -110,7 +115,12 @@ public static LongTimestamp castToLongTimestamp(int precision, Slice value)
+             fractionValue = round(fractionValue, actualPrecision - precision);
          }
-         else if (channel.nullChecked()) {
-             Variable bitmap = scope.declareVariable(
+ 
+-        return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
++        try {
++            return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
++        }
++        catch (ArithmeticException e) {
++            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value.toStringUtf8(), e);
++        }
+     }
+ 
+     /**
+@@ -180,7 +190,12 @@ public static long castToShortTimestamp(int precision, String value)
+         }
+ 
+         // scale to micros
+-        return epochSecond * MICROSECONDS_PER_SECOND + rescale(fractionValue, actualPrecision, 6);
++        try {
++            return toEpochMicros(epochSecond, rescale(fractionValue, actualPrecision, 6));
++        }
++        catch (ArithmeticException e) {
++            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value, e);
++        }
+     }
+ 
+     public static LongTimestamp castToLongTimestamp(int precision, String value)
+@@ -234,6 +249,11 @@ public static LongTimestamp castToLongTimestamp(int precision, String value)
+             fractionValue = round(fractionValue, actualPrecision - precision);
+         }
+ 
+-        return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
++        try {
++            return longTimestamp(epochSecond, rescale(fractionValue, actualPrecision, 12));
++        }
++        catch (ArithmeticException e) {
++            throw new TrinoException(INVALID_CAST_ARGUMENT, "Value cannot be cast to timestamp: " + value, e);
++        }
+     }
+ }
 ```
 
-**File**: `core/trino-main/src/test/java/io/trino/sql/gen/TestColumnarFilters.java` (modified, +61/-4)
+**File**: `core/trino-main/src/main/java/io/trino/type/DateTimes.java` (modified, +13/-2)
 ```diff
-@@ -108,6 +108,7 @@
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.Bitmap.set;
- import static io.trino.spi.block.Bitmap.wordsForBits;
-+import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.BOXED_NULLABLE;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
- import static io.trino.spi.type.BigintType.BIGINT;
-@@ -191,7 +192,8 @@ public class TestColumnarFilters
-             .scalar(CustomIsDistinctFrom.class)
-             .scalar(FailOnSentinelFunction.class)
-             .scalar(BlockPositionLessThanFunction.class)
--            .function(new AllPositiveFunction())
-+            .function(new AllPositiveFunction("all_positive", false))
-+            .function(new AllPositiveFunction("all_positive_nullable", true))
-             .build();
-     private static final TestingFunctionResolution FUNCTION_RESOLUTION = new TestingFunctionResolution(FUNCTION_BUNDLE);
-     private static final ColumnarFilterCompiler COMPILER = FUNCTION_RESOLUTION.getColumnarFilterCompiler();
-@@ -490,6 +492,17 @@ public void testSlicedBlocksWithMixedEncodings()
-                 layout,
-                 comparison(LESS_THAN, new Reference(INTEGER, rleColumn), new Reference(INTEGER, dictionaryColumn)),
-                 position -> !dictionary.isNull(position) && INTEGER.getInt(rle, position) < INTEGER.getInt(dictionary, position));
-+        ResolvedFunction customIsDistinctFrom = FUNCTION_RESOLUTION.resolveFunction("custom_is_distinct_from", fromTypes(INTEGER, INTEGER));
-+        assertSelectedPositions(
-+                page,
-+                layout,
-+                call(customIsDistinctFrom, new Reference(INTEGER, flatColumn), new Reference(INTEGER, dictionaryColumn)),
-+                position -> {
-+                    if (flat.isNull(position) || dictionary.isNull(position)) {
-+                        return flat.isNull(position) != dictionary.isNull(position);
-+                    }
-+                    return INTEGER.getInt(flat, position) == INTEGER.getInt(dictionary, position);
-+                });
-         assertSelectedPositions(
-                 page,
-                 layout,
-@@ -580,6 +593,28 @@ public void testBlockPositionArgument()
-                 position -> !flat.isNull(position) && !dictionary.isNull(position) && INTEGER.getInt(flat, position) < INTEGER.getInt(dictionary, position));
+@@ -57,6 +57,7 @@
+ import static io.trino.spi.type.Timestamps.PICOSECONDS_PER_SECOND;
+ import static io.trino.spi.type.Timestamps.round;
+ import static io.trino.spi.type.Timestamps.roundDiv;
++import static java.lang.Math.addExact;
+ import static java.lang.Math.floorMod;
+ import static java.lang.Math.min;
+ import static java.lang.Math.multiplyExact;
+@@ -516,7 +517,7 @@ private static long parseShortTimestamp(String value)
+         }
+ 
+         // scale to micros
+-        return multiplyExact(epochSecond, MICROSECONDS_PER_SECOND) + rescale(fractionValue, precision, 6);
++        return addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), rescale(fractionValue, precision, 6));
+     }
+ 
+     private static LongTimestamp parseLongTimestamp(String value)
+@@ -754,10 +755,20 @@ public static LongTimestamp longTimestamp(LocalDateTime dateTime)
+         return longTimestamp(dateTime.toEpochSecond(ZoneOffset.UTC), dateTime.getNano() * (long) PICOSECONDS_PER_NANOSECOND);
+     }
+ 
++    /// `epochSecond * MICROSECONDS_PER_SECOND + microsOfSecond`, failing only when the sum overflows.
++    /// In the earliest representable second the product alone is below `Long.MIN_VALUE`.
++    public static long toEpochMicros(long epochSecond, long microsOfSecond)
++    {
++        if (epochSecond < 0) {
++            return addExact(multiplyExact(epochSecond + 1, MICROSECONDS_PER_SECOND), microsOfSecond - MICROSECONDS_PER_SECOND);
++        }
++        return addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), microsOfSecond);
++    }
++
+     public static LongTimestamp longTimestamp(long epochSecond, long fractionInPicos)
+     {
+         return new LongTimestamp(
+-                multiplyExact(epochSecond, MICROSECONDS_PER_SECOND) + fractionInPicos / PICOSECONDS_PER_MICROSECOND,
++                addExact(multiplyExact(epochSecond, MICROSECONDS_PER_SECOND), fractionInPicos / PICOSECONDS_PER_MICROSECOND),
+                 (int) (fractionInPicos % PICOSECONDS_PER_MICROSECOND));
+     }
+ 
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamp/TestTimestamp.java` (modified, +59/-0)
+```diff
+@@ -2495,6 +2495,65 @@ public void testRoundAtOverflowBound()
+                 .hasMessage("Timestamp out of range");
      }
  
 +    @Test
-+    public void testNullableArgumentsAtParameterSlotLimit()
++    public void testLiteralAtRangeBounds()
 +    {
-+        String column = "$col_0";
-+        Map<Symbol, Integer> layout = ImmutableMap.of(new Symbol(INTEGER, column), 0);
-+        int positionCount = 1000;
-+        int[] values = new int[positionCount];
-+        for (int position = 0; position < positionCount; position++) {
-+            values[position] = RANDOM.nextInt(-20, 20);
-+        }
-+        Block block = new IntArrayBlock(positionCount, Optional.of(validityWithNulls(positionCount)), values);
-+        // 85 nullable raw arguments need 255 parameter slots
-+        int arity = 85;
-+        ResolvedFunction allPositive = FUNCTION_RESOLUTION.resolveFunction("all_positive_nullable", fromTypes(nCopies(arity, INTEGER)));
++        assertThat(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775807'"))
++                .isEqualTo(SqlTimestamp.newInstance(6, Long.MAX_VALUE, 0));
++        assertThat(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775807999999'"))
++                .isEqualTo(SqlTimestamp.newInstance(12, Long.MAX_VALUE, 999_999));
 +
-+        assertSelectedPositions(
-+                new Page(block),
-+                layout,
-+                new Call(allPositive, nCopies(arity, new Reference(INTEGER, column))),
-+                position -> block.isNull(position) || INTEGER.getInt(block, position) > 0);
++        assertThatThrownBy(assertions.expression("TIMESTAMP '-290308-12-21 19:59:05.224191'")::evaluate)
++                .hasMessage("line 1:12: '-290308-12-21 19:59:05.224191' is not a valid TIMESTAMP literal");
++        assertThatThrownBy(assertions.expression("TIMESTAMP '-290308-12-21 19:59:05.224191999999'")::evaluate)
++                .hasMessage("line 1:12: '-290308-12-21 19:59:05.224191999999' is not a valid TIMESTAMP literal");
++        assertThatThrownBy(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775808'")::evaluate)
++                .hasMessage("line 1:12: '294247-01-10 04:00:54.775808' is not a valid TIMESTAMP literal");
++        assertThatThrownBy(assertions.expression("TIMESTAMP '294247-01-10 04:00:54.775808000000'")::evaluate)
++                .hasMessage("line 1:12: '294247-01-10 04:00:54.775808000000' is not a valid TIMESTAMP literal");
++        assertThatThrownBy(assertions.expression("TIMESTAMP '300000-01-01 00:00:00'")::evaluate)
++                .hasMessage("line 1:12: '300000-01-01 00:00:00' is not a valid TIMESTAMP literal");
++    }
++
++    @Test
++    public void testCastFromVarcharAtRangeBounds()
++    {
++        assertThat(assertions.expression("CAST('-290308-12-21 19:59:05.224192' AS TIMESTAMP(6))"))
++                .isEqualTo(SqlTimestamp.newInstance(6, Long.MIN_VALUE, 0));
++        assertThat(assertions.expression("CAST('294247-01-10 04:00:54.775807' AS TIMESTAMP(6))"))
++                .isEqualTo(SqlTimestamp.newInstance(6, Long.MAX_VALUE, 0));
++        assertThat(assertions.expression("CAST('294247-01-10 04:00:54.775807999999' AS TIMESTAMP(12))"))
++                .isEqualTo(SqlTimestamp.newInstance(12, Long.MAX_VALUE, 999_999));
++
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('-290308-12-21 19:59:05.224191' AS TIMESTAMP(6))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: -290308-12-21 19:59:05.224191");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('-290308-12-21 19:59:05.224191' AS TIMESTAMP(12))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: -290308-12-21 19:59:05.224191");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.775808' AS TIMESTAMP(6))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.775808");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.775808' AS TIMESTAMP(12))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.775808");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('+294247-01-10 04:00:54.775808' AS TIMESTAMP(6))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: +294247-01-10 04:00:54.775808");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('+294247-01-10 04:00:54.775808' AS TIMESTAMP(12))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: +294247-01-10 04:00:54.775808");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('294247-01-10 04:00:54.7758075' AS TIMESTAMP(6))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: 294247-01-10 04:00:54.7758075");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('300000-01-01 00:00:00' AS TIMESTAMP(6))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: 300000-01-01 00:00:00");
++        assertTrinoExceptionThrownBy(assertions.expression("CAST('300000-01-01 00:00:00' AS TIMESTAMP(12))")::evaluate)
++                .hasErrorCode(INVALID_CAST_ARGUMENT)
++                .hasMessage("Value cannot be cast to timestamp: 300000-01-01 00:00:00");
 +    }
 +
      @Test
-     public void testOversizedFilterNotSupported()
+     public void testToIso8601()
      {
-@@ -1522,23 +1557,35 @@ public static final class AllPositiveFunction
-             extends SqlScalarFunction
-     {
-         private static final MethodHandle METHOD_HANDLE = methodHandle(AllPositiveFunction.class, "allPositive", long[].class);
-+        private static final MethodHandle NULLABLE_METHOD_HANDLE = methodHandle(AllPositiveFunction.class, "allPositive", Long[].class);
-+
-+        private final boolean nullableArguments;
+```
+
+**File**: `core/trino-main/src/test/java/io/trino/operator/scalar/timestamp/TestVarcharToTimestampCast.java` (modified, +4/-0)
+```diff
+@@ -61,6 +61,10 @@ public class TestVarcharToTimestampCast
+             "2020-02-29 00:00:00",
+             // a fraction long enough to overflow the pattern based path's Long.parseLong
+             "2020-01-01 12:34:56.1234567890123456789012",
++            // the end of the range, and past it
++            "294247-01-10 04:00:54.775807",
++            "294247-01-10 04:00:54.775808",
++            "300000-01-01",
  
--        public AllPositiveFunction()
-+        public AllPositiveFunction(String name, boolean nullableArguments)
-         {
--            super(FunctionMetadata.scalarBuilder("all_positive")
-+            super(FunctionMetadata.scalarBuilder(name)
-                     .signature(Signature.builder()
-                             .returnType(BOOLEAN)
-                             .argumentType(INTEGER)
-                             .variableArity()
-                             .build())
--                    .description("Returns whether all arguments are positive")
-+                    .argumentNullability(nullableArguments)
-+                    .description("Returns whether all non-null arguments are positive")
-                     .build());
-+            this.nullableArguments = nullableArguments;
-         }
- 
-         @Override
-         public SpecializedSqlScalarFunction specialize(BoundSignature boundSi
+             // shapes the byte parser must hand back to the pattern
+             "+2020-01-01",
 ```
 
 ---
 
-### Incident Patch 3: `0f7ae4c7` (2026-12-14)
-**Commit Message**: Read value blocks in columnar filter loops
+### Incident Patch 3: `d480ba91` (2026-11-16)
+**Commit Message**: Fix narrow integer delta decoding in Parquet
 
-Each row made Block calls that worked out the encoding and offsets
-again. Loop over raw arrays, compare primitive columns inline and load
-constants once per page. A block class the generated code cannot load
-is read through ValueBlock. A filter whose method is too large to JIT
-compile falls back to row-wise evaluation.
+Reading TINYINT or SMALLINT failed when a miniblock with bit width 0
+had a delta wider than the column type.
 
-BenchmarkColumnarFilter, MIXED pages, ops/s (higher is better):
-
-filter                 type     nulls   before    after
-LESS_THAN_TWO_COLUMNS  BIGINT   0%      2109.8   2633.6
-LESS_THAN_TWO_COLUMNS  BIGINT   10%      924.0   1143.2
-LESS_THAN_TWO_COLUMNS  DOUBLE   10%      920.8   1163.3
-LESS_THAN_TWO_COLUMNS  VARCHAR  10%      173.5    206.7
-IDENTICAL_TWO_COLUMNS  BIGINT   10%      735.4    907.1
-
-Co-authored-by: Mateusz Gajewski <[REDACTED_EMAIL]>
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/CallColumnarFilterGenerator.java` (modified, +148/-246)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ByteBitUnpacker.java` (removed, +0/-24)
 ```diff
-@@ -22,21 +22,25 @@
- import io.airlift.bytecode.Parameter;
- import io.airlift.bytecode.Scope;
- import io.airlift.bytecode.Variable;
--import io.airlift.bytecode.control.ForLoop;
--import io.airlift.bytecode.control.IfStatement;
- import io.airlift.bytecode.expression.BytecodeExpression;
-+import io.airlift.bytecode.expression.BytecodeExpressions;
- import io.trino.metadata.FunctionManager;
- import io.trino.metadata.ResolvedFunction;
- import io.trino.operator.project.InputChannels;
- import io.trino.spi.connector.ConnectorSession;
--import io.trino.spi.connector.SourcePage;
--import io.trino.spi.function.FunctionNullability;
-+import io.trino.spi.function.CatalogSchemaFunctionName;
- import io.trino.spi.function.InvocationConvention;
-+import io.trino.spi.function.InvocationConvention.InvocationArgumentConvention;
-+import io.trino.spi.function.InvocationConvention.InvocationReturnConvention;
- import io.trino.spi.function.ScalarFunctionImplementation;
- import io.trino.spi.type.FunctionType;
-+import io.trino.spi.type.Type;
- import io.trino.sql.gen.Binding;
- import io.trino.sql.gen.CallSiteBinder;
- import io.trino.sql.gen.ClassTemplateCache;
-+import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.InputChannel;
-+import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowAccess;
-+import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowEvaluator;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Expression;
- import io.trino.sql.ir.Reference;
-@@ -47,6 +51,7 @@
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
-+import java.util.function.BinaryOperator;
- import java.util.function.Function;
- 
- import static com.google.common.base.Preconditions.checkState;
-@@ -56,28 +61,26 @@
- import static io.airlift.bytecode.Access.a;
- import static io.airlift.bytecode.Parameter.arg;
- import static io.airlift.bytecode.ParameterizedType.type;
--import static io.airlift.bytecode.expression.BytecodeExpressions.add;
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
--import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
--import static io.airlift.bytecode.instruction.Constant.loadBoolean;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.constantBoolean;
-+import static io.trino.metadata.GlobalFunctionCatalog.isBuiltinFunctionName;
-+import static io.trino.metadata.OperatorNameUtil.isOperatorName;
-+import static io.trino.metadata.OperatorNameUtil.unmangleOperator;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.DEFAULT_ON_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
-+import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
- import static io.trino.sql.gen.BytecodeUtils.invoke;
- import static io.trino.sql.gen.BytecodeUtils.loadBindingHandle;
- import static io.trino.sql.gen.BytecodeUtils.loadConstant;
- import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.createClassInstance;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.declareInputVariables;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockMayHaveNull;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockPositionNotNull;
- import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateGetInputChannels;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.setUnderlyingPositions;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.updateOutputPositions;
--import static io.trino.util.CompilerUtils.isClassDumpEnabled;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.fieldOf;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.generateFilterMethods;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.inputChannels;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
- import static io.trino.util.CompilerUtils.makeClassName;
--import static java.lang.String.format;
- import static java.util.Objects.requireNonNull;
- 
- public class CallColumnarFilterGenerator
-@@ -127,213 +130,140 @@ private ClassDefinition defineFilterClass(CallSiteBinder callSiteBinder)
- 
-         FieldDefinition inputChannelsField = generateGetInputChannels(classDefinition);
- 
--        generateFilterRangeMethod(classDefinition, callSiteBinder, cachedInstanceBinder);
--        generateFilterListMethod(classDefinition, callSiteBinder, cachedInstanceBinder);
-+        List<Boolean> argumentNullable = function.functionNullability().getArgumentNullable();
-+        List<InputChannel> channels = inputChannels(argum
+@@ -1,24 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
+-
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-
+-public interface ByteBitUnpacker
+-{
+-    /**
+-     * @param length must be a multiple of 32
+-     */
+-    void unpack(byte[] output, int outputOffset, SimpleSliceInputStream input, int length);
+-}
 ```
 
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterCompiler.java` (modified, +3/-144)
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ByteBitUnpackers.java` (removed, +0/-491)
 ```diff
-@@ -17,16 +17,9 @@
- import com.google.common.collect.ImmutableList;
- import com.google.common.util.concurrent.UncheckedExecutionException;
- import com.google.inject.Inject;
--import io.airlift.bytecode.BytecodeBlock;
- import io.airlift.bytecode.ClassDefinition;
- import io.airlift.bytecode.FieldDefinition;
- import io.airlift.bytecode.MethodDefinition;
--import io.airlift.bytecode.Parameter;
--import io.airlift.bytecode.Scope;
--import io.airlift.bytecode.Variable;
--import io.airlift.bytecode.control.IfStatement;
--import io.airlift.bytecode.expression.BytecodeExpression;
--import io.airlift.bytecode.expression.BytecodeExpressions;
- import io.airlift.log.Logger;
- import io.trino.cache.CacheStatsMBean;
- import io.trino.cache.NonEvictableCache;
-@@ -35,9 +28,6 @@
- import io.trino.operator.project.InputChannels;
- import io.trino.operator.project.PageFieldsToInputParametersRewriter;
- import io.trino.spi.TrinoException;
--import io.trino.spi.block.Block;
--import io.trino.spi.block.DictionaryBlock;
--import io.trino.spi.block.ValueBlock;
- import io.trino.spi.type.Type;
- import io.trino.sql.PlannerContext;
- import io.trino.sql.gen.CallSiteBinder;
-@@ -55,7 +45,6 @@
- import org.weakref.jmx.Nested;
- 
- import java.lang.invoke.MethodHandle;
--import java.util.HashSet;
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
-@@ -64,18 +53,11 @@
- import java.util.function.Function;
- import java.util.function.Supplier;
- 
--import static com.google.common.base.Preconditions.checkArgument;
--import static com.google.common.base.Preconditions.checkState;
- import static io.airlift.bytecode.Access.FINAL;
- import static io.airlift.bytecode.Access.PRIVATE;
- import static io.airlift.bytecode.Access.PUBLIC;
- import static io.airlift.bytecode.Access.a;
- import static io.airlift.bytecode.ParameterizedType.type;
--import static io.airlift.bytecode.expression.BytecodeExpressions.add;
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantFalse;
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
--import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
- import static io.trino.cache.SafeCaches.buildNonEvictableCache;
- import static io.trino.operator.project.PageFieldsToInputParametersRewriter.rewritePageFieldsToInputParameters;
- import static io.trino.spi.StandardErrorCode.COMPILER_ERROR;
-@@ -87,7 +69,6 @@
- import static io.trino.util.CompilerUtils.defineHiddenClass;
- import static io.trino.util.CompilerUtils.isCompilerLimitExceeded;
- import static io.trino.util.Reflection.constructorMethodHandle;
--import static java.util.Collections.nCopies;
- import static java.util.Objects.requireNonNull;
- 
- public class ColumnarFilterCompiler
-@@ -321,6 +302,9 @@ private static Class<? extends ColumnarFilter> wrapCompilation(Supplier<Class<?
-         try {
-             return compilation.get();
-         }
-+        catch (FilterMethodTooLargeException e) {
-+            throw e;
-+        }
-         catch (Exception e) {
-             throw handleCompilationError(e);
-         }
-@@ -336,129 +320,4 @@ private static TrinoException handleCompilationError(Exception e)
-         }
-         return new TrinoException(COMPILER_ERROR, e.getCause());
-     }
+@@ -1,491 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
 -
--    // Declares one set of variables per distinct input channel referenced by the expressions:
--    //   block_N              the raw Block from the page
--    //   valueBlock_N         block_N.getUnderlyingValueBlock(), hoisted once per page
--    //   underlyingPosition_N position within valueBlock_N, assigned per row by setUnderlyingPositions
--    static void declareInputVariables(List<? extends Expression> expressions, Map<Symbol, Integer> layout, Parameter page, Scope scope, BytecodeBlock body)
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-
+-import static com.google.common.base.Preconditions.checkArgument;
+-
+-public final class ByteBitUnpackers
+-{
+-    private static final ByteBitUnpacker[] UNPACKERS = {
+-            new Unpacker1(),
+-            new Unpacker2(),
+-            new Unpacker3(),
+-            new Unpacker4(),
+-            new Unpacker5(),
+-            new Unpacker6(),
+-            new Unpacker7(),
+-            new Unpacker8(),
+-            new Unpacker9(),
+-    };
+-
+-    // Byte unpacker also exists for the out-of-range 9 value.
+-    // This unpacker truncates the most significant bit of the resulted numbers.
+-    // This is due to the fact that deltas may require more than 8 bits to be stored.
+-    // E.g. Values -100, 100, -100 are stored as deltas 200, -200 which is a span of 400,
+-    // far exceeding the 8-byte capabilities.
+-    // However, since the Trino type is Tinyint we have a certainty
+-    // that the resulting value fits into 8-byte number and the most significant
+-    // delta bit, when being '1' would cause positive overflow. Knowing that the value
+-    // fits into 8-bit value we can assume that there has been negative overflow
+-    // previously and the result is correct
+-    // Example:
+-    // Values: -100, 100, -100
+-    // First value: -100
+-    // Deltas: 200, -200
+-    // Minimum delta: -200
+-    // Normalized deltas: 400 , 0
+-    // Calculating first value: -100 + -200 (negative overflow) + 400 (positive overflow) = 100
+-    // Calculating first value without first bit: -100 + -200 + 144 (truncated) = -156
+-    // And finally the resulting value truncation: (byte) -156 == 100
+-    public static ByteBitUnpacker getByteBitUnpacker(int bitWidth)
 -    {
--        Set<Integer> seen = new HashSet<>(); // There may be multiple References on the same input channel
--        for (Expression expression : expressions) {
--            if (!(expression instanceof Reference reference)) {
--                continue;
+-        checkArgument(bitWidth > 0 && bitWidth <= 9, "bitWidth %s should be in the range 1-9", bitWidth);
+-        return UNPACKERS[bitWidth - 1];
+-    }
+-
+-    private ByteBitUnpackers() {}
+-
+-    private static final class Unpacker1
+-            implements ByteBitUnpacker
+-    {
+-        @Override
+-        public void unpack(byte[] output, int outputOffset, SimpleSliceInputStream input, int length)
+-        {
+-            while (length >= 32) {
+-                unpack32(output, outputOffset, input);
+-                outputOffset += 32;
+-                length -= 32;
 -            }
--            Integer field = layout.get(Symbol.from(reference));
--            checkState(field != null, "Reference not in layout: %s", reference.name());
--            if (!seen.add(field)) {
--                continue;
--            }
--            Variable rawBlock = scope.declareVariable(
--                    "block_" + field,
--                    body,
--                    page.invoke(
--                            "getBlock",
--                            Block.class,
--                            constantInt(field)));
--            scope.declareVariable(
--                    "valueBlock_" + field,
--                    body,
--                    rawBlock.invoke("getUnderlyingValueBlock", ValueBlock.class));
--            scope.declareVariable(int.class, "underlyingPosition_" + field);
+-        }
+-
+-        private static void unpack32(byte[] output, int outputOffset, SimpleSliceInputStream input)
+-        {
+-            int v0 = input.readInt();
+-            output[outputOffset] = (byte) (v0 & 0b1L);
+-            output[outputOffset + 1] = (byte) ((v0 >>> 1) & 0b1L);
+-            output[outputOffset + 2] = (byte) ((v0 >>> 2) & 0b1L);
+-            output[outputOffset + 3] = (byte) ((v0 >>> 3) & 0b1L);
+-            output[outputOffset + 4] = (byte) ((v0 >>> 4) & 0b1L);
+-            output[outputOffset + 5] = (byte) ((v0 >>> 5) & 0b1L);
+-            output[outputOffset + 6] = (byte) ((v0 >>> 6) & 0b1L);
+-            output[outputOffset + 7] = (byte) ((v0 >>> 7) & 0b1L);
+-            output[outputOffset + 8] = (byte) ((v0 >>> 8) & 0b1L);
+-            output[outputOffset + 9] = (byte) ((v0 >>> 9) & 0b1L);
+-            output[outputOffset + 10] = (byte) ((v0 >>> 10) & 0b1L);
+-            output[outputOffset + 11] = (byte) ((v0 >>> 11) & 0b1L);
+-            output[outputOffset + 12] = (byte) ((v0 >>> 12) & 0b1L);
+-            output[outputOffset + 13] = (byte) ((v0 >>> 13) & 0b1L);
+-            output[outputOffset + 14] = (byte) ((v0 >>> 14) & 0b1L);
+-            output[outputOffset + 15] = (byte) ((v0 >>> 15) & 0b1L);
+-            output[outputOffset + 16] = (byte) ((v0 >>> 16) & 0b1L);
+-            output[outputOffset + 17] = (byte) ((v0 >>> 17) & 0b1L);
+-            output[outputOffset + 18] = (byte) ((v0 >>> 18) & 0b1L);
+-            output[outputOffset + 19] = (byte) ((v0 >>> 19) & 0b1L);
+-            output[outputOffset + 20] = (byte) ((v0 >>> 20) & 0b1L);
+-            output[outputOffset + 21] = (byte) ((v0 >>> 21) & 0b1L);
+-            output[outputOffset + 22] = (byte) ((v0 >>> 22) & 0b1L);
+-            output[outputOffset + 23] = (byte) ((v0 >>> 23) & 0b1L);
+-            output[outputOffset + 24] = (byte) ((v0 >>> 24) & 0b1L);
+-            output[outputOffset + 25] = (byte) ((v0 >>> 25) & 0b1L);
+-            output[outputOffset + 26] = (byte) ((v0 >>> 26) & 0b1L);
+-           
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/DeltaBinaryPackedDecoders.java` (modified, +76/-23)
+```diff
+@@ -19,6 +19,8 @@
+ import static io.trino.parquet.ParquetReaderUtils.ceilDiv;
+ import static io.trino.parquet.ParquetReaderUtils.readUleb128Int;
+ import static io.trino.parquet.ParquetReaderUtils.readUleb128Long;
++import static io.trino.parquet.ParquetReaderUtils.toByteExact;
++import static io.trino.parquet.ParquetReaderUtils.toShortExact;
+ import static io.trino.parquet.ParquetReaderUtils.zigzagDecode;
+ import static java.lang.Math.min;
+ import static java.util.Objects.requireNonNull;
+@@ -40,6 +42,8 @@ private DeltaBinaryPackedDecoders() {}
+     public static class DeltaBinaryPackedByteDecoder
+             extends DeltaBinaryPackedDecoder<byte[]>
+     {
++        private int[] intValues = new int[0];
++
+         @Override
+         protected byte[] createMiniBlockBuffer(int size)
+         {
+@@ -49,7 +53,7 @@ protected byte[] createMiniBlockBuffer(int size)
+         @Override
+         protected void setValue(byte[] values, int offset, long value)
+         {
+-            values[offset] = (byte) value;
++            values[offset] = toByteExact(value);
+         }
+ 
+         @Override
+@@ -59,16 +63,41 @@ public void read(byte[] values, int offset, int length)
+         }
+ 
+         @Override
+-        protected long unpack(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
++        protected long unpack(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth, int deltaCount)
+         {
+-            DeltaPackingUtils.unpackDelta(output, outputOffset, length, input, minDelta, bitWidth);
+-            return output[outputOffset + length - 1];
++            if (bitWidth == 0) {
++                // The values lie on a line from the previous value, so all of them are in range if the last one is
++                toByteExact(output[outputOffset - 1] + minDelta * deltaCount);
++                DeltaPackingUtils.unpackEmpty(output, outputOffset, length, (byte) minDelta);
++            }
++            else {
++                // Unpacking straight to bytes would drop the high bits before the values can be checked
++                if (intValues.length < length) {
++                    intValues = new int[length];
++                }
++                IntBitUnpackers.getIntBitUnpacker(bitWidth).unpack(intValues, 0, input, length);
++                int delta = (int) minDelta;
++                int value = output[outputOffset - 1];
++                int outOfRange = 0;
++                for (int i = 0; i < deltaCount; i++) {
++                    value += intValues[i] + delta;
++                    output[outputOffset + i] = (byte) value;
++                    outOfRange |= value - Byte.MIN_VALUE;
++                }
++                // Values in range map to 0 through 0xFF
++                if ((outOfRange & ~0xFF) != 0) {
++                    throw new ArithmeticException("byte overflow");
++                }
++            }
++            return output[outputOffset + deltaCount - 1];
+         }
+     }
+ 
+     public static class DeltaBinaryPackedShortDecoder
+             extends DeltaBinaryPackedDecoder<short[]>
+     {
++        private int[] intValues = new int[0];
++
+         @Override
+         protected short[] createMiniBlockBuffer(int size)
+         {
+@@ -78,7 +107,7 @@ protected short[] createMiniBlockBuffer(int size)
+         @Override
+         protected void setValue(short[] values, int offset, long value)
+         {
+-            values[offset] = (short) value;
++            values[offset] = toShortExact(value);
+         }
+ 
+         @Override
+@@ -88,10 +117,33 @@ public void read(short[] values, int offset, int length)
+         }
+ 
+         @Override
+-        protected long unpack(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
++        protected long unpack(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth, int deltaCount)
+         {
+-            DeltaPackingUtils.unpackDelta(output, outputOffset, length, input, minDelta, bitWidth);
+-            return output[outputOffset + length - 1];
++            if (bitWidth == 0) {
++                // The values lie on a line from the previous value, so all of them are in range if the last one is
++                toShortExact(output[outputOffset - 1] + minDelta * deltaCount);
++                DeltaPackingUtils.unpackEmpty(output, outputOffset, length, (short) minDelta);
++            }
++            else {
++                // Unpacking straight to shorts would drop the high bits before the values can be checked
++                if (intValues.length < length) {
++                    intValues = new int[length];
++                }
++                IntBitUnpackers.getIntBitUnpacker(bitWidth).unpack(intValues, 0, input, length);
++                int delta = (int) minDelta;
++                int value = output[outputOffset - 1];
++                int outOfRange = 0;
++                for (int i = 0; i < 
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/DeltaPackingUtils.java` (modified, +2/-114)
+```diff
+@@ -18,37 +18,13 @@
+ 
+ import java.util.Arrays;
+ 
+-import static io.trino.parquet.ParquetReaderUtils.toByteExact;
+-import static io.trino.parquet.ParquetReaderUtils.toShortExact;
+-import static io.trino.parquet.reader.decoders.ByteBitUnpackers.getByteBitUnpacker;
+ import static io.trino.parquet.reader.decoders.IntBitUnpackers.getIntBitUnpacker;
+ import static io.trino.parquet.reader.decoders.LongBitUnpackers.getLongBitUnpacker;
+-import static io.trino.parquet.reader.decoders.ShortBitUnpackers.getShortBitUnpacker;
+ 
+ public final class DeltaPackingUtils
+ {
+     private DeltaPackingUtils() {}
+ 
+-    public static void unpackDelta(byte[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
+-    {
+-        if (bitWidth == 0) {
+-            unpackEmpty(output, outputOffset, length, toByteExact(minDelta));
+-        }
+-        else {
+-            unpackByte(output, outputOffset, input, length, bitWidth, minDelta);
 -        }
 -    }
 -
--    // Sets underlyingPosition_N for every distinct referenced channel with an inlined dispatch:
--    
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/ColumnarFilterLoopGenerator.java` (added, +540/-0)
-```diff
-@@ -0,0 +1,540 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.sql.gen.columnar;
-+
-+import com.google.common.collect.ImmutableList;
-+import com.google.common.collect.Maps;
-+import io.airlift.bytecode.BytecodeBlock;
-+import io.airlift.bytecode.BytecodeNode;
-+import io.airlift.bytecode.ClassDefinition;
-+import io.airlift.bytecode.MethodDefinition;
-+import io.airlift.bytecode.Parameter;
-+import io.airlift.bytecode.Scope;
-+import io.airlift.bytecode.Variable;
-+import io.airlift.bytecode.control.ForLoop;
-+import io.airlift.bytecode.control.IfStatement;
-+import io.airlift.bytecode.expression.BytecodeExpression;
-+import io.trino.spi.block.Bitmap;
-+import io.trino.spi.block.Block;
-+import io.trino.spi.block.ByteArrayBlock;
-+import io.trino.spi.block.DictionaryBlock;
-+import io.trino.spi.block.IntArrayBlock;
-+import io.trino.spi.block.LongArrayBlock;
-+import io.trino.spi.block.ShortArrayBlock;
-+import io.trino.spi.block.ValueBlock;
-+import io.trino.spi.connector.ConnectorSession;
-+import io.trino.spi.connector.SourcePage;
-+import io.trino.spi.type.DoubleType;
-+import io.trino.spi.type.RealType;
-+import io.trino.spi.type.TimeWithTimeZoneType;
-+import io.trino.spi.type.TimestampWithTimeZoneType;
-+import io.trino.spi.type.Type;
-+import io.trino.sql.gen.CallSiteBinder;
-+import io.trino.sql.ir.Expression;
-+import io.trino.sql.ir.Reference;
-+import io.trino.sql.planner.Symbol;
-+import io.trino.type.IntervalDayTimeType;
-+import io.trino.type.IntervalYearMonthType;
-+
-+import java.util.LinkedHashMap;
-+import java.util.List;
-+import java.util.Map;
-+import java.util.Optional;
-+import java.util.function.BiConsumer;
-+import java.util.function.Supplier;
-+
-+import static com.google.common.base.Preconditions.checkState;
-+import static io.airlift.bytecode.Access.PUBLIC;
-+import static io.airlift.bytecode.Access.a;
-+import static io.airlift.bytecode.Parameter.arg;
-+import static io.airlift.bytecode.ParameterizedType.type;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.add;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.and;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.bitwiseAnd;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.constantNull;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.inlineIf;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.invokeStatic;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.isNotNull;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.isNull;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
-+import static io.airlift.bytecode.expression.BytecodeExpressions.or;
-+import static io.trino.spi.type.TypeUtils.isDirectLongComparisonValidType;
-+import static io.trino.sql.gen.BytecodeUtils.fitsJitCompilableMethod;
-+
-+/**
-+ * Generates the filterPositionsRange and filterPositionsList methods of a columnar filter.
-+ * Each input block is unwrapped to its value block once per page. A flat page holds only
-+ * value blocks, so a row is read at its own position. A mapped page holds a dictionary or
-+ * run-length encoded block, so a row is read at its position in the value block. A null
-+ * checked channel feeds an argument that is not nullable, so its null rows are skipped.
-+ * <pre>
-+ * if (every block is a value block) {
-+ *     if (a null checked channel has a validity bitmap) {
-+ *         for (position) { if (every null checked value is valid) { evaluate(position) } }
-+ *     }
-+ *     else {
-+ *         for (position) { evaluate(position) }
-+ *     }
-+ * }
-+ * else {
-+ *     the same two loops, reading each channel at its value block position
-+ * }
-+ * </pre>
-+ */
-+final class ColumnarFilterLoopGenerator
-+{
-+    private ColumnarFilterLoopGenerator() {}
-+
-+    @FunctionalInterface
-+    interface RowEvaluator
-+    {
-+        BytecodeNode evaluate(Scope scope, RowAccess row, Variable result);
-+    }
-+
-+    record InputChannel(int field, Type type, Class<? extends ValueBlock> valueBlockClass, Optional<RawBlockKind> rawBlockKind, boolean nullChecked)
-+    {
-+        // Raw kinds index the values and the validity words with the same offset
-+        Variable validityOffset(Scope scope)
-+        {
-+            if (rawBlockKind().isPresent()) {
-+             
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/FilterMethodTooLargeException.java` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+/*
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+package io.trino.sql.gen.columnar;
-+
-+/**
-+ * A generated filter method too large to JIT compile or define, so the filter is evaluated row by row.
-+ */
-+final class FilterMethodTooLargeException
-+        extends UnsupportedOperationException
-+{
-+    FilterMethodTooLargeException()
-+    {
-+        super("Columnar filter method is too large to JIT compile or define");
-+    }
-+}
-```
-
-**File**: `core/trino-main/src/main/java/io/trino/sql/gen/columnar/InColumnarFilterGenerator.java` (modified, +23/-131)
-```diff
-@@ -22,7 +22,6 @@
- import io.airlift.bytecode.Parameter;
- import io.airlift.bytecode.Scope;
- import io.airlift.bytecode.Variable;
--import io.airlift.bytecode.control.ForLoop;
- import io.airlift.bytecode.control.IfStatement;
- import io.airlift.bytecode.control.SwitchStatement;
- import io.airlift.bytecode.expression.BytecodeExpression;
-@@ -31,8 +30,6 @@
- import io.trino.metadata.Metadata;
- import io.trino.metadata.ResolvedFunction;
- import io.trino.operator.project.InputChannels;
--import io.trino.spi.connector.ConnectorSession;
--import io.trino.spi.connector.SourcePage;
- import io.trino.spi.type.ArrayType;
- import io.trino.spi.type.MapType;
- import io.trino.spi.type.RowType;
-@@ -42,6 +39,8 @@
- import io.trino.sql.gen.CallSiteBinder;
- import io.trino.sql.gen.ClassTemplateCache;
- import io.trino.sql.gen.InCodeGenerator;
-+import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.InputChannel;
-+import io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.RowEvaluator;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Expression;
- import io.trino.sql.ir.In;
-@@ -57,7 +56,6 @@
- import java.util.Set;
- 
- import static com.google.common.base.Preconditions.checkArgument;
--import static com.google.common.base.Preconditions.checkState;
- import static com.google.common.base.Throwables.throwIfUnchecked;
- import static com.google.common.collect.ImmutableList.toImmutableList;
- import static io.airlift.bytecode.Access.FINAL;
-@@ -66,12 +64,9 @@
- import static io.airlift.bytecode.Parameter.arg;
- import static io.airlift.bytecode.ParameterizedType.type;
- import static io.airlift.bytecode.control.SwitchStatement.switchBuilder;
--import static io.airlift.bytecode.expression.BytecodeExpressions.add;
- import static io.airlift.bytecode.expression.BytecodeExpressions.constantFalse;
--import static io.airlift.bytecode.expression.BytecodeExpressions.constantInt;
- import static io.airlift.bytecode.expression.BytecodeExpressions.constantTrue;
- import static io.airlift.bytecode.expression.BytecodeExpressions.invokeStatic;
--import static io.airlift.bytecode.expression.BytecodeExpressions.lessThan;
- import static io.airlift.bytecode.instruction.JumpInstruction.jump;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
- import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.VALUE_BLOCK_POSITION_NOT_NULL;
-@@ -85,12 +80,10 @@
- import static io.trino.sql.gen.BytecodeUtils.invoke;
- import static io.trino.sql.gen.BytecodeUtils.loadConstant;
- import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.createClassInstanceWithoutTemplate;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.declareInputVariables;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockMayHaveNull;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateBlockPositionNotNull;
- import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.generateGetInputChannels;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.setUnderlyingPositions;
--import static io.trino.sql.gen.columnar.ColumnarFilterCompiler.updateOutputPositions;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.generateFilterMethods;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.inputChannel;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
- import static io.trino.util.CompilerUtils.makeClassName;
- import static io.trino.util.FastutilSetHelper.toFastutilHashSet;
- import static java.lang.Math.toIntExact;
-@@ -311,126 +304,25 @@ interface ContainsCallGenerator
-         BytecodeBlock generate(Scope scope, BytecodeExpression value, Variable result);
-     }
- 
--    // Generates filterPositionsRange and filterPositionsList, both reading the row value through the type's read operator.
-+    // Generates filterPositionsRange and filterPositionsList for a single-column IN filter.
-     static void generateInFilterMethods(ClassDefinition classDefinition, CallSiteBinder callSiteBinder, TypeOperators typeOperators, Reference valueReference, Map<Symbol, Integer> layout, ContainsCallGenerator containsCall)
-     {
--        MethodHandle readValue = typeOperators.getReadValueOperator(valueReference.type(), simpleConvention(FAIL_ON_NULL, VALUE_BLOCK_POSITION_NOT_NULL));
--        Binding readValueBinding = callSiteBinder.bind(readValue);
--        generateInFilterRangeMethod(classDefinition, readValueBinding, valueReference, layout, containsCall);
--        generateInFilterListMethod(classDefinition, readValueBinding, valueReference, layout, containsCall);
+-    public static void unpackDelta(short[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
+-    {
+-        if (bitWidth == 0) {
+-            unpackEmpty(output, outputOffset, length, toShortExact(minDelta));
+-        }
+-        else {
+-            unpackShort(output, outputOffset, input, length, bitWidth, minDelta);
+-        }
 -    }
 -
--    // Reads the row value at the given position through the bound read operator.
--    private static BytecodeExpression generateReadValue(Binding readValueBinding, Reference valueReference, Map<Symbol, Integer> layout, Scope scope)
--    {
--        Integer field = layout.get(Symbol.from(valueReference));
--        checkState(field != null, "Referen
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/gen/TestColumnarFilters.java` (modified, +450/-0)
-```diff
-@@ -15,18 +15,22 @@
- 
- import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import com.google.common.collect.ImmutableSet;
- import io.airlift.slice.Slice;
- import io.airlift.slice.Slices;
- import io.trino.FullConnectorSession;
- import io.trino.memory.context.LocalMemoryContext;
- import io.trino.metadata.InternalFunctionBundle;
- import io.trino.metadata.ResolvedFunction;
-+import io.trino.metadata.SqlScalarFunction;
- import io.trino.metadata.TestingFunctionResolution;
- import io.trino.operator.TestingSourcePage;
- import io.trino.operator.WorkProcessor;
- import io.trino.operator.project.PageProcessor;
- import io.trino.operator.project.PageProcessorMetrics;
- import io.trino.operator.project.SelectedPositions;
-+import io.trino.operator.scalar.ChoicesSpecializedSqlScalarFunction;
-+import io.trino.operator.scalar.SpecializedSqlScalarFunction;
- import io.trino.spi.Page;
- import io.trino.spi.block.ArrayBlockBuilder;
- import io.trino.spi.block.BitArrayBlock;
-@@ -37,22 +41,32 @@
- import io.trino.spi.block.IntArrayBlockBuilder;
- import io.trino.spi.block.LongArrayBlock;
- import io.trino.spi.block.RunLengthEncodedBlock;
-+import io.trino.spi.block.ShortArrayBlock;
-+import io.trino.spi.block.ValueBlock;
- import io.trino.spi.block.VariableWidthBlockBuilder;
- import io.trino.spi.connector.ConnectorSession;
- import io.trino.spi.connector.DynamicFilter;
- import io.trino.spi.connector.SourcePage;
-+import io.trino.spi.function.BlockIndex;
-+import io.trino.spi.function.BlockPosition;
-+import io.trino.spi.function.BoundSignature;
- import io.trino.spi.function.FunctionBundle;
-+import io.trino.spi.function.FunctionDependencies;
-+import io.trino.spi.function.FunctionMetadata;
- import io.trino.spi.function.LiteralParameters;
- import io.trino.spi.function.ScalarFunction;
-+import io.trino.spi.function.Signature;
- import io.trino.spi.function.SqlNullable;
- import io.trino.spi.function.SqlType;
- import io.trino.spi.function.TypeParameter;
- import io.trino.spi.security.ConnectorIdentity;
- import io.trino.spi.type.ArrayType;
- import io.trino.spi.type.StandardTypes;
- import io.trino.spi.type.Type;
-+import io.trino.sql.gen.columnar.ColumnarFilter;
- import io.trino.sql.gen.columnar.ColumnarFilterCompiler;
- import io.trino.sql.gen.columnar.FilterEvaluator;
-+import io.trino.sql.ir.Call;
- import io.trino.sql.ir.ComparisonOperator;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Expression;
-@@ -68,26 +82,41 @@
- import org.junit.jupiter.params.ParameterizedTest;
- import org.junit.jupiter.params.provider.MethodSource;
- 
-+import java.lang.invoke.MethodHandle;
-+import java.util.Arrays;
- import java.util.List;
- import java.util.Map;
- import java.util.Optional;
- import java.util.OptionalInt;
- import java.util.Random;
-+import java.util.function.Function;
-+import java.util.function.IntFunction;
-+import java.util.function.IntPredicate;
-+import java.util.function.Supplier;
-+import java.util.stream.IntStream;
- import java.util.stream.Stream;
- 
-+import static com.google.common.collect.ImmutableList.toImmutableList;
-+import static com.google.common.collect.ImmutableMap.toImmutableMap;
- import static io.trino.SessionTestUtils.TEST_SESSION;
- import static io.trino.SystemSessionProperties.getCharVarcharCoercion;
- import static io.trino.block.BlockAssertions.assertBlockEquals;
- import static io.trino.block.BlockAssertions.createLongSequenceBlock;
- import static io.trino.memory.context.AggregatedMemoryContext.newSimpleAggregatedMemoryContext;
-+import static io.trino.operator.project.SelectedPositions.positionsList;
-+import static io.trino.operator.project.SelectedPositions.positionsRange;
- import static io.trino.spi.block.Bitmap.isSet;
- import static io.trino.spi.block.Bitmap.set;
- import static io.trino.spi.block.Bitmap.wordsForBits;
-+import static io.trino.spi.function.InvocationConvention.InvocationArgumentConvention.NEVER_NULL;
-+import static io.trino.spi.function.InvocationConvention.InvocationReturnConvention.FAIL_ON_NULL;
- import static io.trino.spi.type.BigintType.BIGINT;
- import static io.trino.spi.type.BooleanType.BOOLEAN;
- import static io.trino.spi.type.DoubleType.DOUBLE;
- import static io.trino.spi.type.IntegerType.INTEGER;
- import static io.trino.spi.type.RealType.REAL;
-+import static io.trino.spi.type.SmallintType.SMALLINT;
-+import static io.trino.spi.type.TinyintType.TINYINT;
- import static io.trino.spi.type.VarcharType.VARCHAR;
- import static io.trino.sql.analyzer.TypeDescriptorProvider.fromTypes;
- import static io.trino.sql.gen.columnar.FilterEvaluator.createColumnarFilterEvaluator;
-@@ -106,8 +135,10 @@
- import static io.trino.testing.DataProviders.trueFalse;
- import static io.trino.type.LikePatternType.LIKE_PATTERN;
- import static io.trino.type.UnknownType.UNKNOWN;
-+import static io.trino.util.Reflection.methodHandle;
- import static java.lang.Double.doubleToLongBits;
- import static java.lang.Math.toIntExact;
-+import static java.util.Collections.nCopies;
- import static org.assertj.core.api.Ass
-```
-
-**File**: `core/trino-main/src/test/java/io/trino/sql/gen/columnar/TestColumnarFilterCompiler.java` (modified, +223/-0)
-```diff
-@@ -15,24 +15,49 @@
- 
- import com.google.common.collect.ImmutableList;
- import com.google.common.collect.ImmutableMap;
-+import io.airlift.slice.XxHash64;
- import io.trino.metadata.TestingFunctionResolution;
- import io.trino.spi.Page;
-+import io.trino.spi.Plugin;
- import io.trino.spi.block.Block;
-+import io.trino.spi.block.BlockBuilder;
-+import io.trino.spi.block.BlockBuilderStatus;
- import io.trino.spi.block.DictionaryBlock;
-+import io.trino.spi.block.IntArrayBlock;
-+import io.trino.spi.block.IntArrayBlockBuilder;
- import io.trino.spi.block.RunLengthEncodedBlock;
- import io.trino.spi.block.ValueBlock;
- import io.trino.spi.connector.SourcePage;
-+import io.trino.spi.function.BlockIndex;
-+import io.trino.spi.function.BlockPosition;
-+import io.trino.spi.function.FlatFixed;
-+import io.trino.spi.function.FlatFixedOffset;
-+import io.trino.spi.function.FlatVariableOffset;
-+import io.trino.spi.function.FlatVariableWidth;
-+import io.trino.spi.function.OperatorType;
-+import io.trino.spi.function.ScalarOperator;
-+import io.trino.spi.type.AbstractIntType;
-+import io.trino.spi.type.AbstractLongType;
-+import io.trino.spi.type.AbstractType;
- import io.trino.spi.type.DecimalType;
-+import io.trino.spi.type.FixedWidthType;
- import io.trino.spi.type.Int128;
- import io.trino.spi.type.Type;
-+import io.trino.spi.type.TypeDescriptor;
-+import io.trino.spi.type.TypeOperatorDeclaration;
-+import io.trino.spi.type.TypeOperators;
- import io.trino.sql.ir.Constant;
- import io.trino.sql.ir.Expression;
- import io.trino.sql.ir.In;
-+import io.trino.sql.ir.IrExpressions;
- import io.trino.sql.ir.Reference;
- import io.trino.sql.planner.Symbol;
- import io.trino.type.CharVarcharCoercion;
- import org.junit.jupiter.api.Test;
- 
-+import java.lang.invoke.MethodHandles;
-+import java.lang.invoke.VarHandle;
-+import java.nio.ByteOrder;
- import java.util.Arrays;
- import java.util.Map;
- import java.util.Optional;
-@@ -49,13 +74,24 @@
- import static io.trino.block.BlockAssertions.createLongSequenceBlock;
- import static io.trino.block.BlockAssertions.createStringSequenceBlock;
- import static io.trino.block.BlockAssertions.createStringsBlock;
-+import static io.trino.spi.function.OperatorType.COMPARISON_UNORDERED_LAST;
-+import static io.trino.spi.function.OperatorType.EQUAL;
-+import static io.trino.spi.function.OperatorType.HASH_CODE;
-+import static io.trino.spi.function.OperatorType.LESS_THAN_OR_EQUAL;
-+import static io.trino.spi.function.OperatorType.READ_VALUE;
-+import static io.trino.spi.function.OperatorType.XX_HASH_64;
- import static io.trino.spi.type.BigintType.BIGINT;
- import static io.trino.spi.type.DecimalType.createDecimalType;
- import static io.trino.spi.type.DoubleType.DOUBLE;
-+import static io.trino.spi.type.IntegerType.INTEGER;
-+import static io.trino.spi.type.TypeOperatorDeclaration.extractOperatorDeclaration;
- import static io.trino.spi.type.VarcharType.VARCHAR;
-+import static io.trino.sql.gen.columnar.ColumnarFilterLoopGenerator.supportsRawRead;
- import static io.trino.sql.ir.ComparisonOperator.GREATER_THAN;
-+import static io.trino.sql.ir.ComparisonOperator.LESS_THAN;
- import static io.trino.sql.ir.TestingIr.comparison;
- import static io.trino.testing.TestingConnectorSession.SESSION;
-+import static java.lang.invoke.MethodHandles.lookup;
- import static org.assertj.core.api.Assertions.assertThat;
- 
- public class TestColumnarFilterCompiler
-@@ -318,6 +354,36 @@ public void testBlockSubtypesAssumedByGeneratedFilters()
-                 .containsExactlyInAnyOrder(ValueBlock.class, DictionaryBlock.class, RunLengthEncodedBlock.class);
+     public static void unpackDelta(int[] output, int outputOffset, int length, SimpleSliceInputStream input, long minDelta, byte bitWidth)
+     {
+         if (bitWidth == 0) {
+@@ -73,7 +49,7 @@ public static void unpackDelta(long[] output, int outputOffset, int length, Simp
+      * Fills output array with values that differ by a constant delta.
+      * With delta = 0 all values are the same and equal to the last written one
+      */
+-    private static void unpackEmpty(byte[] output, int outputOffset, int length, byte delta)
++    static void unpackEmpty(byte[] output, int outputOffset, int length, byte delta)
+     {
+         if (delta == 0) { // Common case
+             fillArray8(output, outputOffset, length / 8, output[outputOffset - 1]);
+@@ -121,7 +97,7 @@ private static void unpackEmpty(byte[] output, int outputOffset, int length, byt
+      * Fills output array with values that differ by a constant delta.
+      * With delta = 0 all values are the same and equal to the last written one
+      */
+-    private static void unpackEmpty(short[] output, int outputOffset, int length, short delta)
++    static void unpackEmpty(short[] output, int outputOffset, int length, short delta)
+     {
+         if (delta == 0) { // Common case
+             Arrays.fill(output, outputOffset, outputOffset + length, output[outputOffset - 1]);
+@@ -261,18 +237,6 @@ private static void unpackEmpty(long[] output, int outputOffset, int length, lon
+         }
      }
  
-+    @Test
-+    public void testRawReadsLimitedToBuiltInTypes()
-+    {
-+        assertThat(supportsRawRead(INTEGER)).isTrue();
-+        assertThat(supportsRawRead(new PluginIntegerType())).isFalse();
-+    }
-+
-+    @Test
-+    public void testPluginTypeReadThroughTypeOperators()
-+    {
-+        PluginUnsignedIntegerType type = new PluginUnsignedIntegerType();
-+        TestingFunctionResolution functionResolution = new TestingFunctionResolution(new Plugin()
-+        {
-+            @Override
-+            public Iterable<Type> getTypes()
-+            {
-+                return ImmutableList.of(type);
-+            }
-+        });
-+        ColumnarFilterCompiler compiler = functionResolution.getColumnarFilterCompiler(100);
-+        Map<Symbol, Integer> layout = ImmutableMap.of(new Symbol(type, "$col_0"), 0);
-+        Reference column = new Reference(type, "$col_0");
-+        // stored -1 and -2 decode to 4294967295 and 4294967294
-+        Block block = new IntArrayBlock(5, Optional.of(new long[] {0b10111}), new int[] {1, -1, 7, -2, 4});
-+
-+        Expression lessThan = IrExpressions.comparison(functionResolution.getMetadata(), CHAR_VARCHAR_COERCION, LESS_THAN, column, new Constant(type, 5L));
-+        assertMatchCount(compiler.generateFilter(CHAR_VARCHAR_COERCION, lessThan, layout).orElseThrow().get(), block, 2);
-+        assertMatchCount(compiler.generateFilter(CHAR_VARCHAR_COERCION, inExpression(type, 4294967295L, 7L), la
+-    private static void unpackByte(byte[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, long minDelta)
+-    {
+-        getByteBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
+-        inPlacePrefixSum(output, outputOffset, length, (short) minDelta);
+-    }
+-
+-    private static void unpackShort(short[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, long minDelta)
+-    {
+-        getShortBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
+-        inPlacePrefixSum(output, outputOffset, length, (int) minDelta);
+-    }
+-
+     private static void unpackInt(int[] output, int outputOffset, SimpleSliceInputStream input, int length, byte bitWidth, int minDelta)
+     {
+         getIntBitUnpacker(bitWidth).unpack(output, outputOffset, input, length);
+@@ -297,82 +261,6 @@ private static void fillArray8(byte[] output, int outputOffset, int length, byte
+                 .fill(baseValue);
+     }
+ 
+-    private static void inPlacePrefixSum(byte[] output, int outputOffset, int length, short minDelta)
+-    {
+-        for (int i = outputOffset; i < outputOffset + length; i += 32) {
+-            output[i] = (byte) (output[i] + (output[i - 1] + minDelta));
+-            output[i + 1] = (byte) (output[i + 1] + (output[i] + minDelta));
+-            output[i + 2] = (byte) (output[i + 2] + (output[i + 1] + minDelta));
+-            output[i + 3] = (byte) (output[i + 3] + (output[i + 2] + minDelta));
+-            output[i + 4] = (byte) (output[i + 4] + (output[i + 3] + minDelta));
+-            output[i + 5] = (byte) (output[i + 5] + (output[i + 4] + minDelta));
+-            output[i + 6] = (byte) (output[i + 6] + (output[i + 5] + minDelta));
+-            output[i + 7] = (byte) (output[i + 7] + (output[i + 6] + minDelta));
+-            output[i + 8] = (byte) (output[i + 8] + (output[i + 7] + minDelta));
+-            output[i + 9] = (byte) (output[i + 9] + (output[i + 8] + minDelta));
+-            output[i + 10] = (byte) (output[i + 10] + (output[i + 9] + minDelta));
+-            output[i + 11] = (byte) (output[i + 11] + (output[i + 10] + minDel
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ShortBitUnpacker.java` (removed, +0/-24)
+```diff
+@@ -1,24 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
+-
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-
+-public interface ShortBitUnpacker
+-{
+-    /**
+-     * @param length must be a multiple of 32
+-     */
+-    void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length);
+-}
+```
+
+**File**: `lib/trino-parquet/src/main/java/io/trino/parquet/reader/decoders/ShortBitUnpackers.java` (removed, +0/-939)
+```diff
+@@ -1,939 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
+-
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-
+-import static com.google.common.base.Preconditions.checkArgument;
+-
+-public final class ShortBitUnpackers
+-{
+-    private static final ShortBitUnpacker[] UNPACKERS = {
+-            new Unpacker1(),
+-            new Unpacker2(),
+-            new Unpacker3(),
+-            new Unpacker4(),
+-            new Unpacker5(),
+-            new Unpacker6(),
+-            new Unpacker7(),
+-            new Unpacker8(),
+-            new Unpacker9(),
+-            new Unpacker10(),
+-            new Unpacker11(),
+-            new Unpacker12(),
+-            new Unpacker13(),
+-            new Unpacker14(),
+-            new Unpacker15(),
+-            new Unpacker16(),
+-            new Unpacker17(),
+-    };
+-
+-    // Short unpacker also exists for the out-of-range 17 value.
+-    // This unpacker truncates the most significant bit of the resulted numbers.
+-    // This is due to the fact that deltas may require more than 16 bits to be stored.
+-    public static ShortBitUnpacker getShortBitUnpacker(int bitWidth)
+-    {
+-        checkArgument(bitWidth > 0 && bitWidth <= 17, "bitWidth %s should be in the range 1-17", bitWidth);
+-        return UNPACKERS[bitWidth - 1];
+-    }
+-
+-    private ShortBitUnpackers() {}
+-
+-    private static final class Unpacker1
+-            implements ShortBitUnpacker
+-    {
+-        @Override
+-        public void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
+-        {
+-            while (length >= 32) {
+-                unpack32(output, outputOffset, input);
+-                outputOffset += 32;
+-                length -= 32;
+-            }
+-        }
+-
+-        private static void unpack32(short[] output, int outputOffset, SimpleSliceInputStream input)
+-        {
+-            int v0 = input.readInt();
+-            output[outputOffset] = (short) (v0 & 0b1L);
+-            output[outputOffset + 1] = (short) ((v0 >>> 1) & 0b1L);
+-            output[outputOffset + 2] = (short) ((v0 >>> 2) & 0b1L);
+-            output[outputOffset + 3] = (short) ((v0 >>> 3) & 0b1L);
+-            output[outputOffset + 4] = (short) ((v0 >>> 4) & 0b1L);
+-            output[outputOffset + 5] = (short) ((v0 >>> 5) & 0b1L);
+-            output[outputOffset + 6] = (short) ((v0 >>> 6) & 0b1L);
+-            output[outputOffset + 7] = (short) ((v0 >>> 7) & 0b1L);
+-            output[outputOffset + 8] = (short) ((v0 >>> 8) & 0b1L);
+-            output[outputOffset + 9] = (short) ((v0 >>> 9) & 0b1L);
+-            output[outputOffset + 10] = (short) ((v0 >>> 10) & 0b1L);
+-            output[outputOffset + 11] = (short) ((v0 >>> 11) & 0b1L);
+-            output[outputOffset + 12] = (short) ((v0 >>> 12) & 0b1L);
+-            output[outputOffset + 13] = (short) ((v0 >>> 13) & 0b1L);
+-            output[outputOffset + 14] = (short) ((v0 >>> 14) & 0b1L);
+-            output[outputOffset + 15] = (short) ((v0 >>> 15) & 0b1L);
+-            output[outputOffset + 16] = (short) ((v0 >>> 16) & 0b1L);
+-            output[outputOffset + 17] = (short) ((v0 >>> 17) & 0b1L);
+-            output[outputOffset + 18] = (short) ((v0 >>> 18) & 0b1L);
+-            output[outputOffset + 19] = (short) ((v0 >>> 19) & 0b1L);
+-            output[outputOffset + 20] = (short) ((v0 >>> 20) & 0b1L);
+-            output[outputOffset + 21] = (short) ((v0 >>> 21) & 0b1L);
+-            output[outputOffset + 22] = (short) ((v0 >>> 22) & 0b1L);
+-            output[outputOffset + 23] = (short) ((v0 >>> 23) & 0b1L);
+-            output[outputOffset + 24] = (short) ((v0 >>> 24) & 0b1L);
+-            output[outputOffset + 25] = (short) ((v0 >>> 25) & 0b1L);
+-            output[outputOffset + 26] = (short) ((v0 >>> 26) & 0b1L);
+-            output[outputOffset + 27] = (short) ((v0 >>> 27) & 0b1L);
+-            output[outputOffset + 28] = (short) ((v0 >>> 28) & 0b1L);
+-            output[outputOffset + 29] = (short) ((v0 >>> 29) & 0b1L);
+-            output[outputOffset + 30] = (short) ((v0 >>> 30) & 0b1L);
+-            output[outputOffset + 31] = (short) ((v0 >>> 31) & 0b1L);
+-        }
+-    }
+-
+-    private static final class Unpacker2
+-            implements ShortBitUnpacker
+-    {
+-        @Override
+-        public void unpack(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
+-        {
+-            while (length >= 32) {
+-            
+```
+
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/reader/decoders/ApacheParquetByteUnpacker.java` (removed, +0/-47)
+```diff
+@@ -1,47 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
+-
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-import org.apache.parquet.column.values.bitpacking.BytePacker;
+-import org.apache.parquet.column.values.bitpacking.Packer;
+-
+-import static com.google.common.base.Preconditions.checkArgument;
+-
+-class ApacheParquetByteUnpacker
+-{
+-    private final BytePacker delegate;
+-    private final int byteWidth;
+-    private final byte[] buffer;
+-    private final int[] outputBuffer = new int[32];
+-
+-    public ApacheParquetByteUnpacker(int bitWidth)
+-    {
+-        checkArgument(bitWidth >= 0 && bitWidth <= 9, "bitWidth %s should be in the range 0-9", bitWidth);
+-        this.byteWidth = bitWidth * 32 / Byte.SIZE;
+-        this.buffer = new byte[byteWidth];
+-        this.delegate = Packer.LITTLE_ENDIAN.newBytePacker(bitWidth);
+-    }
+-
+-    public void unpackDelta(byte[] output, int outputOffset, SimpleSliceInputStream input, int length)
+-    {
+-        for (int i = outputOffset; i < outputOffset + length; i += 32) {
+-            input.readBytes(buffer, 0, byteWidth);
+-            delegate.unpack32Values(buffer, 0, outputBuffer, 0);
+-            for (int j = 0; j < 32; j++) {
+-                output[i + j] += (byte) (output[i + j - 1] + (byte) outputBuffer[j]);
+-            }
+-        }
+-    }
+-}
+```
+
+**File**: `lib/trino-parquet/src/test/java/io/trino/parquet/reader/decoders/ApacheParquetShortUnpacker.java` (removed, +0/-47)
+```diff
+@@ -1,47 +0,0 @@
+-/*
+- * Licensed under the Apache License, Version 2.0 (the "License");
+- * you may not use this file except in compliance with the License.
+- * You may obtain a copy of the License at
+- *
+- *     http://www.apache.org/licenses/LICENSE-2.0
+- *
+- * Unless required by applicable law or agreed to in writing, software
+- * distributed under the License is distributed on an "AS IS" BASIS,
+- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+- * See the License for the specific language governing permissions and
+- * limitations under the License.
+- */
+-package io.trino.parquet.reader.decoders;
+-
+-import io.trino.parquet.reader.SimpleSliceInputStream;
+-import org.apache.parquet.column.values.bitpacking.BytePacker;
+-import org.apache.parquet.column.values.bitpacking.Packer;
+-
+-import static com.google.common.base.Preconditions.checkArgument;
+-
+-class ApacheParquetShortUnpacker
+-{
+-    private final BytePacker delegate;
+-    private final int byteWidth;
+-    private final byte[] buffer;
+-    private final int[] outputBuffer = new int[32];
+-
+-    public ApacheParquetShortUnpacker(int bitWidth)
+-    {
+-        checkArgument(bitWidth >= 0 && bitWidth <= 17, "bitWidth %s should be in the range 0-17", bitWidth);
+-        this.byteWidth = bitWidth * 32 / Byte.SIZE;
+-        this.buffer = new byte[byteWidth];
+-        this.delegate = Packer.LITTLE_ENDIAN.newBytePacker(bitWidth);
+-    }
+-
+-    public void unpackDelta(short[] output, int outputOffset, SimpleSliceInputStream input, int length)
+-    {
+-        for (int i = outputOffset; i < outputOffset + length; i += 32) {
+-            input.readBytes(buffer, 0, byteWidth);
+-            delegate.unpack32Values(buffer, 0, outputBuffer, 0);
+-            for (int j = 0; j < 32; j++) {
+-                output[i + j] += (short) (output[i + j - 1] + (short) outputBuffer[j]);
+-            }
+-        }
+-    }
+-}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #32828** (2026-12-17): Simplify decimal literal parsing (@chenjian2664)
+- **PR #32825** (2026-12-17): Fix Decimals.overflows for Long.MIN_VALUE (@wendigo)
+- **PR #32824** (2026-12-17): Report out-of-memory task attempts per stage (@p3tr0sz)
+- **PR #32822** (closed): Bump the airlift group with 2 updates (@dependabot[bot])
+- **PR #32821** (2026-12-17): Speed up translate for ASCII strings (@chenjian2664)
 - **PR #32801** (closed): Fix Iceberg $entries for position deletes without bounds (@nanjeshramesh)
-- **PR #32796** (2026-12-16): Retry view materialization on jobBackendError in BigQuery (@ebyhr)
-- **PR #32792** (2026-12-16): Bump the web-ui-dependencies group in /core/trino-web-ui/src/main/resources/webapp with 35 updates (@dependabot[bot])
-- **PR #32791** (closed): Bump dep.lucene.version from 10.6.1 to 10.6.0 (@dependabot[bot])
-- **PR #32790** (closed): Bump the airlift group with 2 updates (@dependabot[bot])
-- **PR #32789** (2026-12-16): Skip JDBC cancel when no query is running (@krvikash)
 
 ---
 
@@ -2782,30 +2732,28 @@ Co-authored-by: Mateusz Gajewski <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Time out SQL Server test fixture statements
+## X. columnar element_at for Long.MIN_VALUE index
 
 **RULE**:
-When implementing operations in `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trinodb/trino. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23a39d7f`: Time out SQL Server test fixture statements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bdee9f3b`: columnar element_at for Long.MIN_VALUE index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugin/trino-sqlserver/src/test/java/io/trino/plugin/sqlserver/TestingSqlServer.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/trino-main/src/main/java/io/trino/operator/scalar/ArrayElementBlockProjection.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-                // lockTimeout is not set during setup, and CREATE/ALTER DATABASE ignore it anyway
-                // https://learn.microsoft.com/en-us/sql/t-sql/statements/set-lock-timeout-transact-sql
-                statement.setQueryTimeout(120);
+        if (index < -length || index > length) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        if (Math.abs(index) > length) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23a39d7f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bdee9f3b` are properly handled with clean fallback behavior.

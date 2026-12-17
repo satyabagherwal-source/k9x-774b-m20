@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T18:14:22.699Z",
+  "last_updated": "2026-12-17T18:30:18.200Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7731,14 +7731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trinodb-trino",
-      "content_hash": "2c8c613a42bec389297d3c4f646f90df632337fcb154efcda4b6ee9a74bd4a88",
-      "verified_at": "2026-12-16T11:13:13.835Z",
+      "content_hash": "b7d691a14441fe854f4c95150b268872767c093ad6bd6dbdc6adfe8efd0d5278",
+      "verified_at": "2026-12-17T18:30:18.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:13:13.835Z"
+      "last_updated": "2026-12-17T18:30:18.200Z"
     },
     "pinterest/gestalt": {
       "repository": "pinterest/gestalt",
@@ -10326,14 +10326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kube-rs-kube",
-      "content_hash": "23b99c641842fdc5f4a29e8f1ffa00db07fa1555f329a516f756a9dece148a6e",
-      "verified_at": "2026-12-06T17:42:54.282Z",
+      "content_hash": "9cde709ff1d22534b00cf517e6f724f9b3a34d75933ca13bfe6943e2e61af10d",
+      "verified_at": "2026-12-17T18:30:12.059Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T17:42:54.282Z"
+      "last_updated": "2026-12-17T18:30:12.059Z"
     },
     "weaviate/weaviate": {
       "repository": "weaviate/weaviate",
@@ -11496,14 +11496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-touchlab-kampkit",
-      "content_hash": "6809f2f82f2309298e634d1f29414d7f5219e60b690741c4b4c2827f17e75647",
-      "verified_at": "2026-10-19T10:03:42.822Z",
+      "content_hash": "9b443deaccf6d2e22b4deee31adbf9ec805d26e821e7717076940b4059bcd604",
+      "verified_at": "2026-12-17T18:30:11.501Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T10:03:42.822Z"
+      "last_updated": "2026-12-17T18:30:11.501Z"
     },
     "biomejs/biome": {
       "repository": "biomejs/biome",
@@ -19746,14 +19746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "content_hash": "3d6410676612e7f07b9911b08fd867ef189db6fe177ee6061df1338331aaaca2",
-      "verified_at": "2026-12-09T12:38:20.781Z",
+      "content_hash": "43e8e9335e50b7c7ace59d61ab2988c373eae7376e2efd40ae2f8ece2c22b24e",
+      "verified_at": "2026-12-17T18:30:00.971Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T12:38:20.781Z"
+      "last_updated": "2026-12-17T18:30:00.971Z"
     },
     "unsloth/Inkling-2-Mini-GGUF": {
       "repository": "unsloth/Inkling-2-Mini-GGUF",

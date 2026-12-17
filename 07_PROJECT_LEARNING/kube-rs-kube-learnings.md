@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source**: github ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
-> **Source Version**: `7ebcf95c`  
+> **Source Version**: `5bb9cab3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-06T17:42:53.484Z  
+> **Timestamp**: 2026-12-17T18:30:10.522Z  
 > **Learning ID**: `learn-github-kube-rs-kube`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-06T17:42:53.363Z  
+> **Harvest Timestamp**: 2026-12-17T18:30:10.517Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Rust Kubernetes client and controller runtime
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3875 stars
+- **Stars / Engagement**: 3882 stars
 
 ---
 
@@ -1707,210 +1707,138 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ebcf95c` (2026-12-05)
-**Commit Message**: import changelog
+### Incident Patch 1: `5bb9cab3` (2026-12-16)
+**Commit Message**: fix(core): Handle null verbs in aggregated API discovery (#2194)
 
-Signed-off-by: clux <[REDACTED_EMAIL]>
+Handle null collections in aggregated API discovery
 
-**File**: `CHANGELOG.md` (modified, +31/-6)
+Signed-off-by: Christian Simon <[REDACTED_EMAIL]>
+
+**File**: `kube-core/src/discovery/v2.rs` (modified, +72/-6)
 ```diff
-@@ -7,9 +7,34 @@ UNRELEASED
- ===================
-  * see https://github.com/kube-rs/kube/compare/5.3.0...main
+@@ -6,7 +6,17 @@
+ //! The Aggregated Discovery API is available since Kubernetes 1.26 (beta) and stable in 1.30+.
  
-+[5.3.0](https://github.com/kube-rs/kube/releases/tag/5.3.0) / 2026-12-05
-+===================
-+<!-- Release notes generated using configuration in .github/release.yml at 5.3.0 -->
+ use k8s_openapi::apimachinery::pkg::apis::meta::v1::{ListMeta, ObjectMeta};
+-use serde::{Deserialize, Serialize};
++use serde::{Deserialize, Deserializer, Serialize};
 +
-+## What's Changed
-+### Changed
-+* Forward all ListParams query parameters in delete_collection by @doxxx93 in https://github.com/kube-rs/kube/pull/2186
-+### Fixed
-+* Keep exec plugin env and args out of AuthExecRun errors by @doxxx93 in https://github.com/kube-rs/kube/pull/2172
-+* schema: hoist uniform scalar type from anyOf branches by @aloneangel45 in https://github.com/kube-rs/kube/pull/2165
-+* runtime: fix graceful shutdown before store is ready by @kwohlfahrt in https://github.com/kube-rs/kube/pull/2183
-+* Return errors instead of panicking when parsing Duration by @doxxx93 in https://github.com/kube-rs/kube/pull/2187
-+* Fix exec and attach hangs after the switch to simplex pipes by @doxxx93 in https://github.com/kube-rs/kube/pull/2185
-+* core: validate and encode object name properly by @pan93412 in https://github.com/kube-rs/kube/pull/2179
-+* runtime: wake all readers waiting on a store's readiness by @diminishedprime in https://github.com/kube-rs/kube/pull/2184
-+* client: close idle connections without further requests by @pan93412 in https://github.com/kube-rs/kube/pull/2188
-+* Release pending scheduler items in FIFO order by @doxxx93 in https://github.com/kube-rs/kube/pull/2173
++// Kubernetes serializes nil Go slices as null, including verbs on
++// subresource-only API groups such as subresources.kubevirt.io.
++fn deserialize_null_as_default<'de, D, T>(deserializer: D) -> Result<T, D::Error>
++where
++    D: Deserializer<'de>,
++    T: Deserialize<'de> + Default,
++{
++    Ok(Option::<T>::deserialize(deserializer)?.unwrap_or_default())
++}
+ 
+ /// Content negotiation Accept header for Aggregated Discovery API v2
+ pub const ACCEPT_AGGREGATED_DISCOVERY_V2: &str = "application/json;g=apidiscovery.k8s.io;v=v2;as=APIGroupDiscoveryList,application/json;g=apidiscovery.k8s.io;v=v2beta1;as=APIGroupDiscoveryList,application/json";
+@@ -24,7 +34,7 @@ pub struct APIGroupDiscoveryList {
+ 
+     /// items is the list of groups for discovery.
+     /// The groups are listed in priority order.
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+     pub items: Vec<APIGroupDiscovery>,
+ }
+ 
+@@ -91,7 +101,7 @@ pub struct APIResourceDiscovery {
+     pub singular_resource: Option<String>,
+ 
+     /// verbs is a list of supported API operation types (this includes but is not limited to get, list, watch, create, update, patch, delete, deletecollection, and proxy).
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+     pub verbs: Vec<String>,
+ 
+     /// shortNames is a list of suggested short names of the resource.
+@@ -128,7 +138,7 @@ pub struct APISubresourceDiscovery {
+     pub accepted_types: Vec<GroupVersionKind>,
+ 
+     /// verbs is a list of supported API operation types (this includes but is not limited to get, list, watch, create, update, patch, delete).
+-    #[serde(default)]
++    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+     pub verbs: Vec<String>,
+ }
+ 
+@@ -154,6 +164,62 @@ pub struct GroupVersionKind {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn discovery_items_accept_null_missing_and_empty() {
++        for json in [r#"{}"#, r#"{"items":null}"#, r#"{"items":[]}"#] {
++            let discovery: APIGroupDiscoveryList = serde_json::from_str(json).unwrap();
++            assert!(discovery.items.is_empty());
++        }
++    }
 +
++    #[test]
++    fn discovery_verbs_accept_null_missing_and_empty() {
++        for json in [r#"{}"#, r#"{"verbs":null}"#, r#"{"verbs":[]}"#] {
++            let resource: APIResourceDiscovery = serde_json::from_str(json).unwrap();
++            let subresource: APISubresourceDiscovery = serde_json::from_str(json).unwrap();
++            assert!(resource.verbs.is_empty());
++            assert!(subresource.verbs.is_empty());
++        }
++    }
 +
-+* @aloneangel45 made their first contribution in https://github.com/kube-rs/kube/pull/2165
-+* @pan93412 made their first contribution in https://github.com/kube-rs/kube/pull/2179
-+* @diminishedprime made their first contribution in https://github.com/kube-rs/kube/pull/2184
++    #[test]
++    fn discovery_verbs_preserve_values_and_reject_invalid_types() {
++        let json = r#"{"verbs":["get","list"]}"#;
++        let resource: APIResourceDiscovery = serde_json::from_str(json).unwrap();
++        let subresource: APISubresourceDiscovery = serde_json::from_str(json).unwrap();
++        assert_eq!(resource.verbs, ["get", "list"]);
++        assert_eq!(subresource.verbs, ["get", "list"]);
++        for json in [r#"{"verbs":"get"}"#, r#"{"verbs":[null]}"#] {
++            assert!(serde_json::from_str::<APIResourceDiscovery>(json).is_err());
++            assert!(serde_json::from_str::<APISubresourceDiscovery>(json).is_err());
++        }
++    }
 +
-+**Full Changelog**: https://github.com/kube-rs/kube/compare/5.2.0...5.3.0
++    #[test]
++    fn discovery_kubevirt_subresources_with_null_verbs() {
++        let json = r#"{
++            "kind":"APIGroupDiscoveryList",
++            "apiVersion":"apidiscovery.k8s.io/v2",
++            "items":[{
++                "metadata":{"name":"subresources.kubevirt.io"},
++                "versions":[{
++                    "version":"v1",
++                    "resources":[{
++                        "resource":"virtualmachines",
++                        "scope":"Namespaced",
++                        "verbs":null,
++                        "subresources":[{"subresource":"start","verbs":null}]
++                    }],
++                    "freshness":"Current"
++                }]
++            }]
++        }"#;
++        let discovery: APIGroupDiscoveryList = serde_json::from_str(json).unwrap();
++        let resource = &discovery.items[0].versions[0].resources[0];
++        assert!(resource.verbs.is_empty());
++        assert!(resource.subresources[0].verbs.is_empty());
++    }
 +
- 5.3.0 / 2026-12-05
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [5.2.0](https://github.com/kube-rs/kube/releases/tag/5.2.0) / 2026-11-24
- ===================
-@@ -35,7 +60,7 @@ Fixes a [vulnerability](https://github.com/kube-rs/kube/security/advisories/GHSA
- 
- 5.2.0 / 2026-11-24
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [5.1.0](https://github.com/kube-rs/kube/releases/tag/5.1.0) / 2026-11-12
- ===================
-@@ -70,7 +95,7 @@ Maintenance release.
- 
- 5.1.0 / 2026-11-12
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [5.0.0](https://github.com/kube-rs/kube/releases/tag/5.0.0) / 2026-11-01
- ===================
-@@ -182,7 +207,7 @@ In particular this release, a special thank you to @daemonfire300 for the new [t
- 
- 4.2.0 / 2026-07-22
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [4.0.0](https://github.com/kube-rs/kube/releases/tag/4.0.0) / 2026-06-16
- ===================
-@@ -296,7 +321,7 @@ Better timeout and retry handling to better deal with flaky network conditions,
- 
- 4.0.0 / 2026-06-16
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [3.1.0](https://github.com/kube-rs/kube/releases/tag/3.1.0) / 2026-03-17
- ===================
-@@ -328,7 +353,7 @@ Maintenance release with fixes for schemas/validation, client exec blocking and
- 
- 3.1.0 / 2026-03-17
- ===================
-- * see https://github.com/kube-rs/kube/compare/5.2.0...main
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
- 
- [3.0.1](https://github.com/kube-rs/kube/releases/tag/3.0.1) / 2026-01-30
- ===================
-```
-
----
-
-### Incident Patch 2: `24f900ab` (2026-12-05)
-**Commit Message**: release 5.3.0
-
-**File**: `CHANGELOG.md` (modified, +4/-0)
-```diff
-@@ -4,6 +4,10 @@
- <!-- DO NOT touch the headers, UNRELEAS'D line, or compare url manually - they are sed'd -->
- <!-- next-header -->
- UNRELEASED
-+===================
-+ * see https://github.com/kube-rs/kube/compare/5.3.0...main
-+
-+5.3.0 / 2026-12-05
- ===================
-  * see https://github.com/kube-rs/kube/compare/5.2.0...main
- 
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ members = [
- ]
- 
- [workspace.package]
--version = "5.2.0"
-+version = "5.3.0"
- authors = [
-   "clux <sszynrae@gmail.com>",
-   "Natalie Klestrup Röijezon <nat@nullable.se>",
-```
-
-**File**: `README.md` (modified, +3/-3)
-```diff
-@@ -16,7 +16,7 @@ Select a version of `kube` along matching versions of [k8s-openapi](https://gith
- 
- ```toml
- [dependencies]
--kube = { version = "5.2.0", features = ["runtime", "derive"] }
-+kube = { version = "5.3.0", features = ["runtime", "derive"] }
- k8s-openapi = { version = "0.29.0", features = ["latest", "schemars"] }
- schemars = { version = "1" }
- ```
-@@ -158,13 +158,13 @@ Uses [rustls](https://github.com/rustls/rustls) with `ring` provider (default) o
- To switch [rustls providers](https://docs.rs/rustls/latest/rustls/crypto/struct.CryptoProvider.html), turn off `default-features` and enable the `aws-lc-rs` feature:
- 
- ```toml
--kube = { version = "5.2.0", default-features = false, features = ["client", "rustls-tls", "aws-lc-rs"] }
-+kube = { version = "5.3.0", default-features = false, features = ["client", "rustls-tls", "aws-lc-rs"] }
- ```
- 
- To switch to `openssl`, turn off `default-features`, and enable the `openssl-tls` feature:
- 
- ```toml
--kube = { version = "5.2.0", default-features = false, features = ["client", "openssl-tls"] }
-+kube = { version = "5.3.0", default-features = false, features = ["client", "openssl-tls"] }
- ```
- 
- This will pull in `openssl` and `hyper-openssl`. If `default-features` is left enabled, you will pull in two TLS stacks, and the default will remain as `rustls`.
-```
-
-**File**: `kube-client/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -63,7 +63,7 @@ rustls = { workspace = true, optional = true }
- rustls-platform-verifier = { workspace = true, optional = true }
- bytes = { workspace = true, optional = true }
- tokio = { workspace = true, features = ["time", "sync", "rt"], optional = true }
--kube-core = { path = "../kube-core", version = "=5.2.0" }
-+kube-core = { path = "../kube-core", version = "=5.3.0" }
- jsonpath-rust = { workspace = true, optional = true }
- tokio-util = { workspace = true, features = ["io", "codec"], optional = true }
- hyper = { workspace = true, features = ["client", "http1"], optional = true }
-```
-
-**File**: `kube-runtime/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ workspace = true
- 
- [dependencies]
- futures = { workspace = true, features = ["async-await"] }
--kube-client = { path = "../kube-client", version = "=5.2.0", default-features = false, features = ["jsonpatch", "client"] }
-+kube-client = { path = "../kube-client", version = "=5.3.0", default-features = false, features = ["jsonpatch", "client"] }
- educe = { workspace = true, features = ["Clone", "Debug", "Hash", "PartialEq"] }
- serde.workspace = true
- ahash.workspace = true
-```
-
-**File**: `kube/Cargo.toml` (modified, +4/-4)
-```diff
-@@ -78,10 +78,10 @@ rustdoc-args = ["--cfg", "docsrs"]
- workspace = true
- 
- [dependencies]
--kube-derive = { path = "../kube-derive", version = "=5.2.0", optional = true }
--kube-core = { path = "../kube-core", version = "=5.2.0" }
--kube-client = { path = "../kube-client", version = "=5.2.0", default-features = false, optional = true }
--kube-runtime = { path = "../kube-runtime", version = "=5.2.0", optional = true}
-+kube-derive = { path = "../kube-derive", version = "=5.3.0", optional = true }
-+kube-core = { path = "../kube-core", version = "=5.3.0" }
-+kube-client = { path = "../kube-client", version = "=5.3.0", default-features = false, optional = true }
-+kube-runtime = { path = "../kube-runtime", version = "=5.3.0", optional = true}
- # Not used directly, but required by resolver 2.0 to ensure that the k8s-openapi dependency
- # is considered part of the "deps" graph rather than just the "dev-deps" graph
- k8s-openapi.workspace = true
+     #[test]
+     fn deserialize_api_group_discovery_list() {
+         // Sample response similar to what Kubernetes returns from /apis with aggregated discovery
+@@ -233,8 +299,8 @@ mod tests {
+         assert_eq!(deployments.singular_resource, Some("deployment".to_string()));
+         assert_eq!(deployments.short_names, vec!["deploy"]);
+         assert_eq!(deployments.categories, vec!["all"]);
+-        asser
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2194** (2026-12-16): fix(core): Handle null verbs in aggregated API discovery (@simonswine)
+- **PR #2190** (closed): Chore(deps): Update jiff requirement from 0.2.16 to 1.1.0 (@dependabot[bot])
 - **PR #2189** (2026-12-05): try trusted publishing (@clux)
 - **PR #2188** (2026-12-04): client: close idle connections without further requests (@pan93412)
 - **PR #2187** (2026-12-01): Return errors instead of panicking when parsing Duration (@doxxx93)
 - **PR #2186** (2026-12-02): Forward all ListParams query parameters in delete_collection (@doxxx93)
-- **PR #2185** (2026-12-01): Fix exec and attach hangs after the switch to simplex pipes (@doxxx93)
-- **PR #2184** (2026-12-03): fix(runtime): wake all readers waiting on a store's readiness (@diminishedprime)
 
 ---
 
@@ -1930,48 +1858,58 @@ Signed-off-by: clux <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. import changelog
+## X. core): Handle null verbs in aggregated API discovery
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kube-core/src/discovery/v2.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ebcf95c`: import changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5bb9cab3`: core): Handle null verbs in aggregated API discovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-core/src/discovery/v2.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[5.3.0](https://github.com/kube-rs/kube/releases/tag/5.3.0) / 2026-12-05
-===================
-<!-- Release notes generated using configuration in .github/release.yml at 5.3.0 -->
+use serde::{Deserialize, Deserializer, Serialize};
 
-## What's Changed
-### Changed
-* Forward all ListParams query parameters in delete_collection by @doxxx93 in https://github.com/kube-rs/kube/pull/2186
-### Fixed
-* Keep exec plugin env and args out of AuthExecRun errors by @doxxx93 in https://github.com/kube-rs/kube/pull/2172
-* schema: hoist uniform scalar type from anyOf branches by @aloneangel45 in https://github.com/kube-rs/kube/pull/2165
-* runtime: fix graceful shutdown before store is ready by @kwohlfahrt in https://github.com/kube-rs/kube/pull/2183
-* Return errors instead of panicking when parsing Duration by @doxxx93 in https://github.com/kube-rs/kube/pull/2187
-* Fix exec and attach hangs after the switch to simplex pipes by @doxxx93 in https://github.com/kube-rs/kube/pull/2185
-* core: validate and encode object name properly by @pan93412 in https://github.com/kube-rs/kube/pull/2179
-* runtime: wake all readers waiting on a store's readiness by @diminishedprime in https://github.com/kube-rs/kube/pull/2184
-* client: close idle connections without furthe
+// Kubernetes serializes nil Go slices as null, including verbs on
+// subresource-only API groups such as subresources.kubevirt.io.
+fn deserialize_null_as_default<'de, D, T>(deserializer: D) -> Result<T, D::Error>
+where
+    D: Deserializer<'de>,
+    T: Deserialize<'de> + Default,
+{
+    Ok(Option::<T>::deserialize(deserializer)?.unwrap_or_default())
+}
+    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+    #[serde(default, deserialize_with = "deserialize_null_as_default")]
+    #[test]
+    fn discovery_items_accept_null_missing_and_empty() {
+        for json in [r#"{}"#, r#"{"items":null}"#, r#"{"items":[]}"#] {
+            let discovery: APIGroupDiscoveryList = serde_json::from_str(json).unwrap();
+            assert!(discovery.items.is_empty());
+        }
+    }
+
+    #[test]
+    fn discovery_verbs_accept_null_missing_and_empty() {
+        for json in [r#"{}"#, r#"{"verbs":null}"#, r#"{"verbs":[]}"#] {
+            let resource: APIResourceDiscovery = serde_json::from_str(json).unwrap();
+            let subresource: APISubresourceDiscovery = se
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
- * see https://github.com/kube-rs/kube/compare/5.2.0...main
+use serde::{Deserialize, Serialize};
+    #[serde(default)]
+    #[serde(default)]
+    #[serde(default)]
+        asser
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ebcf95c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5bb9cab3` are properly handled with clean fallback behavior.
