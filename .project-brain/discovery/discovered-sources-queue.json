@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T01:09:18.055Z",
+  "updated_at": "2026-12-17T01:26:18.507Z",
   "stats": {
-    "total_discovered": 19543,
-    "approved_pending_harvest": 18590,
+    "total_discovered": 19544,
+    "approved_pending_harvest": 18591,
     "harvested_count": 0,
     "rejected_count": 953,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18554,
+      "COMMUNITY_AND_EXPERT": 18555,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -423305,6 +423305,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
         "fileName": "t8y2-dbx-learnings.md"
+      }
+    },
+    "SRC-C11C748FB2E5": {
+      "id": "SRC-C11C748FB2E5",
+      "url": "https://github.com/jeltehomminga/nativewind-font-sans-repro",
+      "title": "https://github.com/jeltehomminga/nativewind-font-sans-repro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T01:26:18.507Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
+        "fileName": "nativewind-nativewind-learnings.md"
       }
     }
   }

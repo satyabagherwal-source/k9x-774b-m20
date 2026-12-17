@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T01:09:19.593Z",
+  "last_updated": "2026-12-17T01:26:23.391Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36977,
+  "total_items": 36990,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -237317,8 +237317,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "28be0267",
-      "content_hash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
+      "source_version": "14b20729",
+      "content_hash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -237948,7 +237948,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T22:41:01.734Z",
+      "verified_at": "2026-12-17T01:22:31.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237990,10 +237990,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "9787798e",
-      "content_hash": "d2678d21b026ee6455e1c8cb170e0654b1b570a18584167b637b0a9b4f6aeda7",
+      "source_version": "14b20729",
+      "content_hash": "c8b78e7c94810ef150858ad7d150c0a3b5d053bbcb1faf5d04df19706fce8e83",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:14:21.813Z"
+      "persisted_at": "2026-12-17T01:22:32.852Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238002,10 +238002,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "28be0267",
-      "content_hash": "ae12303dc2971295a9d30b2158b971099e72719d4275535740ae758885ad8e61",
+      "source_version": "14b20729",
+      "content_hash": "740a8c74442ec68cd410994f11e1f334ebd5a1800c05206fbee2962dd648704e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:41:03.438Z"
+      "persisted_at": "2026-12-17T01:22:33.358Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239513,9 +239513,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "cdce749910a55b73525a1eb3c67bf41a9587603c87e37e4c9128bd64e6fc9575",
+      "content_hash": "5d2983a22c041f2e571b1593bb776d2fd2dd2aceb6c9389f0ba83de47c9f4eb0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T00:37:08.769Z"
+      "persisted_at": "2026-12-17T01:26:22.795Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -239525,9 +239525,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7511c8be43b2f16e1d8f6fe50c1d397df6306a1dfa45476ce7dcb1e06a0ace8",
+      "content_hash": "c9c0f706abd9cca1d29c65d8410bb1fa0d90b12e6b7806c46e9190edfd6bd789",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:41:09.295Z"
+      "persisted_at": "2026-12-17T01:26:23.391Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -269008,16 +269008,27 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
       "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
-      "content_hash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
+      "content_hash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen3.8-flash-next-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": null,
+          "title": "Invariant Memory Alignment and Padding in Zero-Copy Binary Containers",
+          "status": "WITHHELD_REJECT"
+        },
+        {
+          "number": 14513,
+          "title": "Multi-Token Prediction (MTP) Speculative Rollback State Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T21:36:09.054Z",
+      "verified_at": "2026-12-17T01:25:40.978Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -338950,8 +338961,8 @@
       "slug": "nativewind-nativewind",
       "platform": "github",
       "source_url": "https://github.com/nativewind/nativewind",
-      "source_version": "e2446dc5",
-      "content_hash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
+      "source_version": "90fc768e",
+      "content_hash": "cb08e2fb390545a0b18751038e2f70a948a64c41432b35373e41be8ad448c22d",
       "dossier_path": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "promoted_rules": [
@@ -338979,6 +338990,11 @@
           "number": 12666,
           "title": "Guarded In-Operator Property Access Against Non-Object Operands",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14512,
+          "title": "declare default font families via @theme default",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -338986,7 +339002,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-06T22:35:51.404Z",
+      "verified_at": "2026-12-17T01:22:21.734Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339040,10 +339056,10 @@
       "relative_path": "08_VERIFICATION/nativewind-nativewind-verification-protocol-empirical-defect-shield-for-nativewi.md",
       "title": "Verification Protocol: Empirical Defect Shield for nativewind/nativewind",
       "repository": "nativewind/nativewind",
-      "source_version": "e2446dc5",
-      "content_hash": "398703816683112605e1db24d7e9af6b32b09c94761ff6711dcc78b6de68b222",
+      "source_version": "90fc768e",
+      "content_hash": "41ed1902952509c4226ce3d57b4015815e2928e73de3159eb6b1e8cc4b318419",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:35:53.233Z"
+      "persisted_at": "2026-12-17T01:22:23.067Z"
     },
     "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants",
@@ -339065,9 +339081,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativewind-nativewind-learnings",
       "repository": "nativewind-nativewind-learnings",
       "source_version": "HEAD",
-      "content_hash": "ba65fce11f589022388955b6e6395a6fa438ccdfd96508f368ba813c42761ea3",
+      "content_hash": "8e7f60a0a688995aaa020461f2e32a5cb6cf8439f175a80f664d96848e28ad0e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-06T22:36:20.351Z"
+      "persisted_at": "2026-12-17T01:26:20.836Z"
     },
     "rule-9872": {
       "learning_id": "rule-9872",
@@ -339304,10 +339320,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/nucleoidai-nucleoid-agent-contract-nucleoidai-nucleoid-autonomous-specialist-per.md",
       "title": "Agent Contract: NucleoidAI/Nucleoid Autonomous Specialist Persona",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "6b042f45",
-      "content_hash": "b1e593639141bea5c202e781121a1453d4d25285a79a99c163ab7daf7b46788e",
+      "source_version": "14b20729",
+      "content_hash": "07fe936dd08d5ebf648f134a3b1fdef9d53819a941bc66bb4ea4db3645860b58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T07:39:52.742Z"
+      "persisted_at": "2026-12-17T01:22:33.119Z"
     },
     "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-nucleoidai-nucleoid-learnings-autonomous-specialist-persona",
@@ -339317,9 +339333,9 @@
       "title": "Agent Contract: nucleoidai-nucleoid-learnings Autonomous Specialist Persona",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b62975525cfffb6ea800b64ab316fb80efb9ba8b48c6e6266374a819d9f9dfa",
+      "content_hash": "95ecf10827299295b48ac9fdf87cebfa4bc66e135c976a58731366f76834b13b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-22T01:44:42.762Z"
+      "persisted_at": "2026-12-17T01:26:23.112Z"
     },
     "rule-9878": {
       "learning_id": "rule-9878",
@@ -518001,6 +518017,166 @@
       "content_hash": "afae329fdcf52099b1800555b64ffa7b2eb21cc4112c821cb7d105ff48dd445b",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T01:09:18.633Z"
+    },
+    "rule-14512": {
+      "learning_id": "rule-14512",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14512,
+      "title": "declare default font families via @theme default",
+      "source_url": "https://github.com/nativewind/nativewind",
+      "source_version": "90fc768e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T01:22:21.734Z"
+    },
+    "candidate_directive-declare-default-font-families-via-theme-default": {
+      "item_id": "candidate_directive-declare-default-font-families-via-theme-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JUZ1-declare-default-font-families-via-theme-default.md",
+      "title": "declare default font families via @theme default",
+      "repository": "nativewind/nativewind",
+      "source_version": "90fc768e",
+      "content_hash": "4d44a20794edaefa5b40d9f20233a5092ce0f14398af5e7d74aa81c24e19c54e",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T01:22:22.478Z"
+    },
+    "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativewind-nativewind-design-intelligence-nativewind-nativewind-core-invariants.md",
+      "title": "Design Intelligence: nativewind/nativewind Core Invariants",
+      "repository": "nativewind/nativewind",
+      "source_version": "90fc768e",
+      "content_hash": "85ced9375cfd64def24f3f37faf46f73280a2fec13693792d55d24b7d9459ae6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T01:22:22.777Z"
+    },
+    "candidate_directive-nuc-220-ruby-enumerable-method-aliases": {
+      "item_id": "candidate_directive-nuc-220-ruby-enumerable-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P051-nuc-220-ruby-enumerable-method-aliases.md",
+      "title": "NUC 220 Ruby Enumerable Method Aliases",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc0c54eeb1c6e8bcf2eb68841b2b7eb68c9bc2f0cd07ac6d0854aeb1707dfdc7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T01:26:22.454Z"
+    },
+    "rule-14513": {
+      "learning_id": "rule-14513",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14513,
+      "title": "Multi-Token Prediction (MTP) Speculative Rollback State Invariant",
+      "source_url": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T01:25:40.978Z"
+    },
+    "candidate_directive-invariant-memory-alignment-and-padding-in-zero-copy-binary-containers": {
+      "item_id": "candidate_directive-invariant-memory-alignment-and-padding-in-zero-copy-binary-containers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O837-invariant-memory-alignment-and-padding-in-zero-copy-binary-containers.md",
+      "title": "Invariant Memory Alignment and Padding in Zero-Copy Binary Containers",
+      "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e52d868bf75f45aeaef4942736903fabd381878dd3a90736e3a598a74e280c2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T01:25:46.101Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-qwen3-8-flash-next-gguf-technical-construction-intelligence-unsloth-q.md",
+      "title": "Technical Construction Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
+      "content_hash": "88f719b82104a5416857f84e9bb1374ce37c59d3450374909aac26fd2a97b7a0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T01:25:42.283Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-qwen3-8-flash-next-ggu": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unsloth-qwen3-8-flash-next-ggu",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-qwen3-8-flash-next-gguf-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for unsloth/Qwen3.8-Flash-Next-GGUF",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "source_version": "hf-unsloth-qwen3.8-flash-next-gguf",
+      "content_hash": "69960f787a5a088cf681ff8afa18ddfe45f43b6af67aeb77963eb603483b8e6f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T01:25:42.580Z"
+    },
+    "candidate_directive-multi-token-prediction-mtp-speculative-rollback-state-invariant": {
+      "item_id": "candidate_directive-multi-token-prediction-mtp-speculative-rollback-state-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O838-multi-token-prediction-mtp-speculative-rollback-state-invariant.md",
+      "title": "Multi-Token Prediction (MTP) Speculative Rollback State Invariant",
+      "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b823e36e0410a57589a4faf9d5e97217177ea6a27603fef3d518798494fd1246",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T01:25:46.399Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-qwen3-8-flash-next-gguf-learnings-technical-construction-intelligence.md",
+      "title": "Technical Construction Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
+      "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a078b0d5fd4cb9e162927567a3d710d53993ae757cc545ad1b7384998c383398",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T01:25:46.714Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-qwen3-8-flash-next-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-unsloth-qwen3-8-flash-next-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-unsloth-qwen3-8-flash-next-gguf-learnings-verification-protocol-empirical-def.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03595552129bc4b705c0012ee7a90000c0ec07031b3f07a1ce506391e931f08e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T01:25:46.985Z"
+    },
+    "candidate_directive-theme-declare-default-font-families-via-theme-default": {
+      "item_id": "candidate_directive-theme-declare-default-font-families-via-theme-default",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OXIB-theme-declare-default-font-families-via-theme-default.md",
+      "title": "theme): declare default font families via @theme default",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a31340dc7bfa89aee230066100d798121fa5eb56f61ff292b00427a6e798aac",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T01:26:19.044Z"
+    },
+    "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativewind-nativewind-learnings-design-intelligence-nativewind-nativewind-learni.md",
+      "title": "Design Intelligence: nativewind-nativewind-learnings Core Invariants",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8e51b26c134631fcb296681692b23dda1c7aad41ad2761bd7fc457cee29a7bc6",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-17T01:26:19.380Z"
     }
   },
   "ai-builder-brain": {

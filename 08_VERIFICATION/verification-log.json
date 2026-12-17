@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-7LFE",
-    "timestamp": "2026-12-15T02:33:28.634Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "2797a41156c7ef97dc1345015ad9e6a70806250bffc5ae6781f6b272a9f49d20",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-7VIH",
-    "timestamp": "2026-12-15T03:01:41.321Z",
-    "repository": "shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-3.5-10.6GB",
-    "learningId": "learn-huggingface-shinmegamiboson-qwen4-35b-a3b-lookatmyquant-3-5-10-6gb",
-    "contentHash": "1ab5e5822fa219db9408e7a5adf4ae91ba417748830ce867ff8cbbf01125ece9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-17NH",
-    "timestamp": "2026-12-15T03:24:30.077Z",
-    "repository": "Kuberwastaken/claurst",
-    "learningId": "learn-github-kuberwastaken-claurst",
-    "contentHash": "42d7c07b515dd66411f363f2e151138c5577f1fab7187c782100a418031145db",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-GO03",
     "timestamp": "2026-12-15T03:36:31.107Z",
     "repository": "cilium/cilium",
@@ -7492,6 +7447,51 @@
     "contentHash": "a569af164c80e7f29f26dd192715f57359fb6bfc71b98a26df093a722cefe5e6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-JUPE",
+    "timestamp": "2026-12-17T01:22:22.130Z",
+    "repository": "nativewind/nativewind",
+    "learningId": "learn-github-nativewind-nativewind",
+    "contentHash": "cb08e2fb390545a0b18751038e2f70a948a64c41432b35373e41be8ad448c22d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-K2F7",
+    "timestamp": "2026-12-17T01:22:32.131Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-O4ES",
+    "timestamp": "2026-12-17T01:25:41.332Z",
+    "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+    "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

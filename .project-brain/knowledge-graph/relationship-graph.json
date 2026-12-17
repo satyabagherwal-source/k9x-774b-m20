@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-16T23:30:05.100Z",
+  "updated_at": "2026-12-17T01:26:18.258Z",
   "statistics": {
-    "total_nodes": 1037,
-    "total_edges": 369,
+    "total_nodes": 1038,
+    "total_edges": 370,
     "domain_distribution": {
       "D": 513,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 91,
       "L": 27,
       "G": 1,
-      "F": 63,
+      "F": 64,
       "B": 11,
       "E": 3,
       "I": 21,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 357,
+      "CONSTRAINED_BY_ARCHITECTURE": 358,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -23111,6 +23111,29 @@
       ],
       "created_at": "2026-12-16T23:30:05.099Z",
       "updated_at": "2026-12-16T23:30:05.099Z"
+    },
+    "DOM-F-91AF718A": {
+      "id": "DOM-F-91AF718A",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "theme): declare default font families via @theme default",
+      "summary": "Prevents defects observed in production commit `90fc768e`: theme): declare default font families via @theme default. Unvalidated execution p -> When implementing operations in `src/__tests__/fonts.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nativewind-nativewind/nativewind-nativewind-learnings.md",
+        "source_version": "90fc768e",
+        "observed_at": "2026-12-17T01:22:20.437Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nativewind-nativewind)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-17T01:26:18.258Z",
+      "updated_at": "2026-12-17T01:26:18.258Z"
     }
   },
   "edges": [
@@ -26803,6 +26826,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-1489B840 [H] with Domain G",
       "created_at": "2026-12-16T23:30:05.100Z"
+    },
+    {
+      "id": "EDGE-03083B9860DE",
+      "sourceId": "DOM-F-91AF718A",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-91AF718A [F] with Domain G",
+      "created_at": "2026-12-17T01:26:18.258Z"
     }
   ]
 }

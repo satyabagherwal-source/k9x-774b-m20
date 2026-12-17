@@ -4,17 +4,17 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "6b042f45",
+  "source_version": "14b20729",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T07:39:51.861Z",
+  "timestamp": "2026-12-17T01:22:32.574Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `6b042f45`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:39:51.861Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `14b20729`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T01:22:32.574Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:39:49.313Z  
+> **Harvest Timestamp**: 2026-12-17T01:22:31.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1745,494 +1745,363 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b042f45` (2026-12-16)
-**Commit Message**: Draft NUC 213 C# List Method Aliases
+### Incident Patch 1: `14b20729` (2026-12-17)
+**Commit Message**: NUC 220 Ruby Enumerable Method Aliases
 
-Category: Language compatibility, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 4 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, at 02:13:05 on 16-Dec-2026. No
-stale Draft was found first: NUC 211's allocation is 21.7 hours old.
-The token comparison is skipped for this category in a continuous cycle.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle. Every hard criterion passes, every policy check
+passes and the independent evaluation's overall decision is Accepted.
+The token comparison is skipped entirely, as NUC 1 requires for
+Language compatibility; that is not a failed policy check. Not ARC- or
+user-requested.
 
-Requested change: lists and class populations accept the query methods
-of C#'s List<T> as call-only aliases of the accepted queries:
-- Find = find, FindLast = findLast, FindIndex = findIndex,
-  FindLastIndex = findLastIndex, FindAll = filter, ConvertAll = map,
-  Exists = some, TrueForAll = every, and IndexOf and LastIndexOf with
-  one or two arguments = indexOf and lastIndexOf.
-- Each alias keeps its accepted spelling's arguments, results, standing
-  dependencies and errors. IndexOf and LastIndexOf with three or more
-  arguments keep their accepted error, since C#'s count argument would
-  be ignored: [3, 1, 4, 1].indexOf(4, 0, 2) is 2 where C#'s
-  IndexOf(4, 0, 2) is -1.
-- At the accepted revision each call raises
-  TypeError("<receiver>.<Name> is not a function"). Only those calls
-  change; instan
+The change: Ruby's Enumerable names are exact aliases of seven accepted
+list methods, on lists and class populations: flat_map (flatMap),
+max_by (maxBy), min_by (minBy), sort_by (sortBy), find_index
+(findIndex), uniq (distinct) and detect (find). Each alias call is its
+accepted spelling's call. The Ruby names that accepted tests pin as
+unknown keep their errors: each_slice, each_cons, take_while,
+drop_while, skip_while and find_all. Own members and instance methods
+of these names keep their meaning.
 
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+Hard criteria:
+- No compile errors: cargo fmt --check, cargo build --all-targets,
+  cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
+  pass with no warning, on the frozen candidate and on the integrated
+  tree.
+- Every test passes, run one target at a time:
+  - frozen candidate: 5
+
+**File**: `FEATURES.md` (modified, +29/-0)
 ```diff
-@@ -256,6 +256,7 @@ Created: 31-Jul-2026
- | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
- | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
-+| [213](nuc-0213.md) | C# List Method Aliases | Draft |
- 
- ### Documentation
- 
-@@ -479,6 +480,7 @@ Created: 31-Jul-2026
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
- | [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
-+| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0213.md` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+# NUC 213 -- C# List Method Aliases
-+
-+```
-+NUC: 213
-+Title: C# List Method Aliases
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Language compatibility
-+Created: 16-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Lists and class populations gain the names of the query methods of C#'s
-+  `List<T>` as aliases of the accepted queries that do the same work:
-+  - `Find(PREDICATE)` is `find(PREDICATE)` and `FindLast(PREDICATE)` is
-+    `findLast(PREDICATE)`;
-+  - `FindIndex(PREDICATE)` is `findIndex(PREDICATE)` and
-+    `FindLastIndex(PREDICATE)` is `findLastIndex(PREDICATE)`;
-+  - `FindAll(PREDICATE)` is `filter(PREDICATE)` and
-+    `ConvertAll(FUNCTION)` is `map(FUNCTION)`;
-+  - `Exists(PREDICATE)` is `some(PREDICATE)` and `TrueForAll(PREDICATE)`
-+    is `every(PREDICATE)`;
-+  - `IndexOf(VALUE)` and `IndexOf(VALUE, START)` are `indexOf` with the
-+    same arguments, and `LastIndexOf(VALUE)` and
-+    `LastIndexOf(VALUE, START)` are `lastIndexOf`.
-+- Each alias behaves as its accepted spelling does: the same arguments,
-+  results, standing dependencies and errors. `Find` and `FindLast` give
-+  undefined when nothing matches, where C# returns the element type's
-+  default value. C#'s overloads that take a start index before the
-+  predicate, such as `FindIndex(START, PREDICATE)`, raise
-+  `TypeError("findIndex expects a function")`, as the accepted spelling
-+  does with those arguments.
-+- `IndexOf` and `LastIndexOf` with three or more arguments keep their
-+  accepted error: C#'s third argument limits the search to a count of
-+  elements, which `indexOf` and `lastIndexOf` would ignore.
-+- At the accepted revision each of these calls raises
-+  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
-+  raises first. Only those calls change, along with the programs that
-+  caught that error. Instance methods and callable properties with these
-+  names, reads without a call such as `xs.Find`, which stay undefined,
-+  assignments, strings and every other receiver keep their accepted
-+  behavior. A string's `IndexOf`, which compares by culture in C#, stays
-+  an error.
-+- Not added: `Add`, `AddRange`, `Insert`, `InsertRange`, `Remove`,
-+  `RemoveAt`, `RemoveRange`, `RemoveAll` and `Clear`, which change the
-+  list in place; `Sort` and `Reverse`, which reorder it in place;
-+  `ForEach`, which has no accepted spelling; `GetRange`, which counts
-+  where `slice` takes positions; `BinarySearch`; `ToArray`, which stays
-+  out with the `ToList` that [NUC 193](nuc-0193.md)'s tests pin as an
-+  error; and the `Count` and `Capacity` properties, whose reads stay
-+  undefined. `Contains`, which `List<T>` shares with LINQ, is already
-+  [NUC 212](nuc-0212.md)'s.
-+
-+## Motivation
-+
-+- C# programs, and the LLMs trained on them, search and test their lists
-+  with `List<T>`'s own methods as often as with LINQ:
-+  `orders.Find(o => o.Id == id)`, `orders.FindAll(o => o.Late)`,
-+  `readings.Exists(r => r > limit)`, `tasks.TrueForAll(t => t.Done)`,
-+  `prices.ConvertAll(p => p * 2)`, `queue.FindIndex(j => j.Ready)` and
-+  `ids.IndexOf(7)`. Nucleoid already accepts C#'s `=>` lambdas, so these
-+  calls differ from accepted Nucleoid only in their method names, yet
-+  each of them raises `TypeError("<receiver>.Find is not a function")`
-+  today.
-+- World models look up, test and transform their populations all the
-+  time, and these reads are standing: `late = Order.FindAll(o => o.late)`
-+  must follow every order created later, which the accepted `filter`
-+  already does and the aliases inherit.
-+- The aliases sit beside [NUC 212](nuc-0212.md)'s LINQ operators, which
-+  cover C#'s `Enumerable` extension methods but not `List<T>`'s own
-+  methods. They follow the pattern of [NUC 117](nuc-0117.md)'s `first`
-+  and `last`, [NUC 134](nuc-0134.md)'s Ruby `collect` and `select`,
-+  [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`, and
-+  [NUC 186](nuc-0186.md)'s Swift `allSatisfy`, and advance the
-+  language-superset aspiration of the Language compatibility category.
-+- `System.Collections.Generic.List<T>`'s `Find`, `FindLast`, `FindIndex`,
-+  `FindLastIndex`, `FindAll`, `ConvertAll`, `Exists`, `TrueForAll`,
-+  `IndexOf` and `LastIndexOf` are the prior art.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
-
----
-
-### Incident Patch 2: `07c65c42` (2026-12-16)
-**Commit Message**: NUC 212 C# LINQ Query Method Aliases
-
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
-
-As a Language compatibility proposal, the token comparison was skipped
-with the reason language_compatibility, as NUC 1's matrix requires:
-additive aliases may add tokens. The skip is not a passing gate, and
-counterpart fairness does not apply.
-
-Lists and class populations now accept C#'s LINQ standard query
-operator names as aliases of the accepted queries that do the same
-work: Where (filter), Select (map), SelectMany (flatMap), All (every),
-Any (some, or isNotEmpty without arguments), Count (count, or size
-without arguments), Sum, Min, Max and Average, First and Last (NUC
-117's first and last), Distinct and Contains. Each keeps its accepted
-spelling's arguments, results, standing dependencies, rollback and
-errors, which name the accepted spelling. Instance methods and callable
-properties of these names, reads without a call, strings and every
-other receiver keep their accepted behavior. ToList, which
-tests/list_copy_aliases.rs pins as an error, ToArray, Or
-
-**File**: `README.md` (modified, +23/-0)
-```diff
-@@ -3672,6 +3672,29 @@ log.length
+@@ -3420,6 +3420,35 @@ log.length
    moves. See the
    [root contract](nucleoid.spec.md#list-copy-method-aliases).
  
-+## C# LINQ query method aliases
++## Ruby enumerable method aliases
 +
-+**LINQ names keep a shopping cart's total and its big items live**
++**Ruby names keep a playlist's moods and its longest track live**
 +
 +```nuc
-+cart = [{name: "pen", price: 3}, {name: "lamp", price: 40}, {name: "mug", price: 12}]
-+total = cart.Sum(i => i.price)
-+big = cart.Where(i => i.price > 10).Select(i => i.name)
-+assert: [total, big], [55, ["lamp", "mug"]]
-+cart.push({name: "desk", price: 90})
-+[total, big, cart.Last(i => i.price < 20).name]
-+# return: [145,["lamp","mug","desk"],"mug"]
++class Track
++Track(title="Intro", secs=95, tags=["live"])
++Track(title="Ocean", secs=240, tags=["slow", "live"])
++Track(title="Run", secs=180, tags=["fast"])
++moods = Track.flat_map(t -> t.tags).uniq()
++longest = Track.max_by(t -> t.secs).title
++assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
++Track(title="Epic", secs=420, tags=["slow", "epic"])
++[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
++# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
 +```
 +
-+- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ query operators to
++- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
 +  lists and class instance lists, as names of the accepted queries:
-+  `Where` is `filter`, `Select` is `map`, `Sum` is `sum` and `Last` is
-+  `last`, among fourteen.
-+- `total` and `big` are declarations, so the new desk joins both: `Sum`
-+  totals the prices through its selector, and `Where` keeps the items over
-+  10 before `Select` takes their names. See the
-+  [root contract](nucleoid.spec.md#c-linq-query-method-aliases).
++  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
++  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
++  and `detect` is `find`.
++- `moods` and `longest` are declarations, so the new track joins both:
++  `flat_map` gathers every track's tags before `uniq` drops the repeats,
++  and `max_by` keeps the longest track. These are Ruby's names with the
++  accepted meanings: `uniq(f)` gives the distinct values of `f`, as
++  `distinct(f)` does, and `find_index` gives `-1` when nothing matches. See
++  the [root contract](nucleoid.spec.md#ruby-enumerable-method-aliases).
 +
- ## Indexed repeat loops
+ ## C# LINQ query method aliases
  
- **An indexed repeat loop pairs every player with each one listed before**
+ **LINQ names keep a shopping cart's total and its big items live**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +96/-93)
-```diff
-@@ -932,96 +932,99 @@
- {"id":"spec-0932","description":"Nucleoid copies a list with copy and toList and keeps the copies live","code":"queue = [3, 1, 2]\nspare = queue.copy()\nplan = queue.toList()\nspare.push(9)\nplan.sort((a, b) -> a - b)\nassert: [queue, spare, plan], [[3, 1, 2], [3, 1, 2, 9], [1, 2, 3]]\nqueue.push(4)\n[spare, plan]","return":"[[3,1,2,4],[3,1,2,4]]"}
- {"id":"spec-0933","description":"Nucleoid copies the instances of a class with to_vec and clone and shares them with the class","code":"class Seat\na = Seat(row=2)\nb = Seat(row=1)\nseats = Seat.to_vec()\nspare = Seat.clone()\nassert: [seats, spare], [[a, b], [a, b]]\nseats[0].row = 5\nassert: a.row, 5\nc = Seat(row=3)\nassert: seats, [a, b, c]\nspare.pop()\n[spare.length, Seat.length]","return":"[2,3]"}
- {"id":"spec-0934","description":"Nucleoid copies lists in a class level rule and a function and rolls back points that are not a list","code":"class Track\n$Track.saved = $Track.points.copy()\ndef totaled(scores):\n    board = scores.to_vec()\n    board.push(board.sum())\n    return board\nt = Track(points=[2, 9, 4])\nsummary = totaled(t.points)\nassert: [t.saved, summary, t.points], [[2, 9, 4], [2, 9, 4, 15], [2, 9, 4]]\nt.points.push(7)\nassert: [t.saved, summary], [[2, 9, 4, 7], [2, 9, 4, 7, 22]]\ntry: t.points = 5 catch: assert: t.points, [2, 9, 4, 7]\nsummary","return":"[2,9,4,7,22]"}
--{"id":"spec-0935","description":"Nucleoid numbers instances with the index of a repeat loop and links each to the one before","code":"class Floor\ndef tower(name, floors): repeat floors as k: Floor(label=name + k, below=k ? Floor.at(-1) : null)\ntower(\"A\", 2)\ntower(\"B\", 3)\nFloor.map(f -> [f.label, f.below && f.below.label])","return":"[[\"A0\",null],[\"A1\",\"A0\"],[\"B0\",null],[\"B1\",\"B0\"],[\"B2\",\"B1\"]]"}
--{"id":"spec-0936","description":"Nucleoid nests indexed repeat loops over the rows and columns of a grid in a function","code":"def cells(grid, background):\n    found = []\n    repeat grid.length as r: repeat grid[r].length as c: if grid[r][c] != background: found.push([r, c])\n    return found\nassert: cells([[0, 2], [2, 2]], 0), [[0, 1], [1, 0], [1, 1]]\ncells([[5, 3, 5]], 5)","return":"[[0,1]]"}
--{"id":"spec-0937","description":"Nucleoid carries a row and an offset across the passes of an indexed repeat loop in a function","code":"class Box\ndef pack(widths, limit):\n    row = x = 0\n    repeat widths.length as k:\n        if x + widths[k] > limit: row += 1; x = 0\n        Box(n=k, row=row, x=x)\n        x += widths[k]\npack([3, 2, 4, 1], 5)\npack([4, 4], 6)\nBox.map(b -> [b.n, b.row, b.x])","return":"[[0,0,0],[1,0,3],[2,1,0],[3,1,4],[0,0,0],[1,1,0]]"}
--{"id":"spec-0938","description":"Nucleoid repeats the items of a list a live number of times with repeat","code":"beat = [1, 0]\ntimes = 3\ntrack = beat.repeat(times)\nassert: track, [1, 0, 1, 0, 1, 0]\ntimes = 2\nassert: track, [1, 0, 1, 0]\nbeat.push(2)\ntrack","return":"[1,0,2,1,0,2]"}
--{"id":"spec-0939","description":"Nucleoid repeats the instances of a class in population order with repeat","code":"class Step\na = Step()\nb = Step()\ntimes = 2\ndance = Step.repeat(times)\nassert: dance, [a, b, a, b]\nc = Step()\ntimes = 3\nassert: dance, [a, b, c, a, b, c, a, b, c]","return":null}
--{"id":"spec-0940","description":"Nucleoid applies repeat in a class level rule and rolls back a count too large to hold","code":"class Strip\ntimes = 2\nStrip(pattern=[1, 0])\n$Strip.tiles = $Strip.pattern.repeat(times)\nStrip(pattern=[5])\ntry: times = 1 / 0 catch: assert: Strip.map(s -> s.tiles), [[1, 0, 1, 0], [5, 5]]\ntimes = 3\nassert: Strip.map(s -> s.tiles), [[1, 0, 1, 0, 1, 0], [5, 5, 5]]","return":null}
--{"id":"spec-0941","description":"Nucleoid picks the one list item that meets a condition and counts equal items apart","code":"words = [\"ant\", \"bee\", \"cat\"]\nletter = \"b\"\nword = the w in words: w.startsWith(letter)\nassert: word, \"bee\"\nwords.push(\"bee\")\nassert: word, null\nletter = \"c\"\nassert: word, \"cat\"\nletter = \"d\"\nword","return":"null"}
--{"id":"spec-0942","description":"Nucleoid reads a function parameter in place in a definite description","code":"class Employee\nana = Employee(badge=1)\nbo = Employee(badge=2)\ndef holder(badge) => the e in Employee: e.badge == badge\nassert: [holder(1), holder(2)], [ana, bo]\nbo.badge = 1\nassert: [holder(1), holder(2)], [null, null]","return":null}
--{"id":"spec-0943","description":"Nucleoid applies definite descriptions in class level rules and rolls back a failed statement","code":"class Team\nclass Worker\nred = Team()\nblue = Team()\nana = Worker(team=red, lead=true)\ncy = Worker(team=red)\n$Team.lead = the w in Worker: w.team == $Team && w.lead\nbo = Worker(team=blue, lead=true)\nassert: [red.lead, blue.lead], [ana, bo]\ntry: cy.lead = true; assert: red.lead, null; throw 1 catch: assert: error, 1\nassert: red.lead, ana\nana.team = blue\n[red.lead, blue.lead]","return":"[null,null]"}
--{"id":"spec-0944","description":"Nucleoid
-```
-
-**File**: `dataset/nucleoid.synth.212.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.220.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-212-0001","description":"Where keeps the items a predicate accepts, as filter does","code":"[3, 8, 1, 9].Where(x => x > 2)","return":"[3,8,9]"}
-+{"id":"synth-212-0002","description":"Select projects every item and SelectMany flattens the projections one level","code":"xs = [1, 2, 3]\n[xs.Select(x => [x, x * 10]), xs.SelectMany(x => [x, x * 10])]","return":"[[[1,10],[2,20],[3,30]],[1,10,2,20,3,30]]"}
-+{"id":"synth-212-0003","description":"Any without arguments tells whether a list has items, and with a predicate whether an item matches","code":"xs = []\nfull = xs.Any()\nbig = xs.Any(x => x > 5)\nxs.push(7)\n[full, big, xs.Any(x => x > 9)]","return":"[true,true,false]"}
-+{"id":"synth-212-0004","description":"Count without arguments counts the instances of a class, and with a predicate the matching ones","code":"class Ticket\nopenTickets = Ticket.Count(t => t.open)\ntickets = Ticket.Count()\nTicket(open=true)\nTicket(open=false)\nTicket(open=true)\n[tickets, openTickets]","return":"[3,2]"}
-+{"id":"synth-212-0005","description":"All holds when every item matches and stays true for an empty list","code":"[[2, 4].All(x => x % 2 == 0), [2, 5].All(x => x % 2 == 0), [].All(x => false)]","return":"[true,false,true]"}
-+{"id":"synth-212-0006","description":"Sum Min Max and Average total a list and take its extremes and its mean","code":"xs = [4, 9, 2]\n[xs.Sum(), xs.Min(), xs.Max(), xs.Average()]","return":"[15,2,9,5]"}
-+{"id":"synth-212-0007","description":"A selector gives Sum Min Max and Average the values they aggregate over a class","code":"class Bin\nBin(kg=3)\nBin(kg=7)\n[Bin.Sum(b => b.kg), Bin.Min(b => b.kg), Bin.Max(b => b.kg), Bin.Average(b => b.kg)]","return":"[10,3,7,5]"}
-+{"id":"synth-212-0008","description":"First and Last read the ends of a list, or the first and last item a predicate accepts","code":"xs = [5, 12, 8, 20]\n[xs.First(), xs.Last(), xs.First(x => x > 10), xs.Last(x => x < 10)]","return":"[5,20,12,8]"}
-+{"id":"synth-212-0009","description":"Distinct drops repeated values and Contains tells whether a value is present","code":"tags = [\"a\", \"b\", \"a\", \"c\"]\n[tags.Distinct(), tags.Contains(\"c\"), tags.Contains(\"z\")]","return":"[[\"a\",\"b\",\"c\"],true,false]"}
-+{"id":"synth-212-0010","description":"A chain of Where Select and Sum stays live as the list grows","code":"orders = [12, 30, 5]\nbig = orders.Where(o => o > 10).Select(o => o * 2).Sum()\norders.push(40)\nbig","return":"164"}
-+{"id":"synth-212-0011","description":"A predicate that stops being a function raises the error of filter and rolls back","code":"xs = [1, 2]\nf = x => x > 1\nys = xs.Where(f)\ntry: f = 5 catch: [error, ys]","return":"[\"TypeError: filter expects a function\",[2]]"}
-+{"id":"synth-212-0012","description":"A value assignment keeps a Where result as it was while a declaration follows the list","code":"xs = [1, 5]\nlive = xs.Where(x => x > 2)\nbefore := xs.Where(x => x > 2)\nxs.push(9)\n[live, before]","return":"[[5,9],[5]]"}
++{"id":"synth-220-0001","description":"flat_map maps each item to a list and flattens the results one level, as flatMap does","code":"[[1, 2], [3]].flat_map(x => x)","return":"[1,2,3]"}
++{"id":"synth-220-0002","description":"uniq without an argument drops repeated items and keeps the first of each, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].uniq()","return":"[\"b\",\"a\",\"c\"]"}
++{"id":"synth-220-0003","description":"uniq with a selector gives the distinct values the selector returns, as distinct does, not Ruby's first item per value","code":"words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nwords.uniq(w -> w[0])","return":"[\"a\",\"b\",\"c\"]"}
++{"id":"synth-220-0004","description":"max_by gives the item whose key is the largest, as maxBy does","code":"people = [{name: \"ann\", age: 31}, {name: \"bo\", age: 45}, {name: \"cy\", age: 27}]\npeople.max_by(p -> p.age).name","return":"\"bo\""}
++{"id":"synth-220-0005","description":"min_by gives the item whose key is the smallest and keeps the first one on a tie, as minBy does","code":"[{k: \"a\", n: 2}, {k: \"b\", n: 1}, {k: \"c\", n: 1}].min_by(x -> x.n).k","return":"\"b\""}
++{"id":"synth-220-0006","description":"sort_by gives a new list in ascending key order and leaves the receiver as it is, as sortBy does","code":"fruits = [\"pear\", \"fig\", \"banana\"]\nshort = fruits.sort_by(f -> f.length)\n[short, fruits]","return":"[[\"fig\",\"pear\",\"banana\"],[\"pear\",\"fig\",\"banana\"]]"}
++{"id":"synth-220-0007","description":"find_index gives the position of the first item a predicate accepts, or -1, as findIndex does","code":"laps = [62, 58, 61, 57]\n[laps.find_index(t -> t < 60), laps.find_index(t -> t < 50)]","return":"[1,-1]"}
++{"id":"synth-220-0008","description":"detect gives the first item a predicate accepts, or null, as find does","code":"readings = [4, 9, 2, 11]\n[readings.detect(r -> r > 5), readings.detect(r -> r > 20)]","return":"[9,null]"}
++{"id":"synth-220-0009","description":"A class's instances take the Ruby names and a declaration follows a new instance","code":"class Product\nProduct(name=\"pen\", price=3)\ncheapest = Product.min_by(p -> p.price).name\nProduct(name=\"clip\", price=1)\ncheapest","return":"\"clip\""}
++{"id":"synth-220-0010","description":"A declaration that chains flat_map and uniq stays live as its list grows","code":"orders = [{items: [\"tea\"]}, {items: [\"jam\", \"tea\"]}]\nbought = orders.flat_map(o -> o.items).uniq()\norders.push({items: [\"bread\", \"jam\"]})\nbought","return":"[\"tea\",\"jam\",\"bread\"]"}
++{"id":"synth-220-0011","description":"An alias called without a function raises the error of its accepted spelling","code":"try: [1, 2].find_index(2) catch: error","return":"\"TypeError: findIndex expects a function\""}
++{"id":"synth-220-0012","description":"A class-level rule keeps each shelf's books sorted by title with sort_by","code":"class Shelf\n$Shelf.titles = $Shelf.books.sort_by(b -> b.title).map(b -> b.title)\ns = Shelf(books=[{title: \"Odes\"}, {title: \"Dune\"}])\ns.books.push({title: \"Emma\"})\ns.titles","return":"[\"Dune\",\"Emma\",\"Odes\"]"}
 ```
 
-**File**: `docs/README.md` (modified, +44/-1)
+**File**: `docs/README.md` (modified, +51/-1)
 ```diff
 @@ -3865,7 +3865,7 @@ assert(copied, -3)
  | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
  | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `f
 ```
 
-**File**: `docs/examples.md` (modified, +23/-0)
+**File**: `docs/examples.md` (modified, +24/-0)
 ```diff
-@@ -5111,6 +5111,29 @@ board.map(t -> t.title)
+@@ -5111,6 +5111,30 @@ board.map(t -> t.title)
    joins it. See [NUC 193](nuc-0193.md) and the
    [root contract](../nucleoid.spec.md#list-copy-method-aliases).
  
-+## C# LINQ query method aliases
++## Ruby enumerable method aliases
 +
-+**LINQ names keep a fleet's free trucks and its lightest load live**
++**Ruby names keep a support queue's oldest and newest tickets and its first urgent one live**
 +
 +```nuc
-+class Truck
-+Truck(load=8, free=false)
-+Truck(load=3, free=true)
-+Truck(load=5, free=true)
-+spare = Truck.Where(t => t.free).Count()
-+assert: [spare, Truck.Min(t => t.load), Truck.First(t => t.free).load], [2, 3, 3]
-+Truck(load=1, free=true)
-+[spare, Truck.Min(t => t.load), Truck.All(t => t.load < 8)]
-+# return: [3,1,false]
++tickets = [{id: 7, age: 3, urgent: false}, {id: 8, age: 9, urgent: true}, {id: 9, age: 5, urgent: true}]
++oldest = tickets.max_by(t -> t.age).id
++newest = tickets.min_by(t -> t.age).id
++urgent = tickets.detect(t -> t.urgent).id
++place = tickets.find_index(t -> t.urgent)
++assert: [oldest, newest, urgent, place], [8, 7, 8, 1]
++tickets.shift()
++[oldest, newest, urgent, place]
++# return: [8,9,8,0]
 +```
 +
-+- `Truck.Where(t => t.free)` lists the free trucks in population order, and
-+  `Count()` without arguments counts them, as `size()` does; with a
-+  predicate, `Count(f)` is `count(f)`.
-+- `spare` is a declaration, so the new free truck joins it, and the lightest
-+  load drops to 1. See [NUC 212](nuc-0212.md) and the
-+  [root contract](../nucleoid.spec.md#c-linq-query-method-aliases).
++- `max_by` and `min_by` keep the tickets with the largest and the smallest
++  age, `detect` keeps the first urgent ticket and `find_index` gives its
++  position.
++- All four are declarations, so closing the first ticket with `shift()`
++  derives them again: ticket 9 becomes the newest, and the first urgent
++  ticket moves to position 0. See [NUC 220](nuc-0220.md) and the
++  [root contract](../nucleoid.spec.md#ruby-enumerable-method-aliases).
 +
- ## Indexed repeat loops
+ ## C# LINQ query method aliases
  
- **An indexed repeat loop pairs each closing bracket with its opening one**
+ **LINQ names keep a fleet's free trucks and its lightest load live**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -255,7 +255,7 @@ Created: 31-Jul-2026
- | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
- | [193](nuc-0193.md) | List Copy Method Aliases | Accepted |
- | [196](nuc-0196.md) | Double-Star Spread Entries | Accepted |
--| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Draft |
-+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Accepted |
+@@ -263,7 +263,7 @@ Created: 31-Jul-2026
+ | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
+-| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
  
  ### Documentation
  
-@@ -478,7 +478,7 @@ Created: 31-Jul-2026
- | [209](nuc-0209.md) | List and Population Leading Runs | Standards Track | Utility enhancement | Accepted |
- | [210](nuc-0210.md) | Comma-Separated Return Values | Standards Track | Syntax enhancement | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Standards Track | Utility enhancement | Draft |
--| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Draft |
-+| [212](nuc-0212.md) | C# LINQ Query Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -494,7 +494,7 @@ Created: 31-Jul-2026
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0212.md` (modified, +1081/-22)
+**File**: `docs/nuc-0220.md` (modified, +934/-16)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 212
- Title: C# LINQ Query Method Aliases
+ NUC: 220
+ Title: Ruby Enumerable Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
  Category: Language compatibility
- Created: 15-Dec-2026
-@@ -25,8 +25,14 @@ Created: 15-Dec-2026
-   - `First` and `Last` are [NUC 117](nuc-0117.md)'s `first` and `last`,
-     with or without a predicate;
-   - `Distinct` is `distinct` and `Contains` is `contains`.
-+- `Any` and `Count` choose by the number of arguments written: none gives
-+  the spelling without arguments and one or more the predicate spelling, so
-+  `xs.Any(undefined)` raises `TypeError("some expects a function")`. Every
-+  other alias passes its arguments to its accepted spelling unchanged.
- - Each alias behaves as its accepted spelling does: the same arguments,
--  results, standing dependencies and errors. An empty receiver gives what
-+  results, standing dependencies, liveness, rollback and errors, which name
-+  the accepted spelling: `xs.Where(5)` raises
-+  `TypeError("filter expects a function")`. An empty receiver gives what
-   the accepted spelling gives, `Infinity` for `Min()` and undefined for
-   `First()`, where LINQ throws. A callback receives the element alone, as
-   it does for `map` and `filter`, so LINQ's index overloads are not added.
-@@ -35,19 +41,34 @@ Created: 15-Dec-2026
- - `Select` maps, as in C#. [NUC 134](nuc-0134.md)'s lowercase Ruby
-   `select` keeps filtering: the names differ in case, and each keeps the
-   meaning of its own language.
--- At the accepted revision each of these calls raises
--  `TypeError("<receiver>.<Name> is not a function")`, unless an argument
--  raises first. Only those calls change, along with the programs that
--  caught that error. Instance methods and callable properties with these
--  names, reads without a call such as `xs.Where`, which stay undefined,
--  assignments, strings and every other receiver keep their accepted
--  behavior.
--- Not added: `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an
--  error, and `ToArray` with it; `OrderBy` and `ThenBy`, whose string order
--  is culture-sensitive in C#; `Reverse`, which reverses a `List<T>` in
--  place; `Take` and `Skip`, whose counts need their own validation;
--  `Aggregate`, whose arguments come in the opposite order to `reduce`'s;
--  and `Concat`, `GroupBy`, `Join`, `Zip` and the set operators.
-+- At the accepted revision each of these calls parses and then raises
-+  `TypeError("<receiver>.<Name> is not a function")` when it runs, unless
-+  an argument raises first. Only those calls change, along with the
-+  programs that caught that error. Instance methods and callable properties
-+  with these names, reads without a call such as `xs.Where`, which stay
-+  undefined, assignments, strings and every other receiver keep their
-+  accepted behavior.
-+- Not added, each for the reason that [Rationale](#rationale) gives:
-+  `ToList`, which [NUC 193](nuc-0193.md)'s tests pin as an error, and
-+  `ToArray` with it; `OrderBy`, `OrderByDescending` and `ThenBy`, whose
-+  string order is culture-sensitive in C#; `Reverse`, which reverses a
-+  `List<T>` in place; `Take` and `Skip`, which count where `slice` takes
-+  positions; `TakeWhile`, which [NUC 209](nuc-0209.md)'s tests pin as an
-+  error, and `SkipWhile` with it; `Aggregate`, whose seed comes before the
-+  function where `reduce` takes it after; `Concat`, `GroupBy`, `Join`,
-+  `Zip`, `Union`, `Intersect` and `Except`; `FirstOrDefault`,
-+  `LastOrDefault`, `Single`, `SingleOrDefault`, `ElementAt`, `MinBy`,
-+  `MaxBy` and `DistinctBy`; and every other spelling, such as `where`,
-+  `WHERE` and `selectMany`.
-+- No syntax, keyword, token, global name, error type or message is added,
-+  and `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError`
-+  now return query results, which goes to the human semantic-versioning
-+  review; no version number changes.
-+- This continuous Language compatibility proposal adds familiar spellings
-+  without a token-count constraint, so the token comparison is skipped
-+  entirely, not passed.
-+- The authoritative contract is
-+  [C# LINQ query method aliases](../nucleoid.spec.md#c-linq-query-method-aliases).
+ Created: 16-Dec-2026
+@@ -16,47 +16,965 @@ Created: 16-Dec-2026
+   aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
+   `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
+   `distinct` and `detect` of `find`. Wherever the accepted spelling
+-  applies, a call of an alias is that spelling's call: the same result,
+-  reads, dependencies, liveness and rollback, so
+-  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
+-  is `[1, 2]`.
++  applies, on lists and class populations, a call of an alias is that
++  spelling's call: the same result, reads, dependencies, liveness and
++  rollback, so `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and
++  `[1, 1, 2].uniq()` is `[1, 2]`.
+ - Every input that the accepted parser parses keeps its parse, and every
+   accepted behavior is kept: these calls raise
+   `TypeError("xs.uniq is not a function")` and its siblings at the
+   accepted revision, and only those errors change. An object's or
+-  instance's own member of such a name and a class's own method keep their
+-  accepted meaning, and the Ruby names that accepted tests pin as errors,
+-  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
++  instance's own member of such a name keeps its meaning, a call on a class
++  name is the population query, as its accepted spelling's is, and the Ruby
++  and Rust names that accepted tests pin as errors, `each_slice`,
++  `each_cons`, `take_while`, `drop_while`, `skip_while` and `find_all`,
+   keep them.
++- These are Ruby's names with the accepted meanings. `uniq(f)` is
++  `distinct(f)`, the distinct values of `f`, where Ruby's `uniq` block
++  keeps the first item for each value; `find_index` gives `-1` where Ruby
++  gives `nil`; and `max_by`, `min_by` and `sort_by` take a key, as Ruby's
++  do, where Rust's take a comparator. [Source-language differences](#source-language-differences)
++  lists each one.
  
  ## Motivation
  
-@@ -68,27 +89,1065 @@ Created: 15-Dec-2026
-   `select`, [NUC 183](nuc-0183.md)'s Kotlin `sumOf`, `maxOf` and `minOf`,
-   and [NUC 186](nuc-0186.md)'s Swift `allSatisfy`. C#'s PascalCase
-   spellings already stand beside canonical ones in
-+  [NUC 157](nuc-0157.md)'s `PadLeft` and `PadRight`,
-   [NUC 160](nuc-0160.md)'s `Trim`, [NUC 163](nuc-0163.md)'s
-   `Math.Ceiling` and [NUC 165](nuc-0165.md)'s `Math.Sin`.
--- `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`, `Any`, `All`,
--  `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and
--  `Contains` are the prior art.
-+- Prior art: `System.Linq.Enumerable`'s `Where`, `Select`, `SelectMany`,
-+  `Any`, `All`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`,
-+  `Distinct` and `Contains`, the standard q
+ - Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
+   `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
+-  Enumerable and Array names, and `flat_map` is Rust's iterator method as
+-  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
+-  programs and models that write Ruby reach for these next, and today each
+-  raises `TypeError("xs.uniq is not a function")`.
++  Enumerable and Array names, and `flat_map`, `max_by`, `min_by` and
++  `sort_by` are Rust's method names as well. [NUC 134](nuc-0134.md) added
++  Ruby's `select` and `collect`; programs and models that write Ruby reach
++  for these next, and today each raises
++  `TypeError("xs.uniq is not a function")`.
+ - Nucleoid already has each operation under its JavaScript, Kotlin or
+   lodash name, so the aliases add familiar source forms for existing
+   operations, with no new behavior to learn, in the spirit of the
+   Language compatibility category.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** As the allocation commit `28be0267` records, the
++  allocating continuous cycle found no stale Draft first, NUC 218 being
++  another session's Draft allocated at 17:20 UTC on 16-Dec-2026, and drew
++  Language compatibility uniformly over the five categories that NUC 1's
++  registry marks eligible for automatic selection, index 4 with probability
++  1/5 and no redraw. It chose seven Ruby Enumerable names whose accepted
++  spellings do the same work, after setting aside C# string spellings and
++  Rust-style number methods, whose names accepted tests pin as errors, and
++  this revision pins that commit. Optional familiar names for accepted
++  operations are what the category registers. Neither the ARC-requested nor
++  the user-requested basis applies, and runtime applicability does not
++  apply to this category.
++- **Token comparison.** NUC 1's matrix skips the comparison entirely for
++  Language compatibility in a continuous cycle, so the new cases need no
++  accepted-syntax counterparts and the extra baselines stay the empty
++  array. The skip is not a passing token gate.
++- **One shared mapping.** The seven names join the mapping that
++  [NUC 183](nuc-0183.md), [NUC 186](nuc-0186.md), [NUC 212](nuc-0212.md),
++  [NUC 213](nuc-0213.md) and [NUC 214](nuc-0214.md) placed at the head of
++  `list_query`, the query dispatch that lists and class populations share,
++  so each name becomes its accepted name before the dispatch's arms run.
++  The arms, their reads and their messages stay as they are, which is why
++  every alias is exactly its accepted spelling and why its errors name that
++  spelling. Four names join the arms of earlier names for the same query,
++  NUC 212's `SelectMany` and `Distinct`, NUC 213's `Find` and `FindIndex`
++  and NUC 214's `indexOfFirst`, and thre
 ```
 
-**File**: `nucleoid.spec.md` (modified, +158/-0)
+**File**: `nucleoid.spec.md` (modified, +201/-0)
 ```diff
-@@ -1188,6 +1188,124 @@ operator-chain diagnostics and source positions are preserved.
-   specify the executable behavior. `tests/list_copy_aliases.rs` executes the
-   rest.
+@@ -3144,6 +3144,159 @@ statement positions; caught values and transaction recovery are unchanged.
+ - The three appended executable entries cover live list equivalence, live
+   populations/class rules, canonical callback errors and failed-update rollback.
  
-+## C# LINQ query method aliases
++## Ruby enumerable method aliases
 +
-+- [NUC 212](docs/nuc-0212.md) adds the names of C#'s LINQ standard query
-+  operators to lists and class populations, each a name of the accepted
-+  query that does the same work. No token, keyword, global name, error type
-+  or message is added.
-+- The fourteen names and their accepted spellings:
-+  - `Where(f)` is `filter(f)`, `Select(f)` is `map(f)` and `SelectMany(f)`
-+    is `flatMap(f)`;
-+  - `All(f)` is `every(f)`;
-+  - `Any()` without arguments is `isNotEmpty()`, and `Any(f, ...)` is
-+    `some(f, ...)`;
-+  - `Count()` without arguments is `size()`, and `Count(f, ...)` is
-+    `count(f, ...)`;
-+  - `Sum`, `Min`, `Max` and `Average` are `sum`, `min`, `max` and
-+    `average`, with or without a selector;
-+  - `First` and `Last` are `first` and `last`, with or without a predicate;
-+  - `Distinct` is `distinct` and `Contains` is `contains`.
-+- **Arguments.** Each alias passes its arguments to its accepted spelling
-+  unchanged. `Any` and `Count` choose by the number of arguments written:
-+  none gives the spelling without arguments, and one or more give the
-+  predicate spelling with the same arguments, so `xs.Any(undefined)` raises
-+  `TypeError("some expects a function")`. The receiver is read first, then
-+  every argument once, left to right, and an argument's error, such as
-+  `ReferenceError("missing is not defined")`, propagates before the query
-+  runs.
++- [NUC 220](docs/nuc-0220.md) adds seven method names of Ruby's `Enumerable`
++  to lists and class populations, each a name of the accepted query that
++  does the same work. No token, keyword, global name, error type or message
++  is added.
++- The seven names and their accepted spellings:
++  - `flat_map(f)` is `flatMap(f)`;
++  - `max_by(f)` is `maxBy(f)`, `min_by(f)` is `minBy(f)` and `sort_by(f)` is
++    `sortBy(f)`;
++  - `find_index(f)` is `findIndex(f)` and `detect(f)` is `find(f)`;
++  - `uniq()` is `distinct()` and `uniq(f)` is `distinct(f)`.
++- **Arguments.** Each name passes its arguments to its accepted spelling
++  unchanged, whatever their number. A callback receives the item alone, so
++  a second parameter reads `null`, and arguments after the callback are
++  evaluated and ignored: `xs.max_by(f, 2)` is `xs.maxBy(f)`. A missing
++  callback, or one that is not a function, raises the accepted spelling's
++  error, which names that spelling: `xs.find_index(3)` raises
++  `TypeError("findIndex expects a function")`, `xs.max_by(2)` raises
++  `TypeError("maxBy expects a function")`, `xs.detect()` raises
++  `TypeError("find expects a function")` and `xs.uniq(5)` raises
++  `TypeError("distinct expects a function")`, even on an empty receiver,
++  while `uniq()` without an argument compares the items themselves. The
++  receiver is read first, then every argument once, left to right, and an
++  argument's error, such as `ReferenceError("missing is not defined")`,
++  propagates before the query runs.
 +- **Meaning.** A call of an alias is its accepted spelling's call: the same
 +  result, reads, dependencies, liveness and rollback, and the same reading
-+  under `.value`, `:=`, `suppose`, `why` and `affects`. Errors name the
-+  accepted spelling: `xs.Where(5)` raises
-+  `TypeError("filter expects a function")` and `Item.Sum(5)` raises
-+  `TypeError("sum expects a function")`.
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Keys compare as
++  `maxBy`, `minBy` and `sortBy` compare them, ties keep the first item and
++  `sort_by` keeps items with equal keys in their order; `uniq` compares as
++  `distinct` does. When nothing matches, `find_index` gives `-1` and
++  `detect` gives `null`; on an empty receiver `max_by` and `min_by` give
++  undefined, which a declaration stores as `null`, and `flat_map`,
++  `sort_by` and `uniq` give `[]`.
 +- **Receivers.** A list however it is reached, including a literal, a name,
-+  a property, an index or a slice, a call or query result, a range, a
-+  `.value` snapshot and a list read from a state version; and a declared
-+  class's instances, named by the class, by a variable or parameter that
-+  holds it, or by `$Name` outside a class-level rule or conditional. On a
-+  class name the population query wins over an instance method of the same
-+  name, as `Name.filter(f)` does, and the instances keep calling the method:
-+  `T.Count()` counts the instances of `T` even when `T` declares
-+  `def Count()`.
++  a property, an index or a slice, a call or query result such as
++  `split(...)` or `sort_by(...)`, a range, a `.value` snapshot and a list
++  read from a state version; and a declared class's instances, named by the
++  class, by a variable or parameter that holds it, or by `$Name` outside a
++  class-level rule or conditional. On a class name the population query
++  wins over an instance method of the same name, as `Name.maxBy(f)` does,
++  and the instances keep calling the method: `T.uniq()` gives the distinct
++  instances of `T` even when `T` declares `def uniq()`.
 +- **Live.** A declaration or class-level rule that holds an alias call
 +  depends on what its receiver and its arguments read, as one holding the
-+  accepted spelling does: `cheap = prices.Where(p => p < 10)` follows
-+  pushes and replacements of `prices`,
-+  `openTotals = Order.Where(o => o.open).Select(o => o.total)` follows new
-+  and changed orders, and
-+  `$Team.skills = $Team.members.SelectMany(pick).Distinct()` follows each
-+  team's members and the selector `pick`. Errors roll back through the
-+  existing transaction.
++  accepted spelling does: `tags = orders.flat_map(o -> o.tags).uniq()`
++  follows pushes and replacements of `orders`,
++  `long = Book.detect(b -> b.pages > 300).title` follows new and changed
++  books, and `$Team.best = $Team.players.max_by(key).name` follows each
++  team's players and the key `key`. Errors roll back through the existing
++  transaction.
 +- **Per evaluation.** The receiver decides the reading each time a call is
 +  evaluated. When a later write replaces a held receiver with another kind
 +  of value, the re-evaluated call reads its name on that value, as it reads
-+  any other method name. After `n = xs.Count()` over a list, writing
-+  `xs = "abc"` raises `TypeError("abc.Count is not a function")` and rolls
-+  back, where `xs.size()` counts the string's characters; writing `xs = 5`
-+  raises `TypeError("number.Count is not a function")` and rolls back; and
-+  an object whose `Count` is a function runs it.
++  any other method name. After `n = xs.uniq()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.uniq is not a function")` and rolls
++  back, as `xs.distinct()` does; after `d = xs.detect(f)` the same write
++  raises `TypeError("abc.detect is not a function")` and rolls back, where
++  `xs.find(f)` searches the text; writing `xs = 5` raises
++  `TypeError("number.uniq is not a function")` and rolls back; and an
++  object whose `uniq` is a function runs it.
 +- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
 +  the call as written, its lambdas as `function()` as for every call, so
-+  `why big` after `big = xs.Where(x => x > 1)` shows the rule
-+  `big = xs.Where(function())` and `big` read from `xs`.
-+- **Unchanged.** Only calls of the fourteen names on a list or class
++  `why top` after `top = xs.max_by(x -> x)` shows the rule
++  `top = xs.max_by(function())` and `top` read from `xs`.
++- **Unchanged.** Only calls of the seven names on a list or class
 +  population receiver change; each raised
-+  `TypeError("<receiver>.<Name> is not a function")`, or an argument's error
-+  first, which stays.
++  `TypeError("<receiver>.<name> is not a function")`, or an argument's
++  error first, which stays.
 +  - Objects and instances keep their routing: instance methods and callable
 +    properties with these names keep running, a property of such a name
-+    that is not a function keeps its `TypeError`, and a missing member stays
-+    undefined, so after `o = {a: 1}`, `o.Where(x => x)` reads `null`.
-+    Inside a class-level rule or conditional `$Name` is the instance, so
-+    `$Name.Count()` there keeps calling the instance's method or giving
-+    undefined.
-+  - Strings, numbers, booleans, functions, dates and regular expressions
-+    keep their `TypeError`: `"abc".Contains("b")` raises
-+    `TypeError("abc.Contains is not a function")` and `(5).Sum()` raises
-+    `TypeError("number.Sum is not a function")`.
-+  - A class declared as `Math`, `Number`, `String` or `Date` reaches that
-+    namespace's stati
++    that is not a function keeps its `TypeError`, and a missing member
+```
+
+**File**: `src/lang/ast/array/query.rs` (modified, +7/-4)
+```diff
+@@ -58,24 +58,27 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
+         "allSatisfy" | "All" | "TrueForAll" => "every",
+         "Where" | "FindAll" => "filter",
+         "Select" | "ConvertAll" => "map",
+-        "SelectMany" => "flatMap",
++        "SelectMany" | "flat_map" => "flatMap",
+         "Any" if arguments.is_empty() => "isNotEmpty",
+         "Any" | "Exists" => "some",
+         "Count" if arguments.is_empty() => "size",
+         "Count" => "count",
+         "Average" => "average",
+         "First" => "first",
+         "Last" => "last",
+-        "Distinct" => "distinct",
++        "Distinct" | "uniq" => "distinct",
+         "Contains" => "contains",
+-        "Find" => "find",
++        "Find" | "detect" => "find",
+         "FindLast" => "findLast",
+-        "FindIndex" | "indexOfFirst" => "findIndex",
++        "FindIndex" | "indexOfFirst" | "find_index" => "findIndex",
+         "FindLastIndex" | "indexOfLast" => "findLastIndex",
+         "IndexOf" if arguments.len() == 1 => "indexOf",
+         "LastIndexOf" if arguments.len() == 1 => "lastIndexOf",
+         "joinToString" if arguments.len() == 1 => "join",
+         "subList" if arguments.len() == 2 => "slice",
++        "max_by" => "maxBy",
++        "min_by" => "minBy",
++        "sort_by" => "sortBy",
+         other => other,
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -2261,22 +2130,46 @@ tests/list_copy_aliases.rs pins as an error, ToArray, Or
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 213 C# List Method Aliases
+## X. NUC 220 Ruby Enumerable Method Aliases
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b042f45`: Draft NUC 213 C# List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14b20729`: NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [213](nuc-0213.md) | C# List Method Aliases | Draft |
-| [213](nuc-0213.md) | C# List Method Aliases | Standards Track | Language compatibility | Draft |
+## Ruby enumerable method aliases
+
+**Ruby names keep a playlist's moods and its longest track live**
+
+```nuc
+class Track
+Track(title="Intro", secs=95, tags=["live"])
+Track(title="Ocean", secs=240, tags=["slow", "live"])
+Track(title="Run", secs=180, tags=["fast"])
+moods = Track.flat_map(t -> t.tags).uniq()
+longest = Track.max_by(t -> t.secs).title
+assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
+Track(title="Epic", secs=420, tags=["slow", "epic"])
+[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
+# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
+```
+
+- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
+  lists and class instance lists, as names of the accepted queries:
+  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
+  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
+  and `detect` is `find`.
+- `moods` and `longest` are declarations, so the new track joins both:
+  `flat_map` gathers every track's tags before `uniq` drops the repeats,
+  and `max_by` keeps the longest track. These are Ruby's names with the
+  accepted meanings: `uniq(f)` gives the distinct values of `
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2286,7 +2179,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b042f45` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14b20729` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

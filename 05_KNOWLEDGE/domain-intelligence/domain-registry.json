@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T01:09:19.171Z",
-  "total_records": 4244,
+  "last_updated": "2026-12-17T01:26:22.795Z",
+  "total_records": 4249,
   "domains": {
     "A": {
       "total": 46,
@@ -1529,7 +1529,7 @@
       ]
     },
     "F": {
-      "total": 191,
+      "total": 194,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1721,7 +1721,10 @@
         "DOM-F-66DD749B",
         "DOM-F-6EBD3308",
         "domain_intelligence-design-intelligence-huggingfacebio-carbon-x-core-invariants",
-        "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants",
+        "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants",
+        "DOM-F-91AF718A",
+        "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants"
       ]
     },
     "G": {
@@ -2387,7 +2390,7 @@
       ]
     },
     "H": {
-      "total": 1143,
+      "total": 1145,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3531,7 +3534,9 @@
         "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-core-invariants",
         "DOM-H-A056FC3F",
         "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-learnings-core-invari",
-        "DOM-H-1489B840"
+        "DOM-H-1489B840",
+        "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria",
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings"
       ]
     },
     "I": {
@@ -17323,8 +17328,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "d2678d21b026ee6455e1c8cb170e0654b1b570a18584167b637b0a9b4f6aeda7",
-      "created_at": "2026-12-16T18:14:21.813Z"
+      "content_hash": "c8b78e7c94810ef150858ad7d150c0a3b5d053bbcb1faf5d04df19706fce8e83",
+      "created_at": "2026-12-17T01:22:32.852Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17773,8 +17778,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "cdce749910a55b73525a1eb3c67bf41a9587603c87e37e4c9128bd64e6fc9575",
-      "created_at": "2026-12-15T00:37:08.769Z"
+      "content_hash": "5d2983a22c041f2e571b1593bb776d2fd2dd2aceb6c9389f0ba83de47c9f4eb0",
+      "created_at": "2026-12-17T01:26:22.795Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -75844,6 +75849,84 @@
       "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
       "content_hash": "4f4488760dd453c3902f0ff2c56f5aee1d8cc6b0b6dd93bf99dde5de49a3200f",
       "created_at": "2026-12-17T00:16:18.810Z"
+    },
+    "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nativewind/nativewind Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativewind-nativewind-design-intelligence-nativewind-nativewind-core-invariants.md",
+      "repository": "nativewind/nativewind",
+      "content_hash": "85ced9375cfd64def24f3f37faf46f73280a2fec13693792d55d24b7d9459ae6",
+      "created_at": "2026-12-17T01:22:22.777Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: unsloth/Qwen3.8-Flash-Next-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-qwen3-8-flash-next-gguf-technical-construction-intelligence-unsloth-q.md",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "content_hash": "88f719b82104a5416857f84e9bb1374ce37c59d3450374909aac26fd2a97b7a0",
+      "created_at": "2026-12-17T01:25:42.283Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-unsloth-qwen3.8-flash-next-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-unsloth-qwen3-8-flash-next-gguf-learnings-technical-construction-intelligence.md",
+      "repository": "hf-unsloth-qwen3.8-flash-next-gguf-learnings",
+      "content_hash": "a078b0d5fd4cb9e162927567a3d710d53993ae757cc545ad1b7384998c383398",
+      "created_at": "2026-12-17T01:25:46.714Z"
+    },
+    "DOM-F-91AF718A": {
+      "record_id": "DOM-F-91AF718A",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "theme): declare default font families via @theme default",
+      "content": "When implementing operations in `src/__tests__/fonts.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nativewind/nativewind. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "6543d1622eaddd091b2ff2365f008287dccc50fc9ecaf8405260018840dd7685",
+      "summary": "Prevents defects observed in production commit `90fc768e`: theme): declare default font families via @theme default. Unvalidated execution p -> When implementing operations in `src/__tests__/fonts.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and ",
+      "provenance": {
+        "source_uri": "project://nativewind-nativewind/nativewind-nativewind-learnings.md",
+        "source_version": "90fc768e",
+        "observed_at": "2026-12-17T01:22:20.437Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nativewind-nativewind)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nativewind-nativewind"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T01:26:18.207Z"
+    },
+    "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nativewind-nativewind-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nativewind-nativewind-learnings-design-intelligence-nativewind-nativewind-learni.md",
+      "repository": "nativewind-nativewind-learnings",
+      "content_hash": "8e51b26c134631fcb296681692b23dda1c7aad41ad2761bd7fc457cee29a7bc6",
+      "created_at": "2026-12-17T01:26:19.380Z"
     }
   }
 }

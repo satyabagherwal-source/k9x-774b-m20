@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T01:09:04.983Z",
-  "total_cycles_completed": 18431,
-  "total_learnings_persisted": 18431,
-  "total_rules_promoted": 15704,
+  "last_updated": "2026-12-17T01:25:41.491Z",
+  "total_cycles_completed": 18434,
+  "total_learnings_persisted": 18434,
+  "total_rules_promoted": 15707,
   "history": [
-    {
-      "timestamp": "2026-12-16T08:51:11.072Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:51:15.843Z",
-      "repository": "Comfy-Org/Z-Image-Turbo",
-      "learningId": "learn-huggingface-comfy-org-z-image-turbo",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T09:09:42.650Z",
-      "repository": "kubeshark/kubeshark",
-      "learningId": "learn-github-kubeshark-kubeshark",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T09:09:47.901Z",
       "repository": "etcd-io/etcd",
@@ -1403,6 +1382,27 @@
       "repository": "t8y2/dbx",
       "learningId": "learn-github-t8y2-dbx",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:22:22.143Z",
+      "repository": "nativewind/nativewind",
+      "learningId": "learn-github-nativewind-nativewind",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:22:32.229Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:25:41.491Z",
+      "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
+      "promotedRulesCount": 2,
       "status": "PROMOTED"
     }
   ]

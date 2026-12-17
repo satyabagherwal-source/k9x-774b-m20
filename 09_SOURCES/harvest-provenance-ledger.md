@@ -19621,3 +19621,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-webai-official-twil-8b` | `https://huggingface.co/webAI-Official/TwIL-8B` | `hf-webai-o` | Multi-dimensional audit evidence | 2026-12-17T01:08:49.660Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `f6b9a921` | Multi-dimensional audit evidence | 2026-12-17T01:09:00.614Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `feab2354` | Multi-dimensional audit evidence | 2026-12-17T01:09:04.974Z |
+| `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `90fc768e` | Multi-dimensional audit evidence | 2026-12-17T01:22:22.136Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14b20729` | Multi-dimensional audit evidence | 2026-12-17T01:22:32.137Z |
+| `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-17T01:25:41.339Z |
+| `learn-dom-f-91af718a` | `project://nativewind-nativewind` | `90fc768e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md` | 2026-12-17T01:26:18.264Z |

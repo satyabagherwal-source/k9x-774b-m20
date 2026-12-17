@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "28be0267",
+    "sourceVersion": "14b20729",
     "license": "Apache-2.0",
-    "contentHash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
-    "lastHarvestedAt": "2026-12-16T22:41:02.225Z",
+    "contentHash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
+    "lastHarvestedAt": "2026-12-17T01:22:32.137Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4953,10 +4953,10 @@
     "repository": "nativewind/nativewind",
     "platform": "github",
     "sourceUrl": "https://github.com/nativewind/nativewind",
-    "sourceVersion": "e2446dc5",
+    "sourceVersion": "90fc768e",
     "license": "MIT",
-    "contentHash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
-    "lastHarvestedAt": "2026-12-06T22:35:51.721Z",
+    "contentHash": "cb08e2fb390545a0b18751038e2f70a948a64c41432b35373e41be8ad448c22d",
+    "lastHarvestedAt": "2026-12-17T01:22:22.136Z",
     "learningId": "learn-github-nativewind-nativewind"
   },
   "crossplane-crossplane": {
@@ -12075,8 +12075,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-flash-next-gguf",
     "license": "Open-Source",
-    "contentHash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
-    "lastHarvestedAt": "2026-12-08T21:36:09.455Z",
+    "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
+    "lastHarvestedAt": "2026-12-17T01:25:41.339Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf"
   },
   "hf-baidu-ernie-5.5-flash-base": {

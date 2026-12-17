@@ -19588,3 +19588,7 @@
 | `CYCLE-20261217-2FSL` | `2026-12-17T01:08:49.653Z` | `webAI-Official/TwIL-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-webai-official-twil-8b-learnings.md` | Yes (`c803b499...`) |
 | `CYCLE-20261217-2O8U` | `2026-12-17T01:09:00.606Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9678` | Yes (`72956ed5...`) |
 | `CYCLE-20261217-2RLY` | `2026-12-17T01:09:04.966Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14511` | Yes (`a569af16...`) |
+| `CYCLE-20261217-JUPE` | `2026-12-17T01:22:22.130Z` | `nativewind/nativewind` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14512` | Yes (`cb08e2fb...`) |
+| `CYCLE-20261217-K2F7` | `2026-12-17T01:22:32.131Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a679564c...`) |
+| `CYCLE-20261217-O4ES` | `2026-12-17T01:25:41.332Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 14513` | Yes (`b34af212...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T01:26:18.264Z` | `nativewind-nativewind` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-91AF718A` [Domain F] | Yes (`6543d162...`) |

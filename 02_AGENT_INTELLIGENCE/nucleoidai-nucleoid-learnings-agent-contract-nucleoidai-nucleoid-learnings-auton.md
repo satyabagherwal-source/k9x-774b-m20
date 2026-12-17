@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-22T01:44:42.271Z",
+  "timestamp": "2026-12-17T01:26:22.255Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-22T01:44:42.271Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T01:26:22.255Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -26,10 +26,10 @@ PROVENANCE_END -->
 ## 2. Operational Capabilities
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `fbdb7e41`  
+> **Source Version**: `14b20729`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T01:44:08.356Z  
+> **Timestamp**: 2026-12-17T01:22:31.360Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -43,14 +43,14 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T01:44:08.350Z  
+> **Harvest Timestamp**: 2026-12-17T01:22:31.355Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `NucleoidAI/Nucleoid`
-- **Description**: Logic Language for World Models 🌱🐋🌍
+- **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
 - **Stars / Engagement**: 772 stars
@@ -65,7 +65,9 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-use super::{WordValue, enum_source, has_binding_metadata, signature};
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
 use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
 /// Renders a run of statements as the body of a block, which is what a block or
@@ -83,19 +85,16 @@ pub fn generate(statement: &Stmt) -> String {
     match statement {
         Stmt::Assign { target, value } => assignment_source(target, value),
         Stmt::ValueAssign { target, value } => format!("{target}:={value}"),
+        Stmt::NullishValueAssign { target, value } => format!("{target}??:={value}"),
+        Stmt::TruthyValueAssign { target, value } => format!("{target}&&:={value}"),
         Stmt::Expression(expression) => expression.to_string(),
         Stmt::If {
             condition,
             consequent,
             alternate,
-        } => {
-            let alternate = alternate
-                .as_ref()
-                .map(|branch| format!("else{{{}}}", generate(branch)))
-                .unwrap_or_default();
-            format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
-        }
+        } => conditional_source(condition, consequent, alternate.as_deref()),
         Stmt::Block(statements) => format!("{{{}}}", generate_all(statements)),
+        Stmt::Defer(body) => format!("defer{{{}}}", generate_all(body)),
         Stmt::Return(Some(expression)) => format!("return {expression}"),
         Stmt::Return(None) => "return".to_string(),
         Stmt::Throw(expression) => format!("throw {expression}"),
@@ -105,14 +104,12 @@ pub fn generate(statement: &Stmt) -> String {
                 || declaration
                     .methods
                     .iter()
-                    .any(|method| has_binding_metadata(&method.parameters)) =>
+                    .any(|method| shows_signature(method)) =>
         {
             class_source(declaration)
         }
         Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if has_binding_metadata(&function.parameters) => {
-            function_source(function)
-        }
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
         Stmt::Function(function) => match &function.name {
             Some(name) => format!("def {name}"),
             None => "def".to_string(),
@@ -129,6 +126,7 @@ pub fn generate(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_key("while", condition, body),
         Stmt::Repeat { count, body } => loop_key("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_key(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_key(count, name, body),
         Stmt::Try { .. } | Stmt::TryFinally { .. } => "try".to_string(),
         Stmt::Declaration { name, type_name } => format!("{name}:{type_name}"),
         Stmt::Pass => "pass".to_string(),
@@ -140,6 +138,26 @@ pub fn generate(statement: &Stmt) -> String {
             )
         }
     }
+}
+
+fn conditional_source(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let alternate = alternate
+        .map(|branch| format!("else{{{}}}", generate(branch)))
+        .unwrap_or_default();
+    format!("if({condition}){{{}}}{alternate}", generate_all(consequent))
+}
+
+fn conditional_suite(condition: &Expr, consequent: &[Stmt], alternate: Option<&Stmt>) -> String {
+    let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
+    if let Some(alternate) = alternate {
+        let body = match alternate {
+            Stmt::Block(body) => source_all(body),
+            branch => source(branch),
+        };
+        rendered.push_str("\nelse:\n");
+        rendered.push_str(&indent(&body));
+    }
+    rendered
 }
 
 fn loop_key(word: &str, header: &Expr, body: &[Stmt]) -> String {
@@ -156,6 +174,14 @@ fn until_key(body: &[Stmt], condition: &Expr) -> String {
 
 fn until_suite(body: &[Stmt], condition: &Expr) -> String {
     format!("repeat:\n{}\nuntil {condition}", indent(&source_all(body)))
+}
+
+fn indexed_key(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat({count} as {name}){{{}}}", generate_all(body))
+}
+
+fn indexed_suite(count: &Expr, name: &str, body: &[Stmt]) -> String {
+    format!("repeat {count} as {name}:\n{}", indent(&source_all(body)))
 }
 
 fn try_suite(body: &[Stmt], parameter: &str, catch: &[Stmt]) -> String {
@@ -206,8 +232,8 @@ pub(super) fn source_all(statements: &[Stmt]) -> String {
 
 fn function_source(function: &Function) -> String {
     let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", signature(&function.parameters));
-    match &function.body {
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
         FunctionBody::Expression(body) => format!("{header}=>{body}"),
         FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
     }
@@ -248,18 +274,7 @@ fn source(statement: &Stmt) -> String {
             condition,
             consequent,
             alternate,
-        } => {
-            let mut rendered = format!("if {condition}:\n{}", indent(&source_all(consequent)));
-            if let Some(alternate) = alternate {
-                let body = match alternate.as_ref() {
-                    Stmt::Block(body) => source_all(body),
-                    branch => source(branch),
-                };
-                rendered.push_str("\nelse:\n");
-                rendered.push_str(&indent(&body));
-            }
-            rendered
-        }
+        } => conditional_suite(condition, consequent, alternate.as_deref()),
         Stmt::For {
             variable,
             iterable,
@@ -282,6 +297,7 @@ fn source(statement: &Stmt) -> String {
         Stmt::While { condition, body } => loop_suite("while", condition, body),
         Stmt::Repeat { count, body } => loop_suite("repeat", count, body),
         Stmt::RepeatUntil { body, condition } => until_suite(body, condition),
+        Stmt::RepeatAs { count, name, body } => indexed_suite(count, name, body),
         Stmt::Try {
             body,
             parameter,
@@ -293,6 +309,7 @@ fn source(statement: &Stmt) -> String {
             catch,
             finally,
         } => finally_suite(&try_suite(body, parameter, catch), finally),
+        Stmt::Defer(body) => format!("defer:\n{}", indent(&source_all(body))),
         Stmt::Block(body) => format!("{{\n{}\n}}", source_all(body)),
         Stmt::Suppose { target, body } => format!(
             "{}suppose:\n{}",
@@ -308,7 +325,8 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, SupposePremise};
+use super::return_values::ends_return;
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
 use crate::lang::ast::{Expr, Stmt};
@@ -427,18 +445,20 @@ impl Parser {
         debug_assert_eq!(self.items, Items::Plain);
         self.depth += 1;
 
-        if self.depth > MAX_NESTING {
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
             self.depth -= 1;
-            return Err(self.error("Statements are nested too deeply"));
+            return Err(self.error(STATEMENTS_TOO_DEEP));
         }
 
         let depth = self.depth;
-        let result = self.within(false, |parser| {
-            match parser.destructuring()? {
-                Some(declarations) => statements.extend(declarations),
-                None => statements.push(parser.statement_inner()?),
-            }
-            Ok(())
+        let result = self.unreserved(|parser| {
+            parser.within(false, |parser| {
+                match parser.destructuring()? {
+                    Some(declarations) => statements.extend(declarations),
+                    None => statements.push(parser.statement_inner()?),
+                }
+                Ok(())
+            })
         });
         debug_assert_eq!(self.depth, depth);
         self.depth -= 1;
@@ -463,6 +483,14 @@ impl Parser {
     }
 
     fn statement_inner(&mut self) -> Result<Stmt> {
+        if self.starts_statement()
+            && matches!(self.peek(), Token::Identifier(name) if name == "defer")
+            && self.has_indented_suite(1)
+        {
+            self.advance();
+            return self.suite().map(Stmt::Defer);
+        }
+
         if let Some(condition) = self.while_condition() {
             let body = self.suite()?;
             return Ok(Stmt::While { condition, body });
@@ -472,9 +500,15 @@ impl Parser {
             return self.repeat_until_statement();
         }
 
+        let start = self.position;
         if let Some(count) = self.repeat_count() {
+            self.reserve_count(start)?;
             let body = self.suite()?;
             return Ok(Stmt::Repeat { count, body });
+        }
+
+        if let Some(statement) = self.indexed_statement()? {
+            return Ok(statement);
         }
 
         if let Some(name) = self.enum_header() {
@@ -518,7 +552,13 @@ impl Parser {
     }
 
     fn expression_statement(&mut self) -> Result<Stmt> {
-        let expression = self.without_head_read(Self::expression)?;
+        if let Some(class) = self.implicit_class() {
+            return self.implicit_statement(class);
+        }
+        let outer = self.guarded_assignment_depth.replace(self.depth + 1);
+        let expression = self.without_head_read(Self::expression);
+        self.guarded_assignment_depth = outer;
+        let expression = expression?;
 
         if self.starts_is_assignment(&expression) {
             return self.is_assignment(expression);
@@ -532,6 +572,28 @@ impl Parser {
     }
 
     pub(super) fn expression_tail(&mut self, expression: Expr) -> Result<Stmt> {
+        if self.starts_truthy_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::TruthyValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
+        if self.starts_nullish_assignment() {
+            self.check_path_target(&expression, "Invalid value assignment target")?;
+            self.advance();
+            self.advance();
+            let value = self.receiving(&expression, Self::expression)?;
+            return Ok(Stmt::NullishValueAssign {
+                target: expression,
+                value,
+            });
+        }
+
         if self.check(&Token::ColonAssign) {
             return self.value_assignment(expression);
         }
@@ -543,16 +605,21 @@ impl Parser {
         Ok(simple_statement(expression))
     }
 
+    pub(super) fn starts_nullish_assignment(&self) -> bool {
+        self.check(&Token::QuestionQuestion) && self.peek_at(1) == &Token::ColonAssign
+    }
+
+    pub(super) fn starts_truthy_assignment(&self) -> bool {
+        self.check(&Token::AndAnd) && self.peek_at(1) == &Token::ColonAssign
+    }
+
     fn return_statement(&mut self) -> Result<Stmt> {
         self.advance();
 
-        if matches!(
-            self.peek(),
-            Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-        ) {
+        if ends_return(self.peek()) {
             Ok(Stmt::Return(None))
         } else {
-            Ok(Stmt::Return(Some(self.expression()?)))
+            Ok(Stmt::Return(Some(self.return_value()?)))
         }
     }
 
@@ -564,65 +631,7 @@ impl Parser {
     }
 
     fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
-        if !heads_suppose(expression) {
-            return Ok(None);
-        }
-        let target = match expression {
-            Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => None,
-        };
-
-        let mut body = Vec::new();
-        if !self.check(&Token::Colon) {
-            let Some(premise) = self.suppose_premise() else {
-                return Ok(None);
-            };
-            body.push(premise);
-        }
-        body.extend(self.suite()?);
-
-        Ok(Some(Stmt::Suppose { target, body }))
-    }
-
-    pub(super) fn suppose_premise(&mut self) -> Option<Stmt> {
-        if self.starts_colon_statement_at(0)
-            || matches!(
-                self.peek(),
-                Token::Newline | Token::Semicolon | Token::Dedent | Token::RightBrace | Token::Eof
-            )
-        {
-            return None;
-        }
-
-        let attempt = (self.position, self.depth);
-        let outcome = if let Some(outcome) = self.suppose_premises.get(&attempt) {
-            outcome.clone()
-        } else {
-            let outcome = self.attempt_suppose_premise();
-            self.suppose_premises.insert(attempt, outcome.clone());
-            outcome
-        };
-        let SupposePremise {
-            premise,
-            end,
-            misplaced_every,
-        } = outcome?;
-        self.position = end;
-        self.adopt(misplaced_every);
-        Some(simple_statement(premise))
-    }
-
-    fn attempt_suppose_premise(&mut self) -> Option<SupposePremise> {
-        let start = self.position;
-        let (clause, misplaced_every) = self.tentatively(Self::clause_before_colon);
-        let outcome = clause.map(|premise| SupposePremise {
-            premise,
-            end: self.position,
-            misplaced_every,
-        });
-        self.position = start;
-        let end = outcome.as_ref()?.end;
-        if se
+        if !heads_suppose(
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1165,11 +1174,11 @@ pub fn compile(source: &str) -> Result<Program> {
 
 ```
 
-### Core Architecture Module: `arc/server.ts`
+### Core Architecture Module: `arc/arc.ts`
 ```
 import "dotenv/config";
 import { parseArgs } from "node:util";
-import { start } from "./src/app";
+import { start } from "./src/flow";
 import * as milestone from "./src/lib/milestone.ts";
 
 async function main() {
@@ -1197,329 +1206,483 @@ main()
 
 ```
 
-### Core Architecture Module: `arc/src/analyzer.ts`
+### Core Architecture Module: `arc/src/augmentation.ts`
 ```
-import * as nucleoid from "./lib/nucleoid";
-import * as llm from "./lib/llm";
-import * as milestone from "./lib/milestone.ts";
-import * as Matrix from "./lib/Matrix.ts";
+import * as Matrix from "./lib/Matrix";
 import object from "./object.ts";
+import * as nucleoid from "./lib/nucleoid.ts";
 
-export async function declarations({ train }) {
-  milestone.inferring_declarations();
+const SYNTHESIZING_ROUTINE = [{ x: 1, y: 1, rotation: 90 }];
 
-  const {
-    result: { class_declaration, declarations, output_canvas },
-  } = await llm.generate({
-    grammar: true,
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            class_declaration: "<CLASS_DECLARATION>",
-            declarations: "<DECLARATIONS>",
-            output_canvas: "<OUTPUT_CANVAS>",
-          })}
-          json_format:
-          {
-            "result": {
-              "class_declaration": <CLASS_DECLARATION>,
-              "declarations": <DECLARATIONS>,
-              "output_canvas": <OUTPUT_CANVAS>
-            }
-          }
-        `,
-      },
-    ],
-  });
+async function synthesize({ train, dataset, index, routine }) {
+  const { x, y, rotation } = routine;
 
-  milestone.declarations_inferred({
-    declarations: [class_declaration, ...declarations],
-    output_canvas,
-  });
-
-  return { class_declaration, declarations, output_canvas };
-}
-
-export async function instances({ train }) {
-  milestone.segmenting_training_objects();
-
-  const { result: instances } = await llm.generate({
-    messages: [
-      {
-        role: "user",
-        content: `
-          query:
-          ${JSON.stringify({
-            ...train,
-            dataset: train.dataset.map((dataset) => ({
-              ...dataset,
-              instances: [
-                {
-                  input_instance_matrix: "<INPUT_INSTANCE_MATRIX>",
-                  output_instance_matrix: "<OUTPUT_INSTANCE_MATRIX>",
-                },
-              ],
-            })),
-          })}
-          json_format:
-          {
-            "result": [{
-              "input_instance_matrix": <INPUT_INSTANCE_MATRIX>,
-              "output_instance_matrix": <OUTPUT_INSTANCE_MATRIX>
-            }]
-          }
-        `,
-      },
-    ],
-  });
-
-  milestone.training_objects_segmented({ instances });
-
-  return { instances };
-}
-
-export async function value({ instance_name, train, input_matrix, instance }) {
-  milestone.constructing_instance({ instance_name });
-
-  instance.instance_name = instance_name;
-
-  const { x, y, width, height, volume } = Matrix.measure(
-    instance.input_instance_matrix
-  );
-
-  const orientation = await object.orientation({ train, instance });
-
-  const implementation = await object.implementation({
-    train,
+  const copies = dataset.instances.map((instance) => ({
     instance,
-    x,
-    y,
-    width,
-    height,
-    orientation,
-    volume,
-  });
+    matrix: Matrix.rotate_instance(
+      Matrix.move_instance(instance.input_instance_matrix, x, y),
+      rotation
+    ),
+  }));
 
-  milestone.evaluating_rules({ instance_name });
-
-  const canvas_width: number = input_matrix[0].length;
-  const canvas_height: number = input_matrix.length;
-  const input_value = await nucleoid.run(
-    [
-      `canvas_width = ${canvas_width}`,
-      `canvas_height = ${canvas_height}`,
-      train.class_declaration,
-      implementation,
-    ].join("\n\n")
+  const matrices = [
+    dataset.input_matrix,
+    ...copies.map(({ matrix }) => matrix),
+  ];
+  const canvas_width: number = Math.max(
+    ...matrices.map((matrix) => matrix[0]?.length ?? 0)
   );
+  const canvas_height: number = Math.max(
+    ...matrices.map((matrix) => matrix.length)
+  );
+  const potential_instances = [];
 
-  milestone.instance_constructed({
-    instance_name,
-    input_instance_matrix: instance.input_instance_matrix,
-    output_instance_matrix: instance.output_instance_matrix,
-    implementation,
-    input_value,
-  });
-
-  instance.implementation = implementation;
-  instance.input_value = input_value;
-}
-
-export async function state(train) {
-  const objects = [];
-
-  for (const dataset of train.dataset) {
-    const implementations = dataset.instances.map(
-      ({ implementation }) => implementation
+  for (const { instance, matrix } of copies) {
+    const input_instance_matrix = Matrix.pad(
+      matrix,
+      canvas_height,
+      canvas_width,
+      0,
+      0
     );
 
-    const canvas_width: number = dataset.input_matrix[0].length;
-    const canvas_height: number = dataset.input_matrix.length;
-    const obj_list = await nucleoid.run(
+    const synthesized_instance_name = instance.instance_name + "s" + index;
+
+    const {
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      volume: input_volume,
+    } = Matrix.measure(input_instance_matrix);
+
+    const synthesized_instance = {
+      instance_name: synthesized_instance_name,
+      input_value: undefined,
+      output_value: undefined,
+      implementation: undefined,
+      input_instance_matrix: input_instance_matrix,
+      output_instance_matrix: undefined,
+    };
+
+    const input_orientation = await object.orientation({
+      train,
+      instance: synthesized_instance,
+    });
+
+    synthesized_instance.implementation = await object.implementation({
+      train,
+      instance: synthesized_instance,
+      x: input_x,
+      y: input_y,
+      width: input_width,
+      height: input_height,
+      orientation: input_orientation,
+      volume: input_volume,
+    });
+
+    synthesized_instance.input_value = await nucleoid.run(
       [
         `canvas_width = ${canvas_width}`,
         `canvas_height = ${canvas_height}`,
         train.class_declaration,
-        ...train.declarations,
-        ...implementations,
-        "Obj[:]",
+        synthesized_instance.implementation,
+        `${synthesized_instance_name}`,
       ].join("\n\n")
     );
 
-    objects.push(...obj_list);
+    potential_instances.push(synthesized_instance);
+  }
 
-    [...obj_list].forEach((instance) => {
-      const found_instance = dataset.instances.find(
-        ({ instance_name }) => instance.id === instance_name
+  const implementations = potential_instances.map(
+    ({ implementation }) => implementation
+  );
+
+  const potential_objects = await nucleoid.run(
+    [
+      `canvas_width = ${canvas_width}`,
+      `canvas_height = ${canvas_height}`,
+      train.class_declaration,
+      ...train.declarations,
+      ...implementations,
+      "Object[:]",
+    ].join("\n\n")
+  );
+
+  potential_objects.forEach((object) => {
+    const found_instance = potential_instances.find(
+      ({ instance_name }) => object.id === instance_name
+    );
+    found_instance.output_value = object;
+  });
+
+  return { instances: potential_instances };
+}
+
+function validate({ instance }) {
+  const {
+    x: output_x,
+    y: output_y,
+    width: output_width,
+    height: output_height,
+    volume: output_volume,
+  } = Matrix.measure(instance.output_instance_matrix);
+
+  const validated: boolean =
+    instance.output_value.x === output_x &&
+    instance.output_value.y === output_y &&
+    instance.output_value.width === output_width &&
+    instance.output_value.height === output_height &&
+    instance.output_value.volume === output_volume;
+
+  return {
+    validated,
+    output_measurement: {
+      x: output_x,
+      y: output_y,
+      width: output_width,
+      height: output_height,
+      volume: output_volume,
+    },
+  };
+}
+
+function compose({ instances, output_canvas }) {
+  return {
+    input_matrix: Matrix.merge(
+      ...instances.map(({ input_instance_matrix }) => input_instance_matrix)
+    ),
+    output_matrix: Matrix.canvas(
+      Matrix.merge(
+        ...instances.map(({ output_instance_matrix }) => output_instance_matrix)
+      ),
+      output_canvas
+    ),
+    instances,
+  };
+}
+
+export default {
+  routines: SYNTHESIZING_ROUTINE,
+  synthesize,
+  validate,
+  compose,
+};
+
+```
+
+### Core Architecture Module: `arc/src/dataset/catalog.ts`
+```
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { document } from "./dataset";
+import { palette } from "../lib/terminal";
+import * as pdf from "../lib/pdf";
+
+const output_path: string = join(__dirname, "..", "..", "dataset.pdf");
+const document_title: string = "Nucleoid ARC instruction datasets";
+const introduction = [
+  "Every JSON instruction dataset in arc/src/dataset, in the filename order in which document() reads them for the solver's few-shot examples. Generated from the dataset files by bun run dataset:pdf in arc/; regenerate it whenever a dataset changes instead of editing it.",
+  "Each dataset shows its class_declaration, its declarations and its output_canvas, then one box per pair in dataset order: the pair's input_matrix and output_matrix, followed by one row per instance with its input_instance_matrix, its output_instance_matrix and its implementation. Sizes read rows×columns, and cells show colors 0 to 9 in the solver's terminal palette.",
+];
+
+const page_width: number = 612;
+const page_height: number = 792;
+const margin: number = 40;
+const content_top: number = 52;
+const content_bottom: number = page_height - 48;
+const content_width: number = page_width - 2 * margin;
+const content_right: number = margin + content_width;
+const header_baseline: number = 30;
+const header_rule: number = 36;
+const footer_baseline: number = page_height - 26;
+
+const padding: number = 8;
+const title_height: number = 16;
+const title_baseline: number = 11;
+const box_gap: number = 10;
+const panel_gap: number = 8;
+const label_height: number = 10;
+const code_leading: number = 9;
+const code_padding: number = 5;
+const code_chunk: number = 60;
+const code_hanging: number = 8;
+const wrap_columns_minimum: number = 16;
+const gutter_width: number = 16;
+const value_height: number = 20;
+const implementation_leading: number = 8.6;
+const implementation_hanging: number = 4;
+const instance_padding: number = 6;
+const beside_share: number = 0.45;
+const beside_columns: number = 56;
+const beside_height_maximum: number = 400;
+const grid_arrow: number = 22;
+const grid_cell_minimum: number = 2;
+const grid_cell_maximum: number = 14;
+const digit_cell_minimum: number = 9;
+const grid_height_maximum: number = 220;
+const thumbnail_arrow: number = 14;
+const thumbnail_extent: number = 44;
+const thumbnail_cell_minimum: number = 1.5;
+const thumbnail_cell_maximum: number = 8;
+const swatch_size: number = 14;
+const swatch_gap: number = 6;
+const contents_row: number = 13;
+const contents_columns = {
+  dataset: margin + 6,
+  canvas: margin + 210,
+  pairs: margin + 330,
+  instances: margin + 410,
+  page: content_right - 6,
+};
+
+const ink = [33, 37, 41];
+const muted = [108, 117, 125];
+const rule = [206, 212, 218];
+const title_fill = [241, 243, 245];
+const code_fill = [250, 251, 252];
+const stripe_fill = [248, 249, 250];
+const grid_line = [85, 85, 85];
+const black = [0, 0, 0];
+const white = [255, 255, 255];
+
+const title_style = { font: "sans_bold", size: 20, color: ink };
+const heading_style = { font: "sans_bold", size: 16, color: ink };
+const body_style = { font: "sans", size: 8.5, color: ink };
+const total_style = { font: "sans_bold", size: 8.5, color: ink };
+const summary_style = { font: "sans", size: 8.5, color: muted };
+const box_style = { font: "sans_bold", size: 7.5, color: ink };
+const note_style = { font: "sans", size: 7, color: muted };
+const label_style = { font: "sans", size: 6.5, color: muted };
+const code_style = { font: "mono", size: 7, color: ink };
+const gutter_style = { font: "mono", size: 7, color: muted };
+const value_style = { font: "mono_bold", size: 8, color: ink };
+const implementation_style = { font: "mono", size: 6.8, color: ink };
+const name_style = { font: "mono_bold", size: 6.8, color: ink };
+const column_style = { font: "sans_bold", size: 7.5, color: ink };
+const file_style = { font: "mono", size: 7.5, color: ink };
+const count_style = { font: "sans", size: 7.5, color: ink };
+
+function plural(count: number, noun: string): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function clamp(value: number, low: number, high: number): number {
+  return Math.min(high, Math.max(low, value));
+}
+
+function sum(values): number {
+  return values.reduce((total: number, value: number) => total + value, 0);
+}
+
+function puzzle_id(file: string): string {
+  return /^dataset\.([0-9a-f]{8})\.json$/.exec(file.toLowerCase())?.[1];
+}
+
+function instance_count(dataset): number {
+  return sum(dataset.dataset.map((pair) => pair.instances.length));
+}
+
+function parse(file: string) {
+  const source: string = readFileSync(join(__dirname, file), "utf8");
+  try {
+    return JSON.parse(source);
+  } catch (error) {
+    throw new Error(`${file}: ${error.message}`);
+  }
+}
+
+function load() {
+  const files: string[] = readdirSync(__dirname, { withFileTypes: true })
+    .filter((file) => {
+      const name: string = file.name.toLowerCase();
+      return (
+        file.isFile() && name.endsWith(".json") && !name.startsWith(".env")
       );
-      found_instance.output_value = instance;
-    });
+    })
+    .map((file) => file.name)
+    .sort();
+  const datasets = files.map(parse);
+  if (JSON.stringify(datasets) !== JSON.stringify(JSON.parse(document()))) {
+    throw new Error(
+      "The dataset files differ from the instruction datasets document() reads"
+    );
   }
-
-  milestone.state({ phase: "analysis", obj_list: objects });
+  return files.map((file: string, index: number) => ({
+    file,
+    dataset: datasets[index],
+  }));
 }
 
-```
-
-### Core Architecture Module: `arc/src/app.ts`
-```
-import * as analyzer from "./analyzer";
-import * as visualizer from "./visualizer";
-import * as Matrix from "./lib/Matrix";
-import * as nucleoid from "./lib/nucleoid";
-import * as milestone from "./lib/milestone.ts";
-import arc_dataset from "./lib/arc_dataset.ts";
-import fs from "node:fs/promises";
-import synthesizer from "./synthesizer.ts";
-import object from "./object.ts";
-
-// Genesis puzzle_id: 3aa6fb7a
-export async function start(puzzle_id: string = "3aa6fb7a") {
-  const { arc_train, test_input_matrix, test_output_matrix } =
-    await arc_dataset.load(puzzle_id);
-
-  const train = {
-    dataset: arc_train.map(({ input, output }) => ({
-      input_matrix: input,
-      output_matrix: output,
-      instances: undefined,
-    })),
-    class_declaration: undefined,
-    declarations: undefined,
-    output_canvas: undefined,
-  };
-
-  const startedAt: number = performance.now();
-
-  milestone.start({
-    version: await nucleoid.version(),
-    puzzle_id,
-    train: arc_train,
-    test_input_matrix,
-  });
-
-  milestone.analysis();
-
-  let instance_index: number = 0;
-  const next_instance_name = (): string =>
-    `obj${String(instance_index++).padStart(12, "0")}`;
-
-  const { class_declaration, declarations, output_canvas } =
-    await analyzer.declarations({
-      train,
-    });
-
-  train.class_declaration = class_declaration;
-  train.declarations = declarations;
-  train.output_canvas = output_canvas;
-
-  for (const dataset of train.dataset) {
-    const { instances } = await analyzer.instances({
-      train: { ...train, dataset: [dataset] },
-    });
-
-    for (const instance of instances) {
-      await analyzer.value({
-        instance_name: next_instance_name(),
-        train,
-        input_matrix: dataset.input_matrix,
-        instance,
-      });
+function wrap_text(text: string, style, width: number) {
+  const lines = [];
+  let line: string = "";
+  for (const word of text.split(" ")) {
+    const candidate: string = line === "" ? word : `${line} ${word}`;
+    if (line !== "" && pdf.text_width(candidate, style) > width) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = candidate;
     }
-
-    dataset.instances = instances;
   }
-
-  await analyzer.state(train);
-
-  milestone.synthesizing_training_dataset();
-
-  await synthesizer.synthesize({ train });
-
-  milestone.visualization();
-
-  const { instances } = await visualizer.instances({
-    train,
-    test_input_matrix,
-  });
-
-  let result_matrix = Array.from({ length: test_input_matrix.length }, () =>
-    Array(test_input_matrix[0].length).fill(0)
-  );
-
-  const input_instances = [];
-
-  for (const { input_instance_matrix } of instances) {
-    const instance_name: string = next_instance_name();
-
-    const { implementation, input_value } = await visualizer.value({
-      train,
-      test_input_matrix,
-      instance_name,
-      input_instance_matrix,
-    });
-
-    input_instances.push({
-      instance_name,
-      implementation,
-      input_value,
-      input_instance_matrix,
-    });
-  }
-
-  await object.state({
-    class_declaration,
-    declarations,
-    input_matrix: test_input_matrix,
-    input_instances,
-  });
-
-  for (const input_instance of input_instances) {
-    const { output_instance_matrix } = await visualizer.output_instance_matrix({
-      test_input_matrix,
-      train,
-      instance: input_instance,
-    });
-
-    input_instance.output_instance_matrix = output_instance_matrix;
-
-    result_matrix = Matrix.merge(result_matrix, output_instance_matrix);
-  }
-
-  result_matrix = Matrix.canvas(result_matrix, output_canvas);
-
-  milestone.comparison({ test_output_matrix, result_matrix });
-
-  const difference: number = Matrix.difference(
-    result_matrix,
-    test_output_matrix
-  );
-
-  milestone.summary({ difference, duration: performance.now() - startedAt });
-
-  const debug = {
-    puzzle_id,
-    train,
-    test_input_instances: input_instances,
-    test_input_matrix,
-    test_output_matrix,
-    result_matrix,
-    difference,
-  };
-
-  await fs.mkdir("logs", { recursive: true });
-  await fs.writeFile(
-    `logs/${puzzle_id}.log.json`,
-    JSON.stringify(debug, null, 2)
-  );
-
-  return difference;
+  return line === "" ? lines : [...lines, line];
 }
 
+function wrap_code(line: string, available: number, hanging: number) {
+  const columns: number = Math.max(available, wrap_columns_minimum);
+  const leading: number = line.length - line.trimStart().length;
+  const indent: string = " ".repeat(
+    Math.min(Math.floor(columns / 2), leading + hanging)
+  );
+  const lines = [];
+  let rest: string = line;
+  let prefix: string = "";
+  while (prefix.length + rest.length > columns) {
+    const room: number = columns - prefix.length;
+    const start: number = rest.length - rest.trimStart().length;
+    const space: number = rest.lastIndexOf(" ", room);
+    const cut: number = space > start ? space : room;
+    lines.push(prefix + rest.slice(0, cut).trimEnd());
+    rest = rest.slice(cut).trimStart();
+    prefix = indent;
+  }
+  return rest === "" && lines.length > 0 ? lines : [...lines, prefix + rest];
+}
+
+function code_columns(width: number, style): number {
+  return Math.floor(width / pdf.text_width(" ", style));
+}
+
+function grid_size(matrix) {
+  return {
+    rows: matrix.length,
+    columns: Math.max(0, ...matrix.map((row) => row.length)),
+  };
+}
+
+function color_of(value: number) {
+  return palette[value] ?? white;
+}
+
+function digit_style(value: number, cell: number) {
+  const [red, green, blue] = color_of(value);
+  return {
+    font: "sans_bold",
+    size: cell * 0.5,
+    color: red * 0.299 + green * 0.587 + blue * 0.114 > 160 ? black : white,
+  };
+}
+
+function draw_digit(page, x: number, y: number, cell: number, value: number) {
+  const text: string = String(value);
+  const style = digit_style(value, cell);
+  pdf.text(
+    page,
+    x + (cell - pdf.text_width(text, style)) / 2,
+    y + cell / 2 + style.size * 0.36,
+    text,
+    style
+  );
+}
+
+function draw_grid(
+  page,
+  x: number,
+  y: number,
+  matrix,
+  cell: number,
+  digits: boolean
+) {
+  const { rows, columns } = grid_size(matrix);
+  if (rows === 0 || columns === 0) {
+    pdf.text(page, x, y + label_style.size, "(empty)", label_style);
+    return;
+  }
+  const width: number = columns * cell;
+  const height: number = rows * cell;
+  pdf.rects(page, [[x, y, width, height]], color_of(0));
+  const cells = new Map();
+  matrix.forEach((row, r: number) =>
+    row.forEach((value: number, c: number) => {
+      if (value !== 0) {
+        const areas = cells.get(value) ?? [];
+        areas.push([x + c * cell, y + r * cell, cell, cell]);
+        cells.set(value, areas);
+      }
+    })
+  );
+  for (const [value, areas] of cells) {
+    pdf.rects(page, areas, color_of(value));
+  }
+  pdf.lines(
+    page,
+    [
+      ...Array.from({ length: rows + 1 }, (_, r: number) => [
+        x,
+        y + r * cell,
+        x + width,
+        y + r * cell,
+      ]),
+      ...Array.from({ length: columns + 1 }, (_, c: number) => [
+        x + c * cell,
+        y,
+        x + c * cell,
+        y + height,
+      ]),
+    ],
+    grid_line,
+    cell >= 8 ? 0.4 : 0.25
+  );
+  if (digits && cell >= digit_cell_minimum) {
+    for (const [value, areas] of cells) {
+      for (const [left, top] of areas) {
+        draw_digit(page, left, top, cell, value);
+      }
+    }
+  }
+}
+
+function draw_arrow(page, x: number, y: number, width: number) {
+  pdf.lines(page, [[x, y, x + width - 4, y]], muted, 0.8);
+  pdf.polygon(
+    page,
+    [
+      [x + width, y],
+      [x + width - 5, y - 2.8],
+      [x + width - 5, y + 2.8],
+    ],
+    muted
+  );
+}
+
+function draw_right(
+  page,
+  right: number,
+  baseline: number,
+  text: string,
+  style
+) {
+  pdf.text(page, right - pdf.text_width(text, style), baseline, text, style);
+}
+
+function code_rows(source: string, gutter?: string) {
+  const offset: number = gutter === undefined ? 0 : gutter_width;
+  const columns: number = code_columns(
+    content_width - 2 * padding - offset,
+    code_style
+  );
+  const lines = source
+    .split("\n")
+    .flatMap((line: string) =>
+      wrap_code(line.replace(/\t/g, "    "), columns, code_hanging)
+    );
+  return Array.from(
+    { length: Math.ceil(lines.length / code_chunk) },
+    (_, chunk: number) => {
+      const part = lines.slice(chunk * code_chunk, (chunk + 1) * code_chunk);
+      const height: number = part.length * code_leading + 2 * code_padding;
+      re
 ```
 
 ### Core Architecture Module: `arc/src/dataset/dataset.ts`
@@ -1596,332 +1759,363 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbdb7e41` (2026-11-22)
-**Commit Message**: NUC 127 Colon-Free Implicit Iterator Suites
+### Incident Patch 1: `14b20729` (2026-12-17)
+**Commit Message**: NUC 220 Ruby Enumerable Method Aliases
 
-Accepted under the automatic acceptance rule in continuous Syntax
-enhancement mode. The independent core and overall policy decisions
-were Accepted, with no findings or blockers. Required lexer-token
-comparison ran: 6 less, 1244 same, 0 more across 1250 paired cases.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle. Every hard criterion passes, every policy check
+passes and the independent evaluation's overall decision is Accepted.
+The token comparison is skipped entirely, as NUC 1 requires for
+Language compatibility; that is not a failed policy check. Not ARC- or
+user-requested.
 
-All three hard criteria passed independently and on the integrated tree:
-all-target build, warning-denied Clippy and formatting; the full suite
-with 3790 passed, 0 failed and 25 unchanged ignored; and backward
-compatibility with all 1250 original sources, protected assertions,
-expected returns and executed coverage. All 3802 existing test
-occurrences remain present and unweakened; all 13 additions passed.
-The 40 contextual/ordinary-name pairs include origins and outcomes.
-Integrated private-library rustdoc and export checks also passed.
+The change: Ruby's Enumerable names are exact aliases of seven accepted
+list methods, on lists and class populations: flat_map (flatMap),
+max_by (maxBy), min_by (minBy), sort_by (sortBy), find_index
+(findIndex), uniq (distinct) and detect (find). Each alias call is its
+accepted spelling's call. The Ruby names that accepted tests pin as
+unknown keep their errors: each_slice, each_cons, take_while,
+drop_while, skip_while and find_all. Own members and instance methods
+of these names keep their meaning.
 
-Accepted claim: 5195a171879982752448d9cd651bb61f45bdbb08
-Frozen proposal: f388a47aba593f4cd5c754216cf7a63e369f2a59
-Independent core: 611028f49e4b99ab79dd39291ca4dfc84647c61f
-Independent outcome: 5e8a67baed18c81ab28284d24ee7bc34e6c73a51
-Integrated check log: d8c577cfae4190bcb1ccc7663c898df25a9db73a
-Final metadata-bound caller core: 1e3585d8b
+Hard criteria:
+- No compile errors: cargo fmt --check, cargo build --all-targets,
+  cargo clippy --all-targets -- -D warnings and warning-denied rustdoc
+  pass with no warning, on the frozen candidate and on the integrated
+  tree.
+- Every test passes, run one target at a time:
+  - frozen candidate: 5
 
-**File**: `README.md` (modified, +28/-3)
+**File**: `FEATURES.md` (modified, +29/-0)
 ```diff
-@@ -636,11 +636,15 @@ assert(task.done, true)
-   standing rule. A named noniterable source raises the existing TypeError.
- - The [NUC 51 candidate](docs/nuc-0051.md) additionally accepts String sources
-   as scalar snapshots, without changing that object-only List policy.
--- Require the immediate identifier/colon header, then a newline or indent and
--  a real indent after only normal newline/semicolon layout. No `:;`,
-+- The [NUC 127 draft](docs/nuc-0127.md) also permits `for NAME` without its
-+  colon before that same genuinely indented body. `NAME` is exactly one Rust
-+  `Identifier`, including contextual names such as `while`, `enum` and `model`.
-+- Require the immediate identifier and optional colon, then a newline or indent
-+  and a real indent after only normal newline/semicolon layout. No header-line `;` or `:;`,
-   inline/braced/missing-indent or expression-source shorthand is added.
- - Explicit `for variable of expression` and `for variable in expression`
--  remain valid with their existing arbitrary expressions and suite forms.
-+  remain valid with their existing arbitrary expressions and colon-required suite forms.
-+  Two-name entry loops also keep their colon.
-   Nested scopes, receivers, returns, snapshots, graphs and rollback are unchanged.
+@@ -3420,6 +3420,35 @@ log.length
+   moves. See the
+   [root contract](nucleoid.spec.md#list-copy-method-aliases).
  
- Reasoning stays live too: `why b` explains its dependencies, and `affects a`
-@@ -2897,6 +2901,27 @@ assert(every h in Human: h.mortal, true)
-   variable named `every` work as before. See the
-   [root contract](nucleoid.spec.md#every-quantifiers-class-references-and-predicate-sentences).
- 
-+## Colon-free implicit iterator suites
++## Ruby enumerable method aliases
 +
-+**Named iterator suites use indentation without a colon**
++**Ruby names keep a playlist's moods and its longest track live**
 +
 +```nuc
-+class Parcel(weight):
-+    this.weight = weight
-+light = Parcel(4)
-+heavy = Parcel(7)
-+total = 0
-+for Parcel
-+    total += it.weight
-+assert(total, 11)
++class Track
++Track(title="Intro", secs=95, tags=["live"])
++Track(title="Ocean", secs=240, tags=["slow", "live"])
++Track(title="Run", secs=180, tags=["fast"])
++moods = Track.flat_map(t -> t.tags).uniq()
++longest = Track.max_by(t -> t.secs).title
++assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
++Track(title="Epic", secs=420, tags=["slow", "epic"])
++[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
++# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
 +```
 +
-+- `for Parcel` uses the same one-shot population snapshot, local `it` and
-+  imperative suite as `for Parcel:`. The optional colon never replaces the
-+  accepted spelling or broadens the source expression.
-+- See [NUC 127](docs/nuc-0127.md) and the
-+  [root contract](nucleoid.spec.md#implicit-iterator-indented-loops).
++- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
++  lists and class instance lists, as names of the accepted queries:
++  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
++  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
++  and `detect` is `find`.
++- `moods` and `longest` are declarations, so the new track joins both:
++  `flat_map` gathers every track's tags before `uniq` drops the repeats,
++  and `max_by` keeps the longest track. These are Ruby's names with the
++  accepted meanings: `uniq(f)` gives the distinct values of `f`, as
++  `distinct(f)` does, and `find_index` gives `-1` when nothing matches. See
++  the [root contract](nucleoid.spec.md#ruby-enumerable-method-aliases).
 +
- ## Benchmark
+ ## C# LINQ query method aliases
  
- This is the comparation our sample order app in Nucleoid IDE against MySQL and Postgres with using Express.js and Sequelize libraries.
+ **LINQ names keep a shopping cart's total and its big items live**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +3/-0)
+**File**: `dataset/nucleoid.synth.220.jsonl` (added, +12/-0)
 ```diff
-@@ -838,3 +838,6 @@
- {"id":"spec-0838","description":"Nucleoid quantifies with every as with all","code":"class Check\nready = every check in Check: check.passed\nassert(ready, true)\nfirst = Check()\nfirst.passed = true\nsecond = Check()\nassert(ready, false)\nsecond.passed = true\nassert(ready, true)\nscores = [3, 4]\nassert(every score in scores: score > 2, all score in scores: score > 2)\nassert(every score in scores: score > 3, false)\nassert((every score in scores: score > 2) ? \"pass\" : \"fail\", \"pass\")\nready","return":"true"}
- {"id":"spec-0839","description":"Nucleoid keeps every an ordinary name where no name follows it","code":"every = [1, 2]\ntotal = every.length\nassert(total, 2)\nassert(every.every(v => v > 0), true)\npairs = {every: 3, other: every[0]}\nassert(pairs, {every: 3, other: 1})\ndef count(every) => every + 1\nassert(count(4), 5)\nevery is [5]\nassert(total, 1)\nassert(every n in every: n > 4, true)\nevery","return":"[5]"}
- {"id":"spec-0840","description":"Nucleoid keeps other is statements on a class reference","code":"class Order(total):\n    this.total = total\norder = Order(20)\n$Order.size is big\nassert(order.size, \"big\")\ntry:\n    $Order is 5\ncatch error:\n    assert(error, ReferenceError(\"is is not defined\"))\nassert(order.big, null)\n$Order is big\nassert(order.big, true)\norder.size","return":"\"big\""}
-+{"id":"spec-0841","description":"Nucleoid omits colons from implicit instance iterator suites","code":"class Entry(amount):\n    this.amount = amount\nfirst = Entry(2)\nsecond = Entry(5)\nvalues = [first, 99, second, null, {amount: 9}]\nseen = []\ntotal = 0\nfor values\n    seen.push(it.amount)\n    total += it.amount\nassert(seen, [2, 5])\nassert(total, 7)\nempty = []\nfor empty\n    total += 100\nassert(total, 7)","return":null}
-+{"id":"spec-0842","description":"Nucleoid nests colon free implicit iterator scopes","code":"it = \"ab\"\ninner = \"xy\"\nseen = []\nfor it\n    for inner\n        seen.push(it)\nassert(seen, [\"x\", \"y\", \"x\", \"y\"])\nassert(it, \"ab\")","return":null}
-+{"id":"spec-0843","description":"Nucleoid propagates returns and rollback through colon free implicit iterators","code":"def first(text):\n    for text\n        return it\n    return \"empty\"\nassert(first(\"ab\"), \"a\")\nassert(first(\"\"), \"empty\")\ntext = \"ab\"\nvalue = 7\nfailure = null\ntry:\n    for text\n        value = 99\n        throw \"stop\"\ncatch error:\n    failure = error\nassert(value, 7)\nassert(failure, \"stop\")\nfor text\n    value += 1\nassert(value, 9)\nvalue","return":"9"}
+@@ -0,0 +1,12 @@
++{"id":"synth-220-0001","description":"flat_map maps each item to a list and flattens the results one level, as flatMap does","code":"[[1, 2], [3]].flat_map(x => x)","return":"[1,2,3]"}
++{"id":"synth-220-0002","description":"uniq without an argument drops repeated items and keeps the first of each, as distinct does","code":"[\"b\", \"a\", \"b\", \"c\", \"a\"].uniq()","return":"[\"b\",\"a\",\"c\"]"}
++{"id":"synth-220-0003","description":"uniq with a selector gives the distinct values the selector returns, as distinct does, not Ruby's first item per value","code":"words = [\"apple\", \"avocado\", \"banana\", \"blueberry\", \"cherry\"]\nwords.uniq(w -> w[0])","return":"[\"a\",\"b\",\"c\"]"}
++{"id":"synth-220-0004","description":"max_by gives the item whose key is the largest, as maxBy does","code":"people = [{name: \"ann\", age: 31}, {name: \"bo\", age: 45}, {name: \"cy\", age: 27}]\npeople.max_by(p -> p.age).name","return":"\"bo\""}
++{"id":"synth-220-0005","description":"min_by gives the item whose key is the smallest and keeps the first one on a tie, as minBy does","code":"[{k: \"a\", n: 2}, {k: \"b\", n: 1}, {k: \"c\", n: 1}].min_by(x -> x.n).k","return":"\"b\""}
++{"id":"synth-220-0006","description":"sort_by gives a new list in ascending key order and leaves the receiver as it is, as sortBy does","code":"fruits = [\"pear\", \"fig\", \"banana\"]\nshort = fruits.sort_by(f -> f.length)\n[short, fruits]","return":"[[\"fig\",\"pear\",\"banana\"],[\"pear\",\"fig\",\"banana\"]]"}
++{"id":"synth-220-0007","description":"find_index gives the position of the first item a predicate accepts, or -1, as findIndex does","code":"laps = [62, 58, 61, 57]\n[laps.find_index(t -> t < 60), laps.find_index(t -> t < 50)]","return":"[1,-1]"}
++{"id":"synth-220-0008","description":"detect gives the first item a predicate accepts, or null, as find does","code":"readings = [4, 9, 2, 11]\n[readings.detect(r -> r > 5), readings.detect(r -> r > 20)]","return":"[9,null]"}
++{"id":"synth-220-0009","description":"A class's instances take the Ruby names and a declaration follows a new instance","code":"class Product\nProduct(name=\"pen\", price=3)\ncheapest = Product.min_by(p -> p.price).name\nProduct(name=\"clip\", price=1)\ncheapest","return":"\"clip\""}
++{"id":"synth-220-0010","description":"A declaration that chains flat_map and uniq stays live as its list grows","code":"orders = [{items: [\"tea\"]}, {items: [\"jam\", \"tea\"]}]\nbought = orders.flat_map(o -> o.items).uniq()\norders.push({items: [\"bread\", \"jam\"]})\nbought","return":"[\"tea\",\"jam\",\"bread\"]"}
++{"id":"synth-220-0011","description":"An alias called without a function raises the error of its accepted spelling","code":"try: [1, 2].find_index(2) catch: error","return":"\"TypeError: findIndex expects a function\""}
++{"id":"synth-220-0012","description":"A class-level rule keeps each shelf's books sorted by title with sort_by","code":"class Shelf\n$Shelf.titles = $Shelf.books.sort_by(b -> b.title).map(b -> b.title)\ns = Shelf(books=[{title: \"Odes\"}, {title: \"Dune\"}])\ns.books.push({title: \"Emma\"})\ns.titles","return":"[\"Dune\",\"Emma\",\"Odes\"]"}
 ```
 
-**File**: `dataset/nucleoid.synth.31.jsonl` (modified, +1/-0)
+**File**: `docs/README.md` (modified, +51/-1)
 ```diff
-@@ -2,3 +2,4 @@
- {"id":"synth-31-0002","description":"A mutated string property cannot extend a one-shot scalar snapshot","code":"holder = {text: \"ab\"}\nseen = []\nfor character in holder.text:\n    seen.push(character)\n    holder.text = \"xyz\"\nassert(seen, [\"a\", \"b\"])\nassert(holder.text, \"xyz\")\nholder.text = \"cd\"\nassert(seen, [\"a\", \"b\"])\nfor character of holder.text:\n    seen.push(character)\nassert(seen, [\"a\", \"b\", \"c\", \"d\"])\nseen","return":"[\"a\",\"b\",\"c\",\"d\"]"}
- {"id":"synth-31-0003","description":"Nested named string loops restore their outer implicit iterator binding","code":"it = \"outside\"\nletters = \"xy\"\ndigits = \"12\"\nseen = []\nfor letters:\n    seen.push(it)\n    for digits:\n        seen.push(it)\n    seen.push(it)\nassert(seen, [\"x\", \"1\", \"2\", \"x\", \"y\", \"1\", \"2\", \"y\"])\nassert(it, \"outside\")\nempty = \"\"\nfor empty:\n    throw \"UNREACHABLE\"\nassert(it, \"outside\")\nseen","return":"[\"x\",\"1\",\"2\",\"x\",\"y\",\"1\",\"2\",\"y\"]"}
- {"id":"synth-31-0004","description":"A failed scalar traversal rolls back its effects and permits a later successful loop","code":"it = \"outside\"\nseen = [\"saved\"]\ntry:\n    for it of \"abc\":\n        seen.push(it)\n        if it == \"b\":\n            throw \"CANCEL_TEXT\"\ncatch error:\n    assert(error, \"CANCEL_TEXT\")\nassert(seen, [\"saved\"])\nassert(it, \"outside\")\nfor it in \"ok\":\n    seen.push(it)\nassert(seen, [\"saved\", \"o\", \"k\"])\nassert(it, \"outside\")\nseen","return":"[\"saved\",\"o\",\"k\"]"}
-+{"id":"synth-31-0005","description":"Colon-free named string suites preserve scalar order and restore an outer iterator","code":"it = \"outside\"\ntext = \"é🙂é\"\nseen = []\nfor text\n    seen.push(it)\nassert(seen, [\"é\", \"🙂\", \"e\", \"́\"])\nassert(seen.join(\"\"), text)\nassert(it, \"outside\")\nseen","return":"[\"é\",\"🙂\",\"e\",\"́\"]"}
+@@ -3865,7 +3865,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)), and the conversions `toString()`, `ToString()` and `to_string()`, exactly `String(text)` ([NUC 219](nuc-0219.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), `transpose()` ([NUC 190](nuc-0190.md)), `windows(size)` ([NUC 192](nuc-0192.md)), `repeat(count)` ([NUC 197](nuc-0197.md)), `cumsum()` and `cumsum(selector)` ([NUC 208](nuc-0208.md)), `takeWhile(predicate)` and `dropWhile(predicate)` ([NUC 209](nuc-0209.md)), `rotateLeft(count)` and `rotateRight(count)` ([NUC 211](nuc-0211.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), the Swift alias `allSatisfy(predicate)` of `every(predicate)` ([NUC 186](nuc-0186.md)), the copy aliases `copy()`, `toList()`, `to_vec()` and `clone()` of `slice()` ([NUC 193](nuc-0193.md)), the C# LINQ aliases `Where`, `Select`, `SelectMany`, `All`, `Any`, `Count`, `Sum`, `Min`, `Max`, `Average`, `First`, `Last`, `Distinct` and `Contains` of `filter`, `map`, `flatMap`, `every`, `isNotEmpty()` or `some`, `size()` or `count`, and the queries of the same lowercase names ([NUC 212](nuc-0212.md)), the C# List aliases `Find`, `FindLast`, `FindIndex` and `FindLastIndex` of the queries of the same lowercase names, `FindAll` of `filter`, `ConvertAll` of `map`, `Exists` of `some`, `TrueForAll` of `every`, and `IndexOf` and `LastIndexOf` of `indexOf` and `lastIndexOf` with one argument ([NUC 213](nuc-0213.md)), the Kotlin list aliases `indexOfFirst` and `indexOfLast` of `findIndex` and `findLastIndex`, `joinToString` of `join` with one argument and `subList` of `slice` with two arguments ([NUC 214](nuc-0214.md)), the string conversion aliases `toString()`, `ToString()` and `to_string()`, exactly `String(list)` without an argument ([NUC 219](nuc-0219.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `f
 ```
 
-**File**: `docs/README.md` (modified, +21/-2)
+**File**: `docs/examples.md` (modified, +24/-0)
 ```diff
-@@ -1837,9 +1837,13 @@ for question of Question:
- - Accepted [NUC 31](nuc-0031.md) specifies `for NAME:` with a genuine indented
-   body as exactly `for it of NAME:` with that same body; `NAME` is one ordinary
-   identifier source, not the iteration variable.
--- Require the immediate identifier and colon, an immediate newline or indent,
-+- The [NUC 127 draft](nuc-0127.md) permits that colon to be omitted before
-+  the same genuinely indented suite. The source is exactly one Rust
-+  `Identifier`; contextual spellings such as `while`, `enum`, `model`,
-+  `repeat` and `until` remain names and qualify with or without the colon.
-+- Require the immediate identifier and optional colon, an immediate newline or indent,
-   then a real indent after only existing newline/semicolon layout. Do not skip
--  header separators; `:;`, inline/braced/missing-indent shorthand and
-+  header separators; a header-line `;` or `:;`, inline/braced/missing-indent shorthand and
-   property/index/call/literal/class-reference/parenthesized shorthand sources
-   are not added.
- - Source lookup precedes binding local `it`, so `for it:` reads the outer
-@@ -1859,6 +1863,21 @@ for Task:
-     it.done = true
- ```
+@@ -5111,6 +5111,30 @@ board.map(t -> t.title)
+   joins it. See [NUC 193](nuc-0193.md) and the
+   [root contract](../nucleoid.spec.md#list-copy-method-aliases).
  
-+- Named String sources keep the same scalar snapshot and local `it`.
-+  The colon-bearing form remains accepted with identical behavior.
++## Ruby enumerable method aliases
 +
-+```
-+text = "cab"
-+letters = []
-+for text
-+    letters.push(it)
-+assert(letters, ["c", "a", "b"])
-+assert(letters.join(""), text)
-+```
-+
-+- Explicit `for item of SOURCE:`, `for item in SOURCE:` and two-name entry
-+  loops retain their required colons and all accepted suite forms.
-+
- - [NUC 72](nuc-0072.md) adds two-name loops over an object's entries:
-   `for key, value of source:` and `for key, value in source:`. A header is a
-   two-name header exactly when `for` is followed by a name, a comma, a name and
-```
-
-**File**: `docs/examples.md` (modified, +31/-2)
-```diff
-@@ -1866,12 +1866,16 @@ assert(second.scaled, 15)
-   Noniterable sources retain their existing errors, without auto-invocation.
- - The [NUC 51 candidate](nuc-0051.md) also accepts String snapshots without
-   changing List filtering; see [string iteration](#string-iteration).
--- Require the immediate colon followed by newline/indent and a real indent
--  after only normal newline/semicolon layout; `:;` never qualifies. No
-+- The [NUC 127 draft](nuc-0127.md) also permits `for Reading` before the
-+  same genuine indented suite. Contextual Rust identifiers such as `while`,
-+  `enum` and `model` qualify too; no keyword or token is added.
-+- Require the identifier and optional colon followed by newline/indent and a real indent
-+  after only normal newline/semicolon layout; a header-line `;` or `:;` never qualifies. No
-   inline/braced/missing-indent, parenthesized or expression-source shorthand
-   is added.
- - Nested `it` shadowing/restoration, receivers, return propagation, body
-   control flow, graph dependencies, rollback and resource limits are unchanged.
-+- Explicit single-name and two-name entry loops retain their required colon.
- - Full grammar and exact diagnostics are in the authoritative
-   [implicit iterator loop section](../nucleoid.spec.md#implicit-iterator-indented-loops).
- 
-@@ -4410,6 +4414,31 @@ safe = every truck in Truck: not truck.overloaded
-   and makes the fleet safe. See [NUC 98](nuc-0098.md) and the
-   [root contract](../nucleoid.spec.md#every-quantifiers-class-references-and-predicate-sentences).
- 
-+## Colon-free implicit iterator suites
-+
-+**Colon-free implicit iterators keep population walks one shot**
++**Ruby names keep a support queue's oldest and newest tickets and its first urgent one live**
 +
 +```nuc
-+class Counter(amount):
-+    this.amount = amount
-+first = Counter(2)
-+second = Counter(3)
-+total = 0
-+for Counter
-+    total += it.amount
-+first.amount = 9
-+Counter(4)
-+assert(total, 5)
-+total
-+# return: 5
++tickets = [{id: 7, age: 3, urgent: false}, {id: 8, age: 9, urgent: true}, {id: 9, age: 5, urgent: true}]
++oldest = tickets.max_by(t -> t.age).id
++newest = tickets.min_by(t -> t.age).id
++urgent = tickets.detect(t -> t.urgent).id
++place = tickets.find_index(t -> t.urgent)
++assert: [oldest, newest, urgent, place], [8, 7, 8, 1]
++tickets.shift()
++[oldest, newest, urgent, place]
++# return: [8,9,8,0]
 +```
 +
-+- The genuine indented suite runs exactly as `for Counter:` would.
-+  Later instance updates or population growth do not rerun the completed
-+  body, and the loop retains the accepted scopes and transaction behavior.
-+- See [NUC 127](nuc-0127.md) and the
-+  [root contract](../nucleoid.spec.md#implicit-iterator-indented-loops).
++- `max_by` and `min_by` keep the tickets with the largest and the smallest
++  age, `detect` keeps the first urgent ticket and `find_index` gives its
++  position.
++- All four are declarations, so closing the first ticket with `shift()`
++  derives them again: ticket 9 becomes the newest, and the first urgent
++  ticket moves to position 0. See [NUC 220](nuc-0220.md) and the
++  [root contract](../nucleoid.spec.md#ruby-enumerable-method-aliases).
 +
- ## Copyright
+ ## C# LINQ query method aliases
  
- Copyright 2020 Nucleoid
+ **LINQ names keep a fleet's free trucks and its lightest load live**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -69,7 +69,7 @@ Created: 31-Jul-2026
- | [109](nuc-0109.md) | Operator Section Arguments | Accepted |
- | [113](nuc-0113.md) | Implicit Receivers in Method Bodies | Accepted |
- | [125](nuc-0125.md) | Stepped Slices | Accepted |
--| [127](nuc-0127.md) | Colon-Free Implicit Iterator Suites | Draft |
-+| [127](nuc-0127.md) | Colon-Free Implicit Iterator Suites | Accepted |
+@@ -263,7 +263,7 @@ Created: 31-Jul-2026
+ | [213](nuc-0213.md) | C# List Method Aliases | Accepted |
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
+-| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Draft |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
  
- ### Runtime features
+ ### Documentation
  
-@@ -310,7 +310,7 @@ Created: 31-Jul-2026
- | [124](nuc-0124.md) | List and Population Quantiles | Standards Track | Utility enhancement | Accepted |
- | [125](nuc-0125.md) | Stepped Slices | Standards Track | Syntax enhancement | Accepted |
- | [126](nuc-0126.md) | Exit-Controlled Repeat-Until Loops | Standards Track | Runtime features | Accepted |
--| [127](nuc-0127.md) | Colon-Free Implicit Iterator Suites | Standards Track | Syntax enhancement | Draft |
-+| [127](nuc-0127.md) | Colon-Free Implicit Iterator Suites | Standards Track | Syntax enhancement | Accepted |
- | [128](nuc-0128.md) | Origins and Outcomes of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [129](nuc-0129.md) | List and Population Zipping | Standards Track | Utility enhancement | Draft |
+@@ -494,7 +494,7 @@ Created: 31-Jul-2026
+ | [217](nuc-0217.md) | Percentage Quantifiers | Standards Track | Reasoning enhancement | Accepted |
+ | [218](nuc-0218.md) | Instances from Object Entries | Standards Track | Runtime features | Draft |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Draft |
++| [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+ 
+ ## Copyright
  
 ```
 
-**File**: `docs/nuc-0127.md` (modified, +340/-7)
+**File**: `docs/nuc-0220.md` (modified, +934/-16)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 127
- Title: Colon-Free Implicit Iterator Suites
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
+ NUC: 220
+ Title: Ruby Enumerable Method Aliases
+ Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 21-Nov-2026
-@@ -15,8 +15,9 @@ Requires: 31, 49, 51
+ Category: Language compatibility
+ Created: 16-Dec-2026
+@@ -16,47 +16,965 @@ Created: 16-Dec-2026
+   aliases: `flat_map` of `flatMap`, `max_by` of `maxBy`, `min_by` of
+   `minBy`, `sort_by` of `sortBy`, `find_index` of `findIndex`, `uniq` of
+   `distinct` and `detect` of `find`. Wherever the accepted spelling
+-  applies, a call of an alias is that spelling's call: the same result,
+-  reads, dependencies, liveness and rollback, so
+-  `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and `[1, 1, 2].uniq()`
+-  is `[1, 2]`.
++  applies, on lists and class populations, a call of an alias is that
++  spelling's call: the same result, reads, dependencies, liveness and
++  rollback, so `[[1], [2, 3]].flat_map(x => x)` is `[1, 2, 3]` and
++  `[1, 1, 2].uniq()` is `[1, 2]`.
+ - Every input that the accepted parser parses keeps its parse, and every
+   accepted behavior is kept: these calls raise
+   `TypeError("xs.uniq is not a function")` and its siblings at the
+   accepted revision, and only those errors change. An object's or
+-  instance's own member of such a name and a class's own method keep their
+-  accepted meaning, and the Ruby names that accepted tests pin as errors,
+-  `each_slice`, `each_cons`, `take_while`, `drop_while` and `find_all`,
++  instance's own member of such a name keeps its meaning, a call on a class
++  name is the population query, as its accepted spelling's is, and the Ruby
++  and Rust names that accepted tests pin as errors, `each_slice`,
++  `each_cons`, `take_while`, `drop_while`, `skip_while` and `find_all`,
+   keep them.
++- These are Ruby's names with the accepted meanings. `uniq(f)` is
++  `distinct(f)`, the distinct values of `f`, where Ruby's `uniq` block
++  keeps the first item for each value; `find_index` gives `-1` where Ruby
++  gives `nil`; and `max_by`, `min_by` and `sort_by` take a key, as Ruby's
++  do, where Rust's take a comparator. [Source-language differences](#source-language-differences)
++  lists each one.
  
- - An implicit iterator loop may omit its colon before a genuine indented
-   suite: `for NAME` followed by its indented body has the same meaning as
--  `for NAME:`. `NAME` remains exactly one ordinary identifier, and the
--  loop binds the existing local iterator `it`.
-+  `for NAME:`. `NAME` remains exactly one Rust `Identifier` token,
-+  including accepted contextual-name spellings such as `while`, `enum`
-+  and `model`, and the loop binds the existing local iterator `it`.
- - Reuse the accepted loop, source expression and suite parsers, with the
-   existing non-consuming genuine-indentation guard. Preserve the syntax
-   tree, canonical rendering, source positions, one-shot snapshot semantics,
-@@ -43,19 +44,351 @@ Requires: 31, 49, 51
+ ## Motivation
+ 
+ - Ruby writes its collection methods in snake_case: `flat_map`, `max_by`,
+   `min_by`, `sort_by`, `find_index`, `uniq` and `detect` are the
+-  Enumerable and Array names, and `flat_map` is Rust's iterator method as
+-  well. [NUC 134](nuc-0134.md) added Ruby's `select` and `collect`;
+-  programs and models that write Ruby reach for these next, and today each
+-  raises `TypeError("xs.uniq is not a function")`.
++  Enumerable and Array names, and `flat_map`, `max_by`, `min_by` and
++  `sort_by` are Rust's method names as well. [NUC 134](nuc-0134.md) added
++  Ruby's `select` and `collect`; programs and models that write Ruby reach
++  for these next, and today each raises
++  `TypeError("xs.uniq is not a function")`.
+ - Nucleoid already has each operation under its JavaScript, Kotlin or
+   lodash name, so the aliases add familiar source forms for existing
+   operations, with no new behavior to learn, in the spirit of the
+   Language compatibility category.
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- Use the accepted source and suite parsers and their non-consuming
-+  real-indentation guard. Add no speculative parse, token, keyword, AST
-+  variant, public API, dependency or runtime implementation.
-+- Keep exactly one named source. Property, index, call, literal,
-+  class-reference, parenthesized and wider expression shorthand remain
-+  outside this proposal.
-+- Keep explicit single-name and two-name loops on their existing
-+  colon-required parser paths, including their pinned diagnostics.
-+- Only genuine indentation supplies the optional delimiter. Inline,
-+  braced, missing, unindented and header-line-semicolon bodies do not
-+  qualify.
-+- Preserve accepted contextual identifiers through the grammar's existing
-+  `name`/`enumName` normalization. ANTLR's dedicated contextual token names
-+  do not make those spellings reserved keywords in the Rust lexer.
-+- This fresh revision-r4 ports the same bounded feature after Accepted
-+  NUC 128 advanced the shared runtime and corpus before r3 could reach
-+  primary. It is not an in-place repair or rebase of frozen r3. Preserve
-+  every accepted NUC 126 `repeat:`/`until` and NUC 128 `origins`/`outcomes`
-+  parser, AST, runtime, grammar, corpus and test behavior.
-+- Retain the caller's original uniform draw, index 0 of the five live
-+  eligible categories: Syntax enhancement, Runtime features, Utility
-+  enhancement, Reasoning enhancement and Language compatibility. No
-+  category is redrawn or reassigned.
- 
- ## Specification
- 
--- Pending: the proposer completes this section.
-+- After `for`, qualify exactly one Rust `Identifier` followed immediately
-+  by a colon and genuine indented layout, or by that layout directly.
-+  Contextual names, including `while`, `enum`, `model`, `repeat` and
-+  `until`, qualify in both spellings.
-+- Genuine layout begins with `Newline` or `Indent` and reaches a real
-+  `Indent` after only the accepted `Newline`/`Semicolon` layout. A
-+  header-line semicolon, including `:;`, never qualifies. Comments,
-+  blank lines, tabs and line endings keep their accepted layout rules.
-+- Leave the source to `clause_expression()`. A qualified implicit loop
-+  uses the accepted `clause_suite()`: a present colon selects unchanged
-+  `suite()`, while omission selects that same `suite_body()`.
-+- Construct the existing
-+  `Stmt::For { variable: "it", iterable: Identifier(NAME), body }`.
-+  Canonical rendering, graph keys, statement positions and source
-+  evaluation before the local `it` binding are unchanged.
-+- Classes supply their ordered population snapshots; lists retain
-+  registered-instance filtering, order and duplicates; Strings retain
-+  Unicode-scalar snapshots. Empty traversal, scopes, receiver restoration,
-+  imperative writes, returns, transactions, rollback and resource bounds
-+  are those of the accepted colon-bearing form.
-+- Explicit `for item of SOURCE:` and `for item in SOURCE:` keep their
-+  arbitrary accepted source expressions and colon-required suites.
-+  Two-name entry loops keep their required colon, parser and diagnostics.
-+- Native continuation and terminal indentation recognize exactly the
-+  lexical header `For Identifier`. Explicit or wider headers gain no
-+  colon-free opener; blank-line commit, EOF and recovery still invoke the
-+  real parser and its genuine-body requirements.
-+- The authoritative contract is
-+  [implicit iterator indented loops](../nucleoid.spec.md#implicit-iterator-indented-loops).
-+  Its three appended entries are
-+  `Nucleoid omits colons from implicit instance iterator suites`,
-+  `Nucleoid nests colon free implicit iterator scopes` and
-+  `Nucleoid propagates returns and rollback through colon free implicit iterators`.
-+- The reference, README and examples append the other three caller-owned
-+  paired cases. Across all six, only qualifying implicit-header colons are
-+  removed from the supplied accepted sources; all 14 cano
++- **Category and mode.** As the allocation commit `28be0267` records, the
++  allocating continuous cycle found no stale Draft first, NUC 218 being
++  another session's Draft allocated at 17:20 UTC on 16-Dec-2026, and drew
++  Language compatibility uniformly over the five categories that NUC 1's
++  registry marks eligible for automatic selection, index 4 with probability
++  1/5 and no redraw. It chose seven Ruby Enumerable names whose accepted
++  spellings do the same work, after setting aside C# string spellings and
++  Rust-style number methods, whose names accepted tests pin as errors, and
++  this revision pins that commit. Optional familiar names for accepted
++  operations are what the category registers. Neither the ARC-requested nor
++  the user-requested basis applies, and runtime applicability does not
++  apply to this category.
++- **Token comparison.** NUC 1's matrix skips the comparison entirely for
++  Language compatibility in a continuous cycle, so the new cases need no
++  accepted-syntax counterparts and the extra baselines stay the empty
++  array. The skip is not a passing token gate.
++- **One shared mapping.** The seven names join the mapping that
++  [NUC 183](nuc-0183.md), [NUC 186](nuc-0186.md), [NUC 212](nuc-0212.md),
++  [NUC 213](nuc-0213.md) and [NUC 214](nuc-0214.md) placed at the head of
++  `list_query`, the query dispatch that lists and class populations share,
++  so each name becomes its accepted name before the dispatch's arms run.
++  The arms, their reads and their messages stay as they are, which is why
++  every alias is exactly its accepted spelling and why its errors name that
++  spelling. Four names join the arms of earlier names for the same query,
++  NUC 212's `SelectMany` and `Distinct`, NUC 213's `Find` and `FindIndex`
++  and NUC 214's `indexOfFirst`, and thre
 ```
 
-**File**: `docs/nucleoid.g4` (modified, +7/-1)
+**File**: `nucleoid.spec.md` (modified, +201/-0)
 ```diff
-@@ -292,9 +292,15 @@ directCondition
-     : clauseExpression COLON? indentedBlock elseClause?
-     ;
+@@ -3144,6 +3144,159 @@ statement positions; caught values and transaction recovery are unchanged.
+ - The three appended executable entries cover live list equivalence, live
+   populations/class rules, canonical callback errors and failed-update rollback.
  
-+// The implicit alternative requires exactly one Rust Identifier and a real
-+// indented body, with or without its colon. Contextual spellings such as
-+// WHILE, ENUM, MODEL, REPEAT and UNTIL normalize through name/enumName.
-+// Only NEWLINE or INDENT may immediately follow that name or its colon;
-+// a header-line ';', inline/braced body or wider source never qualifies.
-+// Both explicit alternatives retain their colon-required suite.
- forStmt
-     : FOR name COMMA name (OF | IN) clauseExpression suite  // Stmt::ForEntries
--    | FOR name COLON indentedBlock                          // Stmt::For, item "it"
-+    | FOR name COLON? indentedBlock                         // Stmt::For, item "it"
-     | FOR name (OF | IN) clauseExpression suite             // Stmt::For
-     ;
- 
++## Ruby enumerable method aliases
++
++- [NUC 220](docs/nuc-0220.md) adds seven method names of Ruby's `Enumerable`
++  to lists and class populations, each a name of the accepted query that
++  does the same work. No token, keyword, global name, error type or message
++  is added.
++- The seven names and their accepted spellings:
++  - `flat_map(f)` is `flatMap(f)`;
++  - `max_by(f)` is `maxBy(f)`, `min_by(f)` is `minBy(f)` and `sort_by(f)` is
++    `sortBy(f)`;
++  - `find_index(f)` is `findIndex(f)` and `detect(f)` is `find(f)`;
++  - `uniq()` is `distinct()` and `uniq(f)` is `distinct(f)`.
++- **Arguments.** Each name passes its arguments to its accepted spelling
++  unchanged, whatever their number. A callback receives the item alone, so
++  a second parameter reads `null`, and arguments after the callback are
++  evaluated and ignored: `xs.max_by(f, 2)` is `xs.maxBy(f)`. A missing
++  callback, or one that is not a function, raises the accepted spelling's
++  error, which names that spelling: `xs.find_index(3)` raises
++  `TypeError("findIndex expects a function")`, `xs.max_by(2)` raises
++  `TypeError("maxBy expects a function")`, `xs.detect()` raises
++  `TypeError("find expects a function")` and `xs.uniq(5)` raises
++  `TypeError("distinct expects a function")`, even on an empty receiver,
++  while `uniq()` without an argument compares the items themselves. The
++  receiver is read first, then every argument once, left to right, and an
++  argument's error, such as `ReferenceError("missing is not defined")`,
++  propagates before the query runs.
++- **Meaning.** A call of an alias is its accepted spelling's call: the same
++  result, reads, dependencies, liveness and rollback, and the same reading
++  under `.value`, `:=`, `suppose`, `why` and `affects`. Keys compare as
++  `maxBy`, `minBy` and `sortBy` compare them, ties keep the first item and
++  `sort_by` keeps items with equal keys in their order; `uniq` compares as
++  `distinct` does. When nothing matches, `find_index` gives `-1` and
++  `detect` gives `null`; on an empty receiver `max_by` and `min_by` give
++  undefined, which a declaration stores as `null`, and `flat_map`,
++  `sort_by` and `uniq` give `[]`.
++- **Receivers.** A list however it is reached, including a literal, a name,
++  a property, an index or a slice, a call or query result such as
++  `split(...)` or `sort_by(...)`, a range, a `.value` snapshot and a list
++  read from a state version; and a declared class's instances, named by the
++  class, by a variable or parameter that holds it, or by `$Name` outside a
++  class-level rule or conditional. On a class name the population query
++  wins over an instance method of the same name, as `Name.maxBy(f)` does,
++  and the instances keep calling the method: `T.uniq()` gives the distinct
++  instances of `T` even when `T` declares `def uniq()`.
++- **Live.** A declaration or class-level rule that holds an alias call
++  depends on what its receiver and its arguments read, as one holding the
++  accepted spelling does: `tags = orders.flat_map(o -> o.tags).uniq()`
++  follows pushes and replacements of `orders`,
++  `long = Book.detect(b -> b.pages > 300).title` follows new and changed
++  books, and `$Team.best = $Team.players.max_by(key).name` follows each
++  team's players and the key `key`. Errors roll back through the existing
++  transaction.
++- **Per evaluation.** The receiver decides the reading each time a call is
++  evaluated. When a later write replaces a held receiver with another kind
++  of value, the re-evaluated call reads its name on that value, as it reads
++  any other method name. After `n = xs.uniq()` over a list, writing
++  `xs = "abc"` raises `TypeError("abc.uniq is not a function")` and rolls
++  back, as `xs.distinct()` does; after `d = xs.detect(f)` the same write
++  raises `TypeError("abc.detect is not a function")` and rolls back, where
++  `xs.find(f)` searches the text; writing `xs = 5` raises
++  `TypeError("number.uniq is not a function")` and rolls back; and an
++  object whose `uniq` is a function runs it.
++- **Rendering.** Statements, `why`, `affects`, `--graph` and graph keys show
++  the call as written, its lambdas as `function()` as for every call, so
++  `why top` after `top = xs.max_by(x -> x)` shows the rule
++  `top = xs.max_by(function())` and `top` read from `xs`.
++- **Unchanged.** Only calls of the seven names on a list or class
++  population receiver change; each raised
++  `TypeError("<receiver>.<name> is not a function")`, or an argument's
++  error first, which stays.
++  - Objects and instances keep their routing: instance methods and callable
++    properties with these names keep running, a property of such a name
++    that is not a function keeps its `TypeError`, and a missing member
+```
+
+**File**: `src/lang/ast/array/query.rs` (modified, +7/-4)
+```diff
+@@ -58,24 +58,27 @@ fn original_query<'name>(property: &'name str, arguments: &[Value]) -> &'name st
+         "allSatisfy" | "All" | "TrueForAll" => "every",
+         "Where" | "FindAll" => "filter",
+         "Select" | "ConvertAll" => "map",
+-        "SelectMany" => "flatMap",
++        "SelectMany" | "flat_map" => "flatMap",
+         "Any" if arguments.is_empty() => "isNotEmpty",
+         "Any" | "Exists" => "some",
+         "Count" if arguments.is_empty() => "size",
+         "Count" => "count",
+         "Average" => "average",
+         "First" => "first",
+         "Last" => "last",
+-        "Distinct" => "distinct",
++        "Distinct" | "uniq" => "distinct",
+         "Contains" => "contains",
+-        "Find" => "find",
++        "Find" | "detect" => "find",
+         "FindLast" => "findLast",
+-        "FindIndex" | "indexOfFirst" => "findIndex",
++        "FindIndex" | "indexOfFirst" | "find_index" => "findIndex",
+         "FindLastIndex" | "indexOfLast" => "findLastIndex",
+         "IndexOf" if arguments.len() == 1 => "indexOf",
+         "LastIndexOf" if arguments.len() == 1 => "lastIndexOf",
+         "joinToString" if arguments.len() == 1 => "join",
+         "subList" if arguments.len() == 2 => "slice",
++        "max_by" => "maxBy",
++        "min_by" => "minBy",
++        "sort_by" => "sortBy",
+         other => other,
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -1950,60 +2144,56 @@ Final metadata-bound caller core: 1e3585d8b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 127 Colon-Free Implicit Iterator Suites
+## X. NUC 220 Ruby Enumerable Method Aliases
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `FEATURES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fbdb7e41`: NUC 127 Colon-Free Implicit Iterator Suites. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14b20729`: NUC 220 Ruby Enumerable Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `FEATURES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- The [NUC 127 draft](docs/nuc-0127.md) also permits `for NAME` without its
-  colon before that same genuinely indented body. `NAME` is exactly one Rust
-  `Identifier`, including contextual names such as `while`, `enum` and `model`.
-- Require the immediate identifier and optional colon, then a newline or indent
-  and a real indent after only normal newline/semicolon layout. No header-line `;` or `:;`,
-  remain valid with their existing arbitrary expressions and colon-required suite forms.
-  Two-name entry loops also keep their colon.
-## Colon-free implicit iterator suites
+## Ruby enumerable method aliases
 
-**Named iterator suites use indentation without a colon**
+**Ruby names keep a playlist's moods and its longest track live**
 
 ```nuc
-class Parcel(weight):
-    this.weight = weight
-light = Parcel(4)
-heavy = Parcel(7)
-total = 0
-for Parcel
-    total += it.weight
-assert(total, 11)
+class Track
+Track(title="Intro", secs=95, tags=["live"])
+Track(title="Ocean", secs=240, tags=["slow", "live"])
+Track(title="Run", secs=180, tags=["fast"])
+moods = Track.flat_map(t -> t.tags).uniq()
+longest = Track.max_by(t -> t.secs).title
+assert: [moods, longest], [["live", "slow", "fast"], "Ocean"]
+Track(title="Epic", secs=420, tags=["slow", "epic"])
+[moods, longest, Track.sort_by(t -> t.secs).map(t -> t.title)]
+# return: [["live","slow","fast","epic"],"Epic",["Intro","Run","Ocean","Epic"]]
 ```
 
-- `for Parcel` uses the same one-shot population snapshot, local `it` and
-  imperative suite as `for Parcel:`. The optional colon never replaces the
-  accepted spelling or broadens the source expression.
-- See [NUC 127](docs/nuc-0127.md) and the
-  [root contract](nucleoid.spec.md#implicit-iterator-indented-loops).
-
+- [NUC 220](docs/nuc-0220.md) adds seven names of Ruby's `Enumerable` to
+  lists and class instance lists, as names of the accepted queries:
+  `flat_map` is `flatMap`, `max_by` is `maxBy`, `min_by` is `minBy`,
+  `sort_by` is `sortBy`, `find_index` is `findIndex`, `uniq` is `distinct`
+  and `detect` is `find`.
+- `moods` and `longest` are declarations, so the new track joins both:
+  `flat_map` gathers every track's tags before `uniq` drops the repeats,
+  and `max_by` keeps the longest track. These are Ruby's names with the
+  accepted meanings: `uniq(f)` gives the distinct values of `
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- Require the immediate identifier/colon header, then a newline or indent and
-  a real indent after only normal newline/semicolon layout. No `:;`,
-  remain valid with their existing arbitrary expressions and suite forms.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbdb7e41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14b20729` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T01:09:04.988Z",
+  "last_updated": "2026-12-17T01:25:41.495Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "808427f1859f5350214a9e799551bc4f0318420972689c96e9775c8b68d16e7a",
-      "verified_at": "2026-12-16T22:41:02.235Z",
+      "content_hash": "a679564ca1edcea5c1f7b2344451339d2ad91307a6be6d493efaaac1d88d80ce",
+      "verified_at": "2026-12-17T01:22:32.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T22:41:02.235Z"
+      "last_updated": "2026-12-17T01:22:32.232Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7551,14 +7551,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativewind-nativewind",
-      "content_hash": "651a076609ee34cc2c32ed4c0fa96ad920dbb82251a3f2363107356e19999b8e",
-      "verified_at": "2026-12-06T22:35:51.727Z",
+      "content_hash": "cb08e2fb390545a0b18751038e2f70a948a64c41432b35373e41be8ad448c22d",
+      "verified_at": "2026-12-17T01:22:22.145Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-06T22:35:51.727Z"
+      "last_updated": "2026-12-17T01:22:22.145Z"
     },
     "crossplane/crossplane": {
       "repository": "crossplane/crossplane",
@@ -18171,14 +18171,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
-      "content_hash": "d36182174233b72f8e8c7c660d42d66490267526a8aaacf9557727f314517141",
-      "verified_at": "2026-12-08T21:36:09.464Z",
+      "content_hash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
+      "verified_at": "2026-12-17T01:25:41.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:36:09.464Z"
+      "last_updated": "2026-12-17T01:25:41.494Z"
     },
     "baidu/ERNIE-5.5-Flash-Base": {
       "repository": "baidu/ERNIE-5.5-Flash-Base",
