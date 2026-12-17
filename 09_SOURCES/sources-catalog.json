@@ -3703,10 +3703,10 @@
     "repository": "gravitl/netmaker",
     "platform": "github",
     "sourceUrl": "https://github.com/gravitl/netmaker",
-    "sourceVersion": "ed8627d1",
+    "sourceVersion": "ff83827f",
     "license": "NOASSERTION",
-    "contentHash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
-    "lastHarvestedAt": "2026-12-16T12:03:31.269Z",
+    "contentHash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
+    "lastHarvestedAt": "2026-12-17T09:20:30.966Z",
     "learningId": "learn-github-gravitl-netmaker"
   },
   "pixeltable-pixeltable": {
@@ -12635,8 +12635,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
     "sourceVersion": "hf-autotrust-autotrust-decider-pro-vision-27b",
     "license": "Open-Source",
-    "contentHash": "ff0471113ba133434258729766154f9fe8238f039407f8192addcf10251cb2cf",
-    "lastHarvestedAt": "2026-12-09T04:09:12.314Z",
+    "contentHash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
+    "lastHarvestedAt": "2026-12-17T09:15:33.396Z",
     "learningId": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b"
   },
   "chocoford-excalidrawz": {
@@ -14988,5 +14988,15 @@
     "contentHash": "8b12a204092f78a063d92cfe9eb8381e641cd5d5102ae77d908fa056b5cb40c4",
     "lastHarvestedAt": "2026-12-17T06:43:35.213Z",
     "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf"
+  },
+  "hf-sandflow-dust-research-v1-9b": {
+    "repository": "Sandflow/dust-research-v1-9b",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+    "sourceVersion": "hf-sandflow-dust-research-v1-9b",
+    "license": "Open-Source",
+    "contentHash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
+    "lastHarvestedAt": "2026-12-17T09:15:34.563Z",
+    "learningId": "learn-huggingface-sandflow-dust-research-v1-9b"
   }
 }

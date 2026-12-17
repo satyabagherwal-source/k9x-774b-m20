@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T08:52:46.214Z",
+  "last_updated": "2026-12-17T09:21:21.113Z",
   "total_verified_learnings": 9339,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37152,
+  "total_items": 37162,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -243980,13 +243980,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "ac19daa48d4fb5b5ea2edcfef8d44725df214723cb952d3d7648366e168ed746",
+      "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "e814e3bc58b0cf690493660241f4308d3ee6f6e356fdcbe21efd69d06c63ca97",
       "domain_letter": "D",
-      "persisted_at": "2026-12-14T05:26:56.378Z"
+      "persisted_at": "2026-12-17T09:15:34.073Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -259684,8 +259684,8 @@
       "slug": "gravitl-netmaker",
       "platform": "github",
       "source_url": "https://github.com/gravitl/netmaker",
-      "source_version": "ed8627d1",
-      "content_hash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
+      "source_version": "ff83827f",
+      "content_hash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
       "dossier_path": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gravitl-netmaker-learnings.md",
       "promoted_rules": [
@@ -259753,6 +259753,16 @@
           "number": 14409,
           "title": "upgrade Caddy to 2.11.9 for hybrid post-quantum TLS",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14573,
+          "title": "Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys)",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14574,
+          "title": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259760,7 +259770,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:03:30.741Z",
+      "verified_at": "2026-12-17T09:20:30.507Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259814,10 +259824,10 @@
       "relative_path": "08_VERIFICATION/gravitl-netmaker-verification-protocol-empirical-defect-shield-for-gravitl-netma.md",
       "title": "Verification Protocol: Empirical Defect Shield for gravitl/netmaker",
       "repository": "gravitl/netmaker",
-      "source_version": "ed8627d1",
-      "content_hash": "26fcc02138254d27960e7af6bb24c619107e3d8f5390f3ef1fe3e9a8db537de6",
+      "source_version": "ff83827f",
+      "content_hash": "ffa84d2a80133a7e578361bd59f0a17539b5dc7c5bcc57042a1d18e0533d0458",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:03:32.593Z"
+      "persisted_at": "2026-12-17T09:20:33.449Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-tts-realistic-air-learnings-core",
@@ -259887,9 +259897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gravitl-netmaker-learnings",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "9af2ef68a4a8e9a2175676d8dd5cebccfb1c790ac17a6c4b623656f49b71d4de",
+      "content_hash": "3df497d04aec6b8c6fe46775209c5248aabf4d88dd9be542d1e525d8b39fc70b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T15:21:03.864Z"
+      "persisted_at": "2026-12-17T09:21:21.113Z"
     },
     "learn-github-tuist-tuist": {
       "learning_id": "learn-github-tuist-tuist",
@@ -264009,7 +264019,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "source_version": "hf-autotrust-autotrust-decider-pro-vision-27b",
-      "content_hash": "ff0471113ba133434258729766154f9fe8238f039407f8192addcf10251cb2cf",
+      "content_hash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md",
       "promoted_rules": [
@@ -264029,7 +264039,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:09:11.937Z",
+      "verified_at": "2026-12-17T09:15:32.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264278,9 +264288,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1f7ebeef308d905dd168ea5340bf84cb366ca231d9c2521b6cd101dfd624411",
+      "content_hash": "ee5e22f5947d1e725512f1a9ff102805ca4b21b2d4ce2ba5fb76340f347ef5c2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T04:09:31.528Z"
+      "persisted_at": "2026-12-17T09:21:17.808Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -277833,10 +277843,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "repository": "gravitl/netmaker",
-      "source_version": "ed8627d1",
-      "content_hash": "c73a5528173cdd1cab483f2a4ca151cf8acbcba8bb6f37478ea5329dbb77c7f8",
+      "source_version": "ff83827f",
+      "content_hash": "bdf02105b41357fe4fe597febe61d7dc09e0e95fd8a89e018e0f7ff7b1746162",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T12:03:32.120Z"
+      "persisted_at": "2026-12-17T09:20:32.359Z"
     },
     "candidate_directive-build-bump-softprops-action-gh-release-gh-547": {
       "item_id": "candidate_directive-build-bump-softprops-action-gh-release-gh-547",
@@ -277882,9 +277892,9 @@
       "title": "Technical Construction Intelligence: gravitl-netmaker-learnings Core Invariants",
       "repository": "gravitl-netmaker-learnings",
       "source_version": "HEAD",
-      "content_hash": "74b89e4dec427243e78b4d0bdb6a024ca4e42eb0cb1e4934e7a49ebbf4270389",
+      "content_hash": "7ff24799368dc5b1453a40132cb2d83038d1b8191c6eda055f6ddf39e97d474c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T13:14:06.222Z"
+      "persisted_at": "2026-12-17T09:21:19.914Z"
     },
     "rule-8770": {
       "learning_id": "rule-8770",
@@ -520560,6 +520570,130 @@
       "content_hash": "9bd0e86cc3fc0ffd45cf39942e0d06d9a5b4029965580546e4a29cb669ef865f",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T08:52:42.454Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-research-knowledge-intelligence-sandflow-dust-re.md",
+      "title": "Research & Knowledge Intelligence: Sandflow/dust-research-v1-9b Core Invariants",
+      "repository": "Sandflow/dust-research-v1-9b",
+      "source_version": "hf-sandflow-dust-research-v1-9b",
+      "content_hash": "d5ce5a9fc6db7412c91fec30283fd2e58d89c14f69009ac099c2bf1ca143024d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T09:15:35.052Z"
+    },
+    "rule-14573": {
+      "learning_id": "rule-14573",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14573,
+      "title": "Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys)",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "ff83827f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T09:20:30.507Z"
+    },
+    "rule-14574": {
+      "learning_id": "rule-14574",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14574,
+      "title": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
+      "source_url": "https://github.com/gravitl/netmaker",
+      "source_version": "ff83827f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T09:20:30.507Z"
+    },
+    "candidate_directive-cryptographic-key-role-separation-no-symmetric-reuse-of-public-keys": {
+      "item_id": "candidate_directive-cryptographic-key-role-separation-no-symmetric-reuse-of-public-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NS7O-cryptographic-key-role-separation-no-symmetric-reuse-of-public-keys.md",
+      "title": "Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys)",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "edc3e87e4e650e4a5143377d9b2b05ced01551c28b26c010ecbbf1c439ae6a75",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:21:18.998Z"
+    },
+    "candidate_directive-zero-allocation-in-place-slice-filtering-with-capacity-retention": {
+      "item_id": "candidate_directive-zero-allocation-in-place-slice-filtering-with-capacity-retention",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NS7P-zero-allocation-in-place-slice-filtering-with-capacity-retention.md",
+      "title": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9dbd47e2a564e16f4de66d7f1c86287a2fc717d91ff720d4901b733b3fff2550",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:21:19.459Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-gravitl-netmaker-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in gravitl/netmaker",
+      "repository": "gravitl/netmaker",
+      "source_version": "ff83827f",
+      "content_hash": "7ee87c240cbb159f993d95863220ac8dd58e088957c9fc4d86b37f84e5d8c84f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:20:32.745Z"
+    },
+    "agent_contract-agent-contract-gravitl-netmaker-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-gravitl-netmaker-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/gravitl-netmaker-agent-contract-gravitl-netmaker-autonomous-specialist-persona.md",
+      "title": "Agent Contract: gravitl/netmaker Autonomous Specialist Persona",
+      "repository": "gravitl/netmaker",
+      "source_version": "ff83827f",
+      "content_hash": "1e2a5e8c459a16e8de330e104a44db06ce17d10d5b9c8f5144cc8c04d5fba215",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:20:33.113Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-learnings-research-knowledge-intelligence-hf-san.md",
+      "title": "Research & Knowledge Intelligence: hf-sandflow-dust-research-v1-9b-learnings Core Invariants",
+      "repository": "hf-sandflow-dust-research-v1-9b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "551eb56e1a271f31a1e35b62a4c25f3544687d6f79a958afda028a8dc8971561",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T09:21:16.758Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-gravitl-netmaker-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-gravitl-netmaker-learnings-adr-subsystem-boundary-modular-decoupling-in-gravitl-.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in gravitl-netmaker-learnings",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "83890b2494086553b955f402c9f2e951e4d9d3853a854f04a304c6c7ce22e610",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:21:20.342Z"
+    },
+    "agent_contract-agent-contract-gravitl-netmaker-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-gravitl-netmaker-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/gravitl-netmaker-learnings-agent-contract-gravitl-netmaker-learnings-autonomous-.md",
+      "title": "Agent Contract: gravitl-netmaker-learnings Autonomous Specialist Persona",
+      "repository": "gravitl-netmaker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8edb26512e0512a77ec9e07b427d8e0b0150b587aecdf6e08d7b58ae159a0d2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T09:21:20.728Z"
     }
   },
   "ai-builder-brain": {

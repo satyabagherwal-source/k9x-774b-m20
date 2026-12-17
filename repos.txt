@@ -6008,3 +6008,7 @@ https://huggingface.co/LoyalAI/loyal-6gb
 # --- Automatically Discovered by AI Scout Engine [2026-12-17T06:43:28.435Z] ---
 # [HUGGINGFACE-AI-MODELS] ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF (5120 score) - Verified Hugging Face Model: ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF (312 likes,
 https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-17T09:15:22.984Z] ---
+# [HUGGINGFACE-AI-MODELS] Sandflow/dust-research-v1-9b (2894 score) - Verified Hugging Face Model: Sandflow/dust-research-v1-9b (231 likes, 584 downlo
+https://huggingface.co/Sandflow/dust-research-v1-9b

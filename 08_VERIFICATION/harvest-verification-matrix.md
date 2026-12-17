@@ -19692,3 +19692,7 @@
 | `CYCLE-20261217-L9WR` | `2026-12-17T08:51:22.347Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14571, Rule 14572` | Yes (`b28edab7...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:51:58.819Z` | `crate-ci-typos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-7B0AA086` [Domain H] | Yes (`65ba5abd...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:52:38.385Z` | `crate-ci-typos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-0FEBD41D` [Domain H] | Yes (`503b76ec...`) |
+| `CYCLE-20261217-GDJG` | `2026-12-17T09:15:33.388Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-autotrust-decider-pro-vision-27b-learnings.md` | Yes (`cc9dd3dd...`) |
+| `CYCLE-20261217-GEFX` | `2026-12-17T09:15:34.557Z` | `Sandflow/dust-research-v1-9b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | Yes (`4c11c4a3...`) |
+| `CYCLE-20261217-MR5C` | `2026-12-17T09:20:30.960Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14573, Rule 14574` | Yes (`ebdab94a...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T09:21:15.997Z` | `hf-sandflow-dust-research-v1-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-797CAD5D` [Domain D] | Yes (`b18aff4c...`) |

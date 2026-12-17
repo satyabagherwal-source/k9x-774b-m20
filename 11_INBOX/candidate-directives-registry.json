@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T08:52:45.554Z",
+  "last_updated": "2026-12-17T09:21:19.459Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159751,6 +159751,37 @@
       "source_repo": "dnscontrol-dnscontrol",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4A52E7-build-deps-bump-github-codeql-action-upl.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-NS7O",
+      "directive_title": "Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys)",
+      "source_repo": "gravitl-netmaker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NS7O-cryptographic-key-role-separation-no-symmetric-reuse-of-public-keys.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NS7P",
+      "directive_title": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
+      "source_repo": "gravitl-netmaker-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NS7P-zero-allocation-in-place-slice-filtering-with-capacity-retention.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E4DBFA",
+      "directive_title": "Flushed Masquerade NAT Rules in Dynamic Egress Routing (BUG-NETMAKER-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gravitl-netmaker",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E4DBFA-flushed-masquerade-nat-rules-in-dynamic-.md",
       "staged_date": "2026-12-17"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T08:52:45.917Z",
-  "total_records": 4280,
+  "last_updated": "2026-12-17T09:21:19.914Z",
+  "total_records": 4283,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1401,
+      "total": 1404,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1522,7 +1522,10 @@
         "DOM-D-D2BCC192",
         "domain_intelligence-research-knowledge-intelligence-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-core-inv",
         "DOM-D-FAF29C6C",
-        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn"
+        "domain_intelligence-research-knowledge-intelligence-hf-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf-learn",
+        "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants",
+        "DOM-D-797CAD5D",
+        "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i"
       ]
     },
     "E": {
@@ -18848,10 +18851,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-research-knowledge-intelligence-au.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "ac19daa48d4fb5b5ea2edcfef8d44725df214723cb952d3d7648366e168ed746",
-      "created_at": "2026-12-14T05:26:56.378Z"
+      "content_hash": "e814e3bc58b0cf690493660241f4308d3ee6f6e356fdcbe21efd69d06c63ca97",
+      "created_at": "2026-12-17T09:15:34.073Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -23823,8 +23826,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-autotrust-decider-pro-vision-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-autotrust-decider-pro-vision-27b-learnings-research-knowledge-intel.md",
       "repository": "hf-autotrust-autotrust-decider-pro-vision-27b-learnings",
-      "content_hash": "c1f7ebeef308d905dd168ea5340bf84cb366ca231d9c2521b6cd101dfd624411",
-      "created_at": "2026-12-09T04:09:31.528Z"
+      "content_hash": "ee5e22f5947d1e725512f1a9ff102805ca4b21b2d4ce2ba5fb76340f347ef5c2",
+      "created_at": "2026-12-17T09:21:17.808Z"
     },
     "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chocoford-excalidrawz-learnings-core-invaria",
@@ -26574,8 +26577,8 @@
       "title": "Technical Construction Intelligence: gravitl/netmaker Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-technical-construction-intelligence-gravitl-netmaker-core-invar.md",
       "repository": "gravitl/netmaker",
-      "content_hash": "c73a5528173cdd1cab483f2a4ca151cf8acbcba8bb6f37478ea5329dbb77c7f8",
-      "created_at": "2026-12-16T12:03:32.120Z"
+      "content_hash": "bdf02105b41357fe4fe597febe61d7dc09e0e95fd8a89e018e0f7ff7b1746162",
+      "created_at": "2026-12-17T09:20:32.359Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lxml-lxml-learnings-core-invariants",
@@ -26592,8 +26595,8 @@
       "title": "Technical Construction Intelligence: gravitl-netmaker-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gravitl-netmaker-learnings-technical-construction-intelligence-gravitl-netmaker-.md",
       "repository": "gravitl-netmaker-learnings",
-      "content_hash": "74b89e4dec427243e78b4d0bdb6a024ca4e42eb0cb1e4934e7a49ebbf4270389",
-      "created_at": "2026-11-27T13:14:06.222Z"
+      "content_hash": "7ff24799368dc5b1453a40132cb2d83038d1b8191c6eda055f6ddf39e97d474c",
+      "created_at": "2026-12-17T09:21:19.914Z"
     },
     "domain_intelligence-architecture-intelligence-seaql-sea-orm-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-seaql-sea-orm-core-invariants",
@@ -76630,6 +76633,66 @@
       "repository": "crate-ci-typos-learnings",
       "content_hash": "9f4d0e62c72cd2eed205ec77f9ee01b4f3ad45d0e88f06fa5428255854d16ef4",
       "created_at": "2026-12-17T08:52:42.149Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-sandflow-dust-research-v1-9b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Sandflow/dust-research-v1-9b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-research-knowledge-intelligence-sandflow-dust-re.md",
+      "repository": "Sandflow/dust-research-v1-9b",
+      "content_hash": "d5ce5a9fc6db7412c91fec30283fd2e58d89c14f69009ac099c2bf1ca143024d",
+      "created_at": "2026-12-17T09:15:35.052Z"
+    },
+    "DOM-D-797CAD5D": {
+      "record_id": "DOM-D-797CAD5D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Sandflow/dust-research-v1-9b",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Sandflow/dust-research-v1-9b](https://huggingface.co/Sandflow/dust-research-v1-9b))  \n> **Source Version**: `hf-sandflow-`  \n> **License**: Open-",
+      "content_hash": "b18aff4c6e812fb703ce7c493dab280a7a6112e8c1178de62cd15ef34bb1a390",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  \n> **Source**: huggingface ([https://",
+      "provenance": {
+        "source_uri": "project://hf-sandflow-dust-research-v1-9b/hf-sandflow-dust-research-v1-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T09:20:36.589Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sandflow-dust-research-v1-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-sandflow-dust-research-v1-9b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T09:21:15.912Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-sandflow-dust-research-v1-9b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sandflow-dust-research-v1-9b-learnings-research-knowledge-intelligence-hf-san.md",
+      "repository": "hf-sandflow-dust-research-v1-9b-learnings",
+      "content_hash": "551eb56e1a271f31a1e35b62a4c25f3544687d6f79a958afda028a8dc8971561",
+      "created_at": "2026-12-17T09:21:16.758Z"
     }
   }
 }

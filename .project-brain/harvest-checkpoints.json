@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T08:51:22.360Z",
+  "last_updated": "2026-12-17T09:20:30.979Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5676,14 +5676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gravitl-netmaker",
-      "content_hash": "e7a512977b62b8e5291f81a4140f1fb68912503fa41a78632a5bba13a6646284",
-      "verified_at": "2026-12-16T12:03:31.280Z",
+      "content_hash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
+      "verified_at": "2026-12-17T09:20:30.979Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:03:31.280Z"
+      "last_updated": "2026-12-17T09:20:30.979Z"
     },
     "pixeltable/pixeltable": {
       "repository": "pixeltable/pixeltable",
@@ -18950,15 +18950,15 @@
       "pipeline_mode": "CLOUD_HARVEST",
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
-      "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "bc623b1931a59e2543817c6aa7646316c27088193845ec55ada1800f2af6ad31",
-      "verified_at": "2026-12-14T05:26:56.056Z",
+      "learning_id": "learn-huggingface-autotrust-autotrust-decider-pro-vision-27b",
+      "content_hash": "cc9dd3dd728b79d2033ccd1ed04a3fe050f067ec43b8f46d6237ab5fc0593a6a",
+      "verified_at": "2026-12-17T09:15:33.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T05:26:56.056Z"
+      "last_updated": "2026-12-17T09:15:33.430Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",
@@ -22694,6 +22694,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-17T06:43:35.233Z"
+    },
+    "Sandflow/dust-research-v1-9b": {
+      "repository": "Sandflow/dust-research-v1-9b",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-sandflow-dust-research-v1-9b",
+      "content_hash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
+      "verified_at": "2026-12-17T09:15:34.584Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T09:15:34.584Z"
     }
   },
   "repos": {

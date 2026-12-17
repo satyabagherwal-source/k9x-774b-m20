@@ -24334,5 +24334,17 @@
     "downloads": 314257,
     "qualityScore": 5120,
     "discoveredAt": "2026-12-17T06:41:20.243Z"
+  },
+  {
+    "name": "Sandflow/dust-research-v1-9b",
+    "fullName": "Sandflow/dust-research-v1-9b",
+    "url": "https://huggingface.co/Sandflow/dust-research-v1-9b",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Sandflow/dust-research-v1-9b (231 likes, 584 downloads)",
+    "likes": 231,
+    "downloads": 584,
+    "qualityScore": 2894,
+    "discoveredAt": "2026-12-17T09:13:14.447Z"
   }
 ]

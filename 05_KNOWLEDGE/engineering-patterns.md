@@ -1147513,3 +1147513,233 @@ cargo check -p codespell-dict --profile dev
 ```
 
 ---
+
+
+---
+
+## 14573. Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys) (Harvested from gravitl/netmaker)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Cryptographic Key Role Separation (No Symmetric Reuse of Public Keys)",
+  "source": "gravitl/netmaker",
+  "source_url": "https://github.com/gravitl/netmaker",
+  "source_version": "ff83827f",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-17T09:20:28.909Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gravitl-netmaker",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `ff83827f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+A public key MUST NOT be sliced, truncated, or directly passed as a symmetric encryption key into a cipher algorithm (e.g., AES-GCM). Cryptographic systems MUST derive symmetric transport keys using an Ephemeral-Static or Static-Static Diffie-Hellman Key Exchange (ECDH) passed through an RFC 5869 compliant HMAC-based Extract-and-Expand Key Derivation Function (HKDF).
+
+**WHY**:
+Public keys are distributed across unauthenticated directories, public databases, API payloads, and message queues by design. Using a public key directly as a symmetric key means anyone with read access to the node metadata or API can decrypt intercepted transit payloads. Static-static ECDH produces an authenticated shared secret ($S = abG$), which guarantees that an eavesdropper knowing only public keys ($A = aG$ and $B = bG$) cannot compute $S$ without solving the Computational Diffie-Hellman problem. HKDF prevents key material bias and binds cryptographic domain separation info tags.
+
+**WHEN TO APPLY**:
+Any distributed communication pipeline (MQTT, WebSockets, gRPC, Redis Pub/Sub) that encrypts configuration or control messages directed to a specific endpoint using known public identity keys.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+package crypto
+
+import (
+	"crypto/aes"
+	"crypto/cipher"
+	"crypto/rand"
+	"crypto/sha256"
+	"fmt"
+	"io"
+
+	"golang.org/x/crypto/hkdf"
+	"golang.org/x/crypto/nacl/box"
+)
+
+const InfoDomainLabel = "netmaker-traffic-key-v1"
+
+// DeriveSharedKey computes an X25519 ECDH shared secret and extracts 32-bytes via HKDF-SHA256
+func DeriveSharedKey(localPrivate, remotePublic *[32]byte) ([]byte, error) {
+	var sharedSecret [32]byte
+	// box.Precompute performs Curve25519 scalar multiplication: shared = localPrivate * remotePublic
+	box.Precompute(&sharedSecret, remotePublic, localPrivate)
+
+	derivedKey := make([]byte, 32)
+	kdf := hkdf.New(sha256.New, sharedSecret[:], nil, []byte(InfoDomainLabel))
+	if _, err := io.ReadFull(kdf, derivedKey); err != nil {
+		return nil, fmt.Errorf("hkdf extraction failed: %w", err)
+	}
+	return derivedKey, nil
+}
+
+// EncryptPayloadAESGCM seals a payload using the derived ECDH symmetric key
+func EncryptPayloadAESGCM(localPrivate, remotePublic *[32]byte, plaintext []byte) ([]byte, error) {
+	key, err := DeriveSharedKey(localPrivate, remotePublic)
+	if err != nil {
+		return nil, err
+	}
+
+	block, err := aes.NewCipher(key)
+	if err != nil {
+		return nil, fmt.Errorf("aes block creation failed: %w", err)
+	}
+
+	gcm, err := cipher.NewGCM(block)
+	if err != nil {
+		return nil, fmt.Errorf("gcm wrapper failed: %w", err)
+	}
+
+	nonce := make([]byte, gcm.NonceSize())
+	if _, err := io.ReadFull(rand.Reader, nonce); err != nil {
+		return nil, fmt.Errorf("nonce generation failed: %w", err)
+	}
+
+	// Seal appends ciphertext and authentication tag to prefix nonce
+	ciphertext := gcm.Seal(nonce, nonce, plaintext, nil)
+	return ciphertext, nil
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: NEVER use the recipient's public key as an AES symmetric key!
+func InsecureEncryptMsg(hostPublicKey []byte, plaintext []byte) ([]byte, error) {
+	// CRITICAL SECURITY FLAW: hostPublicKey is public! Anyone inspecting the broker can decrypt!
+	symmetricKey := hostPublicKey[0:32]
+	block, _ := aes.NewCipher(symmetricKey)
+	gcm, _ := cipher.NewGCM(block)
+	nonce := make([]byte, gcm.NonceSize())
+	io.ReadFull(rand.Reader, nonce)
+	return gcm.Seal(nonce, nonce, plaintext, nil), nil
+}
+```
+
+**VERIFICATION METHOD**:
+Run automated static checks using `go/analysis` or custom AST linters searching for direct slicing of fields named `*PublicKey*` or `*PubKey*` when passed as the first argument to `aes.NewCipher(key)`. Enforce unit tests that verify two distinct public/private key pairs generate mathematically non-recoverable ciphertexts without the matching private key.
+
+---
+
+
+---
+
+## 14574. Zero-Allocation In-Place Slice Filtering with Capacity Retention (Harvested from gravitl/netmaker)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Zero-Allocation In-Place Slice Filtering with Capacity Retention",
+  "source": "gravitl/netmaker",
+  "source_url": "https://github.com/gravitl/netmaker",
+  "source_version": "ff83827f",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-17T09:20:29.944Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gravitl-netmaker",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.71,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gravitl/netmaker](https://github.com/gravitl/netmaker) (Revision: `ff83827f`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 71%).
+
+**RULE**:
+When stripping or filtering items from a Go slice in high-frequency control loops, developers MUST use the zero-allocation, two-pointer slice expression idiom (`out := s[:0]`) over index-splicing (`append(s[:i], s[i+1:]...)`).
+
+**WHY**:
+The common pattern `append(slice[:i], slice[i+1:]...)` has two distinct bugs:
+1. When iterating with `for i := range slice`, mutating the slice inline invalidates subsequent indices and can cause an `index out of range` panic or skip elements.
+2. Slicing with `append` can corrupt the underlying backing array if references to the original slice persist elsewhere, causing shared memory state corruption. 
+Using `out := s[:0]` retains the underlying backing memory buffer (0 allocations, $O(N)$ run-time), guarantees item order stability, and eliminates index shifting bugs.
+
+**WHEN TO APPLY**:
+Subsystems running synchronization cycles, routing table generation, ACL evaluations, and node-peer list purges where slices are repeatedly filtered.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// RemoveAllFromSlice removes every occurrence of target from s using zero allocations
+func RemoveAllFromSlice[T comparable](s []T, target T) []T {
+	if len(s) == 0 {
+		return s
+	}
+	// Re-slice to length 0 while retaining original capacity
+	out := s[:0]
+	for _, item := range s {
+		if item != target {
+			out = append(out, item)
+		}
+	}
+	// Zero out vacated elements to prevent GC memory leaks for pointers
+	var zero T
+	for i := len(out); i < len(s); i++ {
+		s[i] = zero
+	}
+	return out
+}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// ANTI-PATTERN: Mutating slice in-place with append during iteration or element removal
+func BuggyRemoveStringSlice(slice []string, i int) []string {
+	// Modifies backing array; if caller keeps original slice reference,
+	// elements shift unexpectedly, leading to corrupted shared state!
+	return append(slice[:i], slice[i+1:]...)
+}
+```
+
+**VERIFICATION METHOD**:
+Enforce test suites using `testing.AllocsPerRun(100, func() { ... })` guaranteeing 0 allocations during filtering operations. Run static analysis via `govet` and `golangci-lint` to reject loops modifying slice length while indexing over it.
+
+---

@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T08:52:38.382Z",
+  "updated_at": "2026-12-17T09:21:15.991Z",
   "statistics": {
-    "total_nodes": 1051,
-    "total_edges": 377,
+    "total_nodes": 1052,
+    "total_edges": 378,
     "domain_distribution": {
-      "D": 515,
+      "D": 516,
       "M": 1,
       "H": 279,
       "J": 33,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 364,
+      "CONSTRAINED_BY_ARCHITECTURE": 365,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -23427,6 +23427,29 @@
       ],
       "created_at": "2026-12-17T08:52:38.382Z",
       "updated_at": "2026-12-17T08:52:38.382Z"
+    },
+    "DOM-D-797CAD5D": {
+      "id": "DOM-D-797CAD5D",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Sandflow/dust-research-v1-9b",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  \n> **Source**: huggingface ([https:// -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md`  \n> **Source**: huggingface ([https://",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-sandflow-dust-research-v1-9b/hf-sandflow-dust-research-v1-9b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T09:20:36.589Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-sandflow-dust-research-v1-9b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-17T09:21:15.990Z",
+      "updated_at": "2026-12-17T09:21:15.990Z"
     }
   },
   "edges": [
@@ -27199,6 +27222,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-3E7CE3BA [H] with Domain I",
       "created_at": "2026-12-17T08:09:11.966Z"
+    },
+    {
+      "id": "EDGE-E5881735DBE6",
+      "sourceId": "DOM-D-797CAD5D",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-797CAD5D [D] with Domain M",
+      "created_at": "2026-12-17T09:21:15.990Z"
     }
   ]
 }
