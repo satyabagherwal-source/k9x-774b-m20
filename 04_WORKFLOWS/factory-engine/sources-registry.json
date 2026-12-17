@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T12:29:52.100Z",
-    "lastVerified": "2026-12-17T12:29:52.100Z",
+    "lastChecked": "2026-12-17T12:52:57.065Z",
+    "lastVerified": "2026-12-17T12:52:57.065Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -318,12 +318,12 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T11:43:44.304Z",
-    "lastVerified": "2026-12-17T11:43:44.304Z",
+    "lastChecked": "2026-12-17T12:52:51.726Z",
+    "lastVerified": "2026-12-17T12:52:51.726Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -332,7 +332,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cf258172"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1657,9 +1658,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-17T04:59:11.999Z",
+    "lastChecked": "2026-12-17T12:52:46.715Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-17T04:59:11.999Z"
+    "lastVerified": "2026-12-17T12:52:46.715Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4417,9 +4418,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-16T05:44:41.667Z",
+    "lastChecked": "2026-12-17T12:52:49.181Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-16T05:44:41.667Z"
+    "lastVerified": "2026-12-17T12:52:49.181Z"
   },
   "hf-cloudflare-clef-2": {
     "name": "Cloudflare/clef-2",
@@ -6487,14 +6488,14 @@
     "officialUrl": "https://github.com/rook/rook",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T08:15:11.642Z",
-    "lastVerified": "2026-12-16T08:15:11.642Z",
+    "lastChecked": "2026-12-17T12:52:50.421Z",
+    "lastVerified": "2026-12-17T12:52:50.421Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rook-rook",
-    "contentHash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
-    "promotedRulesCount": 3,
-    "recentFixesCount": 2,
+    "contentHash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6881,9 +6882,9 @@
   "tangshimin-mujing": {
     "name": "MuJing",
     "officialUrl": "https://github.com/tangshimin/MuJing",
-    "lastChecked": "2026-12-14T04:50:59.977Z",
+    "lastChecked": "2026-12-17T12:52:42.131Z",
     "revisionIdentifier": "9ca8c14e",
-    "lastVerified": "2026-12-14T04:50:59.977Z"
+    "lastVerified": "2026-12-17T12:52:42.131Z"
   },
   "temporalio-temporal": {
     "name": "temporalio/temporal",
@@ -7697,12 +7698,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "pamburus-hl": {
-    "name": "pamburus/hl",
+    "name": "hl",
     "officialUrl": "https://github.com/pamburus/hl",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T22:54:02.366Z",
-    "lastVerified": "2026-12-15T22:54:02.366Z",
+    "lastChecked": "2026-12-17T12:52:36.831Z",
+    "lastVerified": "2026-12-17T12:52:36.831Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pamburus-hl",
@@ -7711,7 +7712,8 @@
     "recentFixesCount": 19,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "59281003"
   },
   "hf-qwen-qwen3-4b": {
     "name": "Qwen/Qwen3-4B",
@@ -14489,6 +14491,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-sensenova-sensenova-loop-9b",
     "contentHash": "5abc7a915d26bf7a2d7dc970447ec334f550d7b4da7db9957af4116094e268eb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored": {
+    "name": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "officialUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T12:52:39.412Z",
+    "lastVerified": "2026-12-17T12:52:39.412Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+    "contentHash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

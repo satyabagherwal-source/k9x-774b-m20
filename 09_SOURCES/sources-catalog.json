@@ -5963,10 +5963,10 @@
     "repository": "rook/rook",
     "platform": "github",
     "sourceUrl": "https://github.com/rook/rook",
-    "sourceVersion": "ec3bb6e5",
+    "sourceVersion": "962e1f95",
     "license": "Apache-2.0",
-    "contentHash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
-    "lastHarvestedAt": "2026-12-16T08:16:16.959Z",
+    "contentHash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
+    "lastHarvestedAt": "2026-12-17T12:52:52.506Z",
     "learningId": "learn-github-rook-rook"
   },
   "genkit-ai-genkit": {
@@ -12815,8 +12815,8 @@
     "sourceUrl": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
     "sourceVersion": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
     "license": "Open-Source",
-    "contentHash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
-    "lastHarvestedAt": "2026-12-09T06:14:04.738Z",
+    "contentHash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
+    "lastHarvestedAt": "2026-12-17T12:52:40.590Z",
     "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored"
   },
   "hf-harness-hub-qwen3.8-27b-pi-adapted": {

@@ -19760,3 +19760,5 @@ Every entry in this ledger must capture:
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `508114aa` | Multi-dimensional audit evidence | 2026-12-17T12:29:44.338Z |
 | `learn-github-trailbaseio-trailbase` | `https://github.com/trailbaseio/trailbase` | `ae92e5f9` | Multi-dimensional audit evidence | 2026-12-17T12:29:48.358Z |
 | `learn-dom-d-31cf0b6b` | `project://onejs-one` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/onejs-one-learnings.md` | 2026-12-17T12:30:23.328Z |
+| `learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored` | `https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | `hf-moonmat` | Multi-dimensional audit evidence | 2026-12-17T12:52:40.590Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `962e1f95` | Multi-dimensional audit evidence | 2026-12-17T12:52:52.506Z |

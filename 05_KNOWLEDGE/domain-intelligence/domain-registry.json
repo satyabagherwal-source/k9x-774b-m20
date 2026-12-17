@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T12:30:23.863Z",
+  "last_updated": "2026-12-17T12:53:02.434Z",
   "total_records": 4298,
   "domains": {
     "A": {
@@ -12138,8 +12138,8 @@
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "repository": "rook/rook",
-      "content_hash": "870bdc88e2c30d86efb32f3cfc0c6de05d00a33ae9cdef4e43e8f180803ccac4",
-      "created_at": "2026-12-15T05:38:08.423Z"
+      "content_hash": "0febe60633ff0058685e2db7096d969e6020747fe6e7387bc2a129502b698b63",
+      "created_at": "2026-12-17T12:52:53.405Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-core-invariants",
@@ -21719,8 +21719,8 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-learnings-architecture-intelligence-rook-rook-learnings-core-invariant.md",
       "repository": "rook-rook-learnings",
-      "content_hash": "e4c608888174fc91f6e809c6d65ee841f602212e95a208176e630dc46486f9e6",
-      "created_at": "2026-12-15T05:38:16.887Z"
+      "content_hash": "59c52823e6fc771ef1f027b0a2b0b995e3363d9478fdc4b0e8f8ac2f23a701b2",
+      "created_at": "2026-12-17T12:52:59.746Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-3-image-klein-comfy-core-",
@@ -30644,8 +30644,8 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-research-knowledge-intelligen.md",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-      "content_hash": "b74c612b80d12053019f2c4bdc6dafe4499b79a261ca7a427f15c08b2491bf06",
-      "created_at": "2026-12-09T06:14:05.032Z"
+      "content_hash": "91f7105cefd52712c10d863772158953d5b3f9c99cd36c3bc710938c18c26e48",
+      "created_at": "2026-12-17T12:52:41.088Z"
     },
     "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-huggingfacebio-carbon-x-core-invariants",
@@ -30671,8 +30671,8 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-moonmath-ai-deepseek-v4-1-flash-1017-uncensored-learnings-research-knowledge-.md",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
-      "content_hash": "e86b7d3e9d28a94bd79a4a04859072020c70e8eaa680fa2ef17b5f66697ee29a",
-      "created_at": "2026-12-09T06:14:20.906Z"
+      "content_hash": "79a24642ef77a13e301bfc704f4b79d3bf9a83d9125c4a2a54c39afcf3873da2",
+      "created_at": "2026-12-17T12:52:57.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -76082,8 +76082,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "5a8f19154fa7e5d7c45e04c47f9bb5c10a7833327c127c5408b92361478aacbf",
-      "created_at": "2026-12-17T10:28:01.117Z"
+      "content_hash": "b31ccc926d96e8ad35ea39ab170ce4a303cda9e35ff2aa4e4098075efb8e83c4",
+      "created_at": "2026-12-17T12:53:02.434Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

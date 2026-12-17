@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T12:29:48.364Z",
-  "total_cycles_completed": 18552,
-  "total_learnings_persisted": 18552,
-  "total_rules_promoted": 15798,
+  "last_updated": "2026-12-17T12:52:52.514Z",
+  "total_cycles_completed": 18554,
+  "total_learnings_persisted": 18554,
+  "total_rules_promoted": 15799,
   "history": [
-    {
-      "timestamp": "2026-12-16T18:56:00.448Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T18:56:01.860Z",
-      "repository": "microsoft/agent-governance-toolkit",
-      "learningId": "learn-github-microsoft-agent-governance-toolkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T19:09:25.957Z",
       "repository": "speridlabs/idol",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T12:29:48.364Z",
       "repository": "trailbaseio/trailbase",
       "learningId": "learn-github-trailbaseio-trailbase",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T12:52:40.598Z",
+      "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
+      "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T12:52:52.514Z",
+      "repository": "rook/rook",
+      "learningId": "learn-github-rook-rook",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

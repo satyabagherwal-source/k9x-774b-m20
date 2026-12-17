@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T12:30:23.863Z",
+  "last_updated": "2026-12-17T12:53:02.807Z",
   "total_verified_learnings": 9341,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37247,
+  "total_items": 37249,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fba726f7ceaa2b557afe9b3292574a75f144027c8cd2bade77cbd7d3f896ee5",
+      "content_hash": "ff841d0401a9ad50cdc955f97a68a24a92b258f4ebb15b17418155915a03902a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:28:01.376Z"
+      "persisted_at": "2026-12-17T12:53:02.807Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213932,8 +213932,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "ec3bb6e5",
-      "content_hash": "8dac26cfe78b4808cc0715cb105194c11a3ad3b1aa3de2a13d0f1ec29d00b574",
+      "source_version": "962e1f95",
+      "content_hash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -214041,6 +214041,11 @@
           "number": 14346,
           "title": "Deterministic Domain Partitioning via Non-Configurable Operator Namespace Anchoring",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14600,
+          "title": "Empirical Invariant Guard in keyring-update.sh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214048,7 +214053,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:16:16.593Z",
+      "verified_at": "2026-12-17T12:52:52.052Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214090,10 +214095,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "ad3d4352",
-      "content_hash": "870bdc88e2c30d86efb32f3cfc0c6de05d00a33ae9cdef4e43e8f180803ccac4",
+      "source_version": "962e1f95",
+      "content_hash": "0febe60633ff0058685e2db7096d969e6020747fe6e7387bc2a129502b698b63",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:38:08.423Z"
+      "persisted_at": "2026-12-17T12:52:53.405Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -214102,10 +214107,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "ec3bb6e5",
-      "content_hash": "cca118f2991e904e4ae1c8831a8f759407f6f2682b1eaf981b92131ac834e7d9",
-      "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:16:18.508Z"
+      "source_version": "962e1f95",
+      "content_hash": "3de7153e25ac9a1026a5955cb853101caf142db86546aa620e9bd0f33e0aad25",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T12:52:53.853Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -214114,10 +214119,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "ec3bb6e5",
-      "content_hash": "ed8b41fa6faf24eb1931dc4161f7a463ae3de283dc9ba322f8d172a8f868dde5",
+      "source_version": "962e1f95",
+      "content_hash": "9534247501ff105ff75d6135eb0da10b94ecceaaf32c5f50404844bceaf87f9d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:16:18.762Z"
+      "persisted_at": "2026-12-17T12:52:54.184Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -257171,9 +257176,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4c608888174fc91f6e809c6d65ee841f602212e95a208176e630dc46486f9e6",
+      "content_hash": "59c52823e6fc771ef1f027b0a2b0b995e3363d9478fdc4b0e8f8ac2f23a701b2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:38:16.887Z"
+      "persisted_at": "2026-12-17T12:52:59.746Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -257183,9 +257188,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "d9dc173a681002cfece0d1840a692fa6378c4e0bee7937806da80f5781bcee21",
+      "content_hash": "11ef7d1ed70426c63332b07845639c9502a57ca3de29dee115fd7a968347d834",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T05:38:17.134Z"
+      "persisted_at": "2026-12-17T12:53:00.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -257195,9 +257200,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b9fcd5ac723156e19674f98bb621d488e288b9a600c72c3aff1ff496b6e6034",
+      "content_hash": "617712dd0aa3a8c4f0f1e7c872f8dabc5e0a7454991875b5527aca01d8ef6c1f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T05:38:17.354Z"
+      "persisted_at": "2026-12-17T12:53:00.460Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -298433,7 +298438,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "b3e0afb33f15a0e56aca640852ab2f951ee3c883c7382e33b60048a930cd0128",
+      "content_hash": "d330af433fe29870234b5d206ed3168d360120ddc4ea6baed957f4289fc86f2f",
       "dossier_path": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md",
       "promoted_rules": [],
@@ -298442,7 +298447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:14:04.380Z",
+      "verified_at": "2026-12-17T12:52:40.146Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298459,9 +298464,9 @@
       "title": "Research & Knowledge Intelligence: MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored Core Invariants",
       "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
       "source_version": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored",
-      "content_hash": "b74c612b80d12053019f2c4bdc6dafe4499b79a261ca7a427f15c08b2491bf06",
+      "content_hash": "91f7105cefd52712c10d863772158953d5b3f9c99cd36c3bc710938c18c26e48",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:14:05.032Z"
+      "persisted_at": "2026-12-17T12:52:41.088Z"
     },
     "learn-huggingface-huggingfacebio-carbon-x": {
       "learning_id": "learn-huggingface-huggingfacebio-carbon-x",
@@ -298538,9 +298543,9 @@
       "title": "Research & Knowledge Intelligence: hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings Core Invariants",
       "repository": "hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings",
       "source_version": "HEAD",
-      "content_hash": "e86b7d3e9d28a94bd79a4a04859072020c70e8eaa680fa2ef17b5f66697ee29a",
+      "content_hash": "79a24642ef77a13e301bfc704f4b79d3bf9a83d9125c4a2a54c39afcf3873da2",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:14:20.906Z"
+      "persisted_at": "2026-12-17T12:52:57.960Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invari",
@@ -518963,13 +518968,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1K2B-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-81XU-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "641331db59786df82ab92df85bbcd661215f3ccd1459a719f2b52bdb92f4f8f0",
+      "content_hash": "2fa6ced42c0ec24c20edac148d55f07c7bedc1f7d2658010b22967c4d7a82609",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:28:00.852Z"
+      "persisted_at": "2026-12-17T12:53:02.035Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -518979,9 +518984,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a8f19154fa7e5d7c45e04c47f9bb5c10a7833327c127c5408b92361478aacbf",
+      "content_hash": "b31ccc926d96e8ad35ea39ab170ce4a303cda9e35ff2aa4e4098075efb8e83c4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:28:01.117Z"
+      "persisted_at": "2026-12-17T12:53:02.434Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -521930,6 +521935,32 @@
       "content_hash": "81798198e71ec552571f4c471093eab1402b1b9495da5873019b6da1be44a763",
       "domain_letter": "I",
       "persisted_at": "2026-12-17T12:29:53.282Z"
+    },
+    "rule-14600": {
+      "learning_id": "rule-14600",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14600,
+      "title": "Empirical Invariant Guard in keyring-update.sh",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "962e1f95",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T12:52:52.052Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-keyring-update-sh": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-keyring-update-sh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ZUM-empirical-invariant-guard-in-keyring-update-sh.md",
+      "title": "Empirical Invariant Guard in keyring-update.sh",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "267cf6cbd9c7a9657f1ac7eb70cf89b98aef72bec0200ccc00f2c157b2466ead",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T12:52:59.327Z"
     }
   },
   "ai-builder-brain": {

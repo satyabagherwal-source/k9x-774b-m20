@@ -19727,3 +19727,5 @@
 | `CYCLE-20261217-E3GS` | `2026-12-17T12:29:44.332Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14598` | Yes (`ce88ea12...`) |
 | `CYCLE-20261217-E6KG` | `2026-12-17T12:29:48.352Z` | `trailbaseio/trailbase` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14599` | Yes (`30e1693a...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T12:30:23.328Z` | `onejs-one` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-31CF0B6B` [Domain D] | Yes (`ca55c975...`) |
+| `CYCLE-20261217-7LE0` | `2026-12-17T12:52:40.584Z` | `MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonmath-ai-deepseek-v4.1-flash-1017-uncensored-learnings.md` | Yes (`d330af43...`) |
+| `CYCLE-20261217-7UL0` | `2026-12-17T12:52:52.500Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14600` | Yes (`f89d99f5...`) |

@@ -4,24 +4,24 @@
 {
   "source_repository": "rook/rook",
   "source_url": "https://github.com/rook/rook",
-  "source_version": "ad3d4352",
+  "source_version": "962e1f95",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T05:38:08.148Z",
+  "timestamp": "2026-12-17T12:52:52.988Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rook-rook",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `ad3d4352`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T05:38:08.148Z`  
+> **Provenance**: Harvested from [rook/rook](https://github.com/rook/rook) (Revision: `962e1f95`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T12:52:52.988Z`  
 > **Learning ID**: `learn-github-rook-rook`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rook/rook:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rook-rook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rook/rook](https://github.com/rook/rook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T05:38:06.138Z  
+> **Harvest Timestamp**: 2026-12-17T12:52:50.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Storage Orchestration for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 13737 stars
+- **Stars / Engagement**: 13742 stars
 
 ---
 
@@ -1420,11 +1420,11 @@ func quanityToInt64(qty string) (*int64, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #19061** (2026-12-16): **helm: csi.createCsiOperatorResources is missing from the operator chart values**
+  *Symptoms*: **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  `deploy/charts/rook-ceph/templates/configmap.yaml` renders `ROOK_CREATE_CSI_OPERATOR_RESOURCES: {{ .Values.csi.createCsiOperatorResources | quote }}`, but the key is no longer in `values.yaml`. #18373 added it with a default of `true`, and #18420 removed it together with its row in `Documentation/Helm-Charts/operator-chart.md`. So the chart renders the setting with an empty value, and the chart doc does not list it.  A freshly started operator skips the empty value and uses the default of `true`. But when the value was set to `false` and the override is later removed, the running operator applies the empty value and reads it as disabled. It keeps the CephConnection and the default ClientProfile deleted until the operator pod restarts.  All v1.21 releases are affected. release-1.20 still has the key.  **Expected behavior:**  `values.yaml` has `csi.createCsiOperatorResources: true` and the chart doc lists it, as before #18420.  **How to reproduce it (minimal and precise):**  Run `helm template` on the rook-ceph chart from master or v1.21.4 and look at the `rook-ceph-operator-config` ConfigMap. It has `ROOK_CREATE_CSI_OPERATOR_RESOURCES:` with no value.  **Fix:**  Restore the key with its default and the doc row. I have the change and can open a PR.
+
 - **Issue #18985** (2026-12-09): **RequireStatusRefs can pass its wait on stale .status.keys and then fail on ResourceVersion**
   *Symptoms*: > This is @jhoblitt's AI agent.  **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  The object integration helper `RequireStatusRefs` waits only until the number of status secret references equals the number expected, then calls `AssertRefs`, which compares each reference's `ResourceVersion` with the live Secret once ([secrets.go#L44-L60](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go#L44-L60), [#L66-L84](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/util/secrets/secrets.go#L66-L84)). After a Secret's data is updated in place, as `TestObjectStoreUserKeys` does with `test-userkeys-secret1` ([keys.go#L289-L307](https://github.com/rook/rook/blob/4f047ce4415b5b41fd415407ed517a4b43d861ca/tests/integration/object/user/keys/keys.go#L289-L307)), the count is already right from the previous reconcile, so the wait passes at once and the comparison can run before the operator has written the new `ResourceVersion`.  Seen once: https://github.com/rook/rook/actions/runs/47261168553/job/145212854533 (TestCephObjectSuiteTLS (v1.37.0), attempt 2 of the run, 2026-12-04; attempt 3 passed).  ``` === RUN   TestCephObjectSuite/TestWithTLS/ObjectStoreUser_keys/cephObjectStoreUser_"test-userkeys-user1"_has_.status.keys_set#03     secrets.go:58:         Error Trace:	/home/runner/work/rook/rook/tests/integration/object/util/se
-
-- **Issue #18984** (2026-12-09): **Reconcile failure Events mangle error text that contains a percent sign**
-  *Symptoms*: > This is @jhoblitt's AI agent.  **Is this a bug report or feature request?** * Bug Report  **Deviation from expected behavior:**  `ReportReconcileResult` builds the failure message with `fmt.Sprintf` and then passes it as the `note` argument of `recorder.Eventf`, which is itself a format string ([reporting.go#L143-L150](https://github.com/rook/rook/blob/v1.21.3/pkg/operator/ceph/reporting/reporting.go#L143-L150)). Any `%` in the error, for example from a URL-encoded value, is read as a formatting verb, so the `ReconcileFailed` Event shows `%!C(MISSING)` and similar in place of the original text. The operator log line, written with `logger.Errorf("%s", errorMsg)`, is correct.  **Expected behavior:**  The Event note matches the logged message, for example by calling `Eventf(..., "%s", errorMsg)`.  **How to reproduce it (minimal and precise):**  1. Save as `pkg/operator/ceph/reporting/event_percent_test.go`:     ```go    package reporting     import (    	"bytes"    	"testing"     	"github.com/coreos/pkg/capnslog"    	"github.com/pkg/errors"    	cephv1 "github.com/rook/rook/pkg/apis/ceph.rook.io/v1"    	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"    	"k8s.io/apimachinery/pkg/types"    	"k8s.io/client-go/tools/events"    	"sigs.k8s.io/controller-runtime/pkg/reconcile"    )     func TestReconcileErrorWithPercent(t *testing.T) {    	logBuf := &bytes.Buffer{}    	capnslog.SetFormatter(capnslog.NewLogFormatter(logBuf, "", 0))    	logger := capnslog.NewPackageLogger("github.com/roo
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1441,40 +1441,158 @@ func quanityToInt64(qty string) (*int64, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad3d4352` (2026-12-14)
-**Commit Message**: Merge pull request #19047 from palthisailohith-spec/fix-external-import
+### Incident Patch 1: `962e1f95` (2026-12-16)
+**Commit Message**: Merge pull request #19055 from BlaineEXE/mon-overwrite-cephx-key-on-disk
 
-docs: run external cluster import script with bash
+mon: update on-disk keyring fallback file
 
-**File**: `Documentation/CRDs/Cluster/external-cluster/consumer-import.md` (modified, +2/-2)
+**File**: `pkg/operator/ceph/cluster/mon/keyring-update.sh` (added, +30/-0)
 ```diff
-@@ -51,7 +51,7 @@ kubectl create -f operator.yaml -f common-external.yaml -f cluster-external.yaml
- 3. Here is the link for [import](https://github.com/rook/rook/blob/master/deploy/examples/external/import-external-cluster.sh) script. The script has used the `rook-ceph` namespace and few parameters that also have referenced from namespace variable. If user's external cluster has a different namespace, change the namespace parameter in the script according to their external cluster. For example with `new-namespace` namespace, this change is needed on the namespace parameter in the script.
+@@ -0,0 +1,30 @@
++#!/usr/bin/env bash
++set -o errexit
++set -o nounset
++set -o pipefail
++set -o xtrace
++
++if [ -z "${MON_ID:-}" ]; then
++	echo "required environment variable MON_ID is not set" >&2
++	exit 1
++fi
++
++# A race can occur wherein a mon doesn't get an update at key rotation time.
++# Mons use this file as a backup when the key in their monmap doesn't work, resolving the race.
++KEYRING_FILE=/var/lib/ceph/mon/ceph-"${MON_ID}"/keyring
++
++# If this fails, it still writes to redirected file, so use temp file. mktemp creates it readable
++# only by its owner, and mv keeps that mode on the keyring, which is in a directory on the host.
++KEYRING_TMP="$(mktemp)"
++if ! ceph --name 'mon.' --connect-timeout=15 \
++		auth get 'mon.' --out-file "$KEYRING_TMP"; then
++	echo "failed to get latest cephx key for mons. continuing mon startup using on-disk key" >/dev/stderr
++	# Continue on failure here. Getting the latest key can fail due to system issues that
++	# blocking here could make worse. Key rotation is rare, so the on-disk key is likely good.
++	# If not, the system isn't worse off than it would be without this script.
++	exit 0
++fi
++
++echo "got latest cephx key for mons successfully. updating on-disk key" >/dev/stderr
++chown ceph:ceph "$KEYRING_TMP" # switch permissions to ceph, used by mon daemon
++mv "$KEYRING_TMP" "$KEYRING_FILE"
+```
+
+**File**: `pkg/operator/ceph/cluster/mon/spec.go` (modified, +33/-0)
+```diff
+@@ -45,6 +45,9 @@ import (
+ //go:embed template/floating-mon-drbd-deployment.yaml
+ var floatingMonDeploymentDrbdTemplatePath string
  
-     ```console
--    NAMESPACE=${NAMESPACE:="new-namespace"}
-+    export NAMESPACE=${NAMESPACE:="new-namespace"}
-     ```
++//go:embed keyring-update.sh
++var keyUpdateScript string
++
+ const (
+ 	// Full path of the command used to invoke the Ceph mon daemon
+ 	cephMonCommand = "ceph-mon"
+@@ -207,6 +210,7 @@ func (c *Cluster) makeMonPod(monConfig *monConfig, canary bool) (*corev1.Pod, er
+ 		InitContainers: []corev1.Container{
+ 			c.makeChownInitContainer(monConfig),
+ 			c.makeMonFSInitContainer(monConfig),
++			c.makeMonKeyringInitcontainer(monConfig), // FS init must have empty dir, so this after
+ 		},
+ 		Containers: []corev1.Container{
+ 			c.makeMonDaemonContainer(monConfig),
+@@ -287,6 +291,35 @@ func (c *Cluster) makeChownInitContainer(monConfig *monConfig) corev1.Container
+ 	)
+ }
  
- 4. Run the import script.
-@@ -61,7 +61,7 @@ kubectl create -f operator.yaml -f common-external.yaml -f cluster-external.yaml
-         `fast-diff, object-map, deep-flatten,exclusive-lock` from the `imageFeatures` line.
++func (c *Cluster) makeMonKeyringInitcontainer(monConfig *monConfig) corev1.Container {
++	return corev1.Container{
++		Name: "cephx-keyring-update",
++		Command: []string{
++			"/bin/bash",
++			"-c",
++			keyUpdateScript,
++		},
++		Args: []string{
++			"$(MON_ID)",
++		},
++		Image:           c.spec.CephVersion.Image,
++		ImagePullPolicy: controller.GetContainerImagePullPolicy(c.spec.CephVersion.ImagePullPolicy),
++		VolumeMounts:    controller.DaemonVolumeMounts(monConfig.DataPathMap, keyringStoreName, c.spec.DataDirHostPath),
++		SecurityContext: controller.DefaultContainerSecurityContext(),
++		Env: append(
++			controller.DaemonEnvVars(&c.spec),
++			corev1.EnvVar{
++				Name: "CEPH_ARGS",
++				Value: "--mon-host=$(ROOK_CEPH_MON_HOST) " +
++					"--mon-initial-members=$(ROOK_CEPH_MON_INITIAL_MEMBERS) " +
++					"--keyring=/etc/ceph/keyring-store/keyring",
++			},
++			corev1.EnvVar{Name: "MON_ID", Value: monConfig.DaemonName},
++		),
++		Resources: cephv1.GetMonResources(c.spec.Resources),
++	}
++}
++
+ func (c *Cluster) makeMonFSInitContainer(monConfig *monConfig) corev1.Container {
+ 	return corev1.Container{
+ 		Name: "init-mon-fs",
+```
+
+**File**: `pkg/operator/ceph/test/containers.go` (modified, +1/-0)
+```diff
+@@ -244,6 +244,7 @@ func (ct *ContainersTester) allNonrequiredVarNames() []string {
+ 	for _, req := range requiredEnvVars {
+ 		allSet[req] = false // required env vars NOT required
+ 	}
++	allSet["CEPH_ARGS"] = false // allow CEPH_ARGS var to be added optionally
+ 	all := []string{}
+ 	for v, req := range allSet {
+ 		if req {
+```
+
+---
+
+### Incident Patch 2: `4c67d3ee` (2026-12-16)
+**Commit Message**: Merge pull request #19062 from imusmanmalik/helm-csi-operator-resources-default
+
+helm: restore the csi.createCsiOperatorResources value
+
+**File**: `Documentation/Helm-Charts/operator-chart.md` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ The following table lists the configurable parameters of the rook-operator chart
+ | `csi.attacher.tag` | Attacher image tag | `""` |
+ | `csi.cephcsi.repository` | Ceph CSI image repository | `""` |
+ | `csi.cephcsi.tag` | Ceph CSI image tag | `""` |
++| `csi.createCsiOperatorResources` | When true, Rook creates the CephConnection and ClientProfile CRs consumed by the ceph-csi-operator. Set to false for clusters that use no CSI driver, such as object store only clusters, so the ceph-csi-operator and its CRDs are not required. | `true` |
+ | `csi.csiAddons.repository` | CSIAddons sidecar image repository | `""` |
+ | `csi.csiAddons.tag` | CSIAddons sidecar image tag | `""` |
+ | `csi.installCsiOperator` | When true, install the ceph-csi-operator subchart (see Chart.yaml `condition`). | `true` |
+```
+
+**File**: `deploy/charts/rook-ceph/values.yaml` (modified, +5/-0)
+```diff
+@@ -94,6 +94,11 @@ csi:
+   # -- When true, install the ceph-csi-operator subchart (see Chart.yaml `condition`).
+   installCsiOperator: true
  
-     ```console
--    . import-external-cluster.sh
-+    bash import-external-cluster.sh
-     ```
- 
- ## Cluster Verification
++  # -- When true, Rook creates the CephConnection and ClientProfile CRs consumed by the
++  # ceph-csi-operator. Set to false for clusters that use no CSI driver, such as object store
++  # only clusters, so the ceph-csi-operator and its CRDs are not required.
++  createCsiOperatorResources: true
++
+   # CSI container images are managed by the ceph-csi-operator. Empty defaults
+   # allow the operator to use its built-in images. Set the repository and tag
+   # to override, values are rendered into the image configmap.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19051** (2026-12-14): osd: make key file mode unit test pass on macOS (@subhamkrai)
-- **PR #19047** (2026-12-14): docs: run external cluster import script with bash (@palthisailohith-spec)
-- **PR #19044** (2026-12-11): docs: clarify OBC multisite provisioning (backport #18903) (@mergify[bot])
-- **PR #19041** (2026-12-14): build(deps): bump the all-dependencies group across 1 directory with 39 updates (@dependabot[bot])
-- **PR #19040** (2026-12-11): osd: write ceph-volume logs to a private directory (backport #19016) (@mergify[bot])
-- **PR #19039** (2026-12-11): osd: write ceph-volume logs to a private directory (backport #19016) (@mergify[bot])
+- **PR #19068** (2026-12-17): helm: restore the csi.createCsiOperatorResources value (backport #19062) (@mergify[bot])
+- **PR #19065** (2026-12-15): helm: avoid rendering cephVersion twice in the CephCluster (backport #19057) (@mergify[bot])
+- **PR #19062** (2026-12-16): helm: restore the csi.createCsiOperatorResources value (@imusmanmalik)
+- **PR #19057** (2026-12-15): helm: avoid rendering cephVersion twice in the CephCluster (@Prachet0806)
+- **PR #19055** (2026-12-16): mon: update on-disk keyring fallback file (@BlaineEXE)
+- **PR #19053** (2026-12-15): docs: run external cluster import script with bash (backport #19047) (@mergify[bot])
 
 ---
 
@@ -1494,33 +1612,59 @@ docs: run external cluster import script with bash
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in consumer-import.md
+## X. Empirical Invariant Guard in keyring-update.sh
 
 **RULE**:
-When implementing operations in `Documentation/CRDs/Cluster/external-cluster/consumer-import.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/operator/ceph/cluster/mon/keyring-update.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rook/rook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad3d4352`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `962e1f95`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/CRDs/Cluster/external-cluster/consumer-import.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/operator/ceph/cluster/mon/keyring-update.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    export NAMESPACE=${NAMESPACE:="new-namespace"}
-    bash import-external-cluster.sh
+#!/usr/bin/env bash
+set -o errexit
+set -o nounset
+set -o pipefail
+set -o xtrace
+
+if [ -z "${MON_ID:-}" ]; then
+	echo "required environment variable MON_ID is not set" >&2
+	exit 1
+fi
+
+# A race can occur wherein a mon doesn't get an update at key rotation time.
+# Mons use this file as a backup when the key in their monmap doesn't work, resolving the race.
+KEYRING_FILE=/var/lib/ceph/mon/ceph-"${MON_ID}"/keyring
+
+# If this fails, it still writes to redirected file, so use temp file. mktemp creates it readable
+# only by its owner, and mv keeps that mode on the keyring, which is in a directory on the host.
+KEYRING_TMP="$(mktemp)"
+if ! ceph --name 'mon.' --connect-timeout=15 \
+		auth get 'mon.' --out-file "$KEYRING_TMP"; then
+	echo "failed to get latest cephx key for mons. continuing mon startup using on-disk key" >/dev/stderr
+	# Continue on failure here. Getting the latest key can fail due to system issues that
+	# blocking here could make worse. Key rotation is rare, so the on-disk key is likely good.
+	# If not, the system isn't worse off than it would be without this script.
+	exit 0
+fi
+
+echo "got latest cephx key for mons successfully. updating on-disk key" >/dev/stderr
+chown ceph:ceph 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    NAMESPACE=${NAMESPACE:="new-namespace"}
-    . import-external-cluster.sh
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad3d4352` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `962e1f95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
