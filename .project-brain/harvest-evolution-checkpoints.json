@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T11:04:17.174Z",
+  "last_updated": "2026-12-17T11:28:15.850Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-17T10:09:39.015Z",
+      "processed_at": "2026-12-17T11:28:10.652Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-17T04:45:38.557Z",
+      "processed_at": "2026-12-17T11:28:13.570Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3288,8 +3288,8 @@
       "staged_for_review": 0
     },
     "hf-maxwell-model-maxwell-v1-flash-learnings.md": {
-      "processed_at": "2026-12-09T05:19:12.488Z",
-      "promoted_canonical": 0,
+      "processed_at": "2026-12-17T11:28:06.475Z",
+      "promoted_canonical": 1,
       "staged_for_review": 0
     },
     "hf-minimaxai-minimax-h3-image-pe-learnings.md": {
@@ -4983,7 +4983,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11565,
-  "total_canonical_promoted": 1040,
-  "total_staged_for_review": 8594
+  "total_dossiers_evaluated": 11568,
+  "total_canonical_promoted": 1041,
+  "total_staged_for_review": 8595
 }

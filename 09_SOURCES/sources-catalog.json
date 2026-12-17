@@ -12765,8 +12765,8 @@
     "sourceUrl": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
     "sourceVersion": "hf-maxwell-model-maxwell-v1-flash",
     "license": "Open-Source",
-    "contentHash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
-    "lastHarvestedAt": "2026-12-09T05:18:51.962Z",
+    "contentHash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
+    "lastHarvestedAt": "2026-12-17T11:27:25.550Z",
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash"
   },
   "hf-minimaxai-minimax-h3-image-pe": {

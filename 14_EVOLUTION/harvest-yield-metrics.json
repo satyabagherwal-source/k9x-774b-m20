@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T11:04:06.648Z",
-  "total_cycles_completed": 18536,
-  "total_learnings_persisted": 18536,
-  "total_rules_promoted": 15786,
+  "last_updated": "2026-12-17T11:27:25.557Z",
+  "total_cycles_completed": 18537,
+  "total_learnings_persisted": 18537,
+  "total_rules_promoted": 15789,
   "history": [
-    {
-      "timestamp": "2026-12-16T18:01:06.499Z",
-      "repository": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-      "learningId": "learn-huggingface-banyohavlusu23-qwen4-35b-a3b-fable-5-coding-distilled-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T18:01:09.061Z",
       "repository": "LiconStudio/Minimax-H3-VBVR",
@@ -1403,6 +1396,13 @@
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T11:27:25.557Z",
+      "repository": "maxwell-model/Maxwell-V1-Flash",
+      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

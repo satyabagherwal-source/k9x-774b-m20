@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T11:04:16.805Z",
+  "last_updated": "2026-12-17T11:28:15.337Z",
   "total_verified_learnings": 9341,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37217,
+  "total_items": 37223,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "251ce015d6eda23f6a90f962136d44c9e341a0486a11a1bc5cfbde8a0e1f275a",
+      "content_hash": "a27e40754e9b12b9301551fb1005d780bb50c3d5390c3dfb9cce6c6a0d6a2fcc",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:09:40.622Z"
+      "persisted_at": "2026-12-17T11:28:12.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc0bb1abb3e9e954e3e62327729bdd779e25d004314c707083d496051a318d5b",
+      "content_hash": "160c9d54c8f360ac2c9779e84feb26c185f0a566253d54fa81d80d38de1cb739",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:09:40.887Z"
+      "persisted_at": "2026-12-17T11:28:13.184Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -236141,9 +236141,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c43a7e1bbdc07bc91a37103b7d09d38e96d04aa473affa878cb05a387dd41757",
+      "content_hash": "2b5c75c04bb18f447750d0f02c91ead14f7605f0426f503391b72ad19dc3babb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T04:45:39.576Z"
+      "persisted_at": "2026-12-17T11:28:14.980Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -236153,9 +236153,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3349e8c7d9f21206f29320393532966ee1bac2424b2b2c111b19b34dc1d989d1",
+      "content_hash": "ccf370161e4d536543a8cc124e8dff53254b309e5309e2be22b2d633cd251741",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T04:45:39.858Z"
+      "persisted_at": "2026-12-17T11:28:15.337Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -292879,7 +292879,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "0354ae3e2b3463cc4de47a6e1f6db895100b5e73ddaa71b4223a34c9e11c76d2",
+      "content_hash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
       "dossier_path": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md",
       "promoted_rules": [
@@ -292897,6 +292897,21 @@
           "number": 12241,
           "title": "Block-Sparse Attention Indexer Support Isolation Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14589,
+          "title": "Sinkhorn-Normalized Doubly Stochastic Residual Routing Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14590,
+          "title": "Bounded Block-Sparse Attention Indexer Selection Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14591,
+          "title": "Auxiliary-Loss-Free MoE Router Sigmoid-with-Bias Equilibrium Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -292904,7 +292919,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:18:51.473Z",
+      "verified_at": "2026-12-17T11:27:25.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317130,9 +317145,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "89c1d6e00437915de1ceb7f716829f63c66bdb209fc40418c1003426a30717d1",
+      "content_hash": "b2a613e3b35a835a826458b1a4245374831a0b95cb1907cc101677919b5e5b5c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:09:40.343Z"
+      "persisted_at": "2026-12-17T11:28:12.415Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -432165,9 +432180,9 @@
       "title": "Technical Construction Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "repository": "maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "4d917c9e125886338dde75328dbdfe2ddf55733da295684494ecee522d5edabe",
+      "content_hash": "19660a33ce2d56f3d156d67e64e9319d5d388e4432fab5b9a3fc47804112fae1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T15:46:05.071Z"
+      "persisted_at": "2026-12-17T11:27:26.422Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-maxwell-model-maxwell-v1-flash": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-maxwell-model-maxwell-v1-flash",
@@ -432177,9 +432192,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maxwell-model/Maxwell-V1-Flash",
       "repository": "maxwell-model/Maxwell-V1-Flash",
       "source_version": "hf-maxwell-model-maxwell-v1-flash",
-      "content_hash": "ecf09897f068a9d15e9e70440fbce5f2c785ec47c1ac44dce9ee447d8041245b",
+      "content_hash": "6510f8e3c465beef8eb1baeb6e662c55709897f05a600237fa1bb70684633ef7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:46:05.344Z"
+      "persisted_at": "2026-12-17T11:27:26.855Z"
     },
     "candidate_directive-sinkhorn-doubly-stochastic-projection-for-multi-stream-residual-networks": {
       "item_id": "candidate_directive-sinkhorn-doubly-stochastic-projection-for-multi-stream-residual-networks",
@@ -432225,9 +432240,9 @@
       "title": "Technical Construction Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c35484f3f174b0a42e670b979078a89490b71fa5bbf38957acfc9742695fca0",
+      "content_hash": "71f458d55245a4b409eb3dd7262a8049ab4d7e1f5de4644e42ad3318237b883f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T15:47:15.674Z"
+      "persisted_at": "2026-12-17T11:28:09.954Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hf-maxwell-model-maxwell-v1-fl": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-maxwell-model-maxwell-v1-fl",
@@ -432237,9 +432252,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-maxwell-model-maxwell-v1-flash-learnings",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "89f508513877529c9b3f75d8bef63932d2bae5a3a2c74d6b795b4a2e8f59fa2f",
+      "content_hash": "c786cc495962593ebce87645cff9e4393673bfeaa462f900191fc971f39a91a7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-04T15:47:15.954Z"
+      "persisted_at": "2026-12-17T11:28:10.319Z"
     },
     "candidate_directive-android-break-settimeout-retain-cycle-with-a-weak-render-core-reference": {
       "item_id": "candidate_directive-android-break-settimeout-retain-cycle-with-a-weak-render-core-reference",
@@ -457988,13 +458003,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TA2H-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-70EV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "83fd09502b12c6734b556828d64cad62ad4ffd41583002ecb80c6dd7add9ac60",
+      "content_hash": "1e5f327c4199c36995ab7c2f9b71899a16868178b95f3a105d7ef13b5ef61f59",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T04:45:39.257Z"
+      "persisted_at": "2026-12-17T11:28:14.552Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -520974,37 +520989,37 @@
       "item_id": "candidate_directive-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DY7F-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XU7-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
       "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cb4df82fb1a35eb66df5e58df0f72b183385cf17a15f9cefe0c47824cd13e9f",
+      "content_hash": "4e11ea3fdc8437bb08b60f8f6e0ed942c155e635d0cf687903b22593fe81f9b6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:09:39.437Z"
+      "persisted_at": "2026-12-17T11:28:11.216Z"
     },
     "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers": {
       "item_id": "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DY7G-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XU7-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e5a82125395adc908e26289ee945fe36db6c676a2bab72463e81d7d9e45f562",
+      "content_hash": "5b4259acc3d67845a7a1d85b357c29fbb10c9b7f73bb06890729e5dd027268d2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T10:09:39.743Z"
+      "persisted_at": "2026-12-17T11:28:11.652Z"
     },
     "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort": {
       "item_id": "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-DY7G-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XU8-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbd1376e2405c6c5cde78727a15195b9cc2aa344fe4e81132cb71c9f9c9be97c",
+      "content_hash": "d738ac9d401a10b73a3986707b033890b0cb6a5bfb8b75c918e80dcfdd52eb6a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T10:09:40.044Z"
+      "persisted_at": "2026-12-17T11:28:12.032Z"
     },
     "rule-14583": {
       "learning_id": "rule-14583",
@@ -521493,6 +521508,84 @@
       "content_hash": "2c66ce2c90d6487c27be99e14987c6da9056bf49957f8a5bc57217c3b1f5233a",
       "domain_letter": "D",
       "persisted_at": "2026-12-17T11:04:16.093Z"
+    },
+    "rule-14589": {
+      "learning_id": "rule-14589",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14589,
+      "title": "Sinkhorn-Normalized Doubly Stochastic Residual Routing Invariant",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:27:25.034Z"
+    },
+    "rule-14590": {
+      "learning_id": "rule-14590",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14590,
+      "title": "Bounded Block-Sparse Attention Indexer Selection Invariant",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:27:25.034Z"
+    },
+    "rule-14591": {
+      "learning_id": "rule-14591",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14591,
+      "title": "Auxiliary-Loss-Free MoE Router Sigmoid-with-Bias Equilibrium Invariant",
+      "source_url": "https://huggingface.co/maxwell-model/Maxwell-V1-Flash",
+      "source_version": "hf-maxwell-model-maxwell-v1-flash",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:27:25.034Z"
+    },
+    "candidate_directive-sinkhorn-normalized-doubly-stochastic-residual-routing-invariant": {
+      "item_id": "candidate_directive-sinkhorn-normalized-doubly-stochastic-residual-routing-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6UNF-sinkhorn-normalized-doubly-stochastic-residual-routing-invariant.md",
+      "title": "Sinkhorn-Normalized Doubly Stochastic Residual Routing Invariant",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "04f06de989ab0f94aee751d88406626b1c19be39640f34bf8dfde3e5fdaf371c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T11:28:07.086Z"
+    },
+    "candidate_directive-bounded-block-sparse-attention-indexer-selection-invariant": {
+      "item_id": "candidate_directive-bounded-block-sparse-attention-indexer-selection-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6UNG-bounded-block-sparse-attention-indexer-selection-invariant.md",
+      "title": "Bounded Block-Sparse Attention Indexer Selection Invariant",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "54f23cc86b5dbc7d28d040e7e8600b8cf809bb4491db2df12e1ca6417a677064",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T11:28:07.609Z"
+    },
+    "candidate_directive-auxiliary-loss-free-moe-router-sigmoid-with-bias-equilibrium-invariant": {
+      "item_id": "candidate_directive-auxiliary-loss-free-moe-router-sigmoid-with-bias-equilibrium-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6UNH-auxiliary-loss-free-moe-router-sigmoid-with-bias-equilibrium-invariant.md",
+      "title": "Auxiliary-Loss-Free MoE Router Sigmoid-with-Bias Equilibrium Invariant",
+      "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_version": "HEAD",
+      "content_hash": "182d3d5498dd2fcab4f4cdac4b78c593bdc0c332d7153b8a31095a3da93fce35",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T11:28:09.553Z"
     }
   },
   "ai-builder-brain": {

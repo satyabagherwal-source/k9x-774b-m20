@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T11:04:16.093Z",
+  "last_updated": "2026-12-17T11:28:14.552Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,11 +17601,11 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-TA2H",
+      "id": "CD-70EV",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TA2H-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-70EV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159825,22 +159825,22 @@
       "staged_date": "2026-12-17"
     },
     {
-      "id": "CD-DY7F",
-      "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+      "id": "CD-6XU7",
+      "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DY7F-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6XU7-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "G"
     },
     {
-      "id": "CD-DY7G",
+      "id": "CD-6XU8",
       "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-DY7G-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6XU8-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -160040,6 +160040,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-6UNF",
+      "directive_title": "Sinkhorn-Normalized Doubly Stochastic Residual Routing Invariant",
+      "source_repo": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6UNF-sinkhorn-normalized-doubly-stochastic-residual-routing-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-6UNG",
+      "directive_title": "Bounded Block-Sparse Attention Indexer Selection Invariant",
+      "source_repo": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6UNG-bounded-block-sparse-attention-indexer-selection-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-6UNH",
+      "directive_title": "Auxiliary-Loss-Free MoE Router Sigmoid-with-Bias Equilibrium Invariant",
+      "source_repo": "hf-maxwell-model-maxwell-v1-flash-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6UNH-auxiliary-loss-free-moe-router-sigmoid-with-bias-equilibrium-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-F110BD",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F110BD-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

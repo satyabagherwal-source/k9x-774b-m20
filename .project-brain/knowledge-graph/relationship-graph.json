@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T10:10:18.561Z",
+  "updated_at": "2026-12-17T11:28:06.468Z",
   "statistics": {
-    "total_nodes": 1053,
+    "total_nodes": 1054,
     "total_edges": 378,
     "domain_distribution": {
       "D": 516,
       "M": 1,
-      "H": 279,
+      "H": 280,
       "J": 33,
       "K": 91,
       "L": 28,
@@ -23472,6 +23472,28 @@
       ],
       "created_at": "2026-12-17T10:10:18.561Z",
       "updated_at": "2026-12-17T10:10:18.561Z"
+    },
+    "DOM-H-21AA9CC9": {
+      "id": "DOM-H-21AA9CC9",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Flash Attention Memory Fault via Unsorted Block Gather (BUG-MBSA-KERNEL-02)",
+      "summary": "Concatenation of static structural indices with unordered `torch.topk` dynamic indices without an explicit ascending sort operation. -> Indexer-based sparse KV gathering kernels require monotonic block sorting to uphold cache locality and avoid CUDA page boundary faults.",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T11:27:30.369Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-17T11:28:06.468Z",
+      "updated_at": "2026-12-17T11:28:06.468Z"
     }
   },
   "edges": [

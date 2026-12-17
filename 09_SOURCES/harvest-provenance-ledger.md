@@ -19742,3 +19742,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nex-agi-nex-n2-6` | `https://huggingface.co/nex-agi/Nex-N2.6` | `hf-nex-agi` | Multi-dimensional audit evidence | 2026-12-17T11:03:59.535Z |
 | `learn-github-sqldelight-sqldelight` | `https://github.com/sqldelight/sqldelight` | `f0ff90c1` | Multi-dimensional audit evidence | 2026-12-17T11:04:00.629Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `42c6c5f4` | Multi-dimensional audit evidence | 2026-12-17T11:04:06.640Z |
+| `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-17T11:27:25.550Z |
+| `learn-dom-h-21aa9cc9` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-17T11:28:06.474Z |

@@ -19709,3 +19709,5 @@
 | `CYCLE-20261217-BTPL` | `2026-12-17T11:03:59.529Z` | `nex-agi/Nex-N2.6` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nex-agi-nex-n2.6-learnings.md` | Yes (`1e4d65bf...`) |
 | `CYCLE-20261217-BUJZ` | `2026-12-17T11:04:00.623Z` | `sqldelight/sqldelight` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14587` | Yes (`3be78783...`) |
 | `CYCLE-20261217-BZ6Z` | `2026-12-17T11:04:06.635Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14588` | Yes (`437f47a4...`) |
+| `CYCLE-20261217-5YLK` | `2026-12-17T11:27:25.544Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14589, Rule 14590, Rule 14591` | Yes (`b07673c1...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T11:28:06.474Z` | `hf-maxwell-model-maxwell-v1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-21AA9CC9` [Domain H] | Yes (`4f3258a5...`) |

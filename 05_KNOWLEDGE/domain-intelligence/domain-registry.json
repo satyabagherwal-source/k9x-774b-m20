@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T11:04:16.485Z",
-  "total_records": 4292,
+  "last_updated": "2026-12-17T11:28:14.980Z",
+  "total_records": 4293,
   "domains": {
     "A": {
       "total": 46,
@@ -2405,7 +2405,7 @@
       ]
     },
     "H": {
-      "total": 1161,
+      "total": 1162,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3567,7 +3567,8 @@
         "DOM-H-0FEBD41D",
         "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants",
+        "DOM-H-21AA9CC9"
       ]
     },
     "I": {
@@ -17083,8 +17084,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "c43a7e1bbdc07bc91a37103b7d09d38e96d04aa473affa878cb05a387dd41757",
-      "created_at": "2026-12-17T04:45:39.576Z"
+      "content_hash": "2b5c75c04bb18f447750d0f02c91ead14f7605f0426f503391b72ad19dc3babb",
+      "created_at": "2026-12-17T11:28:14.980Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -35422,8 +35423,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "89c1d6e00437915de1ceb7f716829f63c66bdb209fc40418c1003426a30717d1",
-      "created_at": "2026-12-17T10:09:40.343Z"
+      "content_hash": "b2a613e3b35a835a826458b1a4245374831a0b95cb1907cc101677919b5e5b5c",
+      "created_at": "2026-12-17T11:28:12.415Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -58364,8 +58365,8 @@
       "title": "Technical Construction Intelligence: maxwell-model/Maxwell-V1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-technical-construction-intelligence-maxwell-mo.md",
       "repository": "maxwell-model/Maxwell-V1-Flash",
-      "content_hash": "4d917c9e125886338dde75328dbdfe2ddf55733da295684494ecee522d5edabe",
-      "created_at": "2026-12-04T15:46:05.071Z"
+      "content_hash": "19660a33ce2d56f3d156d67e64e9319d5d388e4432fab5b9a3fc47804112fae1",
+      "created_at": "2026-12-17T11:27:26.422Z"
     },
     "DOM-B-B648300F": {
       "record_id": "DOM-B-B648300F",
@@ -58441,8 +58442,8 @@
       "title": "Technical Construction Intelligence: hf-maxwell-model-maxwell-v1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-maxwell-model-maxwell-v1-flash-learnings-technical-construction-intelligence-.md",
       "repository": "hf-maxwell-model-maxwell-v1-flash-learnings",
-      "content_hash": "2c35484f3f174b0a42e670b979078a89490b71fa5bbf38957acfc9742695fca0",
-      "created_at": "2026-12-04T15:47:15.674Z"
+      "content_hash": "71f458d55245a4b409eb3dd7262a8049ab4d7e1f5de4644e42ad3318237b883f",
+      "created_at": "2026-12-17T11:28:09.954Z"
     },
     "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -76808,6 +76809,40 @@
       "repository": "lysine-dev-okio-learnings",
       "content_hash": "b7400585457dd20579a82973cf747e8bd39e24b8af365a2150536c0135565283",
       "created_at": "2026-12-17T10:48:27.484Z"
+    },
+    "DOM-H-21AA9CC9": {
+      "record_id": "DOM-H-21AA9CC9",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Flash Attention Memory Fault via Unsorted Block Gather (BUG-MBSA-KERNEL-02)",
+      "content": "Indexer-based sparse KV gathering kernels require monotonic block sorting to uphold cache locality and avoid CUDA page boundary faults.",
+      "content_hash": "4f3258a568c3458aef484a80510cee5a5780a74749abb9804420c1f87aa92369",
+      "summary": "Concatenation of static structural indices with unordered `torch.topk` dynamic indices without an explicit ascending sort operation. -> Indexer-based sparse KV gathering kernels require monotonic block sorting to uphold cache locality and avoid CUDA page boundary faults.",
+      "provenance": {
+        "source_uri": "project://hf-maxwell-model-maxwell-v1-flash/hf-maxwell-model-maxwell-v1-flash-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T11:27:30.369Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-maxwell-model-maxwell-v1-flash)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`config.json` specifications:"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T11:28:06.365Z"
     }
   }
 }
