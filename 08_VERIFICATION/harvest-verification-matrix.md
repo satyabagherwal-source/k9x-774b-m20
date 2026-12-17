@@ -19843,3 +19843,8 @@
 | `CYCLE-20261217-VHAQ` | `2026-12-17T21:07:08.498Z` | `llamaindex/OCRia-nano` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-nano-1-learnings.md` | Yes (`f70ad54f...`) |
 | `CYCLE-20261217-VRH0` | `2026-12-17T21:07:21.684Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14668` | Yes (`3637f091...`) |
 | `CYCLE-20261217-VRKJ` | `2026-12-17T21:07:21.811Z` | `apache/incubator-pegasus` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/apache-incubator-pegasus-learnings.md` | Yes (`f4bfe40e...`) |
+| `CYCLE-20261217-B91H` | `2026-12-17T21:19:24.293Z` | `nari-labs/Qwen3.8-27B-NariQ-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings.md` | Yes (`cb25374a...`) |
+| `CYCLE-20261217-BCIZ` | `2026-12-17T21:19:28.811Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14669` | Yes (`f17f8a42...`) |
+| `CYCLE-20261217-BGSY` | `2026-12-17T21:19:34.354Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14670` | Yes (`4f59a9cb...`) |
+| `CYCLE-20261217-BJH6` | `2026-12-17T21:19:37.818Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14671` | Yes (`42019a28...`) |
+| `CYCLE-20261217-BL95` | `2026-12-17T21:19:40.121Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14672` | Yes (`66acf910...`) |

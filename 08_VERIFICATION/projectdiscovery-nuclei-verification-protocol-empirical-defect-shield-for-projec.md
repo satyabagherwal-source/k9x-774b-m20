@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "9af48519",
+  "source_version": "560a0919",
   "license": "MIT",
-  "timestamp": "2026-12-17T14:11:47.508Z",
+  "timestamp": "2026-12-17T21:19:38.180Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `9af48519`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T14:11:47.508Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `560a0919`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T21:19:38.180Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `9af48519`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `560a0919`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:11:44.864Z  
+> **Harvest Timestamp**: 2026-12-17T21:19:36.173Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33850 stars
+- **Stars / Engagement**: 33853 stars
 
 ---
 
@@ -1961,724 +1961,31 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bbe9baaa` (2026-12-17)
-**Commit Message**: fix(json): fall back to encoding/json on CPUs sonic cannot run on (#8922)
+### Incident Patch 1: `560a0919` (2026-12-17)
+**Commit Message**: fix(templates): reject duplicate request ids outside flow as well (#8827)
 
-sonic's amd64 native code runs PCLMULQDQ and SSSE3 instructions, and its
-AVX2 variant also POPCNT, without checking that the CPU has them
-(bytedance/sonic#983, still open). On a Nehalem or Core 2 the first
-stream decode dies with SIGILL in _skip_one_fast. On a CPU without
-SSSE3, such as AMD K10, Marshal of a large integer dies in _i64toa.
-
-The crash began in v3.10.0, when 4cabca06f moved MetaInput decoding
-onto this package. Every scan now decodes its targets through sonic's
-StreamDecoder, so a scan on these CPUs fails right after "Targets
-loaded".
-
-Check the CPU once at init with golang.org/x/sys/cpu and rebind the
-exported functions to encoding/json when amd64 lacks PCLMULQDQ, SSSE3,
-or POPCNT. encoding/json is already in the binary, unlike go-json,
-which would add about 1.3 MB. Supported CPUs keep the same function
-values, so they pay no per-call cost. The encoding/json body of
-UnmarshalUseNumber moves to std.go so both builds share it, and it
-returns encoding/json's errors unchanged.
-
-Under qemu-user, TestMetaInputMarshalStringWithReqRespRoundTrip dies on
-Nehalem, Conroe, and phenom before this change an
-
-**File**: `pkg/utils/json/doc.go` (modified, +2/-1)
+**File**: `pkg/templates/compile.go` (modified, +5/-0)
 ```diff
-@@ -3,7 +3,8 @@
- // On supported platforms; Linux, Darwin, or Windows on amd64, or on arm64 with
- // Go >= 1.20 and <= 1.26, the package uses the high-performance [sonic] library.
- // On any other systems, it gracefully falls back to using the [go-json]
--// implementation.
-+// implementation. On amd64 CPUs without PCLMULQDQ, SSSE3, or POPCNT, which
-+// sonic's native code requires, it uses the standard [encoding/json] package.
- //
- // This package acts as a wrapper around the underlying JSON APIs, offering
- // standard operations such as marshaling, unmarshalling, and working with JSON
-```
-
-**File**: `pkg/utils/json/json.go` (modified, +30/-0)
-```diff
-@@ -9,8 +9,11 @@ package json
- 
- import (
- 	stdjson "encoding/json"
-+	"io"
-+	"runtime"
- 
- 	"github.com/bytedance/sonic"
-+	"golang.org/x/sys/cpu" //nolint:depguard // CPU feature detection for sonic; already a direct dependency
- )
- 
- var (
-@@ -48,3 +51,30 @@ type Decoder = sonic.Decoder
- func SetConfig(config *sonic.Config) {
- 	api = config.Froze()
- }
-+
-+// init falls back to encoding/json on a CPU that sonic's native code can't run
-+// on. That code executes PCLMULQDQ and SSSE3 instructions, and its AVX2 variant
-+// POPCNT, without checking for them, so on a Nehalem or Core 2 the first stream
-+// decode dies with SIGILL, and on a K10, which also lacks SSSE3, so does
-+// encoding a large integer (bytedance/sonic#983).
-+func init() { //nolint:gochecknoinits // rebinds the exported funcs once, before any importer runs
-+	if !sonicCPUSupported(runtime.GOARCH, cpu.X86.HasPCLMULQDQ, cpu.X86.HasSSSE3, cpu.X86.HasPOPCNT) {
-+		useEncodingJSON()
-+	}
-+}
-+
-+// useEncodingJSON rebinds the exported functions to encoding/json.
-+func useEncodingJSON() {
-+	Marshal = stdjson.Marshal
-+	Unmarshal = stdjson.Unmarshal
-+	UnmarshalUseNumber = stdUnmarshalUseNumber
-+	MarshalIndent = stdjson.MarshalIndent
-+	NewDecoder = func(r io.Reader) Decoder { return stdjson.NewDecoder(r) }
-+	NewEncoder = func(w io.Writer) Encoder { return stdjson.NewEncoder(w) }
-+}
-+
-+// sonicCPUSupported reports whether sonic's native code can run on a CPU with
-+// the given architecture and x86 features.
-+func sonicCPUSupported(goarch string, pclmulqdq, ssse3, popcnt bool) bool {
-+	return goarch != "amd64" || (pclmulqdq && ssse3 && popcnt)
-+}
-```
-
-**File**: `pkg/utils/json/json_fallback.go` (modified, +1/-17)
-```diff
-@@ -3,10 +3,7 @@
- package json
- 
- import (
--	"bytes"
- 	stdjson "encoding/json"
--	"fmt"
--	"io"
- 
- 	"github.com/goccy/go-json"
- )
-@@ -25,20 +22,7 @@ var (
- 
- // UnmarshalUseNumber parses JSON-encoded data while decoding numbers into
- // Number instead of float64, and rejects trailing tokens after the value.
--func UnmarshalUseNumber(data []byte, v interface{}) error {
--	dec := stdjson.NewDecoder(bytes.NewReader(data))
--	dec.UseNumber()
--	if err := dec.Decode(v); err != nil {
--		return err
--	}
--	if tok, err := dec.Token(); !(tok == nil && err == io.EOF) {
--		if err != nil && err != io.EOF {
--			return err
--		}
--		return fmt.Errorf("unexpected trailing JSON token %v", tok)
--	}
--	return nil
--}
-+var UnmarshalUseNumber = stdUnmarshalUseNumber
- 
- // Encoder is a JSON encoder.
- type Encoder = json.Encoder
-```
-
-**File**: `pkg/utils/json/json_sonic_internal_test.go` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+//go:build !gofuzz && (linux || darwin || windows) && (amd64 || arm64) && go1.17 && !go1.28
-+
-+package json
-+
-+import (
-+	stdjson "encoding/json"
-+	"strings"
-+	"testing"
-+)
-+
-+func TestSonicCPUSupported(t *testing.T) {
-+	t.Parallel()
-+
-+	const amd64 = "amd64"
-+
-+	tests := []struct {
-+		name      string
-+		goarch    string
-+		pclmulqdq bool
-+		ssse3     bool
-+		popcnt    bool
-+		want      bool
-+	}{
-+		{"amd64 Westmere or newer", amd64, true, true, true, true},
-+		{"amd64 Nehalem lacks PCLMULQDQ", amd64, false, true, true, false},
-+		{"amd64 Core 2 lacks PCLMULQDQ and POPCNT", amd64, false, true, false, false},
-+		{"amd64 K10 lacks PCLMULQDQ and SSSE3", amd64, false, false, true, false},
-+		{"amd64 VM masks SSSE3", amd64, true, false, true, false},
-+		{"amd64 VM masks POPCNT", amd64, true, true, false, false},
-+		{"arm64 ignores x86 features", "arm64", false, false, false, true},
-+	}
-+
-+	for _, test := range tests {
-+		got := sonicCPUSupported(test.goarch, test.pclmulqdq, test.ssse3, test.popcnt)
-+		if got != test.want {
-+			t.Errorf("%s: sonicCPUSupported(%q, %v, %v, %v) = %v, want %v",
-+				test.name, test.goarch, test.pclmulqdq, test.ssse3, test.popcnt, got, test.want)
-+		}
-+	}
-+}
-+
-+// bindEncodingJSON calls useEncodingJSON and restores the exported functions
-+// when the test ends. Tests that use it must not run in parallel.
-+func bindEncodingJSON(t *testing.T) {
-+	t.Helper()
-+
-+	marshal, unmarshal, unmarshalUseNumber := Marshal, Unmarshal, UnmarshalUseNumber
-+	marshalIndent, newDecoder, newEncoder := MarshalIndent, NewDecoder, NewEncoder
-+
-+	t.Cleanup(func() {
-+		Marshal, Unmarshal, UnmarshalUseNumber = marshal, unmarshal, unmarshalUseNumber
-+		MarshalIndent, NewDecoder, NewEncoder = marshalIndent, newDecoder, newEncoder
-+	})
-+
-+	useEncodingJSON()
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONStreams(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	if dec := NewDecoder(strings.NewReader("{}")); !isType[*stdjson.Decoder](dec) {
-+		t.Errorf("NewDecoder returned %T, want *encoding/json.Decoder", dec)
-+	}
-+
-+	if enc := NewEncoder(&strings.Builder{}); !isType[*stdjson.Encoder](enc) {
-+		t.Errorf("NewEncoder returned %T, want *encoding/json.Encoder", enc)
-+	}
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONRoundTrip(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	data, err := Marshal(map[string]any{"id": 1})
-+	if err != nil || string(data) != `{"id":1}` {
-+		t.Fatalf("Marshal = %q, %v, want {\"id\":1}", data, err)
-+	}
-+
-+	indented, err := MarshalIndent(map[string]any{"id": 1}, "", " ")
-+	if err != nil || string(indented) != "{\n \"id\": 1\n}" {
-+		t.Fatalf("MarshalIndent = %q, %v", indented, err)
-+	}
-+
-+	var decoded map[string]any
-+
-+	err = Unmarshal(data, &decoded)
-+	if err != nil || decoded["id"] != float64(1) {
-+		t.Fatalf("Unmarshal = %v, %v, want id 1", decoded, err)
-+	}
-+
-+	var withNumber map[string]any
-+
-+	err = UnmarshalUseNumber([]byte(`{"id":12345678901234567890}`), &withNumber)
-+	if err != nil || withNumber["id"] != Number("12345678901234567890") {
-+		t.Fatalf("UnmarshalUseNumber = %v, %v, want the exact number", withNumber, err)
-+	}
-+}
-+
-+//nolint:paralleltest // rebinds the exported function variables
-+func TestUseEncodingJSONRejectsTrailingData(t *testing.T) {
-+	bindEncodingJSON(t)
-+
-+	for _, input := range []string{`{"id":1} trailing`, `{"id":1}{}`} {
-+		var trailing map[string]any
-+
-+		err := UnmarshalUseNumber([]byte(input), &trailing)
-+		if err == nil {
-+			t.Errorf("UnmarshalUseNumber(%q) = nil, want a trailing-data error", input)
-+		}
-+	}
-+}
-+
-+// isType reports whether v holds a value of type T.
-+func isType[T any](v any) bool {
-+	_, ok := v.(T)
-+
-+	return ok
-+}
-```
-
-**File**: `pkg/utils/json/std.go` (added, +34/-0)
-```diff
-@@ -0,0 +1,34 @@
-+package json
-+
-+import (
-+	"bytes"
-+	stdjson "encoding/json"
-+	"errors"
-+	"fmt"
-+	"io"
-+)
-+
-+var errTrailingToken = errors.New("unexpected trailing JSON token")
-+
-+// stdUnmarshalUseNumber parses JSON-encoded data while decoding numbers into
-+// Number instead of float64, and rejects trailing tokens after the value.
-+func stdUnmarshalUseNumber(data []byte, v any) error {
-+	dec := stdjson.NewDecoder(bytes.NewReader(data))
-+	dec.UseNumber()
-+
-+	err := dec.Decode(v)
-+	if err != nil {
-+		return err //nolint:wrapcheck // pass encoding/json errors through unchanged, as before the move
-+	}
-+
-+	tok, err := dec.Token()
-+	if tok == nil && err == io.EOF {
-+		return nil
-+	}
-+
-+	if err != nil {
-+		return err //nolint:wrapcheck // pass encoding/json errors through unchanged, as before the move
-+	}
-+
-+	return fmt.Errorf("%w %v", errTrailingToken, tok)
-+}
-```
-
----
-
-### Incident Patch 2: `f827b41d` (2026-12-17)
-**Commit Message**: fix(config): update the version-check fields under the config lock (#8797)
-
-**File**: `pkg/catalog/config/nucleiconfig.go` (modified, +10/-2)
-```diff
-@@ -94,8 +94,16 @@ func (c *Config) IsCustomTemplate(templatePath string) bool {
- 	return !filepathutil.IsPathWithinDirectory(templatePath, c.TemplatesDirectory)
- }
- 
--// WriteVersionCheckData writes version check data to config file
-+// WriteVersionCheckData writes version check data to config file.
-+//
-+// The check runs beside the update decision it feeds, so the result fields are
-+// updated and persisted under the config lock: NeedsTemplateUpdate reads the
-+// templates version under that lock, and a string field written beside it can
-+// be read torn.
- func (c *Config) WriteVersionCheckData(ignoreHash, nucleiVersion, templatesVersion string) error {
-+	c.m.Lock()
-+	defer c.m.Unlock()
-+
- 	updated := false
- 
- 	if ignoreHash != "" && c.LatestNucleiIgnoreHash != ignoreHash {
-@@ -116,7 +124,7 @@ func (c *Config) WriteVersionCheckData(ignoreHash, nucleiVersion, templatesVersi
- 
- 	// write config to disk if any of the fields are updated
- 	if updated {
--		return c.WriteTemplatesConfig()
-+		return c.writeTemplatesConfigLocked(c.TemplateVersion)
+@@ -717,6 +717,11 @@ mainLoop:
+ 		operatorsList = append(operatorsList, &req.Operators)
  	}
- 
- 	return nil
-```
-
-**File**: `pkg/catalog/config/state.go` (modified, +9/-0)
-```diff
-@@ -102,6 +102,15 @@ func (c *Config) GetTemplateVersion() string {
- 	return c.TemplateVersion
- }
- 
-+// GetLatestNucleiTemplatesVersion returns the latest templates version from
-+// the last version check, safe for concurrent use with WriteVersionCheckData.
-+func (c *Config) GetLatestNucleiTemplatesVersion() string {
-+	c.m.Lock()
-+	defer c.m.Unlock()
-+
-+	return c.LatestNucleiTemplatesVersion
-+}
-+
- // WriteTemplatesConfig atomically writes restart-persistent templates state.
- func (c *Config) WriteTemplatesConfig() error {
- 	c.m.Lock()
-```
-
-**File**: `pkg/catalog/config/state_test.go` (modified, +127/-0)
-```diff
-@@ -308,3 +308,130 @@ func TestTemplateVersionConcurrentReloadAndRead(t *testing.T) {
- 	close(stop)
- 	wg.Wait()
- }
-+
-+// TestVersionCheckDataConcurrentWithUpdateChecks is a regression test for a data
-+// race between the version check recording its results (WriteVersionCheckData)
-+// and the update decision and version read that run beside it
-+// (NeedsTemplateUpdate, GetTemplateVersion, both of which take the config
-+// lock). A string field written without the lock can be read torn, so the
-+// update decision can compare against a corrupt version. Run with -race.
-+func TestVersionCheckDataConcurrentWithUpdateChecks(t *testing.T) {
-+	dir := t.TempDir()
-+	cfg := &Config{stateDir: filepath.Join(dir, "state"), configDir: filepath.Join(dir, "config")}
-+	cfg.SetTemplatesDir(t.TempDir())
-+	cfg.TemplateVersion = "v10.2.0"
-+
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		// alternate the version so every round records a change
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.1.0"
-+				if i%2 == 1 {
-+					version = "v10.1.1"
-+				}
-+				if err := cfg.WriteVersionCheckData("", "v3.0.0", version); err != nil {
-+					t.Errorf("write version check data: %v", err)
-+					return
-+				}
-+			}
+ 	if len(operatorsList) > 0 {
++		// offline requests have no id, so validate the original HTTP blocks
++		// before conversion drops their ids
++		if err := tmplexec.CheckDuplicateRequestIDs(template.convertRequestToProtocolsRequest(template.RequestsHTTP), options.Flow != ""); err != nil {
++			return err
 +		}
-+	}()
-+
-+	for i := 0; i < 2; i++ {
-+		wg.Add(1)
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if cfg.NeedsTemplateUpdate() {
-+						t.Error("unexpected template update decision for installed v10.2.0 and latest v10.1.x")
-+						return
-+					}
-+					if version := cfg.GetTemplateVersion(); version != "v10.2.0" {
-+						t.Errorf("template version = %q, want v10.2.0", version)
-+						return
-+					}
-+					if latest := cfg.GetLatestNucleiTemplatesVersion(); latest != "" && latest != "v10.1.0" && latest != "v10.1.1" {
-+						t.Errorf("latest template version = %q, want v10.1.0 or v10.1.1", latest)
-+						return
-+					}
-+				}
-+			}
-+		}()
-+	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+}
-+
-+func TestWriteVersionCheckDataPersistsState(t *testing.T) {
-+	dir := t.TempDir()
-+	cfg := &Config{stateDir: filepath.Join(dir, "state"), configDir: filepath.Join(dir, "config")}
-+	templatesDir := filepath.Join(dir, "templates")
-+	cfg.SetTemplatesDir(templatesDir)
-+	cfg.TemplateVersion = "v1.2.3"
-+
-+	if err := cfg.WriteVersionCheckData("hash-1", "v3.0.0", "v2.0.0"); err != nil {
-+		t.Fatalf("write version check data: %v", err)
-+	}
-+	statePath := filepath.Join(cfg.stateDir, TemplatesStateFileName)
-+	data, err := os.ReadFile(statePath)
-+	if err != nil {
-+		t.Fatalf("read persisted templates state: %v", err)
-+	}
-+	var state templatesState
-+	if err := json.Unmarshal(data, &state); err != nil {
-+		t.Fatalf("decode persisted templates state: %v", err)
-+	}
-+	if state.TemplatesDirectory != templatesDir {
-+		t.Fatalf("templates directory = %q, want %q", state.TemplatesDirectory, templatesDir)
-+	}
-+	if state.TemplateVersion != "v1.2.3" {
-+		t.Fatalf("template version = %q, want v1.2.3", state.TemplateVersion)
-+	}
-+	if state.LatestNucleiVersion != "v3.0.0" {
-+		t.Fatalf("latest nuclei version = %q, want v3.0.0", state.LatestNucleiVersion)
-+	}
-+	if state.LatestNucleiTemplatesVersion != "v2.0.0" {
-+		t.Fatalf("latest templates version = %q, want v2.0.0", state.LatestNucleiTemplatesVersion)
-+	}
-+	if cfg.LatestNucleiIgnoreHash != "hash-1" {
-+		t.Fatalf("latest ignore hash = %q, want hash-1", cfg.LatestNucleiIgnoreHash)
-+	}
-+
-+	// unchanged versions must not rewrite the state file; the ignore hash is
-+	// only kept in memory
-+	if err := os.Remove(statePath); err != nil {
-+		t.Fatalf("remove state file: %v", err)
-+	}
-+	if err := cfg.WriteVersionCheckData("hash-2", "v3.0.0", "v2.0.0"); err != nil {
-+		t.Fatalf("write unchanged version check data: %v", err)
-+	}
-+	if _, err := os.Stat(statePath); !errors.Is(err, os.ErrNotExist) {
-+		t.Fatalf("unchanged version check rewrote state file: stat error = %v", err)
-+	}
-+	if cfg.LatestNucleiIgnoreHash != "hash-2" {
-+		t.Fatalf("latest ignore hash = %q, want hash-2", cfg.LatestNucleiIgnoreHash)
-+	}
-+
-+	// empty inputs must not create a state file
-+	empty := &Config{stateDir: filepath.Join(dir, "empty-state"), configDir: filepath.Join(dir, "empty-config")}
-+	if err := empty.WriteVersionCheckData("", "", ""); err != nil {
-+		t.Fatalf("write empty version check data: %v", err)
-+	}
-+	if _, err := os.Stat(filepath.Join(empty.stateDir, TemplatesStateFileName)); !errors.Is(err, os.ErrNotExist) {
-+		t.Fatalf("empty version check wrote state file: stat error = %v", err)
-+	}
-+}
+ 		options.Operators = operatorsList
+ 		requests := []protocols.Request{&offlinehttp.Request{}}
+ 		if options.Flow != "" {
 ```
 
-**File**: `pkg/installer/template.go` (modified, +11/-7)
+**File**: `pkg/tmplexec/dup_request_id_test.go` (added, +195/-0)
 ```diff
-@@ -156,13 +156,17 @@ func (t *TemplateManager) updateIfOutdatedLocked() error {
- 	// NOTE(dwisiswant0): if PDTM API data is not available
- 	// (LatestNucleiTemplatesVersion is empty) but we have a current template
- 	// version, so we MUST verify against GitHub directly.
--	if !needsUpdate && config.DefaultConfig.LatestNucleiTemplatesVersion == "" && config.DefaultConfig.TemplateVersion != "" {
--		release, err := t.latestRelease()
--		if err == nil {
--			latestVersion := release.Version()
--			if config.IsOutdatedVersion(config.DefaultConfig.TemplateVersion, latestVersion) {
--				needsUpdate = true
--				gologger.Debug().Msgf("PDTM API unavailable, verified update needed via GitHub API: %s -> %s", config.DefaultConfig.TemplateVersion, latestVersion)
-+	if !needsUpdate {
-+		latestVersion := config.DefaultConfig.GetLatestNucleiTemplatesVersion()
-+		currentVersion := config.DefaultConfig.GetTemplateVersion()
-+		if latestVersion == "" && currentVersion != "" {
-+			release, err := t.latestRelease()
-+			if err == nil {
-+				releaseVersion := release.Version()
-+				if config.IsOutdatedVersion(currentVersion, releaseVersion) {
-+					needsUpdate = true
-+					gologger.Debug().Msgf("PDTM API unavailable, verified update needed via GitHub API: %s -> %s", currentVersion, releaseVersion)
-+				}
- 			}
- 		}
- 	}
-```
-
-**File**: `pkg/installer/template_test.go` (modified, +150/-0)
-```diff
-@@ -6,7 +6,10 @@ import (
- 	"os"
- 	"path/filepath"
- 	"strings"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
-+	"time"
- 
- 	"github.com/projectdiscovery/gologger"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
-@@ -861,3 +864,150 @@ info:
- 		require.True(t, fileutil.FolderExists(filepath.Dir(templateFile)), "directory with template should not be purged")
- 	})
- }
+@@ -0,0 +1,195 @@
++package tmplexec_test
 +
-+// TestUpdateIfOutdatedConcurrentWithVersionCheck is a regression test for a data
-+// race between the version check recording the latest templates version
-+// (WriteVersionCheckData) and the update decision reading it. Run with -race.
-+func TestUpdateIfOutdatedConcurrentWithVersionCheck(t *testing.T) {
-+	cfg := &config.Config{
-+		TemplateVersion:              "v10.2.0",
-+		LatestNucleiTemplatesVersion: "v10.1.0",
-+		Logger:                       gologger.DefaultLogger,
-+	}
-+	cfg.SetStateDir(t.TempDir())
-+	cfg.SetTemplatesDir(t.TempDir())
-+	require.NoError(t, cfg.WriteTemplatesConfig())
-+	previousConfig := config.DefaultConfig
-+	config.DefaultConfig = cfg
-+	t.Cleanup(func() { config.DefaultConfig = previousConfig })
-+
-+	var fetches atomic.Int64
-+	tm := &TemplateManager{fetchLatestRelease: func() (templateRelease, error) {
-+		fetches.Add(1)
-+		return fakeTemplateRelease{version: "v10.2.0"}, nil
-+	}}
-+
-+	// With no latest version recorded yet, the update check falls back to the
-+	// GitHub release.
-+	cfg.LatestNucleiTemplatesVersion = ""
-+	require.NoError(t, tm.updateIfOutdatedLocked())
-+	require.Equal(t, int64(1), fetches.Load())
-+	cfg.LatestNucleiTemplatesVersion = "v10.1.0"
-+
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.1.0"
-+				if i%2 == 1 {
-+					version = "v10.1.1"
-+				}
-+				if err := cfg.WriteVersionCheckData("", "v3.0.0", version); err != nil {
-+					t.Errorf("write version check data: %v", err)
-+					return
-+				}
-+			}
-+		}
-+	}()
-+
-+	wg.Add(8)
-+	for i := 0; i < 8; i++ {
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if err := tm.updateIfOutdatedLocked(); err != nil {
-+						t.Errorf("update if outdated: %v", err)
-+						return
-+					}
-+					if version := cfg.GetTemplateVersion(); version != "v10.2.0" {
-+						t.Errorf("template version = %q, want v10.2.0", version)
-+						return
-+					}
-+				}
-+			}
-+		}()
-+	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+
-+	require.Positive(t, fetches.Load(), "the fallback to the GitHub release was not exercised")
-+	require.Equal(t, "v10.2.0", cfg.GetTemplateVersion())
-+	require.Contains(t, []string{"v10.1.0", "v10.1.1"}, cfg.GetLatestNucleiTemplatesVersion())
-+}
-+
-+// TestUpdateIfOutdatedConcurrentWithTemplateVersionChange is a regression test
-+// for the fallback update decision reading the installed templates version
-+// while another process records a new one. Run with -race.
-+func TestUpdateIfOutdatedConcurrentWithTemplateVersionChange(t *testing.T) {
-+	cfg := &config.Config{TemplateVersion: "v10.2.0", Logger: gologger.DefaultLogger}
-+	cfg.SetStateDir(t.TempDir())
-+	cfg.SetTemplatesDir(t.TempDir())
-+	require.NoError(t, cfg.WriteTemplatesConfig())
-+	previousConfig := config.DefaultConfig
-+	config.DefaultConfig = cfg
-+	t.Cleanup(func() { config.DefaultConfig = previousConfig })
-+
-+	tm := &TemplateManager{fetchLatestRelease: func() (templateRelease, error) {
-+		return fakeTemplateRelease{version: "v10.2.0"}, nil
-+	}}
-+
-+	stop := make(chan struct{})
-+	var wg sync.WaitGroup
-+
-+	wg.Add(1)
-+	go func() {
-+		defer wg.Done()
-+		for i := 0; ; i++ {
-+			select {
-+			case <-stop:
-+				return
-+			default:
-+				version := "v10.2.0"
-+				if i%2 == 1 {
-+					version = "v10.2.1"
-+				}
-+				if err := cfg.SetTemplatesVersion(version); err != nil {
-+					t.Errorf("set templates version: %v", err)
-+					return
-+				}
-+			}
-+		}
-+	}()
-+
-+	wg.Add(8)
-+	for i := 0; i < 8; i++ {
-+		go func() {
-+			defer wg.Done()
-+			for {
-+				select {
-+				case <-stop:
-+					return
-+				default:
-+					if err := tm.updateIfOutdatedLocked(); err != nil {
-+						t.Errorf("update if outdated: %v", err)
-+						return
-+					}
-+				}
-+			}
-+		}()
-+	}
-+
-+	time.Sleep(200 * time.Millisecond)
-+	close(stop)
-+	wg.Wait()
-+
-+	require.Contains(t, []string{"v10.2.0", "v10.2.1"}, cfg.GetTemplateVersion())
-+}
-```
-
----
-
-### Incident Patch 3: `c4486ab7` (2026-12-17)
-**Commit Message**: fix(file): let a listed mime type match next to an extension list (#8790)
-
-**File**: `pkg/protocols/file/find.go` (modified, +16/-2)
-```diff
-@@ -232,8 +232,16 @@ func (request *Request) validatePath(absPath, item string, inArchive bool) bool
- 	// extensions are matched case-insensitively, so IMG.JPG is treated like img.jpg
- 	extension := strings.ToLower(filepath.Ext(item))
- 	_, extensionListed := request.extensions[extension]
--	if len(request.extensions) > 0 && !extensionListed && !request.allExtensions {
--		return false
-+	// the list holds extensions and mime types, so a file whose extension is
-+	// not listed can still match a listed mime type below.
-+	extensionGateActive := false
-+	allowlistActive := len(request.extensions) > 0 || (!inArchive && request.MimeType && len(request.mimeTypesChecks) > 0)
-+	if allowlistActive && !extensionListed && !request.allExtensions {
-+		if !request.MimeType || len(request.mimeTypesChecks) == 0 || inArchive {
-+			return false
-+		}
-+
-+		extensionGateActive = true
- 	}
- 
- 	var (
-@@ -262,6 +270,12 @@ func (request *Request) validatePath(absPath, item string, inArchive bool) bool
- 		}
- 	}
- 
-+	if extensionGateActive {
-+		// the extension filter is active and neither the extension nor a mime
-+		// type matched, so the file is not a match
-+		return false
-+	}
-+
- 	if matchingRule, ok := request.isInExtensionDenyList(item); ok {
- 		gologger.Verbose().Msgf("Ignoring path %s due to denylist item %s\n", item, matchingRule)
- 		return false
-```
-
-**File**: `pkg/protocols/file/mimetype_mix_test.go` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+package file
-+
++//nolint:depguard // No depguard rules are configured, so its default list allows only the standard library.
 +import (
 +	"os"
 +	"path/filepath"
@@ -2687,82 +1994,583 @@ Nehalem, Conroe, and phenom before this change an
 +	"github.com/stretchr/testify/require"
 +
 +	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
++	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
++	"github.com/projectdiscovery/nuclei/v3/pkg/progress"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
++	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
++	"github.com/projectdiscovery/ratelimit"
++
++	"context"
++	"time"
 +)
 +
-+// TestValidatePathMimeTypeNextToExtension covers a template that names both an
-+// extension and a mime type to match. Extensions is documented as a list of
-+// "extensions or mime types", so a file of the listed mime type has to be
-+// accepted even though its extension is not in the list.
-+func TestValidatePathMimeTypeNextToExtension(t *testing.T) {
-+	options := testutils.DefaultOptions
++// duplicateIDsTemplate has two http blocks of one protocol sharing a request id,
++// and no flow.
++const duplicateIDsTemplate = `id: multiproto-dup-request-id
++
++info:
++  name: multiproto dup request id
++  author: test
++  severity: info
++
++http:
++  - id: login
++    method: GET
++    path:
++      - "{{BaseURL}}/a"
++  - id: login
++    method: GET
++    path:
++      - "{{BaseURL}}/b"
++`
++
++func parseDuplicateIDTemplate(t *testing.T, content string, offline bool) error {
++	t.Helper()
++	options := testutils.DefaultOptions.Copy()
++	options.SetExecutionID(t.Name())
++	options.OfflineHTTP = offline
 +	testutils.Init(options)
++	t.Cleanup(func() { testutils.Cleanup(options) })
 +
-+	request := &Request{
-+		Extensions: []string{".txt", "application/pdf"},
-+		MimeType:   true,
++	progressImpl, err := progress.NewStatsTicker(0, false, false, false, 0)
++	require.NoError(t, err)
++
++	executerOpts := &protocols.ExecutorOptions{
++		Output:      testutils.NewMockOutputWriter(options.OmitTemplate),
++		Options:     options,
++		Progress:    progressImpl,
++		Catalog:     disk.NewCatalog(config.DefaultConfig.TemplatesDirectory),
++		RateLimiter: ratelimit.New(context.Background(), uint(options.RateLimit), time.Second),
++		Parser:      templates.NewParser(),
 +	}
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "file-mime-mix",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
-+	})
-+	request.Operators = operators.Operators{Matchers: []*matchers.Matcher{{
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+		Words: []string{"hello"},
-+	}}}
-+	require.NoError(t, request.Compile(executerOpts))
-+	require.Contains(t, request.mimeTypesChecks, "application/pdf")
 +
-+	dir := t.TempDir()
++	path := filepath.Join(t.TempDir(), "template.yaml")
++	require.NoError(t, os.WriteFile(path, []byte(content), 0o600))
 +
-+	pdf := filepath.Join(dir, "report.pdf")
-+	require.NoError(t, os.WriteFile(pdf, []byte("%PDF-1.4\n1 0 obj\n<<>>\nendobj\n"), 0o600))
-+	require.True(t, request.validatePath(dir, pdf, false), "a listed mime type was ignored because the extension list also holds an extension")
-+
-+	text := filepath.Join(dir, "notes.txt")
-+	require.NoError(t, os.WriteFile(text, []byte("hello"), 0o600))
-+	require.True(t, request.validatePath(dir, text, false), "a listed extension was rejected")
-+
-+	// control: a file that matches neither the extension nor the mime list is
-+	// still rejected while the extension filter is active
-+	blob := filepath.Join(dir, "blob.bin")
-+	require.NoError(t, os.WriteFile(blob, []byte("hello"), 0o600))
-+	require.False(t, request.validatePath(dir, blob, false), "a file matching neither list was accepted")
++	_, err = templates.Parse(path, nil, executerOpts)
++	return err
 +}
 +
-+// TestValidatePathMimeOnlyRejectsNonMatching covers a template that lists only
-+// a mime type: a file whose content does not match it must be rejected even
-+// when its extension is not on the default denylist.
-+func TestValidatePathMimeOnlyRejectsNonMatching(t *testing.T) {
-+	options := testutils.DefaultOptions
-+	testutils.Init(options)
++// Two blocks of a protocol cannot share a request id in any template: the id
++// names the values a block hands to the blocks after it, so the second block
++// silently replaces the first. The flow engine rejected it already; a
++// multiprotocol template used to parse and run with one block's values lost.
++//
++//nolint:paralleltest // protocolstate is initialized through the global options
++func TestDuplicateRequestIDRejectedWithoutFlow(t *testing.T) {
++	err := parseDuplicateIDTemplate(t, duplicateIDsTemplate, false)
++	require.Error(t, err, "a duplicate request id must be rejected at parse time")
++	require.Contains(t, err.Error(), `duplicate http request id "login" at blocks 1 and 2`)
++}
 +
-+	request := &Request{
-+		Extensions: []string{"image/png"},
-+		MimeType:   true,
++const crossProtocolDuplicateIDTemplate = `id: multiproto-cross-proto-duplicate-id
++
++info:
++  name: multiproto cross protocol duplicate request id
++  author: test
++  severity: info
++
++http:
++  - id: auth
++    method: GET
++    path:
++      - "{{BaseURL}}/a"
++
++dns:
++  - id: auth
++    name: "{{FQDN}}"
++    type: A
++`
++
++// A request id shared by two protocols names the same template context prefix
++// for both blocks outside flow, so the later block replaces the earlier one.
++//
++//nolint:paralleltest // protocolstate is initialized through the global options
++func TestDuplicateRequestIDRejectedAcrossProtocolsWithoutFlow(t *testing.T) {
++	err := parseDuplicateIDTemplate(t, crossProtocolDuplicateIDTemplate, false)
++	require.Error(t, err, "an id shared across protocols must be rejected without flow")
++	require.Contains(t, err.Error(), `duplicate request id "auth" at http block 1 and dns block 1`)
++}
++
++const numericIDWithoutFlowTemplate = `id: multiproto-numeric-id-without-flow
++
++info:
++  name: multiproto numeric request id without flow
++  author: test
++  severity: info
++
++http:
++  - id: "2"
++    method: GET
++    path:
++      - "{{BaseURL}}/a"
++  - id: login
++    method: GET
++    path:
++      - "{{BaseURL}}/b"
++`
++
++// Without flow the executor does not fall back to request positions, so a
++// numeric id that happens to equal another block's position is not ambiguous.
++//
++//nolint:paralleltest // protocolstate is initialized through the global options
++func TestNumericRequestIDAllowedWithoutFlow(t *testing.T) {
++	err := parseDuplicateIDTemplate(t, numericIDWithoutFlowTemplate, false)
++	require.NoError(t, err, "a numeric request id must not collide with a position without flow")
++}
++
++const crossProtocolDuplicateIDFlowTemplate = `id: flow-cross-proto-duplicate-id
++
++info:
++  name: flow cross protocol duplicate request id
++  author: test
++  severity: info
++
++flow: http("auth") && dns("auth")
++
++http:
++  - id: auth
++    method: GET
++    path:
++      - "{{BaseURL}}/a"
++
++dns:
++  - id: auth
++    name: "{{FQDN}}"
++    type: A
++`
++
++// Flow stores a block's values under the same id-only prefix, so an id shared
++// by two protocols replaces one block's values with the other's there too.
++//
++//nolint:paralleltest // protocolstate is initialized throug
+```
+
+**File**: `pkg/tmplexec/exec.go` (modified, +37/-16)
+```diff
+@@ -42,13 +42,16 @@ var _ protocols.Executer = &TemplateExecuter{}
+ // NewTemplateExecuter creates a new request TemplateExecuter for list of requests
+ func NewTemplateExecuter(requests []protocols.Request, options *protocols.ExecutorOptions) (*TemplateExecuter, error) {
+ 	e := &TemplateExecuter{requests: requests, options: options, results: &atomic.Bool{}}
++	// a request id is how a flow addresses a request and how the values of one
++	// block are named for the blocks after it, so two blocks of a protocol
++	// cannot share one: the second would silently replace or lose the first
++	if err := CheckDuplicateRequestIDs(requests, options.Flow != ""); err != nil {
++		return nil, err
 +	}
-+	executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+		ID:   "file-mime-only",
-+		Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
-+	})
-+	request.Operators = operators.Operators{Matchers: []*matchers.Matcher{{
-+		Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+		Words: []string{"hello"},
-+	}}}
-+	require.NoError(t, request.Compile(executerOpts))
+ 	if options.Flow != "" {
+ 		// we use a dummy input here because goal of flow executor at this point is to just check
+ 		// syntax and other things are correct before proceeding to actual execution
+ 		// during execution new instance of flow will be created as it is tightly coupled with lot of executor options
+-		if err := checkDuplicateRequestIDs(requests); err != nil {
+-			return nil, err
+-		}
+ 		p, err := compiler.SourceAutoMode(options.Flow, false)
+ 		if err != nil {
+ 			return nil, fmt.Errorf("could not compile flow: %s", err)
+@@ -354,18 +357,28 @@ func (e *TemplateExecuter) getTemplateType() string {
+ 	return e.requests[0].Type().String()
+ }
+ 
+-// checkDuplicateRequestIDs rejects a flow template in which two requests of
+-// the same protocol share an id, or one request carries a numeric id that
+-// collides with another request's position. The flow executor keys the
+-// requests of one protocol in a map by id, falling back to the request's
+-// 1-based position when no id is set, so both shapes silently replace one
+-// request with another and make one of them unreachable.
+-func checkDuplicateRequestIDs(requests []protocols.Request) error {
++// CheckDuplicateRequestIDs rejects a template in which two requests share an
++// id, or a flow template has a request with a numeric id that collides with
++// another request's position. Every engine names the values a request hands to
++// later requests by its id alone, so a shared id, including one shared across
++// protocols, lets the second request's values replace the first's. The flow
++// executor also keys requests by id, falling back to the 1-based position, so a
++// numeric collision makes one request unreachable.
++func CheckDuplicateRequestIDs(requests []protocols.Request, flow bool) error {
++	kind := "template"
++	if flow {
++		kind = "flow template"
++	}
 +
-+	dir := t.TempDir()
+ 	counts := make(map[string]int, len(requests))
+ 	for _, request := range requests {
+ 		counts[request.Type().String()]++
+ 	}
+-	seen := make(map[string]struct{}, len(requests))
++	type seenRequest struct {
++		proto string
++		block int
++	}
++	seen := make(map[string]seenRequest, len(requests))
+ 	positions := make(map[string]int, len(requests))
+ 	for _, request := range requests {
+ 		proto := request.Type().String()
+@@ -374,16 +387,24 @@ func checkDuplicateRequestIDs(requests []protocols.Request) error {
+ 		if id == "" {
+ 			continue
+ 		}
+-		key := proto + ":" + id
+-		if _, dup := seen[key]; dup {
+-			return fmt.Errorf("duplicate %s request id %q in flow template", proto, id)
++		// Both engines store a request's values under its id alone, so an id
++		// shared across protocols replaces one block's values in flow too.
++		key := id
++		if first, dup := seen[key]; dup {
++			if first.proto != proto {
++				return fmt.Errorf("duplicate request id %q at %s block %d and %s block %d in %s", id, first.proto, first.block, proto, positions[proto], kind)
++			}
++			return fmt.Errorf("duplicate %s request id %q at blocks %d and %d in %s", proto, id, first.block, positions[proto], kind)
++		}
++		seen[key] = seenRequest{proto: proto, block: positions[proto]}
++		if !flow {
++			continue
+ 		}
+-		seen[key] = struct{}{}
+ 		// A numeric id equal to another request's position shadows it: an
+ 		// earlier position is overwritten when the id is registered, a later
+ 		// one overwrites the id when the position is registered.
+ 		if n, err := strconv.Atoi(id); err == nil && strconv.Itoa(n) == id && n >= 1 && n <= counts[proto] && n != positions[proto] {
+-			return fmt.Errorf("numeric %s request id %q collides with the request at position %d in flow template", proto, id, n)
++			return fmt.Errorf("numeric %s request id %q at block %d collides with the request at position %d in %s", proto, id, positions[proto], n, kind)
+ 		}
+ 	}
+ 	return nil
+```
+
+---
+
+### Incident Patch 2: `084fdfd6` (2026-12-17)
+**Commit Message**: fix(catalog): validate workflow steps, subtemplates and tags-only steps (#8773)
+
+**File**: `pkg/catalog/loader/loader.go` (modified, +119/-14)
+```diff
+@@ -19,6 +19,7 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/config"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/index"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/keys"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+@@ -779,7 +780,7 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
+ 		// A workflow is validated through the templates it names, whichever
+ 		// flag handed it over: a workflow step runs the same way whether the
+ 		// file came from -w or from a directory given to -t.
+-		if !areWorkflowTemplatesValid(store, template.Workflows) {
++		if !areWorkflowTemplatesValid(store, template.Workflows, false) {
+ 			areTemplatesValid = false
+ 			continue
+ 		}
+@@ -788,33 +789,77 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
+ 	return areTemplatesValid
+ }
+ 
+-func areWorkflowTemplatesValid(store *Store, workflows []*workflows.WorkflowTemplate) bool {
++func areWorkflowTemplatesValid(store *Store, workflows []*workflows.WorkflowTemplate, nested bool) bool {
+ 	for _, workflow := range workflows {
+-		if !areWorkflowTemplatesValid(store, workflow.Subtemplates) {
++		// A workflow file can carry an empty entry, which the scan cannot run.
++		// Validation reports it rather than dereferencing it.
++		if workflow == nil {
++			store.logger.Error().Msgf("Workflow step is empty\n")
++			return false
++		}
 +
-+	text := filepath.Join(dir, "notes.txt")
-+	require.NoError(t, os.WriteFile(text, []byte("hello"), 0o600))
-+	require.False(t, request.validatePath(dir, text, false), "a mime-only list accepted a file of another type")
++		// A step that selects its templates by tag names no path. The tags are
++		// resolved against the templates directory when the workflow loads.
++		// A step with neither is one the scan rejects, so it fails validation
++		// here as well, before anything below reads the step.
++		if workflow.Template == "" && workflow.Tags.IsEmpty() {
++			store.logger.Error().Msgf("Workflow step has neither a template nor tags\n")
++			return false
++		}
 +
-+	png := filepath.Join(dir, "logo.png")
-+	require.NoError(t, os.WriteFile(png, []byte{0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52}, 0o600))
-+	require.True(t, request.validatePath(dir, png, false), "a matching mime type was rejected")
++		if !areWorkflowTemplatesValid(store, workflow.Subtemplates, true) {
+ 			return false
+ 		}
+ 
+ 		// A matcher's subtemplates run once the step matched, so they are part
+ 		// of the workflow and are resolved like the step's own subtemplates.
+ 		for _, matcher := range workflow.Matchers {
+-			if !areWorkflowTemplatesValid(store, matcher.Subtemplates) {
++			if matcher == nil {
++				store.logger.Error().Msgf("Workflow matcher is empty\n")
++				return false
++			}
++			if !areWorkflowTemplatesValid(store, matcher.Subtemplates, true) {
+ 				return false
+ 			}
+ 		}
+ 
+-		// A step that selects its templates by tag names no path. The tags are
+-		// resolved against the templates directory when the workflow loads, and
+-		// an empty path would otherwise resolve to the working directory, which
+-		// then has to hold templates for validation to pass.
+-		if workflow.Template == "" {
+-			// The scan rejects a step with neither a template nor tags
+-			// (parseWorkflow) and only logs it, so validation has to fail here
+-			// or it calls a workflow valid that the scan drops.
+-			if workflow.Tags.IsEmpty() {
+-				store.logger.Error().Msgf("Error occurred loading workflow step with no templates or tags\n")
++		// A step that names its templates by tag runs those templates, and the
++		// path it also carries is not used, so there is nothing to resolve.
++		// Resolve the tags as the workflow loader does, so a tag that selects
++		// no template fails validation instead of running nothing.
++		if !workflow.Tags.IsEmpty() {
++			tagLoader := store.config.ExecutorOptions.WorkflowLoader
++			// A step whose children run is selected by exclusion only, the way
++			// compilation treats it: the child runs whatever the parent's tags
++			// select, so the parent's tags must not drop it. Compilation grants
++			// that only when a child actually has executers, so validation
++			// resolves the children through the same filters rather than reading
++			// their names: a child the filters drop leaves the step with nothing
++			// to run, and its own tags then have to match.
++			noValidate := tagLoader != nil && workflowHasLoadableSubtemplates(tagLoader, workflow)
++			if tagLoader != nil && len(tagLoader.GetTemplatePathsByTags(workflow.Tags.ToSlice(), noValidate)) == 0 {
++				// Compilation skips a nested step whose tags select nothing: the
++				// workflow still runs the templates its own step loaded, and only
++				// this step's children are lost, which compilation reports as a
++				// warning. Validation says the same rather than failing a workflow
++				// the scan would run. The workflow's own step is still an error,
++				// because nothing in that file would run.
++				if nested {
++					store.logger.Warning().Msgf("Workflow step tags %s matched no templates\n", workflow.Tags.String())
++					continue
++				}
++				store.logger.Error().Msgf("Workflow step tags %s matched no templates\n", workflow.Tags.String())
+ 				return false
+ 		
+```
+
+**File**: `pkg/catalog/loader/loader_test.go` (modified, +457/-44)
+```diff
+@@ -21,11 +21,14 @@ import (
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/catalog/disk"
+ 	metadataindex "github.com/projectdiscovery/nuclei/v3/pkg/catalog/index"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/loader/workflow"
++	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/templates"
+ 	templatesigner "github.com/projectdiscovery/nuclei/v3/pkg/templates/signer"
++	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils"
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/stats"
++	"github.com/projectdiscovery/nuclei/v3/pkg/workflows"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -248,6 +251,15 @@ func TestLoadTemplatesOnlyMetadataLogsCachedTemplateParseErrors(t *testing.T) {
+ func newValidateStore(t *testing.T, executionID, templatePath string) (*Store, *bytes.Buffer) {
+ 	t.Helper()
+ 
++	return newValidateStoreFor(t, executionID, []string{templatePath}, nil)
++}
++
++// newValidateStoreFor builds the validating store both helpers need. A template
++// path and a workflow path reach it the same way; only the option they land in
++// differs.
++func newValidateStoreFor(t *testing.T, executionID string, templatePaths, workflowPaths []string) (*Store, *bytes.Buffer) {
++	t.Helper()
++
+ 	options := testutils.DefaultOptions.Copy()
+ 	var output bytes.Buffer
+ 	logger := &gologger.Logger{}
+@@ -256,7 +268,8 @@ func newValidateStore(t *testing.T, executionID, templatePath string) (*Store, *
+ 	logger.SetMaxLevel(levels.LevelDebug)
+ 	options.Logger = logger
+ 	options.ExecutionId = executionID
+-	options.Templates = []string{templatePath}
++	options.Templates = templatePaths
++	options.Workflows = workflowPaths
+ 	options.Validate = true
+ 	options.TemplateLoadingConcurrency = 1
+ 	testutils.Init(options)
+@@ -1113,37 +1126,7 @@ http:
+ func newWorkflowValidateStore(t *testing.T, executionID string, workflowPaths []string) (*Store, *bytes.Buffer) {
+ 	t.Helper()
+ 
+-	options := testutils.DefaultOptions.Copy()
+-	var output bytes.Buffer
+-	logger := &gologger.Logger{}
+-	logger.SetFormatter(formatter.NewCLI(false))
+-	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
+-	logger.SetMaxLevel(levels.LevelDebug)
+-	options.Logger = logger
+-	options.ExecutionId = executionID
+-	options.Workflows = workflowPaths
+-	options.Validate = true
+-	options.TemplateLoadingConcurrency = 1
+-	testutils.Init(options)
+-	t.Cleanup(func() {
+-		testutils.Cleanup(options)
+-	})
+-
+-	catalog := disk.NewCatalog("")
+-	executerOpts := testutils.NewMockExecuterOptions(options, nil)
+-	executerOpts.Catalog = catalog
+-	parser := templates.NewParser()
+-	parser.ShouldValidate = true
+-	executerOpts.Parser = parser
+-	executerOpts.Logger = options.Logger
+-
+-	workflowLoader, err := workflow.NewLoader(executerOpts)
+-	require.NoError(t, err)
+-	executerOpts.WorkflowLoader = workflowLoader
+-
+-	store, err := New(NewConfig(options, catalog, executerOpts))
+-	require.NoError(t, err)
+-	return store, &output
++	return newValidateStoreFor(t, executionID, nil, workflowPaths)
+ }
+ 
+ const validateWorkflowBaseTemplate = `id: base-template
+@@ -1170,6 +1153,20 @@ func writeValidateFile(t *testing.T, path, contents string) string {
+ 	return path
+ }
+ 
++func writeValidateTaggedTemplate(t *testing.T, dir, tag string) string {
++	t.Helper()
++	contents := strings.Replace(validateWorkflowBaseTemplate, "  severity: info\n", "  severity: info\n  tags: "+tag+"\n", 1)
++	return writeValidateFile(t, filepath.Join(dir, "tagged.yaml"), contents)
++}
++
++func setValidateTemplatesDirectory(t *testing.T, dir string) {
++	t.Helper()
++	cfg := config.DefaultConfig
++	oldRoot := cfg.TemplatesDirectory
++	t.Cleanup(func() { cfg.SetTemplatesDir(oldRoot) })
++	cfg.SetTemplatesDir(dir)
++}
++
+ // TestValidateTemplatesRejectsMissingMatcherSubtemplate covers a subtemplate
+ // nested under a matcher: the step's own subtemplates were validated, the
+ // matcher's were not, so a workflow that names a template that does not exist
+@@ -1260,7 +1257,32 @@ workflows:
+ // its templates by tag: it names no path, and an empty path resolved to the
+ // working directory, which was then walked and had to contain templates for
+ // validation to pass.
++// A step with neither a template nor tags is rejected by the scan, so -validate
++// rejects it too, whatever the working directory holds.
++func TestValidateTemplatesRejectsWorkflowStepWithNeitherTemplateNorTags(t *testing.T) {
++	workflowPath := writeValidateFile(t, filepath.Join(t.TempDir(), "empty-step.yaml"), `id: empty-step-workflow
++
++info:
++  name: Empty Step Workflow
++  author: pdteam
++  severity: info
++
++workflows:
++  - matchers:
++      - name: never
++`)
++
++	t.Chdir(t.TempDir())
++
++	store, output := newWorkflowValidateStore(t, "loader-validate-empty-step", []string{workflowPath})
++	require.Error(t, store.ValidateTemplates(), output.String())
++}
++
+ func TestValidateTemplatesAcceptsTagsOnlyWorkflowStep(t *testing.T) {
+```
+
+**File**: `pkg/templates/workflows.go` (modified, +10/-0)
+```diff
+@@ -24,6 +24,12 @@ func compileWorkflow(path string, preprocessor Preprocessor, options *protocols.
+ // parseWorkflow parses and compiles all templates of the workflow at path
+ // recursively.
+ func parseWorkflow(path string, preprocessor Preprocessor, workflow *workflows.WorkflowTemplate, options *protocols.ExecutorOptions, loader model.WorkflowLoader) error {
++	// A workflow file can carry an empty step or an empty subtemplate, which
++	// the scan cannot run. Report it rather than dereferencing it.
++	if workflow == nil {
++		return errors.New("invalid empty workflow step")
++	}
++
+ 	if workflow.Template == "" && workflow.Tags.IsEmpty() {
+ 		return errors.New("invalid workflow with no templates or tags")
+ 	}
+@@ -41,6 +47,10 @@ func parseWorkflow(path string, preprocessor Preprocessor, workflow *workflows.W
+ 	}
+ 	var matcherErr error
+ 	for _, matcher := range workflow.Matchers {
++		if matcher == nil {
++			matcherErr = errors.New("invalid empty workflow matcher")
++			break
++		}
+ 		if len(matcher.Name.ToSlice()) > 0 {
+ 			if err := matcher.Compile(); err != nil {
+ 				matcherErr = errors.Wrap(err, "could not compile workflow matcher")
+```
+
+---
+
+### Incident Patch 3: `807549d6` (2026-12-17)
+**Commit Message**: fix(output): log the request address without an empty port (#8784)
+
+**File**: `pkg/output/output.go` (modified, +6/-1)
+```diff
+@@ -649,7 +649,12 @@ func getJSONLogRequestFromError(templatePath, input, requestType string, request
+ 				port = "443"
+ 			}
+ 		}
+-		request.Address += ":" + port
++		if port != "" {
++			if strings.Contains(request.Address, ":") {
++				request.Address = "[" + request.Address + "]"
++			}
++			request.Address += ":" + port
++		}
+ 	}
+ 	errX := errkit.FromError(requestErr)
+ 	if errX == nil {
+```
+
+**File**: `pkg/output/output_test.go` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ func TestStandardWriterRequest(t *testing.T) {
+ 		require.NoError(t, err)
+ 		w.Request("path", "input", "http", nil)
+ 
+-		require.Equal(t, `{"template":"path","type":"http","input":"input","address":"input:","error":"none"}`, traceWriter.String())
++		require.Equal(t, `{"template":"path","type":"http","input":"input","address":"input","error":"none"}`, traceWriter.String())
+ 		require.Empty(t, errorWriter.String())
+ 	})
+ 
+```
+
+**File**: `pkg/output/request_log_address_test.go` (added, +31/-0)
+```diff
+@@ -0,0 +1,31 @@
++package output
++
++import (
++	"errors"
++	"testing"
++
++	"github.com/stretchr/testify/require"
++)
++
++// The trace and error logs record the request address. A scheme-less input
++// (the usual form for dns, network and ssl templates) has no port to name, and
++// an address of "example.com:" is not a host and port: tools that group the log
++// by address read a bogus one.
++func TestRequestLogAddressHasNoEmptyPort(t *testing.T) {
++	for _, tc := range []struct{ input, want string }{
++		{"https://example.com/x", "example.com:443"},
++		{"http://example.com:8080/x", "example.com:8080"},
++		{"example.com:22", "example.com:22"},
++		{"example.com", "example.com"},
++		{"ftp://example.com/file", "example.com"},
++		{"https://[::1]/x", "[::1]:443"},
++		{"https://[2001:db8::1]:8443/x", "[2001:db8::1]:8443"},
++		{"[::1]:443", "[::1]:443"},
++		{"ftp://[::1]/file", "::1"},
++		{"ws://[::1]/ws", "::1"},
++		{"[::1]", "::1"},
++	} {
++		request := getJSONLogRequestFromError("tpl.yaml", tc.input, "http", errors.New("boom"))
++		require.Equal(t, tc.want, request.Address, "input %s", tc.input)
++	}
 +}
 ```
 
@@ -2770,9 +2578,9 @@ Nehalem, Conroe, and phenom before this change an
 - **PR #8922** (2026-12-17): fix(json): fall back to encoding/json on CPUs sonic cannot run on (@dwisiswant0)
 - **PR #8917** (2026-12-14): chore(deps): bump the modules group with 13 updates (@dependabot[bot])
 - **PR #8906** (closed): fix(fuzz): keep the equals sign of an empty parameter value (@hakarrr)
+- **PR #8880** (2026-12-17): fix(authprovider): scope multi-secret dynamic auth strategies to each secret's domains (@DevCop95)
 - **PR #8876** (2026-12-16): perf(input): replace numeric segment regexp with byte-wise digit check (@zzzZLRzzz)
 - **PR #8875** (closed): fix(file): report a failed cleanup of the decompressed copy instead of panicking (@hakarrr)
-- **PR #8874** (closed): fix(file): stop the decompressed copy at max-size instead of writing it all out (@hakarrr)
 
 ---
 
@@ -2792,32 +2600,35 @@ Nehalem, Conroe, and phenom before this change an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. json): fall back to encoding/json on CPUs sonic cannot run on
+## X. templates): reject duplicate request ids outside flow as well
 
 **RULE**:
-When implementing operations in `pkg/utils/json/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/templates/compile.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bbe9baaa`: json): fall back to encoding/json on CPUs sonic cannot run on. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `560a0919`: templates): reject duplicate request ids outside flow as well. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/utils/json/doc.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/templates/compile.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// implementation. On amd64 CPUs without PCLMULQDQ, SSSE3, or POPCNT, which
-// sonic's native code requires, it uses the standard [encoding/json] package.
+		// offline requests have no id, so validate the original HTTP blocks
+		// before conversion drops their ids
+		if err := tmplexec.CheckDuplicateRequestIDs(template.convertRequestToProtocolsRequest(template.RequestsHTTP), options.Flow != ""); err != nil {
+			return err
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// implementation.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bbe9baaa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `560a0919` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

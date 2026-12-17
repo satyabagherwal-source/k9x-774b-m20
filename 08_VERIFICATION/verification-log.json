@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-WIUI",
-    "timestamp": "2026-12-16T04:04:30.954Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "b054fb521383524d9bc70615f11d2cf643433fc7e4be3399d374a797ebbcb658",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-WM1N",
-    "timestamp": "2026-12-16T04:04:35.099Z",
-    "repository": "nitrojs/nitro",
-    "learningId": "learn-github-nitrojs-nitro",
-    "contentHash": "871aaa0fce764c1312812baa3da17876248cf97ad768731e142354669b0b9c3a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-WNNG",
-    "timestamp": "2026-12-16T04:04:37.180Z",
-    "repository": "Jarvis322/macos-sysdata",
-    "learningId": "learn-github-jarvis322-macos-sysdata",
-    "contentHash": "df758ba1ad12552220a52f475877aae65ec5a386abee92bc44260ccdfae1f033",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-BI2O",
-    "timestamp": "2026-12-16T04:16:09.792Z",
-    "repository": "h3js/h3",
-    "learningId": "learn-github-h3js-h3",
-    "contentHash": "33f9d35fa72645fd33596d6e88e4696050852867656c94ef3f1873bb88bc4f8d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-BJ1S",
-    "timestamp": "2026-12-16T04:16:11.056Z",
-    "repository": "a2ui-project/a2ui",
-    "learningId": "learn-github-a2ui-project-a2ui",
-    "contentHash": "096c03a2f31fcbd20d94d4e43632aba2ec339a0b4d2a4813b9dff5b7db892fd6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-BM2K",
     "timestamp": "2026-12-16T04:16:14.972Z",
     "repository": "xevrion/hatchzip",
@@ -7492,6 +7417,81 @@
     "contentHash": "f4bfe40e5a0e3ff78b8668552e1cfb7db3d8e69af7b488b3de81f1461f369f61",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-B91H",
+    "timestamp": "2026-12-17T21:19:24.293Z",
+    "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
+    "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
+    "contentHash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BCIZ",
+    "timestamp": "2026-12-17T21:19:28.811Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "f17f8a42ecb037691c77cefb990d7bde1eb50082b3c1ed54202c0ee84641a6f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BGSY",
+    "timestamp": "2026-12-17T21:19:34.354Z",
+    "repository": "loft-sh/vcluster",
+    "learningId": "learn-github-loft-sh-vcluster",
+    "contentHash": "4f59a9cb16a89113ae33076f37d747d11bf10e934e575c15341d1f60f4484e05",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BJH6",
+    "timestamp": "2026-12-17T21:19:37.818Z",
+    "repository": "projectdiscovery/nuclei",
+    "learningId": "learn-github-projectdiscovery-nuclei",
+    "contentHash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-BL95",
+    "timestamp": "2026-12-17T21:19:40.121Z",
+    "repository": "StarTrail-org/LEANN",
+    "learningId": "learn-github-startrail-org-leann",
+    "contentHash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

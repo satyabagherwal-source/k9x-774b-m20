@@ -4,22 +4,22 @@
 {
   "source_repository": "StarTrail-org/LEANN",
   "source_url": "https://github.com/StarTrail-org/LEANN",
-  "source_version": "235f84c6",
+  "source_version": "ccc3510b",
   "license": "MIT",
-  "timestamp": "2026-12-15T07:37:09.198Z",
+  "timestamp": "2026-12-17T21:19:40.476Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-startrail-org-leann",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `235f84c6`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T07:37:09.198Z`  
+> **Provenance**: Harvested from [StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN) (Revision: `ccc3510b`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T21:19:40.476Z`  
 > **Learning ID**: `learn-github-startrail-org-leann`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `StarTrail-org/LEANN` (Commit: `235f84c6`)
+- **Target Repository**: `StarTrail-org/LEANN` (Commit: `ccc3510b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T07:37:08.055Z  
+> **Harvest Timestamp**: 2026-12-17T21:19:38.427Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13872 stars
+- **Stars / Engagement**: 13875 stars
 
 ---
 
@@ -1438,6 +1438,25 @@ def _existing_index_artifacts(index_dir: Path) -> bool:
     )
 
 
+# Files that the ID map and the HNSW, IVF and FlashLib backends name by an index's stem.
+_STEM_FILE_SUFFIXES = (
+    ".ids.txt",
+    ".index",
+    ".ivf_id_map.json",
+    ".flashlib.npy",
+    ".flashlib_id_map.json",
+    ".flashlib_ivf.pt",
+    ".flashlib_ivf_id_map.json",
+)
+
+
+def _app_index_files(index_dir: Path, file_base: str) -> list[Path]:
+    """Files of the app index <file_base>.leann. The stem files are listed by name: a
+    <file_base>.* glob would also catch another index's or the user's own files."""
+    stem_files = [index_dir / f"{file_base}{suffix}" for suffix in _STEM_FILE_SUFFIXES]
+    return [*index_dir.glob(f"{file_base}.leann*"), *(f for f in stem_files if f.is_file())]
+
+
 def _publish_rebuilt_index(staging_dir: Path, index_dir: Path) -> None:
     """Publish a staged full rebuild, restoring the previous directory if publish fails."""
     backup_dir = index_dir.with_name(f".{index_dir.name}.backup-{uuid.uuid4().hex}")
@@ -1553,31 +1572,7 @@ def extract_pdf_text_with_pdfplumber(file_path: str) -> str | None:
     try:
         if os.path.getsize(file_path) == 0:
             # Empty file: nothing to extract, skip instead of aborting the build.
-            return ""
-
-        import pdfplumber
-
-        text = ""
-        with pdfplumber.open(file_path) as pdf:
-            for page in pdf.pages:
-                text += page.extract_text() or ""
-        return text
-    except ImportError:
-        # Fallback to default reader
-        return None
-    except Exception:
-        # Skip corrupted PDFs instead of aborting the whole build
-        return ""
-
-
-class LeannCLI:
-    def __init__(self):
-        # Always use project-local .leann directory (like .git)
-        self.indexes_dir = Path.cwd() / ".leann" / "indexes"
-        self.indexes_dir.mkdir(parents=True, exist_ok=True)
-
-        # Default parser for documents
-        self.node_parser = SentenceSplitte
+            retur
 ```
 
 ### Core Architecture Module: `packages/leann-core/src/leann/embedding_compute.py`
@@ -2235,400 +2230,421 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `318f50d6` (2026-12-14)
-**Commit Message**: fix(hnsw): give the bundled FAISS bindings their own SWIG type table (#519)
+### Incident Patch 1: `e8996ee9` (2026-12-17)
+**Commit Message**: fix(diskann): link oneMKL statically in the Linux x86_64 wheel (#535)
 
-* fix(hnsw): give the bundled FAISS bindings their own SWIG type table
+* build(diskann): link oneMKL statically in the Linux x86_64 wheel
 
-The HNSW backend builds its own FAISS Python bindings, and the IVF
-backend imports faiss-cpu. Both SWIG modules were compiled without
-SWIG_TYPE_TABLE, so both register SWIG's default type table (the
-type_pointer_capsule of swig_runtime_data5). The module loaded second
-adopts the type records already in that table and stores its own proxy
-classes in them, so FAISS objects that either library returns, such as
-an index from read_index(), come back as the classes of the module
-imported last, whose methods call into the other library.
+DiskANN links oneMKL on Linux as mkl_rt, which loads libmkl_core, a
+threading layer and the CPU kernels with dlopen() at run time.
+auditwheel only bundles DT_NEEDED libraries, so the wheel carried
+libmkl_rt alone and every DiskANN build failed on machines without
+oneMKL (#448).
 
-Importing leann.api loads faiss-cpu (backend autodiscovery imports the
-IVF backend) and the HNSW bindings load on first use. After any HNSW
-build or search in a process, IVF search, add_vectors() and remove_ids()
-therefore raised TypeError. With the HNSW bindings imported first, HNSW
-search and update_index() failed instead.
+Define an INTERFACE target named mkl_rt before adding DiskANN. CMake
+resolves a link item that names a target to that target, so DiskANN's
+targets link mkl_intel_ilp64, mkl_intel_thread and mkl_core statically,
+as the Windows build does. The OpenMP runtime stays DiskANN's iomp5,
+which auditwheel already bundles. (The GNU threading layer would bind
+DiskANN's OpenMP calls to torch's libgomp, which hangs in the forked
+build process once torch has used its thread pool.)
 
-Compile the bundled bindings with SWIG_TYPE_TABLE=leann_backend_hnsw so
-that they keep a table of their own. Only the SWIG wrappers read the
-macro; the faiss library itself compiles to t
+* ci: build a DiskANN index from the Linux wheel without oneMKL
 
-**File**: `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md` (added, +13/-0)
+The build jobs install oneMKL under /opt/intel and put it on
+LD_LIBRARY_PATH, and no test builds a DiskANN index under CI=true, so a
+wheel that cannot load oneMKL on a user's machine passed CI. Build and
+search a 300-vector index from the insta
+
+**File**: `.github/workflows/build-reusable.yml` (modified, +38/-0)
 ```diff
-@@ -0,0 +1,13 @@
-+## 2026-12-04: HNSW and IVF indexes work in one process
-+
-+- The HNSW backend builds its own FAISS Python bindings, and the IVF backend uses faiss-cpu.
-+  Both are SWIG modules on SWIG's default type table, so in one process the FAISS objects
-+  either of them returned, such as an index from `read_index()`, were wrapped in the classes
-+  of the module imported last. Importing `leann.api` loads faiss-cpu and the HNSW bindings
-+  load on first use, so after any HNSW build or search, IVF search, `add_vectors()` and
-+  `remove_ids()` raised `TypeError` ("IndexIVF.search() missing 3 required positional
-+  arguments"). With the HNSW bindings imported first, HNSW search and `update_index()`
-+  failed instead.
-+- The HNSW bindings now have a type table of their own (`SWIG_TYPE_TABLE=leann_backend_hnsw`
-+  in the backend's CMake build), so each module wraps only its own objects. A process that
-+  uses one of the two backends is unchanged.
-```
-
-**File**: `packages/leann-backend-hnsw/CMakeLists.txt` (modified, +4/-0)
-```diff
-@@ -111,4 +111,8 @@ set(FAISS_BUILD_AVX512 OFF CACHE BOOL "" FORCE)
- # IMPORTANT: Disable building AVX versions to speed up compilation
- set(FAISS_BUILD_AVX_VERSIONS OFF CACHE BOOL "" FORCE)
+@@ -635,6 +635,44 @@ jobs:
+             retry 5 uv pip install --python "$UV_PY" packages/leann/dist/*.tar.gz
+           fi
  
-+# faiss-cpu (used by the IVF backend) registers its SWIG types in the default type table. Give
-+# these bindings their own table so neither module wraps the other's objects in one process.
-+add_compile_definitions(SWIG_TYPE_TABLE=leann_backend_hnsw)
++      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
++        if: runner.os == 'Linux' && runner.arch == 'X64'
++        env:
++          OMP_NUM_THREADS: 1
++        run: |
++          # The build steps put oneMKL from /opt/intel on LD_LIBRARY_PATH; users' machines do
++          # not have it. Build and search a tiny index with the installed wheel only (#448).
++          unset LD_LIBRARY_PATH MKLROOT
++          source .venv/bin/activate
++          cd "$RUNNER_TEMP"
++          cat > diskann_wheel_check.py <<'PY'
++          import numpy as np
++          from leann import LeannBuilder, LeannSearcher
 +
- add_subdirectory(third_party/faiss)
++
++          def main():
++              # 300 unit vectors (DiskANN warns below its 256 PQ centroids); PQ training calls BLAS.
++              vecs = np.random.default_rng(0).standard_normal((300, 16)).astype(np.float32)
++              vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
++              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=False)
++              for i in range(len(vecs)):
++                  b.add_text(f"passage {i}")
++              b.build_index_from_arrays("diskann_check.leann", [str(i) for i in range(len(vecs))], vecs)
++
++              with LeannSearcher("diskann_check.leann", recompute_embeddings=False, enable_warmup=False) as s:
++                  labels = s.backend_impl.search(vecs[7:8], top_k=3)["labels"][0]
++
++              assert labels[0] == "7", labels
++              print("diskann wheel check ok")
++
++
++          # The build runs in a child process. Under forkserver, Python 3.14's default on Linux, the child
++          # imports this file again, so it must be a real file and must not build on import.
++          if __name__ == "__main__":
++              main()
++          PY
++          python diskann_wheel_check.py
++
+       - name: Run tests with pytest
+         env:
+           CI: true
 ```
 
-**File**: `tests/test_hnsw_and_ivf_in_one_process.py` (added, +72/-0)
+**File**: `docs/changelog.d/2026-12-08-diskann-static-mkl.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,72 @@
-+"""HNSW and IVF indexes must both work in one process, whichever FAISS bindings load first.
+@@ -0,0 +1,7 @@
++## 2026-12-08: DiskANN Linux x86_64 wheel builds without a system oneMKL
 +
-+The HNSW backend ships its own FAISS bindings (``leann_backend_hnsw.faiss``) and the IVF backend
-+uses faiss-cpu. While both SWIG modules used SWIG's default type table, FAISS objects that either
-+of them returned were wrapped in the classes of the module imported last: IVF search after an
-+HNSW build raised "IndexIVF.search() missing 3 required positional arguments", and HNSW search
-+raised a TypeError when the HNSW bindings were imported first. Each order runs in its own
-+interpreter, since a loaded extension module stays loaded for the life of the process.
-+"""
++- The wheel linked oneMKL as `mkl_rt`, which loads the rest of oneMKL at run time, and shipped
++  `libmkl_rt` alone, so DiskANN index builds failed on machines without oneMKL (#448). It now
++  links the static oneMKL archives, as the Windows build does.
++- CI builds and searches a small DiskANN index from the Linux x86_64 wheel with oneMKL off the
++  library path.
+```
+
+**File**: `packages/leann-backend-diskann/CMakeLists.txt` (modified, +13/-0)
+```diff
+@@ -6,4 +6,17 @@ project(leann_backend_diskann_wrapper NONE)
+ 
+ set(USE_TCMALLOC OFF CACHE BOOL "Use tcmalloc from gperftools" FORCE)
+ 
++# DiskANN links oneMKL on Linux as `mkl_rt`, which dlopen()s its core, threading layer and CPU
++# kernels at run time. auditwheel cannot see those, so the wheel shipped libmkl_rt alone (#448).
++# A target named mkl_rt takes precedence over the library name, so DiskANN's targets link the
++# static archives instead, with the Intel threading layer on DiskANN's existing iomp5 runtime.
++set(_MKL_LIB_DIR "/opt/intel/oneapi/mkl/latest/lib/intel64")
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND EXISTS "${_MKL_LIB_DIR}/libmkl_core.a"
++   AND EXISTS "${_MKL_LIB_DIR}/libmkl_intel_ilp64.a" AND EXISTS "${_MKL_LIB_DIR}/libmkl_intel_thread.a")
++  message(STATUS "Linking static oneMKL from ${_MKL_LIB_DIR} in place of mkl_rt")
++  add_library(mkl_rt INTERFACE)
++  target_link_libraries(mkl_rt INTERFACE
++    "-Wl,--start-group,${_MKL_LIB_DIR}/libmkl_intel_ilp64.a,${_MKL_LIB_DIR}/libmkl_intel_thread.a,${_MKL_LIB_DIR}/libmkl_core.a,--end-group")
++endif()
 +
-+import subprocess
-+import sys
-+import textwrap
-+
-+import pytest
-+
-+BUILD_AND_SEARCH_BOTH = textwrap.dedent(
-+    """
-+    import sys
-+    from pathlib import Path
-+    from unittest.mock import patch
-+
-+    if sys.argv[2] == "hnsw-bindings-first":
-+        from leann_backend_hnsw import faiss  # noqa: F401
-+
-+    import leann.api as api
-+    import numpy as np
-+    from leann.api import LeannBuilder
-+    from leann_backend_hnsw.hnsw_backend import HNSWSearcher
-+    from leann_backend_ivf.ivf_backend import IVFSearcher
-+
-+    vectors = {
-+        t: np.random.default_rng(ord(t)).standard_normal(8).astype(np.float32) for t in "abc"
-+    }
-+    embed = lambda texts, *args, **kwargs: np.stack([vectors[t] for t in texts])
-+    backends = (
-+        ("hnsw", HNSWSearcher, {"is_compact": False, "is_recompute": False}),
-+        ("ivf", IVFSearcher, {"nlist": 2}),
-+    )
-+    for name, searcher, options in backends:
-+        index = str(Path(sys.argv[1]) / f"{name}.leann")
-+        with patch.object(api, "compute_embeddings", side_effect=embed):
-+            builder = LeannBuilder(
-+                backend_name=name, dimensions=8, distance_metric="l2", **options
-+            )
-+            for text in "abc":
-+                builder.add_text(text, metadata={"id": text})
-+            builder.build_index(index)
-+        result = searcher(index).search(
-+            vectors["b"][None, :], top_k=3, recompute_embeddings=False
-+        )
-+        print(f"{name.upper()}_LABELS=" + ",".join(result["labels"][0]))
-+    """
-+)
-+
-+
-+# Importing leann.api, as the CLI does, imports the IVF backend and with it faiss-cpu; the HNSW
-+# backend loads its bindings on first use. A script can import them before leann.
-+@pytest.mark.parametrize("first", ["faiss-cpu-first", "hnsw-bindings-first"])
-+def test_hnsw_and_ivf_indexes_build_and_search_in_one_process(tmp_path, first):
-+    result = subprocess.run(
-+        [sys.executable, "-c", BUILD_AND_SEARCH_BOTH, str(tmp_path), first],
-+        capture_output=True,
-+        text=True,
-+        timeout=300,
-+    )
-+
-+    assert result.returncode == 0, result.stderr
-+    for name in ("HNSW", "IVF"):
-+        labels = result.stdout.split(f"{name}_LABELS=")[-1].split()[0].split(",")
-+        assert labels[0] == "b"
-+        assert sorted(labels) == ["a", "b", "c"]
+ add_subdirectory(third_party/DiskANN)
 ```
 
 ---
 
-### Incident Patch 2: `20422a2d` (2026-12-15)
-**Commit Message**: fix(readers): decode BOM-marked text files with their declared encoding (#551)
+### Incident Patch 2: `c1c52b3b` (2026-12-17)
+**Commit Message**: fix(server): keep the event loop free while a search runs (#557)
 
-* fix(readers): decode BOM-marked text files with their declared encoding
+The search handler was async def but did blocking work (index load, embedding,
+lookup), so /health and every other request waited for it. Run it in FastAPI's
+thread pool and serialise searches with a lock, matching the previous one-at-a-time
+behaviour around the shared embedding server port.
 
-* fix(readers): keep malformed BOM-marked files in their declared encoding
-
-A marked file that fails to decode (one stray trailing byte, an unpaired
-surrogate) previously returned None and fell through to cp1252, which
-accepts UTF-16 and UTF-32 bytes and indexes the whole document as
-mojibake. The mark is strong evidence: decode with the declared encoding
-and errors="replace" instead, losing only the bad bytes, and warn.
-
-The test now uses the real sentence plus one trailing byte and asserts
-the sentence survives, rather than only that the text is non-empty.
-
-**File**: `docs/changelog.d/2026-12-11-bom-text-decoding.md` (added, +15/-0)
+**File**: `docs/changelog.d/2026-12-15-http-server-nonblocking-search.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,15 @@
-+## 2026-12-11: Decode BOM-marked text files with their declared encoding
+@@ -0,0 +1,7 @@
++## 2026-12-15: Keep the HTTP server responsive while a search runs
 +
-+- `FallbackTextReader` tried UTF-8, then cp1252, then UTF-8 with replacement characters. A UTF-16
-+  or UTF-32 file is also valid cp1252, so the fallback accepted it and indexed the whole document
-+  as mojibake (`ÿþh\x00e\x00l\x00l\x00o\x00`) instead of its text. Files that start with a
-+  byte-order mark now decode with the encoding that mark declares, before the UTF-8/cp1252 chain
-+  runs; files without one keep the existing behaviour.
-+- A UTF-8 byte-order mark also leaked into the index: `utf-8` decoding succeeds but keeps the mark,
-+  so the first chunk of every such file began with U+FEFF. Decoding UTF-8 with a BOM as
-+  `utf-8-sig` drops it.
-+- A marked file that does not decode cleanly (a truncated export, one stray trailing byte) is still
-+  read with its declared encoding: only the bad bytes become U+FFFD, with a warning, instead of the
-+  whole document falling through to cp1252 as mojibake to save a single character.
-+- This matters for files other tools write by default: Windows Notepad's "Unicode" save, Excel's
-+  "Unicode Text" export and PowerShell `Out-File -Encoding Unicode` all produce UTF-16.
++- `leann serve` ran the whole search (index load, embedding, lookup) inside an `async def`
++  handler, so the event loop was blocked until it finished and every other request, including
++  `GET /health`, waited behind it.
++- The search handler now runs in FastAPI's thread pool. Searches still run one at a time, as
++  before, because each may start or attach to the embedding server on the same port.
 ```
 
-**File**: `packages/leann-core/src/leann/readers.py` (modified, +45/-0)
+**File**: `packages/leann-core/src/leann/server.py` (modified, +21/-12)
 ```diff
-@@ -1,13 +1,48 @@
+@@ -16,6 +16,7 @@
+ 
+ import asyncio
  import os
- import shutil
- import sqlite3
-+from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_BE, BOM_UTF32_LE
- from datetime import datetime
++import threading
  from pathlib import Path
  from typing import Any
  
- from llama_index.core import Document
- from llama_index.core.readers.base import BaseReader
+@@ -125,6 +126,10 @@ def create_app():
+         version="0.1.0",
+     )
  
-+# Byte-order marks that make a text file describe its own encoding. UTF-32 is
-+# checked before UTF-16 because the little-endian UTF-32 mark starts with the
-+# UTF-16 little-endian one.
-+_TEXT_BOMS = (
-+    (BOM_UTF32_LE, "utf-32"),
-+    (BOM_UTF32_BE, "utf-32"),
-+    (BOM_UTF16_LE, "utf-16"),
-+    (BOM_UTF16_BE, "utf-16"),
-+    (BOM_UTF8, "utf-8-sig"),
-+)
++    # Searches run one at a time: each one may start or attach to the embedding
++    # server on the same port, which is not safe to do from several threads at once.
++    search_lock = threading.Lock()
 +
-+
-+def _decode_bom_marked(raw: bytes, path: Path) -> str | None:
-+    """Decode ``raw`` with the encoding declared by its byte-order mark.
-+
-+    Returns ``None`` when the bytes do not start with a known mark, so the
-+    caller falls back to its UTF-8 / Windows-1252 chain. A marked file that
-+    does not decode cleanly (a truncated or otherwise malformed export) is
-+    still read with its declared encoding, replacing only the bad bytes: the
-+    mark is strong evidence, and handing UTF-16 or UTF-32 bytes to the cp1252
-+    fallback would index the whole document as mojibake to save one character.
-+    """
-+    for bom, encoding in _TEXT_BOMS:
-+        if raw.startswith(bom):
-+            try:
-+                return raw.decode(encoding)
-+            except UnicodeDecodeError:
-+                print(
-+                    f"⚠️  {path} has a {encoding} byte-order mark but is not valid "
-+                    "in that encoding; reading it with replacement characters."
-+                )
-+                return raw.decode(encoding, errors="replace")
-+    return None
-+
+     @app.get("/health")
+     async def health() -> dict[str, str]:
+         return {"status": "ok"}
+@@ -137,26 +142,30 @@ async def list_indexes() -> list[dict[str, Any]]:
+         return _list_current_project_indexes()
  
- class ChromeHistoryReader(BaseReader):
-     """
-@@ -594,13 +629,23 @@ class FallbackTextReader(BaseReader):
-     — the encoding most Latin-1-era editors actually wrote — and finally
-     to UTF-8 with replacement characters, so it never raises on
-     undecodable bytes and never silently loses text.
+     @app.post("/indexes/{index_name}/search", response_model=list[SearchResultModel])
+-    async def search_index(index_name: str, body: SearchRequest):
++    def search_index(index_name: str, body: SearchRequest):
+         """
+         Run semantic search against an existing LEANN index.
 +
-+    A file that starts with a byte-order mark declares its own encoding, so
-+    that declaration is honoured before the UTF-8/cp1252 chain is tried. The
-+    chain cannot handle it: UTF-16 and UTF-32 exports (Windows Notepad's
-+    "Unicode", Excel's "Unicode Text") are accepted by the cp1252 guess and
-+    indexed as mojibake, and a UTF-8 BOM survives UTF-8 decoding as a leading
-+    U+FEFF in the first chunk.
-     """
- 
-     def load_data(
-         self, file_path: str | Path, extra_info: dict | None = None, **kwargs: Any
-     ) -> list[Document]:
-         path = Path(file_path)
-         raw = path.read_bytes()
-+        text = _decode_bom_marked(raw, path)
-+        if text is not None:
-+            return [Document(text=text, metadata=dict(extra_info or {}))]
++        A plain ``def`` on purpose: loading the index and searching block, so FastAPI
++        must run this in its thread pool to keep the event loop free for other requests.
+         """
          try:
-             text = raw.decode("utf-8")
-         except UnicodeDecodeError:
+             index_path = _resolve_index_path(index_name)
+         except FileNotFoundError as e:
+             raise HTTPException(status_code=404, detail=str(e))
+ 
+-        searcher = LeannSearcher(index_path=index_path)
+-        results = searcher.search(
+-            query=body.query,
+-            top_k=body.top_k,
+-            complexity=body.complexity,
+-            beam_width=body.beam_width,
+-            prune_ratio=body.prune_ratio,
+-            recompute_embeddings=body.recompute_embeddings,
+-            pruning_strategy=body.pruning_strategy,  # type: ignore[arg-type]
+-            use_grep=body.use_grep,
+-        )
++        with search_lock:
++            searcher = LeannSearcher(index_path=index_path)
++            results = searcher.search(
++                query=body.query,
++                top_k=body.top_k,
++                complexity=body.complexity,
++                beam_width=body.beam_width,
++                prune_ratio=body.prune_ratio,
++                recompute_embeddings=body.recompute_embeddings,
++                pruning_strategy=body.pruning_strategy,  # type: ignore[arg-type]
++                use_grep=body.use_grep,
++            )
+ 
+         # Normalize into JSON-serializable structures
+         return [
 ```
 
-**File**: `tests/test_latin1_encoding_fallback.py` (modified, +50/-0)
+**File**: `tests/test_http_server_nonblocking.py` (added, +96/-0)
 ```diff
-@@ -9,6 +9,9 @@
- Offline: no network, no model downloads.
- """
- 
-+from codecs import BOM_UTF8, BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_LE
+@@ -0,0 +1,96 @@
++"""The HTTP search handler must not block the server's event loop."""
++
++import inspect
++import threading
++import time
 +
 +import pytest
- from leann.cli import TEXT_FILE_EXTRACTOR
- from leann.readers import FallbackTextReader
- from llama_index.core import SimpleDirectoryReader
-@@ -73,3 +76,50 @@ def test_text_file_extractor_covers_plain_text_extensions():
-     for ext in (".txt", ".md", ".py", ".json", ".yaml", ".html", ".sh"):
-         assert ext in TEXT_FILE_EXTRACTOR
-         assert isinstance(TEXT_FILE_EXTRACTOR[ext], FallbackTextReader)
++from leann import server
 +
 +
-+def test_utf16le_with_bom_decodes_as_utf16(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF16_LE + TEXT.encode("utf-16-le"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
++class _RouteRecorder:
++    """Stands in for FastAPI so the handlers can be called without installing it."""
++
++    def __init__(self, **_kwargs):
++        self.handlers = {}
++
++    def get(self, path, **_kwargs):
++        return lambda handler: self.handlers.setdefault(path, handler)
++
++    post = get
 +
 +
-+def test_utf16be_with_bom_decodes_as_utf16(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF16_BE + TEXT.encode("utf-16-be"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
++def test_search_handler_runs_off_the_event_loop_one_search_at_a_time(monkeypatch):
++    running = 0
++    peak = 0
++    counter_lock = threading.Lock()
++
++    class SlowSearcher:
++        def __init__(self, index_path):
++            pass
++
++        def search(self, **_kwargs):
++            nonlocal running, peak
++            with counter_lock:
++                running += 1
++                peak = max(peak, running)
++            time.sleep(0.05)
++            with counter_lock:
++                running -= 1
++            return []
++
++    monkeypatch.setattr(server, "_ensure_fastapi", lambda: (_RouteRecorder, RuntimeError, None))
++    monkeypatch.setattr(server, "_resolve_index_path", lambda name: name)
++    monkeypatch.setattr(server, "LeannSearcher", SlowSearcher)
++
++    search = server.create_app().handlers["/indexes/{index_name}/search"]
++
++    # FastAPI sends plain functions to its thread pool and awaits coroutines on the loop.
++    assert not inspect.iscoroutinefunction(search)
++
++    body = server.SearchRequest(query="hello")
++    threads = [threading.Thread(target=search, args=("docs", body)) for _ in range(4)]
++    for thread in threads:
++        thread.start()
++    for thread in threads:
++        thread.join()
++
++    assert peak == 1
 +
 +
-+def test_utf32le_with_bom_decodes_as_utf32(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF32_LE + TEXT.encode("utf-32-le"), capsys)
-+    assert doc.text == TEXT
-+    assert "not valid UTF-8" not in out
++def test_health_answers_while_a_search_is_running(monkeypatch):
++    pytest.importorskip("fastapi")
++    pytest.importorskip("httpx")
++    from fastapi.testclient import TestClient
 +
++    search_started = threading.Event()
++    release_search = threading.Event()
 +
-+def test_utf8_with_bom_strips_the_mark(tmp_path, capsys):
-+    doc, out = _load(tmp_path, "recette.txt", BOM_UTF8 + TEXT.encode("utf-8"), capsys)
-+    assert doc.text == TEXT
-+    assert not doc.text.startswith("\ufeff")
-+    assert "not valid UTF-8" not in out
++    class BlockedSearcher:
++        def __init__(self, index_path):
++            pass
 +
++        def search(self, **_kwargs):
++            search_started.set()
++            release_search.wait(timeout=10)
++            return []
 +
-+@pytest.mark.parametrize(
-+    "raw",
-+    [
-+        BOM_UTF16_LE + TEXT.encode("utf-16-le") + b"\x00",  # one stray trailing byte
-+        BOM_UTF16_LE + b"\x00\xd8" + TEXT.encode("utf-16-le"),  # unpaired surrogate
-+        BOM_UTF8 + TEXT.encode("utf-8") + b"\x80\x81",  # invalid UTF-8 continuation
-+        BOM_UTF32_LE + TEXT.encode("utf-32-le") + b"\x00",  # odd tail after the text
-+    ],
-+    ids=["utf16-odd-tail", "utf16-unpaired-surrogate", "utf8-malformed", "utf32-odd-tail"],
-+)
-+def test_malformed_bom_keeps_the_text_with_replacement(tmp_path, capsys, raw):
-+    # A marked file that does not decode cleanly must keep its text: the
-+    # declared encoding is honoured with only the bad bytes replaced. Falling
-+    # through to cp1252 would turn the whole UTF-16 / UTF-32 document into
-+    # mojibake to save one character.
-+    doc, out = _load(tmp_path, "broken.txt", raw, capsys)
-+    assert TEXT in doc.text
-+    assert "\ufffd" in doc.text
-+    assert "not valid UTF-8" not in out
-+    assert "byte-order mark" in out
++    monkeypatch.setattr(server, "_resolve_index_path", lambda name: name)
++    monkeypatch.setattr(server, "LeannSearcher", BlockedSearcher)
++
++    # The context manager makes both requests share one event loop, as under uvicorn.
++    with TestClient(server.create_app()) as client:
++        search = threading.Thread(
++            target=client.post,
++            args=("/indexes/docs/search",),
++            kwargs={"json": {"query": "hello"}},
++        )
++        search.start()
++        try:
++            assert search_started.wait(timeout=5)
++            started = time.monotonic()
++            assert client.get("/health").status_code == 200
++            assert time.monotonic() - started < 5
++        finally:
++            release_search.set()
++            search.join()
 ```
 
 ---
 
-### Incident Patch 3: `235f84c6` (2026-12-15)
-**Commit Message**: fix(cli): keep the passage id scheme when rebuild and watch replay a build (#550)
+### Incident Patch 3: `ccc3510b` (2026-12-17)
+**Commit Message**: fix(chat): drop the 1,000-token default for OpenAI reasoning models (#545)
 
-**File**: `docs/changelog.d/2026-12-09-rebuild-keep-id-scheme.md` (added, +11/-0)
+OpenAIChat.ask sends a limit of 1000 tokens, meant for the answer, unless
+the caller sets max_tokens. o-series models, and GPT-5 models since #498,
+get it as max_completion_tokens, which for reasoning models also counts
+the hidden reasoning tokens. A reply that spends the limit on reasoning
+ends with finish_reason "length" and no text, and ask() returns "" as the
+answer (#542).
+
+Reasoning models (the o-series, and GPT-5 except the gpt-5*-chat
+variants, the rule #536 uses for reasoning_effort) now get
+max_completion_tokens only when the caller passes max_tokens. Requests to
+every other model are unchanged.
+
+Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+
+**File**: `docs/changelog.d/2026-12-09-reasoning-model-token-default.md` (added, +12/-0)
 ```diff
-@@ -0,0 +1,11 @@
-+## 2026-12-09: `leann rebuild` and `leann watch` keep an index's passage ID scheme
+@@ -0,0 +1,12 @@
++## 2026-12-09: No default token limit for OpenAI reasoning models
 +
-+- `leann rebuild` and `leann watch` re-run `leann build` with arguments rebuilt from the
-+  index's stored config, but those arguments left out `--id-scheme`. A rebuild therefore
-+  used the parser default, `sequential`, so an index built with `--id-scheme content-hash`
-+  (or converted by `leann migrate-ids`) was renumbered `0, 1, 2, ...` the first time a
-+  rebuild fell back to a full build (a modified or removed file, or any change to a compact
-+  index). Every passage ID changed, including those of untouched files, which breaks any
-+  stored reference to a passage, the reason content-hash IDs exist.
-+- The rebuilt arguments now pass the `passage_id_scheme` recorded in the index's
-+  `meta.json`. Indexes from before that field was recorded stay sequential, as before.
++- `OpenAIChat` sends a limit of 1,000 tokens, meant for the answer, unless the caller sets one.
++  For o-series and GPT-5 models it goes out as `max_completion_tokens`, which for reasoning
++  models also counts the hidden reasoning tokens. A reply that spends the limit on reasoning
++  ends with `finish_reason="length"` and no text, and `ask()` returns an empty answer, which
++  `leann ask` and `leann react` show as the answer (#542). The CLI has no option to raise the
++  limit.
++- Reasoning models (the o-series, and GPT-5 except the `gpt-5*-chat` variants) now get
++  `max_completion_tokens` only when the caller passes `max_tokens`, as when the API is called
++  without it. Every other model, the `gpt-5*-chat` variants included, keeps the 1,000-token
++  default.
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +2/-0)
+**File**: `packages/leann-core/src/leann/chat.py` (modified, +14/-7)
 ```diff
-@@ -3166,6 +3166,8 @@ def config_or_backend(config_key: str, backend_key: str) -> Any:
-         add_option("--graph-degree", config_or_backend("graph_degree", "graph_degree"))
-         add_option("--complexity", config_or_backend("complexity", "complexity"))
-         add_option("--num-threads", config_or_backend("num_threads", "num_threads"))
-+        # Indexes from before passage_id_scheme was recorded are sequential, the parser default.
-+        add_option("--id-scheme", meta.get("passage_id_scheme"))
+@@ -851,11 +851,22 @@ def ask(self, prompt: str, **kwargs) -> str:
+             "temperature": kwargs.get("temperature", 0.7),
+         }
  
-         compact = (
-             build_config["compact"]
++        # Check if this is an o-series or GPT-5 model (partial match for model names)
++        o_series_models = ["o3", "o3-mini", "o4-mini", "o1", "o3-pro", "o3-deep-research"]
++        # The gpt-5*-chat variants are not reasoning models
++        is_gpt5_reasoning = "gpt-5" in self.model and "-chat" not in self.model
++        is_reasoning_model = is_gpt5_reasoning or any(
++            model in self.model for model in o_series_models
++        )
++
+         # Handle max_tokens vs max_completion_tokens based on model
+         max_tokens = kwargs.get("max_tokens", 1000)
+         if any(name in self.model for name in ("o1", "o3", "o4", "gpt-5")):
+-            # o-series and GPT-5 models use max_completion_tokens
+-            params["max_completion_tokens"] = max_tokens
++            # o-series and GPT-5 models use max_completion_tokens. For reasoning models it
++            # also counts reasoning tokens, so the default, meant for the answer, is not
++            # sent to them; a max_tokens the caller passes still is.
++            if "max_tokens" in kwargs or not is_reasoning_model:
++                params["max_completion_tokens"] = max_tokens
+             params["temperature"] = 1.0
+         else:
+             # Other models use max_tokens
+@@ -864,11 +875,7 @@ def ask(self, prompt: str, **kwargs) -> str:
+         # Handle thinking budget for reasoning models
+         thinking_budget = kwargs.get("thinking_budget")
+         if thinking_budget and thinking_budget in ["low", "medium", "high"]:
+-            # Check if this is an o-series or GPT-5 model (partial match for model names)
+-            o_series_models = ["o3", "o3-mini", "o4-mini", "o1", "o3-pro", "o3-deep-research"]
+-            # The gpt-5*-chat variants are not reasoning models
+-            is_gpt5_reasoning = "gpt-5" in self.model and "-chat" not in self.model
+-            if is_gpt5_reasoning or any(model in self.model for model in o_series_models):
++            if is_reasoning_model:
+                 # Use the correct OpenAI reasoning parameter format
+                 params["reasoning_effort"] = thinking_budget
+                 logger.info(f"Applied reasoning_effort={thinking_budget} to model {self.model}")
 ```
 
-**File**: `tests/test_rebuild_cli.py` (modified, +26/-0)
+**File**: `tests/test_openai_chat_gpt5_params.py` (modified, +21/-0)
 ```diff
-@@ -148,6 +148,8 @@ def test_reconstruct_build_args_falls_back_to_metadata_and_sync_config(tmp_path,
-     assert parsed.compact is True
-     assert parsed.recompute is False
-     assert parsed.embedding_host == "http://ollama.example:11434"
-+    # No recorded passage_id_scheme: the replayed build keeps the sequential default.
-+    assert parsed.id_scheme == "sequential"
-     assert parsed.embedding_prompt_template == "passage: "
+@@ -58,6 +58,27 @@ def test_non_reasoning_model_keeps_max_tokens(mock_openai_cls):
+     assert params["temperature"] == 0.7
  
  
-@@ -369,3 +371,27 @@ def build_index(self, index_path):
-         path: path.read_bytes() for path in (meta_path, passages_file, offset_file)
-     } == original_artifacts
-     assert not list(index_dir.parent.glob(".sample.rebuild-*"))
++@pytest.mark.parametrize("model", ["gpt-5", "gpt-5-mini", "openai/gpt-5.5", "o3-mini"])
++@patch("openai.OpenAI")
++def test_reasoning_model_gets_no_default_completion_limit(mock_openai_cls, model):
++    # max_completion_tokens also counts reasoning tokens (#542)
++    params = _sent_params(mock_openai_cls, model)
++
++    assert "max_completion_tokens" not in params
++    assert "max_tokens" not in params
 +
 +
-+@pytest.mark.parametrize("scheme", ["content-hash", "sequential"])
-+def test_reconstruct_build_args_keeps_passage_id_scheme(tmp_path, monkeypatch, scheme):
-+    # `leann rebuild` and `leann watch` replay the build through these args; without
-+    # --id-scheme the parser default (sequential) renumbered a content-hash index.
-+    monkeypatch.chdir(tmp_path)
-+    docs_root = tmp_path / "docs"
-+    docs_root.mkdir()
++@pytest.mark.parametrize(
++    ("model", "limit_param"),
++    [("gpt-5-chat-latest", "max_completion_tokens"), ("gpt-4o", "max_tokens")],
++)
++@patch("openai.OpenAI")
++def test_non_reasoning_model_keeps_default_limit(mock_openai_cls, model, limit_param):
++    params = _sent_params(mock_openai_cls, model)
 +
-+    cli = LeannCLI()
-+    index_dir = tmp_path / ".leann" / "indexes" / "hashed"
-+    index_dir.mkdir(parents=True)
-+    (index_dir / "documents.leann.meta.json").write_text(
-+        json.dumps({"backend_name": "hnsw", "passage_id_scheme": scheme}), encoding="utf-8"
-+    )
-+    (index_dir / "sync_roots.json").write_text(
-+        json.dumps({"roots": [str(docs_root)]}), encoding="utf-8"
-+    )
++    assert params[limit_param] == 1000
 +
-+    reconstructed = cli._reconstruct_build_args("hashed", force=True)
 +
-+    assert reconstructed is not None
-+    assert cli.create_parser().parse_args(reconstructed).id_scheme == scheme
+ @pytest.mark.parametrize("model", ["gpt-5", "gpt-5-mini", "gpt-5.4", "openai/gpt-5.5"])
+ @patch("openai.OpenAI")
+ def test_gpt5_thinking_budget_sets_reasoning_effort(mock_openai_cls, model):
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #561** (2026-12-17): fix(deps): install the IVF backend in the dev workspace (@DhanushNagesh)
+- **PR #560** (2026-12-17): fix(core): load the embedding model before update_index() adds to a recompute index (@XiaoyuanWang111)
+- **PR #557** (2026-12-17): fix(server): keep the event loop free while a search runs (@Aftabbs)
+- **PR #555** (2026-12-17): fix(cli): avoid forwarding Ollama default model to non-Ollama providers (@pcbeingused33)
 - **PR #551** (2026-12-15): fix(readers): decode BOM-marked text files with their declared encoding (@SuperMarioYL)
 - **PR #550** (2026-12-15): fix(cli): keep the passage id scheme when rebuild and watch replay a build (@MaiAditya)
-- **PR #543** (2026-12-14): test(cli): exercise the real --metadata-filters parser, not a copy of it (@ASuresh0524)
-- **PR #541** (2026-12-09): fix(metadata): reject non-dict per-field specs in --metadata-filters instead of crashing (@rtmalikian)
-- **PR #539** (2026-12-09): fix(apps): honor --force-export in the WeChat RAG example (@pcbeingused33)
-- **PR #538** (2026-12-09): fix: peer-review blockers — hybrid fusion score direction, IVF backend resolution (@tommyalba)
 
 ---
 
@@ -2648,33 +2664,43 @@ the sentence survives, rather than only that the text is non-empty.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. hnsw): give the bundled FAISS bindings their own SWIG type table
+## X. diskann): link oneMKL statically in the Linux x86_64 wheel
 
 **RULE**:
-When implementing operations in `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-reusable.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `318f50d6`: hnsw): give the bundled FAISS bindings their own SWIG type table. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e8996ee9`: diskann): link oneMKL statically in the Linux x86_64 wheel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/changelog.d/2026-12-04-hnsw-ivf-swig-type-table.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-reusable.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-## 2026-12-04: HNSW and IVF indexes work in one process
+      - name: Build a DiskANN index without oneMKL on the library path (Linux x86_64)
+        if: runner.os == 'Linux' && runner.arch == 'X64'
+        env:
+          OMP_NUM_THREADS: 1
+        run: |
+          # The build steps put oneMKL from /opt/intel on LD_LIBRARY_PATH; users' machines do
+          # not have it. Build and search a tiny index with the installed wheel only (#448).
+          unset LD_LIBRARY_PATH MKLROOT
+          source .venv/bin/activate
+          cd "$RUNNER_TEMP"
+          cat > diskann_wheel_check.py <<'PY'
+          import numpy as np
+          from leann import LeannBuilder, LeannSearcher
 
-- The HNSW backend builds its own FAISS Python bindings, and the IVF backend uses faiss-cpu.
-  Both are SWIG modules on SWIG's default type table, so in one process the FAISS objects
-  either of them returned, such as an index from `read_index()`, were wrapped in the classes
-  of the module imported last. Importing `leann.api` loads faiss-cpu and the HNSW bindings
-  load on first use, so after any HNSW build or search, IVF search, `add_vectors()` and
-  `remove_ids()` raised `TypeError` ("IndexIVF.search() missing 3 required positional
-  arguments"). With the HNSW bindings imported first, HNSW search and `update_index()`
-  failed instead.
-- The HNSW bindings now have a type table of their own (`SWIG_TYPE_TABLE=leann_backend_hnsw`
-  in the backend's CMake build), so each module wraps only its own objects. A process that
-  uses one of the two backends is unchanged.
+
+          def main():
+              # 300 unit vectors (DiskANN warns below its 256 PQ centroids); PQ training calls BLAS.
+              vecs = np.random.default_rng(0).standard_normal((300, 16)).astype(np.float32)
+              vecs /= np.linalg.norm(vecs, axis=1, keepdims=True)
+              b = LeannBuilder(backend_name="diskann", dimensions=16, is_compact=False, is_recompute=False)
+              for i in range(len(vecs)):
+                  b.add_text(f"passage {i}")
+              b.build_index_from_arrays("diskann_check.leann", [str(i) for i in range(len(vecs))], ve
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2684,7 +2710,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `318f50d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e8996ee9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

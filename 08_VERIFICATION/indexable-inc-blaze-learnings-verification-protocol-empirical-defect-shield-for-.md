@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T04:53:49.192Z",
+  "timestamp": "2026-12-17T21:19:44.413Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-indexable-inc-blaze-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [indexable-inc-blaze-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T04:53:49.192Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T21:19:44.413Z`  
 > **Learning ID**: `LEARN-EVO-indexable-inc-blaze-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source**: github ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
-> **Source Version**: `7e63f4ed`  
+> **Source Version**: `246b2174`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T04:53:38.252Z  
+> **Timestamp**: 2026-12-17T21:19:27.189Z  
 > **Learning ID**: `learn-github-indexable-inc-blaze`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T04:53:38.106Z  
+> **Harvest Timestamp**: 2026-12-17T21:19:27.183Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3361 stars
+- **Stars / Engagement**: 3377 stars
 
 ---
 
@@ -149,7 +149,7 @@ impl Pair {
 /// the feature, or by [`Isa::detected`] after CPUID said so.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Isa {
-    pub(crate) kind: IsaKind,
+    kind: IsaKind,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -168,15 +168,20 @@ impl Isa {
     /// The target's baseline vectors, on every CPU of the target.
     pub const BASELINE: Isa = Isa { kind: IsaKind::Baseline };
 
+    // Dispatch may inspect the proof but cannot construct it from an IsaKind.
+    #[cfg(target_arch = "x86_64")]
+    pub(crate) const fn kind(self) -> IsaKind {
+        self.kind
+    }
+
     /// AVX2's 256-bit vectors.
     ///
     /// # Safety
     ///
-    /// The CPU this value is used on has AVX2 and the OS saves its registers (for example,
-    /// `is_x86_feature_detected!("avx2")` said so): every function given this value may run
-    /// AVX2 instructions.
+    /// Every CPU that uses this value or its copies must support AVX2 and its
+    /// prerequisites (including AVX and SSE4.2), with OS support for XMM/YMM state.
     #[cfg(target_arch = "x86_64")]
-    #[allow(unsafe_code, reason = "a constructor whose contract is the CPU's AVX2")]
+    #[expect(unsafe_code, reason = "a constructor whose contract is the CPU's AVX2")]
     pub const unsafe fn avx2_unchecked() -> Isa {
         Isa { kind: IsaKind::Avx2 }
     }
@@ -185,10 +190,11 @@ impl Isa {
     ///
     /// # Safety
     ///
-    /// The CPU this value is used on has AVX-512F and AVX2 and the OS saves their registers:
-    /// every function given this value may run AVX-512F and AVX2 instructions.
+    /// Every CPU that uses this value or its copies must support AVX-512F and its
+    /// prerequisites (including AVX2, FMA and F16C), with OS support for XMM,
+    /// YMM, ZMM and opmask state.
     #[cfg(target_arch = "x86_64")]
-    #[allow(unsafe_code, reason = "a constructor whose contract is the CPU's AVX-512F")]
+    #[expect(unsafe_code, reason = "a constructor whose contract is the CPU's AVX-512F")]
     pub const unsafe fn avx512_unchecked() -> Isa {
         Isa { kind: IsaKind::Avx512 }
     }
@@ -337,24 +343,33 @@ pub use export::BootstrapExportRunner;
 pub use outline::BootstrapPar;
 
 pub fn jobs() -> usize {
+    let n = cpu_count();
+    // The serial shim reports one CPU and aborts on multi-slot dispatch.
+    // A single online CPU is indistinguishable from that configuration.
+    #[cfg(mblaze)]
+    if n == 1 {
+        return 1;
+    }
     if let Ok(value) = std::env::var("BLAZE_BOOTSTRAP_JOBS") {
         if let Ok(n) = value.as_str().parse::<usize>() {
             return n.max(1);
         }
     }
-    let n = cpu_count();
     if n == 0 { 4 } else { n.min(12) }
 }
 
 #[cfg(mblaze)]
+// SAFETY: mblaze_std_shim.c uses size_t for counts and strides and
+// uint8_t * for the base and the C callback's sole argument.
 unsafe extern "C" {
     fn mb_std_cpu_count() -> usize;
-    fn mb_std_run_workers(base: *mut u8, count: usize, stride: usize, run: extern "C" fn(*mut u8));
+    fn mb_std_run_workers(base: *mut u8, count: usize, stride: usize, run: unsafe extern "C" fn(*mut u8));
 }
 
 #[cfg(mblaze)]
 fn cpu_count() -> usize {
-    // SAFETY: sysconf takes no borrowed data and returns zero here on failure.
+    // SAFETY: no arguments or caller preconditions. The shim returns one
+    // without parallel support and zero if the CPU query fails.
     unsafe { mb_std_cpu_count() }
 }
 
@@ -364,11 +379,14 @@ struct Task<'s, T, F> {
     run: &'s F,
 }
 
+/// # Safety
+/// `ptr` must point to an initialized, aligned Task<T, F> exclusively
+/// borrowed for this invocation, with both referents live through return.
 #[cfg(mblaze)]
-extern "C" fn run_task<T: Send, F: Fn(&mut T) + Sync>(ptr: *mut u8) {
-    // SAFETY: dispatch pairs this specialization with a live, aligned Task<T, F>
-    // array. The shim invokes the callback exactly once per distinct element.
-    let task = unsafe { &mut *(ptr as *mut Task<'_, T, F>) };
+unsafe extern "C" fn run_task<T: Send, F: Fn(&mut T) + Sync>(ptr: *mut u8) {
+    // SAFETY: the callback contract permits this reborrow. Only the Send
+    // slot and a shared reference to the Sync function cross threads.
+    let task = unsafe { &mut *ptr.cast::<Task<'_, T, F>>() };
     (task.run)(task.slot);
 }
 
@@ -388,11 +406,16 @@ fn dispatch<T: Send, F: Fn(&mut T) + Sync>(slots: &mut [T], f: F) {
         tasks.push(Task { slot, run: &f });
     }
     let entries = tasks.as_mut_slice();
-    // SAFETY: the shim strides by Task size and joins before tasks or f drop.
-    // Each task owns a disjoint mutable borrow and shares only the Sync function.
+    // SAFETY: entries is a contiguous, initialized Task<T, F> slice. Each
+    // descriptor contains two references, so even for ZST slots its stride
+    // is nonzero and preserves alignment. The shim runs index 0 here and
+    // each remaining index once in a new pthread. Creation publishes the
+    // descriptors and every thread joins (or the process aborts) before
+    // entries, slots, f or the arena can be reused or dropped.
+    // mblaze panics abort, so no unwind crosses the C callback boundary.
     unsafe {
         mb_std_run_workers(
-            entries.as_mut_ptr() as *mut u8, entries.len(),
+            entries.as_mut_ptr().cast::<u8>(), entries.len(),
             core::mem::size_of::<Task<'_, T, F>>(), run_task::<T, F>,
         );
     }
@@ -405,11 +428,12 @@ fn cpu_count() -> usize {
 
 struct SharedBodies<'s, 'w, 'a>(&'s FrozenBodies<'w, 'a>);
 
-// SAFETY: FrozenBodies is constructed only around owned, immutable type
-// columns and a world with the signature map moved out of its RefCell.
-// Its sole operation reads cached environments, never the source provider,
-// and uses local scratch even on path lookup and coroutine misses. No arena
-// handle from the world is used. The dispatcher joins before thawing.
+// SAFETY: Batch::next freezes signatures outside the pending RefCell until
+// dispatch joins. World, checked body and ground types use owned columns,
+// so PortableTys::over never touches Stable's lease Cell or RefCell index.
+// lower_slot reads cached environments (never SourceTexts), checked bodies,
+// constants and known keys without allocating through their stored handles.
+// Type overlays, callee maps, path and coroutine scratch are lane-local.
 unsafe impl Sync for SharedBodies<'_, '_, '_> {}
 
 impl SharedBodies<'_, '_, '_> {
@@ -421,10 +445,11 @@ impl SharedBodies<'_, '_, '_> {
             // before spawn and joins before the coordinator consumes output.
             let row = lane.next.fetch_add(1, Ordering::Relaxed);
             if row >= lane.len { break; }
-            // SAFETY: all lanes share one counter, each claims at most one
-            // out-of-bounds ticket, and both lane and slot counts are bounded
-            // by the batch window. No wrap or overlapping mutable slices.
-            // The original slice is exclusively lent until dispatch joins.
+            // SAFETY: one counter starts at zero. There are len valid
+            // tickets and at most one terminal fetch per lane. Since
+            // count <= len and BodySlot is nonzero-sized, the slice bounds
+            // len <= isize::MAX, so len + count <= usize::MAX. No wrap
+            // can reissue a row. The exclusive slice stays live until join.
             let slot = unsafe { &mut *lane.base.add(row) };
             self.0.lower_slot(slot, &mut arena, &mut edge);
         }
@@ -437,11 +462,11 @@ struct BodyLane<'s, 'b> {
     next: &'s AtomicUsize,
 }
 
-// SAFETY: The batch privately constructs each slot over a distinct HeapArena.
-// Its cursor cells have no thread affinity and its chunks use the process
-// heap. A runner cannot duplicate slots or extract their allocator handles.
-// Each lane touches only its claimed rows, and dispatch joins before the
-// coordinator reads results or touches those arenas again.
+// SAFETY: Batch::next assigns a distinct HeapArena by slot index. Only
+// the winning lane uses its cursor cells and process-heap chunks. Built,
+// Delta and the key buffer use slot.output, never scratch. No allocator
+// handle escapes the private slot into another lane. The coordinator
+// reads results and resets arenas only after dispatch joins.
 unsafe impl Send for BodyLane<'_, '_> {}
 
 impl BodyRunner for BootstrapPar<'_> {
@@ -470,10 +495,12 @@ impl BodyRunner for BootstrapPar<'_> {
 
 struct ScopedWorker<'s, 'p, 'a>(&'s mut EmitWorker<'p, 'a>);
 
-// SAFETY: the only operation in the scope is EmitWorker::run. Its declaration
-// maps and original LIR are frozen, including their non-Sync arena handles,
-// which are never used to allocate. Only the process heap backs the exclusive
-// result vector and its contents. Scratch is constructed on the worker.
+// SAFETY: EmitWorker::run reads preplanned shapes, world rows, source
+// indexes, symbol maps and original LIR without using their arena handles.
+// Inline trap cells and emission scratch are local. FnCodeCache is Sync
+// and encode_function checks allocator identity on hits. Each stripe owns
+// its heap-backed records and diagnostics until the caller drains them
+// after join.
 unsafe impl Send for ScopedWorker<'_, '_, '_> {}
 
 pub fn run(workers: &mut [EmitWorker<'_, '_>]) {
@@ -489,14 +516,28 @@ pub fn run(workers: &mut [EmitWorker<'_, '_>]) {
 #[cfg(not(mblaze))]
 fn dispatch<T: Send, F: Fn(&mut T) + Sync>(slots: &mut [T], f: F) {
     let Some((first, rest)) = slots.split_first_mut() else { return };
-    let run = &f;
+    // Claim work only after spawn succeeds. A failed spawn leaves its
+    // slot in the queue for the caller, with no duplicate execution.
+    let count = rest.len();
+    let queue = std::sync::Mutex::new(rest.iter_mut());
+    let next = || queue.lock().unwrap_or_else(|err| err.into_inner()).next();
     std::thread::scope(|scope| {
-        for slot in rest {
-            std::thread::Builder::new().stack_size(16 << 20)
-                .spawn_scoped(scope, move || run(slot))
-                .expect("blaze-bootstrap: spawning worker");
+        let mut inline = 0;
+        for index in 0..count {
+            if let Err(err) = std::thread::Builder::new().stack_size(16 << 20)
+                .spawn_scoped(scope, || {
+                    if let Some(slot) = next() { f(slot); }
+                })
+            {
+                inline = count - index;
+                drop(super::write_err(&format!("blaze-bootstrap: spawning worker failed ({err}), finishing inline\n")));
+                break;
+            }
         }
-        run(first);
+        f(first);
+        for _ in 0..inline {
+            if let Some(slot) = next() { f(slot); }
+        }
     });
 }
 
@@ -507,7 +548,7 @@ fn dispatch<T: Send, F: Fn(&mut T) + Sync>(slots: &mut [T], f: F) {
 //! Partition exporter storage before dispatch so workers own disjoint ranges.
 
 use blaze_bootstrap::guarded::Buffer;
-use blaze_export::{ExportRunner, SequentialExportRunner};
+use blaze_export::{ExportRunner, RunnerError, RunnerErrorKind, SequentialExportRunner};
 use blaze_own::HeapArena;
 
 pub struct BootstrapExportRunner {
@@ -521,7 +562,8 @@ struct Chunk<'a, T> {
 
 struct Parts<'a, T, R> {
     first: usize,
-    end: usize,
+    start: usize,
+    ends: &'a [usize],
     items: &'a mut [T],
     results: &'a mut [Option<R>],
 }
@@ -562,46 +604,103 @@ impl ExportRunner for BootstrapExportRunner {
     ) where
         F: Fn(usize, &mut [T]) -> R + Sync,
     {
-        let parts = splits.len().saturating_sub(1);
+        if let Err(err) = self.map_parts(buf, splits, results, f) {
+            // This trait entry has no error channel. Leave output untouched.
+            drop(super::super::write_err(&format!("blaze-bootstrap: invalid export splits ({err:?})\n")));
+        }
+    }
+
+    fn try_map_splits_mut<T: Send, R: Send, F>(
+        &self,
+        buf: &mut [T],
+        splits: &[usize],
+        results: &mut [Option<R>],
+        f: F,
+    ) -> Result<(), RunnerError>
+    where
+        F: Fn(usize, &mut [T]) -> R + Sync,
+    {
+        // The fallible API requires an output slot for every part.
+        if results.len() < splits.len().saturating_sub(1) {
+            return Err(RunnerError {
+                scope: "blaze-bootstrap", task: "export result slots", kind: RunnerErrorKind::Failed,
+            });
+        }
+        self.map_parts(buf, splits, results, f)
+    }
+}
+
+impl BootstrapExportRunner {
+    fn map_parts<T: Send, R: Send, F>(
+        &self,
+        buf: &mut [T],
+        splits: &[usize],
+        results: &mut [Option<R>],
+        f: F,
+    ) -> Result<(), RunnerError>
+    where
+        F: Fn(usize, &mut [T]) -> R + Sync,
+    {
+        // Validate the partition before handing out any mutable slices.
+        // Each group and each part then consumes at most the remaining tail.
+        let invalid = RunnerError {
+            scope: "blaze-bootstrap", task: "export split offsets", kind: RunnerErrorKind::Failed,
+        };
+        if splits.first().copied() != Some(0) || splits.last().copied() != Some(buf.len()) {
+            return Err(invalid);
+        }
+        let mut previous = 0usize;
+        for &offset in splits {
+            if offset < previous { return Err(invalid); }
+            previous = offset;
+        }
+        let parts = splits.len() - 1;
         let count = self.jobs.min(parts);
         if count <= 1 {
             SequentialExportRunner.map_splits_mut(buf, splits, results, f);
-            return;
+            return Ok(());
         }
         let arena = HeapArena::with_chunk(0);
         let mut groups: Buffer<'_, Parts<'_, T, R>> = Buffer::with_capacity_in(count, arena.alloc());
         let mut rest = buf;
         let mut slots = results;
         let mut first = 0usize;
+        let mut start = 0usize;
         for lane in 0..count {
             let end = first + (parts - first) / (count - lane);
-            let (items, tail) = rest.split_at_mut(splits[end] - splits[first]);
+            let ends = splits.get(first + 1..end + 1).ok_or(invalid)?;
+            let limit = *ends.last().ok_or(invalid)?;
+            let (items, tail) = rest.split_at_mut(limit - start);
             let (results, next) = slots.split_at_mut(slots.len().min(end - first));
-            groups.push(Parts { first, end, items, results });
+            groups.push(Parts { first, start, ends, items, results });
             rest = tail;
             slots = next;
             first = end;
+            start = limit;
         }
         super::dispatch(groups.as_mut_slice(), |group| {
             // Drive iteration by part, including adjacent identical offsets.
             let mut remaining = &mut *group.items;
-            for part in group.first..group.end {
-                let (slice, tail) = remaining.split_at_mut(splits[part + 1] - splits[part]);
+            let mut previous = group.start;
+            for (offset, &end) in group.ends.iter().enumerate() {
+                let (slice, tail) = remaining.split_at_mut(end - previous);
                 // As in SequentialExportRunner, a short result buffer still
                 // visits every part, including parts with no output slot.
-                let value = f(part, slice);
-                if let Some(result) = group.results.get_mut(part - group.first) {
+                let value = f(group.first + offset, slice);
+                if let Some(result) = group.results.get_mut(offset) {
                     *result = Some(value);
                 }
                 remaining = tail;
+                previous = end;
             }
         });
+        Ok(())
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{BootstrapExportRunner, ExportRunner};
 
     #[test]
     fn short_results_still_visit_the_entire_buffer() {
@@ -702,8 +801,9 @@ impl Par for BootstrapPar<'_> {
         }
         let runner = BootstrapExportRunner { jobs: self.jobs };
         runner.for_each_chunk_mut(slots.as_mut_slice(), 1, |start, chunk| {
-            for (offset, slot) in chunk.iter_mut().enumerate() {
-                let (path, text) = files[start + offset];
+            // A missing input leaves the corresponding slot empty, diagnosed below.
+            let Some(inputs) = files.get(start..) else { return };
+            for (slot, &(path, text)) in chunk.iter_mut().zip(inputs.iter()) {
                 let file_defaults = edition::default_extensions_for_path(path, defaults);
                 *slot = Some(SharedOutline::parse_with_defaults(text, edition, file_defaults, heap));
             }
@@ -711,8 +811,11 @@ impl Par for BootstrapPar<'_> {
         // Only the caller touches the crate frame, in module discovery order.
         // Keep the buffer owner live through the loop. mblaze does not drop
         // the implicit owning iterator produced by a by-value for loop.
-        for slot in slots.as_mut_slice() {
-            out.push(slot.take().expect("bootstrap worker skipped a file").into_frame(alloc));
+        for (slot, &(path, _)) in slots.iter_mut().zip(files.iter()) {
+            let outline = slot.take().ok_or(NamesError::OutlineWorker {
+                krate, path, why: "bootstrap worker skipped a file",
+            })?;
+            out.push(outline.into_frame(alloc));
         }
         Ok(())
     }
@@ -735,8 +838,9 @@ impl Par for BootstrapPar<'_> {
 //! gap of this layer, fixed here (and a wrong `Send` answer too).
 //!
 //! The rule (blaze-flow suspend.rs, D-A1): a local is saved when, at some `Suspend`, it is maybe
-//! storage-live AND (live by use on its resume or cancel path, OR maybe borrowed since its
-//! `StorageLive`). rustc's is the same shape: rustc_mir_transform/src/coroutine/layout.rs
+//! storage-live AND (live by use on its resume or cancel path, OR maybe borrowed or raw-addressed
+//! since its `StorageLive`). The pinned state keeps those addresses stable even when only the
+//! pointer is used on resume. rustc's is the same shape: rustc_mir_transform/src/coroutine/layout.rs
 //! `locals_live_across_suspend_points` (line 82) unions `MaybeBorrowedLocals` into the liveness
 //! at each suspension (lines 120-132) and intersects `MaybeRequiresStorage` (lines 141-144).
 //! Ours intersects MAYBE STORAGE-LIVE, a superset of rustc's "requires storage" (which also
@@ -759,10 +863,10 @@ impl Par for BootstrapPar<'_> {
 //! rustc's layout.rs `compute_storage_conflicts` does, owed with a size comparison on tempo's
 //! largest futures.
 
+use blaze_flow::ScratchVec;
 use blaze_own::Vec;
 use core::alloc::Allocator;
 
-use blaze_flow::flow::Local;
 use blaze_typeck::{BodyView, Mutbl, PTy};
 
 use crate::lower::coroutine::LoweredAsync;
@@ -784,7 +888,7 @@ pub struct SavedLocal {
 pub struct StateRecipe<A: Allocator> {
     /// Per saved local past the arguments, in local order.
     pub saved: Vec<SavedLocal, A>,
-    /// Pairwise storage-conflict bit matrix over `saved` (`saved.len() * saved.len().div_ceil(64)`
+    /// Pairwise storage-conflict bit matrix over `saved` (`saved.len() * ceil(saved.len() / 64)`
     /// words): row `i` holds bit `j` when `saved[i]` and `saved[j]` may be storage-live
     /// simultaneously. Empty when `saved` is empty or exceeded the conflict matrix cap.
     pub conflicts: Vec<u64, A>,
@@ -793,23 +897,43 @@ pub struct StateRecipe<A: Allocator> {
 }
 
 /// The recipe of `lowered` (borrow lowering `lower_async`'s output over `body`), in `alloc`.
-/// Refused by name: the saved set past its bound (`Form::Bound`), a local with no type or
-/// identity row (`Form::Malformed`), two saved locals of one identity (`Form::IdentityTwice`,
-/// at the expression: the builder could not tell which one a slot holds).
+/// A refusal keeps the saved plan's bound (`LowerCause::SavedPlan`), identifies a missing
+/// type or identity row (`Form::Malformed`), or reports two saved locals with the same
+/// identity at the expression that produced them (`Form::IdentityTwice`).
 pub fn state_recipe<A: Allocator + Copy, B: Allocator + Clone>(body: &BodyView<'_>, lowered: &LoweredAsync<A>, alloc: B) -> Result<StateRecipe<B>, Refusal> {
     let range = lowered.range;
-    let flow = &lowered.flow;
+    let flow = lowered.flow_for_suspension()?;
+    let malformed = Refusal { form: Form::Malformed, range };
+    if lowered.owner != body.owner || lowered.identity.len() != lowered.local_ty.len() {
+        return Err(malformed);
+    }
     // `saved_plan` takes the flow's own allocator `A` (its answer is read here and dropped).
-    let plan = blaze_flow::saved_plan(flow, *flow.stmts.allocator()).map_err(|_| Refusal { form: Form::Bound, range })?;
+    let plan = blaze_flow::saved_plan(flow, *flow.stmts.allocator()).map_err(|cause| {
+        Refusal::failure(body.owner, range, crate::lower::LowerCause::SavedPlan(cause))
+    })?;
+    if usize::try_from(plan.saved.suspends) != Ok(lowered.point_of.len()) {
+        return Err(malformed);
+    }
     let mut out = Vec::with_capacity_in(plan.locals.len(), alloc);
-    for &Local(l) in plan.locals.iter() {
-        let ty = *lowered.local_ty.get(l as usize).ok_or(Refusal { form: Form::Malformed, range })?;
-        let wrap = lowered.local_wrap.get(l as usize).copied().ok_or(Refusal { form: Form::Malformed, range })?;
-        let identity = lowered.identity.get(l as usize).copied().ok_or(Refusal { form: Form::Malformed, range })?;
+    for &local in plan.locals.iter() {
+        let row = local.index();
+        let &ty = lowered.local_ty.get(row).ok_or(malformed)?;
+        let &wrap = lowered.local_wrap.get(row).ok_or(malformed)?;
+        let &identity = lowered.identity.get(row).ok_or(malformed)?;
+        // Upvars and the return place never occupy saved-local slots. The
+        // builder must be able to resolve every key in this owner's body.
+        let valid = match identity {
+            Identity::Binding(p) => body.pats.get(p.ix()).is_some(),
+            Identity::Temp(e, _) => body.exprs.get(e.ix()).is_some(),
+            Identity::Return | Identity::Arg(_) => false,
+        };
+        if !valid {
+            return Err(malformed);
+        }
         out.push(SavedLocal { ty, wrap, identity });
     }
     // One saved local per key (identity.rs): sorted keys, a neighbour equal is the second.
-    let mut keys: Vec<Identity, B> = Vec::with_capacity_in(out.len(), out.allocator().clone());
+    let mut keys: ScratchVec<Identity, B> = ScratchVec::with_capacity_in(out.len(), out.allocator().clone());
     keys.extend(out.iter().map(|s| s.identity));
     keys.sort_unstable();
     if let Some(w) = keys.windows(2).find(|w| w[0] == w[1]) {
@@ -873,14 +997,11 @@ pub fn state_recipe<A: Allocator + Copy, B: Allocator + Clone>(body: &BodyView<'
 //!   a `const`, because a static's address is not a constant on every target (an extern
 //!   static's is a relocation, and Rust refuses a `const` that reads one).
 //! - A macro naming a table's slot (`#define PyArray_Type (*(PyTypeObject *)PyArray_API[2])`)
-//!   as a `pub unsafe fn` that loads the table, checks it is not null (naming the table) and
-//!   returns the entry as the macro's pointer type; a function slot as a `pub unsafe fn` of the
-//!   function's own parameters that calls the entry, so C's `PyArray_GetNDArrayCVersion()` is
-//!   Rust's too. Unsafe, never safe: the table is null until the library's import call has
-//!   filled it (numpy's `import_array()`), and only the header vouches for the entry's type.
-//!   Its doc says so under `# Safety`.
+//!   becomes a `pub unsafe fn`. Data slots return the macro's pointer type or a null
+//!   pointer if the table is missing. Callable slots return `Some(result)` or `None`
+//!   if the table or entry is missing. Only the header vouches for each entry's type.
 
-use blaze_hash::{FixedState, Map, MapOpts};
+use blaze_hash::cap::Set;
 use blaze_own::{Alloc, DropWith, LinearGuard, replace_linear};
 use blaze_own::cap::{String, Vec};
 
@@ -898,6 +1019,7 @@ use crate::{NONE, at, narrow};
 #[derive(Clone, PartialEq, Eq, Debug)]
 pub enum RenderError {
     View(ViewError),
+    MissingRow { table: &'static str, index: usize },
     /// More declarations than a row index holds.
     TooLarge,
     /// A declaration that rendered when its dependencies settled failed on the final pass: a
@@ -912,6 +1034,8 @@ pub enum RenderError {
 /// Why a `macro_fn` is refused.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum MacroFnFault {
+    /// A manually constructed request refers outside its parameter column.
+    InvalidParameters,
     /// The headers have no function-like macro of the name.
     NoSuchMacro,
     /// The macro is one no function has the meaning of ([`Unexpressed::MacroIsFragment`],
@@ -922,6 +1046,7 @@ pub enum MacroFnFault {
     /// The named type is not a `core::ffi` scalar or a type the module renders (by value, one
     /// whose layout is exact): `part` is the parameter's index, [`NONE`] for the result.
     UnknownType { part: u32 },
+    InvalidSpelling { part: u32, cause: Unexpressed },
     /// The rendering has no unit to ask for the wrapper in (see [`UnitKey`]).
     NoUnit,
     /// Another rendered declaration has the name.
@@ -986,10 +1111,15 @@ const STRICT: &[&str] = &[
 
 const UNSPELLABLE: &[&str] = &["self", "Self", "super", "crate", "_"];
 
+fn unspellable(name: &str) -> bool {
+    // GNU C permits '$' in names. It can occur in a link_name string, never a Rust identifier.
+    UNSPELLABLE.contains(&name) || name.contains('$')
+}
+
 /// `name` as a Rust identifier into `out`: raw for a keyword, refused for a name no identifier
 /// spells.
 fn ident(out: &mut String, name: &str) -> Result<(), Fail> using alloc: Alloc<'_> {
-    if UNSPELLABLE.contains(&name) {
+    if unspellable(name) {
         return Err(fail(Unexpressed::ReservedName));
     }
     if STRICT.contains(&name) {
@@ -999,15 +1129,12 @@ fn ident(out: &mut String, name: &str) -> Result<(), Fail> using alloc: Alloc<'_
     Ok(())
 }
 
-fn round_up(n: u64, align: u64) -> u64 {
-    match align {
-        0 | 1 => n,
-        a => n.div_ceil(a) * a,
-    }
-}
-
 /// The unsigned primitive of a storage unit's size.
-fn unsigned_of(size: u32) -> Option<(&'static str, &'static str, u32)> {
+fn unsigned_of(size: u32, offset: u32, pack: u32) -> Option<(&'static str, &'static str, u32)> {
+    let align = if pack == 0 { size } else { size.min(pack) };
+    if align == 0 || offset % align != 0 {
+        return None;
+    }
     match size {
         1 => Some(("u8", "i8", 8)),
         2 => Some(("u16", "i16", 16)),
@@ -1029,9 +1156,7 @@ fn c_int_name(kind: IntKind) -> &'static str {
         IntKind::UInt => "::core::ffi::c_uint",
         IntKind::Long => "::core::ffi::c_long",
         IntKind::ULong => "::core::ffi::c_ulong",
-        IntKind::LongLong => "::core::ffi::c_longlong",
-        IntKind::ULongLong => "::core::ffi::c_ulonglong",
-        IntKind::Int128 => "::core::primiti
+   
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core.rs`
@@ -1072,18 +1197,15 @@ pub(super) type EffectList = Vec<Effect>;
 type EffectBuf<E> = Vec<Effect, E>;
 type LaidVec<A> = Vec<Laid<A>, A>;
 type PieceVec<A> = Vec<(u64, Vec<u8>), A>;
-type ReusedVec<A> = Vec<(u64, ContentId), A>;
 type SegDoneVec<A> = Vec<ReadySegment, A>;
 type RootEditVec<A> = Vec<RootEdit, A>;
-type SegmentVec<A> = Vec<Segment, A>;
-type MappedPresentVec<'a, A> = Vec<(u64, usize), &'a A>;
 type RootName = String;
-use blaze_hash::{BuildKeyHasher, Map, MapOpts, hash_map::Entry as HashEntry};
+use blaze_hash::{BuildKeyHasher, FixedState, Map, MapOpts, hash_map::Entry as HashEntry};
 use blaze_ids::{ContentId, crc32c};
 use blaze_ids::extent::STORE_EXTENT_ALIGNMENT;
 use blaze_int::Int;
 use blaze_mem::Kept;
-use blaze_own::Share;
+use blaze_own::{DropWith, Erased, LenIdx, Share, cap::Vec as CapVec, replace_linear};
 use blaze_keyed::{
     kind::{Namespace, ReservedTag, Tag, TagReach, reach_of},
     store::{ALIGN, ENTRY, FOOTER, Generation, HEADER, Holder, Put, RowRefused, SEGMENT_MOST, StoreError, StoreFile, TwoValues},
@@ -1098,6 +1220,7 @@ use super::format::{
 };
 use super::par::{Par, Serial};
 use super::sidecar::{
+    SIDECAR_OWNER, SidecarRecord,
     PAR_MIN_KEYS as PAR_SIDECAR_MIN_KEYS, PendingRoots, SIDECAR_ALLOC, SidecarBuilder, SidecarDelta,
     SidecarIndex, SidecarMapped, SnapshotSidecar,
 };
@@ -1120,9 +1243,10 @@ const PAR_TWO_VALUES_MIN_KEYS: usize = 32;
 /// Outcome of checking one unique candidate commit entry against prior committed segments.
 #[derive(Clone, Copy)]
 enum CommittedCheck {
+    Missing,
     /// Not yet committed (or a replaceable pointer); lay out into the new segment.
     Keep,
-    /// Already committed at `map_idx` with identical tag, length, and CRC; omit from the new segment.
+    /// Already committed at `map_idx` with identical tag and bytes; omit from the new segment.
     SkipSame(usize),
     /// Clashes with a committed record at `(map_idx, kept_entry)`.
     Conflict(usize, Entry),
@@ -1142,7 +1266,7 @@ fn sidecar_from_run_par<P: Par>(
     run: &[u8],
     digest: &ContentId,
     par: &P,
-) -> blaze_own::Vec<u8, Kept> {
+) -> SidecarRecord {
     SidecarBuilder::build_par_from(
         run.len() / ENTRY,
         |i| format::key_at(run, i).0,
@@ -1239,7 +1363,7 @@ fn should_sweep_under_budget(live_bytes: u64, file_len: u64) -> bool {
 /// proactively during compaction.
 pub const TOOL_BASE_KEEP_MOST: usize = 2;
 
-/// Extracts the `tool-base.<pinned>.<triple
+/// Extracts the `tool-base.<pinned>.<triple>` group prefix from a toolchain-onl
 ```
 
 ### Core Architecture Module: `crates/blaze-cas/src/plain/core/extent_write.rs`
@@ -1270,14 +1394,14 @@ impl<A: Allocator + Clone> Plain<A> {
         if len > self.cfg.cap_bytes {
             return Err(StoreError::OverCap { request_bytes: len, cap_bytes: self.cfg.cap_bytes }.into());
         }
-        Ok(self.private_segment_file())
+        Ok(self.private_segment_file()?)
     }
 
     pub(in crate::plain) fn check_extent_write(
         &self, seg: &Segment, key: Key, prefix: &[u8], payload: &[u8],
     ) -> Result<(), ExtentError> {
         if self.dropped.contains(&seg.id)
-            || self.by_id.get(&seg.id).is_some_and(|&i| self.maps[i].seg().digest != seg.digest)
+            || self.by_id.get(&seg.id).is_some_and(|&i| self.maps.get(i).map(|m| m.seg().digest) != Some(seg.digest))
         {
             return Err(ExtentError::Conflict);
         }
@@ -1286,8 +1410,8 @@ impl<A: Allocator + Clone> Plain<A> {
             let overlap = self.needles().iter().map(<[u8]>::len).max().unwrap_or(0).saturating_sub(1);
             let start = prefix.len().saturating_sub(overlap);
             let mut boundary = self.alloc_vec();
-            boundary.extend_from_slice(&prefix[start..]);
-            boundary.extend_from_slice(&payload[..payload.len().min(overlap)]);
+            boundary.extend_from_slice(prefix.get(start..).ok_or(ExtentError::LengthOverflow)?);
+            boundary.extend_from_slice(payload.get(..payload.len().min(overlap)).ok_or(ExtentError::LengthOverflow)?);
             let parts = [(0, prefix), (start, boundary.as_slice()), (prefix.len(), payload)];
             let first = parts.into_iter().filter_map(|(base, part)| {
                 self.machine_at(part).map(|(at, needle)| (base.widen_to::<u64>() + at, needle))
@@ -1313,8 +1437,12 @@ impl<A: Allocator + Clone> Plain<A> {
 
         self.reset_commit();
         self.direct_extent = Some((key, loc));
-        if self.cfg.reads.contains(&seg.namespace) {
-            self.committed_in_commit.push(key.0);
+        let owner = blaze_own::Erased::new(&self.alloc);
+        with alloc = owner.handle() {
+            if self.cfg.reads.contains(&seg.namespace) {
+                self.committed_in_commit.push((seg.namespace, key.0));
+            }
+            self.pending_extents.push((key, loc));
         }
 
         let mut roots = self.alloc_vec();
@@ -1323,7 +1451,6 @@ impl<A: Allocator + Clone> Plain<A> {
         }
         let mut segs = self.alloc_vec();
         segs.push(ReadySegment { seg, file: self.segment_file(seg.id), written: true, staged: Some(temp) });
-        self.pending_extents.push((key, loc));
         self.start_flip(Change::Commit { scope: CommitScope::PayloadsOnly, segs, started_ns, roots }, effects);
     }
 }
@@ -1337,7 +1464,7 @@ impl<A: Allocator + Clone> Plain<A> {
 //!
 //! The open reads the head and its manifest and maps NO segment. A segment is mapped at the
 //! first probe that reaches it ([`Plain::find`]): one `Effect::Map` for that one row, its proof
-//! made as the eager open made it (this boot's row, or a sealed row: no byte read), except an
+//! made as the eager open made it (this boot's row or a sealed row gets index bounds checks), except an
 //! unsealed segment of an earlier boot (the crash tail). That one is mapped and its length
 //! compared with its row, then PARKED: its index is searched before the proof, only to decide
 //! whether the one full check (`Verified::check`) is due, and the check runs whole at its FIRST
@@ -1375,16 +1502,17 @@ impl<A: Allocator + Clone> Plain<A> {
 use core::alloc::Allocator;
 
 use blaze_core::Effect;
+use blaze_ids::ContentId;
 use blaze_int::Int;
-use blaze_own::Share;
+use blaze_own::{Erased, Share};
 use blaze_keyed::{
     kind::{Namespace, ReservedTag, Tag},
     store::StoreError,
 };
 
-use super::super::format::{Entry, LostKind};
+use super::super::format::{Entry, LostKind, Segment};
 use super::super::par::{Par, Serial};
-use super::super::verified::{ProofKind, Unverified};
+use super::super::verified::{ProofKind, Unverified, Verified};
 use super::{GRACE_NS, Got, Phase, Placed, Plain, Plant, Then};
 use crate::Key;
 use super::super::extent::{EXTENT_TAG, ExtentError, ExtentLoc};
@@ -1394,9 +1522,6 @@ pub(in crate::plain) enum ExtentProbe {
     Search,
     Hit(usize, ExtentLoc),
 }
-
-/// Why a map asked late is refused ([`StoreError::Lost`]'s words).
-const LATE_MAP: &str = "named by the generation this process opened, and its first probe came more than the grace period after the open: another process's compaction may have unlinked it since; a command maps every segment (Driven::map_all) before its first pool task";
 
 /// What one call of [`Plain::find`] came to.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -1409,6 +1534,11 @@ pub enum Probe {
     /// The next row in probe order is not mapped: one `Effect::Map` was pushed for it alone.
     /// Run the effects, hand the completion to [`Plain::complete`], and ask again.
     Map,
+}
+
+impl Probe {
+    /// Shared by live probes and lazy snapshots that missed the unlink grace period.
+    pub(in crate::plain) const LATE_MAP: &'static str = "named by the generation this process opened, and its first probe came more than the grace period after the open: another process's compaction may have unlinked it since; a command maps every segment (Driven::map_all) before its first pool task";
 }
 
 /// A record found by [`Plain::find`]: read it with [`Plain::got`]. A mapped segment's place is
@@ -1425,7 +1555,7 @@ pub struct Found {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum At {
     Held,
-    Mapped { map: usize, entry: Entry },
+    Mapped { map: usize, entry: Entry, digest: ContentId },
 }
 
 impl Found {
@@ -1454,11 +1584,22 @@ pub struct Probes {
 }
 
 impl<A: Allocator + Clone> Plain<A> {
+    pub(crate) fn session_pinned(&self) -> bool {
+        self.session_pinned
+    }
+
+    pub(crate) fn opened_ns(&self) -> u64 {
+        self.opened_ns
+    }
+
     /// The open, for a process that reads through the lock-free handle from its start (the
     /// handle's own open, a push of whole segments, the eager DST): every segment the
     /// generation names mapped at the open, an earlier boot's unsealed segment checked there,
     /// and every later generation mapped whole. The command's open is [`Plain::open`] (lazy).
     pub fn open_whole(&mut self, effects: &mut Vec<Effect>) {
+        if !matches!(self.phase, Phase::New) {
+            return;
+        }
         self.eager = true;
         self.open(effects);
     }
@@ -1495,319 +1636,153 @@ impl<A: Allocator + Clone> Plain<A> {
         self.probes.most = self.probes.most.max(this.saturate::<u32>());
     }
 
+    fn same_incarnation(live: &super::super::format::Segment, parked: &super::super::format::Segment) -> bool {
+        live.local
+            && live.id == parked.id
+            && live.digest == parked.digest
+            && live.generation == parked.generation
+            && live.boot == parked.boot
+            && live.sealed == parked.sealed
+    }
+
+    fn is_live_unmapped_segment(&self, parked: &super::super::format::Segment) -> bool {
+        if self.by_id.contains_key(&parked.id) || self.dropped.contains(&parked.id) {
+            return false;
+        }
+        if let Some(row) = self.extents.local_row(&self.manifest, parked.id, parked.digest) {
+            return self.manifest.segments.get(row).is_some_and(|live| Self::same_incarnation(live, parked));
+        }
+        if self.extents.covers(&self.manifest) {
+            return false;
+        }
+        self.manifest.segments.iter().any(|s| Self::same_incarnation(s, parked))
+    }
+
+    pub(super) fn prune_unchecked(&mut self) {
+        if self.unchecked.is_empty() {
+            return;
+        }
+        // Batch the live-unmapped test in manifest order to avoid a full scan per parked map.
+        let mut parked = core::mem::take(&mut self.unchecked);
+        for seg in &self.manifest.segments {
+            if seg.local && !self.by_id.contains_key(&seg.id) && !self.dropped.contains(&seg.id) {
+                if let std::collections::btree_map::Entry::Occupied(entry) = parked.entry(seg.id) {
+                    if Self::same_incarnation(seg, entry.get().seg()) {
+                        self.unchecked.insert(seg.id, entry.remove());
+                    }
+                }
+            }
+        }
+    }
+
     /// The probe order of this generation: its local rows not lost, largest (records) first,
     /// ties newest (a later row) first. Called whenever a generation is adopted.
     #[blaze::max_complexity(O(N log N))]
     pub(super) fn order_view(&mut self) {
+        self.prune_unchecked();
         let segs = &self.manifest.segments;
         let dropped = &self.dropped;
         for segment in segs {
-            if let Some(&at) = self.by_id.get(&segment.id) {
-                self.maps[at].update_seal(segment);
+            if let Some(mapped) = self.by_id.get(&segment.id).and_then(|&at| self.maps.get_mut(at)) {
+                mapped.update_seal(segment);
             }
         }
         self.view.clear();
-        self.view.extend((0..segs.len()).filter(|&row| segs[row].local && !dropped.contains(&segs[row].id)));
-        self.view.sort_unstable_by(|&a, &b| segs[b].count.cmp(&segs[a].count).then(b.cmp(&a)));
-        self.last_hit = None;
-    }
-
-    /// The mapped segment of `row`, when it is mapped, proved and not lost.
-    pub(crate) fn mapped_row(&self, row: usize) -> Option<usize> {
-        let seg = &self.manifest.segments[row];
-        if self.dropped.contains(&seg.id) {
-            return None;
-        }
-        self.by_id.get(&seg.id).copied().filter(|&map| self.maps[map].seg().digest == seg.digest)
-    }
-
-    /// A directory hint can select a mapping, never create its proof.
-    pub(in crate::plain) fn probe_extent(&mut self, key: Key, now_ns: u64, effects: &mut Vec<Effect>) -> Result<ExtentProbe, ExtentError> {
-        self.check_ready_for_map()?;
-        let Some((row, hit)) = self.extents.lookup(&self.manifest, key) else {
-            return Ok(ExtentProbe::Search);
-        };
-        let seg = self.manifest.segments[row];
-        if self.dropped.contains(&seg.id) || !self.cfg.reads.contains(&seg.namespace) {
-            return Ok(ExtentProbe::Search);
-        }
-        if self.unchecked.contains_key(&seg.id) {
-            self.check_parked(seg.id);
-            if self.dropped.contains(&seg.id) {
-                return Ok(ExtentProbe::Search);
-            }
-        }
-        let Some(map) = self.by_id.get(&seg.id).copied() else {
-            self.ask_map(row, now_ns, effects)?;
-            return Ok(ExtentProbe::Map);
-        };
-        if self.maps[map].seg().digest != seg.digest {
-            return Err(ExtentError::Conflict);
-        }
-        if !hit.checked {
-            let Some((_, entry)) = self.probe_counted(map, &key) else {
-                return Ok(ExtentProbe::Search);
-            };
-            if self.maps[map].extent_location(entry)? != hit.loc {
-                return Ok(ExtentProbe::Search);
-            }
-            self.extents.insert(key, hit.loc, true);
-        }
-        self.note_relied_mapped(map, key.0, EXTENT_TAG);
-        Ok(ExtentProbe::Hit(map, hit.loc))
-    }
-
-    /// A canonical lookup after a missing or torn directory has no proof of
-    /// admission. Check the payload once 
+        let storage = Erased::new(&self.alloc);
+        with (alloc = storage.handle()) {
+            self.view.extend_f
 ```
 
-### Core Architecture Module: `crates/blaze-cli/src/code_pool/tile_worker.rs`
+### Core Architecture Module: `crates/blaze-cli-cmd/src/parse_util.rs`
 ```
-//! A worker owns its slab and its backlog across maker epochs. Only sealed,
-//! independently owned records leave the worker on the completion channel.
+//! Command routing and workspace selection before command-specific flag parsing.
 
-use blaze_build::compiled_world::CompiledWorldView;
-use blaze_build::l1_tile::L1TileArena;
-use blaze_ladder::front2::program::WorldBridge;
-use blaze_ladder::front2::source::NamesSource;
-use blaze_own::{Alloc, FixedVec};
-use blaze_scope::items_record::ItemPrefix;
-use blaze_scope::resolve::At;
+use blaze_tool_rt::guarded;
+use bstd::args::Args;
+use bstd::mem::Frame;
 
-use super::{
-    CompileRequest, EntryBuffer, ItemKey, Make, Maker, NamesRecords, Order, PoolGrant, RecordsProgram,
-    RecvError, RowKind, RunError, SharedLazyFront, Typing, WalkError, WalkInbox, WorldImage,
-};
-
-const CLUSTER_MAX: usize = 16;
-pub(super) type Batch<J> = FixedVec<J, CLUSTER_MAX>;
-
-#[derive(Clone, Copy, Eq, Ord, PartialEq, PartialOrd)]
-struct Location {
-    module: Option<u128>,
-    file: u32,
-    start: u32,
-    ordinal: u32,
+/// Returns whether a sibling tool can own this command name.
+pub fn external_candidate(name: &str) -> bool {
+    use blaze_cli_spec::blaze_app::{BLAZE_APP, find_subcommand};
+    blaze_tool_rt::sibling::valid_subcommand(name)
+        && !matches!(name, "help" | "daemon" | "status")
+        && find_subcommand(name).is_none()
+        && !BLAZE_APP.renamed.iter().any(|renamed| renamed.old == name)
 }
 
-// Only consult immutable resident columns. Reading a missing names record
-// speculatively can charge its failure to the current function.
-fn location<Image>(view: &CompiledWorldView<'_, Image>, key: ItemKey) -> Option<Location> {
-    let id = view.lookup_item(key)?;
-    let row = view.outline(id)?;
-    Some(Location {
-        module: view.name(id).map(|name| u128::from(name.module_id)),
-        file: row.file_id,
-        start: row.span_start,
-        ordinal: id.0,
-    })
-}
-
-// A run without a world still has the owner and language crates' item
-// columns. identity_at reads their declaration order without asking for
-// current source text, expanding macros or adding observations to a body.
-fn declaration(names: NamesRecords<'_>, item: ItemKey) -> Option<Location> {
-    names.records.incoherent_crates()?;
-    let prefix = item.0.to_be_bytes();
-    let krate = blaze_ladder::front2::program::lazy::key_crate(names.records, item)?;
-    if !names.lang_crates.contains(&krate) {
-        return None;
+/// Transport options never reach the command parser or consume guest arguments.
+pub fn transport_args(args: Args, alloc: blaze_own::SharedAlloc<'static>) -> (Args, bool) {
+    // An external tool owns all words after its name, including `--no-daemon`.
+    if args.get(1).map_or(false, external_candidate) {
+        return (args, true);
     }
-    let record = names.records.items_record(krate)?;
-    let ItemPrefix::One(index) = record.find_item_prefix(&prefix) else { return None };
-    let row = record.identity_at(index).expect("invalid verified tile item identity")?;
-    let file = match row.at {
-        Some(At::File(file)) => file,
-        Some(At::Expansion(_)) | None => u32::MAX,
-    };
-    Some(Location {
-        module: Some(blaze_ladder::front2::keys::checker_of(row.module).0),
-        file,
-        start: row.outline.0,
-        ordinal: u32::try_from(index).expect("item column exceeds u32"),
-    })
-}
-
-fn locality(world: Option<&WorldImage<'_>>, names: NamesRecords<'_>, item: ItemKey) -> Option<Location> {
-    let home = match world {
-        Some(WorldImage::Framed(view)) => location(view, item),
-        Some(WorldImage::Live(view)) => location(view, item),
-        None => None,
-    };
-    home.or_else(|| declaration(names, item))
-}
-
-/// Keep instances of an item together within its module. Order the small
-/// keys first, then permute the much larger requests in place. Pop from the
-/// end, retaining FIFO order among equal items. Unknown rows stay in
-/// dispatch order within their crate.
-fn cluster<J>(batch: &mut Batch<J>, locality: impl Fn(&J) -> (ItemKey, Option<Location>)) {
-    if batch.len() < 2 {
-        return;
+    if args.get(1) == Some("status") {
+        let words = with alloc = alloc.local() {
+            let mut words = guarded::Scratch::new();
+            words.push("blaze");
+            words.push("daemon");
+            words.extend_from_iter(args.each().skip(1));
+            words
+        };
+        return (Args::from_list(bstd::args::ArgList::from_slices_in(words.as_slice(), alloc)), true);
     }
-    let mut keys = Batch::new();
-    for (index, job) in batch.as_slice().iter().enumerate() {
-        let (item, location) = locality(job);
-        let key = (item.0 >> 64, location, index);
-        assert!(keys.push(key).is_ok());
+    if !args.each().skip(1).take_while(|word| *word != "--").any(|word| word == "--no-daemon") {
+        return (args, false);
     }
-    // keys[target].2 is the source index of the job wanted at target.
-    let keys = keys.as_mut_slice();
-    keys.sort_unstable_by(|a, b| b.cmp(a));
-    let rows = batch.as_mut_slice();
-    for target in 0..keys.len() {
-        let mut at = target;
-        while keys[at].2 != target {
-            let source = keys[at].2;
-            rows.swap(at, source);
-            keys[at].2 = at;
-            at = source;
-        }
-        keys[at].2 = at;
-    }
-}
-
-impl<G, B> WalkInbox<'_, G, B> {
-    /// Block only for the first job. A soft epoch boundary passes None and
-    /// can take an already-buffered job without waiting for another dispatch.
-    pub(super) fn next_tile_job(
-        &mut self,
-        wait: Option<&bstd::cx::Cx>,
-        world: Option<&WorldImage<'_>>,
-        names: NamesRecords<'_>,
-    ) -> Result<CompileRequest<G>, RecvError> {
-        if self.batch.is_empty() {
-            let first = match wait {
-                Some(cx) => self.jobs.recv(cx)?,
-                None => self.jobs.try_recv()?,
-            };
-            assert!(self.batch.push(first).is_ok());
-            while !self.batch.is_full() {
-                let Ok(job) = self.jobs.try_recv() else { break };
-                assert!(self.batch.push(job).is_ok());
+    let words = with alloc = alloc.local() {
+        let mut words = guarded::Scratch::with_capacity(args.len());
+        let mut guest = false;
+        for (index, word) in args.each().enumerate() {
+            if index != 0 && !guest && word == "--no-daemon" {
+                continue;
             }
-            cluster(&mut self.batch, |job| {
-                let item = job.order.tabled;
-                (item, locality(world, names, item))
-            });
+            guest |= index != 0 && word == "--";
+            words.push(word);
         }
-        let job = self.batch.pop().expect("batch contains the first request");
-        Ok(self.accept(job))
-    }
+        words
+    };
+    (Args::from_list(bstd::args::ArgList::from_slices_in(words.as_slice(), alloc)), true)
+}
 
-    /// Only extend a soft epoch through jobs already in this bounded batch.
-    pub(super) fn continues_cluster(
-        &self, current: ItemKey, world: Option<&WorldImage<'_>>, names: NamesRecords<'_>,
-    ) -> bool {
-        let Some(next) = self.batch.as_slice().last() else { return false };
-        let next = next.order.tabled;
-        if current.0 >> 64 != next.0 >> 64 {
-            return false;
+/// Extracts `--manifest-path <PATH>` or `--manifest-path=<PATH>` from `args` before any `--`
+/// passthrough separator so child program arguments are never misinterpreted.
+pub fn extract_manifest_path(args: &Args) -> Result<Option<&str>, &'static str> {
+    let mut iter = args.each().skip(2).take_while(|a| *a != "--");
+    let mut found = None;
+    while let Some(arg) = iter.next() {
+        if arg == "--manifest-path" {
+            let val = iter.next().ok_or("--manifest-path requires a path to a `Cargo.toml` file")?;
+            found = Some(val);
+        } else if let Some(val) = arg.strip_prefix("--manifest-path=") {
+            found = Some(val);
         }
-        let module = |item| locality(world, names, item).and_then(|row| row.module);
-        module(current).is_some_and(|id| module(next) == Some(id))
     }
+    Ok(found)
+}
 
-    // Called after selecting the current job, including on epoch carry and
-    // retry. Do not dequeue the successor or open any records on its behalf.
-    pub(super) fn prefetch_next(&self, world: Option<&WorldBridge<'_>>, shared: &SharedLazyFront) {
-        let Some(next) = self.batch.as_slice().last() else { return };
-        let key = next.order.tabled;
-        if let Some(world) = world {
-            if let Some(view) = world.fn_emit_view(key) {
-                probe(view.air_bytes);
-                if !view.body_bytes.is_empty() {
-                    probe(view.body_bytes);
-                    return;
+/// Extracts explicit `-p` / `--package` values from `args` before any `--` passthrough
+/// separator so `units::lay` and `Graph::new` prune unreachable workspace proc-macros and
+/// external crate fetches. Returns empty when `--workspace` / `--all` is present.
+pub fn extract_packages<'a, 'f>(args: &'a Args, frame: &'f Frame) -> guarded::Scratch<'f, &'a str> {
+    with alloc = frame.arena().alloc() {
+        let mut out = guarded::Scratch::new();
+        let mut iter = args.each().skip(2).take_while(|a| *a != "--");
+        while let Some(arg) = iter.next() {
+            if arg == blaze_cli_spec::FLAG_WORKSPACE || arg == "--all" {
+                out.clear();
+                return out;
+            }
+            if matches!(arg, "-p" | "--package") {
+                if let Some(val) = iter.next().filter(|val| !val.is_empty()).filter(|val| !val.starts_with('-')) {
+                    out.push(val);
                 }
-            } else if let Some(body) = world.checked_bytes(key).filter(|bytes| !bytes.is_empty()) {
-                // A checked function need not have AIR yet.
-                probe(body);
-                return;
-            }
-            if let Some(head) = world.head_bytes(key) {
-                probe(head);
+            } else if let Some(val) = arg.strip_prefix("--package=").or_else(|| arg.strip_prefix("-p=")) {
+                if !val.is_empty() {
+                    out.push(val);
+                }
             }
         }
-        shared.prefetch_checked(key);
-    }
-}
-
-// Read actual bytes from at most two cache lines worth of payload.
-fn probe(bytes: &[u8]) {
-    for line in bytes.chunks(64).take(2) {
-        core::hint::black_box(line[0]);
-    }
-}
-
-/// Preserve Order::make's digest handoff and sealed proof. The instance path
-/// borrows the tile only through lowering, emission and record sealing.
-pub(super) fn make<'n, G, T: Typing<RecordsProgram<'n>>>(
-    tile: &L1TileArena,
-    order: Order,
-    maker: &mut Maker<'n, PoolGrant<G>, T>,
-    grant: &PoolGrant<G>,
-    name: &[u8],
-    entry: &mut EntryBuffer<'_>,
-) -> Result<(), WalkError<RunError>> {
-    match order.kind {
-        RowKind::Instance => {
-            maker.set_checked_body_digest(order.checked_body_digest);
-            maker.make_instance_in(grant, order.tabled, name, entry, Alloc::of(tile))
-                .map_err(|why| WalkError::Make { tabled: order.tabled, why })
-        }
-        RowKind::Static | RowKind::ThreadLocal => order.make(maker, grant, name, entry),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    use blaze_build::compiled_world::{CompiledWorldBuilder, NameRow, OutlineRow};
-
-    #[test]
-    fn drains_each_crate_module_in_source_order_once() {
-        let mut builder = CompiledWorldBuilder::new_in(blaze_own::testing::heap().alloc());
-        let mut jobs = Batch::new();
-        for ticket in 0..CLUSTER_MAX {
-            let krate = (ticket % 2) as u128;
-            let module = (ticket / 2 % 2) as u32;
-            let item = ItemKey((krate << 64) | ticket as u128);
-            // Both the item key and the insertion ordinal oppose source order.
-            let id = builder.push_outline(OutlineRow {
-                item_key: item.0,
-                parent_item: u32::MAX,
-                file_id: (ticket / 8) as u32,
-                span_start: (CLUSTER_MAX - ticket) as u32,
-                span_len: 1,
-                ..Default::default()
-            }).expect("outline");
-            builder.push_name(NameRow { item_id: id.0, module_id: module, ..Default::default() })
-                .expect("module");
-            jobs.push((item, ticket)).expect("within cap");
-        }
-        let view = builder.view().expect("valid live world");
-        cluster(&mut jobs, |&(item, _)| (item, location(&view, item)));
-        for expected in [4, 0, 12, 8, 6, 2, 14, 10, 5, 1, 13, 9, 7, 3, 15, 11] {
-            assert_eq!(jobs.pop().expect("missing ticket").1, expected);
-        }
-        assert!(jobs.is_empty());
-    }
-
-    #[test]
-    fn full_cluster_keeps_equal_instances_fifo_and_rejects_excess() {
-        assert!((16..=32).contains(&CLUSTER_MAX));
-        let mut jobs = Batch::new();
-        for ticket in 0..CLUSTER_MAX {
-            jobs.push(ticket).expect("within cap");
-        }
-        assert!(jobs.push(CLUSTER_MAX).is_err());
-        cluster(&mut jobs, |_| (ItemKey(7), None));
-        for expected in 0..CLUSTER_MAX {
-            assert_eq!(jobs.pop(), Some(expected));
-        }
-        assert!(jobs.is_empty());
+        out
     }
 }
 
@@ -1840,1619 +1815,1410 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `611ac6fa` (2026-12-16)
-**Commit Message**: fix(lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float piece forwarding (#3778)
+### Incident Patch 1: `7e7f03b7` (2026-12-17)
+**Commit Message**: feat(ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 lint blockers (#4468)
 
-Six verified bugfixes and optimizer improvements:
-
-1. `blaze-lir/simplify/unroll.rs`: Emit all reductions' `Op::Param`
-   instructions before combining 4-accumulator lanes in `u_red`, fixing
-   the LIR verifier/miscompile violation when `plan.reductions.len() >= 2`.
-2. `blaze-lir/simplify/bce_hoist.rs`: Reject loop versioning whenever
-   any unprovable trap-exiting branch survives inside the versioned body.
-3. `blaze-unit-graph/resolve.rs`: Allow registry crates with sibling
-   `path = "../..."` + version (e.g. `serial 0.4.0`) to resolve through
-   the locked registry source while preserving `PathOutsideAnchor` checks
-   for local packages.
-4. `blaze-mem/host.rs`: Gate Linux THP `MADV_HUGEPAGE` on
-   `/sys/kernel/mm/transparent_hugepage/defrag` being `[never]` or
-   `[defer]`, avoiding synchronous direct compaction stalls under
-   `always`, `madvise`, and `defer+madvise`.
-5. `blaze-lir/{op,fuel,simplify/{licm,memssa,aegraph}}.rs`: Add a
-   conservative, sorted-table `is_pure_target_intrinsic` allowlist for
-   pure register-only SIMD/FP/CRC/crypto/bitmanip intrinsics (keepi
-
-**File**: `crates/blaze-lir/src/fuel.rs` (modified, +136/-4)
+**File**: `crates/blaze-borrow/src/lower/closure.rs` (modified, +32/-10)
 ```diff
-@@ -59,11 +59,13 @@ impl OpCost {
-     pub const MEM: u64 = 3;
-     /// Integer/float multiplication, division, remainder, sqrt, and FMA operations.
-     pub const MUL_DIV: u64 = 4;
--    /// Function calls, invokes, tail calls, and target intrinsics.
-+    /// Calls, invokes, tail calls, opaque target intrinsics, and inline assembly.
-     pub const CALL: u64 = 5;
+@@ -250,7 +250,9 @@ fn lower_closure_with_override<A: Allocator + Copy, F: LowerFacts>(
+     alloc: A,
+ ) -> Result<ClosureFlow<A>, Refusal> {
+     let range = range_of(body, closure);
+-    let (mut l, mut externals) = closure_walk(body, ck, closure, kind_override, facts, facts.from_trait(), false, alloc)?;
++    let (mut l, mut externals) = closure_walk(
++        body, ck, closure, kind_override, facts, facts.from_trait(), facts.call_arguments().0, false, alloc,
++    )?;
+     l.export_universals(&mut externals);
+     for (&ord, &o) in l.dyn_bound_placeholders.iter() {
+         externals.push((o, External::DynPlaceholder(ord)));
+@@ -273,7 +275,7 @@ pub(crate) fn lower_closure_linear<'b, 'c, A: Allocator + Copy, F: Facts>(
+     alloc: A,
+ ) -> Result<(blaze_own::Box<Lower<'b, 'c, F, A, Production>, A>, blaze_flow::flow::Flow<A>), Refusal> {
+     let range = range_of(body, closure);
+-    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, true, alloc)?;
++    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, &[], true, alloc)?;
+     let flow = l.take_flow(range)?;
+     Ok((l, flow))
  }
- 
- /// Returns the deterministic static fuel weight ([`OpCost`]) of a single LIR instruction `(op, ty)`.
-+/// Without the intrinsic identity, this conservatively charges the full call cost.
-+/// [`block_weighted_cost`] resolves names to charge register-only intrinsics less.
- pub fn op_cost(op: Op, ty: Ty) -> u64 {
-     match op {
-         Op::Param | Op::SlotLive | Op::SlotDead | Op::Assume => OpCost::ZERO,
-@@ -74,6 +76,8 @@ pub fn op_cost(op: Op, ty: Ty) -> u64 {
-         | Op::InvokeIndirect
-         | Op::TailCall
-         | Op::TailCallIndirect
-+        | Op::Asm
-+        | Op::AsmBr
-         | Op::TargetIntrinsic => OpCost::CALL,
- 
-         Op::Mul
-@@ -128,7 +132,103 @@ pub fn op_cost(op: Op, ty: Ty) -> u64 {
-         | Op::ReduceFmax
-         | Op::Bitmask => OpCost::SIMD,
- 
--        _ => {
-+        Op::Iconst
-+        | Op::IconstWide
-+        | Op::Fconst
-+        | Op::FconstWide
-+        | Op::Vconst
-+        | Op::Null
-+        | Op::Uninit
-+        | Op::Add
-+        | Op::Sub
-+        | Op::Neg
-+        | Op::And
-+        | Op::Or
-+        | Op::Xor
-+        | Op::Not
-+        | Op::Shl
-+        | Op::Lshr
-+        | Op::Ashr
-+        | Op::Rotl
-+        | Op::Rotr
-+        | Op::UaddSat
-+        | Op::SaddSat
-+        | Op::UsubSat
-+        | Op::SsubSat
-+        | Op::Umin
-+        | Op::Umax
-+        | Op::Smin
-+        | Op::Smax
-+        | Op::UaddOverflow
-+        | Op::SaddOverflow
-+        | Op::UsubOverflow
-+        | Op::SsubOverflow
-+        | Op::Clz
-+        | Op::Ctz
-+        | Op::Popcnt
-+        | Op::Bswap
-+        | Op::Bitrev
-+        | Op::Icmp
-+        | Op::Fcmp
-+        | Op::Select
-+        | Op::Zext
-+        | Op::Sext
-+        | Op::Trunc
-+        | Op::Fpext
-+        | Op::Fptrunc
-+        | Op::FptoUi
-+        | Op::FptoSi
-+        | Op::UitoFp
-+        | Op::SitoFp
-+        | Op::Bitcast
-+        | Op::Fadd
-+        | Op::Fsub
-+        | Op::FminNum
-+        | Op::FmaxNum
-+        | Op::Fminimum
-+        | Op::Fmaximum
-+        | Op::Fcopysign
-+        | Op::Fneg
-+        | Op::Fabs
-+        | Op::Floor
-+        | Op::Ceil
-+        | Op::Ftrunc
-+        | Op::Nearest
-+        | Op::Fround
-+        | Op::Freeze
-+        | Op::PtrAdd
-+        | Op::PtrAddr
-+        | Op::Expose
-+        | Op::FromExposed
-+        | Op::PtrWithAddr
-+        | Op::FuncAddr
-+        | Op::DataAddr
-+        | Op::TlsAddr
-+        | Op::SlotAddr
-+        | Op::Project
-+        | Op::FrameAddress
-+        | Op::ReturnAddress
-+        | Op::StackPointer
-+        | Op::Jump
-+        | Op::Br
-+        | Op::Switch
-+        | Op::Return
-+        | Op::Unreachable
-+        | Op::Trap
-+        | Op::Resume
-+        | Op::Suspend
-+        | Op::Cancelled
-+        | Op::AddrSpaceCast
-+        | Op::GpuBarrier
-+        | Op::SubgroupOp
-+        | Op::GpuBuiltin
-+        | Op::GpuDiscard
-+        | Op::GpuDeriv
-+        | Op::TexSample
-+        | Op::RayQuery
-+        | Op::DynAlloca
-+        | Op::StackSave
-+        | Op::StackRestore => {
-             if ty.lanes() > 1 {
-                 OpCost::SIMD
-             } else {
-@@ -144,8 +244,12 @@ pub fn block_weighted_cost(view: &View<'_>, block: u32) -> u64 {
-     let mut total = 0u64;
-     for inst in view.block(Block(block)) {
-         let op = view.op(inst);
--        let ty = Ty(view.tys[inst]);
--        total = total.saturating_add(op_cost(op, ty));
-+        let cost = if op == Op::TargetIntrinsic && view.is_pure_target_intrinsic(inst) {
-+            OpCost::SIMD
-+        } else {
-+            op_cost(op, Ty(view.tys[inst]))
-+        };
-+        total = total.saturating_add(cost);
+@@ -290,6 +292,7 @@ fn closure_walk<'b, 'c, A: Allocator + Copy, F: Facts>(
+     kind_override: Option<ClosureKind>,
+     facts: &'b F,
+     from_trait: Option<ItemKey>,
++    bindings: &'b [blaze_typeck::CallArgBinding],
+     lin: bool,
+     alloc: A,
+ ) -> Result<(blaze_own::Box<Lower<'b, 'c, F, A, Production>, A>, Vec<(Origin, External), A>), Refusal> {
+@@ -334,6 +337,7 @@ fn closure_walk<'b, 'c, A: Allocator + Copy, F: Facts>(
      }
-     total.max(1)
- }
-@@ -1758,6 +1862,34 @@ mod tests {
-         verify::verify_in(v, alloc).expect("verified hidden param + hook");
+     let Some(row) = row else { return Err(Refusal { form: Form::Malformed, range }) };
+     let mut l = Lower::new_nested(body, ck, facts, inner, alloc);
++    l.inherit_call_bindings(bindings);
+     l.from_trait = from_trait;
+     if lin {
+         l.lin = Some(crate::lower::linear::Hooks::new_in(alloc));
+@@ -357,6 +361,9 @@ pub fn lower_async_fn<A: Allocator + Copy, F: LowerFacts>(
+         return Err(Refusal { form: Form::Malformed, range });
      }
- 
-+    #[test]
-+    fn weighted_cost_distinguishes_register_intrinsics_from_opaque_operations() {
-+        assert_eq!(op_cost(Op::TargetIntrinsic, Ty::I32), OpCost::CALL);
-+        assert_eq!(op_cost(Op::Asm, Ty::NONE), OpCost::CALL);
-+        for (name, expected) in [
-+            ("blaze.a64.crc32b", OpCost::SIMD),
-+            ("unknown.intrinsic", OpCost::CALL),
-+        ] {
-+            let mut b = Builder::<TestHeap, Full>::new_in(64, TestHeap);
-+            let sig = b.sig(
-+                Conv::C,
-+                Variadic::No,
-+                &[Param::of(Ty::I32), Param::of(Ty::I32)],
-+                &[Param::of(Ty::I32)],
-+            );
-+            let intrinsic = b.intrinsic(name, sig);
-+            b.set_signature(sig);
-+            let entry = b.create_block(BlockKind::Normal);
-+            b.begin(entry);
-+            let crc = b.param(Ty::I32);
-
-```
-
-**File**: `crates/blaze-lir/src/op.rs` (modified, +315/-1)
-```diff
-@@ -491,6 +491,270 @@ ops! {
-     StackRestore = "stack_restore": V, None, None, None, No;
- }
- 
-+const PURE_BLAZE_INTRINSICS: &[&str] = &[
-+    "a64.crc32b",
-+    "a64.crc32cb",
-+    "a64.crc32ch",
-+    "a64.crc32cw",
-+    "a64.crc32cx",
-+    "a64.crc32h",
-+    "a64.crc32w",
-+    "a64.crc32x",
-+    "a64.sha256h",
-+    "a64.sha256h2",
-+    "a64.sha256su0",
-+    "a64.sha256su1",
-+    "neon.bf16.widen.hi",
-+    "neon.bf16.widen.lo",
-+    "neon.bfcvtn.4s",
-+    "neon.fcvtl.4h",
-+    "neon.fcvtl2.8h",
-+    "neon.fcvtn.4s",
-+    "neon.sdot",
-+    "neon.tbl16",
-+    "neon.tbl64",
-+    "neon.udot",
-+    "neon.unpack.i4.hi",
-+    "neon.unpack.i4.lo",
-+    "neon.unpack.u4.hi",
-+    "neon.unpack.u4.lo",
-+];
-+
-+const PURE_AARCH64_EXACT: &[&str] = &[
-+    "crc32b",
-+    "crc32cb",
-+    "crc32ch",
-+    "crc32cw",
-+    "crc32cx",
-+    "crc32h",
-+    "crc32w",
-+    "crc32x",
-+    "crypto.aesd",
-+    "crypto.aese",
-+    "crypto.aesimc",
-+    "crypto.aesmc",
-+    "crypto.rax1",
-+    "crypto.sha1c",
-+    "crypto.sha1h",
-+    "crypto.sha1m",
-+    "crypto.sha1p",
-+    "crypto.sha1su0",
-+    "crypto.sha1su1",
-+    "crypto.sha256h",
-+    "crypto.sha256h2",
-+    "crypto.sha256su0",
-+    "crypto.sha256su1",
-+    "crypto.sha512h",
-+    "crypto.sha512h2",
-+    "crypto.sha512su0",
-+    "crypto.sha512su1",
-+    "crypto.xar",
-+    "neon.pmull.v8i16",
-+    "neon.pmull64",
-+    "neon.sdot.v2i32.v8i8",
-+    "neon.sdot.v4i32.v16i8",
-+    "neon.udot.v2i32.v8i8",
-+    "neon.udot.v4i32.v16i8",
-+];
-+
-+const PURE_X86_EXACT: &[&str] = &[
-+    "aesni.aesimc",
-+    "aesni.aeskeygenassist",
-+    "avx.vpermilvar.pd",
-+    "avx.vpermilvar.pd.256",
-+    "avx.vpermilvar.ps",
-+    "avx.vpermilvar.ps.256",
-+    "avx2.mpsadbw",
-+    "avx2.packssdw",
-+    "avx2.packsswb",
-+    "avx2.packusdw",
-+    "avx2.packuswb",
-+    "avx2.permd",
-+    "avx2.permps",
-+    "avx2.pmadd.ub.sw",
-+    "avx2.pmul.hr.sw",
-+    "avx2.pshuf.b",
-+    "avx2.psign.b",
-+    "avx2.psign.d",
-+    "avx2.psign.w",
-+    "avx2.psllv.d",
-+    "avx2.psllv.d.256",
-+    "avx2.psllv.q",
-+    "avx2.psllv.q.256",
-+    "avx2.psrav.d",
-+    "avx2.psrav.d.256",
-+    "avx2.psrlv.d",
-+    "avx2.psrlv.d.256",
-+    "avx2.psrlv.q",
-+    "avx2.psrlv.q.256",
-+    "pclmulqdq",
-+    "pclmulqdq.256",
-+    "pclmulqdq.512",
-+    "sha1msg1",
-+    "sha1msg2",
-+    "sha1nexte",
-+    "sha1rnds4",
-+    "sha256msg1",
-+    "sha256msg2",
-+    "sha256rnds2",
-+    "sse2.packssdw.128",
-+    "sse2.packsswb.128",
-+    "sse2.packuswb.128",
-+    "sse41.insertps",
-+    "sse41.mpsadbw",
-+    "sse41.packusdw",
-+    "sse41.phminposuw",
-+    "sse41.ptestnzc",
-+    "sse42.crc32.32.16",
-+    "sse42.crc32.32.32",
-+    "sse42.crc32.32.8",
-+    "sse42.crc32.64.64",
-+    "ssse3.pmadd.ub.sw.128",
-+    "ssse3.pmul.hr.sw.128",
-+    "ssse3.pshuf.b.128",
-+    "ssse3.psign.b.128",
-+    "ssse3.psign.d.128",
-+    "ssse3.psign.w.128",
-+];
-+
-+const PURE_X86_BMI: &[&str] = &[
-+    "bextr.32", "bextr.64", "bzhi.32", "bzhi.64", "pdep.32", "pdep.64", "pext.32", "pext.64",
-+];
-+
-+const PURE_X86_AESNI: &[&str] = &[
-+    "aesdec",
-+    "aesdec.256",
-+    "aesdec.512",
-+    "aesdeclast",
-+    "aesdeclast.256",
-+    "aesdeclast.512",
-+    "aesenc",
-+    "aesenc.256",
-+    "aesenc.512",
-+    "aesenclast",
-+    "aesenclast.256",
-+    "aesenclast.512",
-+];
-+
-+const PURE_X86_SSE2_AVX2: &[&str] = &[
-+    "pavg.b", "pavg.w", "pmadd.wd", "pmulh.w", "pmulhu.w", "psad.bw", "psll.d", "psll.q", "psll.w",
-+    "psra.d", "psra.w", "psrl.d", "psrl.q", "psrl.w",
-+];
-+
-+const PURE_LLVM_FP_STEMS: &[&str] = &[
-+    "llvm.ceil",
-+    "llvm.copysign",
-+    "llvm.fabs",
-+    "llvm.floor",
-+    "llvm.fma",
-+    "llvm.maximum",
-+    "llvm.maxnum",
-+    "llvm.minimum",
-+    "llvm.minnum",
-+    "llvm.round",
-+    "llvm.roundeven",
-+    "llvm.sqrt",
-+    "llvm.trunc",
-+];
-+
-+const PURE_LLVM_FP_SUFFIXES: &[&str] = &["f32", "f64", "v1f64", "v2f32", "v2f64", "v4f32"];
-+
-+const PURE_AARCH64_V8_V16_V4_V2_I: &[&str] = &["v16i8", "v2i32", "v4i16", "v4i32", "v8i16", "v8i8"];
-+const PURE_AARCH64_SHIFT_I: &[&str] = &[
-+    "v16i8", "v1i64", "v2i32", "v2i64", "v4i16", "v4i32", "v8i16", "v8i8",
-+];
-+const PURE_AARCH64_VEC_ALL: &[&str] = &["v16i8", "v2i64", "v4i32", "v8i16"];
-+const PURE_AARCH64_NARROW_V: &[&str] = &["v2i32", "v4i16", "v8i8"];
-+const PURE_AARCH64_MULH_V: &[&str] = &["v2i32", "v4i16", "v4i32", "v8i16"];
-+
-+#[inline]
-+fn has_sorted(table: &[&str], key: &str) -> bool {
-+    table.binary_search(&key).is_ok()
-+}
-+
-+/// Whether a target operation can be speculated and reused solely by its inputs.
-+/// Match whole link names, including overloads. SIMD families include memory
-+/// accesses, and Blaze kernels can write through pointer arguments.
-+pub fn is_pure_target_intrinsic(name: &str) -> bool {
-+    if let Some(op) = name.strip_prefix("blaze.") {
-+        return has_sorted(PURE_BLAZE_INTRINSICS, op);
-+    }
-+    if let Some(op) = name.strip_prefix("llvm.aarch64.") {
-+        if has_sorted(PURE_AARCH64_EXACT, op) {
-+            return true;
-+        }
-+        let Some((stem, suffi
-```
-
-**File**: `crates/blaze-lir/src/simplify/aegraph.rs` (modified, +89/-11)
-```diff
-@@ -1481,7 +1481,10 @@ fn extra_triple(view: &View<'_>, at: usize) -> Option<(u32, u32, u32)> {
-     Some((a, b, c))
- }
- 
--fn is_pure_non_sret_call(view: &View<'_>, inst: usize) -> bool {
-+fn is_pure_call_or_intrinsic(view: &View<'_>, inst: usize) -> bool {
-+    if view.op(inst) == Op::TargetIntrinsic {
-+        return view.is_pure_target_intrinsic(inst);
-+    }
-     if view.op(inst) != Op::Call {
-         return false;
-     }
-@@ -1511,18 +1514,26 @@ fn pure_call_key(
-     inst: usize,
-     prefixes: &mut OrderSet<(u32, u32), FixedState, Alloc<'_>>,
- ) -> Option<GvnKey> {
--    // The caller has already established a pure, direct non-sret call.
-+    // Intrinsic IDs bind both name and signature. Keep the opcode in the key
-+    // so an intrinsic can never alias a direct call with the same numeric ID.
-     let ty = *view.tys.get(inst)?;
-     if Ty(ty) == Ty::NONE {
-         return None;
-     }
-+    let op = view.op(inst);
-     let at = u32_ix(*view.data.get(inst)?);
--    let (callee, sig, count) = extra_triple(view, at)?;
--    let args = view.extra.get(at + 3..at + 3 + u32_ix(count))?;
-+    let (callee, sig, count, start) = if op == Op::TargetIntrinsic {
-+        let (id, count) = extra_pair(view, at)?;
-+        (id, NONE, count, at + 2)
-+    } else {
-+        let (callee, sig, count) = extra_triple(view, at)?;
-+        (callee, sig, count, at + 3)
-+    };
-+    let args = view.extra.get(start..start.checked_add(u32_ix(count))?)?;
-     let mut prefix = NONE;
-     for &arg in args {
-         let arg_ty = Ty(*view.tys.get(u32_ix(arg))?);
--        if !arg_ty.is_scalar() || arg_ty.is_ptr() {
-+        if op == Op::Call && (!arg_ty.is_scalar() || arg_ty.is_ptr()) {
-             return None;
-         }
-         let class = *inst_class.get(u32_ix(arg))?;
-@@ -1535,7 +1546,7 @@ fn pure_call_key(
-         assert!(prefix != NONE, "aegraph call prefix index exhausted");
-     }
-     Some(GvnKey {
--        op: Op::Call.to_byte(),
-+        op: op.to_byte(),
-         cond: 0,
-         ty,
-         a: callee,
-@@ -1564,7 +1575,7 @@ fn compute_can_inherit_idom_mem<'a>(
-             let op = view.op(inst);
-             let flags = Flags(view.flags.get(inst).copied().unwrap_or(0));
-             let is_writer = match op {
--                Op::Call if is_pure_non_sret_call(view, inst) => false,
-+                Op::Call | Op::TargetIntrinsic if is_pure_call_or_intrinsic(view, inst) => false,
-                 Op::Load => flags.contains(Flags::VOLATILE),
-                 Op::Store
-                 | Op::Call
-@@ -1835,8 +1846,11 @@ pub fn aegraph_optimize<'a>(
+     let mut l: blaze_own::Box<Lower<'_, '_, F, A, Production>, A> = Lower::new(body, ck, facts, alloc);
++    let (bindings, specs) = facts.call_arguments();
++    l.set_call_bindings(bindings, specs)?;
++    l.check_nested_plans(true)?;
+     l.from_trait = facts.from_trait();
+     l.async_root = Some(body.root);
+     l.run()?;
+@@ -1242,7 +1249,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
                              }
-                             continue;
-                         }
--                        Op::Call if is_pure_non_sret_call(&view, inst) => {
--                            // Verified pure calls never clobber `mem_known`.
-+                        Op::Call | Op::TargetIntrinsic if is_pure_call_or_intrinsic(&view, inst) => {
-+                            // Register-only intrinsics are also safe to discard when unused.
-+                            if op == Op::TargetIntrinsic {
-+                                inst_kept[inst] = false;
-+                            }
-                             let key = pure_call_key(&view, &eg, &inst_class, inst, &mut prefixes);
-                             if let Some(prev) = key.and_then(|key| gvn.lookup(key)) {
-                                 let prev_cls = eg.find(prev);
-@@ -4185,8 +4199,7 @@ fn elaborate<'a>(
-                 || op.info().result == Res::None
-                 || op.info().flags.meanings_only(flags).0 != 0
-                 || match op {
--                    Op::Load => inst_kept.get(inst).copied().unwrap_or(true),
--                    Op::Call => inst_kept.get(inst).copied().unwrap_or(true),
-+                    Op::Load | Op::Call | Op::TargetIntrinsic => inst_kept.get(inst).copied().unwrap_or(true),
-                     Op::Udiv | Op::Sdiv | Op::Urem | Op::Srem => {
-                         !trap_free.get(inst).copied().unwrap_or(false)
-                     }
-@@ -4834,6 +4847,71 @@ mod tests {
-         verify::{verify, verify_in},
-     };
- 
-+    #[test]
-+    fn intrinsic_cse_preserves_identity_and_ordered_vector_operands() {
-+        let heap = blaze_own::testing::heap();
-+        let alloc = heap.alloc();
-+        let mut b: Builder<_, Full> = Builder::new_in(64, alloc);
-+        let ty = Ty::vector(crate::Scalar::I32, 4).unwrap();
-+        let p = Param::of(ty);
-+        let sig = b.sig(Conv::C, Variadic::No, &[p, p, p], &[p]);
-+        let h = b.intrinsic("llvm.aarch64.crypto.sha256h", sig);
-+        let h2 = b.intrinsic("llvm.aarch64.crypto.sha256h2", sig);
-+        b.set_signature(sig);
-+        let entry = b.create_block(BlockKind::Normal);
-+        b.begin(entry);
-+        let x = b.param(ty);
-+        let y = b.param(ty);
-+        let z = b.param(ty);
-+        let a = b.target_intrinsic(h, &[x, y, z]);
-+        let duplicate = b.target_intrinsic(h, &[x, y, z]);
-+        let other_arg = b.
+                             Some(Def::Fn(item)) => {
+                                 let Ok(sig) = facts.sig(item) else { return None };
+-                                let Ok(param_i) = u32::try_from(arg_i) else { return None };
++                                let Ok(param_i) = u32::try_from(self.call_explicit_slot(pe, arg_i)?) else { return None };
+                                 let in_slots = sig.input(param_i)?;
+                                 let Ok(in_ty) = self.sig_declared(sig, param_i, e) else { return None };
+                                 let binder = self.fn_sig_param_binder(sig, param_i, heads);
+@@ -1255,7 +1262,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                 }
+                 Expr::MethodCall { .. } => {
+                     if let Some(arg_i) = self.operand_index(operand) {
+-                        let Ok(param_i) = u32::try_from(arg_i.checked_add(1)?) else { return None };
++                        let slot = self.call_explicit_slot(pe, arg_i)?.checked_add(1)?;
++                        let Ok(param_i) = u32::try_from(slot) else { return None };
+                         let (item, _) = self.callee_of(pe)?;
+                         let Ok(sig) = facts.sig(item) else { return None };
+                         let in_slots = sig.input(param_i)?;
+@@ -1380,7 +1388,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                 }
+                 let Some(item) = self.call_item(pe, callee) else { continue };
+                 let Ok(sig) = facts.sig(item) else { continue };
+-                let Ok(in_ty) = self.sig_declared(sig, 0, e) else { continue };
++                let Ok(slot) = u32::try_from(self.call_explicit_slot(pe, 0)?) else { return None };
++                let Ok(in_ty) = self.sig_declared(sig, slot, e) else { continue };
+                 let Ok(PNode::Param(p)) = self.head_node(in_ty, e) else { continue };
+                 let Ok(out_ty) = self.sig_declared(sig, sig.inputs(), e) else { continue };
+                 let Ok(PNode::Adt(k, _)) = self.head_node(out_ty, e) else { continue };
+@@ -1463,8 +1472,9 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                         return None;
+                     };
+                     let sig = facts.sig(item).ok()?;
+-                    let param_i = arg_i.checked_add(usize::from(receiver.is_some()))?;
+-                    let input = to_u32(param_i);
++     
 ```
 
-**File**: `crates/blaze-lir/src/simplify/bce_hoist.rs` (modified, +71/-1)
+**File**: `crates/blaze-borrow/src/lower/mod.rs` (modified, +575/-48)
 ```diff
-@@ -1579,7 +1579,7 @@ fn find_version_plan<A: Allocator + Copy>(
-         bb.cmp(&ba).then_with(|| ha.cmp(&hb))
-     });
+@@ -886,6 +886,12 @@ pub enum Plant {
  
--    for &cand_idx in order.iter() {
-+    'candidates: for &cand_idx in order.iter() {
-         let Some(outer) = counted.get(cand_idx) else {
-             continue;
-         };
-@@ -1782,6 +1782,7 @@ fn find_version_plan<A: Allocator + Copy>(
-         for &bb in &outer.loop_blocks {
-             let term = view.terminator(Block(bb));
-             let folded = folded_checks.get(&term).copied();
-+            let mut remaining_trap = false;
-             each(view, term, |item| {
-                 if let Item::Edge(edge) = item {
-                     if at(&outer.in_loop, to_idx(edge.block)) {
-@@ -1793,9 +1794,17 @@ fn find_version_plan<A: Allocator + Copy>(
-                     });
-                     if !is_folded_trap {
-                         set_at(&mut fast_reaches_outside, to_idx(edge.block), true);
-+                        if is_panic_sink_block(view, edge.block, &outer.in_loop) {
-+                            remaining_trap = true;
-+                        }
-                     }
-                 }
-             });
-+            // A surviving panic branch still blocks vectorization. Inspect actual fast
-+            // edges so unsupported conditions and checks past max_checks count too.
-+            if remaining_trap {
-+                continue 'candidates;
-+            }
-         }
- 
-         let mut slow_only_sinks = filled(blocks, false, &alloc);
-@@ -2576,6 +2585,67 @@ mod tests {
-         }
-     }
- 
-+    #[test]
-+    fn versioning_requires_every_trap_branch_to_be_eliminated() {
-+        // Both checks share a sink. Eliminating the first edge must not hide the second.
-+        for (pred, varying_len, budget, versioned) in [
-+            (Some(IntCond::Ult), true, 2, false),
-+            (Some(IntCond::Ne), false, 2, false),
-+            (None, false, 2, false),
-+            (Some(IntCond::Ult), false, 1, false),
-+            (Some(IntCond::Ult), false, 2, true),
-+        ] {
-+            let mut b = Builder::<TestHeap, Full>::new_in(64, TestHeap);
-+            let sig = b.sig(
-+                Conv::C, Variadic::No,
-+                &[Param::of(Ty::I64), Param::of(Ty::I64), Param::of(Ty::I64)], &[],
-+            );
-+            b.set_signature(sig);
-+            let [entry, header, first, second, latch, trap, exit] = [(); 7].map(|_| b.create_block(BlockKind::Normal));
-+            b.begin(entry);
-+            let n = b.param(Ty::I64);
-+            let a = b.param(Ty::I64);
-+            let b_len = b.param(Ty::I64);
-+            let zero = b.iconst(Ty::I64, 0);
-+            let one = b.iconst(Ty::I64, 1);
-+            b.jump((header, &[zero]));
-+            b.begin(header);
-+            let i = b.param(Ty::I64);
-+            let stay = b.icmp(IntCond::Ult, i, n);
-+            b.br(Flags::NONE, stay, (first, &[]), (exit, &[]));
-+            b.begin(first);
-+            let ok_a = b.icmp(IntCond::Ult, i, a);
-+            b.br(Flags::NONE, ok_a, (second, &[]), (trap, &[]));
-+            b.begin(second);
-+            if let Some(cond) = pred {
-+                let len = if varying_len { b.binary(Op::Xor, Flags::NONE, b_len, i) } else { b_len };
-+                let ok_b = b.icmp(cond, i, len);
-+                b.br(Flags::NONE, ok_b, (latch, &[]), (trap, &[]));
-+            } else {
-+                b.switch(i, (latch, &[]), &[(2, (trap, &[]))]);
-+            }
-+            b.begin(latch);
-+            let next = b.binary(Op::Add, Flags::NONE, i, one);
-+            b.jump((header, &[next]));
-+            b.begin(trap);
-+            b.trap(42);
-+            b.begin(exit);
-+            b.ret(&[]);
-+            let orig = b.finish_checked().unwrap();
-+            let opts = BceHoistOpts { max_checks: budget, ..BceHoistOpts::default_opt() };
-+            let out = hoist_loop_bounds_checks(orig.view(), opts, TestHeap).unwrap();
-+            verify::verify_in(out.func.view(), TestHeap).unwrap();
-+            assert_eq!(out.stats.loops_versioned, u32::from(versioned));
-+            assert_eq!(out.stats.checks_hoisted, if versioned { 2 } else { 0 });
-+            for (n, a, len) in [(0, 0, 0), (4, 4, 4), (4, 3, 4), (4, 4, 3)] {
-+                let args = [Val::Int(n), Val::Int(a), Val::Int(len)];
-+                let expected = eval::run_in(orig.view(), &args, 1000, TestHeap).unwrap();
-+                let actual = eval::run_in(out.func.view(), &args, 1000, TestHeap).unwrap();
-+                assert_eq!(actual, expected);
-+            }
-+        }
+ /// Extra language-trait identities provided alongside `blaze_typeck::borrow_air::Facts`.
+ pub trait LowerFacts: Facts {
++    /// Body-wide metadata shared by the owner and separately lowered bodies.
++    /// Closure callers must supply the same metadata validated by the owner.
++    fn call_arguments(&self) -> (&[blaze_typeck::CallArgBinding], &[blaze_typeck::CallArgSpec]) {
++        (&[], &[])
 +    }
 +
-     #[test]
-     fn bounded_i32_index_in_i64_loop_keeps_guard_operands_same_width() {
-         let mut b = Builder::<TestHeap, Full>::new_in(64, TestHeap);
-```
-
-**File**: `crates/blaze-lir/src/simplify/licm.rs` (modified, +53/-6)
-```diff
-@@ -486,10 +486,10 @@ pub fn hoist_loop_invariants<A: Allocator + Copy>(
-                     continue;
-                 }
-                 let op = view.op(inst);
--                let pure_call = is_value_only_pure_call(&view, inst);
--                if !pure_call
--                    && (op == Op::Param || !inst_flags_zero(&view, inst) || !LoopPass::Licm.is_pure(op))
--                {
-+                // Intrinsic purity depends on the declaration, unlike opcode-only loop transforms.
-+                let pure = LoopPass::Licm.is_pure(op)
-+                    || (op == Op::TargetIntrinsic && view.is_pure_target_intrinsic(inst));
-+                if !is_value_only_pure_call(&view, inst) && (!pure || !inst_flags_zero(&view, inst)) {
-                     continue;
-                 }
-                 // Step 2 already hoisted expensive 3-4-chunk 64-bit `IconstWide` constants out of
-@@ -508,8 +508,7 @@ pub fn hoist_loop_invariants<A: Allocator + Copy>(
-                     continue;
-                 }
-                 let mut all_ok = true;
--                // "Are all operands invariant": `LoopPass::Licm.is_pure` admits no terminator, so
--                // `inst` has no edge args.
-+                // Check every operand, including the full argument list of calls and intrinsics.
-                 for_each_operand_use(&view, inst, |v| {
-                     let vi = u32_ix(v);
-                     let def_b = get_u32(&inst_block, vi).unwrap_or(NONE);
-@@ -600,6 +599,54 @@ mod tests {
-         verify,
-     };
- 
-+    #[test]
-+    fn licm_hoists_only_invariant_pure_intrinsics() {
-+        let mut b = Builder::<TestHeap, Full>::new_in(64, TestHeap);
-+        let word = Param::of(Ty::I64);
-+        let sig = b.sig(Conv::C, Variadic::No, &[word, word], &[word]);
-+        b.set_signature(sig);
-+        let crc = b.intrinsic("llvm.x86.sse42.crc32.64.64", sig);
-+        let timer_sig = b.sig(Conv::C, Variadic::No, &[], &[word]);
-+        let timer = b.intrinsic("llvm.x86.rdtsc", timer_sig);
-+        let entry = b.create_block(BlockKind::Normal);
-+        let header = b.create_block(BlockKind::Normal);
-+        let exit = b.create_block(BlockKind::Normal);
-+
-+        b.begin(entry);
-+        let seed = b.param(Ty::I64);
-+        let limit = b.param(Ty::I64);
-+        let zero = b.iconst(Ty::I64, 0);
-+        let one = b.iconst(Ty::I64, 1);
-+        b.jump((header, &[zero]));
-+
-+        b.begin(header);
-+        let i = b.param(Ty::I64);
-+        let fixed = b.target_intrinsic(crc, &[seed, limit]);
-+        let varying = b.target_intrinsic(crc, &[fixed, i]);
-+        let ticks = b.target_intrinsic(timer, &[]);
-+        let result = b.binary(Op::Xor, Flags::NONE, varying, ticks);
-+        let next = b.binary(Op::Add, Flags::NONE, i, one);
-+        let again = b.icmp(IntCond::Ult, next, limit);
-+        b.br(Flags::NONE, again, (header, &[next]), (exit, &[result]));
-+
-+        b.begin(exit);
-+        let out = b.param(Ty::I64);
-+        b.ret(&[out]);
-+        let func = b.finish_checked().expect("intrinsic loop");
-+        let (hoisted, count) = hoist_loop_invariants(func.view(), TestHeap).expect("LICM");
-+        let view = hoisted.view();
-+        verify::verify_in(view, TestHeap).expect("valid hoisted loop");
-+        assert_eq!(count, 1);
-+        let occurrences = |block, id| {
-+            view.block(block)
-+                .filter(|&inst| view.op(inst) == Op::TargetIntrinsic && view.operands(inst).intrinsic() == id)
-+                .count()
-+        };
-+        assert_eq!(occurrences(entry, crc), 1);
-+        assert_eq!(occurrences(header, crc), 1);
-+        assert_eq!(occurrences(header, timer), 1);
-+    }
-+
-     #[test]
-     fn licm_hoists_uitofp_out_of_loop() {
-         let alloc = TestHeap;
-```
-
-**File**: `crates/blaze-lir/src/simplify/memssa.rs` (modified, +201/-69)
-```diff
-@@ -266,7 +266,19 @@ fn access_bytes(ty: Ty, ptr_bits: u32) -> Option<i64> {
- }
- 
- #[inline]
--fn scalar_int_bytes(ty: Ty) -> Option<i64> {
-+fn piece_int_ty(ty: Ty) -> Ty {
-+    if ty == Ty::F32 {
-+        Ty::I32
-+    } else if ty == Ty::F64 {
-+        Ty::I64
-+    } else {
-+        ty
-+    }
+     /// `core::convert::From`, when known (carries the coherent reflexive blanket
+     /// `impl<T> From<T> for T`).
+     fn from_trait(&self) -> Option<ItemKey> {
+@@ -910,11 +916,58 @@ pub fn lower_planted<A: Allocator + Copy, F: LowerFacts>(
+     facts: &F,
+     plant: Plant,
+     alloc: A,
++) -> Result<Lowered<A>, Refusal> {
++    let (bindings, specs) = facts.call_arguments();
++    lower_body(body, ck, facts, plant, bindings, specs, alloc)
 +}
 +
-+#[inline]
-+fn scalar_piece_bytes(ty: Ty) -> Option<i64> {
-+    let ty = piece_int_ty(ty);
-     if ty == Ty::I8 {
-         Some(1)
-     } else if ty == Ty::I16 {
-@@ -422,7 +434,11 @@ fn param_speculatively_loadable(
- }
- 
- #[inline]
--fn op_may_trap_or_diverge(op: Op) -> bool {
-+fn op_may_trap_or_diverge(view: &View<'_>, inst: usize) -> bool {
-+    let op = view.op(inst);
-+    if op == Op::TargetIntrinsic {
-+        return !view.is_pure_target_intrinsic(inst);
++/// Lower with the successful source-to-parameter plans from type checking.
++/// Call and argument IDs must refer to this body, including after erasure.
++pub fn lower_with_bindings<A: Allocator + Copy, F: LowerFacts>(
++    body: &BodyView<'_>,
++    ck: &Checked<'_>,
++    facts: &F,
++    bindings: &[blaze_typeck::CallArgBinding],
++    alloc: A,
++) -> Result<Lowered<A>, Refusal> {
++    lower_body(body, ck, facts, Plant::None, bindings, &[], alloc)
++}
++
++/// Lower with the source argument metadata supplied to type checking. BodyView
++/// and Checked omit labels, so callers with named arguments must pass the specs
++/// alongside the plans, using expression IDs from the same projected body.
++pub fn lower_with_arg_specs<A: Allocator + Copy, F: LowerFacts>(
++    body: &BodyView<'_>,
++    ck: &Checked<'_>,
++    facts: &F,
++    bindings: &[blaze_typeck::CallArgBinding],
++    specs: &[blaze_typeck::CallArgSpec],
++    alloc: A,
++) -> Result<Lowered<A>, Refusal> {
++    if specs.is_empty() {
++        if let Some(binding) = bindings.iter().find(|binding| !binding.plan.source_order.is_empty()) {
++            return Err(Refusal { form: Form::Malformed, range: range_of(body, binding.call) });
++        }
 +    }
-     matches!(
-         op,
-         Op::Udiv
-@@ -437,7 +453,6 @@ fn op_may_trap_or_diverge(op: Op) -> bool {
-             | Op::TailCallIndirect
-             | Op::Asm
-             | Op::AsmBr
--            | Op::TargetIntrinsic
-             | Op::Suspend
-             | Op::Trap
-             | Op::Unreachable
-@@ -1362,14 +1377,14 @@ enum LoadRewrite {
-     ForwardVal(u32),
-     /// Replace `Load` with uniform constant integer `value` of type `ty` (`Iconst` / `IconstWide`).
-     ConstInt { ty: Ty, value: u128 },
--    /// Little-endian narrow scalar-int load extracted from an enclosing wider scalar-int store.
-+    /// Extract scalar bits from a covering store, including equal-width reinterpretations.
-     NarrowFromWide {
-         store_val: u32,
-         store_ty: Ty,
-         load_ty: Ty,
-         shift_bits: u32,
-     },
--    /// Little-endian wide scalar-int load assembled from disjoint covering narrower stores.
-+    /// Little-endian scalar load assembled from disjoint covering narrower stores.
-     WideFromPieces {
-         load_ty: Ty,
-         pieces: [Piece; 8],
-@@ -1469,24 +1484,23 @@ fn piece_byte_mask(byte_off: u8, byte_width: u8) -> Option<u8> {
- }
- 
- #[inline]
--fn rewrite_inst_count(rw: LoadRewrite) -> usize {
-+fn rewrite_inst_count(view: &View<'_>, rw: LoadRewrite) -> usize {
-     match rw {
-         LoadRewrite::ForwardVal(_) => 0,
-         LoadRewrite::Keep | LoadRewrite::ConstInt { .. } => 1,
--        LoadRewrite::NarrowFromWide { shift_bits, .. } => {
--            if shift_bits == 0 {
--                1
--            } else {
--                3
--            }
-+        LoadRewrite::NarrowFromWide { store_ty, load_ty, shift_bits, .. } => {
-+            usize::from(store_ty.is_float())
-+                + 2 * usize::from(shift_bits != 0)
-+                + usize::from(piece_int_ty(store_ty) != piece_int_ty(load_ty))
-+                + usize::from(load_ty.is_float())
-         }
--        LoadRewrite::WideFromPieces { count, .. } => {
-+        LoadRewrite::WideFromPieces { load_ty, pieces, count } => {
-             let k = usize::from(count);
--            if k <= 1 {
--                1
--            } else {
--                1usize.saturating_add(4usize.saturating_mul(k.saturating_sub(1)))
--            }
-+            let casts = pieces.iter().take(k)
-+                .filter(|p| Ty(at_u16(view.tys, to_idx(p.val))).is_float())
-+                .count();
-+            // One initial zext, then zext + shift constant + shl + or for each later piece.
-+            1 + 4 * k.saturating_sub(1) + casts + usize::from(load_ty.is_float())
-         }
++    lower_body(body, ck, facts, Plant::None, bindings, specs, alloc)
++}
++
++fn lower_body<A: Allocator + Copy, F: LowerFacts>(
++    body: &BodyView<'_>,
++    ck: &Checked<'_>,
++    facts: &F,
++    plant: Plant,
++    bindings: &[blaze_typeck::CallArgBinding],
++    specs: &[blaze_typeck::CallArgSpec],
++    alloc: A,
+ ) -> Result<Lowered<A>, Refusal> {
+     if body.coroutine.is_some() {
+         return Err(Refusal { form: Form::Coroutine, range: range_of(body, body.root) });
+     }
+     let mut l: blaze_own::Box<Lower<'_, '_, F, A, one_call::Production>, A> = Lower::new(body, ck, facts, alloc);
++    l.set_call_bindings(bindings, specs)?;
++    let (shared, shared_specs) = facts.call_arguments();
++    l.check_nested_plans(core::ptr::eq(shared, bindings) && shared_specs == specs)?;
+     l.from_trait = facts.from_trait();
+     l.plant = plant;
+     l.run()?;
+@@ -1127,6 +1180,7 @@ enum OriginLive {
+ #[derive(Clone, Copy, Debug)]
+ struct Target {
+     head: Option<Block>,
++    outer_locals: usize,
+     exit: Block,
+     dest: Option<Local>,
+     scopes: u32,
+@@ -1653,6 +1707,25 @@ impl<A: Allocator> PayloadCoverage<A> {
      }
  }
-@@ -1750,7 +1764,7 @@ struct LoopModSummary {
-     /// `TailCallIndirect`) executes in the loop. Under Tree Borrows (PLDI '25), protected
-     /// non-escaping `NOALIAS` parameters survive opaque calls.
-     opaque_call: bool,
--    /// `true` if a hard opaque memory barrier (`Atomic*`, `Fence`, `Asm`, `TargetIntrinsic`,
-+    /// `true` if a hard opaque memory barrier (`Atomic*`, `Fence`, `Asm`, impure `TargetIntrinsic`,
-     /// `MaskedStore`, `Scatter`, `Suspend`, or volatile write) executes in the loop.
-     hard_opaque_heap: bool,
- }
-@@ -1861,6 +1875,7 @@ fn scan_loop_modifications<A: Allocator + Copy>(
-                     summary.mod_heap = true;
-                     summary.opaque_call = true;
-                 }
-+                Op::TargetIntrinsic if view.is_pure_target_intrinsic(inst) => {}
-                 Op::AtomicLoad
-                 | Op::AtomicStore
-                 | Op::AtomicRmw
-@@ -2601,44 +2616,50 @@ fn forward_loads_memssa<A: Allocator + Copy>(
-                     // `WideFromPieces` forwarding on proven non-escaping stack slots.
-                     // Blaze LIR targets (aarch64, x86-64, wasm32/64) are little-endian.
-                     let mut subword_matched = false;
--                    if matches!(partition, Partition::NonEscapingSlot(_))
--                        && let Some(load_bytes) = scalar_int_bytes(load_ty)
-+                    if let Some(load_bytes) = scalar_piece_bytes(load_ty)
-+                        .filter(|_| matches!(partition, Partition::NonEscapingSlot(_)))
-                     {
--                        // Case 2a: Narrow scalar-int load completely inside a
+ 
++#[derive(Clone, Copy)]
++enum EnvTransfer {
++    Value,
++    Field(Proj),
++    Borrow(Origin),
++    CallResult,
++}
++
++/// An erased callable may own its environment even when invocation only reads it.
++#[derive(Clone)]
++struct CallableEnv<A: Allocator> {
++    path: Vec<Proj, A>,
++    origin: Origin,
++    invoke: blaze_typeck::ClosureKind,
++    non_copy: bool,
++}
++
++type CallableState<A> = BTreeMap<u32, Vec<CallableEnv<A>, A>, A>;
++
+ /// One body's lowering. `R` is the call rule (rule 78, D156: one_call.rs); a lowering named
+ /// without it is production's ([`one_call::Production`]).
+ struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_call::Production> {
+@@ -1672,6 +1745,10 @@ struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_
+     npos_memo: ScratchVec<core::cell::Cell<u32>, A>,
+     /// Relative slot starts and lengths of aggregate children, shared by all projections.
+     child_slots: BTreeMap<PTy, ScratchVec<(u32, u32), A>, A>,
++    /// The portable FnPtr stores only the signature. Keep the erased environment
++    /// per relative projection, outside the signature slots and the PTy Copy cache.
++    callable_envs: CallableState<A>,
++    incoming_envs: BTreeMap<Block, CallableState<A>, A>,
+     /// Original field tags shared by all residual patterns of the same union.
+     union_tags: BTreeMap<PTy, BTreeMap<PTy, u32, A>, A>,
+     closure_counts: core::cell::RefCell<BTreeMap<usize, Option<u32>, A>>,
+@@ -1727,6 +1804,7 @@ struct Lower<'b, 'c, F: Facts, A: Allocator + Copy, R: one_call::CallRule = one_
+     held_marks: ScratchVec<u32, A>,
+     targets: BTreeMap<ExprId, Target, A>,
+     two_phase: ScratchVec<Loan, A>,
++    call_bindings: &'b [blaze_typeck::Cal
 ```
 
-**File**: `crates/blaze-lir/src/simplify/unroll.rs` (modified, +54/-19)
+**File**: `crates/blaze-borrow/src/lower/one_call.rs` (modified, +23/-3)
 ```diff
-@@ -86,6 +86,17 @@ impl ScalarReduction {
-     fn is_single_acc(self) -> bool {
-         matches!(self.kind, RedKind::StrictFadd | RedKind::Serial)
-     }
-+
-+    /// The unrolled loop and its reduction block receive the same accumulator layout.
-+    fn emit_params<A: Allocator>(self, func: &mut Func<A>) -> [u32; UNROLL_FACTOR] {
-+        let mut lanes = [push_raw_inst(func, Op::Param, Flags::NONE, self.ty, 0); UNROLL_FACTOR];
-+        if !self.is_single_acc() {
-+            for lane in lanes.iter_mut().skip(1) {
-+                *lane = push_raw_inst(func, Op::Param, Flags::NONE, self.ty, 0);
-+            }
-+        }
-+        lanes
-+    }
- }
- 
+@@ -29,7 +29,7 @@ use crate::lower::{At, Facts, Form, Lower, MOST_POSITIONS, PInfo, Refusal, TyD,
  #[derive(Clone, Copy)]
-@@ -949,20 +960,9 @@ pub fn unroll_scalar_loops<A: Allocator + Copy>(
-             } else {
-                 push_raw_inst(&mut func, Op::Param, Flags::NONE, plan.iv_ty, 0)
-             };
--            let mut acc_params = blaze_own::LinearGuard::new(
--                with alloc = wave_alloc { blaze_own::cap::Vec::with_capacity(plan.reductions.len()) },
--                move |v: blaze_own::cap::Vec<[u32; UNROLL_FACTOR]>| with alloc = wave_alloc { v.free() },
--            );
-+            let mut acc_params = Vec::with_capacity_in(plan.reductions.len(), alloc);
-             for red in &plan.reductions {
--                let a0 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                if red.is_single_acc() {
--                    with alloc = wave_alloc { acc_params.push([a0, a0, a0, a0]) };
--                } else {
--                    let a1 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    let a2 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    let a3 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    with alloc = wave_alloc { acc_params.push([a0, a1, a2, a3]) };
--                }
-+                acc_params.push(red.emit_params(&mut func));
+ pub(crate) struct CallSite<'s> {
+     pub(crate) e: ExprId,
+-    /// The value arguments, in input order (a method's receiver first).
++    /// The value arguments in source order, receiver first and implicit capabilities last.
+     pub(crate) vs: &'s [Val],
+     /// The arguments that are places.
+     pub(crate) ins: &'s [Place],
+@@ -150,6 +150,7 @@ pub(crate) struct CallOneScratch<'b, A: Allocator> {
+     one: Params<A>,
+     laid: BTreeSet<u32, A>,
+     inputs: ScratchVec<Typed<'b>, A>,
++    supplied_inputs: ScratchVec<Typed<'b>, A>,
+     clauses: ScratchVec<ClauseIn<'b>, A>,
+     subjects: ScratchVec<u32, A>,
+     clause_index: ScratchVec<(u32, usize), A>,
+@@ -176,6 +177,7 @@ impl<'b, A: Allocator + Copy> CallOneScratch<'b, A> {
+             one: Params::new_in(alloc),
+             laid: BTreeSet::new_in(alloc),
+             inputs: ScratchVec::new_in(alloc),
++            supplied_inputs: ScratchVec::new_in(alloc),
+             clauses: ScratchVec::new_in(alloc),
+             subjects: ScratchVec::new_in(alloc),
+             clause_index: ScratchVec::new_in(alloc),
+@@ -200,6 +202,7 @@ impl<'b, A: Allocator + Copy> CallOneScratch<'b, A> {
+         self.one.clear();
+         self.laid.clear();
+         self.inputs.clear();
++        self.supplied_inputs.clear();
+         self.clauses.clear();
+         self.subjects.clear();
+         self.clause_index.clear();
+@@ -1975,8 +1978,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+                 }
              }
- 
-             let mut u_next_accs = blaze_own::LinearGuard::new(
-@@ -1243,15 +1243,14 @@ pub fn unroll_scalar_loops<A: Allocator + Copy>(
-                 with alloc = wave_alloc { blaze_own::cap::Vec::with_capacity(plan.reductions.len()) },
-                 move |v: blaze_own::cap::Vec<u32>| with alloc = wave_alloc { v.free() },
-             );
--            for red in &plan.reductions {
-+            // Reuse the loop's lane table. Every Param must precede the first combine.
-+            for (red, row) in plan.reductions.iter().zip(acc_params.iter_mut()) {
-+                *row = red.emit_params(&mut func);
+         }
+-        let sig = Sig { item, params, inputs: &sc.inputs, output, clauses: &sc.clauses };
+-
+         // The caller's regions the rule may name: `'static`, its own lifetimes, the `ρ_P` of
+         // each type parameter its values hold. Made now, as the old paths make them when met.
+         let owner = self.body.owner;
+@@ -1986,6 +1987,25 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+         let use_filtered = reify.is_none() && !c_variadic
+             && sc.args.len() > sc.inputs.len()
+             && self.strip_legacy_const_args(e, g, &heads, &sc.args, &sc.inputs, &mut sc.filtered_args)?;
++        // Keep operands and their synthetic autoref IDs in evaluation order. Select the
++        // corresponding formal columns *after* splitting the full signature, so a default
++        // contributes no caller place and cannot shift a later input or the result.
++        let supplied = sc.args.len();
++        let formal = sc.inputs.len();
++        let inputs = if reify.is_none() && !c_variadic && supplied <= formal
++            && matches!(self.expr(e)?, blaze_typeck::Expr::Call { .. } | blaze_typeck::Expr::MethodCall { .. })
++            && self.validate_call_slots(e, supplied, formal)?
++        {
++            for source in 0..supplied {
++                let slot = self.call_param_slot(e, source, supplied, formal)?;
++                let Some(&input) = sc.inputs.get(slot) else { return self.refuse(Form::Malformed, e) };
++                sc.supplied_inputs.push(input);
 +            }
-+            for (red, &[d0, d1, d2, d3]) in plan.reductions.iter().zip(acc_params.iter()) {
-                 if red.is_single_acc() {
--                    let d0 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
-                     with alloc = wave_alloc { reduced_vals.push(d0) };
-                 } else {
--                    let d0 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    let d1 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    let d2 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
--                    let d3 = push_raw_inst(&mut func, Op::Param, Flags::NONE, red.ty, 0);
-                     let c01 = push_bin(&mut func, red.op, Flags::NONE, red.ty, d0, d1);
-                     let c23 = push_bin(&mut func, red.op, Flags::NONE, red.ty, d2, d3);
-                     with alloc = wave_alloc { reduced_vals.push(push_bin(&mut func, red.op, Flags::NONE, red.ty, c01, c23)) };
-@@ -2249,6 +2248,42 @@ mod tests {
-         func::{Conv, SlotKind},
-     };
- 
-+    #[test]
-+    fn scalar_unroll_emits_all_reduction_params_before_combining_lanes() {
-+        let mut b = Builder::<TestHeap, Full>::new_in(64, TestHeap);
-+        let sig = b.sig(Conv::C, Variadic::No, &[Param::of(Ty::I64)], &[Param::of(Ty::I64)]);
-+        b.set_signature(sig);
-+        let [entry, body, exit] = [(); 3].map(|_| b.create_block(BlockKind::Normal));
-+        b.begin(entry);
-+        let n = b.param(Ty::I64);
-+        let zero = b.iconst(Ty::I64, 0);
-+        let one = b.iconst(Ty::I64, 1);
-+        b.jump((body, &[zero, zero, one]));
-+        b.begin(body);
-+        let i = b.param(Ty::I64);
-+        let sum = b.param(Ty::I64);
-+        let bits = b.param(Ty::I64);
-+        let square = b.binary(Op::Mul, Flags::NONE, i, i);
-+        let sum_next = b.binary(Op::Add, Flags::NONE, sum, square);
-+        let bits_next = b.binary(Op::Xor, Flags::NONE, bits, i);
-+        let next = b.binary(Op::Add, Flags::NONE, i, one);
-+        let keep = b.icmp(IntCond::Ult, next, n);
-+        b.br(Flags::NONE, keep, (body, &[next, sum_next, bits_next]), (exit, &[sum_next, bits_next]));
-+        b.begin(exit);
-+        let total = b.param(Ty::I64);
-+        let mask = b.param(Ty::I64);
-+        let result = b.binary(Op::Sub, Flags::NONE, total, mask);
-+        b.ret(&[result]);
-+        let func = 
++            &sc.supplied_inputs[..]
++        } else {
++            &sc.inputs[..]
++        };
++        let sig = Sig { item, params, inputs, output, clauses: &sc.clauses };
+         if !self.in_nested && self.sig_alias_outlives.is_none() {
+             let collected = self.collect_sig_alias_outlives(head_tys, own.regions().col, own.params().outlives(), e)?;
+             self.sig_alias_outlives = Some(collected);
 ```
 
-**File**: `crates/blaze-mem/src/host.rs` (modified, +111/-25)
+**File**: `crates/blaze-borrow/src/lower/tests/adversarial_soundness_tests.rs` (modified, +57/-0)
 ```diff
-@@ -1,16 +1,12 @@
- //! What the host's memory offers, as one plain value: the process's huge-page choice
--//! (`BLAZE_HUGE_PAGES`) and the three Linux settings blaze-mem used to read itself (the
--//! overcommit mode, the transparent huge page setting and the 2 MiB hugetlb pool's size).
-+//! (`BLAZE_HUGE_PAGES`) and Linux's overcommit mode, transparent huge page policy and
-+//! 2 MiB hugetlb pool size.
- //!
--//! blaze-mem sits below the effect layer, so it reads none of them: blaze-core reads them once
--//! at boot (the variable from the environment it is given, the files through its `Dir`), parses
--//! the TEXT with the functions here, and passes the [`HostMemory`] in
--//! ([`huge::chosen_in`](crate::huge::chosen_in) at the program's start; every later
--//! [`Region::reserve_huge`](crate::Region::reserve_huge) takes the choice made then). Until
--//! every caller does, the old entry points ([`huge::chosen`](crate::huge::chosen)) read them
--//! themselves and call the new ones.
--//!
--//! No `std` here: plain values and text parsers only.
-+//! A caller with both THP settings can use [`ThpSetting::from_settings`] at boot
-+//! and pass [`HostMemory`] to [`huge::chosen_in`](crate::huge::chosen_in).
-+//! [`huge::chosen`](crate::huge::chosen) reads `enabled` through the OS layer and
-+//! picks up `defrag` in [`ThpSetting::parse`]. Each later
-+//! [`Region::reserve_huge`](crate::Region::reserve_huge) takes the choice made then.
+@@ -56,6 +56,63 @@ pub(super) struct AdvFacts {
  
- /// Which pages a region that asks for huge pages is made of, as the process chose it
- /// (`BLAZE_HUGE_PAGES`; huge.rs's table says what each costs).
-@@ -77,35 +73,79 @@ impl Overcommit {
-     }
- }
+ impl crate::lower::LowerFacts for AdvFacts {}
  
--/// Linux's transparent huge page setting (`/sys/kernel/mm/transparent_hugepage/enabled`).
-+/// Linux's transparent huge page policy for advised mappings.
- #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
- pub enum ThpSetting {
--    /// `[always]`.
-+    /// `[always]` with no direct compaction on advised faults.
-     Always,
--    /// `[madvise]`: huge pages where a region is advised `MADV_HUGEPAGE`, as ours are.
-+    /// `[madvise]` with no direct compaction on advised faults.
-     Madvise,
-     /// `[never]`.
-     Never,
-+    /// Enabled, but the defrag policy may stall faults for synchronous compaction.
-+    DefragBlocked,
-     /// No setting: not Linux, a kernel without transparent huge pages, or a file not read.
-     Missing,
- }
- 
-+/// A sysfs mode list marks exactly one complete token with brackets.
-+fn active_mode(text: &str) -> Option<&str> {
-+    let mut active = None;
-+    for token in text.split_ascii_whitespace() {
-+        if token.contains('[') || token.contains(']') {
-+            let mode = token.strip_prefix('[')?.strip_suffix(']')?;
-+            if active.is_some() || mode.is_empty() || mode.contains('[') || mode.contains(']') {
-+                return None;
-+            }
-+            active = Some(mode);
-+        }
-+    }
-+    active
-+}
++#[test]
++fn callable_coercion_keeps_capture_loans_and_exclusive_ownership() -> Result<(), crate::lower::Refusal> {
++    let mut fx = Fx::new();
++    let key = fx.strukt("Token", 0, &[]);
++    let token = fx.adt(key, &[]);
++    let unit = fx.unit();
++    let owner = fx.func("owner", 0, &[token, token], unit, Default::default());
++    fx.finish();
++    let mut decls = Decls::new();
++    decls.func(owner, FnHead { lifetimes: 0, late: &[], outlives: &[], inputs: &[token, token], output: unit, slots: &[] });
 +
-+#[cfg(target_os = "linux")]
-+fn read_defrag(buffer: &mut [u8]) -> Option<&str> {
-+    use blaze_sys::posix::io::{OpenFlags, open, read};
-+
-+    let path = blaze_sys::Path::new(c"/sys/kernel/mm/transparent_hugepage/defrag");
-+    let file = open(path, OpenFlags::READ | OpenFlags::CLOSE_ON_EXEC, 0).ok()?;
-+    let len = read(file.fd(), buffer).ok()?;
-+    if len == buffer.len() {
-+        return None;
-+    }
-+    core::str::from_utf8(&buffer[..len]).ok()
-+}
-+
- impl ThpSetting {
--    /// The setting the file's `text` marks with brackets (`always [madvise] never`); `None`
--    /// when it marks none of the three.
-+    /// Capture the host policy when the OS reader supplies `transparent_hugepage/enabled`.
-     pub fn parse(text: &str) -> Option<ThpSetting> {
--        if text.contains("[never]") {
--            Some(ThpSetting::Never)
--        } else if text.contains("[madvise]") {
--            Some(ThpSetting::Madvise)
--        } else if text.contains("[always]") {
--            Some(ThpSetting::Always)
-+        #[cfg(target_os = "linux")]
-+        {
-+            Self::from_settings(text, read_defrag(&mut [0; 128]))
-+        }
-+        #[cfg(not(target_os = "linux"))]
-+        {
-+            Self::from_settings(text, None)
-+        }
-+    }
-+
-+    /// Decide from the two sysfs files. Even `defer+madvise` compacts synchronously
-+    /// for advised mappings. An unreadable or unfamiliar policy cannot rule out a stall.
-+    pub fn from_settings(enabled: &str, defrag: Option<&str>) -> Option<ThpSetting> {
-+        let setting = match active_mode(enabled)? {
-+            "always" => Self::Always,
-+            "madvise" => Self::Madvise,
-+            "never" => return Some(Self::Never),
-+            _ => return None,
++    // let c = || { &mut x; }; x = y; c; c;
++    // The signature has no regions. Only the environment can keep x borrowed.
++    for (mode, owned) in [(None, false), (Some(Mutbl::Not), false), (Some(Mutbl::Mut), false), (Some(Mutbl::Not), true)] {
++        let mut b = Bb::new();
++        let x = b.param_mut("x");
++        let y = b.param("y");
++        let body = if let Some(m) = mode {
++            let place = b.local(x);
++            let borrow = b.borrow(m, place);
++            let stmt = b.semi(borrow);
++            b.block(&[stmt], None)
++        } else {
++            b.tuple(&[])
 +        };
-+        if matches!(defrag.and_then(active_mode), Some("never" | "defer")) {
-+            Some(setting)
-         } else {
--            None
-+            Some(Self::DefragBlocked)
-         }
-     }
++        let closure = if owned { b.move_closure(&[], body) } else { b.closure(&[], body) };
++        let c = b.bind("c");
++        let init = b.let_(c, None, closure);
++        let lhs = b.local(x);
++        let rhs = b.local(y);
++        let write = b.assign_expr(lhs, rhs);
++        let set = b.semi(write);
++        let first = b.local(c);
++        let read = b.semi(first);
++        let second = b.local(c);
++        let reuse = b.semi(second);
++        let root = b.block(&[init, set, read, reuse], None);
++        let view = b.view(owner, root);
++        let mut ck = checked(&fx, &view);
++        // Fx's callable contracts are typeck-private. Supply the committed
++        // adjustment and its result types, retaining typeck's real captures.
++        let ptr = crate::must_some(ck.closures.column::<2>().first().copied(), "closure signature");
++        assert!(ck.adjusts.is_empty());
++        ck.adjusts.push((closure, blaze_typeck::AdjustKind::ClosureFnPointer, ptr));
++        *crate::must_some(ck.pat_ty.get_mut(c.ix()), "pattern") = ptr;
++        *crate::must_some(ck.local_ty.get_mut(c.ix()), "binding") = ptr;
++        for expr in [first, second] {
++            *crate::must_some(ck.expr_ty.get_mut(expr.ix()), "read") = ptr;
++        }
++        let run = super::region_fixture::lower(&fx, &view, &mut ck, &AdvFacts::default(), &decls, Plant::None)?;
++        assert_eq!(run.lines.iter().any(|s| s.starts_with("borrow Invalidated")), mode.is_some() && !owned, "{:?}", run.lines);
++        assert_eq!(run.lines.iter().any(|s| s.contains("UseOfMoved")), owned || mode == Some(Mutbl::Mut), "{:?}", run.lines);
++        assert!(mode.is_some() || run.lines.is_empty(), "{:?}", run.lines);
++    }
++    Ok(())
++}
++
+ impl Facts for AdvFacts {
+     fn regions(&self) -> &dyn crate::lower::RegionFacts {
+         &crate::lower::NoRegions
+```
+
+**File**: `crates/blaze-borrow/src/lower/tests/callable_index_tests.rs` (modified, +211/-0)
+```diff
+@@ -268,3 +268,214 @@ fn nested_wildcard_mentions_distinguish_deep_places_dereferences_and_cycles() {
+     assert_eq!(crate::must_err(lower.is_uncaptured_place_no_deref(cycle), "cyclic place").form, Form::Bound);
+     assert_eq!(crate::must_err(lower.is_place_expr(cycle), "cyclic expression").form, Form::Bound);
+ }
++
++#[test]
++fn omitted_parameters_keep_the_supplied_reference_in_its_formal_slot() {
++    use blaze_own::{DropWith, cap};
++    use blaze_typeck::{ArgBindingPlan, ArgSlotMapping, BlazeEdition, CallArgBinding, CallArgSpec, Name};
++
++    let mut fx = Fx::new();
++    let byte = fx.u8();
++    let r = fx.r(Mutbl::Not, byte);
++    // Model the supplied arguments in the checked body and the full signature
++    // in the head, with a scalar default before or after the reference.
++    let id = fx.func("id", 0, &[r], r, Default::default());
++    let owner = fx.func("caller", 0, &[r], r, Default::default());
++    fx.finish();
++    let mut b = Bb::new();
++    b.blaze_edition(Some(BlazeEdition::Blaze2026_11));
++    let x = b.param("x");
++    let head = b.path(&["id"]);
++    let expr = b.local(x);
++    let call = b.call(head, &[expr]);
++    let body = b.view(owner, call);
++    let mut ck = checked(&fx, &body);
++    let heap = alloc();
++    for (inputs, named) in [([r, byte], false), ([byte, r], true)] {
++        let mut decls = Decls::new();
++        decls.func(owner, FnHead { lifetimes: 1, late: &[0], outlives: &[], inputs: &[r], output: r, slots: &[P0, P0] });
++        decls.func(id, FnHead { lifetimes: 1, late: &[0], outlives: &[], inputs: &inputs, output: r, slots: &[P0, P0] });
++        let regions = decls.lay(fx.t.view(), &mut ck.types);
++        let facts = WithRegions { base: &AdvFacts::default(), regions: &regions };
++        let specs = [CallArgSpec { expr, label: Some(Name::of("value")), span_start: None }];
++        // Even a label that could be positional requires typeck's binding plan.
++        assert!(matches!(
++            crate::lower::lower_with_arg_specs(&body, &ck, &facts, &[], &specs, heap),
++            Err(Refusal { form: Form::Malformed, range }) if body.expr_ranges.get(call.ix()) == Some(&range)
++        ));
++        let result = if named {
++            let slot = ArgSlotMapping { source_index: 0, param_index: 1, expr, labeled: true };
++            let mut binding = CallArgBinding { call, plan: ArgBindingPlan {
++                source_order: crate::must_ok(with alloc = heap { cap::Vec::try_from_slice(&[slot]) }, "source"),
++                param_to_source: crate::must_ok(with alloc = heap { cap::Vec::try_from_slice(&[usize::MAX, 0]) }, "inverse"),
++            } };
++            let lower = |binding: &CallArgBinding, args: &[CallArgSpec]| crate::lower::lower_with_arg_specs(
++                &body, &ck, &facts, core::slice::from_ref(binding), args, heap,
++            );
++            let result = lower(&binding, &specs);
++            let positional = [CallArgSpec { expr, label: None, span_start: None }];
++            let stale = [CallArgSpec { expr: head, label: Some(Name::of("value")), span_start: None }];
++            for args in [&positional, &stale] {
++                assert!(matches!(lower(&binding, args), Err(Refusal { form: Form::Malformed, .. })));
++            }
++            // The inverse still agrees, but a first positional argument cannot skip slot zero.
++            *crate::must_some(binding.plan.source_order.as_mut_slice().first_mut(), "slot") =
++                ArgSlotMapping { labeled: false, ..slot };
++            assert!(matches!(lower(&binding, &positional), Err(Refusal { form: Form::Malformed, .. })));
++            *crate::must_some(binding.plan.source_order.as_mut_slice().first_mut(), "slot") =
++                ArgSlotMapping { param_index: 2, ..slot };
++            assert!(matches!(lower(&binding, &specs), Err(Refusal { form: Form::Malformed, .. })));
++            binding.drop_with(heap);
++            result
++        } else {
++            crate::lower::lower(&body, &ck, &facts, heap)
++        };
++        let lowered = crate::must_ok(result, "call with one supplied input");
++        assert_eq!(lowered.stats.calls_by_signature, 1);
++        let record = crate::must_ok(blaze_flow::record::check(&lowered.flow, heap), "reference result");
++        assert!(record.borrows.is_empty());
++    }
++}
++
++#[test]
++fn callable_copy_depends_on_the_current_projected_value() -> Result<(), Refusal> {
++    use Case::{Deref, Escape, Field, Indirect, Invoke, Join, Overwrite, Packed, Projected, Returned};
++    #[derive(Clone, Copy, Debug)]
++    enum Case {
++        Field(u32),
++        Projected(u32),
++        Indirect,
++        Overwrite,
++        Deref(Mutbl),
++        Returned,
++        Escape,
++        Packed,
++        Invoke,
++        Join,
++    }
++    let mut fx = Fx::new();
++    let key = fx.strukt("Token", 0, &[]);
++    let token = fx.adt(key, &[]);
++    let unit = fx.unit();
++    let sig = fx.list(&[unit]);
++    let ptr = fx.ty(PNode::FnPtr(sig, FnPtrHeader::RUST));
++    let identit
+```
+
+**File**: `crates/blaze-consteval/src/arith.rs` (modified, +67/-11)
+```diff
+@@ -4,6 +4,7 @@
  
--    /// Whether Linux makes transparent huge pages for a region advised `MADV_HUGEPAGE`.
-+    /// Whether Linux offers THP w
+ use core::cmp::Ordering;
+ 
++use blaze_ty::{PtrBytes, TargetLayout};
+ use blaze_typeck::{BinOp, FloatTy, IntTy, PNode, UintTy};
+ 
+ use crate::error::{Op as Arith, Refusal};
+@@ -17,9 +18,14 @@ pub(crate) fn integer_overflow(reason: Refusal<'static>) -> impl FnOnce(core::nu
+ 
+ /// Bits, signedness of an integer type (`bool` and `char` as unsigned 8 and 32).
+ pub fn int_info(n: PNode) -> Option<(u32, bool)> {
++    int_info_for_layout(n, TargetLayout::new(PtrBytes::B8))
++}
++
++/// Integer width and signedness on the compilation target.
++pub fn int_info_for_layout(n: PNode, layout: TargetLayout) -> Option<(u32, bool)> {
+     let info = match n {
+-        PNode::Int(i) => (int_bits(i), true),
+-        PNode::Uint(u) => (uint_bits(u), false),
++        PNode::Int(i) => (int_bits(i, layout), true),
++        PNode::Uint(u) => (uint_bits(u, layout), false),
+         PNode::Bool => (8, false),
+         PNode::Char => (32, false),
+         PNode::Float(_) | PNode::Str | PNode::Never | PNode::Tuple(_) | PNode::Record(..)
+@@ -35,23 +41,25 @@ pub fn int_info(n: PNode) -> Option<(u32, bool)> {
+     (info.0 <= 128).then_some(info)
+ }
+ 
+-pub(crate) fn int_bits(i: IntTy) -> u32 {
++fn int_bits(i: IntTy, layout: TargetLayout) -> u32 {
+     match i {
+         IntTy::I8 => 8,
+         IntTy::I16 => 16,
+         IntTy::I32 => 32,
+-        IntTy::I64 | IntTy::Isize => 64,
++        IntTy::I64 => 64,
++        IntTy::Isize => layout.ptr_bits(),
+         IntTy::I128 => 128,
+         IntTy::Bits(w) => u32::from(w.get()),
+     }
+ }
+ 
+-fn uint_bits(u: UintTy) -> u32 {
++fn uint_bits(u: UintTy, layout: TargetLayout) -> u32 {
+     match u {
+         UintTy::U8 => 8,
+         UintTy::U16 => 16,
+         UintTy::U32 => 32,
+-        UintTy::U64 | UintTy::Usize => 64,
++        UintTy::U64 => 64,
++        UintTy::Usize => layout.ptr_bits(),
+         UintTy::U128 => 128,
+         UintTy::Bits(w) => u32::from(w.get()),
+     }
+@@ -246,8 +254,13 @@ pub fn float_binop(op: BinOp, ty: FloatTy, a: u128, b: u128) -> Result<u128, Ref
+ /// and an integer to a raw pointer (as through `usize`). `bits` is the value of type `from`; the result
+ /// is of type `to`. A pointer, reference or enum source is the caller's (it is no number).
+ pub fn num_cast(from: PNode, to: PNode, bits: u128) -> Result<u128, Refusal<'static>> {
++    num_cast_for_layout(from, to, bits, TargetLayout::new(PtrBytes::B8))
++}
++
++/// Cast scalar bits using the target width for both word integers and raw pointers.
++pub fn num_cast_for_layout(from: PNode, to: PNode, value: u128, layout: TargetLayout) -> Result<u128, Refusal<'static>> {
+     let malformed = |what: &'static str| Refusal::Malformed { what };
+-    let a = bits;
++    let a = value;
+     if from != to && (to == PNode::Bool || (to == PNode::Char && from != PNode::Uint(UintTy::U8))) {
+         return Err(malformed("an invalid cast to bool or char"));
+     }
+@@ -262,22 +275,65 @@ pub fn num_cast(from: PNode, to: PNode, bits: u128) -> Result<u128, Refusal<'sta
+         if let PNode::Float(tf) = to {
+             return Ok(Format::of(ff).convert(Format::of(tf), a));
+         }
+-        let (width, signed) = int_info(to).ok_or(malformed("a float cast to this type"))?;
++        let (width, signed) = int_info_for_layout(to, layout).ok_or(malformed("a float cast to this type"))?;
+         return Ok(Format::of(ff).to_int(a, width, signed));
+     }
+     if matches!(from, PNode::Bool | PNode::Char) && matches!(to, PNode::Float(_) | PNode::Ptr(..)) {
+         return Err(malformed("a bool or char cast to a float or pointer"));
+     }
+-    let (width, signed) = int_info(from).ok_or(malformed("a cast from this type"))?;
++    let (width, signed) = int_info_for_layout(from, layout).ok_or(malformed("a cast from this type"))?;
+     let wide = if signed { u128::from_ne_bytes(sext(a, width).to_ne_bytes()) } else { mask(a, width) };
+     if let PNode::Float(tf) = to {
+         let negative = signed && wide >> 127 != 0;
+         let magnitude = if negative { wide.wrapping_neg() } else { wide };
+         return Ok(Format::of(tf).from_int(negative, magnitude));
+     }
+     if matches!(to, PNode::Ptr(..)) {
+-        return Ok(mask(wide, 64));
++        return Ok(mask(wide, layout.ptr_bits()));
+     }
+-    let (target, _) = int_info(to).ok_or(malformed("a cast to this type"))?;
++    let (target, _) = int_info_for_layout(to, layout).ok_or(malformed("a cast to this type"))?;
+     Ok(mask(wide, target))
+ }
++
++#[cfg(test)]
++mod tests {
++    use blaze_ty::{PtrBytes, TargetLayout};
++    use blaze_typeck::{FloatTy, IntTy, Mutbl, PNode, PTy, UintTy};
++
++    use super::{int_info, int_info_for_layout, num_cast, num_cast_for_layout};
++
++    const SIGNED: PNode = PNode::Int(IntTy::Isize);
++    const UNSIGNED: PNode = PNode::Uint(UintTy::Usize);
++
++    #[test]
++    fn word_widths_follow_the_target() {
++        for (width, bits) in [(PtrBytes::B4, 32), (PtrBytes::B8, 64)] {
++            let layout = TargetLayout::new(width);
++            assert_eq!(int_info_f
+```
+
+**File**: `crates/blaze-consteval/src/comptime_types.rs` (modified, +272/-0)
+```diff
+@@ -24,9 +24,116 @@ use crate::{host_count, host_index};
+ use blaze_hash::cap::{Entry, Map};
+ use blaze_ids::Hasher;
+ use blaze_own::{Alloc, DropWith, LinearGuard};
++use blaze_ty::{ComptimeArg, ComptimeValue, IntTy, LinearConstExpr, TargetLayout, Ty, UintTy};
++use blaze_typeck::ItemKey;
+ 
+ use crate::record::RecordKey;
+ 
++/// Both parameter spellings share this identity within a type arena and parameter scope.
++/// Keep aggregate contents and full type keys intact beyond the scalar ABI.
++#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
++pub enum UnifiedComptimeArg<'a> {
++    Type(Ty),
++    Value(ComptimeValue),
++    /// Canonical bytes of a string, byte sequence or struct in declaration order,
++    /// without padding, host addresses or uninitialized bytes.
++    Bytes { ty: Ty, bytes: &'a [u8] },
++    TypeKey(TypeKey),
++    /// A normalized array length with parameters still to substitute.
++    Linear(&'a LinearConstExpr<'a>),
++}
++
++impl From<ComptimeArg> for UnifiedComptimeArg<'_> {
++    fn from(arg: ComptimeArg) -> Self {
++        match arg {
++            ComptimeArg::Type(ty) => Self::Type(ty),
++            ComptimeArg::Value(value) => Self::Value(value),
++        }
++    }
++}
++
++impl<'a> UnifiedComptimeArg<'a> {
++    /// AIR type handles must be resolved by their owning arena. AIR integers are signed i128.
++    pub fn from_air(arg: ComptimeArgVal<'a>, resolve: impl FnOnce(ComptimeType) -> Option<Ty>) -> Option<Self> {
++        Some(match arg {
++            ComptimeArgVal::Type(handle) => Self::Type(resolve(handle)?),
++            ComptimeArgVal::Int(n) => Self::Value(ComptimeValue {
++                ty: Ty::int(IntTy::I128),
++                bits: u128::from_le_bytes(n.to_le_bytes()),
++            }),
++            ComptimeArgVal::Bool(b) => Self::Value(ComptimeValue { ty: Ty::BOOL, bits: u128::from(b) }),
++            ComptimeArgVal::Str(s) => Self::Bytes { ty: Ty::STR, bytes: s.as_bytes() },
++        })
++    }
++
++    /// Project only arguments represented losslessly by the type checker's scalar API.
++    pub fn to_comptime_arg(self) -> Option<ComptimeArg> {
++        match self {
++            Self::Type(ty) => Some(ComptimeArg::Type(ty)),
++            Self::Value(value) => Some(ComptimeArg::Value(value)),
++            Self::Bytes { .. } | Self::TypeKey(_) | Self::Linear(_) => None,
++        }
++    }
++
++    /// Cancellation can turn a symbolic length into an ordinary usize argument.
++    pub fn array_len(expr: &'a LinearConstExpr<'a>, layout: TargetLayout) -> Result<Self, ConstExprError> {
++        if expr.terms().is_empty() {
++            Self::eval_array_len(expr, &[], layout)
++        } else {
++            Ok(Self::Linear(expr))
++        }
++    }
++
++    /// LinearConstExpr represents an algebraic sum. Check the concrete target usize
++    /// bound after substitution, before converting the result to an unsigned value.
++    pub fn eval_array_len(
++        expr: &LinearConstExpr<'_>,
++        bindings: &[i128],
++        layout: TargetLayout,
++    ) -> Result<Self, ConstExprError> {
++        let n = eval_normalized_const_expr(expr, bindings)?;
++        if !layout.domain_fits_uint(n, n, UintTy::Usize) {
++            return Err(ConstExprError::OutOfRange { value: n, layout });
++        }
++        Ok(Self::Value(ComptimeValue { ty: Ty::uint(UintTy::Usize), bits: n.unsigned_abs() }))
++    }
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum ConstExprError {
++    MissingBinding { param: u32 },
++    Overflow,
++    OutOfRange { value: i128, layout: TargetLayout },
++}
++
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum UnifiedEvalError {
++    Ineligible { callee: ItemKey },
++    UnsupportedArgument { index: usize },
++    Length(ConstExprError),
++    Alloc(blaze_own::AllocFailure),
++    Evaluation(ComptimeTypeError),
++}
++
++/// Substitute bindings indexed by parameter number into the canonical sum built by
++/// [`LinearConstExpr::add`], [`LinearConstExpr::sub`] and [`LinearConstExpr::scale`].
++pub fn eval_normalized_const_expr(expr: &LinearConstExpr<'_>, bindings: &[i128]) -> Result<i128, ConstExprError> {
++    let mut sum = expr.offset();
++    for term in expr.terms() {
++        let &value = bindings.get(host_index(term.param))
++            .ok_or(ConstExprError::MissingBinding { param: term.param })?;
++        let product = term.coeff.checked_mul(value).ok_or(ConstExprError::Overflow)?;
++        sum = sum.checked_add(product).ok_or(ConstExprError::Overflow)?;
++    }
++    Ok(sum)
++}
++
++/// Use the interpreter's edition, effect and capability checks for a function with a body.
++pub fn is_comptime_evaluator(world: &impl crate::ConstWorld, caller: ItemKey, callee: ItemKey) -> bool {
++    crate::call_kind(world, caller, callee) == crate::FnKind::Const
++        && world.const_unstable_denied(caller, callee).is_none()
++}
++
+ /// Domain separator for [`comptime_type_record_key`].
+ pub const COMPTIME_TYPE_RECORD_DOMAIN: &str = "blaze-consteval comptime-type 1";
+ 
+@@ -537,6 +644,51 @@ impl ComptimeTypeEvalu
+```
+
+**File**: `crates/blaze-consteval/src/const_requires.rs` (modified, +18/-4)
+```diff
+@@ -9,7 +9,7 @@ pub use blaze_typeck::const_requires::BuiltinRequiresOp as BuiltinPredicate;
+ use blaze_typeck::const_requires::{BuiltinRequiresEvaluator, BuiltinRequiresRegistry, MAX_CONTRACT_VARS};
+ use blaze_typeck::{ExprId, ItemKey};
+ 
+-use crate::{ConstWorld, FnKind, call_kind};
++use crate::{ConstWorld, PtrBytes, TargetLayout};
+ 
+ /// A resolved function with one parameter per binding, in binding order.
+ /// The caller provides scratch storage and the target for this evaluation.
+@@ -20,6 +20,22 @@ pub struct RequiresPredicate<'a> {
+     pub arch: blaze_build::layout::LayoutArch,
+ }
+ 
++impl RequiresPredicate<'_> {
++    /// Unsupported predicate widths have no target layout.
++    pub fn target_layout(&self) -> Option<TargetLayout> {
++        PtrBytes::from_bytes(self.ptr_bytes).map(TargetLayout::new)
++    }
++
++    /// Select a pointer width without changing the target architecture.
++    pub fn with_target_layout(mut self, layout: TargetLayout) -> Self {
++        self.ptr_bytes = match layout.ptr_bytes {
++            PtrBytes::B4 => 4,
++            PtrBytes::B8 => 8,
++        };
++        self
++    }
++}
++
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum RegistrationError {
+     Conflict,
+@@ -70,9 +86,7 @@ impl<W: ConstWorld> RequiresConstEvaluator for ConstevalRequiresEvaluator<'_, W>
+ 
+         let callee = ItemKey(callee_key);
+         if let Some(rule) = self.world.requires_predicate(callee, ExprId(pred_expr)) {
+-            if call_kind(self.world, callee, rule.item) != FnKind::Const
+-                || self.world.const_unstable_denied(callee, rule.item).is_some()
+-            {
++            if !crate::comptime_types::is_comptime_evaluator(self.world, callee, rule.item) {
+                 return RuntimeFallback;
+             }
+             return match crate::machine::eval_predicate(self.world, rule, args) {
 ```
 
 ---
 
-### Incident Patch 2: `3d083b33` (2026-12-16)
-**Commit Message**: fix(cli,typeck): pin toolchain pointer targets across GC, heal broken warm-toolchain roots, and fix FactCache dyn_compat supertrait read replay (#3785)
+### Incident Patch 2: `e7412426` (2026-12-17)
+**Commit Message**: fix(build,borrow): H581 static bug-hunt and failure-class dejank (#4470)
 
-**File**: `crates/blaze-cli/src/engine_check.rs` (modified, +40/-3)
+**File**: `crates/blaze-borrow/src/inst.rs` (modified, +10/-12)
 ```diff
-@@ -904,10 +904,47 @@ pub(crate) fn warm_toolchain(
-         let Edge { root, opts, mut shown, err, frame, lazy_sdk, unsafe_policy, .. } = edge;
-         configure_warm_toolchain_shown(&mut shown);
-         let mut check_opts = opts();
--        check_opts.fresh = fresh;
--        let checked = check_live(cx, fs, host, rng, Some(args), net, root, check_opts, unsafe_policy, &mut shown, phases, out, err, None, Some(&lazy_sdk), None, None, crate::store::StoreTeardown::Drop)?;
-+        let toolchain = check_opts.toolchain;
-+        let place = check_opts.place;
-+        let opened = crate::store::open_for_command(
-+            cx, fs, host, rng, place.home_root(), place.max_store_bytes, root, place.checkout, phases.clock(), err, heap,
-+        )?;
-+        phases.mark_cx(cx, "store open", frame);
-+        // A certified probe only renews the toolchain lease. Even --fresh must
-+        // repair a broken index before the save unions it with newly made keys.
-+        let rebuild = match crate::sysroot_stream::prepare_warm_toolchain(&opened.lent, toolchain, target, cx, err, heap) {
-+            Ok(rebuild) => rebuild,
-+            Err(error) => {
-+                drop(opened.lent);
-+                opened.home.release_session_lease(cx);
-+                return Err(error);
-+            }
-+        };
-+        check_opts.fresh = fresh || rebuild;
-+        let mut reused = Some(opened);
-+        let checked = match check_live(
-+            cx, fs, host, rng, Some(args), net, root, check_opts, unsafe_policy, &mut shown, phases, out, err,
-+            None, Some(&lazy_sdk), None, Some(&mut reused), crate::store::StoreTeardown::Drop,
-+        ) {
-+            Ok(checked) => checked,
-+            Err(error) => {
-+                if let Some(opened) = reused {
-+                    drop(opened.lent);
-+                    opened.home.release_session_lease(cx);
-+                }
-+                return Err(error);
-+            }
-+        };
-+        let opened = reused.ok_or(CliError::Text { what: "warm-toolchain check did not return its committed store" })?;
-+        let verified = if checked.status == Status::OK {
-+            crate::sysroot_stream::verify_warm_toolchain(&opened.lent, toolchain, target, heap)
-+        } else {
-+            Ok(())
-+        };
-+        crate::store::after_answer_printed(cx, opened.lent, &opened.home, false, phases.clock(), err)?;
-+        verified?;
-         crate::check_cancelled()?;
--        let tc_hex = blaze_toolchain::PINNED.hex();
-+        let tc_hex = toolchain.hex();
-         let line = format_warm_toolchain_line(
-             &tc_hex.as_str()[..16],
-             target.as_str(),
-```
-
-**File**: `crates/blaze-cli/src/gc.rs` (modified, +7/-0)
-```diff
-@@ -666,6 +666,7 @@ pub(crate) fn run_with_probe(
-         }
-         let mut retries = 0;
-         let mut totals = Sliced::default();
-+        let mut register_targets = true;
-         // Open the store ONCE: on a compaction conflict (`slice.aborted`), `Plain` refreshes its
-         // manifest in-place and maps only delta segments from the concurrent writer so all
-         // existing segment `mmap`s and `ReachCache` survive across conflict retries.
-@@ -689,6 +690,11 @@ pub(crate) fn run_with_probe(
-         while summary.slices < GC_SLICES_MOST {
-             crate::check_cancelled()?;
-             refresh_sessions();
-+            if register_targets {
-+                crate::store::roots::register_toolchain_targets(&lent)
-+                    .map_err(|why| CliError::Store(StoreFailure::Root(why)))?;
-+                register_targets = false;
-+            }
-             let par = crate::store::CxPar::new(cx);
-             let ran = if opts.background {
-                 lent.compact_par(1, &par)
-@@ -702,6 +708,7 @@ pub(crate) fn run_with_probe(
-                     break;
-                 }
-                 retries += 1;
-+                register_targets = true;
-                 // `Plain` already adopted the newer manifest and mapped delta segments in-place;
-                 // re-probe any newly discovered same-boot leases and retry compaction directly.
-                 let _ = lent.reclaim_dead_leases(pid_check);
-```
-
-**File**: `crates/blaze-cli/src/store/roots.rs` (modified, +194/-14)
-```diff
-@@ -344,8 +344,9 @@ pub(crate) fn collect_code_keys_with_targets<D: Driver, A: core::alloc::Allocato
-         out.push(key);
-         match lent.pointed(ReservedTag::Code.tag(), &key) {
-             Ok(Some(target)) => out.push(target),
--            // Direct content key (`ReservedTag::Code`) or already-evicted entry: no target to add.
--            Err(LentError::PointerTag { .. } | LentError::TargetGone { .. }) | Ok(None) => {}
-+            // Direct records have no edge. A pointer whose target is gone must fail publication.
-+            Err(LentError::PointerTag { key: direct }) if direct == key => {}
-+            Ok(None) => {}
-             Err(why) => return Err(why),
+@@ -377,11 +377,7 @@ impl<T, const N: usize, A: Allocator + Copy> SmallBuf<T, N, A> {
+     #[inline]
+     pub(crate) fn truncate(&mut self, len: usize) {
+         match self {
+-            Self::Inline { buf, .. } => {
+-                while buf.len() > len {
+-                    let _ = buf.pop();
+-                }
+-            }
++            Self::Inline { buf, .. } => buf.truncate(len),
+             Self::Heap(v) => v.truncate(len),
          }
      }
-@@ -407,6 +408,107 @@ pub(crate) const TOOLCHAIN_LIFE_NS: u64 = 2 * ROOT_LIFE_NS;
- /// that makes toolchain code adds one, so the root stays one record of at most this many keys.
- pub(crate) const TOOLCHAIN_INDEXES_FOLD: usize = 64;
+@@ -392,9 +388,7 @@ impl<T, const N: usize, A: Allocator + Copy> SmallBuf<T, N, A> {
+         let alloc = *alloc;
+         let cap = N.saturating_mul(2).max(buf.len().saturating_add(extra));
+         let mut v = ScratchVec::with_capacity_in(cap, alloc);
+-        while !buf.is_empty() {
+-            v.push(buf.remove_shift(0));
+-        }
++        v.extend(core::mem::replace(buf, FixedVec::new()));
+         *self = Self::Heap(v);
+     }
  
-+/// One decoder for the root and its indexes. Missing records are distinct
-+/// from malformed records so only the former can trigger a rebuild.
-+pub(crate) fn toolchain_keys<D: Driver>(
-+    lent: &Lent<D, StoreAlloc>,
-+    root: RootName,
-+    key: CasKey,
-+    reach: TagReach,
-+) -> Result<Option<&[[u8; 32]]>, RootError> {
-+    let class = Toolchain::WHAT;
-+    let Some(record) = lent.get(&key).map_err(|why| RootError::Store { class, root, why })? else {
-+        return Ok(None);
-+    };
-+    let (keys, tail) = record.bytes.as_chunks::<32>();
-+    if reach_of(record.tag) != reach || !tail.is_empty() {
-+        return Err(RootError::NotIndexed { class, root, key, tag: record.tag });
-+    }
-+    Ok(Some(keys))
-+}
-+
-+/// Only pointers require a newest-first probe. Ordinary leaves use the
-+/// indexed lookup, including for records outside the local namespace.
-+fn toolchain_target<D: Driver>(
-+    lent: &Lent<D, StoreAlloc>,
-+    root: RootName,
-+    key: CasKey,
-+) -> Result<Option<CasKey>, RootError> {
-+    let class = Toolchain::WHAT;
-+    let missing = RootError::MissingIndexRecord { class, root, key };
-+    match lent.tag_of(&key) {
-+        Ok(Some(_)) => Ok(None),
-+        Ok(None) => Err(missing),
-+        Err(LentError::PointerTag { .. }) => lent.pointed(ReservedTag::Code.tag(), &key)
-+            .map_err(|why| RootError::Store { class, root, why })?
-+            .map(Some).ok_or(missing),
-+        Err(why) => Err(RootError::Store { class, root, why }),
-+    }
-+}
-+
-+/// A pointer is mutable across roots. Register its current target with every
-+/// live toolchain that names it before GC can evict the writer's own root.
-+/// Use the sorted index slices in place, retaining only the missing targets.
-+/// Already-missing leaves or dangling pointers from pre-fix roots are skipped
-+/// here so GC still preserves every remaining live target; `warm-toolchain` and
-+/// `sysroot` detect and repair broken roots loudly.
-+pub(crate) fn register_toolchain_targets<D: Driver>(lent: &Lent<D, StoreAlloc>) -> Result<(), RootError> {
-+    for (name, base, expires) in lent.roots_expiring() {
-+        let Some(id) = name.strip_prefix("tool.") else { continue };
-+        let Ok(id) = blaze_hex::decode_lower_array::<32>(id.as_bytes()) else { continue };
-+        let root = RootName::toolchain(ToolchainId(id));
-+        if expires <= lent.wall_ns() {
-+            continue;
-+        }
-+        let store = |why| RootError::Store { class: Toolchain::WHAT, root, why };
-+        let Some(root_indexes) = toolchain_keys(lent, root, base, TagReach::Indexes)? else {
-+            continue;
-+        };
-+        let mut indexes = std::vec::Vec::new_in(*lent.alloc());
-+        let mut lists = std::vec::Vec::new_in(*lent.alloc());
-+        for &raw in root_indexes {
-+            let index = CasKey(blaze_ids::ContentId(raw));
-+            indexes.push(index);
-+            let Some(keys) = toolchain_keys(lent, root, index, TagReach::IndexKeys)? else {
-+                continue;
-+            };
-+            lists.push(keys);
-+        }
-+        let mut targets = std::vec::Vec::new_in(*lent.alloc());
-+        for list in &lists {
-+            for &raw in *list {
-+                let key = CasKey(blaze_ids::ContentId(raw));
-+                let target = match toolchain_target(lent, root, key) {
-+                    Ok(Some(target)) => target,
-+                    Ok(None) => continue,
-+                    Err(RootError::MissingIndexRecord { .. })
-+                    | Err(RootError::Store { why: LentError::TargetGone { .. }, .. }) => continue,
-+                    Err(why) => return Err(why),
-+                };
-+                if !lists.iter().any(|keys| keys.binary_search(&target.0.0).is_ok()) {
-+                    targets.push(target);
-+                }
+@@ -491,7 +485,7 @@ impl<A: Allocator + Copy> EnvPools<A> {
+ 
+ /// The most environments one call makes (rule 18; deeply chained iterator adaptors and
+ /// Reth node-builder trait stacks open many nested impl/supertrait environments).
+-pub const MOST_ENVS: usize = 65536;
++pub const MOST_ENVS: usize = 256usize.saturating_mul(256);
+ 
+ #[inline]
+ fn range_of(start: u32, len: u32) -> Option<core::ops::Range<usize>> {
+@@ -511,9 +505,13 @@ fn pool_end(start: u32, len: u32) -> Option<usize> {
+ /// Each environment's slice is sorted by (binder, variable). Dense binders also
+ /// store variable i at i, so the common case needs just one probe.
+ fn late_origin(late: &[(u32, u32, Origin)], binder: u32, var: u32) -> Option<Origin> {
+-    if let Some(&(b, v, o)) = late.get(usize::try_from(var).ok()?) {
+-        if (b, v) == (binder, var) {
+-            return Some(o);
++    // A sparse variable is a u32 key even on a 16-bit target. Only the
++    // optional dense probe needs to represent it as a slice index.
++    if let Ok(index) = usize::try_from(var) {
++        if let Some(&(b, v, o)) = late.get(index) {
++            if (b, v) == (binder, var) {
++                return Some(o);
 +            }
-+        }
-+        targets.sort_unstable();
-+        targets.dedup();
-+        let life = expires.saturating_sub(lent.wall_ns());
-+        if !targets.is_empty() && life > 0 {
-+            let mut added = std::vec::Vec::new_in(*lent.alloc());
-+           
-```
-
-**File**: `crates/blaze-cli/src/sysroot_stream.rs` (modified, +175/-97)
-```diff
-@@ -30,7 +30,7 @@ use blaze_core::chan;
- use blaze_ids::ContentId;
- use blaze_ids::extent::ExtentId;
- use blaze_keyed::exec::RecordRef;
--use blaze_keyed::kind::{ReservedTag, Tag, TagReach, reach_of};
-+use blaze_keyed::kind::{ReservedTag, Tag, TagReach};
- use blaze_keyed::store::StoreError;
- use blaze_own::{Alloc, Heap, SharedAlloc, Vec as OwnVec};
- use blaze_remote::store_bundle::{
-@@ -61,7 +61,7 @@ use crate::CliError;
- use crate::engine_check::global;
- use crate::graph::TargetTriple;
- use crate::store::plain_place::StoreAlloc;
--use crate::store::roots::{RootError, RootName, keep_toolchain};
-+use crate::store::roots::{RootError, RootName, keep_toolchain, toolchain_keys};
- use crate::store::{HomeRoot, open_for_command};
- 
- /// Default public R2 base URL serving `sysroot/<pin>/sysroot-<target>.bzex01` bundles.
-@@ -167,7 +167,6 @@ pub enum SysrootError {
-     EmptyBundle,
-     WalkStore { root: RootName, why: LentError },
-     WalkMissing { root: RootName, key: CasKey },
--    WalkNotIndexed { root: RootName, key: CasKey },
-     GlobalShard(&'static str),
-     RemoteShard(blaze_fetch::shard_cas::RemoteShardError),
-     ReadExtent(blaze_cas::plain::ExtentError),
-@@ -212,12 +211,6 @@ impl fmt::Display for SysrootError {
-                 root.as_str(),
-                 blaze_hex::Hex(&key.0.0)
-             ),
--            Self::WalkNotIndexed { root, key } => write!(
--                f,
--                "sysroot root `{}` points at non-index record {}",
--                root.as_str(),
--                blaze_hex::Hex(&key.0.0)
--            ),
-             Self::GlobalShard(what) => write!(f, "sysroot global shard: {what}"),
-             Self::RemoteShard(why) => write!(f, "signed shard CAS: {why:?}"),
-             Self::ReadExtent(why) => write!(f, "reading sysroot shard extent: {why}"),
-@@ -443,11 +436,15 @@ fn local_segment_cached_keys<D: Driver>(
-         .ok_or(SysrootError::GlobalShard("malformed segment receipt"))?;
-     for key in &cas_keys {
-         if lent.tag_of(key).map_err(read_error)?.is_none() {
--            return Err(SysrootError::WalkMissing { root, key: *key });
-+            return Ok(None);
          }
      }
-     for (ptr_key, tgt_key) in &pointers {
--        let pointed = lent.pointed(ReservedTag::Code.tag(), ptr_key).map_err(read_error)?;
-+        let pointed = match lent.pointed(ReservedTag::Code.tag(), ptr_key) {
-+            Ok(pointed) => pointed,
-+            Err(LentError::TargetGone { .. }) => return Ok(None),
-+            Err(why) => return Err(read_error(why)),
-+        };
-         // A subsequent install can legitimately retarget a mutable code pointer.
-         if pointed != Some(*tgt_key) {
-             return Ok(None);
-@@ -816,6 +813,129 @@ pub(crate) struct FetchReport {
-     pub segments_cached: u32,
- }
- 
-+/// Pack and warm must agree on the whole graph. A pointer's newest target
-+/// can differ from the code key originally filed beside it in the index.
-+fn walk_toolchain<'a, D: Driver>(
-+    lent: &'a Lent<D, StoreAlloc>,
-+    toolchain: ToolchainId,
-+    target: TargetTriple,
-+    mut missing: impl FnMut(SysrootError) -> Result<(), SysrootError>,
-+    mut visit: impl FnMut(CasKey, CasKey, blaze_cas::plain::Lend<'a>) -> Result<(), SysrootError>,
-+) -> Result<(), SysrootError> {
-+    let root = RootName::toolchain(toolchain);
-+    let Some(at) = lent.root_named(root.as_str()) else {
-+        return Err(SysrootError::NoToolchainRecords { root, target: target.as_str() });
-+    };
-+    let Some(indexes) = toolchain_keys(lent, root, at, TagReach::Indexes).map_err(SysrootError::StoreRoot)? else {
-+        return missing(SysrootError::WalkMissing { root, key: at });
-+    };
-+    if indexes.is_empty() {
-+        return Err(SysrootError::NoToolchainRecords { root, target: target.as_str() });
-+    }
-+    for &raw in indexes {
-+        let index = CasKey(ContentId(raw));
-+        let Some(keys) = toolchain_keys(lent, root, index, TagReach::IndexKeys).map_err(SysrootError::StoreRoot)? else {
-+            missing(SysrootError::WalkMissing { root, key: index })?;
-+            continue;
-+        };
-+        for &raw in keys {
-+            let key = CasKey(ContentId(raw));
-+            let store = |why| SysrootError::WalkStore { root, why };
-+            let (resolved, record) = match lent.get(&key) {
-+                Ok(Some(record)) => (key, record),
-+                Ok(None) => {
-+                    missing(SysrootError::WalkMissing { root, key })?;
-+                    continue;
-+                }
-+                Err(LentError::PointerTag { .. }) => {
-+                    let code = match lent.pointed(ReservedTag::Code.tag(), &key) {
-+                        Ok(Some(code)) => code,
-+                        Ok(None) => {
-+                            missing(SysrootError::WalkMissing { root, key })?;
-+                            continue;
-+                        }
-+                        Err(why @ LentError::TargetGone { .. }) => {
-+                            missing(store(why))?;
-+   
+     match late.binary_search_by_key(&(binder, var), |&(b, v, _)| (b, v)) {
 ```
 
-**File**: `crates/blaze-typeck/src/dyn_compat.rs` (modified, +25/-2)
+**File**: `crates/blaze-borrow/src/lib.rs` (modified, +2/-0)
 ```diff
-@@ -321,14 +321,34 @@ pub enum Verdict {
- /// [`MAX_SUPERTRAITS`] traits (a supertrait is a `PClause::Trait` on `Param(0)`); a supertrait
- /// that is the `Sized` lang item is [`DynRule::SizedSupertrait`].
- pub(crate) fn verdict<W: World>(reads: &mut Reads<'_, '_, W>, trait_: ItemKey) -> Result<Verdict, Stop> {
--    verdict_planted(reads, trait_, NoPlant)
-+    verdict_planted_recording(reads, trait_, NoPlant, |_| {})
-+}
-+
-+/// [`verdict`] reporting every `TraitDef` key read during the BFS walk so callers caching
-+/// the verdict (such as `FactCache::fill_trait`) replay the exact read set without duplicating
-+/// the traversal or drifting on early exits.
-+pub(crate) fn verdict_recording<W: World>(
-+    reads: &mut Reads<'_, '_, W>,
-+    trait_: ItemKey,
-+    on_trait_read: impl FnMut(ItemKey),
-+) -> Result<Verdict, Stop> {
-+    verdict_planted_recording(reads, trait_, NoPlant, on_trait_read)
- }
- 
- /// [`verdict`] with its plant taken through the seam (the machine's `Plant::DynAllCompatible`).
- pub(crate) fn verdict_planted<W: World>(
-     reads: &mut Reads<'_, '_, W>,
-     trait_: ItemKey,
-     plant: impl Planted<DynPlant>,
-+) -> Result<Verdict, Stop> {
-+    verdict_planted_recording(reads, trait_, plant, |_| {})
-+}
-+
-+fn verdict_planted_recording<W: World>(
-+    reads: &mut Reads<'_, '_, W>,
-+    trait_: ItemKey,
-+    plant: impl Planted<DynPlant>,
-+    mut on_trait_read: impl FnMut(ItemKey),
- ) -> Result<Verdict, Stop> {
-     let alloc = reads.alloc();
-     const { assert!(MAX_SUPERTRAITS <= 64); }
-@@ -342,6 +362,7 @@ pub(crate) fn verdict_planted<W: World>(
-         let Some(def) = reads.trait_def(t)? else {
-             return Err(CheckError::Malformed(Malformed::NoRecord(Question::TraitDef(t))).into());
+@@ -122,6 +122,8 @@ pub enum Reg {
+ /// producer, typed (rule 19), never a guess.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Bad {
++    /// Storage for callable constraints or their reachability index was refused.
++    CallableStorage(blaze_own::AllocFailure),
+     Narrowed(blaze_own::blaze_int::Narrowed),
+     Index { value: u32, cause: core::num::TryFromIntError },
+     LifetimeRead { index: u32, cause: blaze_typeck::regions::RegionError },
+```
+
+**File**: `crates/blaze-borrow/src/lower/await_call.rs` (modified, +9/-3)
+```diff
+@@ -211,7 +211,9 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+         let arity = FactsArity { facts };
+         let heads = Columns::new(facts.region_tys().unwrap_or(self.tys), &arity, &arity);
+         let mut cur_ty = out_ty;
+-        for _ in 0..4 {
++        // Forwarding pointer impls compose. Bound the walk by the same depth as
++        // the slot counter, including the final trait object at that depth.
++        for _ in 0..=crate::types::MOST_DEPTH {
+             match self.head_node(cur_ty, e)? {
+                 PNode::Dynamic(preds) => {
+                     let Ok(own) = heads.own(cur_ty) else { return Ok(Err(AwaitUnrelated::NoWrittenReturn)) };
+@@ -225,8 +227,12 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                         let (pslots, next_rest) = rest.split_at(pc.len());
+                         rest = next_rest;
+                         let predicate = self.head_node(pred, e)?;
+-                        // A subtrait can be the principal. The projection identifies Future::Output.
+-                        if let PNode::ExTrait(_, args) = predicate {
++                        // A principal subtrait can have its own parameters. Its
++                        // entire column has already been consumed above. Only
++                        // Future itself must be parameterless after Self.
++                        if let PNode::ExTrait(trait_, args) = predicate
++                            && facts.is_future_trait(trait_)
++                        {
+                             if pc != SlotCount::ZERO || !self.head_list(args, e)?.is_empty() {
+                                 return Ok(Err(AwaitUnrelated::NoWrittenReturn));
+                             }
+```
+
+**File**: `crates/blaze-borrow/src/lower/capture_places.rs` (modified, +1/-1)
+```diff
+@@ -301,7 +301,7 @@ impl<F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule> Lower<'
+                         self.project(at, ty, Proj::Deref, child, false, e)?
+                     } else {
+                         let node = self.node(ty.ty, e)?;
+-                        if let PNode::Ref(..) | PNode::Ptr(..) = node {
++                        if let PNode::Ref(..) | PNode::OutRef(_) | PNode::Ptr(..) = node {
+                             self.project(at, ty, Proj::Deref, child, false, e)?
+                         } else if let PNode::Adt(k, _) = node {
+                             if !self.adt_facts(k, e)?.is_box {
+```
+
+**File**: `crates/blaze-borrow/src/lower/closure.rs` (modified, +33/-42)
+```diff
+@@ -679,12 +679,11 @@ impl<F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule> Lower<'
+             self.push_local_origin(l, o, &live_mask, k);
+         }
+         self.live_mask_scratch = live_mask;
+-        self.set_local(l, t, start, n);
+         let identity = match l {
+             Local(0) => crate::lower::Identity::Return,
+             a => crate::lower::Identity::Arg(a.0),
          };
-+        on_trait_read(t);
-         // `dyn Sized`: the trait is its own supertrait (rustc's `trait_has_sized_self` walks the
-         // elaborated bounds, the trait's own `Self: Sized` first).
-         if def.lang == Some(LangItem::Sized) {
-@@ -358,7 +379,9 @@ pub(crate) fn verdict_planted<W: World>(
-             if names_self(def.types, rest, alloc)? {
-                 return Ok(Verdict::Gap { trait_, by: t, why: GapWhy::SelfInSupertraitArgs });
-             }
--            if reads.trait_def(st)?.is_some_and(|d| d.lang == Some(LangItem::Sized)) {
-+            let st_def = reads.trait_def(st)?;
-+            on_trait_read(st);
-+            if st_def.is_some_and(|d| d.lang == Some(LangItem::Sized)) {
-                 sized = true;
-                 continue;
-             }
-```
-
-**File**: `crates/blaze-typeck/src/infer/facts.rs` (modified, +90/-51)
-```diff
-@@ -2334,7 +2334,17 @@ impl<'a> FactCache<'a> {
-         // a gap the world could not decide. A gap is no "not": it sets `DYN_UNDECIDED`, and a
-         // solver goal that needs the verdict stops naming the trait (blaze-solve builtin.rs
-         // `dyn_compatible`, rule 3) instead of answering No for every `dyn Tr + Send: Send`.
--        let dyn_verdict = crate::dyn_compat::verdict(reads, k)?;
-+        // Record every `TraitDef` read directly from `dyn_compat::verdict_recording` so cached
-+        // replay can never drift from the verdict's BFS walk (for example, a trait with both
-+        // `Sized` and `Copy` supertraits like `core::sync::atomic::AtomicPrimitive` reads both
-+        // supertraits before returning `Not { member: None, rule: SizedSupertrait }`).
-+        let mut dyn_reads: Vec<ItemKey, Alloc<'_>> = Vec::new_in(reads.alloc());
-+        let record_dyn = self.reuse_mode;
-+        let dyn_verdict = crate::dyn_compat::verdict_recording(reads, k, |tr| {
-+            if record_dyn && tr != k && !dyn_reads.contains(&tr) {
-+                dyn_reads.push(tr);
-+            }
-+        })?;
-         // Only lang traits whose builtin proof descends through the
-         // structural input. Never promote provisional trait information.
-         if reads.structural_reads.is_some()
-@@ -2353,56 +2363,8 @@ impl<'a> FactCache<'a> {
-             crate::dyn_compat::Verdict::Not { .. } => {}
-         }
-         if self.reuse_mode && reusable {
--            // Replay-capture the exact supertrait `TraitDef` reads that `dyn_compat::verdict`
--            // performed in the same BFS order and stopping at the same `by` trait.
--            let mut list = [ItemKey(0); crate::dyn_compat::MAX_SUPERTRAITS];
--            list[0] = k;
--            let mut len = 1usize;
--            let mut at = 0usize;
--            while at < len {
--                let Some(&cur) = list.get(at) else {
--                    reusable = false;
--                    break;
--                };
--                at += 1;
--                if cur != k {
--                    self.push_read(reads, Question::TraitDef(cur), &mut reusable);
--                }
--                if matches!(dyn_verdict, crate::dyn_compat::Verdict::Not { by, member: None, .. } if by == cur) {
--                    break;
--                }
--                if let Some(def) = reads.trait_def(cur)? {
--                    for clause in def.supertraits {
--                        let PClause::Trait { trait_: st, args } = *clause else { continue };
--                        let Ok(list_args) = def.types.list(args) else {
--                            reusable = false;
--                            break;
--                        };
--                        let Some((&first, _)) = list_args.split_first() else { continue };
--                        if def.types.node(first).ok() != Some(PNode::Param(0)) {
--                            continue;
--                        }
--                        self.push_read(reads, Question::TraitDef(st), &mut reusable);
--                        if reads.trait_def(st)?.is_some_and(|d| d.lang == Some(LangItem::Sized)) {
--                            continue;
--                        }
--                        if list.get(..len).is_some_and(|s| s.contains(&st)) {
--                            continue;
--                        }
--                        if let Some(slot) = list.get_mut(len) {
--                            *slot = st;
--                            len += 1;
--                        } else {
--                            reusable = false;
--                            break;
--                        }
--                    }
--                } else {
--                    reusable = false;
--                }
--                if matches!(dyn_verdict, crate::dyn_compat::Verdict::Not { by, .. } if by == cur) {
--                    break;
--                }
-+            for tr in dyn_reads {
-+                self.push_read(reads, Question::TraitDef(tr), &mut reusable);
-             }
-         }
-         let lang = match t.lang.and_then(solver_lang) {
-@@ -3559,6 +3521,83 @@ mod fingerprint_tests {
+-        self.name_local(l, identity);
++        self.set_local(l, t, start, n, identity);
          Ok(())
      }
+ }
+@@ -4275,8 +4274,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
  
-+    /// Regression test for `ReadsDiffer { second_only: [TraitDef(core::marker::Copy)] }` on
-+    /// `core::sync::atomic::AtomicPtr<T>::new`: `trait AtomicPrimitive: Sized + Copy` has
-+    /// `Sized` as a supertrait, so `dyn_compat::verdict` returns `Verdict::Not { by, member: None,
-+    /// rule: SizedSupertrait }` AFTER iterating all supertraits (reading both `Sized` and `Copy`).
-+    /// A warm `FactCache` hit on `TraitDef(AtomicPrimitive)` must replay the exact same `TraitDef`
-+    /// read set (including `TraitDef(Copy)`) as a fresh check.
-+    #[test]
-+    fn trait_reuse_replays_all_dyn_compat_supertrait_reads_past_sized() -> Result<(), super::Stop> {
-+        use super::{LangItem, PClause, Reads, SDef, SQ};
-+
-+        let alloc = blaze_own::testing::heap().alloc();
-+        let mut world = crate::fixture::Fx::new();
-+      
+     /// A DIRECT call of the closure value laid at `cp` (`t` its type; its first `skip`
+     /// positions the reference `call_done` made to it), with `args` and result `dest`
+-    /// (callee_value.rs): each argument's positions related both ways with its input's
+-    /// signature positions, the result's with the output's. An owner position is the value's
++    /// (callee_value.rs): relate the signature to the call using its fn pointer variance.
++    /// Inputs reverse direction, while outputs flow into the destination. An owner position is the value's
+     /// own; a binder variable is one fresh origin per call; a universal region of its own
+     /// relates nothing (the body proved what it returns for every choice of it).
+     pub(crate) fn closure_call_sig(&mut self, t: PTy, cp: Place, skip: u32, args: &[Val], dest: Place, e: ExprId) -> Result<(), Refusal> {
+@@ -4310,36 +4309,35 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+         }
+         let base = end - nsig;
+         let mut vars = BTreeMap::new_in(self.alloc);
+-        let mut shared = false;
++        let mut variances = ScratchVec::new_in(self.alloc);
++        self.position_variances(TyD::of(sig), &mut variances, e)?;
++        if variances.len() != slots.len() {
++            return self.refuse(Form::Malformed, e);
++        }
+         let mut at = 0usize;
+-        for i in 0..=args.len() {
+-            let (place, n) = if i < args.len() {
+-                let n = to_usize(self.npos(inputs[i], e)?);
+-                match args[i].at {
+-                    At::Place(p) => (Some(p), n),
+-                    At::Const => (None, n),
+-                }
+-            } else {
+-                (Some(dest), to_usize(self.npos(output, e)?))
+-            };
++        let arguments = inputs.iter().copied().zip(args.iter().map(|arg| arg.at));
++        for (i, (ty, operand)) in arguments.chain(core::iter::once((output, At::Place(dest)))).enumerate() {
++            let n = to_usize(self.npos(ty, e)?);
+             let Some(next) = at.checked_add(n) else { return self.refuse(Form::Bound, e) };
+             let Some(part) = slots.get(at..next) else { return self.refuse(Form::Malformed, e) };
+-            let binds = part.iter().any(|s| !matches!(s, SigSlot::Late(None)));
+-            if let (Some(p), true) = (place, binds) {
++            let binds = part.iter().any(|s| matches!(s, SigSlot::Owner(_) | SigSlot::Static | SigSlot::Late(Some(_))));
++            if let (At::Place(p), true) = (operand, binds) {
+                 let s = self.info(p);
+-                if !s.exact || to_usize(s.len) != n || s.start.checked_add(s.len).map_or(true, |end| to_usize(end) > self.origs.len()) {
++                if !s.exact || to_usize(s.len) != n {
+                     return self.refuse(Form::ClosureCallUnaligned { arg: to_u32(i) }, e);
+                 }
+-                for (j, &slot) in part.iter().enumerate() {
++                let range = self.origin_range(s.start, n, e)?;
++                let Some(vs) = variances.get(at..next) else { return self.refuse(Form::Malformed, e) };
++                for ((&slot, &variance), index) in part.iter().zip(vs).zip(range) {
+                     let target = match slot {
+-                        SigSlot::Owner(k) if k < nsig => self.origs[to_usize(base + k)],
++                        SigSlot::Owner(k) if k < nsig => {
++                            let Some(&o) = self.origs.get(to_usize(base + k)) else { return self.refuse(Form::Malformed, e) };
++                            o
++                        }
+                         SigSlot::Owner(_) => return self.refuse(Form::Malformed, e),
+                         SigSlot::Static => self.universal(Region::Static),
+                         SigSlot::Late(Some(v)) => match vars.get(&v) {
+-                            Some(&o) => {
+-                                shared = true;
+-                                o
+-                            }
++                            Some(&o) => o,
+                             None => {
+                                 let o = self.b.origin(false);
+                                 vars.insert(v, o);
+@@ -4348,21 +4346,15 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                         },
+                         SigSlot::Late(None) | SigSlot::InnerBound(..) 
+```
+
+**File**: `crates/blaze-borrow/src/lower/generic_call.rs` (modified, +21/-14)
+```diff
+@@ -32,6 +32,9 @@ enum Bindings<'a, A: Allocator> {
+ 
+ impl<A: Allocator + Copy> Bindings<'_, A> {
+     fn bind(&mut self, p: u32, start: u32, len: u32, ty: PTy) -> bool {
++        // Repeated zero-slot parameters can straddle a lifetime-bearing
++        // argument. Every empty span denotes the same set of positions.
++        let start = if len == 0 { 0 } else { start };
+         match self {
+             Self::Deref(spans, _) => *spans.entry(p).or_insert((start, len, ty)) == (start, len, ty),
+             Self::Index(spans, _) => *spans.entry(p).or_insert((start, len)) == (start, len),
+@@ -60,16 +63,22 @@ impl<A: Allocator + Copy> Bindings<'_, A> {
+ /// order. A single cursor consumes the column without recounting subtrees.
+ fn schedule_output<A: Allocator + Copy>(
+     heads: &crate::Columns<'_>,
+-    decl: PTy,
+-    node: PNode,
++    tys: blaze_typeck::PTys<'_>,
++    (decl, node): (PTy, PNode),
+     slots: &mut &[Region],
+     stack: &mut ScratchVec<PTy, A>,
+     out: &mut ScratchVec<ImplAssocSlot, A>,
+     map: impl Fn(Region) -> Option<ImplAssocSlot>,
+ ) -> Option<()> {
++    if let PNode::Record(schema, list) = node {
++        // Substituting an open tail can reorder the fields.
++        if tys.record_names(schema)?.len() != crate::index32(list.len) {
++            return None;
++        }
++    }
+     match node {
+-        PNode::Ref(..) | PNode::Ptr(..) | PNode::Slice(_) | PNode::Array(..)
+-        | PNode::Pat(..) | PNode::Tuple(_) | PNode::Adt(..) => {
++        PNode::Ref(..) | PNode::OutRef(_) | PNode::Ptr(..) | PNode::Slice(_) | PNode::Array(..)
++        | PNode::Pat(..) | PNode::Tuple(_) | PNode::Record(..) | PNode::Adt(..) => {
+             let n = usize::try_from(heads.own(decl).ok()?.get()).ok()?;
+             if n > slots.len() {
+                 return None;
+@@ -86,7 +95,7 @@ fn schedule_output<A: Allocator + Copy>(
+         }
+         PNode::Bool | PNode::Char | PNode::Int(_) | PNode::Uint(_) | PNode::Float(_) | PNode::Str
+         | PNode::Never | PNode::ConstValue { .. } | PNode::ConstParam(_) => {}
+-        PNode::Record(..) | PNode::Union(_) | PNode::OutRef(_) | PNode::FnDef(..) | PNode::FnPtr(..)
++        PNode::Union(_) | PNode::FnDef(..) | PNode::FnPtr(..)
+         | PNode::Closure { .. } | PNode::Future(..) | PNode::Coroutine { .. } | PNode::Param(_)
+         | PNode::Alias { .. } | PNode::Opaque(..) | PNode::Infer | PNode::Error | PNode::Dynamic(_)
+         | PNode::ExTrait(..) | PNode::ExProj { .. } | PNode::ExAuto(_) | PNode::Foreign(_) => return None,
+@@ -122,7 +131,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+         let facts: &'b F = self.facts;
+         let regions = facts.regions();
+         let arity = crate::lower::one_call::FactsArity { facts };
+-        let heads = crate::Columns::new(facts.region_tys().unwrap_or(self.tys), &arity, &arity);
++        let head_tys = facts.region_tys().unwrap_or(self.tys);
++        let heads = crate::Columns::new(head_tys, &arity, &arity);
+ 
+         let build_frame = |frame_imp: ItemKey,
+                            frame_assoc: blaze_typeck::Name,
+@@ -264,7 +274,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                 } else {
+                     return Ok(None);
+                 }
+-            } else if schedule_output(&heads, decl, dnode, &mut frame.slots, &mut frame.ostack, &mut out, map_reg).is_none() {
++            } else if schedule_output(&heads, head_tys, (decl, dnode), &mut frame.slots, &mut frame.ostack, &mut out, map_reg).is_none() {
+                 return Ok(None);
+             }
+         }
+@@ -444,7 +454,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+         let mut dslots = decl_slots;
+         let mut pos_off = 0u32;
+         let mut steps = 0u32;
+-        let index = !matches!(&bindings, Bindings::Deref(..));
+         while let Some((decl, act)) = work.pop() {
+             steps += 1;
+             if steps > MOST_POSITIONS {
+@@ -462,9 +471,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                     continue;
+                 }
+                 (PNode::Ref(_, di), PNode::Ref(_, ai)) | (PNode::OutRef(di), PNode::OutRef(ai)) => {
+-                    if !index && matches!(dnode, PNode::OutRef(_)) {
+-                        return Ok(false);
+-                    }
+                     let Some((&r, rest)) = dslots.split_first() else { return Ok(false) };
+                     bindings.region(r, pos_off);
+                     let Some(next) = pos_off.checked_add(1) else { return Ok(false) };
+@@ -479,8 +485,8 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+                     continue;
+                 }
+                 (PNode::Tuple(_), PNode::Tuple(al)) => (al, 0),
+-                (PNode::Union(_), PNode::Union(al)) if index => (al, 0),
+-                (PNode::Record(ds, _), PNode::Record(as_, al)) if index && ds ==
+```
+
+**File**: `crates/blaze-borrow/src/lower/grain.rs` (modified, +34/-39)
+```diff
+@@ -55,25 +55,14 @@ impl<A: Allocator + Copy> CaptureWalk<A> {
+     }
+ }
+ 
+-/// The Places layout, restricting the whole-binding case to the owner's
+-/// sorted rows. EnvFields otherwise scans all bindings for each empty owner.
+-pub(super) fn capture_fields<'a, 'c: 'a>(ck: &'a Checked<'c>, expr: ExprId) -> impl Iterator<Item = blaze_typeck::EnvField> + 'a {
+-    let places = !ck.capture_places_of(expr).is_empty();
+-    let fields = places.then(|| ck.env_fields_by::<blaze_typeck::Places>(expr));
+-    let whole = (!places).then(|| whole_fields(ck, expr));
+-    fields.into_iter().flatten().chain(whole.into_iter().flatten())
++/// Borrow lowering uses the same place layout and indexed whole-binding
++/// fallback as typeck, including owners with no captures.
++pub(super) fn capture_fields<'a, 'c>(ck: &'a Checked<'c>, expr: ExprId) -> blaze_typeck::EnvFields<'a, 'c> {
++    ck.env_fields_by::<blaze_typeck::Places>(expr)
+ }
+ 
+-pub(super) fn whole_fields<'a, 'c: 'a>(ck: &'a Checked<'c>, expr: ExprId) -> impl Iterator<Item = blaze_typeck::EnvField> + 'a {
+-    let rows = ck.captures.column::<0>();
+-    let whole = rows.partition_point(|&owner| owner < expr)..rows.partition_point(|&owner| owner <= expr);
+-    whole.map(move |i| blaze_typeck::EnvField {
+-        base: ck.captures.column::<1>()[i],
+-        start: 0,
+-        len: 0,
+-        how: ck.captures.column::<2>()[i],
+-        stored: None,
+-    })
++pub(super) fn whole_fields<'a, 'c>(ck: &'a Checked<'c>, expr: ExprId) -> blaze_typeck::EnvFields<'a, 'c> {
++    ck.env_fields_by::<blaze_typeck::WholeBindings>(expr)
+ }
+ 
+ /// Captured lifetime groups recorded by [`Lower::lay_slots`] for return-position `impl Trait`
+@@ -534,22 +523,23 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+             at: usize,
+             binds: Option<ImplBinds<Al>>,
+             stack: ScratchVec<(PTy, PTy), Al>,
+-            steps: u32,
+             failed: bool,
+             kind: FrameKind,
+         }
+ 
+         let mut root_stack: ScratchVec<(PTy, PTy), A> = ScratchVec::new_in(self.alloc);
+         root_stack.push((declared, body_t));
+         let mut frames: ScratchVec<Frame<'_, A>, A> = ScratchVec::new_in(self.alloc);
+-        frames.push(Frame { slots: FrameSlots::Borrowed(slots), at: 0, binds: None, stack: root_stack, steps: 0, failed: false, kind: FrameKind::Root });
++        frames.push(Frame { slots: FrameSlots::Borrowed(slots), at: 0, binds: None, stack: root_stack, failed: false, kind: FrameKind::Root });
++        // Charge the whole expansion, including substitutions and speculative
++        // projections. A fresh budget per frame permits exponential fanout.
++        let mut remaining = MOST_POSITIONS - 1;
+ 
+         'frames: while let Some(mut frame) = frames.pop() {
+             let mut aligned = !frame.failed;
+             while aligned {
+                 let Some((d, b)) = frame.stack.pop() else { break };
+-                frame.steps += 1;
+-                if frame.steps > MOST_POSITIONS || out.len() > crate::index32(MOST_POSITIONS) {
++                if out.len() > crate::index32(MOST_POSITIONS) {
+                     return self.refuse(Form::Bound, e);
+                 }
+                 let (dn, bn) = (self.head_node(d, e)?, self.node(b, e)?);
+@@ -566,23 +556,25 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+                     None
+                 };
+                 if let Some((sub_ty, sub_slots)) = substitution {
+-                    if frames.len() < MAX_IMPL_PROJ_DEPTH {
+-                        let mut owned: ScratchVec<Option<Region>, A> = ScratchVec::with_capacity_in(sub_slots.len(), self.alloc);
+-                        owned.extend_from_slice(sub_slots);
+-                        let mut child_stack: ScratchVec<(PTy, PTy), A> = ScratchVec::new_in(self.alloc);
+-                        child_stack.push((sub_ty, b));
+-                        frames.push(frame);
+-                        frames.push(Frame {
+-                            slots: FrameSlots::Owned(owned),
+-                            at: 0,
+-                            binds: None,
+-                            stack: child_stack,
+-                            steps: 0,
+-                            failed: false,
+-                            kind: FrameKind::ParamSub,
+-                        });
+-                        continue 'frames;
+-                    }
++                    // Even at the projection limit, consume the substitution.
++                    // This child has no bindings and cannot substitute again.
++                    // Comparing the raw impl parameter would instead use the
++                    // owner's unrelated parameter with the same number.
++                    let Some(left) = remaining.checked_sub(1) else { return self.refuse(Form::Bound, e) };
++                    remaining = left;
++                    let owned = ScratchVec::from_slice_in(sub_slots, self.alloc);
++                    let mut chil
+```
+
+**File**: `crates/blaze-borrow/src/lower/horde_h3_soundness_tests.rs` (modified, +3/-3)
+```diff
+@@ -1,11 +1,11 @@
+ //! Hold the erased body fixed and vary only the region facts being checked.
+ use blaze_typeck::fixture::{Bb, Fx};
+ use blaze_typeck::{Expr, ExprId, FnPtrHeader, ItemKey, LangItem, List, Mutbl, Name, PNode, PTy};
+-use super::horde_region_fixture as fixture;
++use super::tests::region_fixture as fixture;
+ use fixture::{Decls, FnHead, ImplHead, P0};
+ use super::{
+     AdtFacts, CallBounds, CalleeFacts, Facts, FieldLead, FieldRegion, Form, LowerFacts, NoRegions,
+-    Plant, Region, RegionFacts, Requirement, Shape, Ties, Variance,
++    Plant, Region, RegionFacts, Requirement, Shape, Ties, UnreadWhy, Variance,
+ };
+ 
+ #[derive(Default)]
+@@ -612,7 +612,7 @@ fn missing_head_cannot_hide_an_explicit_generic_argument() {
+         let run = fixture::run(&fx, &view, &World::default(), &d, Plant::None);
+         if item == generic {
+             assert!(matches!(crate::must_err(run, "generic::<T>() needs a head").form,
+-                Form::RegionsUnread { item: missing, why: super::UnreadWhy::NoHead } if missing == generic));
++                Form::RegionsUnread { item: missing, why: UnreadWhy::NoHead } if missing == generic));
+             d.func(generic, head);
+             let known = crate::must_ok(fixture::run(&fx, &view, &World::default(), &d, Plant::None), "declared generic");
+             expect_outlives(&known, false);
 ```
 
 ---
 
-### Incident Patch 3: `f27a5f9c` (2026-12-16)
-**Commit Message**: fix(cli): clear remaining linear and must-handle error diagnostics in sysroot_stream (#3786)
+### Incident Patch 3: `246b2174` (2026-12-17)
+**Commit Message**: fix(cli,ladder,typeck,remote,air,build,consteval,effects,own,blake3): converge blaze-cli closure to 0 check errors (HC13-FAST wave) (#4483)
 
-**File**: `crates/blaze-cli/src/sysroot_stream.rs` (modified, +116/-85)
+**File**: `crates/blaze-air/src/checked_arith.rs` (modified, +7/-1)
 ```diff
-@@ -137,6 +137,9 @@ enum SysrootIgnore {
-     CleanupPartFile,
-     #[cfg(feature = "fetch")]
-     ProgressLine,
-+    #[cfg(feature = "fetch")]
-+    SupersededStreamError,
-+    RepairingRoot,
-     CancelWakeup,
-     #[cfg(unix)]
-     SymlinkExists,
-@@ -150,6 +153,9 @@ impl bstd::error::Why for SysrootIgnore {
-             SysrootIgnore::CleanupPartFile => "best-effort removal of a temporary `.part` file after a write error",
-             #[cfg(feature = "fetch")]
-             SysrootIgnore::ProgressLine => "progress lines on stderr are informational and must not abort a verified fetch",
-+            #[cfg(feature = "fetch")]
-+            SysrootIgnore::SupersededStreamError => "superseded-stream-error: the signed shard failure takes precedence over the concurrent sysroot stream failure",
-+            SysrootIgnore::RepairingRoot => "repairing-root: the missing toolchain edge triggers a rebuild of the root from intact pins",
-             SysrootIgnore::CancelWakeup => "worker channel already closed after an earlier decode failure",
-             #[cfg(unix)]
-             SysrootIgnore::SymlinkExists => "v2/toolchain compatibility symlink already exists",
-@@ -320,7 +326,7 @@ fn encode_segment_membership(
-         .and_then(|n| n.checked_mul(32))
-         .and_then(|n| n.checked_add(44))
-         .filter(|&n| isize::try_from(n).is_ok())
--        .ok_or(SysrootError::GlobalShard("segment membership length overflow"))?;
-+        .ok_or_else(|| SysrootError::GlobalShard("segment membership length overflow"))?;
-     let mut buf = Vec::with_capacity(total_bytes);
-     buf.extend_from_slice(&seg_digest.0);
-     for count in [cas_keys.len(), pointers.len(), shelf_ids.len()] {
-@@ -433,7 +439,7 @@ fn local_segment_cached_keys<D: Driver>(
-         return Err(SysrootError::GlobalShard("wrong segment receipt tag"));
+@@ -420,7 +420,13 @@ fn shift(kind: IntKind, lhs: IntInterval, rhs: IntInterval, left: bool) -> Resul
+     // Right shift is monotone in count for each endpoint. Left shift may
+     // attain an extremum at an interior count, so visit at most 128 images.
+     if left {
+-        Ok((start..=end).skip(1).fold(at(start), |range, n| range.hull(at(n))))
++        let mut range = at(start);
++        let mut count = start;
++        while count < end {
++            count += 1;
++            range = range.hull(at(count));
++        }
++        Ok(range)
+     } else {
+         Ok(at(start).hull(at(end)))
      }
-     let (mut cas_keys, pointers, shelf_ids) = decode_segment_membership(seg_digest, rec.bytes)
--        .ok_or(SysrootError::GlobalShard("malformed segment receipt"))?;
-+        .ok_or_else(|| SysrootError::GlobalShard("malformed segment receipt"))?;
-     for key in &cas_keys {
-         if lent.tag_of(key).map_err(read_error)?.is_none() {
-             return Ok(None);
-@@ -604,9 +610,10 @@ impl StdPaths {
-             action: "locating bundled std shards", path: "current_exe".into(), why,
-         })?;
-         let mut paths = Self::new(home.as_deref(), &exe, triple, compiler)?;
--        paths.pins = std::env::var_os("BLAZE_SHARD_PUBLIC_KEYS")
--            .map(|keys| keys.into_string().map_err(|_| SysrootError::GlobalShard("invalid BLAZE_SHARD_PUBLIC_KEYS")))
--            .transpose()?;
-+        paths.pins = match std::env::var_os("BLAZE_SHARD_PUBLIC_KEYS") {
-+            Some(keys) => Some(keys.into_string().map_err(|_| SysrootError::GlobalShard("invalid BLAZE_SHARD_PUBLIC_KEYS"))?),
-+            None => None,
-+        };
-         Ok(paths)
+```
+
+**File**: `crates/blaze-blake3/src/lib.rs` (modified, +6/-4)
+```diff
+@@ -312,10 +312,12 @@ pub fn bytes_of(words: &[u32; 8]) -> [u8; OUT_LEN] {
+ #[inline(always)]
+ pub fn words_of(bytes: &[u8; OUT_LEN]) -> [u32; 8] {
+     let mut words = [0u32; 8];
+-    for (word, chunk) in words.iter_mut().zip(bytes.chunks_exact(4)) {
+-        if let &[a, b, c, d] = chunk {
+-            *word = u32::from_le_bytes([a, b, c, d]);
+-        }
++    let mut input = bytes.as_slice();
++    let mut output = words.as_mut_slice();
++    while let ([a, b, c, d, rest @ ..], [word, tail @ ..]) = (input, output) {
++        *word = u32::from_le_bytes([*a, *b, *c, *d]);
++        input = rest;
++        output = tail;
      }
- 
-@@ -663,7 +670,7 @@ impl StdPaths {
-                 return Err(SysrootError::GlobalShard("oversized std shard signature"));
-             }
-             let keys = self.pins.as_deref()
--                .ok_or(SysrootError::GlobalShard("signed std requires BLAZE_SHARD_PUBLIC_KEYS"))?;
-+                .ok_or_else(|| SysrootError::GlobalShard("signed std requires BLAZE_SHARD_PUBLIC_KEYS"))?;
-             let expiry = &envelope[..8];
-             let signature = envelope[8..72].try_into().expect("64 signature bytes");
-             let mut valid = false;
-@@ -719,7 +726,7 @@ impl StdPaths {
-     }
- 
-     pub(crate) fn persist(&self, rows: &[(ContentId, ContentId, &[u8])]) -> Result<(), SysrootError> {
--        let path = self.local.as_deref().ok_or(SysrootError::GlobalShard("missing home for std shard"))?;
-+        let path = self.local.as_deref().ok_or_else(|| SysrootError::GlobalShard("missing home for std shard"))?;
-         if self.read(path, false)?.is_some() {
-             return Ok(());
+     words
+ }
+```
+
+**File**: `crates/blaze-borrow/src/lower/generic_call.rs` (modified, +1/-1)
+```diff
+@@ -403,7 +403,7 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: crate::lower::one_call::CallRule>
+         let mut closed = self.closed_call_type(base, e)? && self.closed_call_type(output, e)?;
+         let imp = if let Some(idx) = index {
+             closed &= self.closed_call_type(idx.ty, e)?;
+-            let Some(imp) = self.index_impl(e, base.ty, idx.ty)? else { return self.refuse(Form::CalleeUnknown, e) };
++            let Some(imp) = self.index_impl(e, base.ty, idx.ty.ty)? else { return self.refuse(Form::CalleeUnknown, e) };
+             Some(imp)
+         } else if let PNode::Adt(adt, _) = self.node(base.ty, e)? {
+             self.facts.deref_impl(adt)
+```
+
+**File**: `crates/blaze-borrow/src/lower/one_call.rs` (modified, +12/-12)
+```diff
+@@ -2012,18 +2012,6 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+             let collected = self.collect_sig_alias_outlives(head_tys, own.regions().col, own.params().outlives(), e)?;
+             self.sig_alias_outlives = Some(collected);
          }
-@@ -773,8 +780,10 @@ fn std_publication_ignores_interrupted_writes_and_preserves_the_winner() {
-     let mut corrupt = std::fs::read(path).unwrap();
-     *corrupt.last_mut().unwrap() ^= 1;
-     write_atomic_exclusive(path, &corrupt).unwrap();
--    assert!(paths.load().is_err());
--    assert!(paths.persist(&[(id, id, b"replacement")]).is_err());
-+    let Err(error) = paths.load() else { panic!("loaded corrupt std shard") };
-+    bstd::error::ignored(error, crate::Ignore::AssertedFailure);
-+    let Err(error) = paths.persist(&[(id, id, b"replacement")]) else { panic!("replaced corrupt std shard") };
-+    bstd::error::ignored(error, crate::Ignore::AssertedFailure);
-     std::fs::remove_dir_all(dir).unwrap();
+-        let mut all_bounds: ScratchVec<ClauseView<'_>, A> = ScratchVec::new_in(self.alloc);
+-        let override_bounds = self.sig_alias_outlives.as_ref().filter(|extra| !self.in_nested && !extra.is_empty());
+-        let has_sig_alias_override = override_bounds.is_some();
+-        let effective_bounds: &[ClauseView<'_>] = if let Some(extra) = override_bounds {
+-            all_bounds.extend_from_slice(bounds);
+-            for (rc, rhs) in extra.iter() {
+-                all_bounds.push(ClauseView { nth: u32::MAX, binders: 0, col: ColView::of(rc), outlives: Some(*rhs) });
+-            }
+-            &all_bounds[..]
+-        } else {
+-            bounds
+-        };
+         let mut extra_assoc_cols: ScratchVec<RegionCol<A>, A> = ScratchVec::new_in(self.alloc);
+         let mut extra_assoc_meta: ScratchVec<(ItemKey, u32, &[ClauseView<'_>], usize), A> = ScratchVec::new_in(self.alloc);
+         self.collect_assoc_supertrait_static(g, head_tys, &mut extra_assoc_cols, &mut extra_assoc_meta, e)?;
+@@ -2055,6 +2043,18 @@ impl<'b, 'c, F: Facts, A: Allocator + Copy, R: CallRule> Lower<'b, 'c, F, A, R>
+             from_trait: self.from_trait,
+         };
+         let res = {
++            let mut all_bounds: ScratchVec<ClauseView<'_>, A> = ScratchVec::new_in(self.alloc);
++            let override_bounds = self.sig_alias_outlives.as_ref().filter(|extra| !self.in_nested && !extra.is_empty());
++            let has_sig_alias_override = override_bounds.is_some();
++            let effective_bounds: &[ClauseView<'_>] = if let Some(extra) = override_bounds {
++                all_bounds.extend_from_slice(bounds);
++                for (rc, rhs) in extra.iter() {
++                    all_bounds.push(ClauseView { nth: u32::MAX, binders: 0, col: ColView::of(rc), outlives: Some(*rhs) });
++                }
++                &all_bounds[..]
++            } else {
++                bounds
++            };
+             let who = CallOwner {
+                 item: owner,
+                 uni: &self.uni_index,
+```
+
+**File**: `crates/blaze-build-script/src/git_tests.rs` (modified, +1/-1)
+```diff
+@@ -1039,7 +1039,6 @@ fn mutated_reads(tape: &Tape) -> Result<(), Oid> {
+ // ---- (f) the status after a change (E2, E3) ----
+ 
+ mod after {
+-    use crate::tests::Required;
+     //! E2: one status reads each ignore file once. E3: the status after a change
+     //! (`status_after`) is byte-equal to the whole computation after every step of a model
+     //! repository, computes whole only for a typed reason the model also sees, and asks no fact
+@@ -1057,6 +1056,7 @@ mod after {
+     use super::{Mem, TREE, write_index};
+     use crate::git::{FileStat, GitFiles};
+     use crate::git_objects::{CoveredSince, Gen, Made, StatusAnswer, StatusPlant, WholeWhy, status, status_after, whole};
++    use crate::tests::Required;
+ 
+     /// A fact asked of the reader.
+     #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+```
+
+**File**: `crates/blaze-build/src/compiled_world/dense.rs` (modified, +23/-11)
+```diff
+@@ -10,7 +10,7 @@
+ //!   order within each phase. The caller binds the root to a crate, so session
+ //!   crate numbering and the order of completion never enter the bytes.
+ 
+-use blaze_own::{Alloc, AllocFailure, DropWith, LinearGuard};
++use blaze_own::{Alloc, AllocFailure, DropWith, LinearGuard, replace_linear};
+ use blaze_own::cap::Vec;
+ 
+ use blaze_ids::ContentId;
+@@ -90,6 +90,16 @@ enum Storage<'a> {
+     Mounted { offsets: &'a [u8], payload: &'a [u8] },
  }
  
-@@ -885,26 +894,29 @@ pub(crate) fn prepare_warm_toolchain<D: Driver>(
-     let fail = |why| CliError::Sysroot(blaze_own::Box::new_in(why, heap.alloc()));
-     let root = RootName::toolchain(toolchain);
-     let expected_base = lent.root_named(root.as_str());
--    let Err(why) = walk_toolchain(lent, toolchain, target, Err, |_, _, _| Ok(())) else {
--       
++impl DropWith<Alloc<'_>> for Storage<'_> {
++    #[blaze::consumes]
++    fn drop_with(self, alloc: Alloc<'_>) {
++        match self {
++            Storage::Hot { slots, .. } => slots.drop_with(alloc),
++            Storage::Vacant | Storage::Mounted { .. } => {}
++        }
++    }
++}
++
+ pub(super) struct DenseShardWorld<'a> {
+     crates: Vec<CrateRange>,
+     shards: Vec<Storage<'a>>,
+@@ -121,11 +131,7 @@ impl<'a> DenseShardWorld<'a> {
+     }
+ 
+     pub(super) fn release(&mut self, alloc: Alloc<'_>) {
+-        let shards = core::mem::replace(&mut self.shards, Vec::new());
+-        shards.drop_with_fn(alloc, |storage| match storage {
+-            Storage::Hot { slots, .. } => slots.drop_with(alloc),
+-            Storage::Vacant | Storage::Mounted { .. } => {}
+-        });
++        replace_linear(&mut self.shards, Vec::new()).drop_with_alloc_elems(alloc);
+         with alloc = alloc { self.crates.clear_and_free(); }
+     }
+ 
+@@ -181,11 +187,13 @@ impl<'a> DenseShardWorld<'a> {
+         queue_full: bool,
+     ) -> Result<Option<DenseShardId>, InsertError> using alloc: Alloc<'_> {
+         let Slot { id, index, count, row } = self.slot(krate, item, phase).ok_or(InsertError::InvalidIndex)?;
+-        let storage = self.shards.get_mut(index).ok_or(InsertError::InvalidIndex)?;
++        let Some(storage) = self.shards.get_mut_at(index) else {
++            return Err(InsertError::InvalidIndex);
++        };
+         if matches!(storage, Storage::Vacant) {
+             let remaining = PHASES * count;
+             let slots = Vec::try_from_elem(None, remaining).map_err(InsertError::Allocation)?;
+-            *storage = Storage::Hot { slots, remaining };
++            replace_linear(storage, Storage::Hot { slots, remaining }).drop_with(alloc);
+         }
+         let Storage::Hot { slots, remaining } = storage else {
+             return Err(InsertError::Occupied);
+@@ -251,9 +259,13 @@ impl<'a> DenseShardWorld<'a> {
+         Ok(ContentId(root))
+     }
+ 
+-    pub(super) fn mount(&mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8]) -> WorldResult<()> {
++    pub(super) fn mount(
++        &mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8],
++    ) -> WorldResult<()> using alloc: Alloc<'_> {
+         let (index, count) = self.locate(id).ok_or(Invalid("dense shard id"))?;
+-        let storage = self.shards.get_mut(index).ok_or(Invalid("dense shard id"))?;
++        let Some(storage) = self.shards.get_mut_at(index) else {
++            return Err(Invalid("dense shard id"));
++        };
+         if !matches!(storage, Storage::Vacant) {
+             return Err(Invalid("occupied dense shard"));
+         }
+@@ -291,7 +303,7 @@ impl<'a> DenseShardWorld<'a> {
+                 return Err(Invalid("dense offset order"));
+             }
+         }
+-        *storage = Storage::Mounted { offsets, payload };
++        replace_linear(storage, Storage::Mounted { offsets, payload }).drop_with(alloc);
+         self.unfinished -= 1;
+         Ok(())
+     }
+```
+
+**File**: `crates/blaze-build/src/compiled_world/flush.rs` (modified, +2/-2)
+```diff
+@@ -21,7 +21,7 @@ pub struct ShardFlushQueue<A: Allocator + Copy> {
+ 
+ impl<A: Allocator + Copy> Drop for ShardFlushQueue<A> {
+     fn drop(&mut self) {
+-        core::mem::replace(&mut self.pending, VecDeque::new()).drop_with(self.alloc.handle());
++        blaze_own::replace_linear(&mut self.pending, VecDeque::new()).drop_with(self.alloc.handle());
+     }
+ }
+ 
+@@ -75,7 +75,7 @@ impl<'a, A: Allocator + Copy> InRamShardWorld<'a, A> {
+     }
+ 
+     pub fn mount(&mut self, id: DenseShardId, expected: ContentId, bytes: &'a [u8]) -> WorldResult<()> {
+-        self.dense.mount(id, expected, bytes)
++        with alloc = self.queue.alloc.handle() { self.dense.mount(id, expected, bytes) }
+     }
+ 
+     /// A full queue blocks only the final phase slot of a shard. On `Full` the slot
+```
+
+**File**: `crates/blaze-build/src/compiled_world/shards.rs` (modified, +2/-1)
+```diff
+@@ -470,7 +470,8 @@ impl<'a, A: Allocator + Copy> ShardSetBuilder<'a, A> {
+     pub fn push_item(&mut self, key: ItemKey, content_hash: u128, payload: &'a [u8]) {
+         if self.failure.is_none() {
+             let item = ShardItem { key, content_hash, payload };
+-            if let Err(refused) = with alloc = self.alloc.handle() { self.items.try_push(item) } {
++            let result = with alloc = self.alloc.handle() { self.items.try_push(item) };
++            if let Err(refused) = result {
+                 self.failure = Some(refused.why);
+             }
+         }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3789** (2026-12-16): feat(pl,abi): checked #[blaze::covariant(...)] on ADTs and #[cold] enum variant SplitColdVariantAbi (@andrewgazelka)
-- **PR #3788** (2026-12-16): perf(lir): packed i64/i128 SLP seeds, AVX2 widening sums, pointer-chain prefetch, and aegraph GVN/IDF fast paths (@andrewgazelka)
-- **PR #3787** (2026-12-16): perf(emit): preserve hot GPRs across cold calls and lower AArch64 NEON widening/dot ops (@andrewgazelka)
-- **PR #3786** (2026-12-16): fix(cli): clear remaining linear and must-handle error diagnostics in sysroot_stream (@andrewgazelka)
-- **PR #3785** (2026-12-16): fix(cli,typeck): pin toolchain pointer targets across GC, heal broken warm-toolchain roots, and fix FactCache dyn_compat supertrait read replay (@andrewgazelka)
-- **PR #3784** (2026-12-16): fix(daemon,ladder,cli): semantic blazed env digest, lower_made rule 20, and 4 CLI errors (@andrewgazelka)
+- **PR #4483** (2026-12-17): fix(cli,ladder,typeck,remote,air,build,consteval,effects,blake3): eliminate 500+ blaze-cli closure check errors (HC13-FAST wave 1) (@andrewgazelka)
+- **PR #4482** (2026-12-17): fix(cas,solve,answer,engine,parquet): H590 eliminate 140 transitive blaze-cli check errors across 5 crates (@andrewgazelka)
+- **PR #4481** (2026-12-17): fix(export,lint,surface,unit-graph,lir): H589 eliminate transitive scripts check errors & linear/DropWith bugs (@andrewgazelka)
+- **PR #4480** (2026-12-17): fix(tab,data,toml,manifest,cli-spec): H588 fix transitive linear/DropWith and slice borrow errors (@andrewgazelka)
+- **PR #4479** (2026-12-17): fix(std,trace,sys,hash,lex): H587 eliminate 63 transitive scripts check errors across 5 crates (@andrewgazelka)
+- **PR #4478** (2026-12-17): feat(build,ladder): H571d wire unified PL 2040 lowering, front2 metadata, and edition_2026_11 E2E suite (@andrewgazelka)
 
 ---
 
@@ -3472,83 +3238,51 @@ Six verified bugfixes and optimizer improvements:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float
+## X. ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 l
 
 **RULE**:
-When implementing operations in `crates/blaze-lir/src/fuel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/blaze-borrow/src/lower/closure.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `611ac6fa`: lir,mem,unit-graph): unroll/bce/resolve/thp bugfixes, pure intrinsics, and float piece forwarding. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e7f03b7`: ty,typeck,consteval,borrow,lint): H570c wire unified PL semantics and fix H581 lint blockers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-lir/src/fuel.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-borrow/src/lower/closure.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Calls, invokes, tail calls, opaque target intrinsics, and inline assembly.
-/// Without the intrinsic identity, this conservatively charges the full call cost.
-/// [`block_weighted_cost`] resolves names to charge register-only intrinsics less.
-        | Op::Asm
-        | Op::AsmBr
-        Op::Iconst
-        | Op::IconstWide
-        | Op::Fconst
-        | Op::FconstWide
-        | Op::Vconst
-        | Op::Null
-        | Op::Uninit
-        | Op::Add
-        | Op::Sub
-        | Op::Neg
-        | Op::And
-        | Op::Or
-        | Op::Xor
-        | Op::Not
-        | Op::Shl
-        | Op::Lshr
-        | Op::Ashr
-        | Op::Rotl
-        | Op::Rotr
-        | Op::UaddSat
-        | Op::SaddSat
-        | Op::UsubSat
-        | Op::SsubSat
-        | Op::Umin
-        | Op::Umax
-        | Op::Smin
-        | Op::Smax
-        | Op::UaddOverflow
-        | Op::SaddOverflow
-        | Op::UsubOverflow
-        | Op::SsubOverflow
-        | Op::Clz
-        | Op::Ctz
-        | Op::Popcnt
-        | Op::Bswap
-        | Op::Bitrev
-        | Op::Icmp
-        | Op::Fcmp
-        | Op::Select
-        | Op::Zext
-        | Op::Sext
-        | Op::Trunc
-        | Op::Fpext
-        | Op::Fptrunc
-        | Op
+    let (mut l, mut externals) = closure_walk(
+        body, ck, closure, kind_override, facts, facts.from_trait(), facts.call_arguments().0, false, alloc,
+    )?;
+    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, &[], true, alloc)?;
+    bindings: &'b [blaze_typeck::CallArgBinding],
+    l.inherit_call_bindings(bindings);
+    let (bindings, specs) = facts.call_arguments();
+    l.set_call_bindings(bindings, specs)?;
+    l.check_nested_plans(true)?;
+                                let Ok(param_i) = u32::try_from(self.call_explicit_slot(pe, arg_i)?) else { return None };
+                        let slot = self.call_explicit_slot(pe, arg_i)?.checked_add(1)?;
+                        let Ok(param_i) = u32::try_from(slot) else { return None };
+                let Ok(slot) = u32::try_from(self.call_explicit_slot(pe, 0)?) else { return None };
+                let Ok(in_ty) = self.sig_declared(sig, slot, e) else { continue };
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Function calls, invokes, tail calls, and target intrinsics.
-        _ => {
-        let ty = Ty(view.tys[inst]);
-        total = total.saturating_add(op_cost(op, ty));
+    let (mut l, mut externals) = closure_walk(body, ck, closure, kind_override, facts, facts.from_trait(), false, alloc)?;
+    let (mut l, _) = closure_walk(body, ck, closure, None, facts, None, true, alloc)?;
+                                let Ok(param_i) = u32::try_from(arg_i) else { return None };
+                        let Ok(param_i) = u32::try_from(arg_i.checked_add(1)?) else { return None };
+                let Ok(in_ty) = self.sig_declared(sig, 0, e) else { continue };
+                    let param_i = arg_i.checked_add(usize::from(receiver.is_some()))?;
+                    let input = to_u32(param_i);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `611ac6fa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e7f03b7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T21:07:21.961Z",
+  "last_updated": "2026-12-17T21:19:40.136Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
-      "verified_at": "2026-12-17T14:11:47.050Z",
+      "content_hash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
+      "verified_at": "2026-12-17T21:19:37.832Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:11:47.050Z"
+      "last_updated": "2026-12-17T21:19:37.832Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
-      "verified_at": "2026-12-15T07:37:08.864Z",
+      "content_hash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
+      "verified_at": "2026-12-17T21:19:40.135Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T07:37:08.864Z"
+      "last_updated": "2026-12-17T21:19:40.135Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
-      "verified_at": "2026-12-16T18:41:50.980Z",
+      "content_hash": "4f59a9cb16a89113ae33076f37d747d11bf10e934e575c15341d1f60f4484e05",
+      "verified_at": "2026-12-17T21:19:34.368Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:41:50.980Z"
+      "last_updated": "2026-12-17T21:19:34.368Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",
@@ -20121,14 +20121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "content_hash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
-      "verified_at": "2026-12-09T15:16:34.552Z",
+      "content_hash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
+      "verified_at": "2026-12-17T21:19:24.314Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T15:16:34.552Z"
+      "last_updated": "2026-12-17T21:19:24.314Z"
     },
     "NihilDigit/piko": {
       "repository": "NihilDigit/piko",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
-      "verified_at": "2026-12-16T04:53:39.974Z",
+      "content_hash": "f17f8a42ecb037691c77cefb990d7bde1eb50082b3c1ed54202c0ee84641a6f2",
+      "verified_at": "2026-12-17T21:19:28.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T04:53:39.974Z"
+      "last_updated": "2026-12-17T21:19:28.826Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",

@@ -19876,3 +19876,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-llamaindex-ocria-nano-1` | `https://huggingface.co/llamaindex/OCRia-nano-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-17T21:07:08.504Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `16a3551d` | Multi-dimensional audit evidence | 2026-12-17T21:07:21.690Z |
 | `learn-github-apache-incubator-pegasus` | `https://github.com/apache/incubator-pegasus` | `f8a71333` | Multi-dimensional audit evidence | 2026-12-17T21:07:21.818Z |
+| `learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf` | `https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF` | `hf-nari-la` | Multi-dimensional audit evidence | 2026-12-17T21:19:24.299Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `246b2174` | Multi-dimensional audit evidence | 2026-12-17T21:19:28.817Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `fab60b36` | Multi-dimensional audit evidence | 2026-12-17T21:19:34.360Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `560a0919` | Multi-dimensional audit evidence | 2026-12-17T21:19:37.824Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `ccc3510b` | Multi-dimensional audit evidence | 2026-12-17T21:19:40.127Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T21:07:33.956Z",
-  "total_records": 4325,
+  "last_updated": "2026-12-17T21:19:47.325Z",
+  "total_records": 4327,
   "domains": {
     "A": {
       "total": 47,
@@ -3597,7 +3597,7 @@
       ]
     },
     "I": {
-      "total": 255,
+      "total": 257,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3853,7 +3853,9 @@
         "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian",
         "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-learnings-cor",
         "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
-        "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants",
+        "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants"
       ]
     },
     "J": {
@@ -14934,8 +14936,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "a8c8f68d223290f7562f2ab4af0e9bdfa82be5ee2e747420a929542b05410b93",
-      "created_at": "2026-12-16T18:41:51.644Z"
+      "content_hash": "a3e7e9cf4088965882e680a1a79b410222ca5686a12bed9314522d2bf27bd1e2",
+      "created_at": "2026-12-17T21:19:35.012Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -15003,8 +15005,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "f215b084041b40e0b9c16e98512d2cdd9bc18b6e586f2b44fc560a1dcaf09feb",
-      "created_at": "2026-12-16T18:42:38.282Z"
+      "content_hash": "02cedbedbb390065cdb4f3d139e8405ee57ad16c9ae93827b855a95ad79931de",
+      "created_at": "2026-12-17T21:19:47.325Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -17674,8 +17676,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "be81ff83a7065d3d6411ab380f4217242a178fc6f97b8690e1d2f8bb2ff91903",
-      "created_at": "2026-12-17T14:11:47.977Z"
+      "content_hash": "24b57be632fb0314cf2c793448fadf439184428df54cad145495181e0708fcf6",
+      "created_at": "2026-12-17T21:19:38.493Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -44023,8 +44025,8 @@
       "title": "Research & Knowledge Intelligence: nari-labs/Qwen3.8-27B-NariQ-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-research-knowledge-intelligence-nari-labs-qw.md",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "content_hash": "ebe6240fc47d6055d1c92380e62d1c22228340da3b87a371093100d1189a41c5",
-      "created_at": "2026-12-09T15:16:34.854Z"
+      "content_hash": "67f8586042674297a5a204c5c1569e58af1e41e7a796ead7e05f2ad22f63465b",
+      "created_at": "2026-12-17T21:19:24.654Z"
     },
     "DOM-D-07A2BC67": {
       "record_id": "DOM-D-07A2BC67",
@@ -44074,8 +44076,8 @@
       "title": "Research & Knowledge Intelligence: hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nari-labs-qwen3-8-27b-nariq-gguf-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-nari-labs-qwen3.8-27b-nariq-gguf-learnings",
-      "content_hash": "33fc71e72a3a51ab05553e53d7ebf2c3279c4042acb131ba24805e520bddbbea",
-      "created_at": "2026-12-09T15:16:49.018Z"
+      "content_hash": "9188532c4786536848aac01340adbff7c3a3c19c216befd3584a641b209182de",
+      "created_at": "2026-12-17T21:19:45.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-gluesql-gluesql-core-invariants",
@@ -46403,8 +46405,8 @@
       "title": "Search & Distribution Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-startrail-org-leann-search-distribution-intelligence-startrail-org-leann-core-in.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "8d1365d329c7e91bd7b516230b73a3a7cfef0add974c7eb3120eb315d5828a69",
-      "created_at": "2026-12-15T07:37:09.472Z"
+      "content_hash": "6c1f7d23fc194bb4bd6cd72e64e9f28e7a5bc11ba9b8d16226180722619db2dd",
+      "created_at": "2026-12-17T21:19:40.768Z"
     },
     "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-startrail-org-leann-learnings-core-invariants",
@@ -77320,6 +77322,24 @@
       "repository": "hf-mistralai-nemochonk-flash-422b-a24b-preview-learnings",
       "content_hash": "bdddd21979721e0d5c3c7d3ae3e6a1e21e485ef33d092e49334834149660a6a5",
       "created_at": "2026-12-17T20:25:49.709Z"
+    },
+    "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-indexable-inc-blaze-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: indexable-inc/blaze Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-indexable-inc-blaze-content-information-intelligence-indexable-inc-blaze-core-in.md",
+      "repository": "indexable-inc/blaze",
+      "content_hash": "367138551fbac653a8f52ef4dfd62a19571d1ac87474174d6f28390f56bfbdd3",
+      "created_at": "2026-12-17T21:19:29.475Z"
+    },
+    "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-indexable-inc-blaze-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: indexable-inc-blaze-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-indexable-inc-blaze-learnings-content-information-intelligence-indexable-inc-bla.md",
+      "repository": "indexable-inc-blaze-learnings",
+      "content_hash": "9cb82d9117834f735d66920caf51195fe62e8068ec4bd0bc68357950b62ff55b",
+      "created_at": "2026-12-17T21:19:44.906Z"
     }
   }
 }

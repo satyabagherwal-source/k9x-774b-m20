@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "9af48519",
+    "sourceVersion": "560a0919",
     "license": "MIT",
-    "contentHash": "78c53cd794d852e64268d83087d49969e7bd5025c1e931d0e1a88c84f0deb11e",
-    "lastHarvestedAt": "2026-12-17T14:11:47.038Z",
+    "contentHash": "42019a284372ced399fafc203cbb01866fd5e55b5d5894cfb5c9f277d440376f",
+    "lastHarvestedAt": "2026-12-17T21:19:37.824Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "235f84c6",
+    "sourceVersion": "ccc3510b",
     "license": "MIT",
-    "contentHash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
-    "lastHarvestedAt": "2026-12-15T07:37:08.784Z",
+    "contentHash": "66acf910963ca7d547548e8028f49e482c5eb60da7c227ba961c795c09a16fc0",
+    "lastHarvestedAt": "2026-12-17T21:19:40.127Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "d82a58ba",
+    "sourceVersion": "fab60b36",
     "license": "Apache-2.0",
-    "contentHash": "d0cdfe5c96664c2ecc57605a94f2dbdbdea5f9d29f306c328d5599bb0a260369",
-    "lastHarvestedAt": "2026-12-16T18:41:50.971Z",
+    "contentHash": "4f59a9cb16a89113ae33076f37d747d11bf10e934e575c15341d1f60f4484e05",
+    "lastHarvestedAt": "2026-12-17T21:19:34.360Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {
@@ -13335,8 +13335,8 @@
     "sourceUrl": "https://huggingface.co/nari-labs/Qwen3.8-27B-NariQ-GGUF",
     "sourceVersion": "hf-nari-labs-qwen3.8-27b-nariq-gguf",
     "license": "Open-Source",
-    "contentHash": "8d9fdccd2656e74fa92ab4183424a627a09861a1cfc9b1b7f5fe1aa7a7ec0f8d",
-    "lastHarvestedAt": "2026-12-09T15:16:34.543Z",
+    "contentHash": "cb25374a73383845065867532d29f961ed091b23750579393fd4fbff40289c67",
+    "lastHarvestedAt": "2026-12-17T21:19:24.299Z",
     "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf"
   },
   "nihildigit-piko": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "7e63f4ed",
+    "sourceVersion": "246b2174",
     "license": "Apache-2.0",
-    "contentHash": "2e247c10e30d98807fcd0486e01bf3c3d97552505181c605d088353187262f04",
-    "lastHarvestedAt": "2026-12-16T04:53:39.965Z",
+    "contentHash": "f17f8a42ecb037691c77cefb990d7bde1eb50082b3c1ed54202c0ee84641a6f2",
+    "lastHarvestedAt": "2026-12-17T21:19:28.817Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {
