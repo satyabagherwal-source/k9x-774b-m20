@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T02:49:31.978Z",
-  "total_cycles_completed": 18450,
-  "total_learnings_persisted": 18450,
-  "total_rules_promoted": 15715,
+  "last_updated": "2026-12-17T03:05:25.853Z",
+  "total_cycles_completed": 18452,
+  "total_learnings_persisted": 18452,
+  "total_rules_promoted": 15716,
   "history": [
-    {
-      "timestamp": "2026-12-16T10:43:26.109Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T10:43:30.413Z",
-      "repository": "apple/foundationdb",
-      "learningId": "learn-github-apple-foundationdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T10:58:39.780Z",
       "repository": "KRAFTON/Raon-1-mini-preview",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T02:49:31.978Z",
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:05:23.360Z",
+      "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
+      "learningId": "learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:05:25.853Z",
+      "repository": "Xudong-Huang/may",
+      "learningId": "learn-github-xudong-huang-may",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

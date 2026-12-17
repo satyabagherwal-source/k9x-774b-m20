@@ -19610,3 +19610,5 @@
 | `CYCLE-20261217-NV5L` | `2026-12-17T02:49:28.185Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14520` | Yes (`f7544f9e...`) |
 | `CYCLE-20261217-NY2I` | `2026-12-17T02:49:31.962Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14521` | Yes (`b330cefd...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T02:50:24.472Z` | `software-mansion-react-native-gesture-handler` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-18B574FD` [Domain H] | Yes (`f5882795...`) |
+| `CYCLE-20261217-8C5J` | `2026-12-17T03:05:23.335Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`000dfdbd...`) |
+| `CYCLE-20261217-8E35` | `2026-12-17T03:05:25.841Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14522` | Yes (`89f5e370...`) |

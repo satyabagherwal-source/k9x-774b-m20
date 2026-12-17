@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T02:50:27.330Z",
+  "last_updated": "2026-12-17T03:05:38.187Z",
   "total_records": 4251,
   "domains": {
     "A": {
@@ -13327,8 +13327,8 @@
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "repository": "Xudong-Huang/may",
-      "content_hash": "6f44f415f25c173210b4fc9e85ed2917e7fe698ea768eb58c15b3fd41af04410",
-      "created_at": "2026-12-15T12:24:34.545Z"
+      "content_hash": "5c950c21ff896fc6430adba95d60dfb50fed326a123802f230cd06c1826d9d0d",
+      "created_at": "2026-12-17T03:05:26.734Z"
     },
     "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-faridsafi-react-native-gifted-chat-core-inva",
@@ -13363,8 +13363,8 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-learnings-architecture-intelligence-xudong-huang-may-learnings-.md",
       "repository": "xudong-huang-may-learnings",
-      "content_hash": "c99579e1fe01ae18598b8c9fed41f8554d54cd21b2c39632a1e0716677ac1f7c",
-      "created_at": "2026-12-15T12:24:41.798Z"
+      "content_hash": "279c101ac9f1b8bf7a7397d0f6e31cd4a59d8cf027046b508b68b94df2507f79",
+      "created_at": "2026-12-17T03:05:35.545Z"
     },
     "DOM-D-6F87F39B": {
       "record_id": "DOM-D-6F87F39B",
@@ -33347,8 +33347,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "eae4e18c068b03ec6bc9de4c1892fe585a2fe12381bd4dfa4909bc5b0a11e676",
-      "created_at": "2026-12-17T02:35:23.039Z"
+      "content_hash": "9808fe9733200169fd8697ae06f0e4c6fddf8608af09e008d32f5e3bd151e4e4",
+      "created_at": "2026-12-17T03:05:38.187Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -41190,8 +41190,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-research-k.md",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
-      "content_hash": "cca032a32274b9d92ddb3b58c2114920efc8bb4553276dbcbde61f4bf5d9ffc2",
-      "created_at": "2026-12-08T22:55:03.399Z"
+      "content_hash": "c4dcd87ac44a56f587be6dd290d0f70d791d1ae6122d064c59ba29c504e0a4f5",
+      "created_at": "2026-12-17T03:05:23.770Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -41199,8 +41199,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf-learnings-.md",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
-      "content_hash": "efb9dea39096e2feccdc9ec4f27d3701a83472440b426fdcf8717b746cb35948",
-      "created_at": "2026-12-08T22:55:14.567Z"
+      "content_hash": "d8cd7b90b04ae6179491b997d4b02970cc680aaf4cd61ee1a9fdff329fc20188",
+      "created_at": "2026-12-17T03:05:36.635Z"
     },
     "DOM-H-1273A85F": {
       "record_id": "DOM-H-1273A85F",

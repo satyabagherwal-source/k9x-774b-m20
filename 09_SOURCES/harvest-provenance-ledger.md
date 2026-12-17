@@ -19643,3 +19643,5 @@ Every entry in this ledger must capture:
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `a891b5b0` | Multi-dimensional audit evidence | 2026-12-17T02:49:28.192Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `08f16424` | Multi-dimensional audit evidence | 2026-12-17T02:49:31.969Z |
 | `learn-dom-h-18b574fd` | `project://software-mansion-react-native-gesture-handler` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md` | 2026-12-17T02:50:24.472Z |
+| `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-17T03:05:23.353Z |
+| `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `a92acb17` | Multi-dimensional audit evidence | 2026-12-17T03:05:25.846Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T02:50:27.330Z",
+  "last_updated": "2026-12-17T03:05:38.497Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37009,
+  "total_items": 37011,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "46c7cf85d92616e18b3620f6d6607d84996a1d0f79110c0b7fba1978edf731de",
+      "content_hash": "12d95397e8a0122a0750eb93d70fb62a7ef12282c3562a6f09fe38ef4f2cdcf4",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T02:35:23.458Z"
+      "persisted_at": "2026-12-17T03:05:38.497Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -220776,8 +220776,8 @@
       "slug": "xudong-huang-may",
       "platform": "github",
       "source_url": "https://github.com/Xudong-Huang/may",
-      "source_version": "982bc397",
-      "content_hash": "3c75c2f3c7154d1414cfbb146ed63a30ca2221ae960cc823ed57b655443fe839",
+      "source_version": "a92acb17",
+      "content_hash": "89f5e3704df27cbed4b9b53a91e3d60fd41e6220a12754d0b1d82ca77cbbf032",
       "dossier_path": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/xudong-huang-may-learnings.md",
       "promoted_rules": [
@@ -220820,6 +220820,11 @@
           "number": 14165,
           "title": "detect a coroutine stack overflow from its StackErr",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14522,
+          "title": ":pencil: enable only unix stack overflow test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220827,7 +220832,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T12:24:33.183Z",
+      "verified_at": "2026-12-17T03:05:25.315Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220869,10 +220874,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xudong-huang-may-architecture-intelligence-xudong-huang-may-core-invariants.md",
       "title": "Architecture Intelligence: Xudong-Huang/may Core Invariants",
       "repository": "Xudong-Huang/may",
-      "source_version": "982bc397",
-      "content_hash": "6f44f415f25c173210b4fc9e85ed2917e7fe698ea768eb58c15b3fd41af04410",
+      "source_version": "a92acb17",
+      "content_hash": "5c950c21ff896fc6430adba95d60dfb50fed326a123802f230cd06c1826d9d0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T12:24:34.545Z"
+      "persisted_at": "2026-12-17T03:05:26.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may",
@@ -220881,10 +220886,10 @@
       "relative_path": "08_VERIFICATION/xudong-huang-may-verification-protocol-empirical-defect-shield-for-xudong-huang-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Xudong-Huang/may",
       "repository": "Xudong-Huang/may",
-      "source_version": "9ce7e57f",
-      "content_hash": "12e520efdcc49a6b954db76cdabbf55a6221707298ffa45d1090ce0621b8fc93",
+      "source_version": "a92acb17",
+      "content_hash": "f7c63e9106d8a5d3ec22dcf44a8ddd9a3020a8dda59d609c2df92c6f4646beba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-08T15:19:21.809Z"
+      "persisted_at": "2026-12-17T03:05:27.197Z"
     },
     "learn-github-faridsafi-react-native-gifted-chat": {
       "learning_id": "learn-github-faridsafi-react-native-gifted-chat",
@@ -221220,9 +221225,9 @@
       "title": "Architecture Intelligence: xudong-huang-may-learnings Core Invariants",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "c99579e1fe01ae18598b8c9fed41f8554d54cd21b2c39632a1e0716677ac1f7c",
+      "content_hash": "279c101ac9f1b8bf7a7397d0f6e31cd4a59d8cf027046b508b68b94df2507f79",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T12:24:41.798Z"
+      "persisted_at": "2026-12-17T03:05:35.545Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-xudong-huang-may-learnings",
@@ -221232,9 +221237,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for xudong-huang-may-learnings",
       "repository": "xudong-huang-may-learnings",
       "source_version": "HEAD",
-      "content_hash": "8359d0b39bfcc72bc71ccc7140145aaf4089e20542944e459e244931a02b50a9",
+      "content_hash": "2becc8ad8b85ed6199708265268b42f80fe853bf3b38b995ae7783186254960b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:24:42.153Z"
+      "persisted_at": "2026-12-17T03:05:35.852Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-chronos-2-learnings-core-invariants",
@@ -302354,7 +302359,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "5601a82ba1441152b914d8f66a29a150ea053f408d397ff6ee1bdd090612674b",
+      "content_hash": "000dfdbd343c218c844290c8b47b45eb65b714572c75e1dc6d49c687f11ee802",
       "dossier_path": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md",
       "promoted_rules": [
@@ -302374,7 +302379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:55:02.789Z",
+      "verified_at": "2026-12-17T03:05:22.851Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -309693,9 +309698,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "eae4e18c068b03ec6bc9de4c1892fe585a2fe12381bd4dfa4909bc5b0a11e676",
+      "content_hash": "9808fe9733200169fd8697ae06f0e4c6fddf8608af09e008d32f5e3bd151e4e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:35:23.039Z"
+      "persisted_at": "2026-12-17T03:05:38.187Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -340480,9 +340485,9 @@
       "title": "Research & Knowledge Intelligence: mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF Core Invariants",
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",
       "source_version": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf",
-      "content_hash": "cca032a32274b9d92ddb3b58c2114920efc8bb4553276dbcbde61f4bf5d9ffc2",
+      "content_hash": "c4dcd87ac44a56f587be6dd290d0f70d791d1ae6122d064c59ba29c504e0a4f5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:55:03.399Z"
+      "persisted_at": "2026-12-17T03:05:23.770Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncen",
@@ -340492,9 +340497,9 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings Core Invariants",
       "repository": "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "efb9dea39096e2feccdc9ec4f27d3701a83472440b426fdcf8717b746cb35948",
+      "content_hash": "d8cd7b90b04ae6179491b997d4b02970cc680aaf4cd61ee1a9fdff329fc20188",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:55:14.567Z"
+      "persisted_at": "2026-12-17T03:05:36.635Z"
     },
     "rule-9897": {
       "learning_id": "rule-9897",
@@ -515400,13 +515405,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5QO7-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8NAD-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "047500aabae2f46dffaea976a2184835a52d8a3231c5f0f76819d1189365b48a",
+      "content_hash": "66a3fcebe0749411e7ebdc11c7b3970b44928bdd8062e6ad14e80e80b63c53ed",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T02:35:22.567Z"
+      "persisted_at": "2026-12-17T03:05:37.765Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -518461,6 +518466,32 @@
       "content_hash": "2ef50e6718a076523b7c700b347e4cc21e5a37c41762451ac69799f5a15f98ec",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T02:49:32.490Z"
+    },
+    "rule-14522": {
+      "learning_id": "rule-14522",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14522,
+      "title": ":pencil: enable only unix stack overflow test",
+      "source_url": "https://github.com/Xudong-Huang/may",
+      "source_version": "a92acb17",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T03:05:25.315Z"
+    },
+    "candidate_directive-pencil-enable-only-unix-stack-overflow-test": {
+      "item_id": "candidate_directive-pencil-enable-only-unix-stack-overflow-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8L8S-pencil-enable-only-unix-stack-overflow-test.md",
+      "title": ":pencil: enable only unix stack overflow test",
+      "repository": "xudong-huang-may-learnings",
+      "source_version": "HEAD",
+      "content_hash": "06b3fc472769bd03cc49c053debe8ff43a1924a69d2483a233363d86061210d7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T03:05:35.117Z"
     }
   },
   "ai-builder-brain": {

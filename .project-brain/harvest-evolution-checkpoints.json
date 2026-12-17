@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T02:50:27.758Z",
+  "last_updated": "2026-12-17T03:05:38.772Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-17T02:35:21.775Z",
+      "processed_at": "2026-12-17T03:05:37.088Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1038,7 +1038,7 @@
       "staged_for_review": 1
     },
     "xudong-huang-may-learnings.md": {
-      "processed_at": "2026-12-15T12:24:40.832Z",
+      "processed_at": "2026-12-17T03:05:34.431Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1838,7 +1838,7 @@
       "staged_for_review": 1
     },
     "hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md": {
-      "processed_at": "2026-12-08T22:55:14.234Z",
+      "processed_at": "2026-12-17T03:05:36.183Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11469,
+  "total_dossiers_evaluated": 11472,
   "total_canonical_promoted": 1027,
-  "total_staged_for_review": 8535
+  "total_staged_for_review": 8538
 }
