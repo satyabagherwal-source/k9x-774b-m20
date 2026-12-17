@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "4f5dfc55",
+    "sourceVersion": "bc8b4856",
     "license": "Apache-2.0",
-    "contentHash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
-    "lastHarvestedAt": "2026-12-16T09:09:47.895Z",
+    "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
+    "lastHarvestedAt": "2026-12-17T16:58:37.451Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "ba3edbab",
+    "sourceVersion": "9faacdbc",
     "license": "MIT",
-    "contentHash": "d192bb65d1d2cce50d2e41c7db6454860ef2f5dfdb44c6b57cd722c77039376e",
-    "lastHarvestedAt": "2026-12-14T07:44:12.945Z",
+    "contentHash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
+    "lastHarvestedAt": "2026-12-17T16:58:31.163Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "01d328b7",
+    "sourceVersion": "744bdccb",
     "license": "Apache-2.0",
-    "contentHash": "2c89a0556ce93bc1ea0fbc14a35d6605f90d3c5296aac366f11a4e0658afaf5b",
-    "lastHarvestedAt": "2026-12-16T01:40:35.488Z",
+    "contentHash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
+    "lastHarvestedAt": "2026-12-17T16:58:25.100Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {
@@ -13025,8 +13025,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4",
     "sourceVersion": "hf-tencent-hy4",
     "license": "Open-Source",
-    "contentHash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
-    "lastHarvestedAt": "2026-12-09T10:42:40.155Z",
+    "contentHash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
+    "lastHarvestedAt": "2026-12-17T16:58:21.858Z",
     "learningId": "learn-huggingface-tencent-hy4"
   },
   "hf-harness-hub-qwen3.8-27b-opencode-adapted": {

@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-FMNH",
-    "timestamp": "2026-12-15T22:15:27.341Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-X5N3",
-    "timestamp": "2026-12-15T22:29:05.103Z",
-    "repository": "TanStack/router",
-    "learningId": "learn-github-tanstack-router",
-    "contentHash": "0cf08c3e3aa926f9cf2057f95877e56c469da778936281208bcf405ead1a689f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-XDBT",
-    "timestamp": "2026-12-15T22:29:15.065Z",
-    "repository": "paradedb/paradedb",
-    "learningId": "learn-github-paradedb-paradedb",
-    "contentHash": "54d03b58391326c6d7dea1fd6101f395f7681454531a36fc7164117be2f31c68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-XF8L",
-    "timestamp": "2026-12-15T22:29:17.541Z",
-    "repository": "Bitterbot-AI/bitterbot-desktop",
-    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "3479e5ce16a9d200480b0fc03326d09f550e262e0b8729067570b96cd79ef85f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-DER8",
     "timestamp": "2026-12-15T22:41:43.412Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7492,6 +7432,66 @@
     "contentHash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZJTL",
+    "timestamp": "2026-12-17T16:58:21.849Z",
+    "repository": "tencent/Hy4",
+    "learningId": "learn-huggingface-tencent-hy4",
+    "contentHash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZMBP",
+    "timestamp": "2026-12-17T16:58:25.093Z",
+    "repository": "apache/arrow",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZR03",
+    "timestamp": "2026-12-17T16:58:31.155Z",
+    "repository": "NativeScript/NativeScript",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZVUT",
+    "timestamp": "2026-12-17T16:58:37.445Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

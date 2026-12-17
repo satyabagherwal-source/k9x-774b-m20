@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:44:31.738Z",
+  "timestamp": "2026-12-17T16:58:45.495Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nativescript-nativescript-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nativescript-nativescript-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:44:31.738Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T16:58:45.495Z`  
 > **Learning ID**: `LEARN-EVO-nativescript-nativescript-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `ba3edbab`  
+> **Source Version**: `9faacdbc`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T07:44:10.948Z  
+> **Timestamp**: 2026-12-17T16:58:29.401Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:44:10.941Z  
+> **Harvest Timestamp**: 2026-12-17T16:58:29.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: ⚡ Write Native with TypeScript ✨
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25715 stars
+- **Stars / Engagement**: 25720 stars
 
 ---
 
@@ -972,190 +972,1037 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72c33915` (2026-12-14)
-**Commit Message**: fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (#11767)
+### Incident Patch 1: `c639cde7` (2026-12-16)
+**Commit Message**: chore(deps): bump step-security/harden-runner from 2.23.0 to 2.24.0 (#11791)
 
-css-what 8.1.0 fixes GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff and
-GHSA-4x64-245j-54h4. 8.x is ESM-only, which @nativescript/core already is.
+Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.23.0 to 2.24.0.
+- [Release notes](https://github.com/step-security/harden-runner/releases)
+- [Commits](https://github.com/step-security/harden-runner/compare/aebdcf6156ab6691adf63218240e476564a1ed4c...a0aec960f8e7f7f2a0335a089fb53d28a4bedeab)
 
-Lockfile refresh within existing ranges: cross-spawn 7.1.2 / 6.0.10,
-terser 5.51.4, minimatch 3.1.5 / 10.2.6.
+---
+updated-dependencies:
+- dependency-name: step-security/harden-runner
+  dependency-version: 2.24.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `package-lock.json` (modified, +55/-145)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+[skip ci]
+
+**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
 ```diff
-@@ -59,7 +59,7 @@
- 				"copyfiles": "^2.4.0",
- 				"css": "^3.0.0",
- 				"css-tree": "^3.1.0",
--				"css-what": "^6.1.0",
-+				"css-what": "^8.1.0",
- 				"dotenv": "~16.4.0",
- 				"dotenv-webpack": "^7.0.0",
- 				"emoji-regex": "^10.3.0",
-@@ -5684,29 +5684,6 @@
- 				}
- 			}
+@@ -19,7 +19,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+---
+
+### Incident Patch 2: `4f5cb4a8` (2026-12-15)
+**Commit Message**: feat(vite): offline fallback options, with a full-build fallback
+
+Adds an `offlineFallback` setting, configured with the
+`nativescriptDevServer` plugin in any Vite config, as an option on the
+flavor configs, or with `--env.offlineFallback` /
+`NS_VITE_OFFLINE_FALLBACK`:
+
+- `'snapshot'` (default): the modules the device last loaded.
+- `'build'`: the dev server runs the `vite build --watch` a `--no-hmr`
+  run would, into `ns-vite-dev-snapshot/`, and has the CLI sync each
+  build's changes without restarting the app. The boot loader boots its
+  `bundle.mjs` when the dev server is unreachable.
+- `'off'`: deletes the fallback from the output and the device.
+
+The fallback build pins its output directory over the app config's own
+`build.outDir` / `emptyOutDir`.
+
+`ns-vite-dev-snapshot/` now always holds a package.json without a
+`nativescript` key, so Android's static binding generator skips the
+directory. Without it, an APK built while the directory was in the
+output bound `com.tns.NativeScriptActivity` to a snapshot module, and
+the app failed to start once a later sync deleted that module.
+
+**File**: `packages/vite/README.md` (modified, +30/-0)
+```diff
+@@ -78,6 +78,36 @@ server itself knows no device address. Relevant settings:
+ - `NS_HMR_HOST=<host[:port]>` — point every device at an explicit host (CI / tunnels).
+ - `NS_HMR_NO_ADB_REVERSE=1` — don't tunnel Android devices with `adb reverse`.
+ 
++### When the dev server is unreachable
++
++An HMR app launched while its dev server is down, or out of the device's reach,
++boots an offline copy of the app instead, says so in a dismissable notice, and
++restarts into a live session once the server answers. The dev server keeps that
++copy on the device (in `ns-vite-dev-snapshot/`) as you work, without restarting
++the app. What the copy holds is the `offlineFallback` setting:
++
++| Value | Offline, the app runs |
++| --- | --- |
++| `'snapshot'` (default) | The modules the device last loaded from the dev server. Code it never loaded, such as a lazy route never opened, is missing. |
++| `'build'` | A full development build, the one `--no-hmr` builds, which the dev server keeps current with `vite build --watch` alongside itself. Each save rebuilds it. |
++| `'off'` | Nothing: the app shows that the dev server is unreachable. |
++
++Set it with the `nativescriptDevServer` plugin in any Vite config:
++
++```ts
++import { defineConfig, mergeConfig } from 'vite';
++import { nativescriptDevServer, typescriptConfig } from '@nativescript/vite';
++
++export default defineConfig(({ mode }) =>
++	mergeConfig(typescriptConfig({ mode }), {
++		plugins: [nativescriptDevServer({ offlineFallback: 'build' })],
++	}),
++);
++```
++
++The flavor configs take it as an option too (`typescriptConfig({ mode }, { offlineFallback: 'build' })`),
++and `--env.offlineFallback=<value>` or `NS_VITE_OFFLINE_FALLBACK=<value>` override it for a run.
++
+ ## Custom HMR sessions
+ 
+ The CLI picks the dev-server settings for each session on its own:
+```
+
+**File**: `packages/vite/configuration/base-offline-fallback.spec.ts` (added, +51/-0)
+```diff
+@@ -0,0 +1,51 @@
++import path from 'node:path';
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
++
++describe('baseConfig in the offline fallback build', () => {
++	let baseConfig: typeof import('./base.js').baseConfig;
++	let typescriptConfig: typeof import('./typescript.js').typescriptConfig;
++
++	beforeAll(async () => {
++		// The project root is cwd: an app with a fonts directory to copy.
++		vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(import.meta.dirname, '../../../apps/toolbox'));
++		({ baseConfig } = await import('./base.js'));
++		({ typescriptConfig } = await import('./typescript.js'));
++	});
++
++	afterAll(() => {
++		vi.restoreAllMocks();
++	});
++
++	afterEach(() => {
++		delete process.env.NS_VITE_OFFLINE_FALLBACK_BUILD;
++	});
++
++	const pluginNames = (config: any) => (config.plugins as any[]).flat(Infinity).map((plugin) => plugin?.name);
++
++	const plugin = (config: any, name: string) => (config.plugins as any[]).flat(Infinity).find((candidate) => candidate?.name === name);
++	const emitsPackageJson = (config: any) => {
++		const emitFile = vi.fn();
++		plugin(config, 'nsvite-nsconfig-as-json').generateBundle.call({ emitFile }, {}, {});
++		return emitFile.mock.calls.some(([file]) => file.fileName === 'package.json');
++	};
++
++	it('pins its output directory over the app config, keeps it between rebuilds, and copies no assets', () => {
++		const build = baseConfig({ mode: 'development', flavor: 'typescript' });
++		expect(plugin(build, 'ns-offline-fallback-build-output')).toBeUndefined();
++		expect(pluginNames(build).filter((name) => name?.startsWith('vite-plugin-static-copy'))).not.toEqual([]);
++		expect(emitsPackageJson(build)).toBe(true);
++		process.env.NS_VITE_OFFLINE_FALLBACK_BUILD = '1';
++		const config = baseConfig({ mode: 'development', flavor: 'typescript' });
++		const output = plugin(config, 'ns-offline-fallback-build-output');
++		expect(output.enforce).toBe('post');
++		expect(output.config()).toEqual({ build: { outDir: config.build?.outDir, emptyOutDir: false } });
++		expect(pluginNames(config).filter((name) => name?.startsWith('vite-plugin-static-copy'))).toEqual([]);
++		// The dev server writes the directory's package.json.
++		expect(emitsPackageJson(config)).toBe(false);
++	});
++
++	it('adds the dev server options plugin for a flavor config given offlineFallback', () => {
++		expect(pluginNames(typescriptConfig({ mode: 'development' }, { offlineFallback: 'build' }))).toContain('ns-dev-server-options');
++		expect(pluginNames(typescriptConfig({ mode: 'development' }))).not.toContain('ns-dev-server-options');
++	});
++});
+```
+
+**File**: `packages/vite/configuration/base.ts` (modified, +7/-2)
+```diff
+@@ -7,6 +7,7 @@ import { viteStaticCopy } from 'vite-plugin-static-copy';
+ // Plain JavaScript apps load this file without `typescript` installed: never import
+ // it here or in anything this file pulls in; go through helpers/typescript.ts.
+ import { getCliFlags } from '../helpers/cli-flags.js';
++import { isOfflineFallbackBuild, offlineFallbackBuildOutputPlugin } from '../helpers/dev-server-options.js';
+ import NativeScriptPlugin from '../helpers/resolver.js';
+ import nsConfigAsJsonPlugin from '../helpers/config-as-json.js';
+ import { getDevServerFsAllow, getPackageJson, getProjectRootPath } from '../helpers/project.js';
+@@ -94,6 +95,8 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
+ 	const isDevMode = targetMode === 'development';
+ 	const debug = !!process.env.DEBUG || isDevMode;
+ 	const hmrActive = isDevMode && !!cliFlags.hmr;
++	// The `vite build --watch` the HMR dev server runs for `offlineFallback: 'build'`.
++	const offlineFallbackBuild = !hmrActive && isOfflineFallbackBuild();
+ 	let platform = cliFlags.platform as Platform;
+ 	if (cliFlags.android) {
+ 		platform = 'android';
+@@ -283,7 +286,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
+ 			// Stub legacy webpack `nativescript-worker-loader!` imports so they don't
+ 			// fail static resolution under Rolldown (see helper for full rationale).
+ 			nativescriptWorkerLoaderStubPlugin(),
+-			nsConfigAsJsonPlugin(),
++			// The fallback build's directory holds the dev server's own package.json.
++			nsConfigAsJsonPlugin({ emit: !offlineFallbackBuild }),
++			...(offlineFallbackBuild ? [offlineFallbackBuildOutputPlugin(path.resolve(projectRoot, distOutputFolder))] : []),
+ 			NativeScriptPlugin({ platform }),
+ 			// XML-driven flavors: provide the virtual UI-registration module the
+ 			// entry imports (see main-entry.ts). Registered HERE, from the same
+@@ -308,7 +313,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
+ 			// Under HMR the dev output copies them, and the CLI restarts the app on
+ 			// its message; this plugin's serve half would answer the same change
+ 			// with a `full-reload`, i.e. a second restart.
+-			...(staticCopyTargets.length && !hmrActive
++			...(staticCopyTargets.length && !hmrActive && !offlineFallbackBuild
+ 				? viteStaticCopy({
+ 						targets: staticCopyTargets,
+ 						watch: { reloadPageOnChange: true },
+```
+
+**File**: `packages/vite/configuration/javascript.ts` (modified, +3/-2)
+```diff
+@@ -6,6 +6,7 @@ import { getCliFlags, resolvePlatform } from '../helpers/cli-flags.js';
+ import { getProjectAppPath, resolveProjectGlobalCssPath } from '../helpers/utils.js';
+ import { resolveProjectMainEntryPath } from '../hmr/server/vite-plugin.js';
+ import { BUNDLER_CONTEXT_VIRTUAL_ID, type BundlerPlatform, createContextUnregisterCode, createEntryBundlerContextImportPlugin, createXmlLoaderPlugin, listBundlerContextCodeFiles, shouldExcludePlatformFile, toContextImportSpecifier, walkAppFiles } from '../helpers/bundler-context.js';
++import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
+ 
+ /**
+  * Registers bundler modules for plain JavaScript apps (no .ts files),
+@@ -81,13 +82,13 @@ function createBundlerContextPlugin(opts: { excludeGlobalStylesheet?: boolean }
+ 	};
+ }
+ 
+-export const javascriptConfig = ({ mode }, options: DependencyConfigsOptions = {}): UserConfig => {
++export const javascriptConfig = ({ mode }, options: DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
+ 	// Declare the flavor explicitly (like every other config) so baseConfig's
+ 	// flavor — which gates the virtual:ns-ui-registration plugin paired with
+ 	// the entry's import emission — never depends on deps-based detection.
+ 	const hmrActive = mode === 'development' && !!getCliFlags().hmr;
+ 	const config = mergeConfig(baseConfig({ mode, flavor: 'javascript', dependencyConfigs: 'last' }), {
+-		plugins: [createXmlLoaderPlugin('ns-xml-loader-js'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-js')],
++		plugins: [createXmlLoaderPlugin('ns-xml-loader-js'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-js'), ...devServerOptionPlugins(options)],
+ 	});
+ 	return applyDependencyConfigs(config, { mode, flavor: 'javascript', dependencyConfigs: options.dependencyConfigs });
+ };
+```
+
+**File**: `packages/vite/configuration/react.ts` (modified, +3/-1)
+```diff
+@@ -6,6 +6,7 @@ import { baseConfig } from './base.js';
+ import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helpers/external-configs.js';
+ import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
+ import { rendererWrapperPlugin } from '../hmr/frameworks/dominative/server/renderer-wrapper.js';
++import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = dirname(__filename);
+@@ -19,10 +20,11 @@ const jsxRuntimeShimPath = resolve(dirname(__dirname), 'shims', 'react-jsx-runti
+ // So, unlike the native-element `react-nativescript` path, there is NO
+ // `react-dom -> react-nativescript` aliasing here: the web markup renders as-is
+ // through dominative + masonkit, exactly like the Solid flavor.
+-export const reactConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
++export const reactConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
+ 	const config = mergeConfig(baseConfig({ mode, flavor: 'react', dependencyConfigs: 'last' }), {
+ 		plugins: [
+ 			...getTypeCheckPlugins('react', options.typeCheck),
++			...devServerOptionPlugins(options),
+ 			rendererWrapperPlugin('@nativescript-community/react', '@nativescript/vite/hmr/frameworks/react/client/renderer.js'),
+ 			{
+ 				...alias({
+```
+
+**File**: `packages/vite/configuration/solid.ts` (modified, +3/-2)
+```diff
+@@ -7,6 +7,7 @@ import { baseConfig } from './base.js';
+ import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helpers/external-configs.js';
+ import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
+ import { rendererWrapperPlugin } from '../hmr/frameworks/dominative/server/renderer-wrapper.js';
++import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
+ 
+ const __filename = fileURLToPath(import.meta.url);
+ const __dirname = dirname(__filename);
+@@ -39,10 +40,10 @@ const buildSolidPlugins = (prod: boolean) => [
+ 	}),
+ ];
+ 
+-export const solidConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
++export const solidConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
+ 	const prod = mode !== 'development';
+ 	const config = mergeConfig(baseConfig({ mode, flavor: 'solid', dependencyConfigs: 'last' }), {
+-		plugins: [...getTypeCheckPlugins('solid', options.typeCheck), ...buildSolidPlugins(prod)],
++		plugins: [...getTypeCheckPlugins('solid', options.typeCheck), ...buildSolidPlugins(prod), ...devServerOptionPlugins(options)],
+ 	});
+ 	return applyDependencyConfigs(config, { mode, flavor: 'solid', dependencyConfigs: options.dependencyConfigs });
+ };
+```
+
+**File**: `packages/vite/configuration/svelte.ts` (modified, +3/-2)
+```diff
+@@ -5,6 +5,7 @@ import { applyDependencyConfigs, type DependencyConfigsOptions } from '../helper
+ import { getCliFlags, resolvePlatform } from '../helpers/cli-flags.js';
+ import { getMajorVersion, getProjectSvelteVersion } from '../helpers/svelte-version.js';
+ import { getFrameworkFlavor } from '../hmr/framework-flavors.js';
++import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
+ 
+ // Svelte 5 serves its server runtime unless a client condition matches.
+ // esm-env reads `process.env` at runtime without development/production.
+@@ -40,7 +41,7 @@ function svelteExtensions(): string[] {
+  * @param env Vite config env; `mode` selects development or production.
+  * @returns The merged Vite user config.
+  */
+-export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConfigsOptions = {}): UserConfig => {
++export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
+ 	assertSupportedSvelte();
+ 	assertHmrSupported(mode);
+ 
+@@ -49,7 +50,7 @@ export const svelteConfig = ({ mode }: { mode: string }, options: DependencyConf
+ 			conditions: SVELTE_5_CONDITIONS,
+ 			extensions: svelteExtensions(),
  		},
--		"node_modules/@isaacs/balanced-match": {
--			"version": "4.0.1",
--			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
--			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
--			"dev": true,
--			"license": "MIT",
--			"engines": {
--				"node": "20 || >=22"
+-		plugins: [svelte()],
++		plugins: [svelte(), ...devServerOptionPlugins(options)],
+ 	});
+ 	return applyDependencyConfigs(config, { mode, flavor: 'svelte', dependencyConfigs: options.dependencyConfigs });
+ };
+```
+
+**File**: `packages/vite/configuration/typescript.ts` (modified, +3/-2)
+```diff
+@@ -7,6 +7,7 @@ import { getPackageJson, getProjectFilePath, getProjectRootPath } from '../helpe
+ import { getProjectAppPath, resolveProjectGlobalCssPath } from '../helpers/utils.js';
+ import { getTypeCheckPlugins, type TypeCheckControlOptions } from '../helpers/typescript-check.js';
+ import { BUNDLER_CONTEXT_VIRTUAL_ID, type BundlerPlatform, createContextUnregisterCode, createEntryBundlerContextImportPlugin, createXmlLoaderPlugin, listBundlerContextCodeFiles, shouldExcludePlatformFile, toContextImportSpecifier, walkAppFiles } from '../helpers/bundler-context.js';
++import { devServerOptionPlugins, type NativeScriptDevServerOptions } from '../helpers/dev-server-options.js';
+ 
+ /**
+  * TypeScript + XML NativeScript Vite configuration.
+@@ -81,12 +82,12 @@ function createBundlerContextPlugin(opts: { excludeGlobalStylesheet?: boolean }
+ 	};
+ }
+ 
+-export const typescriptConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions = {}): UserConfig => {
++export const typescriptConfig = ({ mode }, options: TypeCheckControlOptions & DependencyConfigsOptions & NativeScriptDevServerOptions = {}): UserConfig => {
+ 	// Note: the virtual:ns-ui-registration plugin is registered by baseConfig
+ 	// from the declared flavor, paired with the entry import emission.
+ 	const hmrActive = mode === 'development' && !!getCliFlags().hmr;
+ 	const config = mergeConfig(baseConfig({ mode, flavor: 'typescript', dependencyConfigs: 'last' }), {
+-		plugins: [...getTypeCheckPlugins('typescript', options.typeCheck), createXmlLoaderPlugin('ns-xml-loader-ts'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-ts')],
++		plugins: [...getTypeCheckPlugins('typescript', options.typeCheck), createXmlLoaderPlugin('ns-xml-loader-ts'), createBundlerContextPlugin({ excludeGlobalStylesheet: hmrActive }), createEntryBundlerContextImportPlugin('ns-bundler-context-entry-ts'), ...devServerOptionPlugins(options)],
+ 	});
+ 	return applyDependencyConfigs(config, { mode, flavor: 'typescript', dependencyConfigs: options.dependencyConfigs });
+ };
+```
+
+---
+
+### Incident Patch 3: `d5fbfafe` (2026-12-16)
+**Commit Message**: fix(vite): HMR dev sessions copy the config's static-copy targets to the device
+
+Thin dev mode (#11650) runs `vite serve` alone and writes the dev output
+itself, copying only `<appRoot>/assets` and `<appRoot>/fonts`. Vite drops
+`apply: 'build'` plugins from a serve config, so the build half of an app's
+`viteStaticCopy()` never ran, and its serve half only serves the targets over
+HTTP. Fonts and images an app copies from outside its source folder were
+missing on the device under HMR (since 8.4.0-next.1), while `--no-hmr` and
+release builds had them.
+
+The dev output now runs the build halves of the config's `viteStaticCopy()`
+plugins in a copy-only in-process build and syncs the result like its other
+files. The package's own assets/fonts copy uses the same plugin in dev and
+build. A copy source change reported by the plugin's watcher re-copies and
+restarts the app once, instead of a `full-reload` ahead of the new file.
+
+**File**: `packages/vite/README.md` (modified, +24/-0)
+```diff
+@@ -383,6 +383,30 @@ A build (release, or a `--no-hmr` run) writes these files at the app root:
+ 
+ Built code references workers and assets with URLs relative to `import.meta.url`, e.g. `new URL('x.worker-<hash>.mjs', import.meta.url)`. The output does not depend on where it is installed, so it keeps working when it is moved as a whole, for example by an OTA update.
+ 
++### Copying other files
++
++The `assets/` and `fonts/` folders are copied with [`vite-plugin-static-copy`](https://github.com/sapphi-red/vite-plugin-static-copy). To ship other files, such as fonts or images kept in a shared folder outside the app, add your own `viteStaticCopy()` to the config. `dest` is relative to the app root on the device:
++
++```ts
++import { defineConfig, mergeConfig, UserConfig } from 'vite';
++import { viteStaticCopy } from 'vite-plugin-static-copy';
++import { typescriptConfig } from '@nativescript/vite/typescript';
++
++export default defineConfig(({ mode }): UserConfig => {
++	return mergeConfig(typescriptConfig({ mode }), {
++		plugins: [
++			viteStaticCopy({
++				// `stripBase` drops the source folders from the copied path: ../../libs/shared/fonts → 3.
++				targets: [{ src: '../../libs/shared/fonts/*', dest: 'fonts', rename: { stripBase: 3 } }],
++				watch: { reloadPageOnChange: true },
++			}),
++		],
++	});
++});
++```
++
++Every `viteStaticCopy()` in the config copies into builds and HMR dev sessions alike. In an HMR session the dev server runs the copies into the files the CLI syncs to the device, rather than serving them over HTTP as it would for a browser. With `watch.reloadPageOnChange`, a change to a copied file copies again and restarts the app with it; without it, the change reaches the device at the next `ns run`. Other copy plugins run only in builds (`--no-hmr` and release).
++
+ ### CSS
+ 
+ `url()` in CSS is never rewritten, in dev or in builds. Core resolves it on the device, so `url(~/assets/x.png)` loads the copied `assets/x.png` at runtime.
+```
+
+**File**: `packages/vite/configuration/base-static-copy.spec.ts` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
++import type { Plugin, PluginOption } from 'vite';
++
++vi.mock('../helpers/cli-flags.js', () => ({
++	getCliFlags: vi.fn(() => ({ ios: true, hmr: true })),
++}));
++
++import { createDevStaticCopy } from '../hmr/server/dev-static-copy.js';
++
++const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-base-static-copy-')));
++const files: Record<string, string> = {
++	'package.json': '{"name":"app","private":true,"main":"src/main.ts"}',
++	'node_modules/@nativescript/core/package.json': '{"name":"@nativescript/core","version":"9.0.0"}',
++	'src/main.ts': '',
++	'src/fonts/icons.ttf': 'ttf',
++	'src/assets/images/logo.png': 'png',
++};
++for (const [name, content] of Object.entries(files)) {
++	fs.mkdirSync(path.dirname(path.join(root, name)), { recursive: true });
++	fs.writeFileSync(path.join(root, name), content);
++}
++
++describe('HMR static copies', () => {
++	let plugins: PluginOption[];
++
++	beforeAll(async () => {
++		vi.spyOn(process, 'cwd').mockReturnValue(root);
++		const { baseConfig } = await import('./base.js');
++		plugins = baseConfig({ mode: 'development', flavor: 'typescript' }).plugins as PluginOption[];
++	});
++
++	afterAll(() => {
++		vi.restoreAllMocks();
++		fs.rmSync(root, { recursive: true, force: true });
++	});
++
++	it("keeps the app's assets and fonts copy in an HMR config, where the dev output runs it", async () => {
++		const flat = (plugins as unknown[]).flat(Infinity) as Plugin[];
++		expect(flat.some((plugin) => plugin?.name === 'ns-dev-static-copy')).toBe(true);
++		const builds = flat.filter((plugin) => plugin?.name === 'vite-plugin-static-copy:build');
++		expect(builds).toHaveLength(1);
++
++		const staged = path.join(root, 'node_modules/.vite/ios/ns-static-copy');
++		const errors: string[] = [];
++		expect(await createDevStaticCopy({ plugins: () => builds, root, mode: 'development', dir: staged, error: (message) => errors.push(message) }).run()).toBe(true);
++		expect(errors).toEqual([]);
++		expect(fs.readFileSync(path.join(staged, 'fonts/icons.ttf'), 'utf8')).toBe('ttf');
++		expect(fs.readFileSync(path.join(staged, 'assets/images/logo.png'), 'utf8')).toBe('png');
++	});
++});
+```
+
+**File**: `packages/vite/configuration/base.ts` (modified, +4/-17)
+```diff
+@@ -212,19 +212,9 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
+ 	if (existsSync(fontsDir)) {
+ 		staticCopyTargets.push({ src: `${fontsDir}/**/*`.replace(/\\/g, '/'), dest: 'fonts', rename: { stripBase: fontsStripBase } });
+ 	}
+-	// Under HMR `vite serve` writes the app's output itself (`hmr/server/dev-output.ts`).
+-	// The only build such a process runs is an Android custom `Application`
+-	// chunk, which needs none of the full build's CLI messages or static copies.
+-	const devOutput = hmrActive
+-		? {
+-				platform,
+-				outDir: path.resolve(projectRoot, distOutputFolder),
+-				copyDirs: [
+-					{ dir: assetsDir, dest: 'assets' },
+-					{ dir: fontsDir, dest: 'fonts' },
+-				],
 -			}
--		},
--		"node_modules/@isaacs/brace-expansion": {
--			"version": "5.0.0",
--			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
--			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
--			"dev": true,
--			"license": "MIT",
--			"dependencies": {
--				"@isaacs/balanced-match": "^4.0.1"
+-		: undefined;
++	// Under HMR `vite serve` writes the app's output itself (`hmr/server/dev-output.ts`),
++	// static copies included.
++	const devOutput = hmrActive ? { platform, outDir: path.resolve(projectRoot, distOutputFolder) } : undefined;
+ 
+ 	// --env.legacyInterop: compile ns:interop/ns:native for runtimes without them.
+ 	if (cliFlags.legacyInterop && isNativeESClassesEnabled(platform)) {
+@@ -310,10 +300,7 @@ export const baseConfig = ({ mode, flavor, dependencyConfigs }: { mode: string;
+ 			...(devOptimizeDeps ? [nsDepScanUnresolvedPlugin()] : []),
+ 			...(platform === 'android' ? [sbgClassNamesPlugin()] : []),
+ 			// Copy static assets and fonts when present in project app root.
+-			// Under HMR the dev output copies them, and the CLI restarts the app on
+-			// its message; this plugin's serve half would answer the same change
+-			// with a `full-reload`, i.e. a second restart.
+-			...(staticCopyTargets.length && !hmrActive && !offlineFallbackBuild
++			...(staticCopyTargets.length && !offlineFallbackBuild
+ 				? viteStaticCopy({
+ 						targets: staticCopyTargets,
+ 						watch: { reloadPageOnChange: true },
+```
+
+**File**: `packages/vite/hmr/server/dev-output.spec.ts` (modified, +3/-54)
+```diff
+@@ -30,14 +30,9 @@ describe('createDevOutputWriter', () => {
+ 			],
+ 			files: () => files,
+ 			send: (message) => sent.push(message),
+-			warn: (message) => {
+-				throw new Error(message);
 -			},
--			"engines": {
--				"node": "20 || >=22"
--			}
--		},
- 		"node_modules/@isaacs/cliui": {
- 			"version": "8.0.2",
- 			"resolved": "https://registry.npmjs.org/@isaacs/cliui/-/cliui-8.0.2.tgz",
-@@ -8801,16 +8778,16 @@
+-			debounceMs: 5,
+ 			state,
+ 			...overrides,
+ 		});
+-	const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+ 
+ 	beforeEach(() => {
+ 		root = fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-output-'));
+@@ -48,7 +43,7 @@ describe('createDevOutputWriter', () => {
+ 		files = { 'bundle.mjs': 'boot', 'package.json': '{}' };
+ 		write(path.join(assets, 'logo.png'), 'png');
+ 		write(path.join(assets, 'img/nested.txt'), 'nested');
+-		write(path.join(assets, '.DS_Store'), 'junk');
++		write(path.join(assets, '.nomedia'), '');
+ 	});
+ 
+ 	afterEach(() => {
+@@ -63,12 +58,12 @@ describe('createDevOutputWriter', () => {
+ 		expect(read('package.json')).toBe('{}');
+ 		expect(read('assets/logo.png')).toBe('png');
+ 		expect(read('assets/img/nested.txt')).toBe('nested');
+-		expect(exists('assets/.DS_Store')).toBe(false);
++		expect(read('assets/.nomedia')).toBe('');
+ 		expect(exists('bundle.mjs.map')).toBe(false);
+ 		expect(exists('assets/removed.png')).toBe(false);
+ 		expect(sent).toHaveLength(1);
+ 		expect(sent[0]).toMatchObject({ buildType: 'initial', isHMR: false });
+-		expect(sent[0].emittedFiles.sort()).toEqual(['assets/img/nested.txt', 'assets/logo.png', 'bundle.mjs', 'package.json']);
++		expect(sent[0].emittedFiles.sort()).toEqual(['assets/.nomedia', 'assets/img/nested.txt', 'assets/logo.png', 'bundle.mjs', 'package.json']);
+ 		expect(sent[0].removedFiles).toBeUndefined();
+ 	});
+ 
+@@ -90,52 +85,6 @@ describe('createDevOutputWriter', () => {
+ 		expect(sent[1]).toMatchObject({ buildType: 'incremental', emittedFiles: ['bundle.mjs'], removedFiles: ['assets/logo.png'] });
+ 	});
+ 
+-	it('keeps the copies current from watcher events, in one message per burst', async () => {
+-		const output = writer();
+-		write(path.join(assets, 'early.png'), 'early');
+-		output.onFileEvent('add', path.join(assets, 'early.png'));
+-		expect(exists('assets/early.png')).toBe(false);
+-		output.sync();
+-		sent = [];
+-
+-		write(path.join(assets, 'new.png'), 'new');
+-		output.onFileEvent('add', path.join(assets, 'new.png'));
+-		write(path.join(assets, 'logo.png'), 'png 2');
+-		output.onFileEvent('change', path.join(assets, 'logo.png'));
+-		fs.rmSync(path.join(assets, 'img/nested.txt'));
+-		output.onFileEvent('unlink', path.join(assets, 'img/nested.txt'));
+-		await settle();
+-
+-		expect(read('assets/new.png')).toBe('new');
+-		expect(read('assets/logo.png')).toBe('png 2');
+-		expect(exists('assets/img/nested.txt')).toBe(false);
+-		expect(sent).toHaveLength(1);
+-		expect(sent[0]).toMatchObject({ buildType: 'incremental', emittedFiles: ['assets/new.png', 'assets/logo.png'], removedFiles: ['assets/img/nested.txt'] });
+-	});
+-
+-	it('ignores files outside the copied directories, dot files and saves that change nothing', async () => {
+-		const output = writer();
+-		output.sync();
+-		sent = [];
+-		write(path.join(root, 'app/app.ts'), 'code');
+-		output.onFileEvent('change', path.join(root, 'app/app.ts'));
+-		output.onFileEvent('change', path.join(assets, '.DS_Store'));
+-		output.onFileEvent('change', path.join(assets, 'logo.png'));
+-		await settle();
+-		expect(sent).toEqual([]);
+-	});
+-
+-	it('creates a copied directory that appears during the session', async () => {
+-		const output = writer();
+-		output.sync();
+-		sent = [];
+-		write(path.join(root, 'app/fonts/icons.ttf'), 'ttf');
+-		output.onFileEvent('add', path.join(root, 'app/fonts/icons.ttf'));
+-		await settle();
+-		expect(read('fonts/icons.ttf')).toBe('ttf');
+-		expect(sent[0].emittedFiles).toEqual(['fonts/icons.ttf']);
+-	});
+-
+ 	it('deletes nothing in an output directory outside the project', () => {
+ 		const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-output-outside-'));
+ 		try {
+```
+
+**File**: `packages/vite/hmr/server/dev-output.ts` (modified, +50/-77)
+```diff
+@@ -9,12 +9,13 @@ import { getApplicationAppComponent } from '../../helpers/app-components.js';
+ import { buildDevApplication, createDevApplicationChunk, type DevApplicationChunk } from './dev-application-build.js';
+ import { requestAppRestart } from './app-restart.js';
+ import { OFFLINE_SNAPSHOT_DIR } from '../../runtime/dev-boot-loader.js';
++import { createDevStaticCopy, type DevStaticCopySource } from './dev-static-copy.js';
+ 
+ /** How long the first sync waits for the boot graph warm-up before writing anyway. */
+ const WARM_WAIT_CAP_MS = 30_000;
+ 
+ export interface DevOutputCopyDir {
+-	/** Absolute source directory; it may not exist yet. */
++	/** Absolute source directory, laid out as in a build's output; it may not exist. */
+ 	dir: string;
+ 	/** Output-relative destination directory. */
+ 	dest: string;
+@@ -24,16 +25,17 @@ export interface DevOutputOptions {
+ 	platform: string;
+ 	/** The directory the CLI copies into the app (`build.outDir`). */
+ 	outDir: string;
+-	copyDirs: DevOutputCopyDir[];
++	/** The static copies the build runs, copied into the output too. */
++	staticCopy?: DevStaticCopySource;
+ }
+ 
+-export interface DevOutputWriterOptions extends Omit<DevOutputOptions, 'platform'> {
++export interface DevOutputWriterOptions {
+ 	root: string;
++	outDir: string;
++	copyDirs: DevOutputCopyDir[];
+ 	/** Generated files by output-relative path, read on every sync. */
+ 	files: () => Record<string, string | Uint8Array>;
+ 	send?: (message: CliBuildMessage) => void;
+-	warn: (message: string) => void;
+-	debounceMs?: number;
+ 	state?: DevOutputProcessState;
+ }
+ 
+@@ -52,19 +54,15 @@ export interface DevOutputWriter {
+ 	 * afterwards only what changed. True when it sent the CLI a message.
+ 	 */
+ 	sync(): boolean;
+-	/** A watcher event; ignored until the first {@link DevOutputWriter.sync}. */
+-	onFileEvent(event: 'add' | 'change' | 'unlink', file: string): void;
+ }
+ 
+-const toPosix = (value: string) => value.split(path.sep).join('/');
+-
+ function isInside(parent: string, child: string): boolean {
+ 	const relative = path.relative(parent, child);
+ 	return !!relative && !relative.startsWith('..') && !path.isAbsolute(relative);
+ }
+ 
+-/** Output-relative posix paths of the files under `dir`, without dot-named entries unless `dot`. */
+-function listFiles(dir: string, dot = false): string[] {
++/** Output-relative posix paths of the files under `dir`. */
++function listFiles(dir: string): string[] {
+ 	const out: string[] = [];
+ 	const walk = (current: string, relative: string) => {
+ 		let entries: fs.Dirent[];
+@@ -74,7 +72,6 @@ function listFiles(dir: string, dot = false): string[] {
+ 			return;
+ 		}
+ 		for (const entry of entries) {
+-			if (!dot && entry.name.startsWith('.')) continue;
+ 			const rel = relative ? `${relative}/${entry.name}` : entry.name;
+ 			if (entry.isDirectory()) walk(path.join(current, entry.name), rel);
+ 			else out.push(rel);
+@@ -97,35 +94,12 @@ function writeIfChanged(file: string, content: string | Uint8Array): boolean {
+ 
+ export function createDevOutputWriter(options: DevOutputWriterOptions): DevOutputWriter {
+ 	const state = options.state ?? processState;
+-	const debounceMs = options.debounceMs ?? 100;
+ 	// Deleting files the sources no longer have is only safe in a directory
+ 	// this project owns, as Vite's `emptyOutDir` decides for builds.
+ 	const mayDelete = isInside(options.root, options.outDir);
+-	let ready = false;
+-	const pending = new Set<string>();
+-	let flushTimer: ReturnType<typeof setTimeout> | undefined;
+ 
+ 	const send = (message: CliBuildMessage) => options.send?.(message);
+ 
+-	const copyTarget = (file: string): string | undefined => {
+-		for (const { dir, dest } of options.copyDirs) {
+-			if (!isInside(dir, file)) continue;
+-			const relative = toPosix(path.relative(dir, file));
+-			if (relative.split('/').some((segment) => segment.startsWith('.'))) return undefined;
+-			return path.posix.join(dest, relative);
+-		}
+-		return undefined;
+-	};
+-
+-	const flush = () => {
+-		flushTimer = undefined;
+-		const emitted: string[] = [];
+-		const removed: string[] = [];
+-		for (const rel of pending) (fs.existsSync(path.join(options.outDir, rel)) ? emitted : removed).push(rel);
+-		pending.clear();
+-		if (emitted.length || removed.length) send(cliBuildMessage(emitted, 'incremental', removed));
+-	};
+-
+ 	return {
+ 		sync() {
+ 			const desired = new Set<string>();
+@@ -143,13 +117,12 @@ export function createDevOutputWriter(options: DevOutputWriterOptions): DevOutpu
  			}
- 		},
- 		"node_modules/@npmcli/arborist/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -8947,16 +8924,16 @@
- 			}
- 		},
- 		"node_modules/@npmcli/map-workspaces/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -9064,16 +9041,16 @@
- 			}
- 		},
- 		"node_modules/@npmcli/package-json/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -12398,16 +12375,16 @@
- 			}
- 		},
- 		"node_modules/@tufjs/models/node_modules/minimatch": {
--			"version": "10.1.1",
--			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
--			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-+			"version": "10.2.6",
-+			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-+			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
- 			"dev": true,
- 			"license": "BlueOak-1.0.0",
- 			"dependencies": {
--				"@isaacs/brace-expansion": "^5.0.0"
-+				"brace-expansion": "^5.0.8"
- 			},
- 			"engines": {
--				"node": "20 || >=22"
-+				"node": "18 || 20 || >=22"
- 			},
- 			"funding": {
- 				"url": "https://github.com/sponsors/isaacs"
-@@ -12932,29 +12909,6 @@
+ 			const removed: string[] = [];
+ 			if (mayDelete) {
+-				for (const rel of listFiles(options.outDir, true)) {
++				for (const rel of listFiles(options.outDir)) {
+ 					if (desired.has(rel) || rel.startsWith(`${OFFLINE_SNAPSHOT_DIR}/`)) continue;
+ 					fs.rmSync(path.join(options.outDir, rel), { force: true });
+ 					removed.push(rel);
  				}
  			}
- 		},
--		"node_modules/@typescript-eslint/typescript-estree/node_modules/balanced-match": {
--			"version": "4.0.4",
--			"resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
--			"integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
--			"dev": true,
--			"license": "MIT",
--			"eng
+-			ready = true;
+ 			if (!state.initialSent) {
+ 				state.initialSent = true;
+ 				send(cliBuildMessage([...desired], 'initial'));
+@@ -159,26 +132,6 @@ export function createDevOutput
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `packages/vite/hmr/server/dev-static-copy.spec.ts` (added, +119/-0)
 ```diff
-@@ -66,7 +66,7 @@
- 		"copyfiles": "^2.4.0",
- 		"css": "^3.0.0",
- 		"css-tree": "^3.1.0",
--		"css-what": "^6.1.0",
-+		"css-what": "^8.1.0",
- 		"dotenv": "~16.4.0",
- 		"dotenv-webpack": "^7.0.0",
- 		"emoji-regex": "^10.3.0",
+@@ -0,0 +1,119 @@
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { createServer, type Plugin, type PluginOption, type ViteDevServer } from 'vite';
++import { viteStaticCopy } from 'vite-plugin-static-copy';
++import type { CliBuildMessage } from '../../helpers/ns-cli-plugins.js';
++import { createDevOutputWriter } from './dev-output.js';
++import { createDevStaticCopy, nsDevStaticCopyPlugin, type DevStaticCopySource } from './dev-static-copy.js';
++
++describe('dev static copies', () => {
++	let workspace: string;
++	let root: string;
++	let shared: string;
++	let staged: string;
++	let errors: string[];
++
++	const write = (file: string, content: string) => {
++		fs.mkdirSync(path.dirname(file), { recursive: true });
++		fs.writeFileSync(file, content);
++	};
++	const listed = (dir: string) =>
++		fs.existsSync(dir)
++			? (fs.readdirSync(dir, { recursive: true, withFileTypes: true }) as fs.Dirent[])
++					.filter((entry) => entry.isFile())
++					.map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
++					.sort()
++			: [];
++	const sharedTargets = () => [
++		{ src: `${shared}/fonts/**/*`, dest: 'fonts', rename: { stripBase: 3 } },
++		{ src: `${shared}/images/**/*`, dest: 'assets/images', rename: { stripBase: 3 } },
++	];
++	const collect = async (plugins: PluginOption[]) => {
++		const source: DevStaticCopySource = { plugins: [] };
++		await (nsDevStaticCopyPlugin(source).config as (config: { plugins: PluginOption[] }) => Promise<void>)({ plugins });
++		return source;
++	};
++	const copier = (source: DevStaticCopySource) => createDevStaticCopy({ plugins: () => source.plugins, root, mode: 'development', dir: staged, error: (message) => errors.push(message) });
++
++	beforeEach(() => {
++		workspace = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ns-dev-static-copy-')));
++		root = path.join(workspace, 'apps/app');
++		shared = path.join(workspace, 'libs/shared-assets');
++		staged = path.join(root, 'node_modules/.vite/ios/ns-static-copy');
++		errors = [];
++		write(path.join(root, 'package.json'), '{"name":"app","private":true}');
++		write(path.join(shared, 'fonts/icons.ttf'), 'ttf');
++		write(path.join(shared, 'images/logo.png'), 'png');
++	});
++
++	afterEach(() => {
++		fs.rmSync(workspace, { recursive: true, force: true });
++	});
++
++	it("writes a config's viteStaticCopy targets outside the app root into the dev output", async () => {
++		const other: Plugin = { name: 'other', apply: 'build', writeBundle: () => write(path.join(staged, 'other.txt'), 'x') };
++		const source = await collect([other, [Promise.resolve(viteStaticCopy({ targets: sharedTargets() }))]]);
++		expect(source.plugins.map((plugin) => plugin.name)).toEqual(['vite-plugin-static-copy:build']);
++
++		expect(await copier(source).run()).toBe(true);
++		expect(listed(staged)).toEqual(['assets/images/logo.png', 'fonts/icons.ttf']);
++
++		const outDir = path.join(root, '.ns-vite-build/ios');
++		const sent: CliBuildMessage[] = [];
++		createDevOutputWriter({ root, outDir, copyDirs: [{ dir: staged, dest: '' }], files: () => ({ 'bundle.mjs': 'boot' }), send: (message) => sent.push(message), state: { initialSent: false } }).sync();
++		expect(fs.readFileSync(path.join(outDir, 'fonts/icons.ttf'), 'utf8')).toBe('ttf');
++		expect(sent[0].emittedFiles.sort()).toEqual(['assets/images/logo.png', 'bundle.mjs', 'fonts/icons.ttf']);
++		expect(errors).toEqual([]);
++	});
++
++	it('copies again with the current sources, and keeps the last good copy when one fails', async () => {
++		const copy = copier(await collect([viteStaticCopy({ targets: sharedTargets() })]));
++		await copy.run();
++		write(path.join(shared, 'fonts/icons.ttf'), 'ttf 2');
++		fs.rmSync(path.join(shared, 'images/logo.png'));
++		write(path.join(shared, 'images/banner.png'), 'banner');
++		expect(await copy.run()).toBe(true);
++		expect(listed(staged)).toEqual(['assets/images/banner.png', 'fonts/icons.ttf']);
++		expect(fs.readFileSync(path.join(staged, 'fonts/icons.ttf'), 'utf8')).toBe('ttf 2');
++
++		fs.rmSync(path.join(shared, 'images'), { recursive: true });
++		expect(await copy.run()).toBe(false);
++		expect(errors).toEqual([expect.stringContaining('No file was found to copy')]);
++		expect(listed(staged)).toEqual(['assets/images/banner.png', 'fonts/icons.ttf']);
++	});
++
++	it('leaves an empty copy without static-copy plugins', async () => {
++		expect(await copier(await collect([])).run()).toBe(true);
++		expect(listed(staged)).toEqual([]);
++	});
++
++	describe('serve half', () => {
++		let server: ViteDevServer | undefined;
++
++		afterEach(async () => {
++			await server?.close();
++			server = undefined;
++		});
++
++		it('turns the reload for a changed source into onChange instead of sending it to the device', async () => {
++			const plugins = viteStaticCopy({ targets: sharedTargets(), watch: { reloadPageOnChange: true } });
++			const source: DevStaticCopySource = { plugins
 ```
 
-**File**: `packages/core/package.json` (modified, +1/-1)
+**File**: `packages/vite/hmr/server/dev-static-copy.ts` (added, +158/-0)
 ```diff
-@@ -67,7 +67,7 @@
- 		"@nativescript/hook": "~3.0.4",
- 		"acorn": "^8.15.0",
- 		"css-tree": "^3.1.0",
--		"css-what": "^7.0.0",
-+		"css-what": "^8.1.0",
- 		"emoji-regex": "^10.2.1",
- 		"semver": "^7.0.0",
- 		"source-map": "0.7.6",
+@@ -0,0 +1,158 @@
++import { build, type Plugin, type PluginOption, type ViteDevServer } from 'vite';
++import fs from 'node:fs';
++
++/** The two plugins `viteStaticCopy()` from `vite-plugin-static-copy` returns. */
++const STATIC_COPY_BUILD = 'vite-plugin-static-copy:build';
++const STATIC_COPY_SERVE = 'vite-plugin-static-copy:serve';
++
++const COPY_ENTRY = 'virtual:ns-static-copy-entry';
++const RESOLVED_COPY_ENTRY = `\0${COPY_ENTRY}`;
++
++/** The app config's static copies, as {@link nsDevStaticCopyPlugin} finds them. */
++export interface DevStaticCopySource {
++	/** The build halves of every `viteStaticCopy()` in the config. */
++	plugins: Plugin[];
++	/** Called when a copy source changes. */
++	onChange?: () => void;
++}
++
++async function flattenPlugins(options: readonly PluginOption[] | undefined): Promise<Plugin[]> {
++	const plugins: Plugin[] = [];
++	const visit = async (option: PluginOption): Promise<void> => {
++		const value = await option;
++		if (Array.isArray(value)) {
++			for (const item of value) await visit(item);
++		} else if (value) {
++			plugins.push(value as Plugin);
++		}
++	};
++	for (const option of options ?? []) await visit(option);
++	return plugins;
++}
++
++const isFullReload = (payload: unknown) => !!payload && typeof payload === 'object' && (payload as { type?: unknown }).type === 'full-reload';
++
++const routed = new WeakSet<Plugin>();
++
++/**
++ * Hands the serve half's `full-reload`, which it sends when a copy source
++ * changes, to `onChange` instead of the device: the app restarts once the
++ * changed copy is synced, and a reload ahead of that would run without it.
++ */
++function routeReloads(plugin: Plugin, onChange: () => void): void {
++	const hook = plugin.configureServer;
++	if (!hook || routed.has(plugin)) return;
++	routed.add(plugin);
++	const handler = typeof hook === 'function' ? hook : hook.handler;
++	const wrapped = function (this: ThisParameterType<typeof handler>, server: ViteDevServer) {
++		const ws = Object.create(server.ws, {
++			send: {
++				value: (...args: unknown[]) => {
++					if (isFullReload(args[0])) onChange();
++					else (server.ws.send as (...args: unknown[]) => void)(...args);
++				},
++			},
++		});
++		return handler.call(this, Object.create(server, { ws: { value: ws } }));
++	};
++	plugin.configureServer = typeof hook === 'function' ? wrapped : { ...hook, handler: wrapped };
++}
++
++/**
++ * Finds the `viteStaticCopy()` plugins of an HMR session's config, whose
++ * build halves Vite leaves out of `vite serve`, so the dev output can run
++ * them (`createDevStaticCopy`).
++ */
++export function nsDevStaticCopyPlugin(source: DevStaticCopySource): Plugin {
++	return {
++		name: 'ns-dev-static-copy',
++		apply: 'serve',
++		async config(config) {
++			const plugins = await flattenPlugins(config.plugins);
++			source.plugins = plugins.filter((plugin) => plugin.name === STATIC_COPY_BUILD);
++			for (const plugin of plugins) {
++				if (plugin.name === STATIC_COPY_SERVE) routeReloads(plugin, () => source.onChange?.());
++			}
++		},
++	};
++}
++
++/** Restricts a build to its copy plugins: it bundles no module and writes none. */
++function copyOnlyPlugin(): Plugin {
++	return {
++		name: 'ns-static-copy-only',
++		resolveId: (id) => (id === COPY_ENTRY ? RESOLVED_COPY_ENTRY : null),
++		load: (id) => (id === RESOLVED_COPY_ENTRY ? '' : null),
++		generateBundle(_options, bundle) {
++			for (const file of Object.keys(bundle)) delete bundle[file];
++		},
++	};
++}
++
++/** Runs the build halves of `viteStaticCopy()` plugins as `vite build` does, with `outDir` as the build's output. */
++export async function runStaticCopies(plugins: Plugin[], options: { root: string; mode: string; outDir: string }): Promise<void> {
++	await build({
++		configFile: false,
++		root: options.root,
++		mode: options.mode,
++		logLevel: 'warn',
++		clearScreen: false,
++		publicDir: false,
++		plugins: [copyOnlyPlugin(), ...plugins],
++		build: {
++			outDir: options.outDir,
++			emptyOutDir: false,
++			write: true,
++			minify: false,
++			sourcemap: false,
++			reportCompressedSize: false,
++			rolldownOptions: { input: COPY_ENTRY },
++		},
++	});
++}
++
++export interface DevStaticCopy {
++	/** The output of the last successful copy, laid out as in a build's output. */
++	readonly dir: string;
++	/** Copies again, after any copy in flight; resolves whether it succeeded. */
++	run(): Promise<boolean>;
++}
++
++export interface DevStaticCopyOptions {
++	plugins: () => Plugin[];
++	root: string;
++	mode: string;
++	dir: string;
++	error: (message: string) => void;
++}
++
++/** Keeps `dir` holding what the static copies write; a failed copy leaves the last good one. */
++export function createDevStaticCopy(options: DevStaticCopyOptions): DevStaticCopy {
++	const next = `${options.dir}.next`;
++	let queue: Promise<unknown> = Promise.resolve();
++
++	const copy = async (): Promise<boolean> => {
++		fs.rmSync(next, { recursive: true, force: true });
++		fs.mkdirSync(next, { recursive: true });
++		try {
++			const plugins = options.plugins();
++			if (plugins.length) await runStaticCopi
+```
+
+**File**: `packages/vite/hmr/server/index.ts` (modified, +3/-1)
+```diff
+@@ -1,6 +1,7 @@
+ import type { NsDevPlatform } from '../shared/runtime/browser-runtime-contract.js';
+ import { nsHmrClientVitePlugin, nsViteClientPlugin } from './vite-plugin.js';
+ import { nsDevApplicationHotUpdatePlugin, type DevOutputOptions } from './dev-output.js';
++import { nsDevStaticCopyPlugin, type DevStaticCopySource } from './dev-static-copy.js';
+ import { nsImportMapPlugin } from './import-map-route.js';
+ import { nsAppRestartPlugin } from './app-restart.js';
+ import { nsAppCssModulePlugins } from './app-css-module.js';
+@@ -19,5 +20,6 @@ export function getHMRPlugins(opts: { platform: NsDevPlatform; flavor: string; v
+ 	// The app CSS hot-update hook ahead of `nsRerunPlugin`'s: both are `post`,
+ 	// and the update gate must record the stylesheet's modules, not the ones a
+ 	// framework hook swapped in.
+-	return [nsViteClientPlugin(), nsHmrClientVitePlugin(opts), nsImportMapPlugin(opts), nsPreBundleWatchPlugin(), nsPreBundleEpochPlugin(), opts.platform === 'android' ? nsDevApplicationHotUpdatePlugin() : undefined, nsAppRestartPlugin(), ...nsAppCssModulePlugins({ platform: opts.platform }), nsRerunPlugin(opts), nsEntryBoundaryPlugin(opts), nsModuleRequirePlugin()].filter((plugin) => !!plugin);
++	const staticCopy: DevStaticCopySource = { plugins: [] };
++	return [nsViteClientPlugin(), nsDevStaticCopyPlugin(staticCopy), nsHmrClientVitePlugin({ ...opts, devOutput: { ...opts.devOutput, staticCopy } }), nsImportMapPlugin(opts), nsPreBundleWatchPlugin(), nsPreBundleEpochPlugin(), opts.platform === 'android' ? nsDevApplicationHotUpdatePlugin() : undefined, nsAppRestartPlugin(), ...nsAppCssModulePlugins({ platform: opts.platform }), nsRerunPlugin(opts), nsEntryBoundaryPlugin(opts), nsModuleRequirePlugin()].filter((plugin) => !!plugin);
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11767** (2026-12-14): fix(core): update css-what to 8.1.0 and refresh vulnerable dev dependencies (@NathanWalker)
-- **PR #11764** (2026-12-12): fix(ios): detach TabView "More" controllers from their tab bar controller (@edusperoni)
-- **PR #11762** (2026-12-11): ci: run apps/automated only when a pull request can affect it (@NathanWalker)
-- **PR #11761** (2026-12-11): test(webpack): refresh configuration snapshots (@NathanWalker)
-- **PR #11755** (2026-12-10): feat(webpack,vite): ns:interop and ns:native support, with a legacy mode for runtimes without them (@edusperoni)
-- **PR #11754** (2026-12-10): test(ios): stub both natives the embedded app start uses (@NathanWalker)
+- **PR #11809** (2026-12-16): fix(vite): name the current option in the top-level await error (@NathanWalker)
+- **PR #11808** (2026-12-16): fix(webpack): include the inspector modules on Android with a prerelease core (@edusperoni)
+- **PR #11806** (2026-12-16): fix(vite): let a Vue HMR reboot re-register the entry's elements (@NathanWalker)
+- **PR #11805** (closed): fix(vite): HMR dev sessions copy the config's static-copy targets to the device (@NathanWalker)
+- **PR #11804** (2026-12-16): fix(ios): fix 5 iOS 27.2 / Xcode 27.2 automated test failures (@NathanWalker)
+- **PR #11803** (2026-12-16): ci: move iOS workflows to Offstage Cloud (offstage-macos) (@NathanWalker)
 
 ---
 
@@ -1175,81 +2022,31 @@ terser 5.51.4, minimatch 3.1.5 / 10.2.6.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): update css-what to 8.1.0 and refresh vulnerable dev dependencies
+## X. deps): bump step-security/harden-runner from 2.23.0 to 2.24.0
 
 **RULE**:
-When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72c33915`: core): update css-what to 8.1.0 and refresh vulnerable dev dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c639cde7`: deps): bump step-security/harden-runner from 2.23.0 to 2.24.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-				"css-what": "^8.1.0",
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
-			"version": "10.2.6",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
-			"integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
-				"brace-expansion": "^5.0.8"
-				"node": "18 || 20 || >=22"
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-				"css-what": "^6.1.0",
-		"node_modules/@isaacs/balanced-match": {
-			"version": "4.0.1",
-			"resolved": "https://registry.npmjs.org/@isaacs/balanced-match/-/balanced-match-4.0.1.tgz",
-			"integrity": "sha512-yzMTt9lEb8Gv7zRioUilSglI0c0smZ9k5D65677DLWLtWJaXIS3CqcGyUFByYKlnUj6TkjLVs54fBl6+TiGQDQ==",
-			"dev": true,
-			"license": "MIT",
-			"engines": {
-				"node": "20 || >=22"
-			}
-		},
-		"node_modules/@isaacs/brace-expansion": {
-			"version": "5.0.0",
-			"resolved": "https://registry.npmjs.org/@isaacs/brace-expansion/-/brace-expansion-5.0.0.tgz",
-			"integrity": "sha512-ZT55BDLV0yv0RBm2czMiZ+SqCGO7AvmOM3G/w2xhVPH+te0aKgFjmBvGlL1dH+ql2tgGO3MVrbb3jCKyvpgnxA==",
-			"dev": true,
-			"license": "MIT",
-			"dependencies": {
-				"@isaacs/balanced-match": "^4.0.1"
-			},
-			"engines": {
-				"node": "20 || >=22"
-			}
-		},
-			"version": "10.1.1",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1.tgz",
-			"integrity": "sha512-enIvLvRAFZYXJzkCYG5RKmPfrFArdLv+R+lbQ53BmIMLIry74bjKzX6iHAm8WYamJkhSSEabrWN5D97XnKObjQ==",
-				"@isaacs/brace-expansion": "^5.0.0"
-				"node": "20 || >=22"
-			"version": "10.1.1",
-			"resolved": "https://registry.npmjs.org/minimatch/-/minimatch-10.1.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72c33915` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c639cde7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

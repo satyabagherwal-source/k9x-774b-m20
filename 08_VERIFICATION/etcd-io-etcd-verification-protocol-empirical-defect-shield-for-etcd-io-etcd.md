@@ -4,22 +4,22 @@
 {
   "source_repository": "etcd-io/etcd",
   "source_url": "https://github.com/etcd-io/etcd",
-  "source_version": "4f5dfc55",
+  "source_version": "bc8b4856",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T09:09:48.213Z",
+  "timestamp": "2026-12-17T16:58:37.807Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-etcd-io-etcd",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `4f5dfc55`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T09:09:48.213Z`  
+> **Provenance**: Harvested from [etcd-io/etcd](https://github.com/etcd-io/etcd) (Revision: `bc8b4856`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T16:58:37.807Z`  
 > **Learning ID**: `learn-github-etcd-io-etcd`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `etcd-io/etcd` (Commit: `4f5dfc55`)
+- **Target Repository**: `etcd-io/etcd` (Commit: `bc8b4856`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T09:09:46.332Z  
+> **Harvest Timestamp**: 2026-12-17T16:58:35.630Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52739 stars
+- **Stars / Engagement**: 52749 stars
 
 ---
 
@@ -678,11 +678,17 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #23137** (2026-12-16): **server/embed: always mark requests from the gRPC gateway**
-  *Symptoms*: **Problem:** The HTTP gateway calls etcd with etcd's own client certificate. The auth code ignores that certificate's name only when the request has the `grpcgateway-accept` mark. That mark was copied from the caller's `Accept` header, so a request sent without `Accept` had no mark.  **Impact:** If a request reaches the gateway without an `Accept` header, etcd uses the certificate's name as the caller's username. The caller then gets that user's permissions, with no password. If the name is a root user, that is root access. This only applies when client cert auth and RBAC are on, and the caller can reach the gateway.  **Fix:** The gateway now adds the mark itself on every request. It no longer depends on any header from the caller. The auth code is unchanged.  **Test:** `TestGatewayMarksRequests` sends a request through the gateway with and without `Accept`, and checks that the gRPC side gets the mark. Without the fix, the no-`Accept` case fails.  **Follow-up:** Backports to `release-3.7`, `release-3.6` and `release-3.5` after this merges. 
+- **Issue #23163** (2026-12-17): **CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag**
+  *Symptoms*: Per @ahrtr's request on #23125: changelog entries for the 3.5/3.6/3.7 documentation backports (#23140, #23161, #23160) instead of 3.8. Text only, no behavior change. For #23123.
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: *<a href="https://github.com/etcd-io/etcd/pull/23163#" title="Author self-approved">HWittemeier</a>* **Once this PR has been reviewed and has the lgtm label**, please assign [ahrtr](https://github.com/ahrtr) for approval. For more information see [the Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/etcd-io/etcd/blob/main/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["ahrtr"]} -->
+  > Hi @HWittemeier. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  >[!TIP] >**We noticed you've done this a few times! Consider [joining the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step and gain `/lgtm` and other bot rights.** We recommend asking approvers on your previous PRs to sponsor you.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or
 
-- **Issue #23127** (2026-12-15): **build(deps): bump the codeql group with 4 updates**
-  *Symptoms*: Bumps the codeql group with 4 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/autobuild](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).  Updates `github/codeql-action/init` from 4.39.5 to 4.39.6 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/releases">github/codeql-action/init's releases</a>.</em></p> <blockquote> <h2>v4.39.6</h2> <p>No user facing changes.</p> </blockquote> </details> <details> <summary>Changelog</summary> <p><em>Sourced from <a href="https://github.com/github/codeql-action/blob/main/CHANGELOG.md">github/codeql-action/init's changelog</a>.</em></p> <blockquote> <h1>CodeQL Action Changelog</h1> <p>See the <a href="https://github.com/github/codeql-action/releases">releases page</a> for the relevant changes to the CodeQL CLI and language packs.</p> <h2>[UNRELEASED]</h2> <p>No user facing changes.</p> <h2>4.39.6 - 09 Dec 2026</h2> <p>No user facing changes.</p> <h2>4.39.5 - 24 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to <a href="https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6">2.27.6</a>. <a href="https://redirect.github.com/github/codeql-action/pull/4347">#4347</a></li> </ul> <h2>4.39.4 - 20 Nov 2026</h2> <ul> <li>Update default CodeQL bundle version to 
+- **Issue #23161** (2026-12-17): **[3.6] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag**
+  *Symptoms*:  Manual backport of #23125 to release-3.6, per @ahrtr's request there. For #23123.  Only the stable `--bootstrap-defrag-threshold-megabytes` description (registration in `server/embed/config.go` and the `--help` dump in `server/etcdmain/help.go`) is extended with the same single-sentence clarification as #23125: the defragmentation only runs during bootstrap, and if the member resumes via a raft snapshot from the leader, the snapshot carries the leader's fragmentation (free pages) into the member's database file. The deprecated `--experimental-bootstrap-defrag-threshold-megabytes` alias is left untouched.  Text only, no behavior change. 
+  **Post-Mortem & Fix Analysis**:
+  > Hi @HWittemeier. Thanks for your PR.  I'm waiting for a [etcd-io](https://github.com/orgs/etcd-io/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work.  >[!TIP] >**We noticed you've done this a few times! Consider [joining the org](https://github.com/etcd-io/etcd/blob/main/CONTRIBUTING.md) to skip this step and gain `/lgtm` and other bot rights.** We recommend asking approvers on your previous PRs to sponsor you.  Once the patch is verified, the new status will be reflected by the `ok-to-test` label.  I understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=etcd-io%2Fetcd).  <details>  Instructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or
+  > /ok-to-test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -699,128 +705,115 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f5dfc55` (2026-12-16)
-**Commit Message**: Merge pull request #23137 from gauravpande28/fix-gateway-always-marked
+### Incident Patch 1: `d70256ad` (2026-12-16)
+**Commit Message**: Merge pull request #23141 from serathius/robustness-model-fixes
 
-server/embed: always mark requests from the gRPC gateway
+tests/robustness/model: fix single-key KeysOnly, negative rev, GTE range, and duplicate LeaseGrant
 
-**File**: `server/embed/serve.go` (modified, +7/-0)
+**File**: `tests/robustness/model/deterministic.go` (modified, +12/-6)
 ```diff
-@@ -33,6 +33,7 @@ import (
- 	"go.uber.org/zap"
- 	"golang.org/x/net/trace"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/metadata"
- 	"google.golang.org/protobuf/encoding/protojson"
+@@ -157,7 +157,7 @@ func (s EtcdState) Step(request EtcdRequest) (EtcdState, MaybeEtcdResponse) {
+ }
  
- 	etcdservergw "go.etcd.io/etcd/api/v3/etcdserverpb/gw"
-@@ -338,6 +339,12 @@ func (sctx *serveCtx) registerGateway(dial func(ctx context.Context) (*grpc.Clie
+ func (s EtcdState) stepRange(request EtcdRequest) (EtcdState, MaybeEtcdResponse) {
+-	if request.Range.Revision == 0 || request.Range.Revision == s.Revision {
++	if request.Range.Revision <= 0 || request.Range.Revision == s.Revision {
+ 		resp := s.getRange(request.Range.RangeOptions)
+ 		return s, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Range: &resp, Revision: s.Revision}}
+ 	}
+@@ -275,8 +275,10 @@ func (s EtcdState) stepLeaseGrant(request EtcdRequest) (EtcdState, MaybeEtcdResp
+ 	if request.LeaseGrant.LeaseID == 0 {
+ 		return newState, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Revision: newState.Revision, LeaseGrant: &LeaseGrantResponse{}}}
+ 	}
+-	newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
+-	sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
++	if !newState.leaseExists(request.LeaseGrant.LeaseID) {
++		newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
++		sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
++	}
+ 	return newState, MaybeEtcdResponse{EtcdResponse: EtcdResponse{Revision: newState.Revision, LeaseGrant: &LeaseGrantResponse{}}}
+ }
  
- 	// Refer to https://grpc-ecosystem.github.io/grpc-gateway/docs/mapping/customizing_your_gateway/
- 	gwmux := gw.NewServeMux(
-+		// Always mark requests that pass through the gateway. The auth layer
-+		// uses this mark to ignore the gateway's own client certificate CN.
-+		// It must not depend on any header sent by the caller.
-+		gw.WithMetadata(func(context.Context, *http.Request) metadata.MD {
-+			return metadata.Pairs("grpcgateway-accept", "true")
-+		}),
- 		gw.WithMarshalerOption(gw.MIMEWildcard,
- 			&gw.HTTPBodyMarshaler{
- 				Marshaler: &gw.JSONPb{
+@@ -329,7 +331,7 @@ func (s EtcdState) getRange(options RangeOptions) RangeResponse {
+ 				continue
+ 			}
+ 			k := s.Keys[i]
+-			if k >= options.Start && k < options.End {
++			if k >= options.Start && (options.End == "\x00" || k < options.End) {
+ 				kv := KeyValue{Key: k, ValueRevision: *v}
+ 				if options.KeysOnly {
+ 					kv.ValueRevision.Value = ValueOrHash{}
+@@ -348,10 +350,14 @@ func (s EtcdState) getRange(options RangeOptions) RangeResponse {
+ 	} else {
+ 		value, ok := s.GetValue(options.Start)
+ 		if ok {
+-			response.KVs = append(response.KVs, KeyValue{
++			kv := KeyValue{
+ 				Key:           options.Start,
+ 				ValueRevision: *value,
+-			})
++			}
++			if options.KeysOnly {
++				kv.ValueRevision.Value = ValueOrHash{}
++			}
++			response.KVs = append(response.KVs, kv)
+ 			response.Count = 1
+ 		}
+ 	}
 ```
 
-**File**: `server/embed/serve_test.go` (modified, +66/-0)
+**File**: `tests/robustness/model/deterministic_test.go` (modified, +36/-0)
 ```diff
-@@ -15,10 +15,19 @@
- package embed
- 
- import (
-+	"context"
-+	"net"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
- 	"testing"
- 
- 	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"google.golang.org/grpc/credentials/insecure"
-+	"google.golang.org/grpc/metadata"
- 
-+	pb "go.etcd.io/etcd/api/v3/etcdserverpb"
- 	"go.etcd.io/etcd/server/v3/auth"
- )
- 
-@@ -37,3 +46,60 @@ func TestStartEtcdWrongToken(t *testing.T) {
- 	_, err := StartEtcd(cfg)
- 	require.ErrorIsf(t, err, auth.ErrInvalidAuthOpts, "expected %v, got %v", auth.ErrInvalidAuthOpts, err)
+@@ -594,4 +594,40 @@ var commonTestScenarios = []modelTestCase{
+ 			{req: defragmentRequest(), resp: defragmentResponse()},
+ 		},
+ 	},
++	{
++		name: "Single-key KeysOnly range clears value",
++		operations: []testOperation{
++			{req: putRequest("key", "1"), resp: putResponse(2)},
++			{req: staleRangeRequest("key", "", 0, 0, true), resp: getResponse("key", "1", 2, 2), expectFailure: true},
++			{req: staleRangeRequest("key", "", 0, 0, true), resp: getResponse("key", "", 2, 2)},
++		},
++	},
++	{
++		name: "Negative range revision reads at latest revision even after compact 0",
++		operations: []testOperation{
++			{req: putRequest("key", "1"), resp: putResponse(2)},
++			{req: compactRequest(0), resp: compactResponse()},
++			{req: staleRangeRequest("key", "", 0, -1, false), resp: getResponse("key", "1", 2, 2)},
++		},
++	},
++	{
++		name: "Open-ended range with null byte end returns all keys from start",
++		operations: []testOperation{
++			{req: putRequest("a", "1"), resp: putResponse(2)},
++			{req: putRequest("b", "2"), resp: putResponse(3)},
++			{req: staleRangeRequest("a", "\x00", 0, 0, false), resp: rangeResponse([]*mvccpb.KeyValue{
++				{Key: []byte("a"), Value: []byte("1"), ModRevision: 2, Version: 1},
++				{Key: []byte("b"), Value: []byte("2"), ModRevision: 3, Version: 1},
++			}, 2, 3)},
++		},
++	},
++	{
++		name: "Duplicate lease grant does not require duplicate revoke",
++		operations: []testOperation{
++			{req: leaseGrantRequest(1), resp: leaseGrantResponse(1)},
++			{req: leaseGrantRequest(1), resp: leaseGrantResponse(1)},
++			{req: leaseRevokeRequest(1), resp: leaseRevokeResponse(1)},
++			{req: putWithLeaseRequest("key", "1", 1), resp: putResponse(2), expectFailure: true},
++		},
++	},
  }
-+
-+type mockKVServer struct {
-+	pb.UnimplementedKVServer
-+	mdC chan metadata.MD
-+}
-+
-+func (s *mockKVServer) Range(ctx context.Context, _ *pb.RangeRequest) (*pb.RangeResponse, error) {
-+	md, _ := metadata.FromIncomingContext(ctx)
-+	s.mdC <- md
-+	return &pb.RangeResponse{}, nil
-+}
-+
-+// TestGatewayMarksRequests ensures every request through the gRPC gateway
-+// carries the gateway mark, even if the caller sends no Accept header.
-+// The auth layer relies on this mark to ignore the gateway's own certificate CN.
-+func TestGatewayMarksRequests(t *testing.T) {
-+	ln, err := net.Listen("tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	kv := &mockKVServer{mdC: make(chan metadata.MD, 1)}
-+	gs := grpc.NewServer()
-+	pb.RegisterKVServer(gs, kv)
-+	go gs.Serve(ln)
-+	t.Cleanup(gs.Stop)
-+
-+	sctx := newServeCtx(nil)
-+	gwmux, err := sctx.registerGateway(func(context.Context) (*grpc.ClientConn, error) {
-+		return grpc.NewClient(ln.Addr().String(), grpc.WithTransportCredentials(insecure.NewCredentials()))
-+	})
-+	require.NoError(t, err)
-+	t.Cleanup(func() {
-+		sctx.cancel()
-+		sctx.wg.Wait()
-+	})
-+
-+	tcs := []struct {
-+		name   string
-+		accept string
-+	}{
-+		{name: "no Accept header"},
-+		{name: "with Accept header", accept: "application/json"},
-+	}
-+	for _, tc := range tcs {
-+		t.Run(tc.name, func(t *testing.T) {
-+			req := httptest.NewRequest(http.MethodPost, "/v3/kv/range", strings.NewReader(`{"key":"Zm9v"}`))
-+			req.Header.Set("Content-Type", "application/json")
-+			if tc.accept != "" {
-+				req.Header.Set("Accept", tc.accept)
-+			}
-+			rec := httptest.NewRecorder()
-+			gwmux.ServeHTTP(rec, req)
-+			require.Equalf(t, http.StatusOK, rec.Code, "unexpected response: %s", rec.Body.String())
-+
-+			md := <-kv.mdC
-+			require.NotEmptyf(t, md.Get("grpcgateway-accept"), "gateway mark is missing, got metadata %v", md)
-+		})
-+	}
-+}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #23137** (2026-12-16): server/embed: always mark requests from the gRPC gateway (@gauravpande28)
-- **PR #23127** (2026-12-15): build(deps): bump the codeql group with 4 updates (@dependabot[bot])
-- **PR #23125** (2026-12-14): Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
-- **PR #23121** (closed): added mcp badge (@rizzabhdwaj)
-- **PR #23116** (2026-12-13): CHANGELOG: Add golang.org/x/net 0.64.0 entry (@ivanvc)
-- **PR #23114** (2026-12-13): [release-3.7] dependency: bump golang.org/x/net from 0.62.0 to 0.64.0 (@ivanvc)
+- **PR #23163** (closed): CHANGELOG(3.5,3.6,3.7): document that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
+- **PR #23161** (2026-12-17): [3.6] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
+- **PR #23160** (2026-12-17): [3.7] Documentation: clarify that raft snapshot catch-up can undo the bootstrap defrag (@HWittemeier)
+- **PR #23158** (2026-12-17): tests/robustness/validate: add blackbox tests for late-applying failed writes (@serathius)
+- **PR #23157** (2026-12-17): Update etcd and Kubernetes version matrix to cover latest K8s minor versions (@ahrtr)
+- **PR #23153** (closed): server/embed: reject negative --max-learners in Config.Validate (@viehgroup)
 
 ---
 
@@ -840,37 +833,47 @@ server/embed: always mark requests from the gRPC gateway
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in serve.go
+## X. Empirical Invariant Guard in deterministic.go
 
 **RULE**:
-When implementing operations in `server/embed/serve.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/robustness/model/deterministic.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f5dfc55`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d70256ad`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/embed/serve.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/robustness/model/deterministic.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"google.golang.org/grpc/metadata"
-		// Always mark requests that pass through the gateway. The auth layer
-		// uses this mark to ignore the gateway's own client certificate CN.
-		// It must not depend on any header sent by the caller.
-		gw.WithMetadata(func(context.Context, *http.Request) metadata.MD {
-			return metadata.Pairs("grpcgateway-accept", "true")
-		}),
+	if request.Range.Revision <= 0 || request.Range.Revision == s.Revision {
+	if !newState.leaseExists(request.LeaseGrant.LeaseID) {
+		newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
+		sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
+	}
+			if k >= options.Start && (options.End == "\x00" || k < options.End) {
+			kv := KeyValue{
+			}
+			if options.KeysOnly {
+				kv.ValueRevision.Value = ValueOrHash{}
+			}
+			response.KVs = append(response.KVs, kv)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	if request.Range.Revision == 0 || request.Range.Revision == s.Revision {
+	newState.Leases = append(newState.Leases, request.LeaseGrant.LeaseID)
+	sort.Slice(newState.Leases, func(i, j int) bool { return newState.Leases[i] < newState.Leases[j] })
+			if k >= options.Start && k < options.End {
+			response.KVs = append(response.KVs, KeyValue{
+			})
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f5dfc55` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d70256ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

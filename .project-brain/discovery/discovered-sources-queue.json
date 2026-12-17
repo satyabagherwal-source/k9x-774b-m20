@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T16:44:55.883Z",
+  "updated_at": "2026-12-17T16:58:45.235Z",
   "stats": {
-    "total_discovered": 19753,
-    "approved_pending_harvest": 18793,
+    "total_discovered": 19756,
+    "approved_pending_harvest": 18796,
     "harvested_count": 0,
     "rejected_count": 960,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18748,
+      "COMMUNITY_AND_EXPERT": 18751,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -427876,6 +427876,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md",
         "fileName": "hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md"
+      }
+    },
+    "SRC-05821E68484E": {
+      "id": "SRC-05821E68484E",
+      "url": "https://github.com/apache/arrow/issues/56022",
+      "title": "https://github.com/apache/arrow/issues/56022",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T16:58:41.814Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-arrow-learnings.md",
+        "fileName": "apache-arrow-learnings.md"
+      }
+    },
+    "SRC-7492EA34AFC4": {
+      "id": "SRC-7492EA34AFC4",
+      "url": "https://github.com/step-security/harden-runner/compare/aebdcf6156ab6691adf63218240e476564a1ed4c...a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+      "title": "https://github.com/step-security/harden-runner/compare/aebdcf6156ab6691adf63218240e476564a1ed4c...a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T16:58:45.029Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-8A6B8EAD1B50": {
+      "id": "SRC-8A6B8EAD1B50",
+      "url": "https://github.com/sapphi-red/vite-plugin-static-copy",
+      "title": "https://github.com/sapphi-red/vite-plugin-static-copy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T16:58:45.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
       }
     }
   }

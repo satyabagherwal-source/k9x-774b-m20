@@ -19770,3 +19770,7 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T16:32:43.562Z` | `tw93-mole` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-FE3E60C6` [Domain L] | Yes (`c306b848...`) |
 | `CYCLE-20261217-HYZR` | `2026-12-17T16:44:41.703Z` | `ego-ai/Gemma-4-31B-Persona-Voice-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md` | Yes (`3203b5f6...`) |
 | `CYCLE-20261217-I11H` | `2026-12-17T16:44:44.357Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`8ed8f84d...`) |
+| `CYCLE-20261217-ZJTL` | `2026-12-17T16:58:21.849Z` | `tencent/Hy4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-learnings.md` | Yes (`87840e6d...`) |
+| `CYCLE-20261217-ZMBP` | `2026-12-17T16:58:25.093Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14624` | Yes (`fbb3e2c0...`) |
+| `CYCLE-20261217-ZR03` | `2026-12-17T16:58:31.155Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14625` | Yes (`14f3f649...`) |
+| `CYCLE-20261217-ZVUT` | `2026-12-17T16:58:37.445Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14626` | Yes (`5e0cb76f...`) |

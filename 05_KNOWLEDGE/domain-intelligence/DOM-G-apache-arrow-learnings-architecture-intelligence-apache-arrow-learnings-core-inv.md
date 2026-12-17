@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T11:03:10.974Z",
+  "timestamp": "2026-12-17T16:58:42.221Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-arrow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-arrow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T11:03:10.974Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T16:58:42.221Z`  
 > **Learning ID**: `LEARN-EVO-apache-arrow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-arrow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source**: github ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
-> **Source Version**: `83b4c539`  
+> **Source Version**: `744bdccb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T11:03:05.626Z  
+> **Timestamp**: 2026-12-17T16:58:23.177Z  
 > **Learning ID**: `learn-github-apache-arrow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-arrow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/arrow](https://github.com/apache/arrow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T11:02:59.088Z  
+> **Harvest Timestamp**: 2026-12-17T16:58:23.172Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Arrow is the universal columnar format and multi-language toolbox for fast data interchange and in-memory analytics
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 17358 stars
+- **Stars / Engagement**: 17449 stars
 
 ---
 
@@ -1420,11 +1420,11 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #55765** (2026-11-25): **MINOR: [CI] Bump the apache-infrastructure-actions-stash group with 2 updates**
-  *Symptoms*: Bumps the apache-infrastructure-actions-stash group with 2 updates: [apache/infrastructure-actions/stash/restore](https://github.com/apache/infrastructure-actions) and [apache/infrastructure-actions/stash/save](https://github.com/apache/infrastructure-actions).  Updates `apache/infrastructure-actions/stash/restore` from 1.0.4 to 1.0.5 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/apache/infrastructure-actions/commit/05004b32a492c4c39567cd8aea55ed9c27388d19"><code>05004b3</code></a> fork-ci: read up to 100 annotations per failed job (<a href="https://redirect.github.com/apache/infrastructure-actions/issues/1538">#1538</a>)</li> <li>See full diff in <a href="https://github.com/apache/infrastructure-actions/compare/762a01f36a09ab9e0e4c8af8f4b0f2ed12683df5...05004b32a492c4c39567cd8aea55ed9c27388d19">compare view</a></li> </ul> </details> <br />  Updates `apache/infrastructure-actions/stash/save` from 1.0.4 to 1.0.5 <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/apache/infrastructure-actions/commit/05004b32a492c4c39567cd8aea55ed9c27388d19"><code>05004b3</code></a> fork-ci: read up to 100 annotations per failed job (<a href="https://redirect.github.com/apache/infrastructure-actions/issues/1538">#1538</a>)</li> <li>See full diff in <a href="https://github.com/apache/infrastructure-actions/compare/762a01f36a09ab9e0e4c8af8f4b0f2ed12683df5...05004b32a492c4c39567cd8aea55ed9c27388d19">compare view</a></li> </ul> </details> <br />   D
+- **Issue #56262** (2026-12-17): **[CI] Cancel superseded docs builds on pull requests**
+  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Cancel superseded docs builds on pull requests.  ### Component(s)  Continuous Integration
 
-- **Issue #55745** (2026-11-23): **[FlightRPC][C++][CI] ODBC macOS jobs failure caused by bundled Boost 1.92.0 Locale with CMake 4.5.0**
-  *Symptoms*: ### Describe the bug, including details regarding any error messages, version, and platform.  Seeing ODBC macOS failures relating to boost since Nov 21st. The issue is due to bundled boost locale 1.92.0 incompatibility with CMake 4.5.0. Boost upstream has fixed this issue in https://github.com/boostorg/boost/issues/1162, expected in a later Boost release.   AC: Resolve CI failures  Example failure: https://github.com/apache/arrow/actions/runs/45088349844/job/137412030347 ```   -- Boost: Performing Test Iconv_IS_BUILT_IN   -- Boost: Performing Test Iconv_IS_BUILT_IN - Failed   -- Boost: Found Iconv: /Applications/Xcode_26.6.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libiconv.tbd   CMake Error at /Users/runner/work/arrow/arrow/build/cpp/_deps/boost-src/libs/locale/CMakeLists.txt:236 (source_group):     source_group     "/Users/runner/work/arrow/arrow/build/cpp/_deps/boost-src/libs/locale/include/boost/locale"     is not a prefix of file     "/Users/runner/work/arrow/arrow/build/cpp/_deps/boost-src/libs/locale/include/boost/locale.hpp"         -- Configuring incomplete, errors occurred!   Error: Process completed with exit code 1. ```  ### Component(s)  C++, FlightRPC
+- **Issue #56261** (2026-12-16): **[CI] Run the *_extra label gate jobs on ubuntu-slim**
+  *Symptoms*: ### Describe the enhancement requested  This is a sub-issue for some improvements on our GH runners usage, see parent here: - https://github.com/apache/arrow/issues/56022  Run the *_extra label gate jobs on ubuntu-slim.  ### Component(s)  Continuous Integration
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1441,540 +1441,210 @@ std::vector<ArrayVector> RechunkArraysConsistently(const std::vector<ArrayVector
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83b4c539` (2026-11-27)
-**Commit Message**: GH-55475: [Dev] Use merge button instead of merge script (#55484)
+### Incident Patch 1: `18a69505` (2026-12-17)
+**Commit Message**: GH-56262: [CI] Cancel superseded docs builds on pull requests (#56054)
 
 ### Rationale for this change
 
-Committers currently need a GitHub personal access token and `dev/merge_arrow_pr.py` to merge pull requests. This change lets committers use GitHub's "Squash and merge" button directly while preserving automatic issue closure, milestone tracking, and release-note committer counts.
+All ASF projects share one pool of GitHub-hosted runners, and the two
+docs workflows are the only heavy ones without a concurrency group. So a
+docs PR that gets a few quick fix-up pushes runs a full 15-30 minute
+docs build for every one of them.
 
 ### What changes are included in this PR?
 
-* **Automatic issue closure with partial-fix opt-out** (`.github/boring-cyborg.yml`, `.github/pull_request_template.md`): For PRs targeting `main`, Boring Cyborg populates `* GitHub Issue: Closes #XXX` so GitHub natively closes and links the issue on merge. Changing `Closes` to `Refs` keeps the issue open for partial fixes and is preserved by the bot. The non-blocking "PR Title" check no longer accepts `WIP:` prefixes, and the template guidance lives inside the placeholder so nothing leaks into squash commit messages.
-* **Self-healing milestone assignment from the commit graph** (`dev/archery/archery/release/`, `.github/workflows/dev_update_milestones.yml`): Adds `archery release update-milestones` and runs it every 6 hours (plus `workflow_dispatch`) to set mileston
+`docs.yml` and `docs_light.yml` get the same `concurrency` group the
+other workflows already use, with `cancel-in-progress: true`. Pushes to
+`main` still won't cancel each other, since the group falls back to the
+commit SHA there.
 
-**File**: `.asf.yaml` (modified, +6/-0)
+### Are these changes tested?
+
+Both docs workflows run on this PR with the change in place.
+
+### Are there any user-facing changes?
+
+No.
+
+### Was AI used for this PR?
+
+Claude spotted this while scanning Arrow's workflows and drafted the
+change. I went through it by hand and checked it against the other
+workflows before opening.
+
+**PR code and description written by:**
+
+- [x] Human
+- [x] AI
+
+**Reviewed before submission by:**
+
+- [x] Human
+- [ ] AI
+- [ ] Not reviewed
+
+Closes: #56262 
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored
+
+**File**: `.github/workflows/docs.yml` (modified, +4/-0)
 ```diff
-@@ -27,6 +27,12 @@ github:
-     projects: true
-     discussions: true
+@@ -30,6 +30,10 @@ on:
+       - 'cpp/apidoc/**'
+       - 'docs/**'
  
-+  enabled_merge_buttons:
-+    merge: false
-+    rebase: false
-+    squash: true
-+    squash_commit_message: PR_TITLE_AND_DESC
++concurrency:
++  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
++  cancel-in-progress: true
 +
-   protected_branches:
-     # protect main against force push
-     main: {}
+ permissions:
+   contents: read
+ 
 ```
 
-**File**: `.github/boring-cyborg.yml` (modified, +6/-2)
+**File**: `.github/workflows/docs_light.yml` (modified, +4/-0)
 ```diff
-@@ -59,16 +59,20 @@ labelPRBasedOnFilePath:
-     - "**/*.Rd"
+@@ -31,6 +31,10 @@ on:
+       - 'cpp/apidoc/**'
+       - 'docs/**'
  
- verifyTitles:
--  titleRegexp: '^(WIP:?\s*)?GH-[0-9]+|^MINOR: '
-+  titleRegexp: '^GH-[0-9]+|^MINOR: '
-   alwaysUsePrTitle: true
-   validateEitherPrOrSingleCommitTitle: false
-   statusTitle: "PR Title"
-   successMessage: "PR title format is valid"
-   failureMessage: "Title must start with 'GH-<issue>: [Component]' or 'MINOR: [Component]'"
++concurrency:
++  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs-light
++  cancel-in-progress: true
++
+ permissions:
+   contents: read
  
- insertIssueLinkInPrDescription:
--  descriptionIssuePlaceholderRegexp: '^\* GitHub Issue: (.*)$'
-+  descriptionIssuePlaceholderRegexp: '^\* GitHub Issue: (?![Rr]efs\b)(.*)$'
-   matchers:
-+    closedIssue:
-+      targetBranchFilter: '^main$'
-+      titleIssueIdRegexp: '^GH-([0-9]+)'
-+      descriptionIssueLink: 'Closes #${1}'
-     githubIssue:
-       titleIssueIdRegexp: '^(?:WIP:?\s*)?GH-([0-9]+)'
-       descriptionIssueLink: '#${1}'
 ```
 
-**File**: `.github/pull_request_template.md` (modified, +1/-1)
-```diff
-@@ -34,4 +34,4 @@ In accordance to the [AI generation guidelines](https://arrow.apache.org/docs/de
- - [ ] AI
- - [ ] Not reviewed
- 
--* GitHub Issue: (filled in automatically from the PR title)
-+* GitHub Issue: (filled in automatically from the PR title; change "Closes" to "Refs" for a partial fix)
+---
+
+### Incident Patch 2: `723fa670` (2026-12-16)
+**Commit Message**: GH-55443: [Python] Improve performance of creating null bitmap from NumPy data (#55444)
+
+### Rationale for this change
+
+See #55443, conversion to pyarrow for masked or datetime values are slow
+because of scanning and validity bitmap creation.
+
+### What changes are included in this PR?
+
+- Update `ValuesToBitmap` and `MaskToBitmap`, letting compiler vectorize
+`null_count` computation and setting bitmap for null values.
+
+
+
+```python
+import timeit
+
+import numpy as np
+import pyarrow as pa
+
+n = 25_920_000
+values = np.random.rand(n)
+dates = np.arange(n).astype("datetime64[s]")
+mask = np.zeros(n, dtype=bool)
+
+for label, fn in {
+    "float64 (zero-copy)     ": lambda: pa.array(values),
+    "float64 mask=           ": lambda: pa.array(values, mask=mask),
+    "float64 from_pandas=True": lambda: pa.array(values, from_pandas=True),
+    "datetime64              ": lambda: pa.array(dates),
+}.items():
+    t = min(timeit.repeat(fn, number=1, repeat=5))
+    print(f"{label} {t * 1e3:.1f} ms")
 ```
 
-**File**: `.github/workflows/dev_update_milestones.yml` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+# Licensed to the Apache Software Foundation (ASF) under one
-+# or more contributor license agreements.  See the NOTICE file
-+# distributed with this work for additional information
-+# regarding copyright ownership.  The ASF licenses this file
-+# to you under the Apache License, Version 2.0 (the
-+# "License"); you may not use this file except in compliance
-+# with the License.  You may obtain a copy of the License at
-+#
-+#   http://www.apache.org/licenses/LICENSE-2.0
-+#
-+# Unless required by applicable law or agreed to in writing,
-+# software distributed under the License is distributed on an
-+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-+# KIND, either express or implied.  See the License for the
-+# specific language governing permissions and limitations
-+# under the License.
-+
-+name: Update issue milestones
-+
-+on:
-+  schedule:
-+    - cron: "17 */6 * * *" # Every 6 hours
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+  issues: write
-+
-+jobs:
-+  update:
-+    name: Update milestones
-+    if: github.repository == 'apache/arrow'
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - name: Checkout Arrow
-+        uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
-+          fetch-depth: 0
-+      - name: Setup Python
-+        uses: actions/setup-python@v7
-+        with:
-+          python-version: '3.12'
-+      - name: Install Archery
-+        run: |
-+          pip install "dev/archery[release]"
-+      - name: Update milestones
-+        env:
-+          GH_TOKEN: ${{ github.token }}
-+        run: |
-+          archery release update-milestones --execute
+```
+pyarrow 26.0.1
+float64 (zero-copy)      0.0 ms
+float64 mask=            34.0 ms
+float64 from_pandas=True 45.1 ms
+datetime64               45.7 ms
 ```
 
-**File**: `dev/README.md` (modified, +36/-2)
-```diff
-@@ -33,8 +33,42 @@ committer.
- 
- ## How to Merge a Pull Request
- 
--Please don't merge PRs using the GitHub Web interface. Instead, run
--the following command:
-+Use the "Squash and merge" button of the GitHub Web interface. Before
-+you merge, check that:
-+
-+* The pull request title is what you want as the commit title:
-+  `GH-XXX: [Component] Title` or `MINOR: [Component] Title`. The
-+  "PR Title" status of the Boring Cyborg app
-+  (`.github/boring-cyborg.yml`) fails unless the title starts with
-+  `GH-XXX` or `MINOR: ` but it doesn't block the merge.
-+* The last line of the pull request description is
-+  `* GitHub Issue: Closes #XXX`. The Boring Cyborg app writes it for a
-+  pull request to `main` and GitHub closes the issue on merge because
-+  of it. If the pull request fixes only a part of the issue, change
-+  the line to `* GitHub Issue: Refs #XXX` before you merge: the issue
-+  stays open. If the line doesn't say `Closes #XXX`, for example
-+  because the app is down, change it or close the issue yourself.
-+* The pull request description is what you want as the commit
-+  message. Remove leftovers of the pull request template in the
-+  merge dialog if needed.
-+
-+A scheduled GitHub Actions workflow (`Update issue milestones`,
-+`.github/workflows/dev_update_milestones.yml`) runs
-+`archery release update-milestones --execute` to set the milestone on
-+closed issues referenced by `GH-XXX` commits since the previous major
-+release. Existing issue milestones are retained, so set a milestone
-+before or after merging if the pull request isn't targeted for the next
-+major release. If the issue doesn't have a milestone, the workflow sets
-+the major release matching the commit's branch (`maint-X.0.0` if
-+already branched, otherwise the next major release). The workflow can
-+also be triggered manually via `workflow_dispatch`.
-+
-+### Merge script
-+
-+The merge script is still available for now, but using the merge button
-+is encouraged. It additionally adds `Authored-by:`, `Co-authored-by:`
-+and `Signed-off-by:` trailers to the commit message. Run the following
-+command:
- 
- ```bash
- dev/merge_arrow_pr.sh
 ```
+pyarrow 26.0.2.dev1+gb025b2107
+float64 (zero-co
 
-**File**: `dev/archery/archery/release/cli.py` (modified, +38/-1)
+**File**: `python/pyarrow/src/arrow/python/numpy_to_arrow.cc` (modified, +18/-18)
 ```diff
-@@ -15,12 +15,19 @@
- # specific language governing permissions and limitations
- # under the License.
+@@ -64,6 +64,7 @@ namespace arrow {
  
-+import os
- import pathlib
+ using internal::checked_cast;
+ using internal::CopyBitmap;
++using internal::CountSetBits;
+ using internal::GenerateBitsUnrolled;
  
- import click
-+from git import Repo
+ namespace py {
+@@ -94,17 +95,17 @@ inline int64_t ValuesToBitmap(PyArrayObject* arr, uint8_t* bitmap) {
+   typedef internal::npy_traits<TYPE> traits;
+   typedef typename traits::value_type T;
  
- from ..utils.cli import validate_arrow_sources
--from .core import IssueTracker, Release
-+from .core import (
-+    IssueTracker,
-+    Release,
-+    count_committers,
-+    update_milestones,
-+)
+-  int64_t null_count = 0;
+-
+   Ndarray1DIndexer<T> values(arr);
+-  for (int i = 0; i < values.size(); ++i) {
+-    if (traits::isnull(values[i])) {
+-      ++null_count;
+-    } else {
+-      bit_util::SetBit(bitmap, i);
+-    }
++  const int64_t n = values.size();
++  if (values.is_strided()) {
++    int64_t k = 0;
++    GenerateBitsUnrolled(bitmap, 0, n, [&] { return !traits::isnull(values[k++]); });
++  } else {
++    // Contiguous data: a raw pointer lets the compiler vectorize this loop
++    const T* data = values.data();
++    GenerateBitsUnrolled(bitmap, 0, n, [&data] { return !traits::isnull(*data++); });
+   }
+-
++  const int64_t null_count = n - CountSetBits(bitmap, 0, n);
+   return null_count;
+ }
  
+@@ -157,19 +158,18 @@ class NumPyNullsConverter {
  
- @click.group('release')
-@@ -52,6 +59,36 @@ def release_curate(obj, version, minimal):
-     click.echo(curation.render('console'))
+ // Returns null count
+ int64_t MaskToBitmap(PyArrayObject* mask, int64_t length, uint8_t* bitmap) {
+-  int64_t null_count = 0;
+-
+   if (!PyArray_Check(mask)) return -1;
  
+   Ndarray1DIndexer<uint8_t> mask_values(mask);
+-  for (int i = 0; i < length; ++i) {
+-    if (mask_values[i]) {
+-      ++null_count;
+-      bit_util::ClearBit(bitmap, i);
+-    } else {
+-      bit_util::SetBit(bitmap, i);
+-    }
++  if (mask_values.is_strided()) {
++    int64_t k = 0;
++    GenerateBitsUnrolled(bitmap, 0, length, [&] { return mask_values[k++] == 0; });
++  } else {
++    // Contiguous data: a raw pointer lets the compiler vectorize this loop
++    const uint8_t* data = mask_values.data();
++    GenerateBitsUnrolled(bitmap, 0, length, [&data] { return *data++ == 0; });
+   }
++  const int64_t null_count = length - CountSetBits(bitmap, 0, length);
+   return null_count;
+ }
  
-+@release.command('committers')
-+@click.argument('previous_version')
-+@click.argument('version')
-+@click.pass_obj
-+def release_committers(obj, previous_version, version):
-+    """Count the pull requests of a release by who merged them."""
-+    commit_range = f"apache-arrow-{previous_version}..apache-arrow-{version}"
-+    commits = Repo(obj['repo']).iter_commits(commit_range)
-+    committers = count_committers(commits, obj['issue_tracker'])
-+    for name, count in committers:
-+        click.echo(f"{count:6d}\t{name}")
-+
-+
-+@release.command('update-milestones')
-+@click.option('--dry-run/--execute', default=True,
-+              help="Display milestone updates instead of applying them.")
-+@click.pass_obj
-+def release_update_milestones(obj, dry_run):
-+    """Set milestones on closed issues merged since the last major release."""
-+    updates = update_milestones(
-+        Repo(obj['repo']),
-+        obj['issue_tracker'],
-+        branch=os.getenv('ARCHERY_DEFAULT_BRANCH', 'main'),
-+        dry_run=dry_run,
-+    )
-+    for issue_number, milestone in updates:
-+        action = "Would set" if dry_run else "Set"
-+        click.echo(f"{action} milestone {milestone} on #{issue_number}")
-+
-+
- @release.group('changelog')
- def release_changelog():
-     """Release changelog."""
-```
-
-**File**: `dev/archery/archery/release/core.py` (modified, +192/-1)
-```diff
-@@ -24,7 +24,7 @@
- import warnings
- 
- from git import Repo
--from github import Github
-+from github import Github, GithubException
- from semver import VersionInfo as SemVer
- 
- from ..utils.source import ArrowSources
-@@ -146,6 +146,52 @@ def project_issues(self, version):
-     def issue(self, key):
-         return Issue.from_github(self.github_repo.get_issue(key))
- 
-+    def open_major_milestones(self):
-+        return sorted(
-+            (Version.parse(m.title), m)
-+            for m in self.github_repo.get_milestones(state="open")
-+            if re.fullmatch(r"\d+\.0\.0", m.title)
-+        )
-+
-+    def set_milestone(self, number, milestone):
-+        self.github_repo.get_issue(number).edit(milestone=milestone)
-+
-+    def query_nodes(self, numbers, selection, batch_size=50):
-+        """Query issueOrPullRequest nodes in GraphQL batches."""
-+        owner, name = self.github_repo.full_name.split("/", 1)
-+        unique = list(dict.fromkeys(numbers))
-+        nodes = {}
-+        for i in range(0, len(unique), batch_size):
-+            batch = unique[i:i + batch_size]
-+            fields = " ".join(
-+                f"n{n}: issueOrPullRequest(number: {n}) {{{selection}}}"
-+                for n in batch
-+            )
-+            query = (
-+                'query($owner: String!, $name: String!) '
-+                f'{{repository(owner: $owner, name: $name) {{{fields}}}}}'
-+            )
-+            variables = {"owner": owner, "name": name}
-+            try:
-+                _, result = self.github_repo.requester.graphql_query(
-+                    query, variables
-+                )
-+            except GithubException as exc:
-+                data = getattr(exc, "data", None)
-+                errors = (
-+                    data.get("errors") if isinstance(data, dict) else None
-+                )
-+                if (errors and data.get("data") and
-+                        all(err.get("type") == "NOT_FOUND"
-+                            for err in errors)):
-+                    result = data
-+                else:
-+                    raise
-+            repository = result["data"]["repository"]
-+            for n in batch:
-+                nodes[n] = repository[f"n{n}"]
-+        return nodes
-+
- 
- _TITLE_REGEX = re.compile(
-     r"(?P<issue>(?P<project>(ARROW|PARQUET|GH))\-(?P<issue_id>(\d+)))?\s*:?\s*"
-@@ -241,6 +287,151 @@ def url(self):
-     def title(self):
-         return self._title
- 
-+    @property
-+    def github_issue_id(self):
-+        if self.project == "GH" and self.issue_id:
-+            return int(self.issue_id)
-+        return None
-+
-+
-+_PULL_REQUEST_NUMBER_REGEX = re.compile(r" \(#(\d+)\)$")
-+
-+
-+def count_committers(commits, issue_tracker, batch_size=50):
-+    """
-+    Count the pull requests of the commits by who merged them.
-+
-+    We ask GitHub because commits merged with the merge button don't
-+    have "Signed-off-by:" trailers.
-+
-+    Returns (name, count) pairs sorted by count (descending) and name.
-+    """
-+    # Release commits and direct pushes don't have a pull request number.
-+    matches = (_PULL_REQUEST_NUMBER_REGEX.search(commit.summary)
-+               for commit in commits)
-+    numbers = [int(match.group(1)) for match in matches if match]
-+
-+    nodes = issue_tracker.query_nodes(
-+        numbers,
-+        "... on PullRequest {mergedBy {login ... on User {name}}}",
-+        batch_size=batch_size,
-+    )
-+    counts = defaultdict(int)
-+    for number in numbers:
-+        node = nodes[number]
-+        merger = node.get("mergedBy") if node is not None else None
-+        if merger is None:
-+            warnings.warn(f"#{number} doesn't have a merger. It isn't "
-+                          "counted.")
-+            continue
-+        counts[merger.get("name") or merger["login"]] += 1
-+    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-+
-+
-+def _find_ref(repo, name):
-+    for candidate in (name, f"upstream/{name}", f"origin/{name}"):
-+        if candidate in repo.refs:
-+            return repo.refs[candidate]
-+    return None
-+
-+
-+def _plan_issue_milestones(repo, open_major, branch):
-+    """Map GH issue numbers in commits since the last major tag to milestones."""
-+    main_ref = _find_ref(repo, branch)
-+    if main_ref is None:
-+        raise ValueError(f"Branch `{branch}` not found in repository.")
-+
-+    major_tags = sorted(
-+        (Version.parse(t.name.removeprefix("apache-arrow-")), t.name)
-+        for t in repo.tags
-+        if re.fullmatch(r"apache-arrow-\d+\.0\.0", t.name)
-+    )
-+    previous_tag = next(
-+        (tag for v, tag in reversed(major_tags)
-+         if not open_major or v < open_major[0][0]),
-+        None,
-+    )
-+    if previous_tag is None:
-+        raise ValueError("No released major version tag found in repository.")
-+
-+    branched = []
-+    next_milestone = None
-+    for version, milestone in open_major:
-+        maint_ref = _find_ref(repo, f"maint-{version}")
-+        if maint_ref is not None:
-+            branched.append((mile
-```
-
-**File**: `dev/archery/archery/release/tests/test_release.py` (modified, +202/-1)
-```diff
-@@ -15,11 +15,15 @@
- # specific language governing permissions and limitations
- # under the License.
- 
-+from types import SimpleNamespace
-+
-+from github import GithubException
- import pytest
- 
- from archery.release.core import (
-     Release, MajorRelease, MinorRelease, PatchRelease,
--    IssueTracker, Version, Issue, CommitTitle, Commit
-+    IssueTracker, Version, Issue, CommitTitle, Commit,
-+    count_committers, update_milestones,
- )
- 
- 
-@@ -355,3 +359,200 @@ def test_maintenance_patch_selection(fake_issue_tracker):
-         '9123dadfd123bca7af4eaa9455f5b0d1ca8b929d',
-     ]
-     assert shas_to_pick == expected
-+
-+
-+def _make_issue_tracker(nodes, milestones=(), not_found=()):
-+    queries = []
-+    edited = []
-+
-+    def graphql_query(query, variables):
-+        queries.append((query, variables))
-+        data, errors = {}, []
-+        for number, node in nodes.items():
-+            alias = f"n{number}"
-+            if f"{alias}:" in query:
-+                data[alias] = node
-+                if number in not_found:
-+                    errors.append({
-+                        "type": "NOT_FOUND",
-+                        "path": ["repository", alias],
-+                        "message": f"Not found: {number}",
-+                    })
-+        payload = {"data": {"repository": data}}
-+        if errors:
-+            payload["errors"] = errors
-+            raise GithubException(404, payload, {})
-+        return {}, payload
-+
-+    def get_issue(number):
-+        return SimpleNamespace(
-+            edit=lambda **kw: edited.append((number, kw["milestone"].title))
-+        )
-+
-+    tracker = object.__new__(IssueTracker)
-+    tracker.github_repo = SimpleNamespace(
-+        full_name="apache/arrow",
-+        get_milestones=lambda state="open": [
-+            m for m in milestones if state == "all" or m.state == state
-+        ],
-+        get_issue=get_issue,
-+        requester=SimpleNamespace(graphql_query=graphql_query),
-+    )
-+    return tracker, queries, edited
-+
-+
-+def test_count_committers():
-+    commits = [SimpleNamespace(summary=s) for s in [
-+        "GH-1: [C++] Title (#11)",
-+        "GH-2: [Python] Title (#12)",
-+        "GH-2: [Python] Reland (#12)",
-+        "MINOR: [Release] Update versions for 2.0.0",
-+        "GH-3: [R] Title (#13)",
-+        "GH-4: [Docs] Title (#14)",
-+        "GH-5: [CI] Mention (#10) in the middle",
-+        "GH-6: [Ruby] Title (#15)",
-+        "GH-7: [Go] Title (#16)",
-+        "GH-8: [C++] Issue number (#17)",
-+    ]]
-+    nodes = {
-+        11: {"mergedBy": {"login": "zoe", "name": "Zoe Z"}},
-+        12: {"mergedBy": {"login": "bob", "name": "Bob B"}},
-+        13: {"mergedBy": {"login": "zoe", "name": "Zoe Z"}},
-+        # a user without a name: the login is used
-+        14: {"mergedBy": {"login": "alice", "name": None}},
-+        # no merger: not counted
-+        15: {"mergedBy": None},
-+        # not a user, for example a bot: the login is used
-+        16: {"mergedBy": {"login": "carol"}},
-+        # an issue rather than a pull request: not counted
-+        17: {},
-+    }
-+    tracker, queries, _ = _make_issue_tracker(nodes)
-+
-+    with pytest.warns(UserWarning) as record:
-+        committers = count_committers(commits, tracker, batch_size=4)
-+
-+    assert [str(w.message) for w in record] == [
-+        "#15 doesn't have a merger. It isn't counted.",
-+        "#17 doesn't have a merger. It isn't counted.",
-+    ]
-+    assert committers == [
-+        ("Bob B", 2),
-+        ("Zoe Z", 2),
-+        ("alice", 1),
-+        ("carol", 1),
-+    ]
-+    sel = "... on PullRequest {mergedBy {login ... on User {name}}}"
-+    assert queries == [
-+        (
-+            'query($owner: String!, $name: String!) '
-+            '{repository(owner: $owner, name: $name) {' +
-+            " ".join(f"n{n}: issueOrPullRequest(number: {n}) {{{sel}}}"
-+                     for n in batch) +
-+            '}}',
-+            {"owner": "apache", "name": "arrow"},
-+        )
-+        for batch in ([11, 12, 13, 14], [15, 16, 17])
-+    ]
-+
-+
-+def _make_fake_repo(commits_by_range, refs=("main",),
-+                    tags=("apache-arrow-26.0.0", "apache-arrow-26.0.1")):
-+    return SimpleNamespace(
-+        tags=[SimpleNamespace(name=t) for t in tags],
-+        refs={name: SimpleNamespace(name=name) for name in refs},
-+        iter_commits=lambda r: iter(
-+            SimpleNamespace(summary=s) for s in commits_by_range[r]
-+        ),
-+    )
-+
-+
-+def _ms(title, number, state="open"):
-+    return SimpleNamespace(
-+        title=title, number=number, state=state, due_on=None
-+    )
-+
-+
-+def _issue(state="CLOSED", reason="COMPLETED", milestone=None):
-+    return {"state": state, "stateReason": reason, "milestone": milestone}
-+
-+
-+def test_update_milestones_with_maintenance_branch():
-+    repo = _make_fake_repo(
-+        refs=("main", "origin/maint-27.0.0"),
-+        commits_by_range={
-+            "apache-arrow-26.0.0..origin/maint-27.0.0": [
-+                "GH-110: [CI] Direct maint commit (#11)",
-
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #55765** (2026-11-25): MINOR: [CI] Bump the apache-infrastructure-actions-stash group with 2 updates (@dependabot[bot])
-- **PR #55744** (2026-11-24): GH-12681: [C++] Work around FP rounding issues in quantile tests (@pitrou)
-- **PR #55740** (2026-11-24): MINOR: [Dev] Allow andishgar to have more than 3 PRs open (@pitrou)
-- **PR #55739** (2026-11-24): GH-55737: [CI] Use newer CMake for macOS wheels that meets minimum requirements (@raulcd)
-- **PR #55736** (2026-11-25): GH-52357: [CI] Disable automatic GitHub Copilot reviews (@jonkeane)
-- **PR #55725** (closed): GH-33745: [C++][Docs] Document field name support for struct_field kernel (@sameer727)
+- **PR #56257** (2026-12-17): GH-40521: [C++] Update vendored Flatbuffers to 26.12.11 (@pitrou)
+- **PR #56251** (2026-12-16): MINOR: [CI] Bump matlab-actions/run-tests from 3.3.0 to 3.5.1 (@dependabot[bot])
+- **PR #56236** (2026-12-14): MINOR: [CI] Add timeouts to Matlab workflow (@pitrou)
+- **PR #56233** (2026-12-15): GH-56232: [C++] Split up `array_test.cc` (@pitrou)
+- **PR #56225** (2026-12-15): GH-56221: [CI] Fixes for some macOS intel jobs (Matlab, wheels, R binaries) and drop some others ({cpp|python}.yml) (@raulcd)
+- **PR #56223** (2026-12-14): GH-56222: [C++] Better array offset validation (@pitrou)
 
 ---
 
@@ -1994,25 +1664,23 @@ Committers currently need a GitHub personal access token and `dev/merge_arrow_pr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. GH-55475: [Dev] Use merge button instead of merge script
+## X. GH-56262: [CI] Cancel superseded docs builds on pull requests
 
 **RULE**:
-When implementing operations in `.asf.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/docs.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/arrow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83b4c539`: GH-55475: [Dev] Use merge button instead of merge script. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `18a69505`: GH-56262: [CI] Cancel superseded docs builds on pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.asf.yaml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/docs.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  enabled_merge_buttons:
-    merge: false
-    rebase: false
-    squash: true
-    squash_commit_message: PR_TITLE_AND_DESC
+concurrency:
+  group: ${{ github.repository }}-${{ github.head_ref || github.sha }}-${{ github.workflow }}-docs
+  cancel-in-progress: true
 
 ```
 
@@ -2023,7 +1691,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83b4c539` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `18a69505` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

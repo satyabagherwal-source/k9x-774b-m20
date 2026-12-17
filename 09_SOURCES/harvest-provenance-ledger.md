@@ -19803,3 +19803,7 @@ Every entry in this ledger must capture:
 | `learn-dom-l-fe3e60c6` | `project://tw93-mole` | `c6ce40ae` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md` | 2026-12-17T16:32:43.562Z |
 | `learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf` | `https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF` | `hf-ego-ai-` | Multi-dimensional audit evidence | 2026-12-17T16:44:41.709Z |
 | `learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-17T16:44:44.363Z |
+| `learn-huggingface-tencent-hy4` | `https://huggingface.co/tencent/Hy4` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-17T16:58:21.858Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `744bdccb` | Multi-dimensional audit evidence | 2026-12-17T16:58:25.100Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `9faacdbc` | Multi-dimensional audit evidence | 2026-12-17T16:58:31.163Z |
+| `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `bc8b4856` | Multi-dimensional audit evidence | 2026-12-17T16:58:37.451Z |

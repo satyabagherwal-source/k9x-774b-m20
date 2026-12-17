@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T16:44:44.382Z",
+  "last_updated": "2026-12-17T16:58:37.461Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "e5d32d42dc140a7d126605fcef818a40d1b8d18bde84e9f2ca03a5a44954d4d0",
-      "verified_at": "2026-12-16T09:09:47.903Z",
+      "content_hash": "5e0cb76f2e1ebe3a06ffa54ff93d62af70c08b5872a3717ca596949622ae1c20",
+      "verified_at": "2026-12-17T16:58:37.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T09:09:47.903Z"
+      "last_updated": "2026-12-17T16:58:37.460Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "d192bb65d1d2cce50d2e41c7db6454860ef2f5dfdb44c6b57cd722c77039376e",
-      "verified_at": "2026-12-14T07:44:12.957Z",
+      "content_hash": "14f3f649e0d5299736b2a5f7c58c2813a532f19ff006f8085adb2c65eed4265b",
+      "verified_at": "2026-12-17T16:58:31.173Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:44:12.957Z"
+      "last_updated": "2026-12-17T16:58:31.173Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "2c89a0556ce93bc1ea0fbc14a35d6605f90d3c5296aac366f11a4e0658afaf5b",
-      "verified_at": "2026-12-16T01:40:35.500Z",
+      "content_hash": "fbb3e2c0642b5107825178b4b15c3a350ca1bd181d9ec797f5993497a3ee4f36",
+      "verified_at": "2026-12-17T16:58:25.111Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:40:35.500Z"
+      "last_updated": "2026-12-17T16:58:25.111Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",
@@ -19626,14 +19626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-tencent-hy4",
-      "content_hash": "fb9a90199bf8987974a40f16e9afab303b20891998bd17e16b36a554d64b5b67",
-      "verified_at": "2026-12-09T10:42:40.165Z",
+      "content_hash": "87840e6d886a93ce72cb12e5e06ac6b09baeaa89ec014e2926c70b8ece850b58",
+      "verified_at": "2026-12-17T16:58:21.876Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:42:40.165Z"
+      "last_updated": "2026-12-17T16:58:21.876Z"
     },
     "harness-hub/Qwen3.8-27B-opencode-adapted": {
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
