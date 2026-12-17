@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T02:18:56.724Z",
+  "last_updated": "2026-12-17T02:35:26.865Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fc779c256630e2dfa4ac2198d05e01cf5ead93f0f04e4e18a77e93a2cf12781",
+      "content_hash": "30bd0a6ab9bcb98e940be690aa00c27393e1e8273ff5eefab984021d5ef2e63f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T00:53:46.021Z"
+      "persisted_at": "2026-12-17T02:35:26.014Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4811080525b8e01d51c71e45e20ef8317e55f7bc304833630a25f973c6b1ce28",
+      "content_hash": "c34b63413f7c767934554a0b0d41534a98f4ee4e6696d2aefa4ccc3f3e01a672",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T00:53:46.441Z"
+      "persisted_at": "2026-12-17T02:35:26.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "73a1d570a14ebd8d8953d1603ca69f4e42d13a0aa4cb31ed1ae2a4fcd691adf5",
+      "content_hash": "1fb98c4726261d1051cd1295e4f13b930361128b4bbdb19ae961f26b0c19d901",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T00:53:46.814Z"
+      "persisted_at": "2026-12-17T02:35:26.865Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c49313323b79fc4dab0a3871088d758dee14d134178d7a77cd17c77ee68a9a06",
+      "content_hash": "46c7cf85d92616e18b3620f6d6607d84996a1d0f79110c0b7fba1978edf731de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:30:07.990Z"
+      "persisted_at": "2026-12-17T02:35:23.458Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -283653,9 +283653,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Viggle-Remake Core Invariants",
       "repository": "Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "d1c4ed025dc546e6220a546eb4fa465120a83519f733f7bc47f5af5d26aa9804",
+      "content_hash": "f5504c9c3a3c4263087dd3ebe2a8236be5af657b4d673dc2b7442c6ebdd1d760",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:32:36.767Z"
+      "persisted_at": "2026-12-17T02:35:09.901Z"
     },
     "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds": {
       "item_id": "candidate_directive-fail-stalled-node-blob-cache-downloads-within-seconds",
@@ -283824,9 +283824,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-viggle-remake-learnings Core Invariants",
       "repository": "hf-viggle-viggle-remake-learnings",
       "source_version": "HEAD",
-      "content_hash": "29d14c2d9f2430de6d6a080e70624126b64541587f905ad1fd7492e3efbb5417",
+      "content_hash": "6c684b3a763140b2be794d03b0f05efae6b511d15d195afb1f82e543658012fa",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:32:52.880Z"
+      "persisted_at": "2026-12-17T02:35:21.241Z"
     },
     "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-typewhisper-typewhisper-mac-learnings-core-invariants",
@@ -309678,9 +309678,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c809d7466cacd94b12b8015c32fc199f2fd99d365c6dffce7fa16f09f54a1134",
+      "content_hash": "eae4e18c068b03ec6bc9de4c1892fe585a2fe12381bd4dfa4909bc5b0a11e676",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T23:30:07.688Z"
+      "persisted_at": "2026-12-17T02:35:23.039Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -340415,7 +340415,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Viggle-Remake",
       "source_version": "hf-viggle-viggle-remake",
-      "content_hash": "2400d06c5e8a259706fa406955db3fca9fa7a004ee226ac07ccd9f3907066000",
+      "content_hash": "33bad18ca518204cd9a3aaf8f0b5ee2b5cf390c855aacdb82222beccfda5c824",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md",
       "promoted_rules": [],
@@ -340424,7 +340424,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:32:36.124Z",
+      "verified_at": "2026-12-17T02:35:08.902Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -507593,37 +507593,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J1GB-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5S90-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6741c00581c10156eb8e164e1052250b1f400898772dcec569616a6a0b6aba0",
+      "content_hash": "f77ab74a75ebe677513c651d6affa3d2c97c49ae4c514d9775045e45095c7571",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T00:53:44.622Z"
+      "persisted_at": "2026-12-17T02:35:24.614Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J1GC-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5S91-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dbe43a8fe1fd5da798c67d51de44bc6d40d6ae1e7fbdd1f9c4765426b2f942a",
+      "content_hash": "48d4433cde97a2c6b33fda1005dcad696414d44403d1b62c58c364076d615525",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T00:53:45.075Z"
+      "persisted_at": "2026-12-17T02:35:25.122Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J1GU-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5S91-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f04b25c851bd37216e6eabcab24c5036bc858b41ada570749d1456f7dfc60eb9",
+      "content_hash": "2f5e423521d0cc58dcf11df67a8b93a895a49ae8d9f97d6f4b7b4e8616d6a268",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T00:53:45.509Z"
+      "persisted_at": "2026-12-17T02:35:25.571Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -515385,13 +515385,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JI35-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5QO7-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d40ea37a8298a29e6340820516c50e5ed406914bd1e2b1032268b6d87d1be8f",
+      "content_hash": "047500aabae2f46dffaea976a2184835a52d8a3231c5f0f76819d1189365b48a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T23:30:07.313Z"
+      "persisted_at": "2026-12-17T02:35:22.567Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",

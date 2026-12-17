@@ -17,12 +17,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "Bitterbot-AI/bitterbot-desktop",
+    "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T01:36:56.060Z",
-    "lastVerified": "2026-12-17T01:36:56.060Z",
+    "lastChecked": "2026-12-17T02:35:20.407Z",
+    "lastVerified": "2026-12-17T02:35:20.407Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -31,15 +31,16 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "29cd0708"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T02:18:49.672Z",
-    "lastVerified": "2026-12-17T02:18:49.672Z",
+    "lastChecked": "2026-12-17T02:35:20.418Z",
+    "lastVerified": "2026-12-17T02:35:20.418Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,8 +109,8 @@
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T20:15:37.376Z",
-    "lastVerified": "2026-12-16T20:15:37.376Z",
+    "lastChecked": "2026-12-17T02:35:15.535Z",
+    "lastVerified": "2026-12-17T02:35:15.535Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -1941,9 +1942,9 @@
   "zilliztech-claude-context": {
     "name": "claude-context",
     "officialUrl": "https://github.com/zilliztech/claude-context",
-    "lastChecked": "2026-12-15T21:22:00.124Z",
+    "lastChecked": "2026-12-17T02:35:18.135Z",
     "revisionIdentifier": "c5326ccb",
-    "lastVerified": "2026-12-15T21:22:00.124Z"
+    "lastVerified": "2026-12-17T02:35:18.135Z"
   },
   "fallow-rs-fallow": {
     "name": "fallow-rs/fallow",
@@ -4029,9 +4030,9 @@
   "apptainer-singularity": {
     "name": "singularity",
     "officialUrl": "https://github.com/apptainer/singularity",
-    "lastChecked": "2026-12-15T23:47:47.571Z",
+    "lastChecked": "2026-12-17T02:35:13.206Z",
     "revisionIdentifier": "9dceb424",
-    "lastVerified": "2026-12-15T23:47:47.571Z"
+    "lastVerified": "2026-12-17T02:35:13.206Z"
   },
   "risingwavelabs-risingwave": {
     "name": "risingwavelabs/risingwave",
@@ -4396,9 +4397,9 @@
   "fangwei716-30-days-of-react-native": {
     "name": "30-days-of-react-native",
     "officialUrl": "https://github.com/fangwei716/30-days-of-react-native",
-    "lastChecked": "2026-12-13T20:56:09.451Z",
+    "lastChecked": "2026-12-17T02:35:10.880Z",
     "revisionIdentifier": "66af6134",
-    "lastVerified": "2026-12-13T20:56:09.451Z"
+    "lastVerified": "2026-12-17T02:35:10.880Z"
   },
   "gocrane-crane": {
     "name": "crane",
@@ -5204,9 +5205,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-15T11:40:46.061Z",
+    "lastChecked": "2026-12-17T02:35:05.474Z",
     "revisionIdentifier": "aaa298e5",
-    "lastVerified": "2026-12-15T11:40:46.061Z"
+    "lastVerified": "2026-12-17T02:35:05.474Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -13663,6 +13664,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-prunaai-p-h3-image",
     "contentHash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-viggle-viggle-remake": {
+    "name": "Viggle/Viggle-Remake",
+    "officialUrl": "https://huggingface.co/Viggle/Viggle-Remake",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T02:35:08.147Z",
+    "lastVerified": "2026-12-17T02:35:08.147Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-viggle-viggle-remake",
+    "contentHash": "33bad18ca518204cd9a3aaf8f0b5ee2b5cf390c855aacdb82222beccfda5c824",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

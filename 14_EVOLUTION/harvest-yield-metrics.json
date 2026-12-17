@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T02:18:45.417Z",
-  "total_cycles_completed": 18444,
-  "total_learnings_persisted": 18444,
+  "last_updated": "2026-12-17T02:35:09.453Z",
+  "total_cycles_completed": 18445,
+  "total_learnings_persisted": 18445,
   "total_rules_promoted": 15712,
   "history": [
-    {
-      "timestamp": "2026-12-16T10:12:45.926Z",
-      "repository": "temporalio/temporal",
-      "learningId": "learn-github-temporalio-temporal",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T10:12:49.510Z",
       "repository": "rqlite/rqlite",
@@ -1403,6 +1396,13 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T02:35:09.453Z",
+      "repository": "Viggle/Viggle-Remake",
+      "learningId": "learn-huggingface-viggle-viggle-remake",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

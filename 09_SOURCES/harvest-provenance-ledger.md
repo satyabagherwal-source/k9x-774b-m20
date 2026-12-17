@@ -19636,3 +19636,4 @@ Every entry in this ledger must capture:
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `f6a2e260` | Multi-dimensional audit evidence | 2026-12-17T02:18:37.356Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `8cbf8545` | Multi-dimensional audit evidence | 2026-12-17T02:18:42.138Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d9aa1d6a` | Multi-dimensional audit evidence | 2026-12-17T02:18:45.409Z |
+| `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-17T02:35:09.444Z |
