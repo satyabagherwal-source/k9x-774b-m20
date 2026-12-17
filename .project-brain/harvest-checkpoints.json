@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T18:42:53.090Z",
+  "last_updated": "2026-12-17T18:57:37.560Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "f5911c4f4701436b93d4a7680c2c211cf35f2f9575ec96de2390e5f607df31bb",
-      "verified_at": "2026-12-17T06:43:50.194Z",
+      "content_hash": "967dd2556e2f4df1a6e74ae9c844fe2f134b97fb04e669cf0baef77ad642fbe6",
+      "verified_at": "2026-12-17T18:57:33.197Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:43:50.194Z"
+      "last_updated": "2026-12-17T18:57:33.197Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
-      "verified_at": "2026-12-17T17:54:50.285Z",
+      "content_hash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
+      "verified_at": "2026-12-17T18:57:37.559Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T17:54:50.285Z"
+      "last_updated": "2026-12-17T18:57:37.559Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -19791,14 +19791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-clip-vit-large-patch14",
-      "content_hash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
-      "verified_at": "2026-12-09T13:05:15.567Z",
+      "content_hash": "109c85869e9d23d40bfc6a9f8434c6165a5bb13c075cea9fd3c3e6ace8a7e02b",
+      "verified_at": "2026-12-17T18:57:24.977Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:05:15.567Z"
+      "last_updated": "2026-12-17T18:57:24.977Z"
     },
     "AtomicChat/Inkling-2-Mini-Uncensored-GGUF": {
       "repository": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",

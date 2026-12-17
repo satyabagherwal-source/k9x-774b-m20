@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "e828b0ac",
+    "sourceVersion": "6b909931",
     "license": "NOASSERTION",
-    "contentHash": "843284eb25afe496399f862fe3361ecfe5c13a8a7792e4746c32efeebe91aa0e",
-    "lastHarvestedAt": "2026-12-17T17:54:50.274Z",
+    "contentHash": "51a50cd4d8c0d4ffd74476c5c844af8f6e64d86605d5347e3e78589d27ad9590",
+    "lastHarvestedAt": "2026-12-17T18:57:37.550Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "d85ca18d",
+    "sourceVersion": "25b224ee",
     "license": "Apache-2.0",
-    "contentHash": "84535be9aa97ccaf4ac3b78cd38af6834a596be57249f176d63a716cd2d4c3ae",
-    "lastHarvestedAt": "2026-12-17T03:44:40.885Z",
+    "contentHash": "967dd2556e2f4df1a6e74ae9c844fe2f134b97fb04e669cf0baef77ad642fbe6",
+    "lastHarvestedAt": "2026-12-17T18:57:33.188Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -13135,8 +13135,8 @@
     "sourceUrl": "https://huggingface.co/openai/clip-vit-large-patch14",
     "sourceVersion": "hf-openai-clip-vit-large-patch14",
     "license": "Open-Source",
-    "contentHash": "fcf0413fead43159b1325f5ae02c1f904d8bdd1057169d510107572f62999dff",
-    "lastHarvestedAt": "2026-12-09T13:05:15.557Z",
+    "contentHash": "109c85869e9d23d40bfc6a9f8434c6165a5bb13c075cea9fd3c3e6ace8a7e02b",
+    "lastHarvestedAt": "2026-12-17T18:57:24.960Z",
     "learningId": "learn-huggingface-openai-clip-vit-large-patch14"
   },
   "hf-atomicchat-inkling-2-mini-uncensored-gguf": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-08T13:35:09.033Z",
+  "timestamp": "2026-12-17T18:57:45.719Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-08T13:35:09.033Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T18:57:45.719Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `fecdc9e0`  
+> **Source Version**: `6b909931`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-08T13:34:56.602Z  
+> **Timestamp**: 2026-12-17T18:57:35.803Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-08T13:34:56.594Z  
+> **Harvest Timestamp**: 2026-12-17T18:57:35.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3988 stars
+- **Stars / Engagement**: 3929 stars
 
 ---
 
@@ -2032,8 +2032,6 @@ pub fn chat_completion(
 ### Core Architecture Module: `src/util.rs`
 ```
 use std::sync::OnceLock;
-#[cfg(feature = "self_update")]
-use std::time::Duration;
 
 use docopt::Docopt;
 use serde::de::DeserializeOwned;
@@ -2049,20 +2047,11 @@ macro_rules! regex_oncelock {
     }};
 }
 
-// leave at least 20% of the available memory free
-const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
-
 // safety margin for memory-aware chunking
 // (uses 80% of available memory to leave headroom for system operations & other processes)
 pub const SAFETY_MARGIN: f64 = 0.8;
 
-const DEFAULT_BATCH_SIZE: usize = 50_000;
-
-const DEFAULT_STATSCACHE_MODE: &str = "auto";
-
 static ROW_COUNT: OnceLock<Option<u64>> = OnceLock::new();
-
-static JOBS_TO_USE: OnceLock<usize> = OnceLock::new();
 
 pub static QUIET_FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -2127,8 +2116,6 @@ pub fn num_cpus() -> usize {
     num_cpus::get()
 }
 
-static QSV_PATH: OnceLock<String> = OnceLock::new();
-
 pub const CARGO_BIN_NAME: &str = env!("CARGO_BIN_NAME");
 pub const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -2140,40 +2127,6 @@ const QSV_KIND: &str = match option_env!("QSV_KIND") {
     Some(kind) => kind,
     None => "installed",
 };
-
-#[cfg(feature = "polars")]
-const QSV_POLARS_REV: &str = match option_env!("QSV_POLARS_REV") {
-    Some(rev) => rev,
-    None => "",
-};
-
-// Add constant for whitespace visualization
-// the whitespace markers as as defined in
-// https://doc.rust-lang.org/reference/whitespace.html
-const WHITESPACE_MARKERS: &[(char, &str)] = &[
-    // common whitespace markers other than space
-    ('\t', "《→》"), // tab
-    ('\n', "《¶》"), // newline
-    ('\r', "《⏎》"), // carriage return
-    // more obscure whitespace markers
-    ('\u{000B}', "《⋮》"), // vertical tab
-    ('\u{000C}', "《␌》"), // form feed
-    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
-    // so it is intentionally not repeated here (the '\t' entry already covers it).
-    ('\u{0085}', "《␤》"), // next line
-    ('\u{200E}', "《␎》"), // left-to-right mark
-    ('\u{200F}', "《␏》"), // right-to-left mark
-    ('\u{2028}', "《␊》"), // line separator
-    ('\u{2029}', "《␍》"), // paragraph separator
-    // additional common whitespace markers beyond
-    // https://doc.rust-lang.org/reference/whitespace.html
-    ('\u{00A0}', "《⍽》"),     // non-breaking space
-    ('\u{2003}', "《emsp》"),  // em space
-    ('\u{2007}', "《figsp》"), // figure space
-    ('\u{200B}', "《zwsp》"),  // zero width space
-];
-
-const OTHER_ENV_VARS: &[&str] = &["all_proxy", "no_proxy", "http_proxy", "https_proxy"];
 
 #[cfg(all(feature = "fetch", not(feature = "lite")))]
 macro_rules! update_cache_info {
@@ -2235,13 +2188,6 @@ where
 }
 
 pub type Idx = Option<usize>;
-
-// how often a background (non-flag) update check is allowed to hit GitHub: ~twice a month
-#[cfg(feature = "self_update")]
-const UPDATE_CHECK_INTERVAL: Duration = Duration::from_hours(360);
-
-/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
-const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
 
 mod args;
 mod derived_file;
@@ -2307,540 +2253,257 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fecdc9e0` (2026-12-08)
-**Commit Message**: fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (#5178)
+### Incident Patch 1: `6b909931` (2026-12-17)
+**Commit Message**: perf(reverse): read an indexed CSV in blocks instead of seeking per record (#5210)
 
-* fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough
+* perf(reverse): read an indexed CSV in blocks instead of seeking per record
 
-- synthesize --format parquet counts as binary output: it needs an
-  output_file instead of landing in an auto-created .tsv temp file that the
-  server read back as UTF-8. JSONL saved to a file gets .jsonl. One helper
-  (textOutputExt) now names both the temp file and the saved artifact.
-  synthesize always writes to a file (output size follows --rows).
-- synthesize with model and no input_file runs (qsv refuses an input with
-  --model); its output_file is still resolved through the filesystem
-  provider's allowed-directory checks.
-- Binary auto-detection tries candidates in preference order and keeps the
-  first that validates, so an outdated qsvmcp on PATH no longer shadows a
-  compatible qsv. An explicit QSV_MCP_BIN_PATH is unchanged.
-- Stale counts: 287 usage examples, 71/81 commands; 29.0.x changelog
-  entries point to the 30.0.0 section.
-- Test: classify excel --error-format (from #5174) as not a path.
+`reverse` on an indexed CSV called `seek()` before every record. A seek
+discards the csv reader's 128 KiB read buffer, so each record cost a full
+buffer refill. On a 1,000,000-row, 27 MB file the indexed path took 5.3 s,
+13x slower than the unindexed path (0.4 s), which reads everything into
+memory.
 
-Addresses roborev job 6929.
+Seek once per block of 4096 records, read the block forward, and write it
+back to front. Memory stays bounded by the block. Output is byte-identical
+(checked at block boundaries 4095/4096/4097/8192/8193 with and without
+--no-headers), and the same 1M-row file now takes 0.3 s.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
+Co-authored-by: dajiaohuang <[REDACTED_EMAIL]>
 
-**File**: `.claude/skills/CHANGELOG.md` (modified, +8/-2)
+* perf(reverse): bound indexed reverse blocks by bytes as well as records
+
+A block of 4,096 records could hold gigabytes when records are wide, and
+reusing one ByteRecord per slot kept each slot's largest allocation for
+the rest of the run. Size each block from the index's record offsets so
+it holds at most 4,096 records and 8 MiB (a single larger record is read
+whole), and store it flat so its memory passe
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- ## [Unreleased]
+ - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
+ - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
++- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
+ - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
+ - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
+   - XLSB cells stored as short cell records were read as empty.
+```
+
+**File**: `src/cmd/reverse.rs` (modified, +127/-10)
+```diff
+@@ -26,14 +26,24 @@ Common options:
+                            CSV into memory using CONSERVATIVE heuristics.
+ "#;
  
-+### Fixed
-+- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0.0 both installed the Desktop extension listed only its setup tools. Detection now tries each candidate in preference order (every `qsvmcp` on PATH, then every `qsv`, then the common install locations) and uses the first that passes the version and Polars checks. A `QSV_MCP_BIN_PATH` you set is still used as is. ([#5178](https://github.com/dathere/qsv/pull/5178))
-+- Stale counts: 287 usage examples in the README (was 263/286) and 71/81 commands in qsvmcp/qsv in the Desktop bundle guide (was 70/80); the 29.0.1 and 29.0.2 entries now point to the 30.0.0 section for the `qsv-synthesize` options. ([#5178](https://github.com/dathere/qsv/pull/5178))
++use std::io::{Read, Seek, SeekFrom};
 +
- ## [30.0.0] - 2026-11-30
- Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MCP server tracks the qsv binary version per the policy adopted in 20.0.0, and `minimum_qsv_version` is raised to 30.0.0 because the regenerated skills describe a command and options that only the new binary has: the new `qsv-timebucketp` skill, and `qsv-synthesize`'s `--target`, `--quantiles`, `--format`, `--save-model`/`--model`, `--shard` and `--report`. The skill count rises from 57 to **58**. Update your qsv binary first.
+ use serde::Deserialize;
  
-@@ -31,7 +37,7 @@ Companion release to qsv 30.0.0, "The Data Twins & Time Buckets Release". The MC
- - **Path-classification test: `stats --quote` and `validate --quote` are not paths.** Since #5104 the test that every skill option whose description mentions files is classified failed on every PR: these options take a quote character, and their descriptions mention the file being read. They are now listed with the other options that aren't paths. Test-only change. ([#5115](https://github.com/dathere/qsv/pull/5115))
+ use crate::{
+     CliResult,
+     config::{Config, Delimiter},
++    index::Indexed,
+     util,
+ };
  
- ## [29.0.2] - 2026-11-23
--Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
-+Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [30.0.0]); with qsv 29.0.0 those options are rejected as unknown flags.
++// The indexed reverse reads a block of records per seek. A block holds at most
++// REVERSE_BLOCK_RECORDS records and, judged by the index's byte offsets, at most
++// REVERSE_BLOCK_BYTES of CSV data - except that a block always holds at least one
++// record, however large.
++const REVERSE_BLOCK_RECORDS: u64 = 4096;
++const REVERSE_BLOCK_BYTES: u64 = 8 * 1024 * 1024;
++
+ #[derive(Deserialize)]
+ struct Args {
+     arg_input:       Option<String>,
+@@ -52,19 +62,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let mut rdr = rconfig.reader()?;
+     let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
  
- ### Security
- - **Input and output paths can no longer reach credential directories or shell startup files.** The protected home directories (`~/.ssh`, `~/.aws`, `~/.gnupg`, `~/.kube`, ...) were enforced only for `qsv_set_working_dir` and directory browsing, not for the paths a tool call names (`input_file`, `output_file`, path options). With the home directory allowed (the default when `QSV_MCP_ALLOWED_DIRS` is unset) or in plugin mode, a tool call could write to `~/.ssh/authorized_keys`. Every path now gets the same check, applied before plugin mode adds a directory to the allowed list, including output directories a command creates. Also newly protected: `~/.config/gh`; places where a written file runs code at login or in the next agent session (`~/Library/LaunchAgents`, `~/.config/systemd`, `~/.config/autostart`, `~/.config/fish`, the Windows Startup folder, `~/.claude`); and home dotfiles that run code or hold credentials (
-```
-
-**File**: `.claude/skills/README.md` (modified, +3/-3)
-```diff
-@@ -29,7 +29,7 @@ This directory contains:
- Each skill file provides:
- - **Command specification**: Binary, subcommand, arguments, and options (parsed with qsv-docopt)
- - **Rich descriptions**: Extracted from usage text
--- **Usage examples**: Real usage examples from documentation (263 total)
-+- **Usage examples**: Real usage examples from documentation (287 total)
- - **Type information**: Inferred parameter types and validation
- - **Performance hints**: Memory usage, streaming capability, indexing benefits
- - **Links to tests**: For additional context and validation
-@@ -141,7 +141,7 @@ npm run mcpb:package
+-    if let Some(mut idx_file) = rconfig.indexed()? {
++    if let Some((csv_rdr, idx_rdr)) = rconfig.index_files()? {
+         // we have an index, no need to check avail mem,
+         // we're reading the file in reverse streaming
++        // `Indexed` and `offsets` share the index file's cursor; both seek before each read.
++        let mut offsets = idx_rdr.try_clone()?;
++        let mut idx_file = Indexed::open(csv_rdr, idx_rdr)?;
+         rconfig.write_headers(&mut rdr, &mut wtr)?;
+-        let mut record = csv::ByteRecord::new();
+-        // iterate record indices from last to first; using a bounded reverse
+-        // range avoids u64 underflow when pos reaches 0 (which panics in
+-        // debug builds with overflow checks enabled).
+-        for pos in (0..idx_file.count()).rev() {
+-            idx_file.seek(pos)?;
+-            idx_file.read_byte_record(&mut record)?;
+-            wtr.write_byte_record(&record)?;
+-        }
++        reverse_indexed(&mut idx_file, &mut offsets, &mut wtr)?;
+     } else {
+         // we don't have an index, we need to read the entire file into memory
+         // we're loading the entire file into memory, we need to check avail mem
+@@ -83,3 +88,115 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
- **Total Statistics:**
- - **Skills**: 58 commands
--- **Usage Examples**: 286 from documentation
-+- **Usage Examples**: 287 from documentation
- - **Options**: 824 command-line options
- - **Arguments**: 99 positional arguments
- 
-@@ -471,7 +471,7 @@ MIT
- **Version**: 30.0.0
- **Generator**: `qsv --update-mcp-skills`
- **Skills**: 58 commands
--**Usage Examples**: 263 from documentation
-+**Usage Examples**: 287 from documentation
- **Parsing**: qsv-docopt (robust, accurate)
- **Features**: MCP server, filesystem access, type-safe execution
- **Status**: ✅ Production Ready
-```
-
-**File**: `.claude/skills/docs/desktop/README-MCPB.md` (modified, +4/-4)
-```diff
-@@ -18,7 +18,7 @@ Under the hood, it's powered by **qsv**: a purpose-built CLI tool written in hig
- 
- Claude handles the rest automatically — no commands to remember, no syntax to learn.
- 
--The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 70 commands (vs 80 in the full qsv binary), plus built-in session logging for increased reproducibility.
-+The extension uses **qsvmcp**, a streamlined variant of qsv purpose-built for MCP server use. It ships with 71 commands (vs 81 in the full qsv binary), plus built-in session logging for increased reproducibility.
- 
- ## Installation (Simple)
- 
-@@ -139,7 +139,7 @@ Claude: [Performs all three operations in sequence]
-    - **Linux**: Place in `/usr/local/bin/` or specify the full path in settings
- 4. Restart Claude Desktop
- 
--> **Note**: qsvmcp is the recommended binary — it includes the 70 commands needed by the MCP server and is purpose-built for MCP server use.
-+> **Note**: qsvmcp is the recommended binary — it includes the 71 commands needed by the MCP server and is purpose-built for MCP server use.
- 
- ### "Permission denied" or "Access denied" errors
- 
-@@ -265,7 +265,7 @@ qsv-mcp-server-<version>.mcpb
- ┌──────────────▼──────────────────────┐
- │   qsvmcp binary (preferred) / qsv   │
- │  • Tabular data processing         │
--│  • 70 commands (qsvmcp) / 80 (qsv)  │
-+│  • 71 commands (qsvmcp) / 81 (qsv)  │
- │  • High-performance operations      │
- │  • Multi-format support             │
- └─────────────────────────────────────┘
-@@ -362,7 +362,7 @@ The MCP server enforces limits to prevent DoS attacks and resource exhaustion:
- **CRITICAL**: The `QSV_MCP_BIN_PATH` must point to a trusted qsvmcp or qsv binary:
- 
- - Only use official releases from https://github.com/dathere/qsv/releases
--- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 70 commands
-+- The **qsvmcp** binary is recommended — it's optimized for MCP server use with 71 commands
- - Verify binary integrity (checksums provided in releases)
- - Ensure binary path is not writable by untrusted users
- - Do not use binaries from unknown sources
-```
-
-**File**: `.claude/skills/src/config.ts` (modified, +50/-23)
-```diff
-@@ -233,37 +233,44 @@ export function getDetectionDiagnostics() {
+     Ok(wtr.flush()?)
  }
- 
- /**
-- * Auto-detect absolute path to qsv binary
-- * 1. Uses 'which' on Unix/macOS or 'where' on Windows
-- * 2. If that fails, checks common installation locations
-+ * Yield candidate absolute paths to a qsv binary, in preference order:
-+ * 1. Every PATH match from 'which -a' ('where' on Windows) for qsvmcp, then qsv
-+ * 2. Common installation locations that run `--version`
-  */
--function detectQsvBinaryPath(): string | null {
-+function* qsvBinaryCandidates(): Generator<string> {
-   // Reset diagnostics
-   lastDetectionDiagnostics = {
-     whichAttempted: true,
-     locationsChecked: [],
-   };
-+  const seen = new Set<string>();
- 
--  // Try using which/where first — prefer qsvmcp, then fall back to qsv
--  const command = process.platform === "win32" ? "where" : "which";
-+  // Try using which/where first — prefer qsvmcp, then fall back to qsv. Every
-+  // PATH match is a candidate (`where` lists them all; `which` needs -a), so an
-+  // outdated copy earlier on PATH doesn't hide a compatible one of the same name.
-+  const isWindows = process.platform === "win32";
-   for (const binName of ["qsvmcp", "qsv"]) {
-+    let paths: string[] = [];
-     try {
--      const result = execFileSync(command, [binName], {
-+      const result = execFileSync(isWindows ? "where" : "which", isWindows ? [binName] : ["-a", binName], {
-         encoding: "utf8",
-         stdio: ["ignore", "pipe", "ignore"],
-       });
--      const path = result.trim().split(/\r?\n/)[0]; // Trim full output first, then split for Windows \r\n
--      if (path) {
--        lastDetectionDiagnostics.whichResult = path;
--        return path;
--      }
-+      paths = result.trim().split(/\r?\n/); // Trim full output first, then split for Windows \r\n
-     } catch (error: unknown) {
-       // Preserve errors from all attempts for diagnostics
-       const errMsg = getErrorMessage(error);
-       lastDetectionDiagnostics.whichError = lastDetectionDiagnostics.whichError
-         ? `${lastDetectionDiagnostics.whichError}; ${binName}: ${errMsg}`
-         : `${binName}: ${errMsg}`;
-     }
-+    for (const path of paths) {
-+      if (path && !seen.has(path)) {
-+        seen.add(path);
-+        lastDetectionDiagnostics.whichResult ??= path;
-+        yield path;
-+      }
-+    }
-   }
- 
-   // Check common installation locations
-@@ -295,6 +302,7 @@ function detectQsvBinaryPath(): string | null {
- 
-   // Try each common location
-   for (const location of commonLocations) {
-+    if (seen.has(location)) continue;
-     const diagnostic: {
-       path: string;
-       exists: boolean;
-@@ -303,6 +311,7 @@ function detectQsvBinaryPath(): string | null {
-       error?: string;
-       version?: string;
-     } = { path: location, exists: false };
-+    let runs = false;
- 
-     try {
-       // Check if file exists and is executable
-@@ -320,8 +329,7 @@ function detectQsvBinaryPath(): string | null {
-           });
-           diagnostic.executable = true;
-           diagnostic.version = versionOutput.split(/\r?\n/)[0]?.trim();
--          lastDetectionDiagnostics.locationsChecked.push(diagnostic);
--          return location; // Found it!
-+          runs = true;
-         } catch (execError) {
-           diagnostic.executable = false;
-           diagnostic.error =
-@@ -334,9 +342,31 @@ function detectQsvBinaryPath(): string | null {
-     }
- 
-     lastDetectionDiagnostics.locationsChecked.push(diagnostic);
-+    if (runs) {
-+      seen.add(location);
-+      yield location;
-+    }
-   }
-+}
- 
--  return null;
-+/**
-+ * Pick the first candidate that validates, so an outdated binary found first
-+ * (e.g. an old qsvmcp on PATH) doesn't shadow a compatible one found later.
-+ * With none valid, returns the first candidate and its failed validation, so the
-+ * error names the binary the user most likely meant; null when there are none.
-+ * Candidates are consumed lazily: nothing after the first valid one is probed.
-+ */
-+export function pickFirstValidBinary(
-+  candidates: Iterable<string>,
-+  validate: (path: string) => QsvValidationResult,
-+): { path: string; validation: QsvValidationResult } | null {
-+  let first: { path: string; validation: QsvValidationResult } | null = null;
-+  for (const path of candidates) {
-+    const validation = validate(path);
-+    if (validation.valid) return { path, validation };
-+    first ??= { path, validation };
-+  }
-+  return first;
++
++/// Writes the records of `idx_file` last to first.
++///
++/// Seeking discards the CSV reader's read buffer, so seeking once per record would
++/// re-read a full buffer for every record. Instead, seek once per block, read the
++/// block forward and write it back to front. Blocks are sized from the index's
++/// record offsets (read from `offsets`, a handle on the same index file), so a
++/// block's memory is bounded before it is read. A block is stored flat (one byte
++/// buffer and the field and record ends), so its memory is released to the next
++/// block instead of staying with whichever record slot once held a wide record.
++fn reverse_indexed<W: std::io::Write>(
++    idx_file: &mut Indexed<std::fs::File, std::fs::File>,
++    offsets: &mut std::fs::File,
++    wtr: &mut csv::Writer<W>,
++) -> CliResult<()> {
++    // with headers, record `i` is entry `i + 1` of the index
++    let first_entry = u64::from(idx_file.has_headers());
++    let mut end = idx_file.count();
++    // the byte offset where record `end` starts; past the last record, the file's end
++    let mut end_byte = idx_file.get_ref().metadata()?.len();
++
++    let mut entries = Vec::new();
++    let mut starts = Vec::new();
++    let mut record = csv::ByteRecord::new();
++    let mut data = Vec::new();
++    let mut field_ends = Vec::new();
++    let mut record_ends = Vec::new();
++    while end > 0 {
++        let lowest = end.saturating_sub(REVERSE_BLOCK_RECORDS);
++        entries.resize(((end - lowest) * 8) as usize, 0);
++        offsets.seek(SeekFrom::Start((lowest + first_entry) * 8))?;
++        offsets.read_exact(&mut entries)?;
++        starts.clear();
++        starts.extend(
++            entries
++                .as_chunks::<8>()
++                .0
++                .iter()
++                .map(|e| u64::from_be_bytes(*e)),
++        );
++        let start = lowest + block_len(&starts, end_byte, REVERSE_BLOCK_BYTES);
++
++        idx_file.seek(start)?;
++        data.clear();
++        field_ends.clear();
++        record_ends.clear();
++        for _ in start..end {
++            idx_file.read_byte_record(&mut record)?;
++            for field in &record {
++                data.extend_from_slice(field);
++                field_ends.push(data.len());
++            }
++            record_ends.push(field_ends.len());
++        }
++        let mut record_end = field_ends.len();
++        for &record_start in record_ends.iter().rev().skip(1).chain([&0]) {
++            let mut field_start = if record_start == 0 {
++                0
++            } else {
++                field_ends[record_start - 1]
++            };
++            wtr.write_record(
++                field_ends[record_start..record_end]
++                    .iter()
++                    .map(|&field_end| {
++                        let field = &data[field_start.
+```
+
+**File**: `tests/test_reverse.rs` (modified, +74/-0)
+```diff
+@@ -175,3 +175,77 @@ fn reverse_indexed_asserts_success() {
+     let expected = vec![svec!["c", "3"], svec!["b", "2"], svec!["a", "1"]];
+     assert_eq!(got, expected);
  }
- 
- /**
-@@ -598,15 +628,12 @@ function initializeQsvBinaryPath(): {
-   }
- 
-   // Try to auto-detect from PATH
--  const detectedPath = detectQsvBinaryPath();
--  if (detectedPath) {
--    const validation = validateQsvBinary(detectedPath);
--    if (validation.valid) {
--      // In extension mode, ensure path is fully qualified
--      return { path: detectedPath, validation };
--    }
--    // Detected but invalid version - continue to fallback
-+  const detected = pickFirstValidBinary(qsvBinaryCandidates(), validateQsvBinary);
-+  if (detected?.validation.valid) {
-+    return d
-```
-
-**File**: `.claude/skills/src/file-operations.ts` (modified, +17/-1)
-```diff
-@@ -240,6 +240,22 @@ export function skillTakesOutputFile(skill: QsvSkill): boolean {
-   );
- }
- 
-+/**
-+ * Extension for an output file the server names (auto temp file, saved
-+ * artifact) for a text result: .jsonl for synthesize's JSONL, else .tsv in TSV
-+ * mode for tabular commands, else .csv.
-+ */
-+export function textOutputExt(commandName: string, params: Record<string, unknown>): string {
-+  if (commandName === "synthesize" && String(params.format ?? "").toLowerCase() === "jsonl") {
-+    return "jsonl";
-+  }
-+  return config.outputFormat === "tsv" &&
-+    !NON_TABULAR_COMMANDS.has(commandName) &&
-+    !isBinaryOutputFormat(commandName, params)
-+    ? "tsv"
-+    : "csv";
-+}
 +
- export async function shouldUseTempFile(
-   command: string,
-   inputFile: string,
-@@ -875,7 +891,7 @@ export async function formatToolResult(
-             .split(".")[0];
-           const savedExt = forceFileArtifact
-             ? "html"
--            : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName) && !isBinaryOutputFormat(commandName, params) ? "tsv" : "csv";
-+            : textOutputExt(commandName, params);
-           // Append a short random suffix so two saves in the same second (the
-           // timestamp is second-resolution) don't rename onto the same path and
-           // clobber the earlier artifact.
-```
-
-**File**: `.claude/skills/src/tool-constants.ts` (modified, +4/-2)
-```diff
-@@ -71,6 +71,8 @@ export const ALWAYS_FILE_COMMANDS = new Set([
-   "pragmastat",
-   "tojsonl",
-   "viz",
-+  // output size follows -n, not the input's size (and --model has no input)
-+  "synthesize",
- ]);
- 
- /**
-@@ -89,7 +91,7 @@ export const NON_TABULAR_COMMANDS = new Set([
-   "viz",                 // Interactive HTML chart/Data Schematic artifact
- ]);
- 
--/** Binary output formats from sqlp that should never get a .tsv extension */
-+/** Binary output formats (sqlp, synthesize) that should never get a .tsv extension */
- export const BINARY_OUTPUT_FORMATS = new Set(["parquet", "arrow", "avro"]);
- 
- /**
-@@ -202,7 +204,7 @@ export const DIRECTORY_PATH_ARGS = new Set(["outdir"]);
-  */
- export function isBinaryOutputFormat(commandName: string, params: Record<string, unknown>): boolean {
-   if (commandName === "writestat") return true;
--  return commandName === "sqlp" &&
-+  return (commandName === "sqlp" || commandName === "synthesize") &&
-     BINARY_OUTPUT_FORMATS.has(String(params.format ?? "").toLowerCase());
- }
- 
-```
-
-**File**: `.claude/skills/src/tool-handlers.ts` (modified, +20/-11)
-```diff
-@@ -25,7 +25,6 @@ import {
-   PIPELINE_METADATA,
-   FINAL_OUTPUT_FILE,
-   COMMON_COMMANDS,
--  NON_TABULAR_COMMANDS,
-   FILE_PATH_OUTPUT_OPTIONS,
-   MAX_LOG_MESSAGE_LEN,
-   LOG_ENTRY_TYPES,
-@@ -46,6 +45,7 @@ import {
-   resolveParamAliases,
-   shouldUseTempFile,
-   skillTakesOutputFile,
-+  textOutputExt,
-   canonicalFlag,
-   isSqlScriptArg,
- } from "./file-operations.js";
-@@ -765,7 +765,14 @@ export async function handleToolCall(
-       delete params["--help"];
-     }
- 
--    if (!inputFile && !isHelpRequest) {
-+    // synthesize --model generates from a saved model; qsv refuses an input with it
-+    const generatesFromModel =
-+      commandName === "synthesize" &&
-+      Object.entries(params).some(
-+        ([key, value]) => canonicalFlag(key, commandName) === "--model" && typeof value === "string" && value !== "",
-+      );
++// The indexed reverse reads the records in blocks. Cover row counts around the
++// block boundaries (4096 records): the output must be the exact reverse.
++#[test]
++fn reverse_indexed_spans_blocks() {
++    for n in [0_usize, 1, 4095, 4096, 4097, 8192, 8193, 10_001] {
++        let mut rows = vec![svec!["id", "note"]];
++        for i in 0..n {
++            let id = i.to_string();
++            let note = format!("line one\nline \"two\", {i}");
++            rows.push(vec![id, note]);
++        }
++        let wrk = Workdir::new(&format!("reverse_indexed_spans_blocks_{n}"));
++        wrk.create_indexed("in.csv", rows.clone());
++        let mut cmd = wrk.command("reverse");
++        cmd.arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
 +
-+    if (!inputFile && !isHelpRequest && !generatesFromModel) {
-       return errorResult("Error: input_file parameter is required (unless using help=true to view command documentation)");
-     }
- 
-@@ -808,6 +815,13 @@ export async function handleToolCall(
-         );
-         return errorResult(errorMessage);
-       }
-+    } else if (filesystemProvider && outputFile && !isHelpRequest) {
-+      // No input (synthesize --model): the output still has to pass path validation
-+      try {
-+        outputFile = await filesystemProvider.resolvePath(outputFile);
-+      } catch (error: unknown) {
-+        return errorResult(`Error: ${maybeSanitize(getErrorMessage(error))}`);
-+      }
-     }
- 
-     // Resolve additional file-path parameters (positional args and options beyond input/output)
-@@ -860,7 +874,7 @@ export async function handleToolCall(
-     }
- 
-     // Binary results can't come back as text, so they need a validated destination
--    if (commandName === "sqlp" && !isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-+    if (!isHelpRequest && !outputFile && isBinaryOutputFormat(commandName, params)) {
-       return errorResult(
-         "Error: output_file is required for parquet, arrow and avro output (binary results can't be returned as text).",
-       );
-@@ -903,20 +917,15 @@ export async function handleToolCall(
-     if (
-       !outputFile &&
-       !isHelpRequest &&
--      inputFile &&
-+      (inputFile || generatesFromModel) &&
-       commandName !== "describegpt" &&
-       !isBinaryOutputFormat(commandName, params) &&
-       skillTakesOutputFile(skill) &&
--      (await shouldUseTempFile(commandName, inputFile))
-+      (await shouldUseTempFile(commandName, inputFile ?? ""))
-     ) {
-       // viz emits a self-contained interactive HTML artifact; its output format is
-       // inferred from the -o extension, so the temp file must be named .html.
--      const tempExt =
--        commandName === "viz"
--          ? "html"
--          : config.outputFormat === "tsv" && !NON_TABULAR_COMMANDS.has(commandName)
--            ? "tsv"
--            : "csv";
-+      const tempExt = commandName === "viz" ? "html" : textOutputExt(commandName, params);
-       const tempFileName = `qsv-output-${randomUUID()}.${tempExt}`;
-       outputFile = join(tmpdir(), tempFileName);
-       autoCreatedTempFile = true;
-```
-
-**File**: `.claude/skills/tests/config.test.ts` (modified, +126/-0)
-```diff
-@@ -16,8 +16,14 @@ import {
-   hasExplicitAllowedDirs,
-   isPluginAutoAddDirs,
-   applySqlFileWritePolicy,
-+  pickFirstValidBinary,
- } from '../src/config.js';
- import { QSV_AVAILABLE } from './test-helpers.js';
-+import { execFileSync } from 'node:child_process';
-+import { chmodSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
-+import { tmpdir } from 'node:os';
-+import { dirname, isAbsolute, join } from 'node:path';
-+import { fileURLToPath, pathToFileURL } from 'node:url';
- 
- test('config has all required properties', () => {
-   assert.ok(typeof config.operationTimeoutMs === 'number');
-@@ -652,3 +658,123 @@ test('plugin mode auto-adds dirs only when QSV_MCP_ALLOWED_DIRS is unset', () =>
-     }
-   }
- });
-+
-+// ============================================================================
-+// Binary auto-detection: an outdated candidate must not shadow a valid one
-+// ============================================================================
-+
-+test('pickFirstValidBinary skips an outdated qsvmcp for a valid qsv found later', () => {
-+  const validity: Record<string, boolean> = {
-+    '/usr/local/bin/qsvmcp': false, // e.g. 29.0.0, below the minimum
-+    '/usr/local/bin/qsv': true,
-+  };
-+  const picked = pickFirstValidBinary(Object.keys(validity), (p) => ({
-+    valid: validity[p],
-+    error: validity[p] ? undefined : `${p} is too old`,
-+  }));
-+  assert.deepStrictEqual(picked, { path: '/usr/local/bin/qsv', validation: { valid: true, error: undefined } });
-+});
-+
-+test('pickFirstValidBinary reports the first candidate when none validate', () => {
-+  const picked = pickFirstValidBinary(['/a/qsvmcp', '/b/qsv'], (p) => ({ valid: false, error: `bad ${p}` }));
-+  assert.deepStrictEqual(picked, { path: '/a/qsvmcp', validation: { valid: false, error: 'bad /a/qsvmcp' } });
-+});
-+
-+test('pickFirstValidBinary returns null with no candidates', () => {
-+  assert.strictEqual(pickFirstValidBinary([], () => ({ valid: true })), null);
-+});
-+
-+test('pickFirstValidBinary stops probing at the first valid candidate', () => {
-+  const probed: string[] = [];
-+  function* candidates() {
-+    for (const p of ['/a', '/b', '/c']) {
-+      probed.push(p);
-+      yield p;
++        let mut expected = vec![rows.remove(0)];
++        rows.reverse();
++        expected.extend(rows);
++        assert_eq!(got, expected, "{n} records");
 +    }
-+  }
-+  const picked = pickFirstValidBinary(candidates(), (p) => ({ valid: p === '/b' }));
-+  assert.strictEqual(picked?.path, '/b');
-+  assert.deepStrictEqual(probed, ['/a', '/b']);
-+});
-+
-+/** Load config in a child process with this PATH (and env), as the Desktop extension does. */
-+function detectInChild(pathDirs: string[], extraEnv: NodeJS.ProcessEnv = {}): { path: string; valid: boolean } {
-+  const configUrl = pathToFileURL(join(dirname(fileURLToPath(import.meta.url)), '../src/config.js')).href;
-+  const env: NodeJS.ProcessEnv = {
-+    ...process.env,
-+    PATH: [...pathDirs, '/bin', '/usr/bin'].join(':'),
-+    MCPB_EXTENSION_MODE: 'true',
-+  };
-+  delete env.QSV_MCP_BIN_PATH;
-+  Object.assign(env, extraEnv);
-+  const out = execFileSync(
-+    process.execPath,
-+    ['--input-type=module', '-e', `const { config } = await import(${JSON.stringify(configUrl)}); console.log(JSON.stringify({ path: config.qsvBinPath, valid: config.qsvValidation.valid }));`],
-+    { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
-+  );
-+  return JSON.parse(out.trim().split('\n').pop() ?? '{}');
 +}
 +
-+/** The real qsv as an absolute path: CI sets QSV_MCP_BIN_PATH to a bare `qsv`. */
-+function realQsvPath(): string {
-+  const p = config.qsvBinPath;
-+  return isAbsolute(p) ? p : execFileSync('which', [p], { encoding: 'utf8' }).trim().split('\n')[0];
-+}
++#[test]
++fn reverse_indexed_no_headers_spans_blocks() {
++    for n in [1_usize, 4096, 4097, 8193] {
++        let rows: Vec<Vec<String>> = (0..n)
++            .map(|i| vec![i.to_string(), format!("a \"quoted\"\nvalue, {i}")])
++            .collect();
++        let wrk = Workdir::new(&format!("reverse_indexed_no_headers_spans_blocks_{n}"));
++        wrk.create_indexed("in.csv", rows.clone());
++        let mut cmd = wrk.command("reverse");
++        cmd.arg("--no-headers").arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
 +
-+/** A fake binary reporting a version below the minimum. */
-+function writeOutdatedBinary(dir: string, name: string): string {
-+  const path = join(dir, name);
-+  writeFileSync(path, `#!/bin/sh\necho "${name} 1.0.0-mimalloc-polars-0.1.0"\n`);
-+  chmodSync(path, 0o755);
-+  return path;
-+}
-+
-+test(
-+  'auto-detection in extension mode falls through an outdated qsvmcp on PATH to a valid qsv',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const binDir = mkdtempSync(join(tmpdir(), 'qsv-detect-'));
-+    try {
-+      writeOutdatedBinary(binDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(binDir, 'qsv'));
-+      assert.deepStrictEqual(detectInChild([binDir]), { path: join(binDir, 'qsv'), valid: true });
-+    } finally {
-+      rmSync(binDir, { recursive: true, force: true });
++        let mut expected = rows;
++        expected.reverse();
++        assert_eq!(got, expected, "{n} records");
 +    }
-+  },
-+);
++}
 +
-+test(
-+  'auto-detection tries every PATH match of the same name, not just the first',
-+  { skip: !QSV_AVAILABLE || process.platform === 'win32' },
-+  () => {
-+    const oldDir = mkdtempSync(join(tmpdir(), 'qsv-detect-old-'));
-+    const newDir = mkdtempSync(join(tmpdir(), 'qsv-detect-new-'));
-+    try {
-+      writeOutdatedBinary(oldDir, 'qsvmcp');
-+      symlinkSync(realQsvPath(), join(newDir, 'qsvmcp'));
-+      assert.deepStrictEqual(detectInChild([oldDir, newDir]), { path: join(newDir, 'qsvmcp'), valid: true });
-+    } finally {
-+      rmSync(oldDir, { recursive: true, fo
++#[test]
++fn reverse_indexed_wide_records() {
++    // Three 5 MiB records among narrow ones: no block can hold two of them, so the
++    // byte budget, not the record count, splits the blocks, and each wide record is
++    // read whole even though it fills most of a block on its own.
++    let wide = |i: usize| format!("{i}\n\"{}\",", "x".repeat(5 * 1024 * 1024));
++    let mut rows = vec![svec!["id", "note", "extra"]];
++    for i in 0..9_000 {
++        let note = if i % 3_000 == 1_500 {
++            wide(i)
++        } else {
++            format!("n{i}")
++        };
++        let extra = if i % 2 == 0 {
++            String::new()
++        } else {
++            "e".to_string()
++        };
++        rows.push(vec![i.to_string(), note, extra]);
++    }
++    let wrk = Workdir::new("reverse_indexed_wide_records");
++    wrk.create_indexed("in.csv", rows.clone());
++    let mut cmd = wrk.command("reverse");
++    cmd.arg("in.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++
++    let mut expected = vec![rows.remove(0)];
++    rows.reverse();
++    expected.extend(rows);
++    assert!(got == expected, "wide records not reversed intact");
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5179** (2026-12-08): build(deps): bump anthropics/claude-code-action from 1.0.294 to 1.0.295 (@dependabot[bot])
-- **PR #5178** (2026-12-08): fix(mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough (@jqnatividad)
-- **PR #5177** (2026-12-07): feat(alloc): use mimalloc on Windows MSVC, with purge_delay 0 (@jqnatividad)
-- **PR #5176** (2026-12-07): ci: build aarch64-unknown-linux-musl with jemalloc; keep jemalloc in musl tests (@jqnatividad)
-- **PR #5175** (2026-12-07): deps: bump tikv-jemallocator & tikv-jemalloc-ctl to 0.8 (jemalloc 5.4.0) (@jqnatividad)
-- **PR #5174** (2026-12-07): deps: bump calamine to 0.40; excel --error-format formula|both on ODS (@jqnatividad)
+- **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
+- **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
+- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
+- **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
+- **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
+- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 
 ---
 
@@ -2860,34 +2523,31 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): synthesize Parquet/JSONL output, --model without input, binary detection f
+## X. reverse): read an indexed CSV in blocks instead of seeking per record
 
 **RULE**:
-When implementing operations in `.claude/skills/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fecdc9e0`: mcp): synthesize Parquet/JSONL output, --model without input, binary detection fallthrough. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b909931`: reverse): read an indexed CSV in blocks instead of seeking per record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### Fixed
-- **`qsv_synthesize` with `format=parquet` and no `output_file` returned garbage as success.** With the default TSV output setting the server routed the result to an auto-created `.tsv` temp file, so qsv wrote Parquet bytes into it and the server read them back as UTF-8 text. Parquet from `synthesize` now counts as binary output, like `sqlp`'s: it needs an `output_file`, and the call is refused with a clear message without one. JSONL output that the server saves to a file now gets a `.jsonl` extension instead of `.tsv`/`.csv`, and `synthesize` always writes to a file (its output size follows `--rows`, not the input's size). ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **`qsv_synthesize` with `model` (generate from a saved model) was always refused** with "input_file parameter is required", although qsv refuses an input together with `--model`. A call with `model` and no `input_file` now runs, and its `output_file` is still checked against the allowed directories. ([#5178](https://github.com/dathere/qsv/pull/5178))
-- **An outdated `qsvmcp` on PATH shadowed a compatible `qsv`.** Auto-detection stopped at the first binary it found, so with qsvmcp 29.0.0 and qsv 30.0
+- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-Patch release of the MCP server and the Claude Cowork / Claude Code plugin, for use with qsv 29.0.0 (`minimum_qsv_version` stays 29.0.0). It carries the security fixes below, published as advisory [GHSA-5763-32xg-7rh3](https://github.com/dathere/qsv/security/advisories/GHSA-5763-32xg-7rh3); update now. As in 29.0.1, the bundled skill files also describe `qsv-synthesize` options from the next qsv release (listed under [Unreleased]); with qsv 29.0.0 those options are rejected as unknown flags.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fecdc9e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b909931` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

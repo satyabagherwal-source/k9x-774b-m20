@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "2e30688d",
+  "source_version": "6b909931",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-14T02:00:44.709Z",
+  "timestamp": "2026-12-17T18:57:37.907Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `2e30688d`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-14T02:00:44.709Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `6b909931`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T18:57:37.907Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T02:00:42.684Z  
+> **Harvest Timestamp**: 2026-12-17T18:57:35.797Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4004 stars
+- **Stars / Engagement**: 3929 stars
 
 ---
 
@@ -2018,8 +2018,6 @@ pub fn chat_completion(
 ### Core Architecture Module: `src/util.rs`
 ```
 use std::sync::OnceLock;
-#[cfg(feature = "self_update")]
-use std::time::Duration;
 
 use docopt::Docopt;
 use serde::de::DeserializeOwned;
@@ -2035,20 +2033,11 @@ macro_rules! regex_oncelock {
     }};
 }
 
-// leave at least 20% of the available memory free
-const DEFAULT_FREEMEMORY_HEADROOM_PCT: u8 = 20;
-
 // safety margin for memory-aware chunking
 // (uses 80% of available memory to leave headroom for system operations & other processes)
 pub const SAFETY_MARGIN: f64 = 0.8;
 
-const DEFAULT_BATCH_SIZE: usize = 50_000;
-
-const DEFAULT_STATSCACHE_MODE: &str = "auto";
-
 static ROW_COUNT: OnceLock<Option<u64>> = OnceLock::new();
-
-static JOBS_TO_USE: OnceLock<usize> = OnceLock::new();
 
 pub static QUIET_FLAG: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
@@ -2113,8 +2102,6 @@ pub fn num_cpus() -> usize {
     num_cpus::get()
 }
 
-static QSV_PATH: OnceLock<String> = OnceLock::new();
-
 pub const CARGO_BIN_NAME: &str = env!("CARGO_BIN_NAME");
 pub const CARGO_PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -2126,40 +2113,6 @@ const QSV_KIND: &str = match option_env!("QSV_KIND") {
     Some(kind) => kind,
     None => "installed",
 };
-
-#[cfg(feature = "polars")]
-const QSV_POLARS_REV: &str = match option_env!("QSV_POLARS_REV") {
-    Some(rev) => rev,
-    None => "",
-};
-
-// Add constant for whitespace visualization
-// the whitespace markers as as defined in
-// https://doc.rust-lang.org/reference/whitespace.html
-const WHITESPACE_MARKERS: &[(char, &str)] = &[
-    // common whitespace markers other than space
-    ('\t', "《→》"), // tab
-    ('\n', "《¶》"), // newline
-    ('\r', "《⏎》"), // carriage return
-    // more obscure whitespace markers
-    ('\u{000B}', "《⋮》"), // vertical tab
-    ('\u{000C}', "《␌》"), // form feed
-    // note: the horizontal tab (U+0009) is the same code point as '\t' above,
-    // so it is intentionally not repeated here (the '\t' entry already covers it).
-    ('\u{0085}', "《␤》"), // next line
-    ('\u{200E}', "《␎》"), // left-to-right mark
-    ('\u{200F}', "《␏》"), // right-to-left mark
-    ('\u{2028}', "《␊》"), // line separator
-    ('\u{2029}', "《␍》"), // paragraph separator
-    // additional common whitespace markers beyond
-    // https://doc.rust-lang.org/reference/whitespace.html
-    ('\u{00A0}', "《⍽》"),     // non-breaking space
-    ('\u{2003}', "《emsp》"),  // em space
-    ('\u{2007}', "《figsp》"), // figure space
-    ('\u{200B}', "《zwsp》"),  // zero width space
-];
-
-const OTHER_ENV_VARS: &[&str] = &["all_proxy", "no_proxy", "http_proxy", "https_proxy"];
 
 #[cfg(all(feature = "fetch", not(feature = "lite")))]
 macro_rules! update_cache_info {
@@ -2221,13 +2174,6 @@ where
 }
 
 pub type Idx = Option<usize>;
-
-// how often a background (non-flag) update check is allowed to hit GitHub: ~twice a month
-#[cfg(feature = "self_update")]
-const UPDATE_CHECK_INTERVAL: Duration = Duration::from_hours(360);
-
-/// Tabular file extensions qsv recognizes for delimiter inference inside a zip.
-const ZIP_TABULAR_EXTS: [&str; 4] = ["csv", "tsv", "tab", "ssv"];
 
 mod args;
 mod derived_file;
@@ -2293,410 +2239,257 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e30688d` (2026-12-14)
-**Commit Message**: fix(validate): stream the JSON Schema error report instead of holding it in memory (#5198)
+### Incident Patch 1: `6b909931` (2026-12-17)
+**Commit Message**: perf(reverse): read an indexed CSV in blocks instead of seeking per record (#5210)
 
-* fix(validate): stream the JSON Schema error report instead of holding it in memory
+* perf(reverse): read an indexed CSV in blocks instead of seeking per record
 
-validate collected every error message in a Vec<String> and wrote
-<input>.validation-errors.tsv only after the run, so on an error-heavy
-file memory grew with the file (1M all-invalid rows: ~233 MB of
-messages).
+`reverse` on an indexed CSV called `seek()` before every record. A seek
+discards the csv reader's 128 KiB read buffer, so each record cost a full
+buffer refill. On a 1,000,000-row, 27 MB file the indexed path took 5.3 s,
+13x slower than the unindexed path (0.4 s), which reads everything into
+memory.
 
-Write each invalid row's errors as it is consumed, into a sibling temp
-that is renamed into place where the report used to be written. The
-temp is opened at the first invalid row, so an all-valid run still
-leaves an earlier report untouched, and a run that aborts drops the temp
-and leaves an earlier report intact instead of a partial one. On unix
-the temp is created 0666 & !umask, the mode File::create gave the
-report before (tempfile's own default is 0600).
+Seek once per block of 4096 records, read the block forward, and write it
+back to front. Memory stays bounded by the block. Output is byte-identical
+(checked at block boundaries 4095/4096/4097/8192/8193 with and without
+--no-headers), and the same 1M-row file now takes 0.3 s.
 
-The RFC 4180 mode's report is unchanged: it only holds ragged rows.
+Co-authored-by: dajiaohuang <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* perf(reverse): bound indexed reverse blocks by bytes as well as records
 
-* docs(changelog): stream the validate error report (#5198)
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* fix(validate): keep a replaced error report's mode
-
-File::create truncated an existing .validation-errors.tsv
+A block of 4,096 records could hold gigabytes when records are wide, and
+reusing one ByteRecord per slot kept each slot's largest allocation for
+the rest of the run. Size each block from the index's record offsets so
+it holds at most 4,096 records and 8 MiB (a single larger record is read
+whole), and store it flat so its memory passe
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -51,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- ### Fixed
+@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  
- - `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
-+- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
- 
- - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
+ - `stats` builds each column's mode and antimode lists in one string, sized up front, instead of joining per-value strings. With `--vis-whitespace` it no longer allocates a string per mode: a column with 500K tied modes made 513K allocations and now makes 13K, about 10% faster. Antimodes stop being copied once there are enough to truncate at `QSV_ANTIMODES_LEN`. Output is unchanged. qsv no longer depends on `itertools` directly ([#5211](https://github.com/dathere/qsv/pull/5211)).
+ - `geoconvert` keeps Z (elevation) values from 3D WKT, 3D GeoJSON positions and shapefiles with Z (PointZ, PolylineZ, …) instead of dropping them. Output for 2D input is unchanged; SVG output stays 2D, and M (measure) values are still dropped. A geometry that mixes 2D and 3D coordinates is written 2D, as WKT can't mix them, and a NaN or infinite Z is dropped ([#5203](https://github.com/dathere/qsv/pull/5203), [#5204](https://github.com/dathere/qsv/pull/5204)).
++- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
+ - `stats --quantile-method approx` on an unindexed file is now about as fast as `exact` instead of ~45% slower (20M rows: 7.1 s → 4.8 s), with the same small memory footprint. The t-digest updates now run on a helper thread instead of the thread that was the bottleneck. Results are unchanged ([#5188](https://github.com/dathere/qsv/pull/5188)).
+ - `calamine` 0.40 ([release notes](https://github.com/tafia/calamine/releases/tag/v0.40.0)) fixes these `excel` bugs:
+   - XLSB cells stored as short cell records were read as empty.
 ```
 
-**File**: `src/cmd/validate.rs` (modified, +102/-11)
+**File**: `src/cmd/reverse.rs` (modified, +127/-10)
 ```diff
-@@ -2388,7 +2388,8 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-     let batch_size = util::optimal_batch_size(&rconfig, args.flag_batch, num_jobs);
-     let mut batch = Vec::with_capacity(batch_size);
-     let mut batch_validation_results: Vec<Option<Vec<FieldError>>> = Vec::with_capacity(batch_size);
--    let mut validation_error_messages: Vec<String> = Vec::with_capacity(50);
-+    // opened at the first invalid row, so an all-valid run leaves an earlier report untouched
-+    let mut error_report: Option<ErrorReport> = None;
-     let mut sarif_results: Option<Vec<SarifResult>> = args.flag_sarif.as_ref().map(|_| Vec::new());
-     let mut sarif_truncated = false;
-     let sarif_max_results = match args.flag_sarif_max_results {
-@@ -2545,15 +2546,11 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
-             // the row number is always the last appended field, regardless of raggedness
-             // safety: row number was appended via itoa, so it is always valid ASCII
-             let row_number_string = simdutf8::basic::from_utf8(&record[record.len() - 1]).unwrap();
--            // there can be multiple validation errors for a single record,
--            // squash them into one String with linebreaks
--            validation_error_messages.push(
--                field_errors
--                    .iter()
--                    .map(|fe| format!("{row_number_string}\t{}\t{}", fe.field, fe.message))
--                    .collect::<Vec<_>>()
--                    .join("\n"),
--            );
-+            let report = match error_report.as_mut() {
-+                Some(report) => report,
-+                None => error_report.insert(ErrorReport::create(&output_base)?),
-+            };
-+            report.write_row(row_number_string, &field_errors)?;
-             if let Some(sarif_results) = sarif_results.as_mut() {
-                 if sarif_results.len() == sarif_max_results {
-                     sarif_truncated = true;
-@@ -2649,7 +2646,9 @@ Try running `qsv validate schema {}` to check the JSON Schema file.", json_schem
+@@ -26,14 +26,24 @@ Common options:
+                            CSV into memory using CONSERVATIVE heuristics.
+ "#;
  
-         let input_path = output_base;
++use std::io::{Read, Seek, SeekFrom};
++
+ use serde::Deserialize;
  
--        write_error_report(&input_path, validation_error_messages)?;
-+        if let Some(report) = error_report {
-+            report.install()?;
-+        }
+ use crate::{
+     CliResult,
+     config::{Config, Delimiter},
++    index::Indexed,
+     util,
+ };
  
-         let valid_suffix = args.flag_valid.unwrap_or_else(|| "valid".to_string());
-         let invalid_suffix = args.flag_invalid.unwrap_or_else(|| "invalid".to_string());
-@@ -3439,6 +3438,98 @@ fn split_invalid_records(
-     Ok(())
- }
++// The indexed reverse reads a block of records per seek. A block holds at most
++// REVERSE_BLOCK_RECORDS records and, judged by the index's byte offsets, at most
++// REVERSE_BLOCK_BYTES of CSV data - except that a block always holds at least one
++// record, however large.
++const REVERSE_BLOCK_RECORDS: u64 = 4096;
++const REVERSE_BLOCK_BYTES: u64 = 8 * 1024 * 1024;
++
+ #[derive(Deserialize)]
+ struct Args {
+     arg_input:       Option<String>,
+@@ -52,19 +62,14 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+     let mut rdr = rconfig.reader()?;
+     let mut wtr = Config::new(args.flag_output.as_ref()).writer()?;
  
-+/// The `.validation-errors.tsv` report of a JSON Schema run, streamed to a sibling temp as rows
-+/// fail and renamed into place by `install` once the run gets that far. Its messages are never
-+/// all held in memory, and a run that aborts leaves an earlier report as it was rather than a
-+/// partial one: the temp is removed when this is dropped uninstalled.
-+struct ErrorReport {
-+    wtr:  BufWriter<tempfile::NamedTempFile>,
-+    dest: PathBuf,
-+}
-+
-+impl ErrorReport {
-+    fn create(output_base: &str) -> CliResult<Self> {
-+        let mut dest = PathBuf::from(format!("{output_base}.validation-errors.tsv"));
-+        // File::create wrote through a symlinked report; replace its target, not the link
-+        if std::fs::symlink_metadata(&dest).is_ok_and(|m| m.file_type().is_symlink()) {
-+            dest = match std::fs::canonicalize(&dest) {
-+                Ok(target) => target,
-+                // dangling: File::create would have created the target
-+                Err(_) => {
-+                    let target = std::fs::read_link(&dest)?;
-+                    dest.parent().unwrap_or_else(|| Path::new("")).join(target)
-+                },
-+            };
-+        }
-+        // File::create refused a report it couldn't write (e.g. read-only); so must we, rather
-+        // than rename over it. Opening for write without truncating leaves its contents alone.
-+        if let Err(e) = std::fs::OpenOptions::new().write(true).open(&dest)
-+            && e.kind() != std::io::ErrorKind::NotFound
-+        {
-+            return Err(e.into());
-+        }
-+        let dir = dest
-+            .parent()
-+            .filter(|p| !p.as_os_str().is_empty())
-+            .unwrap_or_else(|| Path::new("."));
-+        let mut builder = tempfile::Builder::new();
-+        builder.prefix(".qsv-validate-errors-");
-+        // Give the report the mode File::create used to: a new one gets 0666 & !umask
-+        // (tempfile's own default is 0600), and one being replaced keeps its own mode, which
-+        // truncating it in place used to keep. The temp is created at that mode, so the data it
-+        // holds is never readable more widely than the report it replaces.
-+        #[cfg(unix)]
-+        let existing_mode = {
-+            use std::os::unix::fs::{MetadataExt, PermissionsExt};
-+            let existing_mode = std::fs::metadata(&dest).ok().map(|m| m.mode() & 0o7777);
-+            builder.permissions(std::f
-```
-
-**File**: `tests/test_validate.rs` (modified, +184/-0)
-```diff
-@@ -1470,6 +1470,190 @@ fn validate_adur_public_toilets_dataset_with_json_schema() {
-     assert_eq!(adur_errors(), validation_error_output);
- }
- 
-+const STREAMED_REPORT_SCHEMA: &str = r#"{
-+    "$schema": "https://json-schema.org/draft/2020-12/schema",
-+    "type": "object",
-+    "properties": {
-+        "n": {"type": "integer", "maximum": 5},
-+        "s": {"type": "string", "maxLength": 2}
-+    }
-+}"#;
-+
-+// no temp from the streamed error report may be left beside the CSV
-+fn assert_no_error_report_temp(wrk: &Workdir) {
-+    let strays: Vec<_> = std::fs::read_dir(wrk.path("."))
-+        .unwrap()
-+        .filter_map(|e| e.ok())
-+        .filter(|e| {
-+            e.file_name()
-+                .to_string_lossy()
-+                .starts_with(".qsv-validate-errors-")
-+        })
-+        .collect();
-+    assert!(strays.is_empty(), "stray temp files: {strays:?}");
-+}
-+
-+// the error report is written as rows fail, across batches (--batch 1 --jobs 2 splits these
-+// 10 rows into two batches of 5), in row order, one line per error
-+#[test]
-+fn validate_error_report_streamed_across_batches() {
-+    let wrk = Workdir::new("validate_error_report_streamed_across_batches");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string(
-+        "data.csv",
-+        "n,s\n1,a\n9,b\n3,c\n4,dddd\n5,e\n1,f\n8,ggg\n2,h\n3,i\n4,j\n",
-+    );
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
-+    wrk.assert_err(&mut cmd);
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(
-+        report,
-+        "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n4\ts\t\"dddd\" is \
-+         longer than 2 characters\n7\tn\t8 is greater than the maximum of 5\n7\ts\t\"ggg\" is \
-+         longer than 2 characters\n"
-+    );
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// an all-valid run writes no report, so one left by an earlier run stays as it was
-+#[test]
-+fn validate_all_valid_run_keeps_earlier_error_report() {
-+    let wrk = Workdir::new("validate_all_valid_run_keeps_earlier_error_report");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string("data.csv", "n,s\n1,a\n2,b\n3,c\n");
-+    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json"]);
-+    wrk.assert_success(&mut cmd);
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(report, "earlier report\n");
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// a run that aborts after an invalid row has already been reported (row 2, in the first
-+// batch; the ragged row 8 fails the reader in the second) leaves the earlier report intact,
-+// not a partial one, and no temp behind
-+#[test]
-+fn validate_read_error_keeps_earlier_error_report() {
-+    let wrk = Workdir::new("validate_read_error_keeps_earlier_error_report");
-+    wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+    wrk.create_from_string(
-+        "data.csv",
-+        "n,s\n1,a\n9,b\n3,c\n4,d\n5,e\n1,f\n2,g\n1,h,extra\n3,i\n4,j\n",
-+    );
-+    wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+
-+    let mut cmd = wrk.command("validate");
-+    cmd.args(["data.csv", "schema.json", "--batch", "1", "--jobs", "2"]);
-+    let stderr = wrk.stderr_on_error(&mut cmd);
-+    assert!(stderr.contains("Error reading row"), "stderr: {stderr}");
-+
-+    let report: String = wrk.from_str(&wrk.path("data.csv.validation-errors.tsv"));
-+    assert_eq!(report, "earlier report\n");
-+    assert_no_error_report_temp(&wrk);
-+}
-+
-+// a report being replaced keeps the mode it had - restricted (0600) or wider than the umask
-+// allows a new file (0666) - as it did when it was truncated in place
-+#[cfg(unix)]
-+#[test]
-+fn validate_replaced_error_report_keeps_its_mode() {
-+    use std::os::unix::fs::PermissionsExt;
-+
-+    for mode in [0o600, 0o666] {
-+        let wrk = Workdir::new("validate_replaced_error_report_keeps_its_mode");
-+        wrk.create_from_string("schema.json", STREAMED_REPORT_SCHEMA);
-+        wrk.create_from_string("data.csv", "n,s\n1,a\n9,b\n");
-+        let report_path = wrk.path("data.csv.validation-errors.tsv");
-+        wrk.create_from_string("data.csv.validation-errors.tsv", "earlier report\n");
-+        std::fs::set_permissions(&report_path, std::fs::Permissions::from_mode(mode)).unwrap();
-+
-+        let mut cmd = wrk.command("validate");
-+        cmd.args(["data.csv", "schema.json"]);
-+        wrk.assert_err(&mut cmd);
-+
-+        let report: String = wrk.from_str(&report_path);
-+        assert_eq!(
-+            report,
-+            "row_number\tfield\terror\n2\tn\t9 is greater than the maximum of 5\n"
-+        );
-+        let got = std::fs::metadata(&report_path)
-+            .unwrap()
-+            .permissions()
-+
-```
-
----
-
-### Incident Patch 2: `f73a51f0` (2026-12-14)
-**Commit Message**: fix(validate,datefmt): cap the automatic batch size at 50,000 rows (#5197)
-
-* fix(validate,datefmt): cap the automatic batch size at 50,000 rows
-
-When --batch was left at its default, optimal_batch_size split the
-rows evenly across the jobs, so a batch - which is held in memory
-whole - grew with the file: with --jobs 1 it was the entire file.
-
-Cap the even split at DEFAULT_BATCH_SIZE. The sizing arithmetic moves
-into a pure batch_size_for_rows so it can be unit-tested without the
-process-wide ROW_COUNT. --batch 0 still loads every row in one batch.
-
-Release qsvlite, 1M-row NYC 311 sample (peak RSS, wall):
-  validate -j 1           1241 -> 100 MiB, 1458 -> 1276 ms
-  validate -j 4            436 -> 101 MiB,  898 ->  849 ms
-  validate -j 16           125 -> 104 MiB,  767 ->  768 ms
-  datefmt -j 1 (indexed)  2589 -> 143 MiB, 2593 -> 2287 ms
-  datefmt -j 16 (indexed)  208 -> 170 MiB, 1288 -> 1288 ms
-At the default -j 16, validate on a 4M-row file used 440 MiB vs
-104 MiB with a 50,000-row batch, so memory grew with the file.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cap the automatic validate/datefmt batch size (#5197)
-
-Co-Authored-By: Claude Opus 5.5 <[REDA
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -50,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- 
- ### Fixed
- 
-+- `validate` and `datefmt` no longer hold `rows ÷ jobs` rows in memory at once when `--batch` is left at its default. The automatic batch size is now capped at 50,000 rows, so the batch buffer no longer grows with the file. With `--jobs 1` the old size was the whole file: `validate` on 1M rows peaked at 1.2 GiB instead of 100 MiB, and `datefmt` on an indexed file at 2.5 GiB instead of 143 MiB. Both are also 5–12% faster at low job counts. An explicit `--batch` value is unaffected ([#5197](https://github.com/dathere/qsv/pull/5197)).
- - `--update` and `--updatenow` say "GitHub is rate-limiting self-update checks" when GitHub answers 429, or 403 with an exhausted quota. These responses fell through to the generic "Self-update check failed" message, because `self_update` reports them as `RateLimited`, not as a plain HTTP status ([#5195](https://github.com/dathere/qsv/pull/5195)).
- 
- - `sort --numeric`, `dedup --numeric` and `sortcheck --numeric` compare numbers exactly, so they no longer delete rows whose values are distinct. Integers past 2^53, past `u64::MAX` and past `i128::MAX` used to be rounded to `f64`, which made neighbours compare equal; `dedup -N` and `sort -N --unique` then dropped all but one of them. `NaN` now sorts after every number and equal only to itself, where it used to compare equal to every number and let `dedup -N` discard real values. Non-numeric text still sorts first ([#5191](https://github.com/dathere/qsv/pull/5191)).
-```
-
-**File**: `src/util/json_out.rs` (modified, +14/-15)
-```diff
-@@ -371,11 +371,7 @@ pub fn csv_to_json_array_writer<W: Write>(
- 
- /// get the optimal batch size
- /// if CSV is not indexed and `ROW_COUNT` is not set, return `DEFAULT_BATCH_SIZE`
--/// if `batch_size` is 0, return the number of rows in the CSV, effectively disabling batching
--/// if `batch_size` is 1, force `batch_size` to be set to "`optimal_size`", even though
--/// its not recommended (number of rows is too small for parallel processing)
--/// if `batch_size` is equal to `DEFAULT_BATCH_SIZE`, return the `optimal_size`
--/// failing everything above, return the requested `batch_size`
-+/// otherwise see `batch_size_for_rows`
- #[inline]
- pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize) -> usize {
-     if batch_size > 1 && batch_size < DEFAULT_BATCH_SIZE {
-@@ -395,21 +391,24 @@ pub fn optimal_batch_size(rconfig: &Config, batch_size: usize, num_jobs: usize)
-         },
-     };
- 
-+    batch_size_for_rows(num_rows, batch_size, num_jobs)
-+}
-+
-+/// the batch size for a CSV of `num_rows` rows
-+/// if `batch_size` is 0, return `num_rows`, effectively disabling batching
-+/// if `batch_size` is 1, or `DEFAULT_BATCH_SIZE` for a CSV with more rows than that,
-+/// split the rows evenly across the jobs, but never beyond `DEFAULT_BATCH_SIZE`
-+/// failing everything above, return the requested `batch_size`
-+#[inline]
-+pub fn batch_size_for_rows(num_rows: usize, batch_size: usize, num_jobs: usize) -> usize {
-     if batch_size == 0 {
--        // disable batching, handle all rows in one batch
-         num_rows
-     } else if (num_rows > DEFAULT_BATCH_SIZE && (batch_size == DEFAULT_BATCH_SIZE))
-         || batch_size == 1
-     {
--        // the optimal batch size is the number of rows divided by the number of jobs
--        if num_rows.is_multiple_of(num_jobs) {
--            // there is no remainder as num_rows is divisible by num_jobs
--            num_rows / num_jobs
--        } else {
--            // there is a remainder, we add 1 to the batch size
--            // this is to ensure that all rows are processed
--            (num_rows / num_jobs) + 1
+-    if let Some(mut idx_file) = rconfig.indexed()? {
++    if let Some((csv_rdr, idx_rdr)) = rconfig.index_files()? {
+         // we have an index, no need to check avail mem,
+         // we're reading the file in reverse streaming
++        // `Indexed` and `offsets` share the index file's cursor; both seek before each read.
++        let mut offsets = idx_rdr.try_clone()?;
++        let mut idx_file = Indexed::open(csv_rdr, idx_rdr)?;
+         rconfig.write_headers(&mut rdr, &mut wtr)?;
+-        let mut record = csv::ByteRecord::new();
+-        // iterate record indices from last to first; using a bounded reverse
+-        // range avoids u64 underflow when pos reaches 0 (which panics in
+-        // debug builds with overflow checks enabled).
+-        for pos in (0..idx_file.count()).rev() {
+-            idx_file.seek(pos)?;
+-            idx_file.read_byte_record(&mut record)?;
+-            wtr.write_byte_record(&record)?;
 -        }
-+        // A batch is held in memory whole, so an uncapped share grows with the file:
-+        // with --jobs 1 it is the entire file. Larger batches don't run any faster.
-+        num_rows.div_ceil(num_jobs).min(DEFAULT_BATCH_SIZE)
++        reverse_indexed(&mut idx_file, &mut offsets, &mut wtr)?;
      } else {
-         batch_size
-     }
-```
-
-**File**: `src/util/tests.rs` (modified, +34/-0)
-```diff
-@@ -1300,3 +1300,37 @@ fn load_valid_pschema_honors_freshness() {
-     assert!(!super::pschema_is_current(&input, &schema_file));
-     assert!(super::load_valid_pschema(&input).unwrap().is_none());
+         // we don't have an index, we need to read the entire file into memory
+         // we're loading the entire file into memory, we need to check avail mem
+@@ -83,3 +88,115 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ 
+     Ok(wtr.flush()?)
  }
 +
-+// a batch is held in memory whole, so the automatic size must not grow with the file:
-+// with --jobs 1 it used to be the entire file
++/// Writes the records of `idx_file` last to first.
++///
++/// Seeking discards the CSV reader's read buffer, so seeking once per record would
++/// re-read a full buffer for every record. Instead, seek once per block, read the
++/// block forward and write it back to front. Blocks are sized from the index's
++/// record offsets (read from `offsets`, a handle on the same index file), so a
++/// block's memory is bounded before it is read. A block is stored flat (one byte
++/// buffer and the field and record ends), so its memory is released to the next
++/// block instead of staying with whichever record slot once held a wide record.
++fn reverse_indexed<W: std::io::Write>(
++    idx_file: &mut Indexed<std::fs::File, std::fs::File>,
++    offsets: &mut std::fs::File,
++    wtr: &mut csv::Writer<W>,
++) -> CliResult<()> {
++    // with headers, record `i` is entry `i + 1` of the index
++    let first_entry = u64::from(idx_file.has_headers());
++    let mut end = idx_file.count();
++    // the byte offset where record `end` starts; past the last record, the file's end
++    let mut end_byte = idx_file.get_ref().metadata()?.len();
++
++    let mut entries = Vec::new();
++    let mut starts = Vec::new();
++    let mut record = csv::ByteRecord::new();
++    let mut data = Vec::new();
++    let mut field_ends = Vec::new();
++    let mut record_ends = Vec::new();
++    while end > 0 {
++        let lowest = end.saturating_sub(REVERSE_BLOCK_RECORDS);
++        entries.resize(((end - lowest) * 8) as usize, 0);
++        offsets.seek(SeekFrom::Start((lowest + first_entry) * 8))?;
++        offsets.read_exact(&mut entries)?;
++        starts.clear();
++        starts.extend(
++            entries
++                .as_chunks::<8>()
++                .0
++                .iter()
++                .map(|e| u64::from_be_bytes(*e)),
++        );
++        let start = lowest + block_len(&starts, end_byte, REVERSE_BLOCK_BYTES);
++
++        idx_file.seek(start)?;
++        data.clear();
++        field_ends.clear();
++        record_ends.clear();
++        for _ in start..end {
++            idx_file.read_byte_record(&mut record)?;
++            for field in &record {
++                data.extend_from_slice(field);
++                field_ends.push(data.len());
++            }
++            record_ends.push(field_ends.len());
++        }
++        let mut record_end = field_ends.len();
++        for &record_start in record_ends.iter().rev().skip(1).chain([&0]) {
++            let mut field_start = if record_start == 0 {
++                0
++            } else {
++                field_ends[record_start - 1]
++            };
++            wtr.write_record(
++                field_ends[record_start..record_end]
++                    .iter()
++                    .map(|&field_end| {
++                        let field = &data[field_start.
+```
+
+**File**: `tests/test_reverse.rs` (modified, +74/-0)
+```diff
+@@ -175,3 +175,77 @@ fn reverse_indexed_asserts_success() {
+     let expected = vec![svec!["c", "3"], svec!["b", "2"], svec!["a", "1"]];
+     assert_eq!(got, expected);
+ }
++
++// The indexed reverse reads the records in blocks. Cover row counts around the
++// block boundaries (4096 records): the output must be the exact reverse.
 +#[test]
-+fn batch_size_for_rows_is_capped() {
-+    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
-+    assert_eq!(
-+        batch_size_for_rows(1_000_000, DEFAULT_BATCH_SIZE, 1),
-+        DEFAULT_BATCH_SIZE
-+    );
-+    assert_eq!(
-+        batch_size_for_rows(4_000_000, DEFAULT_BATCH_SIZE, 16),
-+        DEFAULT_BATCH_SIZE
-+    );
-+    // an even split below the cap is kept, rounded up so no row is left over
-+    assert_eq!(batch_size_for_rows(100_001, DEFAULT_BATCH_SIZE, 4), 25_001);
-+    // --batch 1 forces the split even for a small CSV
-+    assert_eq!(batch_size_for_rows(100, 1, 16), 7);
-+    assert_eq!(batch_size_for_rows(1_000_000, 1, 1), DEFAULT_BATCH_SIZE);
++fn reverse_indexed_spans_blocks() {
++    for n in [0_usize, 1, 4095, 4096, 4097, 8192, 8193, 10_001] {
++        let mut rows = vec![svec!["id", "note"]];
++        for i in 0..n {
++            let id = i.to_string();
++            let note = format!("line one\nline \"two\", {i}");
++            rows.push(vec![id, note]);
++        }
++        let wrk = Workdir::new(&format!("reverse_indexed_spans_blocks_{n}"));
++        wrk.create_indexed("in.csv", rows.clone());
++        let mut cmd = wrk.command("reverse");
++        cmd.arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++
++        let mut expected = vec![rows.remove(0)];
++        rows.reverse();
++        expected.extend(rows);
++        assert_eq!(got, expected, "{n} records");
++    }
 +}
 +
 +#[test]
-+fn batch_size_for_rows_explicit_sizes() {
-+    use super::{DEFAULT_BATCH_SIZE, batch_size_for_rows};
-+    // --batch 0 still loads every row in one batch
-+    assert_eq!(batch_size_for_rows(1_000_000, 0, 1), 1_000_000);
-+    // an explicit size above the default is honoured
-+    assert_eq!(batch_size_for_rows(1_000_000, 200_000, 1), 200_000);
-+    // the default on a CSV no larger than it is left alone
-+    assert_eq!(
-+        batch_size_for_rows(50_000, DEFAULT_BATCH_SIZE, 16),
-+        DEFAULT_BATCH_SIZE
-+    );
++fn reverse_indexed_no_headers_spans_blocks() {
++    for n in [1_usize, 4096, 4097, 8193] {
++        let rows: Vec<Vec<String>> = (0..n)
++            .map(|i| vec![i.to_string(), format!("a \"quoted\"\nvalue, {i}")])
++            .collect();
++        let wrk = Workdir::new(&format!("reverse_indexed_no_headers_spans_blocks_{n}"));
++        wrk.create_indexed("in.csv", rows.clone());
++        let mut cmd = wrk.command("reverse");
++        cmd.arg("--no-headers").arg("in.csv");
++        let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++
++        let mut expected = rows;
++        expected.reverse();
++        assert_eq!(got, expected, "{n} records");
++    }
++}
++
++#[test]
++fn reverse_indexed_wide_records() {
++    // Three 5 MiB records among narrow ones: no block can hold two of them, so the
++    // byte budget, not the record count, splits the blocks, and each wide record is
++    // read whole even though it fills most of a block on its own.
++    let wide = |i: usize| format!("{i}\n\"{}\",", "x".repeat(5 * 1024 * 1024));
++    let mut rows = vec![svec!["id", "note", "extra"]];
++    for i in 0..9_000 {
++        let note = if i % 3_000 == 1_500 {
++            wide(i)
++        } else {
++            format!("n{i}")
++        };
++        let extra = if i % 2 == 0 {
++            String::new()
++        } else {
++            "e".to_string()
++        };
++        rows.push(vec![i.to_string(), note, extra]);
++    }
++    let wrk = Workdir::new("reverse_indexed_wide_records");
++    wrk.create_indexed("in.csv", rows.clone());
++    let mut cmd = wrk.command("reverse");
++    cmd.arg("in.csv");
++    let got: Vec<Vec<String>> = wrk.read_stdout_on_success(&mut cmd);
++
++    let mut expected = vec![rows.remove(0)];
++    rows.reverse();
++    expected.extend(rows);
++    assert!(got == expected, "wide records not reversed intact");
 +}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5198** (2026-12-14): fix(validate): stream the JSON Schema error report instead of holding it in memory (@jqnatividad)
-- **PR #5197** (2026-12-14): fix(validate,datefmt): cap the automatic batch size at 50,000 rows (@jqnatividad)
-- **PR #5196** (2026-12-13): feat(update): --update-all updates every qsv variant from one download (@jqnatividad)
-- **PR #5195** (2026-12-13): deps: self_update 1.4.0; cap --update downloads at 1 GiB (@jqnatividad)
-- **PR #5194** (2026-12-13): deps(viz): vendor DataTables 3.1.8; keep Buttons at 4.1.3 (@jqnatividad)
-- **PR #5193** (2026-12-11): fix(sort): compare integers past i128 exactly against floats (@jqnatividad)
+- **PR #5211** (2026-12-17): perf(stats): write modes/antimodes into one preallocated String; drop itertools (@jqnatividad)
+- **PR #5210** (2026-12-17): perf(reverse): read an indexed CSV in blocks instead of seeking per record (@PohpeDJH)
+- **PR #5209** (closed): build(deps): bump itertools from 0.15.0 to 0.16.0 (@dependabot[bot])
+- **PR #5207** (2026-12-15): build(deps): bump anthropics/claude-code-action from 1.0.296 to 1.0.298 (@dependabot[bot])
+- **PR #5206** (2026-12-15): deps: bump Polars to 8aad316 (29 commits past a7162da); enable dtype-u128 (@jqnatividad)
+- **PR #5205** (2026-12-14): refactor(util): move single-use constants into the submodules that use them (@jqnatividad)
 
 ---
 
@@ -2716,13 +2509,13 @@ Co-Authored-By: Claude Opus 5.5 <[REDA
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. validate): stream the JSON Schema error report instead of holding it in memory
+## X. reverse): read an indexed CSV in blocks instead of seeking per record
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e30688d`: validate): stream the JSON Schema error report instead of holding it in memory. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b909931`: reverse): read an indexed CSV in blocks instead of seeking per record. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2730,7 +2523,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `validate` writes its JSON Schema error report (`.validation-errors.tsv`) as rows fail, instead of holding every message in memory until the end. On 1M rows that were all invalid, with a 50,000-row batch, peak memory fell from 388 MiB to 124 MiB and the run was 9–13% faster. Together with the batch-size cap ([#5197](https://github.com/dathere/qsv/pull/5197)), memory on files with many invalid rows no longer grows with the file. The report is written to a temp file and moved into place when the run finishes, so a run that aborts leaves an earlier report as it was. The report's contents are unchanged ([#5198](https://github.com/dathere/qsv/pull/5198)).
+- `reverse` on an indexed file is now about as fast as on an unindexed one, while still streaming it in bounded memory (1M rows: 5.3 s → 0.3 s). It seeked once per record, re-reading a full buffer each time; it now reads blocks of up to 4,096 records and 8 MiB (a single larger record is read whole) and writes each block back to front. Output is unchanged ([#5210](https://github.com/dathere/qsv/pull/5210)).
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2740,7 +2533,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e30688d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b909931` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

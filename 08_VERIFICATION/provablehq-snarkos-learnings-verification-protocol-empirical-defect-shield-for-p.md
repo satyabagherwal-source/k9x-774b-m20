@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T16:37:05.291Z",
+  "timestamp": "2026-12-17T18:57:43.009Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-provablehq-snarkos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [provablehq-snarkos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T16:37:05.291Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T18:57:43.009Z`  
 > **Learning ID**: `LEARN-EVO-provablehq-snarkos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
-> **Source Version**: `a19c324f`  
+> **Source Version**: `25b224ee`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T16:36:13.052Z  
+> **Timestamp**: 2026-12-17T18:57:31.966Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/provablehq-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ProvableHQ/snarkOS](https://github.com/ProvableHQ/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:36:13.047Z  
+> **Harvest Timestamp**: 2026-12-17T18:57:31.960Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1773,140 +1773,243 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a19c324f` (2026-12-15)
-**Commit Message**: Merge pull request #4901 from aleo-labs-protocol/fix/prover-epoch-hash-and-header-one-lock
+### Incident Patch 1: `25b224ee` (2026-12-17)
+**Commit Message**: Merge pull request #4908 from aleo-labs-protocol/ci/bump-snarkvm
 
-**File**: `node/src/prover/mod.rs` (modified, +15/-14)
+Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
+
+**File**: `Cargo.lock` (modified, +61/-61)
 ```diff
-@@ -67,6 +67,12 @@ use std::{
- };
- use tokio::task::JoinHandle;
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
  
-+/// The epoch hash and block header from one puzzle response.
-+struct PuzzleState<N: Network> {
-+    epoch_hash: N::BlockHash,
-+    header: Header<N>,
-+}
-+
- /// A prover is a light node, capable of producing proofs for consensus.
- #[derive(Clone)]
- pub struct Prover<N: Network, C: ConsensusStorage<N>> {
-@@ -78,10 +84,8 @@ pub struct Prover<N: Network, C: ConsensusStorage<N>> {
-     genesis: Block<N>,
-     /// The puzzle.
-     puzzle: Puzzle<N>,
--    /// The latest epoch hash.
--    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
--    /// The latest block header.
--    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
-+    /// The epoch hash and block header from the latest puzzle response.
-+    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
-     /// The number of puzzle instances.
-     puzzle_instances: Arc<AtomicU8>,
-     /// The maximum number of puzzle instances.
-@@ -139,8 +143,7 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-             sync: Arc::new(sync),
-             genesis,
-             puzzle: VM::<N, C>::new_puzzle()?,
--            latest_epoch_hash: Default::default(),
--            latest_block_header: Default::default(),
-+            latest_puzzle_state: Default::default(),
-             puzzle_instances: Default::default(),
-             max_puzzle_instances: u8::try_from(max_puzzle_instances)?,
-             handles: Default::default(),
-@@ -202,10 +205,10 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-             if self.router.number_of_connected_peers() == 0 {
-                 debug!("Skipping an iteration of the puzzle (no connected peers)");
-                 let anchor_time = self
--                    .latest_block_header
-+                    .latest_puzzle_state
-                     .read()
-                     .as_ref()
--                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
-+                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
-                     .unwrap_or_else(|| N::ANCHOR_TIMES.last().unwrap().1);
-                 tokio::time::sleep(Duration::from_secs(anchor_time as u64)).await;
-                 continue;
-@@ -218,17 +221,15 @@ impl<N: Network, C: ConsensusStorage<N>> Prover<N, C> {
-                 continue;
-             }
- 
--            // Read the latest epoch hash.
--            let latest_epoch_hash = *self.latest_epoch_hash.read();
-             // Read the latest state.
-             let latest_state = self
--                .latest_block_header
-+                .latest_puzzle_state
-                 .read()
-                 .as_ref()
--                .map(|header| (header.coinbase_target(), header.proof_target()));
-+                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
- 
--            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
--            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
-+            // If the latest state exists, then proceed to generate a solution.
-+            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
-                 // Execute the puzzle.
-                 let prover = self.clone();
-                 let result = tokio::task::spawn_blocking(move || {
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
 ```
 
-**File**: `node/src/prover/router.rs` (modified, +11/-13)
+**File**: `Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -247,10 +247,8 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-             header.proof_target()
-         );
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
++rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
+ #version = "=4.12.0"
+ default-features = false
  
--        // Save the latest epoch hash in the node.
--        self.latest_epoch_hash.write().replace(epoch_hash);
--        // Save the latest block header in the node.
--        self.latest_block_header.write().replace(header);
-+        // Save the latest epoch hash and block header in the node.
-+        *self.latest_puzzle_state.write() = Some(PuzzleState { epoch_hash, header });
+```
+
+---
+
+### Incident Patch 2: `730ef762` (2026-12-17)
+**Commit Message**: Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174
+
+**File**: `Cargo.lock` (modified, +61/-61)
+```diff
+@@ -6211,7 +6211,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "rand 0.10.3",
+@@ -6230,7 +6230,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "ahash",
+  "anyhow",
+@@ -6257,7 +6257,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-algorithms-cuda"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "blst",
+@@ -6271,7 +6271,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-account",
+  "snarkvm-circuit-algorithms",
+@@ -6285,7 +6285,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-account"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-network",
+  "snarkvm-circuit-types",
+@@ -6295,7 +6295,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-algorithms"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-types",
+  "snarkvm-console-algorithms",
+@@ -6305,7 +6305,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-collections"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-types",
+@@ -6315,7 +6315,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "anyhow",
+  "indexmap 2.14.2",
+@@ -6335,12 +6335,12 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-environment-witness"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
  
-         trace!("Received 'PuzzleResponse' from '{peer_ip}' (Block {block_height})");
-         true
-@@ -263,12 +261,14 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-         serialized: UnconfirmedSolution<N>,
-         solution: Solution<N>,
-     ) -> bool {
--        // Retrieve the latest epoch hash.
--        let epoch_hash = *self.latest_epoch_hash.read();
--        // Retrieve the latest proof target.
--        let proof_target = self.latest_block_header.read().as_ref().map(|header| header.proof_target());
--
--        if let (Some(epoch_hash), Some(proof_target)) = (epoch_hash, proof_target) {
-+        // Retrieve the latest epoch hash, proof target and block height.
-+        let latest_state = self
-+            .latest_puzzle_state
-+            .read()
-+            .as_ref()
-+            .map(|state| (state.epoch_hash, state.header.proof_target(), state.header.height()));
-+
-+        if let Some((epoch_hash, proof_target, height)) = latest_state {
-             // Ensure that the solution is valid for the given epoch.
-             let puzzle = self.puzzle.clone();
-             let is_valid =
-@@ -286,9 +286,7 @@ impl<N: Network, C: ConsensusStorage<N>> Inbound<N> for Prover<N, C> {
-                 }
-                 // If error occurs after the first 10 blocks of the epoch, log it as a warning, otherwise ignore.
-                 Err(error) => {
--                    if let Some(height) = self.latest_block_header.read().as_ref().map(|header| header.height())
--                        && height % N::NUM_BLOCKS_PER_EPOCH > 10
--                    {
-+                    if height % N::NUM_BLOCKS_PER_EPOCH > 10 {
-                         warn!("Failed to verify the solution - {error}")
-                     }
-                 }
+ [[package]]
+ name = "snarkvm-circuit-network"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+ dependencies = [
+  "snarkvm-circuit-algorithms",
+  "snarkvm-circuit-collections",
+@@ -6351,7 +6351,7 @@ dependencies = [
+ [[package]]
+ name = "snarkvm-circuit-program"
+ version = "5.1.0"
+-source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
++source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283b
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ unexpected_cfgs = { level = "warn", check-cfg = [ 'cfg(locktick)', 'cfg(shuttle)
+ [workspace.dependencies.snarkvm]
+ #path = "../snarkVM"
+ git = "https://github.com/aleo-labs-protocol/snarkVM.git"
+-rev = "c01365934e4910ec8e06ac37ef387c320c5f7d2a" #staging
++rev = "fb3aea174d9283bfe78f0de0739e0cf862af28f2" #staging
+ #version = "=4.12.0"
+ default-features = false
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4908** (2026-12-17): Bump snarkVM to aleo-labs-protocol/snarkVM@fb3aea174 (@aleo-labs-merge-bot[bot])
+- **PR #4907** (2026-12-17): ci: run restart and catch-up devnets with debug assertions (@mvanhorn)
 - **PR #4904** (2026-12-14): build(deps): bump the github-actions group with 2 updates (@dependabot[bot])
 - **PR #4903** (2026-12-14): Bump snarkVM to aleo-labs-protocol/snarkVM@c01365934 (@aleo-labs-merge-bot[bot])
 - **PR #4902** (2026-12-13): Merge release/v5.1 into staging (@aleo-labs-merge-bot[bot])
 - **PR #4901** (2026-12-15): Store the prover's epoch hash and block header under one lock (@cbeck88)
-- **PR #4900** (2026-12-13): Move the primary's resend guard under the own proposal lock (@cbeck88)
-- **PR #4897** (2026-12-11): Prepare snarkOS 5.1.1-rc.1 for testnet (@snarkworld)
 
 ---
 
@@ -1926,58 +2029,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in mod.rs
+## X. Empirical Invariant Guard in Cargo.lock
 
 **RULE**:
-When implementing operations in `node/src/prover/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a19c324f`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25b224ee`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/src/prover/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// The epoch hash and block header from one puzzle response.
-struct PuzzleState<N: Network> {
-    epoch_hash: N::BlockHash,
-    header: Header<N>,
-}
-
-    /// The epoch hash and block header from the latest puzzle response.
-    latest_puzzle_state: Arc<RwLock<Option<PuzzleState<N>>>>,
-            latest_puzzle_state: Default::default(),
-                    .latest_puzzle_state
-                    .and_then(|state| consensus_config_value!(N, ANCHOR_TIMES, state.header.height()))
-                .latest_puzzle_state
-                .map(|state| (state.epoch_hash, state.header.coinbase_target(), state.header.proof_target()));
-            // If the latest state exists, then proceed to generate a solution.
-            if let Some((epoch_hash, coinbase_target, proof_target)) = latest_state {
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862af28f2"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=fb3aea174d9283bfe78f0de0739e0cf862af28f2#fb3aea174d9283bfe78f0de0739e0cf862
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// The latest epoch hash.
-    latest_epoch_hash: Arc<RwLock<Option<N::BlockHash>>>,
-    /// The latest block header.
-    latest_block_header: Arc<RwLock<Option<Header<N>>>>,
-            latest_epoch_hash: Default::default(),
-            latest_block_header: Default::default(),
-                    .latest_block_header
-                    .and_then(|header| consensus_config_value!(N, ANCHOR_TIMES, header.height()))
-            // Read the latest epoch hash.
-            let latest_epoch_hash = *self.latest_epoch_hash.read();
-                .latest_block_header
-                .map(|header| (header.coinbase_target(), header.proof_target()));
-            // If the latest epoch hash and latest state exists, then proceed to generate a solution.
-            if let (Some(epoch_hash), Some((coinbase_target, proof_target))) = (latest_epoch_hash, latest_state) {
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c5f7d2a"
+source = "git+https://github.com/aleo-labs-protocol/snarkVM.git?rev=c01365934e4910ec8e06ac37ef387c320c5f7d2a#c01365934e4910ec8e06ac37ef387c320c
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a19c324f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25b224ee` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

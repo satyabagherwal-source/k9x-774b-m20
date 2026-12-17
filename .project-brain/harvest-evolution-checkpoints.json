@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T18:43:01.665Z",
+  "last_updated": "2026-12-17T18:57:46.756Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -748,7 +748,7 @@
       "staged_for_review": 1
     },
     "dathere-qsv-learnings.md": {
-      "processed_at": "2026-12-15T02:33:32.643Z",
+      "processed_at": "2026-12-17T18:57:44.115Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2058,7 +2058,7 @@
       "staged_for_review": 1
     },
     "provablehq-snarkos-learnings.md": {
-      "processed_at": "2026-12-15T16:37:04.924Z",
+      "processed_at": "2026-12-17T18:57:42.316Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3658,7 +3658,7 @@
       "staged_for_review": 1
     },
     "hf-openai-clip-vit-large-patch14-learnings.md": {
-      "processed_at": "2026-12-09T13:06:05.421Z",
+      "processed_at": "2026-12-17T18:57:41.538Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5008,7 +5008,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11646,
+  "total_dossiers_evaluated": 11649,
   "total_canonical_promoted": 1045,
-  "total_staged_for_review": 8645
+  "total_staged_for_review": 8647
 }

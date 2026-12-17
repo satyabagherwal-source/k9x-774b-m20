@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T18:43:00.970Z",
+  "last_updated": "2026-12-17T18:57:46.210Z",
   "total_records": 4316,
   "domains": {
     "A": {
@@ -10420,10 +10420,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "6064d0679dee356114fb7e70882a5e8c6e3325f927fd080ebbe247c0bc29c1e4",
-      "created_at": "2026-12-17T06:43:50.947Z"
+      "content_hash": "fc21502933b3372e93d8968d9c9d268b6f522f2a3eb8032ad1ef5867fcfd5493",
+      "created_at": "2026-12-17T18:57:33.865Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11655,8 +11655,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "ffd981900ddd0ebca1b1cfc7d46d8ecf26f08e839ec9d1f2793350297481c3d6",
-      "created_at": "2026-12-15T16:37:05.858Z"
+      "content_hash": "5379ac7b72188e96d53a8d283394618f59327891ff041b0a44868fcb63780ce9",
+      "created_at": "2026-12-17T18:57:43.523Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -20351,8 +20351,8 @@
       "title": "Technical Construction Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-technical-construction-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "91a8f56d48a3352a2df5f1434fa8cd6c66e200cc0b5af9f7de2fd75094039ebb",
-      "created_at": "2026-12-14T02:00:45.024Z"
+      "content_hash": "e58082d3e3bbacf3a825d26fca95d62c522ba2045bf05ab252eb5c3706ae8f30",
+      "created_at": "2026-12-17T18:57:38.225Z"
     },
     "DOM-D-11540386": {
       "record_id": "DOM-D-11540386",
@@ -24261,8 +24261,8 @@
       "title": "Technical Construction Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-dathere-qsv-learnings-technical-construction-intelligence-dathere-qsv-learnings-.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "ce94c8e29d73de87c756cfbd3daa925edebc73b0d622a00ce27d3e9707c14a1b",
-      "created_at": "2026-12-08T13:35:09.642Z"
+      "content_hash": "f4419c26fa75b3c9ea6949253c4b9dbba20d6a472ecd42d1aa7a8f1090c94f47",
+      "created_at": "2026-12-17T18:57:46.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-videorebirthai-hyperflow-h3-flash-core-invariant",
@@ -45860,8 +45860,8 @@
       "title": "Research & Knowledge Intelligence: openai/clip-vit-large-patch14 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-research-knowledge-intelligence-openai-clip-vit.md",
       "repository": "openai/clip-vit-large-patch14",
-      "content_hash": "83f8479d9ab4557876322b03d85899fecb502b34c5a56948589188e19db0e65b",
-      "created_at": "2026-12-09T13:05:15.860Z"
+      "content_hash": "c264392fa16756ad77b495dfa1150f9ae06b16c6eed0004f0d226807beefb1a6",
+      "created_at": "2026-12-17T18:57:25.323Z"
     },
     "DOM-D-9DE8D876": {
       "record_id": "DOM-D-9DE8D876",
@@ -45911,8 +45911,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-clip-vit-large-patch14-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-clip-vit-large-patch14-learnings-research-knowledge-intelligence-hf-op.md",
       "repository": "hf-openai-clip-vit-large-patch14-learnings",
-      "content_hash": "ecc7baefeebf4602fc242d3d20f5a2a65b9ced76376490522d6d2800523831a7",
-      "created_at": "2026-12-09T13:06:05.817Z"
+      "content_hash": "72e79cdc2b6ed25dfc5a837048f7bf22f9fc61b90cc93cafb55660e55e3c03ec",
+      "created_at": "2026-12-17T18:57:41.962Z"
     },
     "DOM-D-AC435FD0": {
       "record_id": "DOM-D-AC435FD0",

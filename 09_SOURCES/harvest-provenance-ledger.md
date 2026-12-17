@@ -19839,3 +19839,6 @@ Every entry in this ledger must capture:
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `81e8b5a7` | Multi-dimensional audit evidence | 2026-12-17T18:42:44.075Z |
 | `learn-github-apache-zookeeper` | `https://github.com/apache/zookeeper` | `5fcecd59` | Multi-dimensional audit evidence | 2026-12-17T18:42:52.044Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `257f20c8` | Multi-dimensional audit evidence | 2026-12-17T18:42:53.080Z |
+| `learn-huggingface-openai-clip-vit-large-patch14` | `https://huggingface.co/openai/clip-vit-large-patch14` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-17T18:57:24.960Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `25b224ee` | Multi-dimensional audit evidence | 2026-12-17T18:57:33.188Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6b909931` | Multi-dimensional audit evidence | 2026-12-17T18:57:37.550Z |

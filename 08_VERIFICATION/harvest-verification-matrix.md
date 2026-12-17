@@ -19806,3 +19806,6 @@
 | `CYCLE-20261217-PRS6` | `2026-12-17T18:42:44.070Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14646` | Yes (`643e37fa...`) |
 | `CYCLE-20261217-PXXH` | `2026-12-17T18:42:52.037Z` | `apache/zookeeper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14647` | Yes (`7a11e3b8...`) |
 | `CYCLE-20261217-PYQA` | `2026-12-17T18:42:53.074Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14648` | Yes (`d453d1c4...`) |
+| `CYCLE-20261217-8NH5` | `2026-12-17T18:57:24.953Z` | `openai/clip-vit-large-patch14` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-large-patch14-learnings.md` | Yes (`109c8586...`) |
+| `CYCLE-20261217-8TTP` | `2026-12-17T18:57:33.181Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`967dd255...`) |
+| `CYCLE-20261217-8X6V` | `2026-12-17T18:57:37.543Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14649` | Yes (`51a50cd4...`) |
