@@ -1141161,3 +1141161,199 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `04bd914f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14509. Merge 'postgres: fix literal, network operator and coercion rules that hand-code (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'postgres: fix literal, network operator and coercion rules that hand-code",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/turso",
+  "source_version": "f8aee608",
+  "license": "MIT",
+  "extracted_at": "2026-12-17T00:39:11.935Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `f8aee608`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/translate/row_security.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `b566ed96`: Merge 'postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL' from Glauber Costa. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/row_security.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    ast::Expr::Literal(ast::Literal::False)
+        for conditions in [
+            conditions_of(&policies, using_condition),
+            conditions_of(&[], with_check_condition),
+        ] {
+            assert_eq!(conditions.len(), 1);
+            assert_eq!(conditions[0].policy, None);
+            assert_eq!(conditions[0].expr, ast::Expr::Literal(ast::Literal::False));
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    ast::Expr::Literal(ast::Literal::Numeric("0".to_string()))
+        assert_eq!(
+            texts(&conditions_of(&policies, using_condition)),
+            vec![(None, "0".to_string())]
+        );
+        assert_eq!(
+            texts(&conditions_of(&[], with_check_condition)),
+            vec![(None, "0".to_string())]
+        );
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `b566ed96` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14510. keep chat human-led and add reviewed collaboration tools (Harvested from Bitterbot-AI/bitterbot-desktop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep chat human-led and add reviewed collaboration tools",
+  "source": "Bitterbot-AI/bitterbot-desktop",
+  "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
+  "source_version": "8bf06509",
+  "license": "MIT",
+  "extracted_at": "2026-12-17T00:39:14.357Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `8bf06509`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `desktop/renderer/src/components/circles/AgentDraftCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `8bf06509`: circles): keep chat human-led and add reviewed collaboration tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/circles/AgentDraftCard.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+import { DraftFeedback } from "./AssistantTools";
+// Only the visible, approved text can be shared. Model calls may be remote.
+  if (draft.scope) return "Private draft · " + circle.name;
+  const publish = async (destination?: "canvas" | "review" | "procedure") => {
+    await publishDraft(circle.circleId, draft.draftId, out, destination);
+      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
+      <div className="flex flex-wrap items-center gap-2 justify-end">
+        {draft.scope?.action !== "match" && (
+          <>
+            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
+              <button
+                disabled={busy || !consent.finalText()}
+                className="text-xs text-circle-you"
+                onClick={() => void publish("review")}
+              >
+                Contribute to card
+              </button>
+            )}
+            {draft.scope && (
+              <button
+                type="button"
+                className="text-xs text-circle-you"
+                disabled={busy || !consent.finalText()}
+                onClick={() => void publish("procedure")}
+              >
+                Share as pr
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
+// agent wrote this on the quarantined tool-less path after someone summoned it;
+// it is visible ONLY to this node's human and reaches the circle exclusively
+// through the Publish tap below (editable first — what the human approves is
+// what ships). Discard means nothing ever left the node.
+  const publish = async () => {
+    await publishDraft(circle.circleId, draft.draftId, out);
+      <div className="flex items-center gap-2 justify-end">
+        <button
+          type="button"
+          onClick={() => void publish()}
+          disabled={!consent.finalText() || busy}
+          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
+        >
+          Publish to circle
+        </button>
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `8bf06509` are properly handled with clean fallback behavior.

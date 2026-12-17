@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "e3046054",
+    "sourceVersion": "8bf06509",
     "license": "MIT",
-    "contentHash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
-    "lastHarvestedAt": "2026-12-16T18:29:09.043Z",
+    "contentHash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
+    "lastHarvestedAt": "2026-12-17T00:39:15.062Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "f0e637e8",
+    "sourceVersion": "f8aee608",
     "license": "MIT",
-    "contentHash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
-    "lastHarvestedAt": "2026-12-15T19:28:22.906Z",
+    "contentHash": "35c07b36e8ab854712ccb75971d178e979e18ba73775504ea2dfc442e0ab0ef2",
+    "lastHarvestedAt": "2026-12-17T00:39:12.670Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -12015,8 +12015,8 @@
     "sourceUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
     "sourceVersion": "hf-ccore-qwen3.5-4b-glb-3d-coder",
     "license": "Open-Source",
-    "contentHash": "25b7820aede9cf288cd881e6925cf74c625fc3e836f261b7a2fe3ba0cb65257a",
-    "lastHarvestedAt": "2026-12-08T21:03:26.049Z",
+    "contentHash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
+    "lastHarvestedAt": "2026-12-17T00:38:57.342Z",
     "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder"
   },
   "davila7-claude-code-templates": {

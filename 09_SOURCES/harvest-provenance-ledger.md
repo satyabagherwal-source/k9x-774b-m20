@@ -19613,3 +19613,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ricursiveai-ripple-65b-preview` | `https://huggingface.co/ricursiveAI/Ripple-65B-Preview` | `hf-ricursi` | Multi-dimensional audit evidence | 2026-12-17T00:28:19.865Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `5b73935e` | Multi-dimensional audit evidence | 2026-12-17T00:28:30.224Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `204c032b` | Multi-dimensional audit evidence | 2026-12-17T00:28:34.507Z |
+| `learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder` | `https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder` | `hf-ccore-q` | Multi-dimensional audit evidence | 2026-12-17T00:38:57.342Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `f8aee608` | Multi-dimensional audit evidence | 2026-12-17T00:39:12.670Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `8bf06509` | Multi-dimensional audit evidence | 2026-12-17T00:39:15.062Z |

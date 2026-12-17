@@ -17,30 +17,29 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "bitterbot-ai-bitterbot-desktop": {
-    "name": "bitterbot-desktop",
+    "name": "Bitterbot-AI/bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T23:43:45.328Z",
-    "lastVerified": "2026-12-16T23:43:45.328Z",
+    "lastChecked": "2026-12-17T00:39:13.628Z",
+    "lastVerified": "2026-12-17T00:39:13.628Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e3046054"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T00:28:38.481Z",
-    "lastVerified": "2026-12-17T00:28:38.481Z",
+    "lastChecked": "2026-12-17T00:39:18.983Z",
+    "lastVerified": "2026-12-17T00:39:18.983Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1254,14 +1253,14 @@
     "officialUrl": "https://github.com/tursodatabase/turso",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T19:28:20.874Z",
-    "lastVerified": "2026-12-15T19:28:20.874Z",
+    "lastChecked": "2026-12-17T00:39:11.169Z",
+    "lastVerified": "2026-12-17T00:39:11.169Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "ceabbaef09ec9c7b3c4aed572f9c64cbc55290151ba51b9b224f4ce6bf9bbb2b",
+    "contentHash": "35c07b36e8ab854712ccb75971d178e979e18ba73775504ea2dfc442e0ab0ef2",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2409,9 +2408,9 @@
   "rosenpass-rosenpass": {
     "name": "rosenpass",
     "officialUrl": "https://github.com/rosenpass/rosenpass",
-    "lastChecked": "2026-12-16T18:28:58.664Z",
+    "lastChecked": "2026-12-17T00:39:03.714Z",
     "revisionIdentifier": "e8356f65",
-    "lastVerified": "2026-12-16T18:28:58.664Z"
+    "lastVerified": "2026-12-17T00:39:03.714Z"
   },
   "volcengine-minecontext": {
     "name": "MineContext",
@@ -3564,9 +3563,9 @@
   "koderover-zadig": {
     "name": "zadig",
     "officialUrl": "https://github.com/koderover/zadig",
-    "lastChecked": "2026-12-15T22:03:36.335Z",
+    "lastChecked": "2026-12-17T00:39:01.303Z",
     "revisionIdentifier": "402c2940",
-    "lastVerified": "2026-12-15T22:03:36.335Z"
+    "lastVerified": "2026-12-17T00:39:01.303Z"
   },
   "doobidoo-mcp-memory-service": {
     "name": "doobidoo/mcp-memory-service",
@@ -3878,12 +3877,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "shopify-react-native-skia": {
-    "name": "wcandillon/react-native-skia",
+    "name": "react-native-skia",
     "officialUrl": "https://github.com/Shopify/react-native-skia",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-13T19:18:21.000Z",
-    "lastVerified": "2026-12-13T19:18:21.000Z",
+    "lastChecked": "2026-12-17T00:38:58.902Z",
+    "lastVerified": "2026-12-17T00:38:58.902Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-wcandillon-react-native-skia",
@@ -3892,7 +3891,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f0f9029c"
   },
   "argoproj-argo-events": {
     "name": "argoproj/argo-events",
@@ -4712,9 +4712,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-15T08:46:35.678Z",
+    "lastChecked": "2026-12-17T00:38:53.699Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-15T08:46:35.678Z"
+    "lastVerified": "2026-12-17T00:38:53.699Z"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -13515,6 +13515,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-ricursiveai-ripple-65b-preview",
     "contentHash": "f69c0ec617bb45466d938deac344e5a8523db9814dd7619515f9019694bb1596",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ccore-qwen3.5-4b-glb-3d-coder": {
+    "name": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "officialUrl": "https://huggingface.co/ccore/Qwen3.5-4B-GLB-3D-Coder",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T00:38:56.359Z",
+    "lastVerified": "2026-12-17T00:38:56.359Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+    "contentHash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

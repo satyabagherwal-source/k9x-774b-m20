@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T00:28:42.992Z",
+  "last_updated": "2026-12-17T00:39:22.347Z",
   "total_records": 4244,
   "domains": {
     "A": {
@@ -10453,10 +10453,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "7f746845f4c52ff7f5ad1fc9584314061fad326c835cecc61ce28343d3ec5064",
-      "created_at": "2026-12-16T18:41:57.984Z"
+      "content_hash": "bbe6cf603f2d88962cb589bea50e354f067dca5d183bbf80dfb4843de7407a3a",
+      "created_at": "2026-12-17T00:39:13.298Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -13539,8 +13539,8 @@
       "title": "Technical Construction Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-technical-construction-intelligence-bitterbot-ai-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "e4843874a0e57d2f4e2bc02da2595aaad671f3de1fb90e721587d432bf4d619f",
-      "created_at": "2026-12-16T18:29:10.145Z"
+      "content_hash": "f0900f18ecd12162465fde73efb89dcdf81e69ac269b9ac6c2e97ab3eeb2f9c8",
+      "created_at": "2026-12-17T00:39:15.693Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-learnings-core-invariants",
@@ -13557,8 +13557,8 @@
       "title": "Technical Construction Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bitterbot-ai-bitterbot-desktop-learnings-technical-construction-intelligence-bit.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "30235c57a43bca5950b427df6809cd5f2aea769776a17a14a120928e06fb5cc1",
-      "created_at": "2026-12-16T18:29:57.947Z"
+      "content_hash": "239ec80eb3af7535df75f879e2b5f3e259205d4dfceb94fa0da1d619e63484c0",
+      "created_at": "2026-12-17T00:39:22.347Z"
     },
     "DOM-D-62BFCC58": {
       "record_id": "DOM-D-62BFCC58",
@@ -23414,8 +23414,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Qwen3.5-4B-GLB-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-research-knowledge-intelligence-ccore-qwen3-5-4.md",
       "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-      "content_hash": "102ec93f0ae0c3a21e981e87c45c772f95254ff3190ac1922c73d4d9331dbd40",
-      "created_at": "2026-12-08T21:03:26.344Z"
+      "content_hash": "dfcc5b661045fe4f794b24301ee93d8fe4f90ac9953677fde724c6031ea91f9d",
+      "created_at": "2026-12-17T00:38:57.693Z"
     },
     "DOM-D-55AF5812": {
       "record_id": "DOM-D-55AF5812",
@@ -23465,8 +23465,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-qwen3.5-4b-glb-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-qwen3-5-4b-glb-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-qwen3.5-4b-glb-3d-coder-learnings",
-      "content_hash": "d3027eee1cadcbd0c98ac2a278cd282df596c5e4a0753aa8150fd752638b897d",
-      "created_at": "2026-12-08T21:03:46.692Z"
+      "content_hash": "b40dc24e95c4d83b01043969fc48f8f216105fe9665df12c4f8eee94578988f7",
+      "created_at": "2026-12-17T00:39:19.585Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-loopforge-core-invariants",
@@ -26406,8 +26406,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-turso-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-turso-learnings",
-      "content_hash": "086e90d5c25d0d56ebf70268d2cb0e7b43f199a41f30d6f3f3bc956a16d1670e",
-      "created_at": "2026-12-15T19:29:11.581Z"
+      "content_hash": "d95e69af7e8a193d044aa277a98ee21deb6b7e9fb4f6281b990d2c46798486ed",
+      "created_at": "2026-12-17T00:39:20.794Z"
     },
     "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-n4ze3m-tiny-voca-core-invariants",

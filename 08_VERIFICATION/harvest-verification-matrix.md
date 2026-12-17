@@ -19580,3 +19580,6 @@
 | `CYCLE-20261217-MCYC` | `2026-12-17T00:28:19.860Z` | `ricursiveAI/Ripple-65B-Preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ricursiveai-ripple-65b-preview-learnings.md` | Yes (`f69c0ec6...`) |
 | `CYCLE-20261217-MKY2` | `2026-12-17T00:28:30.218Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14507` | Yes (`62198a83...`) |
 | `CYCLE-20261217-MO91` | `2026-12-17T00:28:34.501Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14508` | Yes (`60afdb63...`) |
+| `CYCLE-20261217-00U1` | `2026-12-17T00:38:57.337Z` | `ccore/Qwen3.5-4B-GLB-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-qwen3.5-4b-glb-3d-coder-learnings.md` | Yes (`58b540f7...`) |
+| `CYCLE-20261217-0CNT` | `2026-12-17T00:39:12.665Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14509` | Yes (`35c07b36...`) |
+| `CYCLE-20261217-0EIA` | `2026-12-17T00:39:15.058Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14510` | Yes (`e48a6672...`) |

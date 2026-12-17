@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T00:28:34.518Z",
+  "last_updated": "2026-12-17T00:39:15.072Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3591,14 +3591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
-      "content_hash": "55915f0e1ca1f9767b3ed721018eeaf303abced916220740a045b03b9b493237",
-      "verified_at": "2026-12-16T18:29:09.188Z",
+      "content_hash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
+      "verified_at": "2026-12-17T00:39:15.072Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:29:09.188Z"
+      "last_updated": "2026-12-17T00:39:15.072Z"
     },
     "adobe/react-spectrum": {
       "repository": "adobe/react-spectrum",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
-      "verified_at": "2026-12-16T18:41:57.323Z",
+      "content_hash": "35c07b36e8ab854712ccb75971d178e979e18ba73775504ea2dfc442e0ab0ef2",
+      "verified_at": "2026-12-17T00:39:12.679Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:41:57.323Z"
+      "last_updated": "2026-12-17T00:39:12.679Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -18081,14 +18081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-      "content_hash": "25b7820aede9cf288cd881e6925cf74c625fc3e836f261b7a2fe3ba0cb65257a",
-      "verified_at": "2026-12-08T21:03:26.058Z",
+      "content_hash": "58b540f719a4dfd56438dfd65829db9115c7dd3e2129372a3f5eaea26ff82b19",
+      "verified_at": "2026-12-17T00:38:57.358Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T21:03:26.058Z"
+      "last_updated": "2026-12-17T00:38:57.358Z"
     },
     "davila7/claude-code-templates": {
       "repository": "davila7/claude-code-templates",

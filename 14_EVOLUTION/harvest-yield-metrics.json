@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T00:28:34.513Z",
-  "total_cycles_completed": 18423,
-  "total_learnings_persisted": 18423,
-  "total_rules_promoted": 15700,
+  "last_updated": "2026-12-17T00:39:15.069Z",
+  "total_cycles_completed": 18426,
+  "total_learnings_persisted": 18426,
+  "total_rules_promoted": 15702,
   "history": [
-    {
-      "timestamp": "2026-12-16T08:16:22.068Z",
-      "repository": "uzairansaruzi/hermex",
-      "learningId": "learn-github-uzairansaruzi-hermex",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:16:24.178Z",
-      "repository": "InternScience/Sage-A1.5",
-      "learningId": "learn-huggingface-internscience-sage-a1-5",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T08:16:34.682Z",
-      "repository": "sharkdp/bat",
-      "learningId": "learn-github-sharkdp-bat",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T08:34:15.045Z",
       "repository": "anymorph-ai/morph-code",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T00:28:34.513Z",
       "repository": "clockworklabs/SpacetimeDB",
       "learningId": "learn-github-clockworklabs-spacetimedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:38:57.348Z",
+      "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
+      "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:39:12.676Z",
+      "repository": "tursodatabase/turso",
+      "learningId": "learn-github-tursodatabase-turso",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T00:39:15.069Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

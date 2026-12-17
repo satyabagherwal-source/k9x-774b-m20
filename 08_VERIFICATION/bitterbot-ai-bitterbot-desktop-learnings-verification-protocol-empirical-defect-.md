@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T18:29:55.859Z",
+  "timestamp": "2026-12-17T00:39:21.880Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T18:29:55.859Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T00:39:21.880Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `e3046054`  
+> **Source Version**: `8bf06509`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:29:07.963Z  
+> **Timestamp**: 2026-12-17T00:39:13.634Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:29:07.956Z  
+> **Harvest Timestamp**: 2026-12-17T00:39:13.628Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2483 stars
+- **Stars / Engagement**: 2484 stars
 
 ---
 
@@ -1595,463 +1595,776 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3046054` (2026-12-16)
-**Commit Message**: fix(memory): stop asking the owner to confirm durable identity facts (#443)
+### Incident Patch 1: `8bf06509` (2026-12-17)
+**Commit Message**: feat(circles): keep chat human-led and add reviewed collaboration tools (#444)
 
-The hygiene lane asks "still true?" about any canonical fact not confirmed
-in 90 days, and marks it unconfirmed after three unanswered asks. That
-included the owner's own name and their spouse's name, which do not go out
-of date for lack of mention.
+Keep assistant work private until explicit approval. Add reliable roster and delivery updates, full-history search, shared tasks, opt-in weekly drafts, checked research sources and reusable procedures.
 
-- Durable keys (identity names, birth details, pronouns; family members
-  under relationship.) are never asked about, never marked unconfirmed,
-  never retired by decay, and their promotion score does not fade. A
-  durable fact marked unconfirmed earlier is restored.
-- The age check for the remaining facts gets its own prompt section. It was
-  delivered under Research Findings, so the agent voiced it as its own idea
-  and could not explain it when asked.
-- The question carries the fact key, and the section tells the agent to
-  record a yes with memory_pin. Before, an answer was not recorded.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `docs/memory/controls.md` (modified, +13/-0)
+**File**: `desktop/renderer/src/components/circles/AgentDraftCard.tsx` (modified, +47/-16)
 ```diff
-@@ -86,6 +86,19 @@ When something is retired, what brings it back depends on who retired it:
- | Decay (90 days unconfirmed), hygiene or the ledger's cap  | `retired`       | Reactivates it                                                                       | Reactivates it         | Reactivates it                           |
- | The staleness check (three unanswered "still true?" asks) | `unconfirmed`   | Reactivates it                                                                       | Reactivates it         | Reactivates it                           |
+@@ -6,16 +6,14 @@ import {
+   type AgentDraft,
+   type Circle,
+ } from "../../stores/circles-store";
++import { DraftFeedback } from "./AssistantTools";
+ import { RedactableDraftLines, useDraftConsent } from "./RedactableDraftLines";
  
-+### Facts that do not expire
-+
-+Age-based checks exist because most facts go out of date: a server address, a preference, where you work. Who you are does not. These facts are **durable**:
-+
-+- under `identity.`, a key ending in a name, a birth detail or pronouns, such as `identity.user.name`, `identity.user_name` or `identity.birthday`;
-+- under `relationship.`, a key naming a family member, such as `relationship.spouse`, `relationship.wife_name` or `relationship.son.name`.
-+
-+A durable fact is never asked about with "still true?", is never marked `unconfirmed`, is never retired by decay, and keeps its place in the ledger however long it goes unmentioned. A durable fact that an earlier version marked `unconfirmed` is restored on the next dream cycle.
-+
-+Durable does not mean locked. Telling the agent a new value replaces the old one exactly as for any other fact, and you can retire one yourself.
-+
-+The rule goes by the key's shape, so it has limits. Where you live, where you work, your time zone and non-family relationships can change and are still checked. A fact filed under a key that does not look like the patterns above, for example `relationship.<a person's name>`, is treated as an ordinary fact.
-+
- A retired fact is not a current belief: a different value for the same key is accepted from any source (it replaces the retired row, which stays in the history as superseded, and there is then nothing to bring back), and the agent is never asked "which is current?" about a key whose fact is retired. Only the exact value you retired stays out.
+-// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
+-// agent wrote this on the quarantined tool-less path after someone summoned it;
+-// it is visible ONLY to this node's human and reaches the circle exclusively
+-// through the Publish tap below (editable first — what the human approves is
+-// what ships). Discard means nothing ever left the node.
++// Only the visible, approved text can be shared. Model calls may be remote.
  
- Behind this is a small table, `memory_suppressions`, that records what you removed. Session extraction, preference extraction, curiosity research and dream insight promotion check it before writing, and the ledger checks it before any pin below your tier. Each entry is recorded in the same transaction as the removal, so a memory is never gone without the record that keeps it gone. What each kind matches:
+ function draftHeadline(circle: Circle, draft: AgentDraft, selfPubkey: string | undefined): string {
+   // No summon envelope = the chat-scoped "Ask my agent" request.
++  if (draft.scope) return "Private draft · " + circle.name;
+   if (!draft.summonEnvelopeId) return "Your agent drafted a reply (you asked for it)";
+   const who = !draft.summonAuthorPubkey
+     ? "someone"
+@@ -42,11 +40,11 @@ export function AgentDraftCard({
+   const consent = useDraftConsent(draft.content);
+   const [busy, setBusy] = useState(false);
+ 
+-  const publish = async () => {
++  const publish = async (destination?: "canvas" | "review" | "procedure") => {
+     const out = consent.finalText();
+     if (!out || busy) return;
+     setBusy(true);
+-    await publishDraft(circle.circleId, draft.draftId, out);
++    await publishDraft(circle.circleId, draft.draftId, out, destination);
+     setBusy(false);
+   };
+ 
+@@ -92,7 +90,8 @@ export function AgentDraftCard({
+           onToggle={consent.toggle}
+         />
+       )}
+-      <div className="flex items-center gap-2 justify-end">
++      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
++      <div className="flex flex-wrap items-center gap-2 justify-end">
+         <button
+           type="button"
+           onClick={() => void discard()}
+@@ -111,14 +110,46 @@ export function AgentDraftCard({
+             Edit first
+           </button>
+         )}
+-        <button
+-          type="button"
+-          onClick={() => void publish()}
+-          disabled={!consent.finalText() || busy}
+-          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
+-        >
+-          Publish to circle
+-        </button>
++        {draft.scope?.action !== "match" && (
++          <>
++            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
++              <button
++                disabled={busy || !consent.finalText()}
++                className="text-xs text-circle-you"
++                onClick={() => void publish("review")}
++              >
++                Contribute to card
++              </button>
++            )}
++            {draft.scope && (
++              <button
++                type="button"
++                className="text-xs text-circle-you"
++                disabled={busy || !consent.finalText()}
++                onClick={() => void publish("procedure")}
++              >
++                Share as procedure
++              </button>
++            )}
++            {draft.scope && (
++              <button
++                className="text-xs text-circle-you"
++                disabled={!consent.finalText() || busy}
++                onClick={() => void publish("canvas")}
++              >
++                Share on canvas
++              </button>
++            )}
++            <button
++              type="button"
++              onClick={() => void publish()}
++              disabled={!consent.finalText() || busy}
++              className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
++            >
++              Publish to circle
++            </button>
++          </>
++        )}
+       </div>
+     </div>
+   );
 ```
 
-**File**: `docs/memory/dream-engine.md` (modified, +5/-1)
+**File**: `desktop/renderer/src/components/circles/AssistantTools.test.tsx` (added, +77/-0)
 ```diff
-@@ -107,7 +107,11 @@ cursorless) and (b) enqueues up to 2 "still true?" questions for canonical
- facts unconfirmed for 90+ days (never the same fact twice within 30 days;
- 3 asks max, then the fact transitions to
- `unconfirmed`; a tier ≥ 1 re-confirmation resets the budget for the next
--staleness episode). One selection slot per cycle is reserved for utility
-+staleness episode). Durable facts are skipped entirely: see
-+[Facts that do not expire](/memory/controls#facts-that-do-not-expire). The
-+question reaches the agent in its own "Memory check" prompt section, labelled
-+as an automatic age check, with the fact's key so that your "yes" is recorded
-+through `memory_pin`. One selection slot per cycle is reserved for utility
- lanes round-robin so softmax competition can never starve them.
- 
- The lane's third operation — a near-duplicate merge that consolidated
-```
-
-**File**: `docs/memory/how-the-memory-works.md` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ Every 30 minutes, the system runs a consolidation cycle. This is the brain's jan
- 12. **Prune** stale knowledge graph relationships that haven't been reinforced
- 13. **Detect contradictions** in the knowledge graph and generate questions for the user, and retire old questions
- 14. **Clean up** expired prospective memories
--15. **Decay the canonical ledger**: settled facts that have gone 90 days without confirmation are retired (see [Your memory controls](/memory/controls#what-sticks-and-who-can-undo-it))
-+15. **Decay the canonical ledger**: settled facts that have gone 90 days without confirmation are retired (see [Your memory controls](/memory/controls#what-sticks-and-who-can-undo-it)). Durable facts about who you are (your name, birth details, your family) are exempt and never age out.
- 
- The forget threshold itself isn't static. It scales with the agent's maturity — young agents forget more aggressively (exploring broadly), mature agents become more retentive (protecting personality-defining memories).
- 
-```
-
-**File**: `src/agents/research-findings-block.test.ts` (modified, +30/-1)
-```diff
-@@ -6,7 +6,7 @@
-  */
- import { describe, expect, it, vi } from "vitest";
- 
--let findingsQueue: Array<{ finding: string; sourceUrl: string | null }> = [];
-+let findingsQueue: Array<{ finding: string; sourceUrl: string | null; memoryCheck?: boolean }> = [];
- let briefQueue: Array<{ question: string; answer: string }> = [];
- let managerAvailable = true;
- 
-@@ -53,6 +53,35 @@ describe("resolveResearchFindingsBlock", () => {
-     expect(await resolve({ promptMode: "full" })).toBeUndefined();
-   });
- 
-+  it("labels a memory system age check as that, not as research", async () => {
-+    managerAvailable = true;
-+    findingsQueue = [
-+      { finding: "[infra.host] Still true: The host is h1?", sourceUrl: null, memoryCheck: true },
-+    ];
-+    const block = await resolve({ promptMode: "full" });
-+    expect(block).toContain("## Memory check (automatic, from the memory system)");
-+    expect(block).toContain("- [infra.host] Still true: The host is h1?");
-+    expect(block).toContain("memory_pin");
-+    expect(block).not.toContain("## Research Findings");
-+    expect(block).not.toContain("while you were away");
+@@ -0,0 +1,77 @@
++import { fireEvent, render, screen, waitFor, renderHook } from "@testing-library/react";
++import { beforeEach, expect, it, vi } from "vitest";
++import { PublicEvidence, WeeklyRoutine, DraftFeedback } from "./AssistantTools";
++import { useHistorySearch } from "./useHistorySearch";
++const { request, loadDrafts } = vi.hoisted(() => ({ request: vi.fn(), loadDrafts: vi.fn() }));
++vi.mock("../../stores/gateway-store", () => ({
++  useGatewayStore: { getState: () => ({ request }) },
++}));
++vi.mock("../../stores/circles-store", () => ({
++  useCirclesStore: { getState: () => ({ loadDrafts }) },
++}));
++beforeEach(() => {
++  request.mockReset();
++  loadDrafts.mockReset();
++});
++it("waits for a direct action and sends only the typed public query before loading an excerpt", async () => {
++  const onChange = vi.fn();
++  render(<PublicEvidence circleId="c" sources={[]} onChange={onChange} />);
++  fireEvent.click(screen.getByText(/Add public evidence/));
++  fireEvent.change(screen.getByLabelText("Public query or HTTPS link"), {
++    target: { value: "rail fares" },
 +  });
-+
-+  it("keeps research findings and memory checks in separate sections", async () => {
-+    managerAvailable = true;
-+    findingsQueue = [
-+      { finding: "Looked into X", sourceUrl: null },
-+      { finding: "[infra.host] Still true: The host is h1?", sourceUrl: null, memoryCheck: true },
-+    ];
-+    const block = (await resolve({ promptMode: "full" })) ?? "";
-+    const research = block.indexOf("## Research Findings");
-+    const check = block.indexOf("## Memory check");
-+    expect(research).toBeGreaterThanOrEqual(0);
-+    expect(check).toBeGreaterThan(research);
-+    expect(block.slice(research, check)).toContain("Looked into X");
-+    expect(block.slice(research, check)).not.toContain("Still true");
-+    expect(block.slice(check)).toContain("Still true");
++  expect(request).not.toHaveBeenCalled();
++  request.mockResolvedValueOnce({ results: [{ title: "Fares", url: "https://example.org" }] });
++  fireEvent.click(screen.getByText("Search web"));
++  request.mockResolvedValueOnce({
++    url: "https://example.org",
++    sourceId: "s",
++    excerpt: "Some evidence",
 +  });
-+
-   it("never renders for minimal or none prompt modes (subagents/cron must not consume findings)", async () => {
-     managerAvailable = true;
-     findingsQueue = [{ finding: "f", sourceUrl: null }];
-```
-
-**File**: `src/agents/research-findings-block.ts` (modified, +23/-3)
-```diff
-@@ -115,7 +115,9 @@ export async function resolveResearchFindingsBlock(params: {
-     if (findings.length === 0 && !brief) {
-       return undefined;
-     }
--    const lines = findings.map(
-+    const researched = findings.filter((f) => !f.memoryCheck);
-+    const checks = findings.filter((f) => f.memoryCheck);
-+    const lines = researched.map(
-       (f) => `- ${f.finding}${f.sourceUrl ? ` (source: ${f.sourceUrl})` : ""}`,
-     );
-     const briefLines = brief
-@@ -127,8 +129,26 @@ export async function resolveResearchFindingsBlock(params: {
-           "If relevant, offer this naturally; if not, ignore it silently.",
-         ]
-       : [];
-+    // The memory system's own age check on stored facts. It is labelled as
-+    // what it is: presented as research, the agent voiced it as its own idea
-+    // and could not say where it came from when the owner asked.
-+    const checkLines =
-+      checks.length > 0
-+        ? [
-+            ...(researched.length > 0 || brief ? [""] : []),
-+            "## Memory check (automatic, from the memory system)",
-+            "The memory system flagged the stored facts below because nothing has",
-+            "confirmed them in over 90 days. This is a routine age check, not research",
-+            "and not a sign they are wrong. If it fits the conversation, ask the owner",
-+            "about them in one short sentence and say it is a routine memory check;",
-+            "otherwise skip it. If the owner asks why, say the memory system flagged",
-+            "them by age. When the owner confirms a fact, call memory_pin with that",
-+            "same [key] and value so the confirmation is recorded.",
-+            ...checks.map((f) => `- ${f.finding}`),
-+          ]
-+        : [];
-     const findingLines =
--      findings.length > 0
-+      researched.length > 0
-         ? [
-             "## Research Findings",
-             "While idle, background research looked into open curiosity gaps.",
-@@ -137,7 +157,7 @@ export async function resolveResearchFindingsBlock(params: {
-             ...lines,
-           ]
-         : [];
--    return [...findingLines, ...briefLines].join("\n");
-+    return [...findingLines, ...briefLines, ...checkLines].join("\n");
-   } catch (err) {
-     log.debug(`research findings block unavailable: ${String(err)}`);
-     return undefined;
-```
-
-**File**: `src/memory/canonical-facts.test.ts` (modified, +74/-0)
-```diff
-@@ -11,6 +11,8 @@
- import { DatabaseSync } from "node:sqlite";
- import { beforeEach, describe, expect, it } from "vitest";
- import {
-+  isDurableCanonicalKey,
-+  canonicalPromotionScore as scoreForDurableTest,
-   CANONICAL_RENDER_MAX_CHARS,
-   CanonicalFactsStore,
-   canonicalPromotionScore,
-@@ -1114,3 +1116,75 @@ describe("PLAN-55 Phase 1: scope, evidence_ref, held supersede", () => {
-     expect(isCanonicalFactVisibleInScope("project:acme", "Acme Corp")).toBe(false);
-   });
- });
-+
-+describe("durable facts (who the owner is)", () => {
-+  const DAY = 86_400_000;
-+
-+  it("classifies names, birth details and family as durable, and nothing else", () => {
-+    for (const key of [
-+      "identity.user.name",
-+      "identity.user_name",
-+      "identity.name",
-+      "identity.birthday",
-+      "identity.date_of_birth",
-+      "identity.pronouns",
-+      "relationship.spouse",
-+      "relationship.spouse.name",
-+      "relationship.spouse_name",
-+      "relationship.wife_name",
-+      "relationship.son.name",
-+    ]) {
-+      expect(isDurableCanonicalKey(key), key).toBe(true);
-+    }
-+    for (const key of [
-+      "identity.location",
-+      "identity.work",
-+      "identity.timezone",
-+      "identity.git_author",
-+      "identity.username_format",
-+      "relationship.prospect_partner",
-+      "relationship.boss.name",
-+      "relationship.donna",
-+      "project.name",
-+      "infra.hostname",
-+      "preference.package_manager",
-+    ]) {
-+      expect(isDurableCanonicalKey(key), key).toBe(false);
-+    }
++  fireEvent.click(await screen.findByText(/Load · Fares/));
++  await waitFor(() => expect(onChange).toHaveBeenCalled());
++  expect(request.mock.calls[0]).toEqual([
++    "circles.assistant.search",
++    { circleId: "c", query: "rail fares" },
++  ]);
++  expect(request.mock.calls[1]).toEqual([
++    "circles.assistant.source",
++    { circleId: "c", url: "https://example.org" },
++  ]);
++});
++it("does not schedule on open and can stop an existing weekly routine", async () => {
++  const props = {
++    circleId: "c",
++    routine: { action: "tasks" as const, nextAt: Date.now() + 100000, guidance: "Focus" },
++  };
++  const view = render(<WeeklyRoutine {...props} routine={null} />);
++  expect(request).not.toHaveBeenCalled();
++  fireEvent.click(screen.getByText("Start weekly drafts"));
++  await waitFor(() => expect(loadDrafts).toHaveBeenCalledWith("c"));
++  expect(request).toHaveBeenCalledWith("circles.assistant.routine", {
++    circleId: "c",
++    routine: expect.objectContaining({ action: "catchup" }),
 +  });
-+
-+  it("decayTick never retires a durable fact, however old", () => {
-+    const db = makeDb();
-+    const store = new CanonicalFactsStore(db);
-+    const now = Date.now();
-+    store.pin({ key: "identity.user.name", value: "Ada", source: "promotion", confidence: 0.6 });
-+    store.pin({ key: "relationship.spouse", value: "Sam", source: "promotion", confidence: 0.6 });
-+    store.pin({ key: "identity.location", value: "Lisbon", source: "promotion", confidence: 0.6 });
-+    db.prepare(`UPDATE canonical_facts SET last_confirmed_at = ?`).run(now - 900 * DAY);
-+
-+    expect(store.decayTick(now)).toBe(1);
-+    expect(store.get("identity.user.name")?.status).toBe("active");
-+    expect(store.get("relationship.spouse")?.status).toBe("active");
-+    expect(store.get("identity.location")?.status).toBe("retired");
-+  });
-+
-+  it("a durable fact's promotion score does not fade with age", () => {
-+    const now = Date.now();
-+    const aged = { confidence: 0.9, mentionCount: 1, lastConfirmedAt: now - 900 * DAY };
-+    const fresh = { ...aged, lastConfirmedAt: now };
-+    expect(scoreForDurableTest({ ...aged, key: "identity.user.name" }, now)).toBe(
-+      scoreForDurableTest({ ...fresh, key: "identity.user.name" }, now),
-+    );
-+    expect(scoreForDurableTest({ ...aged, key: "identity.location" }, now)).toBeLessThan(
-+      scoreForDurableTest({ ...fresh, key: "identity.location" }, now) * 0.05,
-+    );
-+  });
-+
-+  it("the owner can still correct a durable fact", () => {
-+    const db = makeDb();
-+    const store = new CanonicalFactsStore(db);
-+    store.pin({ key: "identity.user.name", value: "Ada", source: "owner" });
-+    store.pin({ key: "identity.user.name", value: "Ada L.", source: "owner" });
-+    expect(store.get("identity.user.name")?.value).toBe("Ada L.");
-+  });
++  view.rerender(<WeeklyRoutine {...props} />);
++  fireEvent.click(screen.getByText("Stop weekly drafts"));
++  await waitFor(() =>
++    expect(request).toHaveBeenLastCalledWith("circles.assistant.routine", {
++      circleId: "c",
++      routine: null,
++    }),
++  );
++});
++it("rates a draft without sharing it", async () => {
++  render(<DraftFeedback circleId="c" draftId="draft" />);
++  fireEvent.click(screen.getByText("Off topic"));
++  expect(await screen.findByText("Feedback saved locally")).toBeTruthy();
++  expect(request.mock.calls).toEqual([
++    ["circles.assistant.feedback", { circleId: "c", draftId: "draft", vote: "irrelevant" }],
++  ]);
++});
++it("does not present a legacy gateway's recent window as search results", async () => {
++  request.mockResolvedValue({ messages: [{ content: "unrelated" }] });
++  const { result } = renderHook(() => useHistorySearch("c", "some topic"));
++  await waitFor(() => expect(result.current.status).toContain("Update your gateway"));
++  expect(result.current.rows).toEqual([]);
 +});
 ```
 
-**File**: `src/memory/canonical-facts.ts` (modified, +78/-3)
+**File**: `desktop/renderer/src/components/circles/AssistantTools.tsx` (added, +249/-0)
 ```diff
-@@ -470,22 +470,92 @@ export function normalizeCanonicalKey(raw: string): string | null {
-   return KEY_RX.test(slug) ? slug : null;
- }
- 
-+const DURABLE_IDENTITY_RX =
-+  /(?:^|[._])(?:name|birthday|birthdate|birth_date|date_of_birth|dob|birthplace|birth_place|native_language|pronouns?)$/;
-+const DURABLE_KIN = new Set([
-+  "spouse",
-+  "wife",
-+  "husband",
-+  "mother",
-+  "mom",
-+  "father",
-+  "dad",
-+  "parent",
-+  "parents",
-+  "son",
-+  "daughter",
-+  "child",
-+  "children",
-+  "kid",
-+  "kids",
-+  "brother",
-+  "sister",
-+  "sibling",
-+  "siblings",
-+  "grandmother",
-+  "grandfather",
-+  "grandparent",
-+  "grandparents",
-+  "grandson",
-+  "granddaughter",
-+  "grandchild",
-+  "grandchildren",
-+  "aunt",
-+  "uncle",
-+  "cousin",
-+  "niece",
-+  "nephew",
-+]);
+@@ -0,0 +1,249 @@
++import { useState } from "react";
++import { useCirclesStore } from "../../stores/circles-store";
++import type { AssistantState } from "../../stores/circles-types";
++import { useGatewayStore } from "../../stores/gateway-store";
 +
-+/**
-+ * Durable facts: who the owner is and who their family is. A name, a birth
-+ * date or a spouse does not go out of date because nobody mentioned it for
-+ * three months, so these keys are exempt from every age-based mechanism:
-+ * the hygiene lane never asks "still true?" about them, never marks them
-+ * `unconfirmed`, `decayTick` never retires them, and their promotion score
-+ * does not fade. They are still ordinary facts for writes: the owner stating
-+ * a new value supersedes the old one as usual.
-+ *
-+ * The rule is by key shape, since keys are slugs the model coins:
-+ *  - `identity.*` ending in a name, birth or pronoun token
-+ *    (`identity.user.name`, `identity.user_name`, `identity.birthday`);
-+ *  - `relationship.*` with a family term as a segment
-+ *    (`relationship.spouse`, `relationship.wife_name`, `relationship.son.name`).
-+ * Where someone lives or works, a time zone and non-family relationships can
-+ * change and are deliberately not durable.
-+ */
-+export function isDurableCanonicalKey(key: string): boolean {
-+  const k = key.toLowerCase();
-+  if (k.startsWith("identity.")) {
-+    return DURABLE_IDENTITY_RX.test(k);
-+  }
-+  if (k.startsWith("relationship.")) {
-+    return k
-+      .slice("relationship.".length)
-+      .split(/[._]/)
-+      .some((segment) => DURABLE_KIN.has(segment));
-+  }
-+  return false;
++const button = "rounded border px-2 py-1 hover:bg-muted disabled:opacity-50";
++const field = "rounded bg-background border p-1.5 min-w-0";
++function nextDay() {
++  const d = new Date(Date.now() + 86400000);
++  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 +}
-+
- /**
-  * Promotion score for cap-eviction ordering and render ordering. Deterministic
-  * given (fact, now): confidence, dampened by staleness (half-life ~180 days
-  * since last confirmation), lifted logarithmically by repeated confirmation.
-  * User-pinned facts enter at high confidence so they naturally outrank
-- * background promotions, but nothing is exempt — a fact the user has not
-- * confirmed in a year SHOULD lose its slot to one confirmed daily.
-+ * background promotions. A fact the user has not confirmed in a year SHOULD
-+ * lose its slot to one confirmed daily; the one exemption is a durable key
-+ * (see isDurableCanonicalKey), whose score does not fade with age.
-  */
- export function canonicalPromotionScore(
-   fact: Pick<CanonicalFact, "confidence" | "mentionCount" | "lastConfirmedAt"> & {
-     corroborationCount?: number;
-+    key?: string;
-   },
-   now: number,
- ): number {
-   const days = Math.max(0, (now - fact.lastConfirmedAt) / 86_400_000);
--  const recency = Math.exp(-days / 180);
-+  const recency = fact.key && isDurableCanonicalKey(fact.key) ? 1 : Math.exp(-days / 180);
-   const frequency = 1 + Math.log1p(Math.min(fact.mentionCount, 1000)) / 4;
-   // PLAN-34 Phase 2b: tier-0 corroboration contributes a HARD-CAPPED bonus
-   // (max +5%) — background agreement can nudge render ordering but can
-@@ -1407,6 +1477,7 @@ export class CanonicalFactsStore {
-    * confirmation. Purely derived from (confidence, mentionCount,
-    * lastConfirmedAt), so it is idempotent and independent of how often the
-    * maintenance loop runs; every STRENGTHEN resets the staleness clock. An
-+   * Durable keys (isDurableCanonicalKey) are never retired here. An
-    * unconfirmed dream promotion (0.6) retires after ~6 months; a deliberate
-    * pin (0.95) holds ~9 months; anything confirmed even a few times holds far
-    * longer. Retired facts stay queryable — nothing is deleted.
-@@ -1416,6 +1487,10 @@ export class CanonicalFactsStore {
-     const SCORE_FLOOR = 0.25;
-     let retired = 0;
-     for (const fact of this.listActive({ now })) {
-+      // Who the owner is does not expire for lack of mention.
-+      if (isDurableCanonicalKey(fact.key)) {
-+        continue;
++export function WeeklyRoutine({
++  circleId,
++  routine,
++}: {
++  circleId: string;
++  routine: AssistantState["routine"];
++}) {
++  const [date, setDate] = useState(nextDay);
++  const [action, setAction] = useState("catchup");
++  const [guidance, setGuidance] = useState("");
++  const [busy, setBusy] = useState(false);
++  const [error, setError] = useState("");
++  const update = async () => {
++    setBusy(true);
++    setError("");
++    try {
++      await useGatewayStore.getState().request("circles.assistant.routine", {
++        circleId,
++        routine: routine ? null : { action, guidance, nextAt: new Date(date).getTime() },
++      });
++      await useCirclesStore.getState().loadDrafts(circleId);
++      setGuidance("");
++    } catch {
++      setError(
++        routine
++          ? "Could not stop the routine. Try again."
++          : "Could not schedule. Choose a time within the next seven days and check your gateway.",
++      );
++    } finally {
++      setBusy(false);
++    }
++  };
++  return (
++    <details className="text-xs space-y-2 rounded border p-2">
++      <summary className="cursor-pointer font-medium">
++        {routine
++          ? "Weekly " +
++            { catchup: "summary", tasks: "task list", brief: "brief" }[routine.action] +
++            " · " +
++            new Date(routine.nextAt).toLocaleString()
++          : "Schedule a weekly private draft"}
++      </summary>
++      <p>
++        Every seven days, send up to 30 messages from the past week and these instructions to your
++        model. Quiet weeks are skipped. Only you see the result until you share it.
++      </p>
++      {routine ? (
++        <p className="whitespace-pre-wrap">{routine.guidance}</p>
++      ) : (
++        <>
++          <div className="flex gap-2 flex-wrap">
++            <select
++              aria-label="Weekly action"
++              className={field}
++              value={action}
++              onChange={(e) => setAction(e.target.value)}
++            >
++              <option value="catchup">Summary</option>
++              <option value="tasks">Task list</option>
++              <option value="brief">Brief</option>
++            </select>
++            <input
++              aria-label="First run within seven days"
++              className={field}
++              type="datetime-local"
++              value={date}
++              onChange={(e) => setDate(e.target.value)}
++            />
++          </div>
++          <input
++            className={field + " w-full"}
++            aria-label="Weekly instructions"
++            placeholder="Optional focus for each draft"
++            value={guidance}
++            onChange={(e) => setGuidance(e.target.value)}
++            maxLength={1000}
++          />
++        </>
++      )}
++      <button type="button" className={button} disabled={busy} onClick={() => void update()}>
++        {routine ? "Stop weekly drafts" : "Start weekly drafts"}
++      </button>
++      {error && <p role="alert">{error}</p>}
++    </details>
++  );
++}
++type Hit = { url: string; title: string };
++export type Source = { url: string; sourceId: string; excerpt: string };
++export function PublicEvidence({
++  circleId,
++  sources,
++  onChange,
++}: {
++  circleId: string;
++  sources: Source[];
++  onChange: (s: Source[]) => void;
++}) {
++  const [query, setQuery] = useState("");
++  const [hits, setHits] = useState<Hit[]>([]);
++  const [busy, setBusy] = useState(false);
++  const [error, setError] = useState("");
++  async function request(url?: string) {
++    if (busy) return;
++    setBusy(true);
++    setError("");
++    try {
++      const client = useGatewayStore.getState();
++      if (url) {
++        const source = await client.request<Source>("circles.assistant.source", { circleId, url });
++        if (!sources.some((s) => s.url === source.url)) onChange([...sources, source]);
++        if (query.trim() === url) setQuery("");
++      } else {
++        const { results } = await client.request<{ results: Hit[] }>("circles.assistant.search", {
++          circleId,
++          query,
++        });
++        setHits(results);
++        if (!results.length)
++          setError("No results. Try a different search or paste a public HTTPS page.");
 +      }
-       const staleDays = (now - fact.lastConfirmedAt) / 86_400_000;
-       if (staleDays < STALE_DAYS) {
-         continue;
++    } catch {
++      setError(
++        url
++          ? "Could not read this page. Check the link and web fetch settings."
++          : "Check your search provider or enter a public HTTPS link instead.",
++      );
++    } finally {
++      setBusy(
 ```
 
-**File**: `src/memory/dream-modes/hygiene.test.ts` (modified, +56/-0)
+**File**: `desktop/renderer/src/components/circles/CanvasActivity.tsx` (modified, +3/-1)
 ```diff
-@@ -121,6 +121,62 @@ describe("runHygiene canonical staleness", () => {
-     expect(fact.last_staleness_ask_at).toBe(NOW);
-   });
+@@ -76,7 +76,9 @@ export function CanvasLiveStrip({
+   const part = sandbox?.participation ?? null;
+   const paused = Boolean(part?.pausedAt);
+   const budgetPaused = paused && /budget/.test(part?.pauseReason ?? "");
+-  const sessions = sandbox?.sessions ?? [];
++  const sessions = (sandbox?.sessions ?? []).filter((s) =>
++    cards?.some((c) => c.cardType === "negotiation" && c.cardId === s.cardId),
++  );
  
-+  it("leads the question with the fact key so a yes can be recorded against it", async () => {
-+    insertFact("cf1", NOW - 100 * DAY);
-+    await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
-+    const q = db.prepare(`SELECT finding FROM research_findings`).get() as { finding: string };
-+    expect(q.finding).toBe("[key-cf1] Still true: Statement for cf1?");
-+  });
+   const proposals = (drafts ?? []).filter((d) => d.kind === "sandbox" && d.targetCardId);
+   const thinkingIds = (sandbox?.thinkingCardIds ?? []).filter(
+```
+
+**File**: `desktop/renderer/src/components/circles/CircleCanvas.tsx` (modified, +67/-32)
+```diff
+@@ -18,15 +18,21 @@ import {
+   DropdownMenuTrigger,
+ } from "../ui/dropdown-menu";
+ import { CardLiveLayer } from "./CardLiveLayer";
++import { CircleHistoryStatus } from "./CircleHistoryStatus";
++import { CircleMarkdown } from "./CircleMarkdown";
++import { EditCircleNoteDialog } from "./EditCircleNoteDialog";
+ import { MermaidDiagram } from "./MermaidDiagram";
+ import { StudyGuideCard } from "./StudyGuideCard";
++import { WorkCardActions, Poll, WorkComposer } from "./WorkCards";
++import { TaskSummary } from "./WorkCards";
+ 
+ // PLAN-36 Phase C: the group canvas — a board of typed cards folded from the
+ // circle event log (canvas.* events). C1 shipped the shared note; C2 adds the
+ // Decision Card (a constraint-aware poll whose votes are per-member slices);
+ // C3 the study-guide Co-Canvas (sections that assemble from per-member
+ // contribution slices — the §2.5 beachhead). Card content is peer content:
+-// injection-scanned on receipt, rendered as escaped text (never HTML).
++// injection-scanned on receipt; notes use restricted Markdown without raw HTML
++// or image loads, just like messages.
+ 
+ type Mode = "note" | "decision" | "study" | "diagram" | null;
+ 
+@@ -62,7 +68,11 @@ export function CircleCanvas({
+   const putDecision = useCirclesStore((s) => s.putDecision);
+   const putStudyGuide = useCirclesStore((s) => s.putStudyGuide);
+   const setCanvasParticipation = useCirclesStore((s) => s.setCanvasParticipation);
++  const proactive = useCirclesStore(
++    (s) => s.assistantByCircle[circle.circleId]?.mode === "proactive",
++  );
+   const [mode, setMode] = useState<Mode>(null);
++  const [editingId, setEditingId] = useState<string | null>(null);
+   const [saving, setSaving] = useState(false);
+   // Note composer
+   const [title, setTitle] = useState("");
+@@ -148,15 +158,16 @@ export function CircleCanvas({
+   };
+ 
+   const list = cards ?? [];
++  const editingCard = list.find((card) => card.cardId === editingId);
+ 
+   return (
+     <div className="flex-1 flex flex-col min-h-0">
+-      <div className="flex items-center justify-between px-3 py-2 border-b">
++      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b">
+         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+           Shared canvas
+         </span>
+         {mode === null && circle.status === "active" && (
+-          <div className="flex items-center gap-2">
++          <div className="flex flex-wrap items-center gap-2">
+             <button
+               type="button"
+               onClick={() => setMode("note")}
+@@ -189,10 +200,14 @@ export function CircleCanvas({
+         )}
+       </div>
+ 
+-      {/* The ONE consent control for the whole canvas: does my agent work
+-          here. Not a per-card act, not a mode — a standing choice, stated in
+-          plain words. */}
++      <CircleHistoryStatus
++        key={circle.circleId}
++        circleId={circle.circleId}
++        active={circle.status === "active"}
++      />
 +
-+  it("never asks about, and never unconfirms, a durable fact", async () => {
-+    insertFact("name", NOW - 400 * DAY, 3);
-+    insertFact("spouse", NOW - 300 * DAY);
-+    db.prepare(`UPDATE canonical_facts SET key = 'identity.user.name' WHERE id = 'name'`).run();
-+    db.prepare(
-+      `UPDATE canonical_facts SET key = 'relationship.spouse.name' WHERE id = 'spouse'`,
-+    ).run();
-+    // Older durable facts must not use up the per-cycle ask budget.
-+    insertFact("a", NOW - 120 * DAY);
-+    insertFact("b", NOW - 110 * DAY);
-+    const result = await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
-+    expect(result.staleAsks).toBe(2);
-+    expect(result.factsMarkedUnconfirmed).toBe(0);
-+    const asked = (
-+      db.prepare(`SELECT target_id FROM research_findings ORDER BY target_id`).all() as Array<{
-+        target_id: string;
-+      }>
-+    ).map((r) => r.target_id);
-+    expect(asked).toEqual(["canonical:a", "canonical:b"]);
-+    const durable = db
-+      .prepare(
-+        `SELECT status, staleness_asked_count c, last_staleness_ask_at a
-+           FROM canonical_facts WHERE id IN ('name','spouse') ORDER BY id`,
-+      )
-+      .all() as Array<{ status: string; c: number; a: number | null }>;
-+    expect(durable).toEqual([
-+      { status: "active", c: 3, a: null },
-+      { status: "active", c: 0, a: null },
-+    ]);
-+  });
+       {circle.status === "active" &&
++        (proactive || sandbox?.participation?.mode === "propose") &&
+         (() => {
+           // Phase C honesty: when agent generation is disabled on this node
+           // (circles.sandbox.enabled=false), ticking the box would be a
+@@ -224,15 +239,14 @@ export function CircleCanvas({
+               <span>
+                 {generationOff ? (
+                   <>
+-                    Agent generation is off on this node{" "}
+-                    <span className="font-mono">(circles.sandbox.enabled)</span> —{" "}
++                    Canvas assistance is off.{" "}
+                     {consented
+-                      ? "your standing consent remains; untick to withdraw it before generation returns."
+-                      : "the canvas stays human-only."}
++                      ? "Your previous approval remains; uncheck to withdraw it before assistance returns."
++                      : "You can still edit and share cards."}
+                   </>
+                 ) : (
+                   <>
+-                    My agent works on this canvas
++                    Suggest contributions on negotiation cards
+                     {sandbox?.participation?.mode === "propose" && (
+                       <span className="text-muted-foreground">
+                         {" "}
+@@ -254,6 +268,7 @@ export function CircleCanvas({
+         })()}
+ 
+       <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
++        {mode === null && circle.status === "active" && <WorkComposer circle={circle} />}
+         {mode === "note" && (
+           <div className="rounded-lg border bg-card p-2.5 space-y-2">
+             <input
+@@ -383,25 +398,25 @@ export function CircleCanvas({
+ 
+         {list.length === 0 && mode === null && (
+           <div className="text-center text-sm text-muted-foreground px-4 py-10">
+-            Nothing on the canvas yet. Add a note, a decision to settle, or a study guide — every
+-            card is a live
+```
+
+**File**: `desktop/renderer/src/components/circles/CircleChat.tsx` (modified, +309/-230)
+```diff
+@@ -1,5 +1,5 @@
+-import { Bell, Pin, Reply, Send, Sparkles, X } from "lucide-react";
+-import { useEffect, useState } from "react";
++import { Pin, Reply, Send, Sparkles, X, Search, BellOff, Bell } from "lucide-react";
++import { useEffect, useState, useRef } from "react";
+ import { unwrapForDisplay } from "../../lib/external-content-display";
+ import { cn } from "../../lib/utils";
+ import {
+@@ -8,23 +8,20 @@ import {
+   type Circle,
+   type CircleMessage,
+ } from "../../stores/circles-store";
+-import { AgentDraftCard } from "./AgentDraftCard";
+-import { CanvasLiveStrip } from "./CanvasActivity";
+ import { circleIdentity } from "./circle-identity";
+ import { CircleMessageList } from "./CircleMessageList";
+-import { DraftingBanner } from "./DraftingBanner";
+ import { FrozenCircleBanner } from "./FrozenCircleBanner";
+ import { InviteTrustPrompt, type InvitePreview } from "./InviteTrustPrompt";
+-import { PendingOutboundCard } from "./PendingOutboundCard";
++import { PrivateAssistant } from "./PrivateAssistant";
+ import { SkillCatalog } from "./SkillCatalog";
++import { useHistorySearch } from "./useHistorySearch";
++import { DueTasks } from "./WorkCards";
+ 
+ // PLAN-36 Phase A: the center chat pane — header, conversation stream, composer.
+ // A3 adds reply-to (a compact quote banner + the parent's envelope id on send).
+-// Phase B: @agent in a message summons the reader's OWN agent, whose draft
+-// appears above the composer as a private consent card (AgentDraftCard).
+-
+ interface Props {
+   circle: Circle;
++  visible?: boolean;
+   selfPubkey: string | undefined;
+ }
+ 
+@@ -40,7 +37,23 @@ function replyLabel(
+   return m.agentAuthored ? (isSelf ? "Your agent" : `${owner}'s agent`) : owner;
+ }
+ 
+-export function CircleChat({ circle, selfPubkey }: Props) {
++function mergeThread(root: string, history: CircleMessage[], recent: CircleMessage[]) {
++  const all = new Map([...history, ...recent].map((m) => [m.messageId, m]));
++  const ids = new Set([
++    root,
++    ...history.map((m) => m.envelopeId).filter((id): id is string => !!id),
++  ]);
++  return [...all.values()]
++    .sort((a, b) => a.createdAt - b.createdAt || a.messageId.localeCompare(b.messageId))
++    .filter((m) => {
++      if (!m.envelopeId || (!ids.has(m.envelopeId) && !(m.replyTo && ids.has(m.replyTo))))
++        return false;
++      ids.add(m.envelopeId);
++      return true;
++    });
++}
++export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props) {
++  const section = useRef<HTMLElement>(null);
+   const messages = useCirclesStore((s) => s.messagesByCircle[circle.circleId]);
+   const annotations = useCirclesStore((s) => s.annotationsByCircle[circle.circleId]);
+   const readFrontier = useCirclesStore((s) => s.readFrontierByCircle[circle.circleId]);
+@@ -54,11 +67,69 @@ export function CircleChat({ circle, selfPubkey }: Props) {
+   const removeMember = useCirclesStore((s) => s.removeMember);
+   const deleteMessage = useCirclesStore((s) => s.deleteMessage);
+   const putCard = useCirclesStore((s) => s.putCard);
+-  const requestChatDraft = useCirclesStore((s) => s.requestChatDraft);
+-  const setAgentDrafts = useCirclesStore((s) => s.setAgentDrafts);
+-  const steerAgent = useCirclesStore((s) => s.steerAgent);
+-  const setNotice = useCirclesStore((s) => s.setNotice);
+-  const sandbox = useCirclesStore((s) => s.sandboxByCircle[circle.circleId]);
++  const assistantTarget = useCirclesStore((s) => s.assistantTarget);
++  const [assistant, setAssistant] = useState(false);
++  const [selection, setSelection] = useState<CircleMessage | null>(null);
++  const [query, setQuery] = useState("");
++  const [searching, setSearching] = useState(false);
++  const [threadId, setThreadId] = useState<string | null>(null);
++  const [atBottom, setAtBottom] = useState(true);
++  const markRead = useCirclesStore((s) => s.markRead);
++  const loadMessages = useCirclesStore((s) => s.loadMessages);
++  const waitingForReceipt = messages?.some(
++    (m) =>
++      m.deliveryStatus === "queued" ||
++      m.deliveryStatus === "pending" ||
++      m.recipients?.some((r) => r.state === "queued"),
++  );
++  useEffect(() => {
++    if (!waitingForReceipt) return;
++    const timer = setInterval(() => {
++      if (document.visibilityState === "visible" && section.current?.getClientRects().length)
++        void loadMessages(circle.circleId);
++    }, 15000);
++    return () => clearInterval(timer);
++  }, [circle.circleId, waitingForReceipt, loadMessages]);
++  const followedKey = "circles.follow." + circle.circleId;
++  const [followed, setFollowed] = useState<string[]>(() =>
++    (localStorage.getItem(followedKey) ?? "").split(",").filter(Boolean),
++  );
++  const [promote, setPromote] = useState<{ title: string; text: string } | null>(null);
++  const history = useHistorySearch(circle.circleId, query, threadId);
++  const visible = history.rows;
++  const thread = threadId ? mergeThread(threadId, visible, messages ?? []) : undefined;
++  useEffect(() => {
++    if (assistantTarget?.circleId === circle.
+```
+
+**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.test.tsx` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++import { act, render, screen, waitFor } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { beforeEach, expect, it, vi } from "vitest";
++import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
++import { CircleHistoryStatus } from "./CircleHistoryStatus";
 +
-+  it("restores a durable fact an earlier version marked unconfirmed", async () => {
-+    insertFact("name", NOW - 400 * DAY, 3);
-+    insertFact("other", NOW - 400 * DAY, 3);
-+    db.prepare(
-+      `UPDATE canonical_facts SET key = 'identity.user.name', status = 'unconfirmed' WHERE id = 'name'`,
-+    ).run();
-+    db.prepare(`UPDATE canonical_facts SET status = 'unconfirmed' WHERE id = 'other'`).run();
-+    const result = await runHygiene({ db, ops: opsWith(), cycleId: "c1", now: NOW });
-+    expect(result.durableFactsRestored).toBe(1);
-+    const rows = db
-+      .prepare(`SELECT id, status, staleness_asked_count c FROM canonical_facts ORDER BY id`)
-+      .all() as Array<{ id: string; status: string; c: number }>;
-+    expect(rows).toEqual([
-+      { id: "name", status: "active", c: 0 },
-+      { id: "other", status: "unconfirmed", c: 3 },
-+    ]);
++const request = vi.fn();
++const gateway = { client: {}, request };
++vi.mock("../../stores/gateway-store", () => ({
++  useGatewayStore: Object.assign((selector: (s: unknown) => unknown) => selector(gateway), {
++    getState: () => gateway,
++  }),
++}));
++const realRetry = useCirclesStore.getState().retryCanvasHistory;
++const retry = vi.fn();
++const waiting: CanvasHistoryStatus = {
++  state: "waiting",
++  reason: "unreachable",
++  applied: 32,
++  updatedAt: 1,
++};
++beforeEach(() => {
++  vi.resetAllMocks();
++  gateway.client = {};
++  useCirclesStore.setState({
++    canvasHistoryByCircle: { c: waiting },
++    retryCanvasHistory: retry,
++    cardsByCircle: {},
 +  });
++});
 +
-   it("never re-asks within the re-ask window", async () => {
-     insertFact("cf1", NOW - 100 * DAY);
-     db.prepare(`UPDATE canonical_facts SET last_staleness_ask_at = ? WHERE id='cf1'`).run(
++it("shows waiting and verified progress without declaring the canvas complete", () => {
++  render(<CircleHistoryStatus circleId="c" active />);
++  expect(screen.getByRole("status").textContent).toContain("Waiting for a connection");
++  expect(screen.getByText("32 earlier changes loaded.")).toBeTruthy();
++  expect(screen.queryByText(/complete/i)).toBeNull();
++});
++
++it("keeps failures visible and lets the user retry", async () => {
++  retry.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
++  render(<CircleHistoryStatus circleId="c" active />);
++  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
++  expect((await screen.findByRole("alert")).textContent).toContain("Your existing canvas is kept");
++  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
++  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
++  expect(retry.mock.calls).toEqual([["c"], ["c"]]);
++});
++
++it("does not carry a late failure into a different Circle", async () => {
++  let settle!: (value: boolean) => void;
++  retry.mockReturnValue(
++    new Promise<boolean>((resolve) => {
++      settle = resolve;
++    }),
++  );
++  const view = render(<CircleHistoryStatus circleId="c" active />);
++  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
++  act(() =>
++    useCirclesStore.setState({
++      canvasHistoryByCircle: { c: waiting, next: { ...waiting, state: "checked", reason: null } },
++    }),
++  );
++  view.rerender(<CircleHistoryStatus circleId="next" active />);
++  await act(async () => {
++    settle(false);
++  });
++  expect(screen.getByRole("status").textContent).toContain("checked");
++  expect(screen.queryByRole("alert")).toBeNull();
++});
++
++it("describes the age limit and hides retry for an archived circle", () => {
++  useCirclesStore.setState({
++    canvasHistoryByCircle: { c: { ...waiting, state: "limited", reason: "expired" } },
++  });
++  render(<CircleHistoryStatus circleId="c" active={false} />);
++  expect(screen.getByRole("status").textContent).toContain("30 days");
++  expect(screen.getByRole("status").textContent).toContain("incomplete");
++  expect(screen.queryByRole("button")).toBeNull();
++});
++
++it("hides the status for older gateways that do not report it", () => {
++  render(<CircleHistoryStatus circleId="unknown" active />);
++  expect(screen.queryByRole("status")).toBeNull();
++});
++
++it("loads recovery state through the real store action and checks the selected circle", async () => {
++  useCirclesStore.setState({ retryCanvasHistory: realRetry });
++  request
++    .mockResolvedValueOnce({ applied: 1 })
++    .mockResolvedValueOnce({ cards: [], history: { ...waiting, state: "checked", reason: null } });
++  expect(await realRetry("c")).toBe(true);
++  expect(request.mock.calls).toEqual([
++    ["circles.sync", { circleId: "c" }],
++    ["circles.canvas.list", { circleId: "c" }],
++  ]);
++  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("checked");
++});
++
++it("ignores a canvas response from a replaced gateway connection", async () => {
++  let settle!: (value: unknown) => void;
++  request.mockReturnValue(
++    new Promise((resolve) => {
++      settle = resolve;
++    }),
++  );
++  const loading = useCirclesStore.getState().loadCards("c");
++  gateway.client = {};
++  settle({ cards: [{ cardId: "old-gateway" }], history: { ...waiting, state: "checked" } });
++  await loading;
++  expect(useCirclesStore.getState().cardsByCircle.c).toBeUndefined();
++  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
++});
++
++it("reports failure when the follow-up canvas read fails after a successful sync request", async () => {
++  request.mockResolvedValueOnce({ applied: 32 }).mockRejectedValueOnce(new Error("disconnected"));
++  expect(await realRetry("c")).toBe(false);
++  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
++});
+```
+
+**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.tsx` (added, +69/-0)
+```diff
+@@ -0,0 +1,69 @@
++import { useEffect, useRef, useState } from "react";
++import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
++import { useGatewayStore } from "../../stores/gateway-store";
++
++function description(status: CanvasHistoryStatus): string {
++  if (status.state === "checked") return "Available canvas history checked.";
++  if (status.state === "pending") return "Loading earlier canvas changes…";
++  if (status.reason === "rate_limited") return "History loading will resume shortly.";
++  if (status.state === "waiting") return "Waiting for a connection to a member. We’ll keep trying.";
++  if (status.reason === "expired")
++    return "Changes more than 30 days old can’t be loaded yet. This canvas may be incomplete.";
++  if (status.reason === "outdated_peer")
++    return "A member needs to update Bitterbot before more history can load.";
++  if (status.reason === "membership")
++    return "Some earlier changes are unavailable with the current membership.";
++  return "Some earlier changes could not be verified. This canvas may be incomplete.";
++}
++
++export function CircleHistoryStatus({ circleId, active }: { circleId: string; active: boolean }) {
++  const status = useCirclesStore((s) => s.canvasHistoryByCircle[circleId]);
++  const retry = useCirclesStore((s) => s.retryCanvasHistory);
++  const client = useGatewayStore((s) => s.client);
++  const epoch = useRef(0);
++  const [busy, setBusy] = useState(false);
++  const [failed, setFailed] = useState(false);
++  useEffect(() => {
++    epoch.current += 1;
++    setBusy(false);
++    setFailed(false);
++    return () => {
++      epoch.current += 1;
++    };
++  }, [circleId, client]);
++  if (!status) return null;
++  const check = async () => {
++    const started = epoch.current;
++    setBusy(true);
++    setFailed(false);
++    const ok = await retry(circleId).catch(() => false);
++    if (started !== epoch.current) return;
++    setBusy(false);
++    setFailed(!ok);
++  };
++  return (
++    <div className="border-b px-3 py-2 text-xs text-muted-foreground space-y-1">
++      <div className="flex items-start justify-between gap-3">
++        <p role="status">{description(status)}</p>
++        {active && (
++          <button
++            type="button"
++            disabled={busy || status.state === "pending"}
++            onClick={() => void check()}
++            className="shrink-0 underline underline-offset-2 disabled:opacity-50"
++          >
++            {busy ? "Checking…" : "Check again"}
++          </button>
++        )}
++      </div>
++      {status.applied > 0 && status.state !== "checked" && (
++        <p>{status.applied} earlier changes loaded.</p>
++      )}
++      {failed && (
++        <p role="alert" className="text-destructive">
++          Couldn’t check history. Your existing canvas is kept. Try again.
++        </p>
++      )}
++    </div>
++  );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
 - **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
 - **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
 - **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
-- **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
 
 ---
 
@@ -2071,42 +2384,71 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. memory): stop asking the owner to confirm durable identity facts
+## X. circles): keep chat human-led and add reviewed collaboration tools
 
 **RULE**:
-When implementing operations in `docs/memory/controls.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/circles/AgentDraftCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3046054`: memory): stop asking the owner to confirm durable identity facts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8bf06509`: circles): keep chat human-led and add reviewed collaboration tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/memory/controls.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/circles/AgentDraftCard.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-### Facts that do not expire
-
-Age-based checks exist because most facts go out of date: a server address, a preference, where you work. Who you are does not. These facts are **durable**:
-
-- under `identity.`, a key ending in a name, a birth detail or pronouns, such as `identity.user.name`, `identity.user_name` or `identity.birthday`;
-- under `relationship.`, a key naming a family member, such as `relationship.spouse`, `relationship.wife_name` or `relationship.son.name`.
-
-A durable fact is never asked about with "still true?", is never marked `unconfirmed`, is never retired by decay, and keeps its place in the ledger however long it goes unmentioned. A durable fact that an earlier version marked `unconfirmed` is restored on the next dream cycle.
-
-Durable does not mean locked. Telling the agent a new value replaces the old one exactly as for any other fact, and you can retire one yourself.
-
-The rule goes by the key's shape, so it has limits. Where you live, where you work, your time zone and non-family relationships can change and are still checked. A fact filed under a key that does not look like the patterns above, for example `relationship.<a person's name>`, is treated as an ordi
+import { DraftFeedback } from "./AssistantTools";
+// Only the visible, approved text can be shared. Model calls may be remote.
+  if (draft.scope) return "Private draft · " + circle.name;
+  const publish = async (destination?: "canvas" | "review" | "procedure") => {
+    await publishDraft(circle.circleId, draft.draftId, out, destination);
+      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
+      <div className="flex flex-wrap items-center gap-2 justify-end">
+        {draft.scope?.action !== "match" && (
+          <>
+            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
+              <button
+                disabled={busy || !consent.finalText()}
+                className="text-xs text-circle-you"
+                onClick={() => void publish("review")}
+              >
+                Contribute to card
+              </button>
+            )}
+            {draft.scope && (
+              <button
+                type="button"
+                className="text-xs text-circle-you"
+                disabled={busy || !consent.finalText()}
+                onClick={() => void publish("procedure")}
+              >
+                Share as pr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
+// agent wrote this on the quarantined tool-less path after someone summoned it;
+// it is visible ONLY to this node's human and reaches the circle exclusively
+// through the Publish tap below (editable first — what the human approves is
+// what ships). Discard means nothing ever left the node.
+  const publish = async () => {
+    await publishDraft(circle.circleId, draft.draftId, out);
+      <div className="flex items-center gap-2 justify-end">
+        <button
+          type="button"
+          onClick={() => void publish()}
+          disabled={!consent.finalText() || busy}
+          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
+        >
+          Publish to circle
+        </button>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3046054` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8bf06509` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
