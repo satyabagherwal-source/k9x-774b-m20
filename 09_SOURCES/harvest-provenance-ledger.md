@@ -19625,3 +19625,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `14b20729` | Multi-dimensional audit evidence | 2026-12-17T01:22:32.137Z |
 | `learn-huggingface-unsloth-qwen3-8-flash-next-gguf` | `https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-17T01:25:41.339Z |
 | `learn-dom-f-91af718a` | `project://nativewind-nativewind` | `90fc768e` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativewind-nativewind-learnings.md` | 2026-12-17T01:26:18.264Z |
+| `learn-huggingface-baidu-ernie-5-5-flash-base` | `https://huggingface.co/baidu/ERNIE-5.5-Flash-Base` | `hf-baidu-e` | Multi-dimensional audit evidence | 2026-12-17T01:36:39.605Z |
+| `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `29cd0708` | Multi-dimensional audit evidence | 2026-12-17T01:36:57.568Z |
+| `learn-dom-f-f0be80af` | `project://bitterbot-ai-bitterbot-desktop` | `29cd0708` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md` | 2026-12-17T01:37:27.988Z |

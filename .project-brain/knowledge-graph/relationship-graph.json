@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T01:26:18.258Z",
+  "updated_at": "2026-12-17T01:37:27.984Z",
   "statistics": {
-    "total_nodes": 1038,
-    "total_edges": 370,
+    "total_nodes": 1039,
+    "total_edges": 371,
     "domain_distribution": {
       "D": 513,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 91,
       "L": 27,
       "G": 1,
-      "F": 64,
+      "F": 65,
       "B": 11,
       "E": 3,
       "I": 21,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 358,
+      "CONSTRAINED_BY_ARCHITECTURE": 359,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -23134,6 +23134,29 @@
       ],
       "created_at": "2026-12-17T01:26:18.258Z",
       "updated_at": "2026-12-17T01:26:18.258Z"
+    },
+    "DOM-F-F0BE80AF": {
+      "id": "DOM-F-F0BE80AF",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "ui): refine chat workflows, project context and responsive operator screens",
+      "summary": "Prevents defects observed in production commit `5fd9914e`: ui): refine chat workflows, project context and responsive operator screens. Unva -> When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary valid",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "29cd0708",
+        "observed_at": "2026-12-17T01:36:56.064Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-17T01:37:27.984Z",
+      "updated_at": "2026-12-17T01:37:27.984Z"
     }
   },
   "edges": [
@@ -26836,6 +26859,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-91AF718A [F] with Domain G",
       "created_at": "2026-12-17T01:26:18.258Z"
+    },
+    {
+      "id": "EDGE-5929B88609E7",
+      "sourceId": "DOM-F-F0BE80AF",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-F0BE80AF [F] with Domain G",
+      "created_at": "2026-12-17T01:37:27.984Z"
     }
   ]
 }

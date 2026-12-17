@@ -19592,3 +19592,6 @@
 | `CYCLE-20261217-K2F7` | `2026-12-17T01:22:32.131Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a679564c...`) |
 | `CYCLE-20261217-O4ES` | `2026-12-17T01:25:41.332Z` | `unsloth/Qwen3.8-Flash-Next-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule null, Rule 14513` | Yes (`b34af212...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T01:26:18.264Z` | `nativewind-nativewind` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-91AF718A` [Domain F] | Yes (`6543d162...`) |
+| `CYCLE-20261217-28C1` | `2026-12-17T01:36:39.601Z` | `baidu/ERNIE-5.5-Flash-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-ernie-5.5-flash-base-learnings.md` | Yes (`f394d23a...`) |
+| `CYCLE-20261217-2M70` | `2026-12-17T01:36:57.564Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14514` | Yes (`443b1640...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T01:37:27.988Z` | `bitterbot-ai-bitterbot-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-F0BE80AF` [Domain F] | Yes (`ccc37a9a...`) |

@@ -2303,10 +2303,10 @@
     "repository": "Bitterbot-AI/bitterbot-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "sourceVersion": "8bf06509",
+    "sourceVersion": "29cd0708",
     "license": "MIT",
-    "contentHash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
-    "lastHarvestedAt": "2026-12-17T00:39:15.062Z",
+    "contentHash": "443b16402c4e017b70d38a1e4d55a4ee18ea5b63a8f3436b6ea3a68c06fc1949",
+    "lastHarvestedAt": "2026-12-17T01:36:57.568Z",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop"
   },
   "adobe-react-spectrum": {
@@ -12085,8 +12085,8 @@
     "sourceUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
     "sourceVersion": "hf-baidu-ernie-5.5-flash-base",
     "license": "Open-Source",
-    "contentHash": "7dfd8556aafba317c285031b790ab0fe3b3f5e46d7d237a7c001cff86e2fb470",
-    "lastHarvestedAt": "2026-12-08T21:46:23.871Z",
+    "contentHash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+    "lastHarvestedAt": "2026-12-17T01:36:39.605Z",
     "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base"
   },
   "github-squad": {

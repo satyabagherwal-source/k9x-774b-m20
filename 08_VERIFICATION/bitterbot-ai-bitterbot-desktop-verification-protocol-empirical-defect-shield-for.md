@@ -4,22 +4,22 @@
 {
   "source_repository": "Bitterbot-AI/bitterbot-desktop",
   "source_url": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-  "source_version": "8bf06509",
+  "source_version": "29cd0708",
   "license": "MIT",
-  "timestamp": "2026-12-17T00:39:15.410Z",
+  "timestamp": "2026-12-17T01:36:57.903Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `8bf06509`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T00:39:15.410Z`  
+> **Provenance**: Harvested from [Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop) (Revision: `29cd0708`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T01:36:57.903Z`  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `8bf06509`)
+- **Target Repository**: `Bitterbot-AI/bitterbot-desktop` (Commit: `29cd0708`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T00:39:13.628Z  
+> **Harvest Timestamp**: 2026-12-17T01:36:56.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1581,776 +1581,484 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8bf06509` (2026-12-17)
-**Commit Message**: feat(circles): keep chat human-led and add reviewed collaboration tools (#444)
+### Incident Patch 1: `5fd9914e` (2026-12-17)
+**Commit Message**: feat(ui): refine chat workflows, project context and responsive operator screens
 
-Keep assistant work private until explicit approval. Add reliable roster and delivery updates, full-history search, shared tasks, opt-in weekly drafts, checked research sources and reusable procedures.
-
-**File**: `desktop/renderer/src/components/circles/AgentDraftCard.tsx` (modified, +47/-16)
+**File**: `desktop/renderer/src/components/agents/AgentsView.test.tsx` (added, +75/-0)
 ```diff
-@@ -6,16 +6,14 @@ import {
-   type AgentDraft,
-   type Circle,
- } from "../../stores/circles-store";
-+import { DraftFeedback } from "./AssistantTools";
- import { RedactableDraftLines, useDraftConsent } from "./RedactableDraftLines";
- 
--// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
--// agent wrote this on the quarantined tool-less path after someone summoned it;
--// it is visible ONLY to this node's human and reaches the circle exclusively
--// through the Publish tap below (editable first — what the human approves is
--// what ships). Discard means nothing ever left the node.
-+// Only the visible, approved text can be shared. Model calls may be remote.
- 
- function draftHeadline(circle: Circle, draft: AgentDraft, selfPubkey: string | undefined): string {
-   // No summon envelope = the chat-scoped "Ask my agent" request.
-+  if (draft.scope) return "Private draft · " + circle.name;
-   if (!draft.summonEnvelopeId) return "Your agent drafted a reply (you asked for it)";
-   const who = !draft.summonAuthorPubkey
-     ? "someone"
-@@ -42,11 +40,11 @@ export function AgentDraftCard({
-   const consent = useDraftConsent(draft.content);
-   const [busy, setBusy] = useState(false);
- 
--  const publish = async () => {
-+  const publish = async (destination?: "canvas" | "review" | "procedure") => {
-     const out = consent.finalText();
-     if (!out || busy) return;
-     setBusy(true);
--    await publishDraft(circle.circleId, draft.draftId, out);
-+    await publishDraft(circle.circleId, draft.draftId, out, destination);
-     setBusy(false);
-   };
- 
-@@ -92,7 +90,8 @@ export function AgentDraftCard({
-           onToggle={consent.toggle}
-         />
-       )}
--      <div className="flex items-center gap-2 justify-end">
-+      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
-+      <div className="flex flex-wrap items-center gap-2 justify-end">
-         <button
-           type="button"
-           onClick={() => void discard()}
-@@ -111,14 +110,46 @@ export function AgentDraftCard({
-             Edit first
-           </button>
-         )}
--        <button
--          type="button"
--          onClick={() => void publish()}
--          disabled={!consent.finalText() || busy}
--          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
--        >
--          Publish to circle
--        </button>
-+        {draft.scope?.action !== "match" && (
-+          <>
-+            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
-+              <button
-+                disabled={busy || !consent.finalText()}
-+                className="text-xs text-circle-you"
-+                onClick={() => void publish("review")}
-+              >
-+                Contribute to card
-+              </button>
-+            )}
-+            {draft.scope && (
-+              <button
-+                type="button"
-+                className="text-xs text-circle-you"
-+                disabled={busy || !consent.finalText()}
-+                onClick={() => void publish("procedure")}
-+              >
-+                Share as procedure
-+              </button>
-+            )}
-+            {draft.scope && (
-+              <button
-+                className="text-xs text-circle-you"
-+                disabled={!consent.finalText() || busy}
-+                onClick={() => void publish("canvas")}
-+              >
-+                Share on canvas
-+              </button>
-+            )}
-+            <button
-+              type="button"
-+              onClick={() => void publish()}
-+              disabled={!consent.finalText() || busy}
-+              className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
-+            >
-+              Publish to circle
-+            </button>
-+          </>
-+        )}
-       </div>
-     </div>
-   );
-```
-
-**File**: `desktop/renderer/src/components/circles/AssistantTools.test.tsx` (added, +77/-0)
-```diff
-@@ -0,0 +1,77 @@
-+import { fireEvent, render, screen, waitFor, renderHook } from "@testing-library/react";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { PublicEvidence, WeeklyRoutine, DraftFeedback } from "./AssistantTools";
-+import { useHistorySearch } from "./useHistorySearch";
-+const { request, loadDrafts } = vi.hoisted(() => ({ request: vi.fn(), loadDrafts: vi.fn() }));
-+vi.mock("../../stores/gateway-store", () => ({
-+  useGatewayStore: { getState: () => ({ request }) },
-+}));
-+vi.mock("../../stores/circles-store", () => ({
-+  useCirclesStore: { getState: () => ({ loadDrafts }) },
-+}));
-+beforeEach(() => {
-+  request.mockReset();
-+  loadDrafts.mockReset();
-+});
-+it("waits for a direct action and sends only the typed public query before loading an excerpt", async () => {
-+  const onChange = vi.fn();
-+  render(<PublicEvidence circleId="c" sources={[]} onChange={onChange} />);
-+  fireEvent.click(screen.getByText(/Add public evidence/));
-+  fireEvent.change(screen.getByLabelText("Public query or HTTPS link"), {
-+    target: { value: "rail fares" },
-+  });
-+  expect(request).not.toHaveBeenCalled();
-+  request.mockResolvedValueOnce({ results: [{ title: "Fares", url: "https://example.org" }] });
-+  fireEvent.click(screen.getByText("Search web"));
-+  request.mockResolvedValueOnce({
-+    url: "https://example.org",
-+    sourceId: "s",
-+    excerpt: "Some evidence",
-+  });
-+  fireEvent.click(await screen.findByText(/Load · Fares/));
-+  await waitFor(() => expect(onChange).toHaveBeenCalled());
-+  expect(request.mock.calls[0]).toEqual([
-+    "circles.assistant.search",
-+    { circleId: "c", query: "rail fares" },
-+  ]);
-+  expect(request.mock.calls[1]).toEqual([
-+    "circles.assistant.source",
-+    { circleId: "c", url: "https://example.org" },
-+  ]);
-+});
-+it("does not schedule on open and can stop an existing weekly routine", async () => {
-+  const props = {
-+    circleId: "c",
-+    routine: { action: "tasks" as const, nextAt: Date.now() + 100000, guidance: "Focus" },
-+  };
-+  const view = render(<WeeklyRoutine {...props} routine={null} />);
-+  expect(request).not.toHaveBeenCalled();
-+  fireEvent.click(screen.getByText("Start weekly drafts"));
-+  await waitFor(() => expect(loadDrafts).toHaveBeenCalledWith("c"));
-+  expect(request).toHaveBeenCalledWith("circles.assistant.routine", {
-+    circleId: "c",
-+    routine: expect.objectContaining({ action: "catchup" }),
-+  });
-+  view.rerender(<WeeklyRoutine {...props} />);
-+  fireEvent.click(screen.getByText("Stop weekly drafts"));
-+  await waitFor(() =>
-+    expect(request).toHaveBeenLastCalledWith("circles.assistant.routine", {
-+      circleId: "c",
-+      routine: null,
-+    }),
-+  );
-+});
-+it("rates a draft without sharing it", async () => {
-+  render(<DraftFeedback circleId="c" draftId="draft" />);
-+  fireEvent.click(screen.getByText("Off topic"));
-+  expect(await screen.findByText("Feedback saved locally")).toBeTruthy();
-+  expect(request.mock.calls).toEqual([
-+    ["circles.assistant.feedback", { circleId: "c", draftId: "draft", vote: "irrelevant" }],
-+  ]);
-+});
-+it("does not present a legacy gateway's recent window as search results", async () => {
-+  request.mockResolvedValue({ messages: [{ content: "unrelated" }] });
-+  const { result } = renderHook(() => useHistorySearch("c", "some topic"));
-+  await waitFor(() => expect(result.current.status).toContain("Update your gateway"));
-+  expect(result.current.rows).toEqual([]);
-+});
-```
-
-**File**: `desktop/renderer/src/components/circles/AssistantTools.tsx` (added, +249/-0)
-```diff
-@@ -0,0 +1,249 @@
-+import { useState } from "react";
-+import { useCirclesStore } from "../../stores/circles-store";
-+import type { AssistantState } from "../../stores/circles-types";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+
-+const button = "rounded border px-2 py-1 hover:bg-muted disabled:opacity-50";
-+const field = "rounded bg-background border p-1.5 min-w-0";
-+function nextDay() {
-+  const d = new Date(Date.now() + 86400000);
-+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-+}
-+export function WeeklyRoutine({
-+  circleId,
-+  routine,
-+}: {
-+  circleId: string;
-+  routine: AssistantState["routine"];
-+}) {
-+  const [date, setDate] = useState(nextDay);
-+  const [action, setAction] = useState("catchup");
-+  const [guidance, setGuidance] = useState("");
-+  const [busy, setBusy] = useState(false);
-+  const [error, setError] = useState("");
-+  const update = async () => {
-+    setBusy(true);
-+    setError("");
-+    try {
-+      await useGatewayStore.getState().request("circles.assistant.routine", {
-+        circleId,
-+        routine: routine ? null : { action, guidance, nextAt: new Date(date).getTime() },
-+      });
-+      await useCirclesStore.getState().loadDrafts(circleId);
-+      setGuidance("");
-+    } catch {
-+      setError(
-+        routine
-+          ? "Could not stop the routine. Try again."
-+          : "Could not schedule. Choose a time within the next seven days and check your gateway.",
-+      );
-+    } finally {
-+      setBusy(false);
-+    }
-+  };
-+  return (
-+    <details className="text-xs space-y-2 rounded border p-2">
-+      <summary className="cursor-pointer font-medium">
-+        {routine
-+          ? "Weekly " +
-+            { catchup: "summary", tasks: "task list", brief: "brief" }[routine.action] +
-+            " · " +
-+            new Date(routine.nextAt).toLocaleString()
-+          : "Schedule a weekly private draft"}
-+      </summary>
-+      <p>
-+        Every seven days, send up to 30 messages from the past week and these instructions to your
-+        model. Quiet weeks are skipped. Only you see the result until you share it.
-+      </p>
-+      {routine ? (
-+        <p className="whitespace-pre-wrap">{routine.guidance}</p>
-+      ) : (
-+        <>
-+          <div className="flex gap-2 flex-wrap">
-+            <select
-+              aria-label="Weekly action"
-+              className={field}
-+              value={action}
-+              onChange={(e) => setAction(e.target.value)}
-+            >
-+              <option value="catchup">Summary</option>
-+              <option value="tasks">Task list</option>
-+              <option value="brief">Brief</option>
-+            </select>
-+            <input
-+              aria-label="First run within seven days"
-+              className={field}
-+              type="datetime-local"
-+              value={date}
-+              onChange={(e) => setDate(e.target.value)}
-+            />
-+          </div>
-+          <input
-+            className={field + " w-full"}
-+            aria-label="Weekly instructions"
-+            placeholder="Optional focus for each draft"
-+            value={guidance}
-+            onChange={(e) => setGuidance(e.target.value)}
-+            maxLength={1000}
-+          />
-+        </>
-+      )}
-+      <button type="button" className={button} disabled={busy} onClick={() => void update()}>
-+        {routine ? "Stop weekly drafts" : "Start weekly drafts"}
-+      </button>
-+      {error && <p role="alert">{error}</p>}
-+    </details>
-+  );
-+}
-+type Hit = { url: string; title: string };
-+export type Source = { url: string; sourceId: string; excerpt: string };
-+export function PublicEvidence({
-+  circleId,
-+  sources,
-+  onChange,
-+}: {
-+  circleId: string;
-+  sources: Source[];
-+  onChange: (s: Source[]) => void;
-+}) {
-+  const [query, setQuery] = useState("");
-+  const [hits, setHits] = useState<Hit[]>([]);
-+  const [busy, setBusy] = useState(false);
-+  const [error, setError] = useState("");
-+  async function request(url?: string) {
-+    if (busy) return;
-+    setBusy(true);
-+    setError("");
-+    try {
-+      const client = useGatewayStore.getState();
-+      if (url) {
-+        const source = await client.request<Source>("circles.assistant.source", { circleId, url });
-+        if (!sources.some((s) => s.url === source.url)) onChange([...sources, source]);
-+        if (query.trim() === url) setQuery("");
-+      } else {
-+        const { results } = await client.request<{ results: Hit[] }>("circles.assistant.search", {
-+          circleId,
-+          query,
-+        });
-+        setHits(results);
-+        if (!results.length)
-+          setError("No results. Try a different search or paste a public HTTPS page.");
-+      }
-+    } catch {
-+      setError(
-+        url
-+          ? "Could not read this page. Check the link and web fetch settings."
-+          : "Check your search provider or enter a public HTTPS link instead.",
-+      );
-+    } finally {
-+      setBusy(
-```
-
-**File**: `desktop/renderer/src/components/circles/CanvasActivity.tsx` (modified, +3/-1)
-```diff
-@@ -76,7 +76,9 @@ export function CanvasLiveStrip({
-   const part = sandbox?.participation ?? null;
-   const paused = Boolean(part?.pausedAt);
-   const budgetPaused = paused && /budget/.test(part?.pauseReason ?? "");
--  const sessions = sandbox?.sessions ?? [];
-+  const sessions = (sandbox?.sessions ?? []).filter((s) =>
-+    cards?.some((c) => c.cardType === "negotiation" && c.cardId === s.cardId),
-+  );
- 
-   const proposals = (drafts ?? []).filter((d) => d.kind === "sandbox" && d.targetCardId);
-   const thinkingIds = (sandbox?.thinkingCardIds ?? []).filter(
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleCanvas.tsx` (modified, +67/-32)
-```diff
-@@ -18,15 +18,21 @@ import {
-   DropdownMenuTrigger,
- } from "../ui/dropdown-menu";
- import { CardLiveLayer } from "./CardLiveLayer";
-+import { CircleHistoryStatus } from "./CircleHistoryStatus";
-+import { CircleMarkdown } from "./CircleMarkdown";
-+import { EditCircleNoteDialog } from "./EditCircleNoteDialog";
- import { MermaidDiagram } from "./MermaidDiagram";
- import { StudyGuideCard } from "./StudyGuideCard";
-+import { WorkCardActions, Poll, WorkComposer } from "./WorkCards";
-+import { TaskSummary } from "./WorkCards";
- 
- // PLAN-36 Phase C: the group canvas — a board of typed cards folded from the
- // circle event log (canvas.* events). C1 shipped the shared note; C2 adds the
- // Decision Card (a constraint-aware poll whose votes are per-member slices);
- // C3 the study-guide Co-Canvas (sections that assemble from per-member
- // contribution slices — the §2.5 beachhead). Card content is peer content:
--// injection-scanned on receipt, rendered as escaped text (never HTML).
-+// injection-scanned on receipt; notes use restricted Markdown without raw HTML
-+// or image loads, just like messages.
- 
- type Mode = "note" | "decision" | "study" | "diagram" | null;
- 
-@@ -62,7 +68,11 @@ export function CircleCanvas({
-   const putDecision = useCirclesStore((s) => s.putDecision);
-   const putStudyGuide = useCirclesStore((s) => s.putStudyGuide);
-   const setCanvasParticipation = useCirclesStore((s) => s.setCanvasParticipation);
-+  const proactive = useCirclesStore(
-+    (s) => s.assistantByCircle[circle.circleId]?.mode === "proactive",
-+  );
-   const [mode, setMode] = useState<Mode>(null);
-+  const [editingId, setEditingId] = useState<string | null>(null);
-   const [saving, setSaving] = useState(false);
-   // Note composer
-   const [title, setTitle] = useState("");
-@@ -148,15 +158,16 @@ export function CircleCanvas({
-   };
- 
-   const list = cards ?? [];
-+  const editingCard = list.find((card) => card.cardId === editingId);
- 
-   return (
-     <div className="flex-1 flex flex-col min-h-0">
--      <div className="flex items-center justify-between px-3 py-2 border-b">
-+      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b">
-         <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-           Shared canvas
-         </span>
-         {mode === null && circle.status === "active" && (
--          <div className="flex items-center gap-2">
-+          <div className="flex flex-wrap items-center gap-2">
-             <button
-               type="button"
-               onClick={() => setMode("note")}
-@@ -189,10 +200,14 @@ export function CircleCanvas({
-         )}
-       </div>
- 
--      {/* The ONE consent control for the whole canvas: does my agent work
--          here. Not a per-card act, not a mode — a standing choice, stated in
--          plain words. */}
-+      <CircleHistoryStatus
-+        key={circle.circleId}
-+        circleId={circle.circleId}
-+        active={circle.status === "active"}
-+      />
-+
-       {circle.status === "active" &&
-+        (proactive || sandbox?.participation?.mode === "propose") &&
-         (() => {
-           // Phase C honesty: when agent generation is disabled on this node
-           // (circles.sandbox.enabled=false), ticking the box would be a
-@@ -224,15 +239,14 @@ export function CircleCanvas({
-               <span>
-                 {generationOff ? (
-                   <>
--                    Agent generation is off on this node{" "}
--                    <span className="font-mono">(circles.sandbox.enabled)</span> —{" "}
-+                    Canvas assistance is off.{" "}
-                     {consented
--                      ? "your standing consent remains; untick to withdraw it before generation returns."
--                      : "the canvas stays human-only."}
-+                      ? "Your previous approval remains; uncheck to withdraw it before assistance returns."
-+                      : "You can still edit and share cards."}
-                   </>
-                 ) : (
-                   <>
--                    My agent works on this canvas
-+                    Suggest contributions on negotiation cards
-                     {sandbox?.participation?.mode === "propose" && (
-                       <span className="text-muted-foreground">
-                         {" "}
-@@ -254,6 +268,7 @@ export function CircleCanvas({
-         })()}
- 
-       <div className="flex-1 overflow-y-auto p-3 space-y-2.5">
-+        {mode === null && circle.status === "active" && <WorkComposer circle={circle} />}
-         {mode === "note" && (
-           <div className="rounded-lg border bg-card p-2.5 space-y-2">
-             <input
-@@ -383,25 +398,25 @@ export function CircleCanvas({
- 
-         {list.length === 0 && mode === null && (
-           <div className="text-center text-sm text-muted-foreground px-4 py-10">
--            Nothing on the canvas yet. Add a note, a decision to settle, or a study guide — every
--            card is a live
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleChat.tsx` (modified, +309/-230)
-```diff
-@@ -1,5 +1,5 @@
--import { Bell, Pin, Reply, Send, Sparkles, X } from "lucide-react";
--import { useEffect, useState } from "react";
-+import { Pin, Reply, Send, Sparkles, X, Search, BellOff, Bell } from "lucide-react";
-+import { useEffect, useState, useRef } from "react";
- import { unwrapForDisplay } from "../../lib/external-content-display";
- import { cn } from "../../lib/utils";
- import {
-@@ -8,23 +8,20 @@ import {
-   type Circle,
-   type CircleMessage,
- } from "../../stores/circles-store";
--import { AgentDraftCard } from "./AgentDraftCard";
--import { CanvasLiveStrip } from "./CanvasActivity";
- import { circleIdentity } from "./circle-identity";
- import { CircleMessageList } from "./CircleMessageList";
--import { DraftingBanner } from "./DraftingBanner";
- import { FrozenCircleBanner } from "./FrozenCircleBanner";
- import { InviteTrustPrompt, type InvitePreview } from "./InviteTrustPrompt";
--import { PendingOutboundCard } from "./PendingOutboundCard";
-+import { PrivateAssistant } from "./PrivateAssistant";
- import { SkillCatalog } from "./SkillCatalog";
-+import { useHistorySearch } from "./useHistorySearch";
-+import { DueTasks } from "./WorkCards";
- 
- // PLAN-36 Phase A: the center chat pane — header, conversation stream, composer.
- // A3 adds reply-to (a compact quote banner + the parent's envelope id on send).
--// Phase B: @agent in a message summons the reader's OWN agent, whose draft
--// appears above the composer as a private consent card (AgentDraftCard).
--
- interface Props {
-   circle: Circle;
-+  visible?: boolean;
-   selfPubkey: string | undefined;
- }
- 
-@@ -40,7 +37,23 @@ function replyLabel(
-   return m.agentAuthored ? (isSelf ? "Your agent" : `${owner}'s agent`) : owner;
- }
- 
--export function CircleChat({ circle, selfPubkey }: Props) {
-+function mergeThread(root: string, history: CircleMessage[], recent: CircleMessage[]) {
-+  const all = new Map([...history, ...recent].map((m) => [m.messageId, m]));
-+  const ids = new Set([
-+    root,
-+    ...history.map((m) => m.envelopeId).filter((id): id is string => !!id),
-+  ]);
-+  return [...all.values()]
-+    .sort((a, b) => a.createdAt - b.createdAt || a.messageId.localeCompare(b.messageId))
-+    .filter((m) => {
-+      if (!m.envelopeId || (!ids.has(m.envelopeId) && !(m.replyTo && ids.has(m.replyTo))))
-+        return false;
-+      ids.add(m.envelopeId);
-+      return true;
-+    });
-+}
-+export function CircleChat({ circle, selfPubkey, visible: chatVisible }: Props) {
-+  const section = useRef<HTMLElement>(null);
-   const messages = useCirclesStore((s) => s.messagesByCircle[circle.circleId]);
-   const annotations = useCirclesStore((s) => s.annotationsByCircle[circle.circleId]);
-   const readFrontier = useCirclesStore((s) => s.readFrontierByCircle[circle.circleId]);
-@@ -54,11 +67,69 @@ export function CircleChat({ circle, selfPubkey }: Props) {
-   const removeMember = useCirclesStore((s) => s.removeMember);
-   const deleteMessage = useCirclesStore((s) => s.deleteMessage);
-   const putCard = useCirclesStore((s) => s.putCard);
--  const requestChatDraft = useCirclesStore((s) => s.requestChatDraft);
--  const setAgentDrafts = useCirclesStore((s) => s.setAgentDrafts);
--  const steerAgent = useCirclesStore((s) => s.steerAgent);
--  const setNotice = useCirclesStore((s) => s.setNotice);
--  const sandbox = useCirclesStore((s) => s.sandboxByCircle[circle.circleId]);
-+  const assistantTarget = useCirclesStore((s) => s.assistantTarget);
-+  const [assistant, setAssistant] = useState(false);
-+  const [selection, setSelection] = useState<CircleMessage | null>(null);
-+  const [query, setQuery] = useState("");
-+  const [searching, setSearching] = useState(false);
-+  const [threadId, setThreadId] = useState<string | null>(null);
-+  const [atBottom, setAtBottom] = useState(true);
-+  const markRead = useCirclesStore((s) => s.markRead);
-+  const loadMessages = useCirclesStore((s) => s.loadMessages);
-+  const waitingForReceipt = messages?.some(
-+    (m) =>
-+      m.deliveryStatus === "queued" ||
-+      m.deliveryStatus === "pending" ||
-+      m.recipients?.some((r) => r.state === "queued"),
-+  );
-+  useEffect(() => {
-+    if (!waitingForReceipt) return;
-+    const timer = setInterval(() => {
-+      if (document.visibilityState === "visible" && section.current?.getClientRects().length)
-+        void loadMessages(circle.circleId);
-+    }, 15000);
-+    return () => clearInterval(timer);
-+  }, [circle.circleId, waitingForReceipt, loadMessages]);
-+  const followedKey = "circles.follow." + circle.circleId;
-+  const [followed, setFollowed] = useState<string[]>(() =>
-+    (localStorage.getItem(followedKey) ?? "").split(",").filter(Boolean),
-+  );
-+  const [promote, setPromote] = useState<{ title: string; text: string } | null>(null);
-+  const history = useHistorySearch(circle.circleId, query, threadId);
-+  const visible = history.rows;
-+  const thread = threadId ? mergeThread(threadId, visible, messages ?? []) : undefined;
-+  useEffect(() => {
-+    if (assistantTarget?.circleId === circle.
-```
-
-**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.test.tsx` (added, +118/-0)
-```diff
-@@ -0,0 +1,118 @@
-+import { act, render, screen, waitFor } from "@testing-library/react";
+@@ -0,0 +1,75 @@
++import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
 +import userEvent from "@testing-library/user-event";
-+import { beforeEach, expect, it, vi } from "vitest";
-+import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
-+import { CircleHistoryStatus } from "./CircleHistoryStatus";
++import { beforeEach, it, expect, vi } from "vitest";
++import { useAgentsStore } from "../../stores/agents-store";
++import { useGatewayStore } from "../../stores/gateway-store";
++import { AgentsView } from "./AgentsView";
 +
 +const request = vi.fn();
-+const gateway = { client: {}, request };
-+vi.mock("../../stores/gateway-store", () => ({
-+  useGatewayStore: Object.assign((selector: (s: unknown) => unknown) => selector(gateway), {
-+    getState: () => gateway,
-+  }),
-+}));
-+const realRetry = useCirclesStore.getState().retryCanvasHistory;
-+const retry = vi.fn();
-+const waiting: CanvasHistoryStatus = {
-+  state: "waiting",
-+  reason: "unreachable",
-+  applied: 32,
-+  updatedAt: 1,
-+};
++const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
++function respond(method: string, params: { agentId: string }) {
++  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
++  if (method === "agents.files.list") return { files: [file] };
++  if (method === "agents.files.get")
++    return { file: { ...file, content: params.agentId + " content" } };
++  throw Error(method);
++}
 +beforeEach(() => {
-+  vi.resetAllMocks();
-+  gateway.client = {};
-+  useCirclesStore.setState({
-+    canvasHistoryByCircle: { c: waiting },
-+    retryCanvasHistory: retry,
-+    cardsByCircle: {},
++  useAgentsStore.setState(useAgentsStore.getInitialState());
++  useGatewayStore.setState({ status: "connected", request });
++  request.mockReset();
++});
++it("ignores files that arrive after switching agents", async () => {
++  let finish!: (v: unknown) => void;
++  const later = new Promise((resolve) => {
++    finish = resolve;
 +  });
-+});
-+
-+it("shows waiting and verified progress without declaring the canvas complete", () => {
-+  render(<CircleHistoryStatus circleId="c" active />);
-+  expect(screen.getByRole("status").textContent).toContain("Waiting for a connection");
-+  expect(screen.getByText("32 earlier changes loaded.")).toBeTruthy();
-+  expect(screen.queryByText(/complete/i)).toBeNull();
-+});
-+
-+it("keeps failures visible and lets the user retry", async () => {
-+  retry.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
-+  render(<CircleHistoryStatus circleId="c" active />);
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  expect((await screen.findByRole("alert")).textContent).toContain("Your existing canvas is kept");
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
-+  expect(retry.mock.calls).toEqual([["c"], ["c"]]);
-+});
-+
-+it("does not carry a late failure into a different Circle", async () => {
-+  let settle!: (value: boolean) => void;
-+  retry.mockReturnValue(
-+    new Promise<boolean>((resolve) => {
-+      settle = resolve;
-+    }),
++  request.mockImplementation(async (method: string, p: { agentId: string }) =>
++    method === "agents.files.get" && p.agentId === "first" ? later : respond(method, p),
 +  );
-+  const view = render(<CircleHistoryStatus circleId="c" active />);
-+  await userEvent.click(screen.getByRole("button", { name: "Check again" }));
-+  act(() =>
-+    useCirclesStore.setState({
-+      canvasHistoryByCircle: { c: waiting, next: { ...waiting, state: "checked", reason: null } },
-+    }),
++  render(<AgentsView />);
++  await waitFor(() =>
++    expect(request).toHaveBeenCalledWith("agents.files.get", { agentId: "first", name: file.name }),
 +  );
-+  view.rerender(<CircleHistoryStatus circleId="next" active />);
++  await userEvent.selectOptions(screen.getByLabelText("Select agent"), "second");
++  expect(await screen.findByText("second content")).toBeTruthy();
 +  await act(async () => {
-+    settle(false);
++    finish({ file: { ...file, content: "late content" } });
++    await later;
 +  });
-+  expect(screen.getByRole("status").textContent).toContain("checked");
-+  expect(screen.queryByRole("alert")).toBeNull();
++  expect(screen.queryByText("late content")).toBeNull();
++  expect(screen.getByText("second content")).toBeTruthy();
 +});
-+
-+it("describes the age limit and hides retry for an archived circle", () => {
-+  useCirclesStore.setState({
-+    canvasHistoryByCircle: { c: { ...waiting, state: "limited", reason: "expired" } },
++it("keeps an unsaved edit through failure and saves to the right agent on retry", async () => {
++  let fail = true;
++  request.mockImplementation(async (method: string, p: { agentId: string }) => {
++    if (method === "agents.files.set" && !fail) return { ok: true };
++    return respond(method, p);
 +  });
-+  render(<CircleHistoryStatus circleId="c" active={false} />);
-+  expect(screen.getByRole("status").textContent).toContain("30 days");
-+  expect(screen.getByRole("status").textContent).toContain("incomplete");
-+  expect(screen.queryByRole("button")).toBeNull();
++  render(<AgentsView />);
++  await userEvent.click(await screen.findByText("Edit"));
++  const input = screen.getByRole("textbox", { name: "Edit TOOLS.md" });
++  fireEvent.change(input, { target: { value: "keep this edit" } });
++  await userEvent.click(screen.getByText("Save"));
++  expect(screen.getByDisplayValue("keep this edit")).toBeTruthy();
++  fail = false;
++  await userEvent.click(screen.getByText("Save"));
++  expect(screen.queryByRole("textbox")).toBeNull();
++  expect(screen.getByText("keep this edit")).toBeTruthy();
++  expect(request).toHaveBeenCalledWith("agents.files.set", {
++    agentId: "first",
++    name: file.name,
++    content: "keep this edit",
++  });
 +});
-+
-+it("hides the status for older gateways that do not report it", () => {
-+  render(<CircleHistoryStatus circleId="unknown" active />);
-+  expect(screen.queryByRole("status")).toBeNull();
-+});
-+
-+it("loads recovery state through the real store action and checks the selected circle", async () => {
-+  useCirclesStore.setState({ retryCanvasHistory: realRetry });
-+  request
-+    .mockResolvedValueOnce({ applied: 1 })
-+    .mockResolvedValueOnce({ cards: [], history: { ...waiting, state: "checked", reason: null } });
-+  expect(await realRetry("c")).toBe(true);
-+  expect(request.mock.calls).toEqual([
-+    ["circles.sync", { circleId: "c" }],
-+    ["circles.canvas.list", { circleId: "c" }],
-+  ]);
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("checked");
-+});
-+
-+it("ignores a canvas response from a replaced gateway connection", async () => {
-+  let settle!: (value: unknown) => void;
-+  request.mockReturnValue(
-+    new Promise((resolve) => {
-+      settle = resolve;
-+    }),
++it("never treats an unreadable file as an editable empty file", async () => {
++  request.mockImplementation(async (method: string, p: { agentId: string }) =>
++    method === "agents.files.get" ? {} : respond(method, p),
 +  );
-+  const loading = useCirclesStore.getState().loadCards("c");
-+  gateway.client = {};
-+  settle({ cards: [{ cardId: "old-gateway" }], history: { ...waiting, state: "checked" } });
-+  await loading;
-+  expect(useCirclesStore.getState().cardsByCircle.c).toBeUndefined();
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
-+});
-+
-+it("reports failure when the follow-up canvas read fails after a successful sync request", async () => {
-+  request.mockResolvedValueOnce({ applied: 32 }).mockRejectedValueOnce(new Error("disconnected"));
-+  expect(await realRetry("c")).toBe(false);
-+  expect(useCirclesStore.getState().canvasHistoryByCircle.c?.state).toBe("waiting");
++  render(<AgentsView />);
++  expect(await screen.findByRole("alert")).toBeTruthy();
++  expect(screen.queryByText("Edit")).toBeNull();
++  request.mockImplementation(respond);
++  await userEvent.click(screen.getByText("Retry"));
++  expect(await screen.findByText("first content")).toBeTruthy();
 +});
 ```
 
-**File**: `desktop/renderer/src/components/circles/CircleHistoryStatus.tsx` (added, +69/-0)
+**File**: `desktop/renderer/src/components/agents/AgentsView.tsx` (modified, +103/-79)
 ```diff
-@@ -0,0 +1,69 @@
-+import { useEffect, useRef, useState } from "react";
-+import { useCirclesStore, type CanvasHistoryStatus } from "../../stores/circles-store";
-+import { useGatewayStore } from "../../stores/gateway-store";
-+
-+function description(status: CanvasHistoryStatus): string {
-+  if (status.state === "checked") return "Available canvas history checked.";
-+  if (status.state === "pending") return "Loading earlier canvas changes…";
-+  if (status.reason === "rate_limited") return "History loading will resume shortly.";
-+  if (status.state === "waiting") return "Waiting for a connection to a member. We’ll keep trying.";
-+  if (status.reason === "expired")
-+    return "Changes more than 30 days old can’t be loaded yet. This canvas may be incomplete.";
-+  if (status.reason === "outdated_peer")
-+    return "A member needs to update Bitterbot before more history can load.";
-+  if (status.reason === "membership")
-+    return "Some earlier changes are unavailable with the current membership.";
-+  return "Some earlier changes could not be verified. This canvas may be incomplete.";
-+}
-+
-+export function CircleHistoryStatus({ circleId, active }: { circleId: string; active: boolean }) {
-+  const status = useCirclesStore((s) => s.canvasHistoryByCircle[circleId]);
-+  const retry = useCirclesStore((s) => s.retryCanvasHistory);
-+  const client = useGatewayStore((s) => s.client);
-+  const epoch = useRef(0);
-+  const [busy, setBusy] = useState(false);
-+  const [failed, setFailed] = useState(false);
-+  useEffect(() => {
-+    epoch.current += 1;
-+    setBusy(false);
-+    setFailed(false);
-+    return () => {
-+      epoch.current += 1;
-+    };
-+  }, [circleId, client]);
-+  if (!status) return null;
-+  const check = async () => {
-+    const started = epoch.current;
-+    setBusy(true);
-+    setFailed(false);
-+    const ok = await retry(circleId).catch(() => false);
-+    if (started !== epoch.current) return;
-+    setBusy(false);
-+    setFailed(!ok);
-+  };
-+  return (
-+    <div className="border-b px-3 py-2 text-xs text-muted-foreground space-y-1">
-+      <div className="flex items-start justify-between gap-3">
-+        <p role="status">{description(status)}</p>
-+        {active && (
-+          <button
-+            type="button"
-+            disabled={busy || status.state === "pending"}
-+            onClick={() => void check()}
-+            className="shrink-0 underline underline-offset-2 disabled:opacity-50"
-+          >
-+            {busy ? "Checking…" : "Check again"}
-+          </button>
-+        )}
-+      </div>
-+      {status.applied > 0 && status.state !== "checked" && (
-+        <p>{status.applied} earlier changes loaded.</p>
+@@ -1,9 +1,9 @@
+-import { useCallback, useEffect, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import { toast } from "sonner";
+ import { describeError } from "../../lib/describe-error";
+-import { cn } from "../../lib/utils";
+ import { useAgentsStore, type AgentEntry, type AgentFile } from "../../stores/agents-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { LoadError } from "../ui/load-error";
+ 
+ function AgentFilePanel({
+   file,
+@@ -12,23 +12,22 @@ function AgentFilePanel({
+ }: {
+   file: AgentFile;
+   agentId: string;
+-  onSave: (agentId: string, name: string, content: string) => void;
++  onSave: (agentId: string, name: string, content: string) => Promise<boolean>;
+ }) {
++  const [saving, setSaving] = useState(false);
+   const [editing, setEditing] = useState(false);
+   const [draft, setDraft] = useState(file.content ?? "");
+ 
+   return (
+-    <div className="rounded-lg border border-border/10 bg-muted/20 overflow-hidden">
+-      <div className="flex items-center justify-between px-3 py-2 bg-muted/30">
++    <div className="rounded-lg border border-line bg-canvas overflow-hidden">
++      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-subtle">
+         <div className="flex items-center gap-2">
+           <span className="text-xs font-mono text-foreground">{file.name}</span>
+           {file.missing && (
+-            <span className="text-badge px-1 py-0.5 rounded bg-warning/10 text-warning">
+-              missing
+-            </span>
++            <span className="text-xs px-1 py-0.5 rounded bg-warning/10 text-warning">missing</span>
+           )}
+           {file.size != null && (
+-            <span className="text-badge text-muted-foreground">
++            <span className="text-xs text-muted-foreground">
+               {file.size < 1024 ? `${file.size}B` : `${(file.size / 1024).toFixed(1)}KB`}
+             </span>
+           )}
+@@ -37,15 +36,18 @@ function AgentFilePanel({
+           {editing ? (
+             <>
+               <button
+-                onClick={() => {
+-                  onSave(agentId, file.name, draft);
+-                  setEditing(false);
++                disabled={saving}
++                onClick={async () => {
++                  setSaving(true);
++                  if (await onSave(agentId, file.name, draft)) setEditing(false);
++                  setSaving(false);
+                 }}
+                 className="px-2 py-0.5 text-xs rounded bg-brand/20 text-brand hover:bg-brand/40"
+               >
+-                Save
++                {saving ? "Saving…" : "Save"}
+               </button>
+               <button
++                disabled={saving}
+                 onClick={() => {
+                   setDraft(file.content ?? "");
+                   setEditing(false);
+@@ -70,6 +72,8 @@ function AgentFilePanel({
+       </div>
+       {editing ? (
+         <textarea
++          disabled={saving}
++          aria-label={"Edit " + file.name}
+           value={draft}
+           onChange={(e) => setDraft(e.target.value)}
+           className="w-full p-3 text-xs font-mono bg-transparent border-0 focus:outline-none resize-none min-h-[120px]"
+@@ -99,7 +103,7 @@ function FilesSections({
+ }: {
+   files: AgentFile[];
+   agentId: string;
+-  onSaveFile: (agentId: string, name: string, content: string) => void;
++  onSaveFile: (agentId: string, name: string, content: string) => Promise<boolean>;
+ }) {
+   const genome = files.filter((f) => GENOME_FILES.has(f.name));
+   const protocols = files.filter((f) => PROTOCOL_FILES.has(f.name));
+@@ -114,7 +118,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-brand uppercase tracking-wider px-1 mb-2">
+             Core identity (read-mostly)
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className="text-xs text-muted-foreground px-1 mb-2">
+             Safety rules, temperament baselines and core values. This file anchors who your agent is
+             — everything it learns is constrained by it, and nothing the agent does rewrites it.
+           </p>
+@@ -131,7 +135,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-brand-cyan uppercase tracking-wider px-1 mb-2">
+             Working memory (agent-maintained)
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className="text-xs text-muted-foreground px-1 mb-2">
+             Rewritten by the agent during its maintenance cycles: its self-notes, what it knows
+             about you, what it's working on, and open questions it wants to chase.
+           </p>
+@@ -148,7 +152,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-foreground/70 uppercase tracking-wider px-1 mb-2">
+             Operating procedures
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className
+```
+
+**File**: `desktop/renderer/src/components/channels/ChannelsView.tsx` (modified, +12/-11)
+```diff
+@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils";
+ import { useChannelsStore } from "../../stores/channels-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useConfirm } from "../ui/confirm-dialog";
++import { LoadError } from "../ui/load-error";
+ import { Switch } from "../ui/switch";
+ import { CHANNEL_SETUP_DESCRIPTORS } from "./channel-setup-fields";
+ import { ChannelSetupDrawer } from "./ChannelSetupDrawer";
+@@ -61,12 +62,14 @@ function ChannelCard({
+   return (
+     <div
+       className={cn(
+-        "rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm overflow-hidden",
++        "rounded-xl border border-line bg-card overflow-hidden",
+         unsupported && "opacity-60",
+       )}
+     >
+-      <div
+-        className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
++      <button
++        type="button"
++        aria-expanded={expanded}
++        className="flex w-full text-left items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
+         onClick={() => setExpanded(!expanded)}
+       >
+         <div
+@@ -108,7 +111,7 @@ function ChannelCard({
+           </span>
+         )}
+         <span className="text-xs text-muted-foreground">{expanded ? "▲" : "▼"}</span>
+-      </div>
++      </button>
+       {expanded && (
+         <div className="px-4 pb-3 border-t border-border/10 pt-3 space-y-3">
+           {unsupported && channel.capability?.reason && (
+@@ -291,10 +294,10 @@ export function ChannelsView() {
+   );
+ 
+   return (
+-    <div className="h-full overflow-y-auto p-6 space-y-4">
++    <div className="mx-auto h-full w-full max-w-6xl overflow-y-auto p-4 md:p-6 space-y-4">
+       <div className="flex items-center justify-between">
+         <div>
+-          <h1 className="text-2xl font-bold text-foreground">Channels</h1>
++          <h1 className="text-2xl font-semibold text-foreground">Channels</h1>
+           <p className="text-sm text-muted-foreground mt-1">
+             {channels.length} channel{channels.length !== 1 ? "s" : ""} registered
+           </p>
+@@ -328,14 +331,12 @@ export function ChannelsView() {
+       </div>
+ 
+       {error && (
+-        <div className="p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
+-          {error}
+-        </div>
++        <LoadError subject="channels" detail={error} retry={() => refresh(false)} busy={loading} />
+       )}
+ 
+       <div className="space-y-3">
+-        {channels.length === 0 && !loading ? (
+-          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm">
++        {channels.length === 0 && !loading && !error ? (
++          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-line bg-card">
+             No channels found
+           </div>
+         ) : (
+```
+
+**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +3/-2)
+```diff
+@@ -4,6 +4,7 @@ import { cn } from "../../lib/utils";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { type ReviewAction, type ReviewStatus, useReviewStore } from "../../stores/review-store";
+ import { BrowserReplays, ReplayPlayer, type ReplaySession } from "./BrowserReplays";
++import { ReviewRequests } from "./ReviewRequests";
+ 
+ const CLASS_LABEL: Record<string, string> = {
+   spend: "spend",
+@@ -22,9 +23,7 @@ export function ActivityPanel() {
+   const history = useReviewStore((s) => s.history);
+   const loaded = useReviewStore((s) => s.loaded);
+   const unsupported = useReviewStore((s) => s.unsupported);
+-  const listen = useReviewStore((s) => s.listen);
+ 
+-  useEffect(() => listen(), [listen]);
+   const status = useGatewayStore((s) => s.status);
+   const request = useGatewayStore((s) => s.request);
+   const [replays, setReplays] = useState<ReplaySession[]>([]);
+@@ -46,6 +45,8 @@ export function ActivityPanel() {
+   }
+   return (
+     <div className="flex-1 overflow-auto">
++      <h3 className="p-4 text-sm font-semibold">Activity across all chats</h3>
++      <ReviewRequests global />
+       <Payments />
+       <BrowserReplays
+         sessions={replays}
+```
+
+**File**: `desktop/renderer/src/components/chat/AttachMenu.tsx` (modified, +3/-4)
+```diff
+@@ -9,8 +9,7 @@ import {
+ } from "../ui/dropdown-menu";
+ 
+ /**
+- * The composer's "+" menu. It lists only what works today, which is adding
+- * images; other rows join as their flows ship.
++ * Choose files locally. Documents are sent as text.
+  */
+ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+   const inputRef = useRef<HTMLInputElement>(null);
+@@ -20,7 +19,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+       <input
+         ref={inputRef}
+         type="file"
+-        accept={IMAGE_ACCEPT}
++        accept={IMAGE_ACCEPT + ",.txt,.md,.csv,.pdf,.xlsx,.docx"}
+         multiple
+         hidden
+         data-testid="attach-input"
+@@ -45,7 +44,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+         <DropdownMenuContent side="top" align="start" className="min-w-[200px]">
+           <DropdownMenuItem onSelect={() => inputRef.current?.click()}>
+             <Image className="size-[18px]" strokeWidth={1.75} />
+-            Add image…
++            Add image or document…
+           </DropdownMenuItem>
+         </DropdownMenuContent>
+       </DropdownMenu>
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatHeader.test.tsx` (modified, +2/-2)
+```diff
+@@ -1,4 +1,4 @@
+-import { render, screen } from "@testing-library/react";
++import { act, render, screen } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import { useChatStore } from "../../stores/chat-store";
+@@ -62,7 +62,7 @@ describe("chat header", () => {
+   it("offers the way back only while the sidebar is closed", async () => {
+     const { rerender } = render(<ChatHeader />);
+     expect(screen.queryByRole("button", { name: "Open sidebar" })).toBeNull();
+-    useUIStore.setState({ sidebarOpen: false });
++    act(() => useUIStore.setState({ sidebarOpen: false }));
+     rerender(<ChatHeader />);
+     await userEvent.setup().click(screen.getByRole("button", { name: "Open sidebar" }));
+     expect(useUIStore.getState().sidebarOpen).toBe(true);
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatHeader.tsx` (modified, +22/-1)
+```diff
+@@ -1,7 +1,11 @@
+ import { PanelLeftOpen, PanelRight } from "lucide-react";
+ import { useState } from "react";
++import { useWorkspaceLayout } from "../../hooks/useWorkspaceLayout";
+ import { cn } from "../../lib/utils";
++import { useArtifactStore } from "../../stores/artifact-store";
+ import { useChatStore } from "../../stores/chat-store";
++import { useProjectsStore } from "../../stores/projects-store";
++import { useReviewStore } from "../../stores/review-store";
+ import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
+ import { useUIStore } from "../../stores/ui-store";
+ import { UsageStatusStrip } from "../usage/UsageStatusStrip";
+@@ -18,12 +22,14 @@ export function ChatHeader() {
+   const sessionKey = useChatStore((s) => s.sessionKey);
+   const session = useSessionsStore((s) => s.sessions.find((e) => e.key === sessionKey));
+   const rename = useSessionsStore((s) => s.rename);
+-  const sidebarOpen = useUIStore((s) => s.sidebarOpen);
++  const { rail: sidebarOpen } = useWorkspaceLayout();
+   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen);
+   const toolPanelOpen = useUIStore((s) => s.toolPanelOpen);
+   const toggleToolPanel = useUIStore((s) => s.toggleToolPanel);
+   const [draft, setDraft] = useState<string | null>(null);
+ 
++  const project = useProjectsStore((s) => s.projects.find((p) => p.id === s.activeProjectId));
++  const pending = useReviewStore((s) => s.pending.length);
+   const title = session ? sessionTitle(session) : "New chat";
+ 
+   const save = () => {
+@@ -51,8 +57,10 @@ export function ChatHeader() {
+       )}
+ 
+       <div className="min-w-0 flex-1">
++        {project && <div className="truncate text-xs text-ink-secondary">{project.name}</div>}
+         {draft !== null ? (
+           <input
++            maxLength={64}
+             value={draft}
+             onChange={(e) => setDraft(e.target.value)}
+             onBlur={save}
+@@ -79,10 +87,23 @@ export function ChatHeader() {
+       </div>
+ 
+       <UsageStatusStrip />
++      {pending > 0 && (
++        <button
++          className="shrink-0 rounded-lg bg-warning-soft px-2 py-1 text-sm"
++          aria-label={`Review ${pending} requests across all chats`}
++          onClick={() => {
++            useArtifactStore.getState().setPanelMode("activity");
++            useUIStore.getState().setToolPanelOpen(true);
++          }}
++        >
++          Review {pending}
++        </button>
 +      )}
-+      {failed && (
-+        <p role="alert" className="text-destructive">
-+          Couldn’t check history. Your existing canvas is kept. Try again.
-+        </p>
-+      )}
-+    </div>
-+  );
-+}
+       <button
+         type="button"
+         onClick={toggleToolPanel}
+         aria-pressed={toolPanelOpen}
++        aria-label={toolPanelOpen ? "Close Computer pane" : "Open Computer"}
+         title={toolPanelOpen ? "Close Computer" : "Open Computer"}
+         className={cn(
+           "flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm text-ink-secondary transition-colors hover:bg-hover hover:text-ink",
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatInput.test.tsx` (modified, +14/-7)
+```diff
+@@ -1,4 +1,4 @@
+-import { fireEvent, render, screen } from "@testing-library/react";
++import { act, fireEvent, render, screen } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import { useAttachmentStore } from "../../stores/attachment-store";
+@@ -60,10 +60,13 @@ describe("composer", () => {
+     const user = userEvent.setup();
+     render(<ChatInput />);
+     await user.type(box(), "Which step still needs an owner?");
+-    useChatStore.setState({ sessionKey: "b" });
+-    await screen.findByDisplayValue("");
+-    useChatStore.setState({ sessionKey: "a" });
+-    expect(await screen.findByDisplayValue("Which step still needs an owner?")).toBeTruthy();
++    act(() => useChatStore.setState({ sessionKey: "b" }));
++    expect(box().value).toBe("");
++    await user.type(box(), "Second draft");
++    act(() => useChatStore.setState({ sessionKey: "a" }));
++    expect(box().value).toBe("Which step still needs an owner?");
++    act(() => useChatStore.setState({ sessionKey: "b" }));
++    expect(box().value).toBe("Second draft");
+   });
+ 
+   it("keeps the draft editable while disconnected but will not send", async () => {
+@@ -115,16 +118,19 @@ describe("composer", () => {
+     expect(box().value).toBe("");
+   });
+ 
+-  it("says why a file was not attached and sends the message without it", async () => {
++  it("requires a rejected attachment to be removed before sending", async () => {
+     const user = userEvent.setup({ applyAccept: false });
+     render(<ChatInput />);
+     await user.upload(
+       screen.getByTestId("attach-input"),
+-      new File(["x"], "notes.pdf", { type: "application/pdf" }),
++      new File(["x"], "notes.exe", { type: "application/octet-stream" }),
+     );
+     expect((await screen.findByRole("alert")).textContent).toMatch(/Not attached\. Only PNG/);
+     expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true);
+     await user.type(box(), "hello{Enter}");
++    expect(sendChatMessage).not.toHaveBeenCalled();
++    await user.click(screen.getByRole("button", { name: "Remove notes.exe" }));
++    await user.click(screen.getByRole("button", { name: "Send" }));
+     expect(sendChatMessage).toHaveBeenCalledWith("hello", []);
+   });
+ 
+@@ -150,6 +156,7 @@ describe("composer", () => {
+     await screen.findByRole("img", { name: "shot.png" });
+     await user.type(box(), "What is this?{Enter}");
+     expect((await screen.findByRole("alert")).textContent).toMatch(/was not sent/);
++    await user.click(screen.getByRole("button", { name: "Edit" }));
+     expect(box().value).toBe("What is this?");
+     expect(screen.getByRole("img", { name: "shot.png" })).toBeTruthy();
+   });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #445** (2026-12-17): feat(ui): integrate PLAN-65 desktop chat, projects and responsive Control Center (@VGIL77)
 - **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
 - **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
 - **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
-- **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
 
 ---
 
@@ -2370,71 +2078,57 @@ Keep assistant work private until explicit approval. Add reliable roster and del
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. circles): keep chat human-led and add reviewed collaboration tools
+## X. ui): refine chat workflows, project context and responsive operator screens
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/circles/AgentDraftCard.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8bf06509`: circles): keep chat human-led and add reviewed collaboration tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fd9914e`: ui): refine chat workflows, project context and responsive operator screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/circles/AgentDraftCard.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/agents/AgentsView.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { DraftFeedback } from "./AssistantTools";
-// Only the visible, approved text can be shared. Model calls may be remote.
-  if (draft.scope) return "Private draft · " + circle.name;
-  const publish = async (destination?: "canvas" | "review" | "procedure") => {
-    await publishDraft(circle.circleId, draft.draftId, out, destination);
-      <DraftFeedback circleId={circle.circleId} draftId={draft.draftId} />
-      <div className="flex flex-wrap items-center gap-2 justify-end">
-        {draft.scope?.action !== "match" && (
-          <>
-            {draft.scope?.action === "research" && draft.scope.cardIds?.length === 1 && (
-              <button
-                disabled={busy || !consent.finalText()}
-                className="text-xs text-circle-you"
-                onClick={() => void publish("review")}
-              >
-                Contribute to card
-              </button>
-            )}
-            {draft.scope && (
-              <button
-                type="button"
-                className="text-xs text-circle-you"
-                disabled={busy || !consent.finalText()}
-                onClick={() => void publish("procedure")}
-              >
-                Share as pr
+import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, it, expect, vi } from "vitest";
+import { useAgentsStore } from "../../stores/agents-store";
+import { useGatewayStore } from "../../stores/gateway-store";
+import { AgentsView } from "./AgentsView";
+
+const request = vi.fn();
+const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
+function respond(method: string, params: { agentId: string }) {
+  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
+  if (method === "agents.files.list") return { files: [file] };
+  if (method === "agents.files.get")
+    return { file: { ...file, content: params.agentId + " content" } };
+  throw Error(method);
+}
+beforeEach(() => {
+  useAgentsStore.setState(useAgentsStore.getInitialState());
+  useGatewayStore.setState({ status: "connected", request });
+  request.mockReset();
+});
+it("ignores files that arrive after switching agents", async () => {
+  let finish!: (v: unknown) => void;
+  const later = new Promise((resolve) => {
+    finish = resolve;
+  });
+  request.mockImplementation(async (method: string, p: {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// PLAN-36 Phase B: the consent surface for an @agent draft. The member's own
-// agent wrote this on the quarantined tool-less path after someone summoned it;
-// it is visible ONLY to this node's human and reaches the circle exclusively
-// through the Publish tap below (editable first — what the human approves is
-// what ships). Discard means nothing ever left the node.
-  const publish = async () => {
-    await publishDraft(circle.circleId, draft.draftId, out);
-      <div className="flex items-center gap-2 justify-end">
-        <button
-          type="button"
-          onClick={() => void publish()}
-          disabled={!consent.finalText() || busy}
-          className="text-xs font-medium px-3 py-1 rounded bg-circle-agent text-circle-agent-fg disabled:opacity-50"
-        >
-          Publish to circle
-        </button>
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8bf06509` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fd9914e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

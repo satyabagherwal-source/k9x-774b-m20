@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T01:26:22.795Z",
-  "total_records": 4249,
+  "last_updated": "2026-12-17T01:37:30.854Z",
+  "total_records": 4250,
   "domains": {
     "A": {
       "total": 46,
@@ -1529,7 +1529,7 @@
       ]
     },
     "F": {
-      "total": 194,
+      "total": 195,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1724,7 +1724,8 @@
         "domain_intelligence-design-intelligence-hf-huggingfacebio-carbon-x-learnings-core-invariants",
         "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants",
         "DOM-F-91AF718A",
-        "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants",
+        "DOM-F-F0BE80AF"
       ]
     },
     "G": {
@@ -10982,8 +10983,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ced76db74f6137720e4eb7d4662e04f92a689fbfeaee92755a080f93fd6d372f",
-      "created_at": "2026-12-16T21:12:09.135Z"
+      "content_hash": "85cf0f30d26ea6948d4157df2ed7cc94a1cc32620e328ec7971468ccb2d6dad4",
+      "created_at": "2026-12-17T01:37:30.854Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20527,8 +20528,8 @@
       "title": "Architecture Intelligence: Bitterbot-AI/bitterbot-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-architecture-intelligence-bitterbot-ai-bitterbot-.md",
       "repository": "Bitterbot-AI/bitterbot-desktop",
-      "content_hash": "3c474dc1c7f802b0d6a8b50e1138e736720543215ffcbd9cc16fa97c75146225",
-      "created_at": "2026-12-15T22:29:18.464Z"
+      "content_hash": "e597b9ff9b9f8197f35c9788cb248b1bb49addc9155eeda96cd07858f174d8b2",
+      "created_at": "2026-12-17T01:36:58.224Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-learnings-core-invariants",
@@ -25499,8 +25500,8 @@
       "title": "Research & Knowledge Intelligence: baidu/ERNIE-5.5-Flash-Base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-research-knowledge-intelligence-baidu-ernie-5-5-fl.md",
       "repository": "baidu/ERNIE-5.5-Flash-Base",
-      "content_hash": "54a87a5f49e4aac5c8d950868609445aba4dc83c45f78f8852257dc322787b3e",
-      "created_at": "2026-12-08T21:46:24.146Z"
+      "content_hash": "c45228cc90ea8a30baea3d788db3bc075a3af4984ffc311a7c9d517aa7514f0c",
+      "created_at": "2026-12-17T01:36:39.927Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-core-invariants",
@@ -25517,8 +25518,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-ernie-5.5-flash-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-ernie-5-5-flash-base-learnings-research-knowledge-intelligence-hf-baidu.md",
       "repository": "hf-baidu-ernie-5.5-flash-base-learnings",
-      "content_hash": "701931431b4db4e22e49a09d4c92be12ba25cefee9fb3f69fe05b816fa864932",
-      "created_at": "2026-12-08T21:46:42.932Z"
+      "content_hash": "077680512228aa3ca216a9883888545fe592fc093769463891c277d87a480564",
+      "created_at": "2026-12-17T01:37:01.811Z"
     },
     "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -30139,8 +30140,8 @@
       "title": "Architecture Intelligence: bitterbot-ai-bitterbot-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-bitterbot-ai-bitterbot-desktop-learnings-architecture-intelligence-bitterbot-ai-.md",
       "repository": "bitterbot-ai-bitterbot-desktop-learnings",
-      "content_hash": "f962e3d6d63ab755b7ea43a21817e596bee4f65ea3bb078bd277a0522ab85e75",
-      "created_at": "2026-12-15T22:30:11.431Z"
+      "content_hash": "71d397a045707cdf10232f3add0b6fc20a1092e0ebe4dedc24fa8b557b667bdb",
+      "created_at": "2026-12-17T01:37:29.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-kromoss-core-invariants",
@@ -75927,6 +75928,48 @@
       "repository": "nativewind-nativewind-learnings",
       "content_hash": "8e51b26c134631fcb296681692b23dda1c7aad41ad2761bd7fc457cee29a7bc6",
       "created_at": "2026-12-17T01:26:19.380Z"
+    },
+    "DOM-F-F0BE80AF": {
+      "record_id": "DOM-F-F0BE80AF",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "ui): refine chat workflows, project context and responsive operator screens",
+      "content": "When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ccc37a9a30beda6db09b2112e98113ab7b8eadc174681912f11f5d51241b400f",
+      "summary": "Prevents defects observed in production commit `5fd9914e`: ui): refine chat workflows, project context and responsive operator screens. Unva -> When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary valid",
+      "provenance": {
+        "source_uri": "project://bitterbot-ai-bitterbot-desktop/bitterbot-ai-bitterbot-desktop-learnings.md",
+        "source_version": "29cd0708",
+        "observed_at": "2026-12-17T01:36:56.064Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bitterbot-ai-bitterbot-desktop)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of bitterbot-ai-bitterbot-desktop"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T01:37:27.926Z"
     }
   }
 }

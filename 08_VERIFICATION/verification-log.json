@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-GO03",
-    "timestamp": "2026-12-15T03:36:31.107Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "ab8c75931fcbecb3e66a80d29072c0310092fb527b849b5555a605f550504b01",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-GOU1",
-    "timestamp": "2026-12-15T03:36:32.185Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "d3fd05ed7bb5f806c30fbb383cb991471af5a15efc81bceb1634814adada8289",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-3BTM",
     "timestamp": "2026-12-15T03:54:08.410Z",
     "repository": "etcd-io/etcd",
@@ -7492,6 +7462,36 @@
     "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-28C1",
+    "timestamp": "2026-12-17T01:36:39.601Z",
+    "repository": "baidu/ERNIE-5.5-Flash-Base",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+    "contentHash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-2M70",
+    "timestamp": "2026-12-17T01:36:57.564Z",
+    "repository": "Bitterbot-AI/bitterbot-desktop",
+    "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+    "contentHash": "443b16402c4e017b70d38a1e4d55a4ee18ea5b63a8f3436b6ea3a68c06fc1949",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

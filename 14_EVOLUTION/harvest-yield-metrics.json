@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T01:25:41.491Z",
-  "total_cycles_completed": 18434,
-  "total_learnings_persisted": 18434,
-  "total_rules_promoted": 15707,
+  "last_updated": "2026-12-17T01:36:57.573Z",
+  "total_cycles_completed": 18436,
+  "total_learnings_persisted": 18436,
+  "total_rules_promoted": 15708,
   "history": [
-    {
-      "timestamp": "2026-12-16T09:09:47.901Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T09:13:51.087Z",
-      "repository": "unsloth/flint-GGUF",
-      "learningId": "learn-huggingface-unsloth-flint-gguf",
-      "promotedRulesCount": 2,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T09:34:39.075Z",
       "repository": "googleworkspace/cli",
@@ -1403,6 +1389,20 @@
       "repository": "unsloth/Qwen3.8-Flash-Next-GGUF",
       "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:36:39.610Z",
+      "repository": "baidu/ERNIE-5.5-Flash-Base",
+      "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T01:36:57.573Z",
+      "repository": "Bitterbot-AI/bitterbot-desktop",
+      "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

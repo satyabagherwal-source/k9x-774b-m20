@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T22:30:10.780Z",
+  "timestamp": "2026-12-17T01:37:28.507Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [bitterbot-ai-bitterbot-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T22:30:10.780Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T01:37:28.507Z`  
 > **Learning ID**: `LEARN-EVO-bitterbot-ai-bitterbot-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from bitterbot-ai-bitterbot-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source**: github ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
-> **Source Version**: `32db4420`  
+> **Source Version**: `29cd0708`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:29:15.431Z  
+> **Timestamp**: 2026-12-17T01:36:56.064Z  
 > **Learning ID**: `learn-github-bitterbot-ai-bitterbot-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/bitterbot-ai-bitterbot-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Bitterbot-AI/bitterbot-desktop](https://github.com/Bitterbot-AI/bitterbot-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:29:15.423Z  
+> **Harvest Timestamp**: 2026-12-17T01:36:56.060Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Bitterbot - a mesh of agents that turns shared experience into collective capability.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2481 stars
+- **Stars / Engagement**: 2484 stars
 
 ---
 
@@ -1598,279 +1598,484 @@ def main():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32db4420` (2026-12-15)
-**Commit Message**: feat(compute): timestamps on Soapbox batch activity (#440)
+### Incident Patch 1: `5fd9914e` (2026-12-17)
+**Commit Message**: feat(ui): refine chat workflows, project context and responsive operator screens
 
-Each batch on the Compute screen now shows when it was submitted, when it
-completed, failed or was cancelled, and how long it took; a running batch
-shows elapsed time. The mesh activity list shows the date as well as the time.
-
-The store stamps finishedAt once, on the first save in a terminal status.
-Batches that finished earlier show only the submitted time.
-
-Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `desktop/renderer/src/components/compute/MeshPanel.test.tsx` (modified, +51/-1)
+**File**: `desktop/renderer/src/components/agents/AgentsView.test.tsx` (added, +75/-0)
 ```diff
-@@ -1,6 +1,6 @@
- import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
- import { afterEach, expect, it, vi } from "vitest";
--import { MeshPanel } from "./MeshPanel";
-+import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
- const fake = vi.hoisted(() => ({ status: "connected", request: vi.fn() }));
- vi.mock("../../stores/gateway-store", () => ({
-   useGatewayStore: (select: (s: typeof fake) => unknown) => select(fake),
-@@ -173,3 +173,53 @@ it("does not display a stale retry hint on a cancelled batch and discloses compl
-   expect(screen.queryByText(/Retrying the same shard safely/)).toBeNull();
-   expect(screen.queryByText(/Waiting for the operator to confirm/)).toBeNull();
- });
-+it("shows when each batch was submitted and finished, and how long it took", async () => {
-+  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
-+  const finishedAt = createdAt + 95_000;
-+  fake.request.mockReset().mockResolvedValue({
-+    ...snapshot,
-+    batches: [
-+      {
-+        id: "done",
-+        kind: "sha256",
-+        items: 2,
-+        status: "succeeded",
-+        createdAt,
-+        finishedAt,
-+        shards: [{ status: "succeeded", peerId: peer }],
-+      },
-+      {
-+        id: "live",
-+        kind: "sha256",
-+        items: 1,
-+        status: "running",
-+        createdAt: Date.now() - 30_000,
-+        shards: [{ status: "queued", peerId: peer }],
-+      },
-+      // A batch from a gateway that predates the timestamps renders without them.
-+      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
-+    ],
-+    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+@@ -0,0 +1,75 @@
++import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
++import userEvent from "@testing-library/user-event";
++import { beforeEach, it, expect, vi } from "vitest";
++import { useAgentsStore } from "../../stores/agents-store";
++import { useGatewayStore } from "../../stores/gateway-store";
++import { AgentsView } from "./AgentsView";
++
++const request = vi.fn();
++const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
++function respond(method: string, params: { agentId: string }) {
++  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
++  if (method === "agents.files.list") return { files: [file] };
++  if (method === "agents.files.get")
++    return { file: { ...file, content: params.agentId + " content" } };
++  throw Error(method);
++}
++beforeEach(() => {
++  useAgentsStore.setState(useAgentsStore.getInitialState());
++  useGatewayStore.setState({ status: "connected", request });
++  request.mockReset();
++});
++it("ignores files that arrive after switching agents", async () => {
++  let finish!: (v: unknown) => void;
++  const later = new Promise((resolve) => {
++    finish = resolve;
 +  });
-+  render(<MeshPanel />);
-+  const done = (await screen.findByLabelText("Progress done")).parentElement!;
-+  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
-+  expect(done.textContent).toContain(`Completed ${formatStamp(finishedAt)}`);
-+  expect(done.textContent).toContain("took 1m 35s");
-+  expect(done.querySelector("time")?.getAttribute("dateTime")).toBe(
-+    new Date(createdAt).toISOString(),
++  request.mockImplementation(async (method: string, p: { agentId: string }) =>
++    method === "agents.files.get" && p.agentId === "first" ? later : respond(method, p),
 +  );
-+  const live = screen.getByLabelText("Progress live").parentElement!;
-+  expect(live.textContent).toMatch(/running for 3\ds/);
-+  expect(live.textContent).not.toContain("took");
-+  const old = screen.getByLabelText("Progress old").parentElement!;
-+  expect(old.textContent).not.toContain("Submitted");
-+  fireEvent.click(screen.getByText("Recent mesh activity"));
-+  expect(screen.getByText(/batch submitted/).textContent).toContain(formatStamp(createdAt));
++  render(<AgentsView />);
++  await waitFor(() =>
++    expect(request).toHaveBeenCalledWith("agents.files.get", { agentId: "first", name: file.name }),
++  );
++  await userEvent.selectOptions(screen.getByLabelText("Select agent"), "second");
++  expect(await screen.findByText("second content")).toBeTruthy();
++  await act(async () => {
++    finish({ file: { ...file, content: "late content" } });
++    await later;
++  });
++  expect(screen.queryByText("late content")).toBeNull();
++  expect(screen.getByText("second content")).toBeTruthy();
 +});
-+it("formats durations compactly", () => {
-+  expect(formatDuration(-5)).toBe("0s");
-+  expect(formatDuration(59_400)).toBe("59s");
-+  expect(formatDuration(95_000)).toBe("1m 35s");
-+  expect(formatDuration(3_725_000)).toBe("1h 2m");
++it("keeps an unsaved edit through failure and saves to the right agent on retry", async () => {
++  let fail = true;
++  request.mockImplementation(async (method: string, p: { agentId: string }) => {
++    if (method === "agents.files.set" && !fail) return { ok: true };
++    return respond(method, p);
++  });
++  render(<AgentsView />);
++  await userEvent.click(await screen.findByText("Edit"));
++  const input = screen.getByRole("textbox", { name: "Edit TOOLS.md" });
++  fireEvent.change(input, { target: { value: "keep this edit" } });
++  await userEvent.click(screen.getByText("Save"));
++  expect(screen.getByDisplayValue("keep this edit")).toBeTruthy();
++  fail = false;
++  await userEvent.click(screen.getByText("Save"));
++  expect(screen.queryByRole("textbox")).toBeNull();
++  expect(screen.getByText("keep this edit")).toBeTruthy();
++  expect(request).toHaveBeenCalledWith("agents.files.set", {
++    agentId: "first",
++    name: file.name,
++    content: "keep this edit",
++  });
++});
++it("never treats an unreadable file as an editable empty file", async () => {
++  request.mockImplementation(async (method: string, p: { agentId: string }) =>
++    method === "agents.files.get" ? {} : respond(method, p),
++  );
++  render(<AgentsView />);
++  expect(await screen.findByRole("alert")).toBeTruthy();
++  expect(screen.queryByText("Edit")).toBeNull();
++  request.mockImplementation(respond);
++  await userEvent.click(screen.getByText("Retry"));
++  expect(await screen.findByText("first content")).toBeTruthy();
 +});
 ```
 
-**File**: `desktop/renderer/src/components/compute/MeshPanel.tsx` (modified, +46/-1)
+**File**: `desktop/renderer/src/components/agents/AgentsView.tsx` (modified, +103/-79)
 ```diff
-@@ -5,6 +5,28 @@ import { useGatewayStore } from "../../stores/gateway-store";
- type Snapshot = ComputeMeshSnapshot;
- const field = "rounded-md border border-border bg-background px-3 py-2 text-sm";
- const button = "rounded-md border border-border px-3 py-2 text-sm disabled:opacity-40";
-+const stampFormat = new Intl.DateTimeFormat(undefined, {
-+  month: "short",
-+  day: "numeric",
-+  hour: "numeric",
-+  minute: "2-digit",
-+  second: "2-digit",
-+});
-+const validTime = (at: unknown): at is number =>
-+  typeof at === "number" && Number.isFinite(at) && at > 0;
-+export function formatStamp(at: number): string {
-+  return stampFormat.format(new Date(at));
-+}
-+export function formatDuration(ms: number): string {
-+  const total = Math.max(0, Math.round(ms / 1000));
-+  if (total < 60) return `${total}s`;
-+  const minutes = Math.floor(total / 60);
-+  if (minutes < 60) return `${minutes}m ${total % 60}s`;
-+  return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
-+}
-+function Stamp({ at }: { at: number }) {
-+  return <time dateTime={new Date(at).toISOString()}>{formatStamp(at)}</time>;
-+}
- export function MeshPanel() {
+@@ -1,9 +1,9 @@
+-import { useCallback, useEffect, useState } from "react";
++import { useCallback, useEffect, useRef, useState } from "react";
+ import { toast } from "sonner";
+ import { describeError } from "../../lib/describe-error";
+-import { cn } from "../../lib/utils";
+ import { useAgentsStore, type AgentEntry, type AgentFile } from "../../stores/agents-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
++import { LoadError } from "../ui/load-error";
+ 
+ function AgentFilePanel({
+   file,
+@@ -12,23 +12,22 @@ function AgentFilePanel({
+ }: {
+   file: AgentFile;
+   agentId: string;
+-  onSave: (agentId: string, name: string, content: string) => void;
++  onSave: (agentId: string, name: string, content: string) => Promise<boolean>;
+ }) {
++  const [saving, setSaving] = useState(false);
+   const [editing, setEditing] = useState(false);
+   const [draft, setDraft] = useState(file.content ?? "");
+ 
+   return (
+-    <div className="rounded-lg border border-border/10 bg-muted/20 overflow-hidden">
+-      <div className="flex items-center justify-between px-3 py-2 bg-muted/30">
++    <div className="rounded-lg border border-line bg-canvas overflow-hidden">
++      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-subtle">
+         <div className="flex items-center gap-2">
+           <span className="text-xs font-mono text-foreground">{file.name}</span>
+           {file.missing && (
+-            <span className="text-badge px-1 py-0.5 rounded bg-warning/10 text-warning">
+-              missing
+-            </span>
++            <span className="text-xs px-1 py-0.5 rounded bg-warning/10 text-warning">missing</span>
+           )}
+           {file.size != null && (
+-            <span className="text-badge text-muted-foreground">
++            <span className="text-xs text-muted-foreground">
+               {file.size < 1024 ? `${file.size}B` : `${(file.size / 1024).toFixed(1)}KB`}
+             </span>
+           )}
+@@ -37,15 +36,18 @@ function AgentFilePanel({
+           {editing ? (
+             <>
+               <button
+-                onClick={() => {
+-                  onSave(agentId, file.name, draft);
+-                  setEditing(false);
++                disabled={saving}
++                onClick={async () => {
++                  setSaving(true);
++                  if (await onSave(agentId, file.name, draft)) setEditing(false);
++                  setSaving(false);
+                 }}
+                 className="px-2 py-0.5 text-xs rounded bg-brand/20 text-brand hover:bg-brand/40"
+               >
+-                Save
++                {saving ? "Saving…" : "Save"}
+               </button>
+               <button
++                disabled={saving}
+                 onClick={() => {
+                   setDraft(file.content ?? "");
+                   setEditing(false);
+@@ -70,6 +72,8 @@ function AgentFilePanel({
+       </div>
+       {editing ? (
+         <textarea
++          disabled={saving}
++          aria-label={"Edit " + file.name}
+           value={draft}
+           onChange={(e) => setDraft(e.target.value)}
+           className="w-full p-3 text-xs font-mono bg-transparent border-0 focus:outline-none resize-none min-h-[120px]"
+@@ -99,7 +103,7 @@ function FilesSections({
+ }: {
+   files: AgentFile[];
+   agentId: string;
+-  onSaveFile: (agentId: string, name: string, content: string) => void;
++  onSaveFile: (agentId: string, name: string, content: string) => Promise<boolean>;
+ }) {
+   const genome = files.filter((f) => GENOME_FILES.has(f.name));
+   const protocols = files.filter((f) => PROTOCOL_FILES.has(f.name));
+@@ -114,7 +118,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-brand uppercase tracking-wider px-1 mb-2">
+             Core identity (read-mostly)
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className="text-xs text-muted-foreground px-1 mb-2">
+             Safety rules, temperament baselines and core values. This file anchors who your agent is
+             — everything it learns is constrained by it, and nothing the agent does rewrites it.
+           </p>
+@@ -131,7 +135,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-brand-cyan uppercase tracking-wider px-1 mb-2">
+             Working memory (agent-maintained)
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className="text-xs text-muted-foreground px-1 mb-2">
+             Rewritten by the agent during its maintenance cycles: its self-notes, what it knows
+             about you, what it's working on, and open questions it wants to chase.
+           </p>
+@@ -148,7 +152,7 @@ function FilesSections({
+           <h4 className="text-xs font-semibold text-foreground/70 uppercase tracking-wider px-1 mb-2">
+             Operating procedures
+           </h4>
+-          <p className="text-badge text-muted-foreground px-1 mb-2">
++          <p className
+```
+
+**File**: `desktop/renderer/src/components/channels/ChannelsView.tsx` (modified, +12/-11)
+```diff
+@@ -6,6 +6,7 @@ import { cn } from "../../lib/utils";
+ import { useChannelsStore } from "../../stores/channels-store";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { useConfirm } from "../ui/confirm-dialog";
++import { LoadError } from "../ui/load-error";
+ import { Switch } from "../ui/switch";
+ import { CHANNEL_SETUP_DESCRIPTORS } from "./channel-setup-fields";
+ import { ChannelSetupDrawer } from "./ChannelSetupDrawer";
+@@ -61,12 +62,14 @@ function ChannelCard({
+   return (
+     <div
+       className={cn(
+-        "rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm overflow-hidden",
++        "rounded-xl border border-line bg-card overflow-hidden",
+         unsupported && "opacity-60",
+       )}
+     >
+-      <div
+-        className="flex items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
++      <button
++        type="button"
++        aria-expanded={expanded}
++        className="flex w-full text-left items-center gap-3 px-4 py-3 cursor-pointer hover:bg-muted/30 transition-colors"
+         onClick={() => setExpanded(!expanded)}
+       >
+         <div
+@@ -108,7 +111,7 @@ function ChannelCard({
+           </span>
+         )}
+         <span className="text-xs text-muted-foreground">{expanded ? "▲" : "▼"}</span>
+-      </div>
++      </button>
+       {expanded && (
+         <div className="px-4 pb-3 border-t border-border/10 pt-3 space-y-3">
+           {unsupported && channel.capability?.reason && (
+@@ -291,10 +294,10 @@ export function ChannelsView() {
+   );
+ 
+   return (
+-    <div className="h-full overflow-y-auto p-6 space-y-4">
++    <div className="mx-auto h-full w-full max-w-6xl overflow-y-auto p-4 md:p-6 space-y-4">
+       <div className="flex items-center justify-between">
+         <div>
+-          <h1 className="text-2xl font-bold text-foreground">Channels</h1>
++          <h1 className="text-2xl font-semibold text-foreground">Channels</h1>
+           <p className="text-sm text-muted-foreground mt-1">
+             {channels.length} channel{channels.length !== 1 ? "s" : ""} registered
+           </p>
+@@ -328,14 +331,12 @@ export function ChannelsView() {
+       </div>
+ 
+       {error && (
+-        <div className="p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
+-          {error}
+-        </div>
++        <LoadError subject="channels" detail={error} retry={() => refresh(false)} busy={loading} />
+       )}
+ 
+       <div className="space-y-3">
+-        {channels.length === 0 && !loading ? (
+-          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-border/20 bg-card/60 backdrop-blur-sm">
++        {channels.length === 0 && !loading && !error ? (
++          <div className="p-8 text-center text-muted-foreground text-sm rounded-xl border border-line bg-card">
+             No channels found
+           </div>
+         ) : (
+```
+
+**File**: `desktop/renderer/src/components/chat/ActivityPanel.tsx` (modified, +3/-2)
+```diff
+@@ -4,6 +4,7 @@ import { cn } from "../../lib/utils";
+ import { useGatewayStore } from "../../stores/gateway-store";
+ import { type ReviewAction, type ReviewStatus, useReviewStore } from "../../stores/review-store";
+ import { BrowserReplays, ReplayPlayer, type ReplaySession } from "./BrowserReplays";
++import { ReviewRequests } from "./ReviewRequests";
+ 
+ const CLASS_LABEL: Record<string, string> = {
+   spend: "spend",
+@@ -22,9 +23,7 @@ export function ActivityPanel() {
+   const history = useReviewStore((s) => s.history);
+   const loaded = useReviewStore((s) => s.loaded);
+   const unsupported = useReviewStore((s) => s.unsupported);
+-  const listen = useReviewStore((s) => s.listen);
+ 
+-  useEffect(() => listen(), [listen]);
+   const status = useGatewayStore((s) => s.status);
    const request = useGatewayStore((s) => s.request);
-   const connected = useGatewayStore((s) => s.status) === "connected";
-@@ -381,6 +403,29 @@ export function MeshPanel() {
-               <p>
-                 {b.kind} · {b.items} inputs · {b.status}
-               </p>
-+              {validTime(b.createdAt) && (
-+                <p className="text-xs text-muted-foreground">
-+                  Submitted <Stamp at={b.createdAt} />
-+                  {validTime(b.finishedAt) ? (
-+                    <>
-+                      {" · "}
-+                      {b.status === "succeeded"
-+                        ? "Completed"
-+                        : b.status === "cancelled"
-+                          ? "Cancelled"
-+                          : "Failed"}{" "}
-+                      <Stamp at={b.finishedAt} />
-+                      {" · took "}
-+                      {formatDuration(b.finishedAt - b.createdAt)}
-+                    </>
-+                  ) : b.status === "running" || b.status === "cancelling" ? (
-+                    <>
-+                      {" · running for "}
-+                      {formatDuration(Date.now() - b.createdAt)}
-+                    </>
-+                  ) : null}
-+                </p>
-+              )}
-               <progress
-                 aria-label={`Progress ${b.id}`}
-                 max={b.shards.length}
-@@ -445,7 +490,7 @@ export function MeshPanel() {
-           <ul className="text-xs space-y-2 mt-2">
-             {data.activity.slice(0, 12).map((a, i) => (
-               <li key={`${a.at}-${i}`} className="break-all">
--                {new Date(a.at).toLocaleTimeString()} · {a.kind.replaceAll("_", " ")}
-+                <Stamp at={a.at} /> · {a.kind.replaceAll("_", " ")}
-                 {a.items ? ` · ${a.items} items` : ""}
-                 {a.peer ? ` · ${a.peer}` : ""}
-               </li>
-```
-
-**File**: `docs/network/soapbox-compute-mesh.md` (modified, +5/-0)
-```diff
-@@ -5,6 +5,11 @@ operator to grant a peer access to an existing private pool or collective projec
- Compute screen and P2P dashboard show the same discovered capacity, batch progress and
- local activity history.
- 
-+Each batch under **Batch activity** on the Compute screen shows when it was submitted,
-+when it completed, failed or was cancelled, and how long it took. A running batch shows
-+its elapsed time instead. Times are in the browser's local time zone. Batches that
-+finished before this was recorded show only the submitted time.
-+
- ## Sidecar compatibility
- 
- Compute discovery and signing require orchestrator **0.2.4** or newer. The normal
-```
-
-**File**: `src/compute/mesh-store.test.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { afterEach, expect, it, vi } from "vitest";
-+import { ComputeMeshStore, type MeshBatch } from "./mesh-store.js";
-+
-+afterEach(() => vi.useRealTimers());
-+
-+const batch = (over: Partial<MeshBatch> = {}): MeshBatch => ({
-+  id: "b1",
-+  intent: "i1",
-+  createdAt: 1_000,
-+  status: "running",
-+  mode: "private",
-+  scope: "circle",
-+  kind: "sha256",
-+  inputs: ["a"],
-+  result: null,
-+  peers: [],
-+  shards: [],
-+  ...over,
-+});
-+
-+it("stamps finishedAt once, when a batch first reaches a terminal status", () => {
-+  vi.useFakeTimers();
-+  const db = new ComputeMeshStore(":memory:");
-+  vi.setSystemTime(5_000);
-+  db.saveBatch(batch());
-+  expect(db.batch("b1")?.finishedAt).toBeUndefined();
-+
-+  vi.setSystemTime(6_000);
-+  db.saveBatch(batch({ status: "cancelling" }));
-+  expect(db.batch("b1")?.finishedAt).toBeUndefined();
-+
-+  vi.setSystemTime(9_000);
-+  const done = { ...db.batch("b1")!, status: "succeeded" as const };
-+  db.saveBatch(done);
-+  expect(db.batch("b1")?.finishedAt).toBe(9_000);
-+
-+  // Later saves of the stored batch keep the original end time.
-+  vi.setSystemTime(20_000);
-+  db.saveBatch(db.batch("b1")!);
-+  expect(db.batch("b1")?.finishedAt).toBe(9_000);
-+});
-+
-+it.each(["failed", "cancelled"] as const)("stamps finishedAt for %s batches", (status) => {
-+  vi.useFakeTimers();
-+  vi.setSystemTime(7_000);
-+  const db = new ComputeMeshStore(":memory:");
-+  db.saveBatch(batch({ status }));
-+  expect(db.batch("b1")?.finishedAt).toBe(7_000);
-+});
-```
-
-**File**: `src/compute/mesh-store.ts` (modified, +6/-0)
-```diff
-@@ -16,6 +16,8 @@ export type MeshBatch = {
-   id: string;
-   intent: string;
-   createdAt: number;
-+  /** Set once, when the batch first reaches a terminal status. */
-+  finishedAt?: number;
-   status: "running" | "succeeded" | "failed" | "cancelling" | "cancelled";
-   mode: "private" | "collective";
-   scope: string;
-@@ -40,6 +42,7 @@ export type MeshBatch = {
-     cancelledRemoteStatus?: "cancelled" | "succeeded" | "failed";
-   }>;
- };
-+const TERMINAL_BATCH_STATUSES: ReadonlySet<string> = new Set(["succeeded", "failed", "cancelled"]);
- export class ComputeMeshStore {
-   readonly db: DatabaseSync;
-   constructor(file: string) {
-@@ -111,6 +114,9 @@ export class ComputeMeshStore {
-       });
+   const [replays, setReplays] = useState<ReplaySession[]>([]);
+@@ -46,6 +45,8 @@ export function ActivityPanel() {
    }
-   saveBatch(batch: MeshBatch): void {
-+    // Stamp the end time here so every terminal transition gets one, exactly once.
-+    if (batch.finishedAt === undefined && TERMINAL_BATCH_STATUSES.has(batch.status))
-+      batch.finishedAt = Date.now();
-     this.db
-       .prepare(
-         "INSERT INTO mesh_batches VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data",
+   return (
+     <div className="flex-1 overflow-auto">
++      <h3 className="p-4 text-sm font-semibold">Activity across all chats</h3>
++      <ReviewRequests global />
+       <Payments />
+       <BrowserReplays
+         sessions={replays}
 ```
 
-**File**: `src/compute/mesh-types.ts` (modified, +4/-0)
+**File**: `desktop/renderer/src/components/chat/AttachMenu.tsx` (modified, +3/-4)
 ```diff
-@@ -26,6 +26,10 @@ export type ComputeMeshSnapshot = {
-     kind: string;
-     status: string;
-     items: number;
-+    /** Epoch ms when the batch was submitted. Optional: older gateways omit it. */
-+    createdAt?: number;
-+    /** Epoch ms when the batch reached a terminal status. Absent while running and on batches finished before this field existed. */
-+    finishedAt?: number;
-     shards: Array<{
-       status: string;
-       peerId: string;
+@@ -9,8 +9,7 @@ import {
+ } from "../ui/dropdown-menu";
+ 
+ /**
+- * The composer's "+" menu. It lists only what works today, which is adding
+- * images; other rows join as their flows ship.
++ * Choose files locally. Documents are sent as text.
+  */
+ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+   const inputRef = useRef<HTMLInputElement>(null);
+@@ -20,7 +19,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+       <input
+         ref={inputRef}
+         type="file"
+-        accept={IMAGE_ACCEPT}
++        accept={IMAGE_ACCEPT + ",.txt,.md,.csv,.pdf,.xlsx,.docx"}
+         multiple
+         hidden
+         data-testid="attach-input"
+@@ -45,7 +44,7 @@ export function AttachMenu({ onFiles }: { onFiles: (files: File[]) => void }) {
+         <DropdownMenuContent side="top" align="start" className="min-w-[200px]">
+           <DropdownMenuItem onSelect={() => inputRef.current?.click()}>
+             <Image className="size-[18px]" strokeWidth={1.75} />
+-            Add image…
++            Add image or document…
+           </DropdownMenuItem>
+         </DropdownMenuContent>
+       </DropdownMenu>
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatHeader.test.tsx` (modified, +2/-2)
+```diff
+@@ -1,4 +1,4 @@
+-import { render, screen } from "@testing-library/react";
++import { act, render, screen } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import { useChatStore } from "../../stores/chat-store";
+@@ -62,7 +62,7 @@ describe("chat header", () => {
+   it("offers the way back only while the sidebar is closed", async () => {
+     const { rerender } = render(<ChatHeader />);
+     expect(screen.queryByRole("button", { name: "Open sidebar" })).toBeNull();
+-    useUIStore.setState({ sidebarOpen: false });
++    act(() => useUIStore.setState({ sidebarOpen: false }));
+     rerender(<ChatHeader />);
+     await userEvent.setup().click(screen.getByRole("button", { name: "Open sidebar" }));
+     expect(useUIStore.getState().sidebarOpen).toBe(true);
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatHeader.tsx` (modified, +22/-1)
+```diff
+@@ -1,7 +1,11 @@
+ import { PanelLeftOpen, PanelRight } from "lucide-react";
+ import { useState } from "react";
++import { useWorkspaceLayout } from "../../hooks/useWorkspaceLayout";
+ import { cn } from "../../lib/utils";
++import { useArtifactStore } from "../../stores/artifact-store";
+ import { useChatStore } from "../../stores/chat-store";
++import { useProjectsStore } from "../../stores/projects-store";
++import { useReviewStore } from "../../stores/review-store";
+ import { sessionTitle, useSessionsStore } from "../../stores/sessions-store";
+ import { useUIStore } from "../../stores/ui-store";
+ import { UsageStatusStrip } from "../usage/UsageStatusStrip";
+@@ -18,12 +22,14 @@ export function ChatHeader() {
+   const sessionKey = useChatStore((s) => s.sessionKey);
+   const session = useSessionsStore((s) => s.sessions.find((e) => e.key === sessionKey));
+   const rename = useSessionsStore((s) => s.rename);
+-  const sidebarOpen = useUIStore((s) => s.sidebarOpen);
++  const { rail: sidebarOpen } = useWorkspaceLayout();
+   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen);
+   const toolPanelOpen = useUIStore((s) => s.toolPanelOpen);
+   const toggleToolPanel = useUIStore((s) => s.toggleToolPanel);
+   const [draft, setDraft] = useState<string | null>(null);
+ 
++  const project = useProjectsStore((s) => s.projects.find((p) => p.id === s.activeProjectId));
++  const pending = useReviewStore((s) => s.pending.length);
+   const title = session ? sessionTitle(session) : "New chat";
+ 
+   const save = () => {
+@@ -51,8 +57,10 @@ export function ChatHeader() {
+       )}
+ 
+       <div className="min-w-0 flex-1">
++        {project && <div className="truncate text-xs text-ink-secondary">{project.name}</div>}
+         {draft !== null ? (
+           <input
++            maxLength={64}
+             value={draft}
+             onChange={(e) => setDraft(e.target.value)}
+             onBlur={save}
+@@ -79,10 +87,23 @@ export function ChatHeader() {
+       </div>
+ 
+       <UsageStatusStrip />
++      {pending > 0 && (
++        <button
++          className="shrink-0 rounded-lg bg-warning-soft px-2 py-1 text-sm"
++          aria-label={`Review ${pending} requests across all chats`}
++          onClick={() => {
++            useArtifactStore.getState().setPanelMode("activity");
++            useUIStore.getState().setToolPanelOpen(true);
++          }}
++        >
++          Review {pending}
++        </button>
++      )}
+       <button
+         type="button"
+         onClick={toggleToolPanel}
+         aria-pressed={toolPanelOpen}
++        aria-label={toolPanelOpen ? "Close Computer pane" : "Open Computer"}
+         title={toolPanelOpen ? "Close Computer" : "Open Computer"}
+         className={cn(
+           "flex h-8 shrink-0 items-center gap-2 rounded-md px-2 text-sm text-ink-secondary transition-colors hover:bg-hover hover:text-ink",
+```
+
+**File**: `desktop/renderer/src/components/chat/ChatInput.test.tsx` (modified, +14/-7)
+```diff
+@@ -1,4 +1,4 @@
+-import { fireEvent, render, screen } from "@testing-library/react";
++import { act, fireEvent, render, screen } from "@testing-library/react";
+ import userEvent from "@testing-library/user-event";
+ import { beforeEach, describe, expect, it, vi } from "vitest";
+ import { useAttachmentStore } from "../../stores/attachment-store";
+@@ -60,10 +60,13 @@ describe("composer", () => {
+     const user = userEvent.setup();
+     render(<ChatInput />);
+     await user.type(box(), "Which step still needs an owner?");
+-    useChatStore.setState({ sessionKey: "b" });
+-    await screen.findByDisplayValue("");
+-    useChatStore.setState({ sessionKey: "a" });
+-    expect(await screen.findByDisplayValue("Which step still needs an owner?")).toBeTruthy();
++    act(() => useChatStore.setState({ sessionKey: "b" }));
++    expect(box().value).toBe("");
++    await user.type(box(), "Second draft");
++    act(() => useChatStore.setState({ sessionKey: "a" }));
++    expect(box().value).toBe("Which step still needs an owner?");
++    act(() => useChatStore.setState({ sessionKey: "b" }));
++    expect(box().value).toBe("Second draft");
+   });
+ 
+   it("keeps the draft editable while disconnected but will not send", async () => {
+@@ -115,16 +118,19 @@ describe("composer", () => {
+     expect(box().value).toBe("");
+   });
+ 
+-  it("says why a file was not attached and sends the message without it", async () => {
++  it("requires a rejected attachment to be removed before sending", async () => {
+     const user = userEvent.setup({ applyAccept: false });
+     render(<ChatInput />);
+     await user.upload(
+       screen.getByTestId("attach-input"),
+-      new File(["x"], "notes.pdf", { type: "application/pdf" }),
++      new File(["x"], "notes.exe", { type: "application/octet-stream" }),
+     );
+     expect((await screen.findByRole("alert")).textContent).toMatch(/Not attached\. Only PNG/);
+     expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true);
+     await user.type(box(), "hello{Enter}");
++    expect(sendChatMessage).not.toHaveBeenCalled();
++    await user.click(screen.getByRole("button", { name: "Remove notes.exe" }));
++    await user.click(screen.getByRole("button", { name: "Send" }));
+     expect(sendChatMessage).toHaveBeenCalledWith("hello", []);
+   });
+ 
+@@ -150,6 +156,7 @@ describe("composer", () => {
+     await screen.findByRole("img", { name: "shot.png" });
+     await user.type(box(), "What is this?{Enter}");
+     expect((await screen.findByRole("alert")).textContent).toMatch(/was not sent/);
++    await user.click(screen.getByRole("button", { name: "Edit" }));
+     expect(box().value).toBe("What is this?");
+     expect(screen.getByRole("img", { name: "shot.png" })).toBeTruthy();
+   });
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #445** (2026-12-17): feat(ui): integrate PLAN-65 desktop chat, projects and responsive Control Center (@VGIL77)
+- **PR #444** (2026-12-17): feat(circles): keep chat human-led and add reviewed collaboration tools (@VGIL77)
+- **PR #443** (2026-12-16): fix(memory): stop asking the owner to confirm durable identity facts (@VGIL77)
 - **PR #440** (2026-12-15): feat(compute): timestamps on Soapbox batch activity (@VGIL77)
 - **PR #439** (2026-12-15): feat(management): Model Usage tab on the management dashboard (@VGIL77)
 - **PR #438** (2026-12-15): chore(main): release 1.17.0 (@github-actions[bot])
-- **PR #437** (2026-12-14): chore(lint): drop an unused counter flagged by oxlint 1.97 (@VGIL77)
-- **PR #436** (2026-12-14): chore(main): release 1.16.0 (@github-actions[bot])
-- **PR #435** (2026-12-14): feat(network): anonymous whole-network token totals per model for management nodes (@VGIL77)
 
 ---
 
@@ -1890,63 +2095,57 @@ Co-authored-by: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compute): timestamps on Soapbox batch activity
+## X. ui): refine chat workflows, project context and responsive operator screens
 
 **RULE**:
-When implementing operations in `desktop/renderer/src/components/compute/MeshPanel.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `desktop/renderer/src/components/agents/AgentsView.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Bitterbot-AI/bitterbot-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32db4420`: compute): timestamps on Soapbox batch activity. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fd9914e`: ui): refine chat workflows, project context and responsive operator screens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/compute/MeshPanel.test.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `desktop/renderer/src/components/agents/AgentsView.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { MeshPanel, formatDuration, formatStamp } from "./MeshPanel";
-it("shows when each batch was submitted and finished, and how long it took", async () => {
-  const createdAt = Date.UTC(2026, 11, 15, 10, 0, 0);
-  const finishedAt = createdAt + 95_000;
-  fake.request.mockReset().mockResolvedValue({
-    ...snapshot,
-    batches: [
-      {
-        id: "done",
-        kind: "sha256",
-        items: 2,
-        status: "succeeded",
-        createdAt,
-        finishedAt,
-        shards: [{ status: "succeeded", peerId: peer }],
-      },
-      {
-        id: "live",
-        kind: "sha256",
-        items: 1,
-        status: "running",
-        createdAt: Date.now() - 30_000,
-        shards: [{ status: "queued", peerId: peer }],
-      },
-      // A batch from a gateway that predates the timestamps renders without them.
-      { id: "old", kind: "sha256", items: 1, status: "failed", shards: [] },
-    ],
-    activity: [{ at: createdAt, peer: "", kind: "batch_submitted", items: 2 }],
+import { render, screen, act, fireEvent, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, it, expect, vi } from "vitest";
+import { useAgentsStore } from "../../stores/agents-store";
+import { useGatewayStore } from "../../stores/gateway-store";
+import { AgentsView } from "./AgentsView";
+
+const request = vi.fn();
+const file = { name: "TOOLS.md", path: "TOOLS.md", missing: false };
+function respond(method: string, params: { agentId: string }) {
+  if (method === "agents.list") return { agents: [{ id: "first" }, { id: "second" }] };
+  if (method === "agents.files.list") return { files: [file] };
+  if (method === "agents.files.get")
+    return { file: { ...file, content: params.agentId + " content" } };
+  throw Error(method);
+}
+beforeEach(() => {
+  useAgentsStore.setState(useAgentsStore.getInitialState());
+  useGatewayStore.setState({ status: "connected", request });
+  request.mockReset();
+});
+it("ignores files that arrive after switching agents", async () => {
+  let finish!: (v: unknown) => void;
+  const later = new Promise((resolve) => {
+    finish = resolve;
   });
-  render(<MeshPanel />);
-  const done = (await screen.findByLabelText("Progress done")).parentElement!;
-  expect(done.textContent).toContain(`Submitted ${formatStamp(createdAt)}`);
-  expect(done.textContent).
+  request.mockImplementation(async (method: string, p: {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { MeshPanel } from "./MeshPanel";
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32db4420` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fd9914e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

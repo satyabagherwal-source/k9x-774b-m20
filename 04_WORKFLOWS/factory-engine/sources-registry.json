@@ -21,14 +21,14 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T00:39:13.628Z",
-    "lastVerified": "2026-12-17T00:39:13.628Z",
+    "lastChecked": "2026-12-17T01:36:56.060Z",
+    "lastVerified": "2026-12-17T01:36:56.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
-    "contentHash": "e48a6672c40b5bee930eb97ceee383261feaa3154c31610007c80bca009e39e4",
+    "contentHash": "443b16402c4e017b70d38a1e4d55a4ee18ea5b63a8f3436b6ea3a68c06fc1949",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T01:25:45.499Z",
-    "lastVerified": "2026-12-17T01:25:45.499Z",
+    "lastChecked": "2026-12-17T01:37:01.262Z",
+    "lastVerified": "2026-12-17T01:37:01.262Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -480,8 +480,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T19:20:53.493Z",
-    "lastVerified": "2026-12-16T19:20:53.493Z",
+    "lastChecked": "2026-12-17T01:36:46.038Z",
+    "lastVerified": "2026-12-17T01:36:46.038Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -1577,12 +1577,12 @@
     "lastVerified": "2026-12-16T22:28:35.603Z"
   },
   "seaql-sea-orm": {
-    "name": "SeaQL/sea-orm",
+    "name": "sea-orm",
     "officialUrl": "https://github.com/SeaQL/sea-orm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T20:24:38.530Z",
-    "lastVerified": "2026-12-15T20:24:38.530Z",
+    "lastChecked": "2026-12-17T01:36:48.526Z",
+    "lastVerified": "2026-12-17T01:36:48.526Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seaql-sea-orm",
@@ -1591,7 +1591,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "84f933dc"
   },
   "falkordb-falkordb": {
     "name": "FalkorDB/FalkorDB",
@@ -3794,9 +3795,9 @@
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
     "officialUrl": "https://github.com/liftbridge-io/liftbridge",
-    "lastChecked": "2026-12-15T22:54:05.189Z",
+    "lastChecked": "2026-12-17T01:36:43.499Z",
     "revisionIdentifier": "f11b4395",
-    "lastVerified": "2026-12-15T22:54:05.189Z"
+    "lastVerified": "2026-12-17T01:36:43.499Z"
   },
   "llphant-llphant": {
     "name": "LLPhant",
@@ -4139,12 +4140,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "midudev-preguntas-entrevista-react": {
-    "name": "midudev/preguntas-entrevista-react",
+    "name": "preguntas-entrevista-react",
     "officialUrl": "https://github.com/midudev/preguntas-entrevista-react",
     "sourceType": "github",
     "technology": "Astro",
-    "lastChecked": "2026-12-13T20:06:05.063Z",
-    "lastVerified": "2026-12-13T20:06:05.063Z",
+    "lastChecked": "2026-12-17T01:36:41.111Z",
+    "lastVerified": "2026-12-17T01:36:41.111Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-midudev-preguntas-entrevista-react",
@@ -4153,7 +4154,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c69afbc6"
   },
   "go-eagle-eagle": {
     "name": "eagle",
@@ -4971,9 +4973,9 @@
   "async-rs-async-std": {
     "name": "async-std",
     "officialUrl": "https://github.com/async-rs/async-std",
-    "lastChecked": "2026-12-15T10:09:53.459Z",
+    "lastChecked": "2026-12-17T01:36:36.026Z",
     "revisionIdentifier": "844b5525",
-    "lastVerified": "2026-12-15T10:09:53.459Z"
+    "lastVerified": "2026-12-17T01:36:36.026Z"
   },
   "hf-mistralai-mixtral-8x7b-instruct-v0.1": {
     "name": "mistralai/Mixtral-8x7B-Instruct-v0.1",
@@ -13593,6 +13595,23 @@
     "learningId": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
     "contentHash": "b34af212f31e021f838c5115671af27f6139f1469a56e9fe77c292174fa91e31",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-baidu-ernie-5.5-flash-base": {
+    "name": "baidu/ERNIE-5.5-Flash-Base",
+    "officialUrl": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T01:36:38.664Z",
+    "lastVerified": "2026-12-17T01:36:38.664Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-ernie-5-5-flash-base",
+    "contentHash": "f394d23a73bc56b708205a3c2ff4d1a14e390a4db1c7217acb342fe80e25d9cc",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
