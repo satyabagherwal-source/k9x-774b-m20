@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T16:31:56.436Z",
+  "last_updated": "2026-12-17T16:44:44.382Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -19641,14 +19641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
-      "content_hash": "06907beba26183faf2824690df63c47e5652bf7495c10c5d4c698252cf5eaa6d",
-      "verified_at": "2026-12-09T10:27:44.569Z",
+      "content_hash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
+      "verified_at": "2026-12-17T16:44:44.381Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:27:44.569Z"
+      "last_updated": "2026-12-17T16:44:44.381Z"
     },
     "itsdecodingai/llm-twin-course": {
       "repository": "itsdecodingai/llm-twin-course",
@@ -22709,6 +22709,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-17T09:15:34.584Z"
+    },
+    "ego-ai/Gemma-4-31B-Persona-Voice-GGUF": {
+      "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+      "content_hash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
+      "verified_at": "2026-12-17T16:44:41.727Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T16:44:41.727Z"
     }
   },
   "repos": {

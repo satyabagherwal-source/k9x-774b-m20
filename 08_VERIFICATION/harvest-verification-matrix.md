@@ -19768,3 +19768,5 @@
 | `CYCLE-20261217-1I93` | `2026-12-17T16:31:53.511Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14623` | Yes (`4c2a6f6f...`) |
 | `CYCLE-20261217-1KHT` | `2026-12-17T16:31:56.417Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13789` | Yes (`ef5991db...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T16:32:43.562Z` | `tw93-mole` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-FE3E60C6` [Domain L] | Yes (`c306b848...`) |
+| `CYCLE-20261217-HYZR` | `2026-12-17T16:44:41.703Z` | `ego-ai/Gemma-4-31B-Persona-Voice-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings.md` | Yes (`3203b5f6...`) |
+| `CYCLE-20261217-I11H` | `2026-12-17T16:44:44.357Z` | `harness-hub/Qwen3.8-27B-opencode-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings.md` | Yes (`8ed8f84d...`) |

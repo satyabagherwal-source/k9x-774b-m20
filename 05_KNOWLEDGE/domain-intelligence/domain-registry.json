@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T16:32:45.329Z",
-  "total_records": 4306,
+  "last_updated": "2026-12-17T16:44:58.559Z",
+  "total_records": 4308,
   "domains": {
     "A": {
       "total": 46,
@@ -121,7 +121,7 @@
       ]
     },
     "D": {
-      "total": 1407,
+      "total": 1409,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1529,7 +1529,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-sandflow-dust-research-v1-9b-learnings-core-i",
         "DOM-D-31CF0B6B",
         "domain_intelligence-research-knowledge-intelligence-atanunq-viu-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-atanunq-viu-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-ego-ai-gemma-4-31b-persona-voice-gguf-core-invar",
+        "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin"
       ]
     },
     "E": {
@@ -37862,8 +37864,8 @@
       "title": "Research & Knowledge Intelligence: harness-hub/Qwen3.8-27B-opencode-adapted Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-research-knowledge-intelligence-harn.md",
       "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
-      "content_hash": "04596a697ef4ecc204a51f7fe42e19783e4bf4095505df3645cf674de074e36a",
-      "created_at": "2026-12-09T10:27:44.869Z"
+      "content_hash": "7fa8fc5e99e920a2d3e28d3c7b06923883d620336fd5a42aac183d6629603896",
+      "created_at": "2026-12-17T16:44:44.739Z"
     },
     "DOM-D-04A5E986": {
       "record_id": "DOM-D-04A5E986",
@@ -37913,8 +37915,8 @@
       "title": "Research & Knowledge Intelligence: hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-qwen3-8-27b-opencode-adapted-learnings-research-knowledge-intelli.md",
       "repository": "hf-harness-hub-qwen3.8-27b-opencode-adapted-learnings",
-      "content_hash": "ffd0b776ae3a843c4e1469a4d95724e75fdfbd48b640279d8e428d9cc83387fe",
-      "created_at": "2026-12-09T10:30:14.221Z"
+      "content_hash": "749fbc6854ab9e09508cd22c6765eef073de438baa8e4ad46508cca73e214d15",
+      "created_at": "2026-12-17T16:44:57.015Z"
     },
     "DOM-D-19E80851": {
       "record_id": "DOM-D-19E80851",
@@ -76090,8 +76092,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "4c3a7897e704ff05e53454ce542f181ec4ea5efd995eb02b02fdaa502bf71f89",
-      "created_at": "2026-12-17T15:58:42.590Z"
+      "content_hash": "17448dcbe48c00f25b86843584bbd6f56bc792f8b17778fc910120d0778c0ae1",
+      "created_at": "2026-12-17T16:44:58.559Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -77064,6 +77066,24 @@
       "confidence": 0.87,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T16:32:43.489Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ego-ai-gemma-4-31b-persona-voice-gguf-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ego-ai-gemma-4-31b-persona-voice-gguf-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ego-ai/Gemma-4-31B-Persona-Voice-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-gemma-4-31b-persona-voice-gguf-research-knowledge-intelligence-ego-ai-.md",
+      "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "content_hash": "02fa7bf1fb3bcfc45fd275032a8eeb3ce94cd550cfaa96bcf8ab5eeb7e16d8f9",
+      "created_at": "2026-12-17T16:44:42.083Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnin",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings-research-knowledge-intelligen.md",
+      "repository": "hf-ego-ai-gemma-4-31b-persona-voice-gguf-learnings",
+      "content_hash": "00cdb6e3331b7f7c4c818f18386f7cc2f61bbedc5002cfae405e5861a97e5d13",
+      "created_at": "2026-12-17T16:44:56.301Z"
     }
   }
 }

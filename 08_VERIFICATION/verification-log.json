@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-IA2G",
-    "timestamp": "2026-12-15T21:49:31.384Z",
-    "repository": "rollup/rollup",
-    "learningId": "learn-github-rollup-rollup",
-    "contentHash": "e3929c3f3890b2687ba805b9c89d66b80d76518b89919032ed419d53c73a99d7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-0CC9",
-    "timestamp": "2026-12-15T22:03:34.137Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-FMNH",
     "timestamp": "2026-12-15T22:15:27.341Z",
     "repository": "databendlabs/databend",
@@ -7492,6 +7462,36 @@
     "contentHash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HYZR",
+    "timestamp": "2026-12-17T16:44:41.703Z",
+    "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+    "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-I11H",
+    "timestamp": "2026-12-17T16:44:44.357Z",
+    "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+    "contentHash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -24346,5 +24346,17 @@
     "downloads": 584,
     "qualityScore": 2894,
     "discoveredAt": "2026-12-17T09:13:14.447Z"
+  },
+  {
+    "name": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "fullName": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "url": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ego-ai/Gemma-4-31B-Persona-Voice-GGUF (317 likes, 185718 downloads)",
+    "likes": 317,
+    "downloads": 185718,
+    "qualityScore": 5170,
+    "discoveredAt": "2026-12-17T16:42:26.400Z"
   }
 ]

@@ -6012,3 +6012,7 @@ https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF
 # --- Automatically Discovered by AI Scout Engine [2026-12-17T09:15:22.984Z] ---
 # [HUGGINGFACE-AI-MODELS] Sandflow/dust-research-v1-9b (2894 score) - Verified Hugging Face Model: Sandflow/dust-research-v1-9b (231 likes, 584 downlo
 https://huggingface.co/Sandflow/dust-research-v1-9b
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-17T16:44:34.858Z] ---
+# [HUGGINGFACE-AI-MODELS] ego-ai/Gemma-4-31B-Persona-Voice-GGUF (5170 score) - Verified Hugging Face Model: ego-ai/Gemma-4-31B-Persona-Voice-GGUF (317 likes, 1
+https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF

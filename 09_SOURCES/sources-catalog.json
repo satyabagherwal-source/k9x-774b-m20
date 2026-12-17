@@ -13035,8 +13035,8 @@
     "sourceUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
     "sourceVersion": "hf-harness-hub-qwen3.8-27b-opencode-adapted",
     "license": "Open-Source",
-    "contentHash": "06907beba26183faf2824690df63c47e5652bf7495c10c5d4c698252cf5eaa6d",
-    "lastHarvestedAt": "2026-12-09T10:27:44.560Z",
+    "contentHash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
+    "lastHarvestedAt": "2026-12-17T16:44:44.363Z",
     "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted"
   },
   "itsdecodingai-llm-twin-course": {
@@ -14998,5 +14998,15 @@
     "contentHash": "4c11c4a3c10667ba7451bf7a507601ad40b5aed148fff4320e9b09ae190620ec",
     "lastHarvestedAt": "2026-12-17T09:15:34.563Z",
     "learningId": "learn-huggingface-sandflow-dust-research-v1-9b"
+  },
+  "hf-ego-ai-gemma-4-31b-persona-voice-gguf": {
+    "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "sourceVersion": "hf-ego-ai-gemma-4-31b-persona-voice-gguf",
+    "license": "Open-Source",
+    "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
+    "lastHarvestedAt": "2026-12-17T16:44:41.709Z",
+    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf"
   }
 }

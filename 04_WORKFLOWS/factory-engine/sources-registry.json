@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T15:42:14.886Z",
-    "lastVerified": "2026-12-17T15:42:14.886Z",
+    "lastChecked": "2026-12-17T16:44:55.550Z",
+    "lastVerified": "2026-12-17T16:44:55.550Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T16:32:00.635Z",
-    "lastVerified": "2026-12-17T16:32:00.635Z",
+    "lastChecked": "2026-12-17T16:44:55.559Z",
+    "lastVerified": "2026-12-17T16:44:55.559Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -100,9 +100,9 @@
   "stakater-reloader": {
     "name": "Reloader",
     "officialUrl": "https://github.com/stakater/Reloader",
-    "lastChecked": "2026-12-16T12:50:36.256Z",
+    "lastChecked": "2026-12-17T16:44:48.094Z",
     "revisionIdentifier": "627abc28",
-    "lastVerified": "2026-12-16T12:50:36.256Z"
+    "lastVerified": "2026-12-17T16:44:48.094Z"
   },
   "gravitl-netmaker": {
     "name": "gravitl/netmaker",
@@ -482,8 +482,8 @@
     "officialUrl": "https://github.com/smallstep/cli",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T07:49:39.146Z",
-    "lastVerified": "2026-12-17T07:49:39.146Z",
+    "lastChecked": "2026-12-17T16:44:50.510Z",
+    "lastVerified": "2026-12-17T16:44:50.510Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-smallstep-cli",
@@ -5226,12 +5226,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "sqlpage-sqlpage": {
-    "name": "sqlpage/SQLPage",
+    "name": "SQLPage",
     "officialUrl": "https://github.com/sqlpage/SQLPage",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T08:49:02.314Z",
-    "lastVerified": "2026-12-16T08:49:02.314Z",
+    "lastChecked": "2026-12-17T16:44:53.008Z",
+    "lastVerified": "2026-12-17T16:44:53.008Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sqlpage-sqlpage",
@@ -5240,7 +5240,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "49c24ae3"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -7700,9 +7701,9 @@
   "jordanbaird-ice": {
     "name": "Ice",
     "officialUrl": "https://github.com/jordanbaird/Ice",
-    "lastChecked": "2026-12-14T07:30:39.853Z",
+    "lastChecked": "2026-12-17T16:44:45.680Z",
     "revisionIdentifier": "11edd391",
-    "lastVerified": "2026-12-14T07:30:39.853Z"
+    "lastVerified": "2026-12-17T16:44:45.680Z"
   },
   "datalevin-datalevin": {
     "name": "datalevin/datalevin",
@@ -14746,6 +14747,40 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-cloudflare-clairic",
     "contentHash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ego-ai-gemma-4-31b-persona-voice-gguf": {
+    "name": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "officialUrl": "https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T16:44:40.720Z",
+    "lastVerified": "2026-12-17T16:44:40.720Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+    "contentHash": "3203b5f601626a65496ea167f2217d568095def0e9b55ad2614d71862ac2b806",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-harness-hub-qwen3.8-27b-opencode-adapted": {
+    "name": "harness-hub/Qwen3.8-27B-opencode-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T16:44:43.515Z",
+    "lastVerified": "2026-12-17T16:44:43.515Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+    "contentHash": "8ed8f84de1ff48a40f61b0ad35e9bfe1bbcd81736bb2e787bcf46175a06d717d",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

@@ -19801,3 +19801,5 @@ Every entry in this ledger must capture:
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `6354bbbf` | Multi-dimensional audit evidence | 2026-12-17T16:31:53.517Z |
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `9d670fad` | Multi-dimensional audit evidence | 2026-12-17T16:31:56.423Z |
 | `learn-dom-l-fe3e60c6` | `project://tw93-mole` | `c6ce40ae` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md` | 2026-12-17T16:32:43.562Z |
+| `learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf` | `https://huggingface.co/ego-ai/Gemma-4-31B-Persona-Voice-GGUF` | `hf-ego-ai-` | Multi-dimensional audit evidence | 2026-12-17T16:44:41.709Z |
+| `learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-opencode-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-17T16:44:44.363Z |

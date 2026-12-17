@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T16:31:56.431Z",
-  "total_cycles_completed": 18591,
-  "total_learnings_persisted": 18591,
+  "last_updated": "2026-12-17T16:44:44.370Z",
+  "total_cycles_completed": 18593,
+  "total_learnings_persisted": 18593,
   "total_rules_promoted": 15826,
   "history": [
-    {
-      "timestamp": "2026-12-16T22:03:38.446Z",
-      "repository": "wasm-bindgen/wasm-pack",
-      "learningId": "learn-github-wasm-bindgen-wasm-pack",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T22:17:56.971Z",
-      "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-      "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T22:28:29.388Z",
       "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
@@ -1403,6 +1389,20 @@
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T16:44:41.716Z",
+      "repository": "ego-ai/Gemma-4-31B-Persona-Voice-GGUF",
+      "learningId": "learn-huggingface-ego-ai-gemma-4-31b-persona-voice-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T16:44:44.370Z",
+      "repository": "harness-hub/Qwen3.8-27B-opencode-adapted",
+      "learningId": "learn-huggingface-harness-hub-qwen3-8-27b-opencode-adapted",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
