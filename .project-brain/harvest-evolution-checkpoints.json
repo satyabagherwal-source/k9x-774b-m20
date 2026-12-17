@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:59:33.605Z",
+  "last_updated": "2026-12-17T05:12:37.426Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T03:17:22.731Z",
@@ -223,7 +223,7 @@
       "staged_for_review": 1
     },
     "hf-comfy-org-relayvsr-learnings.md": {
-      "processed_at": "2026-12-09T01:08:05.249Z",
+      "processed_at": "2026-12-17T05:11:22.453Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -988,9 +988,9 @@
       "staged_for_review": 1
     },
     "aquasecurity-trivy-learnings.md": {
-      "processed_at": "2026-12-16T02:18:11.822Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-17T05:12:35.355Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "clickhouse-clickhouse-learnings.md": {
       "processed_at": "2026-12-14T05:15:45.810Z",
@@ -3698,9 +3698,9 @@
       "staged_for_review": 1
     },
     "lingodotdev-lingo.dev-learnings.md": {
-      "processed_at": "2026-12-04T05:55:23.308Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-17T05:11:55.658Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "apache-maka-learnings.md": {
       "processed_at": "2026-12-16T04:28:43.759Z",
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11499,
-  "total_canonical_promoted": 1027,
+  "total_dossiers_evaluated": 11502,
+  "total_canonical_promoted": 1029,
   "total_staged_for_review": 8555
 }

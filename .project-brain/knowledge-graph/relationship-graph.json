@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T02:50:24.466Z",
+  "updated_at": "2026-12-17T05:12:35.349Z",
   "statistics": {
-    "total_nodes": 1040,
-    "total_edges": 373,
+    "total_nodes": 1042,
+    "total_edges": 375,
     "domain_distribution": {
-      "D": 513,
+      "D": 514,
       "M": 1,
-      "H": 274,
+      "H": 275,
       "J": 31,
       "K": 91,
       "L": 27,
@@ -22,8 +22,8 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 361,
-      "VERIFIED_BY_TEST": 8,
+      "CONSTRAINED_BY_ARCHITECTURE": 362,
+      "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
   },
@@ -23181,6 +23181,52 @@
       ],
       "created_at": "2026-12-17T02:50:24.465Z",
       "updated_at": "2026-12-17T02:50:24.465Z"
+    },
+    "DOM-D-D2BCC192": {
+      "id": "DOM-D-D2BCC192",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): lingodotdev/lingo.dev",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://lingodotdev-lingo.dev/lingodotdev-lingo.dev-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T05:11:23.181Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lingodotdev-lingo.dev)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-17T05:11:55.653Z",
+      "updated_at": "2026-12-17T05:11:55.653Z"
+    },
+    "DOM-H-284E6E9B": {
+      "id": "DOM-H-284E6E9B",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "pass the size to free() in WASM modules to stop a memory leak",
+      "summary": "Prevents defects observed in production commit `0cb44f24`: pass the size to free() in WASM modules to stop a memory leak. Unvalidated execut -> When implementing operations in `pkg/module/module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and mem",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "cad0835b",
+        "observed_at": "2026-12-17T05:11:16.817Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "K"
+      ],
+      "created_at": "2026-12-17T05:12:35.349Z",
+      "updated_at": "2026-12-17T05:12:35.349Z"
     }
   },
   "edges": [
@@ -26913,6 +26959,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-18B574FD [H] with Domain D",
       "created_at": "2026-12-17T02:50:24.465Z"
+    },
+    {
+      "id": "EDGE-636A60C528AF",
+      "sourceId": "DOM-H-284E6E9B",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-284E6E9B [H] with Domain G",
+      "created_at": "2026-12-17T05:12:35.349Z"
+    },
+    {
+      "id": "EDGE-574C976EA674",
+      "sourceId": "DOM-H-284E6E9B",
+      "targetId": "NODE-K-domain-bridge-k",
+      "relationType": "VERIFIED_BY_TEST",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-284E6E9B [H] with Domain K",
+      "created_at": "2026-12-17T05:12:35.349Z"
     }
   ]
 }

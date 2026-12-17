@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T04:59:22.613Z",
+  "last_updated": "2026-12-17T05:11:18.529Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "1edaaf1dbd6f8069f5fc73d090255a1eeecc56aba7d0e6958ce7afb1fa09ae89",
-      "verified_at": "2026-12-16T02:17:58.804Z",
+      "content_hash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
+      "verified_at": "2026-12-17T05:11:18.529Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:17:58.804Z"
+      "last_updated": "2026-12-17T05:11:18.529Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -8616,14 +8616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingodotdev-lingo-dev",
-      "content_hash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
-      "verified_at": "2026-12-04T05:55:14.174Z",
+      "content_hash": "20b2e3d8e57aa85ba0dec7bdb199d09a3bbc5eb7c28ced72f0d4803e9470999a",
+      "verified_at": "2026-12-17T05:11:14.829Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T05:55:14.174Z"
+      "last_updated": "2026-12-17T05:11:14.829Z"
     },
     "StarTrail-org/LEANN": {
       "repository": "StarTrail-org/LEANN",
@@ -18606,14 +18606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-relayvsr",
-      "content_hash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
-      "verified_at": "2026-12-09T01:07:46.812Z",
+      "content_hash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
+      "verified_at": "2026-12-17T05:11:07.946Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:07:46.812Z"
+      "last_updated": "2026-12-17T05:11:07.946Z"
     },
     "Zyphra/ZONOS3-Mini": {
       "repository": "Zyphra/ZONOS3-Mini",

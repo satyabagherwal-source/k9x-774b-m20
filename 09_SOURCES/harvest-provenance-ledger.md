@@ -19673,3 +19673,8 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `4df765bc` | Multi-dimensional audit evidence | 2026-12-17T04:45:32.632Z |
 | `learn-huggingface-cactus-compute-mirage` | `https://huggingface.co/Cactus-Compute/mirage` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-12-17T04:59:05.701Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2ad32e50` | Multi-dimensional audit evidence | 2026-12-17T04:59:22.600Z |
+| `learn-huggingface-comfy-org-relayvsr` | `https://huggingface.co/Comfy-Org/RelayVSR` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-17T05:11:07.929Z |
+| `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `51e7c218` | Multi-dimensional audit evidence | 2026-12-17T05:11:14.813Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `cad0835b` | Multi-dimensional audit evidence | 2026-12-17T05:11:18.519Z |
+| `learn-dom-d-d2bcc192` | `project://lingodotdev-lingo.dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | 2026-12-17T05:11:55.658Z |
+| `learn-dom-h-284e6e9b` | `project://aquasecurity-trivy` | `cad0835b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-17T05:12:35.354Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
-> **Source Version**: `d73fe31d`  
+> **Source Version**: `51e7c218`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T05:55:12.574Z  
+> **Timestamp**: 2026-12-17T05:11:13.972Z  
 > **Learning ID**: `learn-github-lingodotdev-lingo-dev`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T05:55:12.448Z  
+> **Harvest Timestamp**: 2026-12-17T05:11:13.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source localization engineering tools. Connects to Lingo.dev localization engineering platform for consistent, quality translations.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Dockerfile
-- **Stars / Engagement**: 5396 stars
+- **Stars / Engagement**: 5397 stars
 
 ---
 
@@ -1209,14 +1209,117 @@ function _getConfigFilePath() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89c9ad97` (2026-12-02)
-**Commit Message**: fix(deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories (#2277)
+### Incident Patch 1: `51e7c218` (2026-12-16)
+**Commit Message**: chore: bump package version (#2285)
 
-* fix(deps): bump glob and minimatch for security advisories
+Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
+
+**File**: `.changeset/deprecate-legacy-sdk.md` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+----
+-"@lingo.dev/_sdk": patch
+----
+-
+-The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
+```
+
+**File**: `packages/cli/CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -1,5 +1,12 @@
+ # lingo.dev
+ 
++## 0.138.16
++
++### Patch Changes
++
++- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
++  - @lingo.dev/_sdk@0.17.5
++
+ ## 0.138.15
+ 
+ ### Patch Changes
+```
+
+**File**: `packages/cli/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "lingo.dev",
+-  "version": "0.138.15",
++  "version": "0.138.16",
+   "description": "Lingo.dev CLI",
+   "private": false,
+   "repository": {
+```
+
+**File**: `packages/compiler/CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -1,5 +1,12 @@
+ # @lingo.dev/\_compiler
+ 
++## 0.12.19
++
++### Patch Changes
++
++- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
++  - @lingo.dev/_sdk@0.17.5
++
+ ## 0.12.18
+ 
+ ### Patch Changes
+```
+
+**File**: `packages/compiler/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@lingo.dev/_compiler",
+-  "version": "0.12.18",
++  "version": "0.12.19",
+   "description": "Lingo.dev Compiler",
+   "private": false,
+   "repository": {
+```
+
+**File**: `packages/sdk/CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -1,5 +1,11 @@
+ # @lingo.dev/\_sdk
+ 
++## 0.17.5
++
++### Patch Changes
++
++- [#2284](https://github.com/lingodotdev/lingo.dev/pull/2284) [`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
++
+ ## 0.17.4
+ 
+ ### Patch Changes
+```
+
+**File**: `packages/sdk/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@lingo.dev/_sdk",
+-  "version": "0.17.4",
++  "version": "0.17.5",
+   "description": "Lingo.dev JS SDK",
+   "private": false,
+   "repository": {
+```
+
+---
+
+### Incident Patch 2: `fbda5837` (2026-12-16)
+**Commit Message**: docs(sdk): mark @lingo.dev/_sdk as deprecated (#2284)
+
+* docs(sdk): mark @lingo.dev/_sdk as deprecated
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
-* fix(deps): bump ws, cross-spawn and terser for security advisories
+* docs(sdk): drop the version from the replacement SDK name
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
@@ -1224,189 +1327,52 @@ Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
 Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
-**File**: `.changeset/quiet-globs-match.md` (added, +6/-0)
+**File**: `.changeset/deprecate-legacy-sdk.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,6 @@
+@@ -0,0 +1,5 @@
 +---
-+"lingo.dev": patch
-+"@lingo.dev/compiler": patch
++"@lingo.dev/_sdk": patch
 +---
 +
-+Update glob, minimatch, ws, cross-spawn and terser to fix GHSA-cf2h-pxjq-68xw, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4, GHSA-37g9-w4hg-h9qr, GHSA-ghv9-86vm-4v8m and GHSA-6jpm-p5cq-9q44.
++The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `packages/sdk/README.md` (modified, +5/-18)
 ```diff
-@@ -28,7 +28,7 @@
-   "dependencies": {
-     "@changesets/changelog-github": "1.0.1",
-     "@changesets/cli": "3.0.3",
--    "minimatch": "11.0.1",
-+    "minimatch": "11.0.10",
-     "node-machine-id": "1.1.12"
-   },
-   "packageManager": "pnpm@11.10.0"
-```
-
-**File**: `packages/cli/package.json` (modified, +2/-2)
-```diff
-@@ -114,11 +114,11 @@
-     "figlet": "1.11.4",
-     "flat": "6.0.1",
-     "gettext-parser": "8.0.0",
--    "glob": "14.0.2",
-+    "glob": "14.0.7",
-     "gradient-string": "3.0.0",
-     "htmlparser2": "10.0.0",
-     "ini": "5.0.0",
--    "minimatch": "11.0.1",
-+    "minimatch": "11.0.10",
-     "inquirer": "12.6.0",
-     "interactive-commander": "0.5.194",
-     "is-url": "1.2.4",
-```
-
-**File**: `packages/new-compiler/package.json` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@
-     "node-machine-id": "1.1.12",
-     "posthog-node": "5.14.0",
-     "lmdb": "3.2.6",
--    "ws": "8.21.0"
-+    "ws": "8.23.1"
-   },
-   "peerDependencies": {
-     "next": "^15.0.0 || ^16.0.4",
-```
-
-**File**: `pnpm-lock.yaml` (modified, +117/-121)
-```diff
-@@ -13,7 +13,7 @@ overrides:
-   effect: '>=3.20.0 <4'
-   fast-uri: '>=3.1.9 <4'
-   defu: '>=6.1.5 <7'
--  ws: '>=8.21.0 <9'
-+  ws: '>=8.23.1 <9'
-   js-cookie: '>=3.0.7 <4'
-   svgo@>=4 <4.1.0: 4.1.0
-   sharp@>=0.35 <0.35.5: 0.35.5
-@@ -30,8 +30,10 @@ overrides:
-   follow-redirects: '>=1.16.2 <2'
-   flatted: '>=3.4.2 <4'
-   tmp: '>=0.2.6 <0.3'
-+  cross-spawn: '>=7.1.0 <8'
-+  terser: '>=5.51.3 <6'
-   minimatch@<3.1.4: 3.1.4
--  minimatch@>=4 <11.0.1: 11.0.1
-+  minimatch@>=4 <11.0.10: 11.0.10
-   brace-expansion@<1.1.16: 1.1.16
-   brace-expansion@>=4 <5.0.12: 5.0.12
-   picomatch@<2.3.2: 2.3.2
-@@ -69,8 +71,8 @@ importers:
-         specifier: 3.0.3
-         version: 3.0.3
-       minimatch:
--        specifier: 11.0.1
--        version: 11.0.1
-+        specifier: 11.0.10
-+        version: 11.0.10
-       node-machine-id:
-         specifier: 1.1.12
-         version: 1.1.12
-@@ -158,7 +160,7 @@ importers:
-         version: link:../../packages/new-compiler
-       '@tailwindcss/vite':
-         specifier: 4.1.18
--        version: 4.1.18(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-+        version: 4.1.18(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
-       '@tanstack/react-devtools':
-         specifier: 0.7.0
-         version: 0.7.0(@types/react-dom@19.2.0(@types/react@19.2.0))(@types/react@19.2.0)(csstype@3.2.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)(solid-js@1.9.10)
-@@ -170,7 +172,7 @@ importers:
-         version: 1.167.2(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(@tanstack/router-core@1.171.34)(csstype@3.2.3)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-       '@tanstack/router-plugin':
-         specifier: 1.168.42
--        version: 1.168.42(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(esbuild@0.27.2)(rollup@4.62.0)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-+        version: 1.168.42(@tanstack/react-router@1.170.41(react-dom@19.2.0(react@19.2.0))(react@19.2.0))(esbuild@0.27.2)(rollup@4.62.0)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
-       lucide-react:
-         specifier: 0.545.0
-         version: 0.545.0(react@19.2.0)
-@@ -186,7 +188,7 @@ importers:
-     devDependencies:
-       '@tanstack/devtools-vite':
-         specifier: 0.8.1
--        version: 0.8.1(@emnapi/core@1.7.1)(@emnapi/runtime@1.7.1)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-+        version: 0.8.1(@emnapi/core@1.7.1)(@emnapi/runtime@1.7.1)(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
-       '@testing-library/dom':
-         specifier: 10.4.0
-         version: 10.4.0
-@@ -204,7 +206,7 @@ importers:
-         version: 19.2.0(@types/react@19.2.0)
-       '@vitejs/plugin-react':
-         specifier: 5.0.4
--        version: 5.0.4(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-+        version: 5.0.4(vite@7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0))
-       jsdom:
-         specifier: 27.0.0
-         version: 27.0.0
-@@ -213,7 +215,7 @@ importers:
-         version: 5.7.2
-       vite:
-         specifier: '>=7.3.7 <8'
--        version: 7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0)
-+        version: 7.3.7(@types/node@22.10.2)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.51.4)(tsx@4.21.0)(yaml@2.9.0)
-       web-vitals:
-         specifier: 5.1.0
-         version: 5.1.0
-@@ -226,7 +228,7 @@ importers:
-     devDependencies:
-       '@directus/extensions-sdk':
-         specifier: 17.0.3
--        version: 17.0.3(@types/node@25.0.3)(@unhead/vue@2.1.15(vue@3.5.43(typescript@5.9.3)))(jiti@2.7.0)(knex@3.1.0)(lightningcss@1.30.2)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3)))(terser@5.44.1)(tsx@4.21.0)(typescript@5.9.3)(ws@8.21.0)(yaml@2.9.0)
-+        version: 17.0.3(@types/node@25.0.3)(@unhead/vue@2.1.15(vue@3.5.43(typescript@5.9.3)))(jiti@2.7.0)(knex@3.1.0)(lightningcss@1.30.2)(pinia@2.3.1(typescript@5.9.3)(vue@3.5.43(typescript@5.9.3)))(terser@5.51.4)(tsx@4.21.0)(typescript@5.9.3)(ws@8.23.1)(yaml@2.9.0)
-       '@unhead/vue':
-         specifier: '>=2.1.15 <3'
-         version: 2.1.15(vue@3.5.43(typescript@5.9.3))
-@@ -238,7 +240,7 @@ importers:
-         version: 5.9.3
-       vitest:
-         specifier: 4.1.12
--        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.0.3)(@vitest/ui@4.1.12)(jsdom@27.3.0)(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-+        version: 4.1.12(@opentelemetry/api@1.9.0)(@types/node@25.0.3)(@vitest/ui@4.1.12)(jsdom@27.3.0)(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2
-```
-
-**File**: `pnpm-workspace.yaml` (modified, +4/-2)
-```diff
-@@ -15,7 +15,7 @@ overrides:
-   effect: ">=3.20.0 <4"
-   fast-uri: ">=3.1.9 <4"
-   defu: ">=6.1.5 <7"
--  ws: ">=8.21.0 <9"
-+  ws: ">=8.23.1 <9"
-   js-cookie: ">=3.0.7 <4"
-   "svgo@>=4 <4.1.0": 4.1.0
-   "sharp@>=0.35 <0.35.5": 0.35.5
-@@ -32,8 +32,10 @@ overrides:
-   follow-redirects: ">=1.16.2 <2"
-   flatted: ">=3.4.2 <4"
-   tmp: ">=0.2.6 <0.3"
-+  cross-spawn: ">=7.1.0 <8"
-+  terser: ">=5.51.3 <6"
-   minimatch@<3.1.4: 3.1.4
--  minimatch@>=4 <11.0.1: 11.0.1
-+  minimatch@>=4 <11.0.10: 11.0.10
-   brace-expansion@<1.1.16: 1.1.16
-   brace-expansion@>=4 <5.0.12: 5.0.12
-   picomatch@<2.3.2: 2.3.2
+@@ -1,19 +1,6 @@
+-# Lingo.dev SDK
++# Lingo.dev SDK (Legacy)
+ 
+-Official SDK for Lingo.dev.
+-
+-### Installation
+-
+-```bash
+-npm i lingo.dev
+-```
+-
+-### Usage
+-
+-```
+-import {} from 'lingo.dev/sdk';
+-```
+-
+-### Documentation
+-
+-[Documentation](https://lingo.dev/go/docs)
++> [!WARNING]
++> `@lingo.dev/_sdk` is deprecated and no longer maintained. It calls the V1 API, which stops on 29 January 2027.
++> Most projects get this package through the `lingo.dev` CLI or a Lingo.dev compiler. In that case, follow the migration guide: https://lingo.dev/en/docs/legacy/migrate-from-v1
++> If your code imports `@lingo.dev/_sdk` directly, switch to `@lingo.dev/sdk`: https://lingo.dev/en/docs/sdk/migrate-from-v0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2278** (2026-12-02): chore: bump package versions (@github-actions[bot])
-- **PR #2277** (2026-12-02): fix(deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories (@qtrgq)
-- **PR #2276** (2026-12-02): chore: add @qtrgq to exempt users list (@moygospadin)
-- **PR #2275** (closed): fix(deps): bump minimatch and glob for security advisories (@qtrgq)
-- **PR #2274** (closed): chore(deps): bump minimatch from 11.0.1 to 11.0.7 in the npm_and_yarn group across 1 directory (@dependabot[bot])
-- **PR #2273** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #2285** (2026-12-16): chore: bump package versions (@github-actions[bot])
+- **PR #2284** (2026-12-16): docs(sdk): mark @lingo.dev/_sdk as deprecated (@qtrgq)
+- **PR #2283** (2026-12-16): chore: bump package versions (@github-actions[bot])
+- **PR #2282** (2026-12-16): docs(cli): call an engine through @lingo.dev/sdk (@qtrgq)
+- **PR #2281** (closed): docs: mark _compiler and the Directus integration as deprecated (@qtrgq)
+- **PR #2280** (2026-12-16): feat: announce the 29 January 2027 cutoff (@qtrgq)
 
 ---
 
@@ -1420,39 +1386,3 @@ Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories
-
-**RULE**:
-When implementing operations in `.changeset/quiet-globs-match.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingodotdev/lingo.dev. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `89c9ad97`: deps): bump glob, minimatch, ws, cross-spawn and terser for security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/quiet-globs-match.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
----
-"lingo.dev": patch
-"@lingo.dev/compiler": patch
----
-
-Update glob, minimatch, ws, cross-spawn and terser to fix GHSA-cf2h-pxjq-68xw, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4, GHSA-37g9-w4hg-h9qr, GHSA-ghv9-86vm-4v8m and GHSA-6jpm-p5cq-9q44.
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89c9ad97` are properly handled with clean fallback behavior.

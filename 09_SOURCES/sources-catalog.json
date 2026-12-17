@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "70629ab3",
+    "sourceVersion": "cad0835b",
     "license": "Apache-2.0",
-    "contentHash": "1edaaf1dbd6f8069f5fc73d090255a1eeecc56aba7d0e6958ce7afb1fa09ae89",
-    "lastHarvestedAt": "2026-12-16T02:17:58.795Z",
+    "contentHash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
+    "lastHarvestedAt": "2026-12-17T05:11:18.519Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
@@ -5663,10 +5663,10 @@
     "repository": "lingodotdev/lingo.dev",
     "platform": "github",
     "sourceUrl": "https://github.com/lingodotdev/lingo.dev",
-    "sourceVersion": "d73fe31d",
+    "sourceVersion": "51e7c218",
     "license": "Apache-2.0",
-    "contentHash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
-    "lastHarvestedAt": "2026-12-04T05:55:14.164Z",
+    "contentHash": "20b2e3d8e57aa85ba0dec7bdb199d09a3bbc5eb7c28ced72f0d4803e9470999a",
+    "lastHarvestedAt": "2026-12-17T05:11:14.813Z",
     "learningId": "learn-github-lingodotdev-lingo-dev"
   },
   "startrail-org-leann": {
@@ -12365,8 +12365,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/RelayVSR",
     "sourceVersion": "hf-comfy-org-relayvsr",
     "license": "Open-Source",
-    "contentHash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
-    "lastHarvestedAt": "2026-12-09T01:07:46.803Z",
+    "contentHash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
+    "lastHarvestedAt": "2026-12-17T05:11:07.929Z",
     "learningId": "learn-huggingface-comfy-org-relayvsr"
   },
   "hf-zyphra-zonos3-mini": {

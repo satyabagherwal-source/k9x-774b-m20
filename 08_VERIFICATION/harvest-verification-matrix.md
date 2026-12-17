@@ -19640,3 +19640,8 @@
 | `CYCLE-20261217-T4YA` | `2026-12-17T04:45:32.626Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14539` | Yes (`329fbe57...`) |
 | `CYCLE-20261217-AKBJ` | `2026-12-17T04:59:05.695Z` | `Cactus-Compute/mirage` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cactus-compute-mirage-learnings.md` | Yes (`0e12949c...`) |
 | `CYCLE-20261217-AXCY` | `2026-12-17T04:59:22.594Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14540` | Yes (`652b6aee...`) |
+| `CYCLE-20261217-Q1LE` | `2026-12-17T05:11:07.922Z` | `Comfy-Org/RelayVSR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md` | Yes (`0c74597d...`) |
+| `CYCLE-20261217-Q6WN` | `2026-12-17T05:11:14.807Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | Yes (`20b2e3d8...`) |
+| `CYCLE-20261217-Q9RL` | `2026-12-17T05:11:18.513Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14541` | Yes (`db78aa8b...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T05:11:55.658Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-D2BCC192` [Domain D] | Yes (`f59308c7...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T05:12:35.354Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-284E6E9B` [Domain H] | Yes (`5a2a33f7...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `70629ab3`  
+> **Source Version**: `cad0835b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:17:56.961Z  
+> **Timestamp**: 2026-12-17T05:11:16.817Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:17:56.956Z  
+> **Harvest Timestamp**: 2026-12-17T05:11:16.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40272 stars
+- **Stars / Engagement**: 40563 stars
 
 ---
 
@@ -1002,97 +1002,242 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70629ab3` (2026-12-15)
-**Commit Message**: docs: fix dead links in compliance, check, VEX and module docs (#11909)
+### Incident Patch 1: `0cb44f24` (2026-12-16)
+**Commit Message**: fix: pass the size to free() in WASM modules to stop a memory leak (#11901)
 
-**File**: `docs/community/contribute/checks/overview.md` (modified, +1/-1)
+**File**: `pkg/module/module.go` (modified, +2/-2)
 ```diff
-@@ -55,7 +55,7 @@ Every check for a cloud service references a cloud provider. The list of provide
- Before writing a new check for a cloud provider, you need to verify if the cloud provider or resource type that your check targets is supported by Trivy. If it's not, you'll need to add support for it. Additionally, if the provider that you want to target exists, you need to check whether the service your policy will target is supported. As a reference you can take a look at the AWS provider [here](https://github.com/aquasecurity/trivy/blob/main/pkg/iac/providers/aws/aws.go).
+@@ -461,7 +461,7 @@ func (m *wasmModule) Analyze(ctx context.Context, input analyzer.AnalysisInput)
+ 	if err != nil {
+ 		return nil, xerrors.Errorf("failed to write string to memory: %w", err)
+ 	}
+-	defer m.free.Call(ctx, inputPtr) // nolint: errcheck
++	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
  
- ???+ note
--    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/general/CPU_not_limited.rego).
-+    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/CPU_not_limited.rego).
+ 	// 2. Call analyze
+ 	analyzeRes, err := m.analyze.Call(ctx, inputPtr, inputSize)
+@@ -511,7 +511,7 @@ func (m *wasmModule) PostScan(ctx context.Context, results types.Results) (types
+ 	if err != nil {
+ 		return nil, xerrors.Errorf("post scan marshal error: %w", err)
+ 	}
+-	defer m.free.Call(ctx, inputPtr) //nolint: errcheck
++	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
  
- 
- ### Add Support for a New Service in an existing Provider
+ 	analyzeRes, err := m.postScan.Call(ctx, inputPtr, inputSize)
+ 	if err != nil {
 ```
 
-**File**: `docs/guide/advanced/modules.md` (modified, +1/-1)
+**File**: `pkg/module/module_internal_test.go` (added, +90/-0)
 ```diff
-@@ -365,4 +365,4 @@ Digest: sha256:6416d0199d66ce52ced19f01d75454b22692ff3aa7737e45f7a189880840424f
- [trivy-module-wordpress]: https://github.com/aquasecurity/trivy-module-wordpress
- 
- [go-installation]: https://go.dev/doc/install
--[oras]: https://oras.land/cli/
-\ No newline at end of file
-+[oras]: https://oras.land/docs/installation
-\ No newline at end of file
+@@ -0,0 +1,90 @@
++package module
++
++import (
++	"context"
++	"os"
++	"runtime"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"github.com/tetratelabs/wazero"
++	"github.com/tetratelabs/wazero/api"
++
++	"github.com/aquasecurity/trivy/pkg/fanal/analyzer"
++	"github.com/aquasecurity/trivy/pkg/types"
++)
++
++// freeRecorder wraps the exported free() function to record the result of each call,
++// as the module ignores the errors returned by free().
++type freeRecorder struct {
++	api.Function
++	calls  int
++	errors []error
++}
++
++func (f *freeRecorder) Call(ctx context.Context, params ...uint64) ([]uint64, error) {
++	res, err := f.Function.Call(ctx, params...)
++	f.calls++
++	if err != nil {
++		f.errors = append(f.errors, err)
++	}
++	return res, err
++}
++
++func TestWasmModule_Free(t *testing.T) {
++	if runtime.GOOS == "windows" {
++		// WASM tests difficult on Windows
++		t.Skip("Test satisfied adequately by Linux tests")
++	}
++
++	// WASM modules must be generated before running the tests.
++	code, err := os.ReadFile("testdata/happy/happy.wasm")
++	require.NoError(t, err, "missing WASM modules, try 'mage test:unit' or 'mage test:generateModules'")
++
++	ctx := t.Context()
++	cache := wazero.NewCompilationCache()
++	defer cache.Close(ctx)
++
++	m, err := newWASMPlugin(ctx, cache, code)
++	require.NoError(t, err)
++	defer m.Close(ctx)
++
++	tests := []struct {
++		name string
++		call func(t *testing.T) error
++	}{
++		{
++			name: "analyze",
++			call: func(t *testing.T) error {
++				_, err := m.Analyze(t.Context(), analyzer.AnalysisInput{
++					FilePath: "foo",
++					Content:  strings.NewReader("bar"),
++				})
++				return err
++			},
++		},
++		{
++			name: "post scan",
++			call: func(t *testing.T) error {
++				_, err := m.PostScan(t.Context(), types.Results{})
++				return err
++			},
++		},
++	}
++
++	free := m.free
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			recorder := &freeRecorder{Function: free}
++			m.free = recorder
++
++			require.NoError(t, tt.call(t))
++
++			// Both the input passed to the module and the result returned by it must be freed
++			assert.Equal(t, 2, recorder.calls)
++			assert.Empty(t, recorder.errors)
++		})
++	}
++}
 ```
 
-**File**: `docs/guide/compliance/contrib-compliance.md` (modified, +4/-4)
+---
+
+### Incident Patch 2: `f1ddfdf1` (2026-12-16)
+**Commit Message**: fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (#11924)
+
+**File**: `pkg/iac/scanners/cloudformation/parser/fn_split.go` (modified, +1/-2)
 ```diff
-@@ -1,7 +1,7 @@
- # Custom Compliance Spec
+@@ -21,8 +21,7 @@ func ResolveSplit(property *Property) (resolved *Property, success bool) {
+ 	splitProp := refValue[1]
  
- Trivy supports several different compliance specs. The details on compliance scanning with Trivy are provided in the [compliance documentation](../../guide/compliance/compliance.md).
--All of the Compliance Specs currently available in Trivy can be found in the `trivy-checks/pkg/specs/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance)).
-+All of the Compliance Specs currently available in Trivy can be found in the `trivy-checks/pkg/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance)).
+ 	if !splitProp.IsString() || !delimiterProp.IsString() {
+-		abortIntrinsic(property, "Fn::Split requires two strings as input, returning original Property")
+-
++		return abortIntrinsic(property, "Fn::Split requires two strings as input, returning original Property")
+ 	}
  
- New checks are based on the custom compliance report detailed in the [main documentation.](./compliance.md#custom-compliance)
- If you would like to create your custom compliance report, please reference the information in the main documentation. This section details how community members can contribute new Compliance Specs to Trivy.
-@@ -14,9 +14,9 @@ Compliance specs can be based on new compliance reports becoming available e.g.
- 
- ### Create a new Compliance Spec
- 
--The existing compliance specs in Trivy are located under the `trivy-checks/pkg/specs/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance)).
-+The existing compliance specs in Trivy are located under the `trivy-checks/pkg/compliance/` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance)).
- 
--Create a new file under `trivy-checks/specs/compliance/` and name the file in the format of "provider-resource-spectype-version.yaml". For example, the file name for AWS CIS Benchmarks for EKS version 1.4 is: `aws-eks-cis-1.4.yaml`. Note that if the compliance spec is not specific to a provider, the `provider` field can be ignored.
-+Create a new file under `trivy-checks/pkg/compliance/` and name the file in the format of "provider-resource-spectype-version.yaml". For example, the file name for AWS CIS Benchmarks for EKS version 1.4 is: `aws-eks-cis-1.4.yaml`. Note that if the compliance spec is not specific to a provider, the `provider` field can be ignored.
- 
- ### Minimum spec structure
- 
-@@ -37,7 +37,7 @@ Additional information is provided below.
- 
- Trivy has a comprehensive list of checks as part of its misconfiguration scanning. These can be found in the `trivy-checks/checks` directory ([Link](https://github.com/aquasecurity/trivy-checks/tree/main/checks)). If the check is present, the `AVD_ID` and other information from the check has to be used.
- 
--Note: Take a look at the more generic compliance specs that are already available in Trivy. If you are adding new compliance spec to Kubernetes e.g. AWS EKS CIS Benchmarks, chances are high that the check you would like to add to the new spec has already been defined in the general `k8s-ci-v.000.yaml` compliance spec. The same applies for creating specific Cloud Provider Compliance Specs and the [generic compliance specs](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/specs/compliance) available.
-+Note: Take a look at the more generic compliance specs that are already available in Trivy. If you are adding new compliance spec to Kubernetes e.g. AWS EKS CIS Benchmarks, chances are high that the check you would like to add to the new spec has already been defined in the general `k8s-ci-v.000.yaml` compliance spec. The same applies for creating specific Cloud Provider Compliance Specs and the [generic compliance specs](https://github.com/aquasecurity/trivy-checks/tree/main/pkg/compliance) available.
- 
- For example, the following check is detailed in the AWS EKS CIS v1.4 Benchmark:
- `3.1.2 Ensure that the kubelet kubeconfig file ownership is set to root:root (Manual)`
+ 	propertyList := createPropertyList(splitProp, delimiterProp, property)
 ```
 
-**File**: `docs/guide/supply-chain/vex/file.md` (modified, +2/-2)
+**File**: `pkg/iac/scanners/cloudformation/parser/fn_split_test.go` (modified, +31/-0)
 ```diff
-@@ -9,7 +9,7 @@ Currently, Trivy supports the following formats:
+@@ -44,3 +44,34 @@ func Test_resolve_split_value(t *testing.T) {
+ 	assert.Len(t, listContents, 4)
  
- - [CycloneDX](https://cyclonedx.org/capabilities/vex/)
- - [OpenVEX](https://github.com/openvex/spec)
--- [CSAF](https://oasis-open.github.io/csaf-documentation/specification.html)
-+- [CSAF](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html)
+ }
++
++func Test_resolve_split_value_non_string_source(t *testing.T) {
++	property := &Property{
++		name: "BucketName",
++		Type: cftypes.Map,
++		Value: map[string]*Property{
++			"Fn::Split": {
++				Type: cftypes.List,
++				Value: []*Property{
++					{
++						Type:  cftypes.String,
++						Value: ",",
++					},
++					{
++						Type: cftypes.Map,
++						Value: map[string]*Property{
++							"Fn::ImportValue": {
++								Type:  cftypes.String,
++								Value: "other-stack-export",
++							},
++						},
++					},
++				},
++			},
++		},
++	}
++
++	resolvedProperty, success := ResolveIntrinsicFunc(property)
++	require.False(t, success)
++	assert.Equal(t, property, resolvedProperty)
++}
+```
+
+---
+
+### Incident Patch 3: `4fb9fc17` (2026-12-16)
+**Commit Message**: fix(cloudformation): allow '=' in parameter values (#11516)
+
+**File**: `pkg/iac/scanners/cloudformation/parser/parameter.go` (modified, +3/-3)
+```diff
+@@ -122,11 +122,11 @@ func (p *Parameters) UnmarshalJSONFrom(d *jsontext.Decoder) error {
  
- ## CycloneDX
- |     Target      | Supported |
-@@ -572,7 +572,7 @@ In the absence of a VEX, the default assumption is that it is affected.
- Taking all of this into account, Trivy determines that `Module Root Z` is affected by this vulnerability.
- 
- 
--[csaf]: https://oasis-open.github.io/csaf-documentation/specification.html
-+[csaf]: https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html
- [openvex]: https://github.com/openvex/spec
- [purl]: https://github.com/package-url/purl-spec
- [purl-matching]: https://github.com/openvex/spec/issues/27
+ 		if err := json.Unmarshal(jval, &params); err == nil {
+ 			for _, param := range params {
+-				parts := strings.Split(param, "=")
+-				if len(parts) != 2 {
++				key, val, ok := strings.Cut(param, "=")
++				if !ok {
+ 					return fmt.Errorf("invalid key-value parameter: %q", param)
+ 				}
+-				(*p)[parts[0]] = parts[1]
++				(*p)[key] = val
+ 			}
+ 			return nil
+ 		}
+```
+
+**File**: `pkg/iac/scanners/cloudformation/parser/parameters_test.go` (modified, +16/-0)
+```diff
+@@ -26,6 +26,22 @@ func TestParameters_UnmarshalJSON(t *testing.T) {
+ 				"Key2": "Value2",
+ 			},
+ 		},
++		{
++			name: "original format, value containing equals sign",
++			source: `[
++				"DBPassword=abc==",
++				"Tags=env=prod"
++			]`,
++			expected: map[string]any{
++				"DBPassword": "abc==",
++				"Tags":       "env=prod",
++			},
++		},
++		{
++			name:    "original format, missing equals sign",
++			source:  `["Key1"]`,
++			wantErr: true,
++		},
+ 		{
+ 			name: "CloudFormation like format",
+ 			source: `[
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11933** (2026-12-16): chore: add crypto scanning to CODEOWNERS (@nikpivkin)
+- **PR #11924** (2026-12-16): fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (@Cosmess)
 - **PR #11922** (closed): fix(sbom): read OS source packages from upstream PURL (@0xbobm)
+- **PR #11913** (2026-12-16): feat(crypto): describe X25519 private keys (@nikpivkin)
 - **PR #11909** (2026-12-15): docs: fix dead links in compliance, check, VEX and module docs (@mikedsosa)
-- **PR #11896** (closed): docs: add container escape community reference (@hack-ita)
-- **PR #11894** (closed): fix(flag): write license category defaults in --generate-default-config (#11737) (@zerafachris)
-- **PR #11893** (2026-12-14): test(os): check that installed files of third-party RPMs aren't collected (@luiacuaniello)
-- **PR #11885** (closed): fix(flag): include config-only defaults in generated config (@felixgrant-wuyan)
+- **PR #11901** (2026-12-16): fix: pass the size to free() in WASM modules to stop a memory leak (@JinhyukKo)
 
 ---
 
@@ -1112,28 +1257,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix dead links in compliance, check, VEX and module docs
+## X. pass the size to free() in WASM modules to stop a memory leak
 
 **RULE**:
-When implementing operations in `docs/community/contribute/checks/overview.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/module/module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70629ab3`: docs: fix dead links in compliance, check, VEX and module docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cb44f24`: pass the size to free() in WASM modules to stop a memory leak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/community/contribute/checks/overview.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/module/module.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/CPU_not_limited.rego).
+	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
+	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    New Kubernetes and Dockerfile checks do not require any additional provider definitions. You can find an example of a Dockerfile check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/docker/add_instead_of_copy.rego) and a Kubernetes check [here](https://github.com/aquasecurity/trivy-checks/blob/main/checks/kubernetes/general/CPU_not_limited.rego).
+	defer m.free.Call(ctx, inputPtr) // nolint: errcheck
+	defer m.free.Call(ctx, inputPtr) //nolint: errcheck
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70629ab3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cb44f24` are properly handled with clean fallback behavior.

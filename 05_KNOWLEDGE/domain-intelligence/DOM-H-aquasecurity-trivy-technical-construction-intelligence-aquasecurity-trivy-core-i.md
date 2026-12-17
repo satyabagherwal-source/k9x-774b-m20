@@ -4,24 +4,24 @@
 {
   "source_repository": "aquasecurity/trivy",
   "source_url": "https://github.com/aquasecurity/trivy",
-  "source_version": "c022cf95",
+  "source_version": "cad0835b",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T23:57:45.324Z",
+  "timestamp": "2026-12-17T05:11:18.873Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aquasecurity-trivy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `c022cf95`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T23:57:45.324Z`  
+> **Provenance**: Harvested from [aquasecurity/trivy](https://github.com/aquasecurity/trivy) (Revision: `cad0835b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T05:11:18.873Z`  
 > **Learning ID**: `learn-github-aquasecurity-trivy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aquasecurity/trivy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T23:57:43.162Z  
+> **Harvest Timestamp**: 2026-12-17T05:11:16.813Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40221 stars
+- **Stars / Engagement**: 40563 stars
 
 ---
 
@@ -1016,45 +1016,242 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c022cf95` (2026-12-14)
-**Commit Message**: test(os): check that installed files of third-party RPMs aren't collected (#11893)
+### Incident Patch 1: `0cb44f24` (2026-12-16)
+**Commit Message**: fix: pass the size to free() in WASM modules to stop a memory leak (#11901)
 
-**File**: `pkg/fanal/analyzer/pkg/rpm/rpm_test.go` (modified, +9/-6)
+**File**: `pkg/module/module.go` (modified, +2/-2)
 ```diff
-@@ -245,15 +245,18 @@ func Test_rpmPkgAnalyzer_listPkgs(t *testing.T) {
+@@ -461,7 +461,7 @@ func (m *wasmModule) Analyze(ctx context.Context, input analyzer.AnalysisInput)
+ 	if err != nil {
+ 		return nil, xerrors.Errorf("failed to write string to memory: %w", err)
+ 	}
+-	defer m.free.Call(ctx, inputPtr) // nolint: errcheck
++	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
+ 
+ 	// 2. Call analyze
+ 	analyzeRes, err := m.analyze.Call(ctx, inputPtr, inputSize)
+@@ -511,7 +511,7 @@ func (m *wasmModule) PostScan(ctx context.Context, results types.Results) (types
+ 	if err != nil {
+ 		return nil, xerrors.Errorf("post scan marshal error: %w", err)
+ 	}
+-	defer m.free.Call(ctx, inputPtr) //nolint: errcheck
++	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
+ 
+ 	analyzeRes, err := m.postScan.Call(ctx, inputPtr, inputSize)
+ 	if err != nil {
+```
+
+**File**: `pkg/module/module_internal_test.go` (added, +90/-0)
+```diff
+@@ -0,0 +1,90 @@
++package module
++
++import (
++	"context"
++	"os"
++	"runtime"
++	"strings"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"github.com/tetratelabs/wazero"
++	"github.com/tetratelabs/wazero/api"
++
++	"github.com/aquasecurity/trivy/pkg/fanal/analyzer"
++	"github.com/aquasecurity/trivy/pkg/types"
++)
++
++// freeRecorder wraps the exported free() function to record the result of each call,
++// as the module ignores the errors returned by free().
++type freeRecorder struct {
++	api.Function
++	calls  int
++	errors []error
++}
++
++func (f *freeRecorder) Call(ctx context.Context, params ...uint64) ([]uint64, error) {
++	res, err := f.Function.Call(ctx, params...)
++	f.calls++
++	if err != nil {
++		f.errors = append(f.errors, err)
++	}
++	return res, err
++}
++
++func TestWasmModule_Free(t *testing.T) {
++	if runtime.GOOS == "windows" {
++		// WASM tests difficult on Windows
++		t.Skip("Test satisfied adequately by Linux tests")
++	}
++
++	// WASM modules must be generated before running the tests.
++	code, err := os.ReadFile("testdata/happy/happy.wasm")
++	require.NoError(t, err, "missing WASM modules, try 'mage test:unit' or 'mage test:generateModules'")
++
++	ctx := t.Context()
++	cache := wazero.NewCompilationCache()
++	defer cache.Close(ctx)
++
++	m, err := newWASMPlugin(ctx, cache, code)
++	require.NoError(t, err)
++	defer m.Close(ctx)
++
++	tests := []struct {
++		name string
++		call func(t *testing.T) error
++	}{
++		{
++			name: "analyze",
++			call: func(t *testing.T) error {
++				_, err := m.Analyze(t.Context(), analyzer.AnalysisInput{
++					FilePath: "foo",
++					Content:  strings.NewReader("bar"),
++				})
++				return err
++			},
++		},
++		{
++			name: "post scan",
++			call: func(t *testing.T) error {
++				_, err := m.PostScan(t.Context(), types.Results{})
++				return err
++			},
++		},
++	}
++
++	free := m.free
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			recorder := &freeRecorder{Function: free}
++			m.free = recorder
++
++			require.NoError(t, tt.call(t))
++
++			// Both the input passed to the module and the result returned by it must be freed
++			assert.Equal(t, 2, recorder.calls)
++			assert.Empty(t, recorder.errors)
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `f1ddfdf1` (2026-12-16)
+**Commit Message**: fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (#11924)
+
+**File**: `pkg/iac/scanners/cloudformation/parser/fn_split.go` (modified, +1/-2)
+```diff
+@@ -21,8 +21,7 @@ func ResolveSplit(property *Property) (resolved *Property, success bool) {
+ 	splitProp := refValue[1]
+ 
+ 	if !splitProp.IsString() || !delimiterProp.IsString() {
+-		abortIntrinsic(property, "Fn::Split requires two strings as input, returning original Property")
+-
++		return abortIntrinsic(property, "Fn::Split requires two strings as input, returning original Property")
+ 	}
+ 
+ 	propertyList := createPropertyList(splitProp, delimiterProp, property)
+```
+
+**File**: `pkg/iac/scanners/cloudformation/parser/fn_split_test.go` (modified, +31/-0)
+```diff
+@@ -44,3 +44,34 @@ func Test_resolve_split_value(t *testing.T) {
+ 	assert.Len(t, listContents, 4)
+ 
+ }
++
++func Test_resolve_split_value_non_string_source(t *testing.T) {
++	property := &Property{
++		name: "BucketName",
++		Type: cftypes.Map,
++		Value: map[string]*Property{
++			"Fn::Split": {
++				Type: cftypes.List,
++				Value: []*Property{
++					{
++						Type:  cftypes.String,
++						Value: ",",
++					},
++					{
++						Type: cftypes.Map,
++						Value: map[string]*Property{
++							"Fn::ImportValue": {
++								Type:  cftypes.String,
++								Value: "other-stack-export",
++							},
++						},
++					},
++				},
++			},
++		},
++	}
++
++	resolvedProperty, success := ResolveIntrinsicFunc(property)
++	require.False(t, success)
++	assert.Equal(t, property, resolvedProperty)
++}
+```
+
+---
+
+### Incident Patch 3: `4fb9fc17` (2026-12-16)
+**Commit Message**: fix(cloudformation): allow '=' in parameter values (#11516)
+
+**File**: `pkg/iac/scanners/cloudformation/parser/parameter.go` (modified, +3/-3)
+```diff
+@@ -122,11 +122,11 @@ func (p *Parameters) UnmarshalJSONFrom(d *jsontext.Decoder) error {
+ 
+ 		if err := json.Unmarshal(jval, &params); err == nil {
+ 			for _, param := range params {
+-				parts := strings.Split(param, "=")
+-				if len(parts) != 2 {
++				key, val, ok := strings.Cut(param, "=")
++				if !ok {
+ 					return fmt.Errorf("invalid key-value parameter: %q", param)
+ 				}
+-				(*p)[parts[0]] = parts[1]
++				(*p)[key] = val
+ 			}
+ 			return nil
+ 		}
+```
+
+**File**: `pkg/iac/scanners/cloudformation/parser/parameters_test.go` (modified, +16/-0)
+```diff
+@@ -26,6 +26,22 @@ func TestParameters_UnmarshalJSON(t *testing.T) {
+ 				"Key2": "Value2",
  			},
  		},
++		{
++			name: "original format, value containing equals sign",
++			source: `[
++				"DBPassword=abc==",
++				"Tags=env=prod"
++			]`,
++			expected: map[string]any{
++				"DBPassword": "abc==",
++				"Tags":       "env=prod",
++			},
++		},
++		{
++			name:    "original format, missing equals sign",
++			source:  `["Key1"]`,
++			wantErr: true,
++		},
  		{
--			name: "invalid source rpm",
-+			name: "third-party package with invalid source rpm",
- 			mock: mock{
- 				packages: []*rpmdb.PackageInfo{
- 					{
--						Name:      "glibc",
--						Version:   "2.17",
--						Release:   "307.el7.1",
--						Arch:      "x86_64",
--						SourceRpm: "invalid",
-+						Name:       "glibc",
-+						Version:    "2.17",
-+						Release:    "307.el7.1",
-+						Arch:       "x86_64",
-+						SourceRpm:  "invalid",
-+						DirNames:   []string{"/usr/lib64/"},
-+						DirIndexes: []int32{0},
-+						BaseNames:  []string{"libc.so.6"},
- 					},
- 				},
- 			},
+ 			name: "CloudFormation like format",
+ 			source: `[
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11896** (closed): docs: add container escape community reference (@hack-ita)
-- **PR #11894** (closed): fix(flag): write license category defaults in --generate-default-config (#11737) (@zerafachris)
-- **PR #11893** (2026-12-14): test(os): check that installed files of third-party RPMs aren't collected (@luiacuaniello)
-- **PR #11885** (closed): fix(flag): include config-only defaults in generated config (@felixgrant-wuyan)
-- **PR #11881** (2026-12-09): chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (@knqyf263)
-- **PR #11880** (2026-12-09): chore(deps): bump the common group across 1 directory with 16 updates (@dependabot[bot])
+- **PR #11933** (2026-12-16): chore: add crypto scanning to CODEOWNERS (@nikpivkin)
+- **PR #11924** (2026-12-16): fix(cloudformation): keep Fn::Split unresolved when inputs are not strings (@Cosmess)
+- **PR #11922** (closed): fix(sbom): read OS source packages from upstream PURL (@0xbobm)
+- **PR #11913** (2026-12-16): feat(crypto): describe X25519 private keys (@nikpivkin)
+- **PR #11909** (2026-12-15): docs: fix dead links in compliance, check, VEX and module docs (@mikedsosa)
+- **PR #11901** (2026-12-16): fix: pass the size to free() in WASM modules to stop a memory leak (@JinhyukKo)
 
 ---
 
@@ -1074,44 +1271,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(os): check that installed files of third-party RPMs aren't collected
+## X. pass the size to free() in WASM modules to stop a memory leak
 
 **RULE**:
-When implementing operations in `pkg/fanal/analyzer/pkg/rpm/rpm_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/module/module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c022cf95`: test(os): check that installed files of third-party RPMs aren't collected. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0cb44f24`: pass the size to free() in WASM modules to stop a memory leak. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fanal/analyzer/pkg/rpm/rpm_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/module/module.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			name: "third-party package with invalid source rpm",
-						Name:       "glibc",
-						Version:    "2.17",
-						Release:    "307.el7.1",
-						Arch:       "x86_64",
-						SourceRpm:  "invalid",
-						DirNames:   []string{"/usr/lib64/"},
-						DirIndexes: []int32{0},
-						BaseNames:  []string{"libc.so.6"},
+	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
+	defer m.free.Call(ctx, inputPtr, inputSize) //nolint: errcheck
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			name: "invalid source rpm",
-						Name:      "glibc",
-						Version:   "2.17",
-						Release:   "307.el7.1",
-						Arch:      "x86_64",
-						SourceRpm: "invalid",
+	defer m.free.Call(ctx, inputPtr) // nolint: errcheck
+	defer m.free.Call(ctx, inputPtr) //nolint: errcheck
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c022cf95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0cb44f24` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

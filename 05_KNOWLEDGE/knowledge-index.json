@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T04:59:33.228Z",
+  "last_updated": "2026-12-17T05:12:37.110Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37057,
+  "total_items": 37059,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -247393,8 +247393,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "70629ab3",
-      "content_hash": "1edaaf1dbd6f8069f5fc73d090255a1eeecc56aba7d0e6958ce7afb1fa09ae89",
+      "source_version": "cad0835b",
+      "content_hash": "db78aa8b662acb7fe0f3dcec5d93fe7aaed3877f711b587d993ac505ca2c8f57",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -247512,6 +247512,11 @@
           "number": 14285,
           "title": "fix dead links in compliance, check, VEX and module docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14541,
+          "title": "pass the size to free() in WASM modules to stop a memory leak",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247519,7 +247524,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T02:17:58.390Z",
+      "verified_at": "2026-12-17T05:11:18.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247561,10 +247566,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "c022cf95",
-      "content_hash": "f4cc683db854ea914ff30611f06bace50376435825452dc15966b9290c92f7ef",
+      "source_version": "cad0835b",
+      "content_hash": "59a3bbed4669dd13dd43a35e8872bfd550a663b6564c45725c2f253fbdfbc290",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:57:45.691Z"
+      "persisted_at": "2026-12-17T05:11:19.183Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -247573,10 +247578,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "70629ab3",
-      "content_hash": "a3b453473c496f517259d336061527d73d2ab95d27d91f19e136953ffe5a53f7",
+      "source_version": "cad0835b",
+      "content_hash": "569661eba9dcbeb5d12b0346650facdea187da820b7253afe8b4a3dfdb0e2be0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:17:59.713Z"
+      "persisted_at": "2026-12-17T05:11:19.464Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -247672,9 +247677,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "9545e575c17d22cb07d5e93d4beca421ecd6f8dcb3c6e7d0f89a4aad4893fba5",
+      "content_hash": "77e6684a75a7be9bdde3aaaab2f072e5ef6c370a9fb606c9d1fedf98cfaf5132",
       "domain_letter": "H",
-      "persisted_at": "2026-12-14T23:57:59.685Z"
+      "persisted_at": "2026-12-17T05:12:36.766Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -247684,9 +247689,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "edab2cb381194e73f2f97e27d8899bf51c31c209f8f7ed0e3dc3692044ed3877",
+      "content_hash": "e7d98dccdd79ac286d538f52e3b15f468b9b36edb202bfdb31c0f74ac87f519b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T02:18:15.639Z"
+      "persisted_at": "2026-12-17T05:12:37.110Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -269893,7 +269898,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "9141d71a984ed4881f61a78fe52a0c3777b498d438d7603cca5466e6a0bc0500",
+      "content_hash": "0c74597df454fe20f21110ff3c18feba4e3ffaac2b35beecc576d28ba21d1f32",
       "dossier_path": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-comfy-org-relayvsr-learnings.md",
       "promoted_rules": [],
@@ -269902,7 +269907,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T01:07:46.398Z",
+      "verified_at": "2026-12-17T05:11:07.554Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269919,9 +269924,9 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "repository": "Comfy-Org/RelayVSR",
       "source_version": "hf-comfy-org-relayvsr",
-      "content_hash": "a14bec20972ee4ebad1ecc5ba6628fe81d7621971fc25c0def77d8a2daec2fae",
+      "content_hash": "cc86c309aa6fd3883b217988e167fe00ec8fdfaf75c9911a8f4e089a9ee0a84e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:07:47.159Z"
+      "persisted_at": "2026-12-17T05:11:08.298Z"
     },
     "learn-github-medialab-xan": {
       "learning_id": "learn-github-medialab-xan",
@@ -270227,9 +270232,9 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "repository": "hf-comfy-org-relayvsr-learnings",
       "source_version": "HEAD",
-      "content_hash": "dce059a6d14d96073b144c73b24bb9e4a7ca30aef426221759f9b3a59ec69f41",
+      "content_hash": "86c2bd603ee1265b8c3ce666fd2426f5626e0787db58a4563a5995d7d2c1031d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T01:08:05.633Z"
+      "persisted_at": "2026-12-17T05:11:22.857Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "item_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -340181,8 +340186,8 @@
       "slug": "lingodotdev-lingo.dev",
       "platform": "github",
       "source_url": "https://github.com/lingodotdev/lingo.dev",
-      "source_version": "d73fe31d",
-      "content_hash": "5b1a901694ba840bef4cadd8fa5197fdc0c75ce8d049c935a0895c40b8011f0a",
+      "source_version": "51e7c218",
+      "content_hash": "20b2e3d8e57aa85ba0dec7bdb199d09a3bbc5eb7c28ced72f0d4803e9470999a",
       "dossier_path": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
       "promoted_rules": [
@@ -340202,7 +340207,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T05:55:13.773Z",
+      "verified_at": "2026-12-17T05:11:14.444Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -409839,10 +409844,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-architecture-intelligence-lingodotdev-lingo-dev-core-invar.md",
       "title": "Architecture Intelligence: lingodotdev/lingo.dev Core Invariants",
       "repository": "lingodotdev/lingo.dev",
-      "source_version": "b6dc2a7c",
-      "content_hash": "cdec427383b6efbcfb05a98d112c010f429a92a0d6221b79da71c42b8c23255b",
+      "source_version": "51e7c218",
+      "content_hash": "c7c2133ea591e4741ed2ed53215d64f23cbd0c2462c696b18d5bf22f6d602d03",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T23:12:59.922Z"
+      "persisted_at": "2026-12-17T05:11:15.183Z"
     },
     "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants",
@@ -409852,9 +409857,9 @@
       "title": "Architecture Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "repository": "lingodotdev-lingo.dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc61e86edae2eba12e26aca1d6f2337e4be595702afafdcbd7e68be40adf8124",
+      "content_hash": "4efabaaa7a39069ab8a782d624592fa399d22510e58308cc04d7a85cfc0df88c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T23:13:48.901Z"
+      "persisted_at": "2026-12-17T05:11:57.304Z"
     },
     "learn-huggingface-google-cellgemma-e4b": {
       "learning_id": "learn-huggingface-google-cellgemma-e4b",
@@ -519170,6 +519175,32 @@
       "content_hash": "7f6c512e1172375ea93db7221bc5925d1f38fdcb4fcb1f0594174f8d1d7ad04b",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T04:59:29.518Z"
+    },
+    "rule-14541": {
+      "learning_id": "rule-14541",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14541,
+      "title": "pass the size to free() in WASM modules to stop a memory leak",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "cad0835b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T05:11:18.109Z"
+    },
+    "candidate_directive-pass-the-size-to-free-in-wasm-modules-to-stop-a-memory-leak": {
+      "item_id": "candidate_directive-pass-the-size-to-free-in-wasm-modules-to-stop-a-memory-leak",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RXV0-pass-the-size-to-free-in-wasm-modules-to-stop-a-memory-leak.md",
+      "title": "pass the size to free() in WASM modules to stop a memory leak",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7d4becd28a09681ec790f38fab17e778b6dc00779f0415716a494631e981b5fb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T05:12:36.396Z"
     }
   },
   "ai-builder-brain": {

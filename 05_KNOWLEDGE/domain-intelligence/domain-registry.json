@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T04:59:32.525Z",
-  "total_records": 4257,
+  "last_updated": "2026-12-17T05:12:36.766Z",
+  "total_records": 4259,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1397,
+      "total": 1398,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1518,7 +1518,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants",
         "DOM-D-8961C30A",
         "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants",
+        "DOM-D-D2BCC192"
       ]
     },
     "E": {
@@ -2395,7 +2396,7 @@
       ]
     },
     "H": {
-      "total": 1148,
+      "total": 1149,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3544,7 +3545,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings",
         "DOM-H-18B574FD",
         "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
-        "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear"
+        "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
+        "DOM-H-284E6E9B"
       ]
     },
     "I": {
@@ -19619,8 +19621,8 @@
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "repository": "aquasecurity/trivy",
-      "content_hash": "f4cc683db854ea914ff30611f06bace50376435825452dc15966b9290c92f7ef",
-      "created_at": "2026-12-14T23:57:45.691Z"
+      "content_hash": "59a3bbed4669dd13dd43a35e8872bfd550a663b6564c45725c2f253fbdfbc290",
+      "created_at": "2026-12-17T05:11:19.183Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-learnings-core-invariants",
@@ -19646,8 +19648,8 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-learnings-technical-construction-intelligence-aquasecurity-tr.md",
       "repository": "aquasecurity-trivy-learnings",
-      "content_hash": "9545e575c17d22cb07d5e93d4beca421ecd6f8dcb3c6e7d0f89a4aad4893fba5",
-      "created_at": "2026-12-14T23:57:59.685Z"
+      "content_hash": "77e6684a75a7be9bdde3aaaab2f072e5ef6c370a9fb606c9d1fedf98cfaf5132",
+      "created_at": "2026-12-17T05:12:36.766Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-gev-26b-decide-nvfp4-core-invariants",
@@ -25242,8 +25244,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/RelayVSR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-research-knowledge-intelligence-comfy-org-relayvsr-core-in.md",
       "repository": "Comfy-Org/RelayVSR",
-      "content_hash": "a14bec20972ee4ebad1ecc5ba6628fe81d7621971fc25c0def77d8a2daec2fae",
-      "created_at": "2026-12-09T01:07:47.159Z"
+      "content_hash": "cc86c309aa6fd3883b217988e167fe00ec8fdfaf75c9911a8f4e089a9ee0a84e",
+      "created_at": "2026-12-17T05:11:08.298Z"
     },
     "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-medialab-xan-core-invariants",
@@ -25278,8 +25280,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-relayvsr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-relayvsr-learnings-research-knowledge-intelligence-hf-comfy-org-rel.md",
       "repository": "hf-comfy-org-relayvsr-learnings",
-      "content_hash": "dce059a6d14d96073b144c73b24bb9e4a7ca30aef426221759f9b3a59ec69f41",
-      "created_at": "2026-12-09T01:08:05.633Z"
+      "content_hash": "86c2bd603ee1265b8c3ce666fd2426f5626e0787db58a4563a5995d7d2c1031d",
+      "created_at": "2026-12-17T05:11:22.857Z"
     },
     "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari": {
       "record_id": "domain_intelligence-architecture-intelligence-rickclephas-kmp-nativecoroutines-learnings-core-invari",
@@ -54674,8 +54676,8 @@
       "title": "Architecture Intelligence: lingodotdev/lingo.dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-architecture-intelligence-lingodotdev-lingo-dev-core-invar.md",
       "repository": "lingodotdev/lingo.dev",
-      "content_hash": "cdec427383b6efbcfb05a98d112c010f429a92a0d6221b79da71c42b8c23255b",
-      "created_at": "2026-12-01T23:12:59.922Z"
+      "content_hash": "c7c2133ea591e4741ed2ed53215d64f23cbd0c2462c696b18d5bf22f6d602d03",
+      "created_at": "2026-12-17T05:11:15.183Z"
     },
     "DOM-D-58DF545F": {
       "record_id": "DOM-D-58DF545F",
@@ -54725,8 +54727,8 @@
       "title": "Architecture Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-learnings-architecture-intelligence-lingodotdev-lingo-dev-.md",
       "repository": "lingodotdev-lingo.dev-learnings",
-      "content_hash": "bc61e86edae2eba12e26aca1d6f2337e4be595702afafdcbd7e68be40adf8124",
-      "created_at": "2026-12-01T23:13:48.901Z"
+      "content_hash": "4efabaaa7a39069ab8a782d624592fa399d22510e58308cc04d7a85cfc0df88c",
+      "created_at": "2026-12-17T05:11:57.304Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
@@ -76079,6 +76081,96 @@
       "repository": "yvgude-lean-ctx-learnings",
       "content_hash": "d2545b10d44352db6db397abe635da5be2ac52dbd9bfad74061fa84af18c0dce",
       "created_at": "2026-12-17T04:33:37.470Z"
+    },
+    "DOM-D-D2BCC192": {
+      "record_id": "DOM-D-D2BCC192",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): lingodotdev/lingo.dev",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  \n> **Source Version**: `51e7c218`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "f59308c7f17c9c9dbc9221c5e13acb1a1fd9cb92a86ff1cccc1c5dd5b6946ba5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling",
+      "provenance": {
+        "source_uri": "project://lingodotdev-lingo.dev/lingodotdev-lingo.dev-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T05:11:23.181Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lingodotdev-lingo.dev)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lingodotdev-lingo.dev"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T05:11:55.596Z"
+    },
+    "DOM-H-284E6E9B": {
+      "record_id": "DOM-H-284E6E9B",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "pass the size to free() in WASM modules to stop a memory leak",
+      "content": "When implementing operations in `pkg/module/module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "5a2a33f731518c9170de8a1637db85da75c7ba900c815e4080bc8efc8e5e14fe",
+      "summary": "Prevents defects observed in production commit `0cb44f24`: pass the size to free() in WASM modules to stop a memory leak. Unvalidated execut -> When implementing operations in `pkg/module/module.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and mem",
+      "provenance": {
+        "source_uri": "project://aquasecurity-trivy/aquasecurity-trivy-learnings.md",
+        "source_version": "cad0835b",
+        "observed_at": "2026-12-17T05:11:16.817Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (aquasecurity-trivy)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of aquasecurity-trivy"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T05:12:35.288Z"
     }
   }
 }

@@ -4,24 +4,24 @@
 {
   "source_repository": "lingodotdev/lingo.dev",
   "source_url": "https://github.com/lingodotdev/lingo.dev",
-  "source_version": "b6dc2a7c",
+  "source_version": "51e7c218",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T23:12:59.921Z",
+  "timestamp": "2026-12-17T05:11:15.182Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-lingodotdev-lingo-dev",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev) (Revision: `b6dc2a7c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T23:12:59.921Z`  
+> **Provenance**: Harvested from [lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev) (Revision: `51e7c218`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T05:11:15.182Z`  
 > **Learning ID**: `learn-github-lingodotdev-lingo-dev`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from lingodotdev/lingo.dev:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:12:58.732Z  
+> **Harvest Timestamp**: 2026-12-17T05:11:13.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1223,73 +1223,34 @@ function _getConfigFilePath() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b6dc2a7c` (2026-11-30)
-**Commit Message**: chore: bump package versions (#2270)
+### Incident Patch 1: `51e7c218` (2026-12-16)
+**Commit Message**: chore: bump package version (#2285)
 
 Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 
-**File**: `.changeset/lingo-dev-replaced-notice.md` (removed, +0/-5)
+**File**: `.changeset/deprecate-legacy-sdk.md` (removed, +0/-5)
 ```diff
 @@ -1,5 +0,0 @@
 ----
--"lingo.dev": patch
+-"@lingo.dev/_sdk": patch
 ----
 -
--Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
+-The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
 ```
 
-**File**: `.changeset/patched-next-xml-parser.md` (removed, +0/-6)
-```diff
-@@ -1,6 +0,0 @@
-----
--"@lingo.dev/_compiler": patch
--"@lingo.dev/compiler": patch
-----
--
--Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
-```
-
-**File**: `demo/new-compiler-next16/CHANGELOG.md` (modified, +7/-0)
+**File**: `packages/cli/CHANGELOG.md` (modified, +7/-0)
 ```diff
 @@ -1,5 +1,12 @@
- # @compiler/demo-next
- 
-+## 0.1.42
-+
-+### Patch Changes
-+
-+- Updated dependencies [[`b3fba7d`](https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a)]:
-+  - @lingo.dev/compiler@0.4.15
-+
- ## 0.1.41
- 
- ### Patch Changes
-```
-
-**File**: `demo/new-compiler-next16/package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "@compiler/demo-next",
--  "version": "0.1.41",
-+  "version": "0.1.42",
-   "private": true,
-   "scripts": {
-     "dev": "next dev",
-```
-
-**File**: `packages/cli/CHANGELOG.md` (modified, +6/-0)
-```diff
-@@ -1,5 +1,11 @@
  # lingo.dev
  
-+## 0.138.13
++## 0.138.16
 +
 +### Patch Changes
 +
-+- [#2272](https://github.com/lingodotdev/lingo.dev/pull/2272) [`d5bc0b0`](https://github.com/lingodotdev/lingo.dev/commit/d5bc0b0190990161d41206c898f817c7d52d5916) Thanks [@cherkanovart](https://github.com/cherkanovart)! - Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
++- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
++  - @lingo.dev/_sdk@0.17.5
 +
- ## 0.138.12
+ ## 0.138.15
  
  ### Patch Changes
 ```
@@ -1299,25 +1260,26 @@ Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "lingo.dev",
--  "version": "0.138.12",
-+  "version": "0.138.13",
+-  "version": "0.138.15",
++  "version": "0.138.16",
    "description": "Lingo.dev CLI",
    "private": false,
    "repository": {
 ```
 
-**File**: `packages/compiler/CHANGELOG.md` (modified, +6/-0)
+**File**: `packages/compiler/CHANGELOG.md` (modified, +7/-0)
 ```diff
-@@ -1,5 +1,11 @@
+@@ -1,5 +1,12 @@
  # @lingo.dev/\_compiler
  
-+## 0.12.17
++## 0.12.19
 +
 +### Patch Changes
 +
-+- [#2269](https://github.com/lingodotdev/lingo.dev/pull/2269) [`b3fba7d`](https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a) Thanks [@ohmoses](https://github.com/ohmoses)! - Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
++- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
++  - @lingo.dev/_sdk@0.17.5
 +
- ## 0.12.16
+ ## 0.12.18
  
  ### Patch Changes
 ```
@@ -1327,155 +1289,104 @@ Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 @@ -1,6 +1,6 @@
  {
    "name": "@lingo.dev/_compiler",
--  "version": "0.12.16",
-+  "version": "0.12.17",
+-  "version": "0.12.18",
++  "version": "0.12.19",
    "description": "Lingo.dev Compiler",
+   "private": false,
+   "repository": {
+```
+
+**File**: `packages/sdk/CHANGELOG.md` (modified, +6/-0)
+```diff
+@@ -1,5 +1,11 @@
+ # @lingo.dev/\_sdk
+ 
++## 0.17.5
++
++### Patch Changes
++
++- [#2284](https://github.com/lingodotdev/lingo.dev/pull/2284) [`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
++
+ ## 0.17.4
+ 
+ ### Patch Changes
+```
+
+**File**: `packages/sdk/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "@lingo.dev/_sdk",
+-  "version": "0.17.4",
++  "version": "0.17.5",
+   "description": "Lingo.dev JS SDK",
    "private": false,
    "repository": {
 ```
 
 ---
 
-### Incident Patch 2: `d5bc0b01` (2026-11-30)
-**Commit Message**: feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli (#2272)
+### Incident Patch 2: `fbda5837` (2026-12-16)
+**Commit Message**: docs(sdk): mark @lingo.dev/_sdk as deprecated (#2284)
 
-* feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli
+* docs(sdk): mark @lingo.dev/_sdk as deprecated
 
-Every run prints, to stderr, that lingo.dev is replaced by @lingo.dev/cli,
-that support ends at the end of 2026, the migrate command and the migration
-guide link. Under GitHub Actions the same text is also emitted once as a
-::warning:: annotation so it shows in pull request checks. Commands that
-clear the screen print the notice again after clearing in a terminal.
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
 
-* chore: rerun pull request checks
+* docs(sdk): drop the version from the replacement SDK name
 
-**File**: `.changeset/lingo-dev-replaced-notice.md` (added, +5/-0)
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+
+---------
+
+Co-authored-by: capy-ai[bot] <230910855+capy-ai[bot]@users.noreply.github.com>
+
+**File**: `.changeset/deprecate-legacy-sdk.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
-+"lingo.dev": patch
++"@lingo.dev/_sdk": patch
 +---
 +
-+Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
++The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
 ```
 
-**File**: `packages/cli/src/cli/index.ts` (modified, +2/-0)
+**File**: `packages/sdk/README.md` (modified, +5/-18)
 ```diff
-@@ -1,5 +1,7 @@
- import { loadDotenv } from "./utils/env";
-+import { announceReplacement } from "./utils/replacement-notice";
- loadDotenv();
-+announceReplacement();
+@@ -1,19 +1,6 @@
+-# Lingo.dev SDK
++# Lingo.dev SDK (Legacy)
  
- import { InteractiveCommand } from "interactive-commander";
- import figlet from "figlet";
-```
-
-**File**: `packages/cli/src/cli/utils/replacement-notice.spec.ts` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import { afterEach, describe, expect, it, vi } from "vitest";
-+import { announceReplacement } from "./replacement-notice";
-+
-+function runAnnouncement(githubActions: string) {
-+  vi.stubEnv("GITHUB_ACTIONS", githubActions);
-+  const stdoutWrite = vi
-+    .spyOn(process.stdout, "write")
-+    .mockImplementation(() => true);
-+  const log = vi.spyOn(console, "log").mockImplementation(() => {});
-+  const info = vi.spyOn(console, "info").mockImplementation(() => {});
-+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-+
-+  announceReplacement();
-+
-+  return {
-+    stdoutCalls:
-+      stdoutWrite.mock.calls.length +
-+      log.mock.calls.length +
-+      info.mock.calls.length,
-+    stderrCalls: warn.mock.calls.length,
-+    annotations: warn.mock.calls
-+      .flat()
-+      .map(String)
-+      .filter((line) => line.startsWith("::warning::")),
-+  };
-+}
-+
-+describe("announceReplacement", () => {
-+  afterEach(() => {
-+    vi.restoreAllMocks();
-+    vi.unstubAllEnvs();
-+  });
-+
-+  it("keeps stdout clean and adds one single-line annotation under GitHub Actions", () => {
-+    const { stdoutCalls, annotations } = runAnnouncement("true");
-+
-+    expect(stdoutCalls).toBe(0);
-+    expect(annotations).toHaveLength(1);
-+    expect(annotations[0]).not.toContain("\n");
-+  });
-+
-+  it("writes only to stderr and adds no annotation outside GitHub Actions", () => {
-+    const { stdoutCalls, stderrCalls, annotations } = runAnnouncement("");
-+
-+    expect(stdoutCalls).toBe(0);
-+    expect(stderrCalls).toBeGreaterThan(0);
-+    expect(annotations).toHaveLength(0);
-+  });
-+});
-```
-
-**File**: `packages/cli/src/cli/utils/replacement-notice.ts` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+const replacementNotice = [
-+  "lingo.dev is replaced by @lingo.dev/cli. Support for this package ends at the end of 2026.",
-+  "Convert your i18n.json with npx @lingo.dev/cli migrate, then follow the migration guide:",
-+  "https://lingo.dev/docs/devtools/cli/migration",
-+];
-+
-+export function renderReplacementNotice() {
-+  console.warn("\x1b[33m%s\x1b[0m", `\n⚠️  ${replacementNotice.join("\n")}\n`);
-+}
-+
-+export function announceReplacement() {
-+  renderReplacementNotice();
-+
-+  if (process.env.GITHUB_ACTIONS === "true") {
-+    console.warn(`::warning::${replacementNotice.join(" ")}`);
-+  }
-+}
-```
-
-**File**: `packages/cli/src/cli/utils/ui.ts` (modified, +4/-0)
-```diff
-@@ -3,6 +3,7 @@ import figlet from "figlet";
- import { vice } from "gradient-string";
- import readline from "readline";
- import { colors } from "../constants";
-+import { renderReplacementNotice } from "./replacement-notice";
- import fs from "fs"; // <-- ADD THIS IMPORT
- 
- function isCI(): boolean {
-@@ -11,6 +12,9 @@ function isCI(): boolean {
- 
- export async function renderClear() {
-   process.stdout.write("\x1b[2J\x1b[H");
-+  if (process.stdout.isTTY && process.stderr.isTTY) {
-+    renderReplacementNotice();
-+  }
- }
- 
- export async function renderSpacer() {
+-Official SDK for Lingo.dev.
+-
+-### Installation
+-
+-```bash
+-npm i lingo.dev
+-```
+-
+-### Usage
+-
+-```
+-import {} from 'lingo.dev/sdk';
+-```
+-
+-### Documentation
+-
+-[Documentation](https://lingo.dev/go/docs)
++> [!WARNING]
++> `@lingo.dev/_sdk` is deprecated and no longer maintained. It calls the V1 API, which stops on 29 January 2027.
++> Most projects get this package through the `lingo.dev` CLI or a Lingo.dev compiler. In that case, follow the migration guide: https://lingo.dev/en/docs/legacy/migrate-from-v1
++> If your code imports `@lingo.dev/_sdk` directly, switch to `@lingo.dev/sdk`: https://lingo.dev/en/docs/sdk/migrate-from-v0
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2275** (closed): fix(deps): bump minimatch and glob for security advisories (@qtrgq)
-- **PR #2272** (2026-11-30): feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli (@cherkanovart)
-- **PR #2270** (2026-11-30): chore: bump package versions (@github-actions[bot])
-- **PR #2269** (2026-11-20): fix(deps): bump next and fast-xml-parser for security advisories (@ohmoses)
-- **PR #2268** (closed): chore(deps): bump the npm_and_yarn group across 4 directories with 2 updates (@dependabot[bot])
-- **PR #2267** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #2285** (2026-12-16): chore: bump package versions (@github-actions[bot])
+- **PR #2284** (2026-12-16): docs(sdk): mark @lingo.dev/_sdk as deprecated (@qtrgq)
+- **PR #2283** (2026-12-16): chore: bump package versions (@github-actions[bot])
+- **PR #2282** (2026-12-16): docs(cli): call an engine through @lingo.dev/sdk (@qtrgq)
+- **PR #2281** (closed): docs: mark _compiler and the Directus integration as deprecated (@qtrgq)
+- **PR #2280** (2026-12-16): feat: announce the 29 January 2027 cutoff (@qtrgq)
 
 ---
 
