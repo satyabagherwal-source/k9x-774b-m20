@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T05:42:05.699Z",
+  "timestamp": "2026-12-17T13:47:21.247Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T05:42:05.699Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T13:47:21.247Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium-cilium-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `71944fc7`  
+> **Source Version**: `4b810e12`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T05:41:57.227Z  
+> **Timestamp**: 2026-12-17T13:47:11.184Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T05:41:57.222Z  
+> **Harvest Timestamp**: 2026-12-17T13:47:11.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 26022 stars
+- **Stars / Engagement**: 26026 stars
 
 ---
 
@@ -1288,11 +1288,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50808** (2026-12-17): **DNS proxy turns an upstream FORMERR without a question section into SERVFAIL, which breaks the resolver's EDNS fallback**
-  *Symptoms*: ### Is there an existing issue for this?  - [x] I have searched the existing issues  ### Version  equal or higher than v1.20.5 and lower than v1.21.0  ### What happened?  A bug happened!  ### How can we reproduce the issue?      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Cilium Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Kernel Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Kubernetes Version      ```console    $ dig +norec @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL ...    $ dig +norec +noedns @104.47.72.81 A microsoft-com.mail.protection.outlook.com    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR ... ANSWER: 4  ### Regression      ```console    $ dig +norec 
+- **Issue #50817** (2026-12-17): **ci-multi-pool: allow graceful teardown of skip-masquerade test pods**
+  *Symptoms*: Give the test pods 10 seconds of termination grace instead of deleting them immediately. This gives kubelet time to finish CNI teardown before Kubernetes garbage-collects the CiliumEndpoint, reducing the chance that the endpoint synchronizer races with cleanup and emits a warning.  Fixes issues with `ci-multi-pool` on main:  * https://github.com/cilium/cilium/actions/runs/49961514042 * https://github.com/cilium/cilium/actions/runs/49976101292 * https://github.com/cilium/cilium/actions/runs/50003734590  ```   ❌ Found 1 logs in kind-chart-testing/kube-system/cilium-42bj6 (cilium-agent) matching list of errors that must be investigated: time=2026-12-17T02:55:29.258090367Z level=warn source=/go/src/github.com/cilium/cilium/pkg/endpointmanager/endpointsynchronizer.go:232 msg="CEP was deleted externally or there is a significant delay on the CEP informer, will recreate on next iteration" ipv4=198.18.0.11 identity=11260 endpointID=1927 ciliumEndpointName=cilium-test-3/skip-masq-v4 ipv6=fd00::101 k8sPodName=cilium-test-3/skip-masq-v4 containerInterface="" containerID=d007decf10 subsys=endpointsynchronizer controller="sync-to-k8s-ciliumendpoint (1927)" (1 occurrences) 🔍 Collecting sysdump with cilium-cli version: v1.21.0-dev+20261217022823-3f580b96, args: [connectivity test --collect-sysdump-on-failure --log-code-owners --code-owners=CODEOWNERS --exclude-code-owners=@cilium/github-sec --external-target=fake.external.service.cilium. --hubble=false --external-cidr=172.20.1.0
 
-- **Issue #50804** (2026-12-17): **chore(deps): update auto-merge-trusted-deps (v1.18)**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [docker.io/library/busybox](https://hub.docker.com/_/busybox) ([source](https://redirect.github.com/docker-library/busybox)) |  | digest | `a7dbc31` → `5b0da97` | | [docker.io/library/python](https://hub.docker.com/_/python) ([source](https://redirect.github.com/docker-library/python)) | final | digest | `b2b27d6` → `648478d` | | [docker.io/library/ubuntu](https://hub.docker.com/_/ubuntu) ([source](https://git.launchpad.net/cloud-images/+oci/ubuntu-base)) | stage | digest | `168a88c` → `b70dd3c` | | [eksctl-io/eksctl](https://redirect.github.com/eksctl-io/eksctl) |  | minor | `v0.233.0` → `v0.234.0` | | [gcr.io/etcd-development/etcd](https://redirect.github.com/GoogleContainerTools/distroless) |  | patch | `v3.6.17` → `v3.6.18` | | [gcr.io/etcd-development/etcd](https://redirect.github.com/GoogleContainerTools/distroless) | stage | patch | `v3.6.17` → `v3.6.18` | | [protocolbuffers/protobuf](https://redirect.github.com/protocolbuffers/protobuf) |  | major | `v36.2` → `v37.0` | | quay.io/cilium/cilium-envoy |  | patch | `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` → `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` | | quay.io/cilium/cilium-envoy | stage | patch | `v1.39.6-1797232485-c7f2e2a516ea9cd5b7028141c3d1e36b0832e228` → `v1.39.6-1797429936-be3ad306cce229ce1db92133f22896ce20ebaae8` |  ---  ### Release Notes  <details> <summary>eksctl-io/eksctl</s
+- **Issue #50816** (2026-12-17): **Prepare for release v1.20.6**
+  *Symptoms*:  See the included CHANGELOG.md for a full list of changes. 
+  **Post-Mortem & Fix Analysis**:
+  > /test
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1309,87 +1311,286 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3f580b96` (2026-12-16)
-**Commit Message**: testing: run goleak checks after parallel tests finish
+### Incident Patch 1: `b7055c28` (2026-11-06)
+**Commit Message**: sdp: fix sdp agent crash for state update with dual stack endpoints
 
-scripttest.Test runs each script as a parallel subtest unless
-scripttest.NoParallel is passed. Parallel subtests only start once the
-parent test function has returned, so a deferred GoleakVerifyNone in the
-parent runs before any script has executed and never checks the
-goroutines the scripts start.
+This commit fixes a crash in standalone DNS proxy agent when a policy
+state update is processed that contained dual stack endpoints or
+endpoints with multiple ip addresses.
 
-Register the check with t.Cleanup instead, which runs after all
-subtests, including parallel ones, have completed.
+Currently the `sdp-ip-to-endpoint` table marks the `ip` index as unique.
+However, its possible for endpoints to have multiple ip addresses
+causing statedb asserstion of primary index to have unique single key to
+fail.
+Reproduced with the test changes in this commit:
 
-As part of fixing these tests, I needed to fix newly discovered leaks
-that would now fail.
+```
+--- FAIL: TestNewIPtoIdentityTable (0.00s)
+panic: primary index must return at most one key [recovered, repanicked]
 
-Signed-off-by: Robin Gögge <[REDACTED_EMAIL]>
+goroutine 33 [running]:
+testing.tRunner.func1.2({0x518e8b8, 0x28cfc80})
+	/home/lima/go/pkg/mod/golang.org/[REDACTED_EMAIL]-arm64/src/testing/testing.go:2123 +0x1a0
+testing.tRunner.func1()
+	/home/lima/go/pkg/mod/golang.org/[REDACTED_EMAIL]-arm64/src/testing/testing.go:2126 +0x2c8
+panic({0x518e8b8?, 0x28cfc80?})
+	/home/lima/go/pkg/mod/golang.org/[REDACTED_EMAIL]-arm64/src/runtime/panic.go:859 +0x120
+github.com/cilium/statedb.(*partIndexTxn).objectToKey(0x57e6d819b1e0?, {{0x54c1d28?, 0x57e6d85a5ce0?}, 0x0?})
+	/home/lima/ws/cilium/cilium/fix/sdp-leak/vendor/github.c
 
-**File**: `pkg/datapath/neighbor/desired_neighbor_calculator.go` (modified, +1/-0)
+**File**: `standalone-dns-proxy/pkg/client/client.go` (modified, +20/-8)
 ```diff
-@@ -83,6 +83,7 @@ func (c *desiredNeighborCalculator) Run(ctx context.Context, health cell.Health)
- 	// Limit the rate of reconciliation. Interval was fairly arbitrarily chosen,
- 	// it seems a good balance between frequent updates and resource usage.
- 	limit := rate.NewLimiter(15*time.Second, c.Config.NeighborCalculatorRatelimit)
-+	defer limit.Stop()
+@@ -60,8 +60,8 @@ type PrefixToIdentity struct {
+ }
  
- 	for {
- 		// Block until the rate limiter allows us to proceed
+ type IPtoEndpointInfo struct {
+-	IP       []netip.Addr
+ 	ID       uint64
++	IPs      []netip.Addr
+ 	Identity identity.NumericIdentity
+ }
+ 
+@@ -86,14 +86,25 @@ var (
+ 		FromString: index.Uint64String,
+ 		Unique:     true,
+ 	}
++	IPToEndpointInfoIDIndex = statedb.Index[IPtoEndpointInfo, uint64]{
++		Name: "id",
++		FromObject: func(e IPtoEndpointInfo) index.KeySet {
++			return index.NewKeySet(index.Uint64(e.ID))
++		},
++		FromKey: func(key uint64) index.Key {
++			return index.Uint64(key)
++		},
++		FromString: index.Uint64String,
++		Unique:     true,
++	}
+ 	IdIPToEndpointIndex = statedb.Index[IPtoEndpointInfo, netip.Addr]{
+ 		Name: "ip",
+ 		FromObject: func(e IPtoEndpointInfo) index.KeySet {
+-			if len(e.IP) == 0 {
++			if len(e.IPs) == 0 {
+ 				return index.EmptyKeySet
+ 			}
+-			keys := make([]index.Key, len(e.IP))
+-			for i, ip := range e.IP {
++			keys := make([]index.Key, len(e.IPs))
++			for i, ip := range e.IPs {
+ 				keys[i] = index.NetIPAddr(ip)
+ 			}
+ 			return index.NewKeySet(keys[0], keys[1:]...)
+@@ -102,7 +113,7 @@ var (
+ 			return index.NetIPAddr(key)
+ 		},
+ 		FromString: index.NetIPAddrString,
+-		Unique:     true,
++		Unique:     false,
+ 	}
+ 	PrefixToIdentityIndex = statedb.Index[PrefixToIdentity, netip.Prefix]{
+ 		Name: "prefix",
+@@ -158,16 +169,16 @@ func (p DNSRules) TableRow() []string {
+ 
+ func (i IPtoEndpointInfo) TableHeader() []string {
+ 	return []string{
+-		"IP",
+ 		"Endpoint ID",
++		"IP",
+ 		"Identity",
+ 	}
+ }
+ 
+ func (i IPtoEndpointInfo) TableRow() []string {
+ 	return []string{
+-		fmt.Sprintf("%v", i.IP),
+ 		fmt.Sprintf("%d", i.ID),
++		fmt.Sprintf("%v", i.IPs),
+ 		fmt.Sprintf("%d", i.Identity.Uint32()),
+ 	}
+ }
+@@ -410,6 +421,7 @@ func NewIPtoEndpointTable(db *statedb.DB) (statedb.RWTable[IPtoEndpointInfo], er
+ 	return statedb.NewTable(
+ 		db,
+ 		IPtoEndpointTableName,
++		IPToEndpointInfoIDIndex,
+ 		IdIPToEndpointIndex,
+ 	)
+ }
+@@ -535,7 +547,7 @@ func (c *GRPCClient) updateIPToEndpoint(mappings []*pb.IdentityToEndpointMapping
+ 				ips = append(ips, addr)
+ 			}
+ 			_, _, err := c.ipToEndpointTable.Insert(wtxn, IPtoEndpointInfo{
+-				IP:       ips,
++				IPs:      ips,
+ 				ID:       epInfo.GetId(),
+ 				Identity: identity.NumericIdentity(mapping.GetIdentity()),
+ 			})
 ```
 
-**File**: `pkg/datapath/neighbor/test/script_test.go` (modified, +5/-1)
+**File**: `standalone-dns-proxy/pkg/client/client_test.go` (modified, +17/-6)
 ```diff
-@@ -42,7 +42,7 @@ var debug = flag.Bool("debug", false, "Enable debug logging")
- func TestPrivilegedScript(t *testing.T) {
- 	testutils.PrivilegedTest(t)
+@@ -463,23 +463,29 @@ func TestUpdateDNSRules(t *testing.T) {
+ 	}
+ }
  
--	defer testutils.GoleakVerifyNone(t)
-+	t.Cleanup(func() { testutils.GoleakVerifyNone(t) })
- 
- 	var opts []hivetest.LogOption
- 	if *debug {
-@@ -113,6 +113,10 @@ func TestPrivilegedScript(t *testing.T) {
- 					// Set some defaults
- 					require.NoError(t, flags.Parse(args), "flags.Parse")
- 
-+					t.Cleanup(func() {
-+						assert.NoError(t, newHive.Stop(log, context.TODO()))
-+					})
+-func updateMapping(t *testing.T, client *GRPCClient, id uint64, ident identity.NumericIdentity, ip string) {
++func updateMapping(t *testing.T, client *GRPCClient, id uint64, ident identity.NumericIdentity, ips ...string) {
+ 	t.Helper()
+-	ipAddr, err := netip.ParseAddr(ip)
+-	require.NoError(t, err)
 +
- 					newHiveCmds, err := newHive.ScriptCommands(log)
- 					if err != nil {
- 						return nil, err
++	epIPs := make([][]byte, 0, len(ips))
++	for _, ip := range ips {
++		ipAddr, err := netip.ParseAddr(ip)
++		require.NoError(t, err)
++		epIPs = append(epIPs, ipAddr.AsSlice())
++	}
++
+ 	input := []*pb.IdentityToEndpointMapping{
+ 		{
+ 			Identity: ident.Uint32(),
+ 			EndpointInfo: []*pb.EndpointInfo{
+ 				{
+ 					Id: id,
+-					Ip: [][]byte{ipAddr.AsSlice()},
++					Ip: epIPs,
+ 				},
+ 			},
+ 		},
+ 	}
+ 
+-	err = client.updateIPToEndpoint(input)
++	err := client.updateIPToEndpoint(input)
+ 	require.NoError(t, err)
+ }
+ 
+@@ -491,7 +497,7 @@ func checkMapping(t *testing.T, client *GRPCClient, ip string, expectedID uint64
+ 	mapping, _, found := client.ipToEndpointTable.Get(rtxn, IdIPToEndpointIndex.Query(addr))
+ 	if shouldExist {
+ 		require.True(t, found)
+-		require.Equal(t, []netip.Addr{addr}, mapping.IP)
++		require.Contains(t, mapping.IPs, addr)
+ 		require.Equal(t, expectedIdent, mapping.Identity)
+ 		require.Equal(t, expectedID, mapping.ID)
+ 	} else {
+@@ -536,6 +542,11 @@ func TestNewIPtoIdentityTable(t *testing.T) {
+ 	// Update mapping - modify existing entry
+ 	updateMapping(t, client, 200, identity.NumericIdentity(3), "192.168.1.2")
+ 	checkMapping(t, client, "192.168.1.2", 200, identity.NumericIdentity(3), true)
++
++	// Dual stack endpoint(both ipv4 and ipv6 addresses)
++	updateMapping(t, client, 100, identity.NumericIdentity(4), "192.168.1.1", "fd00::ffff:c0a8:101")
++	checkMapping(t, client, "192.168.1.1", 100, identity.NumericIdentity(4), true)
++	checkMapping(t, client, "fd00::ffff:c0a8:101", 100, identity.NumericIdentity(4), true)
+ }
+ 
+ func checkPrefixMapping(t *testing.T, client *GRPCClient, prefix string, expectedIdent identity.NumericIdentity, shouldExist bool) {
 ```
 
-**File**: `pkg/policy/test/script_test.go` (modified, +6/-4)
+**File**: `standalone-dns-proxy/pkg/lookup/lookup_test.go` (modified, +3/-12)
 ```diff
-@@ -34,10 +34,12 @@ var debug = flag.Bool("debug", false, "Enable debug logging")
- func TestScript(t *testing.T) {
- 	// trigger.waiter and SelectorCache.handleUserNotifications do not shut
- 	// down on hive.Stop in production either.
--	defer testutils.GoleakVerifyNone(t,
--		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
--		testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
+@@ -22,11 +22,7 @@ import (
+ )
+ 
+ func newIPTable(db *statedb.DB) statedb.RWTable[client.IPtoEndpointInfo] {
+-	table, err := statedb.NewTable(
+-		db,
+-		client.IPtoEndpointTableName,
+-		client.IdIPToEndpointIndex,
 -	)
-+	t.Cleanup(func() {
-+		testutils.GoleakVerifyNone(t,
-+			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
-+			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
-+		)
-+	})
++	table, err := client.NewIPtoEndpointTable(db)
+ 	if err != nil {
+ 		return nil
+ 	}
+@@ -38,12 +34,7 @@ func newIPTable(db *statedb.DB) statedb.RWTable[client.IPtoEndpointInfo] {
+ }
  
- 	version.Force(testk8s.DefaultVersion)
+ func newPrefixToIdentityTable(db *statedb.DB) statedb.RWTable[client.PrefixToIdentity] {
+-	table, err := statedb.NewTable(
+-		db,
+-		client.PrefixToIdentityTableName,
+-		client.IdentityToPrefixIndex,
+-		client.PrefixToIdentityIndex,
+-	)
++	table, err := client.NewPrefixToIdentityTable(db)
+ 	if err != nil {
+ 		return nil
+ 	}
+@@ -69,7 +60,7 @@ func insertPrefixes(db *statedb.DB, table statedb.RWTable[client.PrefixToIdentit
+ func insertIP(db *statedb.DB, table statedb.RWTable[client.IPtoEndpointInfo], ip netip.Addr, id uint64, ident identity.NumericIdentity) {
+ 	w := db.WriteTxn(table)
+ 	table.Insert(w, client.IPtoEndpointInfo{
+-		IP:       []netip.Addr{ip},
++		IPs:      []netip.Addr{ip},
+ 		ID:       id,
+ 		Identity: ident,
+ 	})
+```
+
+---
+
+### Incident Patch 2: `1ae28a6c` (2026-12-17)
+**Commit Message**: ci-multi-pool: allow graceful teardown of skip-masquerade test pods
+
+Give the test pods 10 seconds of termination grace instead of deleting
+them immediately. This gives kubelet time to finish CNI teardown before
+Kubernetes garbage-collects the CiliumEndpoint, reducing the chance
+that the endpoint synchronizer races with cleanup and emits a warning.
+
+Signed-off-by: Marco Hofstetter <[REDACTED_EMAIL]>
+
+**File**: `cilium-cli/connectivity/tests/multi_pool_skip_masquerade.go` (modified, +3/-1)
+```diff
+@@ -164,7 +164,9 @@ func createSkipMasqPods(ctx context.Context, t *check.Test, pods []skipMasqPod)
+ 			Namespace:   namespace,
+ 			Annotations: map[string]string{p.poolAnnotation: skipMasqPoolName},
+ 			Spec: corev1.PodSpec{
+-				TerminationGracePeriodSeconds: ptr.To[int64](0),
++				// Let kubelet tear down the pod sandbox before the Pod is removed
++				// and Kubernetes garbage-collects its CiliumEndpoint.
++				TerminationGracePeriodSeconds: ptr.To[int64](10),
+ 				Containers: []corev1.Container{{
+ 					Name:    "curl",
+ 					Image:   ct.Params().CurlImage,
+```
+
+---
+
+### Incident Patch 3: `ee3f4a30` (2026-12-15)
+**Commit Message**: gha: fix L7 conn-disrupt traffic in scheduled L3/L4 runs
+
+The conn-disrupt L7 traffic checker is enabled for scheduled events
+without checking is-workflow-call. As a result, the scheduled ci-l3-l4
+also sets up the conn-disrupt L7 traffic checker, which is unnecessary.
+This commit only enables the L7 traffic checker if the L7 tests are
+enabled.
+
+This commit was prepared with AIL:3. I personally checked the diff.
+
+Signed-off-by: André Martins <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/tests-e2e-upgrade.yaml` (modified, +2/-2)
+```diff
+@@ -490,9 +490,9 @@ jobs:
+           echo "test default: ${CONNECTIVITY_TEST_DEFAULTS}"
  
+           # Determine if L7 traffic testing should be enabled for conn-disrupt-test
+-          # Only enable when test-l7-only is true or on scheduled runs
++          # Only enable when the job runs L7 tests (test-l7-only, or a direct schedule trigger)
+           INCLUDE_CONN_DISRUPT_TEST_L7_TRAFFIC="false"
+-          if [ "${{ inputs.test-l7-only }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
++          if [ "${{ steps.vars.outputs.l7_tests }}" = "true" ]; then
+             INCLUDE_CONN_DISRUPT_TEST_L7_TRAFFIC="true"
+           fi
+           echo include_conn_disrupt_test_l7_traffic=${INCLUDE_CONN_DISRUPT_TEST_L7_TRAFFIC} >> $GITHUB_OUTPUT
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50817** (2026-12-17): ci-multi-pool: allow graceful teardown of skip-masquerade test pods (@mhofstetter)
+- **PR #50816** (2026-12-17): Prepare for release v1.20.6 (@cilium-release-bot[bot])
+- **PR #50815** (2026-12-17): Prepare for release v1.19.12 (@cilium-release-bot[bot])
+- **PR #50814** (2026-12-17): Prepare for release v1.18.18 (@cilium-release-bot[bot])
 - **PR #50804** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.18) (@cilium-renovate[bot])
 - **PR #50803** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.19) (@cilium-renovate[bot])
-- **PR #50802** (2026-12-17): chore(deps): update auto-merge-trusted-deps (v1.20) (@cilium-renovate[bot])
-- **PR #50800** (closed): gateway-api: ignore NotFound errors when updating orphaned route status (@viehgroup)
-- **PR #50795** (closed): kvstore: Add nolint for troubleshooting insecure skip verify (@jrajahalme)
-- **PR #50793** (2026-12-17): testing: run goleak checks after parallel tests finish (@rgo3)
 
 ---
 
@@ -1409,31 +1610,57 @@ Signed-off-by: Robin Gögge <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. testing: run goleak checks after parallel tests finish
+## X. sdp: fix sdp agent crash for state update with dual stack endpoints
 
 **RULE**:
-When implementing operations in `pkg/datapath/neighbor/desired_neighbor_calculator.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `standalone-dns-proxy/pkg/client/client.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3f580b96`: testing: run goleak checks after parallel tests finish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7055c28`: sdp: fix sdp agent crash for state update with dual stack endpoints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/datapath/neighbor/desired_neighbor_calculator.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `standalone-dns-proxy/pkg/client/client.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	defer limit.Stop()
+	IPs      []netip.Addr
+	IPToEndpointInfoIDIndex = statedb.Index[IPtoEndpointInfo, uint64]{
+		Name: "id",
+		FromObject: func(e IPtoEndpointInfo) index.KeySet {
+			return index.NewKeySet(index.Uint64(e.ID))
+		},
+		FromKey: func(key uint64) index.Key {
+			return index.Uint64(key)
+		},
+		FromString: index.Uint64String,
+		Unique:     true,
+	}
+			if len(e.IPs) == 0 {
+			keys := make([]index.Key, len(e.IPs))
+			for i, ip := range e.IPs {
+		Unique:     false,
+		"IP",
+		fmt.Sprintf("%v", i.IPs),
+		IPToEndpointInfoIDIndex,
+				IPs:      ips,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	IP       []netip.Addr
+			if len(e.IP) == 0 {
+			keys := make([]index.Key, len(e.IP))
+			for i, ip := range e.IP {
+		Unique:     true,
+		"IP",
+		fmt.Sprintf("%v", i.IP),
+				IP:       ips,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3f580b96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7055c28` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

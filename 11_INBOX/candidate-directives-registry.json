@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T13:34:29.303Z",
+  "last_updated": "2026-12-17T13:47:21.429Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160359,6 +160359,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C03FE4-android-register-newarch-oldarch-as-kotl.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-5V95",
+      "directive_title": "Helm install when KUBECONFIG lists several files",
+      "source_repo": "kubeshark-kubeshark-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5V95-helm-install-when-kubeconfig-lists-several-files.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-5QQ5",
+      "directive_title": "fix sdp agent crash for state update with dual stack endpoints",
+      "source_repo": "cilium/cilium",
+      "source_commit": "4b810e12",
+      "staged_file": "11_INBOX/candidate-directives/CD-5QQ5-fix-sdp-agent-crash-for-state-update-with-dual-stack-endpoints.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-04D66E",
+      "directive_title": "Helm install when KUBECONFIG lists several files",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubeshark-kubeshark",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-04D66E-helm-install-when-kubeconfig-lists-sever.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-5WWJ",
+      "directive_title": "sdp: fix sdp agent crash for state update with dual stack endpoints",
+      "source_repo": "cilium-cilium-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-5WWJ-sdp-fix-sdp-agent-crash-for-state-update-with-dual-stack-endpoints.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
     }
   ]
 }

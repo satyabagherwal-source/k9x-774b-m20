@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T13:34:29.607Z",
+  "last_updated": "2026-12-17T13:47:21.810Z",
   "total_records": 4300,
   "domains": {
     "A": {
@@ -10043,8 +10043,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "0a41e28ec8b6b70a70e1fae6cedd9082c58b37cd1718334ce0f60c0f377264f5",
-      "created_at": "2026-12-17T05:41:59.859Z"
+      "content_hash": "9aa8f820d35a77a79fa89356dd35bbcb0ea8acdec65396b643f722161fb027d4",
+      "created_at": "2026-12-17T13:47:13.767Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -10061,8 +10061,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "ac4ed089b13e2fbea1260152323a607050a6b78b0f74ffbf89f105c45271fc53",
-      "created_at": "2026-12-17T05:42:06.282Z"
+      "content_hash": "6d2c286cb9d65cec87beed4b4817d789040b6abbadf6b751f2e3b4a99ca09ac6",
+      "created_at": "2026-12-17T13:47:21.810Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -32424,8 +32424,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy4-flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-research-knowledge-intelligence-tencent-hy4-flash-core-inva.md",
       "repository": "tencent/Hy4-flash",
-      "content_hash": "e2c462fe436942cceae586991bc2e357da34f051d73349eaacc94215648872b4",
-      "created_at": "2026-12-09T06:48:57.811Z"
+      "content_hash": "242deeb8f378f153553e4f9538c6e00f15670dccf8318db3d3e005d9a1aa41c8",
+      "created_at": "2026-12-17T13:46:59.264Z"
     },
     "DOM-D-C631C795": {
       "record_id": "DOM-D-C631C795",
@@ -32475,8 +32475,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy4-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy4-flash-learnings-research-knowledge-intelligence-hf-tencent-hy4-fl.md",
       "repository": "hf-tencent-hy4-flash-learnings",
-      "content_hash": "63dcfe2a769737eba8f2d82f7f38dfecc7e248fa0e9a9c8e452dca42d5a6d0ba",
-      "created_at": "2026-12-09T06:49:55.595Z"
+      "content_hash": "628ca71fbf4ff8cb7e029027debe36526ffa03d60aeefff0f1476237d1ffa654",
+      "created_at": "2026-12-17T13:47:17.699Z"
     },
     "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-o2sh-onefetch-core-invariants",
@@ -74800,8 +74800,8 @@
       "title": "Architecture Intelligence: kubeshark/kubeshark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-architecture-intelligence-kubeshark-kubeshark-core-invariant.md",
       "repository": "kubeshark/kubeshark",
-      "content_hash": "c348cc97ce913bbb8d5783562d4ed1b28455a78206dc04f497364d9d0437b234",
-      "created_at": "2026-12-16T09:09:43.286Z"
+      "content_hash": "bcd854a820bf0e6dd0244de219c430a1224a9465706e041a7ccdf7050d4d93a0",
+      "created_at": "2026-12-17T13:47:09.449Z"
     },
     "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-unsloth-flint-gguf-core-invariants",
@@ -74827,8 +74827,8 @@
       "title": "Architecture Intelligence: kubeshark-kubeshark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubeshark-kubeshark-learnings-architecture-intelligence-kubeshark-kubeshark-lear.md",
       "repository": "kubeshark-kubeshark-learnings",
-      "content_hash": "8535b19968abfa9a941fa538242641d56fb97f2e20ca081488bc06d1bfaeddd4",
-      "created_at": "2026-12-16T09:13:58.301Z"
+      "content_hash": "20e7e837914128a65314a4d78c54f5e846f689eaf15eee3ee35c0101074e2542",
+      "created_at": "2026-12-17T13:47:19.704Z"
     },
     "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-googleworkspace-cli-core-invariants",

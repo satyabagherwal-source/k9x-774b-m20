@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T13:13:43.158Z",
+  "updated_at": "2026-12-17T13:47:20.914Z",
   "stats": {
-    "total_discovered": 19703,
-    "approved_pending_harvest": 18746,
+    "total_discovered": 19709,
+    "approved_pending_harvest": 18752,
     "harvested_count": 0,
     "rejected_count": 957,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18698,
+      "COMMUNITY_AND_EXPERT": 18704,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -426797,6 +426797,138 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atanunq-viu-learnings.md",
         "fileName": "atanunq-viu-learnings.md"
+      }
+    },
+    "SRC-12D2130D2EB5": {
+      "id": "SRC-12D2130D2EB5",
+      "url": "https://first.example.com/",
+      "title": "https://first.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:18.376Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-78498F770CB9": {
+      "id": "SRC-78498F770CB9",
+      "url": "https://second.example.com/",
+      "title": "https://second.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:18.599Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-83BCFC60B76E": {
+      "id": "SRC-83BCFC60B76E",
+      "url": "https://only.example.com/",
+      "title": "https://only.example.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:18.780Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md",
+        "fileName": "kubeshark-kubeshark-learnings.md"
+      }
+    },
+    "SRC-28389387FC84": {
+      "id": "SRC-28389387FC84",
+      "url": "https://github.com/cilium/cilium/actions/runs/49961514042",
+      "title": "https://github.com/cilium/cilium/actions/runs/49961514042",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:20.561Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-9AAFE9586574": {
+      "id": "SRC-9AAFE9586574",
+      "url": "https://github.com/cilium/cilium/actions/runs/49976101292",
+      "title": "https://github.com/cilium/cilium/actions/runs/49976101292",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:20.739Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-8B729C0367A9": {
+      "id": "SRC-8B729C0367A9",
+      "url": "https://github.com/cilium/cilium/actions/runs/50003734590",
+      "title": "https://github.com/cilium/cilium/actions/runs/50003734590",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T13:47:20.914Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
+        "fileName": "cilium-cilium-learnings.md"
       }
     }
   }

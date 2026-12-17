@@ -3343,10 +3343,10 @@
     "repository": "cilium/cilium",
     "platform": "github",
     "sourceUrl": "https://github.com/cilium/cilium",
-    "sourceVersion": "71944fc7",
+    "sourceVersion": "4b810e12",
     "license": "Apache-2.0",
-    "contentHash": "dc015339aa4b031f9f7d99c64325851a775053465b2b32bcb38d1285770dc88d",
-    "lastHarvestedAt": "2026-12-17T05:41:59.080Z",
+    "contentHash": "5f372ddae60ff6f192e550522505568667f281d12461692f98e7230a52e4c617",
+    "lastHarvestedAt": "2026-12-17T13:47:12.993Z",
     "learningId": "learn-github-cilium-cilium"
   },
   "seekstorm-seekstorm": {
@@ -6163,10 +6163,10 @@
     "repository": "kubeshark/kubeshark",
     "platform": "github",
     "sourceUrl": "https://github.com/kubeshark/kubeshark",
-    "sourceVersion": "2e465f81",
+    "sourceVersion": "ff69f27d",
     "license": "Apache-2.0",
-    "contentHash": "2ce966191122bafd6057a3d0390412c1ea9bd06e547c6172b13189bbd5ae385b",
-    "lastHarvestedAt": "2026-12-16T09:09:42.644Z",
+    "contentHash": "85227994afc7aaa20b3814c03096e7db11b9b139ed337e6d30fe1eba0b4ea944",
+    "lastHarvestedAt": "2026-12-17T13:47:08.658Z",
     "learningId": "learn-github-kubeshark-kubeshark"
   },
   "duckdb-duckdb": {
@@ -12855,8 +12855,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy4-flash",
     "sourceVersion": "hf-tencent-hy4-flash",
     "license": "Open-Source",
-    "contentHash": "75a194578bde57f9773626a925e230db55542d181813b9ff0730fc1fa4aa3232",
-    "lastHarvestedAt": "2026-12-09T06:48:57.390Z",
+    "contentHash": "4375b4ce809791dac69e7c493d5213ef939ca962b6baef12b0e114720ca02753",
+    "lastHarvestedAt": "2026-12-17T13:46:58.844Z",
     "learningId": "learn-huggingface-tencent-hy4-flash"
   },
   "eclipse-theia-theia": {

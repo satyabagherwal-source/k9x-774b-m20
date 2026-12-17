@@ -19734,3 +19734,6 @@
 | `CYCLE-20261217-YIE5` | `2026-12-17T13:13:36.413Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14602` | Yes (`52c3bcf7...`) |
 | `CYCLE-20261217-P0I6` | `2026-12-17T13:34:12.942Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`1f95ac72...`) |
 | `CYCLE-20261217-P7KX` | `2026-12-17T13:34:22.113Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14603` | Yes (`ffe06eb2...`) |
+| `CYCLE-20261217-5FH2` | `2026-12-17T13:46:58.838Z` | `tencent/Hy4-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy4-flash-learnings.md` | Yes (`4375b4ce...`) |
+| `CYCLE-20261217-5N1P` | `2026-12-17T13:47:08.653Z` | `kubeshark/kubeshark` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14604` | Yes (`85227994...`) |
+| `CYCLE-20261217-5QE4` | `2026-12-17T13:47:12.988Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14605` | Yes (`5f372dda...`) |

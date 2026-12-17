@@ -19767,3 +19767,6 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1f4dbcf1` | Multi-dimensional audit evidence | 2026-12-17T13:13:36.419Z |
 | `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-17T13:34:12.948Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `acc48fb7` | Multi-dimensional audit evidence | 2026-12-17T13:34:22.119Z |
+| `learn-huggingface-tencent-hy4-flash` | `https://huggingface.co/tencent/Hy4-flash` | `hf-tencent` | Multi-dimensional audit evidence | 2026-12-17T13:46:58.844Z |
+| `learn-github-kubeshark-kubeshark` | `https://github.com/kubeshark/kubeshark` | `ff69f27d` | Multi-dimensional audit evidence | 2026-12-17T13:47:08.658Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `4b810e12` | Multi-dimensional audit evidence | 2026-12-17T13:47:12.993Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T09:13:57.833Z",
+  "timestamp": "2026-12-17T13:47:19.118Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubeshark-kubeshark-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubeshark-kubeshark-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T09:13:57.833Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T13:47:19.118Z`  
 > **Learning ID**: `LEARN-EVO-kubeshark-kubeshark-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source**: github ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
-> **Source Version**: `2e465f81`  
+> **Source Version**: `ff69f27d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T09:09:41.008Z  
+> **Timestamp**: 2026-12-17T13:47:06.787Z  
 > **Learning ID**: `learn-github-kubeshark-kubeshark`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubeshark-kubeshark-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubeshark/kubeshark](https://github.com/kubeshark/kubeshark))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T09:09:40.910Z  
+> **Harvest Timestamp**: 2026-12-17T13:47:06.782Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-powered network observability for Kubernetes. Indexes L4/L7 traffic with full K8s context, decrypts TLS without keys. Queryable by AI agents via MCP and humans via dashboard.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12182 stars
+- **Stars / Engagement**: 12181 stars
 
 ---
 
@@ -719,111 +719,273 @@ func Diff(a, b []string) []string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e465f81` (2026-12-15)
-**Commit Message**: Attest release binaries in an isolated job (#1971)
+### Incident Patch 1: `ff69f27d` (2026-12-16)
+**Commit Message**: Fix Helm install when KUBECONFIG lists several files (#1972)
 
-* Publish a signed packslip with each release
+* Fix Helm install when KUBECONFIG lists several files
 
-Add a job after the release that signs a packslip for the five
-kubeshark binaries with the workflow's OIDC identity and uploads it to
-the release. Installers such as mise can then verify downloads against
-kubeshark/kubeshark's release workflow and install the matching shell
-completions and AI skills for the same version.
+Helm's config flags treat the whole kubeconfig value as one file name, so
+a colon-separated KUBECONFIG failed with 'stat ...: no such file or
+directory' during the Helm install step, even though the rest of the CLI
+accepted it. Build the Helm client from the same path list handling the
+Kubernetes provider uses.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* Share the kubeconfig loader with Helm and honor the configured context
 
-* Attest release binaries in the build job
+* Reuse one discovery client and REST mapper per Helm action
 
-Record build provenance from the bytes the release job built rather than
-from copies the packslip job downloads back from the release, and have
-the packslip link that provenance.
+---------
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Volodymyr Stoiko <[REDACTED_EMAIL]>
+Co-authored-by: Alon Girmonsky <[REDACTED_EMAIL]>
 
-* Sign the packslip in a read-only job and pin what it runs
-
-The signing job now holds contents: read and id-token: write, and a
-second job uploads the bundle. Both are non-blocking and time-bounded.
-The packslip binary is pinned by sha256 digest, the actions by SHA, and
-the attest step may fail without stopping the release.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Bump release workflow actions and packslip to current versions
-
-*
-
-**File**: `.github/workflows/release.yml` (modified, +43/-2)
+**File**: `kubernetes/helm/helm.go` (modified, +2/-3)
 ```diff
-@@ -14,14 +14,16 @@ jobs:
-   release:
-     name: Build and publish a new release
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: write
-     outputs:
-       version: ${{ steps.version.outputs.tag }}
-     steps:
-       - name: Check out the repo
--        uses: actions/checkout@v3
-+        uses: actions/checkout@v7
- 
-       - name: Set up Go
--        uses: actions/setup-go@v4
-+        uses: actions/setup-go@v7
-         with:
-           go-version-file: 'go.mod'
- 
-@@ -38,6 +40,20 @@ jobs:
-       - name: Build
-         run: make build-all VER='${{ steps.version.outputs.tag }}' BUILD_TIMESTAMP='${{ steps.version.outputs.build_timestamp }}'
- 
-+      - name: Keep the built binaries for attestation
-+        continue-on-error: true
-+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-+        with:
-+          name: release-binaries
-+          path: |
-+            bin/kubeshark_linux_amd64
-+            bin/kubeshark_linux_arm64
-+            bin/kubeshark_darwin_amd64
-+            bin/kubeshark_darwin_arm64
-+            bin/kubeshark.exe
-+          if-no-files-found: error
-+          retention-days: 1
+@@ -16,7 +16,6 @@ import (
+ 	"helm.sh/helm/v3/pkg/cli"
+ 	"helm.sh/helm/v3/pkg/downloader"
+ 	"helm.sh/helm/v3/pkg/getter"
+-	"helm.sh/helm/v3/pkg/kube"
+ 	"helm.sh/helm/v3/pkg/registry"
+ 	"helm.sh/helm/v3/pkg/release"
+ 	"helm.sh/helm/v3/pkg/repo"
+@@ -58,7 +57,7 @@ func parseOCIRef(chartRef string) (string, string, error) {
+ func (h *Helm) Install() (rel *release.Release, err error) {
+ 	kubeConfigPath := config.Config.KubeConfigPath()
+ 	actionConfig := new(action.Configuration)
+-	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
++	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+ 		log.Info().Msgf(format, v...)
+ 	}); err != nil {
+ 		return
+@@ -173,7 +172,7 @@ func (h *Helm) Install() (rel *release.Release, err error) {
+ func (h *Helm) Uninstall() (resp *release.UninstallReleaseResponse, err error) {
+ 	kubeConfigPath := config.Config.KubeConfigPath()
+ 	actionConfig := new(action.Configuration)
+-	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
++	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+ 		log.Info().Msgf(format, v...)
+ 	}); err != nil {
+ 		return
+```
+
+**File**: `kubernetes/helm/kubeconfig.go` (added, +78/-0)
+```diff
+@@ -0,0 +1,78 @@
++package helm
 +
-       - name: Log the version into a .txt file
-         shell: bash
-         run: |
-@@ -75,3 +91,28 @@ jobs:
-     uses: ./.github/workflows/mcp-publish.yml
-     with:
-       release_tag: ${{ needs.release.outputs.version }}
++import (
++	"sync"
 +
-+  # OIDC stays out of the release job so the build and third-party actions there cannot mint tokens.
-+  attest:
-+    name: Attest the release binaries
-+    needs: [release]
-+    runs-on: ubuntu-latest
-+    continue-on-error: true
-+    timeout-minutes: 10
-+    permissions:
-+      contents: read
-+      id-token: write
-+      attestations: write
-+    steps:
-+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        with:
-+          name: release-binaries
++	"k8s.io/apimachinery/pkg/api/meta"
++	"k8s.io/client-go/discovery"
++	"k8s.io/client-go/discovery/cached/memory"
++	"k8s.io/client-go/rest"
++	"k8s.io/client-go/restmapper"
++	"k8s.io/client-go/tools/clientcmd"
 +
-+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-+        with:
-+          subject-path: |
-+            kubeshark_linux_amd64
-+            kubeshark_linux_arm64
-+            kubeshark_darwin_amd64
-+            kubeshark_darwin_arm64
-+            kubeshark.exe
++	"github.com/kubeshark/kubeshark/kubernetes"
++)
++
++// Helm's own config flags read a $KUBECONFIG path list as a single file name.
++type restClientGetter struct {
++	loader clientcmd.ClientConfig
++
++	mu              sync.Mutex
++	discoveryClient discovery.CachedDiscoveryInterface
++	restMapper      meta.RESTMapper
++}
++
++func newRESTClientGetter(kubeConfigPath string, contextName string, namespace string) *restClientGetter {
++	return &restClientGetter{loader: kubernetes.LoadClientConfig(kubeConfigPath, contextName, namespace)}
++}
++
++func (g *restClientGetter) ToRESTConfig() (*rest.Config, error) {
++	return g.loader.ClientConfig()
++}
++
++func (g *restClientGetter) ToDiscoveryClient() (discovery.CachedDiscoveryInterface, error) {
++	g.mu.Lock()
++	defer g.mu.Unlock()
++
++	return g.discoveryClientLocked()
++}
++
++func (g *restClientGetter) discoveryClientLocked() (discovery.CachedDiscoveryInterface, error) {
++	if g.discoveryClient != nil {
++		return g.discoveryClient, nil
++	}
++
++	config, err := g.ToRESTConfig()
++	if err != nil {
++		return nil, err
++	}
++
++	client, err := discovery.NewDiscoveryClientForConfig(config)
++	if err != nil {
++		return nil, err
++	}
++
++	g.discoveryClient = memory.NewMemCacheClient(client)
++	return g.discoveryClient, nil
++}
++
++func (g *restClientGetter) ToRESTMapper() (meta.RESTMapper, error) {
++	g.mu.Lock()
++	defer g.mu.Unlock()
++
++	if g.restMapper != nil {
++		return g.restMapper, nil
++	}
++
++	client, err := g.discoveryClientLocked()
++	if err != nil {
++		return nil, err
++	}
++
++	g.restMapper = restmapper.NewDeferredDiscoveryRESTMapper(client)
++	return g.restMapper, nil
++}
++
++func (g *restClientGetter) ToRawKubeConfigLoader() clientcmd.ClientConfig {
++	return g.loader
++}
+```
+
+**File**: `kubernetes/helm/kubeconfig_test.go` (added, +88/-0)
+```diff
+@@ -0,0 +1,88 @@
++package helm
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++func writeKubeConfig(t *testing.T, dir string, name string, server string) string {
++	t.Helper()
++
++	content := `apiVersion: v1
++kind: Config
++current-context: ` + name + `
++clusters:
++- name: ` + name + `
++  cluster:
++    server: ` + server + `
++contexts:
++- name: ` + name + `
++  context:
++    cluster: ` + name + `
++    user: ` + name + `
++users:
++- name: ` + name + `
++  user:
++    token: test
++`
++	path := filepath.Join(dir, name)
++	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	return path
++}
++
++func TestRESTClientGetterMergesMultipleKubeConfigPaths(t *testing.T) {
++	dir := t.TempDir()
++	first := writeKubeConfig(t, dir, "first", "https://first.example.com")
++	second := writeKubeConfig(t, dir, "second", "https://second.example.com")
++
++	getter := newRESTClientGetter(first+string(os.PathListSeparator)+second, "", "kubeshark")
++
++	rawConfig, err := getter.ToRawKubeConfigLoader().RawConfig()
++	if err != nil {
++		t.Fatalf("expected a list of kubeconfig paths to load: %v", err)
++	}
++	for _, name := range []string{"first", "second"} {
++		if _, ok := rawConfig.Contexts[name]; !ok {
++			t.Errorf("expected context %q from the merged kubeconfig files", name)
++		}
++	}
++
++	restConfig, err := getter.ToRESTConfig()
++	if err != nil {
++		t.Fatalf("expected a REST config from the merged kubeconfig files: %v", err)
++	}
++	if restConfig.Host != "https://first.example.com" {
++		t.Errorf("expected the first file's current context, got host %q", restConfig.Host)
++	}
++}
++
++func TestRESTClientGetterUsesConfiguredContext(t *testing.T) {
++	dir := t.TempDir()
++	first := writeKubeConfig(t, dir, "first", "https://first.example.com")
++	second := writeKubeConfig(t, dir, "second", "https://second.example.com")
++
++	restConfig, err := newRESTClientGetter(first+string(os.PathListSeparator)+second, "second", "kubeshark").ToRESTConfig()
++	if err != nil {
++		t.Fatal(err)
++	}
++	if restConfig.Host != "https://second.example.com" {
++		t.Errorf("expected the configured context's cluster, got host %q", restConfig.Host)
++	}
++}
++
++func TestRESTClientGetterUsesNamespace(t *testing.T) {
++	dir := t.TempDir()
++	path := writeKubeConfig(t, dir, "only", "https://only.example.com")
++
++	namespace, _, err := newRESTClientGetter(path, "", "kubeshark").ToRawKubeConfigLoader().Namespace()
++	if err != nil {
++		t.Fatal(err)
++	}
++	if namespace != "kubeshark" {
++		t.Errorf("expected namespace %q, got %q", "kubeshark", namespace)
++	}
++}
+```
+
+**File**: `kubernetes/provider.go` (modified, +4/-3)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	_ "k8s.io/client-go/plugin/pkg/client/auth"
+ 	"k8s.io/client-go/rest"
+ 	"k8s.io/client-go/tools/clientcmd"
++	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
+ 
+ 	"github.com/kubeshark/kubeshark/config"
+ 	"github.com/kubeshark/kubeshark/misc"
+@@ -37,7 +38,7 @@ type Provider struct {
+ }
+ 
+ func NewProvider(kubeConfigPath string, contextName string) (*Provider, error) {
+-	kubernetesConfig := loadKubernetesConfiguration(kubeConfigPath, contextName)
++	kubernetesConfig := LoadClientConfig(kubeConfigPath, contextName, "")
+ 	restClientConfig, err := kubernetesConfig.ClientConfig()
+ 	if err != nil {
+ 		if clientcmd.IsEmptyConfig(err) {
+@@ -270,19 +271,19 @@ func ValidateKubernetesVersion(serverVersionSemVer *semver.SemVersion) error {
+ 	return nil
+ }
+ 
+-func loadKubernetesConfiguration(kubeConfigPath string, context string) clientcmd.ClientConfig {
++func LoadClientConfig(kubeConfigPath string, contextName string, namespace string) clientcmd.ClientConfig {
+ 	configPathList := filepath.SplitList(kubeConfigPath)
+ 	configLoadingRules := &clientcmd.ClientConfigLoadingRules{}
+ 	if len(configPathList) <= 1 {
+ 		configLoadingRules.ExplicitPath = kubeConfigPath
+ 	} else {
+ 		configLoadingRules.Precedence = configPathList
+ 	}
+-	contextName := context
+ 	return clientcmd.NewNonInteractiveDeferredLoadingClientConfig(
+ 		configLoadingRules,
+ 		&clientcmd.ConfigOverrides{
+ 			CurrentContext: contextName,
++			Context:        clientcmdapi.Context{Namespace: namespace},
+ 		},
+ 	)
+ }
 ```
 
 #### Recent Merged Pull Requests:
@@ -852,70 +1014,34 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Attest release binaries in an isolated job
+## X. Helm install when KUBECONFIG lists several files
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kubernetes/helm/helm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubeshark/kubeshark. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e465f81`: Attest release binaries in an isolated job. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ff69f27d`: Helm install when KUBECONFIG lists several files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `kubernetes/helm/helm.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    permissions:
-      contents: write
-        uses: actions/checkout@v7
-        uses: actions/setup-go@v7
-      - name: Keep the built binaries for attestation
-        continue-on-error: true
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: release-binaries
-          path: |
-            bin/kubeshark_linux_amd64
-            bin/kubeshark_linux_arm64
-            bin/kubeshark_darwin_amd64
-            bin/kubeshark_darwin_arm64
-            bin/kubeshark.exe
-          if-no-files-found: error
-          retention-days: 1
-
-
-  # OIDC stays out of the release job so the build and third-party actions there cannot mint tokens.
-  attest:
-    name: Attest the release binaries
-    needs: [release]
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      id-token: write
-      attestations: write
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: release-binaries
-
-      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
-        with:
-          subject-path: |
-  
+	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+	if err = actionConfig.Init(newRESTClientGetter(kubeConfigPath, config.Config.Kube.Context, h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/checkout@v3
-        uses: actions/setup-go@v4
+	"helm.sh/helm/v3/pkg/kube"
+	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
+	if err = actionConfig.Init(kube.GetConfig(kubeConfigPath, "", h.releaseNamespace), h.releaseNamespace, os.Getenv(ENV_HELM_DRIVER), func(format string, v ...interface{}) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e465f81` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ff69f27d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
