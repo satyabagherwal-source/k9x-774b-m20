@@ -19649,3 +19649,6 @@
 | `CYCLE-20261217-A4P0` | `2026-12-17T05:26:45.060Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14542` | Yes (`50f8a0be...`) |
 | `CYCLE-20261217-TFT7` | `2026-12-17T05:41:45.931Z` | `facebook/dinov3-vitl16-pretrain-lvd1689m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-dinov3-vitl16-pretrain-lvd1689m-learnings.md` | Yes (`68cef39e...`) |
 | `CYCLE-20261217-TPYA` | `2026-12-17T05:41:59.074Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14543` | Yes (`dc015339...`) |
+| `CYCLE-20261217-AP9R` | `2026-12-17T05:55:11.343Z` | `facebook/sam-3d-body-dinov3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam-3d-body-dinov3-learnings.md` | Yes (`41437150...`) |
+| `CYCLE-20261217-AXU4` | `2026-12-17T05:55:22.444Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14544` | Yes (`215cc722...`) |
+| `CYCLE-20261217-AYXC` | `2026-12-17T05:55:23.856Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14545` | Yes (`0adf94d1...`) |

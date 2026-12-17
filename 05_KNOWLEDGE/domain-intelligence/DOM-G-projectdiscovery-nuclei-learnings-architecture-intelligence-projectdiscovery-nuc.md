@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T23:30:05.489Z",
+  "timestamp": "2026-12-17T05:55:30.699Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T23:30:05.489Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T05:55:30.699Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `7d6d688e`  
+> **Source Version**: `842c9b74`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T23:29:26.530Z  
+> **Timestamp**: 2026-12-17T05:55:22.022Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T23:29:26.525Z  
+> **Harvest Timestamp**: 2026-12-17T05:55:22.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33835 stars
+- **Stars / Engagement**: 33842 stars
 
 ---
 
@@ -1969,396 +1969,297 @@ func (w *WorkPool) Refresh(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `129626a8` (2026-12-16)
-**Commit Message**: fix(offlinehttp,code): extract json and xpath from a saved body, and report a missing engine instead of panicking (#8798)
+### Incident Patch 1: `842c9b74` (2026-12-17)
+**Commit Message**: fix(catalog): resolve the template listing and duplicate ids in path order (#8809)
 
-Fixes #8939
+Fixes #8957
 
-**File**: `pkg/protocols/code/code.go` (modified, +9/-0)
+**File**: `pkg/catalog/loader/loader.go` (modified, +76/-36)
 ```diff
-@@ -212,6 +212,15 @@ func (request *Request) ExecuteWithResults(input *contextargs.Context, dynamicVa
- 		return errkit.New("refusing to execute unverified code template; sign it (-sign) or run a verified template")
+@@ -3,8 +3,10 @@ package loader
+ import (
+ 	"fmt"
+ 	"io"
++	"maps"
+ 	"net/url"
+ 	"os"
++	"path/filepath"
+ 	"slices"
+ 	"sort"
+ 	"strings"
+@@ -542,6 +544,13 @@ func (store *Store) LoadTemplateTags() (map[string]int, error) {
+ }
+ 
+ // LoadTemplatesOnlyMetadata loads only the metadata of the templates
++// comparePaths orders two paths by their slash form: the separator sorts
++// differently on Windows, so comparing the native form would keep a different
++// file when two share a template ID.
++func comparePaths(a, b string) int {
++	return strings.Compare(filepath.ToSlash(a), filepath.ToSlash(b))
++}
++
+ func (store *Store) LoadTemplatesOnlyMetadata() error {
+ 	defer store.saveMetadataIndexOnce()
+ 
+@@ -616,7 +625,9 @@ func (store *Store) LoadTemplatesOnlyMetadata() error {
+ 	isListOrDisplay := store.config.ExecutorOptions.Options.TemplateList ||
+ 		store.config.ExecutorOptions.Options.TemplateDisplay
+ 
+-	for templatePath := range validPaths {
++	// Path order decides which file is kept when two share a template ID, so
++	// the kept file doesn't depend on map iteration order.
++	for _, templatePath := range slices.SortedFunc(maps.Keys(validPaths), comparePaths) {
+ 		template, _, _ := templatesCache.Has(templatePath)
+ 		if template == nil {
+ 			continue
+@@ -679,18 +690,18 @@ func (store *Store) ValidateTemplates() error {
+ }
+ 
+ func (store *Store) areWorkflowsValid(filteredWorkflowPaths map[string]struct{}) bool {
+-	return store.areWorkflowOrTemplatesValid(filteredWorkflowPaths, true, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
++	return store.areWorkflowOrTemplatesValid(filteredWorkflowPaths, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+ 		return store.config.ExecutorOptions.Parser.LoadWorkflow(templatePath, store.config.Catalog)
+ 	})
+ }
+ 
+ func (store *Store) areTemplatesValid(filteredTemplatePaths map[string]struct{}) bool {
+-	return store.areWorkflowOrTemplatesValid(filteredTemplatePaths, false, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
++	return store.areWorkflowOrTemplatesValid(filteredTemplatePaths, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+ 		return store.config.ExecutorOptions.Parser.LoadTemplate(templatePath, store.tagFilter, nil, store.config.Catalog)
+ 	})
+ }
+ 
+-func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string]struct{}, isWorkflow bool, load func(templatePath string, tagFilter *templates.TagFilter) (bool, error)) bool {
++func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string]struct{}, load func(templatePath string, tagFilter *templates.TagFilter) (bool, error)) bool {
+ 	areTemplatesValid := true
+ 
+ 	for templatePath := range filteredTemplatePaths {
+@@ -735,26 +746,23 @@ func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string
+ 				// areTemplatesValid = false
+ 				store.logger.Warning().Msgf("Found duplicate template ID during validation '%s' => '%s': %s\n", templatePath, existingTemplatePath, template.ID)
+ 			}
+-
+-			if !isWorkflow && template.HasWorkflows() {
+-				continue
+-			}
+ 		}
+ 
+ 		// A scan skips an unsigned template when -disable-unsigned-templates is
+ 		// set, so validation must not call that template valid: a CI gate that
+ 		// runs -validate would pass a template the scan then refuses to use.
+-		if !isWorkflow && !template.Verified && store.config.ExecutorOptions.Options.DisableUnsignedTemplates {
++		if !template.HasWorkflows() && !template.Verified && store.config.ExecutorOptions.Options.DisableUnsignedTemplates {
+ 			store.logger.Warning().Msgf("Unsigned template %s (%s) would be skipped by the scan: -disable-unsigned-templates is set\n", templatePath, template.ID)
+ 			areTemplatesValid = false
+ 			continue
+ 		}
+ 
+-		if isWorkflow {
+-			if !areWorkflowTemplatesValid(store, template.Workflows) {
+-				areTemplatesValid = false
+-				continue
+-			}
++		// A workflow is validated through the templates it names, whichever
++		// flag handed it over: a workflow step runs the same way whether the
++		// file came from -w or from a directory given to -t.
++		if !areWorkflowTemplatesValid(store, template.Workflows) {
++			areTemplatesValid = false
++			continue
+ 		}
  	}
  
-+	// validate mode deliberately compiles a request without its engine, so a
-+	// template can be validated on a host that does not have every engine
-+	// installed. Such a request has no runner, and running it has to report the
-+	// missing engine: the call below would dereference nil inside the execution
-+	// goroutine and take the whole process down instead of failing the request.
-+	if request.gozero == nil {
-+		return errkit.Newf("[%s] engines '%s' not available on host", request.options.TemplateID, strings.Join(request.Engine, ","))
-+	}
+@@ -767,6 +775,30 @@ func areWorkflowTemplatesValid(store *Store, workflows []*workflows.WorkflowTemp
+ 			return false
+ 		}
+ 
++		// A matcher's subtemplates run once the step matched, so they are part
++		// of the workflow and are resolved like the step's own subtemplates.
++		for _, matcher := range workflow.Matchers {
++			if !areWorkflowTemplatesValid(store, matcher.Subtemplates) {
++				return false
++			}
++		}
 +
- 	metaSrc, err := gozero.NewSourceWithString(input.MetaInput.Input, "", request.options.TemporaryDirectory)
- 	if err != nil {
- 		return err
++		// A step that selects its templates by tag names no path. The tags are
++		// resolved against the templates directory when the workflow loads, and
++		// an empty path would otherwise resolve to the working directory, which
++		// then has to hold templates for validation to pass.
++		if workflow.Template == "" {
++			// The scan rej
 ```
 
-**File**: `pkg/protocols/code/engine_unavailable_test.go` (added, +64/-0)
+**File**: `pkg/catalog/loader/loader_test.go` (modified, +336/-0)
 ```diff
-@@ -0,0 +1,64 @@
-+//go:build linux || darwin
-+
-+package code
-+
-+import (
-+	"testing"
-+
-+	"github.com/projectdiscovery/gologger"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+)
-+
-+// TestCodeProtocolUnavailableEngineReportsError covers a request that -validate
-+// compiled without its engine: validation skips the engine availability check on
-+// purpose, so the request has no runner. Executing it must report the missing
-+// engine. It dereferenced the nil runner inside the execution goroutine instead,
-+// so the panic could not be recovered by the caller and took the process down.
-+func TestCodeProtocolUnavailableEngineReportsError(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	options.EnableCodeTemplates = true
-+	options.Validate = true
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+	request, info := newTestRequest(t, []string{"nuclei-no-such-engine"}, "echo hi")
-+	executerOpts := testutils.NewMockExecuterOptions(options, info)
-+	executerOpts.Logger = gologger.DefaultLogger
-+	executerOpts.Verified = true
-+	require.NoError(t, request.Compile(executerOpts), "validate mode must not fail to compile without the engine")
-+
-+	var execErr error
-+	require.NotPanics(t, func() {
-+		execErr = request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), "input"), nil, nil, func(*output.InternalWrappedEvent) {})
-+	})
-+	require.Error(t, execErr, "executing a request with no engine must report the missing engine")
-+	require.Contains(t, execErr.Error(), "nuclei-no-such-engine", "the error does not name the engine that is missing")
-+}
-+
-+// TestCodeProtocolValidateModeStillRunsWithEngine is the control: -validate only
-+// changes how a missing engine is treated at compile time. A request whose
-+// engine is installed still executes and produces its event, so the guard above
-+// does not turn validation into a reason to skip the request.
-+func TestCodeProtocolValidateModeStillRunsWithEngine(t *testing.T) {
-+	options := testutils.DefaultOptions.Copy()
-+	options.EnableCodeTemplates = true
-+	options.Validate = true
-+	testutils.Init(options)
-+	t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+	request, info := newTestRequest(t, []string{"sh"}, "echo validate-mode")
-+	executerOpts := testutils.NewMockExecuterOptions(options, info)
-+	executerOpts.Logger = gologger.DefaultLogger
-+	executerOpts.Verified = true
-+	require.NoError(t, request.Compile(executerOpts))
-+
-+	var got output.InternalEvent
-+	require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), "input"), nil, nil, func(event *output.InternalWrappedEvent) {
-+		got = event.InternalEvent
-+	}))
-+	require.Equal(t, "validate-mode", got["response"], "a request with an installed engine did not run under -validate")
-+}
-```
-
-**File**: `pkg/protocols/offlinehttp/extract_body_test.go` (added, +127/-0)
-```diff
-@@ -0,0 +1,127 @@
-+package offlinehttp //nolint:testpackage // it builds the unexported Request
-+
-+import (
+@@ -3,10 +3,13 @@ package loader
+ import (
+ 	"bytes"
+ 	"crypto/sha256"
 +	"fmt"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/extractors"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
-+)
-+
-+// TestOfflineHTTPBodyExtractors covers a response template that extracts from a
-+// saved response. Every extractor type the file protocol handles has to work
-+// here too: the same template extracts on a live http response, so a saved
-+// response has to produce the same value instead of a finding with no extracted
-+// result. json and xpath fell through to a nil map and contributed nothing.
-+func TestOfflineHTTPBodyExtractors(t *testing.T) {
-+	tests := []struct {
-+		name      string
-+		header    string
-+		body      string
-+		match     string
-+		extractor *extractors.Extractor
-+		want      string
-+	}{
-+		{
-+			name:  "regex",
-+			body:  "id=42",
-+			match: "id=",
-+			want:  "42",
-+			extractor: &extractors.Extractor{
-+				Part:  "body",
-+				Type:  extractors.ExtractorTypeHolder{ExtractorType: extractors.RegexExtractor},
-+				Regex: []string{`[0-9]+`},
-+			},
-+		},
-+		{
-+			name:   "kval",
-+			header: "Content-Type: application/json\r\n",
-+			body:   `{"user":{"name":"admin"}}`,
-+			match:  "admin",
-+			want:   "application/json",
-+			extractor: &extractors.Extractor{
-+				Part: "header",
-+				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.KValExtractor},
-+				KVal: []string{"content_type"},
-+			},
-+		},
-+		{
-+			name:  "json",
-+			body:  `{"user":{"name":"admin"}}`,
-+			match: "admin",
-+			want:  "admin",
-+			extractor: &extractors.Extractor{
-+				Part: "body",
-+				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.JSONExtractor},
-+				JSON: []string{".user.name"},
-+			},
-+		},
-+		{
-+			name:  "xpath",
-+			body:  `<html><body><h1>admin panel</h1></body></html>`,
-+			match: "admin",
-+			want:  "admin panel",
-+			extractor: &extractors.Extractor{
-+				Part:  "body",
-+				Type:  extractors.ExtractorTypeHolder{ExtractorType: extractors.XPathExtractor},
-+				XPath: []string{"/html/body/h1"},
-+			},
-+		},
-+		{
-+			name:  "dsl",
-+			body:  "admin",
-+			match: "admin",
-+			want:  "ADMIN",
-+			extractor: &extractors.Extractor{
-+				Type: extractors.ExtractorTypeHolder{ExtractorType: extractors.DSLExtractor},
-+				DSL:  []string{`to_upper('admin')`},
-+			},
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			options := testutils.DefaultOptions.Copy()
-+			testutils.Init(options)
-+			t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+			request := &Request{}
-+			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+				ID:   "offline-body-extract-" + tt.name,
-+				Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Info}, Name: "test"},
-+			})
-+			ops := &operators.Operators{
-+				Matchers: []*matchers.Matcher{{
-+					Part:  "body",
-+					Type:  matchers.MatcherTypeHolder{MatcherType: matchers.WordsMatcher},
-+					Words: []string{tt.match},
-+				}},
-+				Extractors: []*extractors.Extractor{tt.extractor},
-+			}
-+			require.NoError(t, ops.Compile())
-+			executerOpts.Operators = []*operators.Operators{ops}
-+			require.NoError(t, request.Compile(executerOpts))
-+
-+			path := filepath.Join(t.TempDir(), "response.txt")
-+			raw := fmt.Sprintf("HTTP/1.1 200 OK\r\n%sContent-Length: %d\r\n\r\n%s", tt.header, len(tt.body), tt.body)
-+			require.NoError(t, os.WriteFile(path, []byte(raw), 0o600))
-+
-+			var results []*output.ResultEvent
-+			require.NoError(t, request.ExecuteWithResults(contextargs.NewWithInput(t.Context(), path), nil, nil, func(event *output.InternalWrappedEvent) {
-+				results = append(results, event.Results...)
-+			}))
-+			require.Len(t, results, 1, "the response did not produce one result")
-+			require.Equal(t, []string{tt.want}, results[0].ExtractedResults, "the %s extractor did not extract from the saved response", tt.name)
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/protocols/offlinehttp/operators.go` (modified, +4/-0)
-```diff
-@@ -73,6 +73,10 @@ func (request *Request) Extract(data map[string]interface{}, extractor *extracto
- 		return extractor.ExtractRegex(item)
- 	case extractors.KValExtractor:
- 		return extractor.ExtractKval(data)
-+	case extractors.JSONExtractor:
-+		return extractor.ExtractJSON(item)
-+	case extractors.XPathExtractor:
-+		return extractor.ExtractXPath(item)
- 	case extractors.DSLExtractor:
- 		return extractor.ExtractDSLWithOptions(data, request.options.GetOptions())
- 	case extractors.LLMExtractor:
-```
-
----
-
-### Incident Patch 2: `4ddeed4d` (2026-12-16)
-**Commit Message**: Add ValidateDialAddress regression tests for empty/zero ports (#8829)
-
-**File**: `pkg/protocols/common/protocolstate/dial_address_test.go` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+package protocolstate
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func TestValidateDialAddress(t *testing.T) {
-+	t.Parallel()
-+
-+	tests := []struct {
-+		name    string
-+		address string
-+		wantErr bool
-+		wantMsg string
-+	}{
-+		{name: "valid ipv4", address: "127.0.0.1:80", wantErr: false},
-+		{name: "valid hostname", address: "example.com:443", wantErr: false},
-+		{name: "ipv6 with port", address: "[::1]:8080", wantErr: false},
-+		{name: "empty port after colon", address: "example.com:", wantErr: true, wantMsg: "empty port"},
-+		{name: "explicit port zero", address: "example.com:0", wantErr: true, wantMsg: "port 0"},
-+		{name: "ipv6 empty port", address: "[::1]:", wantErr: true, wantMsg: "empty port"},
-+		{name: "ipv6 port zero", address: "[::1]:0", wantErr: true, wantMsg: "port 0"},
-+		// SplitHostPort failure (no colon) is left to the dialer; not rejected here.
-+		{name: "no port separator", address: "example.com", wantErr: false},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			t.Parallel()
-+			err := ValidateDialAddress(tt.address)
-+			if tt.wantErr {
-+				require.ErrorContains(t, err, tt.wantMsg)
-+				return
-+			}
-+			require.NoError(t, err)
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 3: `d5834978` (2026-12-16)
-**Commit Message**: fix(code): refuse a sandbox without an image or working directory (#8785)
-
-**File**: `pkg/protocols/code/code.go` (modified, +17/-1)
-```diff
-@@ -92,6 +92,19 @@ type Request struct {
- func (request *Request) Compile(options *protocols.ExecutorOptions) error {
- 	request.options = options
+ 	"os"
+ 	"path/filepath"
+ 	"reflect"
++	"slices"
+ 	"strconv"
++	"strings"
+ 	"testing"
+ 	"time"
  
-+	// A declared sandbox is the isolation the template asked for, so a partial
-+	// one is refused rather than dropped: gozero's docker sandbox needs both an
-+	// image and a working directory, and a request with either one missing
-+	// would otherwise run its source directly on the host.
-+	if request.Sandbox != nil {
-+		if request.Sandbox.Image == "" {
-+			return errkit.New("code request sandbox.image is required: a sandbox without an image would run on the host")
-+		}
-+		if request.Sandbox.WorkingDir == "" {
-+			return errkit.New("code request sandbox.working-dir is required: a sandbox without a working directory would run on the host")
-+		}
-+	}
-+
- 	gozeroOptions := &gozero.Options{
- 		Engines:                  request.Engine,
- 		Args:                     request.Args,
-@@ -562,8 +575,11 @@ func (r *Request) UpdateOptions(opts *protocols.ExecutorOptions) {
- 	r.options.ApplyNewEngineOptions(opts)
+@@ -1104,3 +1107,336 @@ http:
+ 	require.Equal(t, verifier, loaded[0].TemplateVerifier)
+ 	require.Equal(t, before+1, templates.SignatureStatsSnapshot()[verifier], "the runtime verifier is counted")
  }
- 
-+// useSandbox reports whether the request runs its source in a sandbox. Compile
-+// refuses a sandbox without an image or a working directory, so a declared
-+// sandbox is always a complete one here.
- func (r *Request) useSandbox() bool {
--	return r.Sandbox != nil && r.Sandbox.Image != ""
-+	return r.Sandbox != nil
- }
- 
- // proxyEnvNames are the variables common HTTP clients (curl, python, go,
++
++// newWorkflowValidateStore builds a store in validation mode for the given
++// workflow files, mirroring how the CLI passes -w.
++func newWorkflowValidateStore(t *testing.T, executionID string, workflowPaths []string) (*Store, *bytes.Buffer) {
++	t.Helper()
++
++	options := testutils.DefaultOptions.Copy()
++	var output bytes.Buffer
++	logger := &gologger.Logger{}
++	logger.SetFormatter(formatter.NewCLI(false))
++	logger.SetWriter(&utils.CaptureWriter{Buffer: &output})
++	logger.SetMaxLevel(levels.LevelDebug)
++	options.Logger = logger
++	options.ExecutionId = executionID
++	options.Workflows = workflowPaths
++	options.Validate = true
++	options.TemplateLoadingConcurrency = 1
++	testutils.Init(options)
++	t.Cleanup(func() {
++		testutils.Cleanup(options)
++	})
++
++	catalog := disk.NewCatalog("")
++	executerOpts := testutils.NewMockExecuterOptions(options, nil)
++	executerOpts.Catalog = catalog
++	parser := templates.NewParser()
++	parser.ShouldValidate = true
++	executerOpts.Parser = parser
++	executerOpts.Logger = options.Logger
++
++	workflowLoader, err := workflow.NewLoader(executerOpts)
++	require.NoError(t, err)
++	executerOpts.WorkflowLoader = workflowLoader
++
++	store, err := New(NewConfig(options, catalog, executerOpts))
++	require.NoError(t, err)
++	return store, &output
++}
++
++const validateWorkflowBaseTemplate = `id: base-template
++
++info:
++  name: Base Template
++  author: pdteam
++  severity: info
++
++http:
++  - method: GET
++    path:
++      - "{{BaseURL}}"
++    matchers:
++      - type: word
++        words:
++          - "hello"
++        name: hello-matcher
++`
++
++func writeValidateFile(t *testing.T, path, contents string) string {
++	t.Helper()
++	require.NoError(t, os.WriteFile(path, []byte(contents), 0o600))
++	return path
++}
++
++// TestValidateTemplatesRejectsMissingMatcherSubtemplate covers a subtemplate
++// nested under a matcher: the step's own subtemplates were validated, the
++// matcher's were not, so a workflow that names a template that does not exist
++// passed -validate.
++func TestValidateTemplatesRejectsMissingMatcherSubtemplate(t *testing.T) {
++	dir := t.TempDir()
++	base := writeValidateFile(t, filepath.Join(dir, "base.yaml"), validateWorkflowBaseTemplate)
++	missing := filepath.Join(dir, "does-not-exist.yaml")
++	workflowPath := writeValidateFile(t, filepath.Join(dir, "matcher-subtemplate.yaml"), `id: matcher-subtemplate-workflow
++
++info:
++  name: Matcher Subtemplate Workflow
++  author: pdteam
++  severity: info
++
++workflows:
++  - template: `+base+`
++    matchers:
++      - name: hello-matcher
++        subtemplates:
++          - template: `+missing+`
++`)
++
++	store, output := newWorkflowValidateStore(t, "loader-validate-matcher-subtemplate", []string{workflowPath})
++	require.Error(t, store.ValidateTemplates())
++	require.Contains(t, output.String(), missing)
++}
++
++// TestValidateTemplatesRejectsMissingSubtemplateOfWorkflowPassedAsTemplate
++// covers a workflow file handed to -t: the workflow branches were skipped for
++// every template that has workflows, so the templates the workflow names were
++// never resolved.
++func TestValidateTemplatesRejectsMissingSubtemplateOfWorkflowPassedAsTemplate(t *testing.T) {
++	dir := t.TempDir()
++	missing := filepath.Join(dir, "does-not-exist.yaml")
++	workflowPath := writeValidateFile(t, filepath.Join(dir, "subtemplate.yaml"), `id: subtemplate-workflow
++
++info:
++  name: Subtemplate Workflow
++  author: pdteam
++  severity: info
++
++workflows:
++  - template: `+missing+`
++`)
++
++	store, output := newValidateStore(t, "loader-validate-workflow-as-template", workflowPath)
++	require.Error(t, store.ValidateTemplates())
++	require.Contains(t, output.String(), missing)
++}
++
++// TestValidateTemplatesAcceptsWorkflowWithExistingTemplates is the positive
++// control for the two cases above: a workflow whose step and matcher
++// subtemplate both resolve is valid, whichever flag hands it over.
++func TestValidateTemplatesAcceptsWorkflowWithExistingTemplates(t *testing.T) {
++	dir := t.TempDir()
++	base := writeValidateFile(t, filepath.Join(dir, "base.yaml"), validateWorkflowBaseTemplate)
++	sub := writeValidateFile(t, filepath.Join(dir, "sub.yaml"), strings.ReplaceAll(validateWorkflowBaseTemplate, "base-template", "sub-template"))
++	workflowPath := writeValidateFile(t, filepath.Join(dir, "valid.yaml"), `id: valid-workflow
++
++info:
++  name: Valid Workflow
++  author: pdteam
++  severity: info
++
++workflows:
++  - template: `+base+`
++    subtemplates:
++      - template: `+sub+`
++    matchers:
++      - name: hello-matcher
++        subtemplates:
++          - template: `+sub+`
++`)
++
++	t.Run("workflows-flag", func(t *testing.T) {
++		store, output := newWor
 ```
 
-**File**: `pkg/protocols/code/code_sandbox_test.go` (added, +54/-0)
+**File**: `pkg/templates/compile.go` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,54 @@
-+package code
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/projectdiscovery/nuclei/v3/internal/tests/testutils"
-+)
-+
-+// TestSandboxRequiresImageAndWorkingDir pins the validation of a declared
-+// sandbox.
-+//
-+// gozero's docker sandbox needs both an image and a working directory, but
-+// useSandbox() only asks for the image, so a request that declares a sandbox
-+// without one compiled fine and then ran its source directly on the host: the
-+// isolation the template asked for was silently dropped instead of refused.
-+func TestSandboxRequiresImageAndWorkingDir(t *testing.T) {
-+	tests := []struct {
-+		name    string
-+		sandbox *Sandbox
-+		wantErr string
-+	}{
-+		{name: "no sandbox", sandbox: nil},
-+		{name: "complete sandbox", sandbox: &Sandbox{WorkingDir: "/tmp", Image: "python:3"}},
-+		{name: "no image", sandbox: &Sandbox{WorkingDir: "/tmp"}, wantErr: "sandbox.image is required"},
-+		{name: "no working directory", sandbox: &Sandbox{Image: "python:3"}, wantErr: "sandbox.working-dir is required"},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			options := testutils.DefaultOptions.Copy()
-+			options.EnableCodeTemplates = true
-+			testutils.Init(options)
-+			t.Cleanup(func() {
-+				testutils.Cleanup(options)
-+			})
-+
-+			executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{ID: "code-sandbox"})
-+			executerOpts.Verified = true
-+
-+			request := &Request{
-+				Engine:  []string{"sh"},
-+				Source:  "echo hi",
-+				Sandbox: tt.sandbox,
-+			}
-+			err := request.Compile(executerOpts)
-+			if tt.wantErr != "" {
-+				require.ErrorContains(t, err, tt.wantErr)
-+				return
-+			}
-+			require.NoError(t, err)
-+		})
-+	}
-+}
+@@ -491,6 +491,7 @@ func parseCompiledTemplateFromCache(filePath string, preprocessor Preprocessor,
+ 	// Update options for all request types
+ 	updateRequestOptions(&tplCopy)
+ 	template := &tplCopy
++	template.Path = filePath
+ 
+ 	if template.isGlobalMatchersEnabled() {
+ 		if err := template.compileProtocolRequests(template.Options); err != nil {
 ```
 
 #### Recent Merged Pull Requests:
@@ -2387,39 +2288,61 @@ Fixes #8939
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. offlinehttp,code): extract json and xpath from a saved body, and report a missin
+## X. catalog): resolve the template listing and duplicate ids in path order
 
 **RULE**:
-When implementing operations in `pkg/protocols/code/code.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/catalog/loader/loader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `129626a8`: offlinehttp,code): extract json and xpath from a saved body, and report a missing engine instead of panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `842c9b74`: catalog): resolve the template listing and duplicate ids in path order. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/code/code.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/catalog/loader/loader.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// validate mode deliberately compiles a request without its engine, so a
-	// template can be validated on a host that does not have every engine
-	// installed. Such a request has no runner, and running it has to report the
-	// missing engine: the call below would dereference nil inside the execution
-	// goroutine and take the whole process down instead of failing the request.
-	if request.gozero == nil {
-		return errkit.Newf("[%s] engines '%s' not available on host", request.options.TemplateID, strings.Join(request.Engine, ","))
-	}
+	"maps"
+	"path/filepath"
+// comparePaths orders two paths by their slash form: the separator sorts
+// differently on Windows, so comparing the native form would keep a different
+// file when two share a template ID.
+func comparePaths(a, b string) int {
+	return strings.Compare(filepath.ToSlash(a), filepath.ToSlash(b))
+}
 
+	// Path order decides which file is kept when two share a template ID, so
+	// the kept file doesn't depend on map iteration order.
+	for _, templatePath := range slices.SortedFunc(maps.Keys(validPaths), comparePaths) {
+	return store.areWorkflowOrTemplatesValid(filteredWorkflowPaths, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+	return store.areWorkflowOrTemplatesValid(filteredTemplatePaths, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string]struct{}, load func(templatePath string, tagFilter *templates.TagFilter) (bool, error)) bool {
+		if !template.HasWorkflows() && !template.Verified && store.config.ExecutorOptions.Options.DisableUnsignedTemplates {
+		// A workflow is validated through the templates it names, whichever
+		// flag hande
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	for templatePath := range validPaths {
+	return store.areWorkflowOrTemplatesValid(filteredWorkflowPaths, true, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+	return store.areWorkflowOrTemplatesValid(filteredTemplatePaths, false, func(templatePath string, tagFilter *templates.TagFilter) (bool, error) {
+func (store *Store) areWorkflowOrTemplatesValid(filteredTemplatePaths map[string]struct{}, isWorkflow bool, load func(templatePath string, tagFilter *templates.TagFilter) (bool, error)) bool {
+
+			if !isWorkflow && template.HasWorkflows() {
+				continue
+			}
+		if !isWorkflow && !template.Verified && store.config.ExecutorOptions.Options.DisableUnsignedTemplates {
+		if isWorkflow {
+			if !areWorkflowTemplatesValid(store, template.Workflows) {
+				areTemplatesValid = false
+				continue
+			}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `129626a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `842c9b74` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

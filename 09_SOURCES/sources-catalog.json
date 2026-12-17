@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "7d6d688e",
+    "sourceVersion": "842c9b74",
     "license": "MIT",
-    "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
-    "lastHarvestedAt": "2026-12-16T23:29:28.103Z",
+    "contentHash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
+    "lastHarvestedAt": "2026-12-17T05:55:23.863Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "bb580add",
+    "sourceVersion": "183dd184",
     "license": "Apache-2.0",
-    "contentHash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
-    "lastHarvestedAt": "2026-12-16T02:54:33.544Z",
+    "contentHash": "215cc7229182fdc0adaaf578766908bcb4e685e4f6029a0e56a0f93147104591",
+    "lastHarvestedAt": "2026-12-17T05:55:22.450Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -12415,8 +12415,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam-3d-body-dinov3",
     "sourceVersion": "hf-facebook-sam-3d-body-dinov3",
     "license": "Open-Source",
-    "contentHash": "43fb8b89f7d71231231f7b81f5825d08ffd776df72c4aec91eaddaf05d6bebfa",
-    "lastHarvestedAt": "2026-12-09T01:40:00.688Z",
+    "contentHash": "4143715070cc7d2bff7fa1735ada2528c64230992c19a53bf653f9e435f6034b",
+    "lastHarvestedAt": "2026-12-17T05:55:11.349Z",
     "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3"
   },
   "agentes-chat-agentes-chat": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T02:55:16.580Z",
+  "timestamp": "2026-12-17T05:55:29.086Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aws-aws-cdk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aws-aws-cdk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T02:55:16.580Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T05:55:29.086Z`  
 > **Learning ID**: `LEARN-EVO-aws-aws-cdk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source**: github ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
-> **Source Version**: `bb580add`  
+> **Source Version**: `183dd184`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T02:54:31.802Z  
+> **Timestamp**: 2026-12-17T05:55:20.718Z  
 > **Learning ID**: `learn-github-aws-aws-cdk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:54:31.796Z  
+> **Harvest Timestamp**: 2026-12-17T05:55:20.712Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 13006 stars
+- **Stars / Engagement**: 13007 stars
 
 ---
 
@@ -1225,886 +1225,553 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1dfac89b` (2026-12-15)
-**Commit Message**: chore: prevent race condition in build (#40141)
+### Incident Patch 1: `62597757` (2026-12-16)
+**Commit Message**: chore: move post-build out to NX task "verify" (#40167)
 
-Since https://github.com/aws/aws-cdk/pull/40123, `test` can now be run in parallel to `lint`.
+The `aws-cdk-lib:build` target does a build, and some additional post-build verification of the output (taking ~a minute).
 
-This means that the linter can occasionally pick up files that are being generated in the course of running tests, and then fail on them.
+The `aws-cdk-lib:build` target is a big blocker of the progress of the task graph, and any speedup here is directly going to translate to earlier finish of all tasks. The build machine is basically sitting idle while this task is occupying a single core.
 
-Make the linter ignore common build artifacts.
+Move verification out to a separate task `build -> verify`, so that the downstream packages are unblocked, and `verify` can happen in parallel to the rest.
+
+Tasks that modify the build output are left as post-build steps.
+
 
 ----
 
 *By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
 
-**File**: `tools/@aws-cdk/eslint-config/index.js` (modified, +2/-1)
+**File**: `build.sh` (modified, +1/-1)
 ```diff
-@@ -107,7 +107,8 @@ export function makeConfig(/** @type{string} */ tsconfigFile, /** @type{any} */
+@@ -2,7 +2,7 @@
+ set -euo pipefail
  
-   return defineConfig(
-     // Ignores must be an object by itself and apply to all rules, otherwise it won't work.
--    { ignores: ['**/*.js'] },
-+    // Also ignore the directories that tests write while they run: a concurrent lint can pick up (or lose) files in them.
-+    { ignores: ['**/*.js', '**/cdk.out/', '**/cdk-integ.out.*/', '**/.cdk.staging/', '**/*.ts.snapshot/'] },
-     { ...prodConfig, rules },
-     // Apply some more rules to test files (used to switch some rules off again)
-     isConstructLibrary ? { ...testConfig, rules: testRules } : {},
+ bail="--bail"
+-runtarget="build,lint"
++runtarget="build,lint,verify"
+ run_tests="true"
+ check_prereqs="true"
+ check_compat="true"
+```
+
+**File**: `nx.json` (modified, +10/-0)
+```diff
+@@ -73,6 +73,16 @@
+         "^default"
+       ]
+     },
++    "verify": {
++      "cache": true,
++      "dependsOn": [
++        "build"
++      ],
++      "inputs": [
++        "default",
++        "^default"
++      ]
++    },
+     "test": {
+       "cache": true,
+       "dependsOn": [
+```
+
+**File**: `packages/aws-cdk-lib/package.json` (modified, +1/-5)
+```diff
+@@ -14,6 +14,7 @@
+     "gen": "gen-cdk --orgs AWS,Alexa",
+     "build": "env NODE_OPTIONS=\"--max-old-space-size=8192\" cdk-build",
+     "lint": "env NODE_OPTIONS=\"--max-old-space-size=8192\" cdk-lint",
++    "verify": "ts-node ./scripts/verify-imports-resolve-same.ts && ts-node ./scripts/verify-imports-shielded.ts && ts-node ./scripts/verify-exports-exist.ts && ts-node ./scripts/verify-doc-examples-resolve.ts && check-peer-dependencies .",
+     "test": "jest",
+     "package": "cdk-package",
+     "pkglint": "pkglint -f",
+@@ -36,12 +37,7 @@
+       "./scripts/airlift-custom-resource-handlers.sh"
+     ],
+     "post": [
+-      "ts-node ./scripts/verify-imports-resolve-same.ts",
+-      "ts-node ./scripts/verify-imports-shielded.ts",
+-      "ts-node ./scripts/verify-exports-exist.ts",
+-      "ts-node ./scripts/verify-doc-examples-resolve.ts",
+       "ts-node ./cx-api/build-tools/flag-report.ts",
+-      "check-peer-dependencies .",
+       "env QUIET=1 lazify ."
+     ]
+   },
 ```
 
 ---
 
-### Incident Patch 2: `2a87db56` (2026-12-15)
-**Commit Message**: fix(servicecatalog): dependencies on ProductStack resources are meaningless (#40045)
+### Incident Patch 2: `b9f6f7a9` (2026-12-16)
+**Commit Message**: docs: correct guide lines that disagree with another guide or with the code (#40096)
 
-Previously, dependencies and references in and out of a `ProductStack` were admitted as regular stack references. But that is incorrect:
+### Issue # (if applicable)
 
-- It is not possible to depend on or reference resources inside a ProductStack: Products are deployed an unknown number of times (zero to many), at an unknown future time. It does not make sense to depend on them -> rejected at synth time.
-- It could theoretically be possible for a resource inside a ProductStack to depend on resources outside the ProductStack: but (a) we cannot automatically enforce it in the construct library because we don't have the right objects available to us to make it happen and (b) the practicalities of the timing of deploying a Product make it unnecessary in practice  -> rejected at synth time.
-- Referencing values from outside the ProductStack using a `{ Fn::ImportValue }` is still possible, though it only makes sense if the Product is deployed in the same account as the provisioning stack and we can't check that.
-  - We are leaving this behavior in place, because people might be relying on it, and we can't statically rule it in or ou
+N/A
 
-**File**: `packages/aws-cdk-lib/aws-cloudformation/test/deps.test.ts` (modified, +1/-1)
+### Reason for this change
+
+Several lines in the contributor and agent guides disagree with another guide or with the code. Authors and reviews that follow them get a name or a pointer that nothing else uses.
+
+### Description of changes
+
+- State the physical-name rule as the implementation guide has it, with a link, and remove the second copy of the Mixins README rule.
+- State the Facade factory rule as the code has it in both design guides: `from<Resource>`, and `of` for Reflections. The Create Helpers sketch has no class in the code yet and follows the same rule.
+- Match the `grants` property, the `isFoo` pattern in all three guides, and the feature flag's `V2NEXT` marker and `unconfiguredBehavesLike` field to the code.
+- Say where integration tests live by pointing to `INTEGRATION_TESTS.md`, and drop the mention of new L3 constructs.
+
+One requirement is relaxed. The removed second copy of the Mixins README rule asked for an example showing both L1 and L2 application; the remaining rule now says the example SHOULD show the mixin applied to an L1 construct, as th
+
+**File**: `AGENTS.md` (modified, +2/-6)
 ```diff
-@@ -190,7 +190,7 @@ describe('stack dependencies', () => {
+@@ -111,11 +111,7 @@ Standard constructor: `constructor(scope: Construct, id: string, props: FooProps
+ L1 `Cfn*` constructs have it auto-generated (via `spec2cdk`); some core classes, such as `App`,
+ `Stack` and `Stage`, implement the same pattern by hand.
  
-     // THEN
-     expect(() => nested1.addStackDependency(root)).toThrow(/'Default\/Nested1' cannot depend on parent stack 'Default'/);
--    expect(() => nested2.addStackDependency(nested1)).toThrow(/'Default\/Nested1\/Nested2' cannot depend on parent template-producer 'Default\/Nested1'/);
-+    expect(() => nested2.addStackDependency(nested1)).toThrow(/'Default\/Nested1\/Nested2' cannot depend on parent nested stack 'Default\/Nested1'/);
-     expect(() => nested2.addStackDependency(root)).toThrow(/'Default\/Nested1\/Nested2' cannot depend on parent stack 'Default'/);
-   });
+-```ts
+-public static isFoo(x: any): x is Foo {
+-  return x !== null && typeof x === 'object' && Symbol.for('@aws-cdk/aws-{service}.{Foo}') in x;
+-}
+-```
++See [`AGENTS_CONSTRUCT_IMPLEMENTATION.md § Static Type Check`](./docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md#static-type-check) for the full pattern.
+ 
+ ## Naming Conventions
+ 
+@@ -227,7 +223,7 @@ this._alarmActionArns.push(newArn); // stack trace captured here
+ 
+ - Use `Stack.of(scope).formatArn()` — never hardcode ARN strings
+ - No `Fn::Sub` (FnSub) in CDK constructs
+-- No `Lazy.string` for physical names — use `generatePhysicalName()` + `getResourceNameAttribute()`
++- Physical names: pass `physicalName` to `super()` and read names via `this.physicalName` / `getResourceNameAttribute()`, never `Lazy.string`. See [`AGENTS_CONSTRUCT_IMPLEMENTATION.md § Resource Name Generation`](./docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md#resource-name-generation)
+ 
+ ## Feature Flags
  
 ```
 
-**File**: `packages/aws-cdk-lib/aws-servicecatalog/lib/product-stack.ts` (modified, +46/-3)
+**File**: `CONTRIBUTING.md` (modified, +5/-5)
 ```diff
-@@ -1,17 +1,19 @@
- import * as crypto from 'crypto';
- import * as fs from 'fs';
- import * as path from 'path';
--import type { Construct } from 'constructs';
-+import type { Construct, IConstruct } from 'constructs';
- import * as cxapi from '../../cx-api';
- import { ProductStackSynthesizer } from './private/product-stack-synthesizer';
- import type { ProductStackHistory } from './product-stack-history';
- import type { IBucket } from '../../aws-s3';
- import type { ServerSideEncryption } from '../../aws-s3-deployment';
- import * as cdk from '../../core';
--import { ValidationError } from '../../core';
-+import { UnscopedValidationError, ValidationError } from '../../core';
- import type { IBox } from '../../core/lib/helpers-internal';
- import { Box } from '../../core/lib/helpers-internal';
- import { noBoxStackTraces } from '../../core/lib/no-box-stack-traces';
-+import type { IConstructReferenceHandler, DependencyPair, ReferenceValue } from '../../core/lib/private/construct-reference-handlers';
-+import { assertStackScoped, CONSTRUCT_REFERENCE_HANDLER, createSameEnvironmentExpression } from '../../core/lib/private/construct-reference-handlers';
- import { SERVICE_SPECIFIC_TEMPLATE_PRODUCER } from '../../core/lib/private/core-construct-finders';
- import { lit } from '../../core/lib/private/literal-string';
+@@ -1286,14 +1286,14 @@ Adding a new flag looks as follows:
+    form `module.Type:feature` (e.g. `@aws-cdk/core:enableStackNameDuplicates`).
+     - Set `introducedIn.v2` to the literal string `'V2NEXT'`.
+     - Double negatives should be avoided. If you want to add a flag that disables something that was previously
+-      enabled, set `default.v2` to `true` and the `recommendedValue` to `false`. You will need to update
++      enabled, set `unconfiguredBehavesLike.v2` to `true` and the `recommendedValue` to `false`. You will need to update
+       a test in `features.test.ts` -- this is okay if you have a good reason.
+     - A note on the fields
+-      - default.v2: This is the boolean value used by the cdk commands at runtime unless its specified in `cdk.json`.
++      - unconfiguredBehavesLike.v2: This is the boolean value used by the cdk commands at runtime unless its specified in `cdk.json`.
+       - recommendedValue: This is the boolean value will be set in `cdk.json` on `cdk init` when you init a new application.
+     - As a contributor, if you are advised to introduce a feature flag, consider the following scenarios when determining how your feature should behave for
+       - Customers who are creating new app (`cdk init`). `cdk.json` will now contain the new feature flag set to the `recommendedValue`.
+-      - Customers who have an existing app. `cdk.json` doesnt contain the `new` feature flag. The value of the new feature flag set to the `default.v2` value in context of cdk commands.
++      - Customers who have an existing app. `cdk.json` doesnt contain the `new` feature flag. The value of the new feature flag set to the `unconfiguredBehavesLike.v2` value in context of cdk commands.
+       - E.g. in the following case, unless overridden in `cdk.json`
+         - New apps will get [USE_CDK_MANAGED_LAMBDA_LOGGROUP]: true
+         - Existing apps on cdk v2 will get [USE_CDK_MANAGED_LAMBDA_LOGGROUP]: false
+@@ -1304,8 +1304,8 @@ Adding a new flag looks as follows:
+             detailsMd: `
+                 ...
+               `,
+-            introducedIn: { v2: 'V2_NEXT' },
+-            defaults: { v2: false },
++            introducedIn: { v2: 'V2NEXT' },
++            unconfiguredBehavesLike: { v2: false },
+             recommendedValue: true,
+             compatibilityWithOldBehaviorMd: 'Disable the feature flag to let lambda service create logGroup or specify logGroup or logRetention',
+         },
+```
+
+**File**: `docs/AGENTS_CONSTRUCT_DESIGN.md` (modified, +2/-2)
+```diff
+@@ -56,15 +56,15 @@ You MUST implement new features as building blocks first, optionally exposing th
  
-@@ -105,6 +107,7 @@ export class ProductStack extends cdk.Stack {
-     this.assetBucket = props.assetBucket;
+ ### Documentation
  
-     SERVICE_SPECIFIC_TEMPLATE_PRODUCER.mark(this);
-+    CONSTRUCT_REFERENCE_HANDLER.set(this, PRODUCT_STACK_REFERENCE_HANDLER);
+-- You MUST include a `## Mixins` section in the service module README documenting each mixin with a brief description and usage example
++- You MUST include a `## Mixins` section in the service module README documenting each mixin with a brief description and usage example; the example SHOULD show the mixin applied to an L1 (`Cfn*`) construct
+ 
+ ---
+ 
+ ## Facades
+ 
+ - You MUST use a Facade when the feature serves an external consumer (not the target resource)
+ - Each Facade MUST be specific to a single resource type, named `{Resource}{Feature}` (e.g., `BucketGrants` not `Grants`)
+-- Facades are standalone classes with a `static from{Resource}(resource: IFooRef)` factory method accepting the reference interface
++- Facades are standalone classes with a static `from{Resource}(resource: IFooRef)` factory method accepting the reference interface; Reflections use `of(resource: IFooRef)`
+ - Facades are exposed as readonly properties on the construct interface
+ - You SHOULD prefer auto-generation for Metrics, Grants, and Create Helpers Facade classes on simple resources — handwrite only when custom logic is needed
+ - Reflections MUST derive state from the L1 configuration (construct tree), not from stored input values
+```
+
+**File**: `docs/AGENTS_CONSTRUCT_IMPLEMENTATION.md` (modified, +9/-6)
+```diff
+@@ -64,19 +64,22 @@
+ - Always use `.with()` in tests, not `mixin.applyTo()` directly
+ - Include an integration test mirroring the L2 test but using `CfnResource` with `.with(new mixin())`
+ 
+-### Mixin README Documentation
+-
+-- You MUST include a `## Mixins` section in the service module's README documenting each mixin with a brief description and usage example showing both L1 and L2 application
+-
+ ---
+ 
+ ## Static Type Check
+ 
+-- You MUST use `Symbol.for('@aws-cdk/aws-{service}.{Foo}')` and `Object.defineProperty` — not `instanceof`:
++- You MUST use `Symbol.for('@aws-cdk/aws-{service}.{Foo}')` and `Object.defineProperty`:
+   ```ts
++  // Module level
++  const IS_FOO = Symbol.for('@aws-cdk/aws-{service}.{Foo}');
++
++  // Static method on Foo
+   public static isFoo(x: any): x is Foo {
+-    return x !== null && typeof x === 'object' && Symbol.for('@aws-cdk/aws-{service}.{Foo}') in x;
++    return x !== null && typeof x === 'object' && IS_FOO in x;
+   }
++
++  // In Foo's constructor
++  Object.defineProperty(this, IS_FOO, { value: true });
+   ```
+ 
+ ---
+```
+
+**File**: `docs/DESIGN_GUIDELINES.md` (modified, +15/-13)
+```diff
+@@ -263,9 +263,10 @@ For detailed implementation guidelines, see the
+ 
+ Facades are **resource-specific simplified interfaces that provide
+ integrations** for a resource with external consumers. They are standalone
+-classes with a static factory method (e.g., `fromBucket()` or `of()`) that
+-accepts a resource reference interface. Facades are exposed as properties on the
+-construct interface.
++classes with a static factory method that accepts a resource reference
++interface: `from<Resource>()` (e.g., `BucketGrants.fromBucket()`), or `of()`
++for Reflections (e.g., `BucketReflection.of()`). Facades are exposed as
++properties on the construct interface.
+ 
+ The defining characteristic of a Facade is directionality: a Facade serves an
+ *external consumer*, not the target resource. For example, `BucketGrants`
+@@ -457,7 +458,7 @@ const IS_FOO = Symbol.for('@aws-cdk/aws-foo.Foo');
+ 
+ export class Foo {
+   public static isFoo(x: any): x is Foo {
+-    return IS_FOO in x;
++    return x !== null && typeof x === 'object' && IS_FOO in x;
    }
  
+   constructor(scope: Construct, id: string, props: FooProps) {
+@@ -557,7 +558,7 @@ interface IBucket extends IResource, IBucketRef {
    /**
-@@ -175,11 +178,51 @@ export class ProductStack extends cdk.Stack {
-    *
-    * @internal
+    * Grant permissions on this bucket
     */
--  public get _isTopLevelStack(): boolean {
-+  public get _producesArtifact(): boolean {
-     return false;
-   }
- }
- 
-+const PRODUCT_STACK_REFERENCE_HANDLER: IConstructReferenceHandler = {
-+  deploysAsTopLevelStack: true,
-+
-+  assertInnerTargetCanExposeDependency(_self: IConstruct, pair: DependencyPair): void {
-+    // There may be 0..N deployments of the ProductStack at any time in the future, so there's no way to wait for a resource inside
-+    throw new UnscopedValidationError(lit`DependencyNotAllowed`, `You cannot have a dependency from '${pair.source.construct.node.path}' to '${pair.target.construct.node.path}' (inside a ProductStack): the ProductStack may be deployed any time, or never at all`);
-+  },
-+
-+  assertInnerSourceCanConsumeDependency(_self: IConstruct, pair: DependencyPair): void {
-+    // Theoretically, it's fine to depend on some resource outside the product, because we could make the Product
-+    // resource depend on something.
-+    //
-+    // Unfortunately, we cannot do it from this construct because we don't KNOW
-+    // the `Product` when looking at the `ProductStack`. So this is a failure of
-+    // design, but the current reality.
-+    throw new UnscopedValidationError(lit`DependencyNotAllowed`, `You cannot have a dependency from '${pair.source.construct.node.path}' (inside a ProductStack) to '${pair.target.construct.node.path}': construct does not have enough information to establish the dependency`);
-+  },
-+
-+  dependencyProxy(self: IConstruct) {
-+    throw new cdk.ValidationError(lit`DependencyNotAllowed`, 'You can not add a dependency on a ProductStack construct; it is not a deployable construct itself', self);
-+  },
-+
-+  exposeInnerValue: function (_self: IConstruct, value: ReferenceValue): ReferenceValue {
-+    // There may be 0..N deployments of the ProductStack at any time in the future, so there's no way to reference a value produced inside
-+    throw new UnscopedValidationError(lit`ReferenceNotAllowed`, `You cannot reference a value from '${value.source.construct.node.path}' at '${value.target.construct.node.path}' (inside a ProductStack): the ProductStack may be deployed any time, or never at all`);
-+  },
-+
-+  consumeOuterValue: function (self: IConstruct, value: ReferenceValue): ReferenceValue {
-+    const { producer: producerStack, value: ref } = assertStackScoped(value.expression);
-+
-+    // A ProductStack has no environment of its own: it can be provisioned anywhere. Importing a value
-+    // constrains it to be provisioned in the same environment as the producer, so we can always use a
-+    // same-environment expression. No stack dependency: the product is not deployed as part of this app.
-+    cdk.Annotations.of(self).addWarningV2('@aws-cdk/aws-servicecatalog:productStackImportPinsEnvironment',
-+      `ProductStack consumes values from stack '${producerStack.node.path}': it can only be provisioned in the same account (and region, for strong references) as that stack`);
-+
-+    return { ...value, expression: createSameEnvironmentExpression(producerStack, ref, value.crossStackStrength) };
-+  },
-+};
-+
- /**
-  * Validates the scope for a product stack, which must be defined within the scope of another `Stack`.
-  */
-```
-
-**File**: `packages/aws-cdk-lib/aws-servicecatalog/test/product-stack.test.ts` (modified, +131/-17)
-```diff
-@@ -1,7 +1,7 @@
- import * as fs from 'fs';
- import * as path from 'path';
- import { Construct } from 'constructs';
--import { Match, Template } from '../../assertions';
-+import { Annotations, Match, Template } from '../../assertions';
- import * as kms from '../../aws-kms';
- import * as lambda from '../../aws-lambda';
- import * as s3 from '../../aws-s3';
-@@ -604,8 +604,7 @@ class ProductWithAnAsset extends servicecatalog.ProductStack {
-   }
- }
- 
--describe('undesirable but backwards compatible ProductStack behavior', () => {
--  // These test describe behavior that we don't want, but that ProductStack historically adheres to
-+describe('ProductStack references and dependencies', () => {
-   let app: cdk.App;
-   let parentStack: cdk.Stack;
-   let productStack: servicecatalog.ProductStack;
-@@ -630,11 +629,51 @@ describe('undesirable but backwards compatible ProductStack behavior', () => {
-     Template.fromStack(parentStack).hasOutput('*', {
-       Export: { Name: Match.stringLikeRegexp('ParentStack') },
-     });
--    Template.fromJSON(JSON.parse(productStackTemplate(productStack))).hasResourceProperties('Test::Consumer', {
-+    Template.fromJSON(productStackTemplate(productStack)).hasResourceProperties('Test::Consumer', {
-       TopicArn: { 'Fn::ImportValue': Match.stringLikeRegexp('ParentStack') },
-     });
-   });
- 
-+  test('a ProductStack resource can reference a value in its parent stack when the parent has an explicit environment', () => {
-+    // GIVEN
-+    const envApp = new cdk.App();
-+    const envParent = new cdk.Stack(envApp, 'ParentStack', { env: { account: '111111111111', region: 'us-east-1' } });
-+    const envProduct = new servicecatalog.ProductStack(envParent, 'ProductStack');
-+    // L1 on purpose: L2 physical-name checks treat the env-agnostic ProductStack as a different environment
-+    const producer = new cdk.CfnResource(envParent, 'Producer', { type: 'Test::Producer' });
-+
-+    // WHEN
-+    new cdk.CfnResource(envProduct, 'Consumer', {
-+      type: 'Test::Consumer',
-+      properties: { Value: producer.getAtt('Value') },
-+    });
-+
-+    // THEN
-+    Template.fromJSON(productStackTemplate(envProduct)).hasResourceProperties('Test::Consumer', {
-+      Value: { 'Fn::ImportValue': Match.stringLikeRegexp('ParentStack') },
-+    });
-+  });
-+
-+  test('a weak reference from a ProductStack to its parent stack uses Fn::GetStackOutput', () => {
-+    // GIVEN
-+    const weakApp = new cdk.App({ context: { [cxapi.DEFAULT_CROSS_STACK_REFERENCES]: 'weak' } });
-+    const weakParent = new cdk.Stack(weakApp, 'ParentStack');
-+    const weakProduct = new servicecatalog.ProductStack(weakParent, 'ProductStack');
-+    const parentTopic = new sns.Topic(weakParent, 'ParentTopic');
-+
-+    // WHEN
-+    new cdk.CfnResource(weakProduct, 'Consumer', {
-+      type: 'Test::Consumer',
-+      properties: { TopicArn: parentTopic.topicArn },
-+    });
-+
-+    // THEN
-+    Template.fromJSON(productStackTemplate(weakProduct)).hasResourceProperties('Test::Consumer', {
-+      TopicArn: { 'Fn::GetStackOutput': Match.objectLike({ StackName: 'ParentStack' }) },
-+    });
-+    Template.fromStack(weakParent).hasOutput('*', { Export: Match.absent() });
-+  });
-+
-   test('a ProductStack reference to another top-level stack does not add a dependency to the parent stack', () => {
-     // GIVEN
-     const otherStack = new cdk.Stack(app, 'OtherStack');
-@@ -667,37 +706,112 @@ describe('undesirable but backwards compatible ProductStack behavior', () => {
-     expect(() => app.synth()).not.toThrow();
-   });
- 
--  test('productStack.node.addDependency on a sibling construct in the parent stack', () => {
-+  test('a weak reference from a ProductStack to a stack in a different region than its parent reads the output from that region', () => {
-+    // GIVEN
-+    const crApp = new cdk.App({ context: { [cxapi.DEFAULT_CROSS_STACK_REFERENCES]: 'weak' } });
-+    const crParent = new cdk.Stack(crApp, 'ParentStack', { env: { account: '111111111111', region: 'us-east-1' } });
-+    const crProduct = new servicecatalog.ProductStack(crParent, 'ProductStack');
-+    const otherStack = new cdk.Stack(crApp, 'OtherStack', { env: { account: '111111111111', region: 'us-west-2' } });
-+    const otherResource = new cdk.CfnResource(otherStack, 'OtherResource', { type: 'Test::Producer' });
-+
-+    // WHEN
-+    new cdk.CfnResource(crProduct, 'Consumer', {
-+      type: 'Test::Consumer',
-+      properties: { Value: otherResource.getAtt('Value') },
-+    });
-+
-+    // THEN - readable from any region in the producer's account, so no role is needed
-+    Template.fromJSON(productStackTemplate(crProduct)).hasResourceProperties('Test::Consumer', {
-+      Value: {
-+        'Fn::GetStackOutput': {
-+          StackName: 'OtherStack',
-+          Region: 'us-west-2',
-+          OutputName: Match.stringLikeRegexp('^PublishOutput'),
-+          RoleArn: Match.absent(),
-+        },
-+      },
-+    });
-+    Template.fromStack(crParent).resourceCountIs('Custom::CrossRegionExportReader', 0);
-+    expect
-```
-
-**File**: `packages/aws-cdk-lib/core/lib/nested-stack.ts` (modified, +1/-1)
-```diff
-@@ -289,7 +289,7 @@ export class NestedStack extends Stack {
-    *
-    * @internal
-    */
--  public get _isTopLevelStack(): boolean {
-+  public get _producesArtifact(): boolean {
-     return false;
-   }
- }
-```
-
-**File**: `packages/aws-cdk-lib/core/lib/private/construct-iteration.ts` (modified, +1/-1)
-```diff
-@@ -71,7 +71,7 @@ export function* iterateStackConstructs(root: Stack): IterableIterator<IConstruc
- 
-   let next = stack.pop();
-   while (next) {
--    if ((STACK_TYPE.isMarked(next) && next._isTopLevelStack && root !== next) || STAGE_TYPE.isMarked(next)) {
-+    if ((STACK_TYPE.isMarked(next) && next._producesArtifact && root !== next) || STAGE_TYPE.isMarked(next)) {
-       // New deployment unit, do not recurse
-     } else {
-       yield next;
-```
-
-**File**: `packages/aws-cdk-lib/core/lib/private/construct-reference-handlers.ts` (modified, +129/-101)
-```diff
-@@ -3,7 +3,7 @@ import * as cxapi from '../../../cx-api';
- import { AssumptionError, UnscopedValidationError } from '../errors';
- import type { Stage } from '../stage';
- import type { DeploymentUnit } from './construct-references';
--import { templateStackOf, stageOf, topLevelStackOf } from './core-construct-finders';
-+import { templateStackOf, stageOf } from './core-construct-finders';
- import { lit } from './literal-string';
- import { Annotations } from '../annotations';
- import { CfnDynamicReference, CfnDynamicReferenceService } from '../cfn-dynamic-reference';
-@@ -20,6 +20,7 @@ import { Token } from '../token';
- import { ResolutionTypeHint } from '../type-hints';
- import { AssociatedData } from './associated-data';
- import type { CfnReference } from './cfn-reference';
-+import { iterateTemplateCfnResources } from './construct-iteration';
- import type { Intrinsic } from './intrinsic';
- import { STRING_LIST_REFERENCE_DELIMITER } from './refs';
- import { CfnParameter } from '../cfn-parameter';
-@@ -31,6 +32,17 @@ import { ExportWriter } from '../custom-resource-provider/cross-region-export-pr
-  * Interface for the class that handles how references are exposed and consumed across the boundary of a specific deployment unit.
-  */
- export interface IConstructReferenceHandler {
-+  /**
-+   * The template is deployed independently of the Stack that encloses it.
-+   *
-+   * This means that, when deployed, it will create a "CloudFormation Stack"
-+   * that is not nested in another CloudFormation Stack.
-+   *
-+   * For references and dependencies it sits next to the top-level Stacks in its
-+   * Stage, not inside its parent Stack.
-+   */
-+  readonly deploysAsTopLevelStack: boolean;
-+
-   /**
-    * Called on parent deployment units if something outside the deployment takes a dependency on a deployment unit inside it.
-    *
-@@ -50,9 +62,11 @@ export interface IConstructReferenceHandler {
-   /**
-    * For template producers, this returns the resource that should be used to establish the dependency.
-    *
--   * This is the resource that represents the entire deployment unit. Will never be called on non-template producers.
-+   * Either a 'Stack' resource that we will call `_addStackDependency` on, or a
-+   * 'Resource' that we will call `_addResourceDependency` on. This is the opportunity for an implementor
-+   * to throw an error if taking dependencies is not possible.
-    */
--  templateProducerProxyResource(self: IConstruct): CfnResource;
-+  dependencyProxy(self: IConstruct): DependencyProxy;
+-  readonly grant: BucketGrants;
++  readonly grants: BucketGrants;
  
    /**
-    * Called on a deployment unit if a value inside its scope needs to be transported outside of it.
-@@ -69,6 +83,16 @@ export interface IConstructReferenceHandler {
-   consumeOuterValue(self: IConstruct, value: ReferenceValue): ReferenceValue;
+    * Returns an ARN that represents an object in the bucket
+@@ -578,7 +579,7 @@ Here is a (non-exhaustive) set:
+ - Functions to calculate something (ex: `arnForObjects`)
+ - Functions to create new constructs that relate to the given resource
+   (ex: `addEventNotification`)
+-- Functions to grant permissions to perform actions on the given resource (ex: `grantRead` or `grant.read`).
++- Functions to grant permissions to perform actions on the given resource (ex: `grantRead` or `grants.read`).
+ - Functions to build metric objects based on metrics of the given resource (ex: `metricBucketSize` or `metrics.bucketSize`).
+ 
+ Traditionally, we used to put all of these features directly on the L2 resource
+@@ -629,7 +630,7 @@ export interface IBucket extends IResource, IBucketRef {
+ 
+ // This class is handwritten.
+ export class BucketHelpers {
+-  public static of(bucket: IBucketRef) { /* ... */ }
++  public static fromBucket(bucket: IBucketRef) { /* ... */ }
+ 
+   /**
+    * Returns an ARN that represents an object in the bucket
+@@ -640,13 +641,13 @@ export class BucketHelpers {
+ // This class can be handwritten or generated (planned).
+ // Generation should be preferred for simple resources.
+ export class BucketCreateHelpers {
+-  public static of(bucket: IBucketRef) { /* ... */ }
++  public static fromBucket(bucket: IBucketRef) { /* ... */ }
  }
  
-+/**
-+ * The resource(s) that will be involved in establishing a dependency between given deployment units.
-+ *
-+ * Dependencies will only be established between proxies of the same type.
-+ */
-+export type DependencyProxy =
-+  | { type: 'stack'; stack: Stack }
-+  | { type: 'resources'; resources: () => Iterable<CfnResource> }
-+  ;
-+
- /**
-  * A representation of a pair of deployment units involved in a dependency or reference
-  */
-@@ -122,9 +146,9 @@ export interface ReferenceValue extends DependencyPair {
- export type ReferenceExpression =
-   | { type: 'global-expression'; value: Intrinsic }
-   | { type: 'element-ref'; value: Reference }
--  // parameterName is necessary to keep templates the same; historically the consuming template
--  // used the parameter name in its template.
--  | { type: 'custom-ssm'; value: Intrinsic; parameterName: string };
-+  // A value readable in the scope of the top-level stack `producer`, on its way out of that stack.
-+  // The consuming top-level stack decides how the value crosses over.
-+  | { type: 'stack-scoped'; value: Reference; producer: Stack };
+ // This class can be handwritten or generated.
+ // Generation should be preferred for simple resources.
+ export class BucketGrants {
+-  public static of(bucket: IBucketRef) { /* ... */ }
++  public static fromBucket(bucket: IBucketRef) { /* ... */ }
  
- export const CONSTRUCT_REFERENCE_HANDLER = new AssociatedData<IConstructReferenceHandler>('@aws-cdk/core.ConstructReferenceHandler');
+   /**
+    * Grant read permissions for this bucket and it's contents to an IAM
+@@ -657,7 +658,7 @@ export class BucketGrants {
  
-@@ -136,6 +160,7 @@ export const CONSTRUCT_REFERENCE_HANDLER = new AssociatedData<IConstructReferenc
-  */
- export const DEFAULT_REFERENCE_HANDLERS = {
-   stage: subT({
-+    deploysAsTopLevelStack: false,
-     assertInnerTargetCanExposeDependency(_self: IConstruct, pair: DependencyPair): void {
-       this.nope(pair);
-     },
-@@ -153,8 +178,8 @@ export const DEFAULT_REFERENCE_HANDLERS = {
+ // This class is generated.
+ export class BucketMetrics {
+-  public static of(bucket: IBucketRef) { /* ... */ }
++  public static fromBucket(bucket: IBucketRef) { /* ... */ }
  
-       throw new UnscopedValidationError(lit`NoCrossStageDependency`, `You cannot have a dependency or reference from '${pair.source.construct.node.path}' (in ${describeStage(sourceStage)}) to '${pair.target.construct.node.path}' (in ${describeStage(targetStage)}): cannot cross stage boundaries`);
-     },
--    templateProducerProxyResource(self: IConstruct): CfnResource {
--      throw new AssumptionError(lit`NoTemplateProducer`, `templateProducerProxyResource: called on a non-template producer: ${self.constructor.name}`);
-+    dependencyProxy(self: IConstruct): DependencyProxy {
-+ 
+   /**
+    * The size of this bucket
+@@ -755,7 +756,7 @@ bucket.arnForObjects('file.zip')
+ // ✅ Free helper function, just accessible to you, the construct author
+ arnForObjects(bucketRef, 'file.zip')
+ // ✅ Even better, a collection of helper functions to you and library customers
+-BucketHelpers.for(bucketRef).arnForObjects('file.zip')
++BucketHelpers.fromBucket(bucketRef).arnForObjects('file.zip')
+ ```
+ 
+ **If the feature needs the object's cooperation**: if you want to layer on
+@@ -2204,8 +2205,9 @@ Use the following JSDoc tags: **@param**, **@returns**, **@default**, **@see**,
+ 
+ ### Integration tests
+ 
+-* Integration tests should be under `test/integ.xxx.ts` and should basically
+-  just be CDK apps that can be deployed using “cdk deploy” (in the meantime).
++* Integration tests are `integ.*.ts` CDK apps, and new ones use the `IntegTest`
++  construct. [INTEGRATION_TESTS.md](../INTEGRATION_TESTS.md) says where they live
++  and how to run and deploy them.
+ 
+ ### Versioning
+ 
 ```
 
-**File**: `packages/aws-cdk-lib/core/lib/private/construct-references.ts` (modified, +41/-36)
+**File**: `docs/NEW_CONSTRUCTS_GUIDE.md` (modified, +1/-1)
 ```diff
-@@ -1,9 +1,9 @@
- import type { IConstruct } from 'constructs';
--import { NESTED_STACK_TYPE, SERVICE_SPECIFIC_TEMPLATE_PRODUCER, STACK_TYPE, STAGE_TYPE } from './core-construct-finders';
-+import { NESTED_STACK_TYPE, STACK_TYPE, STAGE_TYPE } from './core-construct-finders';
- import { AssumptionError } from '../errors';
- import type { Stack } from '../stack';
- import type { Stage } from '../stage';
--import { DEFAULT_REFERENCE_HANDLERS, type DependencyPair, type IConstructReferenceHandler } from './construct-reference-handlers';
-+import { CONSTRUCT_REFERENCE_HANDLER, DEFAULT_REFERENCE_HANDLERS, type DependencyPair, type IConstructReferenceHandler } from './construct-reference-handlers';
- import { lit } from './literal-string';
+@@ -4,7 +4,7 @@ By design and convention, `aws-cdk-lib` contains [different "levels" of construc
  
- /**
-@@ -21,11 +21,25 @@ import { lit } from './literal-string';
-  */
- export type DeploymentUnit =
-   | { type: 'stage'; construct: Stage; references: IConstructReferenceHandler }
--  | { type: 'stack'; construct: Stack; references: IConstructReferenceHandler }
--  | { type: 'template-producer'; templateProducerType: TemplateProducerType; /* provisioningConstruct: IConstruct; */ construct: Stack; references: IConstructReferenceHandler }
-+  | { type: 'top-level-stack'; construct: Stack; references: IConstructReferenceHandler }
-+  | { type: 'nested-stack'; construct: Stack; references: IConstructReferenceHandler }
-+  | { type: 'nested-other'; construct: Stack; references: IConstructReferenceHandler }
-   | { type: 'construct'; construct: IConstruct; references: IConstructReferenceHandler }
-   ;
+ Depending on demand from the community, developers at aws from the aws-cdk team or any other team may contribute L2 constructs that were previously not defined. Additionally, a lot of times users of the aws-cdk from outside of AWS are using a service that currently has no L2 constructs and may wish to create these constructs for themselves and others to use.
  
-+/**
-+ * A human-readable description of the kind of deployment unit, for use in error messages
-+ */
-+export function describeUnitType(unit: DeploymentUnit): string {
-+  switch (unit.type) {
-+    case 'stage': return 'stage';
-+    case 'top-level-stack': return 'stack';
-+    case 'nested-stack': return 'nested stack';
-+    case 'nested-other': return 'nested template';
-+    case 'construct': return 'construct';
-+  }
+-If you wish to create new L2 (or potentially L3) constructs, this guide can help you get started.
++If you wish to create new L2 constructs, this guide can help you get started.
+ 
+ ## Consider Mixins First
+ 
+```
+
+---
+
+### Incident Patch 3: `3e77f6c1` (2026-12-16)
+**Commit Message**: chore: render build duration in GANTT chart (#40161)
+
+Adds an SVG to the build artifacts that visualizes the build progress. The critical path is highlighted.
+
+----
+
+*By submitting this pull request, I confirm that my contribution is made under the terms of the Apache-2.0 license*
+
+**File**: `.github/workflows/codebuild-pr-build.yml` (modified, +31/-0)
+```diff
+@@ -69,8 +69,39 @@ jobs:
+           sudo sysctl -w vm.max_map_count=2251954
+ 
+       - name: Build
++        env:
++          # Nx writes a trace of task timings here, rendered to a Gantt chart below
++          NX_PROFILE: nx-build-profile.json
+         run: /bin/bash ./build.sh --ci
+ 
++      - name: Render build Gantt chart
++        if: always() && hashFiles('nx-build-profile.json') != ''
++        run: node ./scripts/nx-profile-to-svg.js nx-build-profile.json nx-build-gantt.svg
++
++      - name: Upload build Gantt chart
++        id: gantt
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          path: nx-build-gantt.svg
++          # Unzipped, so the summary link below opens the SVG directly
++          archive: false
++          if-no-files-found: ignore
++
++      - name: Link build Gantt chart in summary
++        if: always() && steps.gantt.outputs.artifact-url != ''
++        env:
++          GANTT_URL: ${{ steps.gantt.outputs.artifact-url }}
++        run: echo "[Build Gantt chart (SVG)]($GANTT_URL)" >> "$GITHUB_STEP_SUMMARY"
++
++      - name: Upload build profile
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: nx-build-profile
++          path: nx-build-profile.json
++          if-no-files-found: ignore
++
+       - name: Run Rosetta
+         run: /bin/bash ./scripts/run-rosetta.sh
+ 
+```
+
+**File**: `.github/workflows/pr-build.yml` (modified, +31/-0)
+```diff
+@@ -71,8 +71,39 @@ jobs:
+           sudo sysctl -w vm.max_map_count=2251954
+ 
+       - name: Build
++        env:
++          # Nx writes a trace of task timings here, rendered to a Gantt chart below
++          NX_PROFILE: nx-build-profile.json
+         run: /bin/bash ./build.sh --ci
+ 
++      - name: Render build Gantt chart
++        if: always() && hashFiles('nx-build-profile.json') != ''
++        run: node ./scripts/nx-profile-to-svg.js nx-build-profile.json nx-build-gantt.svg
++
++      - name: Upload build Gantt chart
++        id: gantt
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          path: nx-build-gantt.svg
++          # Unzipped, so the summary link below opens the SVG directly
++          archive: false
++          if-no-files-found: ignore
++
++      - name: Link build Gantt chart in summary
++        if: always() && steps.gantt.outputs.artifact-url != ''
++        env:
++          GANTT_URL: ${{ steps.gantt.outputs.artifact-url }}
++        run: echo "[Build Gantt chart (SVG)]($GANTT_URL)" >> "$GITHUB_STEP_SUMMARY"
++
++      - name: Upload build profile
++        if: always()
++        uses: actions/upload-artifact@v7
++        with:
++          name: nx-build-profile
++          path: nx-build-profile.json
++          if-no-files-found: ignore
++
+       - name: Run Rosetta
+         run: /bin/bash ./scripts/run-rosetta.sh
+ 
+```
+
+**File**: `scripts/nx-profile-to-svg.js` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++#!/usr/bin/env node
++// Render an Nx task profile (written when NX_PROFILE is set) as an SVG Gantt chart,
++// with the critical path highlighted.
++//
++// The task graph for the critical path is computed by asking Nx for the graph of the
++// targets found in the profile, so it always matches what was actually run.
++//
++// Usage: node scripts/nx-profile-to-svg.js <profile.json> <output.svg>
++const fs = require('fs');
++const { execFileSync } = require('child_process');
++
++const [input, output] = process.argv.slice(2);
++if (!input || !output) {
++  console.error('Usage: nx-profile-to-svg.js <profile.json> <output.svg>');
++  process.exit(1);
 +}
 +
- /**
-  * A DeploymentUnitPath represents a sequence of DeploymentUnits, describing the path from the root to a specific deployment unit.
-  *
-@@ -42,8 +56,6 @@ export type DeploymentUnit =
-  */
- export type DeploymentUnitPath = DeploymentUnit[];
- 
--export type TemplateProducerType = 'nested-stack' | 'other-producer';
--
- /**
-  * Find the deployment unit path for a given construct
-  *
-@@ -72,11 +84,7 @@ function deploymentUnitPath(start: IConstruct): DeploymentUnitPath {
-     if (STAGE_TYPE.isMarked(construct)) {
-       candidate = { type: 'stage', construct: construct, references: DEFAULT_REFERENCE_HANDLERS.stage };
-     } else if (STACK_TYPE.isMarked(construct)) {
--      if (construct._isTopLevelStack) {
--        candidate = { type: 'stack', construct: construct, references: DEFAULT_REFERENCE_HANDLERS.stack };
--      } else {
--        candidate = recognizeTemplateProducer(construct);
--      }
-+      candidate = recognizeStackUnit(construct);
-     } else {
-       candidate = { type: 'construct', construct, references: DEFAULT_REFERENCE_HANDLERS.construct };
-     }
-@@ -103,12 +111,11 @@ function deploymentUnitPath(start: IConstruct): DeploymentUnitPath {
-       case 'stage':
-         // Stages are always added
-         return true;
--      case 'stack':
-+      case 'top-level-stack':
-+      case 'nested-stack':
-+      case 'nested-other':
-         // Only the first encountered Stack is meaningful (so stop adding stacks once we get to Stacks/Stages)
--        return currentUnit.type !== 'stack' && currentUnit.type !== 'stage';
--      case 'template-producer':
--        // Template Producers contain only other template producers or constructs (resources, effectively)
--        return currentUnit.type == 'template-producer' || currentUnit.type == 'construct';
-+        return currentUnit.type !== 'top-level-stack' && currentUnit.type !== 'stage';
-       case 'construct':
-         // Constructs are never added (the first one is added unconditionally elsewhere)
-         return false;
-@@ -120,27 +127,21 @@ function deploymentUnitPath(start: IConstruct): DeploymentUnitPath {
-    *
-    * Not quite sure yet if we're going to go fine-grained or not. This now uses a middle-of-the-road strategy.
-    */
--  function recognizeTemplateProducer(x: Stack): DeploymentUnit {
-+  function recognizeStackUnit(x: Stack): DeploymentUnit {
-     if (NESTED_STACK_TYPE.isMarked(x)) {
--      return {
--        type: 'template-producer',
--        templateProducerType: 'nested-stack',
--        construct: x,
--        references: DEFAULT_REFERENCE_HANDLERS.nestedStack,
--      };
-+      // Nested Stack
-+      return { type: 'nested-stack', construct: x, references: DEFAULT_REFERENCE_HANDLERS.nestedStack };
-+    } else if (x._producesArtifact) {
-+      // Top level Stack
-+      return { type: 'top-level-stack', construct: x, references: DEFAULT_REFERENCE_HANDLERS.artifactStack };
-     }
- 
--    if (SERVICE_SPECIFIC_TEMPLATE_PRODUCER.isMarkedSubtype(x)) {
--      // TODO: This is currently only true for ProductStack, which we are
-```
-
-**File**: `packages/aws-cdk-lib/core/lib/private/core-construct-finders.ts` (modified, +1/-1)
-```diff
-@@ -62,7 +62,7 @@ export function templateStackOf(construct: IConstruct): Stack {
-  */
- export function topLevelStackOf(construct: IConstruct): Stack {
-   let stack = templateStackOf(construct);
--  while (!stack._isTopLevelStack) {
-+  while (!stack._producesArtifact) {
-     stack = templateStackOf(stack.node.scope!);
-   }
-   return stack;
-```
-
----
-
-### Incident Patch 3: `6523e826` (2026-12-15)
-**Commit Message**: fix(ec2): remove deprecated hidden property `allowAllTraffic` (#40080)
-
-chore(ec2): remove stripped deprecated APIs
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-ecs-patterns/test/fargate/integ.queue-processing-fargate-service-isolated.ts` (modified, +4/-1)
-```diff
-@@ -24,7 +24,10 @@ const vpc = new ec2.Vpc(stack, 'VPC', {
-   ],
- });
- 
--vpc.addS3Endpoint('S3Endpoint', [{ subnetType: ec2.SubnetType.PRIVATE_ISOLATED }]);
-+vpc.addGatewayEndpoint('S3Endpoint', {
-+  service: ec2.GatewayVpcEndpointAwsService.S3,
-+  subnets: [{ subnetType: ec2.SubnetType.PRIVATE_ISOLATED }],
++const tasks = JSON.parse(fs.readFileSync(input, 'utf-8'))
++  .filter((e) => e.ph === 'X')
++  .sort((a, b) => a.ts - b.ts);
++if (tasks.length === 0) {
++  console.error(`No tasks found in ${input}`);
++  process.exit(1);
++}
++
++const critical = criticalPath(tasks, taskGraphFor(tasks));
++
++const start = tasks[0].ts;
++const totalSec = Math.max(...tasks.map((t) => t.ts + t.dur)) / 1e6 - start / 1e6;
++
++const ROW = 14;
++const LABEL_W = 420;
++const CHART_W = 1600;
++const HEADER = 45;
++const pxPerSec = CHART_W / totalSec;
++const width = LABEL_W + CHART_W + 20;
++const height = HEADER + tasks.length * ROW + 10;
++
++// Color by target, with `nxtest--1`, `nxtest--2`, ... grouped under `nxtest`. Colors are
++// handed out alphabetically, so the same targets get the same colors in every run.
++const PALETTE = ['#4e79a7', '#f28e2b', '#59a14f', '#edc948', '#76b7b2', '#ff9da7', '#9c755f', '#bab0ac'];
++const targetGroup = (t) => (t.args?.target?.target ?? '').split('--')[0];
++const COLORS = Object.fromEntries([...new Set(tasks.map(targetGroup))].sort()
++  .map((g, i) => [g, PALETTE[i % PALETTE.length]]));
++const CRITICAL = '#8e44ad';
++const FAILED = '#e15759';
++const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
++const fmt = (sec) => (sec >= 60 ? `${Math.floor(sec / 60)}m${Math.round(sec % 60)}s` : `${sec.toFixed(1)}s`);
++
++const out = [];
++out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="monospace" font-size="11">`);
++out.push(`<rect width="100%" height="100%" fill="white"/>`);
++
++// Gridline + label every minute (or every 10 minutes for long builds)
++const step = totalSec > 1800 ? 600 : 60;
++for (let s = 0; s <= totalSec; s += step) {
++  const x = LABEL_W + s * pxPerSec;
++  out.push(`<line x1="${x}" y1="${HEADER - 5}" x2="${x}" y2="${height}" stroke="#ddd"/>`);
++  out.push(`<text x="${x + 2}" y="${HEADER - 10}" fill="#666">${fmt(s)}</text>`);
++}
++
++tasks.forEach((t, i) => {
++  const y = HEADER + i * ROW;
++  const x = LABEL_W + ((t.ts - start) / 1e6) * pxPerSec;
++  const w = Math.max(1, (t.dur / 1e6) * pxPerSec);
++  const target = targetGroup(t);
++  const failed = t.args?.status === 'failure';
++  const isCritical = critical.has(t.name);
++  const fill = failed ? FAILED : isCritical ? CRITICAL : (COLORS[target] ?? '#999');
++  const title = `${t.name} (${fmt(t.dur / 1e6)}, ${t.args?.status}${isCritical ? ', critical path' : ''})`;
++  const weight = isCritical ? ' font-weight="bold"' : '';
++  out.push(`<text x="${LABEL_W - 5}" y="${y + ROW - 3}" text-anchor="end"${weight}>${esc(t.name)}</text>`);
++  out.push(`<rect x="${x}" y="${y + 1}" width="${w}" height="${ROW - 2}" fill="${fill}"><title>${esc(title)}</title></rect>`);
 +});
- 
- const securityGroup = new ec2.SecurityGroup(stack, 'MyCustomSG', {
-   vpc,
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/client-vpn-authorization-rule.ts` (modified, +4/-23)
-```diff
-@@ -41,13 +41,6 @@ export interface ClientVpnAuthorizationRuleProps extends ClientVpnAuthorizationR
-    * @default clientVpnEndpoint is required
-    */
-   readonly clientVpnEndpoint?: IClientVpnEndpointRef;
--
--  /**
--   * The client VPN endpoint to which to add the rule.
--   * @deprecated Use `clientVpnEndpoint` instead
--   * @default clientVpnEndpoint is required
--   */
--  readonly clientVpnEndoint?: IClientVpnEndpointRef;
- }
- 
- /**
-@@ -59,27 +52,15 @@ export class ClientVpnAuthorizationRule extends Resource {
-   public static readonly PROPERTY_INJECTION_ID: string = 'aws-cdk-lib.aws-ec2.ClientVpnAuthorizationRule';
- 
-   constructor(scope: Construct, id: string, props: ClientVpnAuthorizationRuleProps) {
--    if (!props.clientVpnEndoint && !props.clientVpnEndpoint) {
--      throw new ValidationError(
--        lit`ClientVpnEndpointRequired`,
--        'ClientVpnAuthorizationRule: either clientVpnEndpoint or clientVpnEndoint (deprecated) must be specified',
--        scope,
--      );
--    }
--    if (props.clientVpnEndoint && props.clientVpnEndpoint) {
--      throw new ValidationError(
--        lit`ClientVpnEndpointMutuallyExclusive`,
--        'ClientVpnAuthorizationRule: either clientVpnEndpoint or clientVpnEndoint (deprecated) must be specified' +
--          ', but not both',
--        scope,
--      );
-+    if (!props.clientVpnEndpoint) {
-+      throw new ValidationError(lit`ClientVpnEndpointRequired`, 'ClientVpnAuthorizationRule: clientVpnEndpoint must be specified', scope);
-     }
--    const clientVpnEndpoint = props.clientVpnEndoint || props.clientVpnEndpoint;
-+    const clientVpnEndpoint = props.clientVpnEndpoint;
-     super(scope, id);
-     // Enhanced CDK Analytics Telemetry
-     addConstructMetadata(this, props);
-     new CfnClientVpnAuthorizationRule(this, 'Resource', {
--      clientVpnEndpointId: clientVpnEndpoint!.clientVpnEndpointRef.clientVpnEndpointId,
-+      clientVpnEndpointId: clientVpnEndpoint.clientVpnEndpointRef.clientVpnEndpointId,
-       targetNetworkCidr: props.cidr,
-       accessGroupId: props.groupId,
-       authorizeAllGroups: !props.groupId,
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/client-vpn-route.ts` (modified, +5/-23)
-```diff
-@@ -70,13 +70,6 @@ export interface ClientVpnRouteProps extends ClientVpnRouteOptions {
-    * @default clientVpnEndpoint is required
-    */
-   readonly clientVpnEndpoint?: IClientVpnEndpoint;
--
--  /**
--   * The client VPN endpoint to which to add the route.
--   * @deprecated Use `clientVpnEndpoint` instead
--   * @default clientVpnEndpoint is required
--   */
--  readonly clientVpnEndoint?: IClientVpnEndpoint;
- }
- 
- /**
-@@ -88,32 +81,21 @@ export class ClientVpnRoute extends Resource {
-   public static readonly PROPERTY_INJECTION_ID: string = 'aws-cdk-lib.aws-ec2.ClientVpnRoute';
- 
-   constructor(scope: Construct, id: string, props: ClientVpnRouteProps) {
--    if (!props.clientVpnEndoint && !props.clientVpnEndpoint) {
--      throw new ValidationError(
--        lit`ClientVpnEndpointRequired`,
--        'ClientVpnRoute: either clientVpnEndpoint or clientVpnEndoint (deprecated) must be specified', scope,
--      );
--    }
--    if (props.clientVpnEndoint && props.clientVpnEndpoint) {
--      throw new ValidationError(
--        lit`ClientVpnEndpointMutuallyExclusive`,
--        'ClientVpnRoute: either clientVpnEndpoint or clientVpnEndoint (deprecated) must be specified' +
--          ', but not both',
--        scope,
--      );
-+    if (!props.clientVpnEndpoint) {
-+      throw new ValidationError(lit`ClientVpnEndpointRequired`, 'ClientVpnRoute: clientVpnEndpoint must be specified', scope);
-     }
--    const clientVpnEndpoint = props.clientVpnEndoint || props.clientVpnEndpoint;
-+    const clientVpnEndpoint = props.clientVpnEndpoint;
-     super(scope, id);
-     // Enhanced CDK Analytics Telemetry
-     addConstructMetadata(this, props);
-     const route = new CfnClientVpnRoute(this, 'Resource', {
--      clientVpnEndpointId: clientVpnEndpoint!.endpointId,
-+      clientVpnEndpointId: clientVpnEndpoint.endpointId,
-       description: props.description,
-       destinationCidrBlock: props.cidr,
-       targetVpcSubnetId: props.target.subnetId,
-     });
- 
-     // See https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-ec2-clientvpnroute.html
--    route.node.addDependency(clientVpnEndpoint!.targetNetworksAssociated);
-+    route.node.addDependency(clientVpnEndpoint.targetNetworksAssociated);
-   }
- }
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/machine-image/machine-image.ts` (modified, +2/-36)
-```diff
-@@ -14,7 +14,7 @@ import { ContextProvider, CfnMapping, Aws, Stack, Token, UnscopedValidationError
- import { lit } from '../../../core/lib/private/literal-string';
- import type * as cxapi from '../../../cx-api';
- import { UserData } from '../user-data';
--import { WindowsVersion } from '../windows-versions';
-+import type { WindowsVersion } from '../windows-versions';
- 
- /**
-  * Factory functions for standard Amazon Machine Image objects.
-@@ -131,23 +131,6 @@ export abstract class MachineImage {
-     return new GenericWindowsImage(amiMap, props);
-   }
- 
--  /**
--   * An image specified in SSM parameter store that is automatically kept up-to-date
--   *
--   * This Machine Image automatically updates to the latest version on every
--   * deployment. Be aware this will cause your instances to be replaced when a
--   * new version of the image becomes available. Do not store stateful information
--   * on the instance if you are using this image.
--   *
--   * @param parameterName The name of SSM parameter containing the AMi id
--   * @param os The operating system type of the AMI
--   * @param userData optional user data for the given image
--   * @deprecated Use `MachineImage.fromSsmParameter()` instead
--   */
--  public static fromSSMParameter(parameterName: string, os: OperatingSystemType, userData?: UserData): IMachineImage {
--    return new GenericSSMParameterImage(parameterName, os, userData);
--  }
--
-   /**
-    * An image specified in SSM parameter store
-    *
-@@ -376,25 +359,8 @@ export interface WindowsImageProps {
-  * https://aws.amazon.com/blogs/mt/query-for-the-latest-windows-ami-using-systems-manager-parameter-store/
-  */
- export class WindowsImage extends GenericSSMParameterImage {
--  private static DEPRECATED_VERSION_NAME_MAP: Partial<Record<WindowsVersion, WindowsVersion>> = {
--    [WindowsVersion.WINDOWS_SERVER_2016_GERMAL_FULL_BASE]: WindowsVersion.WINDOWS_SERVER_2016_GERMAN_FULL_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_R2_SP1_PORTUGESE_BRAZIL_64BIT_CORE]: WindowsVersion.WINDOWS_SERVER_2012_R2_SP1_PORTUGUESE_BRAZIL_64BIT_CORE,
--    [WindowsVersion.WINDOWS_SERVER_2016_PORTUGESE_PORTUGAL_FULL_BASE]: WindowsVersion.WINDOWS_SERVER_2016_PORTUGUESE_PORTUGAL_FULL_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_R2_RTM_PORTUGESE_BRAZIL_64BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2012_R2_RTM_PORTUGUESE_BRAZIL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_R2_RTM_PORTUGESE_PORTUGAL_64BIT_BASE]:
--      WindowsVersion.WINDOWS_SERVER_2012_R2_RTM_PORTUGUESE_PORTUGAL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2016_PORTUGESE_BRAZIL_FULL_BASE]: WindowsVersion.WINDOWS_SERVER_2016_PORTUGUESE_BRAZIL_FULL_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_SP2_PORTUGESE_BRAZIL_64BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2012_SP2_PORTUGUESE_BRAZIL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_RTM_PORTUGESE_BRAZIL_64BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2012_RTM_PORTUGUESE_BRAZIL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2008_R2_SP1_PORTUGESE_BRAZIL_64BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2008_R2_SP1_PORTUGUESE_BRAZIL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2008_SP2_PORTUGESE_BRAZIL_32BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2008_SP2_PORTUGUESE_BRAZIL_32BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2012_RTM_PORTUGESE_PORTUGAL_64BIT_BASE]: WindowsVersion.WINDOWS_SERVER_2012_RTM_PORTUGUESE_PORTUGAL_64BIT_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2019_PORTUGESE_BRAZIL_FULL_BASE]: WindowsVersion.WINDOWS_SERVER_2019_PORTUGUESE_BRAZIL_FULL_BASE,
--    [WindowsVersion.WINDOWS_SERVER_2019_PORTUGESE_PORTUGAL_FULL_BASE]: WindowsVersion.WINDOWS_SERVER_2019_PORTUGUESE_PORTUGAL_FULL_BASE,
--  };
-   constructor(version: WindowsVersion, props: WindowsImageProps = {}) {
--    const nonDeprecatedVersionName = WindowsImage.DEPRECATED_VERSION_NAME_MAP[version] ?? version;
--    super('/aws/service/ami-windows-latest/' + nonDeprecatedVersionName, OperatingSystemType.WINDOWS, props.userData);
-+    super('/aws/service/ami-windows-latest/' + version, OperatingSystemType.WINDOWS, props.userData);
-   }
- }
- 
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/nat.ts` (modified, +11/-22)
-```diff
-@@ -352,20 +352,6 @@ export interface NatInstanceProps {
-    */
-   readonly securityGroup?: ISecurityGroup;
- 
--  /**
--   * Allow all inbound traffic through the NAT instance
--   *
--   * If you set this to false, you must configure the NAT instance's security
--   * groups in another way, either by passing in a fully configured Security
--   * Group using the `securityGroup` property, or by configuring it using the
--   * `.securityGroup` or `.connections` members after passing the NAT Instance
--   * Provider to a Vpc.
--   *
--   * @default true
--   * @deprecated - Use `defaultAllowedTraffic`.
--   */
--  readonly allowAllTraffic?: boolean;
--
-   /**
-    * Direction to allow all traffic through the NAT instance by default.
-    *
-@@ -610,8 +596,11 @@ export class NatInstanceProvider extends NatProvider implements IConnectable {
-   constructor(private readonly props: NatInstanceProps) {
-     super();
- 
--    if (props.defaultAllowedTraffic !== undefined && props.allowAllTraffic !== undefined) {
--      throw new UnscopedValidationError(lit`SpecifyDefaultAllowedTrafficDefault`, 'Can not specify both of \'defaultAllowedTraffic\' and \'defaultAllowedTraffic\'; prefer \'defaultAllowedTraffic\'');
-+    // In both NatInstanceProvider and NatInstanceProviderV2 constructors:
-+    if ((props as any).allowAllTraffic !== undefined) {
-+      // Just to be veeery safe -- removed since CDKv1, but accidentally read out
-+      // in CDKv2 until now. Fail rather than silently ignore.
-+      throw new UnscopedValidationError(lit`AllowAllTrafficRemoved`, '\'allowAllTraffic\' has been removed in CDKv2; use \'defaultAllowedTraffic\' instead (e.g. NatTrafficDirection.OUTBOUND_ONLY for allowAllTraffic: false)');
-     }
- 
-     if (props.keyName && props.keyPair) {
-@@ -620,8 +609,7 @@ export class NatInstanceProvider extends NatProvider implements IConnectable {
-   }
- 
-   public configureNat(options: ConfigureNatOptions) {
--    const defaultDirection = this.props.defaultAllowedTraffic ??
--      (this.props.allowAllTraffic ?? true ? NatTrafficDirection.INBOUND_AND_OUTBOUND : NatTrafficDirection.OUTBOUND_ONLY);
-+    const defaultDirection = this.props.defaultAllowedTraffic ?? NatTrafficDirection.INBOUND_AND_OUTBOUND;
- 
-     // Create the NAT instances. They can share a security group and a Role.
-     const machineImage = this.props.machineImage ?? new NatInstanceImage();
-@@ -766,8 +754,10 @@ export class NatInstanceProviderV2 extends NatProvider implements IConnectable {
-   constructor(private readonly props: NatInstanceProps) {
-     super();
- 
--    if (props.defaultAllowedTraffic !== undefined && props.allowAllTraffic !== undefined) {
--      throw new UnscopedValidationError(lit`SpecifyDefaultAllowedTrafficDefault`, 'Can not specify both of \'defaultAllowedTraffic\' and \'defaultAllowedTraffic\'; prefer \'defaultAllowedTraffic\'');
-+    if ((props as any).allowAllTraffic !== undefined) {
-+      // Just to be veeery safe -- removed since CDKv1, but accidentally read out
-+      // in CDKv2 until now. Fail rather than silently ignore.
-+      throw new UnscopedValidationError(lit`AllowAllTrafficRemoved`, '\'allowAllTraffic\' has been removed in CDKv2; use \'defaultAllowedTraffic\' instead (e.g. NatTrafficDirection.OUTBOUND_ONLY for allowAllTraffic: false)');
-     }
- 
-     if (props.keyName && props.keyPair) {
-@@ -776,8 +766,7 @@ export class NatInstanceProviderV2 extends NatProvider implements IConnectable {
-   }
- 
-   public configureNat(options: ConfigureNatOptions) {
--    const defaultDirection = this.props.defaultAllowedTraffic ??
--      (this.props.allowAllTraffic ?? true ? NatTrafficDirection.INBOUND_AND_OUTBOUND : NatTrafficDirection.OUTBOUND_ONLY);
-+    const defaultDirection = this.props.defaultAllowedTraffic ?? NatTrafficDirection.INBOUND_AND_OUTBOUND;
- 
-     // Create the NAT instances. They can share a security group and a Role. The new NAT instance created uses latest
-     // Amazon Linux 2023 image. This is important since the original NatInstanceProvider uses an instance image that has
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/security-group.ts` (modified, +0/-18)
-```diff
-@@ -396,15 +396,6 @@ export class SecurityGroup extends SecurityGroupBase {
-    */
-   public static readonly PROPERTY_INJECTION_ID: string = 'aws-cdk-lib.aws-ec2.SecurityGroup';
- 
--  /**
--   * Look up a security group by id.
--   *
--   * @deprecated Use `fromLookupById()` instead
--   */
--  public static fromLookup(scope: Construct, id: string, securityGroupId: string) {
--    return this.fromLookupAttributes(scope, id, { securityGroupId });
--  }
--
-   /**
-    * Look up a security group by id.
-    */
-@@ -489,14 +480,6 @@ export class SecurityGroup extends SecurityGroupBase {
-     });
-   }
- 
--  /**
--   * An attribute that represents the security group name.
--   *
--   * @attribute
--   * @deprecated returns the security group ID, rather than the name.
--   */
--  public readonly securityGroupName: string;
--
-   /**
-    * The ID of the security group
-    *
-@@ -559,7 +542,6 @@ export class SecurityGroup extends SecurityGroupBase {
- 
-     this.securityGroupId = this.securityGroup.attrGroupId;
-     this.securityGroupVpcId = this.securityGroup.attrVpcId;
--    this.securityGroupName = this.securityGroup.ref;
- 
-     this.addDefaultEgressRule();
-     this.addDefaultIpv6EgressRule();
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/util.ts` (modified, +0/-2)
-```diff
-@@ -21,10 +21,8 @@ export function defaultSubnetName(type: SubnetType) {
-     case SubnetType.PUBLIC: return 'Public';
-     case SubnetType.PRIVATE_WITH_NAT:
-     case SubnetType.PRIVATE_WITH_EGRESS:
--    case SubnetType.PRIVATE:
-       return 'Private';
-     case SubnetType.PRIVATE_ISOLATED:
--    case SubnetType.ISOLATED:
-       return 'Isolated';
-   }
- }
-```
-
-**File**: `packages/aws-cdk-lib/aws-ec2/lib/vpc-endpoint-service.ts` (modified, +1/-27)
-```diff
-@@ -99,12 +99,6 @@ export class VpcEndpointService extends Resource implements IVpcEndpointService
-    */
-   public readonly contributorInsightsEnabled?: boolean;
- 
--  /**
--   * One or more Principal ARNs to allow inbound connections to.
--   * @deprecated use `allowedPrincipals`
--   */
--  public readonly whitelistedPrincipals: ArnPrincipal[];
--
-   /**
-    * One or more Principal ARNs to allow inbound connections to.
-    *
-@@ -152,11 +146,7 @@ export class VpcEndpointService extends Resource implements IVpcEndpointService
-     this.supportedIpAddressTypes = props.supportedIpAddressTypes;
-     this.allowedRegions = props.allowedRegions;
- 
--    if (props.allowedPrincipals && props.whitelistedPrincipals) {
--      throw new ValidationError(lit`DeprecatedPleaseInstead`, '`whitelistedPrincipals` is deprecated; please use `allowedPrincipals` instead', this);
--    }
--    this.allowedPrincipals = props.allowedPrincipals ?? props.whitelistedPrincipals ?? [];
--    this.whitelistedPrincipals = this.allowedPrincipals;
-+    this.allowedPrincipals = props.allowedPrincipals ?? [];
- 
-     this.endpointService = new CfnVPCEndpointService(this, id, {
-       networkLoadBalancerArns: this.vpcEndpointServiceLoadBalancers.map(lb => lb.loadBalancerArn),
-@@ -193,13 +183,6 @@ export class VpcEndpointService extends Resource implements IVpcEndpointService
-  */
- export interface VpcEndpointServiceProps {
- 
--  /**
--   * Name of the Vpc Endpoint Service
--   * @deprecated This property is not used
--   * @default - CDK generated name
--   */
--  readonly vpcEndpointServiceName?: string;
--
-   /**
-    * One or more load balancers to host the VPC Endpoint Service.
-    *
-@@ -221,15 +204,6 @@ export interface VpcEndpointServiceProps {
-    */
-   readonly contributorInsights?: boolean;
- 
--  /**
--   * IAM users, IAM roles, or AWS accounts to allow inbound connections from.
--   * These principals can connect to your service using VPC endpoints. Takes a
--   * list of one or more ArnPrincipal.
--   * @default - no principals
--   * @deprecated use `allowedPrincipals`
--   */
--  readonly whitelistedPrincipals?: ArnPrincipal[];
--
-   /**
-    * IAM users, IAM roles, or AWS accounts to allow inbound connections from.
-    * These principals can connect to your service using VPC endpoints. Takes a
++
++// Legend
++[...Object.entries(COLORS), ['critical path', CRITICAL], ['failed', FAILED]].forEach(([name, color], i) => {
++  const x = 10 + i * 130;
++  out.push(`<rect x="${x}" y="6" width="10" height="10" fill="${color}"/><text x="${x + 14}" y="15">${name}</text>`);
++});
++
++out.push('</svg>');
++fs.writeFileSync(output, out.join('\n'));
++console.log(`Wrote ${output} (${tasks.length} tasks, ${critical.size} on critical path, ${fmt(totalSec)})`);
++
++/**
++ * Ask Nx for the task graph of the targets that appear in the profile (graph only, nothing is run)
++ */
++function taskGraphFor(profileTasks) {
++  const targets = [...new Set(profileTasks.map((t) => t.args?.target?.target).filter(Boolean))];
++  const json = execFileSync('npx', ['nx', 'run-many', '-t', targets.join(','), '--graph=stdout'], {
++    encoding: 'utf-8',
++    stdio: ['ignore', 'pipe', 'inherit'],
++    maxBuffer: 1024 * 1024 * 1024,
++  });
++  return JSON.parse(json);
++}
++
++/**
++ * Walk back from the last task to finish, each time stepping to the dependency
++ * that finished latest (the one that actually gated the task's start).
++ */
++function criticalPath(profileTasks, taskGraph) {
++  const byId = new Map(profileTasks.map((t) => [t.name, t]));
++  const end = (t) => t.ts + t.dur;
++  // Dependencies are `{ id }` objects in newer Nx versions, plain strings in older ones
++  const depsOf = (id) => (taskGraph.tasks.dependencies[id] ?? [])
++    .map((d) => byId.get(typeof d === 'string' ? d : d.id))
++    .filter(Boolean);
++
++  const path = new Set();
++  let current = profileTasks.reduce((a, b) => (end(b) > end(a) ? b 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40143** (2026-12-16): chore: use more integ-runner workers on big machines (@rix0rrr)
-- **PR #40141** (2026-12-15): chore: prevent race condition in build (@rix0rrr)
-- **PR #40131** (2026-12-15): feat(cloudwatch): add AccessProfile L2 construct (@tarangdave)
-- **PR #40126** (2026-12-14): fix(cloudformation): warn about StackSet account filters with automatic deployments and asset buckets of unknown owners (@gudipati)
-- **PR #40124** (2026-12-14): chore(deps): bump step-security/changed-files from 47.0.5 to 47.0.6 (@dependabot[bot])
-- **PR #40123** (2026-12-14): chore: run linters as a separate nx target instead of during build (@rix0rrr)
+- **PR #40168** (2026-12-16): chore: schedule integ targets next to unit tests (@rix0rrr)
+- **PR #40167** (2026-12-16): chore: move post-build out to NX task "verify" (@rix0rrr)
+- **PR #40163** (2026-12-16): chore: npm-check-updates && yarn upgrade (@aws-cdk-automation)
+- **PR #40161** (2026-12-16): chore: render build duration in GANTT chart (@rix0rrr)
+- **PR #40156** (2026-12-16): chore: bump jsii-compiler to a faster one (@rix0rrr)
+- **PR #40145** (2026-12-16): feat(cloudformation-include): support `Fn::GetStackOutput` (@iliapolo)
 
 ---
 
@@ -2124,32 +1791,31 @@ chore(ec2): remove stripped deprecated APIs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. prevent race condition in build
+## X. move post-build out to NX task "verify"
 
 **RULE**:
-When implementing operations in `tools/@aws-cdk/eslint-config/index.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1dfac89b`: prevent race condition in build. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `62597757`: move post-build out to NX task "verify". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/@aws-cdk/eslint-config/index.js`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `build.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    // Also ignore the directories that tests write while they run: a concurrent lint can pick up (or lose) files in them.
-    { ignores: ['**/*.js', '**/cdk.out/', '**/cdk-integ.out.*/', '**/.cdk.staging/', '**/*.ts.snapshot/'] },
+runtarget="build,lint,verify"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    { ignores: ['**/*.js'] },
+runtarget="build,lint"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1dfac89b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `62597757` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

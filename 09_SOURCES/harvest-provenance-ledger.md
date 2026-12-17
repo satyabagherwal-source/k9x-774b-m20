@@ -19682,3 +19682,6 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `61cf8955` | Multi-dimensional audit evidence | 2026-12-17T05:26:45.067Z |
 | `learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m` | `https://huggingface.co/facebook/dinov3-vitl16-pretrain-lvd1689m` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-17T05:41:45.936Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `71944fc7` | Multi-dimensional audit evidence | 2026-12-17T05:41:59.080Z |
+| `learn-huggingface-facebook-sam-3d-body-dinov3` | `https://huggingface.co/facebook/sam-3d-body-dinov3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-17T05:55:11.349Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `183dd184` | Multi-dimensional audit evidence | 2026-12-17T05:55:22.450Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `842c9b74` | Multi-dimensional audit evidence | 2026-12-17T05:55:23.863Z |

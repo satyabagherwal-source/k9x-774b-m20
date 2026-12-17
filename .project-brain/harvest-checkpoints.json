@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T05:41:59.090Z",
+  "last_updated": "2026-12-17T05:55:23.873Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
-      "verified_at": "2026-12-16T23:29:28.112Z",
+      "content_hash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
+      "verified_at": "2026-12-17T05:55:23.872Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:29:28.112Z"
+      "last_updated": "2026-12-17T05:55:23.872Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7326,14 +7326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aws-aws-cdk",
-      "content_hash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
-      "verified_at": "2026-12-16T02:54:33.553Z",
+      "content_hash": "215cc7229182fdc0adaaf578766908bcb4e685e4f6029a0e56a0f93147104591",
+      "verified_at": "2026-12-17T05:55:22.459Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:54:33.553Z"
+      "last_updated": "2026-12-17T05:55:22.459Z"
     },
     "cockroachdb/cockroach": {
       "repository": "cockroachdb/cockroach",
@@ -18681,14 +18681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
-      "content_hash": "43fb8b89f7d71231231f7b81f5825d08ffd776df72c4aec91eaddaf05d6bebfa",
-      "verified_at": "2026-12-09T01:40:00.698Z",
+      "content_hash": "4143715070cc7d2bff7fa1735ada2528c64230992c19a53bf653f9e435f6034b",
+      "verified_at": "2026-12-17T05:55:11.366Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T01:40:00.698Z"
+      "last_updated": "2026-12-17T05:55:11.366Z"
     },
     "agentes-chat/agentes-chat": {
       "repository": "agentes-chat/agentes-chat",

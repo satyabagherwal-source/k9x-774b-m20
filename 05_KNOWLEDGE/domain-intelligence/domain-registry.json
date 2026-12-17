@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T05:42:07.889Z",
+  "last_updated": "2026-12-17T05:55:31.174Z",
   "total_records": 4259,
   "domains": {
     "A": {
@@ -17608,8 +17608,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "d2fdd7d0e51701bca53e33d686e9138d06de850ab679c1de63b7862f04e12591",
-      "created_at": "2026-12-16T23:29:28.761Z"
+      "content_hash": "639dd61d5c501b2747fe70d33c7330256e9ff962141ddafaa5379e5c08a0e5e1",
+      "created_at": "2026-12-17T05:55:24.550Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -19771,8 +19771,8 @@
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "repository": "aws/aws-cdk",
-      "content_hash": "d094a5145719a493b3161ef0af5827b5dc8eba6db6faab26cf99520e89963dbf",
-      "created_at": "2026-12-16T02:54:34.198Z"
+      "content_hash": "254ea047142e7876e3aacdf73dd502b15d3f03f613f80b528e8c8f57223275e7",
+      "created_at": "2026-12-17T05:55:23.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants",
@@ -19840,8 +19840,8 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-learnings-technical-construction-intelligence-aws-aws-cdk-learnings-.md",
       "repository": "aws-aws-cdk-learnings",
-      "content_hash": "c4472c5c9481ae3e5880b219ab157fa26604128450c7cc082406e9c0dee10e6a",
-      "created_at": "2026-12-16T02:55:17.121Z"
+      "content_hash": "98b39c18b3828c0110ed6e7ecfe7640e8c1aac86a962ad0922259df445008e79",
+      "created_at": "2026-12-17T05:55:29.574Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-saluki-27b-1-0-core-inva",
@@ -22157,8 +22157,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "5654ee294b8a85cda8ef505aafb07b14e8658e2c016751cd5dc679492e9b72a2",
-      "created_at": "2026-12-16T23:30:06.037Z"
+      "content_hash": "1c6afc5359450a126b1a57fc03ca80c2e03f322adc973b3f39c79cc09540b6aa",
+      "created_at": "2026-12-17T05:55:31.174Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -28389,8 +28389,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam-3d-body-dinov3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-research-knowledge-intelligence-facebook-sam-3d-b.md",
       "repository": "facebook/sam-3d-body-dinov3",
-      "content_hash": "a8bb6120329d60fa80025f812162c177a3d423a252f09e58f0e9a5ee4e5cb31a",
-      "created_at": "2026-12-09T01:40:01.000Z"
+      "content_hash": "adde942565940963265b5141b4385ec5fcd270dd825b962958a13cb802bd0020",
+      "created_at": "2026-12-17T05:55:11.694Z"
     },
     "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-storybookjs-storybook-core-invariants",
@@ -28407,8 +28407,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam-3d-body-dinov3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam-3d-body-dinov3-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebook-sam-3d-body-dinov3-learnings",
-      "content_hash": "63e45ca9540fa100303d6a962a3c26276eccb8fd9bbfbb038a8323ee402cfea4",
-      "created_at": "2026-12-09T01:40:22.690Z"
+      "content_hash": "7f4d8e91142f0a10f6c0bde3eda3ce38541ae36aaeeb43d1773948efc3188f17",
+      "created_at": "2026-12-17T05:55:28.249Z"
     },
     "DOM-H-F8265FBB": {
       "record_id": "DOM-H-F8265FBB",

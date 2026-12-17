@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T05:42:03.118Z",
-    "lastVerified": "2026-12-17T05:42:03.118Z",
+    "lastChecked": "2026-12-17T05:55:27.629Z",
+    "lastVerified": "2026-12-17T05:55:27.629Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,12 +319,12 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T04:59:20.554Z",
-    "lastVerified": "2026-12-17T04:59:20.554Z",
+    "lastChecked": "2026-12-17T05:55:22.692Z",
+    "lastVerified": "2026-12-17T05:55:22.692Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -333,7 +333,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2ad32e50"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -2009,14 +2010,14 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T23:29:26.525Z",
-    "lastVerified": "2026-12-16T23:29:26.525Z",
+    "lastChecked": "2026-12-17T05:55:22.016Z",
+    "lastVerified": "2026-12-17T05:55:22.016Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "c34dfd6f6e00228bbf9aeb289eb9ba7fea495b0535d499f676b3e9bbbd11a10f",
+    "contentHash": "0adf94d13cf67ca4ceda0b002409895a04336a9ab5f6d1343f64fe4de216c887",
     "promotedRulesCount": 1,
-    "recentFixesCount": 13,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2977,9 +2978,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-16T00:38:54.904Z",
+    "lastChecked": "2026-12-17T05:55:20.119Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-16T00:38:54.904Z"
+    "lastVerified": "2026-12-17T05:55:20.119Z"
   },
   "o2sh-onefetch": {
     "name": "o2sh/onefetch",
@@ -4973,12 +4974,12 @@
     "officialUrl": "https://github.com/aws/aws-cdk",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T02:54:31.796Z",
-    "lastVerified": "2026-12-16T02:54:31.796Z",
+    "lastChecked": "2026-12-17T05:55:20.712Z",
+    "lastVerified": "2026-12-17T05:55:20.712Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aws-aws-cdk",
-    "contentHash": "902863973a7e7d06bf62b55a19161f002d610474f792ba74efb8f5972501c56c",
+    "contentHash": "215cc7229182fdc0adaaf578766908bcb4e685e4f6029a0e56a0f93147104591",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
@@ -5335,9 +5336,9 @@
   "learnapollo-learnapollo": {
     "name": "learnapollo",
     "officialUrl": "https://github.com/learnapollo/learnapollo",
-    "lastChecked": "2026-12-13T23:58:36.050Z",
+    "lastChecked": "2026-12-17T05:55:12.764Z",
     "revisionIdentifier": "dea1677e",
-    "lastVerified": "2026-12-13T23:58:36.050Z"
+    "lastVerified": "2026-12-17T05:55:12.764Z"
   },
   "orange-cyberdefense-goad": {
     "name": "GOAD",
@@ -6174,9 +6175,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-15T17:14:37.789Z",
+    "lastChecked": "2026-12-17T05:55:07.574Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-15T17:14:37.789Z"
+    "lastVerified": "2026-12-17T05:55:07.574Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -13968,6 +13969,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-facebook-dinov3-vitl16-pretrain-lvd1689m",
     "contentHash": "68cef39e9997552f4916d833ad82f3a25d400bd6b876e74a371b6aea823320f6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-sam-3d-body-dinov3": {
+    "name": "facebook/sam-3d-body-dinov3",
+    "officialUrl": "https://huggingface.co/facebook/sam-3d-body-dinov3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T05:55:10.391Z",
+    "lastVerified": "2026-12-17T05:55:10.391Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-sam-3d-body-dinov3",
+    "contentHash": "4143715070cc7d2bff7fa1735ada2528c64230992c19a53bf653f9e435f6034b",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
