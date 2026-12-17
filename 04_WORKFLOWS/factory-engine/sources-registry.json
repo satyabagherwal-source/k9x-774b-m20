@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T14:33:26.778Z",
-    "lastVerified": "2026-12-17T14:33:26.778Z",
+    "lastChecked": "2026-12-17T14:47:21.956Z",
+    "lastVerified": "2026-12-17T14:47:21.956Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -143,8 +143,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T13:34:24.662Z",
-    "lastVerified": "2026-12-17T13:34:24.662Z",
+    "lastChecked": "2026-12-17T14:47:18.051Z",
+    "lastVerified": "2026-12-17T14:47:18.051Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -2161,12 +2161,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tailscale-tailscale": {
-    "name": "tailscale/tailscale",
+    "name": "tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T06:19:30.710Z",
-    "lastVerified": "2026-12-17T06:19:30.710Z",
+    "lastChecked": "2026-12-17T14:47:13.249Z",
+    "lastVerified": "2026-12-17T14:47:13.249Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
@@ -2175,7 +2175,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "0d1977ca"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -4790,9 +4791,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-12-16T07:02:06.961Z",
+    "lastChecked": "2026-12-17T14:47:15.472Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-12-16T07:02:06.961Z"
+    "lastVerified": "2026-12-17T14:47:15.472Z"
   },
   "tokio-rs-console": {
     "name": "console",
@@ -6891,14 +6892,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T10:12:43.795Z",
-    "lastVerified": "2026-12-16T10:12:43.795Z",
+    "lastChecked": "2026-12-17T14:47:16.505Z",
+    "lastVerified": "2026-12-17T14:47:16.505Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
+    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7314,9 +7315,9 @@
   "jetbrains-kotlinconf-app": {
     "name": "kotlinconf-app",
     "officialUrl": "https://github.com/JetBrains/kotlinconf-app",
-    "lastChecked": "2026-12-14T06:08:07.745Z",
+    "lastChecked": "2026-12-17T14:47:08.192Z",
     "revisionIdentifier": "2e543d69",
-    "lastVerified": "2026-12-14T06:08:07.745Z"
+    "lastVerified": "2026-12-17T14:47:08.192Z"
   },
   "dosco-deeporg": {
     "name": "dosco/deeporg",
@@ -7994,14 +7995,14 @@
     "officialUrl": "https://github.com/oxc-project/oxc",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T00:11:40.058Z",
-    "lastVerified": "2026-12-16T00:11:40.058Z",
+    "lastChecked": "2026-12-17T14:47:09.588Z",
+    "lastVerified": "2026-12-17T14:47:09.588Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-oxc-project-oxc",
-    "contentHash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
+    "contentHash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 7,
+    "recentFixesCount": 13,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14614,6 +14615,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-briaai-rmbg-3-0",
     "contentHash": "06cdd81fa214c8e857864c7bed31358c8ab1ebc0598e00f416b3bff1d7ecd690",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-huggingfacetb-smolvlm2-256m-video-instruct": {
+    "name": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "officialUrl": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T14:47:05.854Z",
+    "lastVerified": "2026-12-17T14:47:05.854Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+    "contentHash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

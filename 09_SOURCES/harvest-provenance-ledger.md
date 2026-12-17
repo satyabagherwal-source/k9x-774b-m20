@@ -19777,3 +19777,6 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `4f46ea94` | Multi-dimensional audit evidence | 2026-12-17T14:33:16.505Z |
 | `learn-github-react-react-native-web` | `https://github.com/necolas/react-native-web` | `60fdb546` | Multi-dimensional audit evidence | 2026-12-17T14:33:21.449Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `c621f44b` | Multi-dimensional audit evidence | 2026-12-17T14:33:23.059Z |
+| `learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct` | `https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | `hf-hugging` | Multi-dimensional audit evidence | 2026-12-17T14:47:06.847Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `fdb3a8b2` | Multi-dimensional audit evidence | 2026-12-17T14:47:11.279Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `721a37b4` | Multi-dimensional audit evidence | 2026-12-17T14:47:18.189Z |

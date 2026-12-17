@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T14:33:23.070Z",
+  "last_updated": "2026-12-17T14:47:18.199Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
-      "verified_at": "2026-12-16T10:12:45.930Z",
+      "content_hash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
+      "verified_at": "2026-12-17T14:47:18.198Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T10:12:45.930Z"
+      "last_updated": "2026-12-17T14:47:18.198Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
-      "verified_at": "2026-12-16T00:11:41.914Z",
+      "content_hash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
+      "verified_at": "2026-12-17T14:47:11.288Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T00:11:41.914Z"
+      "last_updated": "2026-12-17T14:47:11.288Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",
@@ -19446,14 +19446,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
-      "verified_at": "2026-12-09T07:24:22.935Z",
+      "content_hash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
+      "verified_at": "2026-12-17T14:47:06.863Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T07:24:22.935Z"
+      "last_updated": "2026-12-17T14:47:06.863Z"
     },
     "erkamyaman/rust-anything": {
       "repository": "erkamyaman/rust-anything",

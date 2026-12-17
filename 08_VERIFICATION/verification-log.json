@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-F3KI",
-    "timestamp": "2026-12-15T19:55:04.530Z",
-    "repository": "t8y2/dbx",
-    "learningId": "learn-github-t8y2-dbx",
-    "contentHash": "e60d70baeccc58d003c50243a375106ca9d067879a3a936cc0e0bca6eb3aed32",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-ZATG",
-    "timestamp": "2026-12-15T20:10:47.044Z",
-    "repository": "miso-belica/jusText",
-    "learningId": "learn-github-miso-belica-justext",
-    "contentHash": "52ad5769976c61450dae7d852db8750f579f28e57eec257adb0225eea87dc874",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-GYGS",
-    "timestamp": "2026-12-15T20:24:30.844Z",
-    "repository": "scrapinghub/dateparser",
-    "learningId": "learn-github-scrapinghub-dateparser",
-    "contentHash": "bd4dce61626f58fa8c2a4db6571518bfa81235d6ed9e2b90bf2191575bd2bc85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-H2ZH",
     "timestamp": "2026-12-15T20:24:36.701Z",
     "repository": "aleo-labs-protocol/snarkOS",
@@ -7490,6 +7445,51 @@
     "repository": "opentofu/opentofu",
     "learningId": "learn-github-opentofu-opentofu",
     "contentHash": "a87d5eb3326176d69bbc7e2bd382cb93dc2b2b1ca3014121faef38b4709053d7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ARFD",
+    "timestamp": "2026-12-17T14:47:06.841Z",
+    "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+    "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+    "contentHash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-AUUH",
+    "timestamp": "2026-12-17T14:47:11.273Z",
+    "repository": "oxc-project/oxc",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-B06F",
+    "timestamp": "2026-12-17T14:47:18.183Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T06:48:08.168Z",
+  "timestamp": "2026-12-17T14:47:25.821Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T06:48:08.168Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T14:47:25.821Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `8375b914`  
+> **Source Version**: `721a37b4`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T06:47:59.881Z  
+> **Timestamp**: 2026-12-17T14:47:16.511Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T06:47:59.875Z  
+> **Harvest Timestamp**: 2026-12-17T14:47:16.505Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25072 stars
+- **Stars / Engagement**: 25131 stars
 
 ---
 
@@ -2129,559 +2129,470 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94484641` (2026-12-14)
-**Commit Message**: Preventing writes after graceful failover for non-buffered events (#13708)
+### Incident Patch 1: `2e35018d` (2026-12-16)
+**Commit Message**: Add recurrence, filters, a Panic action and the declared-key catalog to failpoints (#13767)
 
 ## What changed?
-Check if a triggering write after graceful failover is a buffered event
-or not.
+
+- `failpoint.Once`, `failpoint.Times(n)` and `failpoint.When(pred)` are
+optional last arguments of `Return`, `Call`, `CallWith`, `Block`,
+`Pause` and `SwitchFailpoint.On`.
+- A `Panic` action, and a catalog of the declared keys: look up a key
+and its kind, name a declared error, and list the registrations of a
+key.
+
+The comments on the diff explain each change.
 
 ## Why?
-It's possible for a write on the standby to be made using the
-lastWriteVersion when LoadMutableState is called. This creates a losing
-branch that shouldn't impact the winning workflow history but is still
-conflict resolution occurring on a graceful failover.
 
-## How did you test it?
-- [x] built
-- [ ] run locally and tested manually
-- [ ] covered by existing tests
-- [x] added new unit test(s)
-- [x] added new functional test(s)
+Tests and the remote-control service need "return an error a few times",
+"only for requests like this", "panic", and a way to see what is
+registered. The library could not express or report these.
 
-**File**: `service/history/workflow/mutable_state_impl.go` (modified, +7/-1)
+## Potential Risks
+
+- **Default servers (failpoints off):** unchanged. This is a test-only
+library.
+- **Behavior change:** a spent registration, and a registration whose
+`When` predicate rejects an execution, no longer shadow less specific
+registrations and rules. The execution falls through to them.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---------
+
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `common/config/config.go` (modified, +1/-1)
 ```diff
-@@ -9655,7 +9655,7 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
- 	// NOTE: namespace cache version change may occur after seeing events with higher version
- 	//  meaning that the flush buffer logic in NDC branch manager should be kept.
- 	//
--	// 1. active -> passive => fail workflow task & flush buffer using last write version
-+	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
- 	// 2. active -> active => fail workflow task & flush buffer using last write version
- 	// 3. passive -> active => fail workflow task using current version, no buffered events
- 	// 4. passive -> passive => no buffered events, since always passive, nothing to be done
-@@ -9669,6 +9669,12 @@ func (ms *MutableStateImpl) startTransactionHandleWorkflowTaskFailover() (bool,
- 		return false, nil
+@@ -314,7 +314,7 @@ type (
+ 
+ 		// Injector optionally injects faults using runtime code instead of static YAML config.
+ 		//
+-		// Deprecated: Use a failpoint, see faultinjection.FailpointKey in common/persistence/faultinjection.
++		// Deprecated: Use a failpoint, see faultinjection.FailpointWrapper in common/persistence/faultinjection.
+ 		Injector FaultInjector `yaml:"-" json:"-"`
  	}
  
-+	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
-+	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
-+	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
-+		return false, nil
-+	}
-+
- 	// handle case 1 & 2
- 	flushBufferVersion := lastWriteVersion
- 
 ```
 
-**File**: `service/history/workflow/mutable_state_impl_test.go` (modified, +56/-0)
+**File**: `common/persistence/faultinjection/cluster_metadata_store_gen.go` (modified, +2/-2)
 ```diff
-@@ -2886,6 +2886,62 @@ func (s *mutableStateSuite) TestTransientWorkflowTaskStart_CurrentVersionChanged
- 	s.Equal("tq", attrs.TaskQueue.Name)
+@@ -16,14 +16,14 @@ type (
+ 	// faultInjectionClusterMetadataStore implements ClusterMetadataStore interface with fault injection.
+ 	faultInjectionClusterMetadataStore struct {
+ 		_sourcePersistence.ClusterMetadataStore
+-		generator faultGenerator
++		generator *storeFaultInjector
+ 	}
+ )
+ 
+ // newFaultInjectionClusterMetadataStore returns faultInjectionClusterMetadataStore.
+ func newFaultInjectionClusterMetadataStore(
+ 	baseStore _sourcePersistence.ClusterMetadataStore,
+-	generator faultGenerator,
++	generator *storeFaultInjector,
+ ) *faultInjectionClusterMetadataStore {
+ 	return &faultInjectionClusterMetadataStore{
+ 		ClusterMetadataStore: baseStore,
+```
+
+**File**: `common/persistence/faultinjection/data_store_factory.go` (modified, +8/-16)
+```diff
+@@ -1,8 +1,6 @@
+ package faultinjection
+ 
+ import (
+-	"slices"
+-
+ 	"go.temporal.io/server/common/config"
+ 	"go.temporal.io/server/common/persistence"
+ 	"go.temporal.io/testx/failpoint"
+@@ -13,7 +11,6 @@ type (
+ 		baseFactory persistence.DataStoreFactory
+ 		fiConfig    *config.FaultInjection
+ 		registry    *failpoint.Registry
+-		injectors   []config.FaultInjector
+ 
+ 		taskStore          persistence.TaskStore
+ 		fairTaskStore      persistence.TaskStore
+@@ -27,14 +24,12 @@ type (
+ 	}
+ )
+ 
+-// NewFaultInjectionDatastoreFactory tries the configured injector, supplied injectors, the failpoints
+-// of the registry, then YAML faults. The registry can be nil. Failpoints are exclusive with the
+-// others: once a failpoint or rule is set, a call panics if the config or an injector injects faults too.
++// NewFaultInjectionDatastoreFactory tries the registry's failpoints, the configured callback,
++// then YAML faults. The registry can be nil.
+ func NewFaultInjectionDatastoreFactory(
+ 	fiConfig *config.FaultInjection,
+ 	baseFactory persistence.DataStoreFactory,
+ 	registry *failpoint.Registry,
+-	injectors ...config.FaultInjector,
+ ) *FaultInjectionDataStoreFactory {
+ 	if fiConfig == nil {
+ 		fiConfig = &config.FaultInjection{}
+@@ -43,8 +38,6 @@ func NewFaultInjectionDatastoreFactory(
+ 		baseFactory: baseFactory,
+ 		fiConfig:    fiConfig,
+ 		registry:    registry,
+-		//nolint:staticcheck // Preserve support for legacy runtime injection.
+-		injectors: append([]config.FaultInjector{fiConfig.Injector}, injectors...),
+ 	}
  }
  
-+// After losing active, the old active must only write to flush buffered events; otherwise its write
-+// lands on a branch that loses to the new active.
-+func (s *mutableStateSuite) TestStartTransactionHandleWorkflowTaskFailover_ActiveToPassive() {
-+	version := int64(2000)
-+	newVersion := version + 1
-+	s.mockShard.Resource.ClusterMetadata.EXPECT().ClusterNameForFailoverVersion(gomock.Any(), gomock.Any()).DoAndReturn(
-+		func(_ bool, v int64) string {
-+			if v == newVersion {
-+				return cluster.TestAlternativeClusterName
-+			}
-+			return cluster.TestCurrentClusterName
-+		}).AnyTimes()
-+
-+	for _, tc := range []struct {
-+		name     string
-+		buffered bool
-+	}{
-+		{name: "NoBufferedEvents"},
-+		{name: "BufferedEvents", buffered: true},
-+	} {
-+		s.Run(tc.name, func() {
-+			workflowID, runID := "wf-"+uuid.NewString(), uuid.NewString()
-+			s.mutableState = TestGlobalMutableState(s.mockShard, s.mockEventsCache, s.logger, version, workflowID, runID)
-+			_, _ = s.prepareTransientWorkflowTaskCompletionFirstBatchApplied(version, workflowID, runID)
-+			versionHistory, err := versionhistory.GetCurrentVersionHistory(s.mutableState.GetExecutionInfo().GetVersionHistories())
-+			s.NoError(err)
-+			s.NoError(versionhistory.AddOrUpdateVersionHistoryItem(versionHistory, &historyspb.VersionHistoryItem{
-+				EventId: s.mutableState.GetNextEventID() - 1,
-+				Version: version,
-+			}))
-+			if tc.buffered {
-+				s.NoError(s.mutableState.UpdateCurrentVersion(version, true))
-+				_, err = s.mutableState.AddWorkflowExecutionSignaled("signal", &commonpb.Payloads{}, "identity", &commonpb.Header{}, "", nil)
-+				s.NoError(err)
-+				// Persist the buffer, as a load after failover reads buffered events from the DB.
-+				_, _, err = s.mutableState.CloseTransactionAsMutation(s.T().Context(), historyi.TransactionPolicyActive)
-+				s.NoError(err)
-+				s.True(s.mutableState.HasBufferedEvents())
-+			}
-+			startedTask := s.mutableState.GetStartedWorkflowTask()
-+			s.NotNil(startedTask)
-+
-+			// The namespace failed over to the other cluster.
-+			s.NoError(s.mutableState.UpdateCurrentVersion(newVersion, true))
-+			flushBeforeReady, err := s.mutableState.startTransactionHandleWorkflowTaskFailover()
-+			s.NoError(err)
-+
-+			s.Equal(tc.buffered, flushBeforeReady)
-+			if !tc.buffered {
-+				s.Equal(startedTask.ScheduledEventID, s.mutableState.GetStartedWorkflowTask().ScheduledEventID)
-+				s.Equal(newVersion, s.mutableState.GetCurrentVersion())
-+			}
-+		})
-+	}
-+}
-+
- func (s *mutableStateSuite) TestNewMutableStateInChain() {
- 	executionTimerTaskStatuses := []int32{
- 		TimerTaskStatusNone,
+@@ -213,11 +206,10 @@ func (d *FaultInjectionDataStoreFactory) NewNexusEndpointStore() (persistence.Ne
+ 	return d.nexusEndpointStore, nil
+ }
+ 
+-func (d *FaultInjectionDataStoreFactory) storeFaultInjector(storeName config.DataStoreName) (faultGenerator, bool) {
+-	storeConfig, ok := d.fiConfig.Targets.DataStores[storeName]
+-	if !ok {
+-		storeConfig = config.FaultInjectionDataStoreConfig{}
+-	}
+-	otherInjection := len(storeConfig.Methods) > 0 || slices.ContainsFunc(d.injectors, func(injector config.FaultInjector) bool { return injector != nil })
+-	return newStoreFaultInjector(storeName, &storeConfig, failpointFaultInjector(d.registry, otherInjection), d.injectors...)
++func (d *FaultInjectionDataStoreFactory) storeFaultInjector(storeName config.DataStoreName) (*storeFaultInjector, bool) {
++	storeConfig := d.fiConfig.Targets.DataStores[storeName]
++	//nolint:staticcheck // Preserve support for the legacy config callback.
++	otherInjection := d.fiConfig.Injector != nil || len(storeConfig.Methods) > 0
++	//nolint:staticcheck // Preserve support for the legacy config callback.
++	return newStoreFaultInjector(storeName, &storeConfig, failpointFaultInjector(d.registry, otherInjection), d.fiConfig.Injector)
+ }
 ```
 
-**File**: `tests/xdc/handover_stray_workflow_task_test.go` (added, +211/-0)
+**File**: `common/persistence/faultinjection/errors.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,211 @@
-+package xdc
-+
-+import (
-+	"context"
-+	"fmt"
-+	"strings"
-+	"time"
-+
-+	"github.com/google/uuid"
-+	"github.com/stretchr/testify/require"
-+	commonpb "go.temporal.io/api/common/v1"
-+	enumspb "go.temporal.io/api/enums/v1"
-+	taskqueuepb "go.temporal.io/api/taskqueue/v1"
-+	"go.temporal.io/api/workflowservice/v1"
-+	sdkclient "go.temporal.io/sdk/client"
-+	"go.temporal.io/server/api/adminservice/v1"
-+	historyspb "go.temporal.io/server/api/history/v1"
-+	"go.temporal.io/server/chasm"
-+	"go.temporal.io/server/common/primitives"
-+	"go.temporal.io/server/common/testing/await"
-+	"go.temporal.io/server/service/worker/migration"
-+	"google.golang.org/protobuf/types/known/durationpb"
-+)
-+
-+// TestGracefulHandover_NoWriteOnOldActive checks that a workflow task started on the old active cluster
-+// before a graceful handover does not make the old active write after the handover. Today the first
-+// mutable state load on the old active runs startTransactionHandleWorkflowTaskFailover case 1
-+// ("active -> passive"), which fails the started task, schedules a new one at the old failover version,
-+// and persists it as active. The new active resolves the conflict, leaving the write on a losing branch.
-+func (s *FunctionalClustersTestSuite) TestGracefulHandover_NoWriteOnOldActive() {
-+	for _, tc := range []struct {
-+		name      string
-+		transient bool
-+	}{
-+		{name: "StartedWorkflowTask"},
-+		{name: "TransientWorkflowTask", transient: true},
-+	} {
-+		s.Run(tc.name, func() { s.gracefulHandoverNoWriteOnOldActive(tc.transient) })
-+	}
-+}
-+
-+func (s *FunctionalClustersTestSuite) gracefulHandoverNoWriteOnOldActive(transient bool) {
-+	const wftTimeout = 5 * time.Second
-+	ctx, cancel := context.WithTimeout(s.T().Context(), 3*time.Minute)
-+	defer cancel()
-+
-+	ns := s.createGlobalNamespace()
-+	oldActive, newActive := s.clusters[0], s.clusters[1]
-+	oldVersion := s.namespaceFailoverVersion(ctx, 0, ns)
-+
-+	queue := &taskqueuepb.TaskQueue{Name: "handover-stray-" + uuid.NewString(), Kind: enumspb.TASK_QUEUE_KIND_NORMAL}
-+	start, err := oldActive.FrontendClient().StartWorkflowExecution(ctx, &workflowservice.StartWorkflowExecutionRequest{
-+		RequestId:           uuid.NewString(),
-+		Namespace:           ns,
-+		WorkflowId:          queue.Name,
-+		WorkflowType:        &commonpb.WorkflowType{Name: "handover-stray-type"},
-+		TaskQueue:           queue,
-+		WorkflowRunTimeout:  durationpb.New(5 * time.Minute),
-+		WorkflowTaskTimeout: durationpb.New(wftTimeout),
-+		Identity:            "worker",
-+	})
-+	s.NoError(err)
-+	execution := &commonpb.WorkflowExecution{WorkflowId: queue.Name, RunId: start.RunId}
-+
-+	poll := func() *workflowservice.PollWorkflowTaskQueueResponse {
-+		resp, err := oldActive.FrontendClient().PollWorkflowTaskQueue(ctx, &workflowservice.PollWorkflowTaskQueueRequest{
-+			Namespace: ns, TaskQueue: queue, Identity: "worker",
-+		})
-+		s.NoError(err)
-+		s.NotEmpty(resp.GetTaskToken())
-+		return resp
-+	}
-+	task := poll()
-+	if transient {
-+		// Fail once so the next attempt is a transient task, like a continuously failing workflow.
-+		_, err = oldActive.FrontendClient().RespondWorkflowTaskFailed(ctx, &workflowservice.RespondWorkflowTaskFailedRequest{
-+			Namespace: ns, TaskToken: task.TaskToken, Identity: "worker",
-+			Cause: enumspb.WORKFLOW_TASK_FAILED_CAUSE_WORKFLOW_WORKER_UNHANDLED_FAILURE,
-+		})
-+		s.NoError(err)
-+		task = poll()
-+		s.Equal(int32(2), task.GetAttempt())
-+	}
-+	// Hold the task: it stays started on the old active across the handover, as when a worker is
-+	// mid-task or a failing attempt is waiting out its timeout.
-+	preHandoverLastEventID := s.lastEventID(ctx, 0, ns, execution)
-+
-+	s.gracefulHandover(ctx, ns, newActive.ClusterName())
-+
-+	// Do not touch the old active. The worker moves to the new active, which writes at its own version;
-+	// replicating that write is what loads the workflow on the old active (a timer firing would too).
-+	// The new active reschedules the held task once it loads the workflow, at the latest when the task times out.
-+	await.Require(ctx, s.T(), func(t *await.T) {
-+		newTask, err := newActive.FrontendClient().PollWorkflowTaskQueue(t.Context(), &workflowservice.PollWorkflowTaskQueueRequest{
-+			Namespace: ns, TaskQueue: queue, Identity: "worker",
-+		})
-+		require.NoError(t, err)
-+		require.NotEmpty(t, newTask.GetTaskToken())
-+	}, await.Timeout(time.Minute))
-+	newVersion := s.namespaceFailoverVersion(ctx, 1, ns)
-+	await.Require(ctx, s.T(), func(t *await.T) {
-+		resp, err := newActive.FrontendClient().GetWorkflowExecutionHistory(t.Context(), &workflowservice.GetWorkflowExecutionHistoryRequest{
-+			Namespace: ns, Execution: execution,
-+		})
-+		require.NoError(t, err)
-+		events := resp.GetHistory().GetEvents()
-+		last := events[len(events)-1]
-+		require.Greater(t, last.GetEventId(), preHandoverLastEventID)
-+		require.Equal(t, newVersion, last.GetVersion())
-+	}, replicationAwait)
-+
-+	// Let the clusters converge before inspecting both sides.
-+	s.waitForClusterSynced()
-+	for i := range 
+@@ -28,7 +28,7 @@ var (
+ 			Message: injectedBy + "serviceerror.ResourceExhausted",
+ 		},
+ 	)
+-	ErrRuleUnavailable = failpoint.DeclareError(
++	_ = failpoint.DeclareError(
+ 		"persistence.Unavailable",
+ 		serviceerror.NewUnavailable(injectedBy+"serviceerror.Unavailable"),
+ 	)
 ```
 
----
-
-### Incident Patch 2: `6098eee7` (2026-12-14)
-**Commit Message**: Fix Elasticsearch 9 rejecting List pages after the first (#13818)
-
-## What changed?
-`buildPaginationQuery` now filters on the previous page's last sort
-values with the store's `rangeQuery`, which writes `gt` and `lt`,
-instead of `elastic.NewRangeQuery`.
-
-## Why?
-olivere's `elastic.RangeQuery` always writes `from`, `to`,
-`include_lower` and `include_upper`, and Elasticsearch 9 rejects those
-keys. On ES9, every List page after the first fails with:
-
-```
-elastic: Error 400 (Bad Request): [bool] failed to parse field [should] ... root causes: [range] query does not support [from]
-```
-
-This is the error reported in #9959. The query converter already sends
-`rangeQuery` for user queries, so pagination now uses the same form.
-
-## How did you test it?
-- [x] built
-- [x] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
-
-The existing pagination tests now expect `gt`/`lt` bounds. I also ran
-272 List, Count and Get queries over the same 436 workflows against
-Elasticsearch 8.19.25, 9.5.5 and 9.6.0. With this change all three
-return identical results. Without it, the only differences are the List
-pages ES9 rejects. The 
-
-**File**: `common/persistence/visibility/store/elasticsearch/admin_visibility_store_test.go` (modified, +8/-4)
+**File**: `common/persistence/faultinjection/execution_store_gen.go` (modified, +2/-2)
 ```diff
-@@ -133,16 +133,20 @@ func (s *ESVisibilitySuite) TestListExecutions_OrQueryPagination() {
- 					Filter(orQuery).
- 					Should(
- 						elastic.NewBoolQuery().Filter(
--							elastic.NewRangeQuery(sadefs.CloseTime).
--								Lt(closeTime.Format(paginationDatetimeFormat)),
-+							&rangeQuery{
-+								field: sadefs.CloseTime,
-+								upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)},
-+							},
- 						),
- 						elastic.NewBoolQuery().Filter(
- 							elastic.NewTermQuery(
- 								sadefs.CloseTime,
- 								closeTime.Format(paginationDatetimeFormat),
- 							),
--							elastic.NewRangeQuery(sadefs.StartTime).
--								Lt(startTime.Format(paginationDatetimeFormat)),
-+							&rangeQuery{
-+								field: sadefs.StartTime,
-+								upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)},
-+							},
- 						),
- 					),
- 				p.Query,
+@@ -16,14 +16,14 @@ type (
+ 	// faultInjectionExecutionStore implements ExecutionStore interface with fault injection.
+ 	faultInjectionExecutionStore struct {
+ 		_sourcePersistence.ExecutionStore
+-		generator faultGenerator
++		generator *storeFaultInjector
+ 	}
+ )
+ 
+ // newFaultInjectionExecutionStore returns faultInjectionExecutionStore.
+ func newFaultInjectionExecutionStore(
+ 	baseStore _sourcePersistence.ExecutionStore,
+-	generator faultGenerator,
++	generator *storeFaultInjector,
+ ) *faultInjectionExecutionStore {
+ 	return &faultInjectionExecutionStore{
+ 		ExecutionStore: baseStore,
 ```
 
-**File**: `common/persistence/visibility/store/elasticsearch/visibility_store.go` (modified, +3/-2)
+**File**: `common/persistence/faultinjection/failpoints.go` (modified, +19/-12)
 ```diff
-@@ -1414,9 +1414,10 @@ func buildPaginationQuery(
- 				if value == nil {
- 					bq.Filter(elastic.NewExistsQuery(field.name))
- 				} else if field.desc {
--					bq.Filter(elastic.NewRangeQuery(field.name).Lt(value))
-+					// rangeQuery, not elastic.RangeQuery: olivere writes from/to, which Elasticsearch 9 rejects.
-+					bq.Filter(&rangeQuery{field: field.name, upper: &rangeQueryBound{value: value}})
- 				} else {
--					bq.Filter(elastic.NewRangeQuery(field.name).Gt(value))
-+					bq.Filter(&rangeQuery{field: field.name, lower: &rangeQueryBound{value: value}})
+@@ -57,8 +57,8 @@ func FailpointWrapper(store config.DataStoreName, method string) failpoint.Wrapp
+ 
+ // failpointFaultInjector fires the before key of a store method and, when that injects nothing,
+ // leaves the after key to fire once the method returned. It is nil without a registry. Failpoints and the
+-// other injection of the config or of an injector are exclusive: a call panics if failpoints are in
+-// use while otherInjection is true.
++// other injection of the config or of an injector are exclusive: a call panics if a failpoint or rule
++// applies to its store method while otherInjection is true.
+ func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) faultInjector {
+ 	if registry == nil {
+ 		return nil
+@@ -68,14 +68,19 @@ func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) f
+ 		if !registry.Configured() {
+ 			return nil
+ 		}
+-		if otherInjection {
+-			//nolint:forbidigo // using both injections is a programming error
+-			panic("faultinjection: failpoints and the faultInjection config or injector cannot inject faults together; use only one")
+-		}
+ 		wrapper, ok := failpointWrappers[target.Store][target.Method]
+ 		if !ok {
+ 			return nil
+ 		}
++		before, after := wrapper.Before(), wrapper.After()
++		hasBefore := before.HasCandidates(registry)
++		if !hasBefore && !after.HasCandidates(registry) {
++			return nil
++		}
++		if otherInjection {
++			//nolint:forbidigo // using both injections is a programming error
++			panic("faultinjection: failpoints and the faultInjection config or injector cannot inject faults together; use only one")
++		}
+ 		var rs persistence.RequestScope
+ 		if request, ok := target.Request.(persistence.ScopedRequest); ok {
+ 			rs = request.RequestScope()
+@@ -84,15 +89,17 @@ func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) f
+ 		if rs.ShardID != 0 {
+ 			scope = append(scope, failpointscope.ShardID.Is(strconv.FormatInt(int64(rs.ShardID), 10)))
+ 		}
+-		if err := wrapper.Before().FailWith(ctx, registry, target.Request, scope...); err != nil {
+-			return &fault{err: withRequestShardID(err, rs.ShardID)}
++		if hasBefore {
++			if err := before.FailWith(ctx, registry, target.Request, scope...); err != nil {
++				return &fault{err: withRequestShardID(err, rs.ShardID)}
++			}
++		}
++		if !after.HasCandidates(registry) {
++			return nil
+ 		}
+ 		return &fault{after: func(response any, callErr error) error {
+-			if !registry.Configured() {
+-				return nil
+-			}
+ 			result := failpoint.Result[any]{Request: target.Request, Response: response, Err: callErr}
+-			return withRequestShardID(wrapper.After().FailWith(ctx, registry, result, scope...), rs.ShardID)
++			return withRequestShardID(after.FailWith(ctx, registry, result, scope...), rs.ShardID)
+ 		}}
+ 	}
+ }
+```
+
+**File**: `common/persistence/faultinjection/failpoints_test.go` (modified, +7/-6)
+```diff
+@@ -63,18 +63,19 @@ func (s *injectorSuite) queue(registry *failpoint.Registry) (persistence.Queue,
+ 	return queue, baseQueue
+ }
+ 
+-func (s *injectorSuite) TestBeforeHookMatchesRequestNamespace() {
++func (s *injectorSuite) TestBeforeHookMatchesRequestNamespaceAndShard() {
+ 	errInjected := errors.New("injected")
+ 	wrapper := faultinjection.FailpointWrapper(config.ExecutionStoreName, "GetWorkflowExecution")
+-	matching := &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1"}
++	matching := &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1", ShardID: 7}
+ 	for _, tc := range []struct {
+ 		name    string
+ 		request *persistence.GetWorkflowExecutionRequest
+ 		skipped bool
+ 	}{
+-		{name: "matching namespace", request: matching, skipped: true},
+-		{name: "different namespace", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-2"}},
+-		{name: "empty namespace", request: &persistence.GetWorkflowExecutionRequest{}},
++		{name: "matching namespace and shard", request: matching, skipped: true},
++		{name: "different namespace", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-2", ShardID: 7}},
++		{name: "different shard", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1", ShardID: 8}},
++		{name: "empty namespace", request: &persistence.GetWorkflowExecutionRequest{ShardID: 7}},
+ 		{name: "nil request", request: nil},
+ 	} {
+ 		s.Run(tc.name, func(s *injectorSuite) {
+@@ -86,7 +87,7 @@ func (s *injectorSuite) TestBeforeHookMatchesRequestNamespace() {
  				}
- 			} else {
- 				if value == nil {
+ 				return errors.New("unexpected request")
+ 			})
+-			registry.Set(fp, failpointscope.NamespaceID.Matches("ns-1"))
++			registry.Set(fp, failpointscope.NamespaceID.Matches("ns-1").And(failpointscope.ShardID.Matches("7")))
+ 
+ 			store, baseStore := s.executionStore(registry)
+ 			if !tc.skipped {
 ```
 
-**File**: `common/persistence/visibility/store/elasticsearch/visibility_store_read_test.go` (modified, +28/-9)
+**File**: `common/persistence/faultinjection/fault_generator.go` (removed, +0/-9)
 ```diff
-@@ -1492,11 +1492,11 @@ func (s *ESVisibilitySuite) TestProcessPageToken() {
- 	// Pagination clauses appended for a page token at closeTime/startTime.
- 	paginationClauses := []elastic.Query{
- 		elastic.NewBoolQuery().Filter(
--			elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+			&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 		),
- 		elastic.NewBoolQuery().Filter(
- 			elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--			elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+			&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 		),
- 	}
- 	// A query whose top level is a disjunction, e.g. `WorkflowId = "a" OR WorkflowId = "b"`,
-@@ -1705,7 +1705,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			searchAfter:  []any{json.Number(fmt.Sprintf("%d", startTime.UnixNano()))},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 				),
- 			},
- 			err: nil,
-@@ -1725,7 +1725,7 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 				elastic.NewBoolQuery().
- 					MustNot(elastic.NewExistsQuery(sadefs.CloseTime)).
- 					Filter(
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 			},
- 			err: nil,
-@@ -1742,12 +1742,12 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 				),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 			},
- 			err: nil,
-@@ -1766,18 +1766,18 @@ func (s *ESVisibilitySuite) Test_buildPaginationQuery() {
- 			},
- 			res: []elastic.Query{
- 				elastic.NewBoolQuery().Filter(
--					elastic.NewRangeQuery(sadefs.CloseTime).Lt(closeTime.Format(paginationDatetimeFormat)),
-+					&rangeQuery{field: sadefs.CloseTime, upper: &rangeQueryBound{value: closeTime.Format(paginationDatetimeFormat)}},
- 				),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.StartTime).Lt(startTime.Format(paginationDatetimeFormat)),
-+						&rangeQuery{field: sadefs.StartTime, upper: &rangeQueryBound{value: startTime.Format(paginationDatetimeFormat)}},
- 					),
- 				elastic.NewBoolQuery().
- 					Filter(
- 						elastic.NewTermQuery(sadefs.CloseTime, closeTime.Format(paginationDatetimeFormat)),
- 						elastic.NewTermQuery(sadefs.StartTime, startTime.Format(paginationDatetimeFormat)),
--						elastic.NewRangeQuery(sadefs.RunID).Gt("random-run-id"),
-+						&rangeQuery{field: sadefs.RunID, lower: &rangeQueryBound{value: "random-run-id"}},
- 					),
- 			},
- 			err: nil,
-@@ -2309,3 +2309,22 @@ func TestPaginationDatetimeFormat(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestBuildPaginationQueryOmitsFromTo(t *testing.T) {
-+	startTime := time.Now().UTC()
-+	queries, err := buildPaginationQuery(
-+		[]fieldSort{{sadefs.StartTime, true, true}, {sadefs.RunID, false, false}},
-+		[]any{json.Number(fmt.Sprintf("%d", startTime.UnixNano())), "run-id"},
-+		searchattribute.TestEsNameTypeMap(),
-+	)
-+	require.NoError(t, err)
-+	src, err := elastic.NewBoolQuery().Should(queries...).Source()
-+	require.NoError(t, err)
-+	body, err := json.Marshal(src)
-+	require.NoError(t, err)
-+	for _, key := range []string{`"from"`, `"to"`, `"include_lower"`, `"include_upper"`} {
-+		require.NotContains(t, string(body), key)
-+	}
-+	require.Contains(t, string(body), `"lt"`)
-+	require.Contains(t, string(body), `"gt"`)
-+}
+@@ -1,9 +0,0 @@
+-package faultinjection
+-
+-import "context"
+-
+-type (
+-	faultGenerator interface {
+-		generate(ctx context.Context, methodName string, request any) *fault
+-	}
+-)
 ```
 
 ---
 
-### Incident Patch 3: `3d00c14e` (2026-12-14)
-**Commit Message**: Check all prerequisites for Workflow Update callback capability (#13913)
+### Incident Patch 2: `589de96f` (2026-12-16)
+**Commit Message**: Require the registry in the test hooks module (#13850)
 
 ## What changed?
-`DescribeNamespace` advertises `WorkflowUpdateCallbacks` only when
-`history.enableChasm`, `history.enableCHASMCallbacks`, and
-`history.enableUpdateCallbacks` are all enabled for the namespace.
+The `testhooks` module requires the failpoint registry again, instead of
+falling back to a registry of its own when a graph has none.
+
+The history queue factory test provides the registry to its Fx graph
+explicitly.
 
 ## Why?
-The capability currently checks only `history.enableUpdateCallbacks`, so
-it can advertise support when History cannot register Update callbacks.
-Checking all three flags aligns capability reporting with the
-registration prerequisites.
+Under `test_dep`, a graph that builds the module without a registry
+would silently get hooks that never reach the real registry, so a test
+could pass without testing anything. It should fail when the graph is
+built.
 
-## How did you test it?
-- [x] built
-- [ ] run locally and tested manually
-- [x] covered by existing tests
-- [x] added new unit test(s)
-- [ ] added new functional test(s)
+---------
 
-**File**: `service/frontend/namespace_handler.go` (modified, +4/-1)
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+
+**File**: `common/testing/testhooks/module_test_dep.go` (modified, +3/-16)
 ```diff
-@@ -1302,6 +1302,9 @@ func (d *namespaceHandler) createResponse(
- 	replicationConfig *persistencespb.NamespaceReplicationConfig,
- ) (*namespacepb.NamespaceInfo, *namespacepb.NamespaceConfig, *replicationpb.NamespaceReplicationConfig, []*replicationpb.FailoverStatus) {
- 	numConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute := d.config.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute(info.Name)
-+	updateCallbacksEnabled := d.config.EnableChasm(info.Name) &&
-+		d.config.EnableCHASMCallbacks(info.Name) &&
-+		d.config.EnableWorkflowUpdateCallbacks(info.Name)
+@@ -2,22 +2,9 @@
  
- 	// Config settings for standalone Nexus operations.
- 	sanoEnabled := d.config.EnableChasm(info.Name) && d.config.StandaloneNexusOperationsEnabled(info.Name)
-@@ -1332,7 +1335,7 @@ func (d *namespaceHandler) createResponse(
- 			StandaloneNexusOperationNexusHandlerCallbacks: sanoEnabled && slices.Contains(sanoCallbackKinds, callbacks.KindNexusHandler),
- 			WorkerPollCompleteOnShutdown:                  d.config.EnableCancelWorkerPollsOnShutdown(info.Name),
- 			WorkerCommands:                                d.config.WorkerCommandsEnabled(info.Name),
--			WorkflowUpdateCallbacks:                       d.config.EnableWorkflowUpdateCallbacks(info.Name),
-+			WorkflowUpdateCallbacks:                       updateCallbacksEnabled,
- 			PollerAutoscaling:                             true,
- 			PollerAutoscalingAutoEnroll:                   d.config.PollerAutoscalingAutoEnroll(info.Name),
- 			WorkflowTaskCompletionPagination:              d.config.EnableWorkflowTaskCompletionPagination(info.Name),
+ package testhooks
+ 
+-import (
+-	"go.temporal.io/testx/failpoint"
+-	"go.uber.org/fx"
+-)
++import "go.uber.org/fx"
+ 
+-// Module provides the test hooks of the failpoint registry. A graph without a registry gets hooks
+-// of a registry of its own.
++// Module provides the test hooks of the failpoint registry.
+ var Module = fx.Options(
+-	fx.Provide(func(params struct {
+-		fx.In
+-		Registry *failpoint.Registry `optional:"true"`
+-	}) TestHooks {
+-		registry := params.Registry
+-		if registry == nil {
+-			registry = failpoint.NewRegistry()
+-		}
+-		return NewTestHooksOn(registry)
+-	}),
++	fx.Provide(NewTestHooksOn),
+ )
 ```
 
-**File**: `service/frontend/namespace_handler_test.go` (modified, +53/-0)
+**File**: `common/testing/testhooks/module_test_dep_test.go` (modified, +0/-7)
 ```diff
-@@ -37,6 +37,7 @@ import (
- 	"go.temporal.io/server/common/primitives"
- 	"go.temporal.io/server/common/testing/protoassert"
- 	"go.temporal.io/server/common/testing/protorequire"
-+	"go.temporal.io/server/common/testing/testvars"
- 	"go.temporal.io/server/common/wideevents"
+@@ -30,10 +30,3 @@ func TestModuleProvidesTheHooksOfTheRegistry(t *testing.T) {
+ 	testhooks.Call(provided, testhooks.UpdateWithStartInBetweenLockAndStart, scope)
+ 	require.True(t, called)
+ }
+-
+-func TestModuleWithoutARegistryProvidesHooksOfItsOwn(t *testing.T) {
+-	var provided testhooks.TestHooks
+-	app := fx.New(fx.NopLogger, testhooks.Module, fx.Populate(&provided))
+-	require.NoError(t, app.Err())
+-	require.NotNil(t, provided)
+-}
+```
+
+**File**: `service/history/queue_factory_base_test.go` (modified, +2/-0)
+```diff
+@@ -32,6 +32,7 @@ import (
+ 	"go.temporal.io/server/service/history/tasks"
+ 	"go.temporal.io/server/service/history/workflow"
+ 	"go.temporal.io/server/service/history/workflow/cache"
++	"go.temporal.io/testx/failpoint"
+ 	"go.uber.org/fx"
  	"go.uber.org/mock/gomock"
- 	"google.golang.org/protobuf/types/known/durationpb"
-@@ -820,6 +821,58 @@ func (s *namespaceHandlerCommonSuite) TestCapabilitiesAndLimits() {
- 	s.False(resp.NamespaceInfo.Capabilities.StandaloneNexusOperationBatchOperations)
+ )
+@@ -71,6 +72,7 @@ func (c *moduleTestCase) Run(t *testing.T) {
+ 
+ 	app := fx.New(
+ 		dependencies,
++		fx.Provide(failpoint.NewRegistry),
+ 		testhooks.Module,
+ 		QueueModule,
+ 		fx.Invoke(func(params QueueFactoriesLifetimeHookParams, hostMatcher *queues.DLQErrorRuleMatcher) {
+```
+
+**File**: `service/history/shard/context_test.go` (modified, +29/-5)
+```diff
+@@ -23,6 +23,8 @@ import (
+ 	"go.temporal.io/server/common/definition"
+ 	"go.temporal.io/server/common/dynamicconfig"
+ 	"go.temporal.io/server/common/headers"
++	"go.temporal.io/server/common/log"
++	"go.temporal.io/server/common/log/tag"
+ 	"go.temporal.io/server/common/metrics"
+ 	"go.temporal.io/server/common/metrics/metricstest"
+ 	"go.temporal.io/server/common/namespace"
+@@ -32,6 +34,8 @@ import (
+ 	"go.temporal.io/server/service/history/tasks"
+ 	"go.temporal.io/server/service/history/tests"
+ 	"go.uber.org/mock/gomock"
++	"go.uber.org/zap"
++	"go.uber.org/zap/zaptest/observer"
+ 	"google.golang.org/protobuf/types/known/timestamppb"
+ )
+ 
+@@ -542,6 +546,8 @@ func (s *contextSuite) TestDeleteWorkflowExecution_DeleteVisibilityTaskNotificti
  }
  
-+func TestDescribeNamespaceWorkflowUpdateCallbacks(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, tc := range []struct {
-+		name                   string
-+		chasmEnabled           bool
-+		chasmCallbacksEnabled  bool
-+		updateCallbacksEnabled bool
-+		expected               bool
-+	}{
-+		{name: "all disabled"},
-+		{name: "only CHASM enabled", chasmEnabled: true},
-+		{name: "only CHASM callbacks enabled", chasmCallbacksEnabled: true},
-+		{name: "only Update callbacks enabled", updateCallbacksEnabled: true},
-+		{name: "CHASM disabled", chasmCallbacksEnabled: true, updateCallbacksEnabled: true},
-+		{name: "CHASM callbacks disabled", chasmEnabled: true, updateCallbacksEnabled: true},
-+		{name: "Update callbacks disabled", chasmEnabled: true, chasmCallbacksEnabled: true},
-+		{name: "all enabled", chasmEnabled: true, chasmCallbacksEnabled: true, updateCallbacksEnabled: true, expected: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			tv := testvars.New(t)
-+			collection := dc.NewCollection(dc.StaticClient{
-+				dc.EnableChasm.Key():                   tc.chasmEnabled,
-+				dc.EnableCHASMCallbacks.Key():          tc.chasmCallbacksEnabled,
-+				dc.EnableWorkflowUpdateCallbacks.Key(): tc.updateCallbacksEnabled,
-+			}, log.NewNoopLogger())
-+			metadataMgr := persistence.NewMockMetadataManager(gomock.NewController(t))
-+			metadataMgr.EXPECT().GetNamespace(gomock.Any(), &persistence.GetNamespaceRequest{
-+				Name: tv.NamespaceName().String(),
-+			}).Return(&persistence.GetNamespaceResponse{
-+				Namespace: &persistencespb.NamespaceDetail{
-+					Info:              &persistencespb.NamespaceInfo{Name: tv.NamespaceName().String()},
-+					Config:            &persistencespb.NamespaceConfig{},
-+					ReplicationConfig: &persistencespb.NamespaceReplicationConfig{},
-+				},
-+			}, nil)
-+			handler := &namespaceHandler{
-+				metadataMgr: metadataMgr,
-+				config:      NewConfig(collection, 1024),
-+			}
-+
-+			resp, err := handler.DescribeNamespace(t.Context(), &workflowservice.DescribeNamespaceRequest{
-+				Namespace: tv.NamespaceName().String(),
-+			})
-+			require.NoError(t, err)
-+			require.Equal(t, tc.expected, resp.GetNamespaceInfo().GetCapabilities().GetWorkflowUpdateCallbacks())
-+		})
-+	}
-+}
-+
- func (s *namespaceHandlerCommonSuite) TestRegisterNamespace_WithOneCluster() {
- 	const namespace = "namespace-to-register"
- 	clusterName := "cluster1"
-```
-
-**File**: `service/frontend/service.go` (modified, +2/-0)
-```diff
-@@ -228,6 +228,7 @@ type Config struct {
+ func (s *contextSuite) TestAcquireShardOwnershipLostErrorIsNotRetried() {
++	core, logs := observer.New(zap.InfoLevel)
++	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
+ 	s.mockShard.state = contextStateAcquiring
+ 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
+ 		WithMaximumAttempts(5)
+@@ -551,33 +557,51 @@ func (s *contextSuite) TestAcquireShardOwnershipLostErrorIsNotRetried() {
+ 	s.mockShard.acquireShard()
  
- 	EnableUpdateWorkflowExecution                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	EnableUpdateWorkflowExecutionAsyncAccepted                 dynamicconfig.BoolPropertyFnWithNamespaceFilter
-+	EnableCHASMCallbacks                                       dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	EnableWorkflowUpdateCallbacks                              dynamicconfig.BoolPropertyFnWithNamespaceFilter
- 	NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute dynamicconfig.IntPropertyFnWithNamespaceFilter
+ 	s.Equal(contextStateStopping, s.mockShard.state)
++	retryLogs := logs.FilterMessage("Error acquiring shard")
++	s.Equal(1, retryLogs.Len())
++	s.Equal(1, retryLogs.FilterField(tag.IsRetryable(false).Field()).Len())
++	s.Zero(logs.FilterMessage("Acquired shard").Len())
++	s.Equal(1, logs.FilterMessage("Couldn't acquire shard").Len())
+ }
  
-@@ -443,6 +444,7 @@ func NewConfig(
+ func (s *contextSuite) TestAcquireShardNonOwnershipLostErrorIsRetried() {
++	core, logs := observer.New(zap.InfoLevel)
++	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
+ 	s.mockShard.state = contextStateAcquiring
+ 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
+ 		WithMaximumAttempts(5)
+ 	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
+-		Return(fmt.Errorf("temp error")).Times(5)
++		Return(context.DeadlineExceeded).Times(5)
  
- 		EnableUpdateWorkflowExecution:                              dynamicconfig.FrontendEnableUpdateWorkflowExecution.Get(dc),
- 		EnableUpdateWorkflowExecutionAsyncAccepted:                 dynamicconfig.FrontendEnableUpdateWorkflowExecutionAsyncAccepted.Get(dc),
-+		EnableCHASMCallbacks:                                       dynamicconfig.EnableCHASMCallbacks.Get(dc),
- 		EnableWorkflowUpdateCallbacks:                              dynamicconfig.EnableWorkflowUpdateCallbacks.Get(dc),
- 		NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute: dynamicconfig.NumConsecutiveWorkflowTaskProblemsToTriggerSearchAttribute.Get(dc),
+ 	s.mockShard.acquireShard()
  
+ 	s.Equal(contextStateStopping, s.mockShard.state)
++	retryLogs := logs.FilterMessage("Error acquiring shard")
++	s.GreaterOrEqual(retryLogs.Len(), 2)
++	s.Equal(retryLogs.Len(), retryLogs.FilterField(tag.IsRetryable(true).Field()).Len())
++	s.Zero(logs.FilterMessage("Acquired shard").Len())
+ }
+ 
+ func (s *contextSuite) TestAcquireShardEventuallySucceeds() {
++	core, logs := observer.New(zap.InfoLevel)
++	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
+ 	s.mockShard.state = contextStateAcquiring
+ 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
+ 		WithMaximumAttempts(5)
+-	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
+-		Return(fmt.Errorf("temp error")).Times(3)
+-	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
+-		Return(nil).Times(1)
++	gomock.InOrder(
++		s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).Return(context.DeadlineExceeded),
++		s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).Return(nil),
++	)
+ 	s.mockHistoryEngine.EXPECT().NotifyNewTasks(gomock.Any()).MinTimes(1)
+ 
+ 	s.mockShard.acquireShard()
+ 
+ 	s.Equal(contextStateAcquired, s.mockShard.state)
++	retryLogs := logs.FilterMessage("Error acquiring shard")
++	s.Equal(1, retryLogs.Len())
++	s.Equal(1, retryLogs.FilterField(tag.IsRetryable(true).Field()).Len())
++	s.Equal(1, logs.FilterMessage("Acquired shard").Len())
++	s.Zero(logs.FilterMessage("Couldn't acquire shard").Len())
+ }
+ 
+ func (s *contextSuite) TestAcquireShardNoError() {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13926** (2026-12-14): [v1.33.x] Revert "Enable CHASM (V2) schedule creation by default" (#13923) (@davidporter-id-au)
-- **PR #13924** (closed): fix: reset backfill backoff after a batch makes progress (@jialunwa)
-- **PR #13923** (2026-12-14): [v1.33.x] Enable CHASM (V2) schedule creation by default (#13253, #13886) (@davidporter-id-au)
-- **PR #13921** (2026-12-14): [v1.33.x] Change default value of system.visibilityAllowList to false (#13914) (@chanric)
-- **PR #13920** (2026-12-14): 1.34.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13915** (closed): visibility: Break List ties on RunId in the default ES sort (@lmarburger)
+- **PR #14004** (2026-12-17): 1.34.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #14002** (2026-12-17): [v1.33.x] Bump golang.org/x/net to v0.64.0 (@chanric)
+- **PR #14001** (2026-12-17): [v1.33.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
+- **PR #13989** (2026-12-16): Use global namespaces in standby workflow replication tests (@rkannan82)
+- **PR #13985** (2026-12-16): [v1.33.x] Upgrade all Alpine packages in Docker images (@chanric)
+- **PR #13981** (2026-12-16): [cloud 3.169] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
 
 ---
 
@@ -2701,37 +2612,31 @@ registration prerequisites.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Preventing writes after graceful failover for non-buffered events
+## X. Add recurrence, filters, a Panic action and the declared-key catalog to failpoin
 
 **RULE**:
-When implementing operations in `service/history/workflow/mutable_state_impl.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94484641`: Preventing writes after graceful failover for non-buffered events. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2e35018d`: Add recurrence, filters, a Panic action and the declared-key catalog to failpoints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `service/history/workflow/mutable_state_impl.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// 1. active -> passive => fail workflow task & flush buffer using last write version, only if there are buffered events
-	// handle case 1 without buffered events: nothing to flush, so don't write as active after losing active.
-	// The write would land on a branch that loses to the new active, which fails the task itself (case 3).
-	if lastWriteCluster == currentCluster && currentVersionCluster != currentCluster && !ms.HasBufferedEvents() {
-		return false, nil
-	}
-
+		// Deprecated: Use a failpoint, see faultinjection.FailpointWrapper in common/persistence/faultinjection.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// 1. active -> passive => fail workflow task & flush buffer using last write version
+		// Deprecated: Use a failpoint, see faultinjection.FailpointKey in common/persistence/faultinjection.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94484641` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2e35018d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

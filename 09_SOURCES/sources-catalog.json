@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "6ceffa18",
+    "sourceVersion": "721a37b4",
     "license": "MIT",
-    "contentHash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
-    "lastHarvestedAt": "2026-12-16T10:12:45.917Z",
+    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
+    "lastHarvestedAt": "2026-12-17T14:47:18.189Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "c36aac26",
+    "sourceVersion": "fdb3a8b2",
     "license": "MIT",
-    "contentHash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
-    "lastHarvestedAt": "2026-12-16T00:11:41.905Z",
+    "contentHash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
+    "lastHarvestedAt": "2026-12-17T14:47:11.279Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {
@@ -12905,8 +12905,8 @@
     "sourceUrl": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
     "sourceVersion": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
     "license": "Open-Source",
-    "contentHash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
-    "lastHarvestedAt": "2026-12-09T07:24:22.924Z",
+    "contentHash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
+    "lastHarvestedAt": "2026-12-17T14:47:06.847Z",
     "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct"
   },
   "erkamyaman-rust-anything": {

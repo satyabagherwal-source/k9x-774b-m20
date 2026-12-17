@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T14:33:23.066Z",
-  "total_cycles_completed": 18569,
-  "total_learnings_persisted": 18569,
-  "total_rules_promoted": 15809,
+  "last_updated": "2026-12-17T14:47:18.195Z",
+  "total_cycles_completed": 18572,
+  "total_learnings_persisted": 18572,
+  "total_rules_promoted": 15811,
   "history": [
-    {
-      "timestamp": "2026-12-16T20:15:46.926Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:31:38.529Z",
-      "repository": "Edge0/Audio8-TTS-Realistic-Air",
-      "learningId": "learn-huggingface-edge0-audio8-tts-realistic-air",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T20:31:39.728Z",
-      "repository": "beautifulrem/tdl-next",
-      "learningId": "learn-github-beautifulrem-tdl-next",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T20:31:48.280Z",
       "repository": "authzed/spicedb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-17T14:33:23.066Z",
       "repository": "opentofu/opentofu",
       "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:47:06.854Z",
+      "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
+      "learningId": "learn-huggingface-huggingfacetb-smolvlm2-256m-video-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:47:11.285Z",
+      "repository": "oxc-project/oxc",
+      "learningId": "learn-github-oxc-project-oxc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T14:47:18.195Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

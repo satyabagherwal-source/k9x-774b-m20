@@ -19744,3 +19744,6 @@
 | `CYCLE-20261217-SYQC` | `2026-12-17T14:33:16.500Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14608` | Yes (`ca20780a...`) |
 | `CYCLE-20261217-T2JP` | `2026-12-17T14:33:21.445Z` | `react/react-native-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14609` | Yes (`b53729ce...`) |
 | `CYCLE-20261217-T3SF` | `2026-12-17T14:33:23.055Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14610` | Yes (`a87d5eb3...`) |
+| `CYCLE-20261217-ARFD` | `2026-12-17T14:47:06.841Z` | `HuggingFaceTB/SmolVLM2-256M-Video-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md` | Yes (`814e642b...`) |
+| `CYCLE-20261217-AUUH` | `2026-12-17T14:47:11.273Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14611` | Yes (`fa7b06c9...`) |
+| `CYCLE-20261217-B06F` | `2026-12-17T14:47:18.183Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14612` | Yes (`6f1bfb00...`) |

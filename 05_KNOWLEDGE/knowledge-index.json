@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T14:33:31.405Z",
+  "last_updated": "2026-12-17T14:47:26.596Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37278,
+  "total_items": 37283,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217200,8 +217200,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "6ceffa18",
-      "content_hash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
+      "source_version": "721a37b4",
+      "content_hash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -217334,6 +217334,11 @@
           "number": 14388,
           "title": "flag bare channel operations in suite tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14612,
+          "title": "Add recurrence, filters, a Panic action and the declared-key catalog to failpoin",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217341,7 +217346,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T10:12:45.465Z",
+      "verified_at": "2026-12-17T14:47:17.818Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217395,10 +217400,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "6ceffa18",
-      "content_hash": "6511a38c92c1149da45cb557c180bb3b53f85b18bb635c97813d874c788a7655",
+      "source_version": "721a37b4",
+      "content_hash": "c0c4fe29aaf242e0022b2459ef8fd4b9f41c3997b45735dbc50ff82a32e477cf",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T10:12:47.356Z"
+      "persisted_at": "2026-12-17T14:47:19.184Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -217610,9 +217615,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "2735757c13066a8115db78817a7f51ba2564346fdce5122a6c0ed08bcd7aae16",
+      "content_hash": "7b5b4acfe1d20c1c9a479e94e820f66fd1d944d9c5c4c16e767daaec2ffd2253",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T06:48:08.976Z"
+      "persisted_at": "2026-12-17T14:47:26.596Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -242301,8 +242306,8 @@
       "slug": "oxc-project-oxc",
       "platform": "github",
       "source_url": "https://github.com/oxc-project/oxc",
-      "source_version": "c36aac26",
-      "content_hash": "56184339e1ddffdff6f406e0ee6b86ff8ec4541cfb92f1b9a2d6f0cb97fc7ec8",
+      "source_version": "fdb3a8b2",
+      "content_hash": "fa7b06c9eb3baf9c772836a9af3ccc9a187cf54647d8bd35bb6a5387e3661e7e",
       "dossier_path": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
       "promoted_rules": [
@@ -242410,6 +242415,11 @@
           "number": 14259,
           "title": "accept a RegExp from another realm",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14611,
+          "title": "defer own-line comments in a nested conditional's dropped alternate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242417,7 +242427,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T00:11:41.504Z",
+      "verified_at": "2026-12-17T14:47:10.924Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242471,10 +242481,10 @@
       "relative_path": "08_VERIFICATION/oxc-project-oxc-verification-protocol-empirical-defect-shield-for-oxc-project-ox.md",
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project/oxc",
       "repository": "oxc-project/oxc",
-      "source_version": "53649e2b",
-      "content_hash": "aa4486faefd449bb48dc6d579e565af789f559da109034ae65adc77f5949cde0",
+      "source_version": "fdb3a8b2",
+      "content_hash": "f0ec8e601bfd5bb259f30155930f42314e58426ddff702507fc7175f506beec9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T09:47:01.867Z"
+      "persisted_at": "2026-12-17T14:47:12.237Z"
     },
     "learn-github-agent-field-agentfield": {
       "learning_id": "learn-github-agent-field-agentfield",
@@ -242884,9 +242894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for oxc-project-oxc-learnings",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "fc6612d2d36f33757c5664dfe925328522f7b3245aa0eac8f7e3e645f232a437",
+      "content_hash": "ad473b842541e9066cd9b3489d6239a7f0aa340774f460aa4bab818c5968e6b0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T00:11:50.388Z"
+      "persisted_at": "2026-12-17T14:47:24.343Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-3-learnings-core-invariants",
@@ -258809,10 +258819,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "8375b914",
-      "content_hash": "d08bf1cf2ad477e1592924ebed9616d780d77a591dbdf1614188cb204744fb77",
+      "source_version": "721a37b4",
+      "content_hash": "42d9d0ab41743c1c9a093037e32586355d497db4d84a3a6b3549755fe690abdb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:02.464Z"
+      "persisted_at": "2026-12-17T14:47:18.850Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -258860,9 +258870,9 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "7d2b71fe842d92aaa5b12102d6918ecb5722312d34ac0536589148738a95541f",
+      "content_hash": "a32abe3d45883a4583f7b49b16722431bff7936fac3994cc43614aaa2a3022f9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T06:48:08.671Z"
+      "persisted_at": "2026-12-17T14:47:26.319Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -273931,10 +273941,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-oxc-project-oxc-technical-construction-intelligence-oxc-project-oxc-core-invaria.md",
       "title": "Technical Construction Intelligence: oxc-project/oxc Core Invariants",
       "repository": "oxc-project/oxc",
-      "source_version": "c36aac26",
-      "content_hash": "7b35dccc5122521134462ef941e0849ddcd16bd94e79afc43b0fd35298bc1092",
+      "source_version": "fdb3a8b2",
+      "content_hash": "bb84ec6f3ba44c257d7e4602a139129bd02b00556d5b19b1c70c1a55084d5a5a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:11:42.559Z"
+      "persisted_at": "2026-12-17T14:47:11.946Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-learnings-core-invariants",
@@ -273944,9 +273954,9 @@
       "title": "Technical Construction Intelligence: oxc-project-oxc-learnings Core Invariants",
       "repository": "oxc-project-oxc-learnings",
       "source_version": "HEAD",
-      "content_hash": "7535f8ed59bebca028e90fcf0775e2c9dc9d137597e6867c7cc32256f60e1ca6",
+      "content_hash": "2f7c85955ab902edfd2c505de143aa5681fbff7be4368cbdab523b979a7b57ba",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T00:11:50.133Z"
+      "persisted_at": "2026-12-17T14:47:24.067Z"
     },
     "rule-8727": {
       "learning_id": "rule-8727",
@@ -312044,7 +312054,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "bc6460dfa7741f8b4753e0e3ef7d874c8d08bdcdcbe3c35ec523d605e247a35a",
+      "content_hash": "814e642bdf89fc919b5fd2ee43f164947e2b1f1958d9a90f7ce2396416b72af0",
       "dossier_path": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings.md",
       "promoted_rules": [],
@@ -312053,7 +312063,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T07:24:22.491Z",
+      "verified_at": "2026-12-17T14:47:06.484Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312070,9 +312080,9 @@
       "title": "Research & Knowledge Intelligence: HuggingFaceTB/SmolVLM2-256M-Video-Instruct Core Invariants",
       "repository": "HuggingFaceTB/SmolVLM2-256M-Video-Instruct",
       "source_version": "hf-huggingfacetb-smolvlm2-256m-video-instruct",
-      "content_hash": "b7051a81f24af273216a3fcfbda29d03a292d27ca3677b80acdd28b302ad2a5a",
+      "content_hash": "74c968be9e8439489fe9a5c67475537432b74178616c4fc4daf09eb98aec62d8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:24:23.348Z"
+      "persisted_at": "2026-12-17T14:47:07.199Z"
     },
     "rule-9257": {
       "learning_id": "rule-9257",
@@ -312108,9 +312118,9 @@
       "title": "Research & Knowledge Intelligence: hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings Core Invariants",
       "repository": "hf-huggingfacetb-smolvlm2-256m-video-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "35dc2f642f8063f63df5aeeb75d3a0b822fbb2c0f811caa0505200a7f1eca601",
+      "content_hash": "183f92469db050dcbbd3949a06ab67d3ac519c0e9b290e5f01a65ba672c0dab6",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T07:24:42.318Z"
+      "persisted_at": "2026-12-17T14:47:24.988Z"
     },
     "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed": {
       "item_id": "candidate_directive-pods-show-containers-waiting-on-podinitializing-as-starting-not-failed",
@@ -522395,6 +522405,70 @@
       "content_hash": "da7e5f64580e779e0104adaee2a7a00728ba16043dcdd89d1270f892a0f67a7c",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T14:33:23.383Z"
+    },
+    "rule-14611": {
+      "learning_id": "rule-14611",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14611,
+      "title": "defer own-line comments in a nested conditional's dropped alternate",
+      "source_url": "https://github.com/oxc-project/oxc",
+      "source_version": "fdb3a8b2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:47:10.924Z"
+    },
+    "candidate_directive-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate": {
+      "item_id": "candidate_directive-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AV4L-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate.md",
+      "title": "defer own-line comments in a nested conditional's dropped alternate",
+      "repository": "oxc-project/oxc",
+      "source_version": "fdb3a8b2",
+      "content_hash": "b6ee3ac3e5f3121b80a672cc273c1a609a3d65d8ffc6f4edd53414b27971e77d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T14:47:11.638Z"
+    },
+    "rule-14612": {
+      "learning_id": "rule-14612",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14612,
+      "title": "Add recurrence, filters, a Panic action and the declared-key catalog to failpoin",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "721a37b4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T14:47:17.818Z"
+    },
+    "candidate_directive-add-recurrence-filters-a-panic-action-and-the-declared-key-catalog-to-failpoin": {
+      "item_id": "candidate_directive-add-recurrence-filters-a-panic-action-and-the-declared-key-catalog-to-failpoin",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B67K-add-recurrence-filters-a-panic-action-and-the-declared-key-catalog-to-failpoin.md",
+      "title": "Add recurrence, filters, a Panic action and the declared-key catalog to failpoin",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52cf56b6ea1b3170ea53e9bf1861509f43b85558e1ee37a1d842961ee67a5b30",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T14:47:26.001Z"
+    },
+    "candidate_directive-formatter-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate": {
+      "item_id": "candidate_directive-formatter-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B4HO-formatter-defer-own-line-comments-in-a-nested-conditional-s-dropped-alternate.md",
+      "title": "formatter): defer own-line comments in a nested conditional's dropped alternate",
+      "repository": "oxc-project-oxc-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4d44093dddb67617295a8d05f1341e2d65b33c89a5b7021441ab2d010d27d23c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T14:47:23.773Z"
     }
   },
   "ai-builder-brain": {
