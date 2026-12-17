@@ -19711,3 +19711,7 @@
 | `CYCLE-20261217-BZ6Z` | `2026-12-17T11:04:06.635Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14588` | Yes (`437f47a4...`) |
 | `CYCLE-20261217-5YLK` | `2026-12-17T11:27:25.544Z` | `maxwell-model/Maxwell-V1-Flash` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14589, Rule 14590, Rule 14591` | Yes (`b07673c1...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T11:28:06.474Z` | `hf-maxwell-model-maxwell-v1-flash` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-21AA9CC9` [Domain H] | Yes (`4f3258a5...`) |
+| `CYCLE-20261217-QL91` | `2026-12-17T11:43:28.021Z` | `MiniMaxAI/MiniMax-H3-Image-PE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md` | Yes (`a3bc0198...`) |
+| `CYCLE-20261217-QMVP` | `2026-12-17T11:43:30.133Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14592` | Yes (`c0b16e2d...`) |
+| `CYCLE-20261217-QR6C` | `2026-12-17T11:43:35.700Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14593` | Yes (`c66d2764...`) |
+| `CYCLE-20261217-QZ46` | `2026-12-17T11:43:45.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14594` | Yes (`c1d1e7e6...`) |

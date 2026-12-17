@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b42ef6e0",
+    "sourceVersion": "cf258172",
     "license": "Apache-2.0",
-    "contentHash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
-    "lastHarvestedAt": "2026-12-17T07:34:36.570Z",
+    "contentHash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
+    "lastHarvestedAt": "2026-12-17T11:43:45.996Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6783,10 +6783,10 @@
     "repository": "kotest/kotest",
     "platform": "github",
     "sourceUrl": "https://github.com/kotest/kotest",
-    "sourceVersion": "a4489da5",
+    "sourceVersion": "e93e7636",
     "license": "Apache-2.0",
-    "contentHash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
-    "lastHarvestedAt": "2026-12-14T04:00:40.841Z",
+    "contentHash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
+    "lastHarvestedAt": "2026-12-17T11:43:35.707Z",
     "learningId": "learn-github-kotest-kotest"
   },
   "projectcontour-contour": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "110bed7f",
+    "sourceVersion": "53032be0",
     "license": "MIT",
-    "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
-    "lastHarvestedAt": "2026-12-15T22:03:34.142Z",
+    "contentHash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
+    "lastHarvestedAt": "2026-12-17T11:43:30.139Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
@@ -12775,8 +12775,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
     "sourceVersion": "hf-minimaxai-minimax-h3-image-pe",
     "license": "Open-Source",
-    "contentHash": "c7749736563865b0839e95d72e237527f6368dc54a56dba2d4577c7a5ff8514e",
-    "lastHarvestedAt": "2026-12-09T05:29:35.194Z",
+    "contentHash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
+    "lastHarvestedAt": "2026-12-17T11:43:28.028Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe"
   },
   "hf-internlm-sage-s2.1-flash": {

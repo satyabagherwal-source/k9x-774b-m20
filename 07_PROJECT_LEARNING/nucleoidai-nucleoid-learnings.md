@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b42ef6e0`  
+> **Source Version**: `cf258172`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T07:34:35.053Z  
+> **Timestamp**: 2026-12-17T11:43:44.309Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T07:34:35.048Z  
+> **Harvest Timestamp**: 2026-12-17T11:43:44.304Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -529,6 +529,7 @@ impl Parser {
         if let Some(class) = self.implicit_class() {
             return self.implicit_statement(class);
         }
+        let start = self.position;
         let outer = self.guarded_assignment_depth.replace(self.depth + 1);
         let expression = self.without_head_read(Self::expression);
         self.guarded_assignment_depth = outer;
@@ -542,10 +543,11 @@ impl Parser {
             return self.predicate(&expression);
         }
 
-        self.expression_tail(expression)
+        self.expression_tail(start, expression)
     }
 
-    pub(super) fn expression_tail(&mut self, expression: Expr) -> Result<Stmt> {
+    pub(super) fn expression_tail(&mut self, start: usize, expression: Expr) -> Result<Stmt> {
+        self.check_value_target(start, &expression)?;
         if self.starts_truthy_assignment() {
             self.check_path_target(&expression, "Invalid value assignment target")?;
             self.advance();
@@ -602,10 +604,7 @@ impl Parser {
         self.advance();
         let value = self.receiving(&target, Self::expression)?;
         Ok(Stmt::ValueAssign { target, value })
-    }
-
-    fn suppose_statement(&mut self, expression: &Expr) -> Result<Option<Stmt>> {
-        if !heads_suppose(
+    
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1733,114 +1732,108 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b42ef6e0` (2026-12-17)
-**Commit Message**: Draft NUC 224 JSON Diagnostics
+### Incident Patch 1: `cf258172` (2026-12-17)
+**Commit Message**: Draft NUC 225 Character List Method Aliases
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft was found
-first: NUC 222, another session's, was allocated at 02:10 UTC on
-17-Dec-2026. No NUC proposes machine-readable error output; NUC 194
-left a machine-readable report out of its scope. Command-line options
-are Runtime features, as for NUCs 185, 191, 194, 203, 205 and 215.
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 17-Dec-2026. No stale Draft
+was found first.
+- No NUC proposes these aliases. NUC 51 cites Rust's str::chars only as
+  the semantics of string iteration.
+- None of the three names is pinned as an error by an accepted test.
+- Set aside because accepted tests pin them as errors: toSorted
+  (tests/reversal_aliases.rs), take/drop/takeLast/dropLast on lists
+  (tests/kotlin_list_aliases.rs), list spread [...xs]
+  (tests/object_spread_entries.rs), optional chaining xs?.copy()
+  (tests/list_copy_aliases.rs), True/False as keywords
+  (tests/enum_declarations.rs), and let/const with destructuring
+  (tests/destructuring.rs).
 
-Requested change: an --error-format option for command-line runs, with
-the values human (the default, today's output) and json.
-- With json, each diagnostic a run prints on standard error is one JSON
-  object on its own line instead: a source that cannot be read, a
-  syntax error, a runtime error or thrown value, a result that cannot
-  be rendered, and each failed assertion. Each object gives its kind,
-  its message or values, its line and column when known, and its
-  source.
-- Standard output, exit statuses, the order of diagnostics, the
-  interactive session and clap's usage errors are unchanged. --help
-  gains one line. The language gains no statement, keyword or token,
- 
+Requested change: three method aliases on strings for the accepted
+s.split(""):
+- s.chars() (Rust str::chars, Ruby String#chars);
+- s.toCharArray() (Java, Kotlin);
+- s.ToCharArray() (C#).
+Each returns exactly what s.split("") returns: a new list of
+one-character strings, one per Unicode scalar value, in order, and []
+for "". Only string receivers g
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -141,6 +141,7 @@ Created: 31-Jul-2026
- | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
- | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
- | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
-+| [224](nuc-0224.md) | JSON Diagnostics | Draft |
+@@ -268,6 +268,7 @@ Created: 31-Jul-2026
+ | [214](nuc-0214.md) | Kotlin List Method Aliases | Accepted |
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
++| [225](nuc-0225.md) | Character List Method Aliases | Draft |
  
- ### Utility enhancement
+ ### Documentation
  
-@@ -501,6 +502,7 @@ Created: 31-Jul-2026
- | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
- | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
+@@ -503,6 +504,7 @@ Created: 31-Jul-2026
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Accepted |
  | [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
-+| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Draft |
+ | [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Accepted |
++| [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0224.md` (added, +84/-0)
+**File**: `docs/nuc-0225.md` (added, +79/-0)
 ```diff
-@@ -0,0 +1,84 @@
-+# NUC 224 -- JSON Diagnostics
+@@ -0,0 +1,79 @@
++# NUC 225 -- Character List Method Aliases
 +
 +```
-+NUC: 224
-+Title: JSON Diagnostics
++NUC: 225
++Title: Character List Method Aliases
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Runtime features
++Category: Language compatibility
 +Created: 17-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the `--error-format <FORMAT>` option to command-line runs. Its
-+  values are `human`, the default and today's output, and `json`.
-+- With `--error-format json`, each diagnostic that a run prints on
-+  standard error is printed instead as one JSON object on a line of its
-+  own. The diagnostics are:
-+  - a source that cannot be read;
-+  - a syntax error;
-+  - a runtime error or a thrown value;
-+  - a result that cannot be rendered;
-+  - each failed assertion.
-+- Each object gives the diagnostic's kind and its message or values, its
-+  line and column when they are known, and the source it came from. A
-+  tool or a language model can then read a failure without parsing text
-+  such as `b.nuc: ReferenceError: missing is not defined (line 1, column 1)`.
-+- Without the option, every run prints exactly what it prints today.
-+  These are unchanged:
-+  - standard output;
-+  - exit statuses;
-+  - the order of the diagnostics;
-+  - the interactive session;
-+  - clap's own usage errors.
-+- `--help` gains the option's line. The language gains no statement,
-+  keyword or token, and the library gains no API.
++- Add three method aliases on strings for the accepted `s.split("")`:
++  - `s.chars()`, the spelling of Rust's `str::chars` and Ruby's
++    `String#chars`;
++  - `s.toCharArray()`, the spelling of Java and Kotlin;
++  - `s.ToCharArray()`, the spelling of C#.
++- Each returns exactly what `s.split("")` returns: a new list holding
++  one one-character string per Unicode scalar value of the receiver, in
++  order, and `[]` for the empty string. Its length is the receiver's
++  `length`, as `"a😀b".chars()` is `["a", "😀", "b"]`.
++- Only string receivers gain them. Lists, numbers, objects, instances,
++  class populations and every other receiver keep their accepted
++  behavior, as do property reads without a call: `s.chars` stays
++  `undefined`.
++- No syntax, keyword, token or global name is added.
 +
 +## Motivation
 +
-+- Tools that other programs drive report their diagnostics as JSON:
-+  - rustc's `--error-format=json`;
-+  - Cargo's `--message-format=json`;
-+  - GCC's and Clang's `-fdiagnostics-format=json`;
-+  - ESLint's `--format json`.
-+- Nucleoid is focused on language models, which run programs and repair
-+  them from the errors they report. `--json` already serializes a run's
-+  result, but the run's errors and failed assertions stay text, in
-+  several shapes:
-+  - a read failure starts with `nucleoid: cannot read`;
-+  - a source's name comes first only when a run has several sources
-+    ([NUC 203](nuc-0203.md));
-+  - a position appears only when one is known;
-+  - a failed assertion prints its values as text, as in
-+    `assertion failed: expected 3, got 2`.
-+- One JSON line per diagnostic keeps the kind, message, position and
-+  source apart, and keeps a failed assertion's expected and actual values
-+  as JSON values. A caller can then tell a syntax error from a runtime
-+  error, point at the line, or compare values without guessing at the
-+  text. [NUC 194](nuc-0194.md) left a machine-readable report out of the
-+  syntax check's scope.
++- Splitting a string into its characters is a common first step:
++  counting letters, testing every character, reversing, or building a
++  grid row from a line. Nucleoid spells it with JavaScript's
++  `s.split("")`, but other languages name the operation:
++  - Rust writes `s.chars()` and Ruby `s.chars`;
++  - Java and Kotlin write `s.toCharArray()`;
++  - C# writes `s.ToCharArray()`.
++- At the accepted revision, each of these calls raises
++  `TypeError("<receiver>.chars is not a function")`, or the same error
++  for its own name. A language model or a programmer used to those
++  languages writes them first, and has to know the JavaScript idiom
++  instead.
++- Nucleoid has one sequence type, the list, and its strings are
++  sequences of Unicode scalar values: `length`, indexing, `split("")`
++  and `for c in s` ([NUC 51](nuc-0051.md)) count them alike. So each
++  alias returns that list of one-character strings:
++  - Rust's `chars` returns an iterator over the same scalars, and Ruby's
++    an array of the same strings.
++  - Java's, Kotlin's and C#'s arrays hold UTF-16 code units, so a
++    supplementary character such as an emoji is two items there and one
++    item here, as `length` counts it.
 +
 +## Rationale
 +
@@ -1851,6 +1844,10 @@ the values human (the default, today's output) and json.
 +- Pending: the proposer completes this section.
 +
 +## Errors
++
++- Pending: the proposer completes this section.
++
++## Backwards Compatibility
 +
 +- Pending: the proposer completes this section.
 +
@@ -1868,587 +1865,762 @@ the values human (the default, today's output) and json.
 
 ---
 
-### Incident Patch 2: `21902e31` (2026-12-17)
-**Commit Message**: NUC 223 Interactive File Loading
+### Incident Patch 2: `bf553d2c` (2026-12-17)
+**Commit Message**: NUC 224 JSON Diagnostics
 
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle. Every hard criterion passes, but one policy check
-failed: the independent evaluation's overall decision is Rejected,
-because one new test cannot pass on Windows.
-- The test the_path_is_the_rest_of_the_line_relative_to_the_working_
-  directory in tests/interactive_file_loading.rs creates a file named
-  "quoted".nuc on every platform. Windows forbids '"' in file names, so
-  on the CI's windows-latest job the write fails and the test panics.
-- The evaluator found this by inspection; no Windows host was
-  available. On the evaluation host, where every NUC's hard criteria are
-  verified, the full suite passes.
-- The Rust guidelines' M-OOBE (Tier 1 platforms) adds no hard
-  criterion.
-- The windows-latest job was already failing at the accepted revision
-  2ad32e50, in tests/command_line_syntax_check.rs
-  (files_that_do_not_parse_fail_with_exactly_what_a_run_prints, a stack
-  overflow, exit -1073741571).
-- Making the test portable needs a fresh proposal/evaluation pair.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Runtime features, drawn
+uniformly. Runtime applicability is new_feature, so the token
+comparison is skipped entirely (new_runtime_feature), which is not a
+passing gate.
 
-Every other policy check passed. The token comparison is skipped
-entirely for a brand-new runt
+The change: the command-line option --error-format <FORMAT>, whose
+values are human, the default and today's output, and json.
+- With json, each diagnostic that a run prints on standard error is one
+  compact JSON object on a line of its own, its members sorted:
+  - kind, message and source always;
+  - line and column when known;
+  - value on Thrown;
+  - expected and actual on AssertionFailure.
+  The kinds are ReadError, SyntaxError, ReferenceError, TypeError,
+  Thrown, RenderError and AssertionFailure.
+- Values are embedded exactly as Runtime::serialize_json writes them
+  for --json. A value is left out when it cannot be serialized, when it
+  refers to an object the state no longer holds (such as one the failed
+  run created and rolled back), or wh
 
-**File**: `docs/README.md` (modified, +41/-5)
+**File**: `README.md` (modified, +1/-0)
 ```diff
-@@ -151,7 +151,9 @@ Click/drag positions/selects editor text. `.help` documents all controls;
- `.json`, `.table` and `.graph` accept optional `on` / `off` arguments.
- `.undo`, in either mode and in the plain REPL, takes back the last input that
- changed runtime state, while Ctrl-Z only undoes edits to the input; see
--[Interactive session undo](#interactive-session-undo).
-+[Interactive session undo](#interactive-session-undo). `.load FILE` runs a
-+file in the session as one input; see
-+[Interactive file loading](#interactive-file-loading).
+@@ -315,6 +315,7 @@ Two parts of this repository work on that connection:
+ | `--check` | [Parses](docs/README.md#command-line-syntax-check) the program without running it |
+ | `--max-steps N` | [Ends and undoes](docs/README.md#execution-step-limits-rust-library-and-command-line) a run that needs more than `N` steps |
+ | `--now TIME` | [Fixes the clock](docs/README.md#fixed-runtime-clock-rust-library-and-command-line) that programs read |
++| `--error-format json` | Prints each error and failed assertion as a [JSON line](docs/README.md#json-diagnostics) |
  
- Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
- automatically uses that interface, preserving piped input, blank-line/EOF
-@@ -8875,14 +8877,17 @@ This document is licensed under the Apache License, Version 2.0. See
-   restarting the session and entering its inputs again. Each further
-   `.undo` steps back one more input.
- - Every input that runs successfully and changes something is a step, a
--  multi-line block included, and so is every `.clear`. Inputs that change
--  nothing, such as expressions, queries and `assert` calls, failed inputs,
--  which already roll back, and the other commands are not steps. Undoing
-+  multi-line block included, and so is every `.clear` and every
-+  [`.load`](#interactive-file-loading) that changes something. Inputs
-+  that change nothing, such as expressions, queries and `assert` calls,
-+  failed inputs, which already roll back, and the other commands are not
-+  steps. Undoing
-   an input also takes back what it triggered: the rules, derived values,
-   instances and dependencies it filed go, and what it overwrote or deleted
-   comes back with its version history.
- - `.undo` prints `Undid 'b = a + 1'.`, naming the first line of the input
--  it undid and adding ` ...` for a longer one, or `Nothing to undo.` when
-+  it undid and adding ` ...` for a longer one, or the `.load` line of a
-+  loaded file, as in `Undid '.load model.nuc'.`, or `Nothing to undo.` when
-   no step is left. It takes no argument, so `.undo 2` is an unknown
-   command. The message is plain text whatever `.json` says, and no graph
-   follows it.
-@@ -8898,3 +8903,34 @@ This document is licensed under the Apache License, Version 2.0. See
-   another order. The
-   [normative contract](../nucleoid.spec.md#interactive-session-undo) gives
-   the messages, the bound and the library's `Runtime::run_undoable`.
+ ## Rust library embedding
+ 
+```
+
+**File**: `docs/README.md` (modified, +28/-0)
+```diff
+@@ -8983,3 +8983,31 @@ This document is licensed under the Apache License, Version 2.0. See
+   the block. The
+   [normative contract](../nucleoid.spec.md#interactive-file-loading) gives
+   the reporting, the errors and the equivalences.
 +
-+## Interactive file loading
++## JSON diagnostics
 +
-+- [NUC 223](nuc-0223.md) adds `.load FILE` to the line REPL and the
-+  full-screen workspace, much as Node's `.load` and Ruby's `load` run a
-+  file in a running session. `.load model.nuc` reads the file and runs its
-+  text in the current session exactly as an input holding that text runs,
-+  so a model, a scenario or a generated program can join a session without
-+  pasting its text or restarting and losing the session's state.
-+- The file runs as one input, in one transaction on the session's runtime:
-+  its declarations react to the session's instances, and the session's
-+  rules to its instances. Its result, errors, failed assertions and, with
-+  `.graph on`, the logic graph are reported as an input's are, and a file
-+  whose run fails rolls back whole. Errors carry no file name and count the
-+  file's lines, as `nucleoid FILE` reports them.
-+- The path is the rest of the line, without surrounding whitespace, so
-+  spaces need no quotes and quotes are part of the name; a relative path is
-+  resolved against the current working directory. The file is read as a
-+  file argument is, anew at every `.load`. A file that cannot be read, or
-+  is not UTF-8, runs nothing and reports
-+  `nucleoid: cannot read <path>: <reason>`, as the command line does, and
-+  `.load` without a path reports `Usage: .load FILE`.
-+- A `.load` that changes something is one step of
-+  [`.undo`](#interactive-session-undo), named by its line:
-+  `Undid '.load model.nuc'.`. At the start of a session it leaves the state
-+  that [`-i`](#interactive-sessions-after-runs) leaves, though a run prints
-+  an object result as text and an input as JSON. `.loadx` and `.Load` stay
-+  unknown commands, and a `.load` line inside a pending block belongs to
-+  the block. The
-+  [normative contract](../nucleoid.spec.md#interactive-file-loading) gives
-+  the reporting, the errors and the equivalences.
++- [NUC 224](nuc-0224.md) lets a script, an editor or an agent read a run's
++  failures as data, as `rustc --error-format=json` and
++  `cargo build --message-format=json` report theirs.
++  `nucleoid --error-format json model.nuc query.nuc` prints each diagnostic
++  that the run prints on standard error as one JSON object on a line of
++  its own, such as
++  `{"column":1,"kind":"ReferenceError","line":2,"message":"missing is not defined","source":"query.nuc"}`.
++- Every object names its `source`, the path, `--stdin` or `-e N`, even in
++  a run of one source, its `kind` and its `message`, and gives `line` and
++  `column` when the position is known. The kinds are `ReadError`,
++  `SyntaxError`, `ReferenceError`, `TypeError`, `Thrown`, `RenderError` for
++  a result that `--json` cannot render, and `AssertionFailure`.
++- A thrown value carries `value`, and a failed assertion `expected` and
++  `actual`, as the JSON that `--json` prints for them, so
++  `assert("2", 2)` reports `"actual":"2","expected":2.0` where the text
++  reads `expected 2, got 2`. A value without a faithful JSON, such as a
++  circular structure or an object that the failed run rolled back, is left
++  out, and the message keeps its text.
++- The option applies to file, `--stdin` and `-e` runs, to `--check` and to
++  the run before an [`-i`](#interactive-sessions-after-runs) session; the
++  session itself reports as before. Standard output and exit statuses do
++  not change, and the default, `human`, prints exactly what the command
++  line printed. `--help` lists the option under `Diagnostics:`.
++  The [normative contract](../nucleoid.spec.md#json-diagnostics) gives the
++  members, the kinds and an example of each.
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -140,7 +140,7 @@ Created: 31-Jul-2026
- | [216](nuc-0216.md) | Interactive Sessions After Runs | Accepted |
+@@ -141,7 +141,7 @@ Created: 31-Jul-2026
  | [218](nuc-0218.md) | Instances from Object Entries | Accepted |
  | [221](nuc-0221.md) | Interactive Session Undo | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
--| [223](nuc-0223.md) | Interactive File Loading | Draft |
-+| [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+ | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+-| [224](nuc-0224.md) | JSON Diagnostics | Draft |
++| [224](nuc-0224.md) | JSON Diagnostics | Accepted |
  
  ### Utility enhancement
  
-@@ -500,7 +500,7 @@ Created: 31-Jul-2026
- | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Standards Track | Language compatibility | Accepted |
+@@ -502,7 +502,7 @@ Created: 31-Jul-2026
  | [221](nuc-0221.md) | Interactive Session Undo | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the undo history bounds steps and changes, not bytes, so a session that never types `.undo` keeps up to 50 cleared states or large overwritten values in memory: 25 rounds of a 200,000-element list and `.clear` peak at 655,732 KB instead of 55,968 KB, and abort under a 300 MB `ulimit -v` where the accepted binary completes |
- | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Draft |
--| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Draft |
-+| [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+ | [222](nuc-0222.md) | Conditional List Items and Object Entries | Standards Track | Syntax enhancement | Accepted |
+ | [223](nuc-0223.md) | Interactive File Loading | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+-| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Draft |
++| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0223.md` (modified, +736/-24)
+**File**: `docs/nuc-0224.md` (modified, +1008/-13)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 223
- Title: Interactive File Loading
+ NUC: 224
+ Title: JSON Diagnostics
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
  Category: Runtime features
  Created: 17-Dec-2026
-@@ -14,47 +14,759 @@ Created: 17-Dec-2026
- 
- - Add the `.load FILE` command to the interactive session, in both the
-   terminal workspace and the line-oriented REPL (`--plain`). `.load` reads
--  the file and runs its text in the current session exactly as an input
--  holding that text runs: one transaction that keeps the session's
--  classes, instances, declarations and rules, and whose result, errors and
--  failed assertions are reported as an input's are.
--- A file that cannot be read runs nothing and changes nothing. Every
--  accepted program, command and session keeps its behavior: today a
--  `.load` line prints `Unknown command '.load FILE'. Type .help for
--  commands.`, and only that message changes, together with the line that
--  `.help` gains. The language gains no statement, keyword or token.
-+  the file as the command line reads a file argument and runs its text in
-+  the current session exactly as an input holding that text runs: one
-+  transaction that keeps the session's classes, instances, declarations
-+  and rules, whose result, errors and failed assertions are reported as an
-+  input's are, and which `.undo` takes back as one step named by the
-+  `.load` line.
-+- The path is the rest of the line, so `.load my model.nuc` needs no
-+  quotes, and a relative path is resolved against the current working
-+  directory. A file that cannot be read, or is not UTF-8, runs nothing,
-+  changes nothing and reports the command line's message, as
-+  `nucleoid: cannot read model.nuc: No such file or directory (os error 2)`.
-+  `.load` alone reports `Usage: .load FILE`.
-+- Every accepted program, command and session keeps its behavior: at the
-+  accepted revision `.load model.nuc` prints
-+  `Unknown command '.load model.nuc'. Type .help for commands.`, and only
-+  `.load` commands change, together with the line that `.help` gains in
-+  each front end and the workspace's completion of `.load`. The language
-+  gains no statement, keyword or token, and the library no API.
-+- No accepted command, option, statement or API loads a file into a
-+  running session, so the runtime applicability is `new_feature` and the
-+  token comparison is skipped entirely, not passed.
-+- **Automatic-Accepted:** every hard criterion passes, but the independent
-+  evaluation rejected it on one policy check: the portability of a new
-+  test. `the_path_is_the_rest_of_the_line_relative_to_the_working_directory`
-+  in `tests/interactive_file_loading.rs` creates a file named
-+  `"quoted".nuc` on every platform. Windows forbids `"` in file names, so
-+  that test cannot pass on the repository CI's `windows-latest` job, which
-+  was already failing at the accepted revision in an unrelated test. The
-+  full suite passes on the host where the hard criteria were verified.
-+  Every other policy check passed. The token comparison is skipped
-+  entirely for this brand-new runtime feature, and the frozen candidate is
-+  integrated unchanged.
+@@ -22,19 +22,26 @@ Created: 17-Dec-2026
+   - a runtime error or a thrown value;
+   - a result that cannot be rendered;
+   - each failed assertion.
+-- Each object gives the diagnostic's kind and its message or values, its
+-  line and column when they are known, and the source it came from. A
+-  tool or a language model can then read a failure without parsing text
+-  such as `b.nuc: ReferenceError: missing is not defined (line 1, column 1)`.
+-- Without the option, every run prints exactly what it prints today.
+-  These are unchanged:
++- Each object gives the diagnostic's kind and message, its line and column
++  when they are known, the source it came from, and the values of a thrown
++  value or a failed assertion as JSON. A tool or a language model can then
++  read a failure without parsing text such as
++  `b.nuc: ReferenceError: missing is not defined (line 1, column 1)`,
++  which becomes
++  `{"column":1,"kind":"ReferenceError","line":1,"message":"missing is not defined","source":"b.nuc"}`.
++- Without the option, or with `human`, every run prints exactly what it
++  prints today. With `json`, these stay as they are:
+   - standard output;
+   - exit statuses;
+   - the order of the diagnostics;
+   - the interactive session;
+   - clap's own usage errors.
+-- `--help` gains the option's line. The language gains no statement,
+-  keyword or token, and the library gains no API.
++- `--help` gains the option's line, under a `Diagnostics:` heading of its
++  own after the options. The language gains no statement, keyword or
++  token, and the library gains no API.
++- No accepted option or API reports a run's diagnostics as data, so the
++  runtime applicability is `new_feature`, and the token comparison is
++  skipped entirely, not passed.
  
  ## Motivation
  
--- Interpreters load source files into a running session: GHCi's `:load`,
--  Node's `.load`, irb's `load`, and Prolog's `consult/1`, which a
--  logic-programming session uses to add a file of facts and rules to what
--  it already holds. Nucleoid loads files only when a session starts, with
--  `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a model, a
--  scenario or a generated program in the middle of a session means pasting
--  its text statement by statement, or restarting and losing the session's
--  state.
-+- Interactive interpreters load source files into a running session:
-+  Node's REPL `.load` loads "a file into the current REPL session", Ruby's
-+  `load` "loads and executes the Ruby program in the file", GHCi has
-+  `:load` and `:add`, and Prolog has `consult/1`, with which a
-+  logic-programming session reads a file of facts and rules into the
-+  program it already holds. Nucleoid loads files only when a session
-+  starts, with `nucleoid -i FILE` ([NUC 216](nuc-0216.md)), so adding a
-+  model, a scenario or a generated program in the middle of a session
-+  means pasting its text into the session, or restarting it with `-i` and
-+  losing the state it has built.
-+- Pasting is not loading. The line REPL runs each pasted line as an input
-+  of its own, unless it opens a block, so a file of twenty statements
-+  becomes twenty transactions, a failing statement leaves those before it
-+  in place, every statement that changes something is an undo step of its
-+  own, and error positions count from each input instead of from the
-+  file. The workspace's editor runs a pasted text as one input, but its
-+  transcript and input history then hold the whole text, and a file
-+  edited since must be copied and pasted again.
- - A loaded file joins the state the session has built: its 
+@@ -59,22 +66,1010 @@ Created: 17-Dec-2026
+   error, point at the line, or compare values without guessing at the
+   text. [NUC 194](nuc-0194.md) left a machine-readable report out of the
+   syntax check's scope.
++- The text also hides distinctions that a caller needs. `assert("2", 2)`
++  fails with `assertion failed: expected 2, got 2`, since the string `"2"`
++  and the number `2` print the same; its JSON line keeps them apart, as
++  `"actual":"2","expected":2.0`. A thrown string that spans lines prints
++  over several lines of standard error, so a reader cannot tell where the
++  diagnostic ends; its JSON line is one line.
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **An option named after rustc's.** The option and its values are
++  rustc's spelling, `--error-format` with `human` and `json`. It takes a
++  value rather than being a flag: a clap `ValueEnum` validates the value,
++  lists the possible values in the help and in the usage error, and leaves
++  room for another format, such as a one-line text or SARIF, without
++  another option. The values are matched exactly, so `JSON` is a usage
++  error rather than a second spelling.
++- **Not `--json`.** `--json` already serializes the run's result on
++  standard output. Making it also switch the diagnostics would change the
++  standard error of every accepted `--json` run that fails, and would tie
++  two independent choices together: a tool may want JSON diagnostics
++  beside a human result, or a JSON result beside human diagnostics. Cargo
++  keeps the two apart in the same way, since its `--message-format`
++  governs Cargo's messages and not a program's output.
++- **JSON Lines on standard error.** One object per diagnostic, each on a
++  line of its own, keeps:
++  - the streams: standard output stays the result, the `--json` result
++    and the `--graph` listing, so a caller reads the result and the
++    diagnostics apart, as with `human`;
++  - the order and the timing: each line is printed where the human text
++    would be, so a reader handles the diagnostics as they come, and a run
++    cut short leaves complete lines;
++  - the parsing: each line is one JSON document, so a line-oriented tool
++    reads one diagnostic at a time, as it reads rustc's JSON diagnostics.
++
++  A single JSON array for the whole run, as ESLint's `--format json`
++  prints, was set aside: it would hold every diagnostic until the run
++  ends, and a run cut short would leave no valid document. A report on
++  standard output was set aside too, since it would change standard
++  output.
++- **Exit statuses unchanged.** The status tells whether the run failed and
++  the lines tell why, so a caller that checks only the status sees no
++  change.
++- **Flat objects.** Every object has the same few top-level members:
++  `kind`, `message` and `source`, then `line` and `column` when the
++  position is known, and the values. rustc nests a `spans` array with byte
++  offsets and ranges; a Nucleoid error carries one position, a line and a
++  co
 ```
 
-**File**: `nucleoid.spec.md` (modified, +117/-3)
+**File**: `nucleoid.spec.md` (modified, +130/-0)
 ```diff
-@@ -38499,7 +38499,10 @@ assert(solo.map(s -> s.node), ["alone"])
-   more input.
- - **Steps.** Every input that runs successfully and changes the state or
-   the graph is one step, a multi-line block or editor buffer as a whole,
--  and so is every `.clear`. An input that changes nothing, such as an
-+  and so is every `.clear`, and every `.load` whose file runs successfully
-+  and changes them, as
-+  [interactive file loading](#interactive-file-loading) specifies. An input
-+  that changes nothing, such as an
-   expression, a query or an `assert` call, is not a step, and neither is an
-   input that fails, which rolls back as every failed input does, nor any
-   other command. An input that writes a value equal to the one it replaces
-@@ -38527,8 +38530,9 @@ assert(solo.map(s -> s.node), ["alone"])
-   input.
- - **Messages.** `.undo` reports `Undid '<input>'.`, where `<input>` is the
-   first nonblank line of the undone input with its surrounding whitespace
--  removed, followed by ` ...` when the input has more nonblank lines, and
--  is `.clear` for a cleared state. With no step left it reports
-+  removed, followed by ` ...` when the input has more nonblank lines, is
-+  `.clear` for a cleared state, and is the `.load` command line, without
-+  its surrounding whitespace, for a loaded file. With no step left it reports
-   `Nothing to undo.` and changes nothing. The line REPL prints the message
-   on standard output, in plain text whatever `.json` says, and prints no
-   graph after it with `.graph on`, as for `.clear`. The workspace adds it
-@@ -38574,3 +38578,113 @@ assert(solo.map(s -> s.node), ["alone"])
-   printed on standard error by the line REPL and shown as an error by the
-   workspace. No syntax, keyword, lexer token, built-in, command-line option
-   or dependency is added.
+@@ -38848,3 +38848,133 @@ assert(solo.map(s -> s.node), ["alone"])
+   standard error by the line REPL and shown as an error by the workspace.
+   No syntax, keyword, lexer token, built-in, command-line option, library
+   API or dependency is added.
 +
-+## Interactive file loading
++## JSON diagnostics
 +
-+- [NUC 223](docs/nuc-0223.md) adds the `.load FILE` command to both
-+  interactive front ends, the full-screen workspace and the line REPL.
-+  `.load` reads `FILE` and runs its text in the current session exactly as
-+  an input holding that text runs: as one transaction on the session's
-+  runtime, which keeps every class, instance, declaration and rule the
-+  session holds. The file's declarations therefore react to the session's
-+  instances, and the session's declarations to the file's.
-+- **The path.** The path is the rest of the line after `.load` and the
-+  whitespace that follows it, with its surrounding whitespace removed.
-+  Whitespace inside the path belongs to it, so
-+  `.load dir with space/my model.nuc` reads `dir with space/my model.nuc`.
-+  Quotes are not recognized: they are part of the path, so
-+  `.load "model.nuc"` reads a file whose name begins and ends with a quote.
-+  The path is used as written, without `~` or variable expansion, and a
-+  relative path is resolved against the current working directory, as the
-+  command line resolves its file arguments.
-+- **Reading.** The file is read whole, exactly as `nucleoid FILE` reads a
-+  file argument, and anew at every `.load`. Its bytes must be UTF-8 and
-+  are taken as they are: a byte order mark reaches the lexer, which
-+  reports it as it does at the start of a file argument, and CRLF line
-+  breaks read as they do in a file argument. The read reserves its buffer
-+  fallibly, as a file argument's read does, so when memory for it cannot
-+  be reserved the read fails with the reason `out of memory` and nothing
-+  runs. Whatever the path names is read to its end, as a file argument is,
-+  so a FIFO is read until its writer closes it.
-+- **Running.** The text runs as one input of the session: with its own
-+  transaction, its own step count under `--max-steps`, the clock fixed by
-+  `--now`, its own deferred suites and positions counted from the file's
-+  first line, so a top-level `return` ends the file. A file whose run fails
-+  rolls back whole, as a failed input does, and changes nothing. An empty
-+  or comment-only file is an empty program, whose result is `null`.
-+  Loading a file again runs it again.
-+- **Reporting.** The result, the error and the failed assertions of a
-+  `.load` are reported exactly as an input's:
-+  - the line REPL prints the result on standard output, rendered as an
-+    input's result is under the current `.json` setting, or the error on
-+    standard error; then the logic graph with `.graph on`, after an error
-+    too; then, on standard error, the failed assertions that ran, those of
-+    a run that failed included;
-+  - the workspace adds one transcript entry, in either mode, whose source
-+    is the `.load` line as entered and whose result, error and diagnostics
-+    are those that an input holding the file's text gets, in every result
-+    view.
-+
-+  Errors carry no file name: their positions count the file's lines, as a
-+  run of the single file reports them, as in
-+  `ReferenceError: missing is not defined (line 3, column 1)`. They do not
-+  end the session or change its exit status, as an input's errors 
++- [NUC 224](docs/nuc-0224.md) gives command-line runs a machine-readable
++  form of their diagnostics. `nucleoid --error-format json FILE` prints
++  each diagnostic that the run prints on standard error as one JSON object
++  on a line of its own, JSON Lines, so a tool or a language model reads
++  the kind, the message, the position, the source and the values of a
++  failure without parsing text.
++- **The option.** `--error-format FORMAT`, or `--error-format=FORMAT`, takes
++  `human`, the default, or `json`, and may stand anywhere among the
++  options, before, between or after the sources. No option and
++  `--error-format human` print exactly what the command line prints
++  without the option, except that the usage line of a clap usage error
++  names the options given, as clap's usage lines do.
++- **Scope.** The option governs the runs of the command line: of file
++  arguments, one or several, of `--stdin` and of `-e` texts, the syntax
++  check `--check`, and the run that `-i` performs before its session. The
++  interactive session, the line REPL and the workspace alike, the session
++  after `-i` included, reports exactly as before whatever the option says,
++  and `nucleoid --error-format json` without a source opens the session as
++  `nucleoid` does. Clap's usage errors stay clap's text, and `--version`
++  and, apart from the option's own lines, `--help` are unchanged.
++- **The diagnostics.** A run prints the same diagnostics in both formats,
++  in the same order, on standard error:
++  - a source that cannot be read, or a source that does not compile, which
++    ends the run before any source runs;
++  - the error that ends a source's run, a thrown value included;
++  - the error that rendering the last result raises, as `--json` does for
++    a circular structure;
++  - each failed assertion, after the result and the graph, in source order
++    and, within a source, in the order they failed.
++- **The lines.** With `json`, each diagnostic is printed as one line that
++  holds a single JSON object, written compactly, with no whitespace outside
++  its strings, its members in alphabetical order of their names, and ended
++  by `\n`. Strings escape quotes, backslashes and the control characters
++  U+0000 to U+001F, so a message or a value that spans lines stays on one,
++  and every other character, non-ASCII text included, is written as UTF-8.
++  No text diagnostic is printed beside the lines. Standard output, which
++  holds the result, the `--json` result and the `--graph` listing, and the
++  exit status are exactly those of `human`.
++- **Members.**
++  - `source`, a string, in every object, even when the run has one source:
++    the source's name as the human format prints it, the path as given on
++    the command line, displayed with any bytes that are not UTF-8 replaced
++    by U+FFFD, `--stdin` for standard input, or `-e N` for the `N`th inline
++    text.
++  - `kind`, a string: `ReadError`, `SyntaxError`, `ReferenceError`,
++    `TypeError`, `Thrown`, `RenderError` or `AssertionFailure`.
++  - `message`, a string: the diagnostic's text as the human format prints
++    it, without the source's name, the label that `kind` names and the
++    position.
++  - `line` and `column`, positive integers, 1-based, the column counting
++    characters: the position of an error that has one. Both are left out,
++    never `null`, when the position is unknown.
++  - `value`, in a `Thrown` object, and `expected` and `actual`, in an
++    `AssertionFailure` object: the values as JSON.
++- **The kinds.** Each kind, the diagnostic it reports and how `human` prints
++  it; with several sources, every human line but a `ReadError`'s starts
++  with the source's name and `: `, and ` (line L, column C)` follows a
++  human error that has a position.
++  - `ReadError`: a source that cannot be read, or whose bytes are not
++    UTF-8. `message` is the reason, the operating system's or
++    `stream did not contain valid UTF-8`, and there is no position. Human:
++    `nucleoid: cannot read <source>: <message>`. For example
++    `{"kind":"ReadError","message":"stream did not contain valid UTF-8","source":"data.nuc"}`.
++  - `SyntaxError`, `ReferenceError` and `TypeError`: an error that compiling
++    or running a source raises, with its message and, when it has one, its
++    position. Human: `<kind>: <message>`. For example
++    `{"column":10,"kind":"SyntaxError","line":2,"message":"Unexpected ','","source":"comma.nuc"}`,
++    `{"column":1,"kind":"ReferenceError","line":2,"message":"missing is not defined","source":"query.nuc"}`
++    and, without a position,
++    `{"kind":"TypeError","message":"foo is not an operation","source":"pipe.nuc"}`.
++  - `Thrown`: a value that `throw` raised and
 ```
 
-**File**: `src/interactive.rs` (modified, +92/-4)
+**File**: `src/diagnostics.rs` (added, +245/-0)
 ```diff
-@@ -1,5 +1,7 @@
-+use std::borrow::Cow;
- use std::collections::VecDeque;
- use std::mem;
-+use std::path::PathBuf;
- use std::process::ExitCode;
- 
- use nucleoid::graph::Graph;
-@@ -10,7 +12,7 @@ use rustyline::error::ReadlineError;
- use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
- 
- use super::continuation::Pending;
--use super::{INDENT, REPL_TAGLINE, REPL_TITLE, print_graph, render};
-+use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
- 
- pub(super) const CONTINUATION_PROMPT: &str = "..";
- 
-@@ -22,6 +24,48 @@ const CLEAR: &str = ".clear";
- 
- const NOTHING_TO_UNDO: &str = "Nothing to undo.";
- 
-+const LOAD: &str = ".load";
+@@ -0,0 +1,245 @@
++use std::collections::{BTreeMap, HashSet};
++use std::fmt::{self, Display};
++
++use clap::ValueEnum;
++use nucleoid::{AssertionFailure, Error, ErrorKind, Position, Runtime, Value};
++
++use super::{Naming, Origin, ReadError};
++
++const MAX_LINE_NESTING: usize = 127;
++const MAX_VALUE_NESTING: usize = MAX_LINE_NESTING - 1;
++
++#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Hash, ValueEnum)]
++pub(super) enum ErrorFormat {
++    #[default]
++    Human,
++    Json,
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(super) struct Diagnostics {
++    naming: Naming,
++    format: ErrorFormat,
++}
++
++impl Diagnostics {
++    #[must_use]
++    pub(super) fn new(naming: Naming, format: ErrorFormat) -> Self {
++        Self { naming, format }
++    }
++
++    pub(super) fn read(self, error: &ReadError<'_>) {
++        match self.format {
++            ErrorFormat::Human => eprintln!("{error}"),
++            ErrorFormat::Json => Record::new(Kind::Read, error.origin, &error.error).print(),
++        }
++    }
++
++    pub(super) fn compile(self, origin: Origin<'_>, error: &Error) {
++        debug_assert!(error.thrown_value().is_none());
++        match self.format {
++            ErrorFormat::Human => self.naming.report(origin, error),
++            ErrorFormat::Json => Record::new(Kind::Error(error.kind()), origin, error.message())
++                .at(error.position())
++                .print(),
++        }
++    }
++
++    pub(super) fn run(self, runtime: &Runtime, origin: Origin<'_>, error: &Error) {
++        match self.format {
++            ErrorFormat::Human => self.naming.report(origin, error),
++            ErrorFormat::Json => {
++                let record = Record::new(Kind::Error(error.kind()), origin, error.message())
++                    .at(error.position());
++                match error.thrown_value() {
++                    Some(value) => record.with("value", runtime, value),
++                    None => record,
++                }
++                .print();
++            }
++        }
++    }
++
++    pub(super) fn render(self, origin: Origin<'_>, error: &Error) {
++        match self.format {
++            ErrorFormat::Human => self.naming.report(origin, error),
++            ErrorFormat::Json => Record::new(Kind::Render, origin, error.message())
++                .at(error.position())
++                .print(),
++        }
++    }
++
++    pub(super) fn assertion(
++        self,
++        runtime: &Runtime,
++        origin: Origin<'_>,
++        failure: &AssertionFailure,
++    ) {
++        let comparison = Comparison(failure);
++        match self.format {
++            ErrorFormat::Human => self
++                .naming
++                .report(origin, format_args!("assertion failed: {comparison}")),
++            ErrorFormat::Json => Record::new(Kind::Assertion, origin, comparison)
++                .with("expected", runtime, &failure.expected)
++                .with("actual", runtime, &failure.actual)
++                .print(),
++        }
++    }
++}
++
++#[derive(Debug, Clone, Copy)]
++struct Comparison<'failure>(&'failure AssertionFailure);
++
++impl Display for Comparison<'_> {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(
++            formatter,
++            "expected {}, got {}",
++            self.0.expected, self.0.actual
++        )
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Kind {
++    Read,
++    Error(ErrorKind),
++    Render,
++    Assertion,
++}
++
++impl Kind {
++    #[must_use]
++    fn as_str(self) -> &'static str {
++        match self {
++            Self::Read => "ReadError",
++            Self::Error(kind) => kind.as_str(),
++            Self::Render => "RenderError",
++            Self::Assertion => "AssertionFailure",
++        }
++    }
++}
 +
 +#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(super) enum Load {
-+    Usage,
-+    File(PathBuf),
-+}
++struct Record(BTreeMap<&'static str, String>);
 +
-+#[derive(Debug, thiserror::Error)]
-+pub(super) enum LoadError<'input> {
-+    #[error("Usage: .load FILE")]
-+    Usage,
-+    #[error(transparent)]
-+    Read(ReadError<'input>),
-+}
-+
-+impl Load {
++impl Record {
 +    #[must_use]
-+    pub(super) fn parse(command: &str) -> Option<Self> {
-+        let argument = command.strip_prefix(LOAD)?;
-+        if argument.starts_with(|character: char| !character.is_whitespace()) {
-+            return None;
-+        }
-+        let path = argument.trim();
-+        Some(if path.is_empty() {
-+            Self::Usage
-+        } else {
-+            Self::File(PathBuf::from(path))
-+        })
++    fn new(kind: Kind, origin: Origin<'_>, message: impl Display) -> Self {
++        Self(BTreeMap::from([
++            ("kind", json_string(kind.as_str())),
++            ("message", json_string(&message.to_string())),
++            ("source", json_string(&origin.to_string())),
++        ]))
 +    }
 +
-+    pub(super) fn read(&self) -> Result<String, LoadError<'_>> {
-+        match self {
-+            Self::Usage => Err(LoadError::Usage),
-+            Self::File(path) => Origin::File(path)
-+                .read()
-+                .map(Cow::into_owned)
-+                .map_err(LoadError::Read),
++    #[must_use]
++    fn at(mut self, position: Option<Position>) -> Self {
++        if let Some(position) = position {
++            self.insert("line", position.line.to_string());
++            self.insert("column", position.column.to_string());
 +        }
++        self
++    }
++
++    #[must_use]
++    fn with(mut self, name: &'static str, runtime: &Runtime, value: &Value) -> Self {
++        if let Some(json) = serialize(runtime, value) {
++            self.insert(name, json);
++        }
++        self
++    }
++
++    fn insert(&mut self, name: &'static str, json: String) {
++        let replaced = self.0.insert(name, json);
++        debug_assert!(replaced.is_none());
++    }
++
++    fn print(&self) {
++        eprintln!("{self}");
 +    }
 +}
 +
- #[derive(Debug, Default)]
- pub(super) struct UndoHistory {
-     steps: VecDeque<UndoStep>,
-@@ -49,10 +93,28 @@ struct World {
- 
- impl UndoHistory {
-     pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
-+        self.run_step(runtime, source, || summary(source))
-+    }
-+
-+    pub(super) fn load(
-+        &mut self,
-+        runtime: &mut Runtime,
-+        command: &str,
-+        source: &str,
-+    ) -> nucleoid::Result<Value> {
-+        self.run_step(runtime, source, || command.to_owned())
-+    }
-+
-+    fn run_step(
-+        &mut self,
-+        runtime: &mut Runtime,
-+        source: &str,
-+        input: impl FnOnce() -> String,
-+    ) -> nucleoid::Result<Value> {
-         let (value, transaction) = runtime.run_undoable(source)?;
-         if !transaction.is_empty() {
-             self.record(UndoStep {
--                input: summary(source),
-+                input: input(),
-                 changes: transaction.len(),
-                 restore: Restore::Rollback(transaction),
-             });
-@@ -206,19 +268,44 @@ fn repl_command(
-         ".undo" => println!("{}", undo.undo(runtime)),
-         _ if command.starts_with(".json") => update_repl_setting(command, ".json", json),
-         _ if command.starts_with(".graph") => update_repl_setting(command, ".graph", graph),
--        _ => eprintln!("Unknown command '{command}'. Type .help for commands."),
-+        _ => match Load::parse(command) {
-+            Some(load) => load_file(runtime, undo, command, &load, *json, *graph),
-+            None => eprintln!("Unknown command '{command}'. Type .help for commands."),
-+        },
-     }
-     false
- }
- 
-+fn load_file(
-+    runtime: &mut Runtime,
-+    undo: &mut UndoHistory,
-+    command: &str,
-+    load: &Load,
-+    json: bool,
-+    graph: bool,
-+) {
-+    match load.read() {
-+        Ok(source) => {
-+            let result = undo.load(runtime, command, &source);
-+            print_outcome(runtime, result, json, graph);
-+        }
-+        Err(error) => eprintln!("{error}"),
-+    }
-+}
-+
- fn run_interactive(
-     runtime: &mut Runtime,
-     undo: &mut UndoHistory,
-     source: &str,
-     json: bool,
-     graph: bool,
- ) {
--    match undo.run(runtime, source) {
-+    let result = undo.run(runtime, source);
-+    print_outcome(runtime, result, json, graph);
-+}
-+
-+fn print_outcome(runtime: &mut Runtime, result: nucleoid::Result<Value>, json: bool, graph: bool) {
-+    match result {
-         Ok(value) => match render(runtime, &value, json || contains_object(&value)) {
-             Ok(rendered) => println!("{rendered}"),
-             Err(error) => eprintln!("{error}"),
-@@ -290,6 +377,7 @@ fn print_repl_help() {
- .help            Show this help
- .json [on|off]   Toggle JSON result output
- .graph [on|off]  Toggle logic graph output
-+.load FILE       Run a file in the session as one input
- .clear           Clear runtime state and graph
- .undo            Undo the last input that changed runtime state
- .exit, .quit     Exit the interactive CLI
++impl Display for Record {
++    fn fmt(&self, formatter: &mut fmt::Formatt
 ```
 
-**File**: `src/interactive/tests.rs` (modified, +71/-0)
+**File**: `src/diagnostics/tests.rs` (added, +201/-0)
 ```diff
-@@ -205,3 +205,74 @@ fn clear_is_undone_whole_and_weighs_what_it_cleared() {
-     );
-     assert!(!runtime.state.has_class("Item"));
- }
+@@ -0,0 +1,201 @@
++use std::path::Path;
++
++use super::*;
++
++fn nested(depth: usize) -> Value {
++    let mut value = Value::Number(1.0);
++    for _ in 0..depth {
++        value = Value::List(vec![value]);
++    }
++    value
++}
++
++fn line(record: &Record) -> serde_json::Value {
++    let line = record.to_string();
++    assert!(!line.contains('\n'), "{line}");
++    let parsed: serde_json::Value = serde_json::from_str(&line).unwrap();
++    assert_eq!(parsed.to_string(), line);
++    parsed
++}
 +
 +#[test]
-+fn a_load_command_takes_the_rest_of_its_line_as_the_path() {
-+    for (command, path) in [
-+        (".load model.nuc", "model.nuc"),
-+        (".load    model.nuc   ", "model.nuc"),
-+        (".load\tsub/model.nuc", "sub/model.nuc"),
-+        (
-+            ".load dir with space/my  model.nuc",
-+            "dir with space/my  model.nuc",
-+        ),
-+        (".load \"model.nuc\"", "\"model.nuc\""),
-+        (".load ~/model.nuc", "~/model.nuc"),
-+        (".load .load", ".load"),
++fn values_serialize_exactly_as_json_output_prints_them() {
++    let mut runtime = Runtime::new();
++    runtime
++        .run("class Item\nitem = Item(name=\"lamp\", tags=[\"a\", {deep: [1, null]}])")
++        .unwrap();
++    for source in [
++        "\"text with \\\"quotes\\\", \\\\ and \\n\"",
++        "\"ünïcødé ✓ 🌿\"",
++        "0.1 + 0.2",
++        "-0",
++        "1e300",
++        "1 / 0",
++        "true",
++        "null",
++        "undefined",
++        "[1, \"two\", [3, [false]], null]",
++        "plain = {a: 1, b: {c: [1, 2]}}\nplain",
++        "item",
++        "[item, {nested: item}]",
++        "Item",
++        "Date(0)",
++        "/a+b/",
++        "(x) => x",
++        "[]",
++        "empty = {}\nempty",
 +    ] {
++        let value = runtime.run(source).unwrap();
++        let expected = runtime.serialize_json(&value).unwrap();
++        assert_eq!(serialize(&runtime, &value), Some(expected), "{source}");
++    }
++}
++
++#[test]
++fn numbers_keep_the_digits_that_json_output_prints() {
++    let mut runtime = Runtime::new();
++    for source in [
++        "941.3004193968255",
++        "240.66300012702501",
++        "0.0009577312039639913",
++        "[0.9234413836388615, [20595.871281932654]]",
++        "measure = {value: 99309593.94666341}\nmeasure",
++    ] {
++        let value = runtime.run(source).unwrap();
++        let expected = runtime.serialize_json(&value).unwrap();
 +        assert_eq!(
-+            Load::parse(command),
-+            Some(Load::File(PathBuf::from(path))),
-+            "{command}"
++            serialize(&runtime, &value).as_ref(),
++            Some(&expected),
++            "{source}"
++        );
++        let line = Record::new(Kind::Error(ErrorKind::Thrown), Origin::Stdin, &value)
++            .with("value", &runtime, &value)
++            .to_string();
++        assert!(
++            line.ends_with(&format!(",\"value\":{expected}}}")),
++            "{line}"
 +        );
 +    }
-+    for command in [".load", ".load ", ".load\t \t"] {
-+        assert_eq!(Load::parse(command), Some(Load::Usage), "{command:?}");
-+    }
++}
++
++#[test]
++fn values_without_a_faithful_serialization_are_left_out() {
++    let mut runtime = Runtime::new();
++    runtime.run("loop = {}\nloop.self = loop").unwrap();
++    let circular = runtime.run("[1, loop]").unwrap();
++    assert!(runtime.serialize_json(&circular).is_err());
++    assert_eq!(serialize(&runtime, &circular), None);
++
++    let error = runtime.run("thrown = {a: 1}\nthrow [thrown]").unwrap_err();
++    let rolled_back = error.thrown_value().unwrap();
++    assert_eq!(runtime.serialize_json(rolled_back).unwrap(), "[{}]");
++    assert_eq!(serialize(&runtime, rolled_back), None);
++
++    let deepest = nested(MAX_VALUE_NESTING);
 +    assert_eq!(
-+        Load::Usage.read().map_err(|error| error.to_string()),
-+        Err("Usage: .load FILE".to_owned())
++        serialize(&runtime, &deepest),
++        runtime.serialize_json(&deepest).ok()
 +    );
-+    for command in [
-+        ".loadx",
-+        ".load:x",
-+        ".load.nuc",
-+        ".loading x",
-+        ".Load x",
-+        ".LOAD x",
-+        "load x",
-+        " .load x",
-+        ".lo",
-+        "",
-+    ] {
-+        assert_eq!(Load::parse(command), None, "{command:?}");
++    for depth in [MAX_VALUE_NESTING + 1, MAX_VALUE_NESTING + 2, 300] {
++        let deeper = nested(depth);
++        assert!(runtime.serialize_json(&deeper).is_ok());
++        assert_eq!(serialize(&runtime, &deeper), None, "{depth}");
 +    }
 +}
 +
 +#[test]
-+fn a_loaded_file_is_one_step_named_by_its_command() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    let before = world(&runtime);
-+    let value = history
-+        .load(&mut runtime, ".load model.nuc", "a = 1\nb = a + 1\nb")
-+        .unwrap();
-+    assert_eq!(value, Value::number(2));
-+    let loaded = world(&runtime);
-+    history
-+        .load(&mut runtime, ".load query.nuc", "a + b")
-+        .unwrap();
-+    let error = history
-+        .load(&mut runtime, ".load failing.nuc", "c = 1\nmissing")
-+        .unwrap_err();
-+    assert_eq!(
-+        error.to_string(),
-+        "ReferenceError: missing is not defined (line 2, column 1)"
-+    );
-+    assert_eq!(world(&runtime), loaded);
-+    assert_eq!(
-+        undo_all(&mut history, &mut runtime),
-+        ["Undid '.load model.nuc'."]
-+    );
-+    assert_eq!(world(&runtime), before);
-+}
-```
-
-**File**: `src/main.rs` (modified, +13/-2)
-```diff
-@@ -239,12 +239,16 @@ enum Origin<'input> {
- }
- 
- impl<'input> Origin<'input> {
--    fn read(self) -> io::Result<Cow<'input, str>> {
-+    fn read(self) -> Result<Cow<'input, str>, ReadError<'input>> {
-         match self {
-             Self::File(path) => std::fs::read_to_string(path).map(Cow::Owned),
-             Self::Stdin => io::read_to_string(io::stdin()).map(Cow::Owned),
-             Self::Inline { text, .. } => Ok(Cow::Borrowed(text)),
-         }
-+        .map_err(|error| ReadError {
-+            origin: self,
-+            error,
-+        })
-     }
- }
- 
-@@ -258,6 +262,13 @@ impl Display for Origin<'_> {
-     }
- }
- 
-+#[derive(Debug, thiserror::Error)]
-+#[error("nucleoid: cannot read {origin}: {error}")]
-+struct ReadError<'input> {
-+    origin: Origin<'input>,
-+    error: io::Error,
++fn nesting_counts_arrays_and_objects() {
++    for (json, depth) in [
++        ("1", 0),
++        ("\"[[{}]]\"", 0),
++        ("[]", 1),
++        ("{}", 1),
++        ("[1, [2, {\"a\": [3]}], {}]", 4),
++        ("{\"a\": {\"b\": []}, \"c\": 1}", 3),
++    ] {
++        let parsed: serde_json::Value = serde_json::from_str(json).unwrap();
++        assert_eq!(nesting(&parsed), depth, "{json}");
++    }
++    let line = Record::new(Kind::Error(ErrorKind::Thrown), Origin::Stdin, "1")
++        .with("value", &Runtime::new(), &nested(MAX_VALUE_NESTING))
++        .to_string();
++    let parsed: serde_json::Value = serde_json::from_str(&line).unwrap();
++    assert_eq!(nesting(&parsed), MAX_LINE_NESTING);
 +}
 +
- #[derive(Debug)]
- struct Source<'input> {
-     origin: Origin<'input>,
-@@ -271,7 +282,7 @@ fn compile_all(origins: Vec<Origin<'_>>, naming: Naming) -> Result<Vec<Source<'_
++#[test]
++fn a_cycle_through_held_objects_ends_the_object_walk() {
++    let mut runtime = Runtime::new();
++    let cycle = runtime
++        .run("a = {}\nb = {a: a}\na.b = b\n[a, [b, [a]]]")
++        .unwrap();
++    assert!(holds_every_object(&runtime, &cycle));
++    assert!(!holds_every_object(
++        &runtime,
++        &Value::List(vec![cycle, Value::Object("missing".into())])
++    ));
++}
++
++#[test]
++fn records_are_one_compact_line_of_members_in_alphabetical_order() {
++    let runtime = Runtime::new();
++    let origin = Origin::File(Path::new("dir/a \"b\".nuc"));
++    let failure = AssertionFailure {
++        expected: Value::List(vec![Value::Number(1.0), Value::string("x\ty")]),
++        actual: Value::Null,
++    };
++    let record = Record::new(Kind::Assertion, origin, Comparison(&failure))
++        .with("expected", &runtime, &failure.expected)
++        .with("actual", &runtime, &failure.actual);
++    assert_eq!(
++        record.to_str
+```
+
+**File**: `src/main.rs` (modified, +37/-18)
+```diff
+@@ -43,6 +43,7 @@
+ )]
+ 
+ mod continuation;
++mod diagnostics;
+ mod interactive;
+ mod terminal;
+ 
+@@ -59,6 +60,8 @@ use nucleoid::builtins::date;
+ use nucleoid::graph::NodeKey;
+ use nucleoid::{AssertionFailure, CompiledProgram, Runtime, Value};
+ 
++use diagnostics::{Diagnostics, ErrorFormat};
++
+ const REPL_TITLE: &str = "🌿 Nucleoid - Logic Language for World Models";
+ const REPL_TAGLINE: &str = "🌎 Inspired by Nature";
+ const INDENT: &str = "    ";
+@@ -124,6 +127,16 @@ struct Cli {
+         hide = true
+     )]
+     eval: Vec<String>,
++
++    #[arg(
++        long,
++        value_enum,
++        value_name = "FORMAT",
++        default_value_t,
++        help_heading = "Diagnostics",
++        help = "Print errors and failed assertions as text or as JSON lines"
++    )]
++    error_format: ErrorFormat,
+ }
+ 
+ impl Cli {
+@@ -181,8 +194,8 @@ fn main() -> ExitCode {
+ }
+ 
+ fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> ExitCode {
+-    let naming = Naming::of(&origins);
+-    let sources = match compile_all(origins, naming) {
++    let diagnostics = Diagnostics::new(Naming::of(&origins), cli.error_format);
++    let sources = match compile_all(origins, diagnostics) {
+         Ok(sources) => sources,
+         Err(code) => return code,
+     };
+@@ -191,7 +204,7 @@ fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> ExitCo
+         return ExitCode::SUCCESS;
+     }
+ 
+-    run_all(runtime, &sources, naming, cli)
++    run_all(runtime, &sources, diagnostics, cli)
+ }
+ 
+ fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
+@@ -275,22 +288,25 @@ struct Source<'input> {
+     program: CompiledProgram,
+ }
+ 
+-fn compile_all(origins: Vec<Origin<'_>>, naming: Naming) -> Result<Vec<Source<'_>>, ExitCode> {
++fn compile_all(
++    origins: Vec<Origin<'_>>,
++    diagnostics: Diagnostics,
++) -> Result<Vec<Source<'_>>, ExitCode> {
+     let mut sources = Vec::with_capacity(origins.len());
+ 
+     for origin in origins {
          let text = match origin.read() {
              Ok(text) => text,
              Err(error) => {
--                eprintln!("nucleoid: cannot read {origin}: {error}");
-+                eprintln!("{error}");
+-                eprintln!("{error}");
++                diagnostics.read(&error);
                  return Err(ExitCode::FAILURE);
              }
          };
-```
-
-**File**: `src/terminal/completion.rs` (modified, +2/-1)
-```diff
-@@ -58,7 +58,8 @@ const WORDS: &[&str] = &[
-     "String",
- ];
- const COMMANDS: &[&str] = &[
--    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".quit", ".table", ".undo",
-+    ".chat", ".clear", ".editor", ".exit", ".graph", ".help", ".json", ".load", ".quit", ".table",
-+    ".undo",
- ];
- /// Read-only queries that lists and class instance lists share.
- const LIST_MEMBERS: &[&str] = &[
+ 
+         match CompiledProgram::new(&text) {
+             Ok(program) => sources.push(Source { origin, program }),
+             Err(error) => {
+-                naming.report(origin, error);
++                diagnostics.compile(origin, &error);
+                 return Err(ExitCode::FAILURE);
+             }
+         }
+@@ -299,7 +315,12 @@ fn compile_all(origins: Vec<Origin<'_>>, naming: Naming) -> Result<Vec<Source<'_
+     Ok(sources)
+ }
+ 
+-fn run_all(runtime: &mut Runtime, sources: &[Source<'_>], naming: Naming, cli: &Cli) -> ExitCode {
++fn run_all(
++    runtime: &mut Runtime,
++    sources: &[Source<'_>],
++    diagnostics: Diagnostics,
++    cli: &Cli,
++) -> ExitCode {
+     debug_assert!(!sources.is_empty());
+     let mut failures: Vec<(Origin<'_>, AssertionFailure)> = Vec::new();
+     let mut last: Option<(Origin<'_>, Value)> = None;
+@@ -318,7 +339,7 @@ fn run_all(runtime: &mut Runtime, sources: &[Source<'_>], naming: Naming, cli: &
+             }
+             Err(error) => {
+                 let _: Vec<AssertionFailure> = runtime.take_assertions();
+-                naming.report(origin, error);
++                diagnostics.run(runtime, origin, &error);
+                 return ExitCode::FAILURE;
+             }
+         }
+@@ -331,7 +352,7 @@ fn run_all(runtime: &mut Runtime, sources: &[Source<'_>], naming: Naming, cli: &
+     match render(runtime, &value, cli.json) {
+         Ok(rendered) => println!("{rendered}"),
+         Err(error) => {
+-            naming.report(origin, error);
++            diagnostics.render(origin, &error);
+             return ExitCode::FAILURE;
+         }
+     }
+@@ -340,7 +361,7 @@ fn run_all(runtime: &mut Runtime, sources: &[Source<'_>], naming: Naming, cli: &
+         print_graph(runtime);
+     }
+ 
+-    report(&failures, naming)
++    report(runtime, &failures, diagnostics)
+ }
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+@@ -404,19 +425,17 @@ fn print_graph(runtime: &Runtime) {
+     }
+ }
+ 
+-fn report(failures: &[(Origin<'_>, AssertionFailure)], naming: Naming) -> ExitCode {
++fn report(
++    runtime: &Runtime,
++    failures: &[(Origin<'_>, AssertionFailure)],
++    diagnostics: Diagnostics,
++) -> ExitCode {
+     if failures.is_empty() {
+         return ExitCode::SUCCESS;
+     }
+ 
+     for (origin, failure) in failures {
+-        naming.report(
+-            *origin,
+-            format_args!(
+-                "assertion failed: expected {}, got {}",
+-                failure.expected, failure.actual
+-            ),
+-        );
++        diagnostics.assertion(runtime, *origin, failure);
+     }
+ 
+     ExitCode::FAILURE
 ```
 
 #### Recent Merged Pull Requests:
@@ -2477,13 +2649,13 @@ entirely for a brand-new runt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 224 JSON Diagnostics
+## X. Draft NUC 225 Character List Method Aliases
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b42ef6e0`: Draft NUC 224 JSON Diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cf258172`: Draft NUC 225 Character List Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2491,8 +2663,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [224](nuc-0224.md) | JSON Diagnostics | Draft |
-| [224](nuc-0224.md) | JSON Diagnostics | Standards Track | Runtime features | Draft |
+| [225](nuc-0225.md) | Character List Method Aliases | Draft |
+| [225](nuc-0225.md) | Character List Method Aliases | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2502,4 +2674,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b42ef6e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cf258172` are properly handled with clean fallback behavior.

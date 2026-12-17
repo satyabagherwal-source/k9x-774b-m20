@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T11:27:25.561Z",
+  "last_updated": "2026-12-17T11:43:46.005Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
-      "verified_at": "2026-12-17T07:34:36.578Z",
+      "content_hash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
+      "verified_at": "2026-12-17T11:43:46.005Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T07:34:36.578Z"
+      "last_updated": "2026-12-17T11:43:46.005Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -10236,14 +10236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kotest-kotest",
-      "content_hash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
-      "verified_at": "2026-12-14T04:00:40.857Z",
+      "content_hash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
+      "verified_at": "2026-12-17T11:43:35.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T04:00:40.857Z"
+      "last_updated": "2026-12-17T11:43:35.716Z"
     },
     "projectcontour/contour": {
       "repository": "projectcontour/contour",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
-      "verified_at": "2026-12-15T22:03:34.153Z",
+      "content_hash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
+      "verified_at": "2026-12-17T11:43:30.147Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T22:03:34.153Z"
+      "last_updated": "2026-12-17T11:43:30.147Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -19251,14 +19251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-      "content_hash": "c7749736563865b0839e95d72e237527f6368dc54a56dba2d4577c7a5ff8514e",
-      "verified_at": "2026-12-09T05:29:35.203Z",
+      "content_hash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
+      "verified_at": "2026-12-17T11:43:28.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T05:29:35.203Z"
+      "last_updated": "2026-12-17T11:43:28.045Z"
     },
     "internlm/Sage-S2.1-Flash": {
       "repository": "internlm/Sage-S2.1-Flash",

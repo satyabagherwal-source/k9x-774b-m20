@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T11:28:14.552Z",
+  "last_updated": "2026-12-17T11:43:53.922Z",
   "directives": [
     {
       "id": "CD-001",
@@ -160081,6 +160081,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F110BD-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-R2PT",
+      "directive_title": "Let Markdown take layout sizes, list markers, copy labels and block renderers",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R2PT-let-markdown-take-layout-sizes-list-markers-copy-labels-and-block-renderers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-R58I",
+      "directive_title": "Accept only the RFC 4122 variant in shouldBeUUID",
+      "source_repo": "kotest-kotest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-R58I-accept-only-the-rfc-4122-variant-in-shouldbeuuid.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-QZEA",
+      "directive_title": "Draft NUC 225 Character List Method Aliases",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "cf258172",
+      "staged_file": "11_INBOX/candidate-directives/CD-QZEA-draft-nuc-225-character-list-method-aliases.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-D3940C",
+      "directive_title": "Accept only the RFC 4122 variant in shouldBeUUID",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kotest-kotest",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D3940C-accept-only-the-rfc-4122-variant-in-shou.md",
       "staged_date": "2026-12-17"
     }
   ]

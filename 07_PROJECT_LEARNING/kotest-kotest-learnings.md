@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source**: github ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
-> **Source Version**: `a4489da5`  
+> **Source Version**: `e93e7636`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T04:00:38.876Z  
+> **Timestamp**: 2026-12-17T11:43:34.034Z  
 > **Learning ID**: `learn-github-kotest-kotest`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kotest-kotest-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kotest/kotest](https://github.com/kotest/kotest))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:00:38.870Z  
+> **Harvest Timestamp**: 2026-12-17T11:43:34.029Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Powerful, elegant and flexible test framework for Kotlin with assertions, property testing and data driven tests.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4797 stars
+- **Stars / Engagement**: 4796 stars
 
 ---
 
@@ -677,14 +677,11 @@ export default Home;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6355** (2026-12-13): **Print the elements in Sequence.shouldContainInOrder failure messages**
-  *Symptoms*: The failure message of `Sequence.shouldContainInOrder` puts the sequence itself into the string, and a `Sequence` has no readable `toString()`. It also wraps the expected list, already printed with brackets, in a second pair:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@6dfa915a] did not contain the elements [[2, 3, 4, 5]] in order, could not match element 4 at index 2  sequenceOf("a", "b").shouldContainInOrder("c") // [kotlin.collections.ArraysKt___ArraysKt$asSequence$$inlined$Sequence$1@12e0f1cb] did not contain the elements [[c]] in order, could not match element c at index 0 ```  `shouldNotContainInOrder` has the same problem. The matcher for collections prints both sides with `print()`, so the user sees `[1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, ...`.  ## Changes  `containsInOrder` for sequences now keeps the elements it reads and prints them, together with the expected elements and the unmatched element, with `print()` as the matcher for collections does. It does not iterate the sequence again for the message, so a sequence that can be iterated only once is described too. When the subsequence matched before the end of the sequence, the elements that were not read are shown as `...`:  ```kotlin sequenceOf(1, 2, 3).shouldContainInOrder(sequenceOf(2, 3, 4, 5)) // [1, 2, 3] did not contain the elements [2, 3, 4, 5] in order, could not match element 4 
-  **Post-Mortem & Fix Analysis**:
-  > Thanks, good point, it now has a limit (10f802b7d).  I used `kotest.assertions.collection.print.size` rather than `kotest.assertions.output.max`. In the code, `output.max` (`AssertionsConfig.maxErrorsOutput`) is only read by the inspectors, to cap how many element errors they list. `collection.print.size` (`AssertionsConfig.maxCollectionPrintSize`, default 20) is what `print()` uses to cut a long list, and `containExactly` uses it for its missing and extra elements too.  The message now shows at most that many of the elements read, then `...and N more (set 'kotest.assertions.collection.print.size' to see more / less items)` as a printed list does, and `...` when elements were left unread. Two new tests cover a sequence of 25 elements and a print size of 3. If you'd rather have `output.max` here, I can switch it. 
-  > I concur `kotest.assertions.collection.print.size` is the right setting to use here
+- **Issue #6367** (2026-12-16): **Let tag expression operators follow a tag without a space**
+  *Symptoms*: A tag expression only works when there is a space before `&` and `|`. The lexer ends a tag name at a space or a parenthesis, so without the space the operator and everything after it become part of the tag name:  | `kotest.tags` | parsed as | effect | |---|---|---| | `!Slow & !Flaky` | not `Slow` and not `Flaky` | both are excluded | | `!Slow&!Flaky` | not (a tag named `Slow&!Flaky`) | nothing is excluded, `Slow` and `Flaky` tests run | | `Linux\|Windows` | a tag named `Linux\|Windows` | no test has that tag, so every test is skipped |  The parser doesn't report an error in either case, so a filter that does nothing is easy to miss on CI.  `&` and `|` can't be part of a tag name: the [tags docs](https://kotest.io/docs/framework/tags.html) list `!`, `(`, `)`, `&` and `|` as characters a tag must not contain. So the lexer now also ends a tag name at `&` and `|`, the same way it already does at `(` and `)`. Expressions with spaces parse exactly as before.  I left `!` inside a name alone, because the existing "odd characters" test covers it (`my#%#e123!#!@TAG`).  ## Behaviour change  `NamedTag` doesn't check the rule above, so a tag such as `NamedTag("a&b")` can exist today and be matched with `kotest.tags=a&b`. With this change that expression means `a & b`.  `tags.md` now says that the spaces are optional from 6.3 and that older versions need them.  ## Tests  New tests in `TagParserTest`: expressions with and without spaces parse to the same tree, also next to parentheses and w
 
-- **Issue #6354** (2026-12-13): **docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope**
-  *Symptoms*: ## What this does  Documents and pins the working `Dispatchers.setMain` pattern for `coroutineTestScope`, addressing the failure mode reported in #3628 (and the `setMain` portion of #3577).  ### The problem  With `coroutineTestScope = true`, `beforeSpec`/`beforeTest` run outside the per-test `runTest` block, so the ambient `coroutineContext` there contains Kotest's spec-level event loop dispatcher — not a `TestDispatcher`. Installing that ambient dispatcher on `Dispatchers.Main` (the pattern from the issues) leaves eager `stateIn` collectors started in `beforeSpec` on the spec-level event loop, which `testCoroutineScheduler.advanceUntilIdle()` never advances — so assertions read stale state while the first test passes by accident of initial values.  ### What changed  - `documentation/docs/framework/coroutines/test_coroutine_dispatcher.md` — two new sections:   - "Scope of the test dispatcher": the dispatcher is installed per test case (each test gets its own scheduler unless shared explicitly), and lifecycle callbacks run outside the per-test `runTest` scope.   - "Dispatchers.setMain and lifecycle callbacks": the wrong pattern (setting `Main` to the ambient dispatcher of a lifecycle callback) and the correct one — install your own `StandardTestDispatcher()` in `beforeSpec`, `resetMain()` in `afterSpec`, and create `Main`-bound components after the `setMain` call. Since `runTest` reuses a `TestDispatcher` found on `Dispatchers.Main`, all tests in the spec then advance the same
+- **Issue #6362** (2026-12-16): **Update netty-codec-socks to 4.2.22.Final**
+  *Symptoms*: Bumps the patched netty BOM used by `kotest-extensions-mockserver` from 4.2.19.Final to 4.2.22.Final, which brings `io.netty:netty-codec-socks` (and the other netty modules) to the latest stable release on Maven Central.  5.0.0.Alpha2 is newer on Central, but it is a pre-release of a new major line and is not compatible with mockserver 6.x, so 4.2.22.Final is the latest usable version.  Verified with `./gradlew :kotest-extensions:kotest-extensions-mockserver:check -PjvmOnly=true`, and `dependencyInsight` resolves `netty-codec-socks` to 4.2.22.Final.  Closes #6330  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -701,101 +698,369 @@ export default Home;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b6b8499` (2026-12-12)
-**Commit Message**: Stop Arb.localDateTime edge cases from looping forever within one day (#6346)
+### Incident Patch 1: `bebe074d` (2026-12-16)
+**Commit Message**: Accept only the RFC 4122 variant in shouldBeUUID (#6347)
 
-`Arb.localDateTime(minLocalDateTime, maxLocalDateTime)` never returns an
-edge case when the range lies within one day and holds neither midnight
-nor 23:59:59, so a property test with such a range hangs:
+`shouldBeUUID` is documented to check a UUID "as per RFC4122". Versions
+1 to 5 of RFC 4122 put the variant in the first digit of the fourth
+group, and that digit must be 8, 9, a or b (bits `10xx`). The regexes in
+`UUIDVersion` also accept 0:
 
 ```kotlin
-val arb = Arb.localDateTime(LocalDateTime.of(2020, 1, 1, 10, 0), LocalDateTime.of(2020, 1, 1, 11, 0))
-
-arb.edgecase(RandomSource.default())  // never returns
-checkAll(1000, arb) { }               // never returns once it asks for an edge case
+"123e4567-e89b-12d3-0456-426655440000".shouldBeUUID()                // passes, variant 0
+"123e4567-e89b-12d3-0456-426655440000".shouldBeUUID(UUIDVersion.V1)  // passes
+"123e4567-e89b-12d3-7456-426655440000".shouldBeUUID()                // fails, variant 7
 ```
 
-The edge case function combines an edge case of `localDate(minDate,
-maxDate)` with an edge case of `localTime()` (00:00:00 or 23:59:59), and
-draws again until the result is in the range. Within one day the date is
-always that day, and neither time falls between 10:00 and 11:00, so
-`generateSequence { ... }.firstOrNull { ... }` loops forever.
+So 0 passes while 1 to 7, which have the same variant bits as 0
+(`0xxx`), fail.
+
+The regex in #1132 came from the StackOverflow thread linked there. That
+regex used `[0-5]` for the version and `[089ab]` for the variant, so
+that it also matched the nil UUID. Kotest checks the nil UUID on its own
+(`considerNilValid`) and narrowed the version to `[1-5]`, but the
+variant kept its 0. With the version at 1 to 5, the 0 no longer helps
+the nil UUID. It only lets wrong variants through, even with
+`considerNilValid = false`.
 
 ## Changes
 
-An edge case outside the range now becomes the nearest bound,
-`minLocalDateTime` or `maxLocalDateTime`, instead of being drawn again.
-Edge cases that fall in the range are unchanged. Samples are not
-touched.
+The variant digit is `[89ab]` in all six `UUIDVersion` regexes.
 
 ## Tests
 
-`DateTest`: `generate edge cases within a range of one day that holds
-neither midni
+`ShouldBeUUIDTest
 
-**File**: `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt` (modified, +10/-5)
+**File**: `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/string/matchers.kt` (modified, +6/-6)
 ```diff
-@@ -227,11 +227,10 @@ fun Arb.Companion.localDateTime(
- 
-    return arbitrary(
-       edgecaseFn = {
--         generateSequence {
--            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
--            val time = localTime().edgecase(it)
--            time?.let { date?.value?.atTime(time.value)?.asSample() }
--         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
-+         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-+         val time = localTime().edgecase(it)
-+         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
-+         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
-       },
-       sampleFn = {
-          generateSequence {
-@@ -243,6 +242,12 @@ fun Arb.Companion.localDateTime(
-    )
+@@ -395,12 +395,12 @@ fun beEqualIgnoringCase(other: String) = neverNullMatcher<String> { value ->
+ enum class UUIDVersion(
+    val uuidRegex: Regex
+ ) {
+-   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+-   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+-   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+-   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+-   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+-   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE));
++   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
++   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
++   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
++   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
++   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
++   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE));
  }
  
-+private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
-+   isBefore(min) -> min
-+   isAfter(max) -> max
-+   else -> this
-+}
-+
  /**
-  * Arberates a stream of random Year
-  *
 ```
 
-**File**: `kotest-property/src/jvmTest/kotlin/com/sksamuel/kotest/property/arbitrary/DateTest.kt` (modified, +12/-0)
+**File**: `kotest-assertions/kotest-assertions-core/src/jvmTest/kotlin/com/sksamuel/kotest/matchers/string/uuid.kt` (modified, +14/-0)
 ```diff
-@@ -258,6 +258,18 @@ class DateTest : WordSpec({
-          }
+@@ -2,6 +2,8 @@ package com.sksamuel.kotest.matchers.string
+ 
+ import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.core.spec.style.FreeSpec
++import io.kotest.inspectors.forAll
++import io.kotest.matchers.string.UUIDVersion
+ import io.kotest.matchers.string.shouldBeUUID
+ import io.kotest.matchers.string.shouldNotBeUUID
+ import io.kotest.property.Arb
+@@ -31,6 +33,18 @@ class ShouldBeUUIDTest : FreeSpec({
+          "00000000-0000-0000-0000-000000000000".shouldNotBeUUID(considerNilValid = false)
        }
  
-+      "generate edge cases within a range of one day that holds neither midnight nor 23:59:59" {
-+         val minLocalDateTime = LocalDateTime.of(2020, 1, 1, 10, 0)
-+         val maxLocalDateTime = LocalDateTime.of(2020, 1, 1, 11, 0)
-+         val arb = Arb.localDateTime(minLocalDateTime, maxLocalDateTime)
-+
-+         arb.edgecases() shouldContainExactlyInAnyOrder listOf(minLocalDateTime, maxLocalDateTime)
-+         checkAll(1000, arb) {
-+            it shouldNotBeBefore minLocalDateTime
-+            it shouldNotBeAfter maxLocalDateTime
++      "Should fail for UUIDs whose variant is not the one of RFC 4122" {
++         listOf("0", "7", "c", "f").forAll { variant ->
++            val uuid = "123e4567-e89b-12d3-${variant}456-426655440000"
++            shouldThrow<AssertionError> { uuid.shouldBeUUID() }
++            shouldThrow<AssertionError> { uuid.shouldBeUUID(UUIDVersion.V1) }
++            uuid.shouldNotBeUUID()
++         }
++         listOf("8", "9", "a", "b").forAll { variant ->
++            "123e4567-e89b-12d3-${variant}456-426655440000".shouldBeUUID(UUIDVersion.V1)
 +         }
 +      }
 +
-       "Be the default generator for LocalDateTime" {
-          checkAll(10) { _: LocalDateTime -> /* No use. Won't reach here if unsupported */ }
+       "Should fail for strings" {
+          Arb.string(31, 41).checkAll(iterations = 100) { str ->
+             shouldThrow<AssertionError> { str.shouldBeUUID() }
+```
+
+---
+
+### Incident Patch 2: `c4d8457c` (2026-12-16)
+**Commit Message**: fix flaky concurrent specs tests
+
+**File**: `.github/workflows/master-eap.yml` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@ jobs:
+    check:
+       name: "Check (${{ matrix.name }})"
+       runs-on: ${{ matrix.os }}
+-      if: github.event_name == 'schedule' && github.repository == 'kotest/kotest'
++      if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.repository == 'kotest/kotest'
+       continue-on-error: false
+       strategy:
+          matrix:
+```
+
+**File**: `kotest-tests/kotest-tests-blocking-concurrent-spec/src/commonTest/kotlin/com/sksamuel/kotest/tests/concurrency/BlockingCallDoesNotStarveConcurrentTestTest.kt` (modified, +4/-25)
+```diff
+@@ -1,16 +1,10 @@
+ package com.sksamuel.kotest.tests.concurrency
+ 
+-import io.kotest.assertions.nondeterministic.eventually
+-import io.kotest.assertions.nondeterministic.eventuallyConfig
+ import io.kotest.core.spec.style.FunSpec
+ import io.kotest.engine.concurrency.TestExecutionMode
+-import io.kotest.matchers.comparables.shouldBeLessThan
+-import io.kotest.matchers.ints.shouldBeGreaterThan
+ import kotlinx.coroutines.delay
+ import kotlin.time.Duration
+-import kotlin.time.Duration.Companion.milliseconds
+ import kotlin.time.Duration.Companion.seconds
+-import kotlin.time.TimeSource
+ 
+ // Blocks the current (real, OS) thread for the given duration -- unlike delay(), which suspends
+ // without occupying a thread. Needed to reproduce a genuinely blocking call (eg Thread.sleep,
+@@ -26,29 +20,14 @@ class BlockingCallDoesNotStarveConcurrentTestTest : FunSpec({
+ 
+    testExecutionMode = TestExecutionMode.Concurrent
+ 
++   val window = BlockingWindow()
++
+    test("a genuinely blocking call in one test") {
+       delay(300) // let the polling test start first
+-      blockCurrentThread(3.seconds)
++      window.block(3.seconds)
+    }
+ 
+    test("should not starve eventually() in a concurrently running test") {
+-      var attempts = 0
+-      val start = TimeSource.Monotonic.markNow()
+-
+-      runCatching {
+-         eventually(eventuallyConfig {
+-            duration = 2.seconds
+-            interval = 100.milliseconds
+-         }) {
+-            attempts++
+-            error("keep polling")
+-         }
+-      }
+-
+-      val elapsed = start.elapsedNow()
+-      // previously, the blocking test's Thread.sleep-equivalent froze this test's coroutine
+-      // resumption too, stretching this ~2s window out to ~3s+ and collapsing the attempt count
+-      elapsed shouldBeLessThan 2500.milliseconds
+-      attempts shouldBeGreaterThan 10
++      window.shouldKeepPollingWhileBlocked()
+    }
+ })
+```
+
+**File**: `kotest-tests/kotest-tests-blocking-concurrent-spec/src/commonTest/kotlin/com/sksamuel/kotest/tests/concurrency/BlockingWindow.kt` (added, +50/-0)
+```diff
+@@ -0,0 +1,50 @@
++package com.sksamuel.kotest.tests.concurrency
++
++import io.kotest.assertions.nondeterministic.eventually
++import io.kotest.assertions.nondeterministic.eventuallyConfig
++import io.kotest.matchers.ints.shouldBeGreaterThan
++import kotlin.concurrent.Volatile
++import kotlin.time.Duration
++import kotlin.time.Duration.Companion.milliseconds
++import kotlin.time.Duration.Companion.seconds
++
++/**
++ * Lets a polling test prove it kept running while another test made a genuinely blocking call.
++ *
++ * Timing assertions (eg "the polling window took < 2.5s") cannot tell starvation apart from a slow,
++ * CPU-contended CI runner. This can: a starved test is only resumed after the blocking call returns,
++ * so it can never observe the window while it is open.
++ */
++internal class BlockingWindow {
++
++   private enum class State { NotStarted, Blocking, Done }
++
++   @Volatile
++   private var state = State.NotStarted
++
++   fun block(duration: Duration) {
++      state = State.Blocking
++      try {
++         blockCurrentThread(duration)
++      } finally {
++         state = State.Done
++      }
++   }
++
++   /**
++    * Polls with [eventually] until the blocking call has completed,
++    * and asserts that at least one attempt ran while it was in progress.
++    */
++   suspend fun shouldKeepPollingWhileBlocked() {
++      var attemptsWhileBlocked = 0
++      eventually(eventuallyConfig {
++         // generous upper bound, only reached if the blocking test never runs
++         duration = 60.seconds
++         interval = 100.milliseconds
++      }) {
++         if (state == State.Blocking) attemptsWhileBlocked++
++         check(state == State.Done) { "keep polling until the blocking call completes" }
++      }
++      attemptsWhileBlocked shouldBeGreaterThan 0
++   }
++}
+```
+
+**File**: `kotest-tests/kotest-tests-blocking-concurrent-spec/src/commonTest/kotlin/com/sksamuel/kotest/tests/concurrency/ConcurrentContainersWithNestedTestsTest.kt` (modified, +4/-23)
+```diff
+@@ -1,15 +1,9 @@
+ package com.sksamuel.kotest.tests.concurrency
+ 
+-import io.kotest.assertions.nondeterministic.eventually
+-import io.kotest.assertions.nondeterministic.eventuallyConfig
+ import io.kotest.core.spec.style.FunSpec
+ import io.kotest.engine.concurrency.TestExecutionMode
+-import io.kotest.matchers.comparables.shouldBeLessThan
+-import io.kotest.matchers.ints.shouldBeGreaterThan
+ import kotlinx.coroutines.delay
+-import kotlin.time.Duration.Companion.milliseconds
+ import kotlin.time.Duration.Companion.seconds
+-import kotlin.time.TimeSource
+ 
+ // TestExecutionMode.Concurrent only makes
+ // ROOT-level items (including containers) race for the concurrency slot; tests nested inside the
+@@ -31,31 +25,18 @@ class ConcurrentContainersWithNestedTestsTest : FunSpec({
+ 
+    testExecutionMode = TestExecutionMode.Concurrent
+ 
++   val window = BlockingWindow()
++
+    context("container with a genuinely blocking nested test") {
+       test("a genuinely blocking call in one test") {
+          delay(300) // let the polling container start first
+-         blockCurrentThread(3.seconds)
++         window.block(3.seconds)
        }
+    }
+ 
+    context("container with a nested polling test") {
+       test("should not starve eventually() in a concurrently running test") {
+-         var attempts = 0
+-         val start = TimeSource.Monotonic.markNow()
+-
+-         runCatching {
+-            eventually(eventuallyConfig {
+-               duration = 2.seconds
+-               interval = 100.milliseconds
+-            }) {
+-               attempts++
+-               error("keep polling")
+-            }
+-         }
+-
+-         val elapsed = start.elapsedNow()
+-         elapsed shouldBeLessThan 2500.milliseconds
+-         attempts shouldBeGreaterThan 10
++         window.shouldKeepPollingWhileBlocked()
+       }
+    }
+ })
+```
+
+**File**: `kotest-tests/kotest-tests-blocking-concurrent-spec/src/jvmTest/kotlin/com/sksamuel/kotest/tests/concurrency/BlockingCallDoesNotStarveConcurrentSpecTest.kt` (modified, +5/-26)
+```diff
+@@ -1,52 +1,31 @@
+ package com.sksamuel.kotest.tests.concurrency
+ 
+-import io.kotest.assertions.nondeterministic.eventually
+-import io.kotest.assertions.nondeterministic.eventuallyConfig
+ import io.kotest.core.annotation.EnabledIf
+ import io.kotest.core.annotation.LinuxOnlyGithubCondition
+ import io.kotest.core.spec.style.FunSpec
+-import io.kotest.matchers.comparables.shouldBeLessThan
+-import io.kotest.matchers.ints.shouldBeGreaterThan
+ import kotlinx.coroutines.delay
+-import kotlin.time.Duration.Companion.milliseconds
+ import kotlin.time.Duration.Companion.seconds
+-import kotlin.time.TimeSource
+ 
+ // with SpecExecutionMode.Concurrent, a spec that
+ // makes a genuinely blocking call must not starve the timers (delay/eventually) of other concurrently
+ // running specs, since they are scheduled onto their own dispatcher rather than sharing one thread.
+ // This module is isolated (rather than added to kotest-tests-concurrency-specs) because the multi-second
+ // Thread.sleep below would otherwise break that module's own project-wide timing assertions.
++// shared by the two specs below, which run concurrently with each other
++private val specWindow = BlockingWindow()
++
+ @EnabledIf(LinuxOnlyGithubCondition::class)
+ class BlockingConcurrentSpec : FunSpec({
+    test("a genuinely blocking call in one spec") {
+       // let PollingConcurrentSpec start polling first
+       delay(300)
+-      @Suppress("BlockingMethodInNonBlockingContext")
+-      Thread.sleep(3000)
++      specWindow.block(3.seconds)
+    }
+ })
+ 
+ @EnabledIf(LinuxOnlyGithubCondition::class)
+ class PollingConcurrentSpec : FunSpec({
+    test("should not starve eventually() in a concurrently running spec") {
+-      var attempts = 0
+-      val start = TimeSource.Monotonic.markNow()
+-
+-      runCatching {
+-         eventually(eventuallyConfig {
+-            duration = 2.seconds
+-            interval = 100.milliseconds
+-         }) {
+-            attempts++
+-            error("keep polling")
+-         }
+-      }
+-
+-      val elapsed = start.elapsedNow()
+-      // previously, BlockingConcurrentSpec's Thread.sleep froze this spec's coroutine resumption too,
+-      // stretching this ~2s window out to ~3s+ and collapsing the attempt count to a handful
+-      elapsed shouldBeLessThan 2500.milliseconds
+-      attempts shouldBeGreaterThan 10
++      specWindow.shouldKeepPollingWhileBlocked()
+    }
+ })
+```
+
+**File**: `settings.gradle.kts` (modified, +3/-1)
+```diff
+@@ -126,6 +126,9 @@ include(
+ 
+    // BOM for whole kotest project
+    ":kotest-bom",
++
++   // has native tests too, so it must run on every OS runner, not only Linux
++   ":kotest-tests:kotest-tests-blocking-concurrent-spec",
+ )
+ 
+ /** Is the build currently running on CI? */
+@@ -163,7 +166,6 @@ if (shouldRunJvmOnlyModules) {
+ 
+       ":kotest-tests:kotest-tests-concurrency-tests",
+       ":kotest-tests:kotest-tests-concurrency-specs",
+-      ":kotest-tests:kotest-tests-blocking-concurrent-spec",
+ 
+       ":kotest-tests:kotest-tests-config-project",
+       // tests that we can look up a project config by extending from a shared module
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6355** (2026-12-13): Print the elements in Sequence.shouldContainInOrder failure messages (@eduardo-afonsojr)
-- **PR #6354** (2026-12-13): docs(engine): document the Dispatchers.setMain pattern for coroutineTestScope (@Inf1mum)
-- **PR #6353** (2026-12-13): Allow JSON Schema patterns to match part of a string (@RemiKG)
-- **PR #6351** (2026-12-13): Close directory streams in path containment matchers (@RemiKG)
-- **PR #6350** (2026-12-11): Fail sequence shouldHaveElementAt when the index is outside the sequence (@eduardo-afonsojr)
-- **PR #6349** (2026-12-13): Divide BigDecimal percentage tolerances by 100 exactly (@eduardo-afonsojr)
+- **PR #6367** (2026-12-16): Let tag expression operators follow a tag without a space (@sikhunit10)
+- **PR #6362** (2026-12-16): Update netty-codec-socks to 4.2.22.Final (@sksamuel)
+- **PR #6361** (2026-12-15): Add @DoNotDiscover to run specs only when selected explicitly (@mdedetrich)
+- **PR #6358** (2026-12-16): Document how the range within assertions treat empty ranges (@eduardo-afonsojr)
+- **PR #6357** (2026-12-15): Don't split surrogate pairs when shrinking strings (@wfatih)
+- **PR #6356** (closed): Compare lenient numbers by their exact value (@wfatih)
 
 ---
 
@@ -815,41 +1080,38 @@ neither midni
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop Arb.localDateTime edge cases from looping forever within one day
+## X. Accept only the RFC 4122 variant in shouldBeUUID
 
 **RULE**:
-When implementing operations in `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/string/matchers.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kotest/kotest. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b6b8499`: Stop Arb.localDateTime edge cases from looping forever within one day. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bebe074d`: Accept only the RFC 4122 variant in shouldBeUUID. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-property/src/jvmMain/kotlin/io/kotest/property/arbitrary/dates.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotest-assertions/kotest-assertions-core/src/commonMain/kotlin/io/kotest/matchers/string/matchers.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-         val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-         val time = localTime().edgecase(it)
-         // Within one day that holds neither edge time, drawing again would never end, so take the nearest bound
-         time?.let { date?.value?.atTime(time.value)?.coerceIn(minLocalDateTime, maxLocalDateTime)?.asSample() }
-private fun LocalDateTime.coerceIn(min: LocalDateTime, max: LocalDateTime): LocalDateTime = when {
-   isBefore(min) -> min
-   isAfter(max) -> max
-   else -> this
-}
-
+   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-         generateSequence {
-            val date = localDate(minLocalDateTime.toLocalDate(), maxLocalDateTime.toLocalDate()).edgecase(it)
-            val time = localTime().edgecase(it)
-            time?.let { date?.value?.atTime(time.value)?.asSample() }
-         }.firstOrNull { !it.value.isBefore(minLocalDateTime) && !it.value.isAfter(maxLocalDateTime) }
+   ANY("[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V1("[0-9a-f]{8}-[0-9a-f]{4}-[1][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V2("[0-9a-f]{8}-[0-9a-f]{4}-[2][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V3("[0-9a-f]{8}-[0-9a-f]{4}-[3][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V4("[0-9a-f]{8}-[0-9a-f]{4}-[4][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE)),
+   V5("[0-9a-f]{8}-[0-9a-f]{4}-[5][0-9a-f]{3}-[089ab][0-9a-f]{3}-[0-9a-f]{12}".toRegex(IGNORE_CASE));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b6b8499` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bebe074d` are properly handled with clean fallback behavior.

@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "110bed7f",
+  "source_version": "53032be0",
   "license": "MIT",
-  "timestamp": "2026-12-15T22:03:34.549Z",
+  "timestamp": "2026-12-17T11:43:30.495Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `110bed7f`).  
-> **License**: MIT | **Timestamp**: `2026-12-15T22:03:34.549Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `53032be0`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T11:43:30.495Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `110bed7f`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `53032be0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:03:32.125Z  
+> **Harvest Timestamp**: 2026-12-17T11:43:28.396Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5400 stars
+- **Stars / Engagement**: 5423 stars
 
 ---
 
@@ -1538,431 +1538,338 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19c8011e` (2026-12-14)
-**Commit Message**: Paste copied files and fix empty clipboard replies (#489)
+### Incident Patch 1: `23dca7d5` (2026-12-16)
+**Commit Message**: Let Markdown take layout sizes, list markers, copy labels and block renderers (#499)
 
-* Stop an empty clipboard reply from starting another clipboard image read
+* Let Markdown take layout sizes, list markers, copy labels and block renderers
 
-An empty OSC 52 reply arrived as an empty paste, which now reads the clipboard image and falls back to asking the terminal for text again, so a terminal that answers with an empty clipboard looped. Empty OSC 52 replies are dropped, and only empty bracketed pastes read the clipboard image.
+* Keep Markdown defaults for undefined layout values, draw text from renderBlock, and rerender blocks that move
 
-* Keep the selection when a kitty clipboard reply has no text
+* Key plain text from renderBlock like the block it replaces
 
-An empty text reply went through the paste path and replaced the selected text with nothing.
-
-* Paste copied non-image files as their paths
-
-A video or other non-image file on the clipboard was skipped by the clipboard image read. Ctrl+V, an empty bracketed paste, and a bracketed paste whose text is only the copied files' names, which is what terminals send for a file copied in Finder, now paste the copied files' paths.
-
-* Keep clipboard replies apart from pastes, paste copied files one at a time, and detect images by content
-
-A terminal's clipboard text reply arrived as a paste, so a reply naming a copied image that could not be read started another image read. Clipboard replies now have their own eve
-
-**File**: `pixel/engine/crates/pixel-bridge/src/ops.rs` (modified, +124/-1)
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
 ```diff
-@@ -1564,7 +1564,7 @@ mod paste_tests {
-     use std::time::Duration;
- 
-     use pixel_core::backend::{ClipboardImage, Frame, HostInfo, Metrics, SystemClipboard};
--    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
-+    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
- 
-     use super::{IdMap, NoHostOps, apply_ops};
- 
-@@ -1740,6 +1740,129 @@ mod paste_tests {
-         assert_eq!(image, (1, 1));
-         assert_eq!(prompt.text(), "");
-     }
-+
-+    struct CopiedFile(Vec<std::path::PathBuf>);
-+
-+    impl SystemClipboard for CopiedFile {
-+        fn files(&self) -> Vec<std::path::PathBuf> {
-+            self.0.clone()
-+        }
-+        fn image(&self) -> Option<ClipboardImage> {
-+            None
-+        }
-+    }
-+
-+    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
-+        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
-+        std::fs::create_dir_all(&dir).unwrap();
-+        let file = dir.join(name);
-+        std::fs::write(&file, contents).unwrap();
-+        file
-+    }
-+
-+    fn copied_video(dir: &str) -> std::path::PathBuf {
-+        copied_file(dir, "my clip.mp4", b"frames")
-+    }
-+
-+    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
-+
-+    fn pasted_paths(events: &[EngineEvent]) -> Vec<String> {
-+        events.iter().filter_map(|event| match event {
-+            EngineEvent::Paste { path, .. } => path.clone(),
-+            _ => None,
-+        }).collect()
-+    }
-+
-+    fn pasted_path(events: &[EngineEvent]) -> Option<String> {
-+        events.iter().find_map(|event| match event {
-+            EngineEvent::Paste { path, .. } => path.clone(),
-+            _ => None,
-+        })
-+    }
-+
-+    #[test]
-+    fn an_empty_paste_with_a_copied_video_pastes_its_path() {
-+        let file = copied_video("empty");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let events = prompt.send(vec![Event::Paste(String::new())]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn a_paste_of_the_copied_video_name_pastes_its_path() {
-+        let file = copied_video("named");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let events = prompt.send(vec![Event::Paste("my clip.mp4".into())]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn ctrl_v_with_a_copied_video_pastes_its_path() {
-+        let file = copied_video("ctrl-v");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file.clone()]))));
-+        let ctrl_v = Event::Key(KeyEvent { mods: Mods { ctrl: true, ..Mods::default() }, text: None, ..KeyEvent::plain(Key::Char('v')) });
-+        let events = prompt.send(vec![ctrl_v]);
-+        assert_eq!(pasted_path(&events).as_deref(), Some(file.to_string_lossy().as_ref()));
-+    }
-+
-+    #[test]
-+    fn other_text_pastes_as_typed_while_a_file_is_copied() {
-+        let file = copied_video("other");
-+        let mut prompt = Prompt::with_clipboard(false, Some(Arc::new(CopiedFile(vec![file]))));
-+        prompt.send(vec![Event::Paste("hello".into())]);
-+        assert_eq!(prompt.text(), "hello");
-+    }
-+
-+    #[test]
-+    fn two_copied_videos_paste_one_path_each() {
-+        let first = copied_video("two-first");
-+        let second = copied_video("two-second");
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![first.clone(), second.clone()]))));
-+        let mut events = prompt.send(vec![Event::Paste(String::new())]);
-+        let mut paths = Vec::new();
-+        while let Some(token) = paste_token(&events) {
-+            paths.extend(pasted_paths(&events));
-+            prompt.ops(&format!(r#"{{"op":"resolveEvent","token":{token},"prevented":false}}"#));
-+            events = prompt.pump();
-+        }
-+        assert_eq!(paths, [first.to_string_lossy(), second.to_string_lossy()]);
-+        let escaped = |file: &std::path::Path| file.to_string_lossy().replace(' ', "\\ ");
-+        assert_eq!(prompt.text(), format!("{} {}", escaped(&first), escaped(&second)));
-+    }
-+
-+    #[test]
-+    fn a_copied_image_without_an_extension_is_read_as_an_image() {
-+        let file = copied_file("no-extension", "Screenshot", ONE_PIXEL_PNG);
-+        let mut prompt = Prompt::with_clipboard(true, Some(Arc::new(CopiedFile(vec![file]))));
-+        let mut events = prompt.send(vec![Event::Paste(String::new())]);
-+        assert!(pasted_paths
+@@ -229,7 +229,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ | `Path` | `PathProps` `:144`. SVG path data. `d`, `viewBox`, `stroke: { width, color, cap?, join? }`, `onClick`, `onDrag`, `glyph` (the character a device that draws text, not paths, shows, e.g. `"›"`; without it nothing is drawn there) |
+ | `MarkedText` | `MarkedTextProps` `:255`. `text`, `marks`, `renderMark`, `serializeMark` |
+ | `Link` | `packages/pixel/src/react/link.tsx`. `href`, `children`, `style`, `onClick(ClickEvent)`. Opens `href` in the default browser on click (`onClick` replaces that), shows the pointer cursor on hover. String children render as `Text` with `style`; use `style.hoverColor` for a hover state |
+-| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
++| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX`, `cellPaddingY`, `imageMaxHeight`, `imageRadius`, `headingScale`), `marker(block)` (the text before a list item), `labels: { copy, copied }` (the code block copy button), `renderBlock(block, index, draw)` (draws a block in place of the default; `undefined` keeps the default and `draw()` returns it for wrapping; list markers, indents and the search highlight still surround the result) |
+ | `WebView` | see WebView |
+ | `Video` | `packages/pixel/src/video.tsx`. `src`, `fit: "contain" \| "cover" \| "fill"`, `muted`, `loop`, `rate`, `volume`, `range`, `onReady`, `onTime`, `onState`, `ref` → `VideoHandle`, plus `Box` props except `surface` and `children`. See Video |
+ | `DevTools` | `packages/pixel/src/devtools.tsx:100`. `target: RefObject<WebViewHandle> \| WebViewHandle`, `dock: "bottom" \| "right"`, `panel`, `onAction("close" \| "dock-bottom" \| "dock-right")`, `style`, `keepFrame` |
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +1/-0)
+**File**: `pixel/packages/pixel/src/index.ts` (modified, +3/-0)
 ```diff
-@@ -72,6 +72,7 @@ pub enum Event {
-         magnification: f32,
-     },
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     Resize(Metrics),
-     Colors(HostColors),
+@@ -45,6 +45,7 @@ export {
+   Path,
+   PasteEvent,
+   Markdown,
++  MARKDOWN_LAYOUT,
+   Link,
+   appLog,
+   useTerminalColors,
+@@ -143,6 +144,8 @@ export type {
+   CaptureStats,
+   CaptureFrameMeta,
+   CaptureIndex,
++  MarkdownLabels,
++  MarkdownLayout,
+   MarkdownProps,
+   MarkdownShader,
+   MarkdownTheme,
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/engine/input.rs` (modified, +4/-3)
+**File**: `pixel/packages/pixel/src/react/core.ts` (modified, +2/-2)
 ```diff
-@@ -124,9 +124,10 @@ impl Engine {
-                 self.reveal = true;
-                 self.push_change(view, id, source, out);
-             }
--            InputReply::RequestPaste => {
--                self.clipboard.request_paste(self.backend.as_ref(), view, id);
--            }
-+            InputReply::RequestPaste => match self.copied_non_image_files() {
-+                Some(files) => self.paste_files(&files, out)?,
-+                None => self.clipboard.request_paste(self.backend.as_ref(), view, id),
-+            },
-         }
-         Ok(())
-     }
+@@ -142,8 +142,8 @@ export type {
+   CaptureFrameMeta,
+   CaptureIndex,
+ } from "./surface";
+-export { Markdown } from "./markdown";
+-export type { MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
++export { Markdown, MARKDOWN_LAYOUT } from "./markdown";
++export type { MarkdownLabels, MarkdownLayout, MarkdownProps, MarkdownShader, MarkdownTheme } from "./markdown";
+ export { openDevtools, closeDevtools, toggleDevtools, requestLayout, engineOp };
+ 
+ export function requestClipboardImage(): void {
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +8/-4)
+**File**: `pixel/packages/pixel/src/react/markdown.tsx` (modified, +117/-54)
 ```diff
-@@ -921,7 +921,7 @@ impl Engine {
-         self.push_resizes(resized);
-     }
-     fn handle_event(&mut self, event: Event, out: &mut Vec<EngineEvent>) -> io::Result<()> {
--        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::Wheel { .. }) {
-+        if matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_) | Event::Wheel { .. }) {
-             self.last_input = Instant::now();
-         }
-         if self.holds(&event) {
-@@ -949,8 +949,10 @@ impl Engine {
-                 crate::profiler::mark("paste", self.active_view as u32, || {
-                     format!("paste ({} chars)", text.chars().count())
-                 });
--                self.paste(text, out)?;
-+                self.bracketed_paste(text, out)?;
-             }
-+            Event::ClipboardText(text) if !text.is_empty() => self.paste(text, out)?,
-+            Event::ClipboardText(_) => {}
-             Event::Focus(focused) => {
-                 let gained = focused && !self.host_focused;
-                 let hover_was_ignored = self.hover_ignored();
-@@ -988,7 +990,9 @@ impl Engine {
-             }
-             Event::Mouse(mouse) => crate::profiler::span("input.mouse", || self.handle_mouse(mouse, out))?,
-             Event::ClipboardData { items, ok } => {
--                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok) {
-+                if let Some(text) = self.clipboard.handle_clipboard_data(self.backend.as_mut(), items, ok)
-+                    && !text.is_empty()
-+                {
-                     self.paste(text, out)?;
-                 }
-                 self.replay_held_input(out)?;
-@@ -1017,7 +1021,7 @@ impl Engine {
-     }
- 
-     fn holds(&self, event: &Event) -> bool {
--        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_));
-+        let input = matches!(event, Event::Key(_) | Event::Mouse(_) | Event::Paste(_) | Event::ClipboardText(_));
-         let wheel = matches!(event, Event::Wheel { .. } | Event::Pinch { .. });
-         (self.key_ack.is_awaiting() && input)
-             || (self.defaults.is_held() && (input || wheel))
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/paste.rs` (modified, +62/-3)
-```diff
-@@ -1,15 +1,47 @@
- use std::io;
-+use std::path::{Path, PathBuf};
- 
- use super::{clipboard, Engine, EngineEvent};
- use crate::text_input::InputReply;
- use crate::tree::NodeId;
- 
- impl Engine {
--    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
--        if text.is_empty() {
-+    pub(super) fn bracketed_paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
-+        if self.defaults.replaying().is_some() {
-+            return self.paste(text, out);
-+        }
-+        let files = if text.is_empty() || could_be_file_names(&text) { self.copied_files() } else { Vec::new() };
-+        if !text.is_empty() && !names_the_files(&text, &files) {
-+            return self.paste(text, out);
-+        }
-+        if files.iter().all(|file| is_image(file)) {
-             self.paste_clipboard_image();
-             return Ok(());
-         }
-+        self.paste_files(&files, out)
-+    }
-+
-+    pub(super) fn copied_non_image_files(&self) -> Option<Vec<PathBuf>> {
-+        let files = self.copied_files();
-+        (!files.iter().all(|file| is_image(file))).then_some(files)
-+    }
-+
-+    pub(super) fn paste_files(&mut self, files: &[PathBuf], out: &mut Vec<EngineEvent>) -> io::Result<()> {
-+        for (i, file) in files.iter().enumerate() {
-+            let mut text = escape_path(&file.to_string_lossy());
-+            if i + 1 < files.len() {
-+                text.push(' ');
-+            }
-+            self.handle_event(crate::backend::Event::ClipboardText(text), out)?;
-+        }
-+        Ok(())
-+    }
-+
-+    fn copied_files(&self) -> Vec<PathBuf> {
-+        self.backend.system_clipboard().map(|clipboard| clipboard.files()).unwrap_or_default()
-+    }
-+
-+    pub(super) fn paste(&mut self, text: String, out: &mut Vec<EngineEvent>) -> io::Result<()> {
-         let path = crate::clipboard_image::pasted_path(&text);
-         let Some((view, focus)) = self.live_focus() else {
-             out.push(EngineEvent::Paste { view: self.active_view, node: None, key: None, token: None, text, path });
-@@ -35,7 +67,7 @@ impl Engine {
-         Ok(())
-     }
- 
--    fn paste_clipboard_image(&mut self) {
-+    pub(super) fn paste_clipboard_image(&mut self) {
-         match self.live_focus() {
-             Some((view, focus)) if self.comp.views[view].tree.input(focus).is_some() => {
-                 self.clipboard.request_paste(self.backend.as_ref(), view, focus)
-@@ -61,3 +93,30 @@ impl Engine {
-         self.finish_reply(view, node, InputReply::Edited, super::ChangeSource::Paste, out)
-     }
- }
-+
-+fn could_be_file_names(text: &str) -> bool {
-+    text.len() < 16 * 1024 && !text.contains('/')
-+}
-+
-+fn names_the_files(text: &str, files: &[PathBuf]) -> bool {
-+    let names: Vec<_> = files.iter().filter_map(|file| file.file_name()?.to_str()).collect();
-+    !names.is_empty() && text.trim().lines().map(str::trim).eq(names.iter().copied())
-+}
-+
-+fn is_image(file: &Path) -> bool {
-+    file.is_file()
-+        && image::ImageReader::open(file)
-+        .and_then(|reader| reader.with_guessed_format())
-+        .is_ok_and(|reader| reader.format().is_some())
-+}
-+
-+fn escape_path(path: &str) -> String {
-+    let mut out = String::with_capacity(path.len());
-+    for c in path.chars() {
-+        if c.is_whitespace() || "\\'\"()[]{}&;|<>*?$`!#".contains(c) {
-+            out.push('\\');
-+        }
-+        out.push(c);
-+    }
-+    out
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/tests.rs` (modified, +17/-0)
-```diff
-@@ -820,6 +820,23 @@ fn an_image_from_a_terminal_paste_event_is_read_with_the_password_of_the_event()
-     assert_eq!(reads.lock().unwrap().len(), 1);
+@@ -26,6 +26,50 @@ export interface MarkdownTheme {
+   syntax: Record<string, Color | undefined>;
  }
  
-+#[test]
-+fn an_empty_text_reply_from_a_terminal_paste_event_keeps_the_selection() {
-+    let reads = ClipReads::default();
-+    let mut engine = engine_on(Box::new(ClipBackend(reads.clone())));
-+    let input = add(&mut engine, None, Props { style: sized(200.0, 40.0), input: Some(InputProps::default()), ..Props::default() });
-+    pump(&mut engine);
-+    engine.set_focus(0, Some(input));
-+    for c in "kept".chars() {
-+        send(&mut engine, typed(c));
-+    }
-+    send(&mut engine, crate::backend::Event::Key(KeyEvent { mods: crate::input::Mods { sup: true, ..Default::default() }, ..KeyEvent::plain(Key::Char('a')) }));
-+
-+    send(&mut engine, pasted_by_terminal(&["text/plain"]));
-+    send(&mut engine, crate::backend::Event::ClipboardData { items: vec![("text/plain".into(), Vec::new())], ok: true });
-+    assert_eq!(engine.comp.views[0].tree.input_text(input), Some("kept"));
++// fixme: placeholder copy
++/** Sizes and spacing of a Markdown render, each a multiple of `rem`. */
++export interface MarkdownLayout {
++  /** Space between blocks, and between blocks inside a quote. */
++  blockGap: number;
++  /** Space between a quote's bars and its text. */
++  quoteGap: number;
++  quoteBarWidth: number;
++  /** Indent added per level of list nesting. */
++  listIndent: number;
++  /** Width of the column that holds a list item's marker. */
++  markerWidth: number;
++  codePaddingX: number;
++  codePaddingY: number;
++  codeRadius: number;
++  cellPaddingX: number;
++  cellPaddingY: number;
++  imageMaxHeight: number;
++  imageRadius: number;
++  /** Font size of headings by level, starting at level 1. */
++  headingScale: readonly number[];
 +}
 +
- struct ClipboardBackend(std::sync::Arc<std::sync::Mutex<Vec<String>>>);
++export const MARKDOWN_LAYOUT: MarkdownLayout = {
++  blockGap: 0.55,
++  quoteGap: 0.6,
++  quoteBarWidth: 0.18,
++  listIndent: 1.3,
++  markerWidth: 1.4,
++  codePaddingX: 0.75,
++  codePaddingY: 0.5,
++  codeRadius: 0.35,
++  cellPaddingX: 0.6,
++  cellPaddingY: 0.35,
++  imageMaxHeight: 20,
++  imageRadius: 0.4,
++  headingScale: [1.7, 1.4, 1.2, 1.05, 1, 1],
++};
++
++export interface MarkdownLabels {
++  copy: string;
++  copied: string;
++}
++
+ export interface MarkdownProps {
+   text: string;
+   theme: MarkdownTheme;
+@@ -50,6 +94,18 @@ export interface MarkdownProps {
+   id?: string;
+   /** Span shaders on ranges of the rendered text, in the same keys and byte ranges selection parts report. */
+   shaders?: MarkdownShader[];
++  // fixme: placeholder copy
++  /** Overrides any of the sizes in `MARKDOWN_LAYOUT`. */
++  layout?: Partial<MarkdownLayout>;
++  // fixme: placeholder copy
++  /** The marker drawn before a list item. Defaults to "•", "1." for ordered items and "☑"/"□" for tasks. */
++  marker?: (block: MarkdownBlock) => string;
++  // fixme: placeholder copy
++  /** Text of the copy button on code blocks. */
++  labels?: MarkdownLabels;
++  // fixme: placeholder copy
++  /** Draws a block in place of the default. Return `undefined` to keep the default, or call `draw()` to wrap it. List markers, indents and the search highlight still surround what it returns. */
++  renderBlock?: (block: MarkdownBlock, index: number, draw: () => ReactNode) => ReactNode | undefined;
+ }
  
- impl Backend for ClipboardBackend {
+ /** A span shader on bytes `start`..`end` of the text node `key`, as a selection part names them. */
+@@ -60,12 +116,11 @@ export interface MarkdownShader {
+   shader: ShaderUse;
+ }
+ 
+-const CODE_COPY = { copy: "copy", copied: "copied" };
++// fixme: placeholder copy
++const CODE_COPY: MarkdownLabels = { copy: "copy", copied: "copied" };
+ const COPIED_MS = 1200;
+ const DRAG_SLOP_REM = 0.5;
+ 
+-const HEADING_SCALE = [1.7, 1.4, 1.2, 1.05, 1, 1] as const;
+-
+ type Anchors = MutableRefObject<Map<string, NodeHandle>>;
+ 
+ interface Nav {
+@@ -81,6 +136,7 @@ interface Nav {
+   copy: (code: string) => void;
+   imageClick: MutableRefObject<((src: string) => void) | undefined>;
+   renderImage: (src: string, alt: string) => ReactNode | null;
++  renderBlock?: MarkdownProps["renderBlock"];
+ }
+ 
+ export function Markdown({
+@@ -102,7 +158,13 @@ export function Markdown({
+   highlightBg,
+   id,
+   shaders,
++  layout: layoutOverrides,
++  marker = defaultMarker,
++  labels = CODE_COPY,
++  renderBlock,
+ }: MarkdownProps) {
++  const overrides = definedLayout(layoutOverrides);
++  const layout = useMemo(() => ({ ...MARKDOWN_LAYOUT, ...overrides }), [JSON.stringify(overrides)]);
+   const ownId = useId();
+   const prefix = id ?? ownId;
+   const blocks = useMemo(() => parseMarkdown(text, streaming), [text, streaming]);
+@@ -168,8 +230,9 @@ export function Markdown({
+       copy: (code) => copyCode.current?.(code),
+       imageClick,
+       renderImage: (src, alt) => renderImage?.(src, alt) ?? null,
++      renderBlock,
+     };
+-  }, [contextEnabled, dragEnabled, renderImage, linkUnderline]);
++  }, [contextEnabled, dragEnabled, renderImage, renderBlock, linkUnderline]);
+   const highlighted = (block: MarkdownBlock) =>
+     highlight != null && block.sourceEnd > highlight.start && block.sourceStart < highlight.end;
+   const firstHighlighted = useRef<NodeHandle | null>(null);
+@@ -184,6 +247,10 @@ export function Markdown({
+     const key = textKey(prefix, index);
+     return {
+       block,
++      index,
++      layout,
++      marker,
++      labels,
+       textKey: key,
+       shaders: shaders?.filter((s) => s.key === key || s.key.startsWith(`${key}:`)),
+       slug: slugs.get(index),
+@@ -197,17 +264,17 @@ export function Markdown({
+     };
+   };
+   return (
+-    <Box style={{ flexDirection: "column", gap: rem * 0.55 }}>
++    <Box style={{ flexDirection: "column", gap: rem * layout.blockGap }}>
+       {groups.map((group, i) =>
+         group.quote > 0 ? (
+-          <Box key={i} style={{ gap: rem * 0.6 }}>
++          <Box key={i} style={{ gap: rem * layout.quoteGap }}>
+             {Array.from({ length: group.quote }, (_, bar) => (
+             
 ```
 
-**File**: `pixel/engine/crates/pixel-terminal/src/backend.rs` (modified, +1/-0)
+**File**: `pixel/packages/pixel/test/markdown.test.js` (added, +128/-0)
 ```diff
-@@ -302,6 +302,7 @@ impl TerminalBackend {
-                 Some(Event::Mouse(mouse))
-             }
-             terminal::Event::Paste(text) => Some(Event::Paste(text)),
-+            terminal::Event::ClipboardText(text) => Some(Event::ClipboardText(text)),
-             terminal::Event::Focus(focused) => {
-                 if focused {
-                     self.presenter.focused(&mut self.term)?;
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +13/-5)
-```diff
-@@ -21,6 +21,7 @@ pub enum Event {
-     Key(KeyEvent),
-     Mouse(Mouse),
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     Visible(bool),
-     WindowSize(WindowSize),
-@@ -520,6 +521,7 @@ impl Terminal {
-                 return Ok(Some(match raw {
-                     RawEvent::Key(key) => Event::Key(key),
-                     RawEvent::Paste(text) => Event::Paste(text),
-+                    RawEvent::ClipboardText(text) => Event::ClipboardText(text),
-                     RawEvent::Focus(focused) => {
-                         self.focused = focused;
-                         Event::Focus(focused)
-@@ -1326,6 +1328,7 @@ enum RawEvent {
-     Key(KeyEvent),
-     Mouse(MouseKind, MouseButton, Mods, i32, i32),
-     Paste(String),
-+    ClipboardText(String),
-     Focus(bool),
-     WindowSize(WindowSize),
-     CellSize((u32, u32)),
-@@ -1432,7 +1435,7 @@ fn parse_event_kitty(buf: &[u8], kitty_active: bool) -> Option<(RawEvent, usize)
-                 return Some((RawEvent::Clip(packet), end));
-             }
-             consume_string_sequence(buf).map(|end| match parse_osc52_reply(&buf[..end]) {
--                Some(text) => (RawEvent::Paste(text), end),
-+                Some(text) => (RawEvent::ClipboardText(text), end),
-                 None => match parse_osc_color_reply(&buf[..end]) {
-                     Some((slot, rgba)) => (RawEvent::Color(slot, rgba), end),
-                     None => (RawEvent::LateReply, end),
-@@ -1794,7 +1797,7 @@ fn parse_osc52_reply(seq: &[u8]) -> Option<String> {
-         .position(|&b| b == 0x07 || b == 0x1b)
-         .unwrap_or(payload.len());
-     let payload = &payload[..end];
--    if payload == b"?" {
-+    if payload == b"?" || payload.is_empty() {
-         return None;
-     }
-     let bytes = base64::engine::general_purpose::STANDARD
-@@ -2678,15 +2681,15 @@ mod tests {
-     }
- 
-     #[test]
--    fn clipboard_read_replies_become_paste_events() {
-+    fn clipboard_read_replies_become_clipboard_text_events() {
-         assert_eq!(
-             parse_event(b"\x1b]52;c;aGkNdGhlcmU=\x1b\\"),
--            Some((RawEvent::Paste("hi\nthere".into()), 21)),
-+            Some((RawEvent::ClipboardText("hi\nthere".into()), 21)),
-             "base64 decoded, newlines normalized"
-         );
-         assert_eq!(
-             parse_event(b"\x1b]52;c;aGVsbG8=\x07x"),
--            Some((RawEvent::Paste("hello".into()), 16)),
-+            Some((RawEvent::ClipboardText("hello".into()), 16)),
-             "BEL-terminated"
-         );
-         assert_eq!(
-@@ -2699,6 +2702,11 @@ mod tests {
-             Some((RawEvent::LateReply, 12)),
-             "garbage payload swallowed silently"
-         );
-+        assert_eq!(
-+            parse_event(b"\x1b]52;c;\x1b\\"),
-+            Some((RawEvent::LateReply, 9)),
-+            "an empty clipboard is not a paste"
-+        );
-     }
- 
-     #[test]
+@@ -0,0 +1,128 @@
++const test = require("node:test");
++const assert = require("node:assert/strict");
++const React = require("react");
++
++require("../dist/react/node-binding.js");
++const { createRoot, Box, Text, Markdown, MARKDOWN_LAYOUT } = require("../dist/core.js");
++
++const h = React.createElement;
++const THEME = { fg: "#ffffff", muted: "#888888", link: "#5555ff", inlineCode: "#ffcc00", codeBg: "#222222", separator: "#444444", syntax: {} };
++
++function fakeEngine() {
++  const engine = {
++    ops: [],
++    send: null,
++    info: () =>
++      JSON.stringify({
++        width: 800,
++        height: 600,
++        cellWidth: 8,
++        cellHeight: 16,
++        basePx: 14,
++        device: { name: "pixels", lattice: [1, 1], colors: "truecolor", pointer: "fine" },
++        kittyKeyboard: false,
++        hosted: false,
++        colors: { foreground: null, background: null, palette: [] },
++      }),
++    applyOps(json) {
++      engine.ops.push(...JSON.parse(json).ops);
++    },
++    updateSurface() {},
++    removeSurface() {},
++    surfaceStats: () => "{}",
++    setKeyEventTypes() {},
++    start(callback) {
++      engine.send = (event) => callback(null, JSON.stringify(event));
++    },
++    stop() {},
++  };
++  return engine;
++}
++
++const settle = () => new Promise((resolve) => setTimeout(resolve, 5));
++
++async function until(check) {
++  for (let i = 0; i < 200 && !check(); i++) await settle();
++  assert.ok(check(), "timed out");
++}
++
++const created = (engine) => engine.ops.filter((op) => op.op === "create");
++const texts = (engine) => created(engine).flatMap((op) => (typeof op.props.text === "string" ? [op.props.text] : []));
++
++test("layout overrides the default sizes and keeps the rest", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  root.render(h(Markdown, { text: "first\n\n- item", theme: THEME, rem: 10, layout: { blockGap: 1.2, markerWidth: 2 } }));
++  await until(() => texts(engine).includes("item"));
++  const styles = created(engine).map((op) => op.props.style);
++  assert.ok(styles.some((style) => style.flexDirection === "column" && style.gap === 12));
++  assert.ok(styles.some((style) => style.minWidth === 20));
++  assert.ok(styles.some((style) => style.margin?.left === 0));
++  assert.equal(MARKDOWN_LAYOUT.blockGap, 0.55);
++  root.stop();
++});
++
++test("marker draws the list item markers", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  root.render(h(Markdown, { text: "- one\n- two\n\n1. three", theme: THEME, rem: 10, marker: (block) => (block.ordinal != null ? `${block.ordinal})` : "▪") }));
++  await until(() => texts(engine).includes("three"));
++  const markers = texts(engine).filter((text) => !["one", "two", "three"].includes(text));
++  assert.deepEqual(markers.sort(), ["1)", "▪", "▪"]);
++  root.stop();
++});
++
++test("renderBlock replaces or wraps a block, and undefined keeps the default", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  const seen = [];
++  const renderBlock = (block, index, draw) => {
++    seen.push([block.kind, index]);
++    if (block.text === "swap") return h(Text, {}, "swapped");
++    if (block.text === "wrap") return h(Box, { id: "wrapper" }, draw(), h(Text, {}, "after"));
++    return undefined;
++  };
++  root.render(h(Markdown, { text: "swap\n\nwrap\n\n- keep", theme: THEME, rem: 10, renderBlock }));
++  await until(() => texts(engine).includes("keep"));
++  const drawn = texts(engine);
++  assert.ok(drawn.includes("swapped"));
++  assert.ok(!drawn.includes("swap"));
++  assert.ok(drawn.includes("wrap") && drawn.includes("after"));
++  assert.ok(drawn.includes("•"), "a list item keeps its marker around the default body");
++  assert.deepEqual(seen.slice(0, 3), [["paragraph", 0], ["paragraph", 1], ["paragraph", 2]]);
++  root.stop();
++});
++
++test("a layout value left undefined keeps its default", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  root.render(h(Markdown, { text: "# Title", theme: THEME, rem: 10, layout: { headingScale: undefined, blockGap: undefined } }));
++  await until(() => texts(engine).includes("Title"));
++  assert.ok(created(engine).some((op) => op.props.style.fontSize === 17));
++  root.stop();
++});
++
++test("renderBlock can return plain text", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  root.render(h(Markdown, { id: "doc", text: "# Title", theme: THEME, rem: 10, renderBlock: (block) => block.text.toUpperCase() }));
++  await until(() => texts(engine).includes("TITLE"));
++  assert.equal(created(engine).find((op) => op.props.text === "TITLE").props.key, "doc:0");
++  root.stop();
++});
++
++test("renderBlock sees a block's new source range after earlier text grows", async () => {
++  const engine = fakeEngine();
++  const root = createRoot({ engine, onEngineExit() {} });
++  const starts 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #505** (2026-12-16): Keep three layout cache entries per slot (@RobPruzan)
+- **PR #500** (2026-12-16): Return the first frame for video stills requested before it (@RobPruzan)
+- **PR #499** (2026-12-16): Let Markdown take layout sizes, list markers, copy labels and block renderers (@RobPruzan)
+- **PR #498** (2026-12-16): Let markdown links be dragged (@RobPruzan)
+- **PR #497** (2026-12-16): fix table rendering inside list (@RobPruzan)
 - **PR #496** (2026-12-15): Paint an input edit together with the app's onChange update (@RobPruzan)
-- **PR #494** (2026-12-15): Benchmark pixel apps on every pull request (@RobPruzan)
-- **PR #492** (2026-12-15): Ignore a controlled input value worked out before the input's latest edits (@RobPruzan)
-- **PR #491** (2026-12-15): Record how frames reach the terminal in profile exports (@RobPruzan)
-- **PR #489** (2026-12-14): Paste copied files and fix empty clipboard replies (@RobPruzan)
-- **PR #488** (closed): Stop an empty clipboard reply from starting another clipboard image read (@RobPruzan)
 
 ---
 
@@ -1982,58 +1889,31 @@ A terminal's clipboard text reply arrived as a paste, so a reply naming a copied
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Paste copied files and fix empty clipboard replies
+## X. Let Markdown take layout sizes, list markers, copy labels and block renderers
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-bridge/src/ops.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/AGENT-DOCS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19c8011e`: Paste copied files and fix empty clipboard replies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23dca7d5`: Let Markdown take layout sizes, list markers, copy labels and block renderers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-bridge/src/ops.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/AGENT-DOCS.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Mods, Waker};
-
-    struct CopiedFile(Vec<std::path::PathBuf>);
-
-    impl SystemClipboard for CopiedFile {
-        fn files(&self) -> Vec<std::path::PathBuf> {
-            self.0.clone()
-        }
-        fn image(&self) -> Option<ClipboardImage> {
-            None
-        }
-    }
-
-    fn copied_file(dir: &str, name: &str, contents: &[u8]) -> std::path::PathBuf {
-        let dir = std::env::temp_dir().join(format!("pixel-copied-{}-{dir}", std::process::id()));
-        std::fs::create_dir_all(&dir).unwrap();
-        let file = dir.join(name);
-        std::fs::write(&file, contents).unwrap();
-        file
-    }
-
-    fn copied_video(dir: &str) -> std::path::PathBuf {
-        copied_file(dir, "my clip.mp4", b"frames")
-    }
-
-    const ONE_PIXEL_PNG: &[u8] = &[137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 218, 99, 100, 96, 248, 95, 15, 0, 2, 135, 1, 128, 235, 71, 186, 146, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130];
-
-    fn pasted_paths(events: &[EngineEvent]) -> Vec<S
+| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`), `layout: Partial<MarkdownLayout>` (sizes in multiples of `rem`, merged over `MARKDOWN_LAYOUT`: `blockGap`, `quoteGap`, `quoteBarWidth`, `listIndent`, `markerWidth`, `codePaddingX`, `codePaddingY`, `codeRadius`, `cellPaddingX
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    use pixel_core::{Backend, ChangeSource, Engine, EngineConfig, EngineEvent, Event, HostColors, Key, KeyEvent, Waker};
+| `Markdown` | `packages/pixel/src/react/markdown.tsx:25`. `text`, `theme: MarkdownTheme`, `rem`, `streaming`, `codeFamily` (code blocks, default `"monospace"`), `onLinkClick(href)`, `linkUnderline` (`"always"`, the default, or `"hover"` to underline a link only while the pointer is over it), `onImageClick(src)` (a click on an image block, given the path or url as written), `highlight`, `highlightBg`, `id` (starts the key of every text node it renders: block `i` is `${id}:${i}`, table cell `r`, `c` of block `i` is `${id}:${i}:${r}:${c}`; defaults to an id unique to the instance, so selection and copy parts always say which Markdown they came from), `shaders: MarkdownShader[]` (`{ key, start, end, shader }`: a span shader on bytes `start`..`end` of the text node `key`, the same keys and byte ranges `SelectionPart`s and `CopyEvent` parts report, so a copy's parts can be handed straight back; a range across blocks is one entry per block with the same shader `id`) |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19c8011e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23dca7d5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

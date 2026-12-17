@@ -19744,3 +19744,7 @@ Every entry in this ledger must capture:
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `42c6c5f4` | Multi-dimensional audit evidence | 2026-12-17T11:04:06.640Z |
 | `learn-huggingface-maxwell-model-maxwell-v1-flash` | `https://huggingface.co/maxwell-model/Maxwell-V1-Flash` | `hf-maxwell` | Multi-dimensional audit evidence | 2026-12-17T11:27:25.550Z |
 | `learn-dom-h-21aa9cc9` | `project://hf-maxwell-model-maxwell-v1-flash` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-maxwell-model-maxwell-v1-flash-learnings.md` | 2026-12-17T11:28:06.474Z |
+| `learn-huggingface-minimaxai-minimax-h3-image-pe` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-17T11:43:28.028Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `53032be0` | Multi-dimensional audit evidence | 2026-12-17T11:43:30.139Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `e93e7636` | Multi-dimensional audit evidence | 2026-12-17T11:43:35.707Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cf258172` | Multi-dimensional audit evidence | 2026-12-17T11:43:45.996Z |

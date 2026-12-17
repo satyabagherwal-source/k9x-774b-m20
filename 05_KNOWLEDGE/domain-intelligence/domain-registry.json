@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T11:28:14.980Z",
-  "total_records": 4293,
+  "last_updated": "2026-12-17T11:43:54.240Z",
+  "total_records": 4295,
   "domains": {
     "A": {
       "total": 46,
@@ -2405,7 +2405,7 @@
       ]
     },
     "H": {
-      "total": 1162,
+      "total": 1164,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3568,7 +3568,9 @@
         "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
         "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants",
-        "DOM-H-21AA9CC9"
+        "DOM-H-21AA9CC9",
+        "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i"
       ]
     },
     "I": {
@@ -18056,8 +18058,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "8bdb0f84b5ec7ee6f13d6d7ae79455ec06742a32291c6d0d18250ed2994e03a2",
-      "created_at": "2026-12-17T07:34:37.168Z"
+      "content_hash": "3df288568ba663979e97b0ef5920ec67c1710dc7f5e0ae38b8f9a6573b34f02c",
+      "created_at": "2026-12-17T11:43:46.656Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -29556,8 +29558,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-research-knowledge-intelligence-minimaxai-minim.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-      "content_hash": "f3b5e9238c4e5bc32888ecf04f57bc42ccb854d4b3f642f6927f6ccfe309414f",
-      "created_at": "2026-12-09T05:29:35.502Z"
+      "content_hash": "2f403dd9eb220571190871426dba6e62a5ac2216bf1b074a9733fce65eaf9a41",
+      "created_at": "2026-12-17T11:43:28.383Z"
     },
     "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-internlm-sage-s2-1-flash-core-invariants",
@@ -29625,8 +29627,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-pe-learnings-research-knowledge-intelligence-hf-mi.md",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
-      "content_hash": "6dbd4f555a9cf75a2bfc6f6faf2f04c9104e25de3ff2263f9a35e1c1de319c3a",
-      "created_at": "2026-12-09T05:29:56.064Z"
+      "content_hash": "67a65fd434f3fbdf850111abd6ad976e9e1fa20b59604b8b32e3e71e35da340c",
+      "created_at": "2026-12-17T11:43:51.876Z"
     },
     "DOM-D-84284456": {
       "record_id": "DOM-D-84284456",
@@ -45108,8 +45110,8 @@
       "title": "Architecture Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-architecture-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "8699d77bf2a8c143c817fd3741faa38ce58b49cd4d15ac69afbe743fecb58acd",
-      "created_at": "2026-11-24T22:30:12.253Z"
+      "content_hash": "2fb593d660cc74b0a3951df04b4198837b6f68612fc151f86c418b739d819172",
+      "created_at": "2026-12-17T11:43:36.378Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants",
@@ -45126,8 +45128,8 @@
       "title": "Architecture Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-learnings-architecture-intelligence-kotest-kotest-learnings-core-i.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "373351312bd9c29276e626aad8cfdffcc2c3cedb137bc8e80683e8159d5f8b54",
-      "created_at": "2026-11-24T22:30:18.665Z"
+      "content_hash": "34a5d26364505f075f5655a9aa6bdcdb688573e045a16a5dced109633404e19e",
+      "created_at": "2026-12-17T11:43:54.240Z"
     },
     "domain_intelligence-technical-construction-intelligence-solidjs-solid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-solidjs-solid-core-invariants",
@@ -76843,6 +76845,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T11:28:06.365Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: zenbu-labs/terminal-browser Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-technical-construction-intelligence-zenbu-labs-termi.md",
+      "repository": "zenbu-labs/terminal-browser",
+      "content_hash": "18a4130604fa84e9949da5efe4a7bcc78219618e3f40362e2eeccc2b7bc5c3a8",
+      "created_at": "2026-12-17T11:43:30.803Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-learnings-technical-construction-intelligence-zenbu-.md",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "content_hash": "d36a578abc7ff0bf20d6530ac26649ae3e93b0c911be53cc4f92b89ded02f802",
+      "created_at": "2026-12-17T11:43:50.949Z"
     }
   }
 }

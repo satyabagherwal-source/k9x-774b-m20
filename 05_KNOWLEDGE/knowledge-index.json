@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T11:28:15.337Z",
+  "last_updated": "2026-12-17T11:43:54.521Z",
   "total_verified_learnings": 9341,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37223,
+  "total_items": 37231,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236958,8 +236958,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "110bed7f",
-      "content_hash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
+      "source_version": "53032be0",
+      "content_hash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -237062,6 +237062,11 @@
           "number": 14238,
           "title": "Paste copied files and fix empty clipboard replies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14592,
+          "title": "Let Markdown take layout sizes, list markers, copy labels and block renderers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237069,7 +237074,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:03:33.602Z",
+      "verified_at": "2026-12-17T11:43:29.725Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237123,10 +237128,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "110bed7f",
-      "content_hash": "6dfdef3487afd368cced36cb2e65e97a08e4e17240239f2bb91ddfb21adefc2c",
+      "source_version": "53032be0",
+      "content_hash": "db8bd12bc472e948c7af2ecdc633216bee1072db14b1a711bd729610827d6b89",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:03:35.335Z"
+      "persisted_at": "2026-12-17T11:43:31.093Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -237462,8 +237467,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b42ef6e0",
-      "content_hash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
+      "source_version": "cf258172",
+      "content_hash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238101,6 +238106,11 @@
           "number": 14554,
           "title": "Draft NUC 224 JSON Diagnostics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14594,
+          "title": "Draft NUC 225 Character List Method Aliases",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238108,7 +238118,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T07:34:36.143Z",
+      "verified_at": "2026-12-17T11:43:45.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238162,10 +238172,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b42ef6e0",
-      "content_hash": "f6cbdc687abe62b2cf49561bb235e336acc2a0c6a71520dbc3ff6bd6d25d693a",
+      "source_version": "cf258172",
+      "content_hash": "51874ef2750e5c13329f0ce07b13d18e0b7445d1aea2dd9bbda55b17b6a43677",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T07:34:37.412Z"
+      "persisted_at": "2026-12-17T11:43:46.997Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -238187,9 +238197,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac9f50592bd89f8467870eb7d81789f2c45db7e1dce338f4dbf2007d2c79dd05",
+      "content_hash": "303d47f837227ffa6e88270c452c80141b08f87c5baabff046b8b704e5e28c66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:03:45.445Z"
+      "persisted_at": "2026-12-17T11:43:51.227Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -240261,10 +240271,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b42ef6e0",
-      "content_hash": "8bdb0f84b5ec7ee6f13d6d7ae79455ec06742a32291c6d0d18250ed2994e03a2",
+      "source_version": "cf258172",
+      "content_hash": "3df288568ba663979e97b0ef5920ec67c1710dc7f5e0ae38b8f9a6573b34f02c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T07:34:37.168Z"
+      "persisted_at": "2026-12-17T11:43:46.656Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -250163,8 +250173,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "a4489da5",
-      "content_hash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
+      "source_version": "e93e7636",
+      "content_hash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -250222,6 +250232,11 @@
           "number": 13914,
           "title": "Stop Arb.localDateTime edge cases from looping forever within one day",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14593,
+          "title": "Accept only the RFC 4122 variant in shouldBeUUID",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250229,7 +250244,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T04:00:40.399Z",
+      "verified_at": "2026-12-17T11:43:35.346Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250283,10 +250298,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "a4489da5",
-      "content_hash": "9b8a3958684a94938c1e3f2a271fb6937606fe5dd881bda6f6d356894570a92a",
+      "source_version": "e93e7636",
+      "content_hash": "7e0076730a38f6b5b5bb5f4eb8a2588e990e5f8d134bd74be2ac4773fa4666fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:00:42.071Z"
+      "persisted_at": "2026-12-17T11:43:36.742Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -250575,9 +250590,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "be882fe406812b710141b530b1d644b8e6adb950829b4e54e3b60bda4f408cb3",
+      "content_hash": "4e5a04af691dc9af4a5d521298b905697c1dde4fb1317d8809499c3a8a84d1ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T04:01:00.234Z"
+      "persisted_at": "2026-12-17T11:43:54.521Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -293264,7 +293279,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "c7749736563865b0839e95d72e237527f6368dc54a56dba2d4577c7a5ff8514e",
+      "content_hash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-pe-learnings.md",
       "promoted_rules": [],
@@ -293273,7 +293288,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T05:29:34.861Z",
+      "verified_at": "2026-12-17T11:43:27.668Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293290,9 +293305,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image-PE Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
       "source_version": "hf-minimaxai-minimax-h3-image-pe",
-      "content_hash": "f3b5e9238c4e5bc32888ecf04f57bc42ccb854d4b3f642f6927f6ccfe309414f",
+      "content_hash": "2f403dd9eb220571190871426dba6e62a5ac2216bf1b074a9733fce65eaf9a41",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:29:35.502Z"
+      "persisted_at": "2026-12-17T11:43:28.383Z"
     },
     "learn-huggingface-internlm-sage-s2-1-flash": {
       "learning_id": "learn-huggingface-internlm-sage-s2-1-flash",
@@ -293472,9 +293487,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-pe-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-pe-learnings",
       "source_version": "HEAD",
-      "content_hash": "6dbd4f555a9cf75a2bfc6f6faf2f04c9104e25de3ff2263f9a35e1c1de319c3a",
+      "content_hash": "67a65fd434f3fbdf850111abd6ad976e9e1fa20b59604b8b32e3e71e35da340c",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T05:29:56.064Z"
+      "persisted_at": "2026-12-17T11:43:51.876Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-internlm-sage-s2-1-flash-learnings-core-invar",
@@ -360762,10 +360777,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kotest-kotest-architecture-intelligence-kotest-kotest-core-invariants.md",
       "title": "Architecture Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "1185d7cf",
-      "content_hash": "8699d77bf2a8c143c817fd3741faa38ce58b49cd4d15ac69afbe743fecb58acd",
+      "source_version": "e93e7636",
+      "content_hash": "2fb593d660cc74b0a3951df04b4198837b6f68612fc151f86c418b739d819172",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T22:30:12.253Z"
+      "persisted_at": "2026-12-17T11:43:36.378Z"
     },
     "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-medialab-xan-learnings-core-invariants",
@@ -360787,9 +360802,9 @@
       "title": "Architecture Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "373351312bd9c29276e626aad8cfdffcc2c3cedb137bc8e80683e8159d5f8b54",
+      "content_hash": "34a5d26364505f075f5655a9aa6bdcdb688573e045a16a5dced109633404e19e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T22:30:18.665Z"
+      "persisted_at": "2026-12-17T11:43:54.240Z"
     },
     "rule-10372": {
       "learning_id": "rule-10372",
@@ -521586,6 +521601,108 @@
       "content_hash": "182d3d5498dd2fcab4f4cdac4b78c593bdc0c332d7153b8a31095a3da93fce35",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T11:28:09.553Z"
+    },
+    "rule-14592": {
+      "learning_id": "rule-14592",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14592,
+      "title": "Let Markdown take layout sizes, list markers, copy labels and block renderers",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "53032be0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:43:29.725Z"
+    },
+    "candidate_directive-let-markdown-take-layout-sizes-list-markers-copy-labels-and-block-renderers": {
+      "item_id": "candidate_directive-let-markdown-take-layout-sizes-list-markers-copy-labels-and-block-renderers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R2PT-let-markdown-take-layout-sizes-list-markers-copy-labels-and-block-renderers.md",
+      "title": "Let Markdown take layout sizes, list markers, copy labels and block renderers",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d6293e23b7c1f3f1ddc68e9b1d83589d3440a784553ae2ed495520210ee2f5b0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T11:43:50.658Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-technical-construction-intelligence-zenbu-labs-termi.md",
+      "title": "Technical Construction Intelligence: zenbu-labs/terminal-browser Core Invariants",
+      "repository": "zenbu-labs/terminal-browser",
+      "source_version": "53032be0",
+      "content_hash": "18a4130604fa84e9949da5efe4a7bcc78219618e3f40362e2eeccc2b7bc5c3a8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T11:43:30.803Z"
+    },
+    "rule-14593": {
+      "learning_id": "rule-14593",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14593,
+      "title": "Accept only the RFC 4122 variant in shouldBeUUID",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "e93e7636",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:43:35.346Z"
+    },
+    "candidate_directive-accept-only-the-rfc-4122-variant-in-shouldbeuuid": {
+      "item_id": "candidate_directive-accept-only-the-rfc-4122-variant-in-shouldbeuuid",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R58I-accept-only-the-rfc-4122-variant-in-shouldbeuuid.md",
+      "title": "Accept only the RFC 4122 variant in shouldBeUUID",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dd5b60508c86a3d38b762d3af1e385759bb7367cc221e6f04d257eba1e70011a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T11:43:53.922Z"
+    },
+    "rule-14594": {
+      "learning_id": "rule-14594",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14594,
+      "title": "Draft NUC 225 Character List Method Aliases",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "cf258172",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T11:43:45.636Z"
+    },
+    "candidate_directive-draft-nuc-225-character-list-method-aliases": {
+      "item_id": "candidate_directive-draft-nuc-225-character-list-method-aliases",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QZEA-draft-nuc-225-character-list-method-aliases.md",
+      "title": "Draft NUC 225 Character List Method Aliases",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "cf258172",
+      "content_hash": "9ac34766364acf80ec6521bce369282a30c6f396430c0ed18a76d726b459665c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T11:43:46.356Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zenbu-labs-terminal-browser-learnings-technical-construction-intelligence-zenbu-.md",
+      "title": "Technical Construction Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d36a578abc7ff0bf20d6530ac26649ae3e93b0c911be53cc4f92b89ded02f802",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T11:43:50.949Z"
     }
   },
   "ai-builder-brain": {

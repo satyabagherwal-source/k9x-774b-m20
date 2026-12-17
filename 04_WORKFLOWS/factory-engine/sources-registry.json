@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T11:27:30.152Z",
-    "lastVerified": "2026-12-17T11:27:30.152Z",
+    "lastChecked": "2026-12-17T11:43:49.772Z",
+    "lastVerified": "2026-12-17T11:43:49.772Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-16T22:03:44.727Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T10:27:57.416Z",
-    "lastVerified": "2026-12-17T10:27:57.416Z",
+    "lastChecked": "2026-12-17T11:43:44.304Z",
+    "lastVerified": "2026-12-17T11:43:44.304Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "854cd90092cc2ca51eac5e397de3b7991332181a496e89a6e3a3133e7c811458",
+    "contentHash": "c1d1e7e681334ebfaf003b38e7bd2888ab4f97ecb0b8a3c81c73dc57ed2e8baf",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b42ef6e0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1329,9 +1328,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-17T04:08:32.969Z",
+    "lastChecked": "2026-12-17T11:43:34.213Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-17T04:08:32.969Z"
+    "lastVerified": "2026-12-17T11:43:34.213Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4179,9 +4178,9 @@
   "erikgrinaker-toydb": {
     "name": "toydb",
     "officialUrl": "https://github.com/erikgrinaker/toydb",
-    "lastChecked": "2026-12-16T04:53:46.414Z",
+    "lastChecked": "2026-12-17T11:43:37.012Z",
     "revisionIdentifier": "2d7cd32e",
-    "lastVerified": "2026-12-16T04:53:46.414Z"
+    "lastVerified": "2026-12-17T11:43:37.012Z"
   },
   "kucherenko-jscpd": {
     "name": "kucherenko/jscpd",
@@ -6228,9 +6227,9 @@
   "someengineering-fixinventory": {
     "name": "fixinventory",
     "officialUrl": "https://github.com/someengineering/fixinventory",
-    "lastChecked": "2026-12-16T07:13:46.840Z",
+    "lastChecked": "2026-12-17T11:43:32.109Z",
     "revisionIdentifier": "298d940a",
-    "lastVerified": "2026-12-16T07:13:46.840Z"
+    "lastVerified": "2026-12-17T11:43:32.109Z"
   },
   "lindb-lindb": {
     "name": "lindb",
@@ -6606,14 +6605,14 @@
     "officialUrl": "https://github.com/kotest/kotest",
     "sourceType": "github",
     "technology": "Kotlin",
-    "lastChecked": "2026-12-14T04:00:38.870Z",
-    "lastVerified": "2026-12-14T04:00:38.870Z",
+    "lastChecked": "2026-12-17T11:43:34.029Z",
+    "lastVerified": "2026-12-17T11:43:34.029Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kotest-kotest",
-    "contentHash": "b4dc589d8d1e127f832a3360fe8e5458090b8ded73eebfd9dc01c6481ace6164",
+    "contentHash": "c66d2764462c400816711dede4fb6fe7e1e34eb9089d3a554ccdb4ec5c009ada",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7445,12 +7444,12 @@
     "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T22:03:32.125Z",
-    "lastVerified": "2026-12-15T22:03:32.125Z",
+    "lastChecked": "2026-12-17T11:43:28.396Z",
+    "lastVerified": "2026-12-17T11:43:28.396Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "90b8da5be5c7a95673898606b67985183c6d756221476c71e31995a08f4887c1",
+    "contentHash": "c0b16e2d36b5db6a2b1453e6375538a87421c346e892ee1a1d52e2e9e3990768",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
@@ -14426,6 +14425,23 @@
     "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
     "contentHash": "b07673c11404a1ecb6bb3e0d93c3e7248624355025f9160c8242b2ad464f759c",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-minimaxai-minimax-h3-image-pe": {
+    "name": "MiniMaxAI/MiniMax-H3-Image-PE",
+    "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T11:43:27.053Z",
+    "lastVerified": "2026-12-17T11:43:27.053Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
+    "contentHash": "a3bc0198b990419a7e3377745de0da846159f5cdae62bcccf401a053ecd3ace6",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",
