@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "8da9b57c",
+    "sourceVersion": "3e1e4e9b",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
-    "lastHarvestedAt": "2026-12-16T06:49:52.715Z",
+    "contentHash": "4b7b7a44e8038c616a95008d79e1b867022c6ffc97038ad53956bab1c1f6a14f",
+    "lastHarvestedAt": "2026-12-17T23:30:16.205Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "d6555ae3",
+    "sourceVersion": "63792154",
     "license": "Apache-2.0",
-    "contentHash": "ab26343cd07256d6dbf2b7a35aae6c72ead0a0c64d5aa164bae9ce8899e41dd8",
-    "lastHarvestedAt": "2026-12-16T18:14:19.380Z",
+    "contentHash": "c8fd48f39623d65076480c7a9ea0938430d202ceb8c694f72846bf93bdd71063",
+    "lastHarvestedAt": "2026-12-17T23:30:29.932Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -13475,8 +13475,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
     "sourceVersion": "hf-nvidia-nemotron-labs-image-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
-    "lastHarvestedAt": "2026-12-09T17:30:05.753Z",
+    "contentHash": "68d7e36dfd4434ac1ce14feb447a84cc991477e6f6fa923e37b70a760f62175c",
+    "lastHarvestedAt": "2026-12-17T23:30:13.054Z",
     "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b"
   },
   "hf-krafton-raon-1-mini": {

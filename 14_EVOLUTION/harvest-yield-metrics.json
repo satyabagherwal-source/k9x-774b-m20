@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T23:15:56.122Z",
-  "total_cycles_completed": 18696,
-  "total_learnings_persisted": 18696,
-  "total_rules_promoted": 15899,
+  "last_updated": "2026-12-17T23:30:29.940Z",
+  "total_cycles_completed": 18699,
+  "total_learnings_persisted": 18699,
+  "total_rules_promoted": 15901,
   "history": [
-    {
-      "timestamp": "2026-12-17T06:31:28.161Z",
-      "repository": "crossplane/crossplane",
-      "learningId": "learn-github-crossplane-crossplane",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:31:34.942Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:43:35.220Z",
-      "repository": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
-      "learningId": "learn-huggingface-ukisai-swift-qwen4-35b-a3b-gsq-rco-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T06:43:38.021Z",
       "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:30:13.063Z",
+      "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "learningId": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:30:16.213Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:30:29.940Z",
+      "repository": "ClickHouse/ClickHouse",
+      "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

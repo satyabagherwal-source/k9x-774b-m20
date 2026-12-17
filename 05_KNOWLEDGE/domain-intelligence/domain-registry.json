@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T23:16:03.211Z",
+  "last_updated": "2026-12-17T23:30:40.597Z",
   "total_records": 4340,
   "domains": {
     "A": {
@@ -20114,8 +20114,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "d38609c36fd878bdb275f9cfda8bc63acac6220bf08ca6692c844d11e192317f",
-      "created_at": "2026-12-14T19:14:59.328Z"
+      "content_hash": "01e334a50873d24c6e65d66be0a405b2833707a2d01fbcb391a469adc6ead2d9",
+      "created_at": "2026-12-17T23:30:17.196Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -20123,8 +20123,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "a2ce62adb8a8252cd37b22478eb57421a4ee5610cf322bf445e7ce0d5b483c31",
-      "created_at": "2026-12-14T19:15:12.215Z"
+      "content_hash": "78ba3f33b7652fb3f629fcd5590d234f6a01d80bd78d4d05304e8d1ce6f19063",
+      "created_at": "2026-12-17T23:30:36.086Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -43015,8 +43015,8 @@
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "8e26427bd66bbec86bb76ae7796728ba89ca2e4a05d7106610285cde3b006dca",
-      "created_at": "2026-12-16T18:14:20.059Z"
+      "content_hash": "05f8b3c9e6fd010522aaf4c219c612da6f12d1a5cff7cd6339a4888d9b82855e",
+      "created_at": "2026-12-17T23:30:30.866Z"
     },
     "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -46880,8 +46880,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-research-knowledge-intelligence-nvidia-nem.md",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
-      "content_hash": "2ac93863d9b29792e44634bb8ec4ccad0395fcf6541e8a5baac6fd2f05d045e9",
-      "created_at": "2026-12-09T17:30:06.069Z"
+      "content_hash": "2a3542e9ad6b846f0381fbbd2e0e49998c44a972cb5110522f12b1bfd7448303",
+      "created_at": "2026-12-17T23:30:13.527Z"
     },
     "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-krafton-raon-1-mini-core-invariants",
@@ -46940,8 +46940,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-labs-image-30b-a3b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
-      "content_hash": "c78d0c4d125040f455a59ae2ea3970ffb087968a2b759d34a8dc7186c215cf10",
-      "created_at": "2026-12-09T17:30:19.926Z"
+      "content_hash": "f7bdd96f6b24be850a69baaf6ebdf404fa7243460287595bdec96946ee4f278b",
+      "created_at": "2026-12-17T23:30:37.844Z"
     },
     "DOM-D-0A1336C6": {
       "record_id": "DOM-D-0A1336C6",
@@ -60676,8 +60676,8 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-learnings-architecture-intelligence-clickhouse-clickhouse-.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "434c088419976a3538ad3f6862c23a93721e1475c412cca8404f9e00a7a82def",
-      "created_at": "2026-12-14T05:15:47.618Z"
+      "content_hash": "4f59bade9ee0aad6c394424bd4647b0499b2bc8be9eca46dd18c0a1f37eb311c",
+      "created_at": "2026-12-17T23:30:40.597Z"
     },
     "DOM-D-78509536": {
       "record_id": "DOM-D-78509536",

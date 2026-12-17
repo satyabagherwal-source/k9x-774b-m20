@@ -4,24 +4,24 @@
 {
   "source_repository": "ClickHouse/ClickHouse",
   "source_url": "https://github.com/ClickHouse/ClickHouse",
-  "source_version": "d6555ae3",
+  "source_version": "63792154",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T18:14:19.742Z",
+  "timestamp": "2026-12-17T23:30:30.399Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clickhouse-clickhouse",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `d6555ae3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T18:14:19.742Z`  
+> **Provenance**: Harvested from [ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse) (Revision: `63792154`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T23:30:30.399Z`  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ClickHouse/ClickHouse:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:14:17.748Z  
+> **Harvest Timestamp**: 2026-12-17T23:30:27.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51559 stars
+- **Stars / Engagement**: 51580 stars
 
 ---
 
@@ -1563,11 +1563,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #142392** (2026-12-16): **`nonNegativeDerivative` loses sub-microsecond precision on `DateTime64(9)` by casting `Int64` ticks to `Float64` before subtracting**
-  *Symptoms*: ### Describe the bug  The `nonNegativeDerivative` window function converts `DateTime64(9)` timestamps (64-bit integer nanoseconds since epoch, `~1.7e18`, which exceeds `Float64`'s 53-bit significand) directly to `Float64` before computing `curr_t - prev_t`. As a result, sub-microsecond timestamp deltas are rounded to zero or quantized to multiples of 256 ns, producing wrong derivatives (`0` or `390625000` instead of `1000000000`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT ts, v, nonNegativeDerivative(v, ts) OVER (ORDER BY ts) AS deriv FROM VALUES(     'ts DateTime64(9), v Float64',     ('2024-01-01 00:00:00.000000000', 100),     ('2024-01-01 00:00:00.000000100', 200),     ('2024-01-01 00:00:00.000000200', 300) ); ```  ### Actual behavior  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	0 2024-01-01 00:00:00.000000200	300	390625000 ```  ### Expected behavior  With `dv = 100` over `dt = 100 ns = 1e-7 s`, the derivative is `100 / 1e-7 = 1000000000` for both steps:  ```text 2024-01-01 00:00:00.000000000	100	0 2024-01-01 00:00:00.000000100	200	1000000000 2024-01-01 00:00:00.000000200	300	1000000000 ```  ### Root cause  In `src/Processors/Transforms/WindowFunctions/WindowFunctionNonNegativeDerivative.cpp` (lines 27–31 and 109–116), timestamps are read with `getFloat64` (losing the bottom ~11 bits of `DateTime64(9)` epoch nanoseconds) bef
+- **Issue #142763** (2026-12-17): **`Protobuf` schema inference truncates `oneof` field tags to `Int8`**
+  *Symptoms*: ### Describe the unexpected behaviour  With `input_format_protobuf_oneof_presence = 1`, schema inference always stores `oneof` field tags in an `Enum8`. A valid tag of `128` becomes `-128`, and reading a message with the inferred structure raises `DATA_TYPE_INCOMPATIBLE_WITH_PROTOBUF_FIELD`. A tag of `256` becomes `0`, collides with the `omitted` marker, and prevents schema inference with `SYNTAX_ERROR`.  ### How to reproduce  ```sql DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  SELECT * FROM format(ProtobufSingle, '\x80\x08\x01') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 256; } }'; ```  Run the three queries individually, because the second and third raise exceptions.  Expected: inferred presence indicators preserve the tag numbers, and the second query reads `x = 1` with the `choice` indicato
 
-- **Issue #142081** (2026-12-15): **Silent wrong results: Text index `Exact` direct read on `Nullable(String)` turns `NULL` into `0`, making `NOT hasAnyTokens(...)` return `NULL` rows**
-  *Symptoms*: ### Describe what's wrong  Under default settings (`query_plan_direct_read_from_text_index = 1`), `Exact` direct read from a `text` index on a `Nullable(String)` (or `LowCardinality(Nullable(String))`) column silently converts `NULL` predicate results into non-null `0`. As a result, `WHERE NOT hasAnyTokens(s, 'hello')` evaluates `NOT 0 = 1` instead of `NOT NULL = NULL` and silently returns `NULL` rows.  Root cause: - `MergeTreeIndexConditionText::getDirectReadMode` (`src/Storages/MergeTree/MergeTreeIndexConditionText.cpp:467-490`) returns `TextIndexDirectReadMode::Exact` for `hasToken`, `hasAnyTokens`, `hasAllTokens`, `hasPhrase`, and `equals` (with `tokenizer = array`) without checking whether the indexed column is nullable. - In `optimizeDirectReadFromTextIndex` (`src/Processors/QueryPlan/Optimizations/optimizeDirectReadFromTextIndex.cpp:1023-1058`), `Hint` mode preserves `NULL`s via `nullIf(hint, 0)`, but `Exact` mode replaces the function with the `UInt8` virtual column and casts it to `Nullable(UInt8)`, turning `0` into non-null `0` rather than `NULL`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/88550  ### Does it reproduce on the most recent release?  Yes. Reproduced on both `master` (`70745e84f82`, `v26.12.1.2009-testing`) and `v26.11.1.551` (`e0ae5a4bbee`).  ### How to reproduce  ```sql CREATE TABLE t_txt (     id UInt64,     s Nullable(String),     INDEX idx s TYPE text(tokenizer = splitByNonAlpha) ) ENGINE = MergeTree ORDER BY id;  INSERT INTO t_txt VA
+- **Issue #142426** (2026-12-17): **`quantilesExact*` and `quantilesExactWeighted` return `[0]` instead of `[nan]` on empty `Float32`/`Float64` input**
+  *Symptoms*: ### Describe the bug  On empty `Float32`/`Float64` input, the plural `quantilesExact`, `quantilesExactLow`, `quantilesExactHigh`, and `quantilesExactWeighted` functions return `[0]` instead of `[nan]`, which is inconsistent with the singular `quantileExact`, `quantileExactLow`, `quantileExactHigh`, and `quantileExactWeighted` functions (all of which return `nan`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT quantileExact(0.5)(toFloat64(number)),        quantilesExact(0.5)(toFloat64(number)),        quantileExactWeighted(0.5)(toFloat64(number), 1),        quantilesExactWeighted(0.5)(toFloat64(number), 1) FROM numbers(0); ```  ### Actual behavior  ```text nan	[0]	nan	[0] ```  ### Expected behavior  ```text nan	[nan]	nan	[nan] ```  ### Root cause  In `src/AggregateFunctions/QuantileExact.h` (lines 189 vs 212 for `QuantileExact`, lines 385 vs 425 for `QuantileExactLow`, lines 459 vs 492 for `QuantileExactHigh`) and `src/AggregateFunctions/AggregateFunctionQuantileExactWeighted.cpp` (lines 167 vs 221), `getImpl` returns `std::numeric_limits<Value>::quiet_NaN()` for empty states (producing `nan` for floats and `0` for integers/decimals), whereas `getManyImpl` assigns `result[i] = Value()` (producing `0.0` for floats instead of `nan`).  ### Origin  Reproduces on both `v26.11.1.551` and current `master` (`70745e84f82916c54e1229f60a91988137c0a6b9`); the exact introducing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1584,440 +1584,375 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6e02d07e` (2026-12-16)
-**Commit Message**: Merge pull request #142265 from ClickHouse/fix-rabbitmq-publisher-pool-cleanup-race
+### Incident Patch 1: `827590be` (2026-12-17)
+**Commit Message**: Merge pull request #143315 from evillique/fix-trino-dialect-stack-overflow
 
-Do not open an extra RabbitMQ producer connection during the idle cleanup
+Fix stack overflow in the Trino dialect on a deeply nested expression
 
-**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp` (modified, +65/-35)
-```diff
-@@ -1,9 +1,9 @@
- #include <Storages/RabbitMQ/RabbitMQPublisherPool.h>
- 
- #include <Common/logger_useful.h>
-+#include <base/scope_guard.h>
- 
- #include <algorithm>
--#include <iterator>
- 
- 
- namespace DB
-@@ -53,7 +53,10 @@ void RabbitMQPublisherPool::release(RabbitMQPublisherPtr publisher)
-         std::lock_guard lock(mutex);
-         if (!is_shutdown && idle_publishers.size() < max_idle_publishers)
-         {
--            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
-+            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
-+
-+            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
-+            pool_changed.notify_one();
-             return;
-         }
-     }
-@@ -77,58 +80,85 @@ void RabbitMQPublisherPool::shutdown()
- 
- void RabbitMQPublisherPool::cleanupIdlePublishers()
- {
--    std::vector<IdlePublisher> publishers_to_check;
--    {
--        std::lock_guard lock(mutex);
--        publishers_to_check.swap(idle_publishers);
--    }
-+    /// The publishers released after this moment have just been used, so they are not checked.
-+    const auto cleanup_start = std::chrono::steady_clock::now();
- 
--    std::vector<IdlePublisher> usable_publishers;
-+    /// Closing a connection may take a while, so it is done at the end.
-+    std::vector<IdlePublisher> publishers_to_disconnect;
-     size_t num_discarded = 0;
--    for (auto & idle : publishers_to_check)
-+
-+    while (true)
-     {
--        if (!idle.publisher->isReusable())
-+        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
-+        /// and waits for this one only if there are no other ones.
-+        std::optional<IdlePublisher> idle;
-         {
--            idle.publisher->disconnect();
--            ++num_discarded;
-+            std::lock_guard lock(mutex);
-+            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
-+            {
-+                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
-+            });
-+            if (it == idle_publishers.end())
-+                break;
-+
-+            idle.emplace(std::move(*it));
-+            idle_publishers.erase(it);
-+            ++num_publishers_being_checked;
-         }
--        else
--            usable_publishers.push_back(std::move(idle));
--    }
- 
--    if (num_discarded)
--        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
-+        /// `acquire` may be waiting for this publisher, so it must be told that the check is over,
-+        /// also if it ends with an exception. The publisher is put back before that.
-+        SCOPE_EXIT({
-+            {
-+                std::lock_guard lock(mutex);
-+                --num_publishers_being_checked;
-+            }
-+            pool_changed.notify_all();
-+        });
-+
-+        const bool is_usable = idle->publisher->isReusable();
- 
--    std::vector<IdlePublisher> excess_publishers;
--    {
-         std::lock_guard lock(mutex);
--        if (is_shutdown)
-+        if (is_usable && !is_shutdown)
-         {
--            excess_publishers.swap(usable_publishers);
--        }
--        else
--        {
--            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
--            idle_publishers.insert(
--                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
-+            idle->checked_at = std::chrono::steady_clock::now();
-+
-+            /// The pool is ordered by the time of release, and publishers may have been released in the meantime.
-+            auto position = std::upper_bound(
-+                idle_publishers.begin(), idle_publishers.end(), idle->released_at,
-+                [](const auto & released_at, const IdlePublisher & other) { return released_at < other.released_at; });
-+            idle_publishers.insert(position, std::move(*idle));
- 
--            /// The released ones may have filled the pool while it was being checked, then the oldest ones are closed.
--            if (idle_publishers.size() > max_idle_publishers)
-+            /// They may also have filled the pool, then the oldest publisher is closed.
-+            while (idle_publishers.size() > max_idle_publishers)
-             {
--                const auto num_excess = idle_publishers.size() - max_idle_publishers;
--                std::move(idle_publishers.begin(), idle_publishers.begin() + num_excess, std::back_inserter(excess_publishers));
--                idle_publishers.erase(idle_publishers.begin(), idle_publishers.begin() + num_excess);
-+                publishers_to_disconnect.push_back(std::move(idle_publishers.front()));
-+                idle_publishers.erase(idle_publishers.begin());
-             }
-         }
-+        else
-+        
-```
-
-**File**: `src/Storages/RabbitMQ/RabbitMQPublisherPool.h` (modified, +12/-0)
+**File**: `src/Parsers/Trino/TrinoFunctionMapper.cpp` (modified, +3/-0)
 ```diff
 @@ -4,6 +4,7 @@
- 
- #include <atomic>
- #include <chrono>
-+#include <condition_variable>
- #include <mutex>
- #include <optional>
- #include <vector>
-@@ -41,6 +42,8 @@ class RabbitMQPublisherPool
-     {
-         RabbitMQPublisherPtr publisher;
-         std::chrono::steady_clock::time_point released_at;
-+        /// When `cleanupIdlePublishers` has last found it usable.
-+        std::chrono::steady_clock::time_point checked_at;
-     };
- 
-     /// Pops the most recently released publisher.
-@@ -59,9 +62,18 @@ class RabbitMQPublisherPool
- 
-     /// The network is only touched outside of the mutex. Therefore publishers are taken out of `idle_publishers`
-     /// before they are checked or disconnected, also in `cleanupIdlePublishers`.
-+    /// The publishers are ordered by the time of release.
-     std::mutex mutex;
-     std::vector<IdlePublisher> idle_publishers;
-     bool is_shutdown = false;
-+
-+    /// A publisher that `cleanupIdlePublishers` has taken out is still idle and comes back as soon as it is checked.
-+    /// If there are no other idle publishers, `acquire` waits for it: otherwise an `INSERT` that coincides with
-+    /// the cleanup would find the pool empty and open one more connection.
-+    size_t num_publishers_being_checked = 0;
-+
-+    /// Notified when a publisher comes into `idle_publishers` and when a check is over.
-+    std::condition_variable pool_changed;
- };
- 
- using RabbitMQPublisherPoolPtr = std::shared_ptr<RabbitMQPublisherPool>;
-```
-
----
-
-### Incident Patch 2: `753bb1a0` (2026-12-16)
-**Commit Message**: Merge pull request #142230 from groeneai/fix-quantile-tdigest-float64-ranks-139721
-
-Fix quantileTDigest returning nan or the maximum for tail levels past 2^24 total weight
-
-**File**: `src/AggregateFunctions/QuantileTDigest.h` (modified, +18/-12)
-```diff
-@@ -101,7 +101,9 @@ class QuantileTDigest
-     size_t unmerged = 0;
- 
-     /// Linear interpolation at the point x on the line (x1, y1)..(x2, y2)
--    static Value interpolate(Value x, Value x1, Value y1, Value x2, Value y2)
-+    /// `X` is `Float64` for ranks, which `Float32` cannot tell apart past 2^24.
-+    template <typename X>
-+    static Value interpolate(X x, X x1, Value y1, X x2, Value y2)
-     {
-         /// Symmetric interpolation for better results with infinities.
-         double k = static_cast<double>(x - x1) / static_cast<double>(x2 - x1);
-@@ -419,16 +421,20 @@ class QuantileTDigest
- 
-         Float64 x = level * count;
-         Float64 prev_x = 0;
--        Count sum = 0;
-+        BetterFloat sum = 0;
-         Value prev_mean = centroids.front().mean;
-         Count prev_count = centroids.front().count;
- 
-         for (const auto & c : centroids)
-         {
--            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
-+            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
- 
-             if (current_x >= x)
-             {
-+                /// Level 1 is the last centroid: past 2^53 the rank of an earlier one can round up to `count`.
-+                if (x >= count)
-+                    return checkOverflow<ResultType>(centroids.back().mean);
-+
-                 /// Special handling of singletons.
-                 Float64 left = prev_x + 0.5 * (prev_count == 1);
-                 Float64 right = current_x - 0.5 * (c.count == 1);
-@@ -437,11 +443,10 @@ class QuantileTDigest
-                     return checkOverflow<ResultType>(prev_mean);
-                 if (x >= right)
-                     return checkOverflow<ResultType>(c.mean);
--                return checkOverflow<ResultType>(
--                    interpolate(static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
-+                return checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
-             }
- 
--            sum += c.count;
-+            sum += static_cast<BetterFloat>(c.count);
-             prev_mean = c.mean;
-             prev_count = c.count;
-             prev_x = current_x;
-@@ -481,14 +486,14 @@ class QuantileTDigest
- 
-         Float64 x = levels[levels_permutation[0]] * count;
-         Float64 prev_x = 0;
--        Count sum = 0;
-+        BetterFloat sum = 0;
-         Value prev_mean = centroids.front().mean;
-         Count prev_count = centroids.front().count;
- 
-         size_t result_num = 0;
-         for (const auto & c : centroids)
-         {
--            Float64 current_x = static_cast<Float64>(sum) + static_cast<Float64>(c.count) * 0.5;
-+            Float64 current_x = sum + static_cast<Float64>(c.count) * 0.5;
- 
-             if (current_x >= x)
-             {
-@@ -498,13 +503,14 @@ class QuantileTDigest
- 
-                 while (current_x >= x)
-                 {
--                    if (x <= left)
-+                    if (x >= count)
-+                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(centroids.back().mean);
-+                    else if (x <= left)
-                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(prev_mean);
-                     else if (x >= right)
-                         result[levels_permutation[result_num]] = checkOverflow<ResultType>(c.mean);
-                     else
--                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(
--                            static_cast<Value>(x), static_cast<Value>(left), prev_mean, static_cast<Value>(right), c.mean));
-+                        result[levels_permutation[result_num]] = checkOverflow<ResultType>(interpolate(x, left, prev_mean, right, c.mean));
- 
-                     ++result_num;
-                     if (result_num >= size)
-@@ -514,7 +520,7 @@ class QuantileTDigest
-                 }
-             }
- 
--            sum += c.count;
-+            sum += static_cast<BetterFloat>(c.count);
-             prev_mean = c.mean;
-             prev_count = c.count;
-             prev_x = current_x;
-```
-
-**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.reference` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+1	[1]
-+2020-01-01	['2020-01-01']
-+2020-01-01 00:00:00	['2020-01-01 00:00:00']
-+167	[167,184]
-+150	[150]
-+100	[100,0,100]	100
-```
-
-**File**: `tests/queries/0_stateless/06192_quantile_tdigest_large_total_weight.sql` (added, +16/-0)
-```diff
-@@ -0,0 +1,16 @@
-+-- The quantile of a column holding one value is that value, also past 2^24 total weight (was nan; DECIMAL_OVERFLOW for Date/DateTime).
-+SELECT quantileTDigestWeighted(0.9999999)(1, w), quantilesTDigestWeighted(0.9999999)(1, w) FROM values('w UInt64', 16777218, 2, 2);
-+SELECT quantileTDigestWeighted(0.9999999)(toDate('2020-01-01'), w), quantilesTDigestWeighted(0.9999999)(toDate('2020-01-01'), w) FROM values('w UInt64', 16777218, 2, 2);
-+SELECT quantileTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w), quantilesTDigestWeighted(0.9999999)(toDateTime('2020-01-01 00:00:00', 'UTC'), w) FROM values('w UInt64', 16777218, 2, 2);
-+
-+-- Tail ranks past 2^24: one value of weight 2^24, then 1..200 of weight 1. The tail quantiles are not the maximum.
-+SELECT quantileTDigestWeighted(0.999998)(x, w), quantilesTDigestWeighted(0.999998, 0.999999)(x, w)
-+FROM (SELECT arrayJoin(arrayConcat([(0, 16777216)], arrayMap(i -> (i, 1), range(1, 201)))) AS t, t.1 AS x, t.2 AS w);
-+
-+-- Interpolation between two distinct values past 2^24 total weight (was nan): the rank is halfway between 100 and 200.
-+SELECT quantileTDigestWeighted(16777219.5 / 16777221)(x, w), quantilesTDigestWeighted(16777219.5 / 16777221)(x, w)
-+FROM values('x UInt64, w UInt64', (0, 16777218), (100, 2), (200, 1));
-+
-+-- Level 1 past 2^53 total weight: the rank of the centroid at 2 rounds up to the total, the result is still the maximum.
-+SELECT quantileTDigestWeighted(1)(x, w), quantilesTDigestWeighted(1, 0, 1)(x, w), max(x)
-+FROM values('x UInt64, w UInt64', (0, 9007199254740992), (1, 4), (2, 1), (100, 1));
-```
-
----
-
-### Incident Patch 3: `4d4a3cdb` (2026-12-16)
-**Commit Message**: Merge pull request #141453 from udiz/http-cancel-check-throttle
-
-Throttle the HTTP client-close check to once per `interactive_delay`
-
-**File**: `src/Server/HTTPHandler.cpp` (modified, +24/-1)
-```diff
-@@ -46,6 +46,7 @@
- #include <Common/logger_useful.h>
- #include <Common/maskSensitiveQueryParameters.h>
- #include <Common/SettingsChanges.h>
-+#include <Common/Stopwatch.h>
+ #include <Parsers/ASTFunction.h>
+ #include <Parsers/ASTIdentifier.h>
+ #include <Parsers/ASTLiteral.h>
++#include <Common/checkStackSize.h>
+ #include <Common/Exception.h>
  #include <Common/StringUtils.h>
- #include <Common/scope_guard_safe.h>
- #include <Common/setThreadName.h>
-@@ -71,6 +72,7 @@
- #include <Poco/Util/LayeredConfiguration.h>
+ #include <base/defines.h>
+@@ -1372,6 +1373,8 @@ void applyToFunction(ASTPtr & node, ASTFunction & function)
  
- #include <algorithm>
-+#include <atomic>
- #include <boost/algorithm/string/predicate.hpp>
- #include <boost/algorithm/string/trim.hpp>
- #include <format>
-@@ -93,6 +95,7 @@ namespace Setting
-     extern const SettingsUInt64 http_max_request_param_data_size;
-     extern const SettingsBool http_native_compression_disable_checksumming_on_decompress;
-     extern const SettingsUInt64 http_response_buffer_size;
-+    extern const SettingsUInt64 interactive_delay;
-     extern const SettingsBool http_wait_end_of_query;
-     extern const SettingsBool http_write_exception_in_output_format;
-     extern const SettingsInt64 http_zlib_compression_level;
-@@ -1279,8 +1282,28 @@ void HTTPHandler::processQuery(
-         /// should be true for read-only queries.
-         auto client_connected = [&request] { return request.checkPeerConnected(); };
-         context->setClientConnectedCallback(client_connected);
--        append_callback([&context, client_connected](const Progress &)
-+        /// Called for every block read: check the socket (a syscall) at most once per `interactive_delay`, like `TCPHandler`.
-+        /// Read the setting at call time, so that the `SETTINGS` clause of the query (applied later in `executeQuery`) takes effect.
-+        /// The first call always checks, so that a client that is already gone is noticed even if the query reads
-+        /// all its data within the first interval and then spends a long time in processing without further callbacks.
-+        struct PeerCheckThrottle
-         {
-+            AtomicStopwatch last_check;
-+            std::atomic<bool> checked_once{false};
-+        };
-+        auto peer_check_throttle = std::make_shared<PeerCheckThrottle>();
-+        append_callback([&context, client_connected, peer_check_throttle](const Progress &)
-+        {
-+            if (peer_check_throttle->checked_once.exchange(true, std::memory_order_relaxed))
-+            {
-+                const double peer_check_interval_seconds = static_cast<double>(context->getSettingsRef()[Setting::interactive_delay]) / 1'000'000;
-+                if (!peer_check_throttle->last_check.compareAndRestart(peer_check_interval_seconds))
-+                    return;
-+            }
-+            else
-+            {
-+                peer_check_throttle->last_check.restart();
-+            }
-             if (!client_connected())
-                 context->killCurrentQuery();
-         });
+ void visit(ASTPtr & node)
+ {
++    checkStackSize();
++
+     if (!node)
+         return;
+ 
 ```
 
-**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.reference` (added, +3/-0)
+**File**: `src/Parsers/Trino/TrinoSyntaxTranslator.cpp` (modified, +6/-0)
+```diff
+@@ -1,5 +1,6 @@
+ #include <Parsers/Trino/TrinoSyntaxTranslator.h>
+ 
++#include <Common/checkStackSize.h>
+ #include <Common/Exception.h>
+ #include <Common/StringUtils.h>
+ #include <base/defines.h>
+@@ -206,6 +207,8 @@ class Translator
+     /// a byte-preserving string function over such an expression.
+     [[nodiscard]] bool isBinaryExpressionAt(size_t idx) const
+     {
++        checkStackSize();
++
+         while (idx < tokens.size() && tokens[idx].type == TokenType::OpeningRoundBracket)
+             ++idx;
+         if (idx >= tokens.size() || tokens[idx].type != TokenType::BareWord || !isTypeAt(idx + 1, TokenType::OpeningRoundBracket))
+@@ -333,6 +336,9 @@ class Translator
+ 
+     void translateRange(size_t begin_idx, size_t end_idx, bool type_context)
+     {
++        /// Every nested construct is translated through a nested range, and nothing else bounds the nesting of the tokens.
++        checkStackSize();
++
+         size_t i = begin_idx;
+         while (i < end_idx)
+             translateOne(i, end_idx, type_context);
+```
+
+**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.reference` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
++nested cast OK
++operator chain OK
 +1
-+settings clause: cancelled
-+first check: cancelled
 ```
 
-**File**: `tests/queries/0_stateless/06191_http_cancel_readonly_on_client_close_interval.sh` (added, +50/-0)
+**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.sh` (added, +23/-0)
 ```diff
-@@ -0,0 +1,50 @@
+@@ -0,0 +1,23 @@
 +#!/usr/bin/env bash
-+
-+# With `cancel_http_readonly_queries_on_client_close = 1`, `HTTPHandler` checks the client connection
-+# at most once per `interactive_delay`. Check that:
-+# - the `interactive_delay` from the `SETTINGS` clause of the query is used, not only the one from the URL;
-+# - a client that disconnects before the first read is noticed on the first check,
-+#   even if the query has no further reads after it.
++# The Trino dialect translates nested constructs recursively and then walks the parsed query recursively.
++# Neither sees the depth limits of the parser, so both must end in an exception and not in a stack overflow.
 +
 +CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 +# shellcheck source=../shell_config.sh
 +. "$CUR_DIR"/../shell_config.sh
 +
-+# Waits until the query is finished and prints its duration.
-+function query_duration_ms()
++TRINO_URL="${CLICKHOUSE_URL}&enable_trino_dialect=1&dialect=trino"
++
++function check()
 +{
-+    local query_id=$1
-+    for _ in {1..600}
-+    do
-+        ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "SYSTEM FLUSH LOGS query_log"
-+        local duration
-+        duration=$(${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" --data-binary "
-+            SELECT query_duration_ms FROM system.query_log
-+            WHERE event_date >= yesterday() AND current_database = currentDatabase() AND query_id = '${query_id}' AND type != 'QueryStart'")
-+        [[ -n $duration ]] && echo "$duration" && return
-+        sleep 0.2
-+    done
++    if ${CLICKHOUSE_CURL} -sS "${TRINO_URL}" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
++    then echo "$1 OK"; else echo "$1 FAIL"; fi
 +}
 +
-+# The URL sets a one minute interval, the query sets 1 ms. The client disconnects after one second.
-+query_id_settings="${CLICKHOUSE_DATABASE}_settings_clause"
-+${CLICKHOUSE_CURL} --max-time 1 -sS -G "${CLICKHOUSE_URL}&query_id=${query_id_settings}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=60000000" \
-+    --data-urlencode "query=SELECT count() FROM system.numbers SETTINGS interactive_delay = 1000, max_rows_to_read = 0, max_execution_time = 0" 2>&1 | grep -cF 'curl: (28)'
-+duration=$(query_duration_ms "${query_id_settings}")
-+[[ -n $duration && $duration -lt 30000 ]] && echo "settings clause: cancelled" || echo "settings clause: cancelled after ${duration} ms"
++# The translator.
++python3 -c "print('SELECT ' + 'CAST(' * 16000 + '1' + ' AS BIGINT)' * 16000)" | check "nested cast"
 +
-+# The client closes the connection right after sending the request. The query reads its only row
-+# at the start and then sleeps for three seconds without further reads, so the first check must notice it.
-+query_id_first="${CLICKHOUSE_DATABASE}_first_check"
-+python3 - "${CLICKHOUSE_URL}&query_id=${query_id_first}&log_queries=1&log_queries_min_query_duration_ms=0&readonly=2&cancel_http_readonly_queries_on_client_close=1&interactive_delay=100000" <<'EOF'
-+import socket
-+import sys
-+import urllib.parse
++# The mapping of function names. The parser of `INSERT` does not check the depth of the tree before it.
++python3 -c "print('INSERT INTO FUNCTION null(' + '1+' * 100000 + '1) VALUES (1)')" | check "operator chain"
 +
-+url = urllib.parse.urlsplit(sys.argv[1])
-+params = url.query + '&' + urllib.parse.urlencode({'query': 'SELECT sum(sleep(3)) FROM numbers(1) SETTINGS max_threads = 1'})
-+with socket.create_connection((url.hostname, url.port)) as sock:
-+    sock.sendall(f'GET {url.path or "/"}?{params} HTTP/1.1\r\nHost: {url.hostname}\r\nConnection: close\r\n\r\n'.encode())
-+EOF
-+duration=$(query_duration_ms "${query_id_first}")
-+[[ -n $duration && $duration -lt 2500 ]] && echo "first check: cancelled" || echo "first check: cancelled after ${duration} ms"
++${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
+```
+
+---
+
+### Incident Patch 2: `166fbd12` (2026-12-17)
+**Commit Message**: Merge pull request #140744 from groeneai/sql-security-definer-url-base
+
+Resolve the relative sources of a `SQL SECURITY DEFINER` view against the base of the definer
+
+**File**: `src/Dictionaries/ClickHouseDictionarySource.cpp` (modified, +11/-16)
+```diff
+@@ -34,11 +34,6 @@
+ namespace DB
+ {
+ 
+-namespace Setting
+-{
+-    extern const SettingsMap additional_table_filters;
+-}
+-
+ namespace ErrorCodes
+ {
+     extern const int BAD_ARGUMENTS;
+@@ -260,18 +255,18 @@ ContextMutablePtr ClickHouseDictionarySource::createQueryContext() const
+ 
+         auto query_context = sql_security.getSQLSecurityOverriddenContext(context);
+ 
+-        /// For a view, the changed settings of the incoming context are the ones of its invoker, who must not add
+-        /// filters to the body of the view, so `getSQLSecurityOverriddenContext` drops `additional_table_filters`.
+-        /// Here they are the settings of the dictionary, and its filters are a part of its definition, like
+-        /// the `WHERE` of its source: put them back. A definer who is not allowed to change the setting makes
+-        /// the query fail: clamping the filters away would load the rows that the dictionary excludes.
+-        const auto & filters_of_dictionary = context->getSettingsRef()[Setting::additional_table_filters];
+-        if (filters_of_dictionary.changed)
++        /// `getSQLSecurityOverriddenContext` drops these as settings of an invoker, but here they are the dictionary's own,
++        /// a part of its definition like the `WHERE` of its source. A definer who is not allowed to change one makes the
++        /// query fail: clamping it away would load other rows than the dictionary defines.
++        const auto & settings_of_dictionary = context->getSettingsRef();
++        for (const auto * name : {"additional_table_filters", "url_base", "s3_base"})
+         {
+-            const SettingChange filters{"additional_table_filters", filters_of_dictionary.value};
++            if (!settings_of_dictionary.isChanged(name))
++                continue;
++            const SettingChange change{name, settings_of_dictionary.get(name)};
+             if (configuration.sql_security_type == SQLSecurityType::DEFINER)
+-                query_context->checkSettingsConstraints(filters, SettingSource::QUERY);
+-            query_context->applySettingChange(filters);
++                query_context->checkSettingsConstraints(change, SettingSource::QUERY);
++            query_context->applySettingChange(change);
+         }
+ 
+         query_context->setQueryKind(ClientInfo::QueryKind::INITIAL_QUERY);
+@@ -577,7 +572,7 @@ DEFINER = dict_reader SQL SECURITY DEFINER;
+ 
+ `SQL SECURITY INVOKER` is not supported: the data of a dictionary is loaded once and is shared by all its readers. Use `CREATE OR REPLACE DICTIONARY` to change the clause.
+ 
+-The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exception is `additional_table_filters`: if the definer is not allowed to change this setting, the dictionary fails to load instead of loading the rows that its filters exclude.
++The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exceptions are `additional_table_filters`, `url_base` and `s3_base`. If the definer is not allowed to change one of them, the dictionary fails to load. Otherwise it would load rows that its filters exclude, or read a source other than the one its definition names.
+ 
+ If the clause is omitted, the result depends on the [`dictionaries_without_credentials_use_sql_security`](/reference/settings/server-settings/settings/access-control#access_control_improvements) setting in the `access_control_improvements` section of the server configuration:
+ 
+```
+
+**File**: `src/Storages/StorageInMemoryMetadata.cpp` (modified, +3/-0)
+```diff
+@@ -271,6 +271,9 @@ ContextMutablePtr StorageInMemoryMetadata::getSQLSecurityOverriddenContext(Conte
+         changed_settings.removeSetting("parallel_replica_offset");
+     }
+ 
++    /// Relative sources in the body resolve against the base of the definer, not one that the invoker chooses.
++    changed_settings.removeSettings({"url_base", "s3_base"});
++
+     /// Drop the invoker's key even if only the definer's profile activates it.
+     const bool drop_custom_key = context->canUseParallelReplicasCustomKey() || changed_settings.tryGet("parallel_replicas_custom_key");
+ 
+```
+
+**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.reference` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++--- DEFINER view, read by a user who may only read the view ---
++BENIGN_FILE
++ACCESS_DENIED
++BENIGN_FILE
++--- INVOKER view: the url_base of the user who reads it applies ---
++PROTECTED_FILE
++--- url_base and s3_base in the body of a view ---
++definer	[http://definer.example/]	[s3://definer-bucket/]
++none	[]	[]
++invoker	[http://invoker.example/]	[s3://invoker-bucket/]
++--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---
++d_base	http://dictionary.example/	s3://dictionary-bucket/
++d_base_none	http://dictionary.example/	s3://dictionary-bucket/
+```
+
+**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.sh` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++#!/usr/bin/env bash
++# Tags: no-fasttest, no-replicated-database
++# Tag no-fasttest: reads files of user_files through url()
++# Tag no-replicated-database: creates users, grants and SQL SECURITY views
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++# In the body of a SQL SECURITY DEFINER or NONE view, a relative source resolves against the `url_base` and `s3_base`
++# of the definer (the server for NONE), not against the ones set by the user who reads the view.
++
++db="${CLICKHOUSE_DATABASE}"
++u="${CLICKHOUSE_TEST_UNIQUE_NAME}"
++definer="definer_${u}"
++definer2="definer2_${u}"
++reader="reader_${u}"
++dir="${USER_FILES_PATH}/${u}"
++benign_base="file://${dir}/benign/"
++protected_base="file://${dir}/protected/"
++
++cleanup()
++{
++    # A definer cannot be dropped while an object uses it, so the objects are dropped first, with SYNC.
++    ${CLICKHOUSE_CLIENT} --query "
++        DROP DICTIONARY IF EXISTS ${db}.d_base SYNC;
++        DROP DICTIONARY IF EXISTS ${db}.d_base_none SYNC;
++        DROP VIEW IF EXISTS ${db}.v_definer SYNC;
++        DROP VIEW IF EXISTS ${db}.v_invoker SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_definer SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_none SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_invoker SYNC;
++        DROP USER IF EXISTS ${definer}, ${definer2}, ${reader};
++    "
++    rm -rf "${dir}"
++}
++
++trap cleanup EXIT
++cleanup
++
++mkdir -p "${dir}/benign" "${dir}/protected"
++printf 'BENIGN_FILE\n' > "${dir}/benign/data.tsv"
++printf 'PROTECTED_FILE\n' > "${dir}/protected/data.tsv"
++
++${CLICKHOUSE_CLIENT} --query "
++    CREATE USER ${definer} SETTINGS url_base = '${benign_base}';
++    GRANT CREATE TEMPORARY TABLE ON *.* TO ${definer};
++    GRANT READ ON FILE TO ${definer};
++    CREATE USER ${definer2} SETTINGS url_base = 'http://definer.example/', s3_base = 's3://definer-bucket/';
++    CREATE USER ${reader};
++
++    CREATE VIEW ${db}.v_definer DEFINER = ${definer} SQL SECURITY DEFINER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
++    CREATE VIEW ${db}.v_invoker SQL SECURITY INVOKER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
++    GRANT SELECT ON ${db}.v_definer TO ${reader};
++"
++
++echo "--- DEFINER view, read by a user who may only read the view ---"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM file('${u}/protected/data.tsv', 'TSV', 'value String')" 2>&1 \
++    | grep -o -m1 "ACCESS_DENIED"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer SETTINGS url_base = '${protected_base}'"
++
++echo "--- INVOKER view: the url_base of the user who reads it applies ---"
++${CLICKHOUSE_CLIENT} --query "SELECT value FROM ${db}.v_invoker SETTINGS url_base = '${protected_base}'"
++
++echo "--- url_base and s3_base in the body of a view ---"
++${CLICKHOUSE_CLIENT} --query "
++    CREATE VIEW ${db}.v_set_definer DEFINER = ${definer2} SQL SECURITY DEFINER
++        AS SELECT 'definer' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++    CREATE VIEW ${db}.v_set_none SQL SECURITY NONE
++        AS SELECT 'none' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++    CREATE VIEW ${db}.v_set_invoker SQL SECURITY INVOKER
++        AS SELECT 'invoker' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++"
++for view in v_set_definer v_set_none v_set_invoker
++do
++    ${CLICKHOUSE_CLIENT} --query "
++        SELECT kind, concat('[', u, ']'), concat('[', s, ']') FROM ${db}.${view}
++        SETTINGS url_base = 'http://invoker.example/', s3_base = 's3://invoker-bucket/'"
++done
++
++echo "--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---"
++definition="(k UInt64, u String, s String) PRIMARY KEY k
++    SOURCE(CLICKHOUSE(QUERY 'SELECT toUInt64(1) AS k, getSetting(''url_base'') AS u, getSetting(''s3_base'') AS s'))
++    LAYOUT(DIRECT())
++    SETTINGS(url_base = 'http://dictionary.example/', s3_base = 's3://dictionary-bucket/')"
++${CLICKHOUSE_CLIENT} --query "
++    CREATE DICTIONARY ${db}.d_base ${definition} DEFINER = ${definer2} SQL SECURITY DEFINER;
++    CREATE DICTIONARY ${db}.d_base_none ${definition} SQL SECURITY NONE;
++"
++for dictionary in d_base d_base_none
++do
++    ${CLICKHOUSE_CLIENT} --query "
++        SELECT '${dictionary}', dictGet('${db}.${dictionary}', 'u', toUInt64(1)), dictGet('${db}.${dictionary}', 's', toUInt64(1))"
++done
+```
+
+---
+
+### Incident Patch 3: `a46d0b76` (2026-12-17)
+**Commit Message**: Merge pull request #143287 from evillique/fix-parser-deep-ast-walks
+
+Fix stack overflow in the parser on a deep expression with `ALL`, `SOME` or `COPY`
+
+**File**: `src/Parsers/ASTFunction.cpp` (modified, +1/-1)
+```diff
+@@ -987,7 +987,7 @@ void ASTFunction::formatImplWithoutAlias(WriteBuffer & ostr, const FormatSetting
+                         /// would cause inconsistent formatting when re-parsed, because the parser's fast path
+                         /// creates ASTLiteral (size=1, no parens) while ASTFunction has size>1.
+                         const auto * left_func = arguments->children[0]->as<ASTFunction>();
+-                        bool left_needs_parens = arguments->children[0]->size() > 1
++                        bool left_needs_parens = !arguments->children[0]->children.empty()
+                             && !(left_func && (left_func->name == "array" || left_func->name == "tuple"));
+ 
+                         if (left_needs_parens)
+```
+
+**File**: `src/Parsers/ExpressionListParsers.cpp` (modified, +3/-0)
+```diff
+@@ -29,6 +29,7 @@
+ #include <Parsers/ParserUnionQueryElement.h>
+ #include <Parsers/parseIntervalKind.h>
+ #include <Common/assert_cast.h>
++#include <Common/checkStackSize.h>
+ #include <Common/StringUtils.h>
+ 
+ #include <Parsers/ParserSelectWithUnionQuery.h>
+@@ -3969,6 +3970,8 @@ Action ParserExpressionImpl::tryParseOperand(Layers & layers, IParser::Pos & pos
+                     {
+                         if (!node)
+                             return;
++                        /// The operand can be as deep as a chain of operators in it.
++                        checkStackSize();
+                         if (auto alias = node->tryGetAlias(); !alias.empty())
+                             used_identifiers.insert(alias);
+                         if (const auto * ident = node->as<ASTIdentifier>())
+```
+
+**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.reference` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++all OK
++some OK
++copy OK
++1
+```
+
+**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.sh` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++#!/usr/bin/env bash
++# A chain of operators parses into a tree as deep as the chain, and the parser's recursion limit does not see that depth.
++# The walks that the parser itself does over such a tree run before any depth limit, so they must not overflow the stack.
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++function check()
++{
++    if ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}&max_query_size=10000000" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
++    then echo "$1 OK"; else echo "$1 FAIL"; fi
++}
++
++# The search for a free lambda argument name in the left operand of a comparison with `ALL` or `SOME` over an array.
++python3 -c "print('SELECT ' + '1+' * 300000 + '1 < ALL([1])')" | check "all"
++python3 -c "print('SELECT ' + '1+' * 300000 + '1 > SOME([1])')" | check "some"
++
++# The parser of `COPY` formats the inner query before the depth of the tree is checked.
++python3 -c "print('COPY (SELECT (1, 2)' + '.1' * 300000 + ') TO STDOUT')" | check "copy"
++
++${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #142705** (2026-12-16): Backport #142093 to 26.3: Fix use-after-free, `BAD_GET` and lost rows in `PruneArrayJoinColumnsPass` (@robot-clickhouse-ci-2)
-- **PR #142696** (2026-12-16): Docs: regenerate reference documentation from source (@clickhouse-gh[bot])
-- **PR #142695** (2026-12-16): Backport #141433 to 26.9: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
-- **PR #142694** (2026-12-16): Backport #141433 to 26.8: Fix Azure native copy retried after timeout (@robot-ch-test-poll4)
-- **PR #142676** (2026-12-16): Backport #141433 to 26.10: Fix Azure native copy retried after timeout (@robot-ch-test-poll3)
-- **PR #142672** (2026-12-16): Backport #140693 to 26.11: Check the Read ACL in Keeper exists requests (@robot-clickhouse-ci-2)
+- **PR #143415** (closed): Cherry pick #140334 to 26.9: Report the total rows and bytes of a read of a `DeltaLake` table up front (@robot-ch-test-poll)
+- **PR #143396** (2026-12-17): Backport #142800 to 26.11: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143393** (closed): Backport #142800 to 26.9: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143392** (2026-12-17): Backport #142800 to 26.8: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143385** (2026-12-17): Backport #134915 to 26.12: Avoid exponential work when merging access rights trees (@robot-clickhouse)
+- **PR #143384** (2026-12-17): Backport #134915 to 26.11: Avoid exponential work when merging access rights trees (@robot-clickhouse)
 
 ---
 
@@ -2037,80 +1972,33 @@ Throttle the HTTP client-close check to once per `interactive_delay`
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in RabbitMQPublisherPool.cpp
+## X. Empirical Invariant Guard in TrinoFunctionMapper.cpp
 
 **RULE**:
-When implementing operations in `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Parsers/Trino/TrinoFunctionMapper.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6e02d07e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `827590be`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Storages/RabbitMQ/RabbitMQPublisherPool.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Parsers/Trino/TrinoFunctionMapper.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#include <base/scope_guard.h>
-            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now(), {}});
+#include <Common/checkStackSize.h>
+    checkStackSize();
 
-            /// `acquire` may be waiting for a publisher that is being checked, and can take this one instead.
-            pool_changed.notify_one();
-    /// The publishers released after this moment have just been used, so they are not checked.
-    const auto cleanup_start = std::chrono::steady_clock::now();
-    /// Closing a connection may take a while, so it is done at the end.
-    std::vector<IdlePublisher> publishers_to_disconnect;
-
-    while (true)
-        /// Only one publisher at a time is taken out of the pool: an `INSERT` can use the other ones meanwhile,
-        /// and waits for this one only if there are no other ones.
-        std::optional<IdlePublisher> idle;
-            std::lock_guard lock(mutex);
-            auto it = std::find_if(idle_publishers.begin(), idle_publishers.end(), [&](const IdlePublisher & candidate)
-            {
-                return candidate.released_at < cleanup_start && candidate.checked_at < cleanup_start;
-            });
-            if (it == idle_publishers.end())
-                break;
-
-            idle.emplac
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-#include <iterator>
-            idle_publishers.push_back({std::move(publisher), std::chrono::steady_clock::now()});
-    std::vector<IdlePublisher> publishers_to_check;
-    {
-        std::lock_guard lock(mutex);
-        publishers_to_check.swap(idle_publishers);
-    }
-    std::vector<IdlePublisher> usable_publishers;
-    for (auto & idle : publishers_to_check)
-        if (!idle.publisher->isReusable())
-            idle.publisher->disconnect();
-            ++num_discarded;
-        else
-            usable_publishers.push_back(std::move(idle));
-    }
-    if (num_discarded)
-        LOG_DEBUG(log, "Discarded {} idle producer connections, which are no longer usable", num_discarded);
-    std::vector<IdlePublisher> excess_publishers;
-    {
-        if (is_shutdown)
-            excess_publishers.swap(usable_publishers);
-        }
-        else
-        {
-            /// Publishers released in the meantime are more recent, so the checked ones go to the front.
-            idle_publishers.insert(
-                idle_publishers.begin(), std::make_move_iterator(usable_publishers.begin()), std::make_move_iterator(usable_publishers.end()));
-            /// The released ones may have filled the pool 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6e02d07e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `827590be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

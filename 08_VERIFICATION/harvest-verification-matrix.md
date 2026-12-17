@@ -19877,3 +19877,6 @@
 | `CYCLE-20261217-GY4D` | `2026-12-17T23:15:48.541Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14691` | Yes (`b09755b2...`) |
 | `CYCLE-20261217-H2V5` | `2026-12-17T23:15:54.689Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14692` | Yes (`653ea3f0...`) |
 | `CYCLE-20261217-H3WI` | `2026-12-17T23:15:56.034Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`aa9b1522...`) |
+| `CYCLE-20261217-ZH6F` | `2026-12-17T23:30:13.047Z` | `nvidia/Nemotron-Labs-Image-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md` | Yes (`68d7e36d...`) |
+| `CYCLE-20261217-ZJLY` | `2026-12-17T23:30:16.198Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14693` | Yes (`4b7b7a44...`) |
+| `CYCLE-20261217-ZU78` | `2026-12-17T23:30:29.924Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14694` | Yes (`c8fd48f3...`) |

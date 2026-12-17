@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T06:50:02.904Z",
+  "timestamp": "2026-12-17T23:30:35.401Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T06:50:02.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:30:35.401Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `8da9b57c`  
+> **Source Version**: `3e1e4e9b`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T06:49:50.882Z  
+> **Timestamp**: 2026-12-17T23:30:14.028Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T06:49:50.875Z  
+> **Harvest Timestamp**: 2026-12-17T23:30:14.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 19005 stars
+- **Stars / Engagement**: 19007 stars
 
 ---
 
@@ -2447,806 +2447,792 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8da9b57c` (2026-12-15)
-**Commit Message**: fix(docs): build a Vercel preview for docs-only pull requests (#2765)
+### Incident Patch 1: `3e1e4e9b` (2026-12-17)
+**Commit Message**: fix(compose): name the origin of each edge in an update's dependency cycle (#2776)
 
-**File**: `AGENTS.md` (modified, +2/-2)
-```diff
-@@ -29,7 +29,7 @@ cargo clippy --workspace          # lint Rust
- 
- # Run
- cargo run --release               # start engine (reads engine/config.yaml)
--pnpm dev:docs                     # docs dev server (Mintlify)
-+pnpm dev:docs                     # website dev server, docs at localhost:3100/docs
- pnpm dev:website                  # website dev server
- 
- # Cloud
-@@ -65,7 +65,7 @@ sdk/packages/python/iii/         Python SDK (PyPI: iii-sdk)
- sdk/packages/rust/iii/           Rust SDK (crates.io: iii-sdk)
- sdk/packages/go/iii/             Go SDK (github.com/iii-hq/iii/sdk/packages/go/iii)
- skills/                          8 agent skills (auto-discovered by SkillKit)
--docs/                            Documentation site (Mintlify/MDX)
-+docs/                            Documentation source (MDX), rendered by website/ at /docs
- website/                         iii.dev website
- website/roadmap/                 Tech-spec roadmap: spec pages and decks (iii.dev/roadmap/) — SOP in its README
- tech-specs/                      Markdown-only specs; frontmatter in each README.md lists it on the site
-```
+Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
-**File**: `CONTRIBUTING.md` (modified, +1/-1)
+**File**: `crates/iii-compose/src/daemon.rs` (modified, +493/-24)
 ```diff
-@@ -177,7 +177,7 @@ make install-hooks
- | `pnpm test:engine`      | Test engine (Rust) only                              |
- | `pnpm test:rust`        | Test entire Rust workspace                           |
- | `cargo test -p iii-sdk` | Test Rust SDK only                                   |
--| `pnpm dev:docs`         | Start iii docs dev server from `docs/` with Mintlify |
-+| `pnpm dev:docs`         | Start the website dev server; docs at `localhost:3100/docs` |
- | `pnpm dev:website`      | Start website dev server                             |
- 
- ### Python
-```
-
-**File**: `docs/README.md` (modified, +5/-7)
-```diff
-@@ -12,7 +12,7 @@ iii is a software system that eliminates integration complexity. It organizes so
- primitive, the Function, which you call or observe. Workers host functions, so every capability
- (queues, databases, streaming, sandboxing, observability, agents, frontend UIs) can be built and composed
- from the same piece. The rendered documentation site is the canonical reference; this directory
--holds the Mintlify source.
-+holds the MDX source, which the Next.js site in `website/` renders at `/docs`.
- 
- ## Development
- 
-@@ -22,13 +22,11 @@ From the repository root:
- pnpm dev:docs
- ```
- 
--Or directly from this directory:
-+This starts the website dev server; the docs are at `http://localhost:3100/docs`. The navigation and
-+redirects are in `docs.json`.
- 
--```bash
--npx mint dev
--```
--
--The docs config is in `docs.json`. Local preview is typically available at `http://localhost:3000`.
-+Every pull request that changes `docs/` gets a Vercel preview of the site (the `iii-website` project):
-+`website` lists `docs` as a workspace dependency, so Vercel counts a docs change as a website change.
- 
- ## API Reference
- 
-```
-
-**File**: `docs/package.json` (modified, +3/-9)
-```diff
-@@ -1,11 +1,5 @@
- {
--	"name": "docs",
--	"private": true,
--	"scripts": {
--		"dev": "mint dev",
--		"build": "mint build"
--	},
--	"devDependencies": {
--		"prettier": "3.8.3"
--	}
-+  "name": "docs",
-+  "private": true,
-+  "description": "MDX source of iii.dev/docs; the website package (website/) renders it"
+@@ -101,6 +101,9 @@ pub(crate) async fn finish_updated_workers(
  }
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -21,7 +21,7 @@
-     "fmt:check": "biome check . && cargo fmt --all -- --check",
-     "type-check": "turbo run type-check",
-     "generate:api-docs": "bash scripts/generate-api-docs.sh",
--    "dev:docs": "pnpm --filter docs dev",
-+    "dev:docs": "turbo run dev --filter=iii-website",
-     "dev:website": "turbo run dev --filter=iii-website"
-   },
-   "devDependencies": {
-```
-
-**File**: `pnpm-lock.yaml` (modified, +4/-12)
-```diff
-@@ -38,11 +38,7 @@ importers:
-         specifier: ^2.9.1
-         version: 2.9.1
  
--  docs:
--    devDependencies:
--      prettier:
--        specifier: 3.8.3
--        version: 3.8.3
-+  docs: {}
+ const UP_TO_DATE: &str = "Everything already up to date.";
++/// What a staged update's moving rows read: prepared for the engine update,
++/// which writes, restarts and reports them.
++const PREPARED: &str = "Prepared";
  
-   engine/src/workers/observability/ui:
-     dependencies:
-@@ -358,6 +354,9 @@ importers:
-       '@types/three':
-         specifier: ^0.186.0
-         version: 0.186.0
-+      docs:
-+        specifier: workspace:*
-+        version: link:../docs
-       node-html-parser:
-         specifier: ^7.0.1
-         version: 7.1.0
-@@ -3498,11 +3497,6 @@ packages:
-     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
-     engines: {node: '>=20'}
+ /// Reports requested workers that an update leaves unchanged, on the terminal
+ /// and to operation subscribers, so every exit of an update ends each worker
+@@ -114,24 +117,76 @@ async fn report_unchanged(path: &Path, operation_id: &str, workers: &[String], d
+     }
+ }
  
--  prettier@3.8.3:
--    resolution: {integrity: sha512-7igPTM53cGHMW8xWuVTydi2KO233VFiTNyF5hLJqpilHfmn8C8gPf+PS7dUT64YcXFbiMGZxS9pCSxL/Dxm/Jw==}
--    engines: {node: '>=14'}
--    hasBin: true
--
-   pretty-ms@9.3.1:
-     resolution: {integrity: sha512-HzMy3Geq23nVALD/M2LliU+F+M+gVNsvkQWWqeBZ8HDiCgzo6YPJ/Omrmtq24EFrIsk0a3EkQGEd7bDOo+IhGA==}
-     engines: {node: '>=18'}
-@@ -7534,8 +7528,6 @@ snapshots:
- 
-   powershell-utils@0.2.1: {}
- 
--  prettier@3.8.3: {}
--
-   pretty-ms@9.3.1:
-     dependencies:
-       parse-ms: 4.0.0
-```
-
-**File**: `website/package.json` (modified, +1/-0)
-```diff
-@@ -63,6 +63,7 @@
-   },
-   "devDependencies": {
-     "@tailwindcss/postcss": "^4",
-+    "docs": "workspace:*",
-     "@types/mdx": "^2.0.14",
-     "@types/node": "^22",
-     "@types/react": "^19",
-```
-
----
-
-### Incident Patch 2: `275108f2` (2026-12-15)
-**Commit Message**: fix(observability): allow null trace and scope fields in the on-log schema (#2737)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `engine/src/event_formats.rs` (modified, +21/-8)
-```diff
-@@ -100,18 +100,31 @@ pub struct LogEvent {
-     pub body: String,
-     /// Log attributes
-     pub attributes: Value,
--    /// Trace ID
--    pub trace_id: String,
--    /// Span ID
--    pub span_id: String,
-+    /// Trace ID, or null when the record has none
-+    #[schemars(schema_with = "required_nullable_string")]
-+    pub trace_id: Option<String>,
-+    /// Span ID, or null when the record has none
-+    #[schemars(schema_with = "required_nullable_string")]
-+    pub span_id: Option<String>,
-     /// OpenTelemetry resource
-     pub resource: Value,
-     /// Service name
-     pub service_name: String,
--    /// Instrumentation scope name
--    pub instrumentation_scope_name: String,
--    /// Instrumentation scope version
--    pub instrumentation_scope_version: String,
-+    /// Instrumentation scope name, or null when the sender gave none
-+    #[schemars(schema_with = "required_nullable_string")]
-+    pub instrumentation_scope_name: Option<String>,
-+    /// Instrumentation scope version, or null when the sender gave none
-+    #[schemars(schema_with = "required_nullable_string")]
-+    pub instrumentation_scope_version: Option<String>,
+-struct UpdateOverlayGuard {
++/// Settles the terminal rows one update call opened, however it ends.
++///
++/// It owns rows only once [`UpdateOverlayGuard::begin`] opened them. Until
++/// then it settles nothing, so a call still waiting for the project's
++/// mutation lock cannot touch the rows of another call that runs under the
++/// same operation id.
++pub(crate) struct UpdateOverlayGuard {
+     project: PathBuf,
+     operation: String,
++    opened: bool,
 +}
 +
-+/// The schema of a string field the engine always sends but may send as
-+/// `null`: `Option<String>`'s nullable schema, kept in `required` (schemars
-+/// leaves an `Option` field out of it).
-+fn required_nullable_string(
-+    generator: &mut schemars::r#gen::SchemaGenerator,
-+) -> schemars::schema::Schema {
-+    <Option<String>>::json_schema(generator)
++/// Who prints the cause of a failed update.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Cause {
++    /// The update's own rows: on the row, or once beside them when shared.
++    Print,
++    /// The caller, on a line of its own; the rows only read as failed.
++    Elsewhere,
  }
  
- // ── Span (observability) ────────────────────────────────────────────────
-```
-
-**File**: `engine/src/workers/observability/README.md` (modified, +3/-0)
-```diff
-@@ -458,6 +458,9 @@ iii.observe(
- Log record fields: `timestamp_unix_nano`, `observed_timestamp_unix_nano`, `severity_number`,
- `severity_text`, `body`, `attributes`, `trace_id`, `span_id`, `resource`, `service_name`,
- `instrumentation_scope_name`, `instrumentation_scope_version`.
-+`trace_id` and `span_id` are each `null` when the record has none, as on records logged outside a trace.
-+`instrumentation_scope_name` and `instrumentation_scope_version` are each `null` when the sender
-+left them empty; the engine's own `tracing` lines have the scope name `tracing` and no version.
- 
- Records logged in the trace of an `observability::on-log` activation are its targets' own activity
- and do not call it again, so a target that logs does not feed itself.
-```
-
-**File**: `engine/src/workers/observability/mod.rs` (modified, +34/-0)
-```diff
-@@ -5296,6 +5296,40 @@ mod tests {
+ impl UpdateOverlayGuard {
+-    fn new(project: &Path, operation: &str) -> Self {
++    pub(crate) fn new(project: &Path, operation: &str) -> Self {
+         Self {
+             project: project
+                 .canonicalize()
+                 .unwrap_or_else(|_| project.to_path_buf()),
+             operation: operation.to_string(),
++            opened: false,
++        }
++    }
++
++    /// Opens this call's rows, one per worker; from here the guard settles them.
++    fn begin(&mut self, workers: &[String]) {
++        crate::report::update_begin(&self.project, &self.operation, workers);
++        self.opened = true;
++    }
++
++    /// Reports how the update ended, then drops the guard. A failure settles
++    /// every unfinished row as failed first, so none is ever shown cancelled
++    /// on its way to failed. Dropping without settling (the update's future
++    /// was dropped) still cancels them.
++    ///
++    /// A cancelled staging is no failure: the engine update ends cancelled,
++    /// so its rows are left for the drop to cancel too.
++    fn settle<T>(self, result: &Result<T>, cause: Cause) {
++        if !self.opened {
++            return;
++        }
++        if let Err(error) = result {
++            match cause {
++                Cause::Elsewhere if matches!(error, ComposeError::OperationCancelled { .. }) => {}
++                Cause::Print => crate::report::update_operation_failed(
++                    &self.project,
++                    &self.operation,
++                    &error.to_string(),
++                ),
++                Cause::Elsewhere => {
++                    crate::report::update_operation_failed_quietly(&self.project, &self.operation)
++                }
++            }
          }
      }
+ }
  
-+    #[test]
-+    fn on_log_event_without_trace_or_scope_matches_its_schema() {
-+        let mut schema =
-+            serde_json::to_value(schemars::schema_for!(crate::event_formats::LogEvent))
-+                .expect("schema serializes");
-+        // Closed, as `observer::events` registers it.
-+        schema["additionalProperties"] = Value::Bool(false);
-+        let validator = jsonschema::Validator::new(&schema).expect("schema compiles");
-+        for log in [
-+            make_log(None, None, "INFO", 9, "outside a trace", "svc", 1),
-+            make_log(Some("t1"), Some("s1"), "INFO", 9, "in a trace", "svc", 2),
-+        ] {
-+            let event = log_event(&log);
-+            let errors: Vec<String> = validator
-+                .iter_errors(&event)
-+                .map(|e| e.to_string())
-+                .collect();
-+            assert!(errors.is_empty(), "{event}: {errors:?}");
+ impl Drop for UpdateOverlayGuard {
+     fn drop(&mut self) {
++        if !self.opened {
++            return;
 +        }
-+        // The engine always sends these keys, `null` or not: an event
-+        // without one is not what it sends, and does not validate.
-+        let event = log_event(&make_log(None, None, "INFO", 9, "b", "svc", 3));
-+        for key in [
-+            "trace_id",
-+            "span_id",
-+            "instrumentation_scope_name",
-+            "instrumentation_scope_version",
-+        ] {
-+            let mut missing = event.clone();
-+            missing.as_object_mut().unwrap().remove(key);
-+            assert!(!validator.is_valid(&missing), "{key} must be required");
-+        }
-+    }
-+
-     fn make_test_module(engine: Arc<Engine>) -> ObservabilityWorker {
-         let (shutdown_tx, _) = tokio::sync::watch::channel(false);
-         ObservabilityWorker {
-```
-
----
-
-### Incident Patch 3: `c93f222d` (2026-12-15)
-**Commit Message**: fix(sdk): keep the code of an InvocationError a handler throws (#2734)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/next/reference/engine-protocol.mdx` (modified, +7/-0)
-```diff
-@@ -575,6 +575,13 @@ in-flight call and surfaces this code to the caller), `function_not_found`,
- to a private function from a connection that does not host it). A call through an observer can also
- fail with the codes in [Calls through an observer](#calls-through-an-observer).
- 
-+A handler can answer with a code of its own. An `InvocationError` with a string code and message
-+thrown in Node or Python, one returned in Go, or an `Error::Remote` or stream error returned in
-+Rust, answers with that error's code instead of `invocation_failed`. That includes the error of a
-+failed call the handler rethrows, so a caller can see `function_not_found` or `FORBIDDEN` from a
-+handler too. A rethrown timeout answers `TIMEOUT` from Node and Python, and `invocation_failed` from
-+Go and Rust. The browser SDK answers `invocation_failed` for every error a handler throws.
-+
- A `function_not_found` message names the namespace the lookup ran in, and lists the namespaces where
- the id does exist:
- `Function state::get not found in namespace default. It is registered in namespace(s): orders, analytics.`
-```
-
-**File**: `docs/next/reference/engine-protocol.mdx.skill.md` (modified, +7/-0)
-```diff
-@@ -573,6 +573,13 @@ in-flight call and surfaces this code to the caller), `function_not_found`,
- to a private function from a connection that does not host it). A call through an observer can also
- fail with the codes in [Calls through an observer](#calls-through-an-observer).
- 
-+A handler can answer with a code of its own. An `InvocationError` with a string code and message
-+thrown in Node or Python, one returned in Go, or an `Error::Remote` or stream error returned in
-+Rust, answers with that error's code instead of `invocation_failed`. That includes the error of a
-+failed call the handler rethrows, so a caller can see `function_not_found` or `FORBIDDEN` from a
-+handler too. A rethrown timeout answers `TIMEOUT` from Node and Python, and `invocation_failed` from
-+Go and Rust. The browser SDK answers `invocation_failed` for every error a handler throws.
-+
- A `function_not_found` message names the namespace the lookup ran in, and lists the namespaces where
- the id does exist:
- `Function state::get not found in namespace default. It is registered in namespace(s): orders, analytics.`
-```
-
-**File**: `docs/next/upgrading/migrate-from-http-functions.mdx` (modified, +17/-12)
-```diff
-@@ -100,7 +100,7 @@ environment instead of the engine's.
- <Tabs>
-   <Tab title="Node / TypeScript">
-     ```typescript
--    import { registerWorker } from "iii-sdk";
-+    import { InvocationError, registerWorker } from "iii-sdk";
- 
-     const url = process.env.III_URL;
-     if (!url) throw new Error("III_URL must be set");
-@@ -121,14 +121,15 @@ environment instead of the engine's.
-         });
-         const text = await res.text();
-         if (res.status >= 400) {
--          // Callers see a thrown error as invocation_failed: keep the service's code in the message.
-+          // An InvocationError reaches the caller with its code: keep the service's, a string.
-           let code = `HTTP ${res.status}`;
-           try {
--            code = JSON.parse(text)?.error?.code ?? code;
-+            const serviceCode = JSON.parse(text)?.error?.code;
-+            if (typeof serviceCode === "string") code = serviceCode;
-           } catch {
-             // Not a JSON error body.
-           }
--          throw new Error(`${code}: math service request failed`);
-+          throw new InvocationError({ code, message: "math service request failed" });
-         }
-         if (res.status >= 200 && res.status < 300) return text ? JSON.parse(text) : null;
-         // 1xx or 3xx: a success with no result unless the body is JSON, as the engine did.
-@@ -150,7 +151,7 @@ environment instead of the engine's.
-     import urllib.error
-     import urllib.request
- 
--    from iii import InitOptions, register_worker
-+    from iii import InitOptions, InvocationError, register_worker
- 
-     worker = register_worker(
-         os.environ["III_URL"],
-@@ -186,12 +187,15 @@ environment instead of the engine's.
-                     return json.loads(error.read())
-                 except ValueError:
-                     return None
--            # Callers see a raised error as invocation_failed: keep the service's code in the message.
-+            # An InvocationError reaches the caller with its code: keep the service's, a string.
-+            code = f"HTTP {error.code}"
-             try:
--                code = json.loads(error.read())["error"]["code"]
-+                service_code = json.loads(error.read())["error"]["code"]
-+                if isinstance(service_code, str):
-+                    code = service_code
-             except (ValueError, KeyError, TypeError):
--                code = f"HTTP {error.code}"
--            raise RuntimeError(f"{code}: math service request failed") from error
-+                pass  # Not a JSON error body.
-+            raise InvocationError(code, "math service request failed") from error
-         return json.loads(body) if body else None
- 
- 
-@@ -212,9 +216,10 @@ Keep the details the engine handled for you:
- 
- - **Errors:** the engine treated a status of 400 or more as a failure and passed the `error.code`
-   and `error.message` of a JSON error body to the caller. An error that a handler throws or raises
--  reaches the caller as `invocation_failed` with your message, so the service's code is not kept.
--  The examples put the code in the message. Update callers and observer filters that match on
--  service codes such as `LIMIT_EXCEEDED`.
-+  reaches the caller as `invocation_failed` with your message, unless it is an `InvocationError`
-+  with a string code and message: that one keeps its code. The examples throw one with the service's
-+  code, so callers and observer filters that match on service codes such as `LIMIT_EXCEEDED` keep
-+  working.
- - **Redirects:** the engine never followed redirects, and returned a 1xx or 3xx response as a
-   success with no result unless its body was JSON. The examples do the same. Following a redirect
-   can also send the `Authorization` header to another host, so keep redirects off unless the
-```
-
-**File**: `docs/next/upgrading/migrate-from-http-functions.mdx.skill.md` (modified, +17/-12)
-```diff
-@@ -94,7 +94,7 @@ environment instead of the engine's.
- <Tabs>
-   <Tab title="Node / TypeScript">
-     ```typescript
--    import { registerWorker } from "iii-sdk";
-+    import { InvocationError, registerWorker } from "iii-sdk";
- 
-     const url = process.env.III_URL;
-     if (!url) throw new Error("III_URL must be set");
-@@ -115,14 +115,15 @@ environment instead of the engine's.
-         });
-         const text = await res.text();
-         if (res.status >= 400) {
--          // Callers see a thrown error as invocation_failed: keep the service's code in the message.
-+          // An InvocationError reaches the caller with its code: keep the service's, a string.
-           let code = `HTTP ${res.status}`;
-           try {
--            code = JSON.parse(text)?.error?.code ?? code;
-+            const serviceCode = JSON.parse(text)?.error?.code;
-+            if (typeof serviceCode === "string") code = serviceCode;
-           } catch {
-             // Not a JSON error body.
-           }
--          throw new Error(`${code}: math service request failed`);
-+          throw new InvocationError({ code, message: "math service request failed" });
-         }
-         if (res.status >= 200 && res.status < 300) return text ? JSON.parse(text) : null;
-         // 1xx or 3xx: a success with no result unless the body is JSON, as the engine did.
-@@ -144,7 +145,7 @@ environment instead of the engine's.
-     import urllib.error
-     import urllib.request
- 
--    from iii import InitOptions, register_worker
-+    from iii import InitOptions, InvocationError, register_worker
- 
-     worker = register_worker(
-         os.environ["III_URL"],
-@@ -180,12 +181,15 @@ environment instead of the engine's.
-                     return json.loads(error.read())
-                 except ValueError:
-                     return None
--            # Callers see a raised error as invocation_failed: keep the service's code in the message.
-+            # An InvocationError reaches the caller with its code: keep the service's, a string.
-+            code = f"HTTP {error.code}"
-             try:
--                code = json.loads(error.read())["error"]["code"]
-+                service_code = json.loads(error.read())["error"]["code"]
-+                if isinstance(service_code, str):
-+                    code = service_code
-             except (ValueError, KeyError, TypeError):
--                code = f"HTTP {error.code}"
--            raise RuntimeError(f"{code}: math service request failed") from error
-+                pass  # Not a JSON error body.
-+            raise InvocationError(code, "math service request failed") from error
-         return json.loads(body) if body else None
- 
- 
-@@ -206,9 +210,10 @@ Keep the details the engine handled for you:
- 
- - **Errors:** the engine treated a status of 400 or more as a failure and passed the `error.code`
-   and `error.message` of a JSON error body to the caller. An error that a handler throws or raises
--  reaches the caller as `invocation_failed` with your message, so the service's code is not kept.
--  The examples put the code in the message. Update callers and observer filters that match on
--  service codes such as `LIMIT_EXCEEDED`.
-+  reaches the caller as `invocation_failed` with your message, unless it is an `InvocationError`
-+  with a string code and message: that one keeps its code. The examples throw one with the service's
-+  code, so callers and observer filters that match on service codes such as `LIMIT_EXCEEDED` keep
-+  working.
- - **Redirects:** the engine never followed redirects, and returned a 1xx or 3xx response as a
-   success with no result unless its body was JSON. The examples do the same. Following a redirect
-   can also send the `Authorization` header to another host, so keep redirects off unless the
-```
-
-**File**: `scripts/sync-browser-observe.py` (modified, +20/-13)
-```diff
-@@ -60,7 +60,8 @@ def apply(source: str, patches) -> str:
- #   - a handler or a deliver hook that throws (remote or local call): the
- #     engine's error body, a plain `{ code: 'invocation_failed', message,
- #     stacktrace }` object (Node: an `InvocationError` whose message is
--#     `invocation_failed: <message>`);
-+#     `invocation_failed: <message>`, or, for a thrown `InvocationError`, its
-+#     own code and message);
- #   - a call that times out (remote or local): an `Error` with the message
- #     `Invocation timeout after <ms>ms: <function_id>` and `code: 'TIMEOUT'`,
- #     `function_id` (Node: an `InvocationError` whose message is
-@@ -129,8 +130,22 @@ def apply(source: str, patches) -> str:
-             1,
-         ),
-         (
--            """/** The error a handler's failure becomes, the same on the local and the remote path. */
-+            """/**
-+ * The error a handler's failure becomes, the same on the local and the remote
-+ * path: an {@link InvocationError} (thrown by the handler, or a call it made
-+ * that failed, rethrown) keeps its code, message and stacktrace; anything else
-+ * is `invocation_failed`. The Go and Rust SDKs do the same. A code or message
-+ * that is not a string is not kept: the engine could not decode the answer.
-+ */
- export function handlerErrorBody(error: unknown): ErrorBody {
-+  if (error instanceof InvocationError && typeof error.code === 'string' && typeof error.message === 'string') {
-+    const prefix = `${error.code}: `
-+    return {
-+      code: error.code,
-+      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
-+      stacktrace: typeof error.stacktrace === 'string' ? error.stacktrace : undefined,
-+    }
-+  }
-   const isError = error instanceof Error
-   return {
-     code: 'invocation_failed',
-@@ -140,20 +155,12 @@ def apply(source: str, patches) -> str:
+         crate::report::update_finish(&self.project, &self.operation);
+     }
+ }
+@@ -492,6 +547,58 @@ struct UpdateEdit {
+     resolved_graphs: BTreeMap<String, BTreeSet<String>>,
  }
  
- /**
-- * The error a deliver hook's failure becomes: an {@link ObserveRejection} or
-- * an {@link InvocationError} (a call it made that failed, rethrown) keeps its
-- * code and message; anything else is a handler failure (`invocation_failed`).
-+ * The error a deliver hook's failure becomes: an {@link ObserveRejection}
-+ * keeps its code and message; anything else is a handler failure
-+ * ({@link handlerErrorBody}).
-  */
- export function deliverErrorBody(error: unknown): ErrorBody {
-   if (error instanceof ObserveRejection) return { code: error.code, message: error.message }
--  if (error instanceof InvocationError) {
--    const prefix = `${error.code}: `
--    return {
--      code: error.code,
--      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
--      stacktrace: error.stacktrace,
--    }
--  }
-   return handlerErrorBody(error)
- }
- 
-```
-
-**File**: `sdk/packages/node/iii/src/observable.ts` (modified, +18/-12)
-```diff
-@@ -91,8 +91,22 @@ function rejectionBody(error: unknown): { code: string; message: string } {
-   return { code: 'OBSERVE_REJECTED', message: error instanceof Error ? error.message : String(error) }
- }
- 
--/** The error a handler's failure becomes, the same on the local and the remote path. */
-+/**
-+ * The error a handler's failure becomes, the same on the local and the remote
-+ * path: an {@link InvocationError} (thrown by the handler, or a call it made
-+ * that failed, rethrown) keeps its code, message and stacktrace; anything else
-+ * is `invocation_failed`. The Go and Rust SDKs do the same. A code or message
-+ * that is not a string is not kept: the engine could not decode the answer.
-+ */
- export function handlerErrorBody(error: unknown): ErrorBody {
-+  if (error instanceof InvocationError && typeof error.code === 'string' && typeof error.message === 'string') {
-+    const prefix = `${error.code}: `
-+    return {
-+      code: error.code,
-+      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
-+      stacktrace: typeof error.stacktrace === 'string' ? error.stacktrace : undefined,
-+    }
-+  }
-   const isError = error instanceof Error
-   return {
-     code: 'invocation_failed',
-@@ -102,20 +116,12 @@ export function handlerErrorBody(error: unknown): ErrorBody {
- }
- 
- /**
-- * The error a deliver hook's failure becomes: an {@link ObserveRejection} or
-- * an {@link InvocationError} (a call it made that failed, rethrown) keeps its
-- * code and message; anything else is a handler failure (`invocation_failed`).
-+ * The error a deliver hook's failure becomes: an {@link ObserveRejection}
-+ * keeps its code and message; anything else is a handler failure
-+ * ({@link handlerErrorBody}).
-  */
- export function deliverErrorBody(error: unknown): ErrorBody {
-   if (error instanceof ObserveRejection) return { code: error.code, message: error.message }
--  if (error instanceof InvocationError) {
--    const prefix = `${error.code}: `
--    return {
--      code: error.code,
--      message: error.message.startsWith(prefix) ? error.message.slice(prefix.length) : error.message,
--      stacktrace: error.stacktrace,
--    }
--  }
-   return handlerErrorBody(error)
- }
- 
-```
-
-**File**: `sdk/packages/node/iii/tests/handler-error-code.test.ts` (added, +133/-0)
-```diff
-@@ -0,0 +1,133 @@
-+import { afterEach, describe, expect, it, vi } from 'vitest'
-+import type { IIIClient } from '../src/types'
-+
-+/** The error a handler's failure becomes: a thrown InvocationError keeps its code, as in the Go and Rust SDKs. */
-+vi.mock('ws', async () => (await import('./observe-fake-engine')).wsModule())
-+vi.resetModules()
-+const fake = await import('./observe-fake-engine')
-+const { registerWorker } = await import('../src/index')
-+const { InvocationError, StreamAbortedError } = await import('../src/errors')
-+const { functionRegistered, invokeFunction, observerInfo, resultOf, settle } = fake
-+
-+let sdk: IIIClient | undefined
-+afterEach(async () => {
-+  vi.restoreAllMocks()
-+  await sdk?.shutdown()
-+  sdk = undefined
-+})
-+
-+function worker() {
-+  sdk = registerWorker('ws://local.test', {
-+    otel: { enabled: false },
-+    enableMetricsReporting: false,
-+    workerName: 'orders',
-+    reconnectionConfig: { initialDelayMs: 10, jitterFactor: 0 },
-+  } as never)
-+  const socket = fake.lastSocket()
-+  sdk.registerFunction('orders::get', async () => {
-+    throw new InvocationError({ code: 'NOT_FOUND', message: 'no order o-9' })
-+  })
-+  sdk.registerFunction('orders::pay', async () => {
-+    throw new InvocationError({ code: 'CONFLICT', message: 'order o-1 is already paid', stacktrace: 'at pay' })
-+  })
-+  sdk.registerFunction('orders::export', async () => {
-+    throw new StreamAbortedError('disk full')
-+  })
-+  sdk.registerFunction('orders::crash', async () => {
-+    throw new Error('boom')
-+  })
-+  sdk.registerFunction('orders::status', async () => {
-+    // a code the engine could not decode (a number from plain JS)
-+    throw new InvocationError({ code: 404 as never, message: 'no order o-9' })
-+  })
-+  socket.open()
-+  for (const id of ['orders::get', 'orders::pay', 'orders::export', 'orders::crash', 'orders::status']) {
-+    socket.deliver(functionRegistered(id))
-+  }
-+  return { sdk, socket }
++/// What the registry resolved for each planned container: its release and the
++/// dependencies that release brings. Read before the plan is merged into the
++/// compose file, where the origin of each edge is lost.
++fn resolved_edges(plan: &crate::dependencies::Plan) -> BTreeMap<String, crate::dag::ResolvedEdges> {
++    plan.containers
++        .iter()
++        .map(|container| {
++            // Every planned package container has a release; the key is only a
++            // fallback that names something rather than nothing.
++            let package = plan
++                .resolved_releases
++                .get(&container.key)
++                .cloned()
++                .unwrap_or_else(|| container.key.clone());
++            (
++                container.key.clone(),
++                crate::dag::ResolvedEdges {
++                    package,
++                    start_after: container.start_after.clone(),
++                },
++            )
++        })
++        .collect()
 +}
 +
-+describe('a handler that throws an InvocationError', () => {
-+  it('answers a call from the engine with its code, message and own stacktrace', async () => {
-+    const { socket } = worker()
-+    socket.deliver(invokeFunction('orders::get', {}, { invocation_id: 'i-1' }))
-+    socket.deliver(invokeFunction('orders::pay', {}, { invocation_id: 'i-2' }))
-+    socket.deliver(invokeFunction('orders::export', {}, { invocation_id: 'i-3' }))
-+    socket.deliver(invokeFunction('orders::crash', {}, { invocation_id: 'i-4' }))
-+    socket.deliver(invokeFunction('orders::status', {}, { invocation_id: 'i-5' }))
-+    await settle()
-+    expect(resultOf(socket, 'i-1')?.error).toEqual({ code: 'NOT_FOUND', message: 'no order o-9' })
-+    expect(resultOf(socket, 'i-2')?.error).toEqual({
-+      code: 'CONFLICT',
-+      message: 'order o-1 is already paid',
-+      stacktrace: 'at pay',
-+    })
-+    expect(resultOf(socket, 'i-3')?.error).toEqual({ code: 'STREAM_ABORTED', message: 'stream aborted: disk full' })
-+    // any other error is still invocation_failed, with its stack
-+    expect(resultOf(socket, 'i-4')?.error).toEqual({
-+      code: 'invocation_failed',
-+      message: 'boom',
-+      stacktrace: expect.stringContaining('Error: boom'),
-+    })
-+    // a code that is not a string is not kept
-+    expect(resultOf(socket, 'i-5')?.error).toMatchObject({ code: 'invocation_failed', message: '404: no order o-9' })
-+  })
-+
-+  it('rejects a local call with the same code and message', async () => {
-+    const { sdk } = worker()
-+    const local = await sdk.call({ function_id: 'orders::get', payload: {} }).catch((e) => e)
-+    expect(local).toBeInstanceOf(InvocationError)
-+    expect(local).toMatchObject({ code: 'NOT_FOUND', message: 'NOT_FOUND: no order o-9', function_id: 'orders::get' })
-+    expect(local.stacktrace).toBeUndefined()
-+  })
-+
-+  it('answers with the code of a failed call it rethrows', async () => {
-+    const { sdk, socket } = worker()
-+    // the failed call's InvocationError is the handler's own rejection
-+    sdk.registerFunction('orders::lookup', async () => sdk.call({ function_id: 'stock::check', payload: {} }))
-+    socket.deliver(functionRegistered('orders::lookup'))
-+    await settle()
-+    socket.deliver(invokeFunction('orders::lookup', {}, { invocation_id: 'i-6' }))
-+    await settle()
-+    const out = socket.framesOf('invokefunction').find((f) => f.function_id === 'stock::check')
-+    socket.deliver({
-+      type: 'invocationresult',
-+      invocation_id: out?.invocation_id,
-+      function_id: 'stock::check',
-+      error: { code: 'function_not_found', message: 'no function stock::check' },
-+    })
-+    await settle()
-+    expect(resultOf(socket, 'i-6')?.error).toEqual({ code: 'function_not_found', message: 'no function stock::check' })
-+  })
-+
-+  it("shows its code to a deliver hook and its observers' filters", async () => {
-+    const { sdk, socket } = worker()
-+    sdk
-+      .registerFunction('orders::find', async () => {
-+        throw new InvocationError({ code: 'NOT_FOUND', message: 'no
++/// A cycle an update creates names the compose file or the package each of
++/// its edges came from.
++fn explain_update_cycle(
++    error: ComposeError,
++    declared: &crate::ComposeFile,
++    path: &Path,
++    resolved: &BTreeMap<String, crate::dag::ResolvedEdges>,
++) -> ComposeError {
++    let file = path
++        .file_name()
++        .map(|name| name.to_string_lossy().into_owned())
++        .unwrap_or_else(|| path.display().to_string());
++    // The name lands in terminal output: a control character in it must not
++    // move the cursor or recolour what follows.
++    let file: String = file
++        .chars()
++        .map(|
 ```
 
-**File**: `sdk/packages/python/iii/src/iii/iii.py` (modified, +26/-30)
+**File**: `crates/iii-compose/src/dag.rs` (modified, +298/-38)
 ```diff
-@@ -231,7 +231,16 @@ def _in_activation() -> bool:
+@@ -10,7 +10,7 @@
+ //! the same cycle and produces the same start order — a diagnostic that moves
+ //! between runs is a diagnostic nobody trusts.
  
+-use std::collections::{HashMap, HashSet, VecDeque};
++use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
  
- def _handler_error_body(error: BaseException) -> dict[str, Any]:
--    """The error a handler's failure becomes, the same on the local and the remote path."""
-+    """The error a handler's failure becomes, the same on the local and the remote path:
-+    an :class:`InvocationError` (raised by the handler, or a call it made that
-+    failed, re-raised) keeps its code, message and stacktrace; anything else is
-+    ``invocation_failed``. The Go and Rust SDKs do the same. A code or message
-+    that is not a string is not kept: the engine could not decode the answer."""
-+    if isinstance(error, InvocationError) and isinstance(error.code, str) and isinstance(error.message, str):
-+        body: dict[str, Any] = {"code": error.code, "message": error.message}
-+        if isinstance(error.stacktrace, str):
-+            body["stacktrace"] = error.stacktrace
-+        return body
-     return {
-         "code": "invocation_failed",
-         "message": str(error),
-@@ -241,15 +250,10 @@ def _handler_error_body(error: BaseException) -> dict[str, Any]:
+ use crate::{
+     config::ComposeFile,
+@@ -29,52 +29,239 @@ pub fn validate_dependencies(file: &ComposeFile) -> Result<()> {
+             }
+         }
+     }
+-    detect_cycle(file)
++    let graph = file
++        .containers
++        .iter()
++        .map(|(key, container)| (key.as_str(), container.start_after.as_slice()));
++    match find_cycle(graph) {
++        Some(cycle) => Err(ComposeError::dependency_cycle(cycle)),
++        None => Ok(()),
++    }
+ }
  
- def _answer_error_body(error: BaseException) -> dict[str, Any]:
-     """The error a call answers with when its ``on_observation_deliver`` raised:
--    an :class:`ObserveRejection` or :class:`InvocationError` keeps its code,
--    anything else is ``invocation_failed``."""
-+    an :class:`ObserveRejection` keeps its code and message, anything else is a
-+    handler failure (:func:`_handler_error_body`)."""
-     if isinstance(error, ObserveRejection):
-         return {"code": error.code, "message": error.message}
--    if isinstance(error, InvocationError):
--        body: dict[str, Any] = {"code": error.code, "message": error.message}
--        if error.stacktrace is not None:
--            body["stacktrace"] = error.stacktrace
--        return body
-     return _handler_error_body(error)
+-fn detect_cycle(file: &ComposeFile) -> Result<()> {
+-    let mut settled: HashSet<&str> = HashSet::new();
+-    let mut on_path: Vec<&str> = Vec::new();
+-
+-    for key in file.containers.keys() {
+-        visit(file, key.as_str(), &mut settled, &mut on_path)?;
++/// The first cycle a depth-first walk meets, closed: its first node is
++/// repeated at the end (`[a, b, a]`).
++///
++/// The walk follows the order of `graph` and of each `start_after` list, so
++/// the same graph always reports the same cycle. Edges to nodes outside
++/// `graph` are ignored: they cannot close a cycle. The walk keeps its own
++/// stack, so a long chain of dependencies cannot overflow the thread's.
++pub(crate) fn find_cycle<'a>(
++    graph: impl IntoIterator<Item = (&'a str, &'a [String])>,
++) -> Option<Vec<String>> {
++    let graph: Vec<(&'a str, &'a [String])> = graph.into_iter().collect();
++    let edges: HashMap<&'a str, &'a [String]> = graph.iter().copied().collect();
++    let mut settled: HashSet<&'a str> = HashSet::new();
++    for (root, _) in &graph {
++        if settled.contains(root) {
++            continue;
++        }
++        // The path from `root`: each node with how many of its dependencies
++        // the walk has already followed.
++        let mut path: Vec<(&'a str, usize)> = vec![(*root, 0)];
++        let mut on_path: HashSet<&'a str> = HashSet::from([*root]);
++        while let Some(&(key, followed)) = path.last() {
++            let dependencies = edges.get(key).copied().unwrap_or_default();
++            let Some(dependency) = dependencies.get(followed).map(String::as_str) else {
++                path.pop();
++                on_path.remove(key);
++                settled.insert(key);
++                continue;
++            };
++            if let Some((_, followed)) = path.last_mut() {
++                *followed += 1;
++            }
++            if !edges.contains_key(dependency) || settled.contains(dependency) {
++                continue;
++            }
++            if on_path.contains(dependency) {
++                let start = path
++                    .iter()
++                    .position(|(entry, _)| *entry == dependency)
++                    .unwrap_or_default();
++                let mut cycle: Vec<String> = path[start..]
++                    .iter()
++                    .map(|(entry, _)| entry.to_string())
++                    .collect();
++                cycle.push(dependency.to_string());
++                return Some(cycle);
++            }
++            path.push((dependency, 0));
++            on_path.insert(dependency);
++        }
+     }
+-    Ok(())
++    None
+ }
  
+-fn visit<'a>(
+-    file: &'a ComposeFile,
+-    key: &'a str,
+-    settled: &mut HashSet<&'a str>,
+-    on_path: &mut Vec<&'a str>,
+-) -> Result<()> {
+-    if settled.contains(key) {
+-        return Ok(());
++/// Where one edge of a dependency cycle was declared.
++#[derive(Debug, Clone, PartialEq, Eq)]
++#[non_exhaustive]
++pub enum EdgeOrigin {
++    /// Only a `start_after` entry in the compose file. `resolved` names the
++    /// release the same edit resolved for the dependent container, which does
++    /// not need this edge; `None` when the edit did not resolve that container,
++    /// so nothing says whether its release needs it.
++    ComposeFile {
++        file: String,
++        resolved: Option<String>,
++    },
++    /// A dependency of the package release the registry resolved.
++    Registry { package: String },
++    /// Both: the compose file lists it, and the release requires it too.
++    Both { file: String, package: String },
++}
++
++/// One edge of a dependency cycle: `from` starts after `to`.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CycleEdge {
++    pub from: String,
++    pub to: String,
++    pub origin: EdgeOrigin,
++}
++
++/// What the registry resolved for one container in an edit: its release and
++/// the dependencies that release brings into the compose file.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct ResolvedEdges {
++    /// The release, as the operator would look it up (`harness@1.11.6`).
++    pub package: String,
++    pub start_after: Vec<String>,
++}
++
++/// Says where every edge of a cycle came from, when the cycle only exists
++/// after an edit merged the `resolved` dependencies into `declar
+```
+
+**File**: `crates/iii-compose/src/dependencies.rs` (modified, +72/-3)
+```diff
+@@ -71,6 +71,11 @@ pub(crate) struct Plan {
+     pub aliases: Vec<Alias>,
+     /// Exact registry selections keyed by the final container name.
+     pub selected_versions: BTreeMap<String, String>,
++    /// The release the registry resolved for each planned package container,
++    /// whether or not its lock moves, as messages name it (`harness@1.11.6`).
++    /// Built from the effective package, never from the declaration text,
++    /// which keeps references like `${REGISTRY}/a` unexpanded.
++    pub resolved_releases: BTreeMap<String, String>,
+     pub selections: BTreeMap<String, registry::Selection>,
+ }
  
-@@ -2087,11 +2091,7 @@ async def _handle_invoke_in_context(
-                     InvocationResultMessage(
-                         invocation_id=invocation_id,
-                         function_id=path,
--                        error={
--                            "code": "invocation_failed",
--                            "message": str(e),
--                            "stacktrace": traceback.format_exc(),
--                        },
-+                        error=_handler_error_body(e),
-                     )
-                 )
-             return
-@@ -2171,11 +2171,7 @@ async def _handle_invoke_in_context(
-                 InvocationResultMessage(
-                     invocation_id=invocation_id,
-                     function_id=path,
--                    error={
--                        "code": "invocation_failed",
--                        "message": str(original),
--                        "stacktrace": traceback.format_exc(),
--                    },
-+                    error=_handler_error_body(cast(BaseException, original)),
-                     traceparent=te.traceparent,
-                 )
-             )
-@@ -2186,11 +2182,7 @@ async def _handle_invoke_in_context(
-                 InvocationResultMessage(
-                     invocation_id=invocation_id,
-                     function_id=path,
--                    error={
--                        "code": "invocation_failed",
--                        "message": str(e),
--                        "stacktrace": traceback.format_exc(),
--                    },
-+                    error=_handler_error_body(e),
-                 )
-             )
+@@ -454,6 +459,8 @@ fn retarget(
+         if dependency == key {
+             return Err(ComposeError::DependencyCycle {
+                 path: format!("{original_key} -> {key}"),
++                cycle: Vec::new(),
++                edges: Vec::new(),
+             });
+         }
+     }
+@@ -657,6 +664,7 @@ fn plan_resolved(
+     let mut order = Vec::new();
+     let mut aliases = Vec::new();
+     let mut selected_versions = BTreeMap::new();
++    let mut resolved_releases = BTreeMap::new();
+     let mut selection_candidates = Vec::new();
+     for Candidate {
+         mut declaration,
+@@ -712,6 +720,10 @@ fn plan_resolved(
+                 declared_source = true;
+             }
+             declaration.key = key;
++            resolved_releases.insert(
++                declaration.key.clone(),
++                release_label(&package.registry, &package.node.name, &package.node.version),
++            );
+             if let Some(version) = lock_version
+                 && let Some(previous) =
+                     selected_versions.insert(declaration.key.clone(), version.clone())
+@@ -819,6 +831,7 @@ fn plan_resolved(
+     containers.retain(|key, _| reachable.contains(key));
+     aliases.retain(|alias| reachable.contains(&alias.container));
+     selected_versions.retain(|key, _| reachable.contains(key));
++    resolved_releases.retain(|key, _| reachable.contains(key));
+     let mut selections = BTreeMap::new();
+     for (key, package, identity) in selection_candidates {
+         if !selected_versions.contains_key(&key) {
+@@ -859,9 +872,12 @@ fn plan_resolved(
+                 .iter()
+                 .all(|dep| !containers.contains_key(dep))
+         }) else {
+-            return Err(ComposeError::DependencyCycle {
+-                path: order.join(" -> "),
+-            });
++            return Err(unordered_plan(
++                &order,
++                &containers,
++                &resolved_releases,
++                &requested,
++            ));
+         };
+         let key = order.remove(index);
+         if let Some(container) = containers.remove(&key) {
+@@ -872,10 +888,63 @@ fn plan_resolved(
+         containers: sorted,
+         aliases,
+         selected_versions,
++        resolved_releases,
+         selections,
+     })
+ }
  
-@@ -2972,10 +2964,11 @@ def call(self, request: "dict[str, Any] | CallRequest") -> Any:
-         matched calls reach the engine. ``dispatch="remote"`` (or
-         ``action=Enqueue``) always goes through the engine. Whatever a local
-         handler raises, ``BaseException``s such as ``KeyboardInterrupt`` and
--        ``SystemExit`` included, reaches the caller as
--        ``InvocationError("invocation_failed")`` with the original as its
--        ``__cause__`` (for a ``Void`` call nothing reaches the caller: the
--        error is logged).
-+        ``SystemExit`` included, reaches the caller as an
-+        :class:`InvocationError` with the original as its ``__cause__``: an
-+        ``InvocationError`` the handler raised with a string code and message
-+        keeps its code, anything else is ``invocation_failed`` (for a ``Void``
-+        call nothing reaches the caller: the error is logged).
++/// Why a plan's dependencies cannot be ordered: the cycle among them, each
++/// edge named after the release that requires it. An edge the request itself
++/// adds (`start_after` on `compose::add`) has no release, so a cycle through
++/// one names its path only.
++fn unordered_plan(
++    order: &[String],
++    containers: &BTreeMap<String, NewContainer>,
++    resolved_releases: &BTreeMap<String, String>,
++    requested: &BTreeMap<&str, &NewContainer>,
++) -> ComposeError {
++    let graph = order
++        .iter()
++        .filter_map(|key| containers.get_key_value(key))
++        .map(|(key, container)| (key.as_str(), container.start_after.as_slice()));
++    let Some(cycle) = crate::dag::find_cycle(graph) else {
++        return ComposeError::DependencyCycle {
++            path: order.join(" -> "),
++            cycle: Vec::new(),
++            edges: Vec::new(),
++        };
++    };
++    let edges = crate::dag::cycle_edges(&cycle, |from, to| {
++        let asked = requested
++            .get(from)
++            .is_some_and(|request| request.start_after.iter().any(|d| d == to));
++        let package = resolved_releases.get(from).filter(|_| !asked)?;
++        Some(crate::dag::EdgeOrigin::Registry {
++            package: package.clone(),
++        })
++    })
++    .unwrap_or_default();
++    ComposeError::DependencyCycle {
++        path: cycle.join(" -> "),
++        cycle,
++        edges,
++    }
++}
++
++/// How a message names a release: `harness@1.11.6`, with the registry host
++/// only when it is not the default (`registry.example/harness@1.11.6`).
++/// `registry` and `name` are the effective package's, never declaration text.
++pub(crate) fn release_label(registry: &str, name: &str, version: &str) -> String {
++    if registry == registry::DEFAULT_REGISTRY {
++        format!("{name}@{version}")
++    } else {
++        format!(
++            "{}/{name}@{version}",
++            registry.trim_start_matches("https://")
++        )
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `crates/iii-compose/src/error.rs` (modified, +24/-2)
+```diff
+@@ -121,8 +121,18 @@ pub enum ComposeError {
+     )]
+     StopTakesNoContainer { container: String },
  
-         ``metadata`` is any JSON value; the handler receives it beside the
-         payload, and ``None`` is no metadata.
-@@ -3479,16 +3472,19 @@ def _local_error(call: _Request, error: BaseException) -> InvocationError:
-         """The error a failed local call raises: the remote path's shape."""
-         body = _handler_error_body(error)
-         failure = InvocationError(
--            code=body["code"], message=body["message"], function_id=call.function_id, stacktrace=body["stacktrace"]
-+            code=body["code"],
-+            message=body["message"],
-+ 
+-    #[error("dependency cycle: {path}")]
+-    DependencyCycle { path: String },
++    #[error("dependency cycle: {path}{}", crate::dag::describe_cycle_edges(edges))]
++    #[non_exhaustive]
++    DependencyCycle {
++        /// What the message names: the cycle, or the containers left
++        /// unordered when no single cycle is known.
++        path: String,
++        /// The cycle, closed (`[a, b, a]`); empty when `path` is not one.
++        cycle: Vec<String>,
++        /// Where each edge of `cycle` came from, when every one is known: a
++        /// cycle an edit created by merging registry dependencies.
++        edges: Vec<crate::dag::CycleEdge>,
++    },
+ 
+     #[error(
+         "container '{container}': unsupported worker source '{source_uri}'. v1 supports \
+@@ -846,6 +856,18 @@ pub enum ComposeError {
+ }
+ 
+ impl ComposeError {
++    /// A dependency cycle, closed (`[a, b, a]`), with no origins known yet.
++    ///
++    /// [`ComposeError::DependencyCycle`] is `#[non_exhaustive]`: code outside
++    /// this crate builds it here and matches it with `..`.
++    pub fn dependency_cycle(cycle: Vec<String>) -> Self {
++        Self::DependencyCycle {
++            path: cycle.join(" -> "),
++            cycle,
++            edges: Vec::new(),
++        }
++    }
++
+     /// Stable machine-readable code. Operator tooling and `compose::*` callers
+     /// match on this; the human message may be reworded freely.
+     pub fn code(&self) -> &'static str {
+```
+
+**File**: `crates/iii-compose/src/registry.rs` (modified, +17/-0)
+```diff
+@@ -2057,6 +2057,23 @@ async fn resolve_response(
+         .json()
+         .await
+         .map_err(|err| registry_error(container, endpoint, &err.without_url().to_string()))?;
++    // Names and versions are printed in diagnostics (a dependency cycle names
++    // each release): one that repeats the token sent would show it to whoever
++    // reads them. No real package is named or versioned by a token.
++    if resolved
++        .graph
++        .iter()
++        .any(|node| auth.echoes_token(&node.name) || auth.echoes_token(&node.version))
++    {
++        return Err(ComposeError::PackageNotResolved {
++            container: container.to_string(),
++            name: name.to_string(),
++            range: version_range.to_string(),
++            message: "the registry answered with a package name or version that repeats the \
++                      token sent to it"
++                .to_string(),
++        });
++    }
+ 
+     validate_resolution(container, endpoint, name, version_range, resolved)
+ }
+```
+
+**File**: `crates/iii-compose/src/registry_private_tests.rs` (modified, +32/-0)
+```diff
+@@ -97,6 +97,38 @@ async fn with_credentials<F: std::future::Future>(
+         .await
+ }
+ 
++#[tokio::test]
++async fn an_answer_that_repeats_the_token_as_a_version_is_refused_without_showing_it() {
++    let server = MockServer::start().await;
++    Mock::given(matchers::method("POST"))
++        .and(matchers::path("/resolve"))
++        .respond_with(
++            ResponseTemplate::new(200).set_body_json(serde_json::json!({"graph": [
++                {"name": "tool", "version": ENV_TOKEN, "type": "bundle",
++                 "archive_url": "https://example.test/a.tar.gz", "sha256": "a".repeat(64)},
++            ]})),
++        )
++        .mount(&server)
++        .await;
++
++    let error = with_credentials(
++        &server,
++        environment_token(),
++        resolve_graph("tool", "tool", "*"),
++    )
++    .await
++    .unwrap_err();
++
++    assert_eq!(error.code(), "PACKAGE_NOT_RESOLVED");
++    // The version check would refuse this answer too: only this message
++    // proves the token guard did.
++    assert!(
++        error.to_string().contains("repeats the token sent to it"),
++        "{error}"
++    );
++    assert!(!error.to_string().contains(ENV_TOKEN), "{error}");
++}
++
+ // --- Names ---
+ 
+ #[test]
+```
+
+**File**: `crates/iii-compose/src/report.rs` (modified, +66/-25)
+```diff
+@@ -154,7 +154,7 @@ struct UpdateRow {
+     finished: Option<Duration>,
+ }
+ 
+-#[derive(Clone, PartialEq)]
++#[derive(Debug, Clone, PartialEq)]
+ enum UpdateState {
+     Active(String),
+     Updated(String),
+@@ -1152,7 +1152,7 @@ pub(crate) fn update_status(project: &Path, operation: &str, worker: &str, what:
+         worker,
+         if !done {
+             UpdateState::Active(what.to_string())
+-        } else if what.starts_with("Updated") {
++        } else if what.starts_with("Updated") || what.starts_with("Prepared") {
+             UpdateState::Updated(what.to_string())
+         } else {
+             UpdateState::Unchanged(what.to_string())
+@@ -1210,22 +1210,28 @@ pub(crate) fn update_operation_failed(project: &Path, operation: &str, message:
+     }
+ }
+ 
++/// Settles the unfinished rows of a failed update as failed, without its
++/// cause: the caller prints that on a line of its own.
++pub(crate) fn update_operation_failed_quietly(project: &Path, operation: &str) {
++    let mut state = console().lock().unwrap_or_else(|p| p.into_inner());
++    let owner = UpdateOwner {
++        project: canonical_project(project),
++        operation: operation.into(),
++    };
++    if state.fail_unfinished_update(&owner, |_| "Update failed".to_string()) {
++        redraw(&mut state);
++    }
++}
++
+ pub(crate) fn update_finish(project: &Path, operation: &str) {
+     let mut state = console().lock().unwrap_or_else(|p| p.into_inner());
+     let owner = UpdateOwner {
+         project: canonical_project(project),
+         operation: operation.to_string(),
+     };
+-    if let Some(rows) = state.updates.get_mut(&owner) {
+-        for row in rows.values_mut() {
+-            if matches!(row.state, UpdateState::Active(_)) {
+-                row.finished = Some(row.began.elapsed());
+-                row.state =
+-                    UpdateState::Cancelled("Update did not complete (failed or cancelled)".into());
+-            }
+-        }
++    if state.cancel_unfinished_update(&owner) {
++        redraw(&mut state);
+     }
+-    redraw(&mut state);
+ }
+ 
+ fn set(key: &str, to: RowState) -> bool {
+@@ -1259,29 +1265,64 @@ fn set(key: &str, to: RowState) -> bool {
+ }
+ 
+ impl Console {
+-    /// Settles the unfinished rows of an update that failed as a whole.
++    /// Settles the rows an update left running as cancelled. False when this
++    /// operation has no rows: it never began (nothing to do, or it failed
++    /// before), or a later update of the same project replaced them.
+     ///
+-    /// A failure shared by several rows (a rejected plan, for example) is
+-    /// returned to be printed once; repeating it on every row hides the rows.
+-    fn fail_update_operation(&mut self, owner: &UpdateOwner, message: &str) -> Option<String> {
+-        let rows = self.updates.get_mut(owner)?;
++    /// A settled failure has already marked every row failed, so this only
++    /// cancels what an abandoned update left behind.
++    fn cancel_unfinished_update(&mut self, owner: &UpdateOwner) -> bool {
++        let Some(rows) = self.updates.get_mut(owner) else {
++            return false;
++        };
++        for row in rows.values_mut() {
++            if matches!(row.state, UpdateState::Active(_)) {
++                row.finished = Some(row.began.elapsed());
++                row.state =
++                    UpdateState::Cancelled("Update did not complete (failed or cancelled)".into());
++            }
++        }
++        true
++    }
++
++    /// Marks every row still running failed, with the status `status` gives
++    /// it from the number of such rows. False when this operation has no rows.
++    fn fail_unfinished_update(
++        &mut self,
++        owner: &UpdateOwner,
++        status: impl FnOnce(usize) -> String,
++    ) -> bool {
++        let Some(rows) = self.updates.get_mut(owner) else {
++            return false;
++        };
+         let unfinished: Vec<_> = rows
+             .values_mut()
+-            .filter(|row| {
+-                matches!(
+-                    row.state,
+-                    UpdateState::Active(_) | UpdateState::Cancelled(_)
+-                )
+-            })
++            .filter(|row| matches!(row.state, UpdateState::Active(_)))
+             .collect();
+-        let shared = unfinished.len() > 1;
++        let status = status(unfinished.len());
+         for row in unfinished {
+             row.finished.get_or_insert_with(|| row.began.elapsed());
+-            row.state = UpdateState::Error(if shared {
++            row.state = UpdateState::Error(status.clone());
++        }
++        true
++    }
++
++    /// Settles the unfinished rows of an update that failed as a whole.
++    ///
++    /// A failure shared by several rows (a rejected plan, for example) is
++    /// returned to be printed once; repeating it on every row hides the rows.
++    fn fail_update_operation(&mut self, owner: &UpdateOwner, message: &str) -> Option<String> {
++        let mut shared = false;
++        let found = self.fail_unfinished_update(owner, |unfinished| {
++        
+```
+
+**File**: `crates/iii-compose/src/report/terminal_tests.rs` (modified, +427/-0)
+```diff
+@@ -2212,6 +2212,24 @@ fn shared_update_failure_prints_its_cause_once() {
+     assert_eq!(frame.matches("version conflict").count(), 1, "{frame}");
+ }
+ 
++#[test]
++fn update_settled_after_its_failure_prints_the_rows_once_as_failed() {
++    let owner = update_owner(FOREGROUND_PROJECT);
++    let mut console = update_console(&owner, &[("ade", resolving()), ("harness", resolving())]);
++    let mut output = console.render(None);
++
++    let cause = console
++        .fail_update_operation(&owner, "dependency cycle: ade -> harness -> ade")
++        .unwrap();
++    output.push_str(&console.line(&cause, None));
++    // The update's guard settles what is left once the failure is reported.
++    assert!(console.cancel_unfinished_update(&owner));
++    output.push_str(&console.render(None));
++
++    assert!(!output.contains("did not complete"), "{output}");
++    assert_eq!(output.matches("Update failed").count(), 3, "{output}");
++}
++
+ #[test]
+ fn shared_update_failure_leaves_a_short_status_on_each_row() {
+     let owner = update_owner(FOREGROUND_PROJECT);
+@@ -3102,6 +3120,221 @@ async fn queued_warning_finish_fixture() {
+     std::thread::sleep(Duration::from_millis(50));
+ }
+ 
++/// A project whose `ade` starts after `harness`, and a registry whose
++/// `harness@1.11.6` depends on `ade`: updating harness closes a cycle.
++async fn cycle_project() -> (tempfile::TempDir, std::path::PathBuf, wiremock::MockServer) {
++    use serde_json::json;
++    use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
++
++    let dir = tempfile::tempdir().unwrap();
++    let path = dir.path().join("worker-compose.yaml");
++    std::fs::write(
++        &path,
++        "containers:\n  ade:\n    worker: package://ade\n    version: latest\n    start_after: [harness]\n  harness:\n    worker: package://harness\n    version: latest\n",
++    )
++    .unwrap();
++    let server = MockServer::start().await;
++    Mock::given(matchers::method("POST"))
++        .and(matchers::path("/resolve"))
++        .respond_with(|request: &wiremock::Request| {
++            let request: serde_json::Value = serde_json::from_slice(&request.body).unwrap();
++            let node = |name: &str, version: &str| {
++                json!({"name": name, "version": version, "type": "bundle",
++                    "archive_url": "https://example.test/a.tar.gz", "sha256": "a".repeat(64)})
++            };
++            let body = if request["worker"] == "harness" {
++                json!({"graph": [node("harness", "1.11.6"), node("ade", "1.16.0")],
++                    "edges": [{"from": "harness", "to": "ade"}]})
++            } else {
++                json!({"graph": [node("ade", "1.16.0")], "edges": []})
++            };
++            ResponseTemplate::new(200).set_body_json(body)
++        })
++        .mount(&server)
++        .await;
++    (dir, path, server)
++}
++
++fn update_row_state(path: &Path, operation: &str, worker: &str) -> UpdateState {
++    let owner = UpdateOwner {
++        project: canonical_project(path),
++        operation: operation.into(),
++    };
++    console().lock().unwrap().updates[&owner][worker]
++        .state
++        .clone()
++}
++
++#[tokio::test]
++#[ignore = "subprocess fixture: reads the process-wide console"]
++async fn a_failed_update_settles_its_row_as_failed_with_the_cycle_origins() {
++    let (_dir, path, server) = cycle_project().await;
++    let daemon = crate::daemon::Daemon::start(
++        "ws://127.0.0.1:1/ws".into(),
++        format!("cycle-update-{}", uuid::Uuid::new_v4()),
++        None,
++        crate::daemon::EnginePolicy::External,
++    );
++    let cache = tempfile::tempdir().unwrap();
++    let result = crate::state::TEST_PACKAGE_CACHE
++        .scope(
++            cache.path().to_path_buf(),
++            crate::registry::TEST_REGISTRY.scope(
++                server.uri(),
++                daemon.update(
++                    Some(&path),
++                    &["harness@latest".into()],
++                    "cycle-update".into(),
++                ),
++            ),
++        )
++        .await;
++    daemon.shutdown().await;
++
++    let error = result.unwrap_err().to_string();
++    assert_eq!(
++        error,
++        "dependency cycle: ade -> harness -> ade (ade -> harness: start_after in \
++         worker-compose.yaml, not required by ade@1.16.0; harness -> ade: required by \
++         harness@1.11.6). To break it, remove harness from ade's start_after in \
++         worker-compose.yaml"
++    );
++    // Settled as failed before the overlay guard could cancel it: a row
++    // cancelled first would stay cancelled.
++    assert!(
++        matches!(
++            update_row_state(&path, "cycle-update", "harness"),
++            UpdateState::Error(status) if status == format!("Update failed: {error}")
++        ),
++        "{:?}",
++        update_row_state(&path, "cycle-update", "harness")
++    );
++}
++
++#[tokio::test]
++#[ignore = "subprocess fixture: reads the process-wide console"]
++async fn a_failed_staged_update_settles_its_row_as_failed_without_the_cause
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2765** (2026-12-15): fix(docs): build a Vercel preview for docs-only pull requests (@arihantcodes)
-- **PR #2762** (2026-12-15): feat(observability): report what the log store evicted in engine::logs::list (@JustYannicc)
-- **PR #2759** (2026-12-14): feat(build): iii build --publish skips a container whose source did not change (@ytallo)
-- **PR #2758** (2026-12-14): feat(sandbox): define the sealed worker start contract (@guibeira)
-- **PR #2757** (2026-12-14): feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (@ytallo)
-- **PR #2755** (2026-12-14): feat(fx): enforce function bounds and payload function references (@guibeira)
+- **PR #2778** (2026-12-17): chore(deps): bump vite to 7.3.8 and semver to 7.8.6 (@guibeira)
+- **PR #2776** (2026-12-17): fix(compose): name the origin of each edge in an update's dependency cycle (@guibeira)
+- **PR #2775** (2026-12-17): fix: a sealed run expands only its operator's configuration references (@guibeira)
+- **PR #2774** (2026-12-17): fix(engine): open a sealed run's own configuration entry and log seal refusals (@guibeira)
+- **PR #2773** (2026-12-17): fix(compose): give a sealed binary package its container key as worker name (@guibeira)
+- **PR #2772** (2026-12-17): fix(fx): refuse a sealed start while a breach is in memory only (@guibeira)
 
 ---
 
@@ -3266,33 +3252,63 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs): build a Vercel preview for docs-only pull requests
+## X. compose): name the origin of each edge in an update's dependency cycle
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/iii-compose/src/daemon.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8da9b57c`: docs): build a Vercel preview for docs-only pull requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e1e4e9b`: compose): name the origin of each edge in an update's dependency cycle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/iii-compose/src/daemon.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pnpm dev:docs                     # website dev server, docs at localhost:3100/docs
-docs/                            Documentation source (MDX), rendered by website/ at /docs
+/// What a staged update's moving rows read: prepared for the engine update,
+/// which writes, restarts and reports them.
+const PREPARED: &str = "Prepared";
+/// Settles the terminal rows one update call opened, however it ends.
+///
+/// It owns rows only once [`UpdateOverlayGuard::begin`] opened them. Until
+/// then it settles nothing, so a call still waiting for the project's
+/// mutation lock cannot touch the rows of another call that runs under the
+/// same operation id.
+pub(crate) struct UpdateOverlayGuard {
+    opened: bool,
+}
+
+/// Who prints the cause of a failed update.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Cause {
+    /// The update's own rows: on the row, or once beside them when shared.
+    Print,
+    /// The caller, on a line of its own; the rows only read as failed.
+    Elsewhere,
+    pub(crate) fn new(project: &Path, operation: &str) -> Self {
+            opened: false,
+        }
+    }
+
+    /// Opens this call's rows, one per worker; from here the guard settles them.
+    fn begin(&mut self, workers: &[String]) {
+        crate::report::update_begin(&self.project, &self.operation, workers);
+        self.opened = true;
+    }
+
+    /// Reports how the update ende
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-pnpm dev:docs                     # docs dev server (Mintlify)
-docs/                            Documentation site (Mintlify/MDX)
+struct UpdateOverlayGuard {
+    fn new(project: &Path, operation: &str) -> Self {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8da9b57c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e1e4e9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

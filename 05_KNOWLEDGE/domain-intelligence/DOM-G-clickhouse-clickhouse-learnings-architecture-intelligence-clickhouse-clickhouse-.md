@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T05:15:47.014Z",
+  "timestamp": "2026-12-17T23:30:39.886Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T05:15:47.014Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:30:39.886Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `5719ab85`  
+> **Source Version**: `63792154`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T05:15:38.476Z  
+> **Timestamp**: 2026-12-17T23:30:27.765Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T05:15:38.469Z  
+> **Harvest Timestamp**: 2026-12-17T23:30:27.758Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51562 stars
+- **Stars / Engagement**: 51580 stars
 
 ---
 
@@ -1577,11 +1577,11 @@ namespace Util
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #140046** (2026-12-12): **Docker test `clickhouse-listen-localhost-without-password` fails with the OpenSSL FIPS image**
-  *Symptoms*: The protected-users case of `clickhouse-listen-localhost-without-password` cannot start its container with the OpenSSL FIPS image. Its `protected-users.xml` contains a fixed password-hash ciphertext encrypted with `AES_128_GCM_SIV`; the FIPS build cannot decrypt this fixture. The entrypoint reports `EVP_DecryptFinal_ex failed` (`OPENSSL_ERROR`) and refuses to start because `user 'default' cannot be checked, see the error above`.  Reproduce in the Docker test environment with its OpenSSL FIPS image:  ```bash bash ci/jobs/scripts/docker_server/tests/clickhouse-listen-localhost-without-password/run.sh "$FIPS_IMAGE" # Expected: the protected-users container starts and the authentication checks pass. # Actual: the protected-users container exits after the decryption exception. ```  The failure was reported in https://github.com/ClickHouse/ClickHouse/pull/138670#issuecomment-7608754781, with the failing private CI job at https://github.com/ClickHouse/clickhouse-private/actions/runs/48676518696/job/149631020411. This review did not run the FIPS image locally. The fixture is byte-identical on the reviewed PR head and its base, `f883eb68ab0b5826dba52e66a14c6f63fe948e19`, so the feature-gate refactor does not introduce it.  The fixture was added by the Docker authentication change below. The related FIPS fix skips only the stateless test `06006_extract_from_config_user_accepts_empty_password_encrypted`; it does not change this Docker fixture.  Caused by: https://github.com/ClickHouse/C
+- **Issue #142763** (2026-12-17): **`Protobuf` schema inference truncates `oneof` field tags to `Int8`**
+  *Symptoms*: ### Describe the unexpected behaviour  With `input_format_protobuf_oneof_presence = 1`, schema inference always stores `oneof` field tags in an `Enum8`. A valid tag of `128` becomes `-128`, and reading a message with the inferred structure raises `DATA_TYPE_INCOMPATIBLE_WITH_PROTOBUF_FIELD`. A tag of `256` becomes `0`, collides with the `omitted` marker, and prevents schema inference with `SYNTAX_ERROR`.  ### How to reproduce  ```sql DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  SELECT * FROM format(ProtobufSingle, '\x80\x08\x01') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 128; } }';  DESCRIBE TABLE format(Protobuf, '') SETTINGS     format_schema_source = 'string',     format_schema_message_name = 'M',     describe_compact_output = 1,     input_format_protobuf_oneof_presence = 1,     format_schema = 'syntax = "proto3"; message M { oneof choice { int32 x = 256; } }'; ```  Run the three queries individually, because the second and third raise exceptions.  Expected: inferred presence indicators preserve the tag numbers, and the second query reads `x = 1` with the `choice` indicato
 
-- **Issue #139911** (2026-12-10): **`DISTINCT ON` with standalone `OFFSET` and `LIMIT AFTER`/`UNTIL` aborts debug builds during AST validation**
-  *Symptoms*: Executing a `DISTINCT ON` query with a standalone `OFFSET` followed by `LIMIT AFTER` or `LIMIT UNTIL` terminates a debug build during AST consistency validation. Release builds reject the combination with a `NOT_IMPLEMENTED` exception, but the parser first creates an AST whose formatted SQL cannot be parsed back.  Reproducer:  ```sql SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1; ```  Expected: the existing `NOT_IMPLEMENTED` exception, `OFFSET is not supported together with LIMIT AFTER/UNTIL`.  Actual on a debug build: the process aborts with `Inconsistent AST formatting` before planning.  The formatting defect can also be observed without executing the unsupported query:  ```sql SELECT formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1'); -- SELECT number FROM numbers(3) LIMIT 1 BY number LIMIT 1,   AFTER 1  SELECT formatQuerySingleLineOrNull(formatQuerySingleLine(     'SELECT DISTINCT ON (number) number FROM numbers(3) OFFSET 1 LIMIT AFTER 1')); -- NULL ```  Replacing `AFTER` with `UNTIL`, adding `ROWS` after the standalone offset, or adding `ORDER BY number` reaches the same malformed AST shape.  The parser's second `LIMIT` slot accepts a range while a query-level offset already exists. `ASTSelectQuery::formatImpl` then prints that offset as the first element of a comma-form `LIMIT` even though there is no limit length, producing an invalid `LIMIT 1, AFTER ...` clause.  Confirmed on the master `
+- **Issue #142426** (2026-12-17): **`quantilesExact*` and `quantilesExactWeighted` return `[0]` instead of `[nan]` on empty `Float32`/`Float64` input**
+  *Symptoms*: ### Describe the bug  On empty `Float32`/`Float64` input, the plural `quantilesExact`, `quantilesExactLow`, `quantilesExactHigh`, and `quantilesExactWeighted` functions return `[0]` instead of `[nan]`, which is inconsistent with the singular `quantileExact`, `quantileExactLow`, `quantileExactHigh`, and `quantileExactWeighted` functions (all of which return `nan`).  ### How to reproduce  Tested with default settings on `v26.11.1.551` and `v26.12.1.2009-testing` (`70745e84f82916c54e1229f60a91988137c0a6b9`):  ```sql SELECT quantileExact(0.5)(toFloat64(number)),        quantilesExact(0.5)(toFloat64(number)),        quantileExactWeighted(0.5)(toFloat64(number), 1),        quantilesExactWeighted(0.5)(toFloat64(number), 1) FROM numbers(0); ```  ### Actual behavior  ```text nan	[0]	nan	[0] ```  ### Expected behavior  ```text nan	[nan]	nan	[nan] ```  ### Root cause  In `src/AggregateFunctions/QuantileExact.h` (lines 189 vs 212 for `QuantileExact`, lines 385 vs 425 for `QuantileExactLow`, lines 459 vs 492 for `QuantileExactHigh`) and `src/AggregateFunctions/AggregateFunctionQuantileExactWeighted.cpp` (lines 167 vs 221), `getImpl` returns `std::numeric_limits<Value>::quiet_NaN()` for empty states (producing `nan` for floats and `0` for integers/decimals), whereas `getManyImpl` assigns `result[i] = Value()` (producing `0.0` for floats instead of `nan`).  ### Origin  Reproduces on both `v26.11.1.551` and current `master` (`70745e84f82916c54e1229f60a91988137c0a6b9`); the exact introducing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1598,254 +1598,375 @@ namespace Util
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c324fc05` (2026-12-14)
-**Commit Message**: Merge pull request #140631 from groeneai/fix-04633-case5-retry-unqueued-break
+### Incident Patch 1: `827590be` (2026-12-17)
+**Commit Message**: Merge pull request #143315 from evillique/fix-trino-dialect-stack-overflow
 
-Fix flaky `04633_async_insert_select_accounting` when a stall lets the `break` limit fire before the block is queued
+Fix stack overflow in the Trino dialect on a deeply nested expression
 
-**File**: `tests/queries/0_stateless/04633_async_insert_select_accounting.sh` (modified, +29/-16)
+**File**: `src/Parsers/Trino/TrinoFunctionMapper.cpp` (modified, +3/-0)
 ```diff
-@@ -225,22 +225,35 @@ ${CLICKHOUSE_CLIENT} -q "DROP TABLE test_04633_quota"
- # 'break'. That is not asserted here, since it depends on machine speed.
- ${CLICKHOUSE_CLIENT} -q "DROP TABLE IF EXISTS test_04633_break"
- ${CLICKHOUSE_CLIENT} -q "CREATE TABLE test_04633_break (n UInt64) ENGINE = MergeTree ORDER BY n"
--BREAK_ID="test_04633_break_$RANDOM"
--${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
--    INSERT INTO test_04633_break SELECT number FROM numbers(3)
--    SETTINGS async_insert = 1, wait_for_async_insert = 1,
--             async_insert_use_adaptive_busy_timeout = 0,
--             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
--             max_execution_time = 1, timeout_overflow_mode = 'break',
--             $PINNED_SETTINGS_SQL
--"
--wait_for_log_rows query_log 1 "
--    SELECT count()
--    FROM system.query_log
--    WHERE event_date >= yesterday() AND event_time >= now() - 600
--      AND current_database = currentDatabase() AND type = 'QueryFinish'
--      AND query_id = '$BREAK_ID'
--"
-+# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
-+# check. Retry such a run; any other unqueued run is asserted below.
-+BREAK_PREFIX="test_04633_break_$RANDOM"
-+for attempt in 1 2 3 4 5; do
-+    BREAK_ID="${BREAK_PREFIX}_${attempt}"
-+    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-+        INSERT INTO test_04633_break SELECT number FROM numbers(3)
-+        SETTINGS async_insert = 1, wait_for_async_insert = 1,
-+                 async_insert_use_adaptive_busy_timeout = 0,
-+                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-+                 max_execution_time = 1, timeout_overflow_mode = 'break',
-+                 $PINNED_SETTINGS_SQL
-+    "
-+    wait_for_log_rows query_log 1 "
-+        SELECT count()
-+        FROM system.query_log
-+        WHERE event_date >= yesterday() AND event_time >= now() - 600
-+          AND current_database = currentDatabase() AND type = 'QueryFinish'
-+          AND query_id = '$BREAK_ID'
-+    "
-+    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
-+        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
-+        FROM system.query_log
-+        WHERE event_date >= yesterday() AND event_time >= now() - 600
-+          AND current_database = currentDatabase() AND type = 'QueryFinish'
-+          AND query_id = '$BREAK_ID'
-+    ")
-+    [ "$BREAK_STARTED_LATE" = 1 ] || break
-+done
- # Lower bound only, so a slow machine can't fail this: breaking out at 1000 ms ends the query
- # around there, while waiting for the flush can't end it before the 2000 ms busy timeout.
- ${CLICKHOUSE_CLIENT} -q "
-```
-
----
-
-### Incident Patch 2: `07d4dbff` (2026-12-14)
-**Commit Message**: Merge pull request #134267 from groeneai/groeneai/fix-keeper-read-pool-reload-phantom-batch
-
-Fix Keeper read workers added by a `parallel_read_threads` reload counting down a finished batch
-
-**File**: `src/Coordination/KeeperReadThreadPool.cpp` (modified, +3/-4)
-```diff
-@@ -60,9 +60,9 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
-         ++running_threads;
-         try
-         {
--            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this]
-+            pool->scheduleOrThrowOnError(attachedJob(ThreadName::KEEPER_READ, [this, start_batch_idx = batch_idx]
-                 {
--                    threadFunction();
-+                    threadFunction(start_batch_idx);
-                 }));
-         }
-         catch (...)
-@@ -110,13 +110,12 @@ void KeeperReadThreadPool::execute(size_t count, const CoordinationSettings & co
-         std::rethrow_exception(std::exchange(first_exception, {}));
- }
+@@ -4,6 +4,7 @@
+ #include <Parsers/ASTFunction.h>
+ #include <Parsers/ASTIdentifier.h>
+ #include <Parsers/ASTLiteral.h>
++#include <Common/checkStackSize.h>
+ #include <Common/Exception.h>
+ #include <Common/StringUtils.h>
+ #include <base/defines.h>
+@@ -1372,6 +1373,8 @@ void applyToFunction(ASTPtr & node, ASTFunction & function)
  
--void KeeperReadThreadPool::threadFunction()
-+void KeeperReadThreadPool::threadFunction(size_t seen_batch_idx)
+ void visit(ASTPtr & node)
  {
-     try
++    checkStackSize();
++
+     if (!node)
+         return;
+ 
+```
+
+**File**: `src/Parsers/Trino/TrinoSyntaxTranslator.cpp` (modified, +6/-0)
+```diff
+@@ -1,5 +1,6 @@
+ #include <Parsers/Trino/TrinoSyntaxTranslator.h>
+ 
++#include <Common/checkStackSize.h>
+ #include <Common/Exception.h>
+ #include <Common/StringUtils.h>
+ #include <base/defines.h>
+@@ -206,6 +207,8 @@ class Translator
+     /// a byte-preserving string function over such an expression.
+     [[nodiscard]] bool isBinaryExpressionAt(size_t idx) const
      {
-         std::unique_lock lock(mutex);
++        checkStackSize();
++
+         while (idx < tokens.size() && tokens[idx].type == TokenType::OpeningRoundBracket)
+             ++idx;
+         if (idx >= tokens.size() || tokens[idx].type != TokenType::BareWord || !isTypeAt(idx + 1, TokenType::OpeningRoundBracket))
+@@ -333,6 +336,9 @@ class Translator
  
--        size_t seen_batch_idx = 0;
-         while (true)
-         {
-             if (running_threads > target_num_threads)
+     void translateRange(size_t begin_idx, size_t end_idx, bool type_context)
+     {
++        /// Every nested construct is translated through a nested range, and nothing else bounds the nesting of the tokens.
++        checkStackSize();
++
+         size_t i = begin_idx;
+         while (i < end_idx)
+             translateOne(i, end_idx, type_context);
 ```
 
-**File**: `src/Coordination/KeeperReadThreadPool.h` (modified, +2/-1)
+**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.reference` (added, +3/-0)
 ```diff
-@@ -49,7 +49,8 @@ class KeeperReadThreadPool
-     std::exception_ptr first_exception;
-     ExecuteRequestsFunction execute_requests;
- 
--    void threadFunction();
-+    /// `seen_batch_idx` is the value of `batch_idx` when the worker was scheduled: the batches up to it are not for this worker.
-+    void threadFunction(size_t seen_batch_idx);
- };
- 
- }
+@@ -0,0 +1,3 @@
++nested cast OK
++operator chain OK
++1
 ```
 
-**File**: `src/Coordination/tests/gtest_keeper_read_thread_pool.cpp` (added, +67/-0)
+**File**: `tests/queries/0_stateless/06299_trino_dialect_deep_expression.sh` (added, +23/-0)
 ```diff
-@@ -0,0 +1,67 @@
-+#include "config.h"
+@@ -0,0 +1,23 @@
++#!/usr/bin/env bash
++# The Trino dialect translates nested constructs recursively and then walks the parsed query recursively.
++# Neither sees the depth limits of the parser, so both must end in an exception and not in a stack overflow.
 +
-+#if USE_NURAFT
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
 +
-+#include <Coordination/CoordinationSettings.h>
-+#include <Coordination/KeeperReadThreadPool.h>
-+#include <Common/CurrentMetrics.h>
++TRINO_URL="${CLICKHOUSE_URL}&enable_trino_dialect=1&dialect=trino"
 +
-+#include <gtest/gtest.h>
-+
-+#include <atomic>
-+#include <chrono>
-+#include <thread>
-+
-+namespace CurrentMetrics
++function check()
 +{
-+    extern const Metric KeeperReadThreadsActive;
++    if ${CLICKHOUSE_CURL} -sS "${TRINO_URL}" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
++    then echo "$1 OK"; else echo "$1 FAIL"; fi
 +}
 +
-+namespace DB::CoordinationSetting
-+{
-+    extern const CoordinationSettingsUInt64 parallel_read_threads;
-+    extern const CoordinationSettingsUInt64 parallel_read_chunk_size;
-+    extern const CoordinationSettingsUInt64 parallel_read_min_batch;
-+}
++# The translator.
++python3 -c "print('SELECT ' + 'CAST(' * 16000 + '1' + ' AS BIGINT)' * 16000)" | check "nested cast"
 +
-+/// Workers added by a reload of `parallel_read_threads` on a batch that runs inline (fewer requests than
-+/// `parallel_read_min_batch`) must wait for the next batch, not take the finished one for a new one.
-+TEST(KeeperReadThreadPool, ThreadsIncreasedOnInlineBatch)
-+{
-+    using namespace std::chrono_literals;
++# The mapping of function names. The parser of `INSERT` does not check the depth of the tree before it.
++python3 -c "print('INSERT INTO FUNCTION null(' + '1+' * 100000 + '1) VALUES (1)')" | check "operator chain"
 +
-+    DB::CoordinationSettings settings;
-+    settings[DB::CoordinationSetting::parallel_read_threads] = 2;
-+    settings[DB::CoordinationSetting::parallel_read_chunk_size] = 1;
-+    settings[DB::CoordinationSetting::parallel_read_min_batch] = 10;
-+
-+    std::atomic<size_t> processed = 0;
-+    auto func = [&](size_t begin, size_t end)
-+    {
-+        if (begin == 0)
-+            std::this_thread::sleep_for(5ms);
-+        processed += end - begin;
-+    };
-+
-+    const auto active_before = CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive);
-+
-+    DB::KeeperReadThreadPool pool;
-+    pool.execute(16, settings, func);
-+    EXPECT_EQ(processed, 16);
-+
-+    settings[DB::CoordinationSetting::parallel_read_threads] = 6;
-+    pool.execute(1, settings, func);
-+    EXPECT_EQ(processed, 17);
-+
-+    /// Let the added workers start.
-+    while (CurrentMetrics::get(CurrentMetrics::KeeperReadThreadsActive) < active_before + 6)
-+        std::this_thread::sleep_for(1ms);
-+    std::this_thread::sleep_for(50ms);
-+
-+    pool.execute(24, settings, func);
-+    EXPECT_EQ(processed, 41);
-+
-+    pool.shutdown();
-+}
-+
-+#endif
++${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
 ```
 
 ---
 
-### Incident Patch 3: `a9198ba7` (2026-12-14)
-**Commit Message**: Merge pull request #140446 from groeneai/fix-02704-backup-bandwidth-clock-slew
+### Incident Patch 2: `166fbd12` (2026-12-17)
+**Commit Message**: Merge pull request #140744 from groeneai/sql-security-definer-url-base
 
-Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwidth` and `02703_max_local_write_bandwidth`
+Resolve the relative sources of a `SQL SECURITY DEFINER` view against the base of the definer
 
-**File**: `tests/queries/0_stateless/02703_max_local_write_bandwidth.sh` (modified, +2/-1)
+**File**: `src/Dictionaries/ClickHouseDictionarySource.cpp` (modified, +11/-16)
 ```diff
-@@ -12,11 +12,12 @@ $CLICKHOUSE_CLIENT -m -q "
+@@ -34,11 +34,6 @@
+ namespace DB
+ {
  
- query_id=$(random_str 10)
- # writes 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
-+# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
- $CLICKHOUSE_CLIENT --query_id "$query_id" -q "insert into data select * from numbers(1e6) settings max_local_write_bandwidth='1M'"
- $CLICKHOUSE_CLIENT -m -q "
-     SYSTEM FLUSH LOGS query_log;
-     SELECT
--        query_duration_ms >= 7e3,
-+        query_duration_ms >= 6e3,
-         ProfileEvents['WriteBufferFromFileDescriptorWriteBytes'] > 8e6,
-         ProfileEvents['QueryLocalWriteThrottlerBytes'] > 8e6
-         /* LocalWriteThrottlerSleepMicroseconds is too unreliable in debug build, but query_duration_ms is enough */
+-namespace Setting
+-{
+-    extern const SettingsMap additional_table_filters;
+-}
+-
+ namespace ErrorCodes
+ {
+     extern const int BAD_ARGUMENTS;
+@@ -260,18 +255,18 @@ ContextMutablePtr ClickHouseDictionarySource::createQueryContext() const
+ 
+         auto query_context = sql_security.getSQLSecurityOverriddenContext(context);
+ 
+-        /// For a view, the changed settings of the incoming context are the ones of its invoker, who must not add
+-        /// filters to the body of the view, so `getSQLSecurityOverriddenContext` drops `additional_table_filters`.
+-        /// Here they are the settings of the dictionary, and its filters are a part of its definition, like
+-        /// the `WHERE` of its source: put them back. A definer who is not allowed to change the setting makes
+-        /// the query fail: clamping the filters away would load the rows that the dictionary excludes.
+-        const auto & filters_of_dictionary = context->getSettingsRef()[Setting::additional_table_filters];
+-        if (filters_of_dictionary.changed)
++        /// `getSQLSecurityOverriddenContext` drops these as settings of an invoker, but here they are the dictionary's own,
++        /// a part of its definition like the `WHERE` of its source. A definer who is not allowed to change one makes the
++        /// query fail: clamping it away would load other rows than the dictionary defines.
++        const auto & settings_of_dictionary = context->getSettingsRef();
++        for (const auto * name : {"additional_table_filters", "url_base", "s3_base"})
+         {
+-            const SettingChange filters{"additional_table_filters", filters_of_dictionary.value};
++            if (!settings_of_dictionary.isChanged(name))
++                continue;
++            const SettingChange change{name, settings_of_dictionary.get(name)};
+             if (configuration.sql_security_type == SQLSecurityType::DEFINER)
+-                query_context->checkSettingsConstraints(filters, SettingSource::QUERY);
+-            query_context->applySettingChange(filters);
++                query_context->checkSettingsConstraints(change, SettingSource::QUERY);
++            query_context->applySettingChange(change);
+         }
+ 
+         query_context->setQueryKind(ClientInfo::QueryKind::INITIAL_QUERY);
+@@ -577,7 +572,7 @@ DEFINER = dict_reader SQL SECURITY DEFINER;
+ 
+ `SQL SECURITY INVOKER` is not supported: the data of a dictionary is loaded once and is shared by all its readers. Use `CREATE OR REPLACE DICTIONARY` to change the clause.
+ 
+-The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exception is `additional_table_filters`: if the definer is not allowed to change this setting, the dictionary fails to load instead of loading the rows that its filters exclude.
++The `SETTINGS` of the dictionary apply on top of the settings of the definer, within the constraints of the definer: a value that the definer is not allowed to set is adjusted to the nearest allowed one, or ignored. The exceptions are `additional_table_filters`, `url_base` and `s3_base`. If the definer is not allowed to change one of them, the dictionary fails to load. Otherwise it would load rows that its filters exclude, or read a source other than the one its definition names.
+ 
+ If the clause is omitted, the result depends on the [`dictionaries_without_credentials_use_sql_security`](/reference/settings/server-settings/settings/access-control#access_control_improvements) setting in the `access_control_improvements` section of the server configuration:
+ 
 ```
 
-**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.reference` (modified, +1/-1)
+**File**: `src/Storages/StorageInMemoryMetadata.cpp` (modified, +3/-0)
 ```diff
-@@ -1 +1 @@
--1	1
-+1	1	1
+@@ -271,6 +271,9 @@ ContextMutablePtr StorageInMemoryMetadata::getSQLSecurityOverriddenContext(Conte
+         changed_settings.removeSetting("parallel_replica_offset");
+     }
+ 
++    /// Relative sources in the body resolve against the base of the definer, not one that the invoker chooses.
++    changed_settings.removeSettings({"url_base", "s3_base"});
++
+     /// Drop the invoker's key even if only the definer's profile activates it.
+     const bool drop_custom_key = context->canUseParallelReplicasCustomKey() || changed_settings.tryGet("parallel_replicas_custom_key");
+ 
 ```
 
-**File**: `tests/queries/0_stateless/02704_max_backup_bandwidth.sh` (modified, +4/-2)
+**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.reference` (added, +13/-0)
 ```diff
-@@ -11,15 +11,17 @@ $CLICKHOUSE_CLIENT -m -q "
- "
+@@ -0,0 +1,13 @@
++--- DEFINER view, read by a user who may only read the view ---
++BENIGN_FILE
++ACCESS_DENIED
++BENIGN_FILE
++--- INVOKER view: the url_base of the user who reads it applies ---
++PROTECTED_FILE
++--- url_base and s3_base in the body of a view ---
++definer	[http://definer.example/]	[s3://definer-bucket/]
++none	[]	[]
++invoker	[http://invoker.example/]	[s3://invoker-bucket/]
++--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---
++d_base	http://dictionary.example/	s3://dictionary-bucket/
++d_base_none	http://dictionary.example/	s3://dictionary-bucket/
+```
+
+**File**: `tests/queries/0_stateless/06156_sql_security_definer_url_base.sh` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++#!/usr/bin/env bash
++# Tags: no-fasttest, no-replicated-database
++# Tag no-fasttest: reads files of user_files through url()
++# Tag no-replicated-database: creates users, grants and SQL SECURITY views
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++# In the body of a SQL SECURITY DEFINER or NONE view, a relative source resolves against the `url_base` and `s3_base`
++# of the definer (the server for NONE), not against the ones set by the user who reads the view.
++
++db="${CLICKHOUSE_DATABASE}"
++u="${CLICKHOUSE_TEST_UNIQUE_NAME}"
++definer="definer_${u}"
++definer2="definer2_${u}"
++reader="reader_${u}"
++dir="${USER_FILES_PATH}/${u}"
++benign_base="file://${dir}/benign/"
++protected_base="file://${dir}/protected/"
++
++cleanup()
++{
++    # A definer cannot be dropped while an object uses it, so the objects are dropped first, with SYNC.
++    ${CLICKHOUSE_CLIENT} --query "
++        DROP DICTIONARY IF EXISTS ${db}.d_base SYNC;
++        DROP DICTIONARY IF EXISTS ${db}.d_base_none SYNC;
++        DROP VIEW IF EXISTS ${db}.v_definer SYNC;
++        DROP VIEW IF EXISTS ${db}.v_invoker SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_definer SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_none SYNC;
++        DROP VIEW IF EXISTS ${db}.v_set_invoker SYNC;
++        DROP USER IF EXISTS ${definer}, ${definer2}, ${reader};
++    "
++    rm -rf "${dir}"
++}
++
++trap cleanup EXIT
++cleanup
++
++mkdir -p "${dir}/benign" "${dir}/protected"
++printf 'BENIGN_FILE\n' > "${dir}/benign/data.tsv"
++printf 'PROTECTED_FILE\n' > "${dir}/protected/data.tsv"
++
++${CLICKHOUSE_CLIENT} --query "
++    CREATE USER ${definer} SETTINGS url_base = '${benign_base}';
++    GRANT CREATE TEMPORARY TABLE ON *.* TO ${definer};
++    GRANT READ ON FILE TO ${definer};
++    CREATE USER ${definer2} SETTINGS url_base = 'http://definer.example/', s3_base = 's3://definer-bucket/';
++    CREATE USER ${reader};
++
++    CREATE VIEW ${db}.v_definer DEFINER = ${definer} SQL SECURITY DEFINER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
++    CREATE VIEW ${db}.v_invoker SQL SECURITY INVOKER AS SELECT value FROM url('data.tsv', 'TSV', 'value String');
++    GRANT SELECT ON ${db}.v_definer TO ${reader};
++"
++
++echo "--- DEFINER view, read by a user who may only read the view ---"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM file('${u}/protected/data.tsv', 'TSV', 'value String')" 2>&1 \
++    | grep -o -m1 "ACCESS_DENIED"
++${CLICKHOUSE_CLIENT} --user "${reader}" --query "SELECT value FROM ${db}.v_definer SETTINGS url_base = '${protected_base}'"
++
++echo "--- INVOKER view: the url_base of the user who reads it applies ---"
++${CLICKHOUSE_CLIENT} --query "SELECT value FROM ${db}.v_invoker SETTINGS url_base = '${protected_base}'"
++
++echo "--- url_base and s3_base in the body of a view ---"
++${CLICKHOUSE_CLIENT} --query "
++    CREATE VIEW ${db}.v_set_definer DEFINER = ${definer2} SQL SECURITY DEFINER
++        AS SELECT 'definer' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++    CREATE VIEW ${db}.v_set_none SQL SECURITY NONE
++        AS SELECT 'none' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++    CREATE VIEW ${db}.v_set_invoker SQL SECURITY INVOKER
++        AS SELECT 'invoker' AS kind, getSetting('url_base') AS u, getSetting('s3_base') AS s;
++"
++for view in v_set_definer v_set_none v_set_invoker
++do
++    ${CLICKHOUSE_CLIENT} --query "
++        SELECT kind, concat('[', u, ']'), concat('[', s, ']') FROM ${db}.${view}
++        SETTINGS url_base = 'http://invoker.example/', s3_base = 's3://invoker-bucket/'"
++done
++
++echo "--- a dictionary keeps the url_base and s3_base of its own SETTINGS ---"
++definition="(k UInt64, u String, s String) PRIMARY KEY k
++    SOURCE(CLICKHOUSE(QUERY 'SELECT toUInt64(1) AS k, getSetting(''url_base'') AS u, getSetting(''s3_base'') AS s'))
++    LAYOUT(DIRECT())
++    SETTINGS(url_base = 'http://dictionary.example/', s3_base = 's3://dictionary-bucket/')"
++${CLICKHOUSE_CLIENT} --query "
++    CREATE DICTIONARY ${db}.d_base ${definition} DEFINER = ${definer2} SQL SECURITY DEFINER;
++    CREATE DICTIONARY ${db}.d_base_none ${definition} SQL SECURITY NONE;
++"
++for dictionary in d_base d_base_none
++do
++    ${CLICKHOUSE_CLIENT} --query "
++        SELECT '${dictionary}', dictGet('${db}.${dictionary}', 'u', toUInt64(1)), dictGet('${db}.${dictionary}', 's', toUInt64(1))"
++done
+```
+
+---
+
+### Incident Patch 3: `a46d0b76` (2026-12-17)
+**Commit Message**: Merge pull request #143287 from evillique/fix-parser-deep-ast-walks
+
+Fix stack overflow in the parser on a deep expression with `ALL`, `SOME` or `COPY`
+
+**File**: `src/Parsers/ASTFunction.cpp` (modified, +1/-1)
+```diff
+@@ -987,7 +987,7 @@ void ASTFunction::formatImplWithoutAlias(WriteBuffer & ostr, const FormatSetting
+                         /// would cause inconsistent formatting when re-parsed, because the parser's fast path
+                         /// creates ASTLiteral (size=1, no parens) while ASTFunction has size>1.
+                         const auto * left_func = arguments->children[0]->as<ASTFunction>();
+-                        bool left_needs_parens = arguments->children[0]->size() > 1
++                        bool left_needs_parens = !arguments->children[0]->children.empty()
+                             && !(left_func && (left_func->name == "array" || left_func->name == "tuple"));
  
- # reading 1e6*8 bytes with 1M bandwith it should take (8-1)/1=7 seconds
-+# The throttler counts them on CLOCK_MONOTONIC_RAW, query_duration_ms on CLOCK_MONOTONIC, which NTP slews (on macOS by up to ~4%).
- $CLICKHOUSE_CLIENT -q "insert into data select * from numbers(1e6)"
+                         if (left_needs_parens)
+```
+
+**File**: `src/Parsers/ExpressionListParsers.cpp` (modified, +3/-0)
+```diff
+@@ -29,6 +29,7 @@
+ #include <Parsers/ParserUnionQueryElement.h>
+ #include <Parsers/parseIntervalKind.h>
+ #include <Common/assert_cast.h>
++#include <Common/checkStackSize.h>
+ #include <Common/StringUtils.h>
  
- query_id=$(random_str 10)
- $CLICKHOUSE_CLIENT --query_id "$query_id" -q "backup table data to Disk('backups', '$CLICKHOUSE_DATABASE/data/backup1') SETTINGS max_backup_bandwidth=1e6" > /dev/null
- $CLICKHOUSE_CLIENT -m -q "
-     SYSTEM FLUSH LOGS query_log;
-     SELECT
--        query_duration_ms >= 7e3,
--        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6
-+        query_duration_ms >= 6e3,
-+        ProfileEvents['ReadBufferFromFileDescriptorReadBytes'] > 8e6,
-+        ProfileEvents['QueryBackupThrottlerBytes'] > 8e6
-     FROM system.query_log
-     WHERE event_date >= yesterday() AND event_time >= now() - 600 AND current_database = '$CLICKHOUSE_DATABASE' AND query_id = '$query_id' AND type != 'QueryStart'
- "
+ #include <Parsers/ParserSelectWithUnionQuery.h>
+@@ -3969,6 +3970,8 @@ Action ParserExpressionImpl::tryParseOperand(Layers & layers, IParser::Pos & pos
+                     {
+                         if (!node)
+                             return;
++                        /// The operand can be as deep as a chain of operators in it.
++                        checkStackSize();
+                         if (auto alias = node->tryGetAlias(); !alias.empty())
+                             used_identifiers.insert(alias);
+                         if (const auto * ident = node->as<ASTIdentifier>())
+```
+
+**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.reference` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++all OK
++some OK
++copy OK
++1
+```
+
+**File**: `tests/queries/0_stateless/06297_deep_expression_in_all_some_and_copy.sh` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++#!/usr/bin/env bash
++# A chain of operators parses into a tree as deep as the chain, and the parser's recursion limit does not see that depth.
++# The walks that the parser itself does over such a tree run before any depth limit, so they must not overflow the stack.
++
++CUR_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
++# shellcheck source=../shell_config.sh
++. "$CUR_DIR"/../shell_config.sh
++
++function check()
++{
++    if ${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}&max_query_size=10000000" --data-binary @- | grep -q -E 'TOO_DEEP_RECURSION|TOO_DEEP_AST'
++    then echo "$1 OK"; else echo "$1 FAIL"; fi
++}
++
++# The search for a free lambda argument name in the left operand of a comparison with `ALL` or `SOME` over an array.
++python3 -c "print('SELECT ' + '1+' * 300000 + '1 < ALL([1])')" | check "all"
++python3 -c "print('SELECT ' + '1+' * 300000 + '1 > SOME([1])')" | check "some"
++
++# The parser of `COPY` formats the inner query before the depth of the tree is checked.
++python3 -c "print('COPY (SELECT (1, 2)' + '.1' * 300000 + ') TO STDOUT')" | check "copy"
++
++${CLICKHOUSE_CURL} -sS "${CLICKHOUSE_URL}" -d "SELECT 1"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #141193** (2026-12-14): Backport #139739 to 26.11: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141192** (2026-12-14): Backport #139739 to 26.10: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141190** (2026-12-14): Backport #139739 to 26.8: Reserve the UUID of a temporary table before building its storage (@robot-ch-test-poll4)
-- **PR #141166** (2026-12-14): Backport #127255 to 26.9: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
-- **PR #141165** (2026-12-14): Backport #127255 to 26.8: Fix(Aggregate): Reject oversized groupArrayInsertAt states (@robot-clickhouse)
-- **PR #141155** (2026-12-14): Backport #140866 to 26.11: Refuse a user name with a colon in HTTP Basic external authentication (@robot-clickhouse-ci-2)
+- **PR #143415** (closed): Cherry pick #140334 to 26.9: Report the total rows and bytes of a read of a `DeltaLake` table up front (@robot-ch-test-poll)
+- **PR #143396** (2026-12-17): Backport #142800 to 26.11: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143393** (closed): Backport #142800 to 26.9: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143392** (2026-12-17): Backport #142800 to 26.8: Mask the password of `Remote` tables over a database with a dot in its name (@robot-clickhouse-ci-2)
+- **PR #143385** (2026-12-17): Backport #134915 to 26.12: Avoid exponential work when merging access rights trees (@robot-clickhouse)
+- **PR #143384** (2026-12-17): Backport #134915 to 26.11: Avoid exponential work when merging access rights trees (@robot-clickhouse)
 
 ---
 
@@ -1865,69 +1986,33 @@ Leave a margin for clock slew in the duration checks of `02704_max_backup_bandwi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in 04633_async_insert_select_accounting.sh
+## X. Empirical Invariant Guard in TrinoFunctionMapper.cpp
 
 **RULE**:
-When implementing operations in `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/Parsers/Trino/TrinoFunctionMapper.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c324fc05`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `827590be`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/queries/0_stateless/04633_async_insert_select_accounting.sh`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Parsers/Trino/TrinoFunctionMapper.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# A slow start can let the limit cut the query short before its block is queued, leaving no wait to
-# check. Retry such a run; any other unqueued run is asserted below.
-BREAK_PREFIX="test_04633_break_$RANDOM"
-for attempt in 1 2 3 4 5; do
-    BREAK_ID="${BREAK_PREFIX}_${attempt}"
-    ${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-        INSERT INTO test_04633_break SELECT number FROM numbers(3)
-        SETTINGS async_insert = 1, wait_for_async_insert = 1,
-                 async_insert_use_adaptive_busy_timeout = 0,
-                 async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-                 max_execution_time = 1, timeout_overflow_mode = 'break',
-                 $PINNED_SETTINGS_SQL
-    "
-    wait_for_log_rows query_log 1 "
-        SELECT count()
-        FROM system.query_log
-        WHERE event_date >= yesterday() AND event_time >= now() - 600
-          AND current_database = currentDatabase() AND type = 'QueryFinish'
-          AND query_id = '$BREAK_ID'
-    "
-    BREAK_STARTED_LATE=$(${CLICKHOUSE_CLIENT} -q "
-        SELECT ProfileEvents['AsyncInsertQuery'] = 0 AND ProfileEvents['OverflowBreak'] > 0
-        FROM system.query_log
-        W
+#include <Common/checkStackSize.h>
+    checkStackSize();
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-BREAK_ID="test_04633_break_$RANDOM"
-${CLICKHOUSE_CLIENT} --query_id="$BREAK_ID" -q "
-    INSERT INTO test_04633_break SELECT number FROM numbers(3)
-    SETTINGS async_insert = 1, wait_for_async_insert = 1,
-             async_insert_use_adaptive_busy_timeout = 0,
-             async_insert_busy_timeout_min_ms = 2000, async_insert_busy_timeout_max_ms = 2000,
-             max_execution_time = 1, timeout_overflow_mode = 'break',
-             $PINNED_SETTINGS_SQL
-"
-wait_for_log_rows query_log 1 "
-    SELECT count()
-    FROM system.query_log
-    WHERE event_date >= yesterday() AND event_time >= now() - 600
-      AND current_database = currentDatabase() AND type = 'QueryFinish'
-      AND query_id = '$BREAK_ID'
-"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c324fc05` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `827590be` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

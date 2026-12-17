@@ -19910,3 +19910,6 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `d036a892` | Multi-dimensional audit evidence | 2026-12-17T23:15:48.545Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `084bb611` | Multi-dimensional audit evidence | 2026-12-17T23:15:54.693Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5d4b1dc8` | Multi-dimensional audit evidence | 2026-12-17T23:15:56.038Z |
+| `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-17T23:30:13.054Z |
+| `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `3e1e4e9b` | Multi-dimensional audit evidence | 2026-12-17T23:30:16.205Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `63792154` | Multi-dimensional audit evidence | 2026-12-17T23:30:29.932Z |

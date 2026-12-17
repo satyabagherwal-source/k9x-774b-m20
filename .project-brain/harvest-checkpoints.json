@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T23:15:56.126Z",
+  "last_updated": "2026-12-17T23:30:29.945Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
-      "verified_at": "2026-12-16T06:49:52.726Z",
+      "content_hash": "4b7b7a44e8038c616a95008d79e1b867022c6ffc97038ad53956bab1c1f6a14f",
+      "verified_at": "2026-12-17T23:30:16.217Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T06:49:52.726Z"
+      "last_updated": "2026-12-17T23:30:16.217Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -9231,14 +9231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clickhouse-clickhouse",
-      "content_hash": "ab26343cd07256d6dbf2b7a35aae6c72ead0a0c64d5aa164bae9ce8899e41dd8",
-      "verified_at": "2026-12-16T18:14:19.389Z",
+      "content_hash": "c8fd48f39623d65076480c7a9ea0938430d202ceb8c694f72846bf93bdd71063",
+      "verified_at": "2026-12-17T23:30:29.944Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T18:14:19.389Z"
+      "last_updated": "2026-12-17T23:30:29.944Z"
     },
     "dockview/dockview": {
       "repository": "dockview/dockview",
@@ -20331,14 +20331,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
-      "verified_at": "2026-12-09T17:30:05.762Z",
+      "content_hash": "68d7e36dfd4434ac1ce14feb447a84cc991477e6f6fa923e37b70a760f62175c",
+      "verified_at": "2026-12-17T23:30:13.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:30:05.762Z"
+      "last_updated": "2026-12-17T23:30:13.076Z"
     },
     "KRAFTON/Raon-1-mini": {
       "repository": "KRAFTON/Raon-1-mini",

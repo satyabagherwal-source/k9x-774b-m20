@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T23:16:03.465Z",
+  "last_updated": "2026-12-17T23:30:41.033Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37521,
+  "total_items": 37526,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112670,10 +112670,10 @@
       "relative_path": "08_VERIFICATION/clickhouse-clickhouse-verification-protocol-empirical-defect-shield-for-clickhou.md",
       "title": "Verification Protocol: Empirical Defect Shield for ClickHouse/ClickHouse",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "88ac4462",
-      "content_hash": "b803a15fc0916cdcd99ca6812c4b0e7c4f30cc0cda12c06b24d5c4af29d19ef6",
+      "source_version": "63792154",
+      "content_hash": "a0a346c49f879f8d3a518d025821cc1f225486f50e6b41bb17505298df05ea7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T10:36:05.578Z"
+      "persisted_at": "2026-12-17T23:30:31.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-apple-lensvlm-9b-learnings-core-invariants",
@@ -249695,8 +249695,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "8da9b57c",
-      "content_hash": "cfc1f32aa73eeae03994ad0920304abb316bd85a0cb801d32a0c302bef9bb9a8",
+      "source_version": "3e1e4e9b",
+      "content_hash": "4b7b7a44e8038c616a95008d79e1b867022c6ffc97038ad53956bab1c1f6a14f",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -249789,6 +249789,11 @@
           "number": 14329,
           "title": "build a Vercel preview for docs-only pull requests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14693,
+          "title": "name the origin of each edge in an update's dependency cycle",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249796,7 +249801,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T06:49:52.281Z",
+      "verified_at": "2026-12-17T23:30:15.662Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249838,10 +249843,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "f0c1cd3b",
-      "content_hash": "d38609c36fd878bdb275f9cfda8bc63acac6220bf08ca6692c844d11e192317f",
+      "source_version": "3e1e4e9b",
+      "content_hash": "01e334a50873d24c6e65d66be0a405b2833707a2d01fbcb391a469adc6ead2d9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:14:59.328Z"
+      "persisted_at": "2026-12-17T23:30:17.196Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -249862,10 +249867,10 @@
       "relative_path": "08_VERIFICATION/iii-hq-iii-verification-protocol-empirical-defect-shield-for-iii-hq-iii.md",
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "8da9b57c",
-      "content_hash": "a0a24ab0371e3cd282d2903eabcc4ac573ee6f4dfb55a553e0df78ca9afbc691",
+      "source_version": "3e1e4e9b",
+      "content_hash": "21a5df9eca8dde272ed1e4ee0cfcf2cd468f100c6177933e7c768a1fba310db5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:49:54.548Z"
+      "persisted_at": "2026-12-17T23:30:18.072Z"
     },
     "learn-github-meshery-meshery": {
       "learning_id": "learn-github-meshery-meshery",
@@ -250130,9 +250135,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "a2ce62adb8a8252cd37b22478eb57421a4ee5610cf322bf445e7ce0d5b483c31",
+      "content_hash": "78ba3f33b7652fb3f629fcd5590d234f6a01d80bd78d4d05304e8d1ce6f19063",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T19:15:12.215Z"
+      "persisted_at": "2026-12-17T23:30:36.086Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -250154,9 +250159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "db722e08b8a7abb4c9ed43c3761f0adf44b9c28204bf00c06ea25c3d38a5dc83",
+      "content_hash": "9423ce7329a8270fc1eb936ff6e2fb3e52c2191c41a558d99003a80f4bafd96a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T06:50:04.013Z"
+      "persisted_at": "2026-12-17T23:30:36.938Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-lear",
@@ -252121,8 +252126,8 @@
       "slug": "clickhouse-clickhouse",
       "platform": "github",
       "source_url": "https://github.com/ClickHouse/ClickHouse",
-      "source_version": "d6555ae3",
-      "content_hash": "ab26343cd07256d6dbf2b7a35aae6c72ead0a0c64d5aa164bae9ce8899e41dd8",
+      "source_version": "63792154",
+      "content_hash": "c8fd48f39623d65076480c7a9ea0938430d202ceb8c694f72846bf93bdd71063",
       "dossier_path": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
       "promoted_rules": [
@@ -252260,6 +252265,11 @@
           "number": 14463,
           "title": "Empirical Invariant Guard in RabbitMQPublisherPool.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14694,
+          "title": "Empirical Invariant Guard in TrinoFunctionMapper.cpp",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252267,7 +252277,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T18:14:19.040Z",
+      "verified_at": "2026-12-17T23:30:29.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252373,9 +252383,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clickhouse-clickhouse-learnings",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6915c571f13a591d3a0656b893a1e5e45b96be60ffaf48353c1b2960e3b4bdc",
+      "content_hash": "fb0b929a3046df9078dd09fe6a596b7936ca6a51bd07a750db527dee655fc46d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T05:15:47.979Z"
+      "persisted_at": "2026-12-17T23:30:41.033Z"
     },
     "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf",
@@ -351141,10 +351151,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clickhouse-clickhouse-architecture-intelligence-clickhouse-clickhouse-core-invar.md",
       "title": "Architecture Intelligence: ClickHouse/ClickHouse Core Invariants",
       "repository": "ClickHouse/ClickHouse",
-      "source_version": "d6555ae3",
-      "content_hash": "8e26427bd66bbec86bb76ae7796728ba89ca2e4a05d7106610285cde3b006dca",
+      "source_version": "63792154",
+      "content_hash": "05f8b3c9e6fd010522aaf4c219c612da6f12d1a5cff7cd6339a4888d9b82855e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T18:14:20.059Z"
+      "persisted_at": "2026-12-17T23:30:30.866Z"
     },
     "candidate_directive-core-report-missing-split-zip-parts-clearly": {
       "item_id": "candidate_directive-core-report-missing-split-zip-parts-clearly",
@@ -368718,7 +368728,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "d10835f299aba04d5b28be14e325dcc838fe7bcc280e69efe0e8ab4d82d29564",
+      "content_hash": "68d7e36dfd4434ac1ce14feb447a84cc991477e6f6fa923e37b70a760f62175c",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md",
       "promoted_rules": [],
@@ -368727,7 +368737,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:30:05.392Z",
+      "verified_at": "2026-12-17T23:30:12.465Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -368744,9 +368754,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-Labs-Image-30B-A3B Core Invariants",
       "repository": "nvidia/Nemotron-Labs-Image-30B-A3B",
       "source_version": "hf-nvidia-nemotron-labs-image-30b-a3b",
-      "content_hash": "2ac93863d9b29792e44634bb8ec4ccad0395fcf6541e8a5baac6fd2f05d045e9",
+      "content_hash": "2a3542e9ad6b846f0381fbbd2e0e49998c44a972cb5110522f12b1bfd7448303",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:30:06.069Z"
+      "persisted_at": "2026-12-17T23:30:13.527Z"
     },
     "learn-huggingface-krafton-raon-1-mini": {
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
@@ -368873,9 +368883,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-labs-image-30b-a3b-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-labs-image-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "c78d0c4d125040f455a59ae2ea3970ffb087968a2b759d34a8dc7186c215cf10",
+      "content_hash": "f7bdd96f6b24be850a69baaf6ebdf404fa7243460287595bdec96946ee4f278b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:30:19.926Z"
+      "persisted_at": "2026-12-17T23:30:37.844Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-krafton-raon-1-mini-learnings-core-invariants",
@@ -442348,9 +442358,9 @@
       "title": "Architecture Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "repository": "clickhouse-clickhouse-learnings",
       "source_version": "HEAD",
-      "content_hash": "434c088419976a3538ad3f6862c23a93721e1475c412cca8404f9e00a7a82def",
+      "content_hash": "4f59bade9ee0aad6c394424bd4647b0499b2bc8be9eca46dd18c0a1f37eb311c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T05:15:47.618Z"
+      "persisted_at": "2026-12-17T23:30:40.597Z"
     },
     "rule-12486": {
       "learning_id": "rule-12486",
@@ -475460,10 +475470,10 @@
       "relative_path": "12_DECISIONS/ADR-iii-hq-iii-adr-subsystem-boundary-modular-decoupling-in-iii-hq-iii.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq/iii",
       "repository": "iii-hq/iii",
-      "source_version": "8da9b57c",
-      "content_hash": "0460a79347e653a01c0252804ca6e2fb699056d57ff69951612b3f3d51b2a069",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-16T06:49:54.179Z"
+      "source_version": "3e1e4e9b",
+      "content_hash": "6078c5313b1b2c393b93b09027191e44412bb5f6305c3993a6c731efbc640720",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:30:17.703Z"
     },
     "rule-13362": {
       "learning_id": "rule-13362",
@@ -475563,9 +475573,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in iii-hq-iii-learnings",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5d098912309f8eaa9797086711d4ec676f44fe56d899081051dcf5625c65fa0",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-16T06:50:03.734Z"
+      "content_hash": "e2d49befcd0021ae4e1742c9c2fb6a3eecb47209167b76e3de1b804c197ddeb2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:30:36.515Z"
     },
     "rule-13365": {
       "learning_id": "rule-13365",
@@ -525994,6 +526004,70 @@
       "content_hash": "922d108f5668f516d530b7832b83275cd34761e117c2e45978ae5edf099e7409",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T23:15:56.464Z"
+    },
+    "rule-14693": {
+      "learning_id": "rule-14693",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14693,
+      "title": "name the origin of each edge in an update's dependency cycle",
+      "source_url": "https://github.com/iii-hq/iii",
+      "source_version": "3e1e4e9b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T23:30:15.662Z"
+    },
+    "candidate_directive-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle": {
+      "item_id": "candidate_directive-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZK0B-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle.md",
+      "title": "name the origin of each edge in an update's dependency cycle",
+      "repository": "iii-hq/iii",
+      "source_version": "3e1e4e9b",
+      "content_hash": "53db6aa3f3ba7f3a2b75b49869f43ca5c1d226df79131daa8aa7fcce1ebe51a2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:30:16.717Z"
+    },
+    "rule-14694": {
+      "learning_id": "rule-14694",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14694,
+      "title": "Empirical Invariant Guard in TrinoFunctionMapper.cpp",
+      "source_url": "https://github.com/ClickHouse/ClickHouse",
+      "source_version": "63792154",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T23:30:29.404Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-trinofunctionmapper-cpp": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-trinofunctionmapper-cpp",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-021O-empirical-invariant-guard-in-trinofunctionmapper-cpp.md",
+      "title": "Empirical Invariant Guard in TrinoFunctionMapper.cpp",
+      "repository": "clickhouse-clickhouse-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e04607c71a1983331f03285d74e5100b5e0a1f6ad4381fa78c2e6b9a056f8e47",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-17T23:30:40.093Z"
+    },
+    "candidate_directive-compose-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle": {
+      "item_id": "candidate_directive-compose-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZYLV-compose-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle.md",
+      "title": "compose): name the origin of each edge in an update's dependency cycle",
+      "repository": "iii-hq-iii-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5a74c14ee5db518b3a3aa9fbe5c6b951fdabb2983b74173b4f7acd8019bb6346",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T23:30:35.637Z"
     }
   },
   "ai-builder-brain": {

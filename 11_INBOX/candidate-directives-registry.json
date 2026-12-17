@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T23:16:02.930Z",
+  "last_updated": "2026-12-17T23:30:40.093Z",
   "directives": [
     {
       "id": "CD-001",
@@ -162134,6 +162134,48 @@
       "source_repo": "duckdb-duckdb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BE177A-use-after-free-when-a-checkpoint-task-fa.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-ZK0B",
+      "directive_title": "name the origin of each edge in an update's dependency cycle",
+      "source_repo": "iii-hq/iii",
+      "source_commit": "3e1e4e9b",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZK0B-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-021O",
+      "directive_title": "Empirical Invariant Guard in TrinoFunctionMapper.cpp",
+      "source_repo": "clickhouse-clickhouse-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-021O-empirical-invariant-guard-in-trinofunctionmapper-cpp.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-ZYLV",
+      "directive_title": "compose): name the origin of each edge in an update's dependency cycle",
+      "source_repo": "iii-hq-iii-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZYLV-compose-name-the-origin-of-each-edge-in-an-update-s-dependency-cycle.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-A3594D",
+      "directive_title": "Empirical Invariant Guard in TrinoFunctionMapper.cpp",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clickhouse-clickhouse",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A3594D-empirical-invariant-guard-in-trinofuncti.md",
       "staged_date": "2026-12-17"
     }
   ]

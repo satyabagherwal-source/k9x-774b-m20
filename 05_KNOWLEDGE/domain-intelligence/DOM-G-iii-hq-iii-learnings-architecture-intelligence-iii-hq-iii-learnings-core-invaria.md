@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T19:15:11.676Z",
+  "timestamp": "2026-12-17T23:30:35.401Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-iii-hq-iii-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [iii-hq-iii-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T19:15:11.676Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:30:35.401Z`  
 > **Learning ID**: `LEARN-EVO-iii-hq-iii-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from iii-hq-iii-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source**: github ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
-> **Source Version**: `f0c1cd3b`  
+> **Source Version**: `3e1e4e9b`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T19:14:56.733Z  
+> **Timestamp**: 2026-12-17T23:30:14.028Z  
 > **Learning ID**: `learn-github-iii-hq-iii`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/iii-hq-iii-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/iii-hq/iii](https://github.com/iii-hq/iii))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T19:14:56.561Z  
+> **Harvest Timestamp**: 2026-12-17T23:30:14.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Effortlessly compose, extend, observe, discover, and react to every service in real-time for the first time ever.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 19003 stars
+- **Stars / Engagement**: 19007 stars
 
 ---
 
@@ -2450,538 +2450,792 @@ pub(crate) async fn run(operation: Arc<Operation>, accepted: Accepted) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24028690` (2026-12-14)
-**Commit Message**: feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (#2757)
+### Incident Patch 1: `3e1e4e9b` (2026-12-17)
+**Commit Message**: fix(compose): name the origin of each edge in an update's dependency cycle (#2776)
 
-**File**: `AGENTS.md` (modified, +2/-1)
-```diff
-@@ -38,7 +38,8 @@ iii cloud login                   # sign in to iii cloud (device code; in CI set
- iii cloud whoami [--json]         # who is signed in and their teams; with III_TOKEN, what the key is for
- iii cloud logout                  # forget the saved session (~/.iii/cloud.toml)
- iii build [-f <compose>] [--publish]
--                                  # pack path:// containers as bundles; --publish: private registry workers
-+                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
-+                                  # --publish: private registry workers
-                                   # + .iii/cloud/worker-compose.yaml and .lock
- iii cloud deploy [--env <name>] [--dir <path> | --commit <sha>] [--wait [--timeout <dur>]] [--confirm] [--json]
-                                   # sends the folder's code (uploads.create; .gitignore/.iiicloudignore, 100 MB,
-```
+Co-authored-by: iii harness (claude-code/claude-opus-5-5) <[REDACTED_EMAIL]>
 
-**File**: `crates/iii-compose/src/lockfile.rs` (modified, +66/-4)
+**File**: `crates/iii-compose/src/daemon.rs` (modified, +493/-24)
 ```diff
-@@ -107,6 +107,11 @@ impl PreparedLock {
-     pub fn write_if_changed(&self) -> Result<()> {
-         validate(&self.path, &self.lock)?;
-         self.check_platforms()?;
-+        self.write_text()
-+    }
-+
-+    /// Writes the lock when it changed, without the checks of [`Self::write_if_changed`].
-+    fn write_text(&self) -> Result<()> {
-         if !self.changed {
-             return Ok(());
-         }
-@@ -292,13 +297,15 @@ pub async fn prepare(
- /// Writes the lock beside `compose`, taking each container of `published` as already resolved
- /// (a private package the registry resolved for a publish key, which compose's own resolve, a
- /// bearer-token client, cannot do) and resolving every other `package://` container as `up`
--/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`.
-+/// does. `iii build --publish` uses it for `.iii/cloud/worker-compose.lock`. That lock is installed
-+/// by iii cloud, not here, so a binary needs no build for this host.
- pub async fn lock_published(
-     compose: &mut ComposeFile,
-     published: BTreeMap<String, ResolvedPackage>,
- ) -> Result<()> {
-     let prepared = prepare_metadata_with_selections(
-         compose,
-+        false,
-         &BTreeSet::new(),
-         &BTreeMap::new(),
-         |key, reference, range, platform| {
-@@ -319,7 +326,7 @@ pub async fn lock_published(
-         },
-     )
-     .await?;
--    prepared.write_if_changed()
-+    prepared.write_text()
+@@ -101,6 +101,9 @@ pub(crate) async fn finish_updated_workers(
  }
  
- /// Uses only the exact resolution in an existing lock.
-@@ -456,6 +463,7 @@ pub(crate) async fn prepare_metadata_with_versions(
- ) -> Result<PreparedLock> {
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         force,
-         selected_versions,
-         |key, reference, range, platform| async move {
-@@ -483,6 +491,7 @@ pub(crate) async fn prepare_metadata_reusing_selections(
-     force.extend(selected_versions.keys().cloned());
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         &force,
-         selected_versions,
-         |key, reference, range, platform| {
-@@ -541,6 +550,7 @@ pub(crate) async fn prepare_metadata_with_plan(
-     force.extend(versions.keys().cloned());
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         &force,
-         versions,
-         |key, reference, range, platform| {
-@@ -613,6 +623,7 @@ where
- {
-     prepare_metadata_with_selections(
-         compose,
-+        true,
-         force,
-         versions,
-         |key, reference, range, platform| {
-@@ -625,6 +636,7 @@ where
+ const UP_TO_DATE: &str = "Everything already up to date.";
++/// What a staged update's moving rows read: prepared for the engine update,
++/// which writes, restarts and reports them.
++const PREPARED: &str = "Prepared";
  
- async fn prepare_metadata_with_selections<F, Fut>(
-     compose: &mut ComposeFile,
-+    check_host: bool,
-     force: &BTreeSet<String>,
-     selected_versions: &BTreeMap<String, String>,
-     resolve: F,
-@@ -711,8 +723,11 @@ where
-         graphs,
-     };
-     validate(&path, &lock)?;
--    for (key, entry) in &lock.containers {
--        crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
-+    // A lock written for iii cloud (`lock_published`) is not installed here: iii cloud checks its builds.
-+    if check_host {
-+        for (key, entry) in &lock.containers {
-+            crate::registry::check_package_platform(key, &entry.resolved, entry.platform())?;
+ /// Reports requested workers that an update leaves unchanged, on the terminal
+ /// and to operation subscribers, so every exit of an update ends each worker
+@@ -114,24 +117,76 @@ async fn report_unchanged(path: &Path, operation_id: &str, workers: &[String], d
+     }
+ }
+ 
+-struct UpdateOverlayGuard {
++/// Settles the terminal rows one update call opened, however it ends.
++///
++/// It owns rows only once [`UpdateOverlayGuard::begin`] opened them. Until
++/// then it settles nothing, so a call still waiting for the project's
++/// mutation lock cannot touch the rows of another call that runs under the
++/// same operation id.
++pub(crate) struct UpdateOverlayGuard {
+     project: PathBuf,
+     operation: String,
++    opened: bool,
++}
++
++/// Who prints the cause of a failed update.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum Cause {
++    /// The update's own rows: on the row, or once beside them when shared.
++    Print,
++    /// The caller, on a line of its own; the rows only read as failed.
++    Elsewhere,
+ }
+ 
+ impl UpdateOverlayGuard {
+-    fn new(project: &Path, operation: &str) -> Self {
++    pub(crate) fn new(project: &Path, operation: &str) -> Self {
+         Self {
+             project: project
+                 .canonicalize()
+                 .unwrap_or_else(|_| project.to_path_buf()),
+             operation: operation.to_string(),
++            opened: false,
 +        }
-     }
-     attach_entries(&lock, compose);
-     let changed = previous.as_ref() != Some(&lock);
-@@ -1633,6 +1648,22 @@ mod tests {
-         assert_eq!(error.code(), "INVALID_COMPOSE_LOCK");
-     }
- 
-+    #[test]
-+    fn comment_lines_after_the_lock_are_not_fields() {
-+        // `iii build --publish` records its source hashes this way: the readers refuse an
-+        // unknown key, and none of them sees a comment.
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("worker-compose.lock");
-+        let yaml = serde_yaml::to_string(&lock()).unwrap();
-+        std::fs::write(
-+            &path,
-+            format!("{yaml}# source-hash: state {}\n", "a".repeat(64)),
-+        )
-+        .unwrap();
-+
-+        assert_eq!(load(&path).unwrap().unwrap(), lock());
 +    }
 +
-     #[test]
-     fn atomic_write_leaves_a_parseable_lock() {
-         let dir = tempfile::tempdir().unwrap();
-@@ -2329,4 +2360,35 @@ mod tests {
-         // `up --frozen` and `iii cloud deploy` read it back as the declaration's own lock.
-         assert!(frozen_lock(&compose).is_ok());
-     }
-+
-+    /// The lock iii cloud deploys is not installed here: a binary with no build for this host
-+    /// (only the cloud's) is locked all the same.
-+    #[tokio::test]
-+    async fn a_published_binary_needs_no_build_for_this_host() {
-+        let dir = tempfile::tempdir().unwrap();
-+        let path = dir.path().join("worker-compose.yaml");
-+        let mut compose = ComposeFile::parse(
-+            "containers:\n  calc:\n    worker: package://@acme/calc\n    version: 0.4.2\n",
-+            &path,
-+        )
-+        .unwrap();
-+        let mut package = placed_package("binary");
-+        package.name = "@acme/calc".to_string(
-```
-
-**File**: `docs/next/cli-reference/index.mdx` (modified, +5/-4)
-```diff
-@@ -26,7 +26,7 @@ iii [OPTIONS] [COMMAND]
- 
- | Command | Description |
- | ------- | ----------- |
--| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
- | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
-@@ -39,9 +39,9 @@ iii [OPTIONS] [COMMAND]
- 
- ### `iii build`
- 
--Build the `path://` containers of a compose file as bundles, and publish them
-+Build the `path://` containers of a compose file as bundles or binaries, and publish them
- 
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
- 
- `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
- 
-@@ -52,10 +52,11 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
- | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
- | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
-+| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
- 
- ### `iii call`
- 
-```
-
-**File**: `docs/next/cli-reference/index.mdx.skill.md` (modified, +5/-4)
-```diff
-@@ -24,7 +24,7 @@ iii [OPTIONS] [COMMAND]
- 
- | Command | Description |
- | ------- | ----------- |
--| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles, and publish them |
-+| [`build`](#iii-build) | Build the `path://` containers of a compose file as bundles or binaries, and publish them |
- | [`call`](#iii-call) | Call a function on a running iii engine |
- | [`cloud`](#iii-cloud) | iii cloud: sign in, deploy and roll back (`iii cloud login \| logout \| whoami \| deploy \| rollback`) |
- | [`compose`](#iii-compose) | Serve worker-compose projects or prepare their registry packages |
-@@ -37,9 +37,9 @@ iii [OPTIONS] [COMMAND]
- 
- ### `iii build`
- 
--Build the `path://` containers of a compose file as bundles, and publish them
-+Build the `path://` containers of a compose file as bundles or binaries, and publish them
- 
--Each container's `scripts.build` runs on this machine, then its directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
-+Each container's `scripts.build` runs on this machine. A Node or Python container's directory is packed (without `node_modules/`, `.venv/`, `__pycache__/`, `.git/` and `.iii/`) into `.iii/build/<container>.tar.gz`; a Rust or Go container is compiled for each `--target` into `.iii/build/<container>-<target>.tar.gz`. With `--publish` they are published as the team's private workers, signed in with iii cloud, and `.iii/cloud/` gets the compose file and lock `iii cloud deploy` sends.
- 
- `--publish` signs in with the credential `iii cloud` uses: `III_TOKEN` (an API key with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key, else the `iii cloud login` session. A registry publish key still works: `REGISTRY_API_KEY`, when set, comes first, and `~/.iii/registry-api-key` last, or in place of an iii cloud that can't publish workers on its server yet.
- 
-@@ -50,10 +50,11 @@ iii build [OPTIONS]
- | Option | Description |
- | ------ | ----------- |
- | `-f, --file <COMPOSE>` | The compose file. Default: `worker-compose.yaml` |
--| `--publish` | Publish each bundle as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
-+| `--publish` | Publish each bundle and binary as one of the team's private workers, signed in with iii cloud, and write the compose file and lock iii cloud deploys to `.iii/cloud/` |
- | `--cloud-url <URL>` | The iii cloud to use [default: https://cloud.iii.dev] [env: III_CLOUD_URL] |
- | `--team <SLUG\|ID>` | With `--publish` and the `iii cloud login` session: the team whose private workers to publish, by slug or id. Default: your only team |
- | `--env <NAME>` | With `--publish` in GitHub Actions: the environment whose GitHub Actions key signs in, when several environments trust the branch |
-+| `--target <TRIPLE>` | A target to build Rust and Go containers for, `x86_64-unknown-linux-gnu` (what iii cloud runs) by default; repeat it for several. Bundles ignore it |
- 
- ### `iii call`
- 
-```
-
-**File**: `docs/next/using-iii/cli.mdx` (modified, +2/-2)
-```diff
-@@ -22,7 +22,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
- | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
- | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
- | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
--| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
-+| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
- | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
- | `iii update`                                | Update iii.                                                                                         |
- 
-@@ -43,7 +43,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
-```
-
-**File**: `docs/next/using-iii/cli.mdx.skill.md` (modified, +2/-2)
-```diff
-@@ -20,7 +20,7 @@ The generated [CLI reference](../cli-reference/index) publishes the same surface
- | `iii call` (aliases `iii trigger`, `iii t`) | Call a registered function on a running engine.                                                     |
- | `iii project`                               | Scaffold projects and generate Docker assets.                                                       |
- | `iii registry`                              | Sign in to a worker registry, so Compose can install private workers.                               |
--| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles.                    |
-+| `iii build`                                 | Build and publish the `path://` containers of a compose file as private bundles and binaries.       |
- | `iii cloud`                                 | Sign in to iii cloud (`login`, `logout`, `whoami`), deploy (`deploy`) and roll back (`rollback`).   |
- | `iii update`                                | Update iii.                                                                                         |
- 
-@@ -41,7 +41,7 @@ iii compose --namespace dev --up --file worker-compose.yaml
- 
- `iii cloud deploy` sends the code of the folder it runs in (`--dir <path>` for another one), and iii cloud deploys it. It sends the folder's files except `.git/`, `.iii/` and what its `.gitignore` files or a `.iiicloudignore` at its root (gitignore syntax) leave out, at most 100 MB packed. iii cloud keeps code it receives for 24 hours: that is the time to approve a deployment that waits for you. With `--commit <sha>`, iii cloud deploys that commit of the project's GitHub repository instead, and nothing is sent. A project without a repository deploys only code that was sent. In a CI, the run that asks for the deployment goes with it (GitHub Actions, GitLab CI, Bitbucket Pipelines, Jenkins, Azure DevOps or another), and the console shows it. An API key for one environment names it, so `--env` is not needed with one; with a key for several environments or a session, pass `--env <name>`.
- 
--`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`. It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
-+`iii build --publish` publishes each `path://` container as one of your team's private workers, named `@<team scope>/<container>`: Node and Python as bundles, Rust and Go as binaries compiled for `--target` (`x86_64-unknown-linux-gnu` by default; iii cloud runs it on glibc 2.41, so a binary that needs a newer glibc does not start there). It signs in with your iii cloud credential, found as `iii cloud` finds it: `III_TOKEN` (an API key of any environment of the team, with the `publish` permission), else in GitHub Actions the environment's GitHub Actions key (with `publish`, in a job with `permissions: id-token: write`), else the `iii cloud login` session (Developer role or above; `--team` picks one of several teams). iii cloud gives it a short-lived token for the team's private workers, so no other key or sign-in is needed. A registry publish key still works as a fallback: `REGISTRY_API_KEY`, when set, comes first, and the key `registry login` saved in `~/.iii/registry-api-key` is used when there is no iii cloud credential, or when iii cloud can't publish workers on its server yet. `iii cloud deploy` then sends the compose file and lock it wrote to `.iii/cloud/` in place of the project's own (not with `--commit`, which sends nothing). `--wait` follows the deployment until it ends, for at most `--timeout` (`30m` by default), and `--json` prints the result on stdout and the progress lines on stderr. See [Deployment](./deployment#iii-cloud-deployments).
- 
- An environment built by its CI (Built by your CI, in its settings) builds nothing in iii cloud. Its CI runs `iii build
-```
-
-**File**: `engine/src/cli/build/binary.rs` (added, +435/-0)
-```diff
-@@ -0,0 +1,435 @@
-+// Copyright Motia LLC and/or licensed to Motia LLC under one or more
-+// contributor license agreements. Licensed under the Elastic License 2.0;
-+// you may not use this file except in compliance with the Elastic License 2.0.
-+// This software is patent protected. We welcome discussions - reach out at team@iii.dev
-+// See LICENSE and PATENTS files for details.
-+
-+//! A Rust or Go `path://` container as a registry binary: compiled once per target, and packed
-+//! as a reproducible `.tar.gz` holding the executable at its root.
-+
-+use std::io::Read;
-+use std::path::Path;
-+use std::process::{Command, Stdio};
-+
-+use serde_yaml::Value;
-+use sha2::{Digest, Sha256};
-+
-+use super::CliError;
-+
-+/// The target built when none is given: iii cloud runs it on an image with glibc 2.41, and on a
-+/// Linux machine it needs no other C toolchain. musl, though static, needs a musl C compiler for
-+/// any crate with C code, as the SDK's TLS (`ring`).
-+pub const DEFAULT_TARGET: &str = "x86_64-unknown-linux-gnu";
-+/// The targets iii cloud runs a binary package on, preferred first.
-+pub const CLOUD_TARGETS: [&str; 2] = ["x86_64-unknown-linux-musl", DEFAULT_TARGET];
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub enum Lang {
-+    /// `bin` is the cargo bin named by `iii.worker.yaml`.
-+    Rust {
-+        bin: Option<String>,
-+    },
-+    Go,
-+}
-+
-+/// One target's archive.
-+pub struct Built {
-+    pub target: String,
-+    /// `<key>-<target>.tar.gz`
-+    pub file: String,
-+    pub bytes: Vec<u8>,
-+    pub sha256: String,
-+}
-+
-+/// Compiles the container in a directory for a target and returns the executable's bytes.
-+pub type Compile = fn(&Lang, &Path, &str) -> Result<Vec<u8>, CliError>;
-+
-+/// The registry's rule for a target: `^[a-z0-9_]+(?:-[a-z0-9_]+){2,3}$`.
-+pub fn check_target(target: &str) -> Result<(), CliError> {
-+    let parts: Vec<&str> = target.split('-').collect();
-+    let word = |p: &&str| {
-+        !p.is_empty()
-+            && p.chars()
-+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-+    };
-+    if (3..=4).contains(&parts.len()) && parts.iter().all(word) {
-+        Ok(())
-+    } else {
-+        Err(CliError::usage(format!(
-+            "`{target}` is not a target triple: use e.g. x86_64-unknown-linux-musl or aarch64-apple-darwin"
-+        )))
++    /// Opens this call's rows, one per worker; from here the guard settles them.
++    fn begin(&mut self, workers: &[String]) {
++        crate::report::update_begin(&self.project, &self.operation, workers);
++        self.opened = true;
 +    }
-+}
 +
-+/// `Some` when the container in `dir` ships as a binary; `None` for a bundle (and for what
-+/// `bundle` refuses itself).
-+pub fn detect(dir: &Path) -> Result<Option<Lang>, CliError> {
-+    let has = |file: &str| dir.join(file).is_file();
-+    let own = dir.join("iii.worker.yaml");
-+    let (mut deploy, mut bin) = (None, None);
-+    if own.is_file() {
-+        let text = std::fs::read_to_string(&own)
-+            .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
-+        let doc: Value = serde_yaml::from_str(&text)
-+            .map_err(|e| CliError::usage(format!("{} is not valid YAML: {e}", own.display())))?;
-+        deploy = doc.get("deploy").and_then(Value::as_str).map(String::from);
-+        bin = doc.get("bin").and_then(Value::as_str).map(String::from);
-+    }
-+    // A manifest without `deploy:` leaves it to the files beside it.
-+    match deploy.as_deref() {
-+        Some("binary") => {}
-+        Some(_) => return Ok(None),
-+        None if has("package.json") || has("pyproject.toml") || has("requirements.txt") => {
-+            return Ok(None);
++    /// Reports how the update ended, then drops the guard. A failure settles
++    /// every unfinished row as failed first, so none is ever shown cancelled
++    /// on its way to failed. Dropping without settling (the update's future
++    /// was dropped) still cancels them.
++    ///
++    /// A cancelled staging is no failure: the engine update ends cancelled,
++    /// so its rows are left for the drop to cancel too.
++    fn settle<T>(self, result: &Result<T>, cause: Cause) {
++        if !self.opened {
++            return;
 +        }
-+        None => {}
-+    }
-+    if has("Cargo.toml") {
-+        Ok(Some(Lang::Rust { bin }))
-+    } else if has("go.mod") {
-+        Ok(Some(Lang::Go))
-+    } else if deploy.is_some() {
-+        Err(CliError::usage(
-+            "iii.worker.yaml says `deploy: binary`, but there is no Cargo.toml or go.mod beside it",
-+        ))
-+    } else {
-+        Ok(None)
-+    }
++        if let Err(error) = result {
++            match cause {
++                Cause::Elsewhere if matches!(error, ComposeError::OperationCancelled { .. }) => {}
++                Cause::Print => crate::report::update_operation_failed(
++                    &self.project,
++                    &self.operation,
++                    &error.to_string(),
++                ),
++                Cause::Elsewhere => {
++                    crate::report::update_operation_failed_quietly(&self.project, &self.operation)
++                }
++            }
+         }
+     }
+ }
+ 
+ impl Drop for UpdateOverlayGuard {
+     fn drop(&mut self) {
++        if !self.opened {
++            return;
++        }
+         crate::report::update_finish(&self.project, &self.operation);
+     }
+ }
+@@ -492,6 +547,58 @@ struct UpdateEdit {
+     resolved_graphs: BTreeMap<String, BTreeSet<String>>,
+ }
+ 
++/// What the registry resolved for each planned container: its release and the
++/// dependencies that release brings. Read before the plan is merged into the
++/// compose file, where the origin of each edge is lost.
++fn resolved_edges(plan: &crate::dependencies::Plan) -> BTreeMap<String, crate::dag::ResolvedEdges> {
++    plan.containers
++        .iter()
++        .map(|container| {
++            // Every planned package container has a release; the key is only a
++            // fallback that names something rather than nothing.
++            let package = plan
++                .resolved_releases
++                .get(&container.key)
++                .cloned()
++                .unwrap_or_else(|| container.key.clone());
++            (
++                container.key.clone(),
++                crate::dag::ResolvedEdges {
++                    package,
++                    start_after: container.start_after.clone(),
++                },
++            )
++        })
++        .collect()
 +}
 +
-+/// The executable named by cargo's `--message-format=json` lines: exactly one `bin` artifact.
-+pub fn cargo_executable(stdout: &str) -> Result<String, CliError> {
-+    let mut found: Vec<String> = Vec::new();
-+    for line in stdout.lines() {
-+        let Ok(message) = serde_json::from_str::<serde_json::Value>(line) else {
++/// A cycle an update creates names the compose file or the package each of
++/// its edges came from.
++fn explain_update_cycle(
++    error: ComposeError,
++    declared: &crate::ComposeFile,
++    path: &Path,
++    resolved: &BTreeMap<String, crate::dag::ResolvedEdges>,
++) -> ComposeError {
++    let file = path
++        .file_name()
++        .map(|name| name.to_string_lossy().into_owned())
++        .unwrap_or_else(|| path.display().to_string());
++    // The name lands in terminal output: a control character in it must not
++    // move the cursor or recolour what follows.
++    let file: String = file
++        .chars()
++        .map(|
+```
+
+**File**: `crates/iii-compose/src/dag.rs` (modified, +298/-38)
+```diff
+@@ -10,7 +10,7 @@
+ //! the same cycle and produces the same start order — a diagnostic that moves
+ //! between runs is a diagnostic nobody trusts.
+ 
+-use std::collections::{HashMap, HashSet, VecDeque};
++use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+ 
+ use crate::{
+     config::ComposeFile,
+@@ -29,52 +29,239 @@ pub fn validate_dependencies(file: &ComposeFile) -> Result<()> {
+             }
+         }
+     }
+-    detect_cycle(file)
++    let graph = file
++        .containers
++        .iter()
++        .map(|(key, container)| (key.as_str(), container.start_after.as_slice()));
++    match find_cycle(graph) {
++        Some(cycle) => Err(ComposeError::dependency_cycle(cycle)),
++        None => Ok(()),
++    }
+ }
+ 
+-fn detect_cycle(file: &ComposeFile) -> Result<()> {
+-    let mut settled: HashSet<&str> = HashSet::new();
+-    let mut on_path: Vec<&str> = Vec::new();
+-
+-    for key in file.containers.keys() {
+-        visit(file, key.as_str(), &mut settled, &mut on_path)?;
++/// The first cycle a depth-first walk meets, closed: its first node is
++/// repeated at the end (`[a, b, a]`).
++///
++/// The walk follows the order of `graph` and of each `start_after` list, so
++/// the same graph always reports the same cycle. Edges to nodes outside
++/// `graph` are ignored: they cannot close a cycle. The walk keeps its own
++/// stack, so a long chain of dependencies cannot overflow the thread's.
++pub(crate) fn find_cycle<'a>(
++    graph: impl IntoIterator<Item = (&'a str, &'a [String])>,
++) -> Option<Vec<String>> {
++    let graph: Vec<(&'a str, &'a [String])> = graph.into_iter().collect();
++    let edges: HashMap<&'a str, &'a [String]> = graph.iter().copied().collect();
++    let mut settled: HashSet<&'a str> = HashSet::new();
++    for (root, _) in &graph {
++        if settled.contains(root) {
 +            continue;
-+        };
-+        let is_bin = message["target"]["kind"]
-+            .as_array()
-+            .is_some_and(|kinds| kinds.iter().any(|k| k == "bin"));
-+        if message["reason"] == "compiler-artifact"
-+            && is_bin
-+            && let Some(exe) = message["executable"].as_str()
-+            && !found.iter().any(|f| f == exe)
-+        {
-+            found.push(exe.to_string());
 +        }
-+    }
-+    match found.len() {
-+        1 => Ok(found.remove(0)),
-+        n => Err(CliError::usage(format!(
-+            "cargo built {n} executables, and a binary worker is exactly one: name the bin to ship with `bin:` in iii.worker.yaml (with `deploy: binary`)"
-+        ))),
-+    }
++        // The path from `root`: each node with how many of its dependencies
++        // the walk has already followed.
++        let mut path: Vec<(&'a str, usize)> = vec![(*root, 0)];
++        let mut on_path: HashSet<&'a str> = HashSet::from([*root]);
++        while let Some(&(key, followed)) = path.last() {
++            let dependencies = edges.get(key).copied().unwrap_or_default();
++            let Some(dependency) = dependencies.get(followed).map(String::as_str) else {
++                path.pop();
++                on_path.remove(key);
++                settled.insert(key);
++                continue;
++            };
++            if let Some((_, followed)) = path.last_mut() {
++                *followed += 1;
++            }
++            if !edges.contains_key(dependency) || settled.contains(dependency) {
++                continue;
++            }
++            if on_path.contains(dependency) {
++                let start = path
++                    .iter()
++                    .position(|(entry, _)| *entry == dependency)
++                    .unwrap_or_default();
++                let mut cycle: Vec<String> = path[start..]
++                    .iter()
++                    .map(|(entry, _)| entry.to_string())
++                    .collect();
++                cycle.push(dependency.to_string());
++                return Some(cycle);
++            }
++            path.push((dependency, 0));
++            on_path.insert(dependency);
++        }
+     }
+-    Ok(())
++    None
+ }
+ 
+-fn visit<'a>(
+-    file: &'a ComposeFile,
+-    key: &'a str,
+-    settled: &mut HashSet<&'a str>,
+-    on_path: &mut Vec<&'a str>,
+-) -> Result<()> {
+-    if settled.contains(key) {
+-        return Ok(());
++/// Where one edge of a dependency cycle was declared.
++#[derive(Debug, Clone, PartialEq, Eq)]
++#[non_exhaustive]
++pub enum EdgeOrigin {
++    /// Only a `start_after` entry in the compose file. `resolved` names the
++    /// release the same edit resolved for the dependent container, which does
++    /// not need this edge; `None` when the edit did not resolve that container,
++    /// so nothing says whether its release needs it.
++    ComposeFile {
++        file: String,
++        resolved: Option<String>,
++    },
++    /// A dependency of the package release the registry resolved.
++    Registry { package: String },
++    /// Both: the compose file lists it, and the release requires it too.
++    Both { file: String, package: String },
 +}
 +
-+/// `GOOS`, `GOARCH` and `GOARM` of a target triple.
-+pub fn go_platform(
-+    target: &str,
-+) -> Result<(&'static s
++/// One edge of a dependency cycle: `from` starts after `to`.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct CycleEdge {
++    pub from: String,
++    pub to: String,
++    pub origin: EdgeOrigin,
++}
++
++/// What the registry resolved for one container in an edit: its release and
++/// the dependencies that release brings into the compose file.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) struct ResolvedEdges {
++    /// The release, as the operator would look it up (`harness@1.11.6`).
++    pub package: String,
++    pub start_after: Vec<String>,
++}
++
++/// Says where every edge of a cycle came from, when the cycle only exists
++/// after an edit merged the `resolved` dependencies into `declar
 ```
 
-**File**: `engine/src/cli/build/bundle.rs` (modified, +63/-24)
+**File**: `crates/iii-compose/src/dependencies.rs` (modified, +72/-3)
 ```diff
-@@ -32,6 +32,16 @@ pub enum Language {
-     Python,
+@@ -71,6 +71,11 @@ pub(crate) struct Plan {
+     pub aliases: Vec<Alias>,
+     /// Exact registry selections keyed by the final container name.
+     pub selected_versions: BTreeMap<String, String>,
++    /// The release the registry resolved for each planned package container,
++    /// whether or not its lock moves, as messages name it (`harness@1.11.6`).
++    /// Built from the effective package, never from the declaration text,
++    /// which keeps references like `${REGISTRY}/a` unexpanded.
++    pub resolved_releases: BTreeMap<String, String>,
+     pub selections: BTreeMap<String, registry::Selection>,
  }
  
-+impl Language {
-+    /// The manifest's `language`, which iii cloud runs a bundle by.
-+    fn name(self) -> &'static str {
-+        match self {
-+            Language::Node => "node",
-+            Language::Python => "python",
-+        }
+@@ -454,6 +459,8 @@ fn retarget(
+         if dependency == key {
+             return Err(ComposeError::DependencyCycle {
+                 path: format!("{original_key} -> {key}"),
++                cycle: Vec::new(),
++                edges: Vec::new(),
+             });
+         }
+     }
+@@ -657,6 +664,7 @@ fn plan_resolved(
+     let mut order = Vec::new();
+     let mut aliases = Vec::new();
+     let mut selected_versions = BTreeMap::new();
++    let mut resolved_releases = BTreeMap::new();
+     let mut selection_candidates = Vec::new();
+     for Candidate {
+         mut declaration,
+@@ -712,6 +720,10 @@ fn plan_resolved(
+                 declared_source = true;
+             }
+             declaration.key = key;
++            resolved_releases.insert(
++                declaration.key.clone(),
++                release_label(&package.registry, &package.node.name, &package.node.version),
++            );
+             if let Some(version) = lock_version
+                 && let Some(previous) =
+                     selected_versions.insert(declaration.key.clone(), version.clone())
+@@ -819,6 +831,7 @@ fn plan_resolved(
+     containers.retain(|key, _| reachable.contains(key));
+     aliases.retain(|alias| reachable.contains(&alias.container));
+     selected_versions.retain(|key, _| reachable.contains(key));
++    resolved_releases.retain(|key, _| reachable.contains(key));
+     let mut selections = BTreeMap::new();
+     for (key, package, identity) in selection_candidates {
+         if !selected_versions.contains_key(&key) {
+@@ -859,9 +872,12 @@ fn plan_resolved(
+                 .iter()
+                 .all(|dep| !containers.contains_key(dep))
+         }) else {
+-            return Err(ComposeError::DependencyCycle {
+-                path: order.join(" -> "),
+-            });
++            return Err(unordered_plan(
++                &order,
++                &containers,
++                &resolved_releases,
++                &requested,
++            ));
+         };
+         let key = order.remove(index);
+         if let Some(container) = containers.remove(&key) {
+@@ -872,10 +888,63 @@ fn plan_resolved(
+         containers: sorted,
+         aliases,
+         selected_versions,
++        resolved_releases,
+         selections,
+     })
+ }
+ 
++/// Why a plan's dependencies cannot be ordered: the cycle among them, each
++/// edge named after the release that requires it. An edge the request itself
++/// adds (`start_after` on `compose::add`) has no release, so a cycle through
++/// one names its path only.
++fn unordered_plan(
++    order: &[String],
++    containers: &BTreeMap<String, NewContainer>,
++    resolved_releases: &BTreeMap<String, String>,
++    requested: &BTreeMap<&str, &NewContainer>,
++) -> ComposeError {
++    let graph = order
++        .iter()
++        .filter_map(|key| containers.get_key_value(key))
++        .map(|(key, container)| (key.as_str(), container.start_after.as_slice()));
++    let Some(cycle) = crate::dag::find_cycle(graph) else {
++        return ComposeError::DependencyCycle {
++            path: order.join(" -> "),
++            cycle: Vec::new(),
++            edges: Vec::new(),
++        };
++    };
++    let edges = crate::dag::cycle_edges(&cycle, |from, to| {
++        let asked = requested
++            .get(from)
++            .is_some_and(|request| request.start_after.iter().any(|d| d == to));
++        let package = resolved_releases.get(from).filter(|_| !asked)?;
++        Some(crate::dag::EdgeOrigin::Registry {
++            package: package.clone(),
++        })
++    })
++    .unwrap_or_default();
++    ComposeError::DependencyCycle {
++        path: cycle.join(" -> "),
++        cycle,
++        edges,
 +    }
 +}
 +
- pub struct Bundle {
-     pub bytes: Vec<u8>,
-     pub sha256: String,
-@@ -59,20 +69,16 @@ pub fn frozen_install(dir: &Path) -> Option<&'static str> {
++/// How a message names a release: `harness@1.11.6`, with the registry host
++/// only when it is not the default (`registry.example/harness@1.11.6`).
++/// `registry` and `name` are the effective package's, never declaration text.
++pub(crate) fn release_label(registry: &str, name: &str, version: &str) -> String {
++    if registry == registry::DEFAULT_REGISTRY {
++        format!("{name}@{version}")
++    } else {
++        format!(
++            "{}/{name}@{version}",
++            registry.trim_start_matches("https://")
++        )
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+```
+
+**File**: `crates/iii-compose/src/error.rs` (modified, +24/-2)
+```diff
+@@ -121,8 +121,18 @@ pub enum ComposeError {
+     )]
+     StopTakesNoContainer { container: String },
+ 
+-    #[error("dependency cycle: {path}")]
+-    DependencyCycle { path: String },
++    #[error("dependency cycle: {path}{}", crate::dag::describe_cycle_edges(edges))]
++    #[non_exhaustive]
++    DependencyCycle {
++        /// What the message names: the cycle, or the containers left
++        /// unordered when no single cycle is known.
++        path: String,
++        /// The cycle, closed (`[a, b, a]`); empty when `path` is not one.
++        cycle: Vec<String>,
++        /// Where each edge of `cycle` came from, when every one is known: a
++        /// cycle an edit created by merging registry dependencies.
++        edges: Vec<crate::dag::CycleEdge>,
++    },
+ 
+     #[error(
+         "container '{container}': unsupported worker source '{source_uri}'. v1 supports \
+@@ -846,6 +856,18 @@ pub enum ComposeError {
  }
  
- /// `package.json` is node; `pyproject.toml` and `requirements.txt` are python. A Go or Rust
--/// project ships as a binary, which `iii build` does not do yet.
-+/// project ships as a binary (`binary.rs`), which never reaches this.
- pub fn detect_language(dir: &Path) -> Result<Language, CliError> {
-     let has = |file: &str| dir.join(file).is_file();
-     if has("package.json") {
-         Ok(Language::Node)
-     } else if has("pyproject.toml") || has("requirements.txt") {
-         Ok(Language::Python)
--    } else if has("Cargo.toml") || has("go.mod") {
--        Err(CliError::usage(
--            "ships as a binary, not supported by iii build yet",
--        ))
-     } else {
-         Err(CliError::usage(
--            "has no package.json, pyproject.toml or requirements.txt, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
-+            "has no package.json, pyproject.toml, requirements.txt, Cargo.toml or go.mod, so its language is unknown: add an iii.worker.yaml with `deploy: bundle` and `scripts.start`",
-         ))
-     }
- }
-@@ -89,7 +95,7 @@ pub fn manifest_for(
-     let mut manifest = if own.is_file() {
-         let text = std::fs::read_to_string(&own)
-             .map_err(|e| CliError::failed(format!("cannot read {}: {e}", own.display())))?;
--        let doc: Value = serde_yaml::from_str(&text).map_err(|e| {
-+        let mut doc: Value = serde_yaml::from_str(&text).map_err(|e| {
-             CliError::usage(format!(
-                 "{} is not valid YAML ({e}): fix it and run `iii build` again",
-                 own.display()
-@@ -103,6 +109,27 @@ pub fn manifest_for(
-                 deploy.unwrap_or("(none)")
-             )));
-         }
-+        // iii cloud refuses to run a bundle whose manifest names no `language` (or a `runtime`
-+        // string), so a manifest written for a local `iii` gets the one its folder shows. Only
-+        // one: a Python worker with a package.json for its tooling is left for iii cloud to refuse.
-+        let named = ["language", "runtime"]
-+            .iter()
-+            .any(|key| doc.get(*key).and_then(Value::as_str).is_some());
-+        let has = |file: &str| dir.join(file).is_file();
-+        let shown = match (
-+            has("package.json"),
-+            has("pyproject.toml") || has("requirements.txt"),
-+        ) {
-+            (true, false) => Some(Language::Node),
-+            (false, true) => Some(Language::Python),
-+            _ => None,
-+        };
-+        if !named
-+            && let Some(language) = shown
-+            && let Some(doc) = doc.as_mapping_mut()
-+        {
-+            doc.insert("language".into(), language.name().into());
+ impl ComposeError {
++    /// A dependency cycle, closed (`[a, b, a]`), with no origins known yet.
++    ///
++    /// [`ComposeError::DependencyCycle`] is `#[non_exhaustive]`: code outside
++    /// this crate builds it here and matches it with `..`.
++    pub fn dependency_cycle(cycle: Vec<String>) -> Self {
++        Self::DependencyCycle {
++            path: cycle.join(" -> "),
++            cycle,
++            edges: Vec::new(),
 +        }
-         doc
-     } else {
-         let language = detect_language(dir)?;
-@@ -113,14 +140,7 @@ pub fn manifest_for(
-         let mut put = |key: &str, value: Value| doc.insert(key.into(), value);
-         put("iii", "v1".into());
-         put("name", name.into());
--        put(
--            "language",
--            match language {
--                Language::Node => "node",
--                Language::Python => "python",
--            }
--            .into(),
--        );
-+        put("language", language.name().into());
-         put("deploy", "bundle".into());
-         let image = base_image.or((language == Language::Python).then_some(PYTHON_IMAGE));
-         if let Some(image) = image {
-@@ -480,17 +500,36 @@ mod tests {
-         assert_eq!(added, None);
-     }
++    }
++
+     /// Stable machine-readable code. Operator tooling and `compose::*` callers
+     /// match on this; the human message may be reworded freely.
+     pub fn code(&self) -> &'static str {
+```
+
+**File**: `crates/iii-compose/src/registry.rs` (modified, +17/-0)
+```diff
+@@ -2057,6 +2057,23 @@ async fn resolve_response(
+         .json()
+         .await
+         .map_err(|err| registry_error(container, endpoint, &err.without_url().to_string()))?;
++    // Names and versions are printed in diagnostics (a dependency cycle names
++    // each release): one that repeats the token sent would show it to whoever
++    // reads them. No real package is named or versioned by a token.
++    if resolved
++        .graph
++        .iter()
++        .any(|node| auth.echoes_token(&node.name) || auth.echoes_token(&node.version))
++    {
++        return Err(ComposeError::PackageNotResolved {
++            container: container.to_string(),
++            name: name.to_string(),
++            range: version_range.to_string(),
++            message: "the registry answered with a package name or version that repeats the \
++                      token sent to it"
++                .to_string(),
++        });
++    }
  
-+    #[test]
-+    fn an_own_manifest_without_a_language_gets_the_one_its_folder_shows() {
-+        let manifest =
-+            |files: &[(&str, &str)]| manifest_for(project(files).path(), "@acme/w", None, None);
-+        let node = "name: w\ndeploy: bundle\nscripts:\n  start: node a.js\n";
-+        let (built, _) = manifest(&[("iii.worker.yaml", node), ("package.json", "{}")]).unwrap();
-+        assert_eq!(built["language"], Value::from("node"));
+     validate_resolution(container, endpoint, name, version_range, resolved)
+ }
+```
+
+**File**: `crates/iii-compose/src/registry_private_tests.rs` (modified, +32/-0)
+```diff
+@@ -97,6 +97,38 @@ async fn with_credentials<F: std::future::Future>(
+         .await
+ }
+ 
++#[tokio::test]
++async fn an_answer_that_repeats_the_token_as_a_version_is_refused_without_showing_it() {
++    let server = MockServer::start().await;
++    Mock::given(matchers::method("POST"))
++        .and(matchers::path("/resolve"))
++        .respond_with(
++            ResponseTemplate::new(200).set_body_json(serde_json::json!({"graph": [
++                {"name": "tool", "version": ENV_TOKEN, "type": "bundle",
++                 "archive_url": "https://example.test/a.tar.gz", "sha256": "a".repeat(64)},
++            ]})),
++        )
++        .mount(&server)
++        .await;
 +
-+        // A manifest that names one keeps it, even against the folder.
-+        let python = "name: w\ndeploy: bundle\nlanguage: python\nruntime:\n  base_image: python:3.12-slim\nscripts:\n  start: python a.py\n";
-+        let (built, _) = manifest(&[("iii.worker.yaml", python), ("package.json", "{}")]).unwrap();
-+        assert_eq!(built["language"], Value::from("python"));
++    let error = with_credentials(
++        &server,
++        environment_token(),
++        resolve_graph("tool", "tool", "*"),
++    )
++    .await
++    .unwrap_err();
 +
-+        // A folder that doesn't tell, or shows two languages, leaves it as it is.
-+        let (built, _) = manifest(&[("iii.worker.yaml", node)]).unwrap();
-+        assert!(built.get("language").is_none());
-+        let both = [
++    assert_eq!(error.code(), "PACKAGE_NOT_RESOLVED");
++    // The version check would refuse this answer too: only this message
++    // proves the token guard did.
++    assert!(
++        error.to_string().contains("repeats the token sent to it"),
++        "{error}"
++    );
++    assert!(!error.to_string().contains(ENV_TOKEN), "{error}");
++}
 +
+ // --- Names ---
+ 
+ #[test]
+```
+
+**File**: `crates/iii-compose/src/report.rs` (modified, +66/-25)
+```diff
+@@ -154,7 +154,7 @@ struct UpdateRow {
+     finished: Option<Duration>,
+ }
+ 
+-#[derive(Clone, PartialEq)]
++#[derive(Debug, Clone, PartialEq)]
+ enum UpdateState {
+     Active(String),
+     Updated(String),
+@@ -1152,7 +1152,7 @@ pub(crate) fn update_status(project: &Path, operation: &str, worker: &str, what:
+         worker,
+         if !done {
+             UpdateState::Active(what.to_string())
+-        } else if what.starts_with("Updated") {
++        } else if what.starts_with("Updated") || what.starts_with("Prepared") {
+             UpdateState::Updated(what.to_string())
+         } else {
+             UpdateState::Unchanged(what.to_string())
+@@ -1210,22 +1210,28 @@ pub(crate) fn update_operation_failed(project: &Path, operation: &str, message:
+     }
+ }
+ 
++/// Settles the unfinished rows of a failed update as failed, without its
++/// cause: the caller prints that on a line of its own.
++pub(crate) fn update_operation_failed_quietly(project: &Path, operation: &str) {
++    let mut state = console().lock().unwrap_or_else(|p| p.into_inner());
++    let owner = UpdateOwner {
++        project: canonical_project(project),
++        operation: operation.into(),
++    };
++    if state.fail_unfinished_update(&owner, |_| "Update failed".to_string()) {
++        redraw(&mut state);
++    }
++}
++
+ pub(crate) fn update_finish(project: &Path, operation: &str) {
+     let mut state = console().lock().unwrap_or_else(|p| p.into_inner());
+     let owner = UpdateOwner {
+         project: canonical_project(project),
+         operation: operation.to_string(),
+     };
+-    if let Some(rows) = state.updates.get_mut(&owner) {
+-        for row in rows.values_mut() {
+-            if matches!(row.state, UpdateState::Active(_)) {
+-                row.finished = Some(row.began.elapsed());
+-                row.state =
+-                    UpdateState::Cancelled("Update did not complete (failed or cancelled)".into());
+-            }
+-        }
++    if state.cancel_unfinished_update(&owner) {
++        redraw(&mut state);
+     }
+-    redraw(&mut state);
+ }
+ 
+ fn set(key: &str, to: RowState) -> bool {
+@@ -1259,29 +1265,64 @@ fn set(key: &str, to: RowState) -> bool {
+ }
+ 
+ impl Console {
+-    /// Settles the unfinished rows of an update that failed as a whole.
++    /// Settles the rows an update left running as cancelled. False when this
++    /// operation has no rows: it never began (nothing to do, or it failed
++    /// before), or a later update of the same project replaced them.
+     ///
+-    /// A failure shared by several rows (a rejected plan, for example) is
+-    /// returned to be printed once; repeating it on every row hides the rows.
+-    fn fail_update_operation(&mut self, owner: &UpdateOwner, message: &str) -> Option<String> {
+-        let rows = self.updates.get_mut(owner)?;
++    /// A settled failure has already marked every row failed, so this only
++    /// cancels what an abandoned update left behind.
++    fn cancel_unfinished_update(&mut self, owner: &UpdateOwner) -> bool {
++        let Some(rows) = self.updates.get_mut(owner) else {
++            return false;
++        };
++        for row in rows.values_mut() {
++            if matches!(row.state, UpdateState::Active(_)) {
++                row.finished = Some(row.began.elapsed());
++                row.state =
++                    UpdateState::Cancelled("Update did not complete (failed or cancelled)".into());
++            }
++        }
++        true
++    }
++
++    /// Marks every row still running failed, with the status `status` gives
++    /// it from the number of such rows. False when this operation has no rows.
++    fn fail_unfinished_update(
++        &mut self,
++        owner: &UpdateOwner,
++        status: impl FnOnce(usize) -> String,
++    ) -> bool {
++        let Some(rows) = self.updates.get_mut(owner) else {
++            return false;
++        };
+         let unfinished: Vec<_> = rows
+             .values_mut()
+-            .filter(|row| {
+-                matches!(
+-                    row.state,
+-                    UpdateState::Active(_) | UpdateState::Cancelled(_)
+-                )
+-            })
++            .filter(|row| matches!(row.state, UpdateState::Active(_)))
+             .collect();
+-        let shared = unfinished.len() > 1;
++        let status = status(unfinished.len());
+         for row in unfinished {
+             row.finished.get_or_insert_with(|| row.began.elapsed());
+-            row.state = UpdateState::Error(if shared {
++            row.state = UpdateState::Error(status.clone());
++        }
++        true
++    }
++
++    /// Settles the unfinished rows of an update that failed as a whole.
++    ///
++    /// A failure shared by several rows (a rejected plan, for example) is
++    /// returned to be printed once; repeating it on every row hides the rows.
++    fn fail_update_operation(&mut self, owner: &UpdateOwner, message: &str) -> Option<String> {
++        let mut shared = false;
++        let found = self.fail_unfinished_update(owner, |unfinished| {
++        
+```
+
+**File**: `crates/iii-compose/src/report/terminal_tests.rs` (modified, +427/-0)
+```diff
+@@ -2212,6 +2212,24 @@ fn shared_update_failure_prints_its_cause_once() {
+     assert_eq!(frame.matches("version conflict").count(), 1, "{frame}");
+ }
+ 
++#[test]
++fn update_settled_after_its_failure_prints_the_rows_once_as_failed() {
++    let owner = update_owner(FOREGROUND_PROJECT);
++    let mut console = update_console(&owner, &[("ade", resolving()), ("harness", resolving())]);
++    let mut output = console.render(None);
++
++    let cause = console
++        .fail_update_operation(&owner, "dependency cycle: ade -> harness -> ade")
++        .unwrap();
++    output.push_str(&console.line(&cause, None));
++    // The update's guard settles what is left once the failure is reported.
++    assert!(console.cancel_unfinished_update(&owner));
++    output.push_str(&console.render(None));
++
++    assert!(!output.contains("did not complete"), "{output}");
++    assert_eq!(output.matches("Update failed").count(), 3, "{output}");
++}
++
+ #[test]
+ fn shared_update_failure_leaves_a_short_status_on_each_row() {
+     let owner = update_owner(FOREGROUND_PROJECT);
+@@ -3102,6 +3120,221 @@ async fn queued_warning_finish_fixture() {
+     std::thread::sleep(Duration::from_millis(50));
+ }
+ 
++/// A project whose `ade` starts after `harness`, and a registry whose
++/// `harness@1.11.6` depends on `ade`: updating harness closes a cycle.
++async fn cycle_project() -> (tempfile::TempDir, std::path::PathBuf, wiremock::MockServer) {
++    use serde_json::json;
++    use wiremock::{Mock, MockServer, ResponseTemplate, matchers};
++
++    let dir = tempfile::tempdir().unwrap();
++    let path = dir.path().join("worker-compose.yaml");
++    std::fs::write(
++        &path,
++        "containers:\n  ade:\n    worker: package://ade\n    version: latest\n    start_after: [harness]\n  harness:\n    worker: package://harness\n    version: latest\n",
++    )
++    .unwrap();
++    let server = MockServer::start().await;
++    Mock::given(matchers::method("POST"))
++        .and(matchers::path("/resolve"))
++        .respond_with(|request: &wiremock::Request| {
++            let request: serde_json::Value = serde_json::from_slice(&request.body).unwrap();
++            let node = |name: &str, version: &str| {
++                json!({"name": name, "version": version, "type": "bundle",
++                    "archive_url": "https://example.test/a.tar.gz", "sha256": "a".repeat(64)})
++            };
++            let body = if request["worker"] == "harness" {
++                json!({"graph": [node("harness", "1.11.6"), node("ade", "1.16.0")],
++                    "edges": [{"from": "harness", "to": "ade"}]})
++            } else {
++                json!({"graph": [node("ade", "1.16.0")], "edges": []})
++            };
++            ResponseTemplate::new(200).set_body_json(body)
++        })
++        .mount(&server)
++        .await;
++    (dir, path, server)
++}
++
++fn update_row_state(path: &Path, operation: &str, worker: &str) -> UpdateState {
++    let owner = UpdateOwner {
++        project: canonical_project(path),
++        operation: operation.into(),
++    };
++    console().lock().unwrap().updates[&owner][worker]
++        .state
++        .clone()
++}
++
++#[tokio::test]
++#[ignore = "subprocess fixture: reads the process-wide console"]
++async fn a_failed_update_settles_its_row_as_failed_with_the_cycle_origins() {
++    let (_dir, path, server) = cycle_project().await;
++    let daemon = crate::daemon::Daemon::start(
++        "ws://127.0.0.1:1/ws".into(),
++        format!("cycle-update-{}", uuid::Uuid::new_v4()),
++        None,
++        crate::daemon::EnginePolicy::External,
++    );
++    let cache = tempfile::tempdir().unwrap();
++    let result = crate::state::TEST_PACKAGE_CACHE
++        .scope(
++            cache.path().to_path_buf(),
++            crate::registry::TEST_REGISTRY.scope(
++                server.uri(),
++                daemon.update(
++                    Some(&path),
++                    &["harness@latest".into()],
++                    "cycle-update".into(),
++                ),
++            ),
++        )
++        .await;
++    daemon.shutdown().await;
++
++    let error = result.unwrap_err().to_string();
++    assert_eq!(
++        error,
++        "dependency cycle: ade -> harness -> ade (ade -> harness: start_after in \
++         worker-compose.yaml, not required by ade@1.16.0; harness -> ade: required by \
++         harness@1.11.6). To break it, remove harness from ade's start_after in \
++         worker-compose.yaml"
++    );
++    // Settled as failed before the overlay guard could cancel it: a row
++    // cancelled first would stay cancelled.
++    assert!(
++        matches!(
++            update_row_state(&path, "cycle-update", "harness"),
++            UpdateState::Error(status) if status == format!("Update failed: {error}")
++        ),
++        "{:?}",
++        update_row_state(&path, "cycle-update", "harness")
++    );
++}
++
++#[tokio::test]
++#[ignore = "subprocess fixture: reads the process-wide console"]
++async fn a_failed_staged_update_settles_its_row_as_failed_without_the_cause
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2759** (2026-12-14): feat(build): iii build --publish skips a container whose source did not change (@ytallo)
-- **PR #2758** (2026-12-14): feat(sandbox): define the sealed worker start contract (@guibeira)
-- **PR #2757** (2026-12-14): feat(build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries (@ytallo)
-- **PR #2755** (2026-12-14): feat(fx): enforce function bounds and payload function references (@guibeira)
-- **PR #2754** (2026-12-13): feat(fx): configure and inspect Compose worker tiers (@guibeira)
-- **PR #2750** (2026-12-13): feat(fx): enforce worker tiers on routed calls, queues, and observers (@guibeira)
+- **PR #2778** (2026-12-17): chore(deps): bump vite to 7.3.8 and semver to 7.8.6 (@guibeira)
+- **PR #2776** (2026-12-17): fix(compose): name the origin of each edge in an update's dependency cycle (@guibeira)
+- **PR #2775** (2026-12-17): fix: a sealed run expands only its operator's configuration references (@guibeira)
+- **PR #2774** (2026-12-17): fix(engine): open a sealed run's own configuration entry and log seal refusals (@guibeira)
+- **PR #2773** (2026-12-17): fix(compose): give a sealed binary package its container key as worker name (@guibeira)
+- **PR #2772** (2026-12-17): fix(fx): refuse a sealed start while a breach is in memory only (@guibeira)
 
 ---
 
@@ -3001,32 +3255,63 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build): iii build publishes the private workers iii cloud runs: bundles with the
+## X. compose): name the origin of each edge in an update's dependency cycle
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/iii-compose/src/daemon.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in iii-hq/iii. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24028690`: build): iii build publishes the private workers iii cloud runs: bundles with their functions, Rust and Go as binaries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3e1e4e9b`: compose): name the origin of each edge in an update's dependency cycle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/iii-compose/src/daemon.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                                  # pack path:// containers as bundles (Node, Python) or binaries (Rust, Go; --target <triple>);
-                                  # --publish: private registry workers
+/// What a staged update's moving rows read: prepared for the engine update,
+/// which writes, restarts and reports them.
+const PREPARED: &str = "Prepared";
+/// Settles the terminal rows one update call opened, however it ends.
+///
+/// It owns rows only once [`UpdateOverlayGuard::begin`] opened them. Until
+/// then it settles nothing, so a call still waiting for the project's
+/// mutation lock cannot touch the rows of another call that runs under the
+/// same operation id.
+pub(crate) struct UpdateOverlayGuard {
+    opened: bool,
+}
+
+/// Who prints the cause of a failed update.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Cause {
+    /// The update's own rows: on the row, or once beside them when shared.
+    Print,
+    /// The caller, on a line of its own; the rows only read as failed.
+    Elsewhere,
+    pub(crate) fn new(project: &Path, operation: &str) -> Self {
+            opened: false,
+        }
+    }
+
+    /// Opens this call's rows, one per worker; from here the guard settles them.
+    fn begin(&mut self, workers: &[String]) {
+        crate::report::update_begin(&self.project, &self.operation, workers);
+        self.opened = true;
+    }
+
+    /// Reports how the update ende
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                                  # pack path:// containers as bundles; --publish: private registry workers
+struct UpdateOverlayGuard {
+    fn new(project: &Path, operation: &str) -> Self {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24028690` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3e1e4e9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
