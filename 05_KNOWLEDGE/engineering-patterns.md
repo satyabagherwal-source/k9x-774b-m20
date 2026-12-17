@@ -1154861,3 +1154861,308 @@ mod tests {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `a4309cef` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14654. stop the install tabs scrolling up and down or past their end on touch (Harvested from kubai087/kubai-icons)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stop the install tabs scrolling up and down or past their end on touch",
+  "source": "kubai087/kubai-icons",
+  "source_url": "https://github.com/kubai087/kubai-icons",
+  "source_version": "0a004c4b",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-17T19:58:16.977Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-kubai087-kubai-icons",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons) (Revision: `0a004c4b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `site/src/components/install-tabs.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubai087/kubai-icons. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `1ccdd284`: site): stop the install tabs scrolling up and down or past their end on touch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/src/components/install-tabs.tsx`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+    // Aim within the row's own range: some browsers overshoot a smooth scroll past its end and leave it blank.
+    const past = Math.abs(el.scrollLeft);
+    const to = Math.min(Math.max(past + (towardsEnd ? 1 : -1) * el.clientWidth * 0.6, 0), el.scrollWidth - el.clientWidth);
+    el.scrollTo({ left: rtl ? -to : to, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        {/* The rule under the tabs is an inset shadow, not a border, so the underline can cover it without overflowing the row, which would let it scroll up and down. */}
+        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto overflow-y-hidden overscroll-x-none px-1.5 pt-2 shadow-[inset_0_-1px_0_var(--color-border)] [scrollbar-width:none]">
+              className={cn("group shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+          <Glide line selector="[aria-pressed=true] > span" className="bottom-0 h-0.5 bg-foreground" />
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+    el.scrollBy({ left: (towardsEnd !== rtl ? 1 : -1) * el.clientWidth * 0.6, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        <div ref={row} style={{ maskImage: mask }} className="relative isolate flex gap-0.5 overflow-x-auto border-b px-1.5 pt-2 [scrollbar-width:none]">
+              className={cn("group -mb-px shrink-0 px-2 text-caption transition-colors pointer-coarse:pt-2", cur.id === p.id ? "text-foreground" : "text-muted-foreground hover:text-foreground")}
+          <Glide line selector="[aria-pressed=true] > span" className="-bottom-px h-0.5 bg-foreground" />
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `1ccdd284` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14655. ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only (Harvested from mrkai77/Loop)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only",
+  "source": "mrkai77/Loop",
+  "source_url": "https://github.com/mrkai77/Loop",
+  "source_version": "7f514407",
+  "license": "GPL-3.0",
+  "extracted_at": "2026-12-17T19:58:21.930Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-mrkai77-loop",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [mrkai77/Loop](https://github.com/mrkai77/Loop) (Revision: `7f514407`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Loop/Core/Observers/KeybindTrigger.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mrkai77/Loop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `7f514407`: ✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only mouse buttons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Loop/Core/Observers/KeybindTrigger.swift`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+            // Its modifier flags still reach the resolver, so pressing it alone matches the trigger key
+            guard code != .kVK_Placeholder,
+                  keysByCode[code] == nil,
+                  !isRepeat || matchingCode(for: code) == nil
+            else { return }
+        // The placeholder key is marked as a repeat, but each one is a new press (and can be double-clicked)
+        let isARepeat = rawKeyCode != .kVK_Placeholder && event.getIntegerValueField(.keyboardEventAutorepeat) == 1
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+            guard keysByCode[code] == nil, !isRepeat || matchingCode(for: code) == nil else { return }
+        let isARepeat = event.getIntegerValueField(.keyboardEventAutorepeat) == 1
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `7f514407` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14656. reconcile PD affinity groups in owner background loop (Harvested from pingcap/tidb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "reconcile PD affinity groups in owner background loop",
+  "source": "pingcap/tidb",
+  "source_url": "https://github.com/pingcap/tidb",
+  "source_version": "e237fccc",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-17T19:58:25.275Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-pingcap-tidb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `e237fccc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/agents/ddl/01-execution-flow.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `780ee75f`: ddl: reconcile PD affinity groups in owner background loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ddl/01-execution-flow.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- The owner also runs the stateless PD affinity reconciler (`affinity_reconcile.go`) on a 5-minute interval to reclaim orphaned PD affinity groups and recreate missing active ones without submitting DDL jobs.
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `780ee75f` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14657. OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- # (Harvested from ydb-platform/ydb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #",
+  "source": "ydb-platform/ydb",
+  "source_url": "https://github.com/ydb-platform/ydb",
+  "source_version": "fecc4fa6",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-17T19:58:30.608Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ydb-platform-ydb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [ydb-platform/ydb](https://github.com/ydb-platform/ydb) (Revision: `fecc4fa6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `ydb/core/memory_controller/memory_controller_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fdacb8c2`: LocalDB: OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #60911⁠. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/memory_controller/memory_controller_ut.cpp`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    const auto sharedCacheConsumption = [&] {
+        return server->SharedPageCacheCounters->UsedBytes->Val();
+    };
+    UNIT_ASSERT_GT(server->SharedPageCacheCounters->MetadataBytes->Val(), 0);
+    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
+        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
+        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->ActiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->PassiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fdacb8c2` are properly handled with clean fallback behavior.

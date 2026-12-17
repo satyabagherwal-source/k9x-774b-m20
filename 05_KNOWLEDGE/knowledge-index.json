@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T19:46:24.726Z",
-  "total_verified_learnings": 9347,
+  "last_updated": "2026-12-17T19:58:40.299Z",
+  "total_verified_learnings": 9348,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37405,
+  "total_items": 37421,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225707,8 +225707,8 @@
       "slug": "pingcap-tidb",
       "platform": "github",
       "source_url": "https://github.com/pingcap/tidb",
-      "source_version": "998f7d7b",
-      "content_hash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
+      "source_version": "e237fccc",
+      "content_hash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
       "dossier_path": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pingcap-tidb-learnings.md",
       "promoted_rules": [
@@ -225861,6 +225861,11 @@
           "number": 14448,
           "title": "ddl, executor: remove the DDL analyze timeout and scan with tidb_distsql_scan_co",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14656,
+          "title": "reconcile PD affinity groups in owner background loop",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225868,7 +225873,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T17:10:20.053Z",
+      "verified_at": "2026-12-17T19:58:25.766Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225910,10 +225915,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "repository": "pingcap/tidb",
-      "source_version": "48190973",
-      "content_hash": "b4a2988a1ee082675d9ae3f89a8b22b06331dc55cee9be4f818be60d52cf5ed4",
+      "source_version": "e237fccc",
+      "content_hash": "bb51055b985daacff244b8175ef9f45bace07174097880110125dc66da778181",
       "domain_letter": "I",
-      "persisted_at": "2026-12-15T13:00:16.501Z"
+      "persisted_at": "2026-12-17T19:58:26.813Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pingcap-tidb",
@@ -225922,10 +225927,10 @@
       "relative_path": "08_VERIFICATION/pingcap-tidb-verification-protocol-empirical-defect-shield-for-pingcap-tidb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pingcap/tidb",
       "repository": "pingcap/tidb",
-      "source_version": "998f7d7b",
-      "content_hash": "cc7ae815a76482b83bd55b99d2e38c6c82333a414058817291670a08febdc6e6",
+      "source_version": "e237fccc",
+      "content_hash": "f07ad97fc7270f7da79ffeeaa886fffacf5a00e7a039f468f5f7ac6bfcd26b41",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T17:10:21.738Z"
+      "persisted_at": "2026-12-17T19:58:27.156Z"
     },
     "rule-8415": {
       "learning_id": "rule-8415",
@@ -246555,8 +246560,8 @@
       "slug": "ydb-platform-ydb",
       "platform": "github",
       "source_url": "https://github.com/ydb-platform/ydb",
-      "source_version": "33597e7b",
-      "content_hash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
+      "source_version": "fecc4fa6",
+      "content_hash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
       "dossier_path": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md",
       "promoted_rules": [
@@ -246684,6 +246689,11 @@
           "number": 14425,
           "title": "schemeshard : reject column default changes on legacy replicated tables",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14657,
+          "title": "OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246691,7 +246701,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T13:35:28.223Z",
+      "verified_at": "2026-12-17T19:58:31.089Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246733,10 +246743,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "repository": "ydb-platform/ydb",
-      "source_version": "33597e7b",
-      "content_hash": "460f4f84352f0a284436dc60b458969df2c653a64b5127e1688a2c2f1c2f8852",
+      "source_version": "fecc4fa6",
+      "content_hash": "f1fa9d8cec584aee7f97f4fa913b7e595e980b8ed8748ae9991b319fe17269a9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T13:35:29.280Z"
+      "persisted_at": "2026-12-17T19:58:32.123Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ydb-platform-ydb",
@@ -246745,10 +246755,10 @@
       "relative_path": "08_VERIFICATION/ydb-platform-ydb-verification-protocol-empirical-defect-shield-for-ydb-platform-.md",
       "title": "Verification Protocol: Empirical Defect Shield for ydb-platform/ydb",
       "repository": "ydb-platform/ydb",
-      "source_version": "33597e7b",
-      "content_hash": "302f270aaed8050d25a8140a9b0c0e434a83b018e38c93add73678469307ea34",
+      "source_version": "fecc4fa6",
+      "content_hash": "ef71a7b7cc7beadf297996d2e86e50fc7184f26a5ad03cb3ab161e1284927693",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T13:35:29.630Z"
+      "persisted_at": "2026-12-17T19:58:32.466Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -259831,8 +259841,8 @@
       "slug": "mrkai77-loop",
       "platform": "github",
       "source_url": "https://github.com/mrkai77/Loop",
-      "source_version": "5d72ca42",
-      "content_hash": "7a36cdf28dbf739febb91579d02d68aae99081d928999eb7a0e5959f1a7bbd0e",
+      "source_version": "7f514407",
+      "content_hash": "4e36fb5f10a1d5a1de2752e0b66f1c095d97468634322306c5896d114aea160a",
       "dossier_path": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mrkai77-loop-learnings.md",
       "promoted_rules": [
@@ -259860,6 +259870,11 @@
           "number": 10895,
           "title": "♻️ Split automation into request, queue, runner and presenter",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14655,
+          "title": "✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -259867,7 +259882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T12:12:28.170Z",
+      "verified_at": "2026-12-17T19:58:22.416Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -259921,10 +259936,10 @@
       "relative_path": "08_VERIFICATION/mrkai77-loop-verification-protocol-empirical-defect-shield-for-mrkai77-loop.md",
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77/Loop",
       "repository": "mrkai77/Loop",
-      "source_version": "5d72ca42",
-      "content_hash": "c5ed9c550540b3799102aedddb64c3670661e784bfd6f681b1d500d638905541",
+      "source_version": "7f514407",
+      "content_hash": "61905e5323b0758449694f362f08645b9323d74289537304a4b3db6dcdf06aea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:12:29.116Z"
+      "persisted_at": "2026-12-17T19:58:23.817Z"
     },
     "learn-github-gravitl-netmaker": {
       "learning_id": "learn-github-gravitl-netmaker",
@@ -260116,9 +260131,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mrkai77-loop-learnings",
       "repository": "mrkai77-loop-learnings",
       "source_version": "HEAD",
-      "content_hash": "351f274d3a3190d31d8ba9ed31e60edf1ce79c85538bf5e54111eda0a262868a",
+      "content_hash": "88180c431bab2090d71f127d148494392e85fd0249c0b0b9c77696027af71ce3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:12:36.855Z"
+      "persisted_at": "2026-12-17T19:58:40.299Z"
     },
     "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources": {
       "item_id": "candidate_directive-nm-356-enable-ce-user-acl-policies-with-all-users-and-per-user-sources",
@@ -347384,9 +347399,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B-Instruct-2507 Core Invariants",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
       "source_version": "hf-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "8c1ce2d7412514f4097e9c4bafe29ceb14bf5fdcce4e278cb3ae5080b0f227e4",
+      "content_hash": "c8ba5ab3af5d050436354154ece77f031d6a865a82b7194b6df9a28e85540cc8",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T13:59:50.007Z"
+      "persisted_at": "2026-12-17T19:58:15.139Z"
     },
     "rule-10041": {
       "learning_id": "rule-10041",
@@ -347422,9 +347437,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-instruct-2507-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-instruct-2507-learnings",
       "source_version": "HEAD",
-      "content_hash": "59d6710958cf0e073de34b0a037b52e5d3c3312db9da11704b0b2011fad30010",
+      "content_hash": "d6afd2896c970037837905db8a15c1e6c99f644699ed7d3597f87405dd53aded",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T14:00:06.061Z"
+      "persisted_at": "2026-12-17T19:58:38.793Z"
     },
     "candidate_directive-server-guard-filter-and-catalog-handlers-against-nil-pointer-dereference-on-js": {
       "item_id": "candidate_directive-server-guard-filter-and-catalog-handlers-against-nil-pointer-dereference-on-js",
@@ -377780,7 +377795,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
       "source_version": "hf-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
+      "content_hash": "80f7fbd4b18b880828a5b33a00275d42925085df97d9134ef0d139982a4876eb",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md",
       "promoted_rules": [],
@@ -377789,7 +377804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T13:59:49.292Z",
+      "verified_at": "2026-12-17T19:58:14.386Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -524292,6 +524307,227 @@
       "content_hash": "55b9cf3944fb9ebe1c74d85e28018d356e7f9964368adb449af443dde99d7e07",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T19:46:23.832Z"
+    },
+    "learn-github-kubai087-kubai-icons": {
+      "learning_id": "learn-github-kubai087-kubai-icons",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "kubai087/kubai-icons",
+      "repository": "kubai087/kubai-icons",
+      "slug": "kubai087-kubai-icons",
+      "platform": "github",
+      "source_url": "https://github.com/kubai087/kubai-icons",
+      "source_version": "0a004c4b",
+      "content_hash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+      "dossier_path": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/kubai087-kubai-icons-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 14654,
+          "title": "stop the install tabs scrolling up and down or past their end on touch",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-17T19:58:17.456Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-14654": {
+      "learning_id": "rule-14654",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14654,
+      "title": "stop the install tabs scrolling up and down or past their end on touch",
+      "source_url": "https://github.com/kubai087/kubai-icons",
+      "source_version": "0a004c4b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T19:58:17.456Z"
+    },
+    "candidate_directive-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch": {
+      "item_id": "candidate_directive-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EYC1-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch.md",
+      "title": "stop the install tabs scrolling up and down or past their end on touch",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "0a004c4b",
+      "content_hash": "472c8fb49e4db9a96b07d87a4b3a0a88c59cc62759e8d5ac8fce96ce11c7b9e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T19:58:18.194Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-technical-construction-intelligence-kubai087-kubai-icons-co.md",
+      "title": "Technical Construction Intelligence: kubai087/kubai-icons Core Invariants",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "0a004c4b",
+      "content_hash": "bc746a79d43aeff4493ad0c3f4357c2ef8ef8b94c996bec75cb6bc95ca2d71eb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T19:58:18.515Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kubai087-kubai-icons-verification-protocol-empirical-defect-shield-for-kubai087-.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubai087/kubai-icons",
+      "repository": "kubai087/kubai-icons",
+      "source_version": "0a004c4b",
+      "content_hash": "9d1259c5c7c94425e0a5baccd813d43e4359ad5bb8c5f83afd6499fff12f29d2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T19:58:18.875Z"
+    },
+    "rule-14655": {
+      "learning_id": "rule-14655",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14655,
+      "title": "✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only",
+      "source_url": "https://github.com/mrkai77/Loop",
+      "source_version": "7f514407",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T19:58:22.416Z"
+    },
+    "candidate_directive-add-close-window-action-separate-keypad-enter-from-return-fix-modifier-only": {
+      "item_id": "candidate_directive-add-close-window-action-separate-keypad-enter-from-return-fix-modifier-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEYF-add-close-window-action-separate-keypad-enter-from-return-fix-modifier-only.md",
+      "title": "✨ Add Close Window action, separate keypad Enter from Return, fix modifier-only",
+      "repository": "mrkai77-loop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad0e8646493d37111374aa59d6047231750e5e780dd0efb69c4d54a56a37b57b",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T19:58:39.736Z"
+    },
+    "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mrkai77-loop-content-information-intelligence-mrkai77-loop-core-invariants.md",
+      "title": "Content & Information Intelligence: mrkai77/Loop Core Invariants",
+      "repository": "mrkai77/Loop",
+      "source_version": "7f514407",
+      "content_hash": "b1898312d5c11759f1c1ff46d4a0416fb1aed8945f568b1e7219298ad0978c6c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T19:58:23.517Z"
+    },
+    "rule-14656": {
+      "learning_id": "rule-14656",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14656,
+      "title": "reconcile PD affinity groups in owner background loop",
+      "source_url": "https://github.com/pingcap/tidb",
+      "source_version": "e237fccc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T19:58:25.766Z"
+    },
+    "candidate_directive-reconcile-pd-affinity-groups-in-owner-background-loop": {
+      "item_id": "candidate_directive-reconcile-pd-affinity-groups-in-owner-background-loop",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F4QJ-reconcile-pd-affinity-groups-in-owner-background-loop.md",
+      "title": "reconcile PD affinity groups in owner background loop",
+      "repository": "pingcap/tidb",
+      "source_version": "e237fccc",
+      "content_hash": "ae372ae73cde8e51e9a3f30bd0cd691ad401304ddab4fc36b8860fe99d6d85b2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T19:58:26.492Z"
+    },
+    "rule-14657": {
+      "learning_id": "rule-14657",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14657,
+      "title": "OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #",
+      "source_url": "https://github.com/ydb-platform/ydb",
+      "source_version": "fecc4fa6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T19:58:31.089Z"
+    },
+    "candidate_directive-oom-fix-with-tmeta-de-duplication-tmeta-accounting-in-shared-cache": {
+      "item_id": "candidate_directive-oom-fix-with-tmeta-de-duplication-tmeta-accounting-in-shared-cache",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F8UH-oom-fix-with-tmeta-de-duplication-tmeta-accounting-in-shared-cache.md",
+      "title": "OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #",
+      "repository": "ydb-platform/ydb",
+      "source_version": "fecc4fa6",
+      "content_hash": "b2c7bdbcdd386e1f8408ea19cb09329dafb64d5056ce1ac933bb43772449393a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T19:58:31.818Z"
+    },
+    "candidate_directive-site-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch": {
+      "item_id": "candidate_directive-site-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FD9Z-site-stop-the-install-tabs-scrolling-up-and-down-or-past-their-end-on-touch.md",
+      "title": "site): stop the install tabs scrolling up and down or past their end on touch",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cb3574383b1ccc7cf11d79df30410b57cb07790970019107ba5a67e7c0e12c17",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T19:58:37.560Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-learnings-technical-construction-intelligence-kubai087-kuba.md",
+      "title": "Technical Construction Intelligence: kubai087-kubai-icons-learnings Core Invariants",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad3d39417a187f2af0928d9edebb990ffd83e3df9ae7976cf760d8eed1a2b885",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T19:58:37.862Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubai087-kubai-icons-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/kubai087-kubai-icons-learnings-verification-protocol-empirical-defect-shield-for.md",
+      "title": "Verification Protocol: Empirical Defect Shield for kubai087-kubai-icons-learnings",
+      "repository": "kubai087-kubai-icons-learnings",
+      "source_version": "HEAD",
+      "content_hash": "850f504636761de5992662070d9ecb64a3e4814794be02abd78c0b8b81fe165c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T19:58:38.143Z"
+    },
+    "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mrkai77-loop-learnings-content-information-intelligence-mrkai77-loop-learnings-c.md",
+      "title": "Content & Information Intelligence: mrkai77-loop-learnings Core Invariants",
+      "repository": "mrkai77-loop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "618de64a15cd9d8f0ba598035e020a91600686e9b1f38c864be7d4fa99ec5770",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T19:58:40.022Z"
     }
   },
   "ai-builder-brain": {

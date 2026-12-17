@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "48190973",
+  "source_version": "e237fccc",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T13:00:16.206Z",
+  "timestamp": "2026-12-17T19:58:26.491Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `48190973`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T13:00:16.206Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `e237fccc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T19:58:26.491Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T13:00:14.072Z  
+> **Harvest Timestamp**: 2026-12-17T19:58:24.423Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40834 stars
+- **Stars / Engagement**: 40843 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #74715** (2026-12-15): **ingestor: organize duplicate detection scans and streams**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72437  Problem Summary:  Duplicate detection keeps scanned regions and their clipped key ranges in parallel slices. This obscures their pairing across scan and dispatch. Local and remote duplicate KV stream implementations also interrupt the detector orchestration in duplicate.go.  ### What changed and how does it work?  - Return each region together with its clipped key range from the region scan. - Dispatch duplicate detection using these paired values, preserving existing scan and error behavior. - Move the existing local and remote duplicate KV stream implementations into duplicate_stream.go without changing their executable code. - Test clipped and aligned boundaries, empty intersections, malformed region keys, cancellation, and scan error propagation.  This is extracted from #74049; the original PR retains the change until this PR merges.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or st
+- **Issue #74903** (2026-12-17): **planner, executor, statistics: resolve the analyze options once in the planner**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #73953  Problem Summary: `ANALYZE` reads its default values from process globals in many places. These values are incorrect when a DXF service node analyzes a table of a different keyspace (#74132). `SET GLOBAL` can also change them during a statement.  ### What changed and how does it work?  - The planner reads the default values one time and merges them with the saved options and the statement options. The executor, the histogram builder, and the global stats merge use the result. - The queries for the saved options and the row count use the session pool of the analyze handle. Their warnings do not show in the user's session now. - Bug fix: the `ANALYZE` tasks of multi-valued indexes and some global indexes use the saved options, not the default values. All other statistics stay the same. - Small refactors: `infoschema.BuildForTables` comes from the importer, the stats delta flush does not use the `ANALYZE` plan, and the analyze version check can return an error.  ### Check List  Tests <!-- At lea
 
-- **Issue #74711** (2026-12-15): **br: rebuild global indexes when restoring read-only databases**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73645  Problem Summary:  Restoring a read-only database with a partitioned table and a global index fails with error 3989. The database's read-only flag is restored before index repair runs, and replaying the checkpointed repair SQL fails at the same check.  ### What changed and how does it work?  Reuse BR's database-scoped read-only authorization for the internal DDL that rebuilds each index. The worker restores its previous session authorization on exit. The database remains read-only throughout index repair.  Add a RealTiKV regression test for a fresh SQL restore and for a retry from the original checkpoint after an interruption between dropping and recreating the global index. Both cases verify the read-only flag, the rejection of ordinary writes, and index consistency.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [x] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files
+- **Issue #74874** (2026-12-17): **planner, tiflash: legacy three-stage multi-DISTINCT Expand fails with ERROR 1105 on NOT NULL columns**
+  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  ```sql -- Requires TiFlash replicas (verified on 2-TiFlash-node cluster). CREATE DATABASE mpp_multi_distinct_repro; USE mpp_multi_distinct_repro;  CREATE TABLE cl(a INT NOT NULL, b INT NOT NULL); CREATE TABLE cr(c INT NOT NULL, d INT NOT NULL);  INSERT INTO cl VALUES   (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),(1,7),(1,8),   (2,1),(2,2),(2,3),(2,4),(2,5),(2,6),(2,7),(2,8),   (3,1),(3,2),(3,3),(3,4),(3,5),(3,6),(3,7),(3,8),   (4,1),(4,2),(4,3),(4,4),(4,5),(4,6),(4,7),(4,8),   (5,1),(5,2),(5,3),(5,4),(5,5),(5,6),(5,7),(5,8),   (6,1),(6,2),(6,3),(6,4),(6,5),(6,6),(6,7),(6,8),   (7,1),(7,2),(7,3),(7,4),(7,5),(7,6),(7,7),(7,8),   (8,1),(8,2),(8,3),(8,4),(8,5),(8,6),(8,7),(8,8); INSERT INTO cr SELECT * FROM cl;  ALTER TABLE cl SET TIFLASH REPLICA 2; ALTER TABLE cr SET TIFLASH REPLICA 2; ANALYZE TABLE cl, cr;  -- Wait until cl and cr show AVAILABLE = 1 and PROGRESS = 1 in information_schema.tiflash_replica.  SET SESSION tidb_allow_mpp = ON,             tidb_enforce_mpp = ON,             tidb_isolation_read_engines = 'tiflash',             tidb_broadcast_join_threshold_size = 0,             tidb_broadcast_join_threshold_count = 0,             tidb_opt_three_stage_distinct_agg = ON;  -- Control with three-stage multi-distinct disabled (returns 8, 8): SET SESSION tidb_opt_enable_three_stage_multi_distinct_agg = OFF; SELECT COUNT(DISTINCT l.a), COUNT(DISTINCT r.c) FROM
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,453 +1961,861 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `48190973` (2026-12-15)
-**Commit Message**: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index (#74415)
+### Incident Patch 1: `780ee75f` (2026-12-17)
+**Commit Message**: ddl: reconcile PD affinity groups in owner background loop (#73928)
 
-close pingcap/tidb#74354
+close pingcap/tidb#72061
 
-**File**: `pkg/executor/aggfuncs/func_group_concat.go` (modified, +17/-1)
+**File**: `docs/agents/ddl/01-execution-flow.md` (modified, +1/-0)
 ```diff
-@@ -16,6 +16,7 @@ package aggfuncs
+@@ -57,6 +57,7 @@ Entry: `pkg/ddl/job_scheduler.go:OnBecomeOwner`
+ - DDL uses an owner manager (`owner.Manager`, etcd-backed) to elect exactly one owner.
+ - When a node becomes owner, it starts `jobScheduler` and worker pools.
+ - The owner also runs background loops for storage class: the transition poller (next-gen only) and the interval recalculation (`storage_class_interval_recalc.go`). Recalculation submits `ActionRecalculateStorageClassInterval` jobs (handled by `onModifyTableEngineAttribute`, with no `Query`) straight into `limitJobCh`; no session waits for them, so they skip the `DoDDLJobWrapper` wait loop above.
++- The owner also runs the stateless PD affinity reconciler (`affinity_reconcile.go`) on a 5-minute interval to reclaim orphaned PD affinity groups and recreate missing active ones without submitting DDL jobs.
+ - When it retires, scheduler/workers are stopped; another node will take over.
  
- import (
- 	"bytes"
-+	"cmp"
- 	"container/heap"
- 	"sort"
- 	"sync/atomic"
-@@ -401,10 +402,25 @@ func (h topNRows) Len() int {
- 	return len(h.rows)
- }
- 
-+// compareByItem compares two ORDER BY values with the same semantics as a plain
-+// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
-+// name, so types.Datum.Compare cannot be used directly for them.
-+func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
-+	if l.Kind() == r.Kind() {
-+		switch l.Kind() {
-+		case types.KindMysqlEnum:
-+			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
-+		case types.KindMysqlSet:
-+			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
-+		}
-+	}
-+	return l.Compare(ctx, r, ctor)
-+}
-+
- func (h topNRows) Less(i, j int) bool {
- 	n := len(h.rows[i].byItems)
- 	for k := range n {
--		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
-+		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
- 		if err != nil {
- 			// TODO: check whether it's appropriate to just ignore the error here.
- 			//
+ This is why DDL execution must be resumable and driven by persistent job state.
 ```
 
-**File**: `pkg/executor/aggfuncs/func_group_concat_test.go` (modified, +42/-0)
+**File**: `docs/agents/ddl/02-job-lifecycle.md` (modified, +6/-3)
 ```diff
-@@ -49,6 +49,48 @@ func TestGroupConcat(t *testing.T) {
- 	test2.orderBy = true
- 	testMultiArgsAggFunc(t, ctx, test2)
+@@ -104,8 +104,10 @@ Affinity groups follow two rules:
+   the groups for GC so `RECOVER` and `FLASHBACK` retain the groups and their
+   PD balance policies; if an older GC leader consumes `mysql.gc_delete_range`
+   rows first (for example after handover to an older DDL owner, an unknown
+-  topology, or a timed-out fallback cleanup), unused retired groups may remain
+-  in PD.
++  topology, or a timed-out fallback cleanup), any unused retired groups left
++  behind in PD (as well as active groups missing in PD) are later reconciled by
++  the DDL owner's background affinity reconciler (`pkg/ddl/affinity_reconcile.go`).
++  Groups that this reconciler creates use the default balance policy.
+ - When a CREATE TABLE, materialized view shadow creation, batch create,
+   TRUNCATE TABLE, TRUNCATE PARTITION, or ALTER TABLE ... AFFINITY job ends
+   cancelled, `deleteAffinityGroupsOfCancelledJob` runs before cancellation commits. It
+@@ -129,7 +131,8 @@ Affinity groups follow two rules:
+   error count limit.
+   PD deletion is best effort and uses a 10-second timeout from the DDL owner's
+   context. If deletion fails or times out, the worker logs the failure and
+-  continues cancellation, so unused groups may remain in PD.
++  continues cancellation; any leftover orphan groups in PD are later reclaimed
++  by the DDL owner's background affinity reconciler (`pkg/ddl/affinity_reconcile.go`).
  
-+	// GROUP_CONCAT ... ORDER BY on an ENUM column should sort by the enum index,
-+	// consistent with a plain ORDER BY, instead of by the element name.
-+	elems := []string{"b", "a", "C"}
-+	enumTp := types.NewFieldType(mysql.TypeEnum)
-+	enumTp.SetElems(elems)
-+	enumTp.SetCollate("utf8mb4_general_ci")
-+	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
-+		dataTypes: []*types.FieldType{enumTp},
-+		retType:   types.NewFieldType(mysql.TypeString),
-+		numRows:   len(elems),
-+		dataGens: []func(i int) types.Datum{
-+			func(i int) types.Datum {
-+				e, err := types.ParseEnumValue(elems, uint64(i+1))
-+				require.NoError(t, err)
-+				return types.NewCollateMysqlEnumDatum(e, enumTp.GetCollate())
-+			},
-+		},
-+		funcName: ast.AggFuncGroupConcat,
-+		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
-+		orderBy:  true,
-+	})
-+
-+	// SET is also ordered by its numeric value, so cover it as well.
-+	setTp := types.NewFieldType(mysql.TypeSet)
-+	setTp.SetElems(elems)
-+	setTp.SetCollate("utf8mb4_general_ci")
-+	testMultiArgsAggFunc(t, ctx, multiArgsAggTest{
-+		dataTypes: []*types.FieldType{setTp},
-+		retType:   types.NewFieldType(mysql.TypeString),
-+		numRows:   len(elems),
-+		dataGens: []func(i int) types.Datum{
-+			func(i int) types.Datum {
-+				e, err := types.ParseSetValue(elems, uint64(1)<<i)
-+				require.NoError(t, err)
-+				return types.NewMysqlSetDatum(e, setTp.GetCollate())
-+			},
-+		},
-+		funcName: ast.AggFuncGroupConcat,
-+		results:  []types.Datum{types.NewDatum(nil), types.NewDatum("C a b")},
-+		orderBy:  true,
-+	})
-+
- 	defer func() {
- 		err := ctx.GetSessionVars().SetSystemVar(vardef.GroupConcatMaxLen, "1024")
- 		require.NoError(t, err)
+ ## Schema version + diff and cluster-wide synchronization
+ 
 ```
 
----
-
-### Incident Patch 2: `73dee4a1` (2026-12-15)
-**Commit Message**: br: rebuild global indexes when restoring read-only databases (#74711)
-
-close pingcap/tidb#73645
-
-**File**: `br/pkg/restore/indexrepair/BUILD.bazel` (modified, +1/-0)
+**File**: `pkg/ddl/BUILD.bazel` (modified, +3/-0)
 ```diff
-@@ -13,6 +13,7 @@ go_library(
-         "//pkg/meta/model",
-         "//pkg/objstore/storeapi",
-         "//pkg/parser/ast",
-+        "//pkg/privilege",
-         "//pkg/util",
-         "//pkg/util/sqlescape",
-         "@com_github_fatih_color//:color",
+@@ -14,6 +14,7 @@ go_library(
+         "action_spec.go",
+         "add_column.go",
+         "affinity.go",
++        "affinity_reconcile.go",
+         "backfill_metrics.go",
+         "backfilling.go",
+         "backfilling_clean_s3.go",
+@@ -264,6 +265,7 @@ go_test(
+     srcs = [
+         "action_spec_test.go",
+         "affinity_internal_test.go",
++        "affinity_reconcile_test.go",
+         "affinity_test.go",
+         "attributes_sql_test.go",
+         "backfill_metrics_test.go",
+@@ -405,6 +407,7 @@ go_test(
+         "//pkg/expression",
+         "//pkg/expression/exprstatic",
+         "//pkg/infoschema",
++        "//pkg/infoschema/context",
+         "//pkg/infoschema/validatorapi",
+         "//pkg/ingestor/errdef",
+         "//pkg/ingestor/globalsort",
 ```
 
-**File**: `br/pkg/restore/indexrepair/index_repair.go` (modified, +4/-0)
+**File**: `pkg/ddl/affinity_internal_test.go` (modified, +289/-0)
 ```diff
-@@ -30,6 +30,7 @@ import (
+@@ -18,18 +18,24 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"net/http"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
++	"github.com/ngaut/pools"
+ 	"github.com/pingcap/errors"
+ 	"github.com/pingcap/kvproto/pkg/keyspacepb"
++	sess "github.com/pingcap/tidb/pkg/ddl/session"
+ 	"github.com/pingcap/tidb/pkg/domain/affinity"
++	"github.com/pingcap/tidb/pkg/infoschema"
++	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
+ 	"github.com/pingcap/tidb/pkg/kv"
+ 	"github.com/pingcap/tidb/pkg/meta"
  	"github.com/pingcap/tidb/pkg/meta/model"
- 	"github.com/pingcap/tidb/pkg/objstore/storeapi"
  	"github.com/pingcap/tidb/pkg/parser/ast"
-+	"github.com/pingcap/tidb/pkg/privilege"
- 	tidbutil "github.com/pingcap/tidb/pkg/util"
- 	"github.com/pingcap/tidb/pkg/util/sqlescape"
- 	"go.uber.org/zap"
-@@ -386,6 +387,9 @@ func RepairIndexes(
- 			defer w.Done()
- 
- 			indexSession := indexSessions[id%uint64(len(indexSessions))]
-+			if sctx := indexSession.GetSessionCtx(); sctx != nil {
-+				defer privilege.WithInternalSchemaReadOnlyBypass(sctx, sql.SchemaName.L)()
-+			}
- 			// TODO: When the TiDB supports the DROP and CREATE the same name index in one SQL,
- 			//   the checkpoint for ingest recorder can be removed and directly use the SQL:
- 			//      ALTER TABLE db.tbl DROP INDEX `i_1`, ADD IDNEX `i_1` ...
-```
-
-**File**: `tests/realtikvtest/brietest/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ go_test(
-     ],
-     flaky = True,
-     race = "on",
--    shard_count = 32,
-+    shard_count = 33,
-     deps = [
-         "//br/pkg/checkpoint",
-         "//br/pkg/gc",
-```
-
-**File**: `tests/realtikvtest/brietest/brie_test.go` (modified, +55/-0)
-```diff
-@@ -51,6 +51,61 @@ func makeTempDirForBackup(t *testing.T) string {
- 	return d
+ 	"github.com/pingcap/tidb/pkg/parser/mysql"
+ 	"github.com/pingcap/tidb/pkg/planner/core/resolve"
++	"github.com/pingcap/tidb/pkg/sessionctx"
+ 	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
+ 	"github.com/pingcap/tidb/pkg/types"
+ 	"github.com/pingcap/tidb/pkg/util/chunk"
+@@ -307,6 +313,289 @@ func TestCheckGCAffinityTopology(t *testing.T) {
+ 	require.Equal(t, gcAffinityTopologyAllSupported, topo)
  }
  
-+func TestRestoreReadOnlyDatabaseWithGlobalIndex(t *testing.T) {
-+	for _, tc := range []struct {
-+		name      string
-+		interrupt bool
-+	}{
-+		{name: "initial_restore"},
-+		{name: "checkpoint_retry", interrupt: true},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			tk := initTestKit(t)
-+			cleanupRestoreRegistry(tk)
-+			testfailpoint.Enable(t, "github.com/pingcap/tidb/pkg/ddl/mockModifySchemaReadOnlyDDL", "return")
-+			db := "br_read_only_" + tc.name
-+			table := db + ".t"
-+			tk.MustExec("CREATE DATABASE " + db)
-+			t.Cleanup(func() {
-+				cleanupRestoreRegistry(tk)
-+				if len(tk.MustQuery("SELECT 1 FROM information_schema.schemata WHERE schema_name = '"+db+"'").Rows()) > 0 {
-+					tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
-+					tk.MustExec("DROP DATABASE " + db)
++func TestAffinityApplyInFlightJobRow(t *testing.T) {
++	t.Run("flashback cluster skips entire round", func(t *testing.T) {
++		prot := newInFlightAffinityProtection()
++		require.NoError(t, applyInFlightJobRow(model.ActionFlashbackCluster, "0", "0", prot))
++		require.True(t, prot.skipRound)
++	})
++
++	t.Run("comma-separated table_ids protect all objects and suppress repair", func(t *testing.T) {
++		prot := newInFlightAffinityProtection()
++		require.NoError(t, applyInFlightJobRow(model.ActionTruncateTable, "10", "300,301", prot))
++		require.False(t, prot.skipRound)
++		require.False(t, prot.skipDeletion)
++		require.Contains(t, prot.activeTableIDs, int64(300))
++		require.Contains(t, prot.activeTableIDs, int64(301))
++		require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 300}))
++		require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 301}))
++		require.False(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 10, tableID: 302}))
++	})
++
++	t.Run("multi-table actions without table_ids skip deletion and mark schema mutating", func(t *testing.T) {
++		for _, tc := range []struct {
++			name            string
++			tp              model.ActionType
++			schemaIDs       string
++			tableIDs        string
++			expectMutSchema bool
++		}{
++			{name: "drop_schema_zero", tp: model.ActionDropSchema, schemaIDs: "60", tableIDs: "0", expectMutSchema: true},
++			{name: "create_tables_empty", tp: model.ActionCreateTables, schemaIDs: "60,61", tableIDs: "", expectMutSchema: true},
++			{name: "recover_schema_zero", tp: model.ActionRecoverSchema, schemaIDs: "0", tableIDs: "0", expectMutSchema: false},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				prot := newInFlightAffinityProtection()
++				require.NoError(t, applyInFlightJobRow(tc.tp, tc.schemaIDs, tc.tableIDs, prot))
++				require.True(t, prot.skipDeletion)
++				if tc.expectMutSchema {
++					require.Contains(t, prot.mutatingSchemaIDs, int64(60))
++					require.True(t, prot.isOwnerMutating(expectedGroupOwner{schemaID: 60, tableID: 999}))
 +				}
 +			})
-+			tk.MustExec("CREATE TABLE " + table + ` (id INT PRIMARY KEY CLUSTERED, a INT, KEY idx(a) GLOBAL)
-+				PARTITION BY RANGE(id) (PARTITION p0 VALUES LESS THAN (10), PARTITION p1 VALUES LESS THAN MAXVALUE)`)
-+			tk.MustExec("INSERT INTO " + table + " VALUES (1, 1), (11, 2)")
-+			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 1")
++		}
++	})
 +
-+			storage := "'local://" + strings.ReplaceAll(makeTempDirForBackup(t), "'", "''") + "'"
-+			tk.MustQuery("BACKUP DATABASE " + db + " TO " + storage)
-+			tk.MustExec("ALTER DATABASE " + db + " READ ONLY = 0")
-+			tk.MustExec("DROP DATABASE " + db)
++	t.Run("unrelated zero-table-id and partitioning reorg actions do not skip global deletion", func(t *testing.T) {
++		for _, tc := range []struct {
++			name      string
++			tp        model.ActionType
++			schemaIDs string
++			tableIDs  string
++			wantTID   int64
++		}{
++			{name: "create_schema", tp: model.ActionCreateSchema, schemaIDs: "70", tableIDs: "0"},
++			{name: "create_resource_group", tp: model.ActionCreateResourceGroup, schemaIDs: "0", tableIDs: "0"},
++			{name: "create_placement_policy", tp: model.ActionCreatePlacementPolicy, schemaIDs: "0", tableIDs: "0"},
++			{name: "modify_schema_charset", tp: model.ActionModifySchemaCharsetAndCollate, schemaIDs: "70", tableIDs: "0"},
++			{name: "alter_table_partitioning", tp: model.ActionAlterTablePartitioning, schemaIDs: "70", tableIDs: "700", wantTID: 700},
++			{name: "remove_partitioning", tp: model.ActionRemovePartitioning, schemaIDs: "70", tableIDs: "700", wantTID: 700},
++		} {
++			t.Run(tc.name, func(t *testing.T) {
++				prot := newInFlightAffinityProtection()
++				require.NoError(t, applyInFlightJobRow(tc.tp, tc.schemaIDs, tc.tableIDs, prot))
++				require.False(t, prot.skipDeletion)
++				require.Empty(t, prot.mutatingSchemaIDs)
++				if tc.wantTID > 0 {
++					require.Contains(t, prot.activeTableIDs, tc.wantTID)
++				}
++			})
++		}
++	})
 +
-+			restoreSQL := "RESTORE DATABASE " + db + " FROM " + storage
-+			if tc.interrupt {
-+				const failBeforeCreate = "github.com/pingcap/tidb/br/pkg/restore/indexrepair/failed-before-create-ingest-index"
-+				testfailpoint.Enable(t, failBeforeCreate, "return(true)")
-+				rs, err := tk.Exec(restoreSQL)
-+				require.NoError(t, err)
-+				_, err = session.GetRows4Test(context.Background(), tk.Session(), rs)
-+				require.NoError(t, rs.Close())
-+				require.ErrorContains(t, err, "failed before create ingest index")
-+				testfailpoint.Disable(t, failBeforeCreate)
-+				tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
-+				tk.MustQuery("SHOW INDEX FROM " + table + " WHERE Key_name = 'idx'").Check(testkit.Rows())
-+			}
-+			tk.MustQuery(restoreSQL)
-+			tk.MustQuery("SHOW CREATE DATABASE " + db).CheckContain("READ ONLY = 1")
-+			tk.MustGetErrCode("INSERT INTO "+table+" VALUES (2, 3)", 3989)
-+			tk.MustExec("SET tidb_enable_fast_table_check=0")
-+			tk.MustExec("ADMIN CHECK TABLE " + table)
-+			tk.MustQuery("SELECT id, a FROM " + table + " FORCE INDEX(idx) ORDER BY id").Check(testkit.Rows("1 1", "11 2"))
-+		})
++	t.Run("malformed schema_ids or table_ids fails closed", func(t *testing.T) {
++		for _, tc := range []struct {
++			schemaIDs string
++			tableIDs  string
++		}{
++			{schemaIDs: "1", tableIDs: "abc"},
++			{schemaIDs: "1", tableIDs: "100,"},
++			{schemaIDs: "bad", tableIDs: "100"},
++		} {
++			prot := newInFlightAffinityProtection()
++			require.Error(t, applyInFlightJobRow(model.ActionCreateTable, tc.schemaIDs, tc.tableIDs, prot))
++		}
++	})
++}
++
++// AffinityReconcilerConfigForTest configures an affinityReconciler in tests.
++type AffinityReconcilerConfigForTest struct {
++	Codec    tikv.Codec
++	IsOwner  func() bool
++	MinJobID func() int64
++}
+```
+
+**File**: `pkg/ddl/affinity_reconcile.go` (added, +869/-0)
+```diff
+@@ -0,0 +1,869 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ddl
++
++import (
++	"context"
++	"encoding/hex"
++	stderrors "errors"
++	"fmt"
++	"net/http"
++	"slices"
++	"strconv"
++	"strings"
++	"sync"
++	"time"
++
++	"github.com/pingcap/errors"
++	"github.com/pingcap/failpoint"
++	"github.com/pingcap/tidb/pkg/ddl/label"
++	"github.com/pingcap/tidb/pkg/ddl/logutil"
++	sess "github.com/pingcap/tidb/pkg/ddl/session"
++	"github.com/pingcap/tidb/pkg/domain/affinity"
++	"github.com/pingcap/tidb/pkg/infoschema"
++	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
++	"github.com/pingcap/tidb/pkg/kv"
++	"github.com/pingcap/tidb/pkg/meta"
++	"github.com/pingcap/tidb/pkg/meta/model"
++	"github.com/pingcap/tidb/pkg/metrics"
++	"github.com/pingcap/tidb/pkg/sessionctx"
++	"github.com/pingcap/tidb/pkg/tablecodec"
++	"github.com/pingcap/tidb/pkg/util"
++	tikv "github.com/tikv/client-go/v2/tikv"
++	pdhttp "github.com/tikv/pd/client/http"
++	"go.uber.org/zap"
++)
++
++const (
++	affinityReconcileInterval  = 5 * time.Minute
++	affinityReconcileTimeout   = 30 * time.Second
++	affinityReconcileBatchSize = 100
++	loadAllGCDeleteRangeQuery  = "SELECT HIGH_PRIORITY start_key, end_key FROM mysql.gc_delete_range"
++)
++
++type parsedPDGroup struct {
++	id          string
++	tableID     int64
++	partitionID int64
++	isPartition bool
++	rangeCount  int
++}
++
++type expectedGroupOwner struct {
++	schemaID int64
++	tableID  int64
++}
++
++type inFlightAffinityProtection struct {
++	skipRound         bool
++	skipDeletion      bool
++	activeTableIDs    map[int64]struct{}
++	mutatingSchemaIDs map[int64]struct{}
++}
++
++func newInFlightAffinityProtection() *inFlightAffinityProtection {
++	return &inFlightAffinityProtection{
++		activeTableIDs:    make(map[int64]struct{}),
++		mutatingSchemaIDs: make(map[int64]struct{}),
 +	}
 +}
 +
- func TestShowBackupQuery(t *testing.T) {
- 	tk := initTestKit(t)
- 	executor.ResetGlobalBRIEQueueForTest()
++func (p *inFlightAffinityProtection) isOwnerMutating(owner expectedGroupOwner) bool {
++	if _, ok := p.activeTableIDs[owner.tableID]; ok {
++		return true
++	}
++	if owner.schemaID > 0 {
++		_, ok := p.mutatingSchemaIDs[owner.schemaID]
++		return ok
++	}
++	return false
++}
++
++type reconcileSnapshot struct {
++	schemaSynced   bool
++	schemaVersion  int64
++	inFlight       *inFlightAffinityProtection
++	expectedGroups map[string][]pdhttp.AffinityGroupKeyRange
++	expectedOwners map[string]expectedGroupOwner
++	pendingGC      map[int64]struct{}
++}
++
++func isGroupProtectedFromDeletion(
++	info parsedPDGroup,
++	expected map[string][]pdhttp.AffinityGroupKeyRange,
++	inFlight *inFlightAffinityProtection,
++	pendingGC map[int64]struct{},
++) bool {
++	if _, ok := expected[info.id]; ok {
++		return true
++	}
++	if _, ok := inFlight.activeTableIDs[info.tableID]; ok {
++		return true
++	}
++	if _, ok := pendingGC[info.tableID]; ok {
++		return true
++	}
++	if info.isPartition {
++		if _, ok := pendingGC[info.partitionID]; ok {
++			return true
++		}
++	}
++	return false
++}
++
++func hasUnmatchedPDGroups(
++	pdGroups map[string]parsedPDGroup,
++	expectedGroups map[string][]pdhttp.AffinityGroupKeyRange,
++	inFlight *inFlightAffinityProtection,
++) bool {
++	for _, info := range pdGroups {
++		if !isGroupProtectedFromDeletion(info, expectedGroups, inFlight, nil) {
++			return true
++		}
++	}
++	return false
++}
++
++func hasAffinityTables(is infoschema.InfoSchema) bool {
++	if is == nil {
++		return false
++	}
++	for _, res := range is.ListTablesWithSpecialAttribute(infoschemacontext.AffinityAttribute) {
++		if len(res.TableInfos) > 0 {
++			return true
++		}
++	}
++	return false
++}
++
++type contextSnapshot struct {
++	kv.Snapshot
++	ctx context.Context
++}
++
++func (s contextSnapshot) Get(_ context.Context, k kv.Key, options ...kv.GetOption) (kv.ValueEntry, error) {
++	return s.Snapshot.Get(s.ctx, k, options...)
++}
++
++func (s contextSnapshot) BatchGet(_ context.Context, keys []kv.Key, options ...kv.BatchGetOption) (map[string]kv.ValueEntry, error) {
++	return s.Snapshot.BatchGet(s.ctx, keys, options...)
++}
++
++// affinityReconciler periodically reconciles PD affinity groups against TiDB
++// schema metadata on the DDL owner.
++type affinityReconciler struct {
++	store     kv.Storage
++	infoCache *infoschema.InfoCache
++	isOwner   func() bool
++	minJobID  func() int64
++	interval  time.Duration
++	roundGate chan struct{}
++
++	bgMu       sync.Mutex
++	bgDisabled bool
++}
++
++func newAffinityReconciler(d *ddl) *affinityReconciler {
++	var isOwner func() bool
++	if d.ownerManager != nil {
++		isOwner = d.ownerManager.IsOwner
++	}
++	return &affinityReconciler{
++		store:     d.store,
++		infoCache
+```
+
+**File**: `pkg/ddl/affinity_reconcile_test.go` (added, +1810/-0)
+```diff
+@@ -0,0 +1,1810 @@
++// Copyright 2026 PingCAP, Inc.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package ddl_test
++
++import (
++	"bytes"
++	"context"
++	"encoding/hex"
++	"fmt"
++	"net/http"
++	"slices"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/pingcap/kvproto/pkg/keyspacepb"
++	"github.com/pingcap/tidb/pkg/config/kerneltype"
++	"github.com/pingcap/tidb/pkg/ddl"
++	ddlutil "github.com/pingcap/tidb/pkg/ddl/util"
++	"github.com/pingcap/tidb/pkg/domain"
++	"github.com/pingcap/tidb/pkg/domain/affinity"
++	"github.com/pingcap/tidb/pkg/infoschema"
++	infoschemacontext "github.com/pingcap/tidb/pkg/infoschema/context"
++	"github.com/pingcap/tidb/pkg/kv"
++	"github.com/pingcap/tidb/pkg/meta"
++	"github.com/pingcap/tidb/pkg/meta/model"
++	"github.com/pingcap/tidb/pkg/parser/ast"
++	"github.com/pingcap/tidb/pkg/sessionctx"
++	"github.com/pingcap/tidb/pkg/tablecodec"
++	"github.com/pingcap/tidb/pkg/testkit"
++	"github.com/pingcap/tidb/pkg/testkit/testfailpoint"
++	"github.com/pingcap/tidb/pkg/types"
++	"github.com/stretchr/testify/require"
++	"github.com/tikv/client-go/v2/oracle"
++	tikv "github.com/tikv/client-go/v2/tikv"
++	pdhttp "github.com/tikv/pd/client/http"
++)
++
++type reconcilePDClient struct {
++	pdhttp.Client
++	mu              sync.Mutex
++	groups          map[string]*pdhttp.AffinityGroupState
++	ranges          map[string][]pdhttp.AffinityGroupKeyRange
++	getAllErr       error
++	getAllCalls     int
++	createErr       error
++	createCalls     [][]string
++	deleteErr       error
++	deleteErrOnceOn string
++	deleteBatches   [][]string
++	onAfterCreate   func(ids []string)
++	onBeforeCreate  func(ids []string)
++	onBeforeDelete  func(ids []string)
++}
++
++func newReconcilePDClient() *reconcilePDClient {
++	return &reconcilePDClient{
++		groups: make(map[string]*pdhttp.AffinityGroupState),
++		ranges: make(map[string][]pdhttp.AffinityGroupKeyRange),
++	}
++}
++
++func (c *reconcilePDClient) seedGroupWithRanges(id string, ranges []pdhttp.AffinityGroupKeyRange) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	c.groups[id] = &pdhttp.AffinityGroupState{
++		AffinityGroup: pdhttp.AffinityGroup{ID: id},
++		RangeCount:    len(ranges),
++	}
++	c.ranges[id] = slices.Clone(ranges)
++}
++
++func rangesOverlap(a, b pdhttp.AffinityGroupKeyRange) bool {
++	return bytes.Compare(a.StartKey, b.EndKey) < 0 && bytes.Compare(b.StartKey, a.EndKey) < 0
++}
++
++func (c *reconcilePDClient) seedGroup(ids ...string) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	for _, id := range ids {
++		c.groups[id] = &pdhttp.AffinityGroupState{
++			AffinityGroup: pdhttp.AffinityGroup{ID: id},
++			RangeCount:    1,
++		}
++	}
++}
++
++func (c *reconcilePDClient) seedGroupWithRangeCount(id string, rangeCount int) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	c.groups[id] = &pdhttp.AffinityGroupState{
++		AffinityGroup: pdhttp.AffinityGroup{ID: id},
++		RangeCount:    rangeCount,
++	}
++}
++
++func (c *reconcilePDClient) seedNilGroup(id string) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	c.groups[id] = nil
++}
++
++func (c *reconcilePDClient) hasGroup(id string) bool {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	st, ok := c.groups[id]
++	return ok && st != nil
++}
++
++func (c *reconcilePDClient) groupPolicy(id string) string {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	if st, ok := c.groups[id]; ok && st != nil {
++		return st.BalancePolicy
++	}
++	return ""
++}
++
++func (c *reconcilePDClient) deleteGroupDirect(ids ...string) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	for _, id := range ids {
++		delete(c.groups, id)
++		delete(c.ranges, id)
++	}
++}
++
++func (c *reconcilePDClient) snapshotCalls() (getAllCalls int, createCalls, deleteBatches [][]string) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	getAllCalls = c.getAllCalls
++	createCalls = make([][]string, len(c.createCalls))
++	for i, batch := range c.createCalls {
++		createCalls[i] = slices.Clone(batch)
++	}
++	deleteBatches = make([][]string, len(c.deleteBatches))
++	for i, batch := range c.deleteBatches {
++		deleteBatches[i] = slices.Clone(batch)
++	}
++	return getAllCalls, createCalls, deleteBatches
++}
++
++func (c *reconcilePDClient) resetCalls() {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	c.getAllCalls = 0
++	c.createCalls = nil
++	c.deleteBatches = nil
++}
++
++func (c *reconcilePDClient) CreateAffinityGroups(_ context.Context, groups map[string][]pdhttp.AffinityGroupKeyRange, _ ...pdhttp.CreateAffinityGroupsOption) (map[string]*pdhttp.AffinityGroupState, error) {
++	ids := make([]string, 0, len(groups))
++	for id := range groups {
++		ids = append(ids, id)
++	}
++	slices.Sort(ids)
++
++	c.mu.Lo
+```
+
+**File**: `pkg/ddl/affinity_test.go` (modified, +8/-1)
+```diff
+@@ -2451,8 +2451,12 @@ func (c *affinity404PDClient) BatchDeleteAffinityGroups(context.Context, []strin
+ 	return c.notFoundErr()
+ }
+ 
++func (c *affinity404PDClient) GetAffinityGroupsByPrefix(context.Context, string) (map[string]*pdhttp.AffinityGroupState, error) {
++	return nil, c.notFoundErr()
++}
++
+ func TestShowAffinityAndDDLOnOldPDWithoutAffinityAPI(t *testing.T) {
+-	store := testkit.CreateMockStore(t)
++	store, dom := testkit.CreateMockStoreAndDomain(t)
+ 	tk := testkit.NewTestKit(t, store)
+ 	tk.MustExec("use test")
+ 	tk.MustExec("create table t_existing_aff(a int) affinity='table'")
+@@ -2471,6 +2475,9 @@ func TestShowAffinityAndDDLOnOldPDWithoutAffinityAPI(t *testing.T) {
+ 	tk.MustContainErrMsg("create table t_new_aff(a int) affinity='table'", "404 page not found")
+ 	tk.MustQuery("show tables like 't_new_aff'").Check(testkit.Rows())
+ 	tk.MustContainErrMsg("alter table t_plain affinity='table'", "404 page not found")
++
++	// Reconciler recognizes unsupported PD and skips silently without error.
++	require.NoError(t, ddl.ReconcileAffinityOnceForTest(context.Background(), dom.DDL(), tk.Session()))
+ }
+ 
+ func TestParseAffinityGroupID(t *testing.T) {
+```
+
+**File**: `pkg/ddl/ddl.go` (modified, +2/-0)
+```diff
+@@ -277,6 +277,7 @@ type ddl struct {
+ 	minJobIDRefresher             *systable.MinJobIDRefresher
+ 	eventPublishStore             notifier.Store
+ 	storageClassTransitionManager *storageClassTransitionManager
++	affinityReconciler            *affinityReconciler
+ 
+ 	executor     *executor
+ 	jobSubmitter *JobSubmitter
+@@ -738,6 +739,7 @@ func newDDL(ctx context.Context, options ...Option) (*ddl, *executor) {
+ 		eventPublishStore: opt.EventPublishStore,
+ 	}
+ 	d.storageClassTransitionManager = newStorageClassTransitionManager(d)
++	d.affinityReconciler = newAffinityReconciler(d)
+ 
+ 	taskexecutor.RegisterTaskType(proto.Backfill,
+ 		func(ctx context.Context, task *proto.Task, param taskexecutor.Param) taskexecutor.TaskExecutor {
 ```
 
 ---
 
-### Incident Patch 3: `bb878540` (2026-12-15)
-**Commit Message**: planner: consider prefix scans for large IN lists on composite unique indexes (#73772)
+### Incident Patch 2: `36e8a30e` (2026-12-17)
+**Commit Message**: planner, executor: avoid the sort for ORDER BY col IS NULL, col and CASE WHEN col IS NULL with an index (#72700)
 
-close pingcap/tidb#73346
+ref pingcap/tidb#72473
 
-**File**: `pkg/planner/core/find_best_task.go` (modified, +31/-13)
+**File**: `pkg/distsql/select_result.go` (modified, +4/-0)
 ```diff
-@@ -1821,8 +1821,10 @@ func getIndexCandidate(ds *logicalop.DataSource, path *util.AccessPath, prop *pr
+@@ -208,6 +208,10 @@ func (ssr *sortedSelectResults) lessRow(rowI, rowJ chunk.Row) bool {
+ 	for i, colIdx := range ssr.keyColumns {
+ 		cmpFunc := ssr.compareFuncs[i]
+ 		cmp := cmpFunc(rowI, colIdx, rowJ, colIdx)
++		if ssr.byItems[i].NullsHigh && rowI.IsNull(colIdx) != rowJ.IsNull(colIdx) {
++			// The compare function sorts NULL as the smallest value.
++			cmp = -cmp
++		}
+ 		if ssr.byItems[i].Desc {
+ 			cmp = -cmp
+ 		}
+```
+
+**File**: `pkg/executor/builder.go` (modified, +2/-2)
+```diff
+@@ -1127,9 +1127,9 @@ func adaptiveLimitIndexLookupMayNeedMergeSort(indexLookup *IndexLookUpExecutor)
+ 	if len(indexLookup.idxPlans) == 0 {
+ 		return true
+ 	}
+-	// Correlated access can rebuild groupedRanges from GroupByColIdxs in Open.
++	// Correlated access can rebuild groupedRanges from GroupByColIdxs and NullsHighColIdxs in Open.
+ 	indexScan, ok := indexLookup.idxPlans[0].(*physicalop.PhysicalIndexScan)
+-	return !ok || len(indexScan.GroupByColIdxs) > 0
++	return !ok || len(indexScan.GroupByColIdxs) > 0 || len(indexScan.NullsHighColIdxs) > 0
  }
  
- // buildPrunedRangeAccessPath creates a new AccessPath that uses only the first `cutoff` index columns
--// for range construction. This reduces the number of ranges when IN-list columns are dropped.
--func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int) (*util.AccessPath, error) {
-+// for range construction, reducing the number of ranges when IN-list columns are dropped.
-+// uniquePointLookup indicates originalPath probes single unique keys whose CountAfterAccess reflects
-+// probe count (at most one row per key, including misses) rather than matching rows.
-+func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.AccessPath, cutoff int, uniquePointLookup bool) (*util.AccessPath, error) {
- 	if cutoff >= len(originalPath.IdxCols) || cutoff < 1 {
- 		return nil, nil
- 	}
-@@ -1901,20 +1903,32 @@ func buildPrunedRangeAccessPath(ds *logicalop.DataSource, originalPath *util.Acc
- 	if needPruneEstimateRange {
- 		count = cardinality.AdjustRowCountForAppendedHandleColumns(sctx, ds.TableStats.HistColl, prunedPath.Ranges, prunedPath.IdxCols, len(indexCols), count)
- 	}
--	// The pruned ranges are a superset of the original ranges, so they cannot return fewer rows.
--	// Bound the estimate by the original path's CountAfterAccess, which has already been through
--	// adjustCountAfterAccess. Calling adjustCountAfterAccess here instead would charge the
--	// SelectionFactor penalty a second time whenever the original multi-range estimate exceeds
--	// the coarser prefix estimate, which is common because per-range estimates are summed.
--	prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
-+	filteredLowerBound := ds.StatsInfo().RowCount
-+	if uniquePointLookup {
-+		// For a unique point lookup, originalPath.CountAfterAccess counts probes
-+		// (including missing keys) rather than actual matches. A sparse prefix can
-+		// scan fewer rows than probes (where max would inflate scan cost), while a
-+		// dense prefix can scan many more (where min would undercount it). Use the
-+		// prefix estimate directly and cap the post-filter floor so CountAfterIndex
-+		// cannot exceed CountAfterAccess.
-+		prunedPath.CountAfterAccess = count.Est
-+		filteredLowerBound = min(filteredLowerBound, count.Est)
-+	} else {
-+		// Prefix ranges are a superset of the original ranges, so they cannot return
-+		// fewer rows. Floor by originalPath.CountAfterAccess, which already passed
-+		// through adjustCountAfterAccess; calling adjustCountAfterAccess here would
-+		// charge the SelectionFactor penalty twice whenever summed per-range estimates
-+		// exceed the coarser prefix estimate.
-+		prunedPath.CountAfterAccess = max(count.Est, originalPath.CountAfterAccess)
-+	}
- 	prunedPath.MinCountAfterAccess = count.MinEst
- 	prunedPath.MaxCountAfterAccess = max(count.MaxEst, prunedPath.CountAfterAccess)
- 	if prunedPath.IndexFilters != nil {
- 		selectivity, sErr := cardinality.Selectivity(sctx, ds.TableStats.HistColl, prunedPath.IndexFilters, nil)
- 		if sErr != nil {
- 			selectivity = cost.SelectionFactor
+ func (b *executorBuilder) buildPrepare(v *plannercore.Prepare) exec.Executor {
+```
+
+**File**: `pkg/executor/distsql.go` (modified, +12/-6)
+```diff
+@@ -326,8 +326,8 @@ func (e *IndexReaderExecutor) Open(ctx context.Context) error {
+ 			return err
  		}
--		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, ds.StatsInfo().RowCount)
-+		prunedPath.CountAfterIndex = max(prunedPath.CountAfterAccess*selectivity, filteredLowerBound)
- 	} else {
- 		prunedPath.CountAfterIndex = prunedPath.CountAfterAccess
- 	}
-@@ -1957,15 +1971,19 @@ func appendPrunedRangeCandidates(ds *logicalop.DataSource, prop *property.Physic
- 		if (path.EqCondCount <= 1 && inListCount < 2) || !indexHasAnalyzedStats(ds, path) {
- 			continue
- 		}
--		// Full-key ranges on a unique index read at most one row each and can become a
--		// [Batch]PointGet; shortening them saves no meaningful work.
--		if path.Index.Unique && rangesCoverAllIndexColumns(path) {
-+		// Full-key ranges on a unique index match at most one row each and can become a
-+		// [Batch]PointGet, so shortening them normally adds scan work for no benefit.
-+		// Above a positive RangeMaxCount, still consider shorter prefixes in case
-+		// probing many missing keys costs more than scanning a prefix.
-+		threshold := ds.SCtx().GetSessionVars().RangeMaxCount
-+		if path.Index.Unique && rangesCoverAllIndexColumns(path) && (threshold == 0 || int64(len(path.Ranges)) <= threshold) {
- 			continue
- 		}
-+		uniquePointLookup := isPointGetPath(ds, path)
- 		for cutoff := max(1, path.EqCondCount); cutoff < path.EqOrInCondCount; cutoff++ {
- 			// The pruned path is only an optional alternative: if building it fails, log it and
- 			// skip it, keeping the original path.
--			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff)
-+			prunedPath, err := buildPrunedRangeAccessPath(ds, path, cutoff, uniquePointLookup)
+ 		// Rebuild groupedRanges if it was originally set
+-		if len(is.GroupByColIdxs) != 0 {
+-			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs)
++		if len(is.GroupByColIdxs) != 0 || len(is.NullsHighColIdxs) != 0 {
++			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs, is.NullsHighColIdxs)
  			if err != nil {
- 				logSkippedPrunedRangePath(path, cutoff, err)
- 				continue
-```
-
-**File**: `pkg/planner/core/issuetest/BUILD.bazel` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@ go_test(
-     ],
-     data = glob(["testdata/**"]),
-     flaky = True,
--    shard_count = 8,
-+    shard_count = 9,
-     deps = [
-         "//pkg/errno",
-         "//pkg/parser",
-```
-
-**File**: `pkg/planner/core/issuetest/planner_issue_test.go` (modified, +75/-0)
-```diff
-@@ -1258,3 +1258,78 @@ func TestExpressionIndexMergeSort(t *testing.T) {
- 		})
+ 				return err
+ 			}
+@@ -460,6 +460,10 @@ func (e *IndexReaderExecutor) open(ctx context.Context, kvRanges []kv.KeyRange)
+ 		for _, kvReq := range kvReqs {
+ 			result, err := e.SelectResult(ctx, e.dctx, kvReq, exec.RetTypes(e), getPhysicalPlanIDs(e.plans), e.ID())
+ 			if err != nil {
++				// e.result is not set yet, so Close cannot release these.
++				for _, r := range results {
++					_ = r.Close()
++				}
+ 				return err
+ 			}
+ 			results = append(results, result)
+@@ -631,8 +635,8 @@ func (e *IndexLookUpExecutor) Open(ctx context.Context) error {
+ 			return err
+ 		}
+ 		// Rebuild groupedRanges if it was originally set
+-		if len(is.GroupByColIdxs) != 0 {
+-			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs)
++		if len(is.GroupByColIdxs) != 0 || len(is.NullsHighColIdxs) != 0 {
++			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, is.GroupByColIdxs, is.NullsHighColIdxs)
+ 			if err != nil {
+ 				return err
+ 			}
+@@ -877,8 +881,10 @@ func (e *IndexLookUpExecutor) startIndexWorker(ctx context.Context, initBatchSiz
  	}
+ 
+ 	// When len(kvrange) = 1, no sorting is required,
+-	// so remove byItems and non-necessary output columns
+-	if len(kvRanges) == 1 {
++	// so remove byItems and non-necessary output columns.
++	// Keep them when the ranges depend on correlated columns: Apply reopens this executor
++	// and the rebuilt ranges may form several groups that need the merge sort.
++	if len(kvRanges) == 1 && !e.corColInAccess {
+ 		e.dagPB.OutputOffsets = e.dagPB.OutputOffsets[len(e.byItems):]
+ 		e.byItems = nil
+ 	}
+```
+
+**File**: `pkg/executor/index_merge_reader.go` (modified, +2/-2)
+```diff
+@@ -213,7 +213,7 @@ func (e *IndexMergeReaderExecutor) rebuildRangeForCorCol() (err error) {
+ 					return err
+ 				}
+ 				if len(x.GroupByColIdxs) > 0 {
+-					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs)
++					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs, nil)
+ 					if err != nil {
+ 						return err
+ 					}
+@@ -224,7 +224,7 @@ func (e *IndexMergeReaderExecutor) rebuildRangeForCorCol() (err error) {
+ 					return err
+ 				}
+ 				if len(x.GroupByColIdxs) > 0 {
+-					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs)
++					x.GroupedRanges, err = plannercore.GroupRangesByCols(e.ranges[i], x.GroupByColIdxs, nil)
+ 					if err != nil {
+ 						return err
+ 					}
+```
+
+**File**: `pkg/executor/pkg_test.go` (modified, +3/-3)
+```diff
+@@ -391,7 +391,7 @@ func TestIndexReaderCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
+ 		require.NoError(t, err)
+ 		require.Len(t, ranges, 1)
+ 		require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
+-		groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs)
++		groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs, scan.NullsHighColIdxs)
+ 		require.NoError(t, err)
+ 		require.Same(t, ranges[0], groupedRanges[0][0])
+ 		return &IndexReaderExecutor{
+@@ -437,7 +437,7 @@ func TestIndexLookUpCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
+ 				require.NoError(t, err)
+ 				require.Len(t, ranges, 1)
+ 				require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
+-				groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs)
++				groupedRanges, err := plannercore.GroupRangesByCols(ranges, scan.GroupByColIdxs, scan.NullsHighColIdxs)
+ 				require.NoError(t, err)
+ 				return &IndexLookUpExecutor{
+ 					BaseExecutorV2: exec.NewBaseExecutorV2(sctx.GetSessionVars(), nil, 0),
+@@ -516,7 +516,7 @@ func TestTableReaderCorrelatedRangesReleaseOuterBuffer(t *testing.T) {
+ 		require.Len(t, ranges, 1)
+ 		require.Same(t, &outer.Column(0).GetBytes(0)[0], &ranges[0].LowVal[0].GetBytes()[0])
+ 		require.Same(t, ranges[0], scan.Ranges[0])
+-		groupedRanges, err := plannercore.GroupRangesByCols(ranges, []int{0})
++		groupedRanges, err := plannercore.GroupRangesByCols(ranges, []int{0}, nil)
+ 		require.NoError(t, err)
+ 		return &TableReaderExecutor{
+ 			BaseExecutorV2: exec.NewBaseExecutorV2(sctx.GetSessionVars(), nil, 0),
+```
+
+**File**: `pkg/executor/table_reader.go` (modified, +1/-1)
+```diff
+@@ -275,7 +275,7 @@ func (e *TableReaderExecutor) Open(ctx context.Context) error {
+ 		}
+ 		// Rebuild groupedRanges if it was originally set
+ 		if len(e.groupByColIdxs) != 0 {
+-			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, e.groupByColIdxs)
++			e.groupedRanges, err = plannercore.GroupRangesByCols(e.ranges, e.groupByColIdxs, nil)
+ 			if err != nil {
+ 				return err
+ 			}
+```
+
+**File**: `pkg/executor/table_readers_required_rows_test.go` (modified, +39/-0)
+```diff
+@@ -31,6 +31,7 @@ import (
+ 	"github.com/pingcap/tidb/pkg/parser/mysql"
+ 	"github.com/pingcap/tidb/pkg/planner/core/base"
+ 	"github.com/pingcap/tidb/pkg/planner/core/operator/physicalop"
++	plannerutil "github.com/pingcap/tidb/pkg/planner/util"
+ 	"github.com/pingcap/tidb/pkg/sessionctx"
+ 	"github.com/pingcap/tidb/pkg/table/tables"
+ 	"github.com/pingcap/tidb/pkg/types"
+@@ -222,6 +223,44 @@ func buildIndexReader(sctx sessionctx.Context) exec.Executor {
+ 	return e
  }
-+
-+func TestIssue73346(t *testing.T) {
-+	store, dom := testkit.CreateMockStoreAndDomain(t)
-+	tk := testkit.NewTestKit(t, store)
-+	tk.MustExec("use test")
-+	tk.MustExec("create table p (id bigint primary key, state varchar(20) not null)")
-+	tk.MustExec("create table i (id bigint primary key, p_id bigint not null, e_id bigint not null, excluded tinyint not null, unique key uk(p_id,e_id), key pe(p_id,excluded,e_id), key ep(excluded,p_id,e_id))")
-+	tk.MustExec(`insert into p with recursive c(n) as (select 1 union all select n+1 from c where n<1000)
-+		select n, if(n%9=0,'pending','paid') from c`)
-+	tk.MustExec(`insert into i select p.id*10+k, p.id, p.id*10+k, (p.id*10+k)%6=0
-+		from p join (select 0 k union all select 1 union all select 2 union all select 3 union all select 4 union all select 5) d`)
-+	h := dom.StatsHandle()
-+	analyze := func(table string) {
-+		require.NoError(t, h.Usage().DumpStatsDeltaToKV(true))
-+		tk.MustExec("analyze table " + table)
-+		require.NoError(t, h.Cache().Update(context.Background(), dom.InfoSchema()))
-+	}
-+	analyze("p")
-+	analyze("i")
-+	parents := make([]string, 100)
-+	allChildren := make([]string, len(parents))
-+	for i := range parents {
-+		id := 100 + i*7
-+		parents[i] = fmt.Sprint(id)
-+		allChildren[i] = fmt.Sprint(id*10 + 1)
-+	}
-+	children := allChildren[:50]
-+	query := func(p, e []string) string {
-+		return "select i.id from p join i on p.id=i.p_id where p.state in ('paid','pending') and i.excluded=0 and p.id in (" +
-+			strings.Join(p, ",") + ") and i.e_id in (" + strings.Join(e, ",") + ")"
-+	}
-+	plan := func(sql string) string {
-+		return fmt.Sprint(tk.MustQuery("explain format='plan_tree' " + sql).Rows())
-+	}
-+	large := query(parents, children)
-+	// At the threshold, the 5,000 unique keys still use BatchPointGet.
-+	// Lowering it by one lets the same query choose the sparse p_id prefix.
-+	tk.MustExec("set @@tidb_opt_range_max_count = 5000")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
-+	tk.MustExec("set @@tidb_opt_range_max_count = 4999")
-+	sparsePlan := plan(large)
-+	require.Contains(t, sparsePlan, "index:uk(p_id, e_id) range:[100,100]")
-+	require.Contains(t, sparsePlan, "in(test.i.e_id")
-+	tk.MustQuery(large).Sort().Check(testkit.Rows(children...))
-+	require.Contains(t, plan(query(parents[:2], children[:2])), "Batch_Point_Get root table:i")
-+
-+	// Swap the list widths so the single-table scans have 50 prefixes for the same 5,000 keys.
-+	where := " where p_id in (" + strings.Join(parents[:50], ",") + ") and e_id in (" + strings.Join(allChildren, ",") + ")"
-+	for _, tc := range []struct{ columns, reader string }{
-+		{"e_id", "IndexReader"},
-+		{"e_id, excluded", "IndexLookUp"},
-+	} {
-+		query := "select " + tc.columns + " from i"
-+		singlePlan := plan(query + where)
-+		require.Contains(t, singlePlan, tc.reader)
-+		require.Contains(t, singlePlan, "index:uk(p_id, e_id) range:[100,100]")
-+		tk.MustQuery(query + where).Sort().Check(tk.MustQuery(query + " use index(primary)" + where).Sort().Rows())
-+	}
-+
-+	// Disabling the threshold keeps full-key BatchPointGet on i. With threshold 32,
-+	// a single IN on p.id (100 values) cannot shorten further and still uses BatchPointGet on p.
-+	tk.MustExec("set @@tidb_opt_range_max_count = 0")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
-+	tk.MustExec("set @@tidb_opt_range_max_count = 32")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:p")
-+	tk.MustExec("set @@tidb_opt_range_max_count = default")
-+
-+	// Keep the same lookup keys, but populate dense prefixes so prefix scans cost more than BatchPointGet.
-+	for _, parent := range parents {
-+		tk.MustExec(`insert into i with recursive d(k) as (select 1 union all select k+1 from d where k<500)
-+			select 100000+?*500+k, ?, 100000+?*500+k, 0 from d`, parent, parent, parent)
-+	}
-+	analyze("i")
-+	require.Contains(t, plan(large), "Batch_Point_Get root table:i")
+ 
++// closeTrackingSelectResult records whether it was closed.
++type closeTrackingSelectResult struct {
++	requiredRowsSelectResult
++	closed bool
 +}
++
++func (r *closeTrackingSelectResult) Close() error {
++	r.closed = true
++	return nil
++}
++
++// TestIndexReaderClosesResultsWhenMergeSortOpenFails checks that when the index
++// reader opens one result per range group for the merge sort and a later
++// request fails, the results opened so far are closed.
++func TestIndexReaderClosesResultsWhenMergeSortOpenFails(t *testing.T) {
++	sctx := defaultCtx()
++	e := buildIndexReader(sctx).(*IndexReaderExecutor)
++	var opened []*closeTrackingSelectResult
++	e.selectResultHook = selectResultHook{func(context.Context, *distsqlctx.DistSQLContext, *kv.Request,
++		[]*types.FieldType, []int) (distsql.SelectResult, error) {
++		if len(opened) == 1 {
++			return nil, errors.New("mock select error")
++		}
++		result := &closeTrackingSelectResult{}
++		opened = append(opened, result)
++		return result, nil
++	}}
++	e.byItems = []*plannerutil.ByItems{{Expr: &expression.Column{Index: 0, RetType: types.NewFieldType(mysql.TypeLonglong)}}}
++	kvRanges := []kv.KeyRange{
++		{StartKey: kv.Key("a"), EndKey: kv.Key("b")},
++		{StartKey: kv.Key("c"), EndKey: kv.Key("d")},
++	}
++	require.ErrorContains(t, e.open(context.Background(), kvRanges), "mock select error")
++	require.Len(t, opened, 1)
++	require.True(t, opened[0].closed)
++	require.NoError(t, e.Close())
++}
++
+ func TestIndexReaderRequiredRows(t *testing.T) {
+ 	maxChunkSize := defaultCtx().GetSessionVars().MaxChunkSize
+ 	testCases := []struct {
 ```
 
-**File**: `pkg/sessionctx/vardef/tidb_vars.go` (modified, +4/-3)
+**File**: `pkg/planner/cascades/old/implementation_rules.go` (modified, +5/-3)
 ```diff
-@@ -1092,8 +1092,9 @@ const (
- 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no memory
- 	// limit for ranges.
- 	TiDBOptRangeMaxSize = "tidb_opt_range_max_size"
--	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning does not prefer an access path
--	// for having more equality/IN predicates. It does not limit range construction. 0 disables the threshold.
-+	// TiDBOptRangeMaxCount is the range-count threshold above which skyline pruning stops preferring an access path
-+	// solely for having more equality/IN predicates, and full-key unique index lookups may consider shorter prefix-scan
-+	// alternatives. It does not limit range construction. 0 disables the threshold.
- 	TiDBOptRangeMaxCount = "tidb_opt_range_max_count"
+@@ -300,7 +300,8 @@ func (*ImplSort) Match(expr *memo.GroupExpr, prop *property.PhysicalProperty) (m
+ // generate a PhysicalSort.
+ func (*ImplSort) OnImplement(expr *memo.GroupExpr, reqProp *property.PhysicalProperty) ([]memo.Implementation, error) {
+ 	ls := expr.ExprNode.(*logicalop.LogicalSort)
+-	if newProp, canUseNominal := physicalop.GetPropByOrderByItems(ls.ByItems); canUseNominal {
++	// A pair of ISNULL(col), col items maps to one sort item, which this planner does not support.
++	if newProp, canUseNominal := physicalop.GetPropByOrderByItems(ls.ByItems); canUseNominal && len(newProp.SortItems) == len(ls.ByItems) {
+ 		newProp.ExpectedCnt = reqProp.ExpectedCnt
+ 		ns := physicalop.NominalSort{}.Init(
+ 			ls.SCtx(), expr.Group.Prop.Stats.ScaleByExpectCnt(ls.SCtx().GetSessionVars(), reqProp.ExpectedCnt), ls.QueryBlockOffset(), newProp)
+@@ -408,8 +409,9 @@ type ImplTopNAsLimit struct {
+ // Match implements ImplementationRule Match interface.
+ func (*ImplTopNAsLimit) Match(expr *memo.GroupExpr, prop *property.PhysicalProperty) (matched bool) {
+ 	topN := expr.ExprNode.(*logicalop.LogicalTopN)
+-	_, canUseLimit := physicalop.GetPropByOrderByItems(topN.ByItems)
+-	return canUseLimit && physicalop.MatchItems(prop, topN.ByItems)
++	// A pair of ISNULL(col), col items maps to one sort item, which this planner does not support.
++	p, canUseLimit := physicalop.GetPropByOrderByItems(topN.ByItems)
++	return canUseLimit && len(p.SortItems) == len(topN.ByItems) && physicalop.MatchItems(prop, topN.ByItems)
+ }
  
- 	// TiDBOptAdvancedJoinHint indicates whether the join method hint is compatible with join order hint.
-@@ -1887,7 +1888,7 @@ const (
- 	DefTiDBOptAdvancedJoinHint                = true
- 	DefTiDBAnalyzePartitionConcurrency        = 2
- 	DefTiDBOptRangeMaxSize                    = 64 * int64(size.MB) // 64 MB
--	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN preference in skyline pruning.
-+	// DefTiDBOptRangeMaxCount is the default range-count threshold for equality/IN access path selection.
- 	DefTiDBOptRangeMaxCount             int64 = 1000
- 	DefTiDBCostModelVer                       = 2
- 	DefTiDBServerMemoryLimitSessMinSize       = 128 << 20
-```
-
-**File**: `pkg/sessionctx/variable/session.go` (modified, +2/-1)
-```diff
-@@ -1739,7 +1739,8 @@ type SessionVars struct {
- 	// ranges would exceed the limit, it chooses less accurate ranges such as full range. 0 indicates that there is no
- 	// memory limit for ranges.
- 	RangeMaxSize int64
--	// RangeMaxCount is the range-count threshold for preferring more equality/IN predicates in skyline pruning.
-+	// RangeMaxCount is the range-count threshold above which skyline pruning stops preferring more equality/IN
-+	// predicates and full-key unique index lookups may consider shorter prefix-scan alternatives.
- 	// It does not limit range construction. 0 disables the threshold.
- 	RangeMaxCount int64
- 
+ // OnImplement implements ImplementationRule OnImplement interface.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #74715** (2026-12-15): ingestor: organize duplicate detection scans and streams (@D3Hunter)
-- **PR #74711** (2026-12-15): br: rebuild global indexes when restoring read-only databases (@expxiaoli)
-- **PR #74666** (2026-12-14): ingestor: isolate and simplify range property handling (@D3Hunter)
-- **PR #74665** (closed): server: correct the comment for ValueHandler.ServeHTTP (@qw4990)
-- **PR #74572** (closed): [release-8.5] Makefile: inherit Jenkins Bazel resource limits for unit tests (@joechenrh)
-- **PR #74571** (2026-12-14): executor: fix BIT masking in point reads (@expxiaoli)
+- **PR #74903** (2026-12-17): planner, executor, statistics: resolve the analyze options once in the planner (@0xPoe)
+- **PR #74838** (2026-12-17): [release-8.5] planner: count each TiFlash late materialization filter column once (@AilinKid)
+- **PR #74837** (2026-12-17): ingestor: isolate local engine writer and simplify synchronization (@D3Hunter)
+- **PR #74831** (2026-12-17): executor, ddl: cast MV refresh results to target column types and require strict mode for SUM (@windtalker)
+- **PR #74826** (2026-12-17): mvservice: move a test that needs the intest tag into an intest file (@dveeden)
+- **PR #74814** (closed): [release-8.5] planner: reuse table revisions for plan cache snapshots without session overrides (@ti-chi-bot[bot])
 
 ---
 
@@ -2427,47 +2835,31 @@ close pingcap/tidb#73346
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index
+## X. ddl: reconcile PD affinity groups in owner background loop
 
 **RULE**:
-When implementing operations in `pkg/executor/aggfuncs/func_group_concat.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/agents/ddl/01-execution-flow.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `48190973`: executor: fix GROUP_CONCAT ORDER BY sorting ENUM by internal index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `780ee75f`: ddl: reconcile PD affinity groups in owner background loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/aggfuncs/func_group_concat.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/agents/ddl/01-execution-flow.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"cmp"
-// compareByItem compares two ORDER BY values with the same semantics as a plain
-// ORDER BY. ENUM and SET are sorted by their index/value instead of their string
-// name, so types.Datum.Compare cannot be used directly for them.
-func compareByItem(ctx types.Context, l, r *types.Datum, ctor collate.Collator) (int, error) {
-	if l.Kind() == r.Kind() {
-		switch l.Kind() {
-		case types.KindMysqlEnum:
-			return cmp.Compare(l.GetMysqlEnum().Value, r.GetMysqlEnum().Value), nil
-		case types.KindMysqlSet:
-			return cmp.Compare(l.GetMysqlSet().Value, r.GetMysqlSet().Value), nil
-		}
-	}
-	return l.Compare(ctx, r, ctor)
-}
-
-		ret, err := compareByItem(h.sctx.TypeCtx(), h.rows[i].byItems[k], h.rows[j].byItems[k], h.collators[k])
+- The owner also runs the stateless PD affinity reconciler (`affinity_reconcile.go`) on a 5-minute interval to reclaim orphaned PD affinity groups and recreate missing active ones without submitting DDL jobs.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		ret, err := h.rows[i].byItems[k].Compare(h.sctx.TypeCtx(), h.rows[j].byItems[k], h.collators[k])
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `48190973` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `780ee75f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source**: github ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
-> **Source Version**: `33597e7b`  
+> **Source Version**: `fecc4fa6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T13:35:26.865Z  
+> **Timestamp**: 2026-12-17T19:58:29.770Z  
 > **Learning ID**: `learn-github-ydb-platform-ydb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ydb-platform-ydb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ydb-platform/ydb](https://github.com/ydb-platform/ydb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T13:35:26.860Z  
+> **Harvest Timestamp**: 2026-12-17T19:58:29.764Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YDB is an open source Distributed SQL Database that combines high availability and scalability with strong consistency and ACID transactions
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4797 stars
+- **Stars / Engagement**: 4796 stars
 
 ---
 
@@ -2065,576 +2065,1144 @@ impl Remappable for noncontiguous::NFA {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3d8fe4f` (2026-12-16)
-**Commit Message**: fix schemeshard : reject column default changes on legacy replicated tables (#62579)
+### Incident Patch 1: `fdacb8c2` (2026-12-17)
+**Commit Message**: LocalDB: OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #60911⁠ (#62013)
 
-KIKIMR-28217
-
-**File**: `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp` (modified, +4/-2)
+**File**: `ydb/core/memory_controller/memory_controller_ut.cpp` (modified, +8/-2)
 ```diff
-@@ -1019,9 +1019,11 @@ class TAlterTable: public TSubOperation {
-                     return result;
-                 }
-             }
--            if (AnyOf(alter.GetColumns(), [](const auto& column) { return column.HasDefaultFromExpression(); })) {
-+            if (AnyOf(alter.GetColumns(), [](const auto& column) {
-+                return column.DefaultValue_case() != NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET;
-+            })) {
-                 result->SetError(NKikimrScheme::StatusPreconditionFailed,
--                    "Cannot set an expression default on replicated table");
-+                    "Cannot alter column defaults on replicated table");
-                 return result;
-             }
-         }
+@@ -418,7 +418,12 @@ Y_UNIT_TEST(SharedCache) {
+ 
+     UNIT_ASSERT_DOUBLES_EQUAL(server->SharedPageCacheCounters->ActiveBytes->Val(), static_cast<i64>(32_KB), static_cast<i64>(5_KB));
+     UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->PassiveBytes->Val(), 0);
+-    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->ActiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
++    const auto sharedCacheConsumption = [&] {
++        return server->SharedPageCacheCounters->UsedBytes->Val();
++    };
++    UNIT_ASSERT_GT(server->SharedPageCacheCounters->MetadataBytes->Val(), 0);
++    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
++        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+ 
+     server->ProcessMemoryInfo->AllocatedMemory = 1000_MB;
+     runtime.SimulateSleep(TDuration::Seconds(2));
+@@ -428,7 +433,8 @@ Y_UNIT_TEST(SharedCache) {
+ 
+     UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->ActiveBytes->Val(), 0);
+     UNIT_ASSERT_GT(server->SharedPageCacheCounters->PassiveBytes->Val(), 0);
+-    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->PassiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
++    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
++        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+ }
+ 
+ Y_UNIT_TEST(SharedCache_ConfigLimit) {
 ```
 
-**File**: `ydb/core/tx/schemeshard/ut_cdc_stream/ut_cdc_stream.cpp` (modified, +129/-0)
+**File**: `ydb/core/tablet_flat/flat_bio_actor.cpp` (modified, +5/-1)
 ```diff
-@@ -789,6 +789,135 @@ Y_UNIT_TEST_SUITE(TCdcStreamTests) {
-         env.TestWaitNotification(runtime, txId);
+@@ -62,7 +62,11 @@ void TBlockIO::Inbox(TEventHandlePtr &eh)
+     } else if (eh->CastAsLocal<TEvents::TEvUndelivered>()) {
+         Terminate(NKikimrProto::UNKNOWN);
+     } else if (eh->CastAsLocal<TEvents::TEvPoison>()) {
+-        PassAway();
++        if (Sender) {
++            Terminate(NKikimrProto::ERROR);
++        } else {
++            PassAway();
++        }
+     } else {
+         Y_TABLET_ERROR("Page collection blocks IO actor got an unexpected event");
+     }
+```
+
+**File**: `ydb/core/tablet_flat/flat_executor.cpp` (modified, +90/-40)
+```diff
+@@ -287,6 +287,10 @@ void TExecutor::ReRegisterPageCollections()
+         }
      }
  
-+    void CreateLegacyReplicationSource(TTestBasicRuntime& runtime, TTestEnv& env, ui64& txId) {
-+        TestCreateTable(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Table"
-+            Columns { Name: "key" Type: "Uint64" }
-+            Columns { Name: "value" Type: "Uint64" }
-+            Columns {
-+              Name: "counter"
-+              Type: "Uint64"
-+              DefaultFromLiteral { type { type_id: UINT64 } value { uint64_value: 7 } }
-+            }
-+            KeyColumnNames: ["key"]
-+            PartitionConfig {
-+              ColumnFamilies { Id: 0 StorageConfig { SysLog {} Log {} } }
-+            }
-+        )");
-+        env.TestWaitNotification(runtime, txId);
++    PageCache.ReleasePendingMetadata(nullptr, [this](THolder<IEventBase> event) {
++        Send(MakeSharedPageCacheId(), std::move(event));
++    });
 +
-+        TestCreateCdcStream(runtime, ++txId, "/MyRoot", R"(
-+            TableName: "Table"
-+            StreamDescription {
-+              Name: "Stream"
-+              Mode: ECdcStreamModeUpdate
-+              Format: ECdcStreamFormatJson
-+              UserAttributes { Key: "__async_replication" Value: "{\"id\":\"1\",\"path\":\"/Root/replica\"}" }
+     if (TransactionWaitPads) {
+         auto it = TransactionWaitPads.begin();
+         while (it != TransactionWaitPads.end()) {
+@@ -758,7 +762,7 @@ bool IsStickySlot(const NTable::TPartStore& partStore, ui32 slot, const TVector<
+ }
+ 
+ // The shared cache walks a group's B-tree when one of its collections is in memory or it is sticky.
+-TVector<NPageCollection::TBtreeSeed> MakeBtreeSeeds(const NTable::TPartStore& partStore,
++TStackVec<NPageCollection::TBtreeSeed, 2> MakeBtreeSeeds(const NTable::TPartStore& partStore,
+     size_t groupIndex, const TVector<bool>& stickyGroups, const TVector<ECacheMode>& collectionModes)
+ {
+     const auto& indexes = partStore.IndexPages;
+@@ -781,30 +785,53 @@ TVector<NPageCollection::TBtreeSeed> MakeBtreeSeeds(const NTable::TPartStore& pa
+         return {};
+     }
+ 
+-    TVector<NPageCollection::TBtreeSeed> seeds;
++    using EVersion = NPageCollection::TBtreeSeed::EVersion;
++    TStackVec<NPageCollection::TBtreeSeed, 2> seeds;
+     // At most two seeds per group, always current then historic.
+     for (bool historic : {false, true}) {
+         const auto& metas = historic ? indexes.BTreeHistoric : indexes.BTreeGroups;
+         if (groupIndex >= metas.size()) {
+             continue;
+         }
+         const auto& meta = metas[groupIndex];
+-        if (!meta.HasRootV2()) {
++        const bool v2 = meta.HasRootV2();
++        if (!v2 && !keepIndexPages && !keepDataPages) {
+             continue;
+         }
+         seeds.push_back({
+             .IndexCollectionId = partStore.GetPageCollection(indexSlot)->Label(),
+             .DataCollectionId = partStore.GetPageCollection(dataSlot)->Label(),
+-            .Root = meta.RootV2,
++            .Root = indexes.GetRootLocation(&partStore, NTable::NPage::TGroupId(groupIndex, historic)),
+             .LevelCount = meta.LevelCount(),
+             .QueueDataPages = keepDataPages || sticky,
+             .Sticky = sticky,
+             .IndexCollectionSticky = indexSticky,
++            .Version = v2 ? EVersion::V2 : EVersion::V1,
+         });
+     }
+     return seeds;
+ }
+ 
++TVector<TVector<NPageCollection::TBtreeSeed>> MakePartBtreeSeeds(
++    const NTable::TPartStore& partStore,
++    const TVector<bool>& stickyGroups,
++    const TVector<ECacheMode>& collectionModes)
++{
++    TVector<TVector<NPageCollection::TBtreeSeed>> slotSeeds(partStore.GetPageCollectionCount());
++    for (size_t groupIndex : xrange(partStore.GroupsCount)) {
++        const NTable::NPage::TGroupId groupId(groupIndex);
++        const ui32 dataSlot = partStore.DataSlot(groupId);
++        const ui32 indexSlot = partStore.IndexSlot(groupId);
++        for (auto& seed : MakeBtreeSeeds(partStore, groupIndex, stickyGroups, collectionModes)) {
++            if (indexSlot != dataSlot) {
++                slotSeeds[indexSlot].push_back(seed);
 +            }
-+        )");
-+        env.TestWaitNotification(runtime, txId);
++            slotSeeds[dataSlot].push_back(std::move(seed));
++        }
++    }
++    return slotSeeds;
++}
++
+ // The groups the owner keeps stickily, i.e. the groups with a column of a sticky family.
+ TVector<bool> MakeStickyGroups(const NTable::TPartView& partView, const THashSet<NTable::TTag>& stickyColumns) {
+     TVector<bool> stickyGroups(Reserve(partView->GroupsCount));
+@@ -853,23 +880,20 @@ void TExecutor::AddPartStorePageCollections(ui32 tableId, const NTable::TPartVie
+     auto collectionModes = GetPartStoreCacheModes(tableId, partView, cacheModes);
+     PageCache.PrepareCollectionModes(*partStore, collectionModes, stickyGroups);
+ 
+-    // B-tree seeds of a group are attached with the page collection of its data pages
+-    TVector<TVector<NPageCollection::TBtreeSeed>> slotSeeds(partStore->GetPageCollectionCount());
+-    for (size_t groupIndex : xrange(partView->GroupsCount)) {
+-        auto& seeds = slotSeeds.at(partStore->DataSlot(NTable::NPage::TGroupId(groupIndex)));
+-        for (auto& seed : MakeBtreeSeeds(*partStore, groupIndex, stickyGroups, collectionModes)) {
+-            seeds.push_back(std::move(seed));
+-        }
+-    }
++    auto slotSeeds = MakePartBtreeSeeds(*partStore, stickyGroups, collectionModes);
+ 
+     const auto send = [this](THolder<IEventBase> event) {
+         Send(MakeSharedPageCacheId(), std::move(event));
+     };
+     for (size_t slot = 0; slot < partStore->GetPageCollectionCount(); ++slot) {
+         auto seeds = std::move(slotSeeds[slot]);
+-        const bool replayStickyWalk = replayStickyWalks && std::any_of(seeds.begin(), seeds.end(), [](const auto& seed) {
+-            return seed.Sticky || seed.IndexCollectionSticky;
+-        });
++        const auto& collectionId = partStore->GetPageCollection(slot)->Label();
++        const bool replayStickyWalk =
++            replayStickyWalks && std::any_of(seeds.begin(), seeds.end(), [&](const auto& seed) {
++            
+```
+
+**File**: `ydb/core/tablet_flat/flat_executor.h` (modified, +3/-1)
+```diff
+@@ -95,7 +95,7 @@ struct TPendingPartSwitch {
+     struct TLoaderStage {
+         NTable::TLoader Loader;
+         TLargeGlobLoaders Loaders;
+-        const NPageCollection::IPageCollection* Fetching = nullptr;
++        ui64 FetchCookie = 0;
+ 
+         TLoaderStage(THolder<NTable::IPartLoaderEnv> environment, NTable::TPartComponents&& pc)
+             : Loader(std::move(environment), std::move(pc))
+@@ -460,6 +460,8 @@ class TExecutor
+     TWaitingSnaps WaitingSnapshots;
+ 
+     ui64 BootAttempt = 0;
++    // Part loads can overlap across boot attempts and share a page collection
++    ui64 LastPartLoadCookie = 0;
+     THolder<TPrivatePageCache> PrivatePageCache;
+     TPrivatePageCacheBackend PageCache{ PrivatePageCache };
+     // Boot steps borrow PageCache and may run while boot logic is destroyed
+```
+
+**File**: `ydb/core/tablet_flat/flat_executor_bootlogic.cpp` (modified, +21/-12)
+```diff
+@@ -30,12 +30,19 @@ NBoot::TLoadBlobs::TLoadBlobs(IStep *owner, NPageCollection::TLargeGlobId largeG
+     Logic->LoadEntry(this);
+ }
+ 
+-TExecutorBootLogic::TExecutorBootLogic(IOps *ops, IExecutorPageCache& pageCache, const TActorId &self,
+-    ui64 bootAttempt, TTabletStorageInfo *info, ui64 maxBytesInFly)
++TExecutorBootLogic::TExecutorBootLogic(
++    IOps* ops,
++    IExecutorPageCache& pageCache,
++    const TActorId& self,
++    ui64 bootAttempt,
++    ui64& lastPartLoadCookie,
++    TTabletStorageInfo* info,
++    ui64 maxBytesInFly)
+     : Ops(ops)
+     , PageCache(pageCache)
+     , SelfId(self)
+     , BootAttempt(bootAttempt)
++    , LastPartLoadCookie(lastPartLoadCookie)
+     , Info(info)
+     , GroupResolveCachedChannel(Max<ui32>())
+     , GroupResolveCachedGeneration(Max<ui32>())
+@@ -240,15 +247,20 @@ void TExecutorBootLogic::CancelMetadataLoads() noexcept {
+ 
+ NBoot::TSpawned TExecutorBootLogic::LoadPages(
+     NBoot::IStep *step, NTable::TLoader& loader, NTable::TLoader::TFetch&& fetch) {
+-    auto success = Loads.insert(std::make_pair(fetch.PageCollection.Get(), step)).second;
+-
+-    Y_ENSURE(success, "IPageCollection queued twice for loading");
+-
+-    SeenBlob(fetch.PageCollection->Label());
++    const ui64 cookie = ++LastPartLoadCookie;
++    Y_ENSURE(Loads.emplace(cookie, step).second);
+ 
++    if (fetch.MetadataCollections.empty()) {
++        SeenBlob(fetch.PageCollection->Label());
++    } else {
++        for (const auto& collection : fetch.MetadataCollections) {
++            SeenBlob(collection->Label());
++            PageCache.TrackPendingMetadata(collection->Label());
++        }
++    }
+     Ops->Send(
+         NSharedCache::MakeSharedPageCacheId(),
+-        loader.MakeRequest(NBlockIO::EPriority::Fast, std::move(fetch), BootAttempt).Release(),
++        loader.MakeRequest(NBlockIO::EPriority::Fast, std::move(fetch), cookie).Release(),
+         0, (ui64)ERequestTypeCookie::BootLogic);
+ 
+     return NBoot::TSpawned(true);
+@@ -375,10 +387,7 @@ TExecutorBootLogic::EOpResult TExecutorBootLogic::Receive(::NActors::IEventHandl
+ 
+         auto& event = *ev.GetBase();
+         const auto msg = PageCache.Protocol().ReadResult(event);
+-        if (msg.Cookie != BootAttempt)
+-            return OpResultUnhandled;
+-
+-        auto it = Loads.find(msg.PageCollection);
++        auto it = Loads.find(msg.Cookie);
+         if (it == Loads.end()) // could receive outdated results
+             return OpResultUnhandled;
+ 
+```
+
+**File**: `ydb/core/tablet_flat/flat_executor_bootlogic.h` (modified, +10/-3)
+```diff
+@@ -84,14 +84,15 @@ class TExecutorBootLogic
+     TIntrusivePtr<NBoot::TStages> PageCacheWaiter;
+ 
+     const ui64 BootAttempt;
++    ui64& LastPartLoadCookie;
+     TMonotonic BootTimestamp;
+ 
+     const TIntrusiveConstPtr<TTabletStorageInfo> Info;
+ 
+     TLoadBlobQueue LoadBlobQueue;
+ 
+     THashMap<TLogoBlobID, TIntrusivePtr<NBoot::TLoadBlobs>> EntriesToLoad;
+-    THashMap<const NPageCollection::IPageCollection*, TIntrusivePtr<NBoot::IStep>> Loads;
++    THashMap<ui64, TIntrusivePtr<NBoot::IStep>> Loads;
+ 
+     struct TMetadataLoad {
+         TIntrusivePtr<NBoot::IStep> Step;
+@@ -126,8 +127,14 @@ class TExecutorBootLogic
+     inline NBoot::TBack& State() const noexcept { return *State_; }
+ 
+ public:
+-    TExecutorBootLogic(IOps*, IExecutorPageCache& pageCache, const TActorId&, ui64 bootAttempt,
+-        TTabletStorageInfo *info, ui64 maxBytesInFly);
++    TExecutorBootLogic(
++        IOps*,
++        IExecutorPageCache& pageCache,
++        const TActorId&,
++        ui64 bootAttempt,
++        ui64& lastPartLoadCookie,
++        TTabletStorageInfo* info,
++        ui64 maxBytesInFly);
+     ~TExecutorBootLogic();
+ 
+     void Describe(IOutputStream&) const;
+```
+
+**File**: `ydb/core/tablet_flat/flat_executor_tx_env.cpp` (modified, +45/-4)
+```diff
+@@ -15,6 +15,10 @@ namespace NTabletFlatExecutor {
+         public:
+             EPageCacheEvent EventKind(ui32 eventType) const noexcept override;
+             TPageCacheResult ReadResult(NActors::IEventBase& event) const override;
++            THolder<NActors::IEventBase> MakeSharedMetadataRequest(
++                NBlockIO::EPriority priority,
++                TVector<TIntrusiveConstPtr<NPageCollection::IPageCollection>> collections,
++                ui64 cookie) const override;
+             THolder<NActors::IEventBase> MakePageRequest(NBlockIO::EPriority priority,
+                 TIntrusiveConstPtr<NPageCollection::IPageCollection> collection,
+                 TVector<NTable::NPage::TPageLocation> locations, ui64 cookie) const override;
+@@ -92,6 +96,27 @@ namespace NTabletFlatExecutor {
+         return replayStickyWalks;
+     }
+ 
++    void TPrivatePageCacheBackend::TrackPendingMetadata(const TLogoBlobID& id) {
++        if (!Cache_ || !Cache_->FindPageCollection(id)) {
++            PendingMetadataCollections.insert(id);
++        }
 +    }
 +
-+    std::optional<NKikimrSchemeOp::TColumnDescription> DescribeSourceColumn(TTestBasicRuntime& runtime, const TString& name) {
-+        const auto describe = DescribePath(runtime, "/MyRoot/Table");
-+        for (const auto& column : describe.GetPathDescription().GetTable().GetColumns()) {
-+            if (column.GetName() == name) {
-+                return column;
++    void TPrivatePageCacheBackend::ReleasePendingMetadata(
++        const IPageCacheRestartState* restartState, TPageCacheEventSender send) {
++        const auto* retained = restartState
++            ? CheckedCast<const TPrivatePageCacheRestartState*>(restartState)
++            : nullptr;
++        for (auto it = PendingMetadataCollections.begin(); it != PendingMetadataCollections.end();) {
++            if (retained && retained->PageCollections.contains(*it)) {
++                ++it;
++            } else {
++                send(MakeHolder<NSharedCache::TEvDetach>(*it));
++                PendingMetadataCollections.erase(it++);
 +            }
 +        }
-+        return std::nullopt;
 +    }
 +
-+    Y_UNIT_TEST(ShouldRejectLiteralDefaultWhenTableHasLegacyReplicationStream) {
-+        // given
-+        TTestBasicRuntime runtime;
-+        TTestEnv env(runtime);
-+        ui64 txId = 100;
-+        CreateLegacyReplicationSource(runtime, env, txId);
-+
-+        // when
-+        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Table"
-+            Columns {
-+              Name: "value"
-+              DefaultFromLiteral { type { type_id: UINT64 } value { uint64_value: 1 } }
-+            }
-+        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
-+
-+        // then
-+        const auto value = DescribeSourceColumn(runtime, "value");
-+        UNIT_ASSERT(value);
-+        UNIT_ASSERT_C(value->GetDefaultValueCase() == NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET,
-+            value->ShortDebugString());
+     void TPrivatePageCacheBackend::CaptureForRestart(THolder<IPageCacheRestartState>& restartState) const {
+         if (Cache_) {
+             auto captured = MakeHolder<TPrivatePageCacheRestartState>();
+@@ -135,12 +160,17 @@ namespace NTabletFlatExecutor {
+         if (restartState) {
+             const auto& saved = CheckedCast<const TPrivatePageCacheRestartState*>(restartState)->PageCollections;
+             for (size_t slot : xrange(collections.size())) {
+-                if (const auto* collection = saved.FindPtr(collections[slot].Label())) {
+-                    prebuilt[slot] = *collection;
++                const auto& requestedId = collections[slot];
++                if (const auto* collection = saved.FindPtr(requestedId.Label())) {
++                    const auto* descriptor = dynamic_cast<const NPageCollection::TPageCollection*>(
++                        (*collection)->PageCollection.Get());
++                    if (descriptor && descriptor->GetId() == requestedId) {
++                        prebuilt[slot] = *collection;
++                    }
+                 }
+             }
+         }
+-        return MakeHolder<NTable::TLoader::TLoaderEnv>(std::move(prebuilt));
++        return MakeHolder<NTable::TLoader::TLoaderEnv>(std::move(prebuilt), true);
+     }
+ 
+     void TPrivatePageCacheBackend::PrepareCollectionModes(
+@@ -188,6 +218,7 @@ namespace NTabletFlatExecutor {
+         const TIntrusivePtr<TPrivatePageCache::TPageCollection>& pageCollection, ECacheMode cacheMode,
+         TVector<NPageCollection::TBtreeSeed> btreeSeeds, bool replayStickyWalk, TPageCacheEventSender send) {
+         auto syncPages = Cache_->AddPageCollection(pageCollection);
++        PendingMetadataCollections.erase(pageCollection->Id);
+         send(MakeHolder<NSharedCache::TEvAttach>(
+             pageCollection->PageCollection, cacheMode, std::move(btreeSeeds), replayStickyWalk));
+         if (syncPages) {
+@@ -239,9 +270,19 @@ namespace NTabletFlatExecutor {
+             .WaitPad = result.WaitPad,
+             .Cookie = result.Cookie,
+             .PageCount = result.Pages.size(),
++            .Kind = result.SharedCollections.empty() ? EPageCacheResultKind::Pages
++                                                     : EPageCacheResultKind::SharedMetadata,
+         };
+     }
+ 
++    THolder<NActors::IEventBase> TPrivatePageCacheProtocol::MakeSharedMetadataRequest(
++        NBlockIO::EPriority priority,
++        TVector<TIntrusiveConstPtr<NPageCollection::IPageCollection>> collections,
++        ui64 cookie) const
++    {
++        return MakeHolder<NSharedCache::TEvRequest>(priority, std::move(collections), cookie);
 +    }
 +
-+    Y_UNIT_TEST(ShouldRejectDropDefaultWhenTableHasLegacyReplicationStream) {
-+        // given
-+        TTestBasicRuntime runtime;
-+        TTestEnv env(runtime);
-+        ui64 txId = 100;
-+        CreateLegacyReplicationSource(runtime, env, txId);
-+
-+        // when
-+        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Table"
-+            Columns { Name: "counter" EmptyDefault: NULL_VALUE }
-+        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
-+
-+        // then
-+        const auto counter = DescribeSourceColumn(runtime, "counter");
-+        UNIT_ASSERT(counter);
-+        UNIT_ASSERT_C(counter->HasDefaultFromLiteral(), counter->ShortDebugString());
-+        UNIT_ASSERT_VALUES_EQUAL(counter->GetDefaultFromLiteral().value().uint64_value(), 7u);
-+    }
-+
-+    Y_UNIT_TEST(ShouldRejectSequenceDefaultWhenTableHasLegacyReplicationStream) {
-+        // given
-+        TTestBasicRuntime runtime;
-+        TTestEnv env(runtime);
-+        ui64 txId = 100;
-+        CreateLegacyReplicationSource(runtime, env, txId);
-+        TestCreateSequence(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Sequence"
-+        )");
-+        env.TestWaitNotification(runtime, txId);
-+
-+        // when
-+        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Table"
-+            Columns { Name: "value" DefaultFromSequence: "/MyRoot/Sequence" }
-+        )", {{NKikimrScheme::StatusPreconditionFailed, "Cannot alter column defaults on replicated table"}});
-+
-+        // then
-+        const auto value = DescribeSourceColumn(runtime, "value");
-+        UNIT_ASSERT(value);
-+        UNIT_ASSERT_C(value->GetDefaultValueCase() == NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET,
-+            value->ShortDebugString());
-+    }
-+
-+    Y_UNIT_TEST(ShouldAllowFamilyChangeWhenTableHasLegacyReplicationStream) {
-+        // given
-+        TTestBasicRuntime runtime;
-+        TTestEnv env(runtime);
-+        ui64 txId = 100;
-+        CreateLegacyReplicationSource(runtime, env, txId);
-+
-+        // when
-+        TestAlterTable(runtime, ++txId, "/MyRoot", R"(
-+            Name: "Table"
-+            Columns { Name: "value" Family: 1 }
-+            PartitionConfig {
-+              ColumnFamilies { Id: 1 ColumnCodec: ColumnCodecLZ4 }
-+            }
-+        )");
-+        env.TestWaitNotification(runtime, txId);
+     THolder<NActors::IEventBase> TPrivatePageCacheProtocol::MakePageRequest(NBlockIO::EPriority priority,
+         TIntrusiveConstPtr<NPageCollection::IPageCollection> collection,
+         TVector<NTable::NPage::TPageLocation> locations, ui64 cookie) const {
+@@ -380,7 +421,7 @@ THolder<NActors::IEventBase> TEnv::MakeRequest(NTabletFlatExecutor::NBlockIO::EP
+ }
+ 
+ THolder<IPartLoaderEnv> TEnv::MakeLoaderEnvironment() const {
+-    return MakeHolder<TLoader::TLoaderEnv>(TVector<TIntrusivePtr<TLoader::TPageCollection>>{});
++    return MakeHolder<TLoader::TLoaderEnv>(TVector<TIntrusivePtr<TLoader::TPageCollection>>{},
+```
 
+**File**: `ydb/core/tablet_flat/flat_executor_ut.cpp` (modified, +127/-12)
+```diff
+@@ -4416,18 +4416,33 @@ Y_UNIT_TEST_SUITE(TFlatTableExecutor_Follower) {
+             followerSysActor = ev->Sender;
+             Cerr << "... observed TEvTablet::TEvFBoot" << Endl;
+         });
+-        TBlockEvents<NSharedCache::TEvRequest> blockedFollowerRequests(env.Env);
++        TBlockEvents<NSharedCache::TEvResult> blockedFollowerReplies(env.Env, [](const auto& ev) {
++            return ev->Cookie == static_cast<ui64>(NSharedCache::ERequestTypeCookie::BootLogic)
++                && !ev->Get()->SharedCollections.empty();
++        });
+         env.FireFollower(env.Edge, env.Tablet, [&env](const TActorId &tablet, TTabletStorageInfo *info) {
+             return new TTestFlatTablet(env.Edge, tablet, info);
+         }, /* followerId */ 1);
+-        env->WaitFor("follower shared cache requests", [&]{ return blockedFollowerRequests.size() > 0; });
++        env->WaitFor("follower metadata registration", [&] {
++            return !blockedFollowerReplies.empty();
++        });
++        const auto followerExecutor = blockedFollowerReplies.front()->GetRecipientRewrite();
++        const auto registeredMetadata = blockedFollowerReplies.front()->Get()->PageCollection->Label();
++        const auto abandonedAttempt = blockedFollowerReplies.front()->Get()->Cookie;
++        bool retiredMetadata = false;
++        auto metadataCleanup = env->AddObserver<NSharedCache::TEvDetach>([&](const auto& ev) {
++            if (ev->Sender == followerExecutor && ev->Get()->PageCollectionId == registeredMetadata) {
++                retiredMetadata = true;
++            }
++        });
+ 
+         Cerr << "... stopping leader" << Endl;
+         env.SendSync(new TEvents::TEvPoison, false, true);
+         env.WaitForGone();
+ 
+-        blockedFollowerRequests.Stop();
+-        TBlockEvents<NSharedCache::TEvRequest> blockedLeaderRequests(env.Env);
++        TBlockEvents<NSharedCache::TEvRequest> blockedLeaderRequests(env.Env, [&](const auto& ev) {
++            return ev->Sender == followerExecutor;
++        });
+ 
+         TActorId leaderSysActor;
+         auto leaderBootObserver = env->AddObserver<TEvTablet::TEvBoot>([&](auto& ev) {
+@@ -4442,15 +4457,24 @@ Y_UNIT_TEST_SUITE(TFlatTableExecutor_Follower) {
+             env->Send(new IEventHandle(followerSysActor, followerSysActor, promote), 0, /* viaActorSystem */ true);
+         }
+         env->WaitFor("promoted shared cache requests", [&]{ return blockedLeaderRequests.size() > 0; });
++        UNIT_ASSERT(retiredMetadata);
++        UNIT_ASSERT_VALUES_EQUAL(GetSharedPageCounters(env)->PageCollectionOwners->Val(), 0);
++
++        // Dispatch the abandoned reply while the replacement boot is still waiting for its own request
++        Cerr << "... unblocking earlier replies" << Endl;
++        TWaitForFirstEvent<NSharedCache::TEvResult> staleReply(*env, [&](const auto& ev) {
++            return ev->GetRecipientRewrite() == followerExecutor
++                && ev->Get()->Cookie == abandonedAttempt
++                && !ev->Get()->SharedCollections.empty();
++        });
++        blockedFollowerReplies.Stop().Unblock();
++        staleReply.Wait(TDuration::Seconds(5));
+ 
+         Cerr << "... unblocking promoted requests" << Endl;
+         blockedLeaderRequests.Stop().Unblock();
+-        env->SimulateSleep(TDuration::MilliSeconds(10));
+-
+-        // Simulate reordering replies by reordering requests
+-        Cerr << "... unblocking earlier requests" << Endl;
+-        blockedFollowerRequests.Unblock();
+-        env->SimulateSleep(TDuration::MilliSeconds(10));
++        env.WaitForWakeUp();
++        env.SendAsync(new TEvTestFlatTablet::TEvQueueScan(rows.Rows()));
++        env.WaitFor<TEvTestFlatTablet::TEvScanFinished>();
+     }
+ 
+ }
+@@ -4819,8 +4843,90 @@ Y_UNIT_TEST_SUITE(TFlatTableExecutor_Cold) {
+ 
+         // We must see all 100 rows
+         Cerr << "...starting scan" << Endl;
+-        env.SendAsync(new TEvTestFlatTablet::TEvQueueScan(rows.Rows()));
+-        env.WaitFor<TEvTestFlatTablet::TEvScanFinished>();
++        for (bool cancel : { true, false }) {
++            WakeupSharedCache(env);
++            const auto counters = GetSharedPageCounters(env);
++            const auto ownersBefore = counters->Owners->Val();
++            THashMap<TActorId, THashSet<TLogoBlobID>> metadataRequests;
++            THashSet<TLogoBlobID> ownershipRequests;
++            THashSet<TActorId> unregistered;
++            TActorId driver;
++            auto observeMetadata = env->AddObserver<NSharedCache::TEvRequest>([&](const auto& event) {
++                for (const auto& collection : event->Get()->MetadataCollections) {
++                    const auto& id = collection->Label();
++                    if (event->Sender == driver) {
++                        ownershipRequests.insert(id);
++                    } else {
++                        metadataRequests[event->Sender].insert(id);
++                    }
++                }
++            });
++            auto observeUnregister = env->AddObserver<NSharedCache::TEvUnregister>([&](co
 ```
 
 ---
 
-### Incident Patch 2: `be0de52e` (2026-12-16)
-**Commit Message**: fix replication : stop an indexed ROW table when one of its targets fails (#62666)
+### Incident Patch 2: `88f0e61c` (2026-12-17)
+**Commit Message**: fix replication : make the first GLOBAL commit include every initial scan (#62669)
 
-KIKIMR-28049
+KIKIMR-28212
 
-**File**: `ydb/core/tx/replication/controller/controller.cpp` (modified, +1/-0)
+**File**: `ydb/core/tx/replication/controller/controller.cpp` (modified, +2/-0)
 ```diff
-@@ -213,6 +213,7 @@ void TController::Reset() {
+@@ -208,6 +208,7 @@ void TController::Reset() {
+     UpdateLagCounters();
+     GlobalWriteTxs = TGlobalWriteTxs(GlobalWriteTxsConfig, AllocatedTxIds);
+     CommittedVersions.clear();
++    ReplicationsWithProposedFirstCommit.clear();
+     Workers.clear();
+     SplitMergeTransitions.Clear();
      LagExpiryQueue.Clear();
+@@ -1341,6 +1342,7 @@ void TController::Remove(ui64 id) {
+     }
+ 
+     ReplicationsWithSourceOffsetMismatch.erase(id);
++    ReplicationsWithProposedFirstCommit.erase(id);
+     it->second->SetLagChangedCallback({});
+     ReplicationsByPathId.erase(it->second->GetPathId());
+     Replications.erase(it);
+```
+
+**File**: `ydb/core/tx/replication/controller/controller_impl.h` (modified, +4/-0)
+```diff
+@@ -245,6 +245,9 @@ class TController
+     TReplication::ITarget* FindTarget(const TWorkerId& id) const;
+     bool IsHeartbeatParticipant(const TWorkerId& id) const;
+     size_t CountHeartbeatParticipants() const;
++    bool IsBeforeFirstInitialScanCommit(const TReplication& replication) const;
++    bool ShouldShareFirstWriteTx(const TReplication& replication) const;
++    bool ShouldJoinFirstWriteTx(const TReplication& replication) const;
+     void AllocateTxIds(const TActorContext& ctx);
+     void SaveGlobalWriteTxs(NIceDb::TNiceDb& db);
+     TVector<TString> GetCommitTablePaths(const TRowVersion& version) const;
+@@ -520,6 +523,7 @@ class TController
+     THashMap<std::pair<ui64, ui64>, TActorId> IndexReadyActors;
+     bool IndexBuildTxInFlight = false;
+     TMap<ui64, TRowVersion> CommittedVersions; // Completed global frontier per replication.
++    THashSet<ui64> ReplicationsWithProposedFirstCommit;
+     TGlobalWriteTxs GlobalWriteTxs{GlobalWriteTxsConfig, AllocatedTxIds}; // tx ids assigned to version
+     TMap<TRowVersion, THashSet<ui32>> PendingTxId;
+     bool AssignTxIdInFlight = false;
+```
+
+**File**: `ydb/core/tx/replication/controller/global_write_txs.cpp` (modified, +36/-0)
+```diff
+@@ -130,6 +130,32 @@ TWriteTxAssignment TGlobalWriteTxs::AssignTableWriteTxs(
+     return result;
+ }
+ 
++TWriteTxAssignment TGlobalWriteTxs::AssignSharedWriteTx(const TPendingWriteVersions& pendingVersions) {
++    TWriteTxAssignment result;
++    for (const auto& [version, _] : pendingVersions) {
++        const auto writeTx = FindOrExtendSharedWriteTx(version);
++        if (!writeTx) {
++            result.StopReason = EWriteTxAssignStop::TxIdsExhausted;
++            break;
++        }
++        result.PendingWriteTxIds.push_back(writeTx->WriteTxId);
++    }
++
++    return result;
++}
++
++void TGlobalWriteTxs::JoinEarliestWriteTx(const TPendingWriteVersions& pendingVersions) {
++    if (AssignedTxIds.empty() || pendingVersions.empty()) {
++        return;
++    }
++
++    const auto& range = AssignedTxIds.begin()->first;
++    const auto& version = pendingVersions.begin()->first;
++    if (version < range.From) {
++        ExtendWriteTx(range.To, version);
++    }
++}
++
+ std::optional<TAssignedWriteTx> TGlobalWriteTxs::AssignIndexWriteTx(
+     const TRowVersion& version,
+     const TRowVersion& joinVersion,
+@@ -222,6 +248,16 @@ std::optional<TAssignedWriteTx> TGlobalWriteTxs::FindOrOpenTableWriteTx(
+     return OpenWriteTx(version);
+ }
+ 
++std::optional<TAssignedWriteTx> TGlobalWriteTxs::FindOrExtendSharedWriteTx(const TRowVersion& version) {
++    if (AssignedTxIds.empty()) {
++        return OpenWriteTx(version);
++    }
++    if (const auto writeTx = FindWriteTxForVersion(AssignedTxIds, version)) {
++        return ExtendWriteTx(writeTx->Version, version);
++    }
++    return ExtendLastWriteTx(version);
++}
++
+ bool TGlobalWriteTxs::CoverOverflowVersions(
+     const TRowVersion& lastOverflowVersion,
+     const TIndexBuilds& indexBuilds,
+```
+
+**File**: `ydb/core/tx/replication/controller/global_write_txs.h` (modified, +3/-0)
+```diff
+@@ -78,6 +78,8 @@ class TGlobalWriteTxs {
+         const TIndexBuilds& indexBuilds,
+         ui64 committingWriteTxId,
+         const TRowVersion& alreadyCommittedVersion);
++    TWriteTxAssignment AssignSharedWriteTx(const TPendingWriteVersions& pendingVersions);
++    void JoinEarliestWriteTx(const TPendingWriteVersions& pendingVersions);
+     std::optional<TAssignedWriteTx> AssignIndexWriteTx(
+         const TRowVersion& version,
+         const TRowVersion& joinVersion,
+@@ -98,6 +100,7 @@ class TGlobalWriteTxs {
+     std::optional<TAssignedWriteTx> FindOrOpenTableWriteTx(
+         const TRowVersion& version,
+         bool matchLaterWriteTx);
++    std::optional<TAssignedWriteTx> FindOrExtendSharedWriteTx(const TRowVersion& version);
+     bool CoverOverflowVersions(
+         const TRowVersion& lastOverflowVersion,
+         const TIndexBuilds& indexBuilds,
+```
+
+**File**: `ydb/core/tx/replication/controller/global_write_txs_ut.cpp` (modified, +31/-0)
+```diff
+@@ -219,6 +219,37 @@ Y_UNIT_TEST_SUITE(GlobalWriteTxs) {
+         UNIT_ASSERT(assignment.StopReason == EWriteTxAssignStop::TxIdsExhausted);
+     }
+ 
++    Y_UNIT_TEST(ShouldExtendOneWriteTxWhenSharedVersionsAreLowerAndHigher) {
++        // given
++        auto writeTxs = MakeWriteTxs(5, {1, 2});
++        writeTxs.AssignSharedWriteTx(Pending({Version(20)}));
++
++        // when
++        const auto assignment = writeTxs.AssignSharedWriteTx(Pending({Version(10), Version(30)}));
++
++        // then
++        UNIT_ASSERT_VALUES_EQUAL(assignment.PendingWriteTxIds, TVector<ui64>({1, 1}));
++        const auto& assignedTxIds = writeTxs.GetAssignedTxIds();
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.begin()->first.From, Version(10));
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.begin()->first.To, Version(30));
++    }
++
++    Y_UNIT_TEST(ShouldJoinEarliestWriteTxOnlyDownWhenPendingVersionsAreLowerAndHigher) {
++        // given
++        auto writeTxs = MakeWriteTxs(5, {1, 2});
++        writeTxs.AssignTableWriteTxs(Pending({Version(30)}), {}, 0, TRowVersion::Min());
++
++        // when
++        writeTxs.JoinEarliestWriteTx(Pending({Version(10), Version(40)}));
++
++        // then
++        const auto& assignedTxIds = writeTxs.GetAssignedTxIds();
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.size(), 1);
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.begin()->first.From, Version(10));
++        UNIT_ASSERT_VALUES_EQUAL(assignedTxIds.begin()->first.To, Version(30));
++    }
++
+     Y_UNIT_TEST(ShouldAssignLaterWriteTxWhenIndexBuildExists) {
+         // given
+         auto writeTxs = MakeWriteTxs(5, {1, 2});
+```
+
+**File**: `ydb/core/tx/replication/controller/monitoring.cpp` (modified, +3/-2)
+```diff
+@@ -649,9 +649,10 @@ class TController::TTxMonitoring: public TTxBase {
+                 S::Replications::PathLocalId, S::Replications::Database, S::Replications::State,
+                 S::Replications::DesiredState, S::Replications::Issue, S::Replications::NextTargetId,
+                 S::Replications::DeferredAlter, S::Replications::CommittedStep, S::Replications::CommittedTxId,
+-                S::Replications::SourceOffsetMismatch>(db,
++                S::Replications::SourceOffsetMismatch, S::Replications::FirstCommitProposed>(db,
+                 {"ID", "Path owner", "Path local ID", "Database", "State", "Desired state", "Issue", "Next target ID",
+-                    "Deferred alter", "Committed step", "Committed tx ID", "Source offset mismatch"});
++                    "Deferred alter", "Committed step", "Committed tx ID", "Source offset mismatch",
++                    "First commit proposed"});
+         } else if (TableName == "Targets") {
+             return ReadTable<S::Targets, S::Targets::ReplicationId, S::Targets::Id, S::Targets::Kind,
+                 S::Targets::SrcPath, S::Targets::DstPath, S::Targets::DstState, S::Targets::DstPathOwnerId,
+```
+
+**File**: `ydb/core/tx/replication/controller/schema.h` (modified, +3/-1)
+```diff
+@@ -36,6 +36,7 @@ struct TControllerSchema: NIceDb::Schema {
+         struct CommittedTxId: Column<12, NScheme::NTypeIds::Uint64> { static constexpr ui64 Default = 0; };
+ 
+         struct SourceOffsetMismatch: Column<15, NScheme::NTypeIds::Bool> { static constexpr bool Default = false; };
++        struct FirstCommitProposed: Column<16, NScheme::NTypeIds::Bool> { static constexpr bool Default = true; };
+ 
+         using TKey = TableKey<Id>;
+         using TColumns = TableColumns<
+@@ -51,7 +52,8 @@ struct TControllerSchema: NIceDb::Schema {
+             DeferredAlter,
+             CommittedStep,
+             CommittedTxId,
+-            SourceOffsetMismatch
++            SourceOffsetMismatch,
++            FirstCommitProposed
+         >;
+     };
+ 
+```
+
+**File**: `ydb/core/tx/replication/controller/schema_change_ut.cpp` (modified, +282/-7)
+```diff
+@@ -6951,6 +6951,9 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
+             .GetCommand().GetLocalTableWriter().GetPathId()) == replica;
+         const auto worker = firstWritesReplica ? first : second;
+         AttachWorkers(env, controllerId, {first, second});
++        for (const auto& target : {first, second}) {
++            SendHeartbeat(env, controllerId, target, TRowVersion(50, 0));
++        }
+         DescribeReplication(env, info);
+ 
+         const auto assigned = env.Send<TEvService::TEvTxIdResult>(controllerId,
+@@ -7076,22 +7079,34 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
+         AttachWorkers(env, controllerId, {barrierWorker, siblingWorker});
+         DescribeReplication(env, info);
+ 
++        const auto txProxy = runtime.GetLocalServiceId(MakeTxProxyID());
++        runtime.RegisterService(MakeTxProxyID(), runtime.Register(new TCommitWritesRecorder(txProxy, env.GetSender())));
++        runtime.GrabEdgeEvent<TEvents::TEvWakeup>(env.GetSender());
++        const auto firstResult = env.Send<TEvService::TEvTxIdResult>(controllerId,
++            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(5000, 0)}));
++        const auto firstTxId = firstResult->Get()->Record.GetVersionTxIds(0).GetTxId();
++        SendHeartbeat(env, controllerId, barrierWorker, TRowVersion(10000, 0));
++        SendHeartbeat(env, controllerId, siblingWorker, TRowVersion(10000, 0));
++        const auto firstCommit = runtime.GrabEdgeEvent<TEvTxUserProxy::TEvProposeTransaction>(env.GetSender());
++        auto firstSuccess = MakeHolder<TEvTxUserProxy::TEvProposeTransactionStatus>();
++        firstSuccess->Record.SetStatus(TEvTxUserProxy::TEvProposeTransactionStatus::EStatus::ExecComplete);
++        runtime.Send(new IEventHandle(firstCommit->Sender, env.GetSender(), firstSuccess.Release(), 0, firstTxId));
++        UNIT_ASSERT(WaitFor([&] {
++            return DescribeReplication(env, info)->Get()->Record.GetTransactions().assigned_size() == 0;
++        }));
++
+         // Allocate the later source interval first, making its write ID
+         // numerically smaller than the earlier interval's ID.
+         const auto laterResult = env.Send<TEvService::TEvTxIdResult>(controllerId,
+-            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(19000, 0)}));
++            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(29000, 0)}));
+         const auto laterTxId = laterResult->Get()->Record.GetVersionTxIds(0).GetTxId();
+         const auto earlierResult = env.Send<TEvService::TEvTxIdResult>(controllerId,
+-            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(5000, 0)}));
++            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(15000, 0)}));
+         const auto earlierTxId = earlierResult->Get()->Record.GetVersionTxIds(0).GetTxId();
+         UNIT_ASSERT(laterTxId);
+         UNIT_ASSERT(earlierTxId);
+         UNIT_ASSERT_VALUES_UNEQUAL(laterTxId, earlierTxId);
+ 
+-        const auto txProxy = runtime.GetLocalServiceId(MakeTxProxyID());
+-        runtime.RegisterService(MakeTxProxyID(), runtime.Register(new TCommitWritesRecorder(txProxy, env.GetSender())));
+-        runtime.GrabEdgeEvent<TEvents::TEvWakeup>(env.GetSender());
+-
+         const auto schema = MakeSchemaChange();
+         env.SendAsync(controllerId, MakeSchemaChangeReport(barrierWorker, schema));
+         const auto release = runtime.GrabEdgeEvent<TEvService::TEvSchemaChangeResult>(env.GetSender());
+@@ -7112,7 +7127,7 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
+         RequestPause(env, info, 2000);
+         UNIT_ASSERT(DescribeReplication(env, info)->Get()->Record.GetState().HasStandBy());
+ 
+-        const auto assignedVersion = TRowVersion(20000, 0);
++        const auto assignedVersion = TRowVersion(30000, 0);
+         SendHeartbeat(env, controllerId, barrierWorker, assignedVersion);
+         SendHeartbeat(env, controllerId, siblingWorker, assignedVersion);
+ 
+@@ -7991,6 +8006,266 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
+     }
+ }
+ 
++Y_UNIT_TEST_SUITE(InitialScanVisibility) {
++    using namespace NTestHelpers;
++
++    std::pair<TWorkerId, TWorkerId> AttachTwoCompleteWorkers(TTestEnv& env, const TReplicationTestInfo& info) {
++        auto& runtime = env.GetRuntime();
++        const auto first = TWorkerId::Parse(
++            runtime.GrabEdgeEvent<TEvService::TEvRunWorker>(env.GetSender())->Get()->Record.GetWorker());
++        const auto second = TWorkerId::Parse(
++            runtime.GrabEdgeEvent<TEvService::TEvRunWorker>(env.GetSender())->Get()->Record.GetWorker());
++        UNIT_ASSERT_VALUES_UNEQUAL(first.TargetId(), second.TargetId());
++        AttachWorkers(env, info.ControllerId, {first, second});
++        DescribeReplication(env, info);
++        return {first, second};
++    }
++
++    ui64 AssignWriteTx(TTestEnv& env, ui64 controllerId, ui64 step) {
++        const auto assigned = env.Send<TEvService::TEvTxIdResult>(controllerId,
++            new TEvService::TEvGetTxId(TVector<TRowVersion>{TRowVersion(step, 
+```
+
+---
+
+### Incident Patch 3: `cacfa41c` (2026-12-17)
+**Commit Message**: fix replication : cancel index builds on DONE past barriers of other tables (#63027)
+
+KIKIMR-28214
+
+**File**: `ydb/core/tx/replication/controller/controller.cpp` (modified, +8/-0)
+```diff
+@@ -214,6 +214,7 @@ void TController::Reset() {
      LagExpiryScheduled = false;
      StoppingWorkers.clear();
-+    TargetsWithStoppedIndexedTable.clear();
+     TargetsWithStoppedIndexedTable.clear();
++    TargetsWithDeferredSchemaReport.clear();
      WorkersWithHeartbeat.clear();
      WorkersByHeartbeat.clear();
      CompleteWorkerSets.clear();
+@@ -240,6 +241,13 @@ bool TController::HasActiveSchemaBarrier(ui64 replicationId) const {
+ bool TController::HasPendingAlter(ui64 replicationId) const {
+     if (HasActiveSchemaBarrier(replicationId) || AnyOf(ChecksumStates, [this, replicationId](const auto& item) {
+         return item.first.first == replicationId && HasChecksumReads(item.first);
++    }) || AnyOf(TargetsWithDeferredSchemaReport, [this, replicationId](const auto& key) {
++        if (key.first != replicationId) {
++            return false;
++        }
++        const auto replication = Find(replicationId);
++        const auto* target = replication ? replication->FindTarget(key.second) : nullptr;
++        return target && target->GetDstState() != TReplication::EDstState::Error;
+     })) {
+         return true;
+     }
 ```
 
-**File**: `ydb/core/tx/replication/controller/controller_impl.h` (modified, +2/-0)
+**File**: `ydb/core/tx/replication/controller/controller_impl.h` (modified, +1/-0)
 ```diff
-@@ -230,6 +230,7 @@ class TController
-     void SetReplicationError(TReplication& replication, const TReplication::ITarget& target) const;
-     void DeleteProcessedSourceOffsets(ui64 replicationId, ui64 targetId, NIceDb::TNiceDb&);
-     void StopWorkersForMismatch(ui64 replicationId, const TActorContext& ctx);
-+    void StopIndexedTableWorkers(const std::pair<ui64, ui64>& key);
-     TWorkerInfo* GetOrCreateWorker(const TWorkerId& id);
-     void BootWorker(ui32 nodeId, const TWorkerId& id, const NKikimrReplication::TRunWorkerCommand& cmd);
-     void ReplaySchemaChangeRecovery(ui32 nodeId, const TWorkerId& id);
-@@ -432,6 +433,7 @@ class TController
-     TWorkerLagExpiryQueue LagExpiryQueue;
+@@ -459,6 +459,7 @@ class TController
      bool LagExpiryScheduled = false;
      THashSet<TWorkerId> StoppingWorkers;
-+    THashSet<std::pair<ui64, ui64>> TargetsWithStoppedIndexedTable;
+     THashSet<std::pair<ui64, ui64>> TargetsWithStoppedIndexedTable;
++    THashSet<std::pair<ui64, ui64>> TargetsWithDeferredSchemaReport;
      static constexpr TDuration WorkerLagTimeout = TDuration::Seconds(60);
      THashSet<std::pair<ui64, ui64>> CompleteWorkerSets;
      TMap<std::pair<ui64, ui64>, TSchemaBarrier> SchemaBarriers;
 ```
 
-**File**: `ydb/core/tx/replication/controller/replication.cpp` (modified, +4/-0)
+**File**: `ydb/core/tx/replication/controller/dst_schema_changer.cpp` (modified, +7/-0)
 ```diff
-@@ -660,6 +660,10 @@ TVector<TReplication::ITarget*> TReplication::GetTargets() const {
-     return Impl->GetTargets();
- }
+@@ -398,6 +398,11 @@ class TSchemaChangeDstAlterer: public TActorBootstrapped<TSchemaChangeDstAlterer
  
-+bool TReplication::HasIndexTableTargets() const {
-+    return !Impl->IndexTargetsByTable.empty();
-+}
+         const NKikimrReplication::TSchemaChange::TIndex* added = nullptr;
+         for (const auto& [name, index] : desired) {
++            if (CancelledIndexes.contains(name)) {
++                NotReplicatedIndexes.push_back(name);
++                continue;
++            }
 +
- TVector<TReplication::ITarget*> TReplication::GetIndexTargets(const TString& tableSrcPath) const {
-     return Impl->GetIndexTargets(tableSrcPath);
- }
+             if (index->GetType() == "GlobalSync") {
+                 if (added || dropped || HasTableChanges()) {
+                     error = "combined ADD INDEX and other schema changes are not supported";
+@@ -731,6 +736,7 @@ class TSchemaChangeDstAlterer: public TActorBootstrapped<TSchemaChangeDstAlterer
+         , ReadyIndex(settings.IndexName)
+         , SnapshotTxId(settings.SnapshotTxId)
+         , CancelIndex(settings.CancelIndex)
++        , CancelledIndexes(settings.CancelledIndexes)
+         , StartedWithTxId(settings.TxId != 0)
+     {
+     }
+@@ -767,6 +773,7 @@ class TSchemaChangeDstAlterer: public TActorBootstrapped<TSchemaChangeDstAlterer
+     const TString ReadyIndex;
+     const ui64 SnapshotTxId;
+     const bool CancelIndex;
++    const THashSet<TString> CancelledIndexes;
+     const bool StartedWithTxId;
+     bool MayHaveProposedTxId = false;
+     bool AlterCompletionConfirmed = false;
 ```
 
-**File**: `ydb/core/tx/replication/controller/replication.h` (modified, +1/-0)
+**File**: `ydb/core/tx/replication/controller/dst_schema_changer.h` (modified, +1/-0)
 ```diff
-@@ -173,6 +173,7 @@ class TReplication: public TSimpleRefCount<TReplication> {
-     const ITarget* FindBaseTableTarget(const ITarget& indexTarget) const;
-     void RemoveTarget(ui64 id);
-     TVector<ITarget*> GetTargets() const;
-+    bool HasIndexTableTargets() const;
-     TVector<ITarget*> GetIndexTargets(const TString& tableSrcPath) const; // IndexTable targets of the table
-     TVector<TString> GetTargetTablePaths() const;
+@@ -15,6 +15,7 @@ struct TSchemaChangeDstAlterSettings {
+     TString IndexName;
+     ui64 SnapshotTxId = 0;
+     bool CancelIndex = false;
++    THashSet<TString> CancelledIndexes;
+ };
  
+ // Reconciles an OLTP replica table with a complete source schema snapshot.
 ```
 
-**File**: `ydb/core/tx/replication/controller/schema_change_ut.cpp` (modified, +223/-0)
+**File**: `ydb/core/tx/replication/controller/schema_change_ut.cpp` (modified, +428/-5)
 ```diff
-@@ -597,6 +597,40 @@ THashSet<TWorkerId> GrabReleasedWorkers(TTestEnv& env, ui32 count) {
-     return released;
- }
+@@ -241,6 +241,56 @@ class TSchemaDescribeGate: public TActorBootstrapped<TSchemaDescribeGate> {
+     TVector<TEvPipeCache::TEvForward::TPtr> Pending;
+ };
  
-+template <typename TEvent>
-+typename TEvent::TPtr GrabEdgeEventWithin(TTestEnv& env, TDuration timeout) {
-+    auto& runtime = env.GetRuntime();
-+    const auto deadline = runtime.AllocateEdgeActor();
-+    runtime.GetActorSystem(0)->Schedule(timeout, new IEventHandle(deadline, deadline, new TEvents::TEvWakeup()));
-+    for (;;) {
-+        TAutoPtr<IEventHandle> handle;
-+        runtime.GrabEdgeEvents<TEvent, TEvents::TEvWakeup>(handle);
++class TIndexRemovalGate: public TActorBootstrapped<TIndexRemovalGate> {
++public:
++    TIndexRemovalGate(const TActorId& pipeCache, const TActorId& notify)
++        : PipeCache(pipeCache)
++        , Notify(notify)
++    {
++    }
++
++    void Bootstrap() {
++        Become(&TThis::StateWork);
++    }
++
++private:
++    void Handle(TEvPipeCache::TEvForward::TPtr& ev) {
++        if (ev->Get()->Ev->Type() == NSchemeShard::TEvSchemeShard::TEvModifySchemeTransaction::EventType) {
++            const auto& record = static_cast<NSchemeShard::TEvSchemeShard::TEvModifySchemeTransaction*>(ev->Get()->Ev.Get())->Record;
++            const bool removesIndex = AnyOf(record.GetTransaction(), [](const auto& tx) {
++                return tx.HasDropIndex() || tx.HasCancelIndexBuild();
++            });
++            if (removesIndex) {
++                Send(new IEventHandle(Notify, ev->Sender, new TEvents::TEvWakeup(record.GetTxId())));
++                Pending.emplace(record.GetTxId(), std::move(ev));
++                return;
++            }
++        }
++
++        Send(ev->Forward(PipeCache));
++    }
++
++    void Handle(TEvents::TEvWakeup::TPtr& ev) {
++        const auto held = Pending.find(ev->Get()->Tag);
++        UNIT_ASSERT(held != Pending.end());
++        Send(held->second->Forward(PipeCache));
++        Pending.erase(held);
++    }
++
++    STFUNC(StateWork) {
++        switch (ev->GetTypeRewrite()) {
++            hFunc(TEvPipeCache::TEvForward, Handle);
++            hFunc(TEvents::TEvWakeup, Handle);
++        default:
++            Send(ev->Forward(PipeCache));
++        }
++    }
++
++    const TActorId PipeCache;
++    const TActorId Notify;
++    THashMap<ui64, TEvPipeCache::TEvForward::TPtr> Pending;
++};
++
+ template <bool CreateStream, bool DropStream = false>
+ class TProposalRecorder: public TActorBootstrapped<TProposalRecorder<CreateStream, DropStream>> {
+     using TBase = TActorBootstrapped<TProposalRecorder<CreateStream, DropStream>>;
+@@ -457,6 +507,37 @@ class TDstAlterResultGate: public TDecorator {
+     TVector<TAutoPtr<IEventHandle>> Pending;
+ };
+ 
++class TDeferredAlterResumeGate: public TDecorator {
++public:
++    static constexpr ui64 Release = 35;
++
++    explicit TDeferredAlterResumeGate(THolder<IActor> actor)
++        : TDecorator(std::move(actor))
++    {}
++
++    bool DoBeforeReceiving(TAutoPtr<IEventHandle>& ev, const TActorContext& ctx) override {
++        if (Blocking && ev->GetTypeRewrite() == TEvPrivate::TEvResumeDeferredAlter::EventType) {
++            Pending.push_back(std::move(ev));
++            return false;
++        }
++
++        if (ev->GetTypeRewrite() == TEvents::TEvWakeup::EventType && ev->Get<TEvents::TEvWakeup>()->Tag == Release) {
++            Blocking = false;
++            for (auto& pending : Pending) {
++                ctx.Send(pending.Release());
++            }
++            Pending.clear();
++            return false;
++        }
++
++        return true;
++    }
++
++private:
++    bool Blocking = true;
++    TVector<TAutoPtr<IEventHandle>> Pending;
++};
++
+ class TRegisterGateInstaller : public TActorRunnableItem::TImpl<TRegisterGateInstaller> {
+ public:
+     explicit TRegisterGateInstaller(THolder<IActor> installer)
+@@ -619,12 +700,12 @@ typename TEvent::TPtr GrabEdgeEventWithin(TTestEnv& env, TDuration timeout) {
+     for (;;) {
+         TAutoPtr<IEventHandle> handle;
+         runtime.GrabEdgeEvents<TEvent, TEvents::TEvWakeup>(handle);
+-        if (handle->GetTypeRewrite() == TEvent::EventType) {
+-            return IEventHandle::Downcast<TEvent>(std::move(handle));
+-        }
+         if (handle->Recipient == deadline) {
+             return nullptr;
+         }
 +        if (handle->GetTypeRewrite() == TEvent::EventType) {
 +            return IEventHandle::Downcast<TEvent>(std::move(handle));
 +        }
-+        if (handle->Recipient == deadline) {
-+            return nullptr;
-+        }
-+    }
-+}
-+
-+std::pair<TWorkerId, TWorkerId> GrabStartedBaseAndIndexWorkers(TTestEnv& env) {
-+    std::optional<TWorkerId> base;
-+    std::optional<TWorkerId> index;
-+    for (ui32 i = 0; i < 2; ++i) {
-+        const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
-+        UNIT_ASSERT_C(run, "Only " << i << " of 2 workers of the table were started");
-+        const auto worker = TWorkerId::Parse(run->Get()->Record.GetWorker());
-+        if (TString(run->Get()->Record.GetCommand().GetRemoteTopicReader().GetTopicPath()).Contains("/by_value/")) {
-+            index = worker;
-+        } else {
-+            base = worker;
-+        }
-+    }
-+    UNIT_ASSERT(base && index);
-+    return {*base, *index};
-+}
-+
- std::pair<TWorkerId, TWorkerId> AttachBaseAndIndexWorkers(TTestEnv& env, const TReplicationTestInfo& info) {
-     auto& runtime = env.GetRuntime();
-     const auto first = runtime.GrabEdgeEvent<TEvService::TEvRunWorker>(env.GetSender());
-@@ -4902,6 +4936,195 @@ Y_UNIT_TEST_SUITE(SchemaChangeBarrier) {
-         CheckSourceDropIndex(NKikimrSchemeOp::EIndexTypeGlobal, true, false, true);
      }
- 
-+    Y_UNIT_TEST_TWIN(ShouldStopIndexedTableWorkersWhenOneOfItsTargetsFailsWithRowConsistency, IndexFails) {
-+        // given
-+        TFeatureFlags flags;
-+        flags.SetEnableChangefeedsOnIndexTables(true);
-+        flags.FeatureFlags.SetEnableAsyncReplicationSchemaChanges(false);
-+        TEnv env(flags);
-+        const auto info = StartReplication(env, 1, "root@builtin", false, true);
-+        std::optional<TWorkerId> base;
-+        std::optional<TWorkerId> index;
-+        for (ui32 i = 0; i < 2; ++i) {
-+            const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
-+            UNIT_ASSERT_C(run, "Only " << i << " of 2 workers of the table were started");
-+            const auto worker = TWorkerId::Parse(run->Get()->Record.GetWorker());
-+            if (TString(run->Get()->Record.GetCommand().GetRemoteTopicReader().GetTopicPath()).Contains("/by_value/")) {
-+                index = worker;
-+            } else {
-+                base = worker;
-+            }
-+        }
-+        UNIT_ASSERT(base && index);
-+        const auto failed = IndexFails ? *index : *base;
-+        const auto other = IndexFails ? *base : *index;
-+        const auto failedSibling = RegisterSecondWorkerAndCompleteSet(env, info.ControllerId, failed);
-+
-+        // when
-+        env.SendAsync(info.ControllerId, new TEvService::TEvWorkerStatus(failed,
-+            NKikimrReplication::TEvWorkerStatus::STATUS_STOPPED,
-+            NKikimrReplication::TEvWorkerStatus::REASON_ERROR, "topic not found"));
-+
-+        // then
-+        THashSet<TWorkerId> stopped;
-+        for (ui32 i = 0; i < 2; ++i) {
-+            const auto stop = GrabEdgeEventWithin<TEvService::TEvStopWorker>(env, TDuration::Seconds(30));
-+            UNIT_ASSERT_C(stop, "Only " << stopped.size() << " workers of the table were stopped");
-+            stopped.insert(TWorkerId::Parse(stop->Get()->Record.GetWorker()));
-+        }
-+        UNIT_ASSERT(stopped.contains(other));
-+        UNIT_ASSERT(stopped.contains(failedSibling));
-+        const auto extra = GrabEdgeEventWithin<TEvService::TEvStopWorker>(env, TDuration::Seconds(5));
-+        UNIT_ASSERT_C(!extra, "Unexpected stop of worker " << TWorkerId::Parse(extra->Get()->Record.GetWorker()));
-+    }
-+
-+    Y_UNIT_TEST(ShouldStopOnlyFailedDestinationWhenIndexedSourceHasTwoDestinationsWithRowConsistency) {
-+        // given
-+        TFeatureFlags flags;
-+        flags.SetEnableChangefeedsOnIndexTables(true);
-+        flags.FeatureFlags.SetEnableAsyncReplicationSchemaChanges(false);
-+        TEnv env(flags);
-+        const auto info = StartReplication(env, 1, "root@builtin", false, true, NKikimrSchemeOp::EIndexTypeGlobal,
-+            true, Nothing(), {}, Nothing(), TDuration::Seconds(10), true);
-+        THashMap<ui64, TWorkerId> runs;
-+        for (ui32 i = 0; i < 4; ++i) {
-+            const auto run = GrabEdgeEventWithin<TEvService::TEvRunWorker>(env, TDuration::Seconds(30));
-+            UNIT_ASSERT_C(run, "Only " << i << " of 4 workers of the destinations were started");
-+      
-```
-
-**File**: `ydb/core/tx/replication/controller/schema_sync_states_ut.cpp` (modified, +35/-0)
-```diff
-@@ -11,6 +11,8 @@ namespace NKikimr::NReplication::NController {
- namespace {
- 
- const TString CreateT = "CREATE TABLE `/Root/src/t` (key Uint32, value Utf8, PRIMARY KEY (key));";
-+const TString CreateIndexedT = "CREATE TABLE `/Root/src/t` (key Uint32, value Utf8, PRIMARY KEY (key), "
-+    "INDEX by_value GLOBAL SYNC ON (value));";
- const TString CreateLate = "CREATE TABLE `/Root/src/late` (key Uint32, value Utf8, PRIMARY KEY (key));";
- 
- void SetState(TSchemaSyncEnv& env, const TString& state) {
-@@ -115,6 +117,23 @@ ui64 TargetId(TSchemaSyncEnv& env, const TString& srcPath) {
-     return 0;
  }
  
-+TWorkerId WaitReplicatingIndexWorker(TSchemaSyncEnv& env) {
-+    env.WaitFor([&] { return env.Describe().TargetsSize() == 2 && DstExists(env, "/Root/dst/t"); }, "targets");
-+    env.ExecData(env.Source, R"(UPSERT INTO `/Root/src/t` (key, value) VALUES (1u, "a"u);)");
-+    env.WaitFor([&] {
-+        const auto rows = env.Read(env.Destination, "/Root/dst/t/by_value/indexImplTable");
-+        return rows == R"([[["a"];[1u]]])" || rows == R"([[[1u];["a"]]])";
-+    }, "index replicated");
-+    const auto desc = env.Describe();
-+    for (const auto& target : desc.GetTargets()) {
-+        if (target.GetDstPath() == "/Root/dst/t/by_value/indexImplTable") {
-+            return TWorkerId(env.GetReplicationId(), target.GetId(), 0);
-+        }
-+    }
-+    UNIT_FAIL("no index table target: " << desc.ShortDebugString());
-+    return TWorkerId(0, 0, 0);
-+}
-+
- }
+@@ -8581,7 +8662,6 @@ Y_UNIT_TEST_SUITE(IndexBuild) {
+             , Stalled(StartStalledIndexJoin())
+             , Join(TRowVersion::FromProto(ReadIndexBuild(*this, Info.ControllerId, Stalled).GetJoinVersion()))
+         {
+-            DropAlteredTableIndex();
+         }
  
- Y_UNIT_TEST_SUITE(SchemaSyncStates) {
-@@ -282,6 +301,22 @@ Y_UNIT_TEST_SUITE(SchemaSyncStates) {
-         WaitTargetError(env);
-     }
+         void SendHeartbeats(const TRowVersion& version) {
+@@ -8596,7 +8676,8 @@ Y_UNIT_TEST_SUITE(IndexBuild) {
  
-+    Y_UNIT_TEST(ShouldStopIndexWorkerWhenRoundConfirmsHeldTableError) {
-+        // given
-+        TSchemaSyncEnv env(true, TSchemaSyncEnv::DefaultFlags(), {CreateIndexedT});
-+        const auto index = WaitReplicatingIndexWorker(env);
-+        const auto table = env.Source.GetDescription("/Root/src/t").GetPathDescription().GetTable();
-+        UNIT_ASSERT_VALUES_EQUAL(table.CdcStreamsSize(), 1);
-+
-+        // when
-+        env.Exec(env.Source, TStringBuilder() << "ALTER TABLE `/Root/src/t` DROP CHANGEFEED `"
-+            << table.GetCdcStreams(0).GetName() << "`;");
-+
-+        // then
-+        env.WaitFor([&] { return env.WasWorkerStopped(index); }, "index worker stopped");
-+        UNIT_ASSERT_STRING_CONTAINS(env.Describe().GetState().GetError().ShortDebugString(), "Error in target");
-+    }
-+
-     // A hold survives a restart that comes before DONE; PAUSE keeps rounds from deciding it meanwhile.
-     Y_UNIT_TEST(DoneFailsHeldTargetAcrossReboot) {
-         TSchemaSyncEnv env(true, TSchemaSyncEnv::DefaultFlags(), {CreateT});
+         void StopWorkers(ui32 count) {
+             for (ui32 stopped = 0; stopped < count; ++stopped) {
+-                const auto stop = GetRuntime().GrabEdgeEvent<TEvService::TEvStopWorker>(GetSender());
++                const auto stop = GetRuntime().GrabEdgeEvent<TEvService::TEvStopWorker>(GetSender(), TDuration::Seconds(30));
++                UNIT_ASSERT_C(stop, "Only " << stopped << " of " << count << " workers were stopped");
+                 SendWorkerStopped(*this, Info.ControllerId, TWorkerId::Parse(stop->Get()->Record.GetWorker()));
+             }
+         }
+@@ -8631,6 +8712,7 @@ Y_UNIT_TEST_SUITE(IndexBuild) {
+             return stalled;
+         }
+
 ```
 
-**File**: `ydb/core/tx/replication/controller/schema_sync_ut_env.h` (modified, +22/-2)
+**File**: `ydb/core/tx/replication/controller/tx_drop_dst_result.cpp` (modified, +5/-0)
 ```diff
-@@ -22,24 +22,33 @@
+@@ -164,6 +164,7 @@ void TController::RemoveTarget(NIceDb::TNiceDb& db, TReplication& replication, u
+     auto* removed = replication.FindTarget(targetId);
+     // Members are rows of this target only; nothing else erases them once it is gone.
+     EraseSchemaBarrier(db, {rid, targetId});
++    TargetsWithDeferredSchemaReport.erase({rid, targetId});
+     const auto* removedObject = FindSchemaObject(replication, *removed);
+     if (removedObject && removedObject->TargetId == targetId && replication.GetState() != TReplication::EState::Removing
+         && HasIndexTargets(replication, *removed))
+@@ -210,6 +211,10 @@ void TController::RemoveTarget(NIceDb::TNiceDb& db, TReplication& replication, u
+         }
+         IndexBuilds.erase(build);
+     }
++    if (const auto actor = IndexReadyActors.find(key); actor != IndexReadyActors.end()) {
++        Send(actor->second, new TEvents::TEvPoison());
++        IndexReadyActors.erase(actor);
++    }
+     for (auto it = IndexBuildProgress.begin(); it != IndexBuildProgress.end();) {
+         if (it->first.ReplicationId() == rid && it->first.TargetId() == targetId) {
+             db.Table<Schema::IndexBuildWorkers>().Key(rid, targetId, it->first.WorkerId()).Delete();
+```
+
+**File**: `ydb/core/tx/replication/controller/tx_drop_replication.cpp` (modified, +5/-0)
+```diff
+@@ -1,5 +1,7 @@
+ #include "controller_impl.h"
  
- #include <library/cpp/testing/unittest/registar.h>
- 
-+#include <util/generic/hash_set.h>
-+#include <util/system/mutex.h>
++#include <util/generic/algorithm.h>
 +
- #include <atomic>
- #include <memory>
- #include <optional>
+ #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::REPLICATION_CONTROLLER
  
  namespace NKikimr::NReplication::NController {
+@@ -80,6 +82,9 @@ class TController::TTxDropReplication: public TTxBase {
+         NIceDb::TNiceDb db(txc.DB);
  
-+struct TStopWorkerLog {
-+    TMutex Lock;
-+    THashSet<TWorkerId> Workers;
-+};
+         Self->DeferredAlters.erase(Replication->GetId());
++        EraseNodesIf(Self->TargetsWithDeferredSchemaReport, [rid = Replication->GetId()](const auto& key) {
++            return key.first == rid;
++        });
+         for (auto it = Self->SchemaBarriers.begin(); it != Self->SchemaBarriers.end();) {
+             if (it->first.first != Replication->GetId()) {
+                 ++it;
+```
+
+**File**: `ydb/core/tx/replication/controller/tx_index_build.cpp` (modified, +45/-2)
+```diff
+@@ -3,6 +3,8 @@
+ 
+ #include <ydb/core/base/path.h>
+ 
++#include <util/generic/algorithm.h>
 +
- // Forwards everything to the replication service; holds TEvStopWorker and TEvSchemaChangeResult while closed.
- class TServiceGate: public TActor<TServiceGate> {
+ #include <algorithm>
+ 
+ #define YDB_LOG_THIS_FILE_COMPONENT NKikimrServices::REPLICATION_CONTROLLER
+@@ -261,6 +263,13 @@ class TController::TTxIndexBuild: public TTxBase {
+     }
+ 
+     void Progress(NIceDb::TNiceDb& db) {
++        const auto isBaseTableAlterPending = [this](const TReplication& replication, const TReplication::ITarget& target) {
++            const auto* base = replication.FindBaseTableTarget(target);
++            const auto* barrier = base
++                ? Self->SchemaBarriers.FindPtr(std::make_pair(replication.GetId(), base->GetId()))
++                : nullptr;
++            return barrier && barrier->IsInProgress() && !barrier->IsDestinationSchemaReady();
++        };
+         // Without a GLOBAL replication nothing commits the write txs of a join left by an older controller.
+         const bool hasGlobal = AnyOf(Self->Replications, [](const auto& item) {
+             return item.second->GetConfig().GetConsistencySettings().HasGlobal();
+@@ -283,7 +292,7 @@ class TController::TTxIndexBuild: public TTxBase {
+ 
+             const bool unfinished = build.GetPhase() == TBuild::FILLING || build.GetPhase() == TBuild::JOINING;
+             const bool finishing = replication->GetDesiredState() == TReplication::EState::Done;
+-            if (unfinished && finishing && !Self->HasActiveSchemaBarrier(key.first)) {
++            if (unfinished && finishing && !isBaseTableAlterPending(*replication, *target)) {
+                 // Stop every writer before dropping its table. Persist this
+                 // phase and its paused destination before starting cancellation.
+                 dropAbandonedJoin(build);
+@@ -515,6 +524,39 @@ class TController::TTxIndexReady: public TTxBase {
+     bool Finished = false;
+     TReplication::TPtr Replication;
+ 
++    void AddNotReplicatedIndex(NIceDb::TNiceDb& db, const TReplication::ITarget& index, const TActorContext& ctx) {
++        const auto* found = Replication->FindBaseTableTarget(index);
++        auto* base = found ? Replication->FindTarget(found->GetId()) : nullptr;
++        if (!base) {
++            return;
++        }
++
++        const TString name(ExtractBase(index.GetSrcIndexPath()));
++        const auto* barrier = Self->SchemaBarriers.FindPtr(std::make_pair(Replication->GetId(), base->GetId()));
++        if (barrier && barrier->Schema.HasIndexes() && !AnyOf(barrier->Schema.GetIndexes().GetItems(), [&](const auto& item) {
++            return item.GetName() == name;
++        })) {
++            return;
++        }
++
++        auto indexes = base->GetNotReplicatedIndexes();
++        if (IsIn(indexes, name)) {
++            return;
++        }
++
++        indexes.push_back(name);
++        Sort(indexes);
++        Self->SaveNotReplicatedIndexes(db, Replication->GetId(), *base, indexes, ctx);
++        if (!IsSchemaSync(Replication->GetConfig())) {
++            return;
++        }
++
++        auto* object = Self->FindSchemaObject(*Replication, *base);
++        if (object && SetNotReplicatedIndexes(*object, indexes)) {
++            PersistSchemaObject(db, Replication->GetId(), *object);
++        }
++    }
++
  public:
-     static constexpr ui64 ReleaseTag = 0x6a7e;
-     static constexpr ui64 ReleaseSchemaResultsTag = 0x6a7f;
- 
-     TServiceGate(const TActorId& service, std::shared_ptr<std::atomic<bool>> closed,
--            std::shared_ptr<std::atomic<bool>> schemaResultsClosed)
-+            std::shared_ptr<std::atomic<bool>> schemaResultsClosed, std::shared_ptr<TStopWorkerLog> stops)
-         : TActor(&TThis::StateWork)
-         , Service(service)
-         , Closed(std::move(closed))
-         , SchemaResultsClosed(std::move(schemaResultsClosed))
-+        , Stops(std::move(stops))
-     {
+     TTxIndexReady(TController* self, TEvPrivate::TEvSchemaChangeDstAlterTxId::TPtr& ev)
+         : TTxBase("TxIndexReadyTxId", self)
+@@ -530,7 +572,7 @@ class TController::TTxIndexReady: public TTxBase {
+         return TXTYPE_SCHEMA_CHANGE_REPORT;
      }
  
-@@ -55,6 +64,10 @@ class TServiceGate: public TActor<TServiceGate> {
-                 return;
-             }
-         }
-+        if (ev->GetTypeRewrite() == TEvService::EvStopWorker) {
-+            TGuard<TMutex> guard(Stops->Lock);
-+            Stops->Workers.insert(TWorkerId::Parse(ev->Get<TEvService::TEvStopWorker>()->Record.GetWorker()));
-+        }
-         if (ev->GetTypeRewrite() == TEvService::EvStopWorker && Closed->load()) {
-             Held.push_back(ev);
-             return;
-@@ -70,6 +83,7 @@ class TServiceGate: public TActor<TServiceGate> {
-     const TActorId Service;
-     std::shared_ptr<std::atomic<bool>> Closed;
-     std::shared_ptr<std::atomic<bool>> SchemaResultsClosed;
-+    std::shared_ptr<TStopWorkerLog> Stops;
-     TVector<TAutoPtr<IEventHandle>> Held;
-     TVector<TAutoPtr<IEventHandle>> HeldSchemaResults;
- };
-@@ -152,7 +166,7 @@ class TSchemaSyncEnv {
-         auto& runtime = Destination.GetRuntime();
-         runtime.GetAppData().ReplicationConfig.SetSchemaSyncPollIntervalSeconds(1);
-         const auto service = runtime.Register(CreateReplicationService());
--        ServiceGate = runtime.Register(new TServiceGate(service, StopWorkerHeld, SchemaChangeResultHeld));
-+        ServiceGate = runtime.Register(new TServiceGate(service, StopWorkerHeld, SchemaChangeResultHeld, StoppedWorkers));
-         runtime.RegisterService(MakeReplicationServiceId(runtime.GetNodeId(0)), ServiceGate);
-         const auto endpoint = sourceHost
-             ? sourceHost + Source.GetEndpoint().substr(Source.GetEndpoint().rfind(':'))
-@@ -345,6 +359,11 @@ class TSchemaSyncEnv {
-         }
-     }
- 
-+    bool WasWorkerStopped(const TWorkerId& id) {
-+        TGuard<TMutex> guard(StoppedWorkers->Lock);
-+        return StoppedWorkers->Workers.contains(id);
-+    }
-+
-     // Destination tx id allocations wait at the gate while held.
-     void HoldAllocateTxId(bool hold) {
-         auto& runtime = Destination.GetRuntime();
-@@ -492,6 +511,7 @@ class TSchemaSyncEnv {
-     ui64 NextTxId = 281474976716000;
-     std::shared_ptr<std::atomic<bool>> StopWorkerHeld = std::make_shared<std::atomic<bool>>(false);
-     std::shared_ptr<std::atomic<bool>> SchemaChangeResultHeld = std::make_shared<std::atomic<bool>>(false);
-+    std::shared_ptr<TStopWorkerLog> StoppedWorkers = std::make_shared<TStopWorkerLog>();
-     TActorId ServiceGate;
-     std::shared_ptr<std::atomic<bool>> AllocateHeld = std::make_shared<std::atomic<bool>>(false);
-     std::shared_ptr<std::atomic<ui32>> AllocateHeldCount = std::make_shared<std::atomic<ui32>>(0);
-```
-
-**File**: `ydb/core/tx/replication/controller/tx_alter_replication.cpp` (modified, +9/-0)
-```diff
-@@ -84,6 +84,7 @@ class TController::TTxAlterReplication: public TTxBase {
-     bool ResetFailedSchemaBarriers = false;
-     bool ChecksumsAborted = false;
-     TVector<std::pair<ui64, ui64>> AlterersToStop;
-+    TVector<std::pair<ui64, ui64>> FailedTargets;
-     THashSet<TWorkerId> BarrierWorkersToRestart;
-     bool RetriedRemovals = false;
- 
-@@ -244,6 +245,7 @@ class TController::TTxAlterReplication: public TTxBase {
-             target->SetDstState(TReplication::EDstState::Error);
-             target->SetIssue(*error);
-             Self->SetReplicationError(*Replication, *target);
-+            FailedTargets.emplace_back(rid, target->GetId());
-             db.Table<Schema::Targets>().Key(rid, target->GetId()).Update(
-                 NIceDb::TUpdate<Schema::Targets::DstState>(target->GetDstState()),
-                 NIceDb::TUpdate<Schema::Targets::Issue>(target->GetIssue()));
-@@ -310,6 +312,9 @@ class TController::TTxAlterReplication: public TTxBase {
-         if (alter && Replication->GetState() == TReplication::EState::Error) {
-             Replication->SetState(TReplication::EState::Ready);
-             ResetFailedSchemaBarriers = true;
-+            EraseNodesIf(Self->TargetsWithStoppedIndexedTable, [rid = Replication->GetId()](const auto& key) {
-+                return key.first == rid;
-+            });
-             if (desiredState == TReplication::EState::Error) {
-                 desiredState = TReplication::EState::Ready;
-             }
-@@ -467,6 +472,10 @@ class TController::TTxAlterReplication: public TTxBase {
-             Self->StopSchemaChangeDstAlter(key, ctx);
-         }
- 
-+        for (const auto& key : FailedTargets) {
-+            Self->StopIndexedTableWorkers(key);
-+        }
-+
-         if (Result) {
-             ctx.Send(Ev->Sender, Result.Release(), 0, Ev->Cookie);
-         }
-```
-
----
-
-### Incident Patch 3: `1d389c8a` (2026-12-16)
-**Commit Message**: [SQ] Add regression test for streaming queries sysview under workload limits (#63416)
-
-**File**: `ydb/core/kqp/ut/federated_query/scheme/streaming_query_ut.cpp` (modified, +35/-0)
-```diff
-@@ -1473,6 +1473,41 @@ END DO)", NQuery::TTxControl::NoTx())
-         }
-     }
- 
-+    Y_UNIT_TEST(StreamingQueriesSysViewWithSinglePoolSlot) {
-+        auto ydb = NWorkloadManager::TYdbSetupSettings().PoolId("olap").ConcurrentQueryLimit(1).QueueSize(0).Create();
-+        const auto settings = NWorkloadManager::TQueryRunnerSettings().PoolId("");
-+        NWorkloadManager::TSampleQueries::CheckSuccess(ydb->ExecuteQuery(fmt::format(R"(
-+            CREATE TOPIC MyTopic;
-+            CREATE EXTERNAL DATA SOURCE MySource WITH (
-+                SOURCE_TYPE = "Ydb",
-+                LOCATION = "localhost:{port}",
-+                DATABASE_NAME = "/Root",
-+                AUTH_METHOD = "NONE"
-+            );
-+        )", "port"_a = ydb->GetGrpcPort()), settings));
-+        NWorkloadManager::TSampleQueries::CheckSuccess(ydb->ExecuteQuery(R"(
-+            CREATE STREAMING QUERY MyStreamingQuery WITH (RUN = FALSE) AS DO BEGIN
-+                INSERT INTO MySource.MyTopic SELECT * FROM MySource.MyTopic
-+            END DO
-+        )", settings));
-+
-+        ydb->ExecuteSchemeQuery(R"(
-+            CREATE RESOURCE POOL CLASSIFIER all_queries WITH (RESOURCE_POOL = "olap");
-+        )");
-+        NWorkloadManager::WaitForClassifierPropagation(*ydb->GetRuntime(), 0, "olap");
-+
-+        // The outer query holds the only slot. A nested scan that re-enters the pool is rejected immediately.
-+        const auto result = ydb->ExecuteQuery(R"(
-+            SELECT Path, Status, Run, Text, LastExecutionId FROM `.sys/streaming_queries`
-+            WHERE Path = "/Root/MyStreamingQuery"
-+        )", settings);
-+        NWorkloadManager::TSampleQueries::CheckSuccess(result);
-+        UNIT_ASSERT_VALUES_EQUAL(result.Response.GetResponse().GetEffectivePoolId(), "olap");
-+        NYdb::TResultSetParser rows(result.GetResultSet(0));
-+        UNIT_ASSERT(rows.TryNextRow());
-+        UNIT_ASSERT_VALUES_EQUAL(*rows.ColumnParser("Path").GetOptionalUtf8(), "/Root/MyStreamingQuery");
-+    }
-+
-     Y_UNIT_TEST(StreamingQueriesOnServerless) {
-         auto ydb = NWorkloadManager::TYdbSetupSettings().CreateSampleTenants(/* value */ true).Create();
- 
+-    bool Execute(TTransactionContext& txc, const TActorContext&) override {
++    bool Execute(TTransactionContext& txc, const TActorContext& ctx) override {
+         const auto key = TxIdEvent
+             ? std::make_pair(TxIdEvent->Get()->ReplicationId, TxIdEvent->Get()->TargetId)
+             : std::make_pair(ResultEvent->Get()->ReplicationId, ResultEvent->Get()->TargetId);
+@@ -576,6 +618,7 @@ class TController::TTxIndexReady: public TTxBase {
+                         NIceDb::TUpdate<Schema::Targets::DstPathOwnerId>(InvalidOwnerId),
+                         NIceDb::TUpdate<Schema::Targets::DstPathLocalId>(InvalidLocalPathId)
+                     );
++                    AddNotReplicatedIndex(db, *target, ctx);
+                     for (auto progress = Self->IndexBuildProgress.begin(); progress != Self->IndexBuildProgress.end();) {
+                         const auto& id = progress->first;
+                         if (id.ReplicationId() == key.first && id.TargetId() == key.second) {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #63439** (2026-12-16): Update muted_ya (relwithdebinfo) in main (@ydbot)
-- **PR #63438** (2026-12-16): Update muted_ya (release-asan) in stable-26-4-1 (@ydbot)
-- **PR #63432** (2026-12-16): ci: use dedicated credentials to publish the runner mirror (@nikitka)
-- **PR #63416** (2026-12-16): [SQ] Add regression test for streaming queries sysview under workload limits (@buhtr)
-- **PR #63415** (2026-12-16): Fix Tsan in test (@nikvas0)
-- **PR #63411** (2026-12-16): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #63761** (2026-12-17): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #63757** (2026-12-17): Always stop the mock cluster after the standalone Skipper test (@sol-kami-bot)
+- **PR #63756** (2026-12-17): Stop the Skipper test cluster if writing its request log fails (@sol-kami-bot)
+- **PR #63755** (2026-12-17): Update muted_ya (relwithdebinfo) in main (@ydbot)
+- **PR #63749** (closed): Execute generated column backfills on DataShard (@dahbka-lis)
+- **PR #63747** (2026-12-17): Check which Skipper discovery address is removed (@sol-kami-bot)
 
 ---
 
@@ -2654,32 +3222,36 @@ KIKIMR-28049
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. schemeshard : reject column default changes on legacy replicated tables
+## X. LocalDB: OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #
 
 **RULE**:
-When implementing operations in `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ydb/core/memory_controller/memory_controller_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ydb-platform/ydb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3d8fe4f`: schemeshard : reject column default changes on legacy replicated tables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fdacb8c2`: LocalDB: OOM fix with TMeta de-duplication, TMeta accounting in shared cache.- #60911⁠. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/tx/schemeshard/schemeshard__operation_alter_table.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ydb/core/memory_controller/memory_controller_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            if (AnyOf(alter.GetColumns(), [](const auto& column) {
-                return column.DefaultValue_case() != NKikimrSchemeOp::TColumnDescription::DEFAULTVALUE_NOT_SET;
-            })) {
-                    "Cannot alter column defaults on replicated table");
+    const auto sharedCacheConsumption = [&] {
+        return server->SharedPageCacheCounters->UsedBytes->Val();
+    };
+    UNIT_ASSERT_GT(server->SharedPageCacheCounters->MetadataBytes->Val(), 0);
+    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
+        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+    UNIT_ASSERT_VALUES_EQUAL(sharedCacheConsumption(),
+        server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            if (AnyOf(alter.GetColumns(), [](const auto& column) { return column.HasDefaultFromExpression(); })) {
-                    "Cannot set an expression default on replicated table");
+    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->ActiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
+    UNIT_ASSERT_VALUES_EQUAL(server->SharedPageCacheCounters->PassiveBytes->Val(), server->MemoryControllerCounters->GetCounter("Consumer/SharedCache/Consumption")->Val());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3d8fe4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fdacb8c2` are properly handled with clean fallback behavior.

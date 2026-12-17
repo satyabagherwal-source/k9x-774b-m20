@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T19:46:19.226Z",
-    "lastVerified": "2026-12-17T19:46:19.226Z",
+    "lastChecked": "2026-12-17T19:58:35.247Z",
+    "lastVerified": "2026-12-17T19:58:35.247Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -139,12 +139,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T18:57:35.797Z",
-    "lastVerified": "2026-12-17T18:57:35.797Z",
+    "lastChecked": "2026-12-17T19:58:26.198Z",
+    "lastVerified": "2026-12-17T19:58:26.198Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -153,7 +153,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "6b909931"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1230,14 +1231,14 @@
     "officialUrl": "https://github.com/pingcap/tidb",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T17:10:18.666Z",
-    "lastVerified": "2026-12-16T17:10:18.666Z",
+    "lastChecked": "2026-12-17T19:58:24.423Z",
+    "lastVerified": "2026-12-17T19:58:24.423Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
+    "contentHash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1503,9 +1504,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-17T12:17:19.231Z",
+    "lastChecked": "2026-12-17T19:58:21.225Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-17T12:17:19.231Z"
+    "lastVerified": "2026-12-17T19:58:21.225Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -6103,14 +6104,14 @@
     "officialUrl": "https://github.com/ydb-platform/ydb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-16T13:35:26.860Z",
-    "lastVerified": "2026-12-16T13:35:26.860Z",
+    "lastChecked": "2026-12-17T19:58:29.764Z",
+    "lastVerified": "2026-12-17T19:58:29.764Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
+    "contentHash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
     "promotedRulesCount": 1,
-    "recentFixesCount": 12,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -8346,11 +8347,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "mrkai77-loop": {
-    "name": "Loop",
+    "name": "mrkai77/Loop",
     "officialUrl": "https://github.com/mrkai77/Loop",
-    "lastChecked": "2026-12-14T11:32:59.812Z",
-    "revisionIdentifier": "5d72ca42",
-    "lastVerified": "2026-12-14T11:32:59.812Z"
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-17T19:58:21.114Z",
+    "lastVerified": "2026-12-17T19:58:21.114Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mrkai77-loop",
+    "contentHash": "4e36fb5f10a1d5a1de2752e0b66f1c095d97468634322306c5896d114aea160a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "apache-arrow": {
     "name": "apache/arrow",
@@ -15056,6 +15067,40 @@
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-qwen-qwen3-4b-instruct-2507": {
+    "name": "Qwen/Qwen3-4B-Instruct-2507",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T19:58:13.823Z",
+    "lastVerified": "2026-12-17T19:58:13.823Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
+    "contentHash": "80f7fbd4b18b880828a5b33a00275d42925085df97d9134ef0d139982a4876eb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kubai087-kubai-icons": {
+    "name": "kubai087/kubai-icons",
+    "officialUrl": "https://github.com/kubai087/kubai-icons",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-17T19:58:16.113Z",
+    "lastVerified": "2026-12-17T19:58:16.113Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubai087-kubai-icons",
+    "contentHash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
   }

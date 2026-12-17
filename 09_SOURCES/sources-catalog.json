@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "33597e7b",
+    "sourceVersion": "fecc4fa6",
     "license": "Apache-2.0",
-    "contentHash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
-    "lastHarvestedAt": "2026-12-16T13:35:28.600Z",
+    "contentHash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
+    "lastHarvestedAt": "2026-12-17T19:58:31.452Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "998f7d7b",
+    "sourceVersion": "e237fccc",
     "license": "Apache-2.0",
-    "contentHash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
-    "lastHarvestedAt": "2026-12-16T17:10:20.466Z",
+    "contentHash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
+    "lastHarvestedAt": "2026-12-17T19:58:26.131Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -7753,10 +7753,10 @@
     "repository": "mrkai77/Loop",
     "platform": "github",
     "sourceUrl": "https://github.com/mrkai77/Loop",
-    "sourceVersion": "5d72ca42",
+    "sourceVersion": "7f514407",
     "license": "GPL-3.0",
-    "contentHash": "7a36cdf28dbf739febb91579d02d68aae99081d928999eb7a0e5959f1a7bbd0e",
-    "lastHarvestedAt": "2026-11-27T12:12:28.431Z",
+    "contentHash": "4e36fb5f10a1d5a1de2752e0b66f1c095d97468634322306c5896d114aea160a",
+    "lastHarvestedAt": "2026-12-17T19:58:22.835Z",
     "learningId": "learn-github-mrkai77-loop"
   },
   "tokio-rs-tokio": {
@@ -13225,8 +13225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
     "sourceVersion": "hf-qwen-qwen3-4b-instruct-2507",
     "license": "Open-Source",
-    "contentHash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
-    "lastHarvestedAt": "2026-12-09T13:59:49.658Z",
+    "contentHash": "80f7fbd4b18b880828a5b33a00275d42925085df97d9134ef0d139982a4876eb",
+    "lastHarvestedAt": "2026-12-17T19:58:14.761Z",
     "learningId": "learn-huggingface-qwen-qwen3-4b-instruct-2507"
   },
   "el4cteo-fast-anything": {
@@ -15018,5 +15018,15 @@
     "contentHash": "cddfed278c1fbab2ebc3c8cc6d519af25d814926f9b8ba7963f3a48879ca9244",
     "lastHarvestedAt": "2026-12-17T18:14:02.834Z",
     "learningId": "learn-huggingface-mistralai-nemochonk-nano-95b-a7b-preview"
+  },
+  "kubai087-kubai-icons": {
+    "repository": "kubai087/kubai-icons",
+    "platform": "github",
+    "sourceUrl": "https://github.com/kubai087/kubai-icons",
+    "sourceVersion": "0a004c4b",
+    "license": "NOASSERTION",
+    "contentHash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+    "lastHarvestedAt": "2026-12-17T19:58:17.822Z",
+    "learningId": "learn-github-kubai087-kubai-icons"
   }
 }

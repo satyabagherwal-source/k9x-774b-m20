@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T19:46:14.985Z",
+  "last_updated": "2026-12-17T19:58:31.462Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8256,14 +8256,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ydb-platform-ydb",
-      "content_hash": "91859ab26ce9b1e8f3231820d93d17bdbd412d3929ac22f7677891d772bdd028",
-      "verified_at": "2026-12-16T13:35:28.610Z",
+      "content_hash": "56fd7bddf734d479972e941182ad1a25f755da19366a29256422af67a88fc366",
+      "verified_at": "2026-12-17T19:58:31.461Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T13:35:28.610Z"
+      "last_updated": "2026-12-17T19:58:31.461Z"
     },
     "arco-design/arco-design-vue": {
       "repository": "arco-design/arco-design-vue",
@@ -10701,14 +10701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pingcap-tidb",
-      "content_hash": "889c74076077ef046733f200082e78d9ed3f8dcbfe097ed72adceaae51e6202c",
-      "verified_at": "2026-12-16T17:10:20.476Z",
+      "content_hash": "66942ec1d19ba3cc5a8e3cd7fc1a145466a66fae8223f0bb6987ced13eab1693",
+      "verified_at": "2026-12-17T19:58:26.140Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T17:10:20.476Z"
+      "last_updated": "2026-12-17T19:58:26.140Z"
     },
     "neondatabase/neon": {
       "repository": "neondatabase/neon",
@@ -11676,14 +11676,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mrkai77-loop",
-      "content_hash": "7a36cdf28dbf739febb91579d02d68aae99081d928999eb7a0e5959f1a7bbd0e",
-      "verified_at": "2026-11-27T12:12:28.444Z",
+      "content_hash": "4e36fb5f10a1d5a1de2752e0b66f1c095d97468634322306c5896d114aea160a",
+      "verified_at": "2026-12-17T19:58:22.844Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T12:12:28.444Z"
+      "last_updated": "2026-12-17T19:58:22.844Z"
     },
     "tokio-rs/tokio": {
       "repository": "tokio-rs/tokio",
@@ -19956,14 +19956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-4b-instruct-2507",
-      "content_hash": "52b4374b452ee45d18fbb6f4c9ca26a0d37388d69074d177ad9efef1ade472b4",
-      "verified_at": "2026-12-09T13:59:49.668Z",
+      "content_hash": "80f7fbd4b18b880828a5b33a00275d42925085df97d9134ef0d139982a4876eb",
+      "verified_at": "2026-12-17T19:58:14.778Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T13:59:49.668Z"
+      "last_updated": "2026-12-17T19:58:14.778Z"
     },
     "EL4CTEO/fast-anything": {
       "repository": "EL4CTEO/fast-anything",
@@ -22739,6 +22739,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-17T18:14:02.855Z"
+    },
+    "kubai087/kubai-icons": {
+      "repository": "kubai087/kubai-icons",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-kubai087-kubai-icons",
+      "content_hash": "2ec14ad554d1a5b01d6746d02e73ce19463ff1c045be9c9eec8de4ce4d59f3e8",
+      "verified_at": "2026-12-17T19:58:17.833Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-17T19:58:17.833Z"
     }
   },
   "repos": {

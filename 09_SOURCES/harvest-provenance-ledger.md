@@ -19850,3 +19850,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lakonik-pi-h3` | `https://huggingface.co/Lakonik/pi-H3` | `hf-lakonik` | Multi-dimensional audit evidence | 2026-12-17T19:45:55.255Z |
 | `learn-github-pointfreeco-swift-composable-architecture` | `https://github.com/pointfreeco/swift-composable-architecture` | `6bb56dad` | Multi-dimensional audit evidence | 2026-12-17T19:46:01.767Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `df6e08dc` | Multi-dimensional audit evidence | 2026-12-17T19:46:14.972Z |
+| `learn-huggingface-qwen-qwen3-4b-instruct-2507` | `https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-17T19:58:14.761Z |
+| `learn-github-kubai087-kubai-icons` | `https://github.com/kubai087/kubai-icons` | `0a004c4b` | Multi-dimensional audit evidence | 2026-12-17T19:58:17.822Z |
+| `learn-github-mrkai77-loop` | `https://github.com/mrkai77/Loop` | `7f514407` | Multi-dimensional audit evidence | 2026-12-17T19:58:22.835Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `e237fccc` | Multi-dimensional audit evidence | 2026-12-17T19:58:26.131Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `fecc4fa6` | Multi-dimensional audit evidence | 2026-12-17T19:58:31.452Z |

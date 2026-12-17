@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T19:46:24.338Z",
-  "total_records": 4318,
+  "last_updated": "2026-12-17T19:58:40.022Z",
+  "total_records": 4322,
   "domains": {
     "A": {
       "total": 47,
@@ -2421,7 +2421,7 @@
       ]
     },
     "H": {
-      "total": 1166,
+      "total": 1168,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3588,11 +3588,13 @@
         "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-core-invariants",
         "domain_intelligence-technical-construction-intelligence-zenbu-labs-terminal-browser-learnings-core-i",
         "domain_intelligence-technical-construction-intelligence-akhaliq-minimax-h3-image-character-swap-core",
-        "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l"
+        "domain_intelligence-technical-construction-intelligence-hf-akhaliq-minimax-h3-image-character-swap-l",
+        "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian"
       ]
     },
     "I": {
-      "total": 253,
+      "total": 255,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3846,7 +3848,9 @@
         "domain_intelligence-content-information-intelligence-lysine-dev-okio-core-invariants",
         "domain_intelligence-content-information-intelligence-lysine-dev-okio-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-core-invarian",
-        "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-learnings-cor"
+        "domain_intelligence-content-information-intelligence-agent-of-empires-agent-of-empires-learnings-cor",
+        "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
+        "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants"
       ]
     },
     "J": {
@@ -14366,8 +14370,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "b4a2988a1ee082675d9ae3f89a8b22b06331dc55cee9be4f818be60d52cf5ed4",
-      "created_at": "2026-12-15T13:00:16.501Z"
+      "content_hash": "bb51055b985daacff244b8175ef9f45bace07174097880110125dc66da778181",
+      "created_at": "2026-12-17T19:58:26.813Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -19410,8 +19414,8 @@
       "title": "Technical Construction Intelligence: ydb-platform/ydb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ydb-platform-ydb-technical-construction-intelligence-ydb-platform-ydb-core-invar.md",
       "repository": "ydb-platform/ydb",
-      "content_hash": "460f4f84352f0a284436dc60b458969df2c653a64b5127e1688a2c2f1c2f8852",
-      "created_at": "2026-12-16T13:35:29.280Z"
+      "content_hash": "f1fa9d8cec584aee7f97f4fa913b7e595e980b8ed8748ae9991b319fe17269a9",
+      "created_at": "2026-12-17T19:58:32.123Z"
     },
     "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-facebook-folly-learnings-core-invariants",
@@ -42331,8 +42335,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B-Instruct-2507 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-research-knowledge-intelligence-qwen-qwen3-4b-ins.md",
       "repository": "Qwen/Qwen3-4B-Instruct-2507",
-      "content_hash": "8c1ce2d7412514f4097e9c4bafe29ceb14bf5fdcce4e278cb3ae5080b0f227e4",
-      "created_at": "2026-12-09T13:59:50.007Z"
+      "content_hash": "c8ba5ab3af5d050436354154ece77f031d6a865a82b7194b6df9a28e85540cc8",
+      "created_at": "2026-12-17T19:58:15.139Z"
     },
     "DOM-D-CBA8A85D": {
       "record_id": "DOM-D-CBA8A85D",
@@ -42382,8 +42386,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-instruct-2507-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-instruct-2507-learnings-research-knowledge-intelligence-hf-qwen.md",
       "repository": "hf-qwen-qwen3-4b-instruct-2507-learnings",
-      "content_hash": "59d6710958cf0e073de34b0a037b52e5d3c3312db9da11704b0b2011fad30010",
-      "created_at": "2026-12-09T14:00:06.061Z"
+      "content_hash": "d6afd2896c970037837905db8a15c1e6c99f644699ed7d3597f87405dd53aded",
+      "created_at": "2026-12-17T19:58:38.793Z"
     },
     "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-el4cteo-fast-anything-core-invariants",
@@ -77217,6 +77221,42 @@
       "repository": "pointfreeco-swift-composable-architecture-learnings",
       "content_hash": "3b5a032b884f29917e5bbd0e086be44c66f257a07141f6277510b6411ccf6f47",
       "created_at": "2026-12-17T19:46:21.601Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kubai087/kubai-icons Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-technical-construction-intelligence-kubai087-kubai-icons-co.md",
+      "repository": "kubai087/kubai-icons",
+      "content_hash": "bc746a79d43aeff4493ad0c3f4357c2ef8ef8b94c996bec75cb6bc95ca2d71eb",
+      "created_at": "2026-12-17T19:58:18.515Z"
+    },
+    "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mrkai77/Loop Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mrkai77-loop-content-information-intelligence-mrkai77-loop-core-invariants.md",
+      "repository": "mrkai77/Loop",
+      "content_hash": "b1898312d5c11759f1c1ff46d4a0416fb1aed8945f568b1e7219298ad0978c6c",
+      "created_at": "2026-12-17T19:58:23.517Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-kubai087-kubai-icons-learnings-core-invarian",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: kubai087-kubai-icons-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kubai087-kubai-icons-learnings-technical-construction-intelligence-kubai087-kuba.md",
+      "repository": "kubai087-kubai-icons-learnings",
+      "content_hash": "ad3d39417a187f2af0928d9edebb990ffd83e3df9ae7976cf760d8eed1a2b885",
+      "created_at": "2026-12-17T19:58:37.862Z"
+    },
+    "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-mrkai77-loop-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: mrkai77-loop-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mrkai77-loop-learnings-content-information-intelligence-mrkai77-loop-learnings-c.md",
+      "repository": "mrkai77-loop-learnings",
+      "content_hash": "618de64a15cd9d8f0ba598035e020a91600686e9b1f38c864be7d4fa99ec5770",
+      "created_at": "2026-12-17T19:58:40.022Z"
     }
   }
 }

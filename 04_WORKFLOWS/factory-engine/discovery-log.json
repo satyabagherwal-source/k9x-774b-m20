@@ -24370,5 +24370,20 @@
     "downloads": 0,
     "qualityScore": 2660,
     "discoveredAt": "2026-12-17T18:11:47.627Z"
+  },
+  {
+    "name": "kubai-icons",
+    "fullName": "kubai087/kubai-icons",
+    "url": "https://github.com/kubai087/kubai-icons",
+    "type": "github",
+    "domain": "mobile-cross-platform",
+    "description": "An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.",
+    "stars": 2156,
+    "forks": 96,
+    "openIssues": 2,
+    "language": "JavaScript",
+    "qualityScore": 1361,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-17T19:55:59.481Z"
   }
 ]

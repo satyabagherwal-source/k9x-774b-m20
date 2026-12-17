@@ -19817,3 +19817,8 @@
 | `CYCLE-20261217-Z12P` | `2026-12-17T19:45:55.249Z` | `Lakonik/pi-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lakonik-pi-h3-learnings.md` | Yes (`97f09c71...`) |
 | `CYCLE-20261217-Z63L` | `2026-12-17T19:46:01.761Z` | `pointfreeco/swift-composable-architecture` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/pointfreeco-swift-composable-architecture-learnings.md` | Yes (`7c417e09...`) |
 | `CYCLE-20261217-ZGAE` | `2026-12-17T19:46:14.966Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14653` | Yes (`32117911...`) |
+| `CYCLE-20261217-EVOI` | `2026-12-17T19:58:14.754Z` | `Qwen/Qwen3-4B-Instruct-2507` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-instruct-2507-learnings.md` | Yes (`80f7fbd4...`) |
+| `CYCLE-20261217-EY1K` | `2026-12-17T19:58:17.816Z` | `kubai087/kubai-icons` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14654` | Yes (`2ec14ad5...`) |
+| `CYCLE-20261217-F1WT` | `2026-12-17T19:58:22.829Z` | `mrkai77/Loop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14655` | Yes (`4e36fb5f...`) |
+| `CYCLE-20261217-F4GD` | `2026-12-17T19:58:26.125Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14656` | Yes (`66942ec1...`) |
+| `CYCLE-20261217-F8K6` | `2026-12-17T19:58:31.446Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14657` | Yes (`56fd7bdd...`) |
