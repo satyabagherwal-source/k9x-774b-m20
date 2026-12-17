@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source**: github ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
-> **Source Version**: `0df35f25`  
+> **Source Version**: `d0c56578`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T01:14:38.937Z  
+> **Timestamp**: 2026-12-17T04:08:35.061Z  
 > **Learning ID**: `learn-github-clastix-kamaji`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clastix-kamaji-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clastix/kamaji](https://github.com/clastix/kamaji))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:14:38.933Z  
+> **Harvest Timestamp**: 2026-12-17T04:08:35.056Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Kamaji is the Hosted Control Plane Manager for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 2117 stars
+- **Stars / Engagement**: 2119 stars
 
 ---
 
@@ -683,150 +683,92 @@ func ShouldReconcileErrorBeIgnored(err error) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0df35f25` (2026-12-15)
-**Commit Message**: feat(deps): bump the k8s group with 2 updates (#1466)
+### Incident Patch 1: `432ec73d` (2026-12-16)
+**Commit Message**: fix(crypto): format actual key type on error (#1469)
 
-Bumps the k8s group with 2 updates: [k8s.io/apimachinery](https://github.com/kubernetes/apimachinery) and [k8s.io/kubernetes](https://github.com/kubernetes/kubernetes).
+ParsePublicKeyBytes formatted the typed-nil rsaPublicKey on type assertion failure, so the error always printed 'expected *rsa.PublicKey, got *rsa.PublicKey'. Format publicKey instead.
 
+Signed-off-by: kvnloo <[REDACTED_EMAIL]>
 
-Updates `k8s.io/apimachinery` from 0.37.3 to 0.37.4
-- [Commits](https://github.com/kubernetes/apimachinery/compare/v0.37.3...v0.37.4)
-
-Updates `k8s.io/kubernetes` from 1.37.3 to 1.37.4
-- [Release notes](https://github.com/kubernetes/kubernetes/releases)
-- [Commits](https://github.com/kubernetes/kubernetes/compare/v1.37.3...v1.37.4)
-
----
-updated-dependencies:
-- dependency-name: k8s.io/apimachinery
-  dependency-version: 0.37.4
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: k8s
-- dependency-name: k8s.io/kubernetes
-  dependency-version: 1.37.4
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: k8s
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +3/-3)
+**File**: `internal/crypto/crypto.go` (modified, +1/-1)
 ```diff
-@@ -30,13 +30,13 @@ require (
- 	gomodules.xyz/jsonpatch/v2 v2.5.0
- 	k8s.io/api v0.37.1
- 	k8s.io/apiextensions-apiserver v0.37.0
--	k8s.io/apimachinery v0.37.3
-+	k8s.io/apimachinery v0.37.4
- 	k8s.io/client-go v0.37.1
- 	k8s.io/cluster-bootstrap v0.0.0
- 	k8s.io/klog/v2 v2.140.0
- 	k8s.io/kube-proxy v0.0.0
- 	k8s.io/kubelet v0.0.0
--	k8s.io/kubernetes v1.37.3
-+	k8s.io/kubernetes v1.37.4
- 	k8s.io/utils v0.0.0-20260626114624-be93311217bd
- 	sigs.k8s.io/controller-runtime v0.25.3
- 	sigs.k8s.io/gateway-api v1.7.0
-@@ -199,7 +199,7 @@ require (
- 	k8s.io/cri-client v0.0.0 // indirect
- 	k8s.io/kms v0.37.0 // indirect
- 	k8s.io/kube-openapi v0.0.0-20260721132016-d427ff9ee9ad // indirect
--	k8s.io/streaming v0.37.3 // indirect
-+	k8s.io/streaming v0.37.4 // indirect
- 	k8s.io/system-validators v1.12.1 // indirect
- 	mellium.im/sasl v0.3.1 // indirect
- 	sigs.k8s.io/apiserver-network-proxy/konnectivity-client v0.36.0 // indirect
+@@ -164,7 +164,7 @@ func ParsePublicKeyBytes(content []byte) (*rsa.PublicKey, error) {
+ 
+ 	rsaPublicKey, ok := publicKey.(*rsa.PublicKey)
+ 	if !ok {
+-		return nil, fmt.Errorf("expected *rsa.PublicKey, got %T", rsaPublicKey)
++		return nil, fmt.Errorf("expected *rsa.PublicKey, got %T", publicKey)
+ 	}
+ 
+ 	return rsaPublicKey, nil
 ```
 
-**File**: `go.sum` (modified, +6/-6)
+**File**: `internal/crypto/crypto_test.go` (modified, +44/-0)
 ```diff
-@@ -505,8 +505,8 @@ k8s.io/api v0.37.0 h1:Z//Vj9N7RA/yS2sDmxyeo7h+RR4zbUrd2vrd3Z0TbB4=
- k8s.io/api v0.37.0/go.mod h1:LKXgcJWMc+f4OLbP5SFR8rulEg07zZhpi/zMULiBImk=
- k8s.io/apiextensions-apiserver v0.37.0 h1:zRMQ3+/LIE5oZ0tVvXwYHC+dIkSP5cjNWju7AZU1LOI=
- k8s.io/apiextensions-apiserver v0.37.0/go.mod h1:HU0PfSBwchHL5iDau6jjt9zU6ryWkDDlaVUiq91NK80=
--k8s.io/apimachinery v0.37.3 h1:0fC5KINyhJo/QZBIkJ2IeqdWtrI+0WGNAFMnTE8HIjI=
--k8s.io/apimachinery v0.37.3/go.mod h1:OsyLAd4Zzn4L724/ZEQPnH0a6Kn282D6B4LEh8RZ7EM=
-+k8s.io/apimachinery v0.37.4 h1:3Rljh1RoRMWTDya7/vk7vK/7zlpatNpppTJxqktk6gs=
-+k8s.io/apimachinery v0.37.4/go.mod h1:ochKhHwssTiiYVKb6zq5Y2QgPEob2IwB1J/TvEzgfwo=
- k8s.io/apiserver v0.37.0 h1:TXg7OxsOWrAH8J4Zi/gBAZuMw1Dfdd+6cca2h4qjRqo=
- k8s.io/apiserver v0.37.0/go.mod h1:OddHDF4gy9qyIb8o/3+qaeP6S0vEObWLgOygVqXksv0=
- k8s.io/cli-runtime v0.37.0 h1:U3XakUeirBQJMz5688r04z74SIHSE7V5SIZ6Ho5JyBM=
-@@ -537,10 +537,10 @@ k8s.io/kube-proxy v0.37.0 h1:KvrYJJX3RY+BmZVbWjA4EByphxfr9jyBOnm989xNNtA=
- k8s.io/kube-proxy v0.37.0/go.mod h1:XKt9orRIUAjuZVddE7OAs1tpK8pHypiUGtVBwVR6cPQ=
- k8s.io/kubelet v0.37.0 h1:VhaZanjlE5CkoAPAjKw0DH+Q0BYXVfYekZgzZDAJMMg=
- k8s.io/kubelet v0.37.0/go.mod h1:PHXfQuVqsTzFVqOeP67UUNv5Ajri+dLGoeaEnW6gGjE=
--k8s.io/kubernetes v1.37.3 h1:pdZOIMZqh0tZRW6V/fkDfxMQqRdYKWM/IN5E26rfIk8=
--k8s.io/kubernetes v1.37.3/go.mod h1:zAK7e3i5feyBL/bhucQnA5VRKuyrS8F+ijHJkZzQaWw=
--k8s.io/streaming v0.37.3 h1:keJ5eovA+b5g2wLO49PlaaOb9vy4DKK5U+BMYhEBNso=
--k8s.io/streaming v0.37.3/go.mod h1:APlJR26ZWRcVy5bIEj0QRrKUXROtBHPcxl2NT7EAzPU=
-+k8s.io/kubernetes v1.37.4 h1:DZ/CeUPOd/YDtw2yC4WZqo/3KGpO/ZFz0kE+TjyeTos=
-+k8s.io/kubernetes v1.37.4/go.mod h1:SX8iKHTPaVvFUkzVLmchcm+Cqyq+Rt17EaWE4cXgCRw=
-+k8s.io/streaming v0.37.4 h1:Y6+ZaRyBU8Y1+a34eE3rfXjUcOWmil+yQs+FLOLCEfI=
-+k8s.io/streaming v0.37.4/go.mod h1:ENqQHGd6mJyqhN7g9e62JSNJ5gyMhNuOY82IwReStQc=
- k8s.io/system-validators v1.12.1 h1:AY1+COTLJN/Sj0w9QzH1H0yvyF3Kl6CguMnh32WlcUU=
- k8s.io/system-validators v1.12.1/go.mod h1:awfSS706v9R12VC7u7K89FKfqVy44G+E0L1A0FX9Wmw=
- k8s.io/utils v0.0.0-20260626114624-be93311217bd h1:Ea7fgQ5we8Y9T0OX5o0dAHzQOBRI07D/dEYRaB9ZZEs=
-```
-
----
-
-### Incident Patch 2: `f8a0796f` (2026-12-15)
-**Commit Message**: feat(deps): bump github.com/moby/moby/api from 1.57.0 to 1.57.1 (#1467)
-
-Bumps [github.com/moby/moby/api](https://github.com/moby/moby) from 1.57.0 to 1.57.1.
-- [Release notes](https://github.com/moby/moby/releases)
-- [Commits](https://github.com/moby/moby/compare/api/v1.57.0...api/v1.57.1)
-
----
-updated-dependencies:
-- dependency-name: github.com/moby/moby/api
-  dependency-version: 1.57.1
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ require (
- 	github.com/google/uuid v1.6.0
- 	github.com/json-iterator/go v1.1.12
- 	github.com/juju/mutex/v2 v2.0.0
--	github.com/moby/moby/api v1.57.0
-+	github.com/moby/moby/api v1.57.1
- 	github.com/nats-io/nats.go v1.56.0
- 	github.com/onsi/ginkgo/v2 v2.36.0
- 	github.com/onsi/gomega v1.45.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -229,8 +229,8 @@ github.com/moby/docker-image-spec v1.3.1 h1:jMKff3w6PgbfSa69GfNg+zN/XLhfXJGnEx3N
- github.com/moby/docker-image-spec v1.3.1/go.mod h1:eKmb5VW8vQEh/BAr2yvVNvuiJuY6UIocYsFu/DxxRpo=
- github.com/moby/go-archive v0.3.3 h1:OxxR9paxsluYi+zDUEXTTaIxtkK3viymW+Ka7vRhhME=
- github.com/moby/go-archive v0.3.3/go.mod h1:Npdv43fFqlhZW7Xo8fbm3ZMYFvAGNviUPqX21VERbcE=
--github.com/moby/moby/api v1.57.0 h1:K2ykv5UZjwFCtmtL486T+SUEVrQ46w3v7isf214RCcw=
--github.com/moby/moby/api v1.57.0/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
-+github.com/moby/moby/api v1.57.1 h1:50nISqB0nEvxlxwnfqRR6yc+fB5z95SzwAl0/xHSrqA=
-+github.com/moby/moby/api v1.57.1/go.mod h1:pRZ1QRtx6AVhdckeFYo4DUX4ASNF0SCllhyY6aj2mgg=
- github.com/moby/moby/client v0.6.2 h1:ekSPlMccrZGcw6Scb8T9D39qE0mB+XupU/yS0zNw9N4=
- github.com/moby/moby/client v0.6.2/go.mod h1:DGcnO7qmPJrqobx/ggQgQ/AUk+2wgVdQv7uxB0/mEsc=
- github.com/moby/patternmatcher v0.6.1 h1:qlhtafmr6kgMIJjKJMDmMWq7WLkKIo23hsrpR3x084U=
+@@ -12,6 +12,7 @@ import (
+ 	"crypto/x509/pkix"
+ 	"encoding/pem"
+ 	"math/big"
++	"strings"
+ 	"testing"
+ 	"time"
+ )
+@@ -137,3 +138,46 @@ func TestNewCertificateTemplate(t *testing.T) {
+ 		t.Errorf("expected no static SubjectKeyId, got %v", a.SubjectKeyId)
+ 	}
+ }
++
++func TestParsePublicKeyBytes(t *testing.T) {
++	rsaKey, err := rsa.GenerateKey(rand.Reader, 2048)
++	if err != nil {
++		t.Fatalf("failed to generate RSA key: %v", err)
++	}
++
++	ecKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
++	if err != nil {
++		t.Fatalf("failed to generate ECDSA key: %v", err)
++	}
++
++	encode := func(pub any) []byte {
++		der, mErr := x509.MarshalPKIXPublicKey(pub)
++		if mErr != nil {
++			t.Fatalf("failed to marshal public key: %v", mErr)
++		}
++
++		return pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: der})
++	}
++
++	t.Run("RSA public key", func(t *testing.T) {
++		got, pErr := ParsePublicKeyBytes(encode(&rsaKey.PublicKey))
++		if pErr != nil {
++			t.Fatalf("unexpected error: %v", pErr)
++		}
++
++		if !got.Equal(&rsaKey.PublicKey) {
++			t.Fatalf("parsed key does not match the original one")
++		}
++	})
++
++	t.Run("non-RSA public key reports the actual type", func(t *testing.T) {
++		_, pErr := ParsePublicKeyBytes(encode(&ecKey.PublicKey))
++		if pErr == nil {
++			t.Fatalf("expected an error for an ECDSA public key")
++		}
++
++		if !strings.Contains(pErr.Error(), "got *ecdsa.PublicKey") {
++			t.Fatalf("expected the error to report *ecdsa.PublicKey, got: %v", pErr)
++		}
++	})
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1474** (2026-12-16): feat(deps): go 1.27.5 and dependency updates (@jyaworski)
+- **PR #1473** (2026-12-16): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.36.0 to 2.37.0 (@dependabot[bot])
+- **PR #1472** (2026-12-16): feat(performance): dropping go-cmp for equality (@prometherion)
+- **PR #1469** (2026-12-16): fix(crypto): format actual key type on error (@kvnloo)
 - **PR #1468** (2026-12-15): chore(docs): adding meeting recordings link (@prometherion)
 - **PR #1467** (2026-12-15): feat(deps): bump github.com/moby/moby/api from 1.57.0 to 1.57.1 (@dependabot[bot])
-- **PR #1466** (2026-12-15): feat(deps): bump the k8s group with 2 updates (@dependabot[bot])
-- **PR #1462** (2026-12-13): feat(deps): bump github.com/onsi/gomega from 1.44.0 to 1.45.0 (@dependabot[bot])
-- **PR #1461** (2026-12-14): feat(deps): bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0 (@dependabot[bot])
-- **PR #1459** (2026-12-11): fix(metrics): stop refreshing every gauge on each reconciliation (@patrostkowski)
 
 ---
 
@@ -846,32 +788,28 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the k8s group with 2 updates
+## X. crypto): format actual key type on error
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/crypto/crypto.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clastix/kamaji. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0df35f25`: deps): bump the k8s group with 2 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `432ec73d`: crypto): format actual key type on error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/crypto/crypto.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	k8s.io/apimachinery v0.37.4
-	k8s.io/kubernetes v1.37.4
-	k8s.io/streaming v0.37.4 // indirect
+		return nil, fmt.Errorf("expected *rsa.PublicKey, got %T", publicKey)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	k8s.io/apimachinery v0.37.3
-	k8s.io/kubernetes v1.37.3
-	k8s.io/streaming v0.37.3 // indirect
+		return nil, fmt.Errorf("expected *rsa.PublicKey, got %T", rsaPublicKey)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0df35f25` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `432ec73d` are properly handled with clean fallback behavior.

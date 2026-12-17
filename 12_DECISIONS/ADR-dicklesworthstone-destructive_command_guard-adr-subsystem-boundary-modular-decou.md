@@ -4,17 +4,17 @@
 {
   "source_repository": "Dicklesworthstone/destructive_command_guard",
   "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-  "source_version": "7902c96a",
+  "source_version": "5ff91d1c",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T14:07:13.660Z",
+  "timestamp": "2026-12-17T04:08:29.181Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `7902c96a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T14:07:13.660Z`  
+> **Provenance**: Harvested from [Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard) (Revision: `5ff91d1c`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-17T04:08:29.181Z`  
 > **Learning ID**: `learn-github-dicklesworthstone-destructive_command_guard`
 
 
@@ -30,7 +30,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Dicklesworthstone/destructive_command_guard](https://github.com/Dicklesworthstone/destructive_command_guard))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T14:07:11.489Z  
+> **Harvest Timestamp**: 2026-12-17T04:08:27.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of Dicklesworthstone/destructive_command_guard, modular b
 - **Description**: A fast Rust safety hook that blocks destructive shell, git, and filesystem commands before AI coding agents run them. 50+ security packs (databases, Kubernetes, Docker, cloud, Terraform), heredoc/inline-script scanning, CI scan mode, and explain mode; works with Claude Code, Codex, Gemini, Copilot, Cursor, and more.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6437 stars
+- **Stars / Engagement**: 6440 stars
 
 ---
 
@@ -2522,334 +2522,255 @@ pub(super) fn scan(code: &str) -> Result<Vec<CredentialFileWrite>, SourceScanErr
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `63f1ea0d` (2026-12-15)
-**Commit Message**: fix(heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip ci]
+### Incident Patch 1: `5ff91d1c` (2026-12-15)
+**Commit Message**: fix(cli): judge path-scoped grants where the hook does in test, explain and batch (#725) [skip ci]
 
-`rmSync('/project', {recursive: true})` in a TypeScript heredoc blocks
-(heredoc.typescript.fs_rmsync.non_temp, #455), but the Deno spelling of
-the same tree delete was warn-only:
+Since #387 hook mode judges a `paths = [...]` allowlist entry against the
+directory the command runs in: the reported starting directory moved by any
+static `cd`, and no directory at all (every scoped entry inapplicable) when a
+`cd` cannot be followed, such as one inside a nested shell or ssh payload.
+Allow-once grants stay bound to the starting directory.
 
-  deno run - <<'TS'
-  await Deno.remove('/project', {recursive: true});
-  TS
+The CLI paths that report a hook decision passed the raw starting directory
+instead, so `dcg test --dialect posix` allowed a command whose scoped grant the
+hook drops (#725). `dcg explain`, `dcg classify` and the corpus runner did the
+same. `dcg hook --batch` was further behind: it judged scoped grants against
+the batch process's own cwd, ignoring each payload's `cwd`, which is the
+pre-#387 behaviour of the single-request hook.
 
-The TypeScript refinement already treats deno_remove as a delete that
-needs `recursive: true` and blocks catastrophic paths; the rule was
-missing only from is_recursive_delete_rule, the list that gives a
-literal non-temp target the #455 block. It is added there, so the
-row a0ab9bb4 put in typescript_runners_apply_the_embedded_program_rules
-(failing since it landed) now passes. The same holds for `deno eval`.
+- hook_scope_dir() computes the scope directory with the hook's
+  resolve_effective_cwd(); test, explain, classify, corpus and every batch
+  entry evaluate through it. The posix re-check behind the #289 dialect note
+  resolves in the posix dialect, as the Bash hook does.
+- Each of those paths installs Allo
 
-Unchanged: a non-recursive `Deno.remove('./notes.txt')`, a recursive
-delete under a temp directory (`/tmp/scratch/x`), and dynamic targets.
-Both are added to the test's allow rows. The regex fallback used when
-the AST pass times out has no Deno sink at all; that is unchanged here.
-
-docs/patterns.md notes the new `.non_temp` id for deno_remove.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/patterns.md` (modified, +3/-1)
+**File**: `src/cli.rs` (modified, +105/-14)
 ```diff
-@@ -368,7 +368,9 @@ Some patterns refine their rule IDs based on detected arguments:
-   (example: `heredoc.javascript.fs_rmsync.catastrophic`). The receiver is a
-   metavariable, so one rule covers every spelling — `fs.rm`, `fs.promises.rm`,
-   `fsPromises.rm` and `require('fs').promises.rm` all report `fs_rm`.
--- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`.
-+- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`,
-+  and a `recursive: true` delete of another literal path outside a temp
-+  directory appends `.non_temp`, as `fs.rmSync` does.
- - For Ruby `FileUtils`/`File`/`Dir` patterns, catastrophic paths append
-   `.catastrophic`. Every operand counts, including list and `%w[...]` elements
-   and parenless calls (`FileUtils.rm_rf ["/tmp/x", "/"]` is catastrophic).
-```
-
-**File**: `src/ast_pattern_engine.rs` (modified, +4/-0)
-```diff
-@@ -6551,6 +6551,10 @@ fn is_recursive_delete_rule(rule_id: &str) -> bool {
-             | "heredoc.typescript.fs_rmdirsync"
-             | "heredoc.typescript.fs_rm"
-             | "heredoc.typescript.fs_rmdir"
-+            // `Deno.remove`/`removeSync` with `recursive: true` deletes a tree
-+            // like `fs.rmSync`; the TypeScript arm already requires that
-+            // option, so only the literal non-temp target was missing.
-+            | "heredoc.typescript.deno_remove"
-     )
- }
+@@ -3598,7 +3598,16 @@ fn evaluate_batch_line(
+     // warn > log > allow. Stopping at the first evaluator-level non-allow was
+     // a fail-open once `[policy]` could turn that entry into a warn/log
+     // `allow` (#330): the entries after it were never evaluated.
+-    let project_path = std::env::current_dir().ok();
++    // Directory-scoped grants are judged where the payload says the command
++    // runs, exactly as in single-request hook mode (#387): a reported `cwd`
++    // dcg cannot use fails closed, and the process cwd stands in only when the
++    // payload reports none. Allow-once grants use that starting directory.
++    let process_cwd = std::env::current_dir().ok();
++    let scope_base = match hook_input.cwd.as_deref().map(std::path::Path::new) {
++        Some(path) => Some(path).filter(|path| path.is_absolute() && path.is_dir()),
++        None => process_cwd.as_deref(),
++    };
++    let _allow_once_cwd = crate::evaluator::AllowOnceCwdScope::install(scope_base);
+     let entries: Vec<(String, crate::normalize::ShellDialect)> =
+         std::iter::once((extracted_command.command, extracted_command.dialect))
+             .chain(extracted_command.additional_commands)
+@@ -3625,6 +3634,8 @@ fn evaluate_batch_line(
  
-```
-
-**File**: `src/evaluator.rs` (modified, +4/-0)
-```diff
-@@ -57424,6 +57424,10 @@ mod tests {
-             "ts-node -e 'const n: number = 1; console.log(n)'",
-             r#"env printf '%s' tsx -e 'require("fs").rmSync("/project", {recursive: true})'"#,
-             r#"env npx other-tool tsx -e 'require("fs").rmSync("/project", {recursive: true})'"#,
-+            // A recursive Deno delete under a temp directory, and a
-+            // non-recursive one, keep the ordinary policy.
-+            "deno run - <<'TS'\nawait Deno.remove('/tmp/scratch/x', {recursive: true});\nTS",
-+            "deno run - <<'TS'\nawait Deno.remove('./notes.txt');\nTS",
-         ] {
-             let result = evaluate_with_pack_ids_in_dialect(
+     let mut decisive: Option<BatchEntryOutcome> = None;
+     for (command, dialect) in entries {
++        // Each entry runs where its own `cd`s take it, as in hook mode (#387, #725).
++        let scope_dir = hook_scope_dir(scope_base, &command, dialect);
+         let evaluate = |command: &str, allowlists: &crate::allowlist::LayeredAllowlist| {
+             evaluate_command_with_pack_order_deadline_at_path_in_dialect(
                  command,
-```
-
----
-
-### Incident Patch 2: `a9f262d4` (2026-12-14)
-**Commit Message**: fix(posix): a path executable's plain argument expansions cannot rebind it (#710) [skip ci]
-
-`S=/opt/x/tool; $S zoom "$B"; $S zoom "$B"` denied the second `$S` as
-"an earlier executable-variable invocation can change this shell binding":
-the hazard check treated any `$` in the first call's arguments as able to
-assign in the parent shell.
-
-A command named by a path (`/opt/x/tool`) is always a file to run, never a
-builtin or a function that could rebind, so for it only expansions that can
-assign now count (`posix_words_may_assign`): `${x:=y}`, `${x=y}` and any other
-non-plain `${…}`, `$((…))`, `$[…]`, and command substitutions
-(conservatively). A plain `$B`, `"$B"`, `${B}`, `$1` or `$@` only reads;
-`$'…'` is skipped with the shared ANSI-C reader. Bare names keep the broad
-check, since they may name a function.
-
-Tests: tests/repro_710_path_executable_rebinding.rs and
-`only_assigning_expansions_can_rebind_after_a_path_executable_issue_710`.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `src/evaluator.rs` (modified, +95/-1)
-```diff
-@@ -17659,7 +17659,75 @@ fn modeled_posix_invocation_may_mutate_bindings(command: &str) -> bool {
-         }
-         // Arithmetic and parameter expansions can also assign in the parent
-         // shell even when the receiving command itself is an external tool.
--        || contains_dynamic_shell_output(command)
-+        // A command named by a path (`/opt/x/tool`) is always a file to run,
-+        // never a builtin or a function that could rebind, so only its
-+        // arguments' assigning expansions count (#710); any other name keeps
-+        // the broad reading.
-+        || if first.contains('/') {
-+            posix_words_may_assign(command)
-+        } else {
-+            contains_dynamic_shell_output(command)
-+        }
-+}
-+
-+/// Whether expanding `command`'s words can assign a variable in the current
-+/// shell (#710): an arithmetic expansion (`$((x=1))`, `$[…]`), a
-+/// parameter expansion other than a plain name, positional or special
-+/// parameter (`${x:=y}`, `${x=y}`, bash's `${ cmd; }`), or a command
-+/// substitution (conservatively). A plain `$NAME`, `"$NAME"`, `${NAME}`, `$1`
-+/// or `$@` only reads. Single-quoted text is literal.
-+fn posix_words_may_assign(command: &str) -> bool {
-+    let bytes = command.as_bytes();
-+    let mut index = 0usize;
-+    let mut in_single = false;
-+    let mut in_double = false;
-+    while index < bytes.len() {
-+        let byte = bytes[index];
-+        if in_single {
-+            if byte == b'\'' {
-+                in_single = false;
-+            }
-+            index += 1;
-+            continue;
-+        }
-+        match byte {
-+            b'\\' => {
-+                index += 2;
-+                continue;
-+            }
-+            b'\'' if !in_double => in_single = true,
-+            b'"' => in_double = !in_double,
-+            b'`' => return true,
-+            // `$'…'` escapes its quotes with a backslash (#696); skip it whole
-+            // so a following expansion is not read as quoted.
-+            b'$' if !in_double && bytes.get(index + 1) == Some(&b'\'') => {
-+                index = crate::context::skip_ansi_c_quoted(bytes, index + 2);
-+                continue;
-+            }
-+            b'$' => match bytes.get(index + 1) {
-+                Some(b'(' | b'[') => return true,
-+                Some(b'{') => {
-+                    let Some(close) = bytes[index + 2..].iter().position(|&b| b == b'}') else {
-+                        return true;
-+                    };
-+                    let inner = &command[index + 2..index + 2 + close];
-+                    let plain = (inner.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')
-+                        && inner.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'))
-+                        || (!inner.is_empty() && inner.chars().all(|c| c.is_ascii_digit()))
-+                        || matches!(inner, "@" | "*" | "#" | "?" | "$" | "!" | "-");
-+                    if !plain {
-+                        return true;
-+                    }
-+                    index += 3 + close;
-+                    continue;
-+                }
-+                _ => {}
-+            },
-+            _ => {}
-+        }
-+        index += 1;
-+    }
-+    false
+@@ -3635,8 +3646,8 @@ fn evaluate_batch_line(
+                 allowlists,
+                 heredoc_settings,
+                 None,
+-                project_path.as_deref(), // scope path-aware allowlist entries (#186)
+-                None,                    // No deadline for batch mode
++                scope_dir.as_deref(), // scope path-aware allowlist entries (#186)
++                None,                 // No deadline for batch mode
+                 dialect,
+             )
+         };
+@@ -5232,7 +5243,7 @@ fn cli_dialect_divergence(
+     compiled_overrides: &crate::config::CompiledOverrides,
+     allowlists: &crate::allowlist::LayeredAllowlist,
+     heredoc_settings: &crate::config::HeredocSettings,
+-    project_path: Option<&std::path::Path>,
++    scope_base: Option<&std::path::Path>,
+ ) -> Option<DialectDivergence> {
+     // `--dialect unknown` is the same analysis as the default, so the note is
+     // equally true there; any other explicit dialect is the user's own choice
+@@ -5256,7 +5267,8 @@ fn cli_dialect_divergence(
+         allowlists,
+         heredoc_settings,
+         None, // allow_once_audit
+-        project_path,
++        // The Bash hook resolves the scope directory in its own dialect.
++        hook_scope_dir(scope_base, command, crate::normalize::ShellDialect::Posix).as_deref(),
+         None, // deadline
+         crate::normalize::ShellDialect::Posix,
+     );
+@@ -5266,6 +5278,50 @@ fn cli_dialect_divergence(
+     })
  }
  
- fn invalidate_modeled_posix_bindings(
-@@ -56789,6 +56857,32 @@ mod tests {
++/// The directory `paths = [...]` allowlist entries are judged against for
++/// `command`, computed as hook mode computes it (#387): the starting directory
++/// moved by any static `cd` on the line, or `None` (every scoped entry
++/// inapplicable) when the line changes directory in a way dcg cannot follow,
++/// such as a `cd` inside a nested shell or ssh payload.
++///
++/// Every CLI path that reports the decision a hook would make scopes through
++/// this, so it never shows a scoped grant applying that the hook drops (#725).
++fn hook_scope_dir(
++    base: Option<&std::path::Path>,
++    command: &str,
++    dialect: crate::normalize::ShellDialect,
++) -> Option<std::path::PathBuf> {
++    base.and_then(|base| crate::rebase_recovery::resolve_effective_cwd(base, command, dialect))
++}
++
++/// Say why path-scoped allowlist entries did not apply, when the reason is that
++/// the command's working directory is unknowable (#725). Without this, a scoped
++/// grant that silently stopped matching looks like a pattern mismatch.
++fn unknown_scope_note(
++    decision: EvaluationDecision,
++    scope_base: Option<&std::path::Path>,
++    scope_dir: Option<&std::path::Path>,
++    allowlists: &crate::allowlist::LayeredAllowlist,
++) -> Option<&'static str> {
++    let scoped_entries = allowlists.layers.iter().any(|layer| {
++        layer
++            .file
++            .entries
++            .iter()
++            .any(crate::allowlist::entry_is_path_scoped)
++    });
++    (decision != EvaluationDecision::Allow
++        && scope_base.is_some()
++        && scope_dir.is_none()
++        && scoped_entries)
++        .then_some(
++            "Note: path-scoped allowlist entries (`paths = [...]`) were not applied: dcg cannot\n\
++             \x20     tell which directory this command runs in (for example after a `cd` inside a\n\
++        
+```
+
+**File**: `tests/repro_387_allowlist_path_scope_cwd.rs` (modified, +177/-0)
+```diff
+@@ -132,6 +132,81 @@ impl TestEnv {
          }
+         child.wait_with_output().expect("wait for dcg")
      }
- 
-+    #[test]
-+    fn only_assigning_expansions_can_rebind_after_a_path_executable_issue_710() {
-+        for command in [
-+            r#"/opt/x/tool zoom "$B""#,
-+            "/opt/x/tool zoom $B ${B} $1 $@ \"${10}\"",
-+            "/opt/x/tool zoom 'a ${x:=y} $((x=1))'",
-+            r"/opt/x/tool zoom $'it\'s'",
-+            "/opt/x/tool *.txt ~/x {a,b}",
-+        ] {
-+            assert!(!posix_words_may_assign(command), "{command:?}");
-+        }
-+        for command in [
-+            "/opt/x/tool zoom ${S:=bash}",
-+            "/opt/x/tool zoom ${S=bash}",
-+            "/opt/x/tool zoom \"${S:-x}\"",
-+            "/opt/x/tool zoom $((S=1))",
-+            "/opt/x/tool zoom $[S=1]",
-+            "/opt/x/tool zoom $(true)",
-+            "/opt/x/tool zoom `true`",
-+            r"/opt/x/tool zoom $'\''${S:=bash}",
-+            "/opt/x/tool zoom ${S",
-+        ] {
-+            assert!(posix_words_may_assign(command), "{command:?}");
-+        }
-+    }
 +
-     fn assert_xargs_branch_rule(command: &str, segment: &str, expected: &str) {
-         for dialect in [ShellDialect::Posix, ShellDialect::Unknown] {
-             let result = evaluate_with_pack_ids_in_dialect(command, &["core.git"], dialect);
-```
-
-**File**: `tests/repro_710_path_executable_rebinding.rs` (added, +45/-0)
-```diff
-@@ -0,0 +1,45 @@
-+//! Regression tests for issue #710: `S=/opt/x/tool; $S zoom "$B"; $S zoom "$B"`
-+//! was denied because the first call's `"$B"` argument was taken as able to
-+//! rebind `S`. A command named by a path is a file to run, never a builtin or
-+//! a function, and a plain `$B` only reads. Commands are data only.
-+
-+use destructive_command_guard::packs::REGISTRY;
-+use destructive_command_guard::{
-+    config::Config, evaluator::evaluate_command, load_default_allowlists,
-+};
-+
-+fn denied(cmd: &str) -> bool {
-+    let config = Config::default();
-+    let compiled_overrides = config.overrides.compile();
-+    let allowlists = load_default_allowlists();
-+    let enabled_packs = config.enabled_pack_ids();
-+    let keywords = REGISTRY.collect_enabled_keywords(&enabled_packs);
-+    evaluate_command(cmd, &config, &keywords, &compiled_overrides, &allowlists).is_denied()
-+}
-+
-+#[test]
-+fn a_path_executable_with_plain_expansions_keeps_its_binding_issue_710() {
-+    for cmd in [
-+        r#"S=/opt/x/tool; $S zoom "$B"; $S zoom "$B""#,
-+        r#"S=/opt/x/tool; "$S" zoom "$B"; "$S" zoom "$B""#,
-+        r#"S=/opt/x/tool; $S zoom "$B"; $S list"#,
-+    ] {
-+        assert!(!denied(cmd), "must be allowed: {cmd:?}");
-+    }
-+}
-+
-+#[test]
-+fn rebinding_shapes_stay_denied_issue_710() {
-+    for cmd in [
-+        // A builtin can rebind.
-+        r#"S=eval; $S "$B"; $S "$B""#,
-+        // Nothing binds `S`.
-+        r#"$S zoom "$B"; $S -c "$B""#,
-+        // An assigning expansion in the first call can rebind `S`.
-+        r#"S=/opt/x/tool; $S zoom ${S:=bash}; $S -c "rm -rf /""#,
-+        // A bare name could be a function that rebinds.
-+        r#"S=tool; $S zoom "$B"; $S -c "rm -rf /""#,
-+    ] {
-+        assert!(denied(cmd), "must stay denied: {cmd:?}");
-+    }
-+}
-```
-
----
-
-### Incident Patch 3: `e98f1ad2` (2026-12-15)
-**Commit Message**: test(regex): rebuild callsite interest and retry an empty #643 log capture [skip ci]
-
-regex_failure_logging_does_not_expose_pattern_or_command_text_issue_643
-failed once in a full `cargo test --lib --tests` run: the compile
-failure was recorded (the RegexFailure asserts passed) but the captured
-log text was empty.
-
-tracing caches each callsite's interest globally. `set_default`
-recomputes it for callsites already registered, but with this test's
-dispatcher the only one registered, tracing-core takes its "just one"
-path: a callsite first registered afterwards on another thread computes
-its interest from that thread's default (no subscriber) and caches
-"never". The failure log in record_evaluation_failure is shared with
-parallel tests such as
-lazy_compile_errors_also_leave_evaluation_incomplete, so when one of
-them reached it first, inside the window between `set_default` and this
-test's own `find`, the event never reached the capture.
-
-Each attempt now recomputes callsite interest on the test's own thread
-(tracing::callsite::rebuild_interest_cache, which with one registered
-dispatcher reads this thread's default) and retries, up to 50 times,
-only while nothing at all was captured. A
-
-**File**: `src/packs/regex_engine.rs` (modified, +26/-8)
-```diff
-@@ -1272,14 +1272,32 @@ mod tests {
-             .with_writer(move || Writer(sink.clone()))
-             .finish();
-         let _tracing = tracing::subscriber::set_default(subscriber);
--        let invalid = LazyCompiledRegex::new("SECRET_PATTERN[")
--            .with_rule_identity("test.private", Some("broken-rule"));
--        let scope = RegexEvaluationScope::enter();
--        assert!(invalid.find("SECRET_SUBMITTED_COMMAND").is_none());
--        let failure = scope.failure().unwrap();
--        assert_eq!(failure.operation, RegexOperation::Compile);
--        assert_eq!(failure.cause, RegexFailureCause::CompileError);
--        let text = String::from_utf8(captured.lock().unwrap().clone()).unwrap();
-+        // tracing caches each callsite's interest globally, and with this the
-+        // only registered dispatcher it takes its "just one" path: a parallel
-+        // test (such as `lazy_compile_errors_also_leave_evaluation_incomplete`)
-+        // that registers the failure log's callsite on its own thread caches
-+        // that thread's no-subscriber "never", even after `set_default`
-+        // recomputed the callsites it knew about. The event then never reaches
-+        // this capture although the failure was recorded. Recompute on this
-+        // thread before each attempt, and retry only while nothing at all was
-+        // captured: a missing identity or a leaked secret still fails on the
-+        // first capture, and a log that is never emitted fails every attempt.
-+        let mut text = String::new();
-+        for _ in 0..50 {
-+            tracing::callsite::rebuild_interest_cache();
-+            let invalid = LazyCompiledRegex::new("SECRET_PATTERN[")
-+                .with_rule_identity("test.private", Some("broken-rule"));
-+            let scope = RegexEvaluationScope::enter();
-+            assert!(invalid.find("SECRET_SUBMITTED_COMMAND").is_none());
-+            let failure = scope.failure().unwrap();
-+            assert_eq!(failure.operation, RegexOperation::Compile);
-+            assert_eq!(failure.cause, RegexFailureCause::CompileError);
-+            text = String::from_utf8(captured.lock().unwrap().clone()).unwrap();
-+            if !text.is_empty() {
-+                break;
++    /// Run each `(command, payload cwd)` through `dcg hook --batch` from
++    /// `process_cwd` and return the decision of each line, in order.
++    fn run_batch(&self, cases: &[(String, Option<&Path>)], process_cwd: &Path) -> Vec<String> {
++        let mut payload = String::new();
++        for (command, payload_cwd) in cases {
++            let mut input = serde_json::json!({
++                "tool_name": "Bash",
++                "tool_input": { "command": command },
++            });
++            if let Some(cwd) = payload_cwd {
++                input["cwd"] = serde_json::Value::String(cwd.to_string_lossy().to_string());
 +            }
-+            std::thread::sleep(std::time::Duration::from_millis(2));
++            payload.push_str(&input.to_string());
++            payload.push('\n');
 +        }
-         assert!(text.contains("test.private:broken-rule"), "{text}");
-         assert!(text.contains("operation: compile"), "{text}");
-         assert!(!text.contains("SECRET_PATTERN"), "{text}");
++
++        let mut child = Command::new(dcg_binary())
++            .args(["hook", "--batch"])
++            .env("HOME", &self.home)
++            .env("USERPROFILE", &self.home)
++            .env("XDG_CONFIG_HOME", &self.xdg_config)
++            .env("DCG_SELF_HEAL_HOOK", "0")
++            .current_dir(process_cwd)
++            .stdin(Stdio::piped())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
++            .spawn()
++            .expect("spawn dcg hook --batch");
++        {
++            use std::io::Write as _;
++            let stdin = child.stdin.as_mut().expect("stdin");
++            stdin.write_all(payload.as_bytes()).expect("write batch");
++        }
++        let out = child.wait_with_output().expect("wait for dcg");
++        let stdout = String::from_utf8_lossy(&out.stdout).to_string();
++        let mut lines: Vec<(u64, String)> = stdout
++            .lines()
++            .map(|line| {
++                let parsed: serde_json::Value = serde_json::from_str(line)
++                    .unwrap_or_else(|e| panic!("bad batch output ({e}): {stdout}"));
++                (
++                    parsed["index"].as_u64().unwrap_or(u64::MAX),
++                    parsed["decision"]
++                        .as_str()
++                        .unwrap_or("<missing>")
++                        .to_string(),
++                )
++            })
++            .collect();
++        lines.sort_by_key(|(index, _)| *index);
++        assert_eq!(lines.len(), cases.len(), "one result per line: {stdout}");
++        lines.into_iter().map(|(_, decision)| decision).collect()
++    }
++
++    /// Run `dcg test --dialect posix <command>` (plus `extra` arguments) from
++    /// `process_cwd`, which the CLI takes as the directory the command starts in.
++    fn run_cli_test(
++        &self,
++        command: &str,
++        process_cwd: &Path,
++        extra: &[&str],
++    ) -> std::process::Output {
++        Command::new(dcg_binary())
++            .args(["test", "--dialect", "posix"])
++            .args(extra)
++            .arg(command)
++            .env("HOME", &self.home)
++            .env("USERPROFILE", &self.home)
++            .env("XDG_CONFIG_HOME", &self.xdg_config)
++            .env("DCG_SELF_HEAL_HOOK", "0")
++            .current_dir(process_cwd)
++            .output()
++            .expect("run dcg test")
++    }
+ }
+ 
+ /// Allowed ⇒ the hook publishes no decision document.
+@@ -299,6 +374,108 @@ fn unresolvable_cwd_fails_closed() {
+     }
+ }
+ 
++/// `dcg test --dialect posix` reproduces the Bash hook (#451), so it must judge a
++/// scoped grant where the hook does (#725). From the same starting directory
++/// the two agree on every scope outcome, including a `cd` the segment walk
++/// cannot follow because it sits inside an ssh payload: the hook then drops
++/// every scoped entry, and `dcg test` used to apply them at its own cwd.
++#[test]
++fn cli_test_scopes_like_the_hook() {
++    let env = TestEnv::new();
++    env.write_allowlist(Some(&env.scope_in_patterns()));
++    for (command, expected) in [
++        (PROBE.to_string(), true),
++        (format!("cd {} && {PROBE}", sh(&env.scope_in)), true),
++        (format!("cd {} && {PROBE}", sh(&env.scope_out)), false),
++        (format!("cd \"$DEST\" && {PROBE}"), false),
++        (format!("ssh example.host 'cd /srv/site' && {PROBE}"), false),
++    ] {
++        let hook = allowed(&env.run_hook(&command, Some(&env.scope_in), &env.elsewhere));
++        assert_eq!(hook, expected, "hook: {command}");
++        let cli = env.run_cli_test(&command, &env.scope_in, &["--format", "json"]);
++        assert_eq!(
++            cli.status.success(),
++            hook,
++            "dcg test --dialect posix must match the hook: {command}\n{}",
++            String::from_utf8_lossy(&cli.stdout)
++        );
++    }
++}
++
++/// `dcg hook --batch` lines are hook payloads too, and judge a scoped grant
++/// exactly as the single-request hook does: by the payload `cwd` and any static
++/// `cd`, never by the batch process's own directory, and failing closed when
++/// the reported `cwd` is unusable (#725).
++#[test]
++fn batch_hook_scopes_by_the_payload_like_the_ho
 ```
 
 #### Recent Merged Pull Requests:
@@ -2878,33 +2799,52 @@ only while nothing at all was captured. A
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip
+## X. cli): judge path-scoped grants where the hook does in test, explain and batch [s
 
 **RULE**:
-When implementing operations in `docs/patterns.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/cli.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Dicklesworthstone/destructive_command_guard. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `63f1ea0d`: heredoc): a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5ff91d1c`: cli): judge path-scoped grants where the hook does in test, explain and batch [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/patterns.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/cli.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`,
-  and a `recursive: true` delete of another literal path outside a temp
-  directory appends `.non_temp`, as `fs.rmSync` does.
+    // Directory-scoped grants are judged where the payload says the command
+    // runs, exactly as in single-request hook mode (#387): a reported `cwd`
+    // dcg cannot use fails closed, and the process cwd stands in only when the
+    // payload reports none. Allow-once grants use that starting directory.
+    let process_cwd = std::env::current_dir().ok();
+    let scope_base = match hook_input.cwd.as_deref().map(std::path::Path::new) {
+        Some(path) => Some(path).filter(|path| path.is_absolute() && path.is_dir()),
+        None => process_cwd.as_deref(),
+    };
+    let _allow_once_cwd = crate::evaluator::AllowOnceCwdScope::install(scope_base);
+        // Each entry runs where its own `cd`s take it, as in hook mode (#387, #725).
+        let scope_dir = hook_scope_dir(scope_base, &command, dialect);
+                scope_dir.as_deref(), // scope path-aware allowlist entries (#186)
+                None,                 // No deadline for batch mode
+    scope_base: Option<&std::path::Path>,
+        // The Bash hook resolves the scope directory in its own dialect.
+        hook_scope_dir(scope_base, command, crate::normalize::ShellDialect::Posix).as_deref(),
+/// The directory `pat
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- For TypeScript `deno_remove`, a catastrophic path appends `.catastrophic`.
+    let project_path = std::env::current_dir().ok();
+                project_path.as_deref(), // scope path-aware allowlist entries (#186)
+                None,                    // No deadline for batch mode
+    project_path: Option<&std::path::Path>,
+        project_path,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `63f1ea0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5ff91d1c` are properly handled with clean fallback behavior.
 
 
 ## Consequences

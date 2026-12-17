@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T03:56:44.500Z",
-  "total_cycles_completed": 18465,
-  "total_learnings_persisted": 18465,
-  "total_rules_promoted": 15725,
+  "last_updated": "2026-12-17T04:08:41.705Z",
+  "total_cycles_completed": 18470,
+  "total_learnings_persisted": 18470,
+  "total_rules_promoted": 15729,
   "history": [
-    {
-      "timestamp": "2026-12-16T11:38:25.600Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:03:21.625Z",
-      "repository": "unhappychoice/gitlogue",
-      "learningId": "learn-github-unhappychoice-gitlogue",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:03:27.474Z",
-      "repository": "appwrite/appwrite",
-      "learningId": "learn-github-appwrite-appwrite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:03:31.277Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T12:04:17.357Z",
-      "repository": "HuggingFaceBio/Carbon-X",
-      "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T12:21:58.537Z",
       "repository": "fallow-rs/fallow",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-17T03:56:44.500Z",
       "repository": "kubearmor/KubeArmor",
       "learningId": "learn-github-kubearmor-kubearmor",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:08:26.664Z",
+      "repository": "MiniMaxAI/MiniMax-H3-Image",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:08:28.836Z",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:08:33.483Z",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "learningId": "learn-github-crazycodeboy-react-native-splash-screen",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:08:36.840Z",
+      "repository": "clastix/kamaji",
+      "learningId": "learn-github-clastix-kamaji",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T04:08:41.705Z",
+      "repository": "infiniflow/infinity",
+      "learningId": "learn-github-infiniflow-infinity",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T03:56:59.484Z",
+  "last_updated": "2026-12-17T04:08:50.812Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T03:17:22.731Z",
@@ -23,7 +23,7 @@
       "staged_for_review": 1
     },
     "hf-minimaxai-minimax-h3-image-learnings.md": {
-      "processed_at": "2026-12-09T00:05:07.518Z",
+      "processed_at": "2026-12-17T04:08:45.709Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -943,7 +943,7 @@
       "staged_for_review": 1
     },
     "clastix-kamaji-learnings.md": {
-      "processed_at": "2026-12-14T22:56:17.776Z",
+      "processed_at": "2026-12-17T04:08:49.561Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4843,7 +4843,7 @@
       "staged_for_review": 0
     },
     "crazycodeboy-react-native-splash-screen-learnings.md": {
-      "processed_at": "2026-12-13T22:23:04.677Z",
+      "processed_at": "2026-12-17T04:08:46.521Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11484,
+  "total_dossiers_evaluated": 11487,
   "total_canonical_promoted": 1027,
-  "total_staged_for_review": 8546
+  "total_staged_for_review": 8548
 }

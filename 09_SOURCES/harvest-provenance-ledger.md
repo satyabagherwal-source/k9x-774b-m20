@@ -19658,3 +19658,8 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `91f732a5` | Multi-dimensional audit evidence | 2026-12-17T03:44:41.995Z |
 | `learn-huggingface-videorebirthai-hyperflow-h3-flash` | `https://huggingface.co/VideoRebirthAI/hyperflow-h3-flash` | `hf-videore` | Multi-dimensional audit evidence | 2026-12-17T03:56:41.986Z |
 | `learn-github-kubearmor-kubearmor` | `https://github.com/kubearmor/KubeArmor` | `4e12112d` | Multi-dimensional audit evidence | 2026-12-17T03:56:44.494Z |
+| `learn-huggingface-minimaxai-minimax-h3-image` | `https://huggingface.co/MiniMaxAI/MiniMax-H3-Image` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-17T04:08:26.656Z |
+| `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `5ff91d1c` | Multi-dimensional audit evidence | 2026-12-17T04:08:28.829Z |
+| `learn-github-crazycodeboy-react-native-splash-screen` | `https://github.com/crazycodeboy/react-native-splash-screen` | `33306ccb` | Multi-dimensional audit evidence | 2026-12-17T04:08:33.477Z |
+| `learn-github-clastix-kamaji` | `https://github.com/clastix/kamaji` | `d0c56578` | Multi-dimensional audit evidence | 2026-12-17T04:08:36.834Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `518f4965` | Multi-dimensional audit evidence | 2026-12-17T04:08:41.699Z |

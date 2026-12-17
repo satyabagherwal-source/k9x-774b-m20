@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T03:56:44.504Z",
+  "last_updated": "2026-12-17T04:08:41.709Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6291,14 +6291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clastix-kamaji",
-      "content_hash": "210d17e3000fdd843a73cb019e67ae69b7df3e4fa3c5f920209766727b5d2bf8",
-      "verified_at": "2026-12-16T01:14:40.792Z",
+      "content_hash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
+      "verified_at": "2026-12-17T04:08:36.843Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:14:40.792Z"
+      "last_updated": "2026-12-17T04:08:36.843Z"
     },
     "gluesql/gluesql": {
       "repository": "gluesql/gluesql",
@@ -8226,14 +8226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crazycodeboy-react-native-splash-screen",
-      "content_hash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
-      "verified_at": "2026-12-13T22:22:58.905Z",
+      "content_hash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
+      "verified_at": "2026-12-17T04:08:33.486Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:22:58.905Z"
+      "last_updated": "2026-12-17T04:08:33.486Z"
     },
     "DNSControl/dnscontrol": {
       "repository": "DNSControl/dnscontrol",
@@ -9336,14 +9336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dicklesworthstone-destructive_command_guard",
-      "content_hash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
-      "verified_at": "2026-12-15T14:07:13.298Z",
+      "content_hash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
+      "verified_at": "2026-12-17T04:08:28.838Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T14:07:13.298Z"
+      "last_updated": "2026-12-17T04:08:28.838Z"
     },
     "xinthink/react-native-material-kit": {
       "repository": "xinthink/react-native-material-kit",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
-      "verified_at": "2026-12-15T22:54:17.889Z",
+      "content_hash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
+      "verified_at": "2026-12-17T04:08:41.708Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T22:54:17.889Z"
+      "last_updated": "2026-12-17T04:08:41.708Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",
@@ -18531,14 +18531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-minimaxai-minimax-h3-image",
-      "content_hash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
-      "verified_at": "2026-12-09T00:04:48.065Z",
+      "content_hash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
+      "verified_at": "2026-12-17T04:08:26.674Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:04:48.065Z"
+      "last_updated": "2026-12-17T04:08:26.674Z"
     },
     "Marker-Inc-Korea/AutoRAG": {
       "repository": "Marker-Inc-Korea/AutoRAG",

@@ -4113,10 +4113,10 @@
     "repository": "clastix/kamaji",
     "platform": "github",
     "sourceUrl": "https://github.com/clastix/kamaji",
-    "sourceVersion": "0df35f25",
+    "sourceVersion": "d0c56578",
     "license": "Apache-2.0",
-    "contentHash": "210d17e3000fdd843a73cb019e67ae69b7df3e4fa3c5f920209766727b5d2bf8",
-    "lastHarvestedAt": "2026-12-16T01:14:40.783Z",
+    "contentHash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
+    "lastHarvestedAt": "2026-12-17T04:08:36.834Z",
     "learningId": "learn-github-clastix-kamaji"
   },
   "gluesql-gluesql": {
@@ -5403,10 +5403,10 @@
     "repository": "crazycodeboy/react-native-splash-screen",
     "platform": "github",
     "sourceUrl": "https://github.com/crazycodeboy/react-native-splash-screen",
-    "sourceVersion": "944efdd3",
+    "sourceVersion": "33306ccb",
     "license": "MIT",
-    "contentHash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
-    "lastHarvestedAt": "2026-12-13T22:22:58.897Z",
+    "contentHash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
+    "lastHarvestedAt": "2026-12-17T04:08:33.477Z",
     "learningId": "learn-github-crazycodeboy-react-native-splash-screen"
   },
   "dnscontrol-dnscontrol": {
@@ -6143,10 +6143,10 @@
     "repository": "Dicklesworthstone/destructive_command_guard",
     "platform": "github",
     "sourceUrl": "https://github.com/Dicklesworthstone/destructive_command_guard",
-    "sourceVersion": "7902c96a",
+    "sourceVersion": "5ff91d1c",
     "license": "NOASSERTION",
-    "contentHash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
-    "lastHarvestedAt": "2026-12-15T14:07:13.289Z",
+    "contentHash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
+    "lastHarvestedAt": "2026-12-17T04:08:28.829Z",
     "learningId": "learn-github-dicklesworthstone-destructive_command_guard"
   },
   "xinthink-react-native-material-kit": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "28a00a56",
+    "sourceVersion": "518f4965",
     "license": "Apache-2.0",
-    "contentHash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
-    "lastHarvestedAt": "2026-12-15T22:54:17.880Z",
+    "contentHash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
+    "lastHarvestedAt": "2026-12-17T04:08:41.699Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -12315,8 +12315,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
     "sourceVersion": "hf-minimaxai-minimax-h3-image",
     "license": "Open-Source",
-    "contentHash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
-    "lastHarvestedAt": "2026-12-09T00:04:48.055Z",
+    "contentHash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
+    "lastHarvestedAt": "2026-12-17T04:08:26.656Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3-image"
   },
   "marker-inc-korea-autorag": {

@@ -19625,3 +19625,8 @@
 | `CYCLE-20261217-MW3N` | `2026-12-17T03:44:41.987Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14530` | Yes (`a1977496...`) |
 | `CYCLE-20261217-2BNG` | `2026-12-17T03:56:41.980Z` | `VideoRebirthAI/hyperflow-h3-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-videorebirthai-hyperflow-h3-flash-learnings.md` | Yes (`ed3c9f38...`) |
 | `CYCLE-20261217-2DL4` | `2026-12-17T03:56:44.488Z` | `kubearmor/KubeArmor` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14531` | Yes (`39e60bbe...`) |
+| `CYCLE-20261217-HFDM` | `2026-12-17T04:08:26.650Z` | `MiniMaxAI/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md` | Yes (`333ca8cc...`) |
+| `CYCLE-20261217-HH1Z` | `2026-12-17T04:08:28.823Z` | `Dicklesworthstone/destructive_command_guard` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14532` | Yes (`01c56a53...`) |
+| `CYCLE-20261217-HKN3` | `2026-12-17T04:08:33.471Z` | `crazycodeboy/react-native-splash-screen` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14533` | Yes (`94cee57e...`) |
+| `CYCLE-20261217-HN8C` | `2026-12-17T04:08:36.828Z` | `clastix/kamaji` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14534` | Yes (`b479e054...`) |
+| `CYCLE-20261217-HQZH` | `2026-12-17T04:08:41.693Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14535` | Yes (`00762de7...`) |

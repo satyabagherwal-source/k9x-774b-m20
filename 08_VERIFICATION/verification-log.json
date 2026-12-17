@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-OSV8",
-    "timestamp": "2026-12-15T07:26:47.588Z",
-    "repository": "prometheus/prometheus",
-    "learningId": "learn-github-prometheus-prometheus",
-    "contentHash": "83847b410e52909e8a070061497fd0e5bb48ade0e3e56dc4bccb764607693169",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-1VDZ",
-    "timestamp": "2026-12-15T07:36:57.383Z",
-    "repository": "grpc/grpc-rust",
-    "learningId": "learn-github-grpc-grpc-rust",
-    "contentHash": "5cc951845e6b3859f2a1cedf02684a6105b97b7641bbc0be0ccafb06703a3d55",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-20L2",
-    "timestamp": "2026-12-15T07:37:04.118Z",
-    "repository": "fabio-rovai/open-ontologies",
-    "learningId": "learn-github-fabio-rovai-open-ontologies",
-    "contentHash": "bcbfd0d9dcf9c060b0a9226d4bed0c2898b4ac0fb57b8c64fcb715f78836d87c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-246K",
-    "timestamp": "2026-12-15T07:37:08.780Z",
-    "repository": "StarTrail-org/LEANN",
-    "learningId": "learn-github-startrail-org-leann",
-    "contentHash": "87ed7814716d6c3677df476fc5bd886ae0cb420ccf6709b630e7cbaaa0e0bc1c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-HFSN",
-    "timestamp": "2026-12-15T07:49:03.671Z",
-    "repository": "embassy-rs/embassy",
-    "learningId": "learn-github-embassy-rs-embassy",
-    "contentHash": "5f00682c976aecada517c59b0a150d251729b77373ad4f24a50bacb9e310c69b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-HNDO",
     "timestamp": "2026-12-15T07:49:13.500Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7415,81 @@
     "repository": "kubearmor/KubeArmor",
     "learningId": "learn-github-kubearmor-kubearmor",
     "contentHash": "39e60bbee298c4be1f2e5aa98974eed3fab0e3c0eae68bf0f930a0b28db17660",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HFDM",
+    "timestamp": "2026-12-17T04:08:26.650Z",
+    "repository": "MiniMaxAI/MiniMax-H3-Image",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3-image",
+    "contentHash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HH1Z",
+    "timestamp": "2026-12-17T04:08:28.823Z",
+    "repository": "Dicklesworthstone/destructive_command_guard",
+    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
+    "contentHash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HKN3",
+    "timestamp": "2026-12-17T04:08:33.471Z",
+    "repository": "crazycodeboy/react-native-splash-screen",
+    "learningId": "learn-github-crazycodeboy-react-native-splash-screen",
+    "contentHash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HN8C",
+    "timestamp": "2026-12-17T04:08:36.828Z",
+    "repository": "clastix/kamaji",
+    "learningId": "learn-github-clastix-kamaji",
+    "contentHash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-HQZH",
+    "timestamp": "2026-12-17T04:08:41.693Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

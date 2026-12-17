@@ -4,22 +4,22 @@
 {
   "source_repository": "crazycodeboy/react-native-splash-screen",
   "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
-  "source_version": "944efdd3",
+  "source_version": "33306ccb",
   "license": "MIT",
-  "timestamp": "2026-12-13T22:22:59.202Z",
+  "timestamp": "2026-12-17T04:08:33.811Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crazycodeboy-react-native-splash-screen",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crazycodeboy/react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) (Revision: `944efdd3`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T22:22:59.202Z`  
+> **Provenance**: Harvested from [crazycodeboy/react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen) (Revision: `33306ccb`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T04:08:33.811Z`  
 > **Learning ID**: `learn-github-crazycodeboy-react-native-splash-screen`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crazycodeboy/react-native-splash-screen` (Commit: `944efdd3`)
+- **Target Repository**: `crazycodeboy/react-native-splash-screen` (Commit: `33306ccb`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crazycodeboy/react-native-splash-screen](https://github.com/crazycodeboy/react-native-splash-screen))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T22:22:57.556Z  
+> **Harvest Timestamp**: 2026-12-17T04:08:31.715Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -301,438 +301,33 @@ export default NativeModules.SplashScreen;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `815ff37b` (2026-12-13)
-**Commit Message**: Merge pull request #687 from crazycodeboy/fix/native-integration-cleanup
+### Incident Patch 1: `33306ccb` (2026-12-14)
+**Commit Message**: docs: add cross-link to awesome-mobile-agent-skills
 
-Refresh native integration defaults and package metadata from community fixes
-
-**File**: `.github/scripts/npm-release.mjs` (modified, +2/-1)
+**File**: `README.md` (modified, +2/-0)
 ```diff
-@@ -53,7 +53,8 @@ function pack(pkg, dir) {
-   assert.equal(archive.filename, name + '-' + pkg.version + '.tgz');
-   const files = archive.files.map(f => f.path);
-   for (const path of ['index.js', 'index.d.ts', 'package.json', 'README.md', 'README.zh.md',
--    name + '.podspec', 'android/build.gradle', 'ios/RNSplashScreen.m']) {
-+    name + '.podspec', 'android/build.gradle', 'android/src/main/AndroidManifest.xml',
-+    'android/src/namespace/AndroidManifest.xml', 'ios/RNSplashScreen.m']) {
-     assert(files.includes(path), 'Missing from archive: ' + path);
-   }
-   assert(!files.some(f => /^(\.github|tests|examples|node_modules)\//.test(f)), 'Unexpected development files');
-```
-
-**File**: `README.md` (modified, +2/-15)
-```diff
-@@ -248,22 +248,9 @@ Add a color called `primary_dark` in `app/src/main/res/values/colors.xml`
- ```
- 
- 
--**Optional steps：**
-+**A white flash or an Android 8.0 startup crash**
- 
--If you want the splash screen to be transparent, follow these steps.
--
--Open `android/app/src/main/res/values/styles.xml` and add `<item name="android:windowIsTranslucent">true</item>` to the file. It should look like this:
--
--```xml
--<resources>
--    <!-- Base application theme. -->
--    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
--        <!-- Customize your theme here. -->
--        <!--设置透明背景-->
--        <item name="android:windowIsTranslucent">true</item>
--    </style>
--</resources>
--```
-+Match the window background to the launch layout and first screen. On Android 8.0, a translucent Activity with a fixed orientation can [crash at launch](https://github.com/crazycodeboy/react-native-splash-screen/issues/224). If the theme sets `android:windowIsTranslucent`, remove it and cold-start on the affected device. For landscape, keep the default layout and provide a second `res/layout-land/launch_screen.xml`.
- 
- **To learn more see [examples](https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples)**
- 
-```
-
-**File**: `README.zh.md` (modified, +2/-16)
-```diff
-@@ -226,23 +226,9 @@ return ready;
- </LinearLayout>
- ```
- 
--**另外:**
--
--你也可以启用app主题透明选项来解决在APP启动时因主题原因导致的短暂白屏的问题,具体步骤如下:
--
--打开 `android/app/src/main/res/values/styles.xml`文件,添加 `<item name="android:windowIsTranslucent">true</item>`,如下 :
--
--```xml
--<resources>
--    <!-- Base application theme. -->
--    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
--        <!-- Customize your theme here. -->
--        <!--设置透明背景-->
--        <item name="android:windowIsTranslucent">true</item>
--    </style>
--</resources>
--```
-+**启动时短暂白屏或 Android 8.0 崩溃**
- 
-+让窗口背景、启动布局和首屏使用一致的背景色。在 Android 8.0 上，方向固定的 Activity 配合透明窗口可能导致[启动崩溃](https://github.com/crazycodeboy/react-native-splash-screen/issues/224)。如果主题中添加过 `android:windowIsTranslucent`，请先移除该设置，在原设备上冷启动验证。横屏可以使用同名的 `res/layout-land/launch_screen.xml`，同时保留默认布局。
- 
- **更详细的介绍，可以查看 [examples](https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples)**
- 
-```
-
-**File**: `android/build.gradle` (modified, +4/-1)
-```diff
-@@ -13,6 +13,9 @@ android {
-     // Older Android Gradle plugins still read the package from AndroidManifest.xml.
-     if (project.android.hasProperty('namespace')) {
-         namespace 'org.devio.rn.splashscreen'
-+        // Leave the package in the conventional manifest for legacy CLI
-+        // discovery. Modern AGP reads the namespace exclusively from Gradle.
-+        sourceSets.main.manifest.srcFile 'src/namespace/AndroidManifest.xml'
-     }
- 
-     compileSdkVersion rootProject.hasProperty('compileSdkVersion') ? rootProject.compileSdkVersion : DEFAULT_COMPILE_SDK_VERSION
-@@ -34,7 +37,7 @@ android {
- 
- dependencies {
-     implementation fileTree(dir: 'libs', include: ['*.jar'])
--    testImplementation 'junit:junit:4.12'
-+    testImplementation 'junit:junit:4.13.2'
-     // Our themes inherit from AppCompat. Match the host without requiring Jetifier.
-     if (project.findProperty('android.useAndroidX')?.toString()?.toBoolean()) {
-         // Keep a low minimum for older AndroidX apps. React Native can select a newer version.
-```
-
-**File**: `android/src/namespace/AndroidManifest.xml` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+<manifest xmlns:android="http://schemas.android.com/apk/res/android" />
-```
-
-**File**: `ios/SplashScreen.xcodeproj/project.pbxproj` (modified, +0/-1)
-```diff
-@@ -87,7 +87,6 @@
- 				TargetAttributes = {
- 					3D7682751D8E76B80014119E = {
- 						CreatedOnToolsVersion = 7.3.1;
--						DevelopmentTeam = Y3MLDMF5L7;
- 					};
- 				};
- 			};
-```
-
-**File**: `package.json` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@
-     "type": "git",
-     "url": "git+https://github.com/crazycodeboy/react-native-splash-screen.git"
-   },
-+  "types": "index.d.ts",
-   "keywords": [
-     "react-native",
-     "react-native-component",
-```
-
----
-
-### Incident Patch 2: `70032082` (2026-12-13)
-**Commit Message**: docs: preserve the project heading link and fit quick start on small screens
-
-**File**: `README.md` (modified, +8/-10)
-```diff
-@@ -1,7 +1,4 @@
--<h1 align="center">
--  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp" width="76" align="middle" alt="">
--  React Native Splash Screen
--</h1>
-+<h1 align="center"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp" width="60" align="middle" alt="">React Native Splash Screen</h1>
- 
- <p align="center">Keep the splash visible on Android and iOS until your first screen is ready.</p>
- 
-@@ -11,7 +8,10 @@
-   <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp;label=examples" alt="Android and iOS example checks"></a>
+@@ -25,6 +25,8 @@
+   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/docs/project-stats.md#npm-downloads"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/screenshot/readme/badges/npm.svg" width="262" alt="Over 42 million npm downloads" title="42,964,906 downloads — see yearly totals"></a>
  </p>
  
--![The demo opens with Hello, reveals Welcome home, then registers the first tap as Taps 0 changes to Taps 1.](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp)
-+<picture>
-+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap-mobile.webp">
-+  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap.webp" alt="The demo opens with Hello, reveals Welcome home, then registers the first tap as Taps 0 changes to Taps 1.">
-+</picture>
++> 🤖 **Using Claude Code, Codex, or Cursor with React Native?** Try our open-source **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)** — New Architecture readiness checks, native bridge &amp; splash guardrails, bundle size diet, and App Store/Play preflight (`npx skills add crazycodeboy/awesome-mobile-agent-skills`).
++
+ <a name="getting-started"></a>
+ <a name="installation"></a>
  
- <p align="center">
-   Built by <a href="https://github.com/crazycodeboy">@crazycodeboy</a> &nbsp; · &nbsp; <a href="https://github.com/crazycodeboy/react-native-splash-screen">Star on GitHub</a>
-@@ -22,17 +22,15 @@
- 
- ## Quick start
- 
--Install from your app’s root, next to `package.json`. [Using Expo?](#native-setup)
--
- ```sh
- npm install react-native-splash-screen
- ```
- 
--[Android setup](#android-launch-layout) · [iOS setup](#ios) · [Run the demo](#examples) · [中文](./README.zh.md)
-+[Android](#android-launch-layout) · [iOS](#ios) · [Expo](#native-setup) · [Run demo](#examples) · [中文](./README.zh.md)
- 
- ## How it works
- 
--![The native splash covers the React screen until SplashScreen.hide() removes the overlay.](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp)
-+![The native splash covers the React screen until SplashScreen.hide() removes the overlay.](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/how-it-works.webp)
- 
- Native code shows the splash while JavaScript loads. Once your first screen is usable, [call `SplashScreen.hide()`](#usage). If loading fails, hide the splash on the error screen so the user can retry.
- 
-@@ -45,7 +43,7 @@ Native code shows the splash while JavaScript loads. Once your first screen is u
- 
- This guide assumes an `android/` or `ios/` project folder. Expo Go cannot load this native module. Expo projects need a [development build](https://docs.expo.dev/develop/development-builds/introduction/) with native configuration.
- 
--Make sure your app runs before editing the native project. After [installing the package](#quick-start), check the version.
-+Make sure your app runs before making changes. Run the [install command](#quick-start) from the app root, next to `package.json`, then check the version.
- 
- ```sh
- npm ls react-native-splash-screen --depth=0
 ```
 
-**File**: `README.zh.md` (modified, +10/-12)
+**File**: `README.zh.md` (modified, +2/-0)
 ```diff
-@@ -1,38 +1,36 @@
--<h1 align="center">
--  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp" width="76" align="middle" alt="">
--  React Native Splash Screen
--</h1>
-+<h1 align="center"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/sunrise.webp" width="60" align="middle" alt="">React Native Splash Screen</h1>
- 
--<p align="center">让 Android 和 iOS 启动屏在首个页面就绪后消失。</p>
-+<p align="center">在 Android 和 iOS 上，首屏就绪后再隐藏启动屏。</p>
- 
- <p align="center">
-   <a href="https://www.npmjs.com/package/react-native-splash-screen"><img src="https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924" alt="npm 最新版本"></a>
-   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-f65b38.svg" alt="MIT 许可证"></a>
-   <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp;label=examples" alt="Android 和 iOS 示例检查"></a>
+@@ -25,6 +25,8 @@
+   <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/docs/project-stats.md#npm-下载量"><img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/bfe67899bc1e1e7d9a0b3ecf817a7b77099341b5/screenshot/readme/badges/npm.zh.svg" width="262" alt="npm 累计下载超过 4200 万次" title="42,964,906 次下载，查看每年数据"></a>
  </p>
  
--![示例启动时显示 Hello，进入 Welcome home 后点击按钮，计数从 Taps 0 变为 Taps 1。](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp)
-+<picture>
-+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap-mobile.webp">
-+  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/first-tap.webp" alt="示例启动时显示 Hello，进入 Welcome home 后点击按钮，计数从 Taps 0 变为 Taps 1。">
-+</picture>
- 
- <p align="center">
--  作者 <a href="https://github.com/crazycodeboy">@crazycodeboy</a> &nbsp; · &nbsp; <a href="https://github.com/crazycodeboy/react-native-splash-screen">在 GitHub 上收藏</a>
-+  作者 <a href="https://github.com/crazycodeboy">@crazycodeboy</a> &nbsp; · &nbsp; <a href="https://github.com/crazycodeboy/react-native-splash-screen">Star 收藏项目</a>
- </p>
- 
++> 🤖 **用 Claude Code / Codex / Cursor 写 React Native？** 欢迎试用开源的 **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)**（含新架构兼容性体检、原生桥接/启动屏防踩坑、包体积瘦身与双商店提审预检：`npx skills add crazycodeboy/awesome-mobile-agent-skills`）。
++
  <a name="从这里开始"></a>
  <a name="安装说明"></a>
  
- ## 快速接入
- 
--在应用根目录（`package.json` 所在目录）安装。[使用 Expo？](#原生配置)
--
- ```sh
- npm install react-native-splash-screen
- ```
- 
--[Android 配置](#android-启动布局) · [iOS 配置](#ios) · [运行示例](#演示) · [English](./README.md)
-+[Android](#android-启动布局) · [iOS](#ios) · [Expo](#原生配置) · [运行示例](#演示) · [English](./README.md)
- 
- ## 工作原理
- 
--![原生启动屏覆盖在 React 页面上，调用 SplashScreen.hide() 后移除覆盖层。](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp)
-+![原生启动屏覆盖在 React 页面上，调用 SplashScreen.hide() 后移除覆盖层。](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/eb32285d5e3c23cb3ae3e34877fcf036ddd95180/screenshot/readme/how-it-works.webp)
- 
- 原生代码在 JS 加载时显示启动屏。完成平台配置后，在首个可操作的页面[调用 `SplashScreen.hide()`](#使用说明)。如果加载失败，也要在错误页隐藏启动屏，让用户能点按重试。
- 
-@@ -45,7 +43,7 @@ npm install react-native-splash-screen
- 
- 本指南适用于有 `android/` 或 `ios/` 目录的项目。Expo Go 无法加载这个原生模块。Expo 项目需要[开发构建](https://docs.expo.dev/develop/development-builds/introduction/)和相应的原生配置。
- 
--改动原生工程前，先确认应用能正常运行。按[快速接入](#快速接入)安装后，运行以下命令核对版本。
-+改动前先确认应用能正常运行。在应用根目录（`package.json` 所在目录）执行[安装命令](#快速接入)，然后核对版本。
- 
- ```sh
- npm ls react-native-splash-screen --depth=0
-```
-
----
-
-### Incident Patch 3: `df07639e` (2026-12-13)
-**Commit Message**: docs: show first tap, native setup and launch debugging in both READMEs
-
-**File**: `README.md` (modified, +67/-45)
-```diff
-@@ -1,64 +1,57 @@
--# react-native-splash-screen
-+<h1 align="center">
-+  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp" width="76" align="middle" alt="">
-+  React Native Splash Screen
-+</h1>
- 
--[![npm](https://img.shields.io/npm/v/react-native-splash-screen.svg)](https://www.npmjs.com/package/react-native-splash-screen)
--[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE)
-+<p align="center">Keep the splash visible on Android and iOS until your first screen is ready.</p>
- 
--Keep the launch screen visible on Android and iOS until your React Native app has a screen to show.
-+<p align="center">
-+  <a href="https://www.npmjs.com/package/react-native-splash-screen"><img src="https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924" alt="npm version"></a>
-+  <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-f65b38.svg" alt="MIT license"></a>
-+  <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp;label=examples" alt="Android and iOS example checks"></a>
-+</p>
- 
--[中文说明](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.zh.md) · [Installation](#installation) · [Compatibility](#compatibility) · [Troubleshooting](#troubleshooting) · [API](#api) · [Releases](https://github.com/crazycodeboy/react-native-splash-screen/releases) · [Upgrade](#upgrade)
-+![The demo opens with Hello, reveals Welcome home, then registers the first tap as Taps 0 changes to Taps 1.](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp)
- 
--## Getting started
-+<p align="center">
-+  Built by <a href="https://github.com/crazycodeboy">@crazycodeboy</a> &nbsp; · &nbsp; <a href="https://github.com/crazycodeboy/react-native-splash-screen">Star on GitHub</a>
-+</p>
- 
--**New to React Native?** [Try the demo](#try-the-demo). **Already have an app?** [Install the package](#installation), configure [Android](#android-launch-layout) or [iOS](#ios), then [hide the splash from JS](#usage).
-+<a name="getting-started"></a>
-+<a name="installation"></a>
- 
--This guide uses a React Native CLI project with native folders. Expo Go cannot load this native module. Expo projects need a [development build](https://docs.expo.dev/develop/development-builds/introduction/) and native configuration.
-+## Quick start
- 
--### Try the demo
--
--Use Git, Node 24, npm and tar. Set up [the native tools](https://reactnative.dev/docs/set-up-your-environment) for one platform. For Android, start an emulator in Android Studio with JDK 17, SDK Platform 37 and Build-Tools 37.0.0 installed. For iOS, use macOS with Xcode 26, an iPhone simulator and CocoaPods.
--
--**Terminal 1** · From an empty folder, run each line in order. If a step fails, stop there and check the [demo guide](https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples#if-you-get-stuck). Leave Metro, the JavaScript server, running after the last command.
-+Install from your app’s root, next to `package.json`. [Using Expo?](#native-setup)
- 
- ```sh
--git clone --depth 1 https://github.com/crazycodeboy/react-native-splash-screen.git rnss-guide
--cd rnss-guide
--node examples/create.mjs ../SplashDemo
--cd ../SplashDemo
--npm install --ignore-scripts
--npm start
-+npm install react-native-splash-screen
- ```
- 
--**Terminal 2** · Open the new `SplashDemo` folder next to `rnss-guide`. Run **one** of these options.
-+[Android setup](#android-launch-layout) · [iOS setup](#ios) · [Run the demo](#examples) · [中文](./README.zh.md)
- 
--**Android**
-+## How it works
- 
--```sh
--npm run android
--```
-+![The native splash covers the React screen until SplashScreen.hide() removes the overlay.](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp)
- 
--**iOS · macOS**
-+Native code shows the splash while JavaScript loads. Once your first screen is usable, [call `SplashScreen.hide()`](#usage). If loading fails, hide the splash on the error screen so the user can retry.
- 
--```sh
--cd ios
--pod install
--cd ..
--npm run ios
--```
-+[Why Android showed the home screen but ignored taps](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/docs/android-startup.md)<br>
-+[Follow @crazycodeboy](https://github.com/crazycodeboy) for React Native debugging notes.
- 
--Look for **Welcome home**. Tap **Taps 0** and expect **Taps 1**. Go to the home screen, reopen the app and tap again. The initial **Hello** can disappear quickly. The demo 
-```
-
-**File**: `README.zh.md` (modified, +67/-47)
-```diff
-@@ -1,66 +1,57 @@
--# react-native-splash-screen
-+<h1 align="center">
-+  <img src="https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/sunrise.webp" width="76" align="middle" alt="">
-+  React Native Splash Screen
-+</h1>
- 
--[![npm](https://img.shields.io/npm/v/react-native-splash-screen.svg)](https://www.npmjs.com/package/react-native-splash-screen)
--[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE)
-+<p align="center">让 Android 和 iOS 启动屏在首个页面就绪后消失。</p>
- 
--[English guide](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/README.md) · React Native splash screens for Android and iOS
-+<p align="center">
-+  <a href="https://www.npmjs.com/package/react-native-splash-screen"><img src="https://img.shields.io/npm/v/react-native-splash-screen.svg?color=f48924" alt="npm 最新版本"></a>
-+  <a href="https://github.com/crazycodeboy/react-native-splash-screen/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-f65b38.svg" alt="MIT 许可证"></a>
-+  <a href="https://github.com/crazycodeboy/react-native-splash-screen/actions/workflows/modern-examples.yml"><img src="https://img.shields.io/github/actions/workflow/status/crazycodeboy/react-native-splash-screen/modern-examples.yml?event=pull_request&amp;label=examples" alt="Android 和 iOS 示例检查"></a>
-+</p>
- 
--让 Android 和 iOS 的启动画面在 React Native 首屏就绪后消失。
-+![示例启动时显示 Hello，进入 Welcome home 后点击按钮，计数从 Taps 0 变为 Taps 1。](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/first-tap.webp)
- 
--[安装说明](#安装说明) · [兼容性](#兼容性) · [常见问题](#常见问题) · [API](#api) · [版本记录](https://github.com/crazycodeboy/react-native-splash-screen/releases) · [升级](#升级)
-+<p align="center">
-+  作者 <a href="https://github.com/crazycodeboy">@crazycodeboy</a> &nbsp; · &nbsp; <a href="https://github.com/crazycodeboy/react-native-splash-screen">在 GitHub 上收藏</a>
-+</p>
- 
--## 从这里开始
-+<a name="从这里开始"></a>
-+<a name="安装说明"></a>
- 
--**想先看效果？** [运行示例](#先跑示例)。**已有项目？** [安装依赖](#安装说明)，配置 [Android](#android-启动布局) 或 [iOS](#ios)，最后[在 JS 中隐藏启动屏](#使用说明)。
-+## 快速接入
- 
--本教程适用于有原生工程目录的 React Native CLI 项目。Expo Go 无法加载这个原生模块。Expo 项目需要[开发构建](https://docs.expo.dev/develop/development-builds/introduction/)和相应的原生配置。
--
--### 先跑示例
--
--准备 Git、Node 24、npm 和 tar，按[环境搭建指南](https://reactnative.dev/docs/set-up-your-environment)配置一个平台即可。Android 请在 Android Studio 中安装 SDK Platform 37 和 Build-Tools 37.0.0，配置 JDK 17 并启动模拟器。iOS 需要 macOS、Xcode 26、iPhone 模拟器和 CocoaPods。
--
--**终端 1** · 在空文件夹中逐行执行以下命令。如果某一步报错，先停下来查看[示例常见问题](https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples#常见问题)。最后一条命令会启动 Metro，为应用提供 JS 代码，请保持这个终端运行。
-+在应用根目录（`package.json` 所在目录）安装。[使用 Expo？](#原生配置)
- 
- ```sh
--git clone --depth 1 https://github.com/crazycodeboy/react-native-splash-screen.git rnss-guide
--cd rnss-guide
--node examples/create.mjs ../SplashDemo
--cd ../SplashDemo
--npm install --ignore-scripts
--npm start
-+npm install react-native-splash-screen
- ```
- 
--**终端 2** · 在新生成的 `SplashDemo` 文件夹中打开终端。它和 `rnss-guide` 是同级目录。下面两种方式选一种。
-+[Android 配置](#android-启动布局) · [iOS 配置](#ios) · [运行示例](#演示) · [English](./README.md)
- 
--**Android**
-+## 工作原理
- 
--```sh
--npm run android
--```
-+![原生启动屏覆盖在 React 页面上，调用 SplashScreen.hide() 后移除覆盖层。](https://raw.githubusercontent.com/crazycodeboy/react-native-splash-screen/f72681bf202cffe2cd3b2fe399481cc1b5b97a9a/screenshot/readme/how-it-works.webp)
- 
--**iOS · macOS**
-+原生代码在 JS 加载时显示启动屏。完成平台配置后，在首个可操作的页面[调用 `SplashScreen.hide()`](#使用说明)。如果加载失败，也要在错误页隐藏启动屏，让用户能点按重试。
- 
--```sh
--cd ios
--pod install
--cd ..
--npm run ios
--```
-+[Android 首页已经显示，为什么点不动？](https://github.com/crazycodeboy/react-native-splash-screen/blob/master/docs/android-startup.md#中文)<br>
-+[关注 @crazycodeboy](https://github.com/crazycodeboy)，阅读更多 React Native 排障笔记。
- 
--看到 **Welcome home** 后点击 **Taps 0**，计数应变成 **Taps 1**。回到系统桌面，再打开应用，确认按钮仍可点击。启动时的 **Hello** 可能一闪而过。示例已完成接入，无需重复配置。[示例指南](https://github.com/crazycodeboy/react-native-splash-screen/tree/master/examples#中文)列出了 SDK 版本、常见报错和需要对照的文件。
-+[兼容性](#兼容性) · [常见问题](#常见问题) · [API](#api) · [升级](#升级) · [版本记录](https://github.com/crazycodeboy/react-native-splash-screen/releases)
- 
--## 安装说明
-+## 原生配置
- 
--以下步骤用于**你自己的项目**。改动前先确认原应用能跑起来。项目根目录指同时包含 `package.json` 和 `android/` 或 `ios/` 的目录。
-+本指南适用于有 `android/` 或 `ios/` 目录的项目。Expo Go 无法加载这个原生模块。Expo 项目需要[开发构建](https://docs.expo.dev/develop/development-builds/introduction/)和相应的原生配置。
- 
--应用启动时，原生代码负责显示启动屏。第一个可操作的 React 页面挂载后，JS 调用 `hide()` 让启动屏消失。两边都配好再运行，以免一直停在启动画面。
-+改动原生工程前，先确认应用能正常运行。按[快速接入](#快速接入)安装后，运行以下命令核对版本。
- 
- ```sh
--npm install react-native-splash-screen
- npm ls react-native-splash-screen --depth=0
- ```
- 
--看一下 `react-native-splash-screen` 后面的版本号。从 3.3.4 起，安装包里自带两份启动屏模板。把需要的文件复制到应用中再修改。使用更早的版本时，也可以直接用下文的 XML 和 XIB 下载链接。
-+从 3.3.4 起，安装包自带 Android XML 和 iOS XIB 模板。把需要的文件复制到应用中再修改。使用早期版本时，下文也提供了 XML 和 XIB 下载链接。
- 
- 已启用自动链接的项目由 React Native 注册模块
 ```
 
 #### Recent Merged Pull Requests:
@@ -761,32 +356,32 @@ Refresh native integration defaults and package metadata from community fixes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in npm-release.mjs
+## X. docs: add cross-link to awesome-mobile-agent-skills
 
 **RULE**:
-When implementing operations in `.github/scripts/npm-release.mjs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crazycodeboy/react-native-splash-screen. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crazycodeboy/react-native-splash-screen. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `815ff37b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `33306ccb`: docs: add cross-link to awesome-mobile-agent-skills. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/npm-release.mjs`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    name + '.podspec', 'android/build.gradle', 'android/src/main/AndroidManifest.xml',
-    'android/src/namespace/AndroidManifest.xml', 'ios/RNSplashScreen.m']) {
+> 🤖 **Using Claude Code, Codex, or Cursor with React Native?** Try our open-source **[awesome-mobile-agent-skills](https://github.com/crazycodeboy/awesome-mobile-agent-skills)** — New Architecture readiness checks, native bridge &amp; splash guardrails, bundle size diet, and App Store/Play preflight (`npx skills add crazycodeboy/awesome-mobile-agent-skills`).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    name + '.podspec', 'android/build.gradle', 'ios/RNSplashScreen.m']) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `815ff37b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `33306ccb` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

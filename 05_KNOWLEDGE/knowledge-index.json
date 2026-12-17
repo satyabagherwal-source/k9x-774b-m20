@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T03:56:59.206Z",
+  "last_updated": "2026-12-17T04:08:50.555Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37033,
+  "total_items": 37045,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221783,8 +221783,8 @@
       "slug": "infiniflow-infinity",
       "platform": "github",
       "source_url": "https://github.com/infiniflow/infinity",
-      "source_version": "28a00a56",
-      "content_hash": "cb96bb0d16f7abc3524bc8d8e1a4ffddc4a94a91cd81ff2365f4b173d7546da8",
+      "source_version": "518f4965",
+      "content_hash": "00762de74f8e74d30690152c4896616ebb95acb41d480d9c9f165dac8c92cb74",
       "dossier_path": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/infiniflow-infinity-learnings.md",
       "promoted_rules": [
@@ -221917,6 +221917,11 @@
           "number": 14247,
           "title": "speed up crash recovery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14535,
+          "title": "test(rust-engine): add TLA+ protocol models and fix concurrency findings",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221924,7 +221929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:54:17.509Z",
+      "verified_at": "2026-12-17T04:08:41.329Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221966,10 +221971,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "ec05a3a1",
-      "content_hash": "c59b24ded4ba01f6f2ca1b48ba31022146231bb563271bdd186a806f0f9d6bc2",
+      "source_version": "518f4965",
+      "content_hash": "a478a698ab1beeb90061e34183f5dd15e8d29e5317307d47387158a6112db6a2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-11T03:25:51.069Z"
+      "persisted_at": "2026-12-17T04:08:42.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-infiniflow-infinity",
@@ -221978,10 +221983,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "28a00a56",
-      "content_hash": "60d033c8f5766e98d0123cfb9444df1cbe1964e0b748b176f26ced546fd75d0c",
+      "source_version": "518f4965",
+      "content_hash": "1f847e3d1ddad722842598ca0d29db8d78726e0534a7a9a2dc82b3f83a63be54",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:54:18.903Z"
+      "persisted_at": "2026-12-17T04:08:42.709Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -266321,7 +266326,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "e612565b64882afdc8878e076c52c7b2a7ea80e2f3ccc05267eac3323e2148bb",
+      "content_hash": "333ca8ccb42713a8dc383b1678c46ebee5db7620961a200098cb6a158d53df03",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-image-learnings.md",
       "promoted_rules": [],
@@ -266330,7 +266335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T00:04:47.543Z",
+      "verified_at": "2026-12-17T04:08:26.287Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266347,9 +266352,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
       "source_version": "hf-minimaxai-minimax-h3-image",
-      "content_hash": "29e7972f0b189fe7a3ee7353c3d2aac87d67b7e6bd9c071060244f4e2764264d",
+      "content_hash": "083361ad7c7df40ae49dfef2a510e011974d99c4733e3a554cf4d95c05914ba7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:04:48.422Z"
+      "persisted_at": "2026-12-17T04:08:27.027Z"
     },
     "rule-8652": {
       "learning_id": "rule-8652",
@@ -266546,9 +266551,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
       "source_version": "HEAD",
-      "content_hash": "c87a205775b88a80973af3f09f90bb448256ef57c089535dfd59ae1afe875f4f",
+      "content_hash": "6c419c82f3d13c9dc1759983ce69044cca83f30a3902286ee9c67d2bb4cd1528",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T00:05:07.901Z"
+      "persisted_at": "2026-12-17T04:08:46.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -267085,8 +267090,8 @@
       "slug": "dicklesworthstone-destructive_command_guard",
       "platform": "github",
       "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
-      "source_version": "7902c96a",
-      "content_hash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
+      "source_version": "5ff91d1c",
+      "content_hash": "01c56a534ab93829896b603d7eac0966bb14e5f259662fc60e4728d397740fe7",
       "dossier_path": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dicklesworthstone-destructive_command_guard-learnings.md",
       "promoted_rules": [
@@ -267169,6 +267174,11 @@
           "number": 14176,
           "title": "a recursive Deno.remove outside a temp dir blocks like fs.rmSync [skip",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14532,
+          "title": "judge path-scoped grants where the hook does in test, explain and batch [s",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -267176,7 +267186,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T14:07:12.929Z",
+      "verified_at": "2026-12-17T04:08:28.445Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -267218,34 +267228,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "source_version": "7902c96a",
-      "content_hash": "1e8ebf88c7bb9889ecbbce6c1950a040a11630df051d1b7ad609fd37cd1852b6",
+      "source_version": "5ff91d1c",
+      "content_hash": "7f941dee7fcf4fa291f621cc552fdc969a0466118e13edbdfb1f816b2993e961",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T14:07:13.973Z"
+      "persisted_at": "2026-12-17T04:08:29.504Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-dicklesworthstone-destructive_comma",
       "artifact_type": "architecture_decision",
       "target_folder": "12_DECISIONS",
-      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-learnings-adr-subsystem-boundary-mod.md",
-      "title": "ADR: Subsystem Boundary & Modular Decoupling in dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "180be8369fe5078266df1f3675a37611f721f61a5ebdc59af1278f4c2e30f5df",
+      "relative_path": "12_DECISIONS/ADR-dicklesworthstone-destructive_command_guard-adr-subsystem-boundary-modular-decou.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "5ff91d1c",
+      "content_hash": "4a22fd33747907438d23bbb4258e3ab7fdc7952a04f94d2fa62051d358a6bf0c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T14:07:29.520Z"
+      "persisted_at": "2026-12-17T04:08:29.860Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dicklesworthstone-destructive_",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-learnings-verification-protocol-empi.md",
-      "title": "Verification Protocol: Empirical Defect Shield for dicklesworthstone-destructive_command_guard-learnings",
-      "repository": "dicklesworthstone-destructive_command_guard-learnings",
-      "source_version": "HEAD",
-      "content_hash": "6e260ed9d961381081fc506aeb2bb6a1941c6c0e28b7e0f43e52194b76c7447a",
+      "relative_path": "08_VERIFICATION/dicklesworthstone-destructive_command_guard-verification-protocol-empirical-defe.md",
+      "title": "Verification Protocol: Empirical Defect Shield for Dicklesworthstone/destructive_command_guard",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "5ff91d1c",
+      "content_hash": "83f34fd45d88b7d3a5aaf5575226dca5a8ce9e143403633e72da24b78d11a9de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T14:07:29.751Z"
+      "persisted_at": "2026-12-17T04:08:30.157Z"
     },
     "rule-8661": {
       "learning_id": "rule-8661",
@@ -269371,8 +269381,8 @@
       "slug": "clastix-kamaji",
       "platform": "github",
       "source_url": "https://github.com/clastix/kamaji",
-      "source_version": "43caf862",
-      "content_hash": "a5f876e11b3b8206b064b9a3679bdd7b6128c4bf865711b6fef62aa023aad199",
+      "source_version": "d0c56578",
+      "content_hash": "b479e054e7bc50d10ed1fa1b8f6d686d599ea2748b64fece4f344a319abfc246",
       "dossier_path": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clastix-kamaji-learnings.md",
       "promoted_rules": [
@@ -269440,6 +269450,11 @@
           "number": 14061,
           "title": "bump github.com/onsi/ginkgo/v2 from 2.35.0 to 2.36.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14534,
+          "title": "format actual key type on error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269447,7 +269462,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T22:56:03.837Z",
+      "verified_at": "2026-12-17T04:08:36.446Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269489,10 +269504,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "repository": "clastix/kamaji",
-      "source_version": "0df35f25",
-      "content_hash": "b5f3a6f5d0b2929fc7ed4a490a198a36e2c86d19690c499da15a6ef23c6246d1",
+      "source_version": "d0c56578",
+      "content_hash": "e3abd28524349f0968a7ed9977683d3f086ce8d9e39e3978c9aa5452e6f924a3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T01:14:41.441Z"
+      "persisted_at": "2026-12-17T04:08:37.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji",
@@ -269501,10 +269516,10 @@
       "relative_path": "08_VERIFICATION/clastix-kamaji-verification-protocol-empirical-defect-shield-for-clastix-kamaji.md",
       "title": "Verification Protocol: Empirical Defect Shield for clastix/kamaji",
       "repository": "clastix/kamaji",
-      "source_version": "b7d8af5c",
-      "content_hash": "b6578594f6de5a7554105c98cb1b19c3d194140f085255dc451c50be272faa73",
+      "source_version": "d0c56578",
+      "content_hash": "ca1c88a88423fa2b22e6aca3e10ce3e50814cc7150f8be4ab477dbcf8ae2a9ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T21:08:01.268Z"
+      "persisted_at": "2026-12-17T04:08:37.888Z"
     },
     "candidate_directive-datastore-exclusive-etcd-datastore": {
       "item_id": "candidate_directive-datastore-exclusive-etcd-datastore",
@@ -269526,9 +269541,9 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "d30711f6267519301ea4167ed5db6f8f95605c26fe9dca7a29943d5c2b04e2b9",
+      "content_hash": "00a78f66d8a4d8eb1770b5c84f6b98b0e4a5f61e11dd4f7976aa00c2d13f75c7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T22:56:19.358Z"
+      "persisted_at": "2026-12-17T04:08:50.264Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-clastix-kamaji-learnings",
@@ -269538,9 +269553,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for clastix-kamaji-learnings",
       "repository": "clastix-kamaji-learnings",
       "source_version": "HEAD",
-      "content_hash": "b97575a4428753b4936c32f33ce80633042f6b3fedb719b53799d7dcaf2d030a",
+      "content_hash": "ed7aeb9ab373b8f0d959b79095e8a5c4c2170a760cba96e7c99b6526225847d7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T22:56:19.777Z"
+      "persisted_at": "2026-12-17T04:08:50.555Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -495350,14 +495365,19 @@
       "slug": "crazycodeboy-react-native-splash-screen",
       "platform": "github",
       "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
-      "source_version": "944efdd3",
-      "content_hash": "2679a261e4b18ca64b979cdfc7b5004794731cd94a7d1631074e988584c6339e",
+      "source_version": "33306ccb",
+      "content_hash": "94cee57ed05e66cf81ea2027e804125e255716ade72a95e2276c73e446a4c8f3",
       "dossier_path": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
       "promoted_rules": [
         {
           "number": 13890,
           "title": "Empirical Invariant Guard in npm-release.mjs",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14533,
+          "title": "add cross-link to awesome-mobile-agent-skills",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -495366,7 +495386,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T22:22:58.589Z",
+      "verified_at": "2026-12-17T04:08:33.098Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -495421,9 +495441,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crazycodeboy-react-native-splash-screen-learnings",
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff86573832ca01ef67611691f483bc16f8eec191b17f062211ea5cbaf97e93ba",
+      "content_hash": "476da3c8eb2f4d27b759cbe648bad25b10964e3d4a39ff8a5daa9e8703398563",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T22:23:09.555Z"
+      "persisted_at": "2026-12-17T04:08:49.258Z"
     },
     "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin": {
       "item_id": "domain_intelligence-content-information-intelligence-crazycodeboy-react-native-splash-screen-learnin",
@@ -518819,6 +518839,158 @@
       "content_hash": "9fb69e2fe84762c98a623dfa597557f48b4d1848e1cd78924b87c125cdd692bf",
       "domain_letter": "D",
       "persisted_at": "2026-12-17T03:56:54.757Z"
+    },
+    "rule-14532": {
+      "learning_id": "rule-14532",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14532,
+      "title": "judge path-scoped grants where the hook does in test, explain and batch [s",
+      "source_url": "https://github.com/Dicklesworthstone/destructive_command_guard",
+      "source_version": "5ff91d1c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:08:28.445Z"
+    },
+    "candidate_directive-judge-path-scoped-grants-where-the-hook-does-in-test-explain-and-batch-s": {
+      "item_id": "candidate_directive-judge-path-scoped-grants-where-the-hook-does-in-test-explain-and-batch-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HHBW-judge-path-scoped-grants-where-the-hook-does-in-test-explain-and-batch-s.md",
+      "title": "judge path-scoped grants where the hook does in test, explain and batch [s",
+      "repository": "Dicklesworthstone/destructive_command_guard",
+      "source_version": "5ff91d1c",
+      "content_hash": "89077102bce9f51775ae2513c4779ca1c1a4c13517ed80837aeba51903a08ccf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T04:08:29.182Z"
+    },
+    "rule-14533": {
+      "learning_id": "rule-14533",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14533,
+      "title": "add cross-link to awesome-mobile-agent-skills",
+      "source_url": "https://github.com/crazycodeboy/react-native-splash-screen",
+      "source_version": "33306ccb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:08:33.098Z"
+    },
+    "candidate_directive-add-cross-link-to-awesome-mobile-agent-skills": {
+      "item_id": "candidate_directive-add-cross-link-to-awesome-mobile-agent-skills",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HKWI-add-cross-link-to-awesome-mobile-agent-skills.md",
+      "title": "add cross-link to awesome-mobile-agent-skills",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "source_version": "33306ccb",
+      "content_hash": "75143e4153487f43995c1710ff91d041d35a0039a4259e7dedf38eb3110c379f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T04:08:33.811Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-technical-construction-intelligence-craz.md",
+      "title": "Technical Construction Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "source_version": "33306ccb",
+      "content_hash": "29f9263d41bff5f0730b73a42eb10797fb21d7587d6b13ddee83b67032fd9c8c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T04:08:34.124Z"
+    },
+    "rule-14534": {
+      "learning_id": "rule-14534",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14534,
+      "title": "format actual key type on error",
+      "source_url": "https://github.com/clastix/kamaji",
+      "source_version": "d0c56578",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:08:36.446Z"
+    },
+    "candidate_directive-format-actual-key-type-on-error": {
+      "item_id": "candidate_directive-format-actual-key-type-on-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HNIF-format-actual-key-type-on-error.md",
+      "title": "format actual key type on error",
+      "repository": "clastix/kamaji",
+      "source_version": "d0c56578",
+      "content_hash": "f1892942f596f7c63742481486480d8af34ccd8790d684c93acdc285a3ab6607",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T04:08:37.192Z"
+    },
+    "rule-14535": {
+      "learning_id": "rule-14535",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14535,
+      "title": "test(rust-engine): add TLA+ protocol models and fix concurrency findings",
+      "source_url": "https://github.com/infiniflow/infinity",
+      "source_version": "518f4965",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T04:08:41.329Z"
+    },
+    "candidate_directive-test-rust-engine-add-tla-protocol-models-and-fix-concurrency-findings": {
+      "item_id": "candidate_directive-test-rust-engine-add-tla-protocol-models-and-fix-concurrency-findings",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HR9M-test-rust-engine-add-tla-protocol-models-and-fix-concurrency-findings.md",
+      "title": "test(rust-engine): add TLA+ protocol models and fix concurrency findings",
+      "repository": "infiniflow/infinity",
+      "source_version": "518f4965",
+      "content_hash": "f3b543016b653193fc00deba85adb3b351d21cc472a123c7920e0de3fbeee586",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T04:08:42.060Z"
+    },
+    "candidate_directive-docs-add-cross-link-to-awesome-mobile-agent-skills": {
+      "item_id": "candidate_directive-docs-add-cross-link-to-awesome-mobile-agent-skills",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HWCI-docs-add-cross-link-to-awesome-mobile-agent-skills.md",
+      "title": "docs: add cross-link to awesome-mobile-agent-skills",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1103cb97f62b7468b45eccd6a4b52e1c5610af5f98c13f4f516e44f7b76d1b2b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T04:08:48.643Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-learnings-technical-construction-intelli.md",
+      "title": "Technical Construction Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fca050ff6f558a1bf0455b591f6e0be2e9d58cb55263726d06465718ff8314ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T04:08:48.971Z"
+    },
+    "candidate_directive-crypto-format-actual-key-type-on-error": {
+      "item_id": "candidate_directive-crypto-format-actual-key-type-on-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HXCZ-crypto-format-actual-key-type-on-error.md",
+      "title": "crypto): format actual key type on error",
+      "repository": "clastix-kamaji-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4af431fab00f4ea62211f6cd4861b566b6d36d58402808f513beccf1cad05a2f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T04:08:49.956Z"
     }
   },
   "ai-builder-brain": {

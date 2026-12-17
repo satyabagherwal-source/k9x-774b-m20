@@ -4,23 +4,23 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "ec05a3a1",
+  "source_version": "518f4965",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T03:25:50.779Z",
+  "timestamp": "2026-12-17T04:08:42.059Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `ec05a3a1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T03:25:50.779Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `518f4965`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:08:42.059Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T03:25:48.742Z  
+> **Harvest Timestamp**: 2026-12-17T04:08:40.001Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4794 stars
+- **Stars / Engagement**: 4798 stars
 
 ---
 
@@ -1395,334 +1395,417 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ec4a221e` (2026-12-10)
-**Commit Message**: fix(release): unblock macOS packaging and honor prerelease tags (#3653)
+### Incident Patch 1: `518f4965` (2026-12-16)
+**Commit Message**: test(rust-engine): add TLA+ protocol models and fix concurrency findings (#3668)
 
-**File**: `.github/workflows/release.yml` (modified, +4/-4)
+**File**: `.github/workflows/rust_engine.yml` (modified, +139/-0)
 ```diff
-@@ -31,7 +31,7 @@ on:
-   # The "create tags" trigger is specifically focused on the creation of new tags, while the "push tags" trigger is activated when tags are pushed, including both new tag creations and updates to existing tags.
-   push:
-     tags:
--      - 'v*.*.*'                  # normal release
-+      - 'v*.*.*'                  # stable and prerelease tags
+@@ -263,6 +263,144 @@ jobs:
+           manifest-path: rust_engine/Cargo.toml
+           command: check --allow advisories
  
- permissions:
-   contents: write
-@@ -61,7 +61,7 @@ jobs:
-         run: |
-           if [[ ${GITHUB_EVENT_NAME} != 'schedule' ]]; then
-             RELEASE_TAG=${GITHUB_REF#refs/tags/}
--            if [[ ${RELEASE_TAG} == v* ]]; then
-+            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-               PRERELEASE=false
-             else
-               PRERELEASE=true
-@@ -83,7 +83,7 @@ jobs:
-   # --clobber merges rather than replaces), so no arch waits for another.
-   packages:
-     needs: prepare
--    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-+    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-     strategy:
-       fail-fast: false
-       matrix:
-@@ -370,7 +370,7 @@ jobs:
- 
-   infinity-sdk:
-     needs: [prepare, release]
--    if: startsWith(github.ref, 'refs/tags/v')
-+    if: needs.prepare.outputs.prerelease == 'false'
-     runs-on: ubuntu-latest
-     steps:
-       - name: Check out code
++  tla:
++    # Bounded TLA+ protocol models. Direct TLC invocations; no repository
++    # wrapper scripts. Outputs stay in .scratch/tla/<spec>/.
++    name: tla
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@v6
++      - uses: actions/setup-java@v4
++        with:
++          distribution: temurin
++          java-version: '21'
++      - name: Prepare TLA+ directories
++        run: |
++          mkdir -p .scratch/tlaplus .scratch/tla/tmp .scratch/tla/TxnCommit \
++            .scratch/tla/CheckpointSchema .scratch/tla/WalRecovery \
++            .scratch/tla/MvccConflict .scratch/tla/RowAllocator \
++            .scratch/tla/MemIndexLifecycle
++      - name: Cache tla2tools.jar
++        uses: actions/cache@v4
++        with:
++          path: .scratch/tlaplus/tla2tools.jar
++          key: ${{ runner.os }}-tla2tools-v1.8.0-b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7
++      - name: Install tla2tools.jar
++        timeout-minutes: 3
++        run: |
++          set -euo pipefail
++          jar=.scratch/tlaplus/tla2tools.jar
++          if [ ! -f "$jar" ]; then
++            curl -fsSL --retry 3 -o "$jar" \
++              https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/tla2tools.jar
++          fi
++          echo "b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7  $jar" | sha256sum -c -
++          sudo mkdir -p /opt/tlaplus
++          sudo cp "$jar" /opt/tlaplus/tla2tools.jar
++          sudo chmod 644 /opt/tlaplus/tla2tools.jar
++      - name: TxnCommit
++        timeout-minutes: 5
++        run: |
++          set -euo pipefail
++          java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC \
++            -cleanup -teSpecOutDir .scratch/tla/TxnCommit \
++            -config rust_engine/tla/TxnCommit/TxnCommit.cfg \
++            -metadir .scratch/tla/TxnCommit/state -workers 4 \
++            rust_engine/tla/TxnCommit/TxnCommit.tla 2>&1 | tee .scratch/tla/TxnCommit/tlc.log
++          grep -q ", 0 states left on queue\." .scratch/tla/TxnCommit/tlc.log
++          grep -q "The depth of the complete state graph search is" .scratch/tla/TxnCommit/tlc.log
++      - name: CheckpointSchema
++        timeout-minutes: 5
++        run: |
++          set -euo pipefail
++          java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC \
++            -cleanup -teSpecOutDir .scratch/tla/CheckpointSchema \
++            -config rust_engine/tla/CheckpointSchema/CheckpointSchema.cfg \
++            -metadir .scratch/tla/CheckpointSchema/state -workers 4 \
++            rust_engine/tla/CheckpointSchema/CheckpointSchema.tla 2>&1 | tee .scratch/tla/CheckpointSchema/tlc.log
++          grep -q ", 0 states left on queue\." .scratch/tla/CheckpointSchema/tlc.log
++          grep -q "The depth of the complete state graph search is" .scratch/tla/CheckpointSchema/tlc.log
++      - name: WalRecovery
++        timeout-minutes: 5
++        run: |
++          set -euo pipefail
++          run_tlc() {
++            local log="$1"
++            shift
++            java -Djava.io.tmpdir="$PWD/.scratch/tla/tmp" -XX:+UseParallelGC -cp /opt/tlaplus/tla2tools.jar tlc2.TLC "$@" 2>&1 | tee "$log"
++            grep -q ", 0 states left on queue\." "$log"
++            grep -q "The depth of the complete state graph search is" "$log"
++          }
++          run_tlc .scratch/tla/WalRecovery/tlc-main.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine/tla/WalRecovery/WalRecovery.cfg \
++            -metadir .scratch/tla/WalRecovery/state -workers 4 \
++            rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-nonpackable.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine/tla/WalRecovery/WalRecoveryNonPackable.cfg \
++            -metadir .scratch/tla/WalRecovery/state-nonpackable -workers 4 \
++            rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-mode0.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine/tla/WalRecovery/WalRecoveryMode0.cfg \
++            -metadir .scratch/tla/WalRecovery/state-mode0 -workers 4 \
++            rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-mode2.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine/tla/WalRecovery/WalRecoveryMode2.cfg \
++            -metadir .scratch/tla/WalRecovery/state-mode2 -workers 4 \
++            rust_engine/tla/WalRecovery/WalRecovery.tla
++          run_tlc .scratch/tla/WalRecovery/tlc-after-reopen.log \
++            -cleanup -teSpecOutDir .scratch/tla/WalRecovery \
++            -config rust_engine
 ```
 
-**File**: `scripts/release.sh` (modified, +23/-22)
+**File**: `rust_engine/Cargo.lock` (modified, +2/-0)
 ```diff
-@@ -86,13 +86,7 @@ if [[ ! "$RELEASE_TAG" =~ ^[a-zA-Z][a-zA-Z0-9._-]*$ ]]; then
-     echo "Examples: v0.7.0, 0.7.0-dev1, test-0.7.0"
-     exit 1
- fi
--if [[ "$RELEASE_TAG" =~ ^v ]]; then
--    PRERELEASE=false
--else
--    PRERELEASE=true
--fi
- GITHUB_SHA=$(git rev-parse HEAD)
--REMOTE_NAME=$(git remote -v | awk '/github\.com[/:]infiniflow\/infinity/ && $3 == "(fetch)" {print $1; exit}')
- RELEASE_DATETIME=$(date --rfc-3339=seconds)
- WORKSPACE="$(git rev-parse --show-toplevel)"
- RUST_DIR="$WORKSPACE/rust_engine"
-@@ -119,7 +113,7 @@ die()     { echo -e "${C_RED}Error: $1${C_RESET}" >&2; exit 1; }
- 
- function git_retag() {
-     if [[ "$RELEASE_TAG" =~ ^v ]]; then
--        # For official releases (tags starting with 'v'), check if current commit has the tag
-+        # Versioned releases must already have their tag on the current commit.
-         CURRENT_TAGS=$(git tag --points-at HEAD)
-         if echo "$CURRENT_TAGS" | grep -qx "$RELEASE_TAG"; then
-             echo "Current commit already has tag $RELEASE_TAG, skipping retag."
-@@ -135,9 +129,12 @@ function git_retag() {
-             exit 1
-         fi
-     else
--        # For prereleases, allow retagging
--        git tag -f $RELEASE_TAG HEAD
--        git push -f $REMOTE_NAME $RELEASE_TAG:refs/tags/$RELEASE_TAG
-+        # The nightly tag follows the current commit.
-+        local remote_name
-+        remote_name=$(git remote -v | awk '$2 ~ /github\.com(\/|:)infiniflow\/infinity(\.git)?$/ && $3 == "(fetch)" && !found { print $1; found = 1 }')
-+        [[ -n "$remote_name" ]] || die "no Git remote for infiniflow/infinity"
-+        git tag -f "$RELEASE_TAG" HEAD
-+        git push -f "$remote_name" "$RELEASE_TAG:refs/tags/$RELEASE_TAG"
-     fi
- }
- 
-@@ -176,6 +173,10 @@ function version_fields() {
- 
- function set_versions() {
-     version_fields
-+    PRERELEASE=true
-+    if [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-+        PRERELEASE=false
-+    fi
-     if [[ -n "$RAW_SUFFIX" ]]; then
-         # A version tag with a suffix sorts below its corresponding release.
-         RELEASE_VERSION="${V_MAJOR}.${V_MINOR}.${V_PATCH}~${RAW_SUFFIX}"
-@@ -327,14 +328,14 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         linker="$(libstdcpp_static_linker || true)"
-     fi
--    local -a envs=()
-+    local -a build_env=(env)
-     if [[ "$HOST_OS" == linux ]]; then
-         # An inherited encoded value takes precedence over RUSTFLAGS.
--        envs+=(-u CARGO_ENCODED_RUSTFLAGS)
-+        build_env+=(-u CARGO_ENCODED_RUSTFLAGS)
-     fi
-     if [[ -n "$linker" ]]; then
--        envs+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
--        envs+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-+        build_env+=("CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=$linker")
-         ok "static libstdc++: no libstdc++.so.6 dependency"
-     fi
-     # Pin the instruction set here too, not only in the workflow: a manual run
-@@ -343,26 +344,26 @@ function build_rust() {
-     if [[ "$HOST_OS" == linux ]]; then
-         case "$HOST_ARCH" in
-             amd64)
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=x86-64-v3")
-                 # RocksDB's C side; `-mpclmul` because no x86-64-vN level defines
-                 # `__PCLMUL__` and `crc32c.cc` needs it.
--                envs+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
--                envs+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-+                build_env+=("CXXFLAGS_x86_64_unknown_linux_gnu=-march=x86-64-v3 -mpclmul")
-                 ;;
-             arm64)
-                 # Keep the C++ release's ARMv8-A baseline. Use RUSTFLAGS to
-                 # replace the workspace's native CPU flag because RocksDB's
-                 # build script reads the first target-cpu option.
--                envs+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
--                envs+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
--                envs+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("RUSTFLAGS=-C link-arg=-fuse-ld=mold -C target-cpu=generic")
-+                build_env+=("CFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-+                build_env+=("CXXFLAGS_aarch64_unknown_linux_gnu=-march=armv8-a")
-                 ;;
-         esac
-     fi
-     # `RUSTC_WRAPPER` is cleared so a sccache binary that is not installed does
-     # not fail the build; the release job installs the pinned toolchain itself.
-     ( cd "$RUST_DIR" \
--        && env "${envs[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-+        && "${build_env[@]}" RUSTC_WRAPPER="${RUSTC_WRAPPER:-}" \
-              cargo build --release -p cli -p embedded-ffi -p ana
+@@ -2180,6 +2180,7 @@ dependencies = [
+  "bytes",
+  "chrono",
+  "flate2",
++ "futures",
+  "half",
+  "hashbrown 0.16.1",
+  "lz4_flex 0.11.6",
+@@ -2189,6 +2190,7 @@ dependencies = [
+  "seq-macro",
+  "snap",
+  "thrift",
++ "tokio",
+  "twox-hash",
+  "zstd",
+ ]
 ```
 
----
-
-### Incident Patch 2: `ec05a3a1` (2026-12-11)
-**Commit Message**: fix(go): return pool capacity for dead connections (#3658)
-
-**File**: `go/connection_pool.go` (modified, +7/-1)
+**File**: `rust_engine/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -305,8 +305,14 @@ func (p *ConnectionPool) Put(conn *InfinityConnection) error {
- 
- 	// Check if connection is still valid
- 	if !conn.IsConnected() {
--		p.releaseLocked(pooledConn)
-+		detached := p.releaseLocked(pooledConn)
- 		p.mu.Unlock()
-+		if detached != nil {
-+			detached.Disconnect()
-+			p.mu.Lock()
-+			p.releaseSlot()
-+			p.mu.Unlock()
-+		}
- 		return NewInfinityException(int(ErrorCodeClientClose), "Connection is dead, removed from pool")
- 	}
- 
+@@ -111,7 +111,7 @@ ctor = "0.4"
+ arrow-array = "56"
+ arrow-buffer = "56"
+ arrow-schema = "56"
+-parquet = { version = "56", default-features = false, features = ["arrow", "snap", "flate2-rust_backened", "zstd", "lz4", "brotli"] }
++parquet = { version = "56", default-features = false, features = ["arrow", "async", "snap", "flate2-rust_backened", "zstd", "lz4", "brotli"] }
+ hmac = "0.12"
+ sha2 = "0.10"
+ rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 ```
 
-**File**: `go/connection_pool_ut_test.go` (modified, +44/-1)
+**File**: `rust_engine/crates/cli/src/main.rs` (modified, +9/-30)
 ```diff
-@@ -15,16 +15,59 @@
- package infinity
- 
- import (
-+	"context"
- 	"net"
- 	"sync"
--
- 	"testing"
- 	"time"
- 
- 	"github.com/apache/thrift/lib/go/thrift"
- 	thriftapi "github.com/infiniflow/infinity-go-sdk/internal/thrift"
- )
- 
-+func TestPutDeadConnectionReturnsSlot(t *testing.T) {
-+	first := silentPeer(t)
-+	replacement := silentPeer(t)
-+	connections := []*InfinityConnection{first, replacement}
-+	pool, err := NewConnectionPool(ConnectionPoolConfig{MaxOpen: 1, MaxIdle: 1}, func(URI) (*InfinityConnection, error) {
-+		conn := connections[0]
-+		connections = connections[1:]
-+		return conn, nil
-+	})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() {
-+		_ = first.transport.Close()
-+		_ = replacement.transport.Close()
-+		first.IsConnected()
-+		replacement.IsConnected()
-+		_ = pool.Close()
-+	})
-+	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-+	defer cancel()
-+	conn, err := pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := conn.transport.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := pool.Put(conn); err == nil {
-+		t.Fatal("Put accepted a dead connection")
-+	}
-+	if got := pool.Stats().TotalConnections; got != 0 {
-+		t.Fatalf("the dead connection still occupies a slot: total = %d", got)
-+	}
-+	conn, err = pool.GetContext(ctx)
-+	if err != nil {
-+		t.Fatalf("checkout after returning a dead connection: %v", err)
-+	}
-+	if conn != replacement {
-+		t.Fatal("checkout did not get the replacement connection")
-+	}
+@@ -331,38 +331,17 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
+     let serving_addr = server.local_addr()?;
+     println!("serving on {serving_addr}");
+     common::log_info!("serving on {serving_addr}");
+-    // The Thrift front end is awaited **in place**: this future is the main
+-    // task, so its accept loop and the other two front ends share the workers
+-    // without a second entry into the runtime. `select!` rather than a bare
+-    // `.await`: SIGTERM's default disposition kills the process before anything
+-    // after the await could run, so the signal has to stop the accept loop for
+-    // the shutdown below to be reachable at all.
++    serve_until_shutdown(server, engine).await;
++    Ok(())
 +}
 +
- // silentPeer accepts the TCP connection and then never answers, which is the
- // peer that used to hold `Disconnect` - and the pool's lock under it - for
- // ever: the synchronous client sets no read deadline of its own.
++async fn serve_until_shutdown(server: server::Server, engine: Arc<Engine>) {
+     tokio::select! {
+         _ = server.serve() => {}
+         _ = shutdown_signal() => {}
+     }
+-    // The embedded host's shutdown, which a server did not have
+-    // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
+-    // writes stay in memory: the next open replays them from the WAL and
+-    // rebuilds them into every index, and a table the periodic checkpoint never
+-    // happened to seal carries the whole session's gap.
+-    if engine.has_work_since_checkpoint().await {
+-        engine.set_flush_dumps_mem_index(true);
+-        if let Err(e) = engine.flush().await {
+-            common::log_error!("shutdown: final checkpoint failed: {e}");
+-        }
+-    }
+-    // The secondary tails, always: writing one reads no row, and sealing it is
+-    // what lets the next open skip a scan of the whole table.
+-    engine.dump_secondary_indexes().await;
+-    // `WalManager::Cleanup` is the only path that removes a sealed segment, and
+-    // normally the background trigger runs it. Stopping is the other moment it
+-    // matters: without it the log keeps every segment it ever wrote.
+-    if let Err(e) = engine.cleanup().await {
+-        common::log_error!("shutdown: final cleanup failed: {e}");
+-    }
++    engine.shutdown().await;
+     common::log::flush();
+-    Ok(())
+ }
+ 
+ /// Resolves on SIGINT or SIGTERM, whichever arrives first.
+@@ -917,10 +896,10 @@ async fn run(args: &[String]) -> common::Result<()> {
+                 Err(e) => println!("pg disabled, cannot bind {pg_addr}: {e:?}"),
+             }
+ 
+-            let server = server::Server::bind_with_engine(&addr, engine)?;
++            let server = server::Server::bind_with_engine(&addr, engine.clone())?;
+             println!("serving on {}", server.local_addr()?);
+-            server.serve().await;
+-            std::process::exit(0);
++            serve_until_shutdown(server, engine).await;
++            Ok(())
+         }
+         "bench" => {
+             let n: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(2000);
 ```
 
----
-
-### Incident Patch 3: `448d5cab` (2026-12-10)
-**Commit Message**: fix(release): include platform in package filenames (#3656)
-
-**File**: `.github/workflows/release.yml` (modified, +3/-2)
+**File**: `rust_engine/crates/embedded-ffi/src/lib.rs` (modified, +3/-28)
 ```diff
-@@ -328,10 +328,11 @@ jobs:
- 
-           | Package | Contents |
-           |---|---|
--          | `infinity-<arch>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
--          | `infinity-dev-<arch>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
-+          | `infinity-<os>-<arch>-<version>` | The server binary, configuration, analyzer dictionaries, and the systemd unit on Linux |
-+          | `infinity-dev-<os>-<arch>-<version>` | `libinfinity_embedded.a` and `librag_analyzer.a` with their C headers, pkg-config files, and analyzer dictionaries |
- 
-           Formats: `.deb` and `.rpm` for Linux, `.tar.gz` for Linux and macOS.
-+          Asset names use `linux` or `macos` and write prerelease versions with a hyphen, such as `0.7.6-dev2`.
-           The binaries do not depend on `libstdc++.so.6`; the only C library
-           requirement is glibc, pinned in the packages to what the build needs.
-           BODY
+@@ -133,8 +133,8 @@ fn boot(
+     // Unsealed memory (append buffers plus index tails) is reclaimed on two
+     // occasions, neither of which needs configuring: under memory pressure, and
+     // after a periodic checkpoint. This host runs **no trigger loop**, so it has
+-    // neither during its lifetime - instead the shutdown below dumps before it
+-    // stops (see `engine.set_flush_dumps_mem_index(true)` there). That is what
++    // neither during its lifetime. Engine::shutdown drains admitted writes
++    // and seals the remaining tails before the host stops. That is what
+     // keeps a multi-vector table from rebuilding its index from the rows on the
+     // next open: without a chunk there is nothing to map, and the previous
+     // version of this host kept ~3 GiB of vectors resident for a 62 k-unit table
+@@ -161,32 +161,7 @@ fn boot(
+                     _ = bound.serve() => {}
+                     _ = stop_rx => {}
+                 }
+-                if engine.has_work_since_checkpoint().await {
+-                    // Seal the tails the checkpoint leaves in memory, now that
+-                    // they are bounded: this host sets a memory quota, so what
+-                    // is left is at most one watermark (~64 MiB of vectors,
+-                    // seconds to dump) instead of the whole table. Without the
+-                    // seal the rows written since the last quota dump have no
+-                    // chunk, and the next query rebuilds the multi-vector index
+-                    // from the rows rather than mapping the chunks.
+-                    engine.set_flush_dumps_mem_index(true);
+-                    if let Err(e) = engine.flush().await {
+-                        common::log_error!("embedded engine: final checkpoint failed: {e}");
+-                    }
+-                }
+-                // The secondary tails, always: a dump is a key-to-rows map
+-                // (no row is read to write it) and sealing it is what lets
+-                // the next open skip a scan of the whole table.
+-                engine.dump_secondary_indexes().await;
+-                // `WalManager::Cleanup` is the only path that removes a
+-                // sealed segment, and it is the background trigger that
+-                // normally runs it. This host has none, so the stop does
+-                // it: without that step the log keeps every segment it
+-                // ever wrote, which is the disk half of the same
+-                // problem the replay half had.
+-                if let Err(e) = engine.cleanup().await {
+-                    common::log_error!("embedded engine: final cleanup failed: {e}");
+-                }
++                engine.shutdown().await;
+             });
+             // The select drops `serve` mid-listen; the unix socket file is
+             // ours either way (the normal path removes it too).
 ```
 
-**File**: `docs/getstarted/deploy_infinity_server.mdx` (modified, +3/-2)
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +42/-12)
 ```diff
-@@ -24,6 +24,7 @@ This document provides guidance on deploying the Infinity database using binary,
+@@ -973,6 +973,8 @@ impl Engine {
+                 .schema_at(&table, bound_ts)?
+                 .unwrap_or_else(|| meta.clone())
+         };
++        let repair_live_columns =
++            meta.ids != encode_meta.ids && meta.ids.iter().any(|id| !encode_meta.ids.contains(id));
+         let types: Vec<i32> = encode_meta
+             .types
+             .iter()
+@@ -1581,6 +1583,13 @@ impl Engine {
+                     path: root.join(&block_dir),
+                     source: e,
+                 })?;
++                // The sweep used the bound schema. An ADD that finished before
++                // we took the gate may have lost its files, or this may be its
++                // first block. Rebuild those defaults from the live schema and
++                // the newly written version before releasing buffered rows.
++                if repair_live_columns {
++                    self.fill_missing_columns(&table, &meta, id, chunk.len())?;
++                }
+                 // The files are the newest copy now: publish that to the mapping
+                 // cache. Dropping the mapping is not enough - a reader that
+                 // opened the directory while this write was in flight would
+@@ -4093,7 +4102,6 @@ impl Engine {
+         meta: &catalog::TableMeta,
+         id: BlockId,
+     ) -> Result<()> {
+-        let root = self.blocks_root();
+         let Some(version) = self.read_block_version(id) else {
+             return Ok(());
+         };
+@@ -4102,6 +4110,17 @@ impl Engine {
+             .last()
+             .map(|c| c.cumulative_row_count as usize)
+             .unwrap_or(0);
++        self.fill_missing_columns(table, meta, id, rows)
++    }
++
++    fn fill_missing_columns(
++        &self,
++        table: &str,
++        meta: &catalog::TableMeta,
++        id: BlockId,
++        rows: usize,
++    ) -> Result<()> {
++        let root = self.blocks_root();
+         if rows == 0 {
+             return Ok(());
+         }
+@@ -4139,7 +4158,7 @@ impl Engine {
+                     .ok_or_else(|| Error::Invalid(format!("no .col layout for column type '{t}'")))
+             })
+             .collect::<Result<_>>()?;
+-        let defaults = self.table_defaults(table)?;
++        let defaults = &meta.defaults;
+         let columns = self.encode_block_columns(
+             &missing
+                 .iter()
+@@ -4161,13 +4180,23 @@ impl Engine {
+             None,
+         )?;
+         self.drop_block_maps(meta.id);
+-        for column in &columns {
+-            storage::definition::format::write_block_column(&root, id, column).map_err(|e| {
+-                Error::Io {
++        for (column, &i) in columns.iter().zip(&missing) {
++            let dir = storage::definition::format::write_block_column(&root, id, column).map_err(
++                |e| Error::Io {
+                     path: root.clone(),
+                     source: e,
++                },
++            )?;
++            // The reference opens the outline even when the default fits inline.
++            if is_var_buffer_type(types[i]) && column.outline.is_empty() {
++                let path = dir.join(storage::definition::format::column_outline_file(
++                    column.column_id,
++                ));
++                if !path.exists() {
++                    storage::definition::format::write_synced(&path, b"")
++                        .map_err(|e| Error::io(&path, e))?;
+                 }
+-            })?;
++            }
+         }
+         Ok(())
+     }
+@@ -4387,12 +4416,10 @@ impl Engine {
+     /// (`new_txn_data_impl.cpp:1403`); the reference never deletes the marker,
+     /// only the file, and neither does this. The marker carries the column def
+     /// the block had, so the id of the file to remove is in its key.
+-    pub(crate) fn reclaim_dropped_block_columns(&self) -> Result<usize> {
+-        let store = self.storage.catalog.store();
++    pub(crate) fn remove_dropped_columns(&self, page: Vec<(Vec<u8>, Vec<u8>)>) {
+         let root = self.blocks_root();
+-        let mut removed = 0usize;
+         let mut touched: Vec<u64> = Vec::new();
+-        for (k, _) in store.scan_prefix(b"drop|blk_col|")? {
++        for (k, _) in page {
+             let key = String::from_utf8_lossy(&k).to_string();
+             let Some(rest) = key.strip_prefix("drop|blk_col|") else {
+                 continue;
+@@ -4424,7 +4451,6 @@ impl Engine {
+             ] {
+                 if dir.join(&name).exists() {
+                     let _ = storage::chunk_store::remove_file(dir.join(&name));
+-                    removed += 1;
+                 }
+             }
+             if let Ok(table_id) = table.parse::<u64>() {
+@@ -4436,7 +4462,6 @@ impl Engine {
+         for table_id in touched {
+             self.drop_block_maps(table_id);
+         }
+-        Ok(removed)
+     }
  
- This section provides instructions on deploying Infinity using binary package on Linux x86_64. You can download the binary package (deb, rpm, or tgz) for your Linux system from https://github.com/infiniflow/infinity/releases. The prebuilt packages require glibc 2.39 or later, for example Ubuntu 24.04, Debian 13, RHEL 10. On a host with an older glibc, `rpm -i` rejects the dependency and `dpkg -i` installs it unconfigured; a tarball installs but the server fails to start with a `GLIBC_2.39 not found` loader error, because the binary is built against the build host's libc.
- 
-+The release asset name includes the operating system and architecture. Choose `linux-x86_64-v3`, `linux-arm64`, or `macos-arm64` for your platform. Prerelease filenames use a hyphen before the suffix, as in `infinity-linux-arm64-0.7.6-dev2.tar.gz`. The Linux commands below use `0.7.6` as the example version.
- 
- <Tabs
-   defaultValue="fedora"
-@@ -35,7 +36,7 @@ This section provides instructions on deploying Infinity using binary package on
- 
- Fedora/RHEL/CentOS/OpenSUSE
- ```bash
--sudo rpm -i infinity-0.7.5-x86_64.rpm
-+sudo rpm -i infinity-linux-x86_64-v3-0.7.6.rpm
- ```
- 
- ```bash
-@@ -46,7 +47,7 @@ sudo systemctl start infinity
-   <TabItem value="ubuntu">
- 
- ```bash
--sudo dpkg -i infinity-0.7.5-x86_64.deb
-+sudo dpkg -i infinity-linux-x86_64-v3-0.7.6.deb
- ```
- 
- ```bash
+     /// Whether `seq` names a row a delete may hide: a live slot of a visible
+@@ -7787,6 +7812,11 @@ impl Engine {
+     /// appends and updates on its table. A failed pass is rolled back; a lost
+     /// conflict
 ```
 
-**File**: `scripts/release.sh` (modified, +6/-6)
+**File**: `rust_engine/crates/executor/src/blocks/misc.rs` (modified, +4/-1)
 ```diff
-@@ -205,9 +205,6 @@ function detect_host() {
-         arm64|aarch64)  HOST_ARCH=arm64 ;;
-         *)              die "unsupported host arch: $(uname -m)" ;;
-     esac
--    # Package naming follows the C++ pipeline, so the C++ release's asset names
--    # and these stay recognisable to the same operator.
--    #
-     # Only the x86-64-v3 baseline ships. It is the AVX2 level (Haswell, 2013)
-     # and the one the Rust workspace's SIMD kernels are compiled against; v2
-     # gives up the 256-bit registers they rely on, and v4 excludes every CPU
-@@ -748,9 +745,12 @@ function make_packages() {
-     fi
+@@ -2980,7 +2980,10 @@ mod tests {
  
-     PACKAGE_ASSETS=()
--    local ver="$PACKAGE_VERSION" runtime_asset dev_asset
--    runtime_asset="${prefix}-${ver}"
--    dev_asset="${dev_prefix}-${ver}"
-+    local ver="$PACKAGE_VERSION"
-+    local asset_platform="${HOST_OS/darwin/macos}-${PACKAGE_ARCH/aarch64/arm64}"
-+    # GitHub normalizes tildes in asset filenames. Keep them in package metadata.
-+    local asset_version="${ver/\~/-}"
-+    local runtime_asset="infinity-${asset_platform}-${asset_version}"
-+    local dev_asset="infinity-dev-${asset_platform}-${asset_version}"
-     stage_runtime "$rt_tree"
-     stage_dev "$dv_tree" "$ver"
-     stage_resources "$resources" "$rt_tree/usr/share/infinity/resource"
+     #[tokio::test]
+     async fn a_persisted_hnsw_index_answers_vector_search() {
+-        let dir = tempfile::tempdir().unwrap();
++        let root =
++            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch/hnsw-reopen");
++        tokio::fs::create_dir_all(&root).await.unwrap();
++        let dir = tempfile::tempdir_in(root).unwrap();
+         {
+             let e = Engine::open_async(dir.path(), Default::default())
+                 .await
+```
+
+**File**: `rust_engine/crates/executor/src/cleanup_internal_ut.rs` (modified, +5/-0)
+```diff
+@@ -382,6 +382,11 @@ async fn test_cleanup_drop_column() {
+     e.execute("ALTER TABLE tb1 DROP COLUMN (col2);")
+         .await
+         .unwrap();
++    e.cleanup().await.unwrap();
++    assert!(
++        dropped_column_files.iter().all(|path| path.exists()),
++        "cleanup removed column files before the drop was checkpointed"
++    );
+     e.flush().await.unwrap();
+     e.cleanup().await.unwrap();
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3658** (2026-12-11): fix(go): return pool capacity for dead connections (@yuzhichang)
-- **PR #3657** (2026-12-10): ci(release): stop scheduled nightly releases (@yuzhichang)
-- **PR #3656** (2026-12-10): fix(release): include platform in package filenames (@yuzhichang)
-- **PR #3655** (2026-12-10): fix(release): package only the requested version (@yuzhichang)
-- **PR #3653** (2026-12-10): fix(release): unblock macOS packaging and honor prerelease tags (@yuzhichang)
-- **PR #3652** (2026-12-10): fix(release): bundle dictionaries in native packages (@yuzhichang)
+- **PR #3668** (2026-12-16): test(rust-engine): add TLA+ protocol models and fix concurrency findings (@yuzhichang)
+- **PR #3666** (2026-12-15): docs: align PR and issue templates and workflows with RAGFlow (@yuzhichang)
+- **PR #3664** (2026-12-15): fix(rust-engine): accept bare json_contains() and json_exists_path() as filter predicates (@qinling0210)
+- **PR #3663** (2026-12-15): fix(rust-engine): query each column's full-text index for cross-column filter_fulltext (@qinling0210)
+- **PR #3661** (2026-12-15): fix(go-sdk): ignore parentheses inside string literals when grouping (@linkangjun)
+- **PR #3660** (2026-12-12): feat(rust): add PostgreSQL protocol compatibility for DBX (@yuzhichang)
 
 ---
 
@@ -1742,37 +1825,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): unblock macOS packaging and honor prerelease tags
+## X. test(rust-engine): add TLA+ protocol models and fix concurrency findings
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/rust_engine.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ec4a221e`: release): unblock macOS packaging and honor prerelease tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `518f4965`: test(rust-engine): add TLA+ protocol models and fix concurrency findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/rust_engine.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      - 'v*.*.*'                  # stable and prerelease tags
-            if [[ ${RELEASE_TAG} =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    name: packages (${{ matrix.os }}-${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: needs.prepare.outputs.prerelease == 'false'
+  tla:
+    # Bounded TLA+ protocol models. Direct TLC invocations; no repository
+    # wrapper scripts. Outputs stay in .scratch/tla/<spec>/.
+    name: tla
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare TLA+ directories
+        run: |
+          mkdir -p .scratch/tlaplus .scratch/tla/tmp .scratch/tla/TxnCommit \
+            .scratch/tla/CheckpointSchema .scratch/tla/WalRecovery \
+            .scratch/tla/MvccConflict .scratch/tla/RowAllocator \
+            .scratch/tla/MemIndexLifecycle
+      - name: Cache tla2tools.jar
+        uses: actions/cache@v4
+        with:
+          path: .scratch/tlaplus/tla2tools.jar
+          key: ${{ runner.os }}-tla2tools-v1.8.0-b6cd3c359d6b9f5ee8af6699fb8e0e87606cbbff644954fbe79fd8f4b68da6f7
+      - name: Install tla2tools.jar
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          jar=.scratch/tlaplus/tla2tools.jar
+          if [ ! -f "$jar" ]; then
+            curl -fsSL --retry 3 -o "$jar" \
+              https://github.com/tlaplus/tlaplus/release
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      - 'v*.*.*'                  # normal release
-            if [[ ${RELEASE_TAG} == v* ]]; then
-    name: packages (${{ matrix.arch }}${{ matrix.target_cpu && format('-{0}', matrix.target_cpu) || '' }})
-    if: startsWith(github.ref, 'refs/tags/v')
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ec4a221e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `518f4965` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

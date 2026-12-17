@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T03:56:58.798Z",
-  "total_records": 4253,
+  "last_updated": "2026-12-17T04:08:50.264Z",
+  "total_records": 4255,
   "domains": {
     "A": {
       "total": 46,
@@ -2393,7 +2393,7 @@
       ]
     },
     "H": {
-      "total": 1146,
+      "total": 1148,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3540,7 +3540,9 @@
         "DOM-H-1489B840",
         "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria",
         "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings",
-        "DOM-H-18B574FD"
+        "DOM-H-18B574FD",
+        "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
+        "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear"
       ]
     },
     "I": {
@@ -13539,8 +13541,8 @@
       "title": "Architecture Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-infiniflow-infinity-architecture-intelligence-infiniflow-infinity-core-invariant.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "c59b24ded4ba01f6f2ca1b48ba31022146231bb563271bdd186a806f0f9d6bc2",
-      "created_at": "2026-12-11T03:25:51.069Z"
+      "content_hash": "a478a698ab1beeb90061e34183f5dd15e8d29e5317307d47387158a6112db6a2",
+      "created_at": "2026-12-17T04:08:42.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-bitterbot-ai-bitterbot-desktop-core-invarian",
@@ -24372,8 +24374,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3-Image Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-research-knowledge-intelligence-minimaxai-minimax-.md",
       "repository": "MiniMaxAI/MiniMax-H3-Image",
-      "content_hash": "29e7972f0b189fe7a3ee7353c3d2aac87d67b7e6bd9c071060244f4e2764264d",
-      "created_at": "2026-12-09T00:04:48.422Z"
+      "content_hash": "083361ad7c7df40ae49dfef2a510e011974d99c4733e3a554cf4d95c05914ba7",
+      "created_at": "2026-12-17T04:08:27.027Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-core-invariants",
@@ -24432,8 +24434,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-image-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-image-learnings-research-knowledge-intelligence-hf-minim.md",
       "repository": "hf-minimaxai-minimax-h3-image-learnings",
-      "content_hash": "c87a205775b88a80973af3f09f90bb448256ef57c089535dfd59ae1afe875f4f",
-      "created_at": "2026-12-09T00:05:07.901Z"
+      "content_hash": "6c419c82f3d13c9dc1759983ce69044cca83f30a3902286ee9c67d2bb4cd1528",
+      "created_at": "2026-12-17T04:08:46.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-maziyarpanahi-openmed-learnings-core-invaria",
@@ -24684,8 +24686,8 @@
       "title": "Architecture Intelligence: Dicklesworthstone/destructive_command_guard Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dicklesworthstone-destructive_command_guard-architecture-intelligence-dickleswor.md",
       "repository": "Dicklesworthstone/destructive_command_guard",
-      "content_hash": "1e8ebf88c7bb9889ecbbce6c1950a040a11630df051d1b7ad609fd37cd1852b6",
-      "created_at": "2026-12-15T14:07:13.973Z"
+      "content_hash": "7f941dee7fcf4fa291f621cc552fdc969a0466118e13edbdfb1f816b2993e961",
+      "created_at": "2026-12-17T04:08:29.504Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-learnings-core-invariants",
@@ -25175,8 +25177,8 @@
       "title": "Architecture Intelligence: clastix/kamaji Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-architecture-intelligence-clastix-kamaji-core-invariants.md",
       "repository": "clastix/kamaji",
-      "content_hash": "b5f3a6f5d0b2929fc7ed4a490a198a36e2c86d19690c499da15a6ef23c6246d1",
-      "created_at": "2026-12-16T01:14:41.441Z"
+      "content_hash": "e3abd28524349f0968a7ed9977683d3f086ce8d9e39e3978c9aa5452e6f924a3",
+      "created_at": "2026-12-17T04:08:37.525Z"
     },
     "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clastix-kamaji-learnings-core-invariants",
@@ -25184,8 +25186,8 @@
       "title": "Architecture Intelligence: clastix-kamaji-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clastix-kamaji-learnings-architecture-intelligence-clastix-kamaji-learnings-core.md",
       "repository": "clastix-kamaji-learnings",
-      "content_hash": "d30711f6267519301ea4167ed5db6f8f95605c26fe9dca7a29943d5c2b04e2b9",
-      "created_at": "2026-12-14T22:56:19.358Z"
+      "content_hash": "00a78f66d8a4d8eb1770b5c84f6b98b0e4a5f61e11dd4f7976aa00c2d13f75c7",
+      "created_at": "2026-12-17T04:08:50.264Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-learnings-core-invariants",
@@ -76039,6 +76041,24 @@
       "repository": "zseven-w-openpencil-learnings",
       "content_hash": "727aab4be70a38b6d74264319497750aa36e0c519fdc96b039ebf2b3e4067d05",
       "created_at": "2026-12-17T03:56:58.798Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crazycodeboy/react-native-splash-screen Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-technical-construction-intelligence-craz.md",
+      "repository": "crazycodeboy/react-native-splash-screen",
+      "content_hash": "29f9263d41bff5f0730b73a42eb10797fb21d7587d6b13ddee83b67032fd9c8c",
+      "created_at": "2026-12-17T04:08:34.124Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: crazycodeboy-react-native-splash-screen-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-crazycodeboy-react-native-splash-screen-learnings-technical-construction-intelli.md",
+      "repository": "crazycodeboy-react-native-splash-screen-learnings",
+      "content_hash": "fca050ff6f558a1bf0455b591f6e0be2e9d58cb55263726d06465718ff8314ba",
+      "created_at": "2026-12-17T04:08:48.971Z"
     }
   }
 }
