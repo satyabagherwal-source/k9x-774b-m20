@@ -19665,3 +19665,7 @@ Every entry in this ledger must capture:
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `518f4965` | Multi-dimensional audit evidence | 2026-12-17T04:08:41.699Z |
 | `learn-huggingface-comfy-org-minimax-h3-image` | `https://huggingface.co/Comfy-Org/MiniMax-H3-Image` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-17T04:18:43.260Z |
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `64d766c8` | Multi-dimensional audit evidence | 2026-12-17T04:18:59.219Z |
+| `learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf` | `https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-17T04:33:17.222Z |
+| `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `0ec3c713` | Multi-dimensional audit evidence | 2026-12-17T04:33:18.919Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `8256de36` | Multi-dimensional audit evidence | 2026-12-17T04:33:24.850Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `e2708e88` | Multi-dimensional audit evidence | 2026-12-17T04:33:32.431Z |

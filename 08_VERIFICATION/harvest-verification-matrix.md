@@ -19632,3 +19632,7 @@
 | `CYCLE-20261217-HQZH` | `2026-12-17T04:08:41.693Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14535` | Yes (`00762de7...`) |
 | `CYCLE-20261217-UN5J` | `2026-12-17T04:18:43.255Z` | `Comfy-Org/MiniMax-H3-Image` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-image-learnings.md` | Yes (`9287b814...`) |
 | `CYCLE-20261217-UZGV` | `2026-12-17T04:18:59.215Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14536` | Yes (`7aceb330...`) |
+| `CYCLE-20261217-DDI8` | `2026-12-17T04:33:17.216Z` | `mradermacher/gemma-4-31B-it-ARA-heretic-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md` | Yes (`ac3aa5c0...`) |
+| `CYCLE-20261217-DETE` | `2026-12-17T04:33:18.914Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md` | Yes (`0f243d64...`) |
+| `CYCLE-20261217-DJE5` | `2026-12-17T04:33:24.845Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14537` | Yes (`6a255f48...`) |
+| `CYCLE-20261217-DP8P` | `2026-12-17T04:33:32.425Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14538` | Yes (`8f7ec35d...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T04:08:48.196Z",
+  "updated_at": "2026-12-17T04:33:39.361Z",
   "stats": {
-    "total_discovered": 19570,
-    "approved_pending_harvest": 18617,
+    "total_discovered": 19572,
+    "approved_pending_harvest": 18619,
     "harvested_count": 0,
     "rejected_count": 953,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18581,
+      "COMMUNITY_AND_EXPERT": 18583,
       "OFFICIAL_DOCUMENTATION": 566,
       "STANDARDS_AND_SPECIFICATIONS": 238,
       "ENGINEERING_BLOGS": 11,
@@ -423899,6 +423899,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crazycodeboy-react-native-splash-screen-learnings.md",
         "fileName": "crazycodeboy-react-native-splash-screen-learnings.md"
+      }
+    },
+    "SRC-7156531FC370": {
+      "id": "SRC-7156531FC370",
+      "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.20/lean-ctx-3.12.20-source.tar.gz",
+      "title": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.20/lean-ctx-3.12.20-source.tar.gz",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T04:33:36.709Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yvgude-lean-ctx-learnings.md",
+        "fileName": "yvgude-lean-ctx-learnings.md"
+      }
+    },
+    "SRC-8744F6574B93": {
+      "id": "SRC-8744F6574B93",
+      "url": "https://github.com/react/metro/pull/2457",
+      "title": "https://github.com/react/metro/pull/2457",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T04:33:39.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-metro-learnings.md",
+        "fileName": "react-metro-learnings.md"
       }
     }
   }

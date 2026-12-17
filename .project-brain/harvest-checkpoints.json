@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T04:18:59.227Z",
+  "last_updated": "2026-12-17T04:33:32.440Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
-      "verified_at": "2026-12-15T23:23:59.002Z",
+      "content_hash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
+      "verified_at": "2026-12-17T04:33:32.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T23:23:59.002Z"
+      "last_updated": "2026-12-17T04:33:32.439Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -8361,14 +8361,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-metro",
-      "content_hash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
-      "verified_at": "2026-12-13T22:46:15.034Z",
+      "content_hash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
+      "verified_at": "2026-12-17T04:33:24.858Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T22:46:15.034Z"
+      "last_updated": "2026-12-17T04:33:24.858Z"
     },
     "Checkmarx/kics": {
       "repository": "Checkmarx/kics",
@@ -9471,14 +9471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yvgude-lean-ctx",
-      "content_hash": "7beec0bdcba889b37fe4953fc702162bf9f93ba7feacaf73fd1dbaa88266ed62",
-      "verified_at": "2026-12-15T15:07:01.317Z",
+      "content_hash": "0f243d64e5e878aaa8514683db4ff0edf587b96b7842e1ae3864c2a10568ecf6",
+      "verified_at": "2026-12-17T04:33:19.028Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T15:07:01.317Z"
+      "last_updated": "2026-12-17T04:33:19.028Z"
     },
     "gkd-kit/gkd": {
       "repository": "gkd-kit/gkd",
@@ -18501,14 +18501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
-      "content_hash": "3b6ce28df6151e66d75979de5c6bf2aa0121611da80237e374cd3113a5d5b22d",
-      "verified_at": "2026-12-09T00:28:02.826Z",
+      "content_hash": "ac3aa5c01e24da08cbab6f3455ea7e743112e94978a93ef7a6661527f8770e59",
+      "verified_at": "2026-12-17T04:33:17.237Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T00:28:02.826Z"
+      "last_updated": "2026-12-17T04:33:17.237Z"
     },
     "yyjeqhc/webcodex": {
       "repository": "yyjeqhc/webcodex",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:19:06.488Z",
+  "last_updated": "2026-12-17T04:33:40.550Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T03:17:22.731Z",
@@ -1128,7 +1128,7 @@
       "staged_for_review": 0
     },
     "yvgude-lean-ctx-learnings.md": {
-      "processed_at": "2026-12-15T15:07:19.624Z",
+      "processed_at": "2026-12-17T04:33:36.351Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2598,7 +2598,7 @@
       "staged_for_review": 0
     },
     "react-metro-learnings.md": {
-      "processed_at": "2026-12-13T22:46:23.122Z",
+      "processed_at": "2026-12-17T04:33:38.685Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3068,7 +3068,7 @@
       "staged_for_review": 1
     },
     "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings.md": {
-      "processed_at": "2026-12-09T00:28:24.285Z",
+      "processed_at": "2026-12-17T04:33:37.992Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11490,
+  "total_dossiers_evaluated": 11493,
   "total_canonical_promoted": 1027,
-  "total_staged_for_review": 8550
+  "total_staged_for_review": 8552
 }

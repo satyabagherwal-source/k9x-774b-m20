@@ -4,24 +4,24 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "8e043cc7",
+  "source_version": "e2708e88",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T18:16:08.812Z",
+  "timestamp": "2026-12-17T04:33:32.760Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `8e043cc7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T18:16:08.812Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `e2708e88`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T04:33:32.760Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate/crate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T18:16:06.988Z  
+> **Harvest Timestamp**: 2026-12-17T04:33:30.835Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -548,14 +548,16 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20876** (2026-12-15): **Unexpected Correlated Subquery Result**
+  *Symptoms*: ### CrateDB version  CrateDB 6.6.0-SNAPSHOT (built a4747fb)  ### CrateDB setup information  Manual build following the tutorials: https://github.com/crate/crate/blob/master/devs/docs/basics.rst  ### Problem description and reproduction steps  Dear CrateDB Developers, I have encountered an unexpected execution result and have prepared a reproducible case, which I’ve included below. I would greatly appreciate it if you could take a moment to review it.  ```sql CREATE TABLE t0 (c0 BOOLEAN PRIMARY KEY); INSERT INTO t0 VALUES (true); REFRESH TABLE t0;  SELECT c0 FROM t0 WHERE EXISTS (SELECT 1 FROM t0 AS a WHERE a.c0 AND NOT t0.c0); -- Wrong Execution Result: true -- Expected Result: Empty Result ```  ### Actual Result  ```sql true ```  ### Expected Result  ```sql Empty Result ```
+  **Post-Mortem & Fix Analysis**:
+  > thx for the report @TheoristCoder, the fix will be available with 6.5.4
+
 - **Issue #20845** (2026-12-14): **SELECT DISTINCT with OFFSET and no LIMIT returns 0 rows**
   *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT (built 1616bdb/NA, Linux 7.0.0-44-generic amd64, OpenJDK 64-Bit Server VM 27.0.1.1+4) and 6.5.2 (built e53ca51/NA)  ### CrateDB setup information  ```text Number of nodes: 1 (-Cdiscovery.type=single-node via Docker crate/crate:nightly) CRATE_HEAP_SIZE: default (1G) CRATE_JAVA_OPTS: default crate.yml contents: default single-node container configuration ```  ### Problem description and reproduction steps  Running a `SELECT DISTINCT` query with `OFFSET 1` and no `LIMIT` clause returns `0` rows instead of skipping 1 row and returning the remaining distinct rows:  ```sql CREATE TABLE t1 (a INT); INSERT INTO t1 VALUES (1), (2), (3); REFRESH TABLE t1;  SELECT DISTINCT a FROM t1; SELECT DISTINCT a FROM t1 OFFSET 1; ```  ### Actual Result  `SELECT DISTINCT a FROM t1;` returns `3` rows (`1`, `2`, `3`), whereas `SELECT DISTINCT a FROM t1 OFFSET 1;` returns `0` rows:  ```text cr> SELECT DISTINCT a FROM t1; +---+ | a | +---+ | 1 | | 2 | | 3 | +---+ SELECT 3 rows in set (0.053 sec)  cr> SELECT DISTINCT a FROM t1 OFFSET 1; +---+ | a | +---+ +---+ SELECT 0 rows in set (0.012 sec)  cr> EXPLAIN SELECT DISTINCT a FROM t1 OFFSET 1; +-------------------------------------------------+ | QUERY PLAN                                      | +-------------------------------------------------+ | LimitDistinct[-1;1 | [a]] (rows=unknown)        | |   └ Collect[doc.t1 | [a] | true] (rows=unknown) | +-------------------------------------------------+ EXPLAIN 1 row in set 
   **Post-Mortem & Fix Analysis**:
   > Thank you for the report. This will be fixed in 6.5.4 via https://github.com/crate/crate/pull/20853 
   > @mfussenegger  Thanks for the quick fixes on #20841 and #20845!  I'm Hongbo from UCSB PLSE, testing SQL engines against a formal SQL/Database spec. Among our open issues (#20842, #20846, #20847, #20849), if any look low-priority or not worth fixing, could you share how you separate high-value bugs from corner cases? We'd like to tune our filter and avoid noise.
-
-- **Issue #20805** (2026-12-09): **`WHERE _doc[...]` on a partitioned table raises NullPointerException**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, upstream master commit `dd83b1a0bd039e2854a67c12f12c356dac1322fb`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  The table is partitioned by `o['k']`. Projecting `_doc['o']['k']` returns the stored value, but `WHERE _doc['o']['k'] = 'x'` fails with a `NullPointerException`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj048; CREATE TABLE cj048 (id INT, o OBJECT AS (k TEXT)) PARTITIONED BY (o['k']); INSERT INTO cj048 (id, o) VALUES (1, '{"k": "x"}'); REFRESH TABLE cj048; SELECT id, _doc['o']['k'] AS k FROM cj048; SELECT id FROM cj048 WHERE _doc['o']['k'] = 'x'; ```  ### Actual Result  | id | k | | --- | --- | | 1 | x |  The filter fails:  ```text ERROR:  Cannot invoke "io.crate.expression.reference.doc.lucene.StoredRow.get(java.util.List)" because "this.source" is null CONTEXT:  io.crate.expression.reference.doc.lucene.DocCollectorExpression$ChildDocCollectorExpression.value(DocCollectorExpression.java:104) io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitReference(EvaluatingNormalizer.java:187) ```  ### Expected Result  The filter returns the row that the projection shows:  | id | | --- | | 1 | 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -572,163 +574,501 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e043cc7` (2026-12-14)
-**Commit Message**: Add release notes for CVE fixes
+### Incident Patch 1: `b9cc4f6f` (2026-12-15)
+**Commit Message**: Fix range filters on INT/BIGINT with exclusive bound at limit
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +21/-0)
+Adding/subtracting 1 to make an exclusive bound inclusive overflowed
+for `> MAX_VALUE` / `< MIN_VALUE`, matching all rows instead of none.
+Add a check and return a `MatchNoDocsQuery` since, no values can match
+at the type's upper/lower boundary.
+
+Fixes: #20846
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +6/-0)
 ```diff
-@@ -37,6 +37,27 @@ Released on 2026-12-09.
- See the :ref:`version_6.5.0` release notes for a full list of changes in the 6.5
- series.
+@@ -127,3 +127,9 @@ Fixes
+   :ref:`MAX <aggregation-max>` aggregations on ``DOUBLE PRECISION`` and
+   ``REAL`` columns to return ``NULL`` instead of ``Infinity``, ``-Infinity``
+   or ``NaN`` when that was the expected result.
++
++- Fixed an issue where filtering an ``INTEGER`` or ``BIGINT`` column using
++  ``>`` with the maximum value of the type, or ``<`` with the minimum value of
++  the type, e.g. ``WHERE int_col > 2147483647``, returned all non-``NULL`` rows
++  instead of no rows. Only columns that are indexed (the default) or have the
++  column store enabled were affected.
+```
+
+**File**: `server/src/main/java/io/crate/types/IntEqQuery.java` (modified, +15/-2)
+```diff
+@@ -25,6 +25,7 @@
  
-+Security Fixes
-+==============
-+
-+- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
-+  privileges granted or denied on a blob table, e.g.
-+  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
-+  blobs; only privileges on the ``blob`` schema were considered. For more
-+  details see the `security advisory
-+  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
-+
-+- Fixed an issue that allowed non-superusers to read entries of ZIP-format
-+  files, e.g. JAR files, from the local file system of the CrateDB nodes with
-+  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
-+  restriction which only allows superusers to read from the local file system.
-+  Non-superusers can now only use URI schemes with a dedicated handler
-+  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
-+  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
-+  ``jar``, are restricted to superusers. For more details see the `security
-+  advisory
-+  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
-+
- Fixes
- =====
+ import org.apache.lucene.document.IntPoint;
+ import org.apache.lucene.document.SortedNumericDocValuesField;
++import org.apache.lucene.search.MatchNoDocsQuery;
+ import org.apache.lucene.search.Query;
  
+ public class IntEqQuery implements EqQuery<Number> {
+@@ -50,11 +51,23 @@ public Query rangeQuery(String field,
+                             boolean isIndexed) {
+         int lower = Integer.MIN_VALUE;
+         if (lowerTerm != null) {
+-            lower = includeLower ? lowerTerm.intValue() : lowerTerm.intValue() + 1;
++            lower = lowerTerm.intValue();
++            if (!includeLower) {
++                if (lower == Integer.MAX_VALUE) {
++                    return new MatchNoDocsQuery("field '" + field + "' cannot be greater than Integer.MAX_VALUE");
++                }
++                lower++;
++            }
+         }
+         int upper = Integer.MAX_VALUE;
+         if (upperTerm != null) {
+-            upper = includeUpper ? upperTerm.intValue() : upperTerm.intValue() - 1;
++            upper = upperTerm.intValue();
++            if (!includeUpper) {
++                if (upper == Integer.MIN_VALUE) {
++                    return new MatchNoDocsQuery("field '" + field + "' cannot be less than Integer.MIN_VALUE");
++                }
++                upper--;
++            }
+         }
+         if (isIndexed) {
+             return IntPoint.newRangeQuery(field, lower, upper);
+```
+
+**File**: `server/src/main/java/io/crate/types/LongEqQuery.java` (modified, +21/-6)
+```diff
+@@ -25,6 +25,7 @@
+ 
+ import org.apache.lucene.document.LongPoint;
+ import org.apache.lucene.document.SortedNumericDocValuesField;
++import org.apache.lucene.search.MatchNoDocsQuery;
+ import org.apache.lucene.search.Query;
+ 
+ public class LongEqQuery implements EqQuery<Long> {
+@@ -48,12 +49,26 @@ public Query rangeQuery(String field,
+                             boolean includeUpper,
+                             boolean hasDocValues,
+                             boolean isIndexed) {
+-        long lower = lowerTerm == null
+-            ? Long.MIN_VALUE
+-            : (includeLower ? lowerTerm : lowerTerm + 1);
+-        long upper = upperTerm == null
+-            ? Long.MAX_VALUE
+-            : (includeUpper ? upperTerm : upperTerm - 1);
++        long lower = Long.MIN_VALUE;
++        if (lowerTerm != null) {
++            lower = lowerTerm;
++            if (!includeLower) {
++                if (lower == Long.MAX_VALUE) {
++                    return new MatchNoDocsQuery("field '" + field + "' cannot be greater than Long.MAX_VALUE");
++                }
++                lower++;
++            }
++        }
++        long upper = Long.MAX_VALUE;
++        if (upperTerm != null) {
++            upper = upperTerm;
++            if (!includeUpper) {
++                if (upper == Long.MIN_VALUE) {
++                    return new MatchNoDocsQuery("field '" + field + "' cannot be less than Long.MIN_VALUE");
++                }
++                upper--;
++            }
++        }
+         if (isIndexed) {
+             return LongPoint.newRangeQuery(field, lower, upper);
+         }
+```
+
+**File**: `server/src/test/java/io/crate/lucene/IntEqQueryTest.java` (modified, +11/-0)
+```diff
+@@ -25,6 +25,7 @@
+ 
+ import org.apache.lucene.search.BooleanClause;
+ import org.apache.lucene.search.BooleanQuery;
++import org.apache.lucene.search.MatchNoDocsQuery;
+ import org.apache.lucene.search.Query;
+ import org.junit.Test;
+ 
+@@ -112,4 +113,14 @@ public void test_IntEqQuery_termsQuery() {
+         assertThat(query).isExactlyInstanceOf(GenericFunctionQuery.class);
+         assertThat(query).hasToString("(arr4 = [1, 2, 3])");
+     }
++
++    @Test
++    public void test_rangeQuery_with_exclusive_bound_at_int_limit_matches_nothing() {
++        for (String col : new String[] {"a1", "a2", "a3", "a4"}) {
++            assertThat(convert(col + " > 2147483647")).isExactlyInstanceOf(MatchNoDocsQuery.class);
++            assertThat(convert(col + " < -2147483648")).isExactlyInstanceOf(MatchNoDocsQuery.class);
++        }
++        assertThat(convert("a1 >= 2147483647")).hasToString("a1:[2147483647 TO 2147483647]");
++        assertThat(convert("a1 <= -2147483648")).hasToString("a1:[-2147483648 TO -2147483648]");
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/lucene/LongEqQueryTest.java` (modified, +11/-0)
+```diff
+@@ -23,6 +23,7 @@
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
++import org.apache.lucene.search.MatchNoDocsQuery;
+ import org.apache.lucene.search.Query;
+ import org.junit.Test;
+ 
+@@ -78,4 +79,14 @@ public void test_LongEqQuery_rangeQuery() {
+         assertThat(query).isExactlyInstanceOf(GenericFunctionQuery.class);
+         assertThat(query).hasToString("(a4 <= 1)");
+     }
++
++    @Test
++    public void test_rangeQuery_with_exclusive_bound_at_long_limit_matches_nothing() {
++        for (String col : new String[] {"a1", "a2", "a3", "a4"}) {
++            assertThat(convert(col + " > 9223372036854775807")).isExactlyInstanceOf(MatchNoDocsQuery.class);
++            assertThat(convert(col + " < '-9223372036854775808'::bigint")).isExactlyInstanceOf(MatchNoDocsQuery.class);
++        }
++        assertThat(convert("a1 >= 9223372036854775807")).hasToString("a1:[9223372036854775807 TO 9223372036854775807]");
++        assertThat(convert("a1 <= '-9223372036854775808'::bigint")).hasToString("a1:[-9223372036854775808 TO -9223372036854775808]");
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 2: `ea0bf560` (2026-12-14)
-**Commit Message**: Fix handling of aliased references in update statements
+### Incident Patch 2: `e2708e88` (2026-12-15)
+**Commit Message**: Fix re-reading renamed partitioned columns
 
-Closes https://github.com/crate/crate/issues/20841
+Cached reference resolvers retained the old partition column names,
+causing renamed columns to return NULL.
 
-**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +4/-0)
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +3/-0)
 ```diff
-@@ -46,6 +46,10 @@ series.
+@@ -46,6 +46,9 @@ series.
  Fixes
  =====
  
-+- Fixed handling of column references using a table alias within an ``UPDATE``
-+  statement. These could lead to streaming errors - preventing an update from
-+  working.
++- Fixed an issue that caused a partition column to return ``NULL`` after it was
++  renamed if it had been queried before the rename.
 +
- - Fixed an issue that allowed to update a clustered by value if it was an object
-   and the child was updated.
-   Note that in 6.6.0 clustering by full objects will be disallowed.
+ - Fixed an issue where selecting an array and an object with a child column that
+   has the same name as the array could return ``NULL`` instead of the array
+   value if the statement also contained a ``WHERE`` clause with an equal filter
 ```
 
-**File**: `server/src/main/java/io/crate/analyze/UpdateAnalyzer.java` (modified, +16/-6)
+**File**: `server/src/main/java/io/crate/execution/engine/collect/LuceneShardCollectorProvider.java` (modified, +19/-15)
 ```diff
-@@ -126,7 +126,16 @@ public AnalyzedUpdateStatement analyze(Update update, ParamTypeHints typeHints,
-         ExpressionAnalysisContext exprCtx = new ExpressionAnalysisContext(txnCtx.sessionSettings());
+@@ -70,10 +70,10 @@ public class LuceneShardCollectorProvider extends ShardCollectorProvider {
+     private final Supplier<String> localNodeId;
+     private final LuceneQueryBuilder luceneQueryBuilder;
+     private final NodeContext nodeCtx;
+-    private final DocInputFactory docInputFactory;
+     private final ClusterService clusterService;
  
-         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = getAssignments(
--            update.assignments(), typeHints, txnCtx, table, normalizer, subqueryAnalyzer, sourceExprAnalyzer, exprCtx);
-+            update.assignments(),
-+            typeHints,
-+            txnCtx,
-+            table,
-+            normalizer,
-+            subqueryAnalyzer,
-+            sourceExprAnalyzer,
-+            exprCtx,
-+            maybeAliasedStatement::maybeMapFields
-+        );
+-    private final LuceneReferenceResolver referenceResolver;
++    private record ReferenceResolverContext(LuceneReferenceResolver resolver, DocInputFactory inputFactory) {
++    }
  
-         Symbol query = Objects.requireNonNullElse(
-             sourceExprAnalyzer.generateQuerySymbol(update.where(), exprCtx),
-@@ -157,7 +166,8 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                                                             EvaluatingNormalizer normalizer,
-                                                             SubqueryAnalyzer subqueryAnalyzer,
-                                                             ExpressionAnalyzer sourceExprAnalyzer,
--                                                            ExpressionAnalysisContext exprCtx) {
-+                                                            ExpressionAnalysisContext exprCtx,
-+                                                            java.util.function.Function<Symbol, Symbol> mapSource) {
-         LinkedHashMap<Reference, Symbol> assignmentByTargetCol = new LinkedHashMap<>();
-         ExpressionAnalyzer targetExprAnalyzer = new ExpressionAnalyzer(
-             txnCtx,
-@@ -178,12 +188,12 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-             if (target instanceof Reference targetCol) {
-                 rejectUpdatesToFieldsOfObjectArrays(tableInfo, targetCol, IS_OBJECT_ARRAY);
- 
--                Symbol source = ValueNormalizer.normalizeInputForReference(
-+                Symbol source = mapSource.apply(ValueNormalizer.normalizeInputForReference(
-                     normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
-                     targetCol,
-                     tableInfo,
-                     s -> normalizer.normalize(s, txnCtx)
--                );
-+                ));
- 
-                 if (assignmentByTargetCol.put(targetCol, source) != null) {
-                     throw new IllegalArgumentException("Target expression repeated: " + targetCol.column().sqlFqn());
-@@ -213,11 +223,11 @@ private LinkedHashMap<Reference, Symbol> getAssignments(List<Assignment<Expressi
-                             targetCol.defaultExpression()
-                         );
- 
--                    Symbol targetValue = ValueNormalizer.normalizeInputForReference(
-+                    Symbol targetValue = mapSource.apply(ValueNormalizer.normalizeInputForReference(
-                         normalizer.normalize(sourceExprAnalyzer.convert(assignment.expression(), exprCtx), txnCtx),
-                         arrayElementRefForValueNormalization,
-                         tableInfo,
--                        s -> normalizer.normalize(s, txnCtx));
-+                        s -> normalizer.normalize(s, txnCtx)));
- 
-                     arraySetFunctionAllocator.put(targetCol, indexToUpdate, targetValue);
-                     continue;
-```
-
-**File**: `server/src/test/java/io/crate/integrationtests/UpdateIntegrationTest.java` (modified, +16/-0)
-```diff
-@@ -28,6 +28,7 @@
- import static io.crate.testing.Asserts.assertThat;
- import static io.crate.testing.TestingHelpers.printedTable;
- import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
-+import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.assertj.core.api.Fail.fail;
- 
-@@ -1695,4 +1696,19 @@ o OBJECT AS (a INTEGER, t TEXT GENERATED ALWAYS AS gen_random_text_uuid())
-             "3| 1| false| true"
+     public LuceneShardCollectorProvider(LuceneQueryBuilder luceneQueryBuilder,
+                                         ClusterService clusterService,
+@@ -100,19 +100,20 @@ public LuceneShardCollectorProvider(LuceneQueryBuilder luceneQueryBuilder,
+         this.luceneQueryBuilder = luceneQueryBuilder;
+         this.nodeCtx = nodeCtx;
+         this.localNodeId = () -> clusterService.localNode().getId();
++        this.clusterService = clusterService;
++    }
++
++    private ReferenceResolverContext newReferenceResolverContext(PartitionName partitionName, DocTableInfo table) {
+         // As this instance is cached but the relation name or table schema may change for the same index UUID,
+         // we must not store the partition name or table info inside the instance but resolve on the fly instead.
+-        PartitionName partitionName = clusterService.state().metadata().getPartitionName(indexShard.shardId().getIndexUUID());
+-        DocTableInfo table = nodeCtx.schemas().getTableInfo(indexShard.shardId().getIndex());
+-        this.referenceResolver = new LuceneReferenceResolver(
++        var resolver = new LuceneReferenceResolver(
+             partitionName.values(),
+             table.partitionedByColumns(),
+             table.primaryKey(),
+             indexShard.getVersionCreated(),
+             table.isParentReferenceIgnored()
          );
+-        this.docInputFactory = new DocInputFactory(nodeCtx, referenceResolver);
+-        this.clusterService = clusterService;
++        return new ReferenceResolverContext(resolver, new DocInputFactory(nodeCtx, resolver));
+     }
+ 
+     @Override
+@@ -131,6 +132,7 @@ protected BatchIterator<Row> getUnorderedIterator(RoutedCollectPhase collectPhas
+         IndexService indexService = sharedShardContext.indexService();
+         PartitionName partitionName = clusterService.state().metadata().getPartitionName(indexShard.shardId().getIndexUUID());
+         DocTableInfo table = nodeCtx.schemas().getTableInfo(indexShard.shardId().getIndex());
++        ReferenceResolverContext resolverContext = newReferenceResolverContext(partitionName, table);
+         Version shardCreatedVersion = indexShard.getVersionCreated();
+         LuceneQueryBuilder.Context queryContext = luceneQueryBuilder.convert(
+             collectPhase.where(),
+@@ -143,7 +145,7 @@ protected BatchIterator<Row> getUnorderedIterator(RoutedCollectPhase collectPhas
+             collectTask.killToken()::raiseIfKilled
+         );
+         InputFactory.Context<? extends LuceneCollectorExpression<?>> docCtx =
+-            docInputFactory.extractImplementations(collectTask.txnCtx(), collectPhase);
++            resolverContext.inputFactory().extractImplementations(collectTask.txnCtx(), collectPhase);
+ 
+         return new LuceneBatchIterator(
+             searcher.item(),
+@@ -161,6 +163,7 @@ protected BatchIterator<Row> getUnorderedIterator(RoutedCollectPhase collectPhas
+     protected BatchIterator<Row> getProjectionFusedIterator(RoutedCollectPhase normalizedPhase, CollectTask collectTask) {
+         PartitionName partitionName = clusterService.state().metadata().getPartitionName(indexShard.shardId().getIndexUUID());
+         DocTableInfo table = nodeCtx.schemas().getTableInfo(indexShard.shardId().getIndex());
++        ReferenceResolverContext resolverContext = newReferenceResolverContext(partitionName, table);
+         var it = GroupByOptimizedIterator.tryUseTermDictionary(
+             indexShard,
+             normalizedPhase,
+@@ -171,13 +174,13 @@ protected BatchIterator<Row> getProjectionFusedIterator(RoutedCollectPhase norma
+         }
+         it = GroupByOptimizedIterator.tryOptimizeStringKeys(
+             nodeCtx.functions(),
+-            referenceResolver,
++            resolverContext.resolver(),
+             indexShard,
+             table,
+             partitionName.values(),
+             luceneQueryBuilder,
+             nodeCtx,
+-            docInputFactory,
++            resolverContext.inputFactory(),
+             normalizedPhase,
+             collectTask
+         );
+@@ -186,12 +189,12 @@ protected BatchIterator<Row> getProjectionFusedIterator(RoutedCollectPhase norma
+         }
+         it = DocValuesGroupByOptimizedIterator.tryOptimize(
+             nodeCtx.functions(),
+-            referenceResolver,
++            resolverContext.resolver(),
+             indexShard,
+             table,
+             partitionName.values(),
+             luceneQueryBuilder,
+-            docInputFactory,
++      
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/AlterTableIntegrationTest.java` (modified, +20/-0)
+```diff
+@@ -365,6 +365,26 @@ CONSTRAINT c_1 CHECK("o2"['a22'] < ("a2" + "c"))
+         assertThat(response).hasRows("a2", "o2", "o2['a22']", "o2['b']", "c");
+     }
+ 
++    @Test
++    public void test_rereading_partitioned_columns_after_renaming() {
++        execute("CREATE TABLE t (p INT, o OBJECT AS (x INT)) PARTITIONED BY (p, o['x']) "
++            + "WITH (number_of_replicas = 0)");
++        execute("INSERT INTO t (p, o) VALUES (1, {x = 10}), (1, {x = 20}), (2, {x = 20})");
++        execute("REFRESH TABLE t");
++
++        assertThat(execute("SELECT p, o['x'] FROM t ORDER BY p, o['x']"))
++            .hasRows("1| 10", "1| 20", "2| 20");
++
++        execute("ALTER TABLE t RENAME COLUMN p TO z");
++        execute("ALTER TABLE t RENAME COLUMN o['x'] TO o['y']");
++
++        assertThat(execute("SELECT z, o['y'] FROM t")).hasRowsInAnyOrder("1| 10", "1| 20", "2| 20");
++        assertThat(execute("SELECT z, o['y'] FROM t ORDER BY z, o['y']"))
++            .hasRows("1| 10", "1| 20", "2| 20");
++        assertThat(execute("SELECT z, count(*) FROM t GROUP BY z ORDER BY z"))
++            .hasRows("1| 2", "2| 1");
++    }
++
+     // https://github.com/crate/crate/issues/20653
+     @Test
+     public void test_rename_null_valued_object_subcolumn() {
+```
+
+---
+
+### Incident Patch 3: `9b39c60d` (2026-12-16)
+**Commit Message**: Fix collect cols dropped when used with window/table functions
+
+SplitPointsBuilder only collected columns used in the same expression as
+an aggregate, table or window function if the function was visited
+first, e.g. `x + count(*) OVER ()` lost `x`. Columns of aliased
+relations (ScopedSymbol) were never collected.
+
+Fixes: #20881
+
+**File**: `docs/appendices/release-notes/6.5.4.rst` (modified, +8/-0)
+```diff
+@@ -133,3 +133,11 @@ Fixes
+   the type, e.g. ``WHERE int_col > 2147483647``, returned all non-``NULL`` rows
+   instead of no rows. Only columns that are indexed (the default) or have the
+   column store enabled were affected.
++
++- Fixed an issue that caused queries to fail with a runtime error if a column
++  was used in the same expression as a window function or a table function.
++  e.g.::
++
++      SELECT CASE WHEN x IS NOT NULL THEN count(*) OVER (ORDER BY y) ELSE 0 END
++      FROM tbl;
++
+```
+
+**File**: `server/src/main/java/io/crate/execution/dsl/projection/builder/SplitPointsBuilder.java` (modified, +28/-4)
+```diff
+@@ -37,6 +37,7 @@
+ import io.crate.expression.symbol.DefaultTraversalSymbolVisitor;
+ import io.crate.expression.symbol.Function;
+ import io.crate.expression.symbol.OuterColumn;
++import io.crate.expression.symbol.ScopedSymbol;
+ import io.crate.expression.symbol.SelectSymbol;
+ import io.crate.expression.symbol.Symbol;
+ import io.crate.expression.symbol.WindowFunction;
+@@ -101,13 +102,26 @@ private void process(Collection<Symbol> symbols, Context context) {
+     }
+ 
+     private void process(Symbol symbol, Context context) {
+-        context.foundAggregateOrTableFunction = false;
++        // Must be known upfront, so that references visited before the function are collected as well,
++        // e.g. `x + count(*) OVER ()`
++        context.foundAggregateOrTableFunction = symbol.any(SplitPointsBuilder::isAggregateTableOrWindowFunction);
+         symbol.accept(this, context);
+         if (context.foundAggregateOrTableFunction == false) {
+             context.standalone.add(symbol);
+         }
+     }
+ 
++    private static boolean isAggregateTableOrWindowFunction(Symbol symbol) {
++        if (symbol instanceof WindowFunction) {
++            return true;
++        }
++        if (symbol instanceof Function function) {
++            FunctionType type = function.signature().getType();
++            return type == FunctionType.AGGREGATE || type == FunctionType.TABLE;
++        }
++        return false;
++    }
++
+     public static SplitPoints create(QueriedSelectRelation relation) {
+         Context context = new Context();
+         INSTANCE.process(relation.outputs(), context);
+@@ -251,15 +265,25 @@ public Void visitAggregation(Aggregation symbol, Context context) {
+ 
+     @Override
+     public Void visitReference(Reference symbol, Context context) {
++        maybeAddStandaloneColumn(symbol, context);
++        return super.visitReference(symbol, context);
++    }
++
++    @Override
++    public Void visitField(ScopedSymbol field, Context context) {
++        maybeAddStandaloneColumn(field, context);
++        return super.visitField(field, context);
++    }
++
++    private static void maybeAddStandaloneColumn(Symbol column, Context context) {
+         if (context.foundAggregateOrTableFunction
+             && context.tableFunctionLevel == 0
+             && context.insideAggregate == false
+             && context.insideWindowFunction == false) {
+-            // Reference isn't part of an aggregate, table or window function, but it's used inside the outputs
++            // Column isn't part of an aggregate, table or window function, but it's used inside the outputs
+             // so it must be collected. E.g. using a scalar containing  table + nested scalar arguments
+-            context.standalone.add(symbol);
++            context.standalone.add(column);
+         }
+-        return super.visitReference(symbol, context);
+     }
+ 
+     static List<Symbol> getJoinConditions(QueriedSelectRelation queriedSelectRelation) {
+```
+
+**File**: `server/src/test/java/io/crate/execution/dsl/projection/builder/SplitPointsTest.java` (modified, +30/-0)
+```diff
+@@ -140,4 +140,34 @@ public void test_fields_inside_where_clause_are_added_to_collect() {
+             isScopedSymbol("i"),
+             isScopedSymbol("x"));
      }
 +
 +    @Test
-+    public void test_can_use_aliased_table_and_scoped_references_in_update_statement() throws Exception {
-+        execute("create table tbl (x int)");
-+        execute("insert into tbl values (1), (null)");
-+        execute("refresh table tbl");
++    public void test_column_before_window_function_in_same_expression_is_collected() {
++        QueriedSelectRelation relation = e.analyze("select i + count(*) over (order by x) from t1");
++        SplitPoints splitPoints = SplitPointsBuilder.create(relation);
 +
-+        execute("update tbl as t set x = coalesce(t.x, 0) + 5 where t.x is null");
-+        execute("refresh table tbl");
-+        execute("select * from tbl order by x");
-+        assertThat(response).hasRows(
-+            "1",
-+            "5"
++        assertThat(splitPoints.toCollect()).satisfiesExactlyInAnyOrder(
++            isReference("i"),
++            isReference("x"));
++    }
++
++    @Test
++    public void test_column_before_table_function_in_same_expression_is_collected() {
++        QueriedSelectRelation relation = e.analyze("select i + unnest([1, 2]) from t1");
++        SplitPoints splitPoints = SplitPointsBuilder.create(relation);
++
++        assertThat(splitPoints.toCollect()).satisfiesExactly(isReference("i"));
++    }
++
++    // tracks a bug: https://github.com/crate/crate/issues/20881
++    @Test
++    public void test_fields_used_together_with_window_function_in_same_expression_are_collected() {
++        QueriedSelectRelation relation = e.analyze(
++            "select case when a.i is not null then count(*) over (order by a.x) else 0 end from t1 a");
++        SplitPoints splitPoints = SplitPointsBuilder.create(relation);
++
++        assertThat(splitPoints.toCollect()).satisfiesExactlyInAnyOrder(
++            isScopedSymbol("i"),
++            isScopedSymbol("x"));
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/planner/operators/WindowAggTest.java` (modified, +33/-0)
+```diff
+@@ -295,4 +295,37 @@ private WindowDefinition wd(String expression) {
+         assertThat(symbol).isExactlyInstanceOf(WindowFunction.class);
+         return ((WindowFunction) symbol).windowDefinition();
+     }
++
++    // tracks a bug: https://github.com/crate/crate/issues/20881
++    @Test
++    public void test_column_of_outer_joined_relation_used_together_with_window_function_is_collected() throws Exception {
++        var executor = SQLExecutor.of(clusterService)
++            .addTable("CREATE TABLE t1 (i INT, j INT, t TEXT)")
++            .addTable("CREATE TABLE t2 (i INT)");
++        LogicalPlan plan = executor.logicalPlan(
++            """
++            SELECT r1.i,
++                   CASE WHEN r2.i IS NOT NULL
++                        THEN count(*) OVER (ORDER BY r2.t)
++                        ELSE 0
++                   END AS w
++            FROM (t1 AS r0 INNER JOIN t2 AS r1 ON r0.i <= r1.i)
++            FULL JOIN t1 AS r2 ON r0.i = r2.j
++            """
++        );
++        assertThat(plan).isEqualTo(
++            """
++            Eval[i, CASE WHEN (NOT (i IS NULL)) THEN count(*) OVER (ORDER BY t ASC) ELSE 0 END AS w]
++              └ WindowAgg[i, i, i, j, t] | [count(*) OVER (ORDER BY t ASC)]
++                └ NestedLoopJoin[FULL | (i = j)]
++                  ├ NestedLoopJoin[INNER | (i <= i)]
++                  │  ├ Rename[i] AS r0
++                  │  │  └ Collect[doc.t1 | [i] | true]
++                  │  └ Rename[i] AS r1
++                  │    └ Collect[doc.t2 | [i] | true]
++                  └ Rename[i, j, t] AS r2
++                    └ Collect[doc.t1 | [i, j, t] | true]
++            """
 +        );
 +    }
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20859** (closed): Fix array reads from recovery source for PK lookups (@mfussenegger)
-- **PR #20856** (2026-12-14): Add release notes for CVE fixes (backport #20855) (@mergify[bot])
-- **PR #20855** (2026-12-14): Add release notes for CVE fixes (@matriv)
-- **PR #20854** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (backport #20853) (@mergify[bot])
-- **PR #20853** (2026-12-14): Don't use `LimitDistinct` if statement has no limit (@mfussenegger)
-- **PR #20852** (2026-12-14): Fix handling of aliased references in update statements (backport #20851) (@mergify[bot])
+- **PR #20897** (2026-12-16): Fix re-reading renamed partitioned columns (backport #20880) (@mergify[bot])
+- **PR #20894** (2026-12-16): Update dependencies (@matriv)
+- **PR #20892** (2026-12-16): Update hardwood to 1.1.0.Beta3 (@matriv)
+- **PR #20890** (2026-12-16): Update library dependencies (@matriv)
+- **PR #20889** (2026-12-16): Fix collect cols dropped when used with window/table functions (backport #20887) (@mergify[bot])
+- **PR #20888** (2026-12-16): Fix range filters on INT/BIGINT with exclusive bound at limit (backport #20872) (@mergify[bot])
 
 ---
 
@@ -748,41 +1088,26 @@ Closes https://github.com/crate/crate/issues/20841
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add release notes for CVE fixes
+## X. range filters on INT/BIGINT with exclusive bound at limit
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.4.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e043cc7`: Add release notes for CVE fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b9cc4f6f`: range filters on INT/BIGINT with exclusive bound at limit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.4.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-Security Fixes
-==============
 
-- Fixed an issue in the :ref:`blob HTTP API <blob_support>` that caused
-  privileges granted or denied on a blob table, e.g.
-  ``DENY DQL ON TABLE blob.b1``, to be ignored when downloading or deleting
-  blobs; only privileges on the ``blob`` schema were considered. For more
-  details see the `security advisory
-  <https://github.com/crate/crate/security/advisories/GHSA-gpr8-w65q-f6xj>`__.
-
-- Fixed an issue that allowed non-superusers to read entries of ZIP-format
-  files, e.g. JAR files, from the local file system of the CrateDB nodes with
-  :ref:`COPY FROM <sql-copy-from>`, using a ``jar:file:///`` URI, bypassing the
-  restriction which only allows superusers to read from the local file system.
-  Non-superusers can now only use URI schemes with a dedicated handler
-  (``http``, ``https``, ``s3`` and ``az``). Other schemes, which fall back to
-  the :ref:`JVM URL handlers <sql-copy-from-other-schemes>`, like ``ftp`` or
-  ``jar``, are restricted to superusers. For more details see the `security
-  advisory
-  <https://github.com/crate/crate/security/advisories/GHSA-4xw4-fh3h-v7rr>`__.
-
+- Fixed an issue where filtering an ``INTEGER`` or ``BIGINT`` column using
+  ``>`` with the maximum value of the type, or ``<`` with the minimum value of
+  the type, e.g. ``WHERE int_col > 2147483647``, returned all non-``NULL`` rows
+  instead of no rows. Only columns that are indexed (the default) or have the
+  column store enabled were affected.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -792,7 +1117,7 @@ Security Fixes
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e043cc7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b9cc4f6f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

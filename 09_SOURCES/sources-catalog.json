@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "ff83b830",
+    "sourceVersion": "e2708e88",
     "license": "Apache-2.0",
-    "contentHash": "e86154a9fe1e4d5f8185b37cb8ac1578e07c441ace1a04b490c7f8f491115fd7",
-    "lastHarvestedAt": "2026-12-15T23:23:58.991Z",
+    "contentHash": "8f7ec35d4f3f4e58513bc062c84226c4c2731a496bac655a9d594c326f10cbe8",
+    "lastHarvestedAt": "2026-12-17T04:33:32.431Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "affa11e4",
+    "sourceVersion": "8256de36",
     "license": "MIT",
-    "contentHash": "9aa9d34991f4ec6c8420a321dceed07c11abb6a0c431779fab00dc770658555b",
-    "lastHarvestedAt": "2026-12-13T22:46:15.026Z",
+    "contentHash": "6a255f48de84e517a046dfef0f1b69a8a1be174d1684570f051418007f3f0a4d",
+    "lastHarvestedAt": "2026-12-17T04:33:24.850Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
@@ -6233,10 +6233,10 @@
     "repository": "yvgude/lean-ctx",
     "platform": "github",
     "sourceUrl": "https://github.com/yvgude/lean-ctx",
-    "sourceVersion": "74f0abce",
+    "sourceVersion": "0ec3c713",
     "license": "Apache-2.0",
-    "contentHash": "7beec0bdcba889b37fe4953fc702162bf9f93ba7feacaf73fd1dbaa88266ed62",
-    "lastHarvestedAt": "2026-12-15T15:07:01.194Z",
+    "contentHash": "0f243d64e5e878aaa8514683db4ff0edf587b96b7842e1ae3864c2a10568ecf6",
+    "lastHarvestedAt": "2026-12-17T04:33:18.919Z",
     "learningId": "learn-github-yvgude-lean-ctx"
   },
   "gkd-kit-gkd": {
@@ -12295,8 +12295,8 @@
     "sourceUrl": "https://huggingface.co/mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
     "sourceVersion": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf",
     "license": "Open-Source",
-    "contentHash": "3b6ce28df6151e66d75979de5c6bf2aa0121611da80237e374cd3113a5d5b22d",
-    "lastHarvestedAt": "2026-12-09T00:28:02.816Z",
+    "contentHash": "ac3aa5c01e24da08cbab6f3455ea7e743112e94978a93ef7a6661527f8770e59",
+    "lastHarvestedAt": "2026-12-17T04:33:17.222Z",
     "learningId": "learn-huggingface-mradermacher-gemma-4-31b-it-ara-heretic-gguf"
   },
   "yyjeqhc-webcodex": {

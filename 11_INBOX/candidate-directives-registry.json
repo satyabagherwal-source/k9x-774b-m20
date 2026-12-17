@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T04:19:05.725Z",
+  "last_updated": "2026-12-17T04:33:39.774Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,14 +3678,14 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-52T8",
+      "id": "CD-DSX0",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
       "source_repo": "yvgude-lean-ctx-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-52T8-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-DSX0-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-15",
+      "date_staged": "2026-12-17",
       "domain_letter": "D"
     },
     {
@@ -159035,6 +159035,66 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-194758-docs-fix-typos-in-readme.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-DEUJ",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "source_type": "automated_harvester_candidate",
+      "source_repo": "yvgude/lean-ctx",
+      "source_commit": "0ec3c713",
+      "date_staged": "2026-12-17",
+      "status": "STAGED_FOR_VERIFICATION",
+      "reason": "Missing mandatory **NEGATIVE CONSTRAINT** anti-pattern",
+      "learning_id": "learn-github-yvgude-lean-ctx",
+      "candidateDomain": "D",
+      "candidateDomainName": "Research & Knowledge Intelligence",
+      "secondaryDomains": [
+        "K"
+      ],
+      "classificationConfidence": 0.1,
+      "intendedFolder": "05_KNOWLEDGE",
+      "intendedPath": "05_KNOWLEDGE/engineering-patterns.md",
+      "isUntrusted": false
+    },
+    {
+      "id": "CD-DUWU",
+      "directive_title": "context lookups throwing when a custom resolver passes extra arguments",
+      "source_repo": "react-metro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DUWU-context-lookups-throwing-when-a-custom-resolver-passes-extra-arguments.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-DPI0",
+      "directive_title": "range filters on INT/BIGINT with exclusive bound at limit",
+      "source_repo": "crate/crate",
+      "source_commit": "e2708e88",
+      "staged_file": "11_INBOX/candidate-directives/CD-DPI0-range-filters-on-int-bigint-with-exclusive-bound-at-limit.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-2CBC75",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "yvgude-lean-ctx",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2CBC75-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-1344CD",
+      "directive_title": "context lookups throwing when a custom resolver passes extra arguments",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "react-metro",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1344CD-context-lookups-throwing-when-a-custom-r.md",
       "staged_date": "2026-12-17"
     }
   ]

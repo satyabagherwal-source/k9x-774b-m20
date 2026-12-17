@@ -4,22 +4,22 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "affa11e4",
+  "source_version": "8256de36",
   "license": "MIT",
-  "timestamp": "2026-12-13T22:46:15.361Z",
+  "timestamp": "2026-12-17T04:33:25.194Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `affa11e4`).  
-> **License**: MIT | **Timestamp**: `2026-12-13T22:46:15.361Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `8256de36`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T04:33:25.194Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/metro` (Commit: `affa11e4`)
+- **Target Repository**: `react/metro` (Commit: `8256de36`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-13T22:46:13.652Z  
+> **Harvest Timestamp**: 2026-12-17T04:33:23.257Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5666 stars
+- **Stars / Engagement**: 5664 stars
 
 ---
 
@@ -1535,601 +1535,530 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `affa11e4` (2026-12-13)
-**Commit Message**: Add Flow pragma to files that use Flow syntax (#2414)
+### Incident Patch 1: `ab35da42` (2026-12-14)
+**Commit Message**: Fix context lookups throwing when a custom resolver passes extra arguments (#2398)
 
-An alternative to #2413. With flow-parser's upcoming `flow: 'require-pragma'` option, Flow syntax in a file without `@flow` is a parse error, and 18 Metro files have type annotations but no pragma. Rather than strip the types, this adds `@flow` to all 18 and fixes what Flow then reports, so the annotations are checked instead of silently ignored.
+With `resolver.unstable_incrementalResolution` off, a custom resolver's context gets the module resolver's own `fileSystemLookup`, `getPackageForModule`, `getPackage` and `resolveAsset`, which take what the resolution observed as their last argument. A resolver that calls `fileSystemLookup` or `getPackageForModule` with extra arguments, such as through `paths.map(context.fileSystemLookup)`, has `map`'s index taken as that record, and resolution throws `Cannot read properties of undefined (reading 'add')`.
 
-Mostly that's missing annotations and typed helpers for test fakes, with a commented `$FlowFixMe` where a test deliberately passes a partial object. Checking the files turned up a few real things:
+This wraps all four unconditionally, so they take only the arguments `metro-resolver` passes, as they already did with the flag on. With the flag off, each module resolver creates its wrappers once, so a resolution allocates nothing extra.
 
- - Several integration tests passed `reporter` to `runServer`, which isn't one of its options and was ignored. This removes it.
- - `RunBuildOptions['output']` assumes a plain bundle, so the RAM bundle output in `rambundle-test.js` doesn't fit it. That one is suppressed.
- - The Jest libdef was missing `advanceTimersByTimeAsync` and `advanceTimersToNextTimerAsync`. Adding them removes existing suppressions in `DeltaCalculator-test.js` and `Watcher-test.js`.
+Changelog:
+```
+ - **[Fix]**: Fix `context.fileSystemLookup` and `context.getPackageForModule` throwing in a custom resolver that calls them with extra arguments, such as through `Array.prototype.map`
+```
 
-Runtime code is unchanged.
+Test plan:
+New resolver test, with the flag off and on: a custom resolver looks paths up through `map`. Fails with the flag off without this change.
+
+Benchmar
+
+**File**: `packages/metro/src/DeltaBundler/__tests__/resolver-test.js` (modified, +35/-0)
+```diff
+@@ -3518,6 +3518,41 @@ function dep(name: string): TransformResultDependency {
+           resolver.resolve(p('/root/index.js'), dep('./a'));
+           expect(read).toEqual(['included', 'excluded']);
+         });
++
++        test.each([[false], [true]])(
++          'can look paths up through `map` (incremental: %p)',
++          async unstable_incrementalResolution => {
++            setMockFileSystem(files);
++            const found: Array<unknown> = [];
++            resolver = await createResolver(
++              {
++                resolver: {
++                  blockList: [/excluded/],
++                  unstable_incrementalResolution,
++                  resolveRequest: (context, moduleName, platform) => {
++                    const paths = ['included', 'excluded'].map(name =>
++                      p(`/root/${name}/package.json`),
++                    );
++                    found.push(
++                      ...paths.map(context.fileSystemLookup).map(r => r.exists),
++                      ...paths
++                        .map(context.getPackageForModule)
++                        .map(pkg => pkg?.packageRelativePath),
++                    );
++                    return context.resolveRequest(
++                      context,
++                      moduleName,
++                      platform,
++                    );
++                  },
++                },
++              },
++              'ios',
++            );
++            resolver.resolve(p('/root/index.js'), dep('./a'));
++            expect(found).toEqual([true, false, 'package.json', undefined]);
++          },
++        );
+       });
+ 
+       describe('Haste names', () => {
+```
+
+**File**: `packages/metro/src/node-haste/DependencyGraph/ModuleResolution.js` (modified, +28/-5)
+```diff
+@@ -105,11 +105,31 @@ export class ModuleResolver {
+   // An empty module, the result of resolving `emptyModulePath` from the project root.
+   _cachedEmptyModule: ?BundlerResolution;
+   _isResolvingEmptyModule: boolean = false;
++  // The capabilities of a resolution that records nothing, created once.
++  _unobserved: Readonly<{
++    fileSystemLookup: FileSystemLookup,
++    getPackage: (packageJsonPath: string) => ?PackageJson,
++    getPackageForModule: (absolutePath: string) => ?PackageForModule,
++    resolveAsset: ResolveAsset,
++  }>;
+ 
+   constructor(options: Options) {
+     this._options = options;
+-    const {projectRoot} = this._options;
++    const {
++      fileSystemLookup,
++      getPackage,
++      getPackageForModule,
++      projectRoot,
++      resolveAsset,
++    } = this._options;
+     this._projectRootFakeModulePath = path.join(projectRoot, '_');
++    this._unobserved = {
++      fileSystemLookup: filePath => fileSystemLookup(filePath),
++      getPackage: packageJsonPath => getPackage(packageJsonPath),
++      getPackageForModule: absolutePath => getPackageForModule(absolutePath),
++      resolveAsset: (dirPath, assetName, extension) =>
++        resolveAsset(dirPath, assetName, extension),
++    };
+   }
+ 
+   _getEmptyModule(): BundlerResolution {
+@@ -278,17 +298,20 @@ export class ModuleResolver {
+         dev: resolverOptions.dev,
+         disableHierarchicalLookup,
+         extraNodeModules,
++        // Capabilities are wrapped, so that more arguments from a custom
++        // resolver (e.g. through `Array.prototype.map`) aren't taken for
++        // observations.
+         fileSystemLookup:
+           observations == null
+-            ? fileSystemLookup
++            ? this._unobserved.fileSystemLookup
+             : filePath => fileSystemLookup(filePath, observations),
+         getPackage:
+           observations == null
+-            ? getPackage
++            ? this._unobserved.getPackage
+             : packageJsonPath => getPackage(packageJsonPath, observations),
+         getPackageForModule:
+           observations == null
+-            ? getPackageForModule
++            ? this._unobserved.getPackageForModule
+             : absolutePath => getPackageForModule(absolutePath, observations),
+         isESMImport: dependency.data.isESMImport,
+         mainFields,
+@@ -297,7 +320,7 @@ export class ModuleResolver {
+         preferNativePlatform,
+         resolveAsset:
+           observations == null
+-            ? resolveAsset
++            ? this._unobserved.resolveAsset
+             : (dirPath, assetName, extension) =>
+                 resolveAsset(dirPath, assetName, extension, observations),
+         // Recorded by name, found or not: lookups fall back across platforms
+```
+
+---
+
+### Incident Patch 2: `8256de36` (2026-12-16)
+**Commit Message**: Declare V8's `Error` stack trace API in the Node.js libdef
+
+Summary:
+`Error.captureStackTrace`, `Error.stackTraceLimit` and `Error.prepareStackTrace` are V8 APIs that Node.js exposes. TypeScript code gets them from `types/node` (`globals.d.ts`), not from the standard library. Flow is removing them from its builtin libraries so that `ErrorConstructor` matches TypeScript's, so the Node.js environment libdef (and Metro's identical copy) declares them, with the signatures Flow used until now.
+
+Changelog: [Internal]
+
+Differential Revision: D139208173
+
+Pull Request resolved: https://github.com/react/metro/pull/2457
+
+**File**: `flow-typed/environment/node.js` (modified, +9/-0)
+```diff
+@@ -5731,6 +5731,15 @@ declare class Process extends events$EventEmitter {
+ }
+ declare var process: Process;
+ 
++interface ErrorConstructor {
++  captureStackTrace(
++    target: interface {[key: any]: any},
++    constructor?: any,
++  ): void;
++  stackTraceLimit: number;
++  prepareStackTrace: (err: Error, stack: CallSite[]) => unknown;
++}
++
+ declare var __filename: string;
+ declare var __dirname: string;
+ 
+```
+
+---
+
+### Incident Patch 3: `d7e87e92` (2026-12-15)
+**Commit Message**: Render code frames through one helper with 0-based columns (#2410)
+
+* Render code frames through one helper with 0-based columns
+
+Metro's locations follow Babel's AST convention, 1-based lines and 0-based columns, but `@babel/code-frame` 7 takes 1-based columns, so each caller converted on its own: `Server`'s symbolication code frame added one, `ModuleResolution`'s resolution error locations were built 1-based, and `formatBundlingError` passed through stack trace columns, which are already 1-based.
+
+This adds `formatCodeFrame`, which takes a location in Metro's convention and converts it in one place. Each caller now hands it a 0-based column, or none, as do the tests that rendered code frames themselves. There's no change in output.
+
+Babel 8's `@babel/code-frame` takes 0-based columns, so moving to it will drop the conversion in `formatCodeFrame` rather than revisiting every caller, where an off-by-one is easy to miss in review. A Flow libdef for `@babel/code-frame` is added too, since it was untyped.
 
 Changelog: Internal
 
 Test plan:
-`require-pragma` isn't in a released flow-parser yet, so I couldn't test the
+New unit tests for `formatCodeFrame`. Existing code frame snapshots (symbolication, resolution errors, `collectDependencies`) are unchanged.
 
-**File**: `flow-typed/jest.js` (modified, +27/-0)
-```diff
-@@ -938,6 +938,12 @@ type JestObjectType = {
-    * setInterval(), and setImmediate()).
-    */
-   runAllTimers(): void,
-+  // MODIFIED: Added the async timer methods and advanceTimersToNextTimer from Jest 29.5.
-+  /**
-+   * Asynchronous equivalent of `runAllTimers`. It also yields to the event
-+   * loop, so scheduled promise callbacks run before the timers.
-+   */
-+  runAllTimersAsync(): Promise<void>,
-   /**
-    * Exhausts all tasks queued by setImmediate().
-    */
-@@ -947,12 +953,33 @@ type JestObjectType = {
-    * or setInterval() and setImmediate()).
-    */
-   advanceTimersByTime(msToRun: number): void,
-+  /**
-+   * Asynchronous equivalent of `advanceTimersByTime`. It also yields to the
-+   * event loop, so scheduled promise callbacks run before the timers.
-+   */
-+  advanceTimersByTimeAsync(msToRun: number): Promise<void>,
-+  /**
-+   * Advances all timers by the needed milliseconds so that only the next
-+   * timeouts/intervals will run. Optionally, steps can be given to run that
-+   * many next timeouts/intervals.
-+   */
-+  advanceTimersToNextTimer(steps?: number): void,
-+  /**
-+   * Asynchronous equivalent of `advanceTimersToNextTimer`. It also yields to
-+   * the event loop, so scheduled promise callbacks run before the timers.
-+   */
-+  advanceTimersToNextTimerAsync(steps?: number): Promise<void>,
-   /**
-    * Executes only the macro-tasks that are currently pending (i.e., only the
-    * tasks that have been queued by setTimeout() or setInterval() up to this
-    * point)
-    */
-   runOnlyPendingTimers(): void,
-+  /**
-+   * Asynchronous equivalent of `runOnlyPendingTimers`. It also yields to the
-+   * event loop, so scheduled promise callbacks run before the timers.
-+   */
-+  runOnlyPendingTimersAsync(): Promise<void>,
-   /**
-    * Explicitly supplies the mock object that the module system should return
-    * for the specified module. Note: It is recommended to use jest.mock()
-```
+Signed-
 
-**File**: `packages/metro-core/src/__tests__/Terminal-test.js` (modified, +41/-23)
+**File**: `flow-typed/npm/babel-code-frame_v7.x.x.js` (added, +39/-0)
 ```diff
-@@ -4,6 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-+ * @flow
-  * @format
-  * @oncall react_native
-  */
-@@ -12,6 +13,16 @@
- 
- const Terminal = require('../Terminal').default;
- 
-+// The parts of a stream that Terminal uses, recording what is written to it.
-+type FakeStream = {
-+  buffer: Array<string>,
-+  columns: number,
-+  cursor: number,
-+  lines: number,
-+  write: (str: string, callback?: () => void) => void,
-+  ...
-+};
+@@ -0,0 +1,39 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict
++ * @format
++ */
 +
- // We're explicitly using node:timers, which Jest doesn't automatically mock
- // with useFakeTimers. Global timers are mocked.
- jest.mock('node:timers', () => ({
-@@ -20,7 +31,7 @@ jest.mock('node:timers', () => ({
- }));
- 
- // Runs timers until `promise` settles.
--async function settle(promise) {
-+async function settle<T>(promise: Promise<T>): Promise<T> {
-   let isSettled = false;
-   promise.finally(() => {
-     isSettled = true;
-@@ -39,17 +50,14 @@ afterEach(() => {
- describe.each([false, true])(
-   'Terminal, TTY print allowed: %s',
-   (ttyPrint: boolean) => {
--    function prepare({isTTY, ttyPrint}) {
-+    function prepare({
-+      isTTY,
-+      ttyPrint,
-+    }: Readonly<{isTTY: boolean, ttyPrint: boolean}>) {
-       const lines = 10;
-       const columns = 10;
--      const stream = Object.create(
--        isTTY
--          ? require('node:tty').WriteStream.prototype
--          : require('node:net').Socket,
--      );
-       let bytesWritten = 0;
--      Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
--      Object.assign(stream, {
-+      const stream: FakeStream = {
-         cursor: 0,
-         buffer: ' '.repeat(columns * lines).split(''),
-         columns,
-@@ -60,21 +68,30 @@ describe.each([false, true])(
-           // clear screen down
-           for (const token of str.match(/\x1B\[\d*[AJ]|[^]/g) ?? []) {
-             if (token === '\n') {
--              this.cursor = this.cursor - (this.cursor % columns) + columns;
-+              stream.cursor =
-+                stream.cursor - (stream.cursor % columns) + columns;
-             } else if (token === '\r') {
--              this.cursor -= this.cursor % columns;
-+              stream.cursor -= stream.cursor % columns;
-             } else if (token.startsWith('\x1B[') && token.endsWith('A')) {
--              this.cursor -= parseInt(token.slice(2), 10) * columns;
-+              stream.cursor -= parseInt(token.slice(2), 10) * columns;
-             } else if (token.startsWith('\x1B[')) {
--              this.buffer.fill(' ', this.cursor);
-+              stream.buffer.fill(' ', stream.cursor);
-             } else {
--              this.buffer[this.cursor] = token;
--              ++this.cursor;
-+              stream.buffer[stream.cursor] = token;
-+              ++stream.cursor;
-             }
-           }
-           setTimeout(callback, 33);
-         },
--      });
-+      };
-+      Object.setPrototypeOf(
-+        stream,
-+        isTTY
-+          ? require('node:tty').WriteStream.prototype
-+          : require('node:net').Socket,
-+      );
-+      Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
-+      // $FlowFixMe[incompatible-type] - a partial fake of a Socket or TTY stream
-       const terminal = new Terminal(stream, {ttyPrint});
-       return {stream, terminal};
-     }
-@@ -332,23 +349,24 @@ describe.each([false, true])(
- );
- 
- test('keeps logs in order with output written to stderr', async () => {
--  const order = [];
--  const makeStream = name => {
--    const stream = Object.create(require('node:tty').WriteStream.prototype);
-+  const order: Array<string> = [];
-+  const makeStream = (name: string) => {
-     let bytesWritten = 0;
--    Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
--    Object.assign(stream, {
-+    const stream = {
-       columns: 10,
--      write(str, callback = () => {}) {
-+      write(str: string, callback: () => void = () => {}) {
-         order.push(name + ':' + str);
-         bytesWritten += str.length;
-         setTimeout(callback, 33);
-       },
--    });
-+    };
-+    Object.setPrototypeOf(stream, require('node:tty').WriteStream.prototype);
-+    Object.defineProperty(stream, 'bytesWritten', {get: () => bytesWritten});
-     return stream;
-   };
-   const stdout = makeStream('stdout');
-   const stderr = makeStream('stderr');
-+  // $FlowFixMe[incompatible-type] - a partial fake of a TTY stream
-   const terminal = new Terminal(stdout);
-   terminal.log('foo');
-   terminal.log('bar');
-```
-
-**File**: `packages/metro-file-map/src/__tests__/Watcher-test.js` (modified, +0/-1)
-```diff
-@@ -401,7 +401,6 @@ describe('Watcher with a backend that is not live on start', () => {
-     const warn = jest.spyOn(console, 'warn');
- 
-     const crawled = watcher.crawl(emptyState());
--    // $FlowFixMe[prop-missing] - in Jest 29.5+, missing from flow-typed's defs
-     await jest.advanceTimersByTimeAsync(11000);
-     await crawled;
- 
-```
-
-**File**: `packages/metro-file-map/src/crawlers/__tests__/node-test.js` (modified, +76/-31)
-```diff
-@@ -4,11 +4,29 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-+ * @flow
-  * @format
-  * @oncall react_native
-  */
- 
-+import type {
-+  CrawlerOptions,
-+  CrawlResult,
-+  FileData,
-+  FileMetadata,
-+  FileSystem,
-+  PerfLogger,
-+} from '../../flow-types';
- import type TreeFSType from '../../lib/TreeFS';
-+import type {CrawlWatcher} from '../node';
++'use strict';
 +
-+type TestCrawlerOptions = Readonly<{
-+  ...Omit<
-+    CrawlerOptions,
-+    'computeSha1' | 'includeSymlinks' | 'onStatus' | 'previousState',
-+  >,
-+  previousState: Readonly<{fileSystem: FileSystem}>,
++declare module '@babel/code-frame' {
++  // Lines and columns are both 1-based.
++  declare export type Location = Readonly<{
++    start: Readonly<{line: number, column?: ?number}>,
++    end?: ?Readonly<{line: number, column?: ?number}>,
++  }>;
++
++  declare export type Options = Readonly<{
++    highlightCode?: boolean,
++    forceColor?: boolean,
++    linesAbove?: number,
++    linesBelow?: number,
++    message?: string,
++    startLine?: number,
++  }>;
++
++  declare export function codeFrameColumns(
++    rawLines: string,
++    location: Location,
++    options?: Options,
++  ): string;
++
++  declare export function highlight(
++    code: string,
++    options?: Readonly<{forceColor?: boolean}>,
++  ): string;
++}
+```
+
+**File**: `packages/metro-transform-plugins/package.json` (modified, +0/-1)
+```diff
+@@ -30,7 +30,6 @@
+     "nullthrows": "^1.1.1"
+   },
+   "devDependencies": {
+-    "@babel/code-frame": "^7.29.0",
+     "@babel/plugin-syntax-nullish-coalescing-operator": "^7.8.3",
+     "@babel/plugin-transform-flow-strip-types": "^7.25.2",
+     "@babel/plugin-transform-modules-commonjs": "^7.24.8",
+```
+
+**File**: `packages/metro-transform-plugins/src/__tests__/import-export-plugin-test.js` (modified, +2/-16)
+```diff
+@@ -11,12 +11,11 @@
+ 
+ import type {Dependency} from 'metro/private/ModuleGraph/worker/collectDependencies';
+ 
++import formatCodeFrame from 'metro/private/lib/formatCodeFrame';
+ import collectDependencies from 'metro/private/ModuleGraph/worker/collectDependencies';
+ 
+ const {compare, transformToAst} = require('../__mocks__/test-helpers');
+ const importExportPlugin = require('../import-export-plugin');
+-// $FlowFixMe[untyped-import] @babel/code-frame
+-const {codeFrameColumns} = require('@babel/code-frame');
+ const generate = require('@babel/generator').default;
+ const vm = require('node:vm');
+ 
+@@ -708,26 +707,13 @@ function formatDependencyLocs(
+   );
+ }
+ 
+-function adjustPosForCodeFrame(
+-  pos: ?(BabelSourceLocation['start'] | BabelSourceLocation['end']),
+-) {
+-  return pos ? {...pos, column: pos.column + 1} : pos;
+-}
+-
+-function adjustLocForCodeFrame(loc: BabelSourceLocation) {
+-  return {
+-    start: adjustPosForCodeFrame(loc.start),
+-    end: adjustPosForCodeFrame(loc.end),
+-  };
+-}
+-
+ function formatLoc(
+   loc: BabelSourceLocation,
+   depIndex: number,
+   dep: Dependency,
+   code: string,
+ ) {
+-  return codeFrameColumns(code, adjustLocForCodeFrame(loc), {
++  return formatCodeFrame(code, loc, {
+     message: `dep #${depIndex} (${dep.name})`,
+     linesAbove: 0,
+     linesBelow: 0,
+```
+
+**File**: `packages/metro/src/ModuleGraph/worker/__tests__/collectDependencies-test.js` (modified, +2/-16)
+```diff
+@@ -22,11 +22,11 @@ import type {NodePath} from '@babel/traverse';
+ import type {File as BabelNodeFile} from '@babel/types';
+ import type {MetroBabelFileMetadata} from 'metro-babel-transformer';
+ 
++import formatCodeFrame from '../../../lib/formatCodeFrame';
+ import collectDependencies from '../collectDependencies';
+ 
+ const {importLocationsPlugin, locToKey} = require('../importLocationsPlugin');
+ const {codeFromAst, comparableCode} = require('./test-helpers');
+-const {codeFrameColumns} = require('@babel/code-frame');
+ const {transformFromAstSync} = require('@babel/core');
+ const babylon = require('@babel/parser');
+ const t = require('@babel/types');
+@@ -1828,27 +1828,13 @@ function formatDependencyLocs(
+   );
+ }
+ 
+-function adjustPosForCodeFrame(pos: {
+-  readonly column: number,
+-  readonly line: number,
+-}) {
+-  return pos ? {...pos, column: pos.column + 1} : pos;
+-}
+-
+-function adjustLocForCodeFrame(loc: BabelSourceLocation) {
+-  return {
+-    start: adjustPosForCodeFrame(loc.start),
+-    end: adjustPosForCodeFrame(loc.end),
+-  };
+-}
+-
+ function formatLoc(
+   loc: BabelSourceLocation,
+   depIndex: number,
+   dep: Dependency,
+   code: any,
+ ) {
+-  return codeFrameColumns(code, adjustLocForCodeFrame(loc), {
++  return formatCodeFrame(code, loc, {
+     message: `dep #${depIndex} (${dep.name})`,
+     linesAbove: 0,
+     linesBelow: 0,
+```
+
+**File**: `packages/metro/src/Server.js` (modified, +3/-7)
+```diff
+@@ -56,6 +56,7 @@ import ResourceNotFoundError from './IncrementalBundler/ResourceNotFoundError';
+ import {calculateBundleProgressRatio} from './lib/bundleProgressUtils';
+ import bundleToString from './lib/bundleToString';
+ import formatBundlingError from './lib/formatBundlingError';
++import formatCodeFrame from './lib/formatCodeFrame';
+ import getGraphId from './lib/getGraphId';
+ import {
+   VIRTUAL_MODULE_URL_PARAM,
+@@ -75,7 +76,6 @@ import parsePlatformFilePath from './node-haste/lib/parsePlatformFilePath';
+ import MultipartResponse from './Server/MultipartResponse';
+ import symbolicate from './Server/symbolicate';
+ import {SourcePathsMode} from './shared/types';
+-import {codeFrameColumns} from '@babel/code-frame';
+ import debugModule from 'debug';
+ import {Logger} from 'metro-core';
+ import mime from 'mime-types';
+@@ -1479,13 +1479,9 @@ export default class Server {
+         }
+         try {
+           return {
+-            content: codeFrameColumns(
++            content: formatCodeFrame(
+               fs.readFileSync(fileAbsolute, 'utf8'),
+-              {
+-                // Metro returns 0 based columns but codeFrameColumns expects 1-based columns
+-                // $FlowFixMe[unsafe-addition]
+-                start: {column: column + 1, line: lineNumber},
+-              },
++              {start: {column: column ?? 0, line: lineNumber}},
+               {forceColor: true},
+             ),
+             location: {
+```
+
+**File**: `packages/metro/src/lib/__tests__/formatCodeFrame-test.js` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict-local
++ * @format
++ * @oncall react_native
++ */
++
++import formatCodeFrame from '../formatCodeFrame';
++
++const source = 'const a = 1;\nconst b = 2;\n';
++
++describe('formatCodeFrame', () => {
++  test('marks the character at a 0-based column', () => {
++    expect(formatCodeFrame(source, {start: {line: 2, column: 6}}))
++      .toMatchInlineSnapshot(`
++      "  1 | const a = 1;
++      > 2 | const b = 2;
++          |       ^
++        3 |"
++    `);
++  });
++
++  test('marks a range up to a 0-based end column', () => {
++    expect(
++      formatCodeFrame(source, {
++        start: {line: 1, column: 0},
++        end: {line: 1, column: 5},
++      }),
++    ).toMatchInlineSnapshot(`
++      "> 1 | const a = 1;
++          | ^^^^^
++        2 | const b = 2;
++        3 |"
++    `);
++  });
++
++  test('marks no column without one', () => {
++    expect(formatCodeFrame(source, {start: {line: 1}})).toMatchInlineSnapshot(`
++      "> 1 | const a = 1;
++        2 | const b = 2;
++        3 |"
++    `);
++  });
++});
+```
+
+**File**: `packages/metro/src/lib/formatBundlingError.js` (modified, +4/-5)
+```diff
+@@ -14,7 +14,7 @@ import GraphNotFoundError from '../IncrementalBundler/GraphNotFoundError';
+ import ResourceNotFoundError from '../IncrementalBundler/ResourceNotFoundError';
+ import RevisionNotFoundError from '../IncrementalBundler/RevisionNotFoundError';
+ import {UnableToResolveError} from '../node-haste/DependencyGraph/ModuleResolution';
+-import {codeFrameColumns} from '@babel/code-frame';
++import formatCodeFrame from './formatCodeFrame';
+ import ErrorStackParser from 'error-stack-parser';
+ import {AmbiguousModuleResolutionError} from 'metro-core';
+ import fs from 'node:fs';
+@@ -95,12 +95,11 @@ export default function formatBundlingError(
+ 
+     let codeFrame = '';
+     try {
+-      codeFrame = codeFrameColumns(
++      codeFrame = formatCodeFrame(
+         // If the error was thrown in a node.js builtin module, this call will fail and mask the real error.
+         fs.readFileSync(fileName, 'utf8'),
+-        {
+-          start: {column, line},
+-        },
++        // Stack trace columns are 1-based.
++        {start: {column: column != null ? column - 1 : null, line}},
+         {forceColor: true},
+       );
+     } catch {}
+```
+
+**File**: `packages/metro/src/lib/formatCodeFrame.js` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict-local
++ * @format
++ * @oncall react_native
++ */
++
++import {codeFrameColumns} from '@babel/code-frame';
++
++export type CodeFramePosition = Readonly<{
++  line: number,
++  // Omit to mark the whole line.
++  column?: ?number,
 +}>;
- 
- let mockPathModule;
- jest.mock('node:path', () => mockPathModule);
-@@ -22,7 +40,10 @@ jest.mock('node:fs', () => {
-   const slash = require('slash');
-   let mtime = 32;
-   const size = 42;
--  const stat = (path, callback) => {
-+  const stat = (
-+    path: string,
-+    callback: (error: null, stats: {...}) => void,
-+  ) => {
-     setTimeout(
-       () =>
-         callback(null, {
-@@ -174,7 +195,7 @@ jest.mock('node:fs', () => {
-   };
- });
- 
--const pearMatcher = path => /pear/.test(path);
-+const pearMatcher = (path: string) => /pear/.test(path);
- 
- describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-   // Convenience function to write paths with posix separators but convert them
-@@ -183,22 +204,43 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-     platform === 'win32'
-       ? filePath.replace(/\//g, '\\').replace(/^\\/, 'C:\\')
-       : filePath;
--  const createMap = obj =>
-+  const createMap = (obj: {readonly [path: string]: FileMetadata}): FileData =>
-     new Map(Object.keys(obj).map(key => [p(key), obj[key]]));
- 
-   const rootDir = p('/project');
-+  const processFile = () => {
-+    throw new Error('Not implemented');
-+  };
-   let TreeFS: Class<TreeFSType>;
-   let emptyFS: TreeFSType;
-   let getFS: (files: FileData) => TreeFSType;
--  let nodeCrawl;
-+  let nodeCrawl: (
-+    options: CrawlerOptions,
-+    watchers?: ?ReadonlyArray<?CrawlWatcher>,
-+  ) => Promise<CrawlResult>;
 +
-+  const crawl = (
-+    {previousState, ...options}: TestCrawlerOptions,
-+    watchers?: ReadonlyArray<CrawlWatcher>,
-+  ): Promise<CrawlResult> =>
-+    nodeCrawl(
-+      {
-+        ...options,
-+        computeSha1: false,
-+        includeSymlinks: false,
-+        onStatus: () => {},
-+        previousState: {...previousState, clocks: new Map()},
-+      },
-+      watchers,
-+    );
- 
-   beforeEach(() => {
-     jest.resetModules();
-     mockPathModule = jest.requireActual<{}>('path')[platform];
-     mockP = p;
-     TreeFS = require('../../lib/TreeFS').default;
--    emptyFS = new TreeFS({rootDir, files: new Map()});
--    getFS = files => new TreeFS({rootDir, files});
-+    emptyFS = new TreeFS({rootDir, files: new Map(), processFile});
-+    getFS = files => new TreeFS({rootDir, files, processFile});
-   });
- 
-   test('updates only changed files', async () => {
-@@ -212,7 +254,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-       'fruits/tomato.js': [32, 42, 1, null, 0],
-     });
- 
--    const {changedFiles, removedFiles} = await nodeCrawl({
-+    const {changedFiles, removedFiles} = await crawl({
-       console: global.console,
-       previousState: {fileSystem: getFS(files)},
-       extensions: ['js'],
-@@ -242,7 +284,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-       'fruits/tomato.js': [32, 42, 0, null, 0],
-     });
- 
--    const {changedFiles, removedFiles} = await nodeCrawl({
-+    const {changedFiles, removedFiles} = await crawl({
-       console: global.console,
-       previousState: {fileSystem: getFS(files)},
-       extensions: ['js'],
-@@ -258,7 +300,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-   test('completes with empty roots', async () => {
-     nodeCrawl = require('../node').default;
- 
--    const {changedFiles, removedFiles} = await nodeCrawl({
-+    const {changedFiles, removedFiles} = await crawl({
-       console: global.console,
-       previousState: {fileSystem: emptyFS},
-       extensions: ['js'],
-@@ -279,7 +321,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-       warn: jest.fn(),
-     };
- 
--    const {changedFiles, removedFiles} = await nodeCrawl({
-+    const {changedFiles, removedFiles} = await crawl({
-       console: mockConsole,
-       previousState: {fileSystem: emptyFS},
-       extensions: ['js'],
-@@ -301,7 +343,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-     nodeCrawl = require('../node').default;
-     const fs = require('node:fs');
- 
--    const {changedFiles, removedFiles} = await nodeCrawl({
-+    const {changedFiles, removedFiles} = await crawl({
-       console: global.console,
-       previousState: {fileSystem: emptyFS},
-       extensions: ['js'],
-@@ -334,7 +376,7 @@ describe.each([['win32'], ['posix']])('node crawler on %s', platform => {
-       'fruits/tomato.js':
-```
-
-**File**: `packages/metro/src/DeltaBundler/__fixtures__/hasteImpl.js` (modified, +3/-2)
-```diff
-@@ -4,6 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-+ * @flow
-  * @format
-  * @oncall react_native
-  */
-@@ -16,7 +17,7 @@ const fs = require('node:fs');
-  * Simple hasteImpl that parses @providesModule annotation from JS modules.
-  */
- module.exports = {
--  getHasteName(filename: string) {
-+  getHasteName(filename: string): ?string {
-     const matches = fs
-       .readFileSync(filename, 'utf8')
-       .match(/@providesModule ([^\n]+)/);
-@@ -27,7 +28,7 @@ module.exports = {
- 
-     return matches[1];
-   },
--  getCacheKey() {
-+  getCacheKey(): string {
-     return 'hasteImplFixture';
-   },
- };
-```
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/DeltaCalculator-test.js` (modified, +0/-2)
-```diff
-@@ -697,11 +697,9 @@ describe.each(['posix', 'win32'])('DeltaCalculator (%s)', osPlatform => {
-     const deltas = [getDelta()];
-     emitChange({modifiedFiles: ['bar']});
-     deltas.push(getDelta(), getDelta());
--    // $FlowFixMe[prop-missing] Jest's library definition lacks the async timer methods
-     await jest.advanceTimersByTimeAsync(100);
-     emitChange({modifiedFiles: ['baz']});
-     deltas.push(getDelta());
--    // $FlowFixMe[prop-missing] Jest's library definition lacks the async timer methods
-     await jest.runAllTimersAsync();
-     await Promise.all(deltas);
- 
-```
-
-**File**: `packages/metro/src/DeltaBundler/__tests__/Transformer-test.js` (modified, +168/-85)
-```diff
-@@ -4,6 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-+ * @flow
-  * @format
-  * @oncall react_native
-  */
-@@ -18,6 +19,11 @@ jest
-   .mock('../WorkerFarm')
-   .mock('/path/to/transformer.js', () => ({}), {virtual: true});
- 
-+import type {TransformResult} from '../types';
-+import type {TransformerConfig, TransformOptions} from '../Worker';
-+import type {CacheStore} from 'metro-cache';
-+import type {ConfigT} from 'metro-config';
++export type CodeFrameLocation = Readonly<{
++  start: CodeFramePosition,
++  end?: ?CodeFramePosition,
++}>;
 +
- // Must be required after mocks above
- const Transformer = require('../Transformer').default;
- const {getDefaultValues} = require('metro-config').getDefaultConfig;
-@@ -26,11 +32,42 @@ const path = require('node:path');
- 
- const fs = jest.requireMock('node:fs');
- 
-+type GetTransformCacheKeyMock = JestMockFn<
-+  [
++export type CodeFrameOptions = Readonly<{
++  forceColor?: boolean,
++  linesAbove?: number,
++  linesBelow?: number,
++  message?: string,
++}>;
++
++/**
++ * Renders a code frame for a location given in Metro's convention, i.e.
++ * 1-based lines and 0-based columns, as in Babel AST locations.
++ *
++ * `@babel/code-frame` 7 takes 1-based columns, so they are converted here and
++ * nowhere else.
++ */
++export default function formatCodeFrame(
++  source: string,
++  loc: CodeFrameLocation,
++  options?: CodeFrameOptions,
++): string {
++  return codeFrameColumns(
++    source,
 +    {
-+      readonly cacheVersion: string,
-+      readonly projectRoot: string,
-+      readonly transformerConfig: TransformerConfig,
++      start: toCodeFramePosition(loc.start),
++      end: loc.end != null ? toCodeFramePosition(loc.end) : undefined,
 +    },
-+  ],
-+  string,
-+>;
-+const getTransformCacheKey: GetTransformCacheKeyMock = jest.requireMock(
-+  '../getTransformCacheKey',
-+);
-+const MockWorkerFarm: JestMockFn<[ConfigT, TransformerConfig], void> =
-+  jest.requireMock('../WorkerFarm').default;
-+
-+// Transform options with only the fields that a test sets, which the mocked
-+// worker receives as they are.
-+function partialOptions(
-+  options: Partial<TransformOptions> = {},
-+): TransformOptions {
-+  // $FlowFixMe[incompatible-type] - deliberately partial transform options
-+  return options;
++    options,
++  );
 +}
 +
-+// Stands in for a transform result, which these tests identify by `output`.
-+function fakeResult(output: string): TransformResult<> {
-+  // $FlowFixMe[incompatible-type] - a deliberately partial transform result
-+  return {output};
++function toCodeFramePosition(pos: CodeFramePosition) {
++  return {
++    line: pos.line,
++    column: pos.column != null ? pos.column + 1 : undefined,
++  };
 +}
-+
- describe('Transformer', function () {
--  let watchFolders;
--  let projectRoot;
--  let commonOptions;
--  const getOrComputeSha1 = jest.fn(() => ({
-+  let watchFolders: Array<string>;
-+  let projectRoot: string;
-+  let commonOptions: ConfigT;
-+  const getOrComputeSha1 = jest.fn(async () => ({
-     sha1: '0123456789012345678901234567890123456789',
-   }));
- 
-@@ -61,7 +98,7 @@ describe('Transformer', function () {
-     fs.mkdirSync('/root', {recursive: true});
-     fs.writeFileSync('/path/to/transformer.js', '');
- 
--    require('../getTransformCacheKey').mockClear();
-+    getTransformCacheKey.mockClear();
-   });
- 
-   test('uses new cache layers when transforming if requested to do so', async () => {
-@@ -71,7 +108,7 @@ describe('Transformer', function () {
-     const transformerInstance = new Transformer(
-       {
-         ...commonOptions,
--        cacheStores: [{get, set}],
-+        cacheStores: [{get, set, clear: jest.fn()}],
-         watchFolders,
-       },
-       {getOrComputeSha1},
-@@ -82,7 +119,7 @@ describe('Transformer', function () {
-       result: {},
-     });
- 
--    await transformerInstance.transformFile('./foo.js', {});
-+    await transformerInstance.transformFile('./foo.js', partialOptions());
- 
-     // We got the SHA-1 of the file from the dependency graph.
-     expect(getOrComputeSha1).toBeCalledWith('./foo.js');
-@@ -116,7 +153,7 @@ describe('Transformer', function () {
-       new Transformer(
-         {
-           ...commonOptions,
--          cacheStores: [{get: jest.fn(), set: jest.fn()}],
-+          cacheStores: [{get: jest.fn(), set: jest.fn(), clear: jest.fn()}],
-           resolver: {...commonOptions.resolver, unstable_allowVirtualModules},
-           // The resolver option is the only source of this value.
-           transformer: {
-@@ -128,15 +165,14 @@ describe('Transformer', function () {
-         {getOrComputeSha1},
-       );
- 
--      const {transformerConfig} = require('../getTransformCacheKey').mock
--        .calls[0][0].transformerConfig;
-+      const {transformerConfig} =
-+        getTransformCacheKey.mock.calls[0][0].transformerConfig;
-       expect(transformerConfig.unstable_supportsInlineModules).toBe(expected);
-       expect(
-         Object.hasOwn(transformerConfig, 'unstable_supportsInlineModules'),
-       ).toBe(expected === true);
- 
--      const WorkerFarm = require('../WorkerFarm').default;
--      expect(WorkerFarm.mock.lastCall[1].transformerConfig).toBe(
-+      expect(MockWorkerFarm.mock.lastCall[1].transformerConfig).toBe(
-         transformerConfig,
-       );
-     },
-@@ -147,7 +183,7 @@ describe('Transformer', function () {
-     new Transformer(
-       {
-         ...commonOptions,
--        cacheStores: [{get: jest.fn(), set: jest.fn()}],
-+        cacheStores: [{get: jest.fn(), set: jest.fn(), clear: jest.fn()}],
-         transformer: {
-           ...commonOptions.transformer,
-           unstable_shareTransformResults: true,
-@@ -157,8 +193,8 @@ describe('Transformer', function () {
-       {getOrComputeSha1},
-     );
- 
--    const {transformerConfig} = require('../getTransformCacheKey').mock
--      .calls[0][0].transformerConfig;
-+    const {transformerConfig} =
-+      getTransformCacheKey.mock.calls[0][0].transformerConfig;
-  
-```
-
-**File**: `packages/metro/src/integration_tests/__tests__/dynamic-roots-test.js` (modified, +3/-1)
-```diff
-@@ -4,6 +4,7 @@
-  * This source code is licensed under the MIT license found in the
-  * LICENSE file in the root directory of this source tree.
-  *
-+ * @flow
-  * @format
-  * @oncall react_native
-  */
-@@ -61,7 +62,6 @@ describe("Metro's own @babel/runtime outside every configured root", () => {
-     let onCloseResolve;
-     serverClosedPromise = new Promise(resolve => (onCloseResolve = resolve));
-     ({httpServer} = await Metro.runServer(config, {
--      reporter: {update() {}},
-       onClose: () => {
-         onCloseResolve();
-       },
-@@ -155,6 +155,7 @@ describe("Metro's own metro-runtime outside every configured root", () => {
-     const result = await Metro.runBuild(config, {
-       entry: 'metro-runtime/index.js',
-     });
-+    // $FlowFixMe[incompatible-use] - the bundle evaluates to the entry's exports
-     await expect(execBundle(result.code).lazyValue).resolves.toBe('lazy');
-   });
- 
-@@ -172,6 +173,7 @@ describe("Metro's own metro-runtime outside every configured root", () => {
-       },
-       {entry: 'metro-runtime/empty.js'},
-     );
-+    // $FlowFixMe[incompatible-use] - the bundle evaluates to the entry's exports
-     expect(execBundle(result.code).emptyValue).toEqual({});
-   });
- });
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2415** (closed): Simplify test fakes and drop more Flow suppressions (@robhogan)
-- **PR #2414** (2026-12-13): Add Flow pragma to files that use Flow syntax (@robhogan)
-- **PR #2413** (closed): Remove Flow syntax from non-@flow files in Metro (@SamChou19815)
-- **PR #2397** (2026-12-11): Name unnamed function type parameters in node-test.js (@SamChou19815)
-- **PR #2396** (2026-12-11): Upgrade Flow parser tooling to 0.346.0 (@SamChou19815)
-- **PR #2386** (closed): Generate scenarios: projects, configurations and edits (#2386) (@motiz88)
+- **PR #2457** (2026-12-16): Declare V8's `Error` stack trace API in the Node.js libdef (@SamChou19815)
+- **PR #2454** (2026-12-16): Support the standard `ignoreList` source map field (@robhogan)
+- **PR #2449** (2026-12-16): metro-file-map: Stop recrawls and timers when FileMap ends (@robhogan)
+- **PR #2448** (2026-12-15): Bump Flow tooling to 0.347.0 (@SamChou19815)
+- **PR #2443** (2026-12-15): [0.87] Picks for 0.87.4 (@robhogan)
+- **PR #2442** (2026-12-15): Pass the default Flow parse mode explicitly (@SamChou19815)
 
 ---
 
@@ -2149,47 +2078,52 @@ Test plan:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add Flow pragma to files that use Flow syntax
+## X. context lookups throwing when a custom resolver passes extra arguments
 
 **RULE**:
-When implementing operations in `flow-typed/jest.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `affa11e4`: Add Flow pragma to files that use Flow syntax. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ab35da42`: context lookups throwing when a custom resolver passes extra arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/jest.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro/src/DeltaBundler/__tests__/resolver-test.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  // MODIFIED: Added the async timer methods and advanceTimersToNextTimer from Jest 29.5.
-  /**
-   * Asynchronous equivalent of `runAllTimers`. It also yields to the event
-   * loop, so scheduled promise callbacks run before the timers.
-   */
-  runAllTimersAsync(): Promise<void>,
-  /**
-   * Asynchronous equivalent of `advanceTimersByTime`. It also yields to the
-   * event loop, so scheduled promise callbacks run before the timers.
-   */
-  advanceTimersByTimeAsync(msToRun: number): Promise<void>,
-  /**
-   * Advances all timers by the needed milliseconds so that only the next
-   * timeouts/intervals will run. Optionally, steps can be given to run that
-   * many next timeouts/intervals.
-   */
-  advanceTimersToNextTimer(steps?: number): void,
-  /**
-   * Asynchronous equivalent of `advanceTimersToNextTimer`. It also yields to
-   * the event loop, so scheduled promise callbacks run before the timers.
-   */
-  advanceTimersToNextTimerAsync(steps?: number): Promise<void>,
-  /**
-   * Asynchronous equivalent of `runOnlyPendingTimers`. It also yields to the
-   * event loop, so scheduled promise callbacks run before the timers.
-   */
-  runOnlyPendingTimersAsync(): Promise<void>,
+
+        test.each([[false], [true]])(
+          'can look paths up through `map` (incremental: %p)',
+          async unstable_incrementalResolution => {
+            setMockFileSystem(files);
+            const found: Array<unknown> = [];
+            resolver = await createResolver(
+              {
+                resolver: {
+                  blockList: [/excluded/],
+                  unstable_incrementalResolution,
+                  resolveRequest: (context, moduleName, platform) => {
+                    const paths = ['included', 'excluded'].map(name =>
+                      p(`/root/${name}/package.json`),
+                    );
+                    found.push(
+                      ...paths.map(context.fileSystemLookup).map(r => r.exists),
+                      ...paths
+                        .map(context.getPackageForModule)
+                        .map(pkg => pkg?.packageRelativePath),
+                    );
+                    return context.resolveRequest(
+                      context,
+                      moduleName,
+                      platform,
+                    );
+                  },
+                },
+              },
+              'ios',
+            );
+        
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2199,7 +2133,7 @@ Subsystems managing JavaScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `affa11e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ab35da42` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

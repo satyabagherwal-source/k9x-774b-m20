@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T04:19:06.030Z",
-  "total_records": 4255,
+  "last_updated": "2026-12-17T04:33:40.054Z",
+  "total_records": 4257,
   "domains": {
     "A": {
       "total": 46,
@@ -120,7 +120,7 @@
       ]
     },
     "D": {
-      "total": 1395,
+      "total": 1397,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1516,7 +1516,9 @@
         "domain_intelligence-research-knowledge-intelligence-loyalai-loyal-6gb-core-invariants",
         "DOM-D-A1EA3236",
         "domain_intelligence-research-knowledge-intelligence-hf-loyalai-loyal-6gb-learnings-core-invariants",
-        "DOM-D-8961C30A"
+        "DOM-D-8961C30A",
+        "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants"
       ]
     },
     "E": {
@@ -13682,8 +13684,8 @@
       "title": "Architecture Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-crate-crate-architecture-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "25439e0c3dc50b5357a3308597fb32d5bcab65f0a4476fd5993a7dcea8da08f2",
-      "created_at": "2026-12-14T18:16:09.095Z"
+      "content_hash": "b710eeb8e2a0ef12e283f2e8132edcafa902afaca3a15904b69e3924e5485b66",
+      "created_at": "2026-12-17T04:33:33.040Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-learnings-core-invariants",
@@ -17871,8 +17873,8 @@
       "title": "Technical Construction Intelligence: react/metro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-technical-construction-intelligence-react-metro-core-invariants.md",
       "repository": "react/metro",
-      "content_hash": "22edaa1d47d4ce0005a1ce55ef5d3920086c06301a0bf23afd79f8348c27cf53",
-      "created_at": "2026-12-13T22:46:15.692Z"
+      "content_hash": "a215f7a281f9cfbe0b1f8763b4261f4ac1494544d8008b3936adb65dfb115da0",
+      "created_at": "2026-12-17T04:33:25.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-vit-base-patch16-224-core-invariants",
@@ -17940,8 +17942,8 @@
       "title": "Technical Construction Intelligence: react-metro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-metro-learnings-technical-construction-intelligence-react-metro-learnings-.md",
       "repository": "react-metro-learnings",
-      "content_hash": "8c184f36c09b7c06f0e80159b6b72cf0588b5179b6eae5dcafe3be48a0e240f6",
-      "created_at": "2026-12-13T22:46:24.168Z"
+      "content_hash": "915764847e1dcff1ec046b336d3a6ec9826961278b957289c16db914d3e3b56e",
+      "created_at": "2026-12-17T04:33:40.054Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-base-en-v1-5-core-invariants",
@@ -24470,8 +24472,8 @@
       "title": "Research & Knowledge Intelligence: mradermacher/gemma-4-31B-it-ARA-heretic-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-research-knowledge-intelligence-.md",
       "repository": "mradermacher/gemma-4-31B-it-ARA-heretic-GGUF",
-      "content_hash": "ed7d8929f8ddb087c49911317e0f415c2e950b531b5ac13b265d15ee7049728b",
-      "created_at": "2026-12-09T00:28:03.213Z"
+      "content_hash": "77fa847cbb857df65ab4f50e2ce7bfbea0933ce8fecc45a5581535aa910de9a8",
+      "created_at": "2026-12-17T04:33:17.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -24581,8 +24583,8 @@
       "title": "Research & Knowledge Intelligence: hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings-research-knowledge-int.md",
       "repository": "hf-mradermacher-gemma-4-31b-it-ara-heretic-gguf-learnings",
-      "content_hash": "be56417c808af0eb34dc5a74c80dbcfe8f117046033c5f99bf509999f4d68580",
-      "created_at": "2026-12-09T00:28:24.681Z"
+      "content_hash": "d0d6582c8be10ffc20e64cce0fc2b48541114d4c0a11904550b6154d207e8d8c",
+      "created_at": "2026-12-17T04:33:38.339Z"
     },
     "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-conwayresearch-underdog-woof-core-invariants",
@@ -76059,6 +76061,24 @@
       "repository": "crazycodeboy-react-native-splash-screen-learnings",
       "content_hash": "fca050ff6f558a1bf0455b591f6e0be2e9d58cb55263726d06465718ff8314ba",
       "created_at": "2026-12-17T04:08:48.971Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: yvgude/lean-ctx Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-yvgude-lean-ctx-research-knowledge-intelligence-yvgude-lean-ctx-core-invariants.md",
+      "repository": "yvgude/lean-ctx",
+      "content_hash": "b07323e2235302e8e03bf9f30a6ed347ac700d86f9a6a8c860b9341decaf1ca9",
+      "created_at": "2026-12-17T04:33:19.665Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-yvgude-lean-ctx-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: yvgude-lean-ctx-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-yvgude-lean-ctx-learnings-research-knowledge-intelligence-yvgude-lean-ctx-learni.md",
+      "repository": "yvgude-lean-ctx-learnings",
+      "content_hash": "d2545b10d44352db6db397abe635da5be2ac52dbd9bfad74061fa84af18c0dce",
+      "created_at": "2026-12-17T04:33:37.470Z"
     }
   }
 }
