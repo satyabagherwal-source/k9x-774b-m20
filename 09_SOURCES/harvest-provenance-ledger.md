@@ -19730,3 +19730,7 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `ff83827f` | Multi-dimensional audit evidence | 2026-12-17T09:20:30.966Z |
 | `learn-dom-d-797cad5d` | `project://hf-sandflow-dust-research-v1-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | 2026-12-17T09:21:15.997Z |
 | `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-17T09:43:44.695Z |
+| `learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf` | `https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | `hf-hauhauc` | Multi-dimensional audit evidence | 2026-12-17T10:06:55.683Z |
+| `learn-github-zvec-ai-zvec-grep` | `https://github.com/zvec-ai/zvec-grep` | `de5d591b` | Multi-dimensional audit evidence | 2026-12-17T10:07:21.965Z |
+| `learn-github-amir1376-ab-download-manager` | `https://github.com/amir1376/ab-download-manager` | `7d7c9362` | Multi-dimensional audit evidence | 2026-12-17T10:09:34.013Z |
+| `learn-dom-i-9ff34626` | `project://amir1376-ab-download-manager` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md` | 2026-12-17T10:10:18.566Z |

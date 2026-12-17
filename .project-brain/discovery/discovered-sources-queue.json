@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T09:21:16.102Z",
+  "updated_at": "2026-12-17T10:10:18.718Z",
   "stats": {
-    "total_discovered": 19616,
-    "approved_pending_harvest": 18661,
+    "total_discovered": 19617,
+    "approved_pending_harvest": 18662,
     "harvested_count": 0,
     "rejected_count": 955,
     "category_distribution": {
       "COMMUNITY_AND_EXPERT": 18627,
       "OFFICIAL_DOCUMENTATION": 566,
-      "STANDARDS_AND_SPECIFICATIONS": 238,
+      "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
       "SECURITY_ADVISORIES": 154,
       "LEGAL_AND_REGULATORY": 3,
@@ -424897,6 +424897,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md",
         "fileName": "hf-sandflow-dust-research-v1-9b-learnings.md"
+      }
+    },
+    "SRC-7457B88318F2": {
+      "id": "SRC-7457B88318F2",
+      "url": "https://www.rfc-editor.org/rfc/rfc2047",
+      "title": "IETF RFC 2047",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T10:10:18.718Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
+        "fileName": "amir1376-ab-download-manager-learnings.md"
       }
     }
   }

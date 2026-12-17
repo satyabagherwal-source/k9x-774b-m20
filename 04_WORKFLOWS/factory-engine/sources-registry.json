@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-17T09:43:48.898Z",
-    "lastVerified": "2026-12-17T09:43:48.898Z",
+    "lastChecked": "2026-12-17T10:09:38.811Z",
+    "lastVerified": "2026-12-17T10:09:38.811Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -231,9 +231,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-17T08:31:31.828Z",
+    "lastChecked": "2026-12-17T10:05:03.232Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-17T08:31:31.828Z"
+    "lastVerified": "2026-12-17T10:05:03.232Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -905,9 +905,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-17T03:05:29.295Z",
+    "lastChecked": "2026-12-17T10:04:58.211Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-17T03:05:29.295Z"
+    "lastVerified": "2026-12-17T10:04:58.211Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3850,9 +3850,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-16T03:52:35.172Z",
+    "lastChecked": "2026-12-17T10:05:00.790Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-16T03:52:35.172Z"
+    "lastVerified": "2026-12-17T10:05:00.790Z"
   },
   "pimalaya-himalaya": {
     "name": "himalaya",
@@ -5952,9 +5952,9 @@
   "snyk-driftctl": {
     "name": "driftctl",
     "officialUrl": "https://github.com/snyk/driftctl",
-    "lastChecked": "2026-12-16T06:12:30.424Z",
+    "lastChecked": "2026-12-17T10:04:55.704Z",
     "revisionIdentifier": "724f896a",
-    "lastVerified": "2026-12-16T06:12:30.424Z"
+    "lastVerified": "2026-12-17T10:04:55.704Z"
   },
   "yugabyte-yugabyte-db": {
     "name": "yugabyte/yugabyte-db",
@@ -6264,11 +6264,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "amir1376-ab-download-manager": {
-    "name": "ab-download-manager",
+    "name": "amir1376/ab-download-manager",
     "officialUrl": "https://github.com/amir1376/ab-download-manager",
-    "lastChecked": "2026-12-14T03:00:36.493Z",
-    "revisionIdentifier": "d559f5b3",
-    "lastVerified": "2026-12-14T03:00:36.493Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-17T10:04:58.358Z",
+    "lastVerified": "2026-12-17T10:04:58.358Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-amir1376-ab-download-manager",
+    "contentHash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "camptocamp-terraboard": {
     "name": "terraboard",
@@ -7048,14 +7058,14 @@
     "officialUrl": "https://github.com/zvec-ai/zvec-grep",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-15T20:51:34.562Z",
-    "lastVerified": "2026-12-15T20:51:34.562Z",
+    "lastChecked": "2026-12-17T10:04:52.725Z",
+    "lastVerified": "2026-12-17T10:04:52.725Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zvec-ai-zvec-grep",
-    "contentHash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
+    "contentHash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
     "promotedRulesCount": 3,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -14301,6 +14311,23 @@
     "learningId": "learn-huggingface-ifm-pan2",
     "contentHash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf": {
+    "name": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T10:04:51.070Z",
+    "lastVerified": "2026-12-17T10:04:51.070Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+    "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

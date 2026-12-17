@@ -19697,3 +19697,7 @@
 | `CYCLE-20261217-MR5C` | `2026-12-17T09:20:30.960Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14573, Rule 14574` | Yes (`ebdab94a...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T09:21:15.997Z` | `hf-sandflow-dust-research-v1-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-797CAD5D` [Domain D] | Yes (`b18aff4c...`) |
 | `CYCLE-20261217-GMK0` | `2026-12-17T09:43:44.688Z` | `IFM/PAN2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14575, Rule 14576` | Yes (`7d0fc979...`) |
+| `CYCLE-20261217-AFUL` | `2026-12-17T10:06:55.677Z` | `HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14577, Rule 14578, Rule 14579` | Yes (`83426494...`) |
+| `CYCLE-20261217-B04N` | `2026-12-17T10:07:21.959Z` | `zvec-ai/zvec-grep` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14580, Rule 14581, Rule 14582` | Yes (`39058520...`) |
+| `CYCLE-20261217-DU0N` | `2026-12-17T10:09:34.007Z` | `amir1376/ab-download-manager` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14583, Rule 14584, Rule 14585` | Yes (`3f15e372...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T10:10:18.566Z` | `amir1376-ab-download-manager` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-9FF34626` [Domain I] | Yes (`411051d4...`) |

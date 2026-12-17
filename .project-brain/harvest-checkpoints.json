@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T09:43:44.706Z",
+  "last_updated": "2026-12-17T10:09:34.022Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9876,14 +9876,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-amir1376-ab-download-manager",
-      "content_hash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
-      "verified_at": "2026-12-12T06:55:51.134Z",
+      "content_hash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
+      "verified_at": "2026-12-17T10:09:34.022Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-12T06:55:51.134Z"
+      "last_updated": "2026-12-17T10:09:34.022Z"
     },
     "bitnami/sealed-secrets": {
       "repository": "bitnami/sealed-secrets",
@@ -10746,14 +10746,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zvec-ai-zvec-grep",
-      "content_hash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
-      "verified_at": "2026-12-15T20:54:36.694Z",
+      "content_hash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
+      "verified_at": "2026-12-17T10:07:21.974Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:54:36.694Z"
+      "last_updated": "2026-12-17T10:07:21.974Z"
     },
     "JetBrains/kotlinconf-app": {
       "repository": "JetBrains/kotlinconf-app",
@@ -19146,14 +19146,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
-      "verified_at": "2026-12-09T04:32:03.823Z",
+      "content_hash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
+      "verified_at": "2026-12-17T10:06:55.693Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T04:32:03.823Z"
+      "last_updated": "2026-12-17T10:06:55.693Z"
     },
     "n4ze3m/tiny-voca": {
       "repository": "n4ze3m/tiny-voca",

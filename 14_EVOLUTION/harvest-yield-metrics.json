@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T09:43:44.702Z",
-  "total_cycles_completed": 18525,
-  "total_learnings_persisted": 18525,
-  "total_rules_promoted": 15773,
+  "last_updated": "2026-12-17T10:09:34.019Z",
+  "total_cycles_completed": 18528,
+  "total_learnings_persisted": 18528,
+  "total_rules_promoted": 15782,
   "history": [
-    {
-      "timestamp": "2026-12-16T17:30:40.148Z",
-      "repository": "mistralai/Mistral-Large-4-1T-A52B",
-      "learningId": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T17:30:43.486Z",
-      "repository": "o2sh/onefetch",
-      "learningId": "learn-github-o2sh-onefetch",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T17:30:48.965Z",
-      "repository": "feathersjs/feathers",
-      "learningId": "learn-github-feathersjs-feathers",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T17:30:53.288Z",
       "repository": "zeromicro/go-zero",
@@ -1403,6 +1382,27 @@
       "repository": "IFM/PAN2",
       "learningId": "learn-huggingface-ifm-pan2",
       "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:06:55.690Z",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:07:21.972Z",
+      "repository": "zvec-ai/zvec-grep",
+      "learningId": "learn-github-zvec-ai-zvec-grep",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T10:09:34.019Z",
+      "repository": "amir1376/ab-download-manager",
+      "learningId": "learn-github-amir1376-ab-download-manager",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

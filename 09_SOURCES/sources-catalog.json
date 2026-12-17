@@ -6533,10 +6533,10 @@
     "repository": "amir1376/ab-download-manager",
     "platform": "github",
     "sourceUrl": "https://github.com/amir1376/ab-download-manager",
-    "sourceVersion": "d559f5b3",
+    "sourceVersion": "7d7c9362",
     "license": "Apache-2.0",
-    "contentHash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
-    "lastHarvestedAt": "2026-12-12T06:55:51.123Z",
+    "contentHash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
+    "lastHarvestedAt": "2026-12-17T10:09:34.013Z",
     "learningId": "learn-github-amir1376-ab-download-manager"
   },
   "bitnami-sealed-secrets": {
@@ -7133,10 +7133,10 @@
     "repository": "zvec-ai/zvec-grep",
     "platform": "github",
     "sourceUrl": "https://github.com/zvec-ai/zvec-grep",
-    "sourceVersion": "b750627e",
+    "sourceVersion": "de5d591b",
     "license": "Apache-2.0",
-    "contentHash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
-    "lastHarvestedAt": "2026-12-15T20:54:36.683Z",
+    "contentHash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
+    "lastHarvestedAt": "2026-12-17T10:07:21.965Z",
     "learningId": "learn-github-zvec-ai-zvec-grep"
   },
   "jetbrains-kotlinconf-app": {
@@ -12705,8 +12705,8 @@
     "sourceUrl": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
     "sourceVersion": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
     "license": "Open-Source",
-    "contentHash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
-    "lastHarvestedAt": "2026-12-09T04:32:03.815Z",
+    "contentHash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
+    "lastHarvestedAt": "2026-12-17T10:06:55.683Z",
     "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf"
   },
   "hf-n4ze3m-tiny-voca": {

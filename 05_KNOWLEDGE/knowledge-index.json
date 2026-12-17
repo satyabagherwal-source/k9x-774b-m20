@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T09:43:54.083Z",
+  "last_updated": "2026-12-17T10:10:21.243Z",
   "total_verified_learnings": 9339,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37170,
+  "total_items": 37196,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "44065e06cafdc450da74c735335274092a65d5f10382f80536e497f587f9b23d",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:57:01.341Z"
+      "content_hash": "251ce015d6eda23f6a90f962136d44c9e341a0486a11a1bc5cfbde8a0e1f275a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:09:40.622Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3cb648a49559033047ae46c2e4f82f1a811c80ed6ce900e90666e1ecffa8941",
+      "content_hash": "dc0bb1abb3e9e954e3e62327729bdd779e25d004314c707083d496051a318d5b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:57:01.618Z"
+      "persisted_at": "2026-12-17T10:09:40.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -233060,8 +233060,8 @@
       "slug": "zvec-ai-zvec-grep",
       "platform": "github",
       "source_url": "https://github.com/zvec-ai/zvec-grep",
-      "source_version": "b750627e",
-      "content_hash": "e0ba03fda6c284ad9228efca6b1e9a65fd73dde30dc7aff03c47f32df31242c5",
+      "source_version": "de5d591b",
+      "content_hash": "390585208871f3cd1b2bc32e1ea8fb6c88e44c5bfd994eeb3ecbd41e1057900e",
       "dossier_path": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zvec-ai-zvec-grep-learnings.md",
       "promoted_rules": [
@@ -233154,6 +233154,21 @@
           "number": 14226,
           "title": "Immediate Deserialization Buffer Release Invariant",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14580,
+          "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14581,
+          "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14582,
+          "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233161,7 +233176,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T20:54:36.245Z",
+      "verified_at": "2026-12-17T10:07:21.618Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233215,10 +233230,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/zvec-ai-zvec-grep-agent-contract-zvec-ai-zvec-grep-autonomous-specialist-persona.md",
       "title": "Agent Contract: zvec-ai/zvec-grep Autonomous Specialist Persona",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "b750627e",
-      "content_hash": "f472a5faf024dfd15294742ffb92d670f7dc891e48984378271862f0ab443135",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-15T20:54:38.757Z"
+      "source_version": "de5d591b",
+      "content_hash": "4eb9cb51d10c404986f55e3d14343023c68bdc782902071482c3639a22ce6044",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:07:23.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep",
@@ -233227,10 +233242,10 @@
       "relative_path": "08_VERIFICATION/zvec-ai-zvec-grep-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai/zvec-grep",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "b750627e",
-      "content_hash": "cf0e77a318e20c0e6742c989996514fc37b84a031df8ce12079264c51ebce079",
+      "source_version": "de5d591b",
+      "content_hash": "7524e5ec0663ccc90768890c621aa4764fb6dd3180fcb8f20f7179e62e8b3183",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T20:54:39.099Z"
+      "persisted_at": "2026-12-17T10:07:23.720Z"
     },
     "learn-huggingface-openbmb-minicpm-ocr-1-0": {
       "learning_id": "learn-huggingface-openbmb-minicpm-ocr-1-0",
@@ -276573,16 +276588,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
       "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "content_hash": "0ae4f684899bbb9bf0956f99ec528cd9cec9c2e3306cd0d808328915468ba19d",
+      "content_hash": "83426494be5e52f53f7ea3b05d9ea2b7f57edf691716a653ba9772aa0b4d36ac",
       "dossier_path": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14577,
+          "title": "Speculative Multi-Token Prediction (MTP) Tensor Preservation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14578,
+          "title": "Multi-Modal Cross-Attention Projector Isolation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14579,
+          "title": "Subspace Orthogonalization Refusal Nullification (Abliteration) Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T04:32:03.477Z",
+      "verified_at": "2026-12-17T10:06:55.325Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304004,8 +304035,8 @@
       "slug": "amir1376-ab-download-manager",
       "platform": "github",
       "source_url": "https://github.com/amir1376/ab-download-manager",
-      "source_version": "d559f5b3",
-      "content_hash": "ef73c4b6c5d4639211138a1f09d7c13273d264523b3878080624f50c4af97395",
+      "source_version": "7d7c9362",
+      "content_hash": "3f15e372dbaaccdcb468e798ddd96ead7d5bff1e7665d6ef7c70b68b197a1769",
       "dossier_path": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/amir1376-ab-download-manager-learnings.md",
       "promoted_rules": [
@@ -304033,6 +304064,21 @@
           "number": 13623,
           "title": "Open With on linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14583,
+          "title": "Ingestion-Time Schema Sanitization of Foreign Serialized Entities",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14584,
+          "title": "Guard Dynamic UI Loading Indicators Against Idle-State Visual Thrashing",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14585,
+          "title": "RFC-Compliant MIME Encoded-Word Decoding for Network Ingestion File Targets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -304040,7 +304086,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-12T06:55:50.769Z",
+      "verified_at": "2026-12-17T10:09:33.670Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304082,10 +304128,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "repository": "amir1376/ab-download-manager",
-      "source_version": "d559f5b3",
-      "content_hash": "d0dab5097d60f96445ce8edc08f31e3518f106cbfc3deed5265413dbd465ad45",
+      "source_version": "7d7c9362",
+      "content_hash": "18bafc17ed703a53caff0a3268555096d5ee7ea4808719da74787cf3825a7a33",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:55:51.753Z"
+      "persisted_at": "2026-12-17T10:09:35.245Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager",
@@ -304094,10 +304140,10 @@
       "relative_path": "08_VERIFICATION/amir1376-ab-download-manager-verification-protocol-empirical-defect-shield-for-a.md",
       "title": "Verification Protocol: Empirical Defect Shield for amir1376/ab-download-manager",
       "repository": "amir1376/ab-download-manager",
-      "source_version": "d559f5b3",
-      "content_hash": "1f9b4c4ea8714f604b2212a0dea0699a5935b567b812fd25a7a0d818fb3fabbf",
+      "source_version": "7d7c9362",
+      "content_hash": "a5baabb9cbb78d34ad44c0a6fc32dc41ac79c0ae16e1a5e22680c24cef27e15b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:55:52.026Z"
+      "persisted_at": "2026-12-17T10:09:36.050Z"
     },
     "rule-9115": {
       "learning_id": "rule-9115",
@@ -304145,9 +304191,9 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "1bdec8a0043ed236223d18d6f730c7785851299438624de6d53903dcae5eb26e",
+      "content_hash": "3a3e1a30375242c119878b14dfd3d9d71da6373943548190a6338cc554193dc3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-12T06:55:58.131Z"
+      "persisted_at": "2026-12-17T10:10:20.370Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-amir1376-ab-download-manager-l",
@@ -304157,9 +304203,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for amir1376-ab-download-manager-learnings",
       "repository": "amir1376-ab-download-manager-learnings",
       "source_version": "HEAD",
-      "content_hash": "ead6da5c3b0eced03c0287d1d88b12fbf273b7fc86900d4825a21bf8086867c5",
+      "content_hash": "df407a93fdf696b48ee39cbfa2a52828fc420b833bdda765477644a40b58f19b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-12T06:55:58.398Z"
+      "persisted_at": "2026-12-17T10:10:21.243Z"
     },
     "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue": {
       "item_id": "candidate_directive-meta-send-subscribe-snapshots-through-the-notification-queue",
@@ -317023,10 +317069,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "repository": "zvec-ai/zvec-grep",
-      "source_version": "46db6f1f",
-      "content_hash": "9d1974fd27fd4901af6155bc915c2b2947190662824383e5a0b05636509c42bc",
+      "source_version": "de5d591b",
+      "content_hash": "d47e01b27e9e4018bfb64306c9d384aedc6e49e8cbf0860c72a25e9a2ece694e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-08T21:14:08.195Z"
+      "persisted_at": "2026-12-17T10:07:23.182Z"
     },
     "rule-9370": {
       "learning_id": "rule-9370",
@@ -317074,9 +317120,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "dce92e495dae2551a8d74c60bdbba9e2fc1f82455e3a89d9a76c667e4b6a293d",
+      "content_hash": "89c1d6e00437915de1ceb7f716829f63c66bdb209fc40418c1003426a30717d1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-10T02:34:31.786Z"
+      "persisted_at": "2026-12-17T10:09:40.343Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -520805,6 +520851,336 @@
       "content_hash": "6ccd3e2c5650a505866a1a71777a606f337c83c77f419e089e36ebcbd7a7be7f",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T09:43:50.564Z"
+    },
+    "rule-14577": {
+      "learning_id": "rule-14577",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14577,
+      "title": "Speculative Multi-Token Prediction (MTP) Tensor Preservation Invariant",
+      "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:06:55.325Z"
+    },
+    "rule-14578": {
+      "learning_id": "rule-14578",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14578,
+      "title": "Multi-Modal Cross-Attention Projector Isolation Invariant",
+      "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:06:55.325Z"
+    },
+    "rule-14579": {
+      "learning_id": "rule-14579",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14579,
+      "title": "Subspace Orthogonalization Refusal Nullification (Abliteration) Invariant",
+      "source_url": "https://huggingface.co/HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:06:55.325Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-quality-verifica.md",
+      "title": "Quality & Verification Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "content_hash": "2713fa4b0c9c09fe36ff7bf1183443c16428fdbc11b7052016b92b682494f3cd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:06:56.434Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hauhaucs-qwen3-8-27b-uncensore": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hauhaucs-qwen3-8-27b-uncensore",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-verification-pro.md",
+      "title": "Verification Protocol: Empirical Defect Shield for HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "source_version": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "content_hash": "7dc4559268526fddf880a54251a8752c7f8e21c2be03dd4c55c2b5e6c415248c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:06:56.761Z"
+    },
+    "rule-14580": {
+      "learning_id": "rule-14580",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14580,
+      "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "de5d591b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:07:21.619Z"
+    },
+    "rule-14581": {
+      "learning_id": "rule-14581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14581,
+      "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "de5d591b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:07:21.619Z"
+    },
+    "rule-14582": {
+      "learning_id": "rule-14582",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14582,
+      "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
+      "source_url": "https://github.com/zvec-ai/zvec-grep",
+      "source_version": "de5d591b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:07:21.619Z"
+    },
+    "candidate_directive-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries": {
+      "item_id": "candidate_directive-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY7F-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3cb4df82fb1a35eb66df5e58df0f72b183385cf17a15f9cefe0c47824cd13e9f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:09:39.437Z"
+    },
+    "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers": {
+      "item_id": "candidate_directive-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY7G-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e5a82125395adc908e26289ee945fe36db6c676a2bab72463e81d7d9e45f562",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:09:39.743Z"
+    },
+    "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort": {
+      "item_id": "candidate_directive-asynchronous-task-pool-active-cancellation-on-barrier-abort",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DY7G-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
+      "repository": "zvec-ai-zvec-grep-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bbd1376e2405c6c5cde78727a15195b9cc2aa344fe4e81132cb71c9f9c9be97c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:40.044Z"
+    },
+    "rule-14583": {
+      "learning_id": "rule-14583",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14583,
+      "title": "Ingestion-Time Schema Sanitization of Foreign Serialized Entities",
+      "source_url": "https://github.com/amir1376/ab-download-manager",
+      "source_version": "7d7c9362",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:09:33.670Z"
+    },
+    "rule-14584": {
+      "learning_id": "rule-14584",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14584,
+      "title": "Guard Dynamic UI Loading Indicators Against Idle-State Visual Thrashing",
+      "source_url": "https://github.com/amir1376/ab-download-manager",
+      "source_version": "7d7c9362",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:09:33.670Z"
+    },
+    "rule-14585": {
+      "learning_id": "rule-14585",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14585,
+      "title": "RFC-Compliant MIME Encoded-Word Decoding for Network Ingestion File Targets",
+      "source_url": "https://github.com/amir1376/ab-download-manager",
+      "source_version": "7d7c9362",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T10:09:33.670Z"
+    },
+    "candidate_directive-ingestion-time-schema-sanitization-of-foreign-serialized-entities": {
+      "item_id": "candidate_directive-ingestion-time-schema-sanitization-of-foreign-serialized-entities",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ET0T-ingestion-time-schema-sanitization-of-foreign-serialized-entities.md",
+      "title": "Ingestion-Time Schema Sanitization of Foreign Serialized Entities",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5141b42fce4d1f5977b57d11c5913552a3018df0d5044382d113dc96f2ccfbf9",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-17T10:10:19.374Z"
+    },
+    "candidate_directive-guard-dynamic-ui-loading-indicators-against-idle-state-visual-thrashing": {
+      "item_id": "candidate_directive-guard-dynamic-ui-loading-indicators-against-idle-state-visual-thrashing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ET0T-guard-dynamic-ui-loading-indicators-against-idle-state-visual-thrashing.md",
+      "title": "Guard Dynamic UI Loading Indicators Against Idle-State Visual Thrashing",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19eca21f8b787ca9422ad8fcbfc859ee7ec59a97f20014da5e5682862f3c14dd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:10:19.711Z"
+    },
+    "candidate_directive-rfc-compliant-mime-encoded-word-decoding-for-network-ingestion-file-targets": {
+      "item_id": "candidate_directive-rfc-compliant-mime-encoded-word-decoding-for-network-ingestion-file-targets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ET0U-rfc-compliant-mime-encoded-word-decoding-for-network-ingestion-file-targets.md",
+      "title": "RFC-Compliant MIME Encoded-Word Decoding for Network Ingestion File Targets",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "da82d790331b186ada840ecdc7acd29146a2bd60fa6acca815b51bb78b119e50",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:10:20.043Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-amir1376-ab-download-manager": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-amir1376-ab-download-manager",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-amir1376-ab-download-manager-adr-subsystem-boundary-modular-decoupling-in-amir13.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in amir1376/ab-download-manager",
+      "repository": "amir1376/ab-download-manager",
+      "source_version": "7d7c9362",
+      "content_hash": "74d2e81fe584b457baacf34306e075bc90ce271f53e299337223a2713dacedcd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:09:35.558Z"
+    },
+    "agent_contract-agent-contract-amir1376-ab-download-manager-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-amir1376-ab-download-manager-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/amir1376-ab-download-manager-agent-contract-amir1376-ab-download-manager-autonom.md",
+      "title": "Agent Contract: amir1376/ab-download-manager Autonomous Specialist Persona",
+      "repository": "amir1376/ab-download-manager",
+      "source_version": "7d7c9362",
+      "content_hash": "5b5d18044ea3fd466fbddb7f4fa501e076503fa0e1bc1d6cb486744a2a840547",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:09:35.797Z"
+    },
+    "candidate_directive-speculative-multi-token-prediction-mtp-tensor-preservation-invariant": {
+      "item_id": "candidate_directive-speculative-multi-token-prediction-mtp-tensor-preservation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZUA-speculative-multi-token-prediction-mtp-tensor-preservation-invariant.md",
+      "title": "Speculative Multi-Token Prediction (MTP) Tensor Preservation Invariant",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "686bb425f2204bc7e2ede768c7d6c227322d6116e7b7f913077494e41bbf6f32",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:41.560Z"
+    },
+    "candidate_directive-multi-modal-cross-attention-projector-isolation-invariant": {
+      "item_id": "candidate_directive-multi-modal-cross-attention-projector-isolation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZUF-multi-modal-cross-attention-projector-isolation-invariant.md",
+      "title": "Multi-Modal Cross-Attention Projector Isolation Invariant",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bd0f43deaa76116d58543e9b2cb23ba53205fd4a910c1ffdf45b0a55b671ef9d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:41.864Z"
+    },
+    "candidate_directive-subspace-orthogonalization-refusal-nullification-abliteration-invariant": {
+      "item_id": "candidate_directive-subspace-orthogonalization-refusal-nullification-abliteration-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-DZUG-subspace-orthogonalization-refusal-nullification-abliteration-invariant.md",
+      "title": "Subspace Orthogonalization Refusal Nullification (Abliteration) Invariant",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "533103d02e7565c6e47373e86b9fce09ed9b4c5319e21673568f6616a9d9bc82",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:42.163Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings-qualit.md",
+      "title": "Quality & Verification Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68de4d1ba5d7c9197adec5563d6d038724571a612a6027d3dbffe16ec74c8a44",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:42.461Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-hauhaucs-qwen3-8-27b-uncens": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-hauhaucs-qwen3-8-27b-uncens",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings-verifi.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4a5fd41f6215dcb4a0f495981f3bcf45dbfec16aae99ca4d612b9be86ee62316",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T10:09:42.750Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-amir1376-ab-download-manager-learni": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-amir1376-ab-download-manager-learni",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-amir1376-ab-download-manager-learnings-adr-subsystem-boundary-modular-decoupling.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in amir1376-ab-download-manager-learnings",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cc3c59221e11293aeecac561b9016510a22ed77bb7ebd90e397e210252d0770f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:10:20.685Z"
+    },
+    "agent_contract-agent-contract-amir1376-ab-download-manager-learnings-autonomous-specialist-pers": {
+      "item_id": "agent_contract-agent-contract-amir1376-ab-download-manager-learnings-autonomous-specialist-pers",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/amir1376-ab-download-manager-learnings-agent-contract-amir1376-ab-download-manag.md",
+      "title": "Agent Contract: amir1376-ab-download-manager-learnings Autonomous Specialist Persona",
+      "repository": "amir1376-ab-download-manager-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33cb5906e748fdaa4389eff2292b47adbd420de8bb29b2a28aa9def013c4f6a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T10:10:20.965Z"
     }
   },
   "ai-builder-brain": {

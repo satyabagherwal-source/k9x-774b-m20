@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T09:43:53.785Z",
-  "total_records": 4285,
+  "last_updated": "2026-12-17T10:10:20.370Z",
+  "total_records": 4288,
   "domains": {
     "A": {
       "total": 46,
@@ -3571,7 +3571,7 @@
       ]
     },
     "I": {
-      "total": 248,
+      "total": 249,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -3820,7 +3820,8 @@
         "domain_intelligence-content-information-intelligence-appwrite-appwrite-core-invariants",
         "domain_intelligence-content-information-intelligence-appwrite-appwrite-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-core-invariants",
-        "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-neuron-core-neuron-ai-learnings-core-invariants",
+        "DOM-I-9FF34626"
       ]
     },
     "J": {
@@ -3921,7 +3922,7 @@
       ]
     },
     "K": {
-      "total": 347,
+      "total": 349,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -4269,7 +4270,9 @@
         "domain_intelligence-quality-verification-intelligence-future-agi-omega-core-invariants",
         "domain_intelligence-quality-verification-intelligence-future-agi-omega-learnings-core-invariants",
         "DOM-K-354850F2",
-        "DOM-K-8DCD5E09"
+        "DOM-K-8DCD5E09",
+        "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
+        "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag"
       ]
     },
     "L": {
@@ -31841,8 +31844,8 @@
       "title": "Architecture Intelligence: amir1376/ab-download-manager Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-architecture-intelligence-amir1376-ab-download-mana.md",
       "repository": "amir1376/ab-download-manager",
-      "content_hash": "d0dab5097d60f96445ce8edc08f31e3518f106cbfc3deed5265413dbd465ad45",
-      "created_at": "2026-12-12T06:55:51.753Z"
+      "content_hash": "18bafc17ed703a53caff0a3268555096d5ee7ea4808719da74787cf3825a7a33",
+      "created_at": "2026-12-17T10:09:35.245Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-core-invariants",
@@ -31859,8 +31862,8 @@
       "title": "Architecture Intelligence: amir1376-ab-download-manager-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-amir1376-ab-download-manager-learnings-architecture-intelligence-amir1376-ab-dow.md",
       "repository": "amir1376-ab-download-manager-learnings",
-      "content_hash": "1bdec8a0043ed236223d18d6f730c7785851299438624de6d53903dcae5eb26e",
-      "created_at": "2026-12-12T06:55:58.131Z"
+      "content_hash": "3a3e1a30375242c119878b14dfd3d9d71da6373943548190a6338cc554193dc3",
+      "created_at": "2026-12-17T10:10:20.370Z"
     },
     "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari": {
       "record_id": "domain_intelligence-content-information-intelligence-risingwavelabs-risingwave-learnings-core-invari",
@@ -35406,8 +35409,8 @@
       "title": "Architecture Intelligence: zvec-ai/zvec-grep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-architecture-intelligence-zvec-ai-zvec-grep-core-invariants.md",
       "repository": "zvec-ai/zvec-grep",
-      "content_hash": "9d1974fd27fd4901af6155bc915c2b2947190662824383e5a0b05636509c42bc",
-      "created_at": "2026-12-08T21:14:08.195Z"
+      "content_hash": "d47e01b27e9e4018bfb64306c9d384aedc6e49e8cbf0860c72a25e9a2ece694e",
+      "created_at": "2026-12-17T10:07:23.182Z"
     },
     "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -35415,8 +35418,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "dce92e495dae2551a8d74c60bdbba9e2fc1f82455e3a89d9a76c667e4b6a293d",
-      "created_at": "2026-12-10T02:34:31.786Z"
+      "content_hash": "89c1d6e00437915de1ceb7f716829f63c66bdb209fc40418c1003426a30717d1",
+      "created_at": "2026-12-17T10:09:40.343Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -76713,6 +76716,58 @@
       "repository": "hf-ifm-pan2-learnings",
       "content_hash": "1a6c60d5465d9ea96fe0c3c9769c0acf7d1b9ed0843d75b8041d5a2eeddcd88f",
       "created_at": "2026-12-17T09:43:50.285Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggre",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-quality-verifica.md",
+      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "content_hash": "2713fa4b0c9c09fe36ff7bf1183443c16428fdbc11b7052016b92b682494f3cd",
+      "created_at": "2026-12-17T10:06:56.434Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-ag",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings-qualit.md",
+      "repository": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "content_hash": "68de4d1ba5d7c9197adec5563d6d038724571a612a6027d3dbffe16ec74c8a44",
+      "created_at": "2026-12-17T10:09:42.461Z"
+    },
+    "DOM-I-9FF34626": {
+      "record_id": "DOM-I-9FF34626",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "MIME Encoded-Word Header Corruption in International Attachments (BUG-HEADER-02)",
+      "content": "Inbound network protocol headers from HTTP/1.1 and email-forwarding gateways violate clean ASCII assumptions; processing requires multi-stage MIME and URI charset decoders.",
+      "content_hash": "411051d4c0d33147314a9189632d9ba003ac33e541530baedcc96b9c15df0068",
+      "summary": "The network interceptor read `Content-Disposition` via plain string extraction without decoding RFC 2047 MIME Encoded-Words. -> Inbound network protocol headers from HTTP/1.1 and email-forwarding gateways violate clean ASCII assumptions; processing requires multi-stag",
+      "provenance": {
+        "source_uri": "project://amir1376-ab-download-manager/amir1376-ab-download-manager-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T10:09:43.028Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (amir1376-ab-download-manager)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #535 (\"Downloading with AB DM a PDF file attached to an email\")."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T10:10:18.503Z"
     }
   }
 }

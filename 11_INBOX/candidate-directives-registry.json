@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T09:43:53.360Z",
+  "last_updated": "2026-12-17T10:10:20.043Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159823,6 +159823,123 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CBE077-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-DY7F",
+      "directive_title": "Invariant Preservation of Non-Unicode File Paths Across Network/IPC Boundaries",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DY7F-invariant-preservation-of-non-unicode-file-paths-across-network-ipc-boundaries.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DY7G",
+      "directive_title": "Asynchronous Task Pool Active Cancellation on Barrier Abort",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DY7G-asynchronous-task-pool-active-cancellation-on-barrier-abort.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ET0T",
+      "directive_title": "Guard Dynamic UI Loading Indicators Against Idle-State Visual Thrashing",
+      "source_repo": "amir1376-ab-download-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ET0T-guard-dynamic-ui-loading-indicators-against-idle-state-visual-thrashing.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-ET0U",
+      "directive_title": "RFC-Compliant MIME Encoded-Word Decoding for Network Ingestion File Targets",
+      "source_repo": "amir1376-ab-download-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ET0U-rfc-compliant-mime-encoded-word-decoding-for-network-ingestion-file-targets.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-DY7G",
+      "directive_title": "Strict Type-Safe Boolean-to-Integer Coercion Rejection in LLM Output Parsers",
+      "source_repo": "zvec-ai-zvec-grep-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DY7G-strict-type-safe-boolean-to-integer-coercion-rejection-in-llm-output-parsers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AE2791",
+      "directive_title": "Project Learning Record (Full-Spectrum Forensic Harvest): HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AE2791-project-learning-record-full-spectrum-fo.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-DZUA",
+      "directive_title": "Speculative Multi-Token Prediction (MTP) Tensor Preservation Invariant",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZUA-speculative-multi-token-prediction-mtp-tensor-preservation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-DZUF",
+      "directive_title": "Multi-Modal Cross-Attention Projector Isolation Invariant",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZUF-multi-modal-cross-attention-projector-isolation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-DZUG",
+      "directive_title": "Subspace Orthogonalization Refusal Nullification (Abliteration) Invariant",
+      "source_repo": "hf-hauhaucs-qwen3.8-27b-uncensored-hauhaucs-aggressive-mtp-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-DZUG-subspace-orthogonalization-refusal-nullification-abliteration-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-03AE09",
+      "directive_title": "Checksum State Loading Deserialization Crash & Spurious Loader Animation (BUG-CHECKSUM-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "amir1376-ab-download-manager",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-03AE09-checksum-state-loading-deserialization-c.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-ET0T",
+      "directive_title": "Ingestion-Time Schema Sanitization of Foreign Serialized Entities",
+      "source_repo": "amir1376-ab-download-manager-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-ET0T-ingestion-time-schema-sanitization-of-foreign-serialized-entities.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "I"
     }
   ]
 }
