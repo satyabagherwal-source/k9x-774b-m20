@@ -2,19 +2,19 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T07:35:05.926Z",
+  "updated_at": "2026-12-17T08:09:11.966Z",
   "statistics": {
-    "total_nodes": 1044,
-    "total_edges": 376,
+    "total_nodes": 1047,
+    "total_edges": 377,
     "domain_distribution": {
       "D": 515,
       "M": 1,
-      "H": 275,
+      "H": 277,
       "J": 31,
       "K": 91,
       "L": 28,
       "G": 1,
-      "F": 65,
+      "F": 66,
       "B": 11,
       "E": 3,
       "I": 21,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 363,
+      "CONSTRAINED_BY_ARCHITECTURE": 364,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -23272,6 +23272,73 @@
       ],
       "created_at": "2026-12-17T07:35:05.925Z",
       "updated_at": "2026-12-17T07:35:05.925Z"
+    },
+    "DOM-H-E620AA7B": {
+      "id": "DOM-H-E620AA7B",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Query Engine V2 Hash Join Memory Pool Exhaustion on Scalar Subqueries (BUG-ENGINE-DATA-01)",
+      "summary": "The query planner lacked an optimizer rule to differentiate between true multi-row joins and singleton scalar subqueries. Consequently, when -> Scalar subqueries joined to analytical system tables must never construct memory-resident hash tables from the scanned entity; they must eva",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:06:45.541Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-12-17T08:07:22.694Z",
+      "updated_at": "2026-12-17T08:07:22.694Z"
+    },
+    "DOM-F-51F59368": {
+      "id": "DOM-F-51F59368",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Frame Desynchronization via Implicit Token-Stream Asynchrony (BUG-HARU-01)",
+      "summary": "Language models naturally predict text tokens sequentially. In a synchronous full-duplex setup, text tokens must be emitted at most **one pe -> Full-duplex multimodal systems require a single unified temporal clock. Generation cannot be driven by token termination conditions; it must",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-higurashi-ai-haru-4b/hf-higurashi-ai-haru-4b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:07:27.516Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-higurashi-ai-haru-4b)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-17T08:08:11.942Z",
+      "updated_at": "2026-12-17T08:08:11.942Z"
+    },
+    "DOM-H-3E7CE3BA": {
+      "id": "DOM-H-3E7CE3BA",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Section Chunker Dropped Markdown Sub-Min Chunks & Header Pollution Inside Code Fences (BUG-INGEST-01)",
+      "summary": "1. The boundary loop filtered strictly on `if len(section_text) >= self.strategy.min_chunk_size:`, with no accumulation buffer.\n  2. The reg -> Parsing formatted text requires token awareness. Lexing headers without masking verbatim environments (code blocks) destroys syntax tree int",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:08:14.899Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "I"
+      ],
+      "created_at": "2026-12-17T08:09:11.966Z",
+      "updated_at": "2026-12-17T08:09:11.966Z"
     }
   },
   "edges": [
@@ -27034,6 +27101,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-L-FBA709ED [L] with Domain G",
       "created_at": "2026-12-17T07:35:05.926Z"
+    },
+    {
+      "id": "EDGE-855CEFC0D718",
+      "sourceId": "DOM-H-3E7CE3BA",
+      "targetId": "NODE-I-domain-bridge-i",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-3E7CE3BA [H] with Domain I",
+      "created_at": "2026-12-17T08:09:11.966Z"
     }
   ]
 }

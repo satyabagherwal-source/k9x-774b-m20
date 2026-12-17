@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T07:49:48.633Z",
+  "last_updated": "2026-12-17T08:09:13.603Z",
   "directives": [
     {
       "id": "CD-001",
@@ -159551,6 +159551,112 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A8E911-variables-keep-overflowing-variant-colum.md",
       "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-0PSB",
+      "directive_title": "Monotonic Feature Ride-Along Progression in Distributed Consensus",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0PSB-monotonic-feature-ride-along-progression-in-distributed-consensus.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-0PSD",
+      "directive_title": "Screen Synchronization and Terminal Output Buffer Inversion",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0PSD-screen-synchronization-and-terminal-output-buffer-inversion.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-31ZA",
+      "directive_title": "Monotonic Ordered-Index Interval Intersect Rule",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-31ZA-monotonic-ordered-index-interval-intersect-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-31ZB",
+      "directive_title": "Non-Destructive Ingestion Preservation Invariant",
+      "source_repo": "doobidoo-mcp-memory-service-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-31ZB-non-destructive-ingestion-preservation-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-ZSIY",
+      "directive_title": "Non-Destructive Ingestion Preservation Invariant",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "53a5293c",
+      "staged_file": "11_INBOX/candidate-directives/CD-ZSIY-non-destructive-ingestion-preservation-invariant.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-6C1867",
+      "directive_title": "Silent Profile Eviction & CLI State Deletion During Cloud Authentication (BUG-CLI-ENV-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "restatedev-restate",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6C1867-silent-profile-eviction-cli-state-deleti.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-0PSC",
+      "directive_title": "Version-Vector State Hashing for Distributed Key-Value Optimistic Concurrency",
+      "source_repo": "restatedev-restate-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0PSC-version-vector-state-hashing-for-distributed-key-value-optimistic-concurrency.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-EE0451",
+      "directive_title": "Bluetooth & Audio I/O Buffer Lag Inducing Acoustic Echo Cancellation Failure (BUG-HARU-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-higurashi-ai-haru-4b",
+      "domain_letter": "A",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EE0451-bluetooth-audio-i-o-buffer-lag-inducing-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-1RQ3",
+      "directive_title": "Codec Stride Exact Factorization Product Invariant",
+      "source_repo": "hf-higurashi-ai-haru-4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1RQ3-codec-stride-exact-factorization-product-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-1RQ4",
+      "directive_title": "MeanFlow Single-Step Velocity Invariant for Latent Flow Matching",
+      "source_repo": "hf-higurashi-ai-haru-4b-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1RQ4-meanflow-single-step-velocity-invariant-for-latent-flow-matching.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
     }
   ]
 }

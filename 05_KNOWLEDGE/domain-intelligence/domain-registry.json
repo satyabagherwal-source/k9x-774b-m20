@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T07:49:49.102Z",
-  "total_records": 4265,
+  "last_updated": "2026-12-17T08:09:14.070Z",
+  "total_records": 4270,
   "domains": {
     "A": {
       "total": 46,
@@ -1535,7 +1535,7 @@
       ]
     },
     "F": {
-      "total": 195,
+      "total": 196,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1731,11 +1731,12 @@
         "domain_intelligence-design-intelligence-nativewind-nativewind-core-invariants",
         "DOM-F-91AF718A",
         "domain_intelligence-design-intelligence-nativewind-nativewind-learnings-core-invariants",
-        "DOM-F-F0BE80AF"
+        "DOM-F-F0BE80AF",
+        "DOM-F-51F59368"
       ]
     },
     "G": {
-      "total": 659,
+      "total": 661,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2395,11 +2396,13 @@
         "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in",
         "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants",
-        "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-higurashi-ai-haru-4b-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants"
       ]
     },
     "H": {
-      "total": 1149,
+      "total": 1151,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3549,7 +3552,9 @@
         "DOM-H-18B574FD",
         "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
         "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-lear",
-        "DOM-H-284E6E9B"
+        "DOM-H-284E6E9B",
+        "DOM-H-E620AA7B",
+        "DOM-H-3E7CE3BA"
       ]
     },
     "I": {
@@ -15215,8 +15220,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "4effbafa57bc2eadf7970eaa95ca10b02d4eb4106cd3e2b23515d762632da37f",
-      "created_at": "2026-12-16T02:42:46.191Z"
+      "content_hash": "41972943bb5ab859785e78574d594e5df8bef60ea3873f02beeb1c17f43047e3",
+      "created_at": "2026-12-17T08:06:41.707Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -15723,8 +15728,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "7b9fa24dab18e6066951179da2c64bdf04b2e148f9d73fcea7cab0b974d6e4a9",
-      "created_at": "2026-12-15T19:54:52.154Z"
+      "content_hash": "a906b12fa0c965fd74671922159acedec582307aadaa2afc7f78f9db85e0879b",
+      "created_at": "2026-12-17T08:04:42.202Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -15800,8 +15805,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "a737e9a91f36743951bac8a3686cd873e54ea60828d1d7a556375023542721d0",
-      "created_at": "2026-12-15T19:55:09.824Z"
+      "content_hash": "a2408fcb91e9a559a3e561e439f0e28dfd86d1d77d89f42b6c237281291ac78a",
+      "created_at": "2026-12-17T08:07:26.334Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -23931,8 +23936,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "d969760477b5abb749af0b4dab2d977f1af9cab26c93ca9379e8c36bf4a1c854",
-      "created_at": "2026-12-16T02:42:51.899Z"
+      "content_hash": "291cddf82a014602c706ae9484448b32fc362ab0939671cd1ee126c2009ea07b",
+      "created_at": "2026-12-17T08:09:14.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -76297,6 +76302,134 @@
       "confidence": 0.87,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T07:35:05.868Z"
+    },
+    "domain_intelligence-architecture-intelligence-higurashi-ai-haru-4b-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-higurashi-ai-haru-4b-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: higurashi-ai/Haru-4B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-higurashi-ai-haru-4b-architecture-intelligence-higurashi-ai-haru-4b-core-inva.md",
+      "repository": "higurashi-ai/Haru-4B",
+      "content_hash": "686f0dbfa663007b90b2c65ec0b23074c7618946b551002e5cf42df856cbe1ff",
+      "created_at": "2026-12-17T08:04:52.157Z"
+    },
+    "DOM-H-E620AA7B": {
+      "record_id": "DOM-H-E620AA7B",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [],
+      "title": "Query Engine V2 Hash Join Memory Pool Exhaustion on Scalar Subqueries (BUG-ENGINE-DATA-01)",
+      "content": "Scalar subqueries joined to analytical system tables must never construct memory-resident hash tables from the scanned entity; they must evaluate the scalar independently or force the subquery onto the build side.",
+      "content_hash": "cba9b451c9521f9a2e41905c35a6c9ee26c8b62dae786910c5095f3d16dc01fc",
+      "summary": "The query planner lacked an optimizer rule to differentiate between true multi-row joins and singleton scalar subqueries. Consequently, when -> Scalar subqueries joined to analytical system tables must never construct memory-resident hash tables from the scanned entity; they must eva",
+      "provenance": {
+        "source_uri": "project://restatedev-restate/restatedev-restate-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:06:45.541Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (restatedev-restate)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue #6264, closed December 14, 2026."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:07:22.625Z"
+    },
+    "DOM-F-51F59368": {
+      "record_id": "DOM-F-51F59368",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Frame Desynchronization via Implicit Token-Stream Asynchrony (BUG-HARU-01)",
+      "content": "Full-duplex multimodal systems require a single unified temporal clock. Generation cannot be driven by token termination conditions; it must be driven by physical temporal ticks.",
+      "content_hash": "f8aad56c7cba9d0ae0221de1b0bd636683a14bd20690cf4913f7c30ca29df117",
+      "summary": "Language models naturally predict text tokens sequentially. In a synchronous full-duplex setup, text tokens must be emitted at most **one pe -> Full-duplex multimodal systems require a single unified temporal clock. Generation cannot be driven by token termination conditions; it must",
+      "provenance": {
+        "source_uri": "project://hf-higurashi-ai-haru-4b/hf-higurashi-ai-haru-4b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:07:27.516Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-higurashi-ai-haru-4b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "`README.md`: *\"Every 133 ms the model takes one frame of the user's audio and produces one frame of its own audio and text. User audio, model audio and model text are summed into a single position of the language model...\"*"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:08:11.867Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-higurashi-ai-haru-4b-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-higurashi-ai-haru-4b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-higurashi-ai-haru-4b-learnings-architecture-intelligence-hf-higurashi-ai-haru.md",
+      "repository": "hf-higurashi-ai-haru-4b-learnings",
+      "content_hash": "f9ed6e8cdd9f4e82f19d82f6446bf8d231feb5cf44e1202ef2da04725ccaf803",
+      "created_at": "2026-12-17T08:08:14.079Z"
+    },
+    "DOM-H-3E7CE3BA": {
+      "record_id": "DOM-H-3E7CE3BA",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "I",
+          "id": "content_information",
+          "name": "Content & Information Intelligence"
+        }
+      ],
+      "title": "Section Chunker Dropped Markdown Sub-Min Chunks & Header Pollution Inside Code Fences (BUG-INGEST-01)",
+      "content": "Parsing formatted text requires token awareness. Lexing headers without masking verbatim environments (code blocks) destroys syntax tree integrity. Sub-threshold fragments must be merged, never dropped.",
+      "content_hash": "57204e54ae4fb391f8c7fa66527cb527df06ce73713f881a24560364eef616d9",
+      "summary": "1. The boundary loop filtered strictly on `if len(section_text) >= self.strategy.min_chunk_size:`, with no accumulation buffer.\n  2. The reg -> Parsing formatted text requires token awareness. Lexing headers without masking verbatim environments (code blocks) destroys syntax tree int",
+      "provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T08:08:14.899Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Commit `274ad2b1`, PR #2255, Issue #2249."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "I"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T08:09:11.889Z"
     }
   }
 }

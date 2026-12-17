@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "1b167bf7",
+    "sourceVersion": "53a5293c",
     "license": "Apache-2.0",
-    "contentHash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
-    "lastHarvestedAt": "2026-12-16T02:42:45.562Z",
+    "contentHash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
+    "lastHarvestedAt": "2026-12-17T08:06:39.953Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "19d1adae",
+    "sourceVersion": "9599f7b2",
     "license": "NOASSERTION",
-    "contentHash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
-    "lastHarvestedAt": "2026-12-15T19:54:51.475Z",
+    "contentHash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
+    "lastHarvestedAt": "2026-12-17T08:04:40.511Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -12575,8 +12575,8 @@
     "sourceUrl": "https://huggingface.co/higurashi-ai/Haru-4B",
     "sourceVersion": "hf-higurashi-ai-haru-4b",
     "license": "Open-Source",
-    "contentHash": "e72f47c3a6614d0c7ed7a868a3b0575e829ef6dd712342849dc68f03b8617a7b",
-    "lastHarvestedAt": "2026-12-09T03:29:54.961Z",
+    "contentHash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
+    "lastHarvestedAt": "2026-12-17T08:04:51.151Z",
     "learningId": "learn-huggingface-higurashi-ai-haru-4b"
   },
   "jithin-sabu-purge-app": {

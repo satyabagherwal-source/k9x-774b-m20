@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-ECFA",
-    "timestamp": "2026-12-15T13:50:34.342Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "e76385de8d99c003e8445d117ab7f7dcaae58e01b6d908cada7f09357d79a7b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-ZR7N",
-    "timestamp": "2026-12-15T14:07:13.283Z",
-    "repository": "Dicklesworthstone/destructive_command_guard",
-    "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-    "contentHash": "1c309d15852a896ade1f74e38ccf399e39bc8ba3c603ac8b5d4cc780405c7a73",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-ZYHX",
-    "timestamp": "2026-12-15T14:07:22.725Z",
-    "repository": "smallstep/cli",
-    "learningId": "learn-github-smallstep-cli",
-    "contentHash": "6b0300649c6f5612e996a3a60e7c8b5d9caa91953fb5e96859b5e63ac0b23fde",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-0K6T",
     "timestamp": "2026-12-15T14:35:50.453Z",
     "repository": "walidboulanouar/freefall",
@@ -7492,6 +7447,51 @@
     "contentHash": "a0078852d1b49fac2e9837e755344aae70dc4317c1385f00556fbd742184cd64",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-X7ZS",
+    "timestamp": "2026-12-17T08:04:40.504Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-XG7D",
+    "timestamp": "2026-12-17T08:04:51.145Z",
+    "repository": "higurashi-ai/Haru-4B",
+    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+    "contentHash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-ZS5N",
+    "timestamp": "2026-12-17T08:06:39.947Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

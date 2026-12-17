@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T07:49:35.573Z",
+  "last_updated": "2026-12-17T08:06:39.965Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "12593a10780c6de9c5723522da64971999e9f8ab023ebeefa32ce5e16d1daba1",
-      "verified_at": "2026-12-16T02:42:45.571Z",
+      "content_hash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
+      "verified_at": "2026-12-17T08:06:39.964Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T02:42:45.571Z"
+      "last_updated": "2026-12-17T08:06:39.964Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -10536,14 +10536,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-restatedev-restate",
-      "content_hash": "ba9a3dcbc88974263d53edb6be59cbe5e7f3a723732e8723858d89a4ce717844",
-      "verified_at": "2026-12-15T19:54:51.484Z",
+      "content_hash": "411c7ea996190c1deb7a1cbec8005606fd47ad5a67362f3f6aa67857df3eae55",
+      "verified_at": "2026-12-17T08:04:40.522Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T19:54:51.484Z"
+      "last_updated": "2026-12-17T08:04:40.522Z"
     },
     "Kong/kubernetes-ingress-controller": {
       "repository": "Kong/kubernetes-ingress-controller",
@@ -18921,14 +18921,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-higurashi-ai-haru-4b",
-      "content_hash": "e72f47c3a6614d0c7ed7a868a3b0575e829ef6dd712342849dc68f03b8617a7b",
-      "verified_at": "2026-12-09T03:29:54.970Z",
+      "content_hash": "e3d901017f2b9252be54ed58c2929f350d48958239f36864fbaf65835f2f82a4",
+      "verified_at": "2026-12-17T08:04:51.163Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T03:29:54.970Z"
+      "last_updated": "2026-12-17T08:04:51.163Z"
     },
     "jithin-sabu/purge-app": {
       "repository": "jithin-sabu/purge-app",

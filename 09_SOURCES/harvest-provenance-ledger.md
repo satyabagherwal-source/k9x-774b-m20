@@ -19710,3 +19710,9 @@ Every entry in this ledger must capture:
 | `learn-dom-l-fba709ed` | `project://matrixorigin-matrixone` | `dbeb19c1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md` | 2026-12-17T07:35:05.929Z |
 | `learn-huggingface-deepseek-ai-deepseek-v3-2` | `https://huggingface.co/deepseek-ai/DeepSeek-V3.2` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-17T07:49:32.802Z |
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `81e33ad4` | Multi-dimensional audit evidence | 2026-12-17T07:49:35.560Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `9599f7b2` | Multi-dimensional audit evidence | 2026-12-17T08:04:40.511Z |
+| `learn-huggingface-higurashi-ai-haru-4b` | `https://huggingface.co/higurashi-ai/Haru-4B` | `hf-higuras` | Multi-dimensional audit evidence | 2026-12-17T08:04:51.151Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `53a5293c` | Multi-dimensional audit evidence | 2026-12-17T08:06:39.953Z |
+| `learn-dom-h-e620aa7b` | `project://restatedev-restate` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/restatedev-restate-learnings.md` | 2026-12-17T08:07:22.700Z |
+| `learn-dom-f-51f59368` | `project://hf-higurashi-ai-haru-4b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-higurashi-ai-haru-4b-learnings.md` | 2026-12-17T08:08:11.948Z |
+| `learn-dom-h-3e7ce3ba` | `project://doobidoo-mcp-memory-service` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-17T08:09:11.973Z |

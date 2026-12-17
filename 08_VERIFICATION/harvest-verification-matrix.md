@@ -19677,3 +19677,9 @@
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T07:35:05.929Z` | `matrixorigin-matrixone` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-FBA709ED` [Domain L] | Yes (`638fed3b...`) |
 | `CYCLE-20261217-DRLN` | `2026-12-17T07:49:32.795Z` | `deepseek-ai/DeepSeek-V3.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3.2-learnings.md` | Yes (`9c81c684...`) |
 | `CYCLE-20261217-DTQ9` | `2026-12-17T07:49:35.553Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14555` | Yes (`a0078852...`) |
+| `CYCLE-20261217-X7ZS` | `2026-12-17T08:04:40.504Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14556, Rule 14557, Rule 14558` | Yes (`411c7ea9...`) |
+| `CYCLE-20261217-XG7D` | `2026-12-17T08:04:51.145Z` | `higurashi-ai/Haru-4B` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14559, Rule 14560, Rule 14561` | Yes (`e3d90101...`) |
+| `CYCLE-20261217-ZS5N` | `2026-12-17T08:06:39.947Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14562, Rule 14563, Rule 14564` | Yes (`cf8f2f32...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:07:22.700Z` | `restatedev-restate` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E620AA7B` [Domain H] | Yes (`cba9b451...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:08:11.948Z` | `hf-higurashi-ai-haru-4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-51F59368` [Domain F] | Yes (`f8aad56c...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T08:09:11.973Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-3E7CE3BA` [Domain H] | Yes (`57204e54...`) |

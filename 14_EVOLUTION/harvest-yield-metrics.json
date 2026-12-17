@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T07:49:35.568Z",
-  "total_cycles_completed": 18513,
-  "total_learnings_persisted": 18513,
-  "total_rules_promoted": 15752,
+  "last_updated": "2026-12-17T08:06:39.961Z",
+  "total_cycles_completed": 18516,
+  "total_learnings_persisted": 18516,
+  "total_rules_promoted": 15761,
   "history": [
-    {
-      "timestamp": "2026-12-16T16:23:31.391Z",
-      "repository": "Kong/kubernetes-ingress-controller",
-      "learningId": "learn-github-kong-kubernetes-ingress-controller",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:23:34.245Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T16:38:09.873Z",
-      "repository": "LiquidAI/LFM3-Omni-2B",
-      "learningId": "learn-huggingface-liquidai-lfm3-omni-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T16:38:18.544Z",
       "repository": "react-navigation/react-navigation",
@@ -1403,6 +1382,27 @@
       "repository": "medialab/xan",
       "learningId": "learn-github-medialab-xan",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:04:40.518Z",
+      "repository": "restatedev/restate",
+      "learningId": "learn-github-restatedev-restate",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:04:51.159Z",
+      "repository": "higurashi-ai/Haru-4B",
+      "learningId": "learn-huggingface-higurashi-ai-haru-4b",
+      "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T08:06:39.961Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]
