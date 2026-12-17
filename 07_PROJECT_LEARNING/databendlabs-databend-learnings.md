@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `c1bf22f3`  
+> **Source Version**: `b6035f0e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T22:15:25.663Z  
+> **Timestamp**: 2026-12-17T03:29:02.380Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T22:15:25.550Z  
+> **Harvest Timestamp**: 2026-12-17T03:29:02.374Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9530 stars
+- **Stars / Engagement**: 9532 stars
 
 ---
 
@@ -1078,11 +1078,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21477** (2026-12-15): **chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  BendSQL uses the published AST for client-side parameter binding and ORM table names. The latest crates.io release (0.2.5) predates both `TIMESTAMP_NTZ` (#21221) and escaped backticks in identifiers (#20445). For example, `SELECT CAST(? AS TIMESTAMP_NTZ)` can leave the placeholder unsubstituted even though the server accepts the type (databendlabs/bendsql#859). This prepares the existing parser for release without changing SQL grammar or enabling NTZ on the server.  - **Why 0.3.0:** This is a verified source break for BendSQL, not just a change in AST shape. `all_reserved_keywords()` now returns `impl Iterator<Item = String>` instead of `Vec<String>`. Building BendSQL against this AST failed at `keywords.push("GENDATA".to_string())` (E0599). Using `.chain(std::iter::once(...))` fixed the CLI build. `TableRef.branch` was also removed (#20992), though BendSQL does not use it. A 0.2.x release could break existing builds on a routine Cargo update; 0.3 makes migration explicit. - **Why publish a second crate:** The new visitor API (#19724) derives `Walk` and `WalkMut` through a private path-only dependency. Cargo cannot package the AST that way. Keep the local path for development, add a registry version and make the macro crate publishable. Release `databend-common-ast-visit-derive` 0.1.0 **before** `databend-common-ast` 0.3.0. - **Why one stable visitor API:** We first i
+- **Issue #21505** (2026-12-17): **fix(query): avoid local fallback for materialized constant UNION ALL queries**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  A repeated CTE built from constant `UNION ALL` branches can force the entire query onto the coordinator. Each branch reads a single `system.one` partition. Workers with no partition produce no rows through the projections and unions.  Reuse the constant-key hash exchange before materialization. Limit the change to nonrecursive unions of literals and column references over dummy scans with no source tables. This preserves duplicates and leaves the existing fallback in place for single dummy scans and branches that can produce rows on empty input.  Both builds ran the same synthetic queries on three nodes with local filesystem storage and automatic materialization enabled.  | Synthetic query | `main` at `ea35b525fe` | PR at `57664e6ebe` | | --- | --- | --- | | Cluster regression | Only the new node-count assertion failed | All 23 cases in `exchange.test` passed | | Two joins sharing one CTE | 1 node processed rows | 3 nodes processed rows, identical counts and sums |  Node counts for the joins come from `system.query_execution`. All 642 cases in `exchange.test`, `window.test` and `query/cte` passed locally, as did the optimizer distribution test, targeted Cargo check, Clippy and `make lint-fast`.  ## Tests  - [ ] Unit Test - [x] Logic Test - [ ] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [x] Bug fix - [ ] Feature or behavior change - [ ] Performa
 
-- **Issue #21476** (2026-12-15): **feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  All 3 changes are default-on with **zero new settings**:  1. **Width-aware CBO join & exchange costing** (`max(1.0, projected_bytes / 512 B)` via column `in_memory_size` and constructor-based estimation for synthesized `VARIANT` views, cached per `Group`):    ```sql    SELECT f.id, k.tag, f.payload              -- wide_feed:   400K rows × 5 KB VARIANT (~2.0 GB)    FROM wide_feed f JOIN narrow_keys k        -- narrow_keys: 1.2M rows × 20 B (~24 MB)      ON f.id = k.id;    ```    - `main`: `400K < 1.2M` → builds `HashJoin` on `wide_feed` (`~2.0 GB`, Broadcast)    - `PR`: `400K × (5 KB / 512 B) = 4.0M > 1.2M` → builds on `narrow_keys` (`~24 MB`, `~80×` smaller; `<= 512 B` rows and constructed-`VARIANT` views stay unpenalized; broadcast OOM guard retains conservative complex-type floor)  2. **Unified `MERGE INTO` source-side `RowFetch` (CoW & `MutationInPlace`)**:    ```sql    -- target_wide: 2.28M rows × 122 cols; src_wide: 1.52M rows × 122 cols    -- 85% matched rows fail s.ver > t.ver; 10% update + 5% insert    MERGE INTO target_wide t USING src_wide s ON t.id = s.id    WHEN MATCHED AND s.ver > t.ver THEN UPDATE SET ...    WHEN NOT MATCHED THEN INSERT ...;    ```    - `main`: scans `6.96 GiB` of all 122 source columns into `HashJoin` Build & `Exchange` → `21.3 GiB` 3-node peak RSS, `1.17 GiB` disk spill, `35.75s` (both `enable_mutation_in_place_update = 0` and `= 1`)  
+- **Issue #21490** (2026-12-16): **fix(http): keep the session result timeout after a query stops**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  #21483 added two things: `http_handler_result_timeout_secs = 0` for queries whose client does not wait for the result, and a post-stop cap for session timeouts above the server default. This PR keeps the first and removes the cap.  Why: clients raise the timeout mostly to page through large, wide results slowly. Such a query finishes fast and its pages are fetched one by one with long processing gaps. Drivers with heartbeats cope with the cap, but many old drivers without heartbeats are still in use. Under the cap their result can expire after the server default once the query stops, before they read the first data page.  | Session timeout above the server default (e.g. `43200`, server `240`) | #21483 (`main`) | This PR | |---|---|---| | Query stopped, page 0 not read yet | kept `240s` from the stop | kept `43200s` from the last access, as before #21483 | | Drained, `/final` not called | kept `240s` | kept `43200s` | | `Canceled` / `TimedOut` tombstone | `240s` | `43200s` | | `result_timeout_secs` in responses | `240` until a page with `next_page >= 1` | `43200` |  Kept from #21483:  - `http_handler_result_timeout_secs = 0`: a running query is not killed for missing polls; after it stops, the result is kept for the non-zero global or server timeout, which responses report instead of 0.  Fixed for timeout 0: with result spilling off (the default), the result sender wai
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1099,660 +1099,1586 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80abfa6b` (2026-12-15)
-**Commit Message**: fix(storage): stop a disk cache reset from failing on a leftover deleted at the same time (#21449)
+### Incident Patch 1: `9eb79ce4` (2026-12-15)
+**Commit Message**: fix(query): keep temporary table AUTOINCREMENT counters in the session (#21465)
 
-* fix(storage): let a disk cache reset race the deletion of an earlier reset
+* fix(query): keep temporary table AUTOINCREMENT counters in the session
 
-A reset first removes the layout set aside by an earlier one. The
-background deletion of an earlier disk cache over the same directory
-can remove it between the check and the removal, which failed the
-reset with NotFound.
+Temporary table ids are allocated per session from the same range, but the
+AUTOINCREMENT counter of a temporary table was stored in the meta-service
+under tenant/table_id/column_id, so temporary tables of different sessions
+with the same id shared one counter. The counter also never got the start
+value and was never removed.
 
-* test(storage): give enqueue_with the time to find room on a loaded host
+Keep the counters in the session's temporary table manager, next to the
+table metadata, and remove them with the table. Only the node that owns
+the session has the table, so a write into a temporary table with an
+AUTOINCREMENT column runs on that node; the query feeding the write still
+runs on the cluster.
 
-The entry that waits for room had 30 ms in all, 10 of them spent before
-the gate opens, to see the entry ahead of it written; on a loaded CI
-runner that ran out and the enqueue returned false.
+* chore(query): trim comments of temporary table AUTOINCREMENT counters
 
-**File**: `src/query/storages/common/cache/src/disk/disk_cache.rs` (modified, +10/-5)
+* test(query): cover distributed writes into temporary tables with AUTOINCREMENT
+
+Use multi-part sources for INSERT SELECT, REPLACE INTO and COPY INTO so a
+cluster runs the source on every node, and reuse
+is_temp_table_by_table_info in requires_local_write.
+
+* test(query): check that an overflowing AUTOINCREMENT request leaves the te
+
+**File**: `src/query/service/src/catalogs/default/session_catalog.rs` (modified, +14/-0)
 ```diff
-@@ -708,11 +708,16 @@ fn delete_in_background(pool: Arc<DiskPool>, victims: Vec<String>) {
- fn set_aside_layout(tenant_root: &Path) -> Result<()> {
-     let layout = tenant_root.join(LAYOUT_DIR);
-     let aside = tenant_root.join(format!("{LAYOUT_DIR}.reset"));
--    if aside.exists() {
--        // Left by a reset that did not get to delete it.
--        fs::remove_dir_all(&aside).map_err(|e| {
--            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
--        })?;
-+    // Left by a reset that did not get to delete it. The background deletion of an earlier
-+    // cache over the same directory may be removing it at the same time.
-+    match fs::remove_dir_all(&aside) {
-+        Ok(()) => {}
-+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-+        Err(e) => {
-+            return Err(ErrorCode::StorageOther(format!(
-+                "failed to remove disk cache {aside:?}: {e}"
-+            )));
-+        }
-     }
-     match fs::rename(&layout, &aside) {
-         Ok(()) => Ok(()),
-```
-
-**File**: `src/query/storages/common/cache/tests/it/disk/disk_writer.rs` (modified, +2/-1)
-```diff
-@@ -812,7 +812,8 @@ async fn test_enqueue_with_makes_the_bytes_once_there_is_room() {
-         dir.path().to_path_buf(),
-         WriterOptions {
-             over_watermark: made_gate,
--            ..options(1, 100, Duration::from_millis(30))
-+            // Long enough for "c" to get room once "a" is written, on a loaded host too.
-+            ..options(1, 100, Duration::from_millis(500))
-         },
-     ));
-     let made = Arc::new(AtomicUsize::new(0));
-```
-
----
-
-### Incident Patch 2: `6111508d` (2026-12-15)
-**Commit Message**: fix(storage): validate bloom filter header when decoding (#21466)
-
-* fix(storage): validate bloom filter header when decoding
-
-BloomFilter::from_bytes used the hash count, size and word count read from
-the index file as is. Reject a hash count outside what the writer produces,
-a size beyond the bitmap, and a word count beyond the data, so a corrupted
-index file is skipped by pruning instead of being used.
-
-* fix(storage): bound bloom filter hash count by bitmap bits
-
-Filters written before #20410 used `ceil(size / items * ln2)` hashes with
-`size` in bytes, so a 1 MiB ngram filter over fewer than 677 distinct ngrams
-has more than 1074 hashes. Bound the hash count by `8 * size` instead of by
-the current writer's maximum, so those filters still decode while the `find`
-loop stays linear in the bytes already read.
-
-* chore(storage): drop comments on bloom filter hash count bound
-
-**File**: `src/query/storages/common/index/src/filters/bloom_filter.rs` (modified, +66/-1)
-```diff
-@@ -154,8 +154,32 @@ impl Filter for BloomFilter {
-         let hashes = read_u64(buf, &mut offset)?;
-         let seed = read_u64(buf, &mut offset)?;
-         let words = read_u64(buf, &mut offset)?;
--        let filter_len = read_u64(buf, &mut offset)? as usize;
-+        let filter_len = read_u64(buf, &mut offset)?;
-+
-+        // The bytes come from an index file, which may be corrupted. `find` loops `hashes` times
-+        // and indexes the bitmap by positions below `8 * size`, so bound both before using them.
-+        let max_filter_len = ((buf.len() - offset) / std::mem::size_of::<UnderType>()) as u64;
-+        if filter_len > max_filter_len {
-+            return Err(BloomCodecError {
-+                msg: format!(
-+                    "bloom filter has {filter_len} words, but only {max_filter_len} words of data"
-+                ),
+@@ -914,6 +914,20 @@ impl Catalog for SessionCatalog {
+         &self,
+         req: GetAutoIncrementNextValueReq,
+     ) -> Result<GetAutoIncrementNextValueReply> {
++        if is_temp_table_id(req.key.table_id) {
++            let (start, end) = self.temp_tbl_mgr.lock().next_auto_increment(
++                req.key.table_id,
++                req.key.column_id,
++                req.expr.start,
++                req.expr.step,
++                req.count,
++            )?;
++            return Ok(GetAutoIncrementNextValueReply {
++                start,
++                step: req.expr.step,
++                end,
 +            });
 +        }
-+        let max_size = filter_len * std::mem::size_of::<UnderType>() as u64;
-+        if size == 0 || size > max_size {
-+            return Err(BloomCodecError {
-+                msg: format!("bloom filter size {size} is not in [1, {max_size}]"),
-+            });
-+        }
-+        let max_hashes = 8 * size;
-+        if !(1..=max_hashes).contains(&hashes) {
-+            return Err(BloomCodecError {
-+                msg: format!("bloom filter hash count {hashes} is not in [1, {max_hashes}]"),
-+            });
-+        }
- 
-+        let filter_len = filter_len as usize;
-         let mut filter = Vec::with_capacity(filter_len);
-         for _ in 0..filter_len {
-             filter.push(read_u64(buf, &mut offset)?);
-@@ -385,6 +409,47 @@ mod tests {
-         assert!(digests.iter().all(|digest| decoded.find(*digest)));
+         self.inner.get_autoincrement_next_value(req).await
      }
  
-+    #[test]
-+    fn test_decode_legacy_filter_with_many_hashes() {
-+        let mut legacy_filter = BloomFilter::with_params(1 << 20, 726818, 7);
-+        legacy_filter.add(11);
-+
-+        let bytes = legacy_filter.to_bytes().unwrap();
-+        let (decoded, consumed) = BloomFilter::from_bytes(&bytes).unwrap();
-+
-+        assert_eq!(consumed, bytes.len());
-+        assert_eq!(decoded, legacy_filter);
-+        assert!(decoded.find(11));
-+    }
-+
-+    fn encode(size: u64, hashes: u64, filter_len: u64, words: &[u64]) -> Vec<u8> {
-+        let mut bytes = Vec::new();
-+        for value in [size, hashes, 7, words.len() as u64, filter_len] {
-+            bytes.extend(value.to_le_bytes());
-+        }
-+        for word in words {
-+            bytes.extend(word.to_le_bytes());
-+        }
-+        bytes
-+    }
-+
-+    #[test]
-+    fn test_decode_rejects_corrupted_header() {
-+        let words = [u64::MAX; 2];
-+        assert!(BloomFilter::from_bytes(&encode(16, 8 * 16, 2, &words)).is_ok());
-+
-+        // An unbounded hash count makes `find` loop over an all-ones bitmap without end.
-+        for hashes in [0, 8 * 16 + 1, u64::MAX] {
-+            assert!(BloomFilter::from_bytes(&encode(16, hashes, 2, &words)).is_err());
-+        }
-+        // A size beyond the bitmap makes `find` index past it.
-+        for size in [0, 17, u64::MAX] {
-+            assert!(BloomFilter::from_bytes(&encode(size, 3, 2, &words)).is_err());
-+        }
-+        // A word count beyond the data would allocate before reading it.
-+        assert!(BloomFilter::from_bytes(&encode(16, 3, u64::MAX, &words)).is_err());
-+    }
-+
-     #[test]
-     fn test_hashes_for_false_positive_rate() {
-         assert_eq!(
 ```
 
----
-
-### Incident Patch 3: `035ccd64` (2026-12-15)
-**Commit Message**: feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (#21476)
-
-* feat(query): width-aware CBO costing, MERGE source RowFetch, cluster-prefix writes, and in-place HLL fix
-
-* refactor(query): unify MERGE source RowFetch with in-place updates and remove cluster-prefix writes
-
-- Unify source-side RowFetch across both default CoW Mutation and opt-in
-  MutationInPlace (enable_mutation_in_place_update = 1), sharing
-  build_source_row_fetch_all / build_source_row_fetch_split helpers and
-  handling identity EvalScalar pass-throughs for SELECT * subquery sources.
-- Remove cluster-prefix write / compaction changes from this PR to keep
-  the change surface focused on high-ROI width-aware CBO join costing,
-  MERGE source-side RowFetch, and the in-place column HLL stats fix.
-- Add standalone and 3-node cluster sqllogictests for width-aware CBO
-  joins, MERGE source RowFetch (CoW + in-place), and in-place HLL parity.
-
-* style: apply rustfmt fixes for CI check
-
-* fix(planner): preserve conservative complex-type floor in broadcast memory budget
-
-* fix(planner): address Codex P2 review findings on mark-join traversal and heuristic broadcast width
-
-- Swap LeftMark
-
-**File**: `src/query/service/src/physical_plans/mod.rs` (modified, +1/-0)
+**File**: `src/query/service/src/interpreters/common/mod.rs` (modified, +1/-0)
 ```diff
-@@ -130,6 +130,7 @@ pub use physical_replace_async_source::ReplaceAsyncSourcer;
- pub use physical_replace_deduplicate::*;
- pub use physical_replace_into::ReplaceInto;
- pub use physical_row_fetch::RowFetch;
-+pub use physical_row_fetch::RowFetchBranch;
- pub use physical_sequence::*;
- pub use physical_sort::Sort;
- pub use physical_sort::SortStep;
-```
-
-**File**: `src/query/service/src/physical_plans/physical_hash_join.rs` (modified, +20/-11)
-```diff
-@@ -680,17 +680,26 @@ impl PhysicalPlanBuilder {
-         {
-             let probe_expr = probe_key.as_expr(&BUILTIN_FUNCTIONS);
-             let build_expr = build_key.as_expr(&BUILTIN_FUNCTIONS);
--            let common_ty = common_super_type(
--                probe_expr.data_type().clone(),
--                build_expr.data_type().clone(),
--                cast_rules,
--            )
--            .ok_or_else(|| {
--                ErrorCode::IllegalDataType(format!(
--                    "Cannot find common type for probe key {:?} and build key {:?}",
--                    probe_expr, build_expr
--                ))
--            })?;
-+            let probe_ty = probe_expr.data_type();
-+            let build_ty = build_expr.data_type();
-+            let common_ty = common_super_type(probe_ty.clone(), build_ty.clone(), cast_rules)
-+                .or_else(|| {
-+                    (probe_ty.is_nullable() != build_ty.is_nullable())
-+                        .then(|| {
-+                            common_super_type(
-+                                probe_ty.wrap_nullable(),
-+                                build_ty.wrap_nullable(),
-+                                cast_rules,
-+                            )
-+                        })
-+                        .flatten()
-+                })
-+                .ok_or_else(|| {
-+                    ErrorCode::IllegalDataType(format!(
-+                        "Cannot find common type for probe key {:?} and build key {:?}",
-+                        probe_expr, build_expr
-+                    ))
-+                })?;
-             *probe_key = check_cast(
-                 probe_expr.span(),
-                 false,
-```
-
-**File**: `src/query/service/src/physical_plans/physical_limit.rs` (modified, +3/-0)
-```diff
-@@ -315,6 +315,9 @@ impl PhysicalPlanBuilder {
-                 need_wrap_nullable: false,
-                 cache_policy: CachePolicy::DEFAULT,
-                 enable_block_id_repartition: false,
-+                split_row_id_col_offset: None,
-+                branch: crate::physical_plans::RowFetchBranch::All,
-+                base_input_schema: None,
-                 stat_info: Some(stat_info.clone()),
-             });
-         }
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation.rs` (modified, +406/-57)
-```diff
-@@ -20,6 +20,7 @@ use std::sync::Arc;
+@@ -56,6 +56,7 @@ pub use result_cache::result_cache_key;
+ pub use stream::build_update_stream_reqs;
+ pub(crate) use table::check_expected_table_id;
+ pub use table::check_referenced_computed_columns;
++pub(crate) use table::requires_local_write;
+ pub use table::stored_computed_column_references;
+ pub use worker::get_worker_client_config;
  
- use databend_common_catalog::cache_policy::CachePolicy;
- use databend_common_catalog::plan::NUM_ROW_ID_PREFIX_BITS;
-+use databend_common_catalog::plan::Partitions;
- use databend_common_catalog::table::Table;
+```
+
+**File**: `src/query/service/src/interpreters/common/table.rs` (modified, +13/-0)
+```diff
+@@ -14,10 +14,12 @@
+ 
+ use std::sync::Arc;
+ 
++use databend_common_catalog::table::is_temp_table_by_table_info;
  use databend_common_exception::ErrorCode;
  use databend_common_exception::Result;
-@@ -66,6 +67,9 @@ use databend_common_sql::parse_computed_field_index_expr;
- use databend_common_sql::plans::BoundColumnRef;
- use databend_common_sql::plans::ConstantExpr;
- use databend_common_sql::plans::FunctionCall;
-+use databend_common_sql::plans::JoinType;
-+use databend_common_sql::plans::PhysicalRelOperator;
-+use databend_common_sql::plans::SourceLazyTable;
- use databend_common_sql::plans::TruncateMode;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::operations::TransformMatchedBlockMutation;
-@@ -92,6 +96,7 @@ use crate::physical_plans::MutationSplit;
- use crate::physical_plans::PartialUpdateWrite;
- use crate::physical_plans::PhysicalPlanBuilder;
- use crate::physical_plans::RowFetch;
-+use crate::physical_plans::RowFetchBranch;
- use crate::physical_plans::format::MutationFormatter;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::physical_plan::IPhysicalPlan;
-@@ -270,7 +275,8 @@ impl IPhysicalPlan for Mutation {
-         let table = FuseTable::try_from_table(tbl.as_ref())?;
-         let block_thresholds = table.get_block_thresholds();
+ use databend_common_expression::ComputedExpr;
+ use databend_common_expression::DataSchemaRef;
++use databend_common_meta_app::schema::TableInfo;
+ use databend_common_sql::parse_computed_expr;
  
--        let input_schema = DataSchema::from(table.schema_with_stream()).into();
-+        let input_schema =
-+            DataSchema::from(&table.schema_with_stream().remove_virtual_computed_fields()).into();
-         let cluster_stats_gen =
-             table.get_cluster_stats_gen(builder.ctx.clone(), 0, block_thresholds, input_schema)?;
+ use crate::sessions::TableContext;
+@@ -35,6 +37,17 @@ pub(crate) fn check_expected_table_id(actual_id: u64, expected_id: Option<u64>)
+     Ok(())
+ }
  
-@@ -425,6 +431,7 @@ impl PhysicalPlanBuilder {
-             distributed,
-             predicate_column_index,
-             row_id_index,
-+            source_lazy_tables,
-             row_id_shuffle,
-             no_effect,
-             truncate_table,
-@@ -483,8 +490,24 @@ impl PhysicalPlanBuilder {
-                 }
-             }
-         }
-+        // Re-verify candidate source lazy tables against the finalized physical PExpr
-+        // (e.g. an optimizer pass may fold a source scan to ConstantTableScan or rewrite to an MV).
-+        let (active_source_lazy_tables, active_source_lazy_cols) =
-+            verify_pexpr_source_lazy_tables(s_expr.child(0)?, source_lazy_tables);
-+        for src in source_lazy_tables {
-+            if !active_source_lazy_tables
-+                .iter()
-+                .any(|active| active.table_index == src.table_index)
-+            {
-+                required.extend(src.lazy_columns.iter().copied());
-+            }
-+        }
-+        for src in &active_source_lazy_tables {
-+            required.insert(src.row_id_index);
-+        }
-+
-         // Not-matched expressions are evaluated on the not-matched branch directly.
--        // That branch may bypass RowFetch, so these columns must be in the mutation input.
-+        // Columns not covered by active source-side RowFetch must be in the mutation input.
-         let mut unmatched_required = BTreeSet::new();
-         for unmatched_evaluator in unmatched_evaluators {
-             if let Some(condition) = &unmatched_evaluator.condition {
-@@ -496,7 +519,11 @@ impl PhysicalPlanBuilder {
-                 value.collect_used_columns(&mut unmatched_required);
-             }
-         }
--        required.extend(unmatched_required);
-+        required.extend(
-+            unmatched_required
-+                .into_iter()
-+                .filter(|col| !active_source_lazy_cols.contains(col)),
-+        );
-         for filter_value in direct_filter {
-             filter_value.collect_used_columns(&mut maybe_udfs);
-         }
-@@ -659,6 +686,7 @@ impl PhysicalPlanBuilder {
-                 table.as_ref(),
-                 mutation_build_info,
-                 all_matched_guarded,
-+                &active_source_lazy_tables,
-             );
-         }
- 
-@@ -704,8 +732,8 @@ impl PhysicalPlanBuilder {
-                 plan,
-                 bind_context,
-                 mutation_input_schema.clone(),
--                database_name,
--                &table_name,
-+                *row_id_index,
-+                row_id_offset,
-             )?;
-         }
- 
-@@ -737,26 +765,110 @@ impl PhysicalPlanBuilder {
-             plan = PhysicalPlan::new(MutationSplit {
-                 input: plan,
-                 split_index: row_id_offset,
--                has_row_fetch: lazy_columns.is_some(),
-+                // Skip pre-split target block_id exchange when source RowFetch runs first
-+                // (source and target RowFetch will each perform their own branched exchange).
-+                has_row_fetch: lazy_columns.is_some() && active_source_lazy_tables.is_empty(),
-                 matched_guard: pre_row_fetch_guard.clone(),
-                 meta: PhysicalPlanMeta::new("MutationSplit"
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation_in_place.rs` (modified, +116/-15)
-```diff
-@@ -59,6 +59,7 @@ use databend_common_sql::plans::DedupMode;
- use databend_common_sql::plans::InPlaceUpdate;
- use databend_common_sql::plans::MatchedEvaluator;
- use databend_common_sql::plans::Mutation;
-+use databend_common_sql::plans::SourceLazyTable;
- use databend_common_sql::plans::UnmatchedEvaluator;
- use databend_common_storages_fuse::FuseTable;
- use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
-@@ -82,11 +83,14 @@ use super::CommitType;
- use super::mutation_guard::build_matched_pre_filter;
- use super::physical_mutation::PREDICATE_COLUMN_INDEX;
- use super::physical_mutation::build_block_id_shuffle_exchange;
-+use super::physical_mutation::build_source_row_fetch_all;
-+use super::physical_mutation::build_source_row_fetch_split;
- use super::physical_mutation::generate_update_list;
- use crate::physical_plans::CommitSink;
- use crate::physical_plans::Exchange;
- use crate::physical_plans::Filter;
- use crate::physical_plans::MutationBuildInfo;
-+use crate::physical_plans::MutationSplit;
- use crate::physical_plans::PhysicalPlanBuilder;
- use crate::physical_plans::format::MutationInPlaceFormatter;
- use crate::physical_plans::format::PhysicalFormat;
-@@ -126,6 +130,13 @@ pub struct MutationInPlace {
-     /// `MixedMatched` only: drops the matched rows that no matched clause takes. A
-     /// `MatchedOnly` input is filtered before the shuffle instead.
-     pub matched_guard: Option<RemoteExpr>,
-+    /// True when `MutationSplit` (and branched source `RowFetch`) already ran upstream,
-+    /// producing interleaved `[matched_0, unmatched_0, ...]` lanes.
-+    #[serde(default)]
-+    pub pre_split: bool,
-+    /// Schema of the matched lanes (populated when branched source `RowFetch` runs upstream).
-+    #[serde(default)]
-+    pub matched_schema: Option<DataSchemaRef>,
-     pub spec: InPlaceUpdateSpec,
-     pub unmatched: UnMatchedExprs,
-     pub unmatched_schema: DataSchemaRef,
-@@ -199,7 +210,22 @@ impl IPhysicalPlan for MutationInPlace {
- 
-         let mixed = matches!(self.strategy, MutationStrategy::MixedMatched);
-         let matched_lanes = if mixed {
--            self.build_split(builder)?
-+            if self.pre_split {
-+                let width = builder.main_pipeline.output_len();
-+                if width < 2 || !width.is_multiple_of(2) {
-+                    return Err(ErrorCode::Internal(format!(
-+                        "in-place pre-split expects an even number of lanes, got {width}"
-+                    )));
-+                }
-+                let lanes = width / 2;
-+                let rule = (0..width)
-+                    .map(|index| index / 2 + (index % 2) * lanes)
-+                    .collect();
-+                builder.main_pipeline.reorder_inputs(rule);
-+                lanes
-+            } else {
-+                self.build_split(builder)?
-+            }
-         } else {
-             builder.main_pipeline.output_len()
-         };
-@@ -258,7 +284,10 @@ impl MutationInPlace {
-         let max_io = settings.get_max_storage_io_requests()? as usize;
-         let ctx = builder.ctx.clone();
-         let func_ctx = builder.func_ctx.clone();
--        let input_schema = self.input.output_schema()?;
-+        let input_schema = match &self.matched_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-         // `_row_id` is sorted as UInt64: a matched row has one, also out of an outer join.
-         let row_id = input_schema.field(self.payload[0]);
-         let mut operators = vec![];
-@@ -552,6 +581,7 @@ impl PhysicalPlanBuilder {
-     /// Builds the `MutationInPlace` plan of a MERGE INTO or UPDATE ... FROM over its built
-     /// input, then the commit. With `all_matched_guarded`, the rows that no matched clause takes
-     /// are dropped before they are sorted, see [`build_matched_pre_filter`].
-+    #[allow(clippy::too_many_arguments)]
-     pub(crate) fn build_mutation_in_place(
-         &self,
-         mut plan: PhysicalPlan,
-@@ -560,6 +590,7 @@ impl PhysicalPlanBuilder {
-         table: &dyn Table,
-         mutation_build_info: MutationBuildInfo,
-         all_matched_guarded: bool,
-+        active_source_lazy_tables: &[SourceLazyTable],
-     ) -> Result<PhysicalPlan> {
-         let Mutation {
-             bind_context,
-@@ -570,16 +601,15 @@ impl PhysicalPlanBuilder {
-             distributed,
-             row_id_index,
-             row_id_shuffle,
--            database_name,
--            table_name,
-             ..
-         } = mutation;
-         let target = InPlaceTarget::try_create(table, mutation)?;
-+        let pre_input_schema = plan.output_schema()?;
-         let matched_guard = if all_matched_guarded {
-             build_matched_pre_filter(
-                 &self.ctx.get_function_context()?,
-                 matched_evaluators,
--                plan.output_schema()?.as_ref(),
-+                pre_input_schema.as_ref(),
-             )?
-         } else {
-             None
-@@ -596,13 +626,36 @@ impl PhysicalPlanBu
-```
-
-**File**: `src/query/service/src/physical_plans/physical_mutation_manipulate.rs` (modified, +9/-1)
-```diff
-@@ -50,6 +50,10 @@ pub struct MutationManipulate {
-     pub strategy: MutationStrategy,
-     pub row_id_idx: usize,
-     pub unmatched_schema: DataSchemaRef,
-+    /// Optional explicit schema for matched ports when sibling `RowFetch(UnmatchedOnly)` sits
-+    /// above `RowFetch(MatchedOnly)` on `MixedMatched` MERGE INTO.
-+    #[serde(default)]
-+    pub matched_schema: Option<DataSchemaRef>,
-     pub target_table_index: usize,
-     /// When true, `matched` is a single unconditional update whose expressions do not wrap
-     /// `if(_predicate, ..., target_col)` and overwritten target columns may be absent from input.
-@@ -95,6 +99,7 @@ impl IPhysicalPlan for MutationManipulate {
-             strategy: self.strategy.clone(),
-             row_id_idx: self.row_id_idx,
-             unmatched_schema: self.unmatched_schema.clone(),
-+            matched_schema: self.matched_schema.clone(),
-             target_table_index: self.target_table_index,
-             direct_update_without_predicate: self.direct_update_without_predicate,
-         })
-@@ -134,7 +139,10 @@ impl IPhysicalPlan for MutationManipulate {
-             .ctx
-             .build_table_by_table_info(&self.table_info, None)?;
- 
--        let input_schema = self.input.output_schema()?;
-+        let input_schema = match &self.matched_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-         let mut pipe_items = Vec::with_capacity(builder.main_pipeline.output_len());
-         for _ in (0..builder.main_pipeline.output_len()).step_by(step) {
-             if need_match {
-```
-
-**File**: `src/query/service/src/physical_plans/physical_row_fetch.rs` (modified, +98/-28)
-```diff
-@@ -35,8 +35,6 @@ use databend_common_storages_fuse::operations::BlockIdPartitionExchange;
- use databend_common_storages_fuse::operations::row_fetch_processor;
- use itertools::Itertools;
- 
--use crate::physical_plans::MutationSplit;
--use crate::physical_plans::PhysicalPlanCast;
- use crate::physical_plans::explain::PlanStatsInfo;
- use crate::physical_plans::format::PhysicalFormat;
- use crate::physical_plans::format::RowFetchFormatter;
-@@ -45,6 +43,21 @@ use crate::physical_plans::physical_plan::PhysicalPlan;
- use crate::physical_plans::physical_plan::PhysicalPlanMeta;
- use crate::pipelines::PipelineBuilder;
- 
-+/// Selects which pipeline lanes receive `TransformRowsFetcher`.
-+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-+pub enum RowFetchBranch {
-+    /// Every lane receives `TransformRowsFetcher`, with optional local `BlockIdPartitionExchange`.
-+    #[default]
-+    All,
-+    /// Post-`MutationSplit` interleaved ports: even ports (`i % 2 == 0`, matched) fetch; odd pass through.
-+    MatchedOnly,
-+    /// Post-`MutationSplit` interleaved ports: odd ports (`i % 2 == 1`, unmatched) fetch; even pass through.
-+    UnmatchedOnly,
-+    /// Post-`MutationSplit` interleaved ports: every port fetches in-place without repartitioning,
-+    /// preserving even/odd lane interleaving and sharing one segment cache.
-+    MatchedAndUnmatched,
++/// AUTOINCREMENT counters of a temporary table exist only on the node that owns the session.
++pub(crate) fn requires_local_write(table_info: &TableInfo) -> bool {
++    is_temp_table_by_table_info(table_info)
++        && table_info
++            .meta
++            .schema
++            .fields()
++            .iter()
++            .any(|field| field.auto_increment_expr().is_some())
 +}
 +
- #[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
- pub struct RowFetch {
-     pub meta: PhysicalPlanMeta,
-@@ -64,6 +77,17 @@ pub struct RowFetch {
-     /// UPDATE...FROM). Not applicable to SELECT+LIMIT where the exchange would
-     /// destroy sort order.
-     pub enable_block_id_repartition: bool,
-+    /// Optional target `_row_id` column offset used to preserve `MutationSplit` even (matched) /
-+    /// odd (unmatched) port parity when repartitioning post-split `RowFetch` lanes by block_id.
-+    #[serde(default)]
-+    pub split_row_id_col_offset: Option<usize>,
-+    #[serde(default)]
-+    pub branch: RowFetchBranch,
-+    /// Optional explicit branch schema before this RowFetch (used when sibling MatchedOnly /
-+    /// UnmatchedOnly RowFetch operators stack above MutationSplit so EXPLAIN output_schema
-+    /// stays accurate for this branch).
-+    #[serde(default)]
-+    pub base_input_schema: Option<DataSchemaRef>,
- 
-     /// Only used for explain
-     pub stat_info: Option<PlanStatsInfo>,
-@@ -126,7 +150,11 @@ impl IPhysicalPlan for RowFetch {
- 
-     #[recursive::recursive]
-     fn output_schema(&self) -> Result<DataSchemaRef> {
--        let mut fields = self.input.output_schema()?.fields().clone();
-+        let base = match &self.base_input_schema {
-+            Some(schema) => schema.clone(),
-+            None => self.input.output_schema()?,
-+        };
-+        let mut fields = base.fields().clone();
-         fields.extend_from_slice(&self.fetched_fields);
-         Ok(DataSchemaRefExt::create(fields))
-     }
-@@ -167,6 +195,9 @@ impl IPhysicalPlan for RowFetch {
-             need_wrap_nullable: self.need_wrap_nullable,
-             cache_policy: self.cache_policy,
-             enable_block_id_repartition: self.enable_block_id_repartition,
-+            split_row_id_col_offset: self.split_row_id_col_offset,
-+            branch: self.branch,
-+            base_input_schema: self.base_input_schema.clone(),
-             stat_info: self.stat_info.clone(),
-         })
-     }
-@@ -189,14 +220,15 @@ impl IPhysicalPlan for RowFetch {
-             semaphores,
-         )?;
- 
--        if !MutationSplit::check_physical_plan(&self.input) {
--            // For MatchedOnly MERGE INTO, add block_id repartition before RowFetch
--            // to reduce duplicate block reads.
--            // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
--            // with non-deterministic output order, which would destroy the sort
--            // order produced by Sort+Limit.
--            if self.enable_block_id_repartition {
--                if max_threads > 1
-+        match self.branch {
-+            RowFetchBranch::All => {
-+                // For MatchedOnly / NotMatchedOnly MERGE INTO, add block_id repartition before
-+                // RowFetch to reduce duplicate block reads.
-+                // Not applicable to SELECT+LIMIT: pipeline.exchange() merges partitions
-+                // with non-deterministic output order, which would destroy the sort
-+                // order produced by Sort+Limit.
-+                if self.enable_block_id_repartition
-+                    && max_threads > 1
-                     && builder
-                         .settings
-                         .get_enable_mutation_block_id_repartition()?
-@@ -205,26 +237,64 @@ impl IPhysicalPlan for RowFetch {
-                         Arc::new(BlockIdPartitionExchange::create(self.row_id_col_offset));
-                     builder.main_pipeline.exchange(max_threads, exchange)?;
-                 }
-+                builder.main_pipeline.add_transform(processor)?;
+ pub fn check_referenced_computed_columns(
+     ctx: Arc<dyn TableContext>,
+     schema: DataSchemaRef,
 ```
 
-**File**: `src/query/service/src/physical_plans/physical_table_scan.rs` (modified, +7/-1)
+**File**: `src/query/service/src/interpreters/interpreter_copy_into_table.rs` (modified, +4/-2)
 ```diff
-@@ -541,7 +541,13 @@ impl PhysicalPlanBuilder {
-             Some(project_internal_columns)
+@@ -71,6 +71,7 @@ use crate::interpreters::HookOperator;
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::SelectInterpreter;
+ use crate::interpreters::common::build_update_stream_reqs;
++use crate::interpreters::common::requires_local_write;
+ use crate::interpreters::interpreter_table_create::is_valid_column;
+ use crate::physical_plans::CopyIntoTable;
+ use crate::physical_plans::CopyIntoTableSource;
+@@ -246,13 +247,14 @@ impl CopyIntoTableInterpreter {
+     )> {
+         let mut new_schema = None;
+         let mut update_stream_meta_reqs = vec![];
++        let enable_distributed = plan.enable_distributed && !requires_local_write(&table_info);
+         // Partition planning of the source reads it to keep each file in one part for
+         // SORTED_BY_CLUSTER_KEY.
+         self.ctx
+             .copy_state()
+             .set_file_sort_keys(plan.stage_table_info.file_sort_keys.clone());
+         let (source, project_columns) = if let Some(ref query) = plan.query {
+-            let query = if plan.enable_distributed {
++            let query = if enable_distributed {
+                 query.remove_exchange_for_select()
+             } else {
+                 *query.clone()
+@@ -328,7 +330,7 @@ impl CopyIntoTableInterpreter {
+             meta: PhysicalPlanMeta::new("CopyIntoTable"),
+         });
+ 
+-        if plan.enable_distributed {
++        if enable_distributed {
+             root = PhysicalPlan::new(Exchange {
+                 input: root,
+                 kind: FragmentKind::Merge,
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_insert.rs` (modified, +4/-1)
+```diff
+@@ -68,6 +68,7 @@ use crate::interpreters::HookOperator;
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::InterpreterPtr;
+ use crate::interpreters::common::build_update_stream_reqs;
++use crate::interpreters::common::requires_local_write;
+ use crate::physical_plans::AggregateFinal;
+ use crate::physical_plans::ConstantTableScan;
+ use crate::physical_plans::DistributedInsertSelect;
+@@ -178,6 +179,7 @@ pub fn build_insert_select_physical_plan(
+     let input_prepared = input_prepared || needs_pk_route;
+ 
+     if table.support_distributed_insert()
++        && !requires_local_write(&table_info)
+         && let Some(exchange) = Exchange::from_physical_plan(&select_plan)
+         && exchange.kind == FragmentKind::Merge
+     {
+@@ -595,7 +597,8 @@ impl Interpreter for InsertInterpreter {
+                     let select_schema = plan.schema();
+                     let insert_schema = self.plan.dest_schema();
+                     let cast_needed = self.check_schema_cast(plan)?;
+-                    let distributed = self.ctx.get_cluster().get_nodes().len() > 1;
++                    let distributed = self.ctx.get_cluster().get_nodes().len() > 1
++                        && !requires_local_write(table1.get_table_info());
+                     let (select_plan, input_prepared) = if distributed {
+                         if table1.support_distributed_insert()
+                             && let Some(exchange) = Exchange::from_physical_plan(&select_plan)
+```
+
+**File**: `src/query/service/src/interpreters/interpreter_replace.rs` (modified, +2/-0)
+```diff
+@@ -48,6 +48,7 @@ use crate::interpreters::Interpreter;
+ use crate::interpreters::InterpreterPtr;
+ use crate::interpreters::SelectInterpreter;
+ use crate::interpreters::common::build_update_stream_reqs;
++use crate::interpreters::common::requires_local_write;
+ #[cfg(feature = "storage-stage")]
+ use crate::interpreters::interpreter_copy_into_table::CopyIntoTableInterpreter;
+ use crate::physical_plans::CommitSink;
+@@ -190,6 +191,7 @@ impl ReplaceInterpreter {
+         let is_value_source = matches!(self.plan.source, InsertInputSource::Values(_));
+         let is_distributed = is_multi_node
+             && !is_value_source
++            && !requires_local_write(table_info)
+             && self.ctx.get_settings().get_enable_distributed_replace()?;
+         let table_is_empty = base_snapshot.segments().is_empty();
+         let table_level_range_index = base_snapshot.summary().col_stats;
+```
+
+**File**: `src/query/storages/common/session/src/temp_table.rs` (modified, +81/-1)
+```diff
+@@ -67,6 +67,10 @@ pub struct TempTblMgr {
+ 
+     // Atomic CTAS tables that have not been published yet.
+     staged_tables: HashMap<u64, TempTable>,
++
++    // AUTOINCREMENT counters by table id and column id, as offsets from the start value.
++    // Kept out of `TempTable`, which a transaction copies and writes back.
++    auto_increments: HashMap<u64, HashMap<u32, u64>>,
+ }
+ 
+ impl Default for TempTblMgr {
+@@ -76,6 +80,7 @@ impl Default for TempTblMgr {
+             id_to_table: HashMap::new(),
+             staged_tables: HashMap::new(),
+             next_id: TEMP_TBL_ID_BEGIN,
++            auto_increments: HashMap::new(),
+         }
+     }
+ }
+@@ -208,6 +213,7 @@ impl TempTblMgr {
+                     let old_id = self.name_to_id.insert(desc.clone(), table_id);
+                     if let Some(old_id) = old_id {
+                         self.id_to_table.remove(&old_id);
++                        self.auto_increments.remove(&old_id);
+                     }
+                     self.id_to_table.insert(table_id, table);
+                 }
+@@ -256,6 +262,7 @@ impl TempTblMgr {
+         table.table_name = req.name_ident.table_name.clone();
+         if let Some(old_id) = self.name_to_id.insert(desc, req.table_id) {
+             self.id_to_table.remove(&old_id);
++            self.auto_increments.remove(&old_id);
+         }
+         self.id_to_table.insert(req.table_id, table);
+ 
+@@ -265,7 +272,54 @@ impl TempTblMgr {
+     /// Discard a CTAS table that has not been published. This is idempotent and cannot remove a
+     /// visible temporary table.
+     fn abort_staged_table(&mut self, table_id: u64) -> Option<TempTable> {
+-        self.staged_tables.remove(&table_id)
++        let table = self.staged_tables.remove(&table_id);
++        if table.is_some() {
++            self.auto_increments.remove(&table_id);
++        }
++        table
++    }
++
++    /// Allocates `count` AUTOINCREMENT values and returns the range `[start, end)`.
++    pub fn next_auto_increment(
++        &mut self,
++        table_id: u64,
++        column_id: u32,
++        start: u64,
++        step: i64,
++        count: u64,
++    ) -> Result<(u64, u64)> {
++        if self.table_by_id(table_id).is_none() {
++            return Err(ErrorCode::UnknownTable(format!(
++                "Temporary table {table_id} is not found in this session, its AUTOINCREMENT values can only be generated on the node that owns the session"
++            )));
++        }
++
++        let out_of_range = |context: String| {
++            ErrorCode::AutoIncrementError(format!(
++                "OutOfAutoIncrementRange: temporary table {table_id} column {column_id}: {context}"
++            ))
++        };
++        let delta = u64::try_from(step)
++            .ok()
++            .and_then(|step| count.checked_mul(step))
++            .ok_or_else(|| out_of_range(format!("step {step} * count {count} overflows")))?;
++
++        let counter = self
++            .auto_increments
++            .entry(table_id)
++            .or_default()
++            .entry(column_id)
++            .or_default();
++        let next = counter
++            .checked_add(delta)
++            .ok_or_else(|| out_of_range(format!("{counter} + {delta} overflows")))?;
++        let (Some(range_start), Some(range_end)) =
++            (start.checked_add(*counter), start.checked_add(next))
++        else {
++            return Err(out_of_range(format!("start {start} + {next} overflows")));
++        };
++        *counter = next;
++        Ok((range_start, range_end))
+     }
+ 
+     pub fn rename_table(&mut self, req: &RenameTableReq) -> Result<Option<RenameTableReply>> {
+@@ -520,6 +574,7 @@ pub async fn drop_table_by_id(
+                     Entry::Occupied(e) => {
+                         let dir = parse_storage_prefix(&e.get().meta.options, *tb_id)?;
+                         let table = e.remove();
++                        guard.auto_increments.remove(tb_id);
+                         let table_meta = table.meta.clone();
+                         let desc = TempTblMgr::temp_table_desc(&table.db_name, &table.table_name);
+                         guard.name_to_id.remove(&desc).ok_or_else(|| {
+@@ -544,6 +599,7 @@ pub async fn drop_table_by_id(
+             match entry {
+                 Entry::Occupied(e) => {
+                     let table = e.remove();
++                    guard.auto_increments.remove(tb_id);
+                     let desc = TempTblMgr::temp_table_desc(&table.db_name, &table.table_name);
+                     guard.name_to_id.remove(&desc).ok_or_else(|| {
+                         ErrorCode::Internal(format!(
+@@ -605,6 +661,7 @@ pub async fn drop_all_temp_tables(
+         guard.id_to_table.clear();
+         guard.staged_tables.clear();
+         guard.name_to_id.clear();
++        guard.auto_increments.clear();
+         (fuse_table_data, mem_tbl_ids)
+     };
+ 
+@@ -712,6 +769,29 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn test_auto_increment_requires_table_in_manager() -> Result<()> {
++        let mut mgr = TempTblMgr
+```
+
+**File**: `tests/sqllogictests/suites/http_handler/temp_table/create_temp_tables.test` (modified, +192/-0)
+```diff
+@@ -573,3 +573,195 @@ create temp table t(a int) cluster by (a+rand())
+ 
+ statement error 1081.*is not deterministic
+ create temp table t(a string) cluster by (a+uuid())
++
++# The AUTOINCREMENT counter of a temporary table is scoped by its session and starts
++# from the start value, like a normal table.
++statement ok
++CREATE TEMP TABLE t_auto(id INT AUTOINCREMENT (5, 1) ORDER, v INT)
++
++statement ok
++INSERT INTO t_auto(v) VALUES (10), (20), (30)
++
++statement ok
++INSERT INTO t_auto(v) VALUES (40)
++
++statement ok
++INSERT INTO t_auto(v) SELECT number + 50 FROM numbers(2)
++
++query II
++SELECT id, v FROM t_auto ORDER BY v
++----
++5 10
++6 20
++7 30
++8 40
++9 50
++10 51
++
++# A recreated table gets a new id and a new counter.
++statement ok
++DROP TABLE t_auto
++
++statement ok
++CREATE TEMP TABLE t_auto(id INT AUTOINCREMENT (5, 1) ORDER, v INT)
++
++statement ok
++INSERT INTO t_auto(v) VALUES (10)
++
++query II
++SELECT id, v FROM t_auto
++----
++5 10
++
++statement ok
++CREATE TEMP TABLE t_auto_mem(id INT AUTOINCREMENT (100, 1) ORDER, v INT) ENGINE = MEMORY
++
++statement ok
++INSERT INTO t_auto_mem(v) VALUES (1), (2)
++
++query II
++SELECT id, v FROM t_auto_mem ORDER BY v
++----
++100 1
++101 2
++
++# A column added later starts its own counter from its start value.
++statement ok
++CREATE TEMP TABLE t_auto_add(v INT)
++
++statement ok
++ALTER TABLE t_auto_add ADD COLUMN id INT AUTOINCREMENT (3, 1) ORDER
++
++statement ok
++INSERT INTO t_auto_add(v) VALUES (1), (2)
++
++query II
++SELECT id, v FROM t_auto_add ORDER BY v
++----
++3 1
++4 2
++
++statement ok
++DROP TABLE t_auto_add
++
++# Sources with many parts, so a cluster runs the SELECT on every node. The values must
++# still come from one counter.
++statement ok
++SET max_block_size = 10
++
++statement ok
++CREATE TEMP TABLE t_auto_insert(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
++
++statement ok
++INSERT INTO t_auto_insert(v) SELECT number FROM numbers(200)
++
++query III
++SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_insert
++----
++200 200 7
++
++statement ok
++SET enable_distributed_replace_into = 1
++
++statement ok
++CREATE TEMP TABLE t_auto_replace(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
++
++statement ok
++REPLACE INTO t_auto_replace(v) ON (v) SELECT number FROM numbers(200)
++
++query III
++SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_replace
++----
++200 200 7
++
++statement ok
++UNSET enable_distributed_replace_into
++
++statement ok
++UNSET max_block_size
++
++statement ok
++CREATE OR REPLACE STAGE st_temp_auto FILE_FORMAT = (TYPE = PARQUET)
++
++statement ok
++COPY INTO @st_temp_auto FROM (SELECT number AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
++
++statement ok
++COPY INTO @st_temp_auto FROM (SELECT number + 50 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
++
++statement ok
++COPY INTO @st_temp_auto FROM (SELECT number + 100 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
++
++statement ok
++COPY INTO @st_temp_auto FROM (SELECT number + 150 AS v FROM numbers(50)) FILE_FORMAT = (TYPE = PARQUET)
++
++statement ok
++CREATE TEMP TABLE t_auto_copy(id INT AUTOINCREMENT (7, 1) ORDER, v INT)
++
++statement ok
++COPY INTO t_auto_copy(v) FROM @st_temp_auto FILE_FORMAT = (TYPE = PARQUET)
++
++query III
++SELECT count(*), count(DISTINCT id), min(id) FROM t_auto_copy
++----
++200 200 7
++
++statement ok
++DROP TABLE t_auto_insert
++
++statement ok
++DROP TABLE t_auto_replace
++
++statement ok
++DROP TABLE t_auto_copy
++
++statement ok
++DROP STAGE st_temp_auto
++
++# A step whose delta overflows is rejected and leaves the counters of other tables alone.
++statement ok
++CREATE TEMP TABLE t_auto_overflow(id INT AUTOINCREMENT (0, 9223372036854775807) ORDER, v INT)
++
++statement error 3102
++INSERT INTO t_auto_overflow(v) VALUES (1), (2)
++
++statement ok
++INSERT INTO t_auto(v) VALUES (20)
++
++query II
++SELECT id, v FROM t_auto ORDER BY v
++----
++5 10
++6 20
++
++statement ok
++DROP TABLE t_auto
++
++statement ok
++DROP TABLE t_auto_mem
++
++statement ok
++DROP TABLE t_auto_overflow
++
++# A request whose range ends past u64::MAX is rejected and leaves the counter of the table
++# unchanged, so a later request that fits continues from the last committed value.
++statement ok
++CREATE TEMP TABLE t_auto_overflow_end(id BIGINT UNSIGNED AUTOINCREMENT (18446744073709551612, 1) ORDER, v INT)
++
++statement ok
++INSERT INTO t_auto_overflow_end(v) VALUES (1)
++
++statement error 3102
++INSERT INTO t_auto_overflow_end(v) VALUES (2), (3), (4)
++
++statement ok
++INSERT INTO t_auto_overflow_end(v) VALUES (5)
++
++query II
++SELECT id, v FROM t_auto_overflow_end ORDER BY v
++----
++18446744073709551612 1
++18446744073709551613 5
++
++statement ok
++DROP TABLE t_auto_overflow_end
+```
+
+---
+
+### Incident Patch 2: `7e1a2474` (2026-12-16)
+**Commit Message**: fix(http): keep the session result timeout after a query stops (#21490)
+
+* feat(http): treat http_handler_result_timeout_secs = 0 as no kill while running
+
+A session value of 0 used to expire the query as soon as the client left the
+request, so it was unusable. It now means a running query is never killed for
+missing polls; once it stops, the result is kept for the global or server
+default timeout, and responses report that timeout instead of 0.
+
+* fix(http): keep the session result timeout after a query stops
+
+Undo the post-stop cap of #21483 for session timeouts above the server
+default. Clients raise the timeout to page through large results slowly,
+and drivers without heartbeats may come back after the cap. A session
+value of 0 still runs the query without poll kills and keeps its result
+for the server default; it needs server v1.2.979 or later.
+
+* fix(settings): reject a global http_handler_result_timeout_secs = 0
+
+A global 0 would keep every abandoned HTTP query of the tenant running to
+completion. Keep 0 to a session or a query.
+
+* fix(http): expire a timeout-0 query whose full result buffer waits for the client
+
+With spilling off, the result sender waits on a full buffer un
+
+**File**: `src/query/service/src/servers/http/v1/http_query_handlers.rs` (modified, +5/-12)
+```diff
+@@ -669,7 +669,7 @@ async fn query_page_handler(
+                     .map_err(HttpErrorCode::bad_request)?,
+                     arrow_features: resp.state.arrow_features.clone(),
+                 };
+-                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
++                reader.finish(resp.is_data_drained());
+                 Ok(QueryResponse::from_internal(
+                     query_id, resp, false, encoding,
+                 ))
+@@ -867,7 +867,7 @@ pub(crate) async fn query_handler(
+                 if is_outcome_unknown(&resp) {
+                     // Refused by `check_replay_safe_plan` after the syntax check passed.
+                     // Retained, so later retries are refused too, but expires as a finished query.
+-                    reader.finish(true, false);
++                    reader.finish(true);
+                     return Ok(submission_outcome_unknown(
+                         ctx,
+                         attempt,
+@@ -887,7 +887,7 @@ pub(crate) async fn query_handler(
+                     "Initial response for query_id={}, state={:?}, rows={}, next_page={:?}",
+                     query.id, resp.state.state, rows, next_page
+                 );
+-                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
++                reader.finish(resp.is_data_drained());
+                 Ok(QueryResponse::from_internal(
+                     query.id.to_string(),
+                     resp,
+@@ -985,17 +985,10 @@ async fn recover_submitted_query(
+         // and is kept from expiring the same way.
+         let reader = query.begin_read();
+         let response = query.recover_initial_response().await;
+-        if let Ok(resp) = &response {
+-            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
+-        }
++        reader.finish(response.as_ref().is_ok_and(|resp| resp.is_data_drained()));
+         response
+     } else {
+-        let reader = query.begin_read();
+-        let response = query.get_response_page(0).await;
+-        if let Ok(resp) = &response {
+-            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
+-        }
+-        response
++        query.get_response_page(0).await
+     };
+     let resp = match response {
+         Ok(resp) => resp,
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/http_query.rs` (modified, +117/-493)
+```diff
+@@ -74,6 +74,7 @@ use super::execute_state::ExecutorSessionState;
+ use super::execute_state::Progresses;
+ use super::result_cache_owner::load_result_cache_key;
+ use super::result_cache_owner::save_result_cache_key;
++use super::sized_spsc::SendBlocked;
+ use crate::servers::http::error::QueryError;
+ use crate::servers::http::v1::ClientSessionManager;
+ use crate::servers::http::v1::HttpQueryManager;
+@@ -616,12 +617,6 @@ impl HttpQueryResponseInternal {
+             .map(|d| d.next_page_no.is_none())
+             .unwrap_or(true)
+     }
+-
+-    pub fn has_active_cursor(&self) -> bool {
+-        self.data
+-            .as_ref()
+-            .is_some_and(|d| d.next_page_no.is_some_and(|n| n > 0))
+-    }
+ }
+ 
+ /// See [`HttpQuery::begin_read`]. Dropping it, as when the request is
+@@ -631,17 +626,17 @@ pub struct PageReader {
+ }
+ 
+ impl PageReader {
+-    pub fn finish(mut self, drained: bool, has_active_cursor: bool) {
++    pub fn finish(mut self, drained: bool) {
+         if let Some(query) = self.query.take() {
+-            query.end_read(drained, has_active_cursor);
++            query.end_read(drained);
+         }
+     }
+ }
+ 
+ impl Drop for PageReader {
+     fn drop(&mut self) {
+         if let Some(query) = self.query.take() {
+-            query.end_read(false, false);
++            query.end_read(false);
+         }
+     }
+ }
+@@ -659,54 +654,26 @@ pub enum ClientState {
+         // 1. no longer update ts.
+         // 2. heartbeat_handler should notify client that no need for heartbeat anymore.
+         is_drained: bool,
+-        has_active_cursor: bool,
+     },
+     // closed by client or server(timeout)
+     Closed(ClientStateClosed),
+ }
+ 
+-impl ClientState {
+-    fn end_read(&mut self, now: Instant, drained: bool, has_active_cursor: bool) -> bool {
+-        match self {
+-            ClientState::LastAccess {
+-                ts,
+-                readers,
+-                awaiting_first_read,
+-                is_drained,
+-                has_active_cursor: active_cursor,
+-            } => {
+-                *readers = readers.saturating_sub(1);
+-                *awaiting_first_read = false;
+-                if !*is_drained {
+-                    *ts = now;
+-                    *is_drained = drained;
+-                    *active_cursor = (*active_cursor || has_active_cursor) && !drained;
+-                    drained
+-                } else {
+-                    false
+-                }
+-            }
+-            ClientState::Closed(_) => false,
+-        }
+-    }
+-}
+-
+ #[derive(Debug, Clone, Copy)]
+ pub struct ClientStateClosed {
+     ts: Instant,
+     pub reason: CloseReason,
+     is_drained: bool,
+-    timeout_secs: u64,
+ }
+ 
+ impl ClientStateClosed {
+-    pub(crate) fn error_code(&self) -> ErrorCode {
++    pub(crate) fn error_code(&self, timeout: u64) -> ErrorCode {
+         match self.reason {
+             CloseReason::Finalized => ErrorCode::ClosedQuery("closed by client"),
+             CloseReason::Canceled => ErrorCode::QueryCanceledByClient("canceled by client"),
+             CloseReason::TimedOut => ErrorCode::QueryResultTimeout(format!(
+-                "timed out after {} secs, drained = {}",
+-                self.timeout_secs, self.is_drained
++                "timed out after {timeout} secs, drained = {}",
++                self.is_drained
+             )),
+         }
+     }
+@@ -736,13 +703,12 @@ pub struct HttpQuery {
+     /// How long the query is kept without polls or heartbeats. Never 0: a session value of 0
+     /// sets `kill_on_client_timeout` to false and uses the server default for post-stop retention.
+     pub(crate) result_timeout_secs: u64,
+-    // Post-stop idle/tombstone cap so a large session timeout used for long execution
+-    // does not keep finished queries inflight after execution ends without an active cursor.
+-    stopped_result_timeout_secs: u64,
+-    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is never
+-    /// killed for missing polls while running, and post-stop retention uses `stopped_result_timeout_secs`.
++    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is not
++    /// killed for missing polls while it runs and can go on without the client, and
++    /// `result_timeout_secs` counts from its stop or from when its full result buffer must be read.
+     kill_on_client_timeout: bool,
+     pub(crate) timeout_notify: Arc<Notify>,
++    result_send_blocked: SendBlocked,
+ 
+     pub(crate) execute_state: Arc<Mutex<Executor>>,
+ 
+@@ -837,13 +803,12 @@ impl HttpQuery {
+         } else {
+             server_result_timeout_secs
+         };
+-        let stopped_result_timeout_secs = result_timeout_secs.min(server_result_timeout_secs);
+         let timeout_notify = Arc::new(Notify::new());
+-        let stopped_notify = (!kill_on_client_timeout
+-            || stopped_result_timeout_secs < result_timeout_secs)
+-            .then(|| timeout_notify.clone());
++        // Only a query that is not killed while running wait
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/http_query_manager.rs` (modified, +1/-1)
+```diff
+@@ -318,7 +318,7 @@ impl HttpQueryManager {
+         let (query, closed_state) = self.queries.write().close(query_id, reason, now, ctx)?;
+         if let Some(q) = &query {
+             if let Some(st) = closed_state {
+-                q.kill(st.error_code()).await;
++                q.kill(st.error_code(q.result_timeout_secs)).await;
+             }
+         }
+         Ok(query)
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/page_manager.rs` (modified, +5/-0)
+```diff
+@@ -20,6 +20,7 @@ use databend_common_exception::Result;
+ use super::Wait;
+ use super::blocks_serializer::BlocksSerializer;
+ use super::http_query::PaginationConf;
++use super::sized_spsc::SendBlocked;
+ use super::sized_spsc::SizedChannelReceiver;
+ use super::sized_spsc::SizedChannelSender;
+ use super::sized_spsc::sized_spsc;
+@@ -60,6 +61,10 @@ impl PageManager {
+         )
+     }
+ 
++    pub fn send_blocked(&self) -> SendBlocked {
++        self.receiver.send_blocked()
++    }
++
+     pub fn next_page_no(&mut self) -> Option<usize> {
+         if self.end {
+             None
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/sized_spsc.rs` (modified, +65/-1)
+```diff
+@@ -299,12 +299,32 @@ struct SizedChannel<S> {
+     buffer: Mutex<SizedChannelBuffer>,
+     notify_on_sent: Notify,
+     notify_on_recv: Notify,
++    send_blocked: SendBlocked,
+ 
+     is_plan_ready: WatchNotify,
+     format_settings: Mutex<Option<OutputFormatSettings>>,
+     spiller: Mutex<Option<S>>,
+ }
+ 
++/// Since when the sender has waited for the receiver to free a full buffer, if it waits now.
++/// A query in that state cannot go on until the client reads a page.
++#[derive(Clone, Default)]
++pub struct SendBlocked(Arc<Mutex<Option<Instant>>>);
++
++impl SendBlocked {
++    pub fn since(&self) -> Option<Instant> {
++        *self.0.lock().unwrap()
++    }
++
++    fn start(&self) {
++        self.0.lock().unwrap().get_or_insert_with(Instant::now);
++    }
++
++    fn end(&self) {
++        *self.0.lock().unwrap() = None;
++    }
++}
++
+ impl<S> SizedChannel<S>
+ where S: DataBlockSpill
+ {
+@@ -313,6 +333,7 @@ where S: DataBlockSpill
+             buffer: Mutex::new(SizedChannelBuffer::new(max_rows, page_rows)),
+             notify_on_sent: Default::default(),
+             notify_on_recv: Default::default(),
++            send_blocked: Default::default(),
+             is_plan_ready: WatchNotify::new(),
+             format_settings: Default::default(),
+             spiller: Default::default(),
+@@ -411,6 +432,10 @@ pub struct SizedChannelReceiver<S> {
+ impl<S> SizedChannelReceiver<S>
+ where S: DataBlockSpill
+ {
++    pub fn send_blocked(&self) -> SendBlocked {
++        self.chan.send_blocked.clone()
++    }
++
+     pub fn close(&mut self) -> Option<S> {
+         {
+             let mut buffer = self.chan.buffer.lock().unwrap();
+@@ -559,13 +584,18 @@ where S: DataBlockSpill
+                     loop {
+                         let result = self.chan.buffer.lock().unwrap().try_add_page(to_add);
+                         match result {
+-                            Err(SendFail::Closed) => return Ok(false),
++                            Err(SendFail::Closed) => {
++                                self.chan.send_blocked.end();
++                                return Ok(false);
++                            }
+                             Ok(_) => {
++                                self.chan.send_blocked.end();
+                                 self.chan.notify_on_sent.notify_one();
+                                 break;
+                             }
+                             Err(SendFail::Full { page, .. }) => {
+                                 to_add = Page::Memory(page);
++                                self.chan.send_blocked.start();
+                                 self.chan.notify_on_recv.notified().await;
+                             }
+                         }
+@@ -820,6 +850,40 @@ mod tests {
+         assert_eq!(serializer.num_rows(), 3);
+     }
+ 
++    #[tokio::test(flavor = "multi_thread")]
++    async fn test_send_blocked_while_buffer_full() {
++        let (mut sender, mut receiver) = sized_spsc::<MockSpiller>(2, 1);
++        let blocked = receiver.send_blocked();
++        let block = DataBlock::new_from_columns(vec![Int32Type::from_data(vec![1])]);
++
++        // Two one-row pages fill the buffer, so the third send waits for the receiver.
++        let send_task = databend_common_base::runtime::spawn(async move {
++            sender.plan_ready(OutputFormatSettings::default(), None);
++            for _ in 0..3 {
++                sender.send(block.clone()).await.unwrap();
++            }
++            sender
++        });
++        tokio::time::timeout(Duration::from_secs(5), async {
++            while blocked.since().is_none() {
++                tokio::time::sleep(Duration::from_millis(10)).await;
++            }
++        })
++        .await
++        .expect("the sender did not wait on the full buffer");
++
++        let (serializer, _) = receiver
++            .next_page(&Wait::Deadline(Instant::now() + Duration::from_secs(1)))
++            .await
++            .unwrap();
++        assert_eq!(serializer.num_rows(), 1);
++        let sender = send_task.await.unwrap();
++        assert!(blocked.since().is_none());
++
++        sender.finish();
++        let _ = receiver.close();
++    }
++
+     #[tokio::test(flavor = "multi_thread")]
+     async fn test_spsc_returns_partial_page_before_finish() {
+         let (mut sender, mut receiver) = sized_spsc::<MockSpiller>(5, 4);
+```
+
+**File**: `src/query/service/tests/it/servers/http/http_query_handlers.rs` (modified, +30/-211)
+```diff
+@@ -1052,183 +1052,35 @@ async fn wait_query_removed(req: &TestHttpQueryRequest, stats_uri: &str) -> anyh
+ }
+ 
+ #[tokio::test(flavor = "multi_thread", worker_threads = 5)]
+-async fn test_stopped_query_without_cursor_caps_large_session_timeout() -> anyhow::Result<()> {
++async fn test_stopped_query_keeps_session_result_timeout() -> anyhow::Result<()> {
+     let config = ConfigBuilder::create()
+         .http_handler_result_timeout(1u64)
+         .build();
+     let _fixture = TestFixture::setup_with_config(&config).await?;
+ 
+-    // 1. Query abandoned while still running (before page 0) with a huge session timeout.
+-    // Once execution stops, the timeout watcher wakes up and expires it using the server default.
+-    let mut abandoned = TestHttpQueryRequest::new(serde_json::json!({
+-        "sql": "SELECT sleep(0.2)",
+-        "pagination": {"wait_time_secs": 0},
+-        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
+-    }));
+-    let (status, result, _) = abandoned.fetch_begin().await?;
+-    assert_eq!(status, StatusCode::OK, "{result:?}");
+-    assert_eq!(result.result_timeout_secs, Some(1));
+-    let abandoned_stats = result.stats_uri.clone().unwrap();
+-
+-    wait_query_counts(&mut abandoned, (0, 0)).await;
+-    wait_query_removed(&abandoned, &abandoned_stats).await?;
+-
+-    // 2. Query that fails during planning/start without /final also wakes the watcher and expires.
+-    let mut failed = TestHttpQueryRequest::new(serde_json::json!({
+-        "sql": "SELECT * FROM nonexistent_timeout_test_table",
+-        "pagination": {"wait_time_secs": 0},
+-        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
+-    }));
+-    let (status, result, _) = failed.fetch_begin().await?;
+-    assert_eq!(status, StatusCode::OK, "{result:?}");
+-    let failed_stats = result.stats_uri.clone().unwrap();
+-
+-    wait_query_counts(&mut failed, (0, 0)).await;
+-    wait_query_removed(&failed, &failed_stats).await?;
+-
+-    // 3. Drained query whose client never calls /final advertises and uses the capped timeout.
+-    let mut drained = TestHttpQueryRequest::new(serde_json::json!({
+-        "sql": "SELECT 1",
+-        "pagination": {"wait_time_secs": 30},
+-        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
+-    }));
+-    let (status, result, _) = drained.fetch_begin().await?;
+-    assert_eq!(status, StatusCode::OK, "{result:?}");
+-    assert_eq!(result.next_uri, result.final_uri);
+-    assert_eq!(result.result_timeout_secs, Some(1));
+-
+-    wait_query_counts(&mut drained, (0, 0)).await;
+-
+-    // 4. Finalizing a query with a huge session timeout wakes the watcher to remove its tombstone.
+-    let mut finalized = TestHttpQueryRequest::new(serde_json::json!({
+-        "sql": "SELECT 1",
+-        "pagination": {"wait_time_secs": 30},
+-        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
+-    }));
+-    let (status, result, _) = finalized.fetch_begin().await?;
+-    assert_eq!(status, StatusCode::OK, "{result:?}");
+-    let final_uri = result.final_uri.clone().unwrap();
+-    let stats_uri = result.stats_uri.clone().unwrap();
+-
+-    let (status, final_resp, _) = finalized.do_request(Method::GET, &final_uri).await?;
+-    assert_eq!(status, StatusCode::OK);
+-    assert_eq!(final_resp.unwrap().result_timeout_secs, Some(1));
+-    wait_query_counts(&mut finalized, (0, 0)).await;
+-
+-    wait_query_removed(&finalized, &stats_uri).await?;
+-
+-    // 5. SET GLOBAL raises the post-stop cap above the static config, heartbeating at <= cap/2
+-    // keeps the stopped query alive past the cap, and stopping heartbeats expires page 0 with
+-    // the documented 400 closed-for-timed-out response before tombstone removal.
+-    let ep = create_endpoint()?;
+-    let (status, set_resp) =
+-        post_sql_to_endpoint(&ep, "SET GLOBAL http_handler_result_timeout_secs = 2", 30).await?;
+-    assert_eq!(status, StatusCode::OK, "{set_resp:?}");
+-    get_uri_checked(&ep, set_resp.final_uri.as_ref().unwrap()).await?;
+-
+-    let mut global_capped = TestHttpQueryRequest::new(serde_json::json!({
++    // A session timeout above the server default is kept after the query stops, even before
++    // page 0 is read: a client without heartbeats may come back for the result slowly.
++    let mut req = TestHttpQueryRequest::new(serde_json::json!({
+         "sql": "SELECT sleep(0.2)",
+         "pagination": {"wait_time_secs": 0},
+-        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
+-    }));
+-    let (status, result, _) = global_capped.fetch_begin().await?;
+-    assert_eq!(status, StatusCode::OK, "{result:?}");
+-    assert_eq!(result.result_timeout_secs, Some(2));
+-    let page0_uri = result.next_uri.clone().unwrap();
+-    let global_stats = result.stats_uri.clone().unwrap();
+-    assert!(page0_uri.ends_with("/page/0"), "{page0_uri}");
+-
+-    tokio::time::timeout(Duration::from_secs(15), async {
+-        loop {
+-            let (_, _, body) = global_capped.
+```
+
+**File**: `src/query/settings/src/settings_default.rs` (modified, +4/-1)
+```diff
+@@ -316,6 +316,9 @@ impl DefaultSettings {
+                     scope: SettingScope::Both,
+                     range: Some(SettingRange::Numeric(0..=u64::MAX)),
+                 }),
++                // 0 is only supported by servers v1.2.979 and later. An older server kills such a
++                // query right after its first response and reports `result_timeout_secs = 0`,
++                // which makes clients that pace heartbeats by it send them without pause.
+                 ("http_handler_result_timeout_secs", DefaultSettingValue {
+                     value: {
+                         let result_timeout_secs = global_conf
+@@ -324,7 +327,7 @@ impl DefaultSettings {
+                             .unwrap_or(60);
+                         UserSettingValue::UInt64(result_timeout_secs)
+                     },
+-                    desc: "Sets the seconds an HTTP query is kept without polls or heartbeats; it is killed if still running. 0 means a running query is never killed for missing polls and uses the global or server timeout after it stops; larger session timeouts are also capped by the global or server timeout once execution stops without an active multi-page cursor.",
++                    desc: "Sets the seconds an HTTP query is kept without polls or heartbeats; it is killed if still running. 0 (server v1.2.979 and later only; not allowed globally) means a running query is not killed for missing polls while it can go on without the client; once it stops, or its result buffer is full and waits to be read, it is kept for the global or server timeout.",
+                     mode: SettingMode::Both,
+                     scope: SettingScope::Both,
+                     range: Some(SettingRange::Numeric(0..=u64::MAX)),
+```
+
+**File**: `src/query/settings/src/settings_global.rs` (modified, +7/-0)
+```diff
+@@ -16,6 +16,7 @@ use std::collections::HashSet;
+ use std::sync::Arc;
+ 
+ use databend_common_config::GlobalConfig;
++use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_meta_app::principal::UserSetting;
+ use databend_common_meta_app::principal::UserSettingValue;
+@@ -54,6 +55,12 @@ impl Settings {
+     pub async fn set_global_setting(&self, k: String, v: String) -> Result<()> {
+         DefaultSettings::check_setting_scope(&k, SettingScope::Global)?;
+         let (key, value) = DefaultSettings::convert_value(k.clone(), v)?;
++        // A global 0 would let every abandoned HTTP query of the tenant run to completion.
++        if key == "http_handler_result_timeout_secs" && value == UserSettingValue::UInt64(0) {
++            return Err(ErrorCode::WrongValueForVariable(
++                "http_handler_result_timeout_secs = 0 is only allowed for a session or a query, not globally",
++            ));
++        }
+         // A session or config value of `key` still takes precedence in this session.
+         self.apply_change(key.clone(), ChangeValue {
+             value: value.clone(),
+```
+
+---
+
+### Incident Patch 3: `bf471a6a` (2026-12-16)
+**Commit Message**: fix(http): cap post-stop query idle timeout and wake timeout watcher (#21483)
+
+* fix(http): cap post-stop query idle timeout and wake timeout watcher
+
+* fix(http): avoid Session::drop teardown panic and refresh client retry expiry
+
+* fix(http): respect global result timeout cap, expose effective timeout, and preserve monotonic cursor
+
+* fix(http): advertise post-stop cap before active cursor, respect [query.settings], and report applied timeout
+
+**File**: `src/query/service/src/servers/http/v1/http_query_handlers.rs` (modified, +12/-5)
+```diff
+@@ -669,7 +669,7 @@ async fn query_page_handler(
+                     .map_err(HttpErrorCode::bad_request)?,
+                     arrow_features: resp.state.arrow_features.clone(),
+                 };
+-                reader.finish(resp.is_data_drained());
++                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
+                 Ok(QueryResponse::from_internal(
+                     query_id, resp, false, encoding,
+                 ))
+@@ -867,7 +867,7 @@ pub(crate) async fn query_handler(
+                 if is_outcome_unknown(&resp) {
+                     // Refused by `check_replay_safe_plan` after the syntax check passed.
+                     // Retained, so later retries are refused too, but expires as a finished query.
+-                    reader.finish(true);
++                    reader.finish(true, false);
+                     return Ok(submission_outcome_unknown(
+                         ctx,
+                         attempt,
+@@ -887,7 +887,7 @@ pub(crate) async fn query_handler(
+                     "Initial response for query_id={}, state={:?}, rows={}, next_page={:?}",
+                     query.id, resp.state.state, rows, next_page
+                 );
+-                reader.finish(resp.is_data_drained());
++                reader.finish(resp.is_data_drained(), resp.has_active_cursor());
+                 Ok(QueryResponse::from_internal(
+                     query.id.to_string(),
+                     resp,
+@@ -985,10 +985,17 @@ async fn recover_submitted_query(
+         // and is kept from expiring the same way.
+         let reader = query.begin_read();
+         let response = query.recover_initial_response().await;
+-        reader.finish(response.as_ref().is_ok_and(|resp| resp.is_data_drained()));
++        if let Ok(resp) = &response {
++            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
++        }
+         response
+     } else {
+-        query.get_response_page(0).await
++        let reader = query.begin_read();
++        let response = query.get_response_page(0).await;
++        if let Ok(resp) = &response {
++            reader.finish(resp.is_data_drained(), resp.has_active_cursor());
++        }
++        response
+     };
+     let resp = match response {
+         Ok(resp) => resp,
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/execute_state.rs` (modified, +31/-5)
+```diff
+@@ -14,6 +14,7 @@
+ 
+ use std::collections::HashMap;
+ use std::sync::Arc;
++use std::time::Instant;
+ use std::time::SystemTime;
+ 
+ use ExecuteState::*;
+@@ -40,6 +41,7 @@ use log::info;
+ use parking_lot::Mutex;
+ use serde::Deserialize;
+ use serde::Serialize;
++use tokio::sync::Notify;
+ 
+ use super::http_query::HttpSessionConf;
+ use super::http_query::ResponseState;
+@@ -163,13 +165,15 @@ pub struct ExecuteStopped {
+     pub session_state: ExecutorSessionState,
+     pub query_duration_ms: i64,
+     pub warnings: Vec<String>,
++    pub stopped_at: Instant,
+ }
+ 
+ pub struct Executor {
+     pub query_id: String,
+     pub state: ExecuteState,
+     pub(super) last_session_conf: Option<HttpSessionConf>,
+     pub(super) txn_saved: bool,
++    pub(super) stopped_notify: Option<Arc<Notify>>,
+ }
+ 
+ // ExecutorSessionState is used to record the session state when the query is stopped.
+@@ -347,12 +351,27 @@ impl Executor {
+         }
+     }
+ 
++    pub(super) fn stopped_at(&self) -> Option<Instant> {
++        match &self.state {
++            Stopped(s) => Some(s.stopped_at),
++            Starting(_) | Running(_) => None,
++        }
++    }
++
+     pub fn fail_to_start(this: &Arc<Mutex<Executor>>, stopped: ExecuteStopped) {
+-        let mut guard = this.lock();
+-        if let Starting(_) = &guard.state {
+-            // Publish the failed transaction state before any page can return it.
+-            stopped.session_state.txn_manager.lock().set_fail();
+-            guard.state = Stopped(Box::new(stopped));
++        let notify = {
++            let mut guard = this.lock();
++            if let Starting(_) = &guard.state {
++                // Publish the failed transaction state before any page can return it.
++                stopped.session_state.txn_manager.lock().set_fail();
++                guard.state = Stopped(Box::new(stopped));
++                guard.stopped_notify.take()
++            } else {
++                None
++            }
++        };
++        if let Some(notify) = notify {
++            notify.notify_one();
+         }
+     }
+ 
+@@ -393,6 +412,7 @@ impl Executor {
+                     query_duration_ms: s.ctx.get_query_duration_ms(),
+                     warnings: s.ctx.pop_warnings(),
+                     affect: Default::default(),
++                    stopped_at: Instant::now(),
+                 }
+             }
+             Running(r) => {
+@@ -416,6 +436,7 @@ impl Executor {
+                     query_duration_ms: r.ctx.get_query_duration_ms(),
+                     warnings: r.ctx.pop_warnings(),
+                     affect: r.ctx.get_affect(),
++                    stopped_at: Instant::now(),
+                 }
+             }
+             Stopped(s) => {
+@@ -432,6 +453,11 @@ impl Executor {
+         );
+         guard.state = Stopped(Box::new(state));
+         guard.save_active_txn();
++        let notify = guard.stopped_notify.take();
++        drop(guard);
++        if let Some(notify) = notify {
++            notify.notify_one();
++        }
+     }
+ }
+ 
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/http_query.rs` (modified, +641/-73)
+```diff
+@@ -54,6 +54,7 @@ use serde::Deserializer;
+ use serde::Serialize;
+ use serde::Serializer;
+ use tokio::sync::Mutex as TokioMutex;
++use tokio::sync::Notify;
+ use tokio::sync::OwnedMutexGuard;
+ 
+ use super::CloseReason;
+@@ -615,6 +616,12 @@ impl HttpQueryResponseInternal {
+             .map(|d| d.next_page_no.is_none())
+             .unwrap_or(true)
+     }
++
++    pub fn has_active_cursor(&self) -> bool {
++        self.data
++            .as_ref()
++            .is_some_and(|d| d.next_page_no.is_some_and(|n| n > 0))
++    }
+ }
+ 
+ /// See [`HttpQuery::begin_read`]. Dropping it, as when the request is
+@@ -624,17 +631,17 @@ pub struct PageReader {
+ }
+ 
+ impl PageReader {
+-    pub fn finish(mut self, drained: bool) {
++    pub fn finish(mut self, drained: bool, has_active_cursor: bool) {
+         if let Some(query) = self.query.take() {
+-            query.end_read(drained);
++            query.end_read(drained, has_active_cursor);
+         }
+     }
+ }
+ 
+ impl Drop for PageReader {
+     fn drop(&mut self) {
+         if let Some(query) = self.query.take() {
+-            query.end_read(false);
++            query.end_read(false, false);
+         }
+     }
+ }
+@@ -652,32 +659,60 @@ pub enum ClientState {
+         // 1. no longer update ts.
+         // 2. heartbeat_handler should notify client that no need for heartbeat anymore.
+         is_drained: bool,
++        has_active_cursor: bool,
+     },
+     // closed by client or server(timeout)
+     Closed(ClientStateClosed),
+ }
+ 
++impl ClientState {
++    fn end_read(&mut self, now: Instant, drained: bool, has_active_cursor: bool) -> bool {
++        match self {
++            ClientState::LastAccess {
++                ts,
++                readers,
++                awaiting_first_read,
++                is_drained,
++                has_active_cursor: active_cursor,
++            } => {
++                *readers = readers.saturating_sub(1);
++                *awaiting_first_read = false;
++                if !*is_drained {
++                    *ts = now;
++                    *is_drained = drained;
++                    *active_cursor = (*active_cursor || has_active_cursor) && !drained;
++                    drained
++                } else {
++                    false
++                }
++            }
++            ClientState::Closed(_) => false,
++        }
++    }
++}
++
+ #[derive(Debug, Clone, Copy)]
+ pub struct ClientStateClosed {
+     ts: Instant,
+     pub reason: CloseReason,
+     is_drained: bool,
++    timeout_secs: u64,
+ }
+ 
+ impl ClientStateClosed {
+-    pub(crate) fn error_code(&self, timeout: u64) -> ErrorCode {
++    pub(crate) fn error_code(&self) -> ErrorCode {
+         match self.reason {
+             CloseReason::Finalized => ErrorCode::ClosedQuery("closed by client"),
+             CloseReason::Canceled => ErrorCode::QueryCanceledByClient("canceled by client"),
+             CloseReason::TimedOut => ErrorCode::QueryResultTimeout(format!(
+-                "timed out after {timeout} secs, drained = {}",
+-                self.is_drained
++                "timed out after {} secs, drained = {}",
++                self.timeout_secs, self.is_drained
+             )),
+         }
+     }
+ }
+ 
+-#[derive(Debug)]
++#[derive(Debug, PartialEq, Eq)]
+ pub enum TimeoutResult {
+     Sleep(Duration),
+     TimedOut,
+@@ -698,7 +733,16 @@ pub struct HttpQuery {
+     pub(crate) query_io_stats: Arc<IoStats>,
+ 
+     // cache only
++    /// How long the query is kept without polls or heartbeats. Never 0: a session value of 0
++    /// sets `kill_on_client_timeout` to false and uses the server default for post-stop retention.
+     pub(crate) result_timeout_secs: u64,
++    // Post-stop idle/tombstone cap so a large session timeout used for long execution
++    // does not keep finished queries inflight after execution ends without an active cursor.
++    stopped_result_timeout_secs: u64,
++    /// False when the session sets `http_handler_result_timeout_secs = 0`: the query is never
++    /// killed for missing polls while running, and post-stop retention uses `stopped_result_timeout_secs`.
++    kill_on_client_timeout: bool,
++    pub(crate) timeout_notify: Arc<Notify>,
+ 
+     pub(crate) execute_state: Arc<Mutex<Executor>>,
+ 
+@@ -757,6 +801,10 @@ impl HttpQuery {
+         arrow_features: Option<ArrowFeatures>,
+     ) -> Result<HttpQuery> {
+         http_ctx.try_set_worksheet_session(&req.session).await?;
++        let server_result_timeout_secs = http_ctx
++            .session
++            .get_settings()
++            .get_http_handler_nonzero_result_timeout_secs()?;
+         let (session, ctx) = http_ctx
+             .create_session(&req.session, SessionType::HTTPQuery)
+             .await?;
+@@ -781,6 +829,20 @@ impl HttpQuery {
+             })
          };
  
--        if scan.is_lazy_table {
-+        if scan.is_lazy_table
-+            || self
-+                .metadata
-+                .read()
-+                .row_id_index_by_table_index(scan.table_index)
-+                .is_some()
-+        {
-             let mut metadata = self.metadata.write();
-             metadata.set_table_source(scan.table_index, source.clone());
++        let settings = session.get_settings();
++        let session_result_timeout_secs = settings.get_http_handler_result_timeout_secs()?;
++        let kill_on_client_timeout = session_result_timeout_secs != 0;
++        let result_timeout_secs = if kill_on_client_t
+```
+
+**File**: `src/query/service/src/servers/http/v1/query/http_query_manager.rs` (modified, +7/-3)
+```diff
+@@ -263,6 +263,7 @@ impl HttpQueryManager {
+     fn schedule_query_expiration(self: &Arc<Self>, query: &Arc<HttpQuery>) {
+         let self_clone = self.clone();
+         let query_id_clone = query.id.clone();
++        let timeout_notify = query.timeout_notify.clone();
+ 
+         // downgrade to weak reference
+         // it may cannot destroy with final or kill when we hold ref of Arc<HttpQuery>
+@@ -276,7 +277,7 @@ impl HttpQueryManager {
+                         None => {
+                             break;
+                         }
+-                        Some(query) => query.check_timeout().await,
++                        Some(query) => query.check_timeout(),
+                     };
+ 
+                     match expire_res {
+@@ -287,7 +288,10 @@ impl HttpQueryManager {
+                                 .ok();
+                         }
+                         TimeoutResult::Sleep(t) => {
+-                            sleep(t).await;
++                            tokio::select! {
++                                _ = sleep(t) => {}
++                                _ = timeout_notify.notified() => {}
++                            }
+                         }
+                         TimeoutResult::Remove => {
+                             let mut queries = self_clone.queries.write();
+@@ -314,7 +318,7 @@ impl HttpQueryManager {
+         let (query, closed_state) = self.queries.write().close(query_id, reason, now, ctx)?;
+         if let Some(q) = &query {
+             if let Some(st) = closed_state {
+-                q.kill(st.error_code(q.result_timeout_secs)).await;
++                q.kill(st.error_code()).await;
+             }
          }
+         Ok(query)
+```
+
+**File**: `src/query/service/src/sessions/session.rs` (modified, +3/-1)
+```diff
+@@ -625,7 +625,9 @@ impl Drop for Session {
+     fn drop(&mut self) {
+         drop_guard(move || {
+             debug!("Drop session {}", self.id.clone());
+-            SessionManager::instance().destroy_session(&self.id.clone());
++            if let Some(session_mgr) = SessionManager::try_instance() {
++                session_mgr.destroy_session(&self.id);
++            }
+         })
+     }
+ }
+```
+
+**File**: `src/query/service/src/sessions/session_mgr.rs` (modified, +4/-0)
+```diff
+@@ -87,6 +87,10 @@ impl SessionManager {
+         GlobalInstance::get()
+     }
+ 
++    pub fn try_instance() -> Option<Arc<SessionManager>> {
++        GlobalInstance::try_get()
++    }
++
+     #[async_backtrace::framed]
+     pub async fn create_session(&self, typ: SessionType) -> Result<Session> {
+         self.create_session_with_conn_id(typ, None).await
+```
+
+**File**: `src/query/service/tests/it/servers/http/http_query_handlers.rs` (modified, +306/-0)
+```diff
+@@ -1038,6 +1038,312 @@ async fn test_final_releases_inflight_query() -> anyhow::Result<()> {
+     Ok(())
+ }
+ 
++async fn wait_query_removed(req: &TestHttpQueryRequest, stats_uri: &str) -> anyhow::Result<()> {
++    tokio::time::timeout(Duration::from_secs(15), async {
++        loop {
++            let (status, _, _) = req.do_request(Method::GET, stats_uri).await?;
++            if status == StatusCode::NOT_FOUND {
++                break anyhow::Ok(());
++            }
++            sleep(Duration::from_millis(50)).await;
++        }
++    })
++    .await?
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 5)]
++async fn test_stopped_query_without_cursor_caps_large_session_timeout() -> anyhow::Result<()> {
++    let config = ConfigBuilder::create()
++        .http_handler_result_timeout(1u64)
++        .build();
++    let _fixture = TestFixture::setup_with_config(&config).await?;
++
++    // 1. Query abandoned while still running (before page 0) with a huge session timeout.
++    // Once execution stops, the timeout watcher wakes up and expires it using the server default.
++    let mut abandoned = TestHttpQueryRequest::new(serde_json::json!({
++        "sql": "SELECT sleep(0.2)",
++        "pagination": {"wait_time_secs": 0},
++        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
++    }));
++    let (status, result, _) = abandoned.fetch_begin().await?;
++    assert_eq!(status, StatusCode::OK, "{result:?}");
++    assert_eq!(result.result_timeout_secs, Some(1));
++    let abandoned_stats = result.stats_uri.clone().unwrap();
++
++    wait_query_counts(&mut abandoned, (0, 0)).await;
++    wait_query_removed(&abandoned, &abandoned_stats).await?;
++
++    // 2. Query that fails during planning/start without /final also wakes the watcher and expires.
++    let mut failed = TestHttpQueryRequest::new(serde_json::json!({
++        "sql": "SELECT * FROM nonexistent_timeout_test_table",
++        "pagination": {"wait_time_secs": 0},
++        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
++    }));
++    let (status, result, _) = failed.fetch_begin().await?;
++    assert_eq!(status, StatusCode::OK, "{result:?}");
++    let failed_stats = result.stats_uri.clone().unwrap();
++
++    wait_query_counts(&mut failed, (0, 0)).await;
++    wait_query_removed(&failed, &failed_stats).await?;
++
++    // 3. Drained query whose client never calls /final advertises and uses the capped timeout.
++    let mut drained = TestHttpQueryRequest::new(serde_json::json!({
++        "sql": "SELECT 1",
++        "pagination": {"wait_time_secs": 30},
++        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
++    }));
++    let (status, result, _) = drained.fetch_begin().await?;
++    assert_eq!(status, StatusCode::OK, "{result:?}");
++    assert_eq!(result.next_uri, result.final_uri);
++    assert_eq!(result.result_timeout_secs, Some(1));
++
++    wait_query_counts(&mut drained, (0, 0)).await;
++
++    // 4. Finalizing a query with a huge session timeout wakes the watcher to remove its tombstone.
++    let mut finalized = TestHttpQueryRequest::new(serde_json::json!({
++        "sql": "SELECT 1",
++        "pagination": {"wait_time_secs": 30},
++        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
++    }));
++    let (status, result, _) = finalized.fetch_begin().await?;
++    assert_eq!(status, StatusCode::OK, "{result:?}");
++    let final_uri = result.final_uri.clone().unwrap();
++    let stats_uri = result.stats_uri.clone().unwrap();
++
++    let (status, final_resp, _) = finalized.do_request(Method::GET, &final_uri).await?;
++    assert_eq!(status, StatusCode::OK);
++    assert_eq!(final_resp.unwrap().result_timeout_secs, Some(1));
++    wait_query_counts(&mut finalized, (0, 0)).await;
++
++    wait_query_removed(&finalized, &stats_uri).await?;
++
++    // 5. SET GLOBAL raises the post-stop cap above the static config, heartbeating at <= cap/2
++    // keeps the stopped query alive past the cap, and stopping heartbeats expires page 0 with
++    // the documented 400 closed-for-timed-out response before tombstone removal.
++    let ep = create_endpoint()?;
++    let (status, set_resp) =
++        post_sql_to_endpoint(&ep, "SET GLOBAL http_handler_result_timeout_secs = 2", 30).await?;
++    assert_eq!(status, StatusCode::OK, "{set_resp:?}");
++    get_uri_checked(&ep, set_resp.final_uri.as_ref().unwrap()).await?;
++
++    let mut global_capped = TestHttpQueryRequest::new(serde_json::json!({
++        "sql": "SELECT sleep(0.2)",
++        "pagination": {"wait_time_secs": 0},
++        "session": {"settings": {"http_handler_result_timeout_secs": "3600"}},
++    }));
++    let (status, result, _) = global_capped.fetch_begin().await?;
++    assert_eq!(status, StatusCode::OK, "{result:?}");
++    assert_eq!(result.result_timeout_secs, Some(2));
++    let page0_uri = result.next_uri.clone().unwrap();
++    let global_stats = result.stats_uri.clone().unwrap();
++    assert!(page0_uri.ends_with("/page/0"), "{page0_uri}");
++
++    
+```
+
+**File**: `src/query/settings/src/settings.rs` (modified, +49/-0)
+```diff
+@@ -717,4 +717,53 @@ mod tests {
+         assert_eq!(settings.get_max_threads()?, 8);
+         Ok(())
+     }
++
++    #[test]
++    fn test_http_handler_result_timeout_secs_layer_precedence() -> Result<()> {
++        let key = "http_handler_result_timeout_secs";
++        let timeout = |level, secs| ChangeValue {
++            level,
++            value: UserSettingValue::UInt64(secs),
++        };
++
++        // Fallback default when neither changes nor [query.settings] configs are present.
++        let settings = settings_with_configs(HashMap::new());
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 60);
++        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
++
++        // Global setting overrides the fallback default; global 0 is skipped by nonzero lookup.
++        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 120));
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 120);
++        assert_eq!(
++            settings.get_http_handler_nonzero_result_timeout_secs()?,
++            120
++        );
++        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 0));
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 0);
++        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
++
++        // [query.settings] config takes precedence over global, and session overrides config.
++        let configs = HashMap::from([(key.to_string(), UserSettingValue::UInt64(300))]);
++        let settings = settings_with_configs(configs);
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 300);
++        assert_eq!(
++            settings.get_http_handler_nonzero_result_timeout_secs()?,
++            300
++        );
++        settings.apply_change(key.to_string(), timeout(ScopeLevel::Global, 120));
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 300);
++        assert_eq!(
++            settings.get_http_handler_nonzero_result_timeout_secs()?,
++            300
++        );
++        settings.apply_change(key.to_string(), timeout(ScopeLevel::Session, 3600));
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 3600);
++
++        // [query.settings] config = 0 is also skipped by the nonzero baseline lookup.
++        let zero_configs = HashMap::from([(key.to_string(), UserSettingValue::UInt64(0))]);
++        let settings = settings_with_configs(zero_configs);
++        assert_eq!(settings.get_http_handler_result_timeout_secs()?, 0);
++        assert_eq!(settings.get_http_handler_nonzero_result_timeout_secs()?, 60);
++        Ok(())
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21477** (2026-12-15): chore(ast): bump databend-common-ast to 0.3.0 and support stable Rust (@youngsofun)
-- **PR #21476** (2026-12-15): feat(query): width-aware CBO costing, unified MERGE source RowFetch, and in-place HLL fix (@bohutang)
-- **PR #21473** (closed): fix(query): keep failing predicates above rows that views hide (@KKould)
-- **PR #21472** (2026-12-15): fix(query): ignore count-min sketches whose shape does not match their counters (@KKould)
-- **PR #21470** (2026-12-15): refactor(query): reduce Parquet decoding and grouping overhead (@sundy-li)
-- **PR #21469** (2026-12-15): chore: deps: bump databend-meta to v260629.13.0 (@drmingdrmer)
+- **PR #21505** (2026-12-17): fix(query): avoid local fallback for materialized constant UNION ALL queries (@SkyFan2002)
+- **PR #21490** (2026-12-16): fix(http): keep the session result timeout after a query stops (@youngsofun)
+- **PR #21488** (2026-12-17): refactor(query): keep unchanged plan nodes in optimizer passes (@KKould)
+- **PR #21485** (2026-12-16): feat(query): fold uncorrelated scalar subqueries to unlock filter pushdown (@bohutang)
+- **PR #21483** (2026-12-16): fix(http): cap post-stop query idle timeout and wake timeout watcher (@bohutang)
+- **PR #21478** (2026-12-16): refactor(query): match ordinary GROUP BY keys by how they are written (@KKould)
 
 ---
 
@@ -1772,41 +2698,41 @@ loop stays linear in the bytes already read.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): stop a disk cache reset from failing on a leftover deleted at the same
+## X. query): keep temporary table AUTOINCREMENT counters in the session
 
 **RULE**:
-When implementing operations in `src/query/storages/common/cache/src/disk/disk_cache.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/service/src/catalogs/default/session_catalog.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80abfa6b`: storage): stop a disk cache reset from failing on a leftover deleted at the same time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9eb79ce4`: query): keep temporary table AUTOINCREMENT counters in the session. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/storages/common/cache/src/disk/disk_cache.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/service/src/catalogs/default/session_catalog.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Left by a reset that did not get to delete it. The background deletion of an earlier
-    // cache over the same directory may be removing it at the same time.
-    match fs::remove_dir_all(&aside) {
-        Ok(()) => {}
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-        Err(e) => {
-            return Err(ErrorCode::StorageOther(format!(
-                "failed to remove disk cache {aside:?}: {e}"
-            )));
+        if is_temp_table_id(req.key.table_id) {
+            let (start, end) = self.temp_tbl_mgr.lock().next_auto_increment(
+                req.key.table_id,
+                req.key.column_id,
+                req.expr.start,
+                req.expr.step,
+                req.count,
+            )?;
+            return Ok(GetAutoIncrementNextValueReply {
+                start,
+                step: req.expr.step,
+                end,
+            });
         }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    if aside.exists() {
-        // Left by a reset that did not get to delete it.
-        fs::remove_dir_all(&aside).map_err(|e| {
-            ErrorCode::StorageOther(format!("failed to remove disk cache {aside:?}: {e}"))
-        })?;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80abfa6b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9eb79ce4` are properly handled with clean fallback behavior.

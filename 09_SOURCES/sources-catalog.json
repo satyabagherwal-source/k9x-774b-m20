@@ -5253,10 +5253,10 @@
     "repository": "ZSeven-W/openpencil",
     "platform": "github",
     "sourceUrl": "https://github.com/ZSeven-W/openpencil",
-    "sourceVersion": "82c3ba55",
+    "sourceVersion": "1c2fdf00",
     "license": "MIT",
-    "contentHash": "c287eae985f1147001d450648d6371cb9b88c63272e753e4ef9d3c84ce42f9ba",
-    "lastHarvestedAt": "2026-12-13T21:49:38.785Z",
+    "contentHash": "097245f3a54e4ca3148e46cda120d4472f70cba2486188a2bd65ee5485c7be20",
+    "lastHarvestedAt": "2026-12-17T03:28:56.624Z",
     "learningId": "learn-github-zseven-w-openpencil"
   },
   "diggerhq-digger": {
@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "7c97c352",
+    "sourceVersion": "b3334daa",
     "license": "WTFPL",
-    "contentHash": "2adfcd628475b00679ebce267db0a7a1b7f3d6eccde21f4e511982ed823c0234",
-    "lastHarvestedAt": "2026-12-14T00:36:15.637Z",
+    "contentHash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
+    "lastHarvestedAt": "2026-12-17T03:28:50.790Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "c1bf22f3",
+    "sourceVersion": "b6035f0e",
     "license": "Apache-2.0",
-    "contentHash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
-    "lastHarvestedAt": "2026-12-15T22:15:27.347Z",
+    "contentHash": "b3e47cde1a2f074d8f93c1ae7701ee9c3b4f33cefe9692b34919f31d7bf846b5",
+    "lastHarvestedAt": "2026-12-17T03:29:04.014Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -12245,8 +12245,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
     "sourceVersion": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
     "license": "Open-Source",
-    "contentHash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
-    "lastHarvestedAt": "2026-12-08T23:29:17.287Z",
+    "contentHash": "e3a2de8b127f4f6282feda2b811ecf12a1cb5aba34f06fa04e24a351c513ae84",
+    "lastHarvestedAt": "2026-12-17T03:28:48.964Z",
     "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2"
   },
   "sceneview-sceneview": {

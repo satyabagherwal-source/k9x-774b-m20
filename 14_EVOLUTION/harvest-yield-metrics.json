@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T03:17:08.628Z",
-  "total_cycles_completed": 18453,
-  "total_learnings_persisted": 18453,
-  "total_rules_promoted": 15716,
+  "last_updated": "2026-12-17T03:29:04.020Z",
+  "total_cycles_completed": 18457,
+  "total_learnings_persisted": 18457,
+  "total_rules_promoted": 15719,
   "history": [
-    {
-      "timestamp": "2026-12-16T10:58:43.387Z",
-      "repository": "FalkorDB/FalkorDB",
-      "learningId": "learn-github-falkordb-falkordb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T10:58:50.847Z",
-      "repository": "k3s-io/k3s",
-      "learningId": "learn-github-k3s-io-k3s",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T10:58:53.489Z",
-      "repository": "nolabs-ai/nono",
-      "learningId": "learn-github-nolabs-ai-nono",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T10:58:56.845Z",
-      "repository": "arangodb/arangodb",
-      "learningId": "learn-github-arangodb-arangodb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T11:12:58.227Z",
       "repository": "ornith-ai/Ornith-1.5-122B",
@@ -1403,6 +1375,34 @@
       "repository": "Scantist/GLM-5.3-SLIM-GGUF",
       "learningId": "learn-huggingface-scantist-glm-5-3-slim-gguf",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:28:48.970Z",
+      "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
+      "learningId": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:28:50.800Z",
+      "repository": "nezhahq/nezha",
+      "learningId": "learn-github-nezhahq-nezha",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:28:56.630Z",
+      "repository": "ZSeven-W/openpencil",
+      "learningId": "learn-github-zseven-w-openpencil",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T03:29:04.020Z",
+      "repository": "databendlabs/databend",
+      "learningId": "learn-github-databendlabs-databend",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

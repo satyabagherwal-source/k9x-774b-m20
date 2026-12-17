@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T03:17:23.865Z",
+  "last_updated": "2026-12-17T03:29:11.723Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37011,
+  "total_items": 37021,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "64fbabe45db1ddba42d8edfaf2f5792369d55ea2159c99fa13b84431581186da",
+      "content_hash": "e129e1aa017c0369b43eea240bfe17967b02386c998b9fa296f604cf821e65a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T03:17:22.447Z"
+      "persisted_at": "2026-12-17T03:29:11.723Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220423,8 +220423,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "c1bf22f3",
-      "content_hash": "19146acc1bce409cc5638aebb901003fa6e0d3841409db338c50c6816a0131e8",
+      "source_version": "b6035f0e",
+      "content_hash": "b3e47cde1a2f074d8f93c1ae7701ee9c3b4f33cefe9692b34919f31d7bf846b5",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -220592,6 +220592,11 @@
           "number": 14239,
           "title": "stop a disk cache reset from failing on a leftover deleted at the same",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14525,
+          "title": "keep temporary table AUTOINCREMENT counters in the session",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220599,7 +220604,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T22:15:26.976Z",
+      "verified_at": "2026-12-17T03:29:03.668Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220653,10 +220658,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "c1bf22f3",
-      "content_hash": "8a6bad2c46e82818be35b2ebefec840bc388889e18315a21af135c39be9c6b9b",
+      "source_version": "b6035f0e",
+      "content_hash": "6dfecceb2ae81d0d8d18dd403258d6dc0b68fbed7e0f3783680ced6db80ff6e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T22:15:28.358Z"
+      "persisted_at": "2026-12-17T03:29:05.015Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -249221,7 +249226,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "09910c7510531321e591af70af288d4ce9699c2eb0d9c9381d3ba1ac39777bbc",
+      "content_hash": "e3a2de8b127f4f6282feda2b811ecf12a1cb5aba34f06fa04e24a351c513ae84",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md",
       "promoted_rules": [],
@@ -249230,7 +249235,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T23:29:16.935Z",
+      "verified_at": "2026-12-17T03:28:48.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249247,9 +249252,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
       "source_version": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2",
-      "content_hash": "207ba021afe9bdb68d2ce053a3b34ed44b4cd9d1c16a4878af4d58da8b76a575",
+      "content_hash": "a3eebde9d9c99c551a85d0a3bc047ae14e58558cfaaccfab2a2e5081885da8ed",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:29:17.583Z"
+      "persisted_at": "2026-12-17T03:28:49.349Z"
     },
     "learn-github-iii-hq-iii": {
       "learning_id": "learn-github-iii-hq-iii",
@@ -249730,9 +249735,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cc42acab6035b58cf3abc3025a597e55b1f5c47b4249115cedf95a3c65faf6b",
+      "content_hash": "2cb2536d70d749e27157cc01c476394e4ac8f7e4cc580f246c2451dee22f7edb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T23:29:36.180Z"
+      "persisted_at": "2026-12-17T03:29:09.823Z"
     },
     "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators": {
       "item_id": "candidate_directive-docs-keep-breadcrumb-trail-on-one-row-with-spaced-separators",
@@ -279532,10 +279537,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "c1bf22f3",
-      "content_hash": "fd3079fa911c298836294fc85417c5b0701e5057f131d858bd05af8c0a00b495",
+      "source_version": "b6035f0e",
+      "content_hash": "9680d221fd91c6413ec8034b51510a84db7d7f406883583e861118fb5382eb87",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T22:15:28.015Z"
+      "persisted_at": "2026-12-17T03:29:04.673Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -314321,8 +314326,8 @@
       "slug": "nezhahq-nezha",
       "platform": "github",
       "source_url": "https://github.com/nezhahq/nezha",
-      "source_version": "7c97c352",
-      "content_hash": "2adfcd628475b00679ebce267db0a7a1b7f3d6eccde21f4e511982ed823c0234",
+      "source_version": "b3334daa",
+      "content_hash": "08541cfa0decad7e8a05c277d338e5a27c0876c7f1cba850ad00a4a52a4a051b",
       "dossier_path": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
       "promoted_rules": [
@@ -314375,6 +314380,11 @@
           "number": 13903,
           "title": "security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14523,
+          "title": "commit a stub docs package so go mod tidy works without swag / 提交 docs 包占",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -314382,7 +314392,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T00:36:15.279Z",
+      "verified_at": "2026-12-17T03:28:50.325Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -314424,10 +314434,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "repository": "nezhahq/nezha",
-      "source_version": "7c97c352",
-      "content_hash": "acd0ad9261fb4a84e1049fbcafb4fe1ce8a5a97db27e07c60f5639885d507e02",
+      "source_version": "b3334daa",
+      "content_hash": "3f4ff67090a073d1476244195fe940ab985f7b2917ae8dd744973eb3bddcb1db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T00:36:16.287Z"
+      "persisted_at": "2026-12-17T03:28:51.533Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha",
@@ -314436,10 +314446,10 @@
       "relative_path": "08_VERIFICATION/nezhahq-nezha-verification-protocol-empirical-defect-shield-for-nezhahq-nezha.md",
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq/nezha",
       "repository": "nezhahq/nezha",
-      "source_version": "7c97c352",
-      "content_hash": "85316f4c0df0e6e9389246e3899d589da8d384354ef49ece3a25c023f6bc5997",
+      "source_version": "b3334daa",
+      "content_hash": "778835e0329addbee59940c331b7e11a7762656483e3840f78031ab4dbfa4715",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T00:36:16.555Z"
+      "persisted_at": "2026-12-17T03:28:51.900Z"
     },
     "candidate_directive-security-bound-persisted-resource-reference-collections": {
       "item_id": "candidate_directive-security-bound-persisted-resource-reference-collections",
@@ -314461,9 +314471,9 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "88a9ce53f440dc6252fc1009b016444acf009bf9303768283a65b57bba217b04",
+      "content_hash": "81cdef0f1b3f6dcb83b1a3ad18bf35d3d6c6d35273eff42c668024dafe6ba6b1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-14T00:36:25.435Z"
+      "persisted_at": "2026-12-17T03:29:08.916Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nezhahq-nezha-learnings",
@@ -314473,9 +314483,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nezhahq-nezha-learnings",
       "repository": "nezhahq-nezha-learnings",
       "source_version": "HEAD",
-      "content_hash": "5670eb750b8409bdabc0e9bef441cead20e66a2e0bfcc3a61b98831a5a5835d8",
+      "content_hash": "3132c44e5b03fb6d8f09ba0788b17defe778ec78625970b4b8c79cdfed086f8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T00:36:25.722Z"
+      "persisted_at": "2026-12-17T03:29:09.192Z"
     },
     "rule-9316": {
       "learning_id": "rule-9316",
@@ -339428,8 +339438,8 @@
       "slug": "zseven-w-openpencil",
       "platform": "github",
       "source_url": "https://github.com/ZSeven-W/openpencil",
-      "source_version": "82c3ba55",
-      "content_hash": "c287eae985f1147001d450648d6371cb9b88c63272e753e4ef9d3c84ce42f9ba",
+      "source_version": "1c2fdf00",
+      "content_hash": "097245f3a54e4ca3148e46cda120d4472f70cba2486188a2bd65ee5485c7be20",
       "dossier_path": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zseven-w-openpencil-learnings.md",
       "promoted_rules": [
@@ -339462,6 +339472,11 @@
           "number": 13888,
           "title": "pin vendor/jian@8430e18 for large-document render fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14524,
+          "title": "keep overflowing variant columns reachable in the variables panel",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -339469,7 +339484,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T21:49:38.349Z",
+      "verified_at": "2026-12-17T03:28:56.254Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -339523,10 +339538,10 @@
       "relative_path": "08_VERIFICATION/zseven-w-openpencil-verification-protocol-empirical-defect-shield-for-zseven-w-o.md",
       "title": "Verification Protocol: Empirical Defect Shield for ZSeven-W/openpencil",
       "repository": "ZSeven-W/openpencil",
-      "source_version": "82c3ba55",
-      "content_hash": "7a033b094146c64cd79318350a3a2f9af84f461970e6a429e8f788235181cb1c",
+      "source_version": "1c2fdf00",
+      "content_hash": "2552542f9e9f5e6536c1ee73e97cee186a99eef25b9869418c685296de30a745",
       "domain_letter": "K",
-      "persisted_at": "2026-12-13T21:49:40.014Z"
+      "persisted_at": "2026-12-17T03:28:57.617Z"
     },
     "rule-9880": {
       "learning_id": "rule-9880",
@@ -518492,6 +518507,132 @@
       "content_hash": "06b3fc472769bd03cc49c053debe8ff43a1924a69d2483a233363d86061210d7",
       "domain_letter": "K",
       "persisted_at": "2026-12-17T03:05:35.117Z"
+    },
+    "rule-14523": {
+      "learning_id": "rule-14523",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14523,
+      "title": "commit a stub docs package so go mod tidy works without swag / 提交 docs 包占",
+      "source_url": "https://github.com/nezhahq/nezha",
+      "source_version": "b3334daa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T03:28:50.325Z"
+    },
+    "candidate_directive-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs": {
+      "item_id": "candidate_directive-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2IGK-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs.md",
+      "title": "commit a stub docs package so go mod tidy works without swag / 提交 docs 包占",
+      "repository": "nezhahq/nezha",
+      "source_version": "b3334daa",
+      "content_hash": "7c5ad9339df238b350173b83d9d1c0eed010cd8dfc8097640a1ae93764be6908",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:28:51.189Z"
+    },
+    "rule-14524": {
+      "learning_id": "rule-14524",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14524,
+      "title": "keep overflowing variant columns reachable in the variables panel",
+      "source_url": "https://github.com/ZSeven-W/openpencil",
+      "source_version": "1c2fdf00",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T03:28:56.254Z"
+    },
+    "candidate_directive-keep-overflowing-variant-columns-reachable-in-the-variables-panel": {
+      "item_id": "candidate_directive-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2MX5-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "title": "keep overflowing variant columns reachable in the variables panel",
+      "repository": "ZSeven-W/openpencil",
+      "source_version": "1c2fdf00",
+      "content_hash": "d3743a2f742735a9213fcade64a1f5d957efdc06271e9dd7b31c7f8022f9c605",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:28:56.971Z"
+    },
+    "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-architecture-intelligence-zseven-w-openpencil-core-invariant.md",
+      "title": "Architecture Intelligence: ZSeven-W/openpencil Core Invariants",
+      "repository": "ZSeven-W/openpencil",
+      "source_version": "1c2fdf00",
+      "content_hash": "5dd2d2fb8dc1e4d7967e19da96280f15aaf97ade5ce82fdfb435e555a6a1fbd2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:28:57.275Z"
+    },
+    "rule-14525": {
+      "learning_id": "rule-14525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14525,
+      "title": "keep temporary table AUTOINCREMENT counters in the session",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "b6035f0e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T03:29:03.668Z"
+    },
+    "candidate_directive-keep-temporary-table-autoincrement-counters-in-the-session": {
+      "item_id": "candidate_directive-keep-temporary-table-autoincrement-counters-in-the-session",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2SMI-keep-temporary-table-autoincrement-counters-in-the-session.md",
+      "title": "keep temporary table AUTOINCREMENT counters in the session",
+      "repository": "databendlabs/databend",
+      "source_version": "b6035f0e",
+      "content_hash": "3260954fc32279b9675515d9d5f41170673c19822cd05b86f03657b1a334ee14",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:29:04.363Z"
+    },
+    "candidate_directive-build-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs": {
+      "item_id": "candidate_directive-build-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2VWK-build-commit-a-stub-docs-package-so-go-mod-tidy-works-without-swag-docs.md",
+      "title": "build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占",
+      "repository": "nezhahq-nezha-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3add7092788537a1a6eba458bcb62fde298bcb696c89b42238ac15425062cb26",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:29:08.613Z"
+    },
+    "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel": {
+      "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-2XU7-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88448f3cc2a8ad8815792d70281bc40f353b4f4380eddabe197f395566aaf2a3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:29:11.119Z"
+    },
+    "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
+      "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
+      "repository": "zseven-w-openpencil-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a81c44c3d799150ab322080393e9a1092cbb4d9f646c6d9ba57c29487c752782",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T03:29:11.439Z"
     }
   },
   "ai-builder-brain": {

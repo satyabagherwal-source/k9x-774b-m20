@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T03:17:23.588Z",
-  "total_records": 4251,
+  "last_updated": "2026-12-17T03:29:11.439Z",
+  "total_records": 4253,
   "domains": {
     "A": {
       "total": 46,
@@ -1729,7 +1729,7 @@
       ]
     },
     "G": {
-      "total": 657,
+      "total": 659,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2387,7 +2387,9 @@
         "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants",
         "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants",
-        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in"
+        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in",
+        "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants",
+        "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants"
       ]
     },
     "H": {
@@ -20016,8 +20018,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/Qwen3.8-Flash-Next-E384-FP4-V2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-research-knowledge-intelligence-auto.md",
       "repository": "autotrust/Qwen3.8-Flash-Next-E384-FP4-V2",
-      "content_hash": "207ba021afe9bdb68d2ce053a3b34ed44b4cd9d1c16a4878af4d58da8b76a575",
-      "created_at": "2026-12-08T23:29:17.583Z"
+      "content_hash": "a3eebde9d9c99c551a85d0a3bc047ae14e58558cfaaccfab2a2e5081885da8ed",
+      "created_at": "2026-12-17T03:28:49.349Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-core-invariants",
@@ -20085,8 +20087,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-qwen3-8-flash-next-e384-fp4-v2-learnings-research-knowledge-intelli.md",
       "repository": "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings",
-      "content_hash": "5cc42acab6035b58cf3abc3025a597e55b1f5c47b4249115cedf95a3c65faf6b",
-      "created_at": "2026-12-08T23:29:36.180Z"
+      "content_hash": "2cb2536d70d749e27157cc01c476394e4ac8f7e4cc580f246c2451dee22f7edb",
+      "created_at": "2026-12-17T03:29:09.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-phocinae-phocinae-largha-150m-v1-core-invariants",
@@ -26821,8 +26823,8 @@
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "repository": "databendlabs/databend",
-      "content_hash": "fd3079fa911c298836294fc85417c5b0701e5057f131d858bd05af8c0a00b495",
-      "created_at": "2026-12-15T22:15:28.015Z"
+      "content_hash": "9680d221fd91c6413ec8034b51510a84db7d7f406883583e861118fb5382eb87",
+      "created_at": "2026-12-17T03:29:04.673Z"
     },
     "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-databendlabs-databend-learnings-core-invariants",
@@ -34658,8 +34660,8 @@
       "title": "Architecture Intelligence: nezhahq/nezha Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-architecture-intelligence-nezhahq-nezha-core-invariants.md",
       "repository": "nezhahq/nezha",
-      "content_hash": "acd0ad9261fb4a84e1049fbcafb4fe1ce8a5a97db27e07c60f5639885d507e02",
-      "created_at": "2026-12-14T00:36:16.287Z"
+      "content_hash": "3f4ff67090a073d1476244195fe940ab985f7b2917ae8dd744973eb3bddcb1db",
+      "created_at": "2026-12-17T03:28:51.533Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-learnings-core-invariants",
@@ -34667,8 +34669,8 @@
       "title": "Architecture Intelligence: nezhahq-nezha-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nezhahq-nezha-learnings-architecture-intelligence-nezhahq-nezha-learnings-core-i.md",
       "repository": "nezhahq-nezha-learnings",
-      "content_hash": "88a9ce53f440dc6252fc1009b016444acf009bf9303768283a65b57bba217b04",
-      "created_at": "2026-12-14T00:36:25.435Z"
+      "content_hash": "81cdef0f1b3f6dcb83b1a3ad18bf35d3d6c6d35273eff42c668024dafe6ba6b1",
+      "created_at": "2026-12-17T03:29:08.916Z"
     },
     "DOM-L-03EC8831": {
       "record_id": "DOM-L-03EC8831",
@@ -76019,6 +76021,24 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T02:50:24.383Z"
+    },
+    "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: ZSeven-W/openpencil Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-architecture-intelligence-zseven-w-openpencil-core-invariant.md",
+      "repository": "ZSeven-W/openpencil",
+      "content_hash": "5dd2d2fb8dc1e4d7967e19da96280f15aaf97ade5ce82fdfb435e555a6a1fbd2",
+      "created_at": "2026-12-17T03:28:57.275Z"
+    },
+    "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
+      "repository": "zseven-w-openpencil-learnings",
+      "content_hash": "a81c44c3d799150ab322080393e9a1092cbb4d9f646c6d9ba57c29487c752782",
+      "created_at": "2026-12-17T03:29:11.439Z"
     }
   }
 }

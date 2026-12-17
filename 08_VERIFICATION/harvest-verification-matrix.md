@@ -19613,3 +19613,7 @@
 | `CYCLE-20261217-8C5J` | `2026-12-17T03:05:23.335Z` | `mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mradermacher-deepseek-v4-pro-qwen3.5-9b-uncensored-heretic-i1-gguf-learnings.md` | Yes (`000dfdbd...`) |
 | `CYCLE-20261217-8E35` | `2026-12-17T03:05:25.841Z` | `Xudong-Huang/may` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14522` | Yes (`89f5e370...`) |
 | `CYCLE-20261217-NGCN` | `2026-12-17T03:17:08.615Z` | `Scantist/GLM-5.3-SLIM-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-scantist-glm-5.3-slim-gguf-learnings.md` | Yes (`3e03f13a...`) |
+| `CYCLE-20261217-2GQL` | `2026-12-17T03:28:48.957Z` | `autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md` | Yes (`e3a2de8b...`) |
+| `CYCLE-20261217-2I5B` | `2026-12-17T03:28:50.783Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14523` | Yes (`08541cfa...`) |
+| `CYCLE-20261217-2MNE` | `2026-12-17T03:28:56.618Z` | `ZSeven-W/openpencil` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14524` | Yes (`097245f3...`) |
+| `CYCLE-20261217-2SCN` | `2026-12-17T03:29:04.007Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14525` | Yes (`b3e47cde...`) |

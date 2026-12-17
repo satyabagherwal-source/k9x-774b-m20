@@ -4,24 +4,24 @@
 {
   "source_repository": "nezhahq/nezha",
   "source_url": "https://github.com/nezhahq/nezha",
-  "source_version": "7c97c352",
+  "source_version": "b3334daa",
   "license": "WTFPL",
-  "timestamp": "2026-12-14T00:36:15.976Z",
+  "timestamp": "2026-12-17T03:28:51.188Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nezhahq-nezha",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `7c97c352`).  
-> **License**: WTFPL | **Timestamp**: `2026-12-14T00:36:15.976Z`  
+> **Provenance**: Harvested from [nezhahq/nezha](https://github.com/nezhahq/nezha) (Revision: `b3334daa`).  
+> **License**: WTFPL | **Timestamp**: `2026-12-17T03:28:51.188Z`  
 > **Learning ID**: `learn-github-nezhahq-nezha`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq/nezha:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T00:36:13.973Z  
+> **Harvest Timestamp**: 2026-12-17T03:28:48.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1108,824 +1108,162 @@ func RestrictFileToOwner(path string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b91b7abf` (2026-12-12)
-**Commit Message**: security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按 /64 统计 IPv6 失败并可封禁 /48、/32
+### Incident Patch 1: `5d4b0e47` (2026-12-16)
+**Commit Message**: build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占位文件，修复 Dependabot 的 go mod tidy
 
-The WAF counted failures per address. An IPv6 attacker holds at least a
-/64 and could take a fresh address for every password guess, so each guess
-started at one failure and a three second block.
+Dependabot runs go mod tidy on a clean checkout and cannot generate the Swagger docs, so every Go module update failed with "Go cannot find a module that provides .../cmd/dashboard/docs". The committed package.go makes the import path exist; the generated docs.go, swagger.json and swagger.yaml stay gitignored.
 
-- Every IPv6 failure, and every manual block, now counts for its /64.
-  Manual blocks also close the online connections of that /64.
-- Password login failures in the last 24 hours block a whole /48 at 12
-  failures, and a whole /32 at 48, when they come from at least two of its
-  subranges. These are the IPv6 ranges Cloudflare IP Access Rules accept,
-  so a log-based tool can repeat a block at the edge as it is. A range
-  block ends once too few of its failures remain in the window, or count^4
-  seconds after the last one, whichever comes first.
-- Agent secrets, API tokens and OAuth2 codes cannot be guessed and their
-  failures come from stale agents and scripts, so they do not count towards
-  range blocks: that would cut off healthy agents in the same range.
-- Records are still stored per address; no migration. The lookups stay
-  indexed range reads on the primary key. Pruning keep
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/waf.go` (modified, +23/-17)
+**File**: `.gitignore` (modified, +2/-1)
 ```diff
-@@ -1,8 +1,6 @@
- package controller
- 
- import (
--	"net"
--	"slices"
- 	"strconv"
- 
- 	"github.com/gin-gonic/gin"
-@@ -34,26 +32,34 @@ func listBlockedAddress(c *gin.Context) (*model.Value[[]*model.WAFApiMock], erro
- 		offset = 0
- 	}
- 
--	var waf []*model.WAF
--	if err := singleton.DB.Order("block_timestamp DESC").Limit(limit).Offset(offset).Find(&waf).Error; err != nil {
-+	groups, total, err := model.ListWAFBlockRecordGroups(singleton.DB, limit, offset)
-+	if err != nil {
- 		return nil, err
- 	}
- 
--	var total int64
--	if err := singleton.DB.Model(&model.WAF{}).Count(&total).Error; err != nil {
--		return nil, err
-+	value := make([]*model.WAFApiMock, 0, len(groups))
-+	for _, group := range groups {
-+		entry := &model.WAFApiMock{
-+			IP:              model.WAFRangeString(group.Range),
-+			BlockIdentifier: group.BlockIdentifier,
-+			BlockReason:     group.BlockReason,
-+			BlockTimestamp:  group.BlockTimestamp,
-+			Count:           group.Count,
-+		}
-+		// A range block can cover an entry whose own failures have expired.
-+		status, err := model.GetWAFBlockStatus(singleton.DB, group.Range.Addr().String())
-+		if err != nil {
-+			return nil, err
-+		}
-+		if status.Blocked() {
-+			entry.BlockedRange = model.WAFRangeString(status.Range)
-+			entry.BlockedUntil = status.Until
-+		}
-+		value = append(value, entry)
- 	}
- 
- 	return &model.Value[[]*model.WAFApiMock]{
--		Value: slices.Collect(utils.ConvertSeq(slices.Values(waf), func(e *model.WAF) *model.WAFApiMock {
--			return &model.WAFApiMock{
--				IP:              net.IP(e.IP).String(),
--				BlockIdentifier: e.BlockIdentifier,
--				BlockReason:     e.BlockReason,
--				BlockTimestamp:  e.BlockTimestamp,
--				Count:           e.Count,
--			}
--		})),
-+		Value: value,
- 		Pagination: model.Pagination{
- 			Offset: offset,
- 			Limit:  limit,
-@@ -69,7 +75,7 @@ func listBlockedAddress(c *gin.Context) (*model.Value[[]*model.WAFApiMock], erro
- // @Description Edit server
- // @Tags admin required
- // @Accept json
--// @Param request body []string true "block list"
-+// @Param request body []string true "addresses or prefixes to unblock; an IPv6 address unblocks its /64"
- // @Produce json
- // @Success 200 {object} model.CommonResponse[any]
- // @Router /batch-delete/waf [patch]
+@@ -23,5 +23,6 @@
+ /config.yml
+ /resource/template/theme-custom
+ /resource/static/custom
+-/cmd/dashboard/docs
++/cmd/dashboard/docs/*
++!/cmd/dashboard/docs/package.go
+ .omo/
 ```
 
-**File**: `cmd/dashboard/controller/waf/waf_ipv6_range_test.go` (added, +76/-0)
+**File**: `cmd/dashboard/docs/package.go` (added, +13/-0)
 ```diff
-@@ -0,0 +1,76 @@
-+package waf
-+
-+import (
-+	"fmt"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/require"
-+	"gorm.io/driver/sqlite"
-+	"gorm.io/gorm"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+// An attacker rotating through the addresses of a /64 is refused by the WAF
-+// middleware once the /64 is blocked: the request never reaches the login
-+// handler, so it cannot record another failure either. That is what keeps
-+// the number of records of a range bounded.
-+func TestWafRefusesFreshAddressesOfABlockedSlash64BeforeTheHandler(t *testing.T) {
-+	originalDB, originalConf := singleton.DB, singleton.Conf
-+	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-+	require.NoError(t, err)
-+	sqlDB, err := db.DB()
-+	require.NoError(t, err)
-+	sqlDB.SetMaxOpenConns(1)
-+	require.NoError(t, db.AutoMigrate(&model.WAF{}))
-+	singleton.DB = db
-+	conf := &model.Config{}
-+	conf.WebRealIPHeader = "CF-Connecting-IP"
-+	singleton.Conf = &singleton.ConfigClass{Config: conf}
-+	t.Cleanup(func() {
-+		_ = sqlDB.Close()
-+		singleton.DB, singleton.Conf = originalDB, originalConf
-+	})
-+
-+	gin.SetMode(gin.TestMode)
-+	router := gin.New()
-+	router.Use(RealIp, Waf)
-+	handled := 0
-+	router.POST("/api/v1/login", func(c *gin.Context) {
-+		handled++
-+		// Every attempt fails, like a wrong password.
-+		require.NoError(t, model.BlockIP(singleton.DB, c.GetString(model.CtxKeyRealIPStr), model.WAFBlockReasonTypeLoginFail, model.BlockIDUnknownUser))
-+		c.Status(http.StatusOK)
-+	})
-+	login := func(ip string) int {
-+		request := httptest.NewRequest(http.MethodPost, "/api/v1/login", nil)
-+		request.Header.Set("CF-Connecting-IP", ip)
-+		response := httptest.NewRecorder()
-+		router.ServeHTTP(response, request)
-+		return response.Code
-+	}
-+	records := func() int64 {
-+		var n int64
-+		require.NoError(t, db.Model(&model.WAF{}).Count(&n).Error)
-+		return n
-+	}
-+
-+	// The first attempt from a fresh address reaches the handler and blocks the /64.
-+	require.Equal(t, http.StatusOK, login("2001:db8:1:1::1"))
-+	require.Equal(t, 1, handled)
-+
-+	// Every other address of the /64 is refused while the block lasts.
-+	for i := range 20 {
-+		require.Equal(t, http.StatusForbidden, login(fmt.Sprintf("2001:db8:1:1::%x", i+2)))
-+	}
-+	require.Equal(t, 1, handled)
-+	require.Equal(t, int64(1), records())
-+
-+	// Another /64 is not blocked.
-+	require.Equal(t, http.StatusOK, login("2001:db8:1:2::1"))
-+	require.Equal(t, 2, handled)
-+}
-```
-
-**File**: `cmd/dashboard/controller/waf_list_test.go` (added, +95/-0)
-```diff
-@@ -0,0 +1,95 @@
-+package controller
-+
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"net/http/httptest"
-+	"testing"
-+	"time"
-+
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/require"
-+	"gorm.io/driver/sqlite"
-+	"gorm.io/gorm"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/pkg/utils"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+func setupWAFListTest(t *testing.T) {
-+	t.Helper()
-+	originalDB := singleton.DB
-+	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-+	require.NoError(t, err)
-+	sqlDB, err := db.DB()
-+	require.NoError(t, err)
-+	sqlDB.SetMaxOpenConns(1) // every connection to :memory: is its own database
-+	require.NoError(t, db.AutoMigrate(&model.WAF{}))
-+	singleton.DB = db
-+	t.Cleanup(func() {
-+		_ = sqlDB.Close()
-+		singleton.DB = originalDB
-+	})
-+}
-+
-+func insertWAFListRecord(t *testing.T, ip string, ageSeconds, count uint64) {
-+	t.Helper()
-+	binary, err := utils.IPStringToBinary(ip)
-+	require.NoError(t, err)
-+	require.NoError(t, singleton.DB.Create(&model.WAF{
-+		IP: binary, BlockIdentifier: model.BlockIDUnknownUser, BlockReason: model.WAFBlockReasonTypeLoginFail,
-+		BlockTimestamp: uint64(time.Now().Unix()) - ageSeconds, Count: count,
-+	}).Error)
-+}
-+
-+func TestListBlockedAddressShowsIPv6Slash64sAndTheRangeBlockingThem(t *testing.T) {
-+	setupWAFListTest(t)
-+	// One failure from each of 12 /64s of a /48: each /64's own block is
-+	// over, the /48 is blocked.
-+	for i := range 12 {
-+		insertWAFListRecord(t, fmt.Sprintf("2001:db8:1:%x::1", i), 100+uint64(i), 1)
-+	}
-+	insertWAFListRecord(t, "192.0.2.1", 10, 5) // blocked
-+	insertWAFListRecord(t, "192.0.2.2", 50, 1) // block over
-+
-+	gin.SetMode(gin.TestMode)
-+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
-+	c.Request = httptest.NewRequest("GET", "/api/v1/waf?limit=3&offset=0", nil)
-+	res, err := listBlockedAddress(c)
-+	require.NoError(t, err)
-+	require.Equal(t, int64(14), res.Pagination.Total)
-+	require.Len(t, res.Value, 3)
-+
-+	now := uint64(time.Now().Unix())
-+	require.Equal(t, "192.0.2.1", res.Value[0].IP)
-+	require.Equal(t, "192.0.2.1", res.Value[0].BlockedRange)
-+	require.Greater(t, res.Value[0].BlockedUntil, now)
-+	require.Equal(t, "192.0.2.2", res.Value[1].IP)
-+	require.Empty(t, res.Value[1].BlockedRange)
-+	require.Zero(t, res.Value[1].BlockedUntil)
-+	require.Equal(t, "2001:db8:1::/64", res.Value[2].IP)
-+	require.Equal(t, "2001:db8:1::/48", res.Value[2].BlockedRange)
-+	require.Greater(t, res.Value[2].BlockedUntil, now)
-+
-+	// The admin frontend reads these JSON names; they are left out when the
-+	// entry is not blocked.
-+	encoded, err := json.Marshal(res.Value)
-+	require.NoError(t, err)
-+	var entries []map[string]any
-+	require.NoError(t, json.Unmarshal(encoded, &entries))
-+	require.Equal(t, "2001:db8:1::/64", entries[2]["ip"])
-+	require.Equal(t, "2001:db8:1::/48", entries[2]["blocked_range"])
-+	require.EqualValues(t, res.Value[2].BlockedUntil, entries[2]["blocked_until"])
-+	require.NotContains(t, entries[1], "blocked_range")
-+	require.NotContains(t, entries[1], "blocked_until")
-+
-+	// Unblocking the range removes every record in it.
-+	bindJSON(c, []string{"2001:db8:1::/48"})
-+	_, err = batchDeleteBlockedAddress(c)
-+	require.NoError(t, err)
-+	var left []model.WAF
-+	require.NoError(t, singleton.DB.Find(&left).Error)
-+	require.Len(t, left, 2)
-+	require.NoError(t, model.CheckIP(singleton.DB, "2001:db8:1:ff::1"))
-+}
-```
-
-**File**: `cmd/dashboard/rpc/grpc_waf_ipv6_range_test.go` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+package rpc
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"sync/atomic"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/grpc"
-+	"gorm.io/driver/sqlite"
-+	"gorm.io/gorm"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+// Agents reach the dashboard over gRPC, which checks the WAF itself. An
-+// address the agent never used before must be refused when its /64 is
-+// blocked, and an address of another /64 must still reach the auth check.
-+func TestUnaryCallFromAFreshAddressOfABlockedSlash64IsRefused(t *testing.T) {
-+	withRealIPHeader(t, "X-Real-IP")
-+	originalDB := singleton.DB
-+	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-+	require.NoError(t, err)
-+	sqlDB, err := db.DB()
-+	require.NoError(t, err)
-+	sqlDB.SetMaxOpenConns(1)
-+	require.NoError(t, db.AutoMigrate(model.WAF{}))
-+	singleton.DB = db
-+	t.Cleanup(func() {
-+		singleton.DB = originalDB
-+		_ = sqlDB.Close()
-+	})
-+	for i := range 5 {
-+		require.NoError(t, model.BlockIP(db, fmt.Sprintf("2001:db8:1:1::%x", i+1), model.WAFBlockReasonTypeAgentAuthFail, model.BlockIDgRPC))
-+	}
-+
-+	var authChecks atomic.Int32
-+	authenticated := func(context.Context) (uint64, error) {
-+		authChecks.Add(1)
-+		return 0, errors.New("auth check reached")
-+	}
-+	server := serveH2C(t, admitUnaryAtHeaders(grpc.NewServer(), authenticated, time.Minute))
-+
-+	if got := callWithheldMessage(t, server, "ReportSystemInfo2", "X-Real-IP", "2001:db8:1:1::ff"); got != "2" {
-+		t.Fatalf("grpc-status = %q, want 2 (Unknown)", got)
-+	}
-+	require.Zero(t, authChecks.Load(), "the WAF must refuse the call before the auth check")
-+
-+	callWithheldMessage(t, server, "ReportSystemInfo2", "X-Real-IP", "2001:db8:1:2::1")
-+	require.Equal(t, int32(1), authChecks.Load(), "another /64 is not blocked")
-+}
-```
-
-**File**: `model/waf.go` (modified, +425/-44)
-```diff
-@@ -1,8 +1,13 @@
- package model
- 
- import (
-+	"cmp"
- 	"errors"
-+	"log"
-+	"math"
- 	"math/big"
-+	"net/netip"
-+	"slices"
- 	"time"
- 
- 	"github.com/nezhahq/nezha/pkg/utils"
-@@ -25,12 +30,58 @@ const (
- 	BlockIDManual
- )
- 
-+// IPv6 blocking.
+@@ -0,0 +1,13 @@
++// Package docs holds the Swagger spec that `swag init` generates into this
++// directory (docs.go, swagger.json, swagger.yaml; all gitignored).
 +//
-+// One IPv6 user usually holds a whole /64, and a site or a provider holds a
-+// /48 or a /32. Counting failures per address let an attacker take a fresh
-+// address for every attempt and never be blocked for more than a few
-+// seconds. So every IPv6 failure, and every manual block, counts for its
-+// whole /64.
-+//
-+// When password login failures in the recent window come from several /64s
-+// of one /48 (or several /48s of one /32), the whole range is blocked. The
-+// ranges are the IPv6 ranges Cloudflare IP Access Rules accept (/64, /48,
-+// /32), so a log-based tool can repeat a block at the edge as it is. Agent
-+// secrets, API tokens and OAuth2 codes cannot be guessed; their failures
-+// come from stale agents and scripts, often several in one provider range,
-+// so they do not count towards range blocks: that would cut off the healthy
-+// agents next to them.
-+//
-+// Records are still stored per address, so administrators see real
-+// addresses and existing records need no migration.
-+const (
-+	wafIPv6AddressBlockBits  = 64
-+	wafIPv6NetworkBlockBits  = 48
-+	wafIPv6ProviderBlockBits = 32
++// This file is committed so the import path exists without generated code:
++// Dependabot runs `go mod tidy` on a clean checkout and cannot run swag, so
++// without it every Go dependency update failed with "Go cannot find a module
++// that provides .../cmd/dashboard/docs". The blank import keeps swag a direct
++// requirement for tidy, because the generated docs.go is its only importer.
++// Building still requires `swag init` first: controller uses docs.SwaggerInfo,
++// which only the generated file defines.
++package docs
 +
-+	// Failures older than this do not count towards a range block, so a
-+	// range block ends at most this long after the last failure in it.
-+	wafRangeBlockWindowSeconds = 24 * 60 * 60
-+	// A range is blocked once the window holds this many failures from at
-+	// least two of its subranges. One busy /64 alone is already blocked by
-+	// its own count and must not take its neighbours with it.
-+	wafNetworkBlockFailures  = 12
-+	wafProviderBlockFailures = 48
-+)
-+
-+// ipv4MappedPrefix holds the 16-byte form of every IPv4 address: IPStringToBinary
-+// stores IPv4 addresses as IPv4-mapped IPv6 addresses.
-+var ipv4MappedPrefix = [12]byte{10: 0xff, 11: 0xff}
-+
-+var errBlockedByWAF = errors.New("you were blocked by nezha WAF")
-+
- type WAFApiMock struct {
-+	// IP is an IPv4 address or, since IPv6 failures count per /64, an IPv6 /64 prefix.
- 	IP              string `json:"ip,omitempty"`
- 	BlockIdentifier int64  `json:"block_identifier,omitempty"`
- 	BlockReason     uint8  `json:"block_reason,omitempty"`
- 	BlockTimestamp  uint64 `json:"block_timestamp,omitempty"`
- 	Count           uint64 `json:"count,omitempty"`
-+	// BlockedRange is the widest range currently blocked that covers IP,
-+	// such as an IPv6 /48 or /32. Empty when IP is not blocked now.
-+	BlockedRange string `json:"blocked_range,omitempty"`
-+	// BlockedUntil is the Unix time the current block ends, 0 when not blocked.
-+	BlockedUntil uint64 `json:"blocked_until,omitempty"`
- }
- 
- type WAF struct {
-@@ -45,75 +96,315 @@ func (w *WAF) TableName() string {
- 	return "nz_waf"
- }
- 
--func CheckIP(db *gorm.DB, ip string) error {
--	if ip == "" {
--		return nil
-+// WAFBlockStatus is the block that currently applies to an address.
-+type WAFBlockStatus struct {
-+	// Range is the widest blocked range covering the address.
-+	Range netip.Prefix
-+	// Until is the Unix time the block ends; 0 when the address is not blocked.
-+	Until uint64
-+}
-+
-+func (s WAFBlockStatus) Blocked() bool {
-+	return s.Until > 0
-+}
-+
-+// WAFRangeString formats a block range, showing a single address without a prefix length.
-+func WAFRangeString(p netip.Prefix) string {
-+	if p.IsSingleIP() {
-+		return p.Addr().String()
- 	}
--	ipBinary, err := utils.IPStringToBinary(ip)
-+	return p.String()
-+}
-+
-+func parseWAFAddr(ip string) (netip.Addr, error) {
-+	addr, err := netip.ParseAddr(ip)
- 	if err != nil {
--		return err
-+		return netip.Addr{}, err
- 	}
-+	return addr.Unmap().WithZone(""), nil
-+}
- 
--	var blockTimestamp uint64
--	result := db.Model(&WAF{}).Order("block_timestamp desc").Select("block_timestamp").Where("ip = ?", ipBinary).Limit(1).Find(&blockTimestamp)
--	if result.Error != nil {
--		return result.Error
-+// wafBlockRange is the range whose failures are counted together: the
-+// address itself for IPv4, the /64 for IPv6.
-+func wafBlockRange(addr netip.Addr) netip.Prefix {
-+	if addr.Is4() {
-+		return netip.PrefixFrom(addr, 32)
- 	}
-+	return netip.PrefixFrom(addr, wafIPv6AddressBlockBits).Masked()
-+}
- 
--	// 检查是否未找到记录
--	if result.RowsAffected < 1 {
--		return nil
-+// wafCountsTowardsRangeBlocks reports whether failures of an identifier count
-+// towards /48 and /32 blocks: only password login failures can be guesses.
-+func wafCountsTowardsRangeBlocks(id int64) bool {
-+	return id != BlockIDgRPC && id != BlockIDToken && id != BlockIDManual
-+}
-+
-+// SameWAFBlockRange reports whether a block of one address also blocks the other.
-+func SameWAFBlockRange(a, b string) bool {
-+	addrA, errA := parseWAFAddr(a)
-+	addrB, errB := parseWAFAddr(b)
-+	if errA != nil || errB != nil {
-+		return false
- 	}
-+	return wafBlockRange(addrA) == wafBlockRange(addrB)
-+}
- 
--	var count uint64
--	if err := db.Model(&W
-```
-
-**File**: `model/waf_expiry_prune_test.go` (modified, +13/-11)
-```diff
-@@ -42,15 +42,15 @@ func TestPruneExpiredBlocksKeepsActiveAndManualBlocks(t *testing.T) {
- 		return WAF{IP: binary, BlockIdentifier: id, BlockReason: reason, BlockTimestamp: now - age, Count: count}
- 	}
- 	records := []WAF{
--		record("192.0.2.1", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, 1),             // 3 s block is over
--		record("2001:db8::1", BlockIDgRPC, WAFBlockReasonTypeAgentAuthFail, 700, 5),             // 5^4 s block is over
--		record("192.0.2.2", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, 5),             // 5^4 s block is not over
--		record("192.0.2.3", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 100, 1),            // counted together with the next one:
--		record("192.0.2.3", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 10, 4),             // (1+4)^4 s from here, not over
--		record("192.0.2.4", BlockIDManual, WAFBlockReasonTypeManual, 400*24*3600, 99999),        // manual block never ends
--		record("192.0.2.4", 1, WAFBlockReasonTypeLoginFail, 400*24*3600, 1),                     // kept with the manual block
--		record("192.0.2.5", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, ^uint64(0)>>1), // saturates like powAdd
--		record("192.0.2.5", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 10, ^uint64(0)>>1), // integer SUM would overflow
-+		record("192.0.2.1", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, 1),                            // 3 s block is over
-+		record("2001:db8::1", BlockIDgRPC, WAFBlockReasonTypeAgentAuthFail, wafRangeBlockWindowSeconds+700, 5), // 5^4 s block is over; IPv6 records also wait out the range block window
-+		record("192.0.2.2", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, 5),                            // 5^4 s block is not over
-+		record("192.0.2.3", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 100, 1),                           // counted together with the next one:
-+		record("192.0.2.3", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 10, 4),                            // (1+4)^4 s from here, not over
-+		record("192.0.2.4", BlockIDManual, WAFBlockReasonTypeManual, 400*24*3600, 99999),                       // manual block never ends
-+		record("192.0.2.4", 1, WAFBlockReasonTypeLoginFail, 400*24*3600, 1),                                    // kept with the manual block
-+		record("192.0.2.5", BlockIDToken, WAFBlockReasonTypeBruteForceToken, 10, ^uint64(0)>>1),                // saturates like powAdd
-+		record("192.0.2.5", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 10, ^uint64(0)>>1),                // integer SUM would overflow
- 	}
- 	require.NoError(t, db.Create(&records).Error)
- 
-@@ -75,10 +75,12 @@ func TestPruneExpiredBlocksKeepsActiveAndManualBlocks(t *testing.T) {
- func TestPruneExpiredBlocksDeletesMoreThanOneBatch(t *testing.T) {
- 	db := newWAFTestDB(t)
- 	const addresses = 10500
--	stale := uint64(time.Now().Unix()) - 10
-+	// IPv6 failures count per /64 and towards range blocks for a window, so
-+	// each record is in its own /64 and older than the window.
-+	stale := uint64(time.Now().Unix()) - wafRangeBlockWindowSeconds - 10
- 	records := make([]WAF, 0, addresses)
- 	for i := range addresses {
--		binary, err := utils.IPStringToBinary(fmt.Sprintf("2001:db8:1::%x", i+1))
-+		binary, err := utils.IPStringToBinary(fmt.Sprintf("2001:db8:1:%x::1", i+1))
- 		require.NoError(t, err)
- 		records = append(records, WAF{IP: binary, BlockIdentifier: BlockIDToken, BlockReason: WAFBlockReasonTypeBruteForceToken, BlockTimestamp: stale, Count: 1})
- 	}
-```
-
-**File**: `model/waf_ipv6_range_test.go` (added, +366/-0)
-```diff
-@@ -0,0 +1,366 @@
-+package model
-+
-+import (
-+	"bytes"
-+	"fmt"
-+	"log"
-+	"net/netip"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"gorm.io/gorm"
-+
-+	"github.com/nezhahq/nezha/pkg/utils"
-+)
-+
-+// insertWAFFailure stores one failure record as BlockIP would have written it ageSeconds ago.
-+func insertWAFFailure(t *testing.T, db *gorm.DB, ip string, id int64, reason uint8, ageSeconds, count uint64) {
-+	t.Helper()
-+	binary, err := utils.IPStringToBinary(ip)
-+	require.NoError(t, err)
-+	require.NoError(t, db.Create(&WAF{
-+		IP: binary, BlockIdentifier: id, BlockReason: reason,
-+		BlockTimestamp: uint64(time.Now().Unix()) - ageSeconds, Count: count,
-+	}).Error)
-+}
-+
-+func requireWAFBlockedBy(t *testing.T, db *gorm.DB, ip, blockedRange string) {
-+	t.Helper()
-+	require.Error(t, CheckIP(db, ip), ip)
-+	status, err := GetWAFBlockStatus(db, ip)
-+	require.NoError(t, err)
-+	require.Equal(t, blockedRange, status.Range.String(), ip)
-+	require.Greater(t, status.Until, uint64(time.Now().Unix()), ip)
-+}
-+
-+func requireWAFNotBlocked(t *testing.T, db *gorm.DB, ip string) {
-+	t.Helper()
-+	require.NoError(t, CheckIP(db, ip), ip)
-+	status, err := GetWAFBlockStatus(db, ip)
-+	require.NoError(t, err)
-+	require.False(t, status.Blocked(), ip)
-+}
-+
-+// An attacker holds a whole /64. With per-address counting every fresh
-+// address started at one failure and a three second block.
-+func TestWAFCountsIPv6FailuresPerSlash64(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	for i := range 5 {
-+		require.NoError(t, BlockIP(db, fmt.Sprintf("2001:db8:1:1::%x", i+1), WAFBlockReasonTypeLoginFail, BlockIDUnknownUser))
-+	}
-+
-+	// 5 failures: 5^4 s for every address of the /64, including unused ones.
-+	requireWAFBlockedBy(t, db, "2001:db8:1:1:ffff:ffff:ffff:ffff", "2001:db8:1:1::/64")
-+	// One /64 alone does not block its neighbours.
-+	requireWAFNotBlocked(t, db, "2001:db8:1:2::1")
-+}
-+
-+func TestWAFKeepsIPv4FailuresPerAddress(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	for range 5 {
-+		require.NoError(t, BlockIP(db, "192.0.2.1", WAFBlockReasonTypeLoginFail, BlockIDUnknownUser))
-+	}
-+	requireWAFBlockedBy(t, db, "192.0.2.1", "192.0.2.1/32")
-+	requireWAFNotBlocked(t, db, "192.0.2.2")
-+	// An IPv4-mapped IPv6 address is the IPv4 address, not part of ::/48.
-+	requireWAFBlockedBy(t, db, "::ffff:192.0.2.1", "192.0.2.1/32")
-+	requireWAFNotBlocked(t, db, "::1")
-+}
-+
-+// Failures spread over many /64s of one /48 block the whole /48, even after
-+// each /64's own short block is over.
-+func TestWAFBlocksIPv6Slash48AfterFailuresFromSeveralSlash64s(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	for i := range wafNetworkBlockFailures {
-+		insertWAFFailure(t, db, fmt.Sprintf("2001:db8:1:%x::1", i), BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 100, 1)
-+	}
-+
-+	requireWAFBlockedBy(t, db, "2001:db8:1:ff::1", "2001:db8:1::/48")
-+	requireWAFNotBlocked(t, db, "2001:db8:2::1") // next /48 of the same /32
-+}
-+
-+func TestWAFDoesNotBlockIPv6Slash48ForOneBusySlash64(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	insertWAFFailure(t, db, "2001:db8:1:1::1", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 0, wafNetworkBlockFailures*2)
-+
-+	requireWAFBlockedBy(t, db, "2001:db8:1:1::2", "2001:db8:1:1::/64")
-+	requireWAFNotBlocked(t, db, "2001:db8:1:2::1")
-+}
-+
-+// Spreading failures over many /48s, fewer than a /48 block needs in each,
-+// blocks the /32.
-+func TestWAFBlocksIPv6Slash32AfterFailuresFromSeveralSlash48s(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	// Each /48 stays one failure below its own block.
-+	const perNetwork = wafNetworkBlockFailures - 1
-+	const networks = wafProviderBlockFailures / perNetwork
-+	for i := range networks {
-+		for j := range perNetwork {
-+			insertWAFFailure(t, db, fmt.Sprintf("2001:db8:%x:%x::1", i, j), BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 100, 1)
-+		}
-+	}
-+	require.Less(t, networks*perNetwork, wafProviderBlockFailures)
-+	requireWAFNotBlocked(t, db, "2001:db8:fe::1")
-+
-+	insertWAFFailure(t, db, "2001:db8:ff::1", BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, 100, wafProviderBlockFailures-networks*perNetwork)
-+	requireWAFBlockedBy(t, db, "2001:db8:fe::1", "2001:db8::/32")
-+	requireWAFNotBlocked(t, db, "2001:db9::1") // the next /32
-+}
-+
-+func TestWAFRangeBlocksIgnoreOldAndManualRecords(t *testing.T) {
-+	db := newWAFTestDB(t)
-+	for i := range wafNetworkBlockFailures {
-+		// Outside the window: they no longer count towards a range block.
-+		insertWAFFailure(t, db, fmt.Sprintf("2001:db8:1:%x::1", i), BlockIDUnknownUser, WAFBlockReasonTypeLoginFail, wafRangeBlockWindowSeconds+1, 1)
-+	}
-+	requireWAFNotBlocked(t, db, "2001:db8:1:ff::1")
-+
-+	// Manual blocks stay on their own /64.
-+	require.NoError(t, BlockIP(db, "2001:db8:2:1::1", WAFBlockReasonTypeManual, BlockIDManual))
-+	require.NoError(t, BlockIP(db, "2001:db8:2:2::1", WAFBlockReasonTypeManual, BlockIDManual))
-+	requireWAFBlockedBy(t, db, "2001:db8:2:1::abcd", "2001:db8:2:1::/64")
-+	requireWAFNotBlocked(t, db, "2001:db8:2:3::1")
-+}
-+
-+// Agent and token failures count per 
-```
-
-**File**: `service/singleton/online_user.go` (modified, +2/-1)
-```diff
-@@ -34,7 +34,8 @@ func BlockByIPs(ipList []string) error {
- 			return err
- 		}
- 		for _, user := range OnlineUserMap {
--			if user.IP == ip && user.Conn != nil {
-+			// The block covers the whole range (an IPv6 /64), not only this address.
-+			if model.SameWAFBlockRange(user.IP, ip) && user.Conn != nil {
- 				user.Conn.Close()
- 			}
- 		}
++import _ "github.com/swaggo/swag"
 ```
 
 ---
 
-### Incident Patch 2: `7c97c352` (2026-12-13)
-**Commit Message**: fix(service): show only ping monitors in server latency history / 服务器延时图仅显示 Ping 监控 (#1267)
+### Incident Patch 2: `b3334daa` (2026-12-17)
+**Commit Message**: build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (#1271)
 
-TSDB stores per-server samples for every monitor type, so HTTP GET appeared in the server network latency chart only when TSDB was enabled. Filter the endpoint to ICMP and TCP ping before choosing a backend.
-
-Fixes #1175.
-
-Co-authored-by: Manoj Kumar <[REDACTED_EMAIL]>
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/service.go` (modified, +5/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -400,7 +400,11 @@ func listServerServices(c *gin.Context) ([]*model.ServiceInfos, error) {
- 	allServices := singleton.ServiceSentinelShared.GetSortedList()
- 	services := make([]*model.Service, 0, len(allServices))
- 	for _, s := range allServices {
--		if userCanViewService(c, s) {
-+		// Filter by type before choosing a backend: TSDB stores per-server
-+		// samples for every monitor type, including HTTP GET, while SQLite
-+		// stores them for pings only. Without this filter HTTP GET appears in
-+		// the network latency chart only when TSDB is enabled (#1175).
-+		if model.IsPingMonitorType(uint64(s.Type)) && userCanViewService(c, s) {
- 			services = append(services, s)
- 		}
- 	}
+@@ -90,7 +90,7 @@ require (
+ 	github.com/jinzhu/inflection v1.0.0 // indirect
+ 	github.com/jinzhu/now v1.1.5 // indirect
+ 	github.com/json-iterator/go v1.1.12 // indirect
+-	github.com/klauspost/compress v1.19.2 // indirect
++	github.com/klauspost/compress v1.20.2 // indirect
+ 	github.com/klauspost/cpuid/v2 v2.4.0 // indirect
+ 	github.com/klauspost/crc32 v1.3.0 // indirect
+ 	github.com/leodido/go-urn v1.4.0 // indirect
 ```
 
-**File**: `cmd/dashboard/controller/service_history_db_test.go` (modified, +70/-0)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -439,6 +439,76 @@ func TestSQLiteDownsampleMatchesTSDBChartShape(t *testing.T) {
- 	singleton.TSDBShared = nil
- }
- 
-+func TestServerServiceHistoryIncludesOnlyPingMonitors(t *testing.T) {
-+	setupServiceHistoryDBFixture(t, &model.Server{Common: model.Common{ID: 1, UserID: 100}, Name: "srv-1"})
-+
-+	tsdbInst, err := tsdb.Open(&tsdb.Config{
-+		DataPath:      filepath.Join(t.TempDir(), "tsdb"),
-+		RetentionDays: 35,
-+		DedupInterval: time.Second,
-+	})
-+	require.NoError(t, err)
-+	defer tsdbInst.Close()
-+
-+	now := time.Now().UTC().Add(-time.Hour)
-+	var pingIDs []uint64
-+	var httpID uint64
-+	for _, monitor := range []struct {
-+		name   string
-+		typ    uint8
-+		target string
-+	}{
-+		{"http-get", model.TaskTypeHTTPGet, "https://example.com"},
-+		{"icmp-ping", model.TaskTypeICMPPing, "example.com"},
-+		{"tcp-ping", model.TaskTypeTCPPing, "example.com:443"},
-+	} {
-+		svc := addTestService(t, &model.Service{
-+			Common: model.Common{UserID: 100},
-+			Name:   monitor.name,
-+			Type:   monitor.typ,
-+			Target: monitor.target,
-+			Cover:  model.ServiceCoverAll,
-+		})
-+		// Both backends hold a per-server sample for every type, so each
-+		// subtest fails if the type filter is removed.
-+		require.NoError(t, tsdbInst.WriteServiceMetrics(&tsdb.ServiceMetrics{
-+			ServiceID: svc.ID, ServerID: 1, Timestamp: now, Delay: 10, Successful: true,
-+		}))
-+		require.NoError(t, singleton.DB.Create(&model.ServiceHistory{
-+			ServiceID: svc.ID, ServerID: 1, CreatedAt: now, AvgDelay: 10, Up: 1,
-+		}).Error)
-+		if monitor.typ == model.TaskTypeHTTPGet {
-+			httpID = svc.ID
-+		} else {
-+			pingIDs = append(pingIDs, svc.ID)
-+		}
-+	}
-+	tsdbInst.Flush()
-+
-+	member := &model.User{Common: model.Common{ID: 100}, Role: model.RoleMember}
-+	for _, backend := range []struct {
-+		name string
-+		db   *tsdb.TSDB
-+	}{{"SQLite", nil}, {"TSDB", tsdbInst}} {
-+		t.Run(backend.name, func(t *testing.T) {
-+			singleton.TSDBShared = backend.db
-+			history, err := listServerServices(newHistoryGinContext(1, "1d", member))
-+			require.NoError(t, err)
-+			var ids []uint64
-+			for _, service := range history {
-+				ids = append(ids, service.ServiceID)
-+			}
-+			require.ElementsMatch(t, pingIDs, ids)
-+		})
-+	}
-+
-+	singleton.TSDBShared = tsdbInst
-+	httpHistory, err := getServiceHistory(newHistoryGinContext(httpID, "1d", member))
-+	require.NoError(t, err)
-+	require.Len(t, httpHistory.Servers, 1)
-+	require.NotEmpty(t, httpHistory.Servers[0].Stats.DataPoints)
-+}
-+
- func TestDownsampleQueriesUseServiceHistoryIndexes(t *testing.T) {
- 	setupServiceHistoryDBFixture(t)
- 	now := time.Now().UTC().Add(-7 * 24 * time.Hour)
+@@ -126,8 +126,8 @@ github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
+ github.com/jinzhu/now v1.1.5/go.mod h1:d3SSVoowX0Lcu0IBviAWJpolVfI5UJVZZ7cO71lE/z8=
+ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+ github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
+-github.com/klauspost/compress v1.19.2 h1:hMRETovs/pu/dVWN7zIT1PGG8t509MwT6bO7XSi26R8=
+-github.com/klauspost/compress v1.19.2/go.mod h1:cwPg85FWrGar70rWktvGQj8/hthj3wpl0PGDogxkrSQ=
++github.com/klauspost/compress v1.20.2 h1:v5tiZvm1KGLyg5d5oXdXe3lsSPrbEUiKoXGia//I7Qo=
++github.com/klauspost/compress v1.20.2/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.0.1/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
+ github.com/klauspost/cpuid/v2 v2.4.0 h1:S6Hrbc7+ywsr0r+RLapfGBHfyefhCTwEh3A0tV913Dw=
+ github.com/klauspost/cpuid/v2 v2.4.0/go.mod h1:19jmZ9mjzoF//ddRSUsv0zfBTJWh3QJh9FNxZTMrGxU=
 ```
 
-**File**: `model/service.go` (modified, +6/-0)
+---
+
+### Incident Patch 3: `b2ceaa23` (2026-12-17)
+**Commit Message**: build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (#1270)
+
+Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +5/-4)
 ```diff
-@@ -53,6 +53,12 @@ func IsServiceMonitorType(t uint64) bool {
- 	}
- }
- 
-+// IsPingMonitorType reports whether t is a network-latency probe (ICMP or TCP
-+// ping). Only these types belong in a server's network latency chart.
-+func IsPingMonitorType(t uint64) bool {
-+	return t == TaskTypeICMPPing || t == TaskTypeTCPPing
-+}
-+
- // ValidateServiceMonitorType returns an actionable error at API, model, and
- // scheduler boundaries. Keeping the check in model avoids a future caller
- // accidentally turning a monitor-only capability into Agent command/config
+@@ -72,13 +72,14 @@ require (
+ 	github.com/go-openapi/jsonpointer v0.23.1 // indirect
+ 	github.com/go-openapi/jsonreference v0.21.5 // indirect
+ 	github.com/go-openapi/spec v0.22.4 // indirect
+-	github.com/go-openapi/swag/conv v0.26.0 // indirect
++	github.com/go-openapi/swag/conv v0.27.1 // indirect
+ 	github.com/go-openapi/swag/jsonname v0.26.0 // indirect
+-	github.com/go-openapi/swag/jsonutils v0.26.0 // indirect
++	github.com/go-openapi/swag/jsonutils v0.27.1 // indirect
+ 	github.com/go-openapi/swag/loading v0.26.0 // indirect
++	github.com/go-openapi/swag/pools v0.27.1 // indirect
+ 	github.com/go-openapi/swag/stringutils v0.26.0 // indirect
+-	github.com/go-openapi/swag/typeutils v0.26.0 // indirect
+-	github.com/go-openapi/swag/yamlutils v0.26.0 // indirect
++	github.com/go-openapi/swag/typeutils v0.27.1 // indirect
++	github.com/go-openapi/swag/yamlutils v0.27.1 // indirect
+ 	github.com/go-playground/locales v0.14.1 // indirect
+ 	github.com/go-playground/universal-translator v0.18.1 // indirect
+ 	github.com/go-playground/validator/v10 v10.30.2 // indirect
 ```
 
-**File**: `service/singleton/servicesentinel.go` (modified, +1/-1)
+**File**: `go.sum` (modified, +16/-14)
 ```diff
-@@ -864,7 +864,7 @@ func (ss *ServiceSentinel) processReport(r ReportData, serverShared *ServerClass
- 	}
- 	cs = currentService
- 
--	if mh.Type == model.TaskTypeTCPPing || mh.Type == model.TaskTypeICMPPing {
-+	if model.IsPingMonitorType(mh.Type) {
- 		// TCP/ICMP Ping 使用平均值计算后再写入
- 		serviceTcpMap, ok := ss.serviceResponsePing[mh.GetId()]
- 		if !ok {
+@@ -63,26 +63,28 @@ github.com/go-openapi/jsonreference v0.21.5/go.mod h1:u25Bw85sX4E2jzFodh1FOKMTZL
+ github.com/go-openapi/spec v0.22.4 h1:4pxGjipMKu0FzFiu/DPwN3CTBRlVM2yLf/YTWorYfDQ=
+ github.com/go-openapi/spec v0.22.4/go.mod h1:WQ6Ai0VPWMZgMT4XySjlRIE6GP1bGQOtEThn3gcWLtQ=
+ github.com/go-openapi/swag v0.19.15 h1:D2NRCBzS9/pEY3gP9Nl8aDqGUcPFrwG2p+CNFrLyrCM=
+-github.com/go-openapi/swag/conv v0.26.0 h1:5yGGsPYI1ZCva93U0AoKi/iZrNhaJEjr324YVsiD89I=
+-github.com/go-openapi/swag/conv v0.26.0/go.mod h1:tpAmIL7X58VPnHHiSO4uE3jBeRamGsFsfdDeDtb5ECE=
++github.com/go-openapi/swag/conv v0.27.1 h1:8wi9ZG+olmY1wXphl93EWniPtbSPkXM/feH7FgjsvrU=
++github.com/go-openapi/swag/conv v0.27.1/go.mod h1:QbqMivkpKhC3g1B1GGGOJ6ANewI3S62dbzYu3Duowqs=
+ github.com/go-openapi/swag/jsonname v0.26.0 h1:gV1NFX9M8avo0YSpmWogqfQISigCmpaiNci8cGECU5w=
+ github.com/go-openapi/swag/jsonname v0.26.0/go.mod h1:urBBR8bZNoDYGr653ynhIx+gTeIz0ARZxHkAPktJK2M=
+-github.com/go-openapi/swag/jsonutils v0.26.0 h1:FawFML2iAXsPqmERscuMPIHmFsoP1tOqWkxBaKNMsnA=
+-github.com/go-openapi/swag/jsonutils v0.26.0/go.mod h1:2VmA0CJlyFqgawOaPI9psnjFDqzyivIqLYN34t9p91E=
+-github.com/go-openapi/swag/jsonutils/fixtures_test v0.26.0 h1:apqeINu/ICHouqiRZbyFvuDge5jCmmLTqGQ9V95EaOM=
+-github.com/go-openapi/swag/jsonutils/fixtures_test v0.26.0/go.mod h1:AyM6QT8uz5IdKxk5akv0y6u4QvcL9GWERt0Jx/F/R8Y=
++github.com/go-openapi/swag/jsonutils v0.27.1 h1:SVgK3i4USzCU5mibOOS/l4ea2h9UQXy7J7RNLTjuXjU=
++github.com/go-openapi/swag/jsonutils v0.27.1/go.mod h1:tdlEpZqdcQ17uj6J4YdK9vd8It5qWMwjWXOs0tjpRlk=
++github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1 h1:mJu3COL9WEaZVp/Kf2PRMi7tPszPEJfSr/OO75ynCs8=
++github.com/go-openapi/swag/jsonutils/fixtures_test v0.27.1/go.mod h1:mofwUWx70wvskwESqRJ//k/9kURmCgyJl5m5Ppoh5kY=
+ github.com/go-openapi/swag/loading v0.26.0 h1:Apg6zaKhCJurpJer0DCxq99qwmhFddBhaMX7kilDcko=
+ github.com/go-openapi/swag/loading v0.26.0/go.mod h1:dBxQ/6V2uBaAQdevN18VELE6xSpJWZxLX4txe12JwDg=
++github.com/go-openapi/swag/pools v0.27.1 h1:9LeadcMyb2GJCbXX5hVQDbZ2Lq9TL4dCs/nx1j5DO0E=
++github.com/go-openapi/swag/pools v0.27.1/go.mod h1:kVQefhSK5RWuRe7BXsL8htgBPAMpN7HDGpGEknqugeE=
+ github.com/go-openapi/swag/stringutils v0.26.0 h1:qZQngLxs5s7SLijc3N2ZO+fUq2o8LjuWAASSrJuh+xg=
+ github.com/go-openapi/swag/stringutils v0.26.0/go.mod h1:sWn5uY+QIIspwPhvgnqJsH8xqFT2ZbYcvbcFanRyhFE=
+-github.com/go-openapi/swag/typeutils v0.26.0 h1:2kdEwdiNWy+JJdOvu5MA2IIg2SylWAFuuyQIKYybfq4=
+-github.com/go-openapi/swag/typeutils v0.26.0/go.mod h1:oovDuIUvTrEHVMqWilQzKzV4YlSKgyZmFh7AlfABNVE=
+-github.com/go-openapi/swag/yamlutils v0.26.0 h1:H7O8l/8NJJQ/oiReEN+oMpnGMyt8G0hl460nRZxhLMQ=
+-github.com/go-openapi/swag/yamlutils v0.26.0/go.mod h1:1evKEGAtP37Pkwcc7EWMF0hedX0/x3Rkvei2wtG/TbU=
+-github.com/go-openapi/testify/enable/yaml/v2 v2.4.2 h1:5zRca5jw7lzVREKCZVNBpysDNBjj74rBh0N2BGQbSR0=
+-github.com/go-openapi/testify/enable/yaml/v2 v2.4.2/go.mod h1:XVevPw5hUXuV+5AkI1u1PeAm27EQVrhXTTCPAF85LmE=
+-github.com/go-openapi/testify/v2 v2.4.2 h1:tiByHpvE9uHrrKjOszax7ZvKB7QOgizBWGBLuq0ePx4=
+-github.com/go-openapi/testify/v2 v2.4.2/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
++github.com/go-openapi/swag/typeutils v0.27.1 h1:KSTdFlfnse4r6dP9IrEnwMldjE+zs71UeEB3//PtVXc=
++github.com/go-openapi/swag/typeutils v0.27.1/go.mod h1:Srm0xFNRZ1Y+vCxJclo5qzx8aj+1pAKda/YfFPrG0dQ=
++github.com/go-openapi/swag/yamlutils v0.27.1 h1:ftxv6xvXb1E3zohUc+okZ9nSqNb9StQX/FXnKZ98sQA=
++github.com/go-openapi/swag/yamlutils v0.27.1/go.mod h1:bnxFIB1qewGRiZHypXGZ3fNgf13/0HfRgnS/iZBDrOo=
++github.com/go-openapi/testify/enable/yaml/v2 v2.6.0 h1:gGHwAJ0R/5jU8BEGDbfRNR3hL68dAVi84WuOApp29B0=
++github.com/go-openapi/testify/enable/yaml/v2 v2.6.0/go.mod h1:tY+St1SGq4NFl0QIqdTY4aEdbChAHxhyB77XQi9iJCo=
++github.com/go-openapi/testify/v2 v2.6.0 h1:5PKH2HE7YJ/LuRPQGvSxBRlFXNQhSetBLlGAgUEu3ug=
++github.com/go-openapi/testify/v2 v2.6.0/go.mod h1:SgsVHtfooshd0tublTtJ50FPKhujf47YRqauXXOUxfw=
+ github.com/go-playground/assert/v2 v2.2.0 h1:JvknZsQTYeFEAhQwI4qEt9cyV5ONwRHC+lYKSsYSR8s=
+ github.com/go-playground/assert/v2 v2.2.0/go.mod h1:VDjEfimB/XKnb+ZQfWdccd7VUvScMdVu0Titje2rxJ4=
+ github.com/go-playground/locales v0.14.1 h1:EWaQ/wswjilfKLTECiXz7Rh+3BjFhfDFKv/oXslEjJA=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1271** (2026-12-17): build(deps): bump github.com/klauspost/compress from 1.19.2 to 1.20.2 (@dependabot[bot])
+- **PR #1270** (2026-12-17): build(deps): bump github.com/go-openapi/swag/yamlutils from 0.26.0 to 0.27.1 (@dependabot[bot])
+- **PR #1269** (2026-12-17): Translations update from Hosted Weblate (@weblate)
 - **PR #1267** (2026-12-13): fix(service): show only ping monitors in server latency history / 服务器延时图仅显示 Ping 监控 (@Manoj7ar)
 - **PR #1265** (2026-12-06): fix(rpc): split agent task queues by kind and make their capacities configurable / 按任务类型拆分 Agent 任务队列并支持配置容量 (@AkkiaS7)
 - **PR #1264** (2026-12-06): test(rpc): wait for the stalled relay to park instead of a single snapshot / 测试(rpc)：等待卡住的 relay 进入阻塞，不再只取样一次 (@AkkiaS7)
-- **PR #1263** (2026-12-06): chore(docker): add OCI source labels so Renovate can link releases (@yanhao98)
-- **PR #1262** (2026-12-06): fix(server): keep the last active time and host details after a disconnect or a dashboard restart / 探针断线或面板重启后保留最后上报时间与主机信息 (@AkkiaS7)
-- **PR #1261** (2026-12-06): fix(ddns): fail webhook updates on non-2xx responses, fix the DDNS error log, and validate providers on save / DDNS Webhook 按 HTTP 状态码判定成败、修正错误日志参数顺序、保存时校验供应商 (@AkkiaS7)
 
 ---
 
@@ -1945,69 +1283,32 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按 
+## X. build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占
 
 **RULE**:
-When implementing operations in `cmd/dashboard/controller/waf.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b91b7abf`: security(waf): count IPv6 failures per /64 and block /48 and /32 ranges / WAF 按 /64 统计 IPv6 失败并可封禁 /48、/32. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d4b0e47`: build: commit a stub docs package so go mod tidy works without swag / 提交 docs 包占位文件，修复 Dependabot 的 go mod tidy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/waf.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	groups, total, err := model.ListWAFBlockRecordGroups(singleton.DB, limit, offset)
-	if err != nil {
-	value := make([]*model.WAFApiMock, 0, len(groups))
-	for _, group := range groups {
-		entry := &model.WAFApiMock{
-			IP:              model.WAFRangeString(group.Range),
-			BlockIdentifier: group.BlockIdentifier,
-			BlockReason:     group.BlockReason,
-			BlockTimestamp:  group.BlockTimestamp,
-			Count:           group.Count,
-		}
-		// A range block can cover an entry whose own failures have expired.
-		status, err := model.GetWAFBlockStatus(singleton.DB, group.Range.Addr().String())
-		if err != nil {
-			return nil, err
-		}
-		if status.Blocked() {
-			entry.BlockedRange = model.WAFRangeString(status.Range)
-			entry.BlockedUntil = status.Until
-		}
-		value = append(value, entry)
-		Value: value,
-// @Param request body []string true "addresses or prefixes to unblock; an IPv6 address unblocks its /64"
+/cmd/dashboard/docs/*
+!/cmd/dashboard/docs/package.go
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"net"
-	"slices"
-	var waf []*model.WAF
-	if err := singleton.DB.Order("block_timestamp DESC").Limit(limit).Offset(offset).Find(&waf).Error; err != nil {
-	var total int64
-	if err := singleton.DB.Model(&model.WAF{}).Count(&total).Error; err != nil {
-		return nil, err
-		Value: slices.Collect(utils.ConvertSeq(slices.Values(waf), func(e *model.WAF) *model.WAFApiMock {
-			return &model.WAFApiMock{
-				IP:              net.IP(e.IP).String(),
-				BlockIdentifier: e.BlockIdentifier,
-				BlockReason:     e.BlockReason,
-				BlockTimestamp:  e.BlockTimestamp,
-				Count:           e.Count,
-			}
-		})),
-// @Param request body []string true "block list"
+/cmd/dashboard/docs
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b91b7abf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d4b0e47` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

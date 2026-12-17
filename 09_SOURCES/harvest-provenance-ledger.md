@@ -19646,3 +19646,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensored-heretic-i1-gguf` | `https://huggingface.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF` | `hf-mraderm` | Multi-dimensional audit evidence | 2026-12-17T03:05:23.353Z |
 | `learn-github-xudong-huang-may` | `https://github.com/Xudong-Huang/may` | `a92acb17` | Multi-dimensional audit evidence | 2026-12-17T03:05:25.846Z |
 | `learn-huggingface-scantist-glm-5-3-slim-gguf` | `https://huggingface.co/Scantist/GLM-5.3-SLIM-GGUF` | `hf-scantis` | Multi-dimensional audit evidence | 2026-12-17T03:17:08.621Z |
+| `learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2` | `https://huggingface.co/autotrust/Qwen3.8-Flash-Next-E384-FP4-V2` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-17T03:28:48.964Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `b3334daa` | Multi-dimensional audit evidence | 2026-12-17T03:28:50.790Z |
+| `learn-github-zseven-w-openpencil` | `https://github.com/ZSeven-W/openpencil` | `1c2fdf00` | Multi-dimensional audit evidence | 2026-12-17T03:28:56.624Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `b6035f0e` | Multi-dimensional audit evidence | 2026-12-17T03:29:04.014Z |

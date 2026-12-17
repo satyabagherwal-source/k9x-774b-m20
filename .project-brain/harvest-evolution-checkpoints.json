@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T03:17:24.100Z",
+  "last_updated": "2026-12-17T03:29:11.972Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T03:17:22.731Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-17T03:17:21.117Z",
+      "processed_at": "2026-12-17T03:29:10.218Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2748,7 +2748,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-qwen3.8-flash-next-e384-fp4-v2-learnings.md": {
-      "processed_at": "2026-12-08T23:29:35.824Z",
+      "processed_at": "2026-12-17T03:29:09.458Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3473,7 +3473,7 @@
       "staged_for_review": 1
     },
     "nezhahq-nezha-learnings.md": {
-      "processed_at": "2026-12-14T00:36:24.554Z",
+      "processed_at": "2026-12-17T03:29:08.034Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11475,
+  "total_dossiers_evaluated": 11478,
   "total_canonical_promoted": 1027,
-  "total_staged_for_review": 8540
+  "total_staged_for_review": 8542
 }
