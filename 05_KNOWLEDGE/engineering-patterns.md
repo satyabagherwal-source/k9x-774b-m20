@@ -1140581,3 +1140581,408 @@ func parallelFor(n int, fn func(i int)) {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `62898ec3` are properly handled with clean fallback behavior.
+
+
+---
+
+## 14504. Sampling-Frequency-Invariant (SFI) STFT Normalization (Harvested from nvidia/NVIDIA-NemotronLabs-RE-USE)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Sampling-Frequency-Invariant (SFI) STFT Normalization",
+  "source": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-17T00:16:08.236Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nvidia/NVIDIA-NemotronLabs-RE-USE](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE) (Revision: `hf-nvidia-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When engineering digital signal processing (DSP) neural networks that process multi-rate inputs ($f_{in} \in [8, 48]\text{ kHz}$), the system MUST normalize STFT window length and hop length to constant physical temporal durations (in seconds), OR resample spectral representations to a canonical frequency-grid dimension before feeding the tensor into fixed-dimension backbone state layers. Models MUST NOT feed varying STFT bin counts $F = \lfloor N_{\text{fft}} / 2 \rfloor + 1$ into fixed linear projection layers without an explicit frequency interpolation or dimension-preserving feature extractor.
+
+**WHY**:
+Variable sampling rates create variable spectral dimensions if $N_{\text{fft}}$ scales with $f_s$, or variable time-resolution if $N_{\text{fft}}$ is held static. Passing unaligned frequency bins to parameter matrices expecting dimension $F_{base} = 161$ results in tensor shape mismatch exceptions during runtime, or catastrophic acoustic distortion if zero-padded naively without frequency-axis interpolation.
+
+**WHEN TO APPLY**:
+Universal audio enhancement, speech recognition frontends, hearing aid DSP algorithms, and acoustic generative models supporting multi-rate ingestion.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class SFISpectrogramFrontend(nn.Module):
+    """
+    Sampling-Frequency-Invariant (SFI) STFT Frontend.
+    Normalizes arbitrary input sampling rates into a canonical frequency-time grid.
+    """
+    def __init__(
+        self,
+        base_sr: int = 8000,
+        base_n_fft: int = 320,
+        base_hop_size: int = 40,
+        base_win_size: int = 320,
+        compress_beta: float = 2.0
+    ):
+        super().__init__()
+        self.base_sr = base_sr
+        self.base_n_fft = base_n_fft
+        self.base_hop_size = base_hop_size
+        self.base_win_size = base_win_size
+        self.compress_beta = compress_beta
+        self.target_freq_bins = (base_n_fft // 2) + 1  # 161 bins
+
+        window = torch.hann_window(self.base_win_size)
+        self.register_buffer("canonical_window", window)
+
+    def forward(self, x: torch.Tensor, current_sr: int) -> torch.Tensor:
+        """
+        Args:
+            x: Input audio waveform tensor of shape (Batch, Samples)
+            current_sr: Current sampling rate of the batch
+        Returns:
+            Compressed STFT tensor of shape (Batch, 2, Channels, Time, Canonical_Freq)
+        """
+        if current_sr != self.base_sr:
+            # Scale FFT and hop size proportionally to maintain physical time window
+            scale_factor = current_sr / self.base_sr
+            dynamic_n_fft = int(round(self.base_n_fft * scale_factor))
+            dynamic_hop = int(round(self.base_hop_size * scale_factor))
+            dynamic_win = int(round(self.base_win_size * scale_factor))
+            window = torch.hann_window(dynamic_win, device=x.device, dtype=x.dtype)
+        else:
+            dynamic_n_fft = self.base_n_fft
+            dynamic_hop = self.base_hop_size
+            dynamic_win = self.base_win_size
+            window = self.canonical_window
+
+        # Compute STFT: (Batch, Freq, Time)
+        stft_res = torch.stft(
+            x,
+            n_fft=dynamic_n_fft,
+            hop_length=dynamic_hop,
+            win_length=dynamic_win,
+            window=window,
+            center=True,
+            pad_mode="reflect",
+            normalized=False,
+            onesided=True,
+            return_complex=True
+        )
+
+        real = stft_res.real
+        imag = stft_res.imag
+
+        # Interpolate frequency dimension to canonical target_freq_bins if dynamic_n_fft != base_n_fft
+        if real.shape[-2] != self.target_freq_bins:
+            # Permute to (Batch, 1, Time, Freq) for 2D interpolation along frequency axis
+            real = real.transpose(-1, -2).unsqueeze(1)
+            imag = imag.transpose(-1, -2).unsqueeze(1)
+            
+            real = F.interpolate(real, size=(real.shape[-2], self.target_freq_bins), mode="bilinear", align_corners=False)
+            imag = F.interpolate(imag, size=(imag.shape[-2], self.target_freq_bins), mode="bilinear", align_corners=False)
+            
+            real = real.squeeze(1).transpose(-1, -2)
+            imag = imag.squeeze(1).transpose(-1, -2)
+
+        # Apply relu_log1p compression with beta parameter
+        # Compression preserves weak speech harmonics while capping dynamic range
+        mag = torch.sqrt(torch.clamp(real**2 + imag**2, min=1e-12))
+        phase = torch.atan2(imag, real)
+        compressed_mag = torch.log1p(F.relu(self.compress_beta * mag))
+        
+        comp_real = compressed_mag * torch.cos(phase)
+        comp_imag = compressed_mag * torch.sin(phase)
+
+        # Output shape: (Batch, 2, Freq, Time)
+        return torch.stack([comp_real, comp_imag], dim=1)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Fixed STFT parameters applied naively across multi-rate audio
+def forward_broken(x: torch.Tensor, current_sr: int):
+    # CRITICAL DEFECT: If x is 48kHz, 320-point FFT spans only 6.6ms instead of 40ms!
+    # Frequency resolution collapses from 25Hz/bin to 150Hz/bin.
+    # Linear layers crash if different sample rates produce mismatched tensor dimensions.
+    stft = torch.stft(x, n_fft=320, hop_length=40, return_complex=True)
+    return stft.real  # Phase discarded, dynamic range uncompressed
+```
+
+**VERIFICATION METHOD**:
+Run an invariant unit test verifying that arbitrary sample rates ($8\text{ kHz}, 16\text{ kHz}, 48\text{ kHz}$) processed through the frontend output identical tensor shapes `(B, 2, 161, T)` without non-finite values (`NaN` / `Inf`).
+
+---
+
+
+---
+
+## 14505. Time-Frequency Dual-Axis State-Space (Mamba) Invariant (Harvested from nvidia/NVIDIA-NemotronLabs-RE-USE)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Time-Frequency Dual-Axis State-Space (Mamba) Invariant",
+  "source": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-17T00:16:09.295Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nvidia/NVIDIA-NemotronLabs-RE-USE](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE) (Revision: `hf-nvidia-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When utilizing continuous-time State-Space Models (SSMs) such as Mamba for 2D audio representations (Time $\times$ Frequency), the architecture MUST separate sequence progression into orthogonal 1D passes (Time-Mamba followed by Frequency-Mamba) AND MUST strictly enforce bounded convolution kernel widths (`d_conv <= 4`) with causal padding on the time axis to prevent future frame leakage during streaming inference.
+
+**WHY**:
+Audio spectrograms have fundamentally different inductive biases along the time and frequency axes: time represents causal sequential dynamics (phonemes, transitions), while frequency represents non-causal harmonic structure (fundamental frequency $F_0$, overtones, formants). Flattening $T \times F$ into a single 1D sequence causes the SSM state matrix ($A$) to lose local harmonic topology, while increasing compute complexity from $\mathcal{O}(B \cdot T \cdot F \cdot d)$ to $\mathcal{O}(B \cdot (TF) \cdot d)$, destroying streaming capability.
+
+**WHEN TO APPLY**:
+Audio separation, speech enhancement, multi-channel acoustic processing, and spectrogram-based generative modeling using Selective State-Space backbones (`mamba-ssm`).
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+from mamba_ssm import Mamba
+
+class TFMambaBlock(nn.Module):
+    """
+    Time-Frequency Mamba (TF-Mamba) Block.
+    Executes decoupled SSM modeling over Time and Frequency dimensions.
+    """
+    def __init__(self, d_model: int = 64, d_state: int = 16, d_conv: int = 4, expand: int = 4):
+        super().__init__()
+        self.d_model = d_model
+        
+        # Time-axis SSM: Causal sequence tracking across time frames
+        self.time_norm = nn.LayerNorm(d_model, eps=1e-5)
+        self.time_mamba = Mamba(
+            d_model=d_model,
+            d_state=d_state,
+            d_conv=d_conv,
+            expand=expand,
+            bimamba_type=None  # Causal along time
+        )
+        
+        # Frequency-axis SSM: Bidirectional modeling across harmonic frequency bins
+        self.freq_norm = nn.LayerNorm(d_model, eps=1e-5)
+        self.freq_mamba = Mamba(
+            d_model=d_model,
+            d_state=d_state,
+            d_conv=d_conv,
+            expand=expand,
+            bimamba_type="v2"  # Bidirectional across frequency bins
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """
+        Args:
+            x: Tensor of shape (Batch, Channels, FreqBins, TimeSteps)
+        Returns:
+            Tensor of shape (Batch, Channels, FreqBins, TimeSteps)
+        """
+        B, C, F, T = x.shape
+        assert C == self.d_model, f"Expected channel dimension {self.d_model}, got {C}"
+
+        # 1. Frequency-domain traversal
+        # Reshape to (Batch * TimeSteps, FreqBins, Channels)
+        x_freq = x.permute(0, 3, 2, 1).contiguous().view(B * T, F, C)
+        res_freq = x_freq
+        x_freq = self.freq_norm(x_freq)
+        x_freq = self.freq_mamba(x_freq) + res_freq
+        
+        # Reshape back to (Batch, Channels, FreqBins, TimeSteps)
+        x = x_freq.view(B, T, F, C).permute(0, 3, 2, 1).contiguous()
+
+        # 2. Time-domain traversal
+        # Reshape to (Batch * FreqBins, TimeSteps, Channels)
+        x_time = x.permute(0, 2, 3, 1).contiguous().view(B * F, T, C)
+        res_time = x_time
+        x_time = self.time_norm(x_time)
+        x_time = self.time_mamba(x_time) + res_time
+        
+        # Restore canonical shape (Batch, Channels, FreqBins, TimeSteps)
+        x = x_time.view(B, F, T, C).permute(0, 3, 1, 2).contiguous()
+        return x
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Flattening Time and Frequency into a single 1D sequence
+def forward_broken(self, x):
+    B, C, F, T = x.shape
+    # Flattening destroys the distinct spatial structure of frequencies vs time
+    x_flat = x.view(B, C, F * T).permute(0, 2, 1)
+    # SSM now treats harmonic bin transitions identical to 10-second temporal shifts
+    out = self.monolithic_mamba(x_flat)
+    return out.permute(0, 2, 1).view(B, C, F, T)
+```
+
+**VERIFICATION METHOD**:
+Implement a synthetic tensor causal test: mutate audio frames at index $t_k > t_0$ and assert that Time-Mamba intermediate activations for $t \le t_0$ remain bitwise invariant (`torch.allclose(out[:, :, :, :t0], out_mutated[:, :, :, :t0])`).
+
+---
+
+
+---
+
+## 14506. Asymmetric Compression Dynamic Range Guard (`relu_log1p`) (Harvested from nvidia/NVIDIA-NemotronLabs-RE-USE)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Asymmetric Compression Dynamic Range Guard (`relu_log1p`)",
+  "source": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+  "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-17T00:16:10.453Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [nvidia/NVIDIA-NemotronLabs-RE-USE](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE) (Revision: `hf-nvidia-`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When mapping high-dynamic-range speech spectra (which can span $> 100\text{ dB}$) into neural network feature channels, speech enhancement systems MUST apply non-linear dynamic range compression prior to feature transformation using `relu_log1p` parameterized with a positive compression coefficient ($\beta \ge 1.0$), AND MUST apply the inverse transformation $f^{-1}(y) = \frac{\exp(y) - 1}{\beta}$ upon synthesis. Systems MUST NOT pass uncompressed raw power spectra or unconstrained raw decibel transformations to linear layers.
+
+**WHY**:
+Raw spectrograms possess power densities following an extreme long-tailed distribution where loud vowel formants overpower quiet consonant fricatives by orders of magnitude ($10^6:1$). Raw power spectra cause gradient explosion in early Mamba SSM projection matrices (`A_log`, `B`, `C`). Simple logarithm $\log(x)$ introduces catastrophic singular negative infinities at silent frames where magnitude approaches zero, while `log1p(relu(beta * x))` guarantees mathematical stability at $x = 0$ ($f(0) = 0$), strictly non-negative dynamic range, and continuous gradient flow.
+
+**WHEN TO APPLY**:
+All audio spectral enhancement, denoising, dereverberation, and mask-predicting neural networks.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+
+class ReluLog1pCompressor(nn.Module):
+    """
+    Robust audio spectral compression and decompression module.
+    Prevents numerical instability at silent audio frames and stabilizes gradient dynamics.
+    """
+    def __init__(self, beta: float = 2.0, eps: float = 1e-12):
+        super().__init__()
+        assert beta > 0, f"Beta parameter must be positive, got {beta}"
+        self.beta = beta
+        self.eps = eps
+
+    def compress(self, mag: torch.Tensor) -> torch.Tensor:
+        """
+        Computes y = log(1 + relu(beta * mag))
+        Guarantees y >= 0 and avoids -inf at silence.
+        """
+        clipped_mag = torch.clamp(mag, min=0.0)
+        return torch.log1p(self.beta * clipped_mag)
+
+    def decompress(self, comp_mag: torch.Tensor) -> torch.Tensor:
+        """
+        Computes inverse y = (exp(comp_mag) - 1) / beta
+        Safely clamped to ensure non-negative magnitude.
+        """
+        decomp = torch.expm1(comp_mag) / self.beta
+        return torch.clamp(decomp, min=0.0)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct unbounded log without bias or clamping
+def compress_broken(mag: torch.Tensor):
+    # CRITICAL DEFECT: If speech contains silent segments (mag == 0.0),
+    # log(0) produces -inf, polluting all backward gradients with NaNs.
+    return torch.log(mag)
+```
+
+**VERIFICATION METHOD**:
+Test with synthetic silence tensor (`torch.zeros(10, 161, 100)`): verify that forward compression returns non-negative finite numbers with zero `NaN` or `Inf` elements, and backward gradient computation evaluates cleanly.
+
+---

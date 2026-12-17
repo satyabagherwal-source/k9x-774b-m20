@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-16T23:57:42.505Z",
+  "last_updated": "2026-12-17T00:16:24.595Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 36953,
+  "total_items": 36963,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112071,9 +112071,9 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "544d3fb0e1378cf67f44e1027caf4d3251ea2d01eec5c0c5bb0d0a6caed1eb95",
+      "content_hash": "e23bc70fdb112a4e13c87e77c85ae25ca58b871de463cbe234884d83a6eb2608",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:18:13.322Z"
+      "persisted_at": "2026-12-17T00:16:21.604Z"
     },
     "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-zvec-ai-zvec-grep-learnings-autonomous-specialist-persona",
@@ -112083,9 +112083,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9cb2a11b1e2b327b25faf4a3541cf798e0d053555ce0b939306a28c9a3759f48",
+      "content_hash": "e6352c7095aa4928ea7972406fb954c3d3c40109c9f77cc2d30f7f2c35544f07",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:18:13.722Z"
+      "persisted_at": "2026-12-17T00:16:22.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112095,9 +112095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "153e4b4421f8fcefcc44603367380a8d2baf8de92eb830e79f014fb7e75559cb",
+      "content_hash": "136d67cdbd5fdf8814d86f071148d44d0e232b6d9a2d8bd32b9dd0072ced97a1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:18:14.049Z"
+      "persisted_at": "2026-12-17T00:16:22.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -219814,16 +219814,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
       "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
-      "content_hash": "465e94488ab9620e7a866beeea81df30528c0566474704b35cb77d0f9c331737",
+      "content_hash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14504,
+          "title": "Sampling-Frequency-Invariant (SFI) STFT Normalization",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14505,
+          "title": "Time-Frequency Dual-Axis State-Space (Mamba) Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14506,
+          "title": "Asymmetric Compression Dynamic Range Guard (`relu_log1p`)",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T20:42:08.460Z",
+      "verified_at": "2026-12-17T00:16:11.054Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235955,9 +235971,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3986946406bfa9a90561694d804644fa130d8f6e518319606ba2d67390935522",
+      "content_hash": "e1c7d36ade54ad6ed68d107a2b917806eebd9ec6b00216fe9fac975e357eac5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:04:28.692Z"
+      "persisted_at": "2026-12-17T00:16:24.211Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -235967,9 +235983,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d15274f13191683162374b780431167260605b60fccce2e437ed5aa8d55fb1bc",
+      "content_hash": "b2b17a1d3547610ed8ae9d3a5e33b9bc073cfa4bf87c49c809c78de39f2a0b08",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:04:29.037Z"
+      "persisted_at": "2026-12-17T00:16:24.595Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -457577,13 +457593,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HCR9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-70G0-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1e08abda1c0ea4d841c6354bf73b9373efee7ebebccc6429ea258ee5c3c6efb",
+      "content_hash": "dff3bd6b78c36bb1fcc3f6af16063d0b5700602d89abe92a71095f56318bc60d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-16T22:04:28.246Z"
+      "persisted_at": "2026-12-17T00:16:23.809Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -507506,37 +507522,37 @@
       "item_id": "candidate_directive-dual-lock-location-arbitration-state-invalidation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z0GP-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XS3-dual-lock-location-arbitration-state-invalidation-invariant.md",
       "title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "332d6f957225553f4395b9c5391c606b699e2977f4bc5407c782bcc6bb5e4ef3",
+      "content_hash": "d28c398a415f3469774eb3646fb30db57f8474bc095b08e8f136867656a0fae1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-16T22:18:12.123Z"
+      "persisted_at": "2026-12-17T00:16:20.357Z"
     },
     "candidate_directive-static-native-c-runtime-dependency-isolation-invariant": {
       "item_id": "candidate_directive-static-native-c-runtime-dependency-isolation-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z0GQ-static-native-c-runtime-dependency-isolation-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XS3-static-native-c-runtime-dependency-isolation-invariant.md",
       "title": "Static Native C-Runtime Dependency Isolation Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7e68925851d3f0382c56d511a1edc9ed7d861c638867347d947ea0b29d955729",
+      "content_hash": "7745638b38eaf7c03322d05ea0dd38bfc60f02b0593694fe7392502019ffbc56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T22:18:12.538Z"
+      "persisted_at": "2026-12-17T00:16:20.790Z"
     },
     "candidate_directive-immediate-deserialization-buffer-release-invariant": {
       "item_id": "candidate_directive-immediate-deserialization-buffer-release-invariant",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Z0GQ-immediate-deserialization-buffer-release-invariant.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-6XS4-immediate-deserialization-buffer-release-invariant.md",
       "title": "Immediate Deserialization Buffer Release Invariant",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "f55ed6301e5bf434fd45636033121bfde471285c5fe9b8a6c5a278fe3bf04e99",
+      "content_hash": "57da74df756de3ca132eb3bbc3be1571617dc0075e9d3c76d8fab31cfe276d41",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T22:18:12.930Z"
+      "persisted_at": "2026-12-17T00:16:21.196Z"
     },
     "rule-14227": {
       "learning_id": "rule-14227",
@@ -517651,6 +517667,132 @@
       "content_hash": "ef2b2e8aa80edd2be41cd42dc83b38b6daa7eaa05325f95f94bb2924a71b9932",
       "domain_letter": "D",
       "persisted_at": "2026-12-16T23:57:41.727Z"
+    },
+    "rule-14504": {
+      "learning_id": "rule-14504",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14504,
+      "title": "Sampling-Frequency-Invariant (SFI) STFT Normalization",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T00:16:11.054Z"
+    },
+    "rule-14505": {
+      "learning_id": "rule-14505",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14505,
+      "title": "Time-Frequency Dual-Axis State-Space (Mamba) Invariant",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T00:16:11.054Z"
+    },
+    "rule-14506": {
+      "learning_id": "rule-14506",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14506,
+      "title": "Asymmetric Compression Dynamic Range Guard (`relu_log1p`)",
+      "source_url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T00:16:11.054Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotronlabs-re-use-architecture-intelligence-nvidia-nvidia-nem.md",
+      "title": "Architecture Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
+      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "content_hash": "38e63326374c36458b5756b1dc026848499cf196b0e39c19e0fdb031cf635733",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T00:16:12.690Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-nvidia-nemotronlabs-re-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-nvidia-nemotronlabs-re-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-nvidia-nvidia-nemotronlabs-re-use-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "source_version": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "content_hash": "c0c1562e24dfe1c591cf0677b4a5536d94743feeee452725308c69de88948f9e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T00:16:13.072Z"
+    },
+    "candidate_directive-sampling-frequency-invariant-sfi-stft-normalization": {
+      "item_id": "candidate_directive-sampling-frequency-invariant-sfi-stft-normalization",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VLQ-sampling-frequency-invariant-sfi-stft-normalization.md",
+      "title": "Sampling-Frequency-Invariant (SFI) STFT Normalization",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ed195da78bcae9ef03b01e8c020884ba697da2ebbf6df91887a9aff188a809ee",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T00:16:17.536Z"
+    },
+    "candidate_directive-time-frequency-dual-axis-state-space-mamba-invariant": {
+      "item_id": "candidate_directive-time-frequency-dual-axis-state-space-mamba-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VLR-time-frequency-dual-axis-state-space-mamba-invariant.md",
+      "title": "Time-Frequency Dual-Axis State-Space (Mamba) Invariant",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_version": "HEAD",
+      "content_hash": "974b539f5e175ab7d49967ed5df213ec629c597f635fa10cf6c9531344862334",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T00:16:17.990Z"
+    },
+    "candidate_directive-asymmetric-compression-dynamic-range-guard-relu_log1p": {
+      "item_id": "candidate_directive-asymmetric-compression-dynamic-range-guard-relu_log1p",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6VLR-asymmetric-compression-dynamic-range-guard-relu_log1p.md",
+      "title": "Asymmetric Compression Dynamic Range Guard (`relu_log1p`)",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c3fed74883a1762db1ea3d3b9a0a504253b75ae62a71652ff1b9e95051222996",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T00:16:18.398Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in": {
+      "item_id": "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-architecture-intelligence-hf-nvid.md",
+      "title": "Architecture Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f4488760dd453c3902f0ff2c56f5aee1d8cc6b0b6dd93bf99dde5de49a3200f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T00:16:18.810Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-nvidia-nvidia-nemotronlabs-": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-nvidia-nvidia-nemotronlabs-",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-nvidia-nvidia-nemotronlabs-re-use-learnings-verification-protocol-empirical-d.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a8ed73f21e58717fc45912d0d622d3d95d103c2ec0abaf74357ebdad1b4b5f6c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T00:16:19.229Z"
     }
   },
   "ai-builder-brain": {

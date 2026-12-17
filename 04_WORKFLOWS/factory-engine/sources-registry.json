@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-16T23:57:34.714Z",
-    "lastVerified": "2026-12-16T23:57:34.714Z",
+    "lastChecked": "2026-12-17T00:16:16.507Z",
+    "lastVerified": "2026-12-17T00:16:16.507Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -232,9 +232,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-16T23:18:26.314Z",
+    "lastChecked": "2026-12-17T00:14:27.373Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-16T23:18:26.314Z"
+    "lastVerified": "2026-12-17T00:14:27.373Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1075,9 +1075,9 @@
   "chroma-core-chroma": {
     "name": "chroma",
     "officialUrl": "https://github.com/chroma-core/chroma",
-    "lastChecked": "2026-12-15T18:57:53.110Z",
+    "lastChecked": "2026-12-17T00:14:25.158Z",
     "revisionIdentifier": "de23e663",
-    "lastVerified": "2026-12-15T18:57:53.110Z"
+    "lastVerified": "2026-12-17T00:14:25.158Z"
   },
   "sharkdp-fd": {
     "name": "fd",
@@ -2213,8 +2213,8 @@
     "officialUrl": "https://github.com/mitmproxy/mitmproxy",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-16T18:01:15.557Z",
-    "lastVerified": "2026-12-16T18:01:15.557Z",
+    "lastChecked": "2026-12-17T00:14:22.595Z",
+    "lastVerified": "2026-12-17T00:14:22.595Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-mitmproxy-mitmproxy",
@@ -3421,12 +3421,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dragonflyoss-dragonfly": {
-    "name": "dragonflyoss/dragonfly",
+    "name": "dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-15T21:33:53.933Z",
-    "lastVerified": "2026-12-15T21:33:53.933Z",
+    "lastChecked": "2026-12-17T00:14:20.078Z",
+    "lastVerified": "2026-12-17T00:14:20.078Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dragonflyoss-dragonfly",
@@ -3435,7 +3435,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4a5cc4e5"
   },
   "matrixorigin-matrixone": {
     "name": "matrixorigin/matrixone",
@@ -3779,9 +3780,9 @@
   "founded-labs-react-native-reusables": {
     "name": "react-native-reusables",
     "officialUrl": "https://github.com/founded-labs/react-native-reusables",
-    "lastChecked": "2026-12-13T18:53:02.563Z",
+    "lastChecked": "2026-12-17T00:14:17.432Z",
     "revisionIdentifier": "7df9e76c",
-    "lastVerified": "2026-12-13T18:53:02.563Z"
+    "lastVerified": "2026-12-17T00:14:17.432Z"
   },
   "liftbridge-io-liftbridge": {
     "name": "liftbridge",
@@ -4580,9 +4581,9 @@
   "telemt-telemt": {
     "name": "telemt",
     "officialUrl": "https://github.com/telemt/telemt",
-    "lastChecked": "2026-12-15T08:00:40.118Z",
+    "lastChecked": "2026-12-17T00:14:12.571Z",
     "revisionIdentifier": "dac7aeee",
-    "lastVerified": "2026-12-15T08:00:40.118Z"
+    "lastVerified": "2026-12-17T00:14:12.571Z"
   },
   "hf-meta-llama-meta-llama-3-8b-instruct": {
     "name": "meta-llama/Meta-Llama-3-8B-Instruct",
@@ -13470,6 +13471,23 @@
     "learningId": "learn-huggingface-prunaai-p-h3-image-comfy",
     "contentHash": "43f4f8f4c91d1582cdd6381c6a085e8a8998c049001b59a0e417cfddf56b5d30",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-nvidia-nvidia-nemotronlabs-re-use": {
+    "name": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "officialUrl": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-17T00:14:15.147Z",
+    "lastVerified": "2026-12-17T00:14:15.147Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-nvidia-nvidia-nemotronlabs-re-use",
+    "contentHash": "920edf76abf3aa9654616d5a224ec71a242e2f90321cfc18114e18819e8d48af",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

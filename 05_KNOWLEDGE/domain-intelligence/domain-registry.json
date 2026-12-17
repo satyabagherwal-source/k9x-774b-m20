@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-16T23:57:42.133Z",
-  "total_records": 4242,
+  "last_updated": "2026-12-17T00:16:24.211Z",
+  "total_records": 4244,
   "domains": {
     "A": {
       "total": 46,
@@ -1725,7 +1725,7 @@
       ]
     },
     "G": {
-      "total": 655,
+      "total": 657,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2381,7 +2381,9 @@
         "domain_intelligence-architecture-intelligence-internscience-sage-a1-5-core-invariants",
         "domain_intelligence-architecture-intelligence-hf-internscience-sage-a1-5-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-core-invariants",
-        "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-kubeshark-kubeshark-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants",
+        "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in"
       ]
     },
     "H": {
@@ -10012,8 +10014,8 @@
       "title": "Technical Construction Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zvec-ai-zvec-grep-learnings-technical-construction-intelligence-zvec-ai-zvec-gre.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "544d3fb0e1378cf67f44e1027caf4d3251ea2d01eec5c0c5bb0d0a6caed1eb95",
-      "created_at": "2026-12-16T22:18:13.322Z"
+      "content_hash": "e23bc70fdb112a4e13c87e77c85ae25ca58b871de463cbe234884d83a6eb2608",
+      "created_at": "2026-12-17T00:16:21.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -17033,8 +17035,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "3986946406bfa9a90561694d804644fa130d8f6e518319606ba2d67390935522",
-      "created_at": "2026-12-16T22:04:28.692Z"
+      "content_hash": "e1c7d36ade54ad6ed68d107a2b917806eebd9ec6b00216fe9fac975e357eac5f",
+      "created_at": "2026-12-17T00:16:24.211Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -75824,6 +75826,24 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-16T23:30:05.033Z"
+    },
+    "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-nvidia-nvidia-nemotronlabs-re-use-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: nvidia/NVIDIA-NemotronLabs-RE-USE Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotronlabs-re-use-architecture-intelligence-nvidia-nvidia-nem.md",
+      "repository": "nvidia/NVIDIA-NemotronLabs-RE-USE",
+      "content_hash": "38e63326374c36458b5756b1dc026848499cf196b0e39c19e0fdb031cf635733",
+      "created_at": "2026-12-17T00:16:12.690Z"
+    },
+    "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in": {
+      "record_id": "domain_intelligence-architecture-intelligence-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-core-in",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: hf-nvidia-nvidia-nemotronlabs-re-use-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hf-nvidia-nvidia-nemotronlabs-re-use-learnings-architecture-intelligence-hf-nvid.md",
+      "repository": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "content_hash": "4f4488760dd453c3902f0ff2c56f5aee1d8cc6b0b6dd93bf99dde5de49a3200f",
+      "created_at": "2026-12-17T00:16:18.810Z"
     }
   }
 }

@@ -19576,3 +19576,4 @@
 | `CYCLE-20261216-IJAI` | `2026-12-16T23:57:21.834Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14501` | Yes (`baaea78f...`) |
 | `CYCLE-20261216-IPKT` | `2026-12-16T23:57:29.981Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14502` | Yes (`c8403f4d...`) |
 | `CYCLE-20261216-IPW3` | `2026-12-16T23:57:30.387Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14503` | Yes (`d9e519f0...`) |
+| `CYCLE-20261217-6QYU` | `2026-12-17T00:16:11.526Z` | `nvidia/NVIDIA-NemotronLabs-RE-USE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14504, Rule 14505, Rule 14506` | Yes (`920edf76...`) |

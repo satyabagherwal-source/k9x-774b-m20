@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:57:41.727Z",
+  "last_updated": "2026-12-17T00:16:23.809Z",
   "directives": [
     {
       "id": "CD-001",
@@ -17601,14 +17601,14 @@
       "staged_date": "2026-11-16"
     },
     {
-      "id": "CD-HCR9",
+      "id": "CD-70G0",
       "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HCR9-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-70G0-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
+      "date_staged": "2026-12-17",
       "domain_letter": "D"
     },
     {
@@ -152775,14 +152775,14 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-Z0GQ",
+      "id": "CD-6XS4",
       "directive_title": "Immediate Deserialization Buffer Release Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z0GQ-immediate-deserialization-buffer-release-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6XS4-immediate-deserialization-buffer-release-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
+      "date_staged": "2026-12-17",
       "domain_letter": "H"
     },
     {
@@ -152912,15 +152912,15 @@
       "staged_date": "2026-12-15"
     },
     {
-      "id": "CD-Z0GP",
-      "directive_title": "Dual-Lock Location Arbitration & State Invalidation Invariant",
+      "id": "CD-6XS3",
+      "directive_title": "Static Native C-Runtime Dependency Isolation Invariant",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-Z0GP-dual-lock-location-arbitration-state-invalidation-invariant.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-6XS3-static-native-c-runtime-dependency-isolation-invariant.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-16",
-      "domain_letter": "G"
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
     },
     {
       "id": "CD-Y5Q4",
@@ -158238,6 +158238,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-16",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-3B5BC9",
+      "directive_title": "DataLoader Thread Leak & IPC Starvation in Multi-GPU NCCL Training (BUG-REUSE-01)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3B5BC9-dataloader-thread-leak-ipc-starvation-in.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-E06227",
+      "directive_title": "Gradient Explosion in Mamba State Evolution Across Resampled Spectral Dimensions (BUG-REUSE-02)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nvidia-nvidia-nemotronlabs-re-use",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E06227-gradient-explosion-in-mamba-state-evolut.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-6VLQ",
+      "directive_title": "Sampling-Frequency-Invariant (SFI) STFT Normalization",
+      "source_repo": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6VLQ-sampling-frequency-invariant-sfi-stft-normalization.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-6VLR",
+      "directive_title": "Asymmetric Compression Dynamic Range Guard (`relu_log1p`)",
+      "source_repo": "hf-nvidia-nvidia-nemotronlabs-re-use-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6VLR-asymmetric-compression-dynamic-range-guard-relu_log1p.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-DB45BF",
+      "directive_title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DB45BF-android-register-newarch-oldarch-as-kotl.md",
+      "staged_date": "2026-12-17"
     }
   ]
 }

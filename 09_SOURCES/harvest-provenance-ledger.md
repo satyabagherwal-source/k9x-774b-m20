@@ -19609,3 +19609,4 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `e50e85ff` | Multi-dimensional audit evidence | 2026-12-16T23:57:21.841Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `fc1f4f6b` | Multi-dimensional audit evidence | 2026-12-16T23:57:29.987Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `ae1087cf` | Multi-dimensional audit evidence | 2026-12-16T23:57:30.393Z |
+| `learn-huggingface-nvidia-nvidia-nemotronlabs-re-use` | `https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-17T00:16:11.532Z |

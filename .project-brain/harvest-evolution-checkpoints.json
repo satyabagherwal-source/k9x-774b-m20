@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-16T23:57:42.834Z",
+  "last_updated": "2026-12-17T00:16:24.937Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-16T23:30:06.662Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-16T22:18:11.438Z",
+      "processed_at": "2026-12-17T00:16:19.581Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-16T22:04:27.276Z",
+      "processed_at": "2026-12-17T00:16:22.769Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2193,9 +2193,9 @@
       "staged_for_review": 0
     },
     "hf-nvidia-nvidia-nemotronlabs-re-use-learnings.md": {
-      "processed_at": "2026-12-08T20:42:29.755Z",
+      "processed_at": "2026-12-17T00:16:16.919Z",
       "promoted_canonical": 0,
-      "staged_for_review": 0
+      "staged_for_review": 2
     },
     "streetwriters-notesnook-learnings.md": {
       "processed_at": "2026-12-16T17:44:12.280Z",
@@ -4958,7 +4958,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11433,
+  "total_dossiers_evaluated": 11436,
   "total_canonical_promoted": 1024,
-  "total_staged_for_review": 8514
+  "total_staged_for_review": 8517
 }
