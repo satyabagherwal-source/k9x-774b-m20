@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T23:30:39.531Z",
+  "updated_at": "2026-12-17T23:44:27.731Z",
   "stats": {
-    "total_discovered": 19857,
-    "approved_pending_harvest": 18890,
+    "total_discovered": 19859,
+    "approved_pending_harvest": 18892,
     "harvested_count": 0,
     "rejected_count": 967,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18851,
+      "COMMUNITY_AND_EXPERT": 18853,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -430115,6 +430115,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md",
         "fileName": "clickhouse-clickhouse-learnings.md"
+      }
+    },
+    "SRC-18476F9E18CA": {
+      "id": "SRC-18476F9E18CA",
+      "url": "https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8",
+      "title": "https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T23:44:27.587Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-41B28B0283B3": {
+      "id": "SRC-41B28B0283B3",
+      "url": "https://dictionary.cambridge.org/dictionary/english/time-frame",
+      "title": "https://dictionary.cambridge.org/dictionary/english/time-frame",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T23:44:27.731Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
       }
     }
   }

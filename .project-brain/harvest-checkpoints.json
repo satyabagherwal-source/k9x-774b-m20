@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T23:30:29.945Z",
+  "last_updated": "2026-12-17T23:44:17.607Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
-      "verified_at": "2026-12-16T07:02:00.535Z",
+      "content_hash": "63c4b44e0a6893741df0d3a6c281431399080ce2867c6ff981f79e361f4532d3",
+      "verified_at": "2026-12-17T23:44:17.606Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:02:00.535Z"
+      "last_updated": "2026-12-17T23:44:17.606Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -20346,14 +20346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-krafton-raon-1-mini",
-      "content_hash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
-      "verified_at": "2026-12-09T17:40:49.166Z",
+      "content_hash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
+      "verified_at": "2026-12-17T23:44:15.656Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:40:49.166Z"
+      "last_updated": "2026-12-17T23:44:15.656Z"
     },
     "oshai/kotlin-logging": {
       "repository": "oshai/kotlin-logging",

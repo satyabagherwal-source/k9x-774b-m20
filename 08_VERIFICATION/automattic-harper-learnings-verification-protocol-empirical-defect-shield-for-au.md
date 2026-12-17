@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-16T07:02:10.171Z",
+  "timestamp": "2026-12-17T23:44:28.000Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-16T07:02:10.171Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:44:28.000Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `faec6108`  
+> **Source Version**: `5d024a8b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T07:01:58.660Z  
+> **Timestamp**: 2026-12-17T23:44:15.839Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:01:58.651Z  
+> **Harvest Timestamp**: 2026-12-17T23:44:15.834Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 18407 stars
+- **Stars / Engagement**: 18473 stars
 
 ---
 
@@ -1433,13 +1433,14 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5168** (2026-12-06): **TheirToThere false positive**
-  *Symptoms*: ## What got flagged? This would violate <ins>their</ins> right as rational creatures to ...  ## Why is this incorrect? It's a possessive pronoun that means "belonging to them," and here it shows that the right belongs to the people the phrase is talking about.  The tool recognizes it as a "TheirToThere" rule, but "violate there right" and "violate there's right" wouldn't make any sense.  Posting it here because the builtin extension report failed to submit  ## Example of correct usage  their essays: the essays belong to the students there's a problem: there is a problem there wasn't: shows that something exists (or doesn't)
+- **Issue #5251** (2026-12-17): **The `WrongNegative` rule is getting triggered by "deprecations", which should be silently accepted.**
+  *Symptoms*: <img width="565" height="291" alt="image" src="https://github.com/user-attachments/assets/69b58643-cd7d-4f87-82d3-304d764f51c8" />  I suspect it may simply be "deprecation" marked as `/m` (mass noun only) rather than as `/w` (mass _and_ count noun) in the dictionary?
 
-- **Issue #5151** (2026-12-06): **Possible wrong irregulat form suggestion**
-  *Symptoms*: ## What got flagged? Peridot takes notes through slitted eyes, Ruby’s fists bop the counter in repetition as Diamond tracks her pen across a tablet with the precision of a woman calculating whether murder charges are worth the satisfaction, and Sapphire’s head droops.  <img width="2605" height="308" alt="image" src="https://github.com/user-attachments/assets/d734760e-cdff-40b5-9871-d3c34dbe84ff" />  ## Why is this incorrect? Says slitted should be slit. I'm unsure, let me know.  ## Example of correct usage Unsure.
+- **Issue #5236** (2026-12-17): **False Positive: "Timeframe" incorrectly flagged as "time frame"**
+  *Symptoms*: ## What got flagged?  "Timeframe" was flagged with a suggestion to replace it with "time frame."  ## Why is this incorrect?  While "time frame" is the more conventional spelling, "timeframe" is also an accepted variant, as recognized by the Cambridge Business English Dictionary:  https://dictionary.cambridge.org/dictionary/english/time-frame  Harper should either accept both spellings or categorize the recommendation as a stylistic preference rather than an error.  ## Example of correct usage  They shouldn't be able to decrypt the data within any practical timeframe.
   **Post-Mortem & Fix Analysis**:
-  > Confirmed. Another good find. Thank you!
+  > Cause: `harper-core/dictionary.dict` has `time frame/NgS` but no entry for `timeframe`, so the closed spelling is treated as an unknown word and gets split into the open compound. I'd add `timeframe/NgS` next to it so both spellings are accepted, with the same plural and possessive flags. Before that, I'll confirm whether `SplitWords` (`split_words.rs`) or the spell checker produces the suggestion, and put an `assert_no_lints` test with the sentence from this report in that linter's test module. I'm glad to send this if you agree that `timeframe` should be accepted instead of flagged as a style preference.
+  > > Cause: `harper-core/dictionary.dict` has `time frame/NgS` but no entry for `timeframe`, so the closed spelling is treated as an unknown word and gets split into the open compound. I'd add `timeframe/NgS` next to it so both spellings are accepted, with the same plural and possessive flags. Before that, I'll confirm whether `SplitWords` (`split_words.rs`) or the spell checker produces the suggestion, and put an `assert_no_lints` test with the sentence from this report in that linter's test module. I'm glad to send this if you agree that `timeframe` should be accepted instead of flagged as a style preference.  This will probably be fixed just by adding both `timeframe/NgS` and `time-frame/NgS` to the dictionary. (I've confirmed that at least one trusted dictionary lists each of the three variants.)  I don't think we have that many `Style` rules yet compared to many others, plus I'm sure that some, even my own, are currently `WordChoice` but would be better as `Style` rules. Especially o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1456,221 +1457,313 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f21e5af3` (2026-12-14)
-**Commit Message**: fix(cli): keep parallel lint reports from interleaving (#5031)
+### Incident Patch 1: `5d024a8b` (2026-12-17)
+**Commit Message**: fix(core): don't flag text a Weir rule's replacement leaves unchanged (#5270)
 
-Hold the stdout lock while printing each input's report so reports of files linted in parallel no longer mix together.
+* fix(core): don't flag text a Weir rule's replacement leaves unchanged
 
-Fixes #4513
+Word matching in Weir ignores case, so a rule whose replacement differs
+from its expression only in capitalization (for example `(west egg)`
+becoming `West Egg` with the `Exact` strategy) also matched the corrected
+text. The already-correct text was flagged, and every `test` line on such
+a rule failed because the corrected sentence never came back clean.
 
-**File**: `harper-cli/src/lint_reporter.rs` (modified, +5/-0)
+Skip a match when one of the rule's replacements is identical to the
+matched text.
+
+* docs: drop the Weir note about unchanged replacements
+
+The behavior is a bug fix people already expect, not a feature that
+needs explaining.
+
+**File**: `harper-core/src/weir/mod.rs` (modified, +151/-1)
 ```diff
-@@ -32,6 +32,11 @@ pub fn single_input_report(
-         return;
+@@ -183,7 +183,7 @@ impl WeirLinter {
+         let span = matched_tokens.span()?;
+         let orig = span.get_content(source);
+ 
+-        let suggestions = match self.strategy {
++        let suggestions: Vec<Suggestion> = match self.strategy {
+             ReplacementStrategy::MatchCase => self
+                 .replacements
+                 .iter()
+@@ -196,6 +196,14 @@ impl WeirLinter {
+                 .collect(),
+         };
+ 
++        // A replacement identical to the matched text means the text is already correct.
++        if suggestions
++            .iter()
++            .any(|s| matches!(s, Suggestion::ReplaceWith(chars) if chars == orig))
++        {
++            return None;
++        }
++
+         Some(Lint {
+             span,
+             lint_kind: self.lint_kind,
+@@ -407,6 +415,8 @@ fn resolve_exprs(ast: &Ast) -> Result<HashMap<String, Lrc<Box<dyn Expr>>>, Error
+ pub mod tests {
+     use quickcheck_macros::quickcheck;
+ 
++    use crate::Document;
++    use crate::linting::{Linter, Suggestion};
+     use crate::weir::Error;
+ 
+     use super::{TestResult, WeirLinter};
+@@ -763,6 +773,146 @@ pub mod tests {
+         assert_eq!(6, linter.count_tests());
      }
  
-+    // Inputs may be linted in parallel, so hold the stdout lock while this input's report is
-+    // printed to keep it from interleaving with reports from other threads.
-+    // The lock is reentrant, so the `println!`s below can still take it.
-+    let _stdout_lock = std::io::stdout().lock();
++    fn lint_suggestions(linter: &mut WeirLinter, text: &str) -> Vec<Vec<String>> {
++        let document = Document::new_markdown_default_curated(text);
 +
-     let FullInputInfo { input, doc, source } = input_info;
-     let (lint_count_before, lint_count_after) = lint_count;
- 
-```
-
-**File**: `harper-cli/tests/output_format.rs` (modified, +51/-0)
-```diff
-@@ -166,3 +166,54 @@ fn default_format_unchanged() {
-         "default format should include lint count summary"
-     );
- }
-+
-+/// Regression test for #4513: files in a directory are linted in parallel,
-+/// but each file's report must still be printed in one piece.
-+#[test]
-+fn directory_reports_do_not_interleave() {
-+    let dir = tempfile::tempdir().unwrap();
-+    let file_count = 32;
-+    for i in 0..file_count {
-+        let mut f = std::fs::File::create(dir.path().join(format!("f{i}.md"))).unwrap();
-+        write!(f, "{BAD_INPUT}").unwrap();
-+    }
-+
-+    let output = harper_cli()
-+        .args([
-+            "--no-color",
-+            "lint",
-+            "--format",
-+            "default",
-+            dir.path().to_str().unwrap(),
-+        ])
-+        .output()
-+        .unwrap();
-+
-+    let stdout = String::from_utf8_lossy(&output.stdout);
-+
-+    // Each report starts with a "<path>: N lints" line and ends with a "rules:" line
-+    // followed by the rule counts. No other report may start in between.
-+    let mut lines = stdout.lines();
-+    let mut reports = 0;
-+    while let Some(line) = lines.next() {
-+        if !line.ends_with(" lints") {
-+            continue;
-+        }
-+        reports += 1;
-+        loop {
-+            let line = lines
-+                .next()
-+                .unwrap_or_else(|| panic!("report cut short:\n{stdout}"));
-+            assert!(
-+                !line.ends_with(" lints"),
-+                "a report started inside another one:\n{stdout}"
-+            );
-+            if line == "rules:" {
-+                lines.next();
-+                break;
-+            }
-+        }
-+    }
-+
-+    assert_eq!(reports, file_count, "missing reports:\n{stdout}");
-+}
-```
-
----
-
-### Incident Patch 2: `7829ab52` (2026-12-14)
-**Commit Message**: fix(core): check the word before "to" for -d forms in InflectedVerbAfterTo (#5101)
-
-The -ed branch only lints when the word before "to" is an adjective or a
-verb, but the -d branch linted unconditionally, so participles used as
-adjectives after a prepositional "to" ("connections to organized crime")
-were flagged.
-
-Fixes #5055
-
-**File**: `harper-core/src/linting/inflected_verb_after_to.rs` (modified, +30/-2)
-```diff
-@@ -99,9 +99,10 @@ impl<T: Dictionary> Linter for InflectedVerbAfterTo<T> {
-                 if ed && ed_specific_heuristics() == ExpectsInfinitive {
-                     lint_from_stem(&chars[..chars.len() - 2]);
-                 };
-+                // "-d" past forms ("organized", "expired") are just as often participles
-+                // used as adjectives, so they need the same check as "-ed" ones.
-                 let d = check_stem(&chars[..chars.len() - 1]);
--                // Add -d specific heuristics when needed
--                if d {
-+                if d && ed_specific_heuristics() == ExpectsInfinitive {
-                     lint_from_stem(&chars[..chars.len() - 1]);
-                 };
-             }
-@@ -301,4 +302,31 @@ mod tests {
-             0,
-         );
-     }
-+
-+    #[test]
-+    fn issue_5055_dont_flag_to_organized_crime() {
-+        assert_lint_count(
-+            "Al Capone had connections to organized crime.",
-+            InflectedVerbAfterTo::new(FstDictionary::curated()),
-+            0,
-+        );
-+    }
-+
-+    #[test]
-+    fn dont_flag_d_participle_after_noun() {
-+        assert_lint_count(
-+            "The company has a commitment to localized content.",
-+            InflectedVerbAfterTo::new(FstDictionary::curated()),
-+            0,
-+        );
-+    }
-+
-+    #[test]
-+    fn corrects_d_ending_after_verb() {
-+        assert_suggestion_result(
-+            "I had to organized the files.",
-+            InflectedVerbAfterTo::new(FstDictionary::curated()),
-+            "I had to organize the files.",
-+        );
-+    }
- }
-```
-
----
-
-### Incident Patch 3: `64ebbaf1` (2026-12-14)
-**Commit Message**: fix(core): don't suggest Oxford comma for compound subject after an imperative (#5100)
-
-In "Make no mistake, he and I are done." OxfordComma read "mistake, he and
-I" as a three-item list and asked for a comma before "and". Skip the match
-when the sentence opens with an imperative verb, the matched span has a
-single comma, a subject pronoun follows that comma, and a verb follows the
-span.
-
-Fixes #5091
-
-Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
-
-**File**: `harper-core/src/linting/oxford_commas/oxford_comma.rs` (modified, +28/-4)
-```diff
-@@ -73,10 +73,25 @@ impl Linter for OxfordComma {
-             let sentence = &sentence[skip..];
- 
-             for match_span in self.expr.iter_matches(sentence, document.get_source()) {
--                let lint = self.match_to_lint(
--                    &sentence[match_span.start..match_span.end],
--                    document.get_source(),
--                );
-+                let matched = &sentence[match_span.start..match_span.end];
-+                let mut prefix = sentence[..match_span.start]
++        linter
++            .lint(&document)
++            .into_iter()
++            .map(|lint| {
++                lint.suggestions
 +                    .iter()
-+                    .filter(|t| !t.kind.is_whitespace());
-+                // An imperative's object can look like the first item of a compound subject.
-+                if prefix.next().is_some_and(|t| t.kind.is_verb_lemma())
-+                    && prefix.all(|t| t.kind.is_determiner())
-+                    && matched.iter_commas().count() == 1
-+                    && matched
-+                        .iter()
-+                        .skip_while(|t| !t.kind.is_comma())
-+                        .any(|t| t.kind.is_subject_pronoun() && !t.kind.is_object_pronoun())
-+                    && sentence[match_span.end..]
-+                        .first_non_whitespace()
-+                        .is_some_and(|t| t.kind.is_verb())
-+                {
-+                    continue;
-+                }
-+                let lint = self.match_to_lint(matched, document.get_source());
-                 lints.extend(lint);
-             }
-         }
-@@ -95,6 +110,15 @@ mod tests {
- 
-     use super::OxfordComma;
- 
-+    #[test]
-+    fn allows_compound_subject_after_imperative() {
-+        assert_lint_count(
-+            "Make no mistake, he and I are done.",
-+            OxfordComma::default(),
-+            0,
-+        );
++                    .map(|suggestion| match suggestion {
++                        Suggestion::ReplaceWith(chars) => chars.iter().collect(),
++                        other => panic!("unexpected suggestion: {other:?}"),
++                    })
++                    .collect()
++            })
++            .collect()
 +    }
 +
-     #[test]
-     fn fruits() {
-         assert_lint_count(
++    #[test]
++    fn exact_case_only_rule_allows_correct_case() {
++        let source = r#"
++            expr main (west egg)
++            let message "Capitalize the place name."
++            let description "`West Egg` is a proper noun."
++            let kind "Capitalization"
++            let becomes "West Egg"
++            let strategy "Exact"
++
++            test "I drove to west egg today." "I drove to West Egg today."
++            test "I drove to WEST EGG today." "I drove to West Egg today."
++            test "West egg is across the bay." "West Egg is across the bay."
++            test "From west egg to West Egg and back to west Egg." "From West Egg to West Egg and back to West Egg."
++
++            allows "I drove to West Egg today."
++            allows "West Egg is across the bay."
++            "#;
++
++        let mut linter = WeirLinter::new(source).unwrap();
++
++        assert_passes_all(&mut linter);
++        assert_eq!(6, linter.count_tests());
++
++        assert_eq!(
++            lint_suggestions(&mut linter, "I drove to west egg today."),
++            vec![vec!["West Egg".to_string()]]
++        );
++        assert!(lint_suggestions(&mut linter, "I drove to West Egg today.").is_empty());
++    }
++
++    #[test]
++    fn exact_case_only_single_word_rule() {
++        let source = r#"
++            expr main ok
++            let message "Write `OK` in capitals."
++            let description "Normalizes the capitalization of `OK`."
++            let kind "Capitalization"
++            let becomes "OK"
++            let strategy "Exact"
++
++            test "That sounds ok to me." "That sounds OK to me."
++            test "Ok, let's go." "OK, let's go."
++
++            allows "That sounds OK to me."
++            allows "OK, let's go."
++            "#;
++
++        let mut linter = WeirLinter::new(source).unwrap();
++
++        assert_passes_all(&mut linter);
++        assert_eq!(4, linter.count_tests());
++    }
++
++    #[test]
++    fn match_case_rule_skips_unchanged_text() {
++        let source = r#"
++            expr main [(per se), (per say)]
++            let message "Use the Latin spelling."
++            let description "Corrects `per say` to `per se`."
++            let kind "Spelling"
++            let becomes "per se"
++
++            test "It isn't wrong, per say." "It isn't wrong, per se."
++            test "Per say, it works." "Per se, it works."
++
++            allows "It isn't wrong, per se."
++            allows "Per se, it works."
++            "#;
++
++        let mut linter = WeirLinter::new(source).unwrap();
++
++        assert_passes_all(&mut linter);
++        assert_eq!(4, linter.count_tests());
++    }
++
++    #[test]
++    fn text_matching_one_of_several_replacements_is_allowed() {
++        let source = r#"
++            expr main [(west egg), (east egg)]
++            let message "Capitalize the place name."
++            let description "The Eggs are proper nouns."
++            let kind "Capitalization"
++            let becomes ["West Egg", "East Egg"]
++            let strategy "Exact"
++
++            test "We sailed past west egg." "We sailed past West Egg."
++            test "We sailed past west egg." "We sailed past East E
+```
+
+---
+
+### Incident Patch 2: `2ec5eb5f` (2026-12-17)
+**Commit Message**: fix(chrome-plugin): keep background alive past the lint cache TTL (#5169)
+
+* fix(chrome-plugin): keep background alive past the lint cache TTL
+
+The content script pings the background every 400 ms through
+ProtocolClient.lint('', ...), but since #3917 raised the lintCache TTL
+to 60 s those calls are served from the cache, so the background sees
+one ping per minute. Firefox suspends an idle event page after 30 s,
+so without other traffic the background is torn down and reloads WASM
+and dictionaries every 60 s while a page is open. On master the
+periodic getDelay request hides this.
+
+Send the keepalive directly with chrome.runtime.sendMessage, bypassing
+the cache. handleLint already returns early for empty text.
+
+Fixes #4845.
+
+* fix(chrome-plugin): keep-alive ping from the top frame every 20 s
+
+Pinging the background on every 400 ms tick from every frame costs CPU on
+pages with many iframes (40 idle frames: ~100 messages/s, 20 % CPU in
+Firefox). Firefox suspends an idle event page after 30 s, so one ping per
+tab every 20 s is enough.
+
+**File**: `packages/chrome-plugin/src/ProtocolClient.ts` (modified, +14/-0)
+```diff
+@@ -44,6 +44,20 @@ export default class ProtocolClient {
+ 		return p;
+ 	}
+ 
++	/**
++	 * Wake the background so the browser does not suspend it while a page is open.
++	 * Deliberately bypasses `lintCache`: a cached ping would reach the background
++	 * only once per cache TTL, which is longer than the browser's idle timeout.
++	 */
++	public static async keepAlive(): Promise<void> {
++		await chrome.runtime.sendMessage({
++			kind: 'lint',
++			text: '',
++			domain: 'example.com',
++			options: {},
++		});
++	}
++
+ 	public static async getLintConfig(): Promise<LintConfig> {
+ 		return (await chrome.runtime.sendMessage({ kind: 'getConfig' })).config;
+ 	}
+```
+
+**File**: `packages/chrome-plugin/src/contentScript/index.ts` (modified, +10/-1)
+```diff
+@@ -53,8 +53,17 @@ function padWithContext(source: string, start: number, end: number, contextLengt
+ 	return source.slice(contextStart, contextEnd);
+ }
+ 
++// Firefox suspends an idle event page after 30 seconds. One ping every 20 seconds from the top
++// frame of each tab keeps it alive; pinging from every frame on every tick costs real CPU on pages
++// with many iframes.
++const KEEP_ALIVE_INTERVAL_MS = 20_000;
++let lastKeepAlive = 0;
++
+ const keepAliveCallback = () => {
+-	ProtocolClient.lint('', 'example.com', {});
++	if (window === window.top && Date.now() - lastKeepAlive >= KEEP_ALIVE_INTERVAL_MS) {
++		lastKeepAlive = Date.now();
++		ProtocolClient.keepAlive().catch(() => {});
++	}
+ 	void syncGoogleDocsBridge();
+ 
+ 	setTimeout(keepAliveCallback, 400);
+```
+
+---
+
+### Incident Patch 3: `3e351623` (2026-12-17)
+**Commit Message**: feat: death kneel/nail/nell/null→death knell (#5265)
+
+**File**: `harper-core/default_config.json` (modified, +7/-0)
+```diff
+@@ -5010,6 +5010,13 @@
+ 								"label": "Damp Squib"
+ 							}
+ 						},
++						{
++							"Bool": {
++								"name": "DeathKnell",
++								"state": true,
++								"label": "Death Knell"
++							}
++						},
+ 						{
+ 							"Bool": {
+ 								"name": "DenyOffer",
+```
+
+**File**: `harper-core/src/linting/weir_rules/DeathKnell/DeathKneel.weir` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++expr main <(death kneel), kneel>
++
++let message "Did you mean `death knell`?"
++let description "Corrects `death kneel` to `death knell`."
++let kind "Typo"
++let becomes "knell"
++
++test "Bing dropping DDG in 2020 or 2021 would be a death kneel for them for US search results." "Bing dropping DDG in 2020 or 2021 would be a death knell for them for US search results."
++test "That probably would be the death kneel of civilization." "That probably would be the death knell of civilization."
++test "In early stage startups this is a death kneel." "In early stage startups this is a death knell."
++test "This also gives MS a nice off-ramp to drop the death kneel on the OEMs." "This also gives MS a nice off-ramp to drop the death knell on the OEMs."
++test "I disagree that the Auspicious Affair was the death kneel of the Janissaries." "I disagree that the Auspicious Affair was the death knell of the Janissaries."
++test "Using GPL code in your code is the death kneel, because RMS doesn't want your money he wants to ruin your software business." "Using GPL code in your code is the death knell, because RMS doesn't want your money he wants to ruin your software business."
+```
+
+**File**: `harper-core/src/linting/weir_rules/DeathKnell/DeathNailNellNull.weir` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++expr main <(death [nail, nell, null]), [nail, nell, null]>
++
++let message "The idiom is `death knell`."
++let description "Corrects various eggcorns and malapropisms of `death knell`."
++let kind "Usage"
++let becomes "knell"
++
++test "Judging by the frequency of releases of GIMP, not allowing AI to assist it's GIMPs death null" "Judging by the frequency of releases of GIMP, not allowing AI to assist it's GIMPs death knell"
++test "The reality is that if the Administration allow this strike to happen, it's the death null for the semester." "The reality is that if the Administration allow this strike to happen, it's the death knell for the semester."
++test "The way they didn't release it other than Prime Italia was a death null for the show." "The way they didn't release it other than Prime Italia was a death knell for the show."
++test "I don't think the short episode time is a death null just yet." "I don't think the short episode time is a death knell just yet."
++test "Long wires are a death nail for SPI." "Long wires are a death knell for SPI."
++test "Javascript being codified with the hackneyed ecmascript standard, was the death nell for efficiency in web apps for the last few decades." "Javascript being codified with the hackneyed ecmascript standard, was the death knell for efficiency in web apps for the last few decades."
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5244** (2026-12-16): chore(deps): bump open from 5.4.4 to 5.4.5 (@dependabot[bot])
-- **PR #5243** (2026-12-16): chore(deps): bump pulldown-cmark from 0.13.4 to 0.13.6 (@dependabot[bot])
-- **PR #5239** (2026-12-15): feat: pandoras box → pandora's box (@hippietrail)
-- **PR #5238** (2026-12-15): feat: cats out of the bag → cat's out of the bag (@hippietrail)
-- **PR #5217** (closed): fix(core): don't flag a year after a quantifier in QuantifierNumeralConflict (@O1sumitkumar)
-- **PR #5214** (2026-12-10): feat: take on a life on its/their own → of its/their own (@hippietrail)
+- **PR #5270** (2026-12-17): fix(core): don't flag text a Weir rule's replacement leaves unchanged (@JasonTheAdams)
+- **PR #5265** (2026-12-17): feat: death kneel/nail/nell/null→death knell (@hippietrail)
+- **PR #5264** (2026-12-17): fix: `just grep-config-settings` broke on `OneOfMany` entries (@hippietrail)
+- **PR #5263** (2026-12-17): chore: add "time-frame" and "timeframe" to dictionary (@hippietrail)
+- **PR #5258** (2026-12-17): fix(core): accept the plural "deprecations" (@atorcam102)
+- **PR #5257** (closed): ci: verify desktop jobs skip a VS Code workflow change (do not merge) (@iangmaia)
 
 ---
 
@@ -1690,35 +1783,65 @@ Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): keep parallel lint reports from interleaving
+## X. core): don't flag text a Weir rule's replacement leaves unchanged
 
 **RULE**:
-When implementing operations in `harper-cli/src/lint_reporter.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-core/src/weir/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f21e5af3`: cli): keep parallel lint reports from interleaving. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d024a8b`: core): don't flag text a Weir rule's replacement leaves unchanged. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-cli/src/lint_reporter.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/src/weir/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    // Inputs may be linted in parallel, so hold the stdout lock while this input's report is
-    // printed to keep it from interleaving with reports from other threads.
-    // The lock is reentrant, so the `println!`s below can still take it.
-    let _stdout_lock = std::io::stdout().lock();
+        let suggestions: Vec<Suggestion> = match self.strategy {
+        // A replacement identical to the matched text means the text is already correct.
+        if suggestions
+            .iter()
+            .any(|s| matches!(s, Suggestion::ReplaceWith(chars) if chars == orig))
+        {
+            return None;
+        }
 
+    use crate::Document;
+    use crate::linting::{Linter, Suggestion};
+    fn lint_suggestions(linter: &mut WeirLinter, text: &str) -> Vec<Vec<String>> {
+        let document = Document::new_markdown_default_curated(text);
+
+        linter
+            .lint(&document)
+            .into_iter()
+            .map(|lint| {
+                lint.suggestions
+                    .iter()
+                    .map(|suggestion| match suggestion {
+                        Suggestion::ReplaceWith(chars) => chars.iter().collect(),
+                        other => panic!("unexpected suggestion: {other:?}"),
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
+    #[test]
+    fn exact_case_only_rule_allows_correct_case() {
+        let source = r#"
+            expr main (west egg)
+            let message "Capitalize the place name."
+   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let suggestions = match self.strategy {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f21e5af3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d024a8b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

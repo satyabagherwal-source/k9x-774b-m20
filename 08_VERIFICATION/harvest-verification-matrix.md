@@ -19880,3 +19880,5 @@
 | `CYCLE-20261217-ZH6F` | `2026-12-17T23:30:13.047Z` | `nvidia/Nemotron-Labs-Image-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-labs-image-30b-a3b-learnings.md` | Yes (`68d7e36d...`) |
 | `CYCLE-20261217-ZJLY` | `2026-12-17T23:30:16.198Z` | `iii-hq/iii` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14693` | Yes (`4b7b7a44...`) |
 | `CYCLE-20261217-ZU78` | `2026-12-17T23:30:29.924Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14694` | Yes (`c8fd48f3...`) |
+| `CYCLE-20261217-HJBK` | `2026-12-17T23:44:15.632Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`e11e7ec2...`) |
+| `CYCLE-20261217-HKTZ` | `2026-12-17T23:44:17.591Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14695` | Yes (`63c4b44e...`) |

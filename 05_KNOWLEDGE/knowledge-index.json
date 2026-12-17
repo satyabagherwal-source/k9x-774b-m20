@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T23:30:41.033Z",
+  "last_updated": "2026-12-17T23:44:31.299Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37526,
+  "total_items": 37529,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aeb4b21124e3376679560b1b500f7fd16177ef9b9793ad8681cd9321571ac58c",
+      "content_hash": "3d8d3c1d29f210425e73e5a323f7fcfc5bfc012cec4f2dc6ca692c48f3bbb88d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T22:03:08.988Z"
+      "persisted_at": "2026-12-17T23:44:31.299Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -250245,8 +250245,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "faec6108",
-      "content_hash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
+      "source_version": "5d024a8b",
+      "content_hash": "63c4b44e0a6893741df0d3a6c281431399080ce2867c6ff981f79e361f4532d3",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -250354,6 +250354,11 @@
           "number": 14331,
           "title": "keep parallel lint reports from interleaving",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14695,
+          "title": "don't flag text a Weir rule's replacement leaves unchanged",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250361,7 +250366,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T07:02:00.099Z",
+      "verified_at": "2026-12-17T23:44:17.218Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250403,10 +250408,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-automattic-harper-quality-verification-intelligence-automattic-harper-core-invar.md",
       "title": "Quality & Verification Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "faec6108",
-      "content_hash": "c80e73bbb1d2cb741d1917d9f30738558a0d06481cfc75dbf5d7f34e2291c8e3",
+      "source_version": "5d024a8b",
+      "content_hash": "7c58f6d180dd5556226cbb6e74c63202360ddb11a3020dd9255ca7ac693071de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:02:01.346Z"
+      "persisted_at": "2026-12-17T23:44:18.274Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper",
@@ -250415,10 +250420,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "faec6108",
-      "content_hash": "c88d171e015d4fac189ce75efc097d2e8203e9a4194f26b033883883b89c7f10",
+      "source_version": "5d024a8b",
+      "content_hash": "fcbd98989e1692c13db7a7abc5c1a5cc58adbf682142a79c22b66cf9d8ddace9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:02:02.400Z"
+      "persisted_at": "2026-12-17T23:44:18.630Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -250802,9 +250807,9 @@
       "title": "Quality & Verification Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ca1ea3ece634ecdfed7767b5e51b333f278361fbc216017ca78d7e28c7cf851",
+      "content_hash": "0f935f3f7677d81d6c44b3d6ea5fcdad583905062ce91d5720d79765e278b4b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:02:10.953Z"
+      "persisted_at": "2026-12-17T23:44:28.500Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-automattic-harper-learnings",
@@ -250814,9 +250819,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad5ebc781da0b5d8b8c9c2d1c251caa5e9a2fbe8b6b239908affe6fa69efe3b1",
+      "content_hash": "afd62ac3ca86ee100d4b52a4813a4f9de8d76789d7949a67b46975f13612d22e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T07:02:11.270Z"
+      "persisted_at": "2026-12-17T23:44:28.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -368767,7 +368772,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
+      "content_hash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
       "dossier_path": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md",
       "promoted_rules": [],
@@ -368776,7 +368781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T17:40:48.821Z",
+      "verified_at": "2026-12-17T23:44:15.270Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -368793,9 +368798,9 @@
       "title": "Research & Knowledge Intelligence: KRAFTON/Raon-1-mini Core Invariants",
       "repository": "KRAFTON/Raon-1-mini",
       "source_version": "hf-krafton-raon-1-mini",
-      "content_hash": "cb75310b26b7c41daebe2a7e5593c53fcf5feed0aac12c7bdd57f2f93742fd83",
+      "content_hash": "db9b8ab5a598bd2a25cee090956fdd90a2714a5007c44bd09a43ab4a52f8f370",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:40:49.449Z"
+      "persisted_at": "2026-12-17T23:44:15.998Z"
     },
     "rule-10553": {
       "learning_id": "rule-10553",
@@ -368895,9 +368900,9 @@
       "title": "Research & Knowledge Intelligence: hf-krafton-raon-1-mini-learnings Core Invariants",
       "repository": "hf-krafton-raon-1-mini-learnings",
       "source_version": "HEAD",
-      "content_hash": "35e5a8a08d2baeee1d658d5a1ad8662d1631b5a2490104450eea326f1e886a16",
+      "content_hash": "6297adede9cb0a3e6ffd69764d3b05b5f1707f811efd0bdf9e654b51bd051c44",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T17:41:05.543Z"
+      "persisted_at": "2026-12-17T23:44:29.453Z"
     },
     "rule-10556": {
       "learning_id": "rule-10556",
@@ -519410,13 +519415,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VHHS-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HUYD-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3602943cafe6a9887bb8afc0df2a4f4d2370676782a6c78993d9e6e17d68997f",
+      "content_hash": "0db7170b075e2018a4ccb593393bc3aaf2683b5e85b0a5a724d3c3e2e5cd266c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T22:03:07.985Z"
+      "persisted_at": "2026-12-17T23:44:30.710Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -519426,9 +519431,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "afb3624c3139b7036213134712c1477f7c10b5ac20b28012133d9dcbc30e2425",
+      "content_hash": "0c4b27349e6b61e3b4611297a1822127714834ff2b0e714861e641341ad95b62",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T22:03:08.484Z"
+      "persisted_at": "2026-12-17T23:44:31.014Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",
@@ -526068,6 +526073,44 @@
       "content_hash": "5a74c14ee5db518b3a3aa9fbe5c6b951fdabb2983b74173b4f7acd8019bb6346",
       "domain_letter": "G",
       "persisted_at": "2026-12-17T23:30:35.637Z"
+    },
+    "rule-14695": {
+      "learning_id": "rule-14695",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14695,
+      "title": "don't flag text a Weir rule's replacement leaves unchanged",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "5d024a8b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T23:44:17.218Z"
+    },
+    "candidate_directive-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged": {
+      "item_id": "candidate_directive-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HL42-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged.md",
+      "title": "don't flag text a Weir rule's replacement leaves unchanged",
+      "repository": "Automattic/harper",
+      "source_version": "5d024a8b",
+      "content_hash": "33dc5b9f8453df81433616c5264fa5c933464649bcc919cbe3c66809fd129daa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T23:44:17.956Z"
+    },
+    "candidate_directive-core-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged": {
+      "item_id": "candidate_directive-core-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HT0C-core-don-t-flag-text-a-weir-rule-s-replacement-leaves-unchanged.md",
+      "title": "core): don't flag text a Weir rule's replacement leaves unchanged",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "015d30a2cb130d4782d791a863fb6a14f0ca8ca0caab7121634f60490dc99a06",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T23:44:28.190Z"
     }
   },
   "ai-builder-brain": {

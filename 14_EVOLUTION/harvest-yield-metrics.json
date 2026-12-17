@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T23:30:29.940Z",
-  "total_cycles_completed": 18699,
-  "total_learnings_persisted": 18699,
-  "total_rules_promoted": 15901,
+  "last_updated": "2026-12-17T23:44:17.604Z",
+  "total_cycles_completed": 18701,
+  "total_learnings_persisted": 18701,
+  "total_rules_promoted": 15902,
   "history": [
-    {
-      "timestamp": "2026-12-17T06:43:38.021Z",
-      "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
-      "learningId": "learn-huggingface-chatrlabs-qwen-image-2-1-uncensored-omni-quantized",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T06:43:48.086Z",
-      "repository": "meshery/meshery",
-      "learningId": "learn-github-meshery-meshery",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T06:43:50.190Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T23:30:29.940Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:44:15.645Z",
+      "repository": "KRAFTON/Raon-1-mini",
+      "learningId": "learn-huggingface-krafton-raon-1-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T23:44:17.604Z",
+      "repository": "Automattic/harper",
+      "learningId": "learn-github-automattic-harper",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

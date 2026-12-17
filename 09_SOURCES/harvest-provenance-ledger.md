@@ -19913,3 +19913,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nvidia-nemotron-labs-image-30b-a3b` | `https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-17T23:30:13.054Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `3e1e4e9b` | Multi-dimensional audit evidence | 2026-12-17T23:30:16.205Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `63792154` | Multi-dimensional audit evidence | 2026-12-17T23:30:29.932Z |
+| `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-17T23:44:15.638Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `5d024a8b` | Multi-dimensional audit evidence | 2026-12-17T23:44:17.597Z |

@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "faec6108",
+    "sourceVersion": "5d024a8b",
     "license": "Apache-2.0",
-    "contentHash": "089840beabe8ea5224514ed73624584593a37444e5e3e30738599156f6fc3b51",
-    "lastHarvestedAt": "2026-12-16T07:02:00.525Z",
+    "contentHash": "63c4b44e0a6893741df0d3a6c281431399080ce2867c6ff981f79e361f4532d3",
+    "lastHarvestedAt": "2026-12-17T23:44:17.597Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -13485,8 +13485,8 @@
     "sourceUrl": "https://huggingface.co/KRAFTON/Raon-1-mini",
     "sourceVersion": "hf-krafton-raon-1-mini",
     "license": "Open-Source",
-    "contentHash": "10153655cc6dbb9f3d97d3f565ddcfd670ba095f615d793789bc970db7b23468",
-    "lastHarvestedAt": "2026-12-09T17:40:49.157Z",
+    "contentHash": "e11e7ec2164548b3205f3f726b9aabe480923ff508ee07c325520f0310df9cc7",
+    "lastHarvestedAt": "2026-12-17T23:44:15.638Z",
     "learningId": "learn-huggingface-krafton-raon-1-mini"
   },
   "oshai-kotlin-logging": {
