@@ -19696,3 +19696,4 @@
 | `CYCLE-20261217-GEFX` | `2026-12-17T09:15:34.557Z` | `Sandflow/dust-research-v1-9b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | Yes (`4c11c4a3...`) |
 | `CYCLE-20261217-MR5C` | `2026-12-17T09:20:30.960Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14573, Rule 14574` | Yes (`ebdab94a...`) |
 | `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T09:21:15.997Z` | `hf-sandflow-dust-research-v1-9b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-797CAD5D` [Domain D] | Yes (`b18aff4c...`) |
+| `CYCLE-20261217-GMK0` | `2026-12-17T09:43:44.688Z` | `IFM/PAN2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14575, Rule 14576` | Yes (`7d0fc979...`) |

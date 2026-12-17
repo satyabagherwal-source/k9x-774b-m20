@@ -19729,3 +19729,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sandflow-dust-research-v1-9b` | `https://huggingface.co/Sandflow/dust-research-v1-9b` | `hf-sandflo` | Multi-dimensional audit evidence | 2026-12-17T09:15:34.563Z |
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `ff83827f` | Multi-dimensional audit evidence | 2026-12-17T09:20:30.966Z |
 | `learn-dom-d-797cad5d` | `project://hf-sandflow-dust-research-v1-9b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sandflow-dust-research-v1-9b-learnings.md` | 2026-12-17T09:21:15.997Z |
+| `learn-huggingface-ifm-pan2` | `https://huggingface.co/IFM/PAN2` | `hf-ifm-pan` | Multi-dimensional audit evidence | 2026-12-17T09:43:44.695Z |

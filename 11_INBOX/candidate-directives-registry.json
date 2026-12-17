@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T09:21:19.459Z",
+  "last_updated": "2026-12-17T09:43:53.360Z",
   "directives": [
     {
       "id": "CD-001",
@@ -156835,11 +156835,11 @@
       "staged_date": "2026-12-16"
     },
     {
-      "id": "CD-NROB",
+      "id": "CD-GT8V",
       "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-NROB-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GT8V-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -158830,11 +158830,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-E3TK",
+      "id": "CD-GRZ3",
       "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E3TK-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GRZ3-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-17",
@@ -159782,6 +159782,46 @@
       "source_repo": "gravitl-netmaker",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E4DBFA-flushed-masquerade-nat-rules-in-dynamic-.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-GQA3",
+      "directive_title": "Causal Latent Temporal Padding Invariant",
+      "source_repo": "hf-ifm-pan2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GQA3-causal-latent-temporal-padding-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-GQA4",
+      "directive_title": "Monotonic Action Schedule Verification Invariant",
+      "source_repo": "hf-ifm-pan2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GQA4-monotonic-action-schedule-verification-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-17",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-552DC7",
+      "directive_title": "variables): keep overflowing variant columns reachable in the variables panel",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-552DC7-variables-keep-overflowing-variant-colum.md",
+      "staged_date": "2026-12-17"
+    },
+    {
+      "id": "CD-REV-CBE077",
+      "directive_title": "email_mirror: Fix the text of attached emails being dropped.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CBE077-email-mirror-fix-the-text-of-attached-em.md",
       "staged_date": "2026-12-17"
     }
   ]

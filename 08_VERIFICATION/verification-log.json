@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-M4LS",
-    "timestamp": "2026-12-15T15:20:36.304Z",
-    "repository": "huihui-ai/Huihui-Qwen4-35B-A3B-abliterated-GGUF",
-    "learningId": "learn-huggingface-huihui-ai-huihui-qwen4-35b-a3b-abliterated-gguf",
-    "contentHash": "91ae6a14f1acd522ed6ed33ed93fe8e1656e14eef099fd1d5c67eebf1b023627",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-MECU",
     "timestamp": "2026-12-15T15:20:48.942Z",
     "repository": "siderolabs/talos",
@@ -7490,6 +7475,21 @@
     "repository": "gravitl/netmaker",
     "learningId": "learn-github-gravitl-netmaker",
     "contentHash": "ebdab94afe5508f5f3b81c03da8cedcf5cfaf45f2d7a9f9ec395be13bf4aa4e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 2,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-GMK0",
+    "timestamp": "2026-12-17T09:43:44.688Z",
+    "repository": "IFM/PAN2",
+    "learningId": "learn-huggingface-ifm-pan2",
+    "contentHash": "7d0fc9793e72a335c202034683678136756af0af57a312e588462ebd9b91f4cb",
     "status": "VERIFIED",
     "promotedRulesCount": 2,
     "barriers": {

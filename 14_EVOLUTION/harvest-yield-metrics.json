@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T09:20:30.974Z",
-  "total_cycles_completed": 18524,
-  "total_learnings_persisted": 18524,
-  "total_rules_promoted": 15771,
+  "last_updated": "2026-12-17T09:43:44.702Z",
+  "total_cycles_completed": 18525,
+  "total_learnings_persisted": 18525,
+  "total_rules_promoted": 15773,
   "history": [
-    {
-      "timestamp": "2026-12-16T17:10:26.345Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T17:30:40.148Z",
       "repository": "mistralai/Mistral-Large-4-1T-A52B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-17T09:20:30.974Z",
       "repository": "gravitl/netmaker",
       "learningId": "learn-github-gravitl-netmaker",
+      "promotedRulesCount": 2,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T09:43:44.702Z",
+      "repository": "IFM/PAN2",
+      "learningId": "learn-huggingface-ifm-pan2",
       "promotedRulesCount": 2,
       "status": "PROMOTED"
     }

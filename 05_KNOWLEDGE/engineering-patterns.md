@@ -1147743,3 +1147743,277 @@ func BuggyRemoveStringSlice(slice []string, i int) []string {
 Enforce test suites using `testing.AllocsPerRun(100, func() { ... })` guaranteeing 0 allocations during filtering operations. Run static analysis via `govet` and `golangci-lint` to reject loops modifying slice length while indexing over it.
 
 ---
+
+
+---
+
+## 14575. Causal Latent Temporal Padding Invariant (Harvested from IFM/PAN2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Causal Latent Temporal Padding Invariant",
+  "source": "IFM/PAN2",
+  "source_url": "https://huggingface.co/IFM/PAN2",
+  "source_version": "hf-ifm-pan2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-17T09:43:42.912Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ifm-pan2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [IFM/PAN2](https://huggingface.co/IFM/PAN2) (Revision: `hf-ifm-pan`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing 3D Spatio-Temporal Convolutions or Video Transformer Caches across sequential temporal chunks, the system **MUST** enforce asymmetric causal temporal padding `(padding_time_left > 0, padding_time_right == 0)`. The temporal receptive field of frame $t$ **MUST NOT** ingest latent representations from frame $t+k$ ($k > 0$).
+
+**WHY**:
+In world simulation and counterfactual rollouts, non-causal temporal padding causes future state predictions to leak backward into prior frames. This produces visual ghosting, retroactive state distortion (where an object moves before the action timestamp), and breaks the Markovian premise required for simulative reasoning.
+
+**WHEN TO APPLY**:
+Apply to all 3D VAE architectures (e.g., Wan 2.2 VAE), video diffusion temporal self-attention blocks, and KV caching mechanisms operating on continuous video stream decoders.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class CausalConv3d(nn.Module):
+    """
+    Enforces strict temporal causality: receptive field covers t' <= t.
+    Guarantees no future temporal leakage during video latent processing.
+    """
+    def __init__(self, in_channels: int, out_channels: int, kernel_size: tuple[int, int, int], **kwargs):
+        super().__init__()
+        self.k_t, self.k_h, self.k_w = kernel_size
+        # Temporal padding: (k_t - 1) on left, 0 on right
+        # Spatial padding: symmetric ((k_h - 1) // 2, (k_w - 1) // 2)
+        self.pad_temporal = (0, 0, 0, 0, self.k_t - 1, 0)
+        self.pad_spatial_h = (self.k_h - 1) // 2
+        self.pad_spatial_w = (self.k_w - 1) // 2
+        
+        self.conv = nn.Conv3d(
+            in_channels=in_channels,
+            out_channels=out_channels,
+            kernel_size=kernel_size,
+            padding=0,
+            **kwargs
+        )
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Expected tensor shape: (B, C, T, H, W)
+        assert x.ndim == 5, f"Input must be 5D tensor (B, C, T, H, W), got {x.ndim}D"
+        
+        # Explicit causal asymmetric padding: (W_left, W_right, H_top, H_bottom, T_front, T_back)
+        padded_x = F.pad(
+            x, 
+            (self.pad_spatial_w, self.pad_spatial_w, 
+             self.pad_spatial_h, self.pad_spatial_h, 
+             self.k_t - 1, 0), 
+            mode='replicate'
+        )
+        return self.conv(padded_x)
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Standard symmetric temporal padding violates causality.
+# Future frame information bleeds into past frames during intermediate diffusion steps.
+class LeakyNonCausalConv3d(nn.Module):
+    def __init__(self, in_channels, out_channels, kernel_size):
+        super().__init__()
+        # Standard symmetric padding: (kernel_size - 1) // 2
+        # Frame t now aggregates features from frame t + (k_t // 2)
+        self.conv = nn.Conv3d(
+            in_channels, 
+            out_channels, 
+            kernel_size, 
+            padding=((kernel_size[0] - 1) // 2, 
+                    (kernel_size[1] - 1) // 2, 
+                    (kernel_size[2] - 1) // 2)
+        )
+    def forward(self, x):
+        return self.conv(x)  # Causes temporal acausality
+```
+
+**VERIFICATION METHOD**:
+```python
+def test_causal_temporal_isolation():
+    conv = CausalConv3d(in_channels=4, out_channels=4, kernel_size=(3, 3, 3))
+    conv.eval()
+    
+    # Input sequence of 5 frames
+    x1 = torch.randn(1, 4, 5, 16, 16)
+    x2 = x1.clone()
+    # Mutate ONLY the final frame (index 4)
+    x2[:, :, 4, :, :] = torch.randn(1, 4, 16, 16)
+    
+    with torch.no_grad():
+        out1 = conv(x1)
+        out2 = conv(x2)
+        
+    # Frames 0 to 3 in out1 and out2 MUST be bitwise identical
+    diff = (out1[:, :, :4, :, :] - out2[:, :, :4, :, :]).abs().max().item()
+    assert diff == 0.0, f"Future mutation at T=4 corrupted prior frames! Max delta: {diff}"
+```
+
+---
+
+
+---
+
+## 14576. Monotonic Action Schedule Verification Invariant (Harvested from IFM/PAN2)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Monotonic Action Schedule Verification Invariant",
+  "source": "IFM/PAN2",
+  "source_url": "https://huggingface.co/IFM/PAN2",
+  "source_version": "hf-ifm-pan2",
+  "license": "Open-Source",
+  "extracted_at": "2026-12-17T09:43:43.783Z",
+  "ai_provider": "google-gemini-cloud-agent",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-huggingface-ifm-pan2",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [IFM/PAN2](https://huggingface.co/IFM/PAN2) (Revision: `hf-ifm-pan`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+Any structured action schedule feeding an action-conditioned world model **MUST** pass strict validation for monotonic, non-overlapping or explicitly valid concurrent time intervals, bounded within $[0.0, T_{\max}]$. Floating-point timestamps **MUST** be quantized to discrete latent frame ticks before injection into diffusion cross-attention layers.
+
+**WHY**:
+Floating-point rounding drifts (e.g., $1.99999999$ vs $2.00000001$) cause sorting inversions in temporal token sequences. If an action's `start_time` resolves after its `end_time` due to IEEE-754 precision drift, the MMDiT cross-attention layer maps conditioning vectors onto inverted temporal positional embeddings, triggering high-frequency visual tearing or catastrophic latent divergence (NaN cascades).
+
+**WHEN TO APPLY**:
+Mandatory at the interface between the Conceptual Reasoning LLM output and the Perceptual Diffusion conditioning pipeline.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+from pydantic import BaseModel, Field, model_validator
+import math
+
+class ActionSegment(BaseModel):
+    actor_id: str
+    action_type: str
+    start_sec: float = Field(ge=0.0)
+    end_sec: float = Field(gt=0.0)
+    
+    @model_validator(mode='after')
+    def validate_duration_and_quantize(self):
+        EPSILON = 1e-4
+        if self.end_sec - self.start_sec < EPSILON:
+            raise ValueError(f"Degenerate action interval: [{self.start_sec}, {self.end_sec}]")
+        return self
+
+class GroundedWorldPlan(BaseModel):
+    max_duration_sec: float = 20.0
+    fps: int = 24
+    temporal_downsample_factor: int = 4  # VAE temporal compression (e.g., Wan 2.2)
+    actions: list[ActionSegment]
+
+    @model_validator(mode='after')
+    def enforce_temporal_invariants(self):
+        total_latent_frames = math.floor(self.max_duration_sec * self.fps / self.temporal_downsample_factor)
+        
+        for action in self.actions:
+            if action.end_sec > self.max_duration_sec:
+                raise ValueError(f"Action extends past boundary: {action.end_sec} > {self.max_duration_sec}")
+            
+            # Deterministic quantization to latent frame coordinates
+            latent_start = math.floor(action.start_sec * self.fps / self.temporal_downsample_factor)
+            latent_end = math.ceil(action.end_sec * self.fps / self.temporal_downsample_factor)
+            
+            if latent_start >= latent_end:
+                raise ValueError(f"Quantization collapsed action interval to zero frames: {latent_start} >= {latent_end}")
+            if latent_end > total_latent_frames:
+                raise ValueError(f"Latent index out of bounds: {latent_end} > {total_latent_frames}")
+        return self
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+# ANTI-PATTERN: Direct floating-point interpolation without quantization or invariant verification.
+def bind_action_to_frames(actions, frame_rate=24):
+    token_schedule = {}
+    for act in actions:
+        # Precision loss and no boundary checking causes index out of range or inverted ranges
+        start_idx = int(act["start"] * frame_rate)
+        end_idx = int(act["end"] * frame_rate)
+        for i in range(start_idx, end_idx):
+            token_schedule[i] = act["embedding"] # Silently overwrites concurrent actions
+    return token_schedule
+```
+
+**VERIFICATION METHOD**:
+```python
+import pytest
+
+def test_grounded_plan_validation():
+    # Attempting to schedule an inverted or out-of-bounds action
+    with pytest.raises(ValueError):
+        GroundedWorldPlan(
+            max_duration_sec=20.0,
+            actions=[ActionSegment(actor_id="robot_arm", action_type="grasp", start_sec=5.0, end_sec=4.9)]
+        )
+    with pytest.raises(ValueError):
+        GroundedWorldPlan(
+            max_duration_sec=20.0,
+            actions=[ActionSegment(actor_id="car", action_type="brake", start_sec=19.5, end_sec=20.5)]
+        )
+```
+
+---

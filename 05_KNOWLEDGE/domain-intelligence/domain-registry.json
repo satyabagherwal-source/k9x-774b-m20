@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T09:21:19.914Z",
-  "total_records": 4283,
+  "last_updated": "2026-12-17T09:43:53.785Z",
+  "total_records": 4285,
   "domains": {
     "A": {
       "total": 46,
@@ -2405,7 +2405,7 @@
       ]
     },
     "H": {
-      "total": 1159,
+      "total": 1161,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3565,7 +3565,9 @@
         "domain_intelligence-technical-construction-intelligence-crate-ci-typos-core-invariants",
         "DOM-H-7B0AA086",
         "DOM-H-0FEBD41D",
-        "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-crate-ci-typos-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants"
       ]
     },
     "I": {
@@ -33379,8 +33381,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "97cc6245866d5dfabec194f588d0ecce2071f879a5cf885d776fd997b1549da2",
-      "created_at": "2026-12-17T03:17:23.588Z"
+      "content_hash": "aba15e4c7ca9c556d4a6a843bd3a52b5e7faaebc1cc72afe8aab1a51dd4c330e",
+      "created_at": "2026-12-17T09:43:53.785Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -76067,8 +76069,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "08698bfd29a76dabccb65f89436a2ab83e5a342e71696fdc1e808b81e1a07a01",
-      "created_at": "2026-12-17T07:49:49.102Z"
+      "content_hash": "a595fba4db4c47a7d49958406e0ea679bc5986a5cbd0b22ec29ee1b045f1e0d7",
+      "created_at": "2026-12-17T09:43:52.111Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -76693,6 +76695,24 @@
       "repository": "hf-sandflow-dust-research-v1-9b-learnings",
       "content_hash": "551eb56e1a271f31a1e35b62a4c25f3544687d6f79a958afda028a8dc8971561",
       "created_at": "2026-12-17T09:21:16.758Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-ifm-pan2-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: IFM/PAN2 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ifm-pan2-technical-construction-intelligence-ifm-pan2-core-invariants.md",
+      "repository": "IFM/PAN2",
+      "content_hash": "4ed747686db01c7e7b697f2598453e5e8a93e8abc708950cf247f9a71a5f2974",
+      "created_at": "2026-12-17T09:43:45.328Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-ifm-pan2-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-ifm-pan2-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-ifm-pan2-learnings-technical-construction-intelligence-hf-ifm-pan2-learnings-.md",
+      "repository": "hf-ifm-pan2-learnings",
+      "content_hash": "1a6c60d5465d9ea96fe0c3c9769c0acf7d1b9ed0843d75b8041d5a2eeddcd88f",
+      "created_at": "2026-12-17T09:43:50.285Z"
     }
   }
 }
