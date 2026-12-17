@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T13:13:47.015Z",
+  "last_updated": "2026-12-17T13:34:29.607Z",
   "total_records": 4300,
   "domains": {
     "A": {
@@ -12332,8 +12332,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "740b151d6eb3ea6de762bb1c17234400ac8b9c183bd9a305efa1f398c72930e8",
-      "created_at": "2026-12-16T08:51:03.863Z"
+      "content_hash": "7b86469794d38c51d14be187f579e31a8b22994fa5ac4f56cc5e707704b5cd0a",
+      "created_at": "2026-12-17T13:34:22.779Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -12401,8 +12401,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "e8daaa3fb63fb6d9bad6a1a39f11c14c7e384f1f4cdf0015035efb0019ad0294",
-      "created_at": "2026-12-16T08:52:47.331Z"
+      "content_hash": "4f13b214fc8f3e2e021acbca9e4f0dbb4a73f9fc50e349379c802780abb07497",
+      "created_at": "2026-12-17T13:34:27.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -17091,8 +17091,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "2b5c75c04bb18f447750d0f02c91ead14f7605f0426f503391b72ad19dc3babb",
-      "created_at": "2026-12-17T11:28:14.980Z"
+      "content_hash": "1b43137370bae12c86cd3257cbacc58fd7babb2f869a6d5a547c2bcd3e9b01ae",
+      "created_at": "2026-12-17T13:34:29.607Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -31910,8 +31910,8 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-research-knowledge-intelligence-apple-fastframes-l-core-in.md",
       "repository": "apple/FastFrames-L",
-      "content_hash": "0dd94b8fe4c6d2aeb9348d526ff99583e62602c28495861bb7aadc6cf619af58",
-      "created_at": "2026-12-09T06:36:50.243Z"
+      "content_hash": "c9fef5a0cfbf9ef1bfbc3ae2efc78b6f5321f4f9353399144e16fbe41a9731e9",
+      "created_at": "2026-12-17T13:34:13.304Z"
     },
     "DOM-D-AD9F2297": {
       "record_id": "DOM-D-AD9F2297",
@@ -31961,8 +31961,8 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-apple-fastframes-l-learnings-research-knowledge-intelligence-hf-apple-fastfra.md",
       "repository": "hf-apple-fastframes-l-learnings",
-      "content_hash": "69f7cac0d327f7a5f4b2d147e254428cd771f76dc9db9db632b22315f0720c43",
-      "created_at": "2026-12-09T06:37:09.222Z"
+      "content_hash": "eaed98f9e197cde5b6c116dcd19a28fbf1ec9897a650e713c7b22cde681cc97e",
+      "created_at": "2026-12-17T13:34:26.518Z"
     },
     "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-kotest-kotest-core-invariants",

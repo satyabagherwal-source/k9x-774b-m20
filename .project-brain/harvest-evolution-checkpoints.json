@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T13:13:47.723Z",
+  "last_updated": "2026-12-17T13:34:30.158Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-17T09:43:52.722Z",
@@ -158,9 +158,9 @@
       "staged_for_review": 1
     },
     "open-policy-agent-opa-learnings.md": {
-      "processed_at": "2026-12-16T08:52:45.333Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-17T13:34:26.855Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "rustls-rustls-learnings.md": {
       "processed_at": "2026-12-15T16:05:41.697Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-17T11:28:13.570Z",
+      "processed_at": "2026-12-17T13:34:28.552Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3373,7 +3373,7 @@
       "staged_for_review": 1
     },
     "hf-apple-fastframes-l-learnings.md": {
-      "processed_at": "2026-12-09T06:37:08.858Z",
+      "processed_at": "2026-12-17T13:34:26.112Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4988,7 +4988,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11586,
+  "total_dossiers_evaluated": 11589,
   "total_canonical_promoted": 1042,
-  "total_staged_for_review": 8607
+  "total_staged_for_review": 8609
 }

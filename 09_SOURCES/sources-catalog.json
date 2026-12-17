@@ -6113,10 +6113,10 @@
     "repository": "open-policy-agent/opa",
     "platform": "github",
     "sourceUrl": "https://github.com/open-policy-agent/opa",
-    "sourceVersion": "c0a60c29",
+    "sourceVersion": "acc48fb7",
     "license": "Apache-2.0",
-    "contentHash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
-    "lastHarvestedAt": "2026-12-16T08:51:02.472Z",
+    "contentHash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
+    "lastHarvestedAt": "2026-12-17T13:34:22.119Z",
     "learningId": "learn-github-open-policy-agent-opa"
   },
   "dragonflydb-dragonfly": {
@@ -12835,8 +12835,8 @@
     "sourceUrl": "https://huggingface.co/apple/FastFrames-L",
     "sourceVersion": "hf-apple-fastframes-l",
     "license": "Open-Source",
-    "contentHash": "1b2c52e83f8a9db54423be98c79f3dc6b63473c437803b4ff3fa6a748d4b73ee",
-    "lastHarvestedAt": "2026-12-09T06:36:49.924Z",
+    "contentHash": "1f95ac72ebb69e581099c8c71e9cea6ae24d719d6fb5067b1c673c4a195107b1",
+    "lastHarvestedAt": "2026-12-17T13:34:12.948Z",
     "learningId": "learn-huggingface-apple-fastframes-l"
   },
   "spartan-ng-spartan": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-17T13:13:36.426Z",
-  "total_cycles_completed": 18557,
-  "total_learnings_persisted": 18557,
-  "total_rules_promoted": 15801,
+  "last_updated": "2026-12-17T13:34:22.125Z",
+  "total_cycles_completed": 18559,
+  "total_learnings_persisted": 18559,
+  "total_rules_promoted": 15802,
   "history": [
-    {
-      "timestamp": "2026-12-16T19:20:46.836Z",
-      "repository": "Comfy-Org/Wan-2.2",
-      "learningId": "learn-huggingface-comfy-org-wan-2-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-16T19:32:26.303Z",
-      "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
-      "learningId": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-16T19:32:39.722Z",
       "repository": "nolabs-ai/nono",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-17T13:13:36.426Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T13:34:12.955Z",
+      "repository": "apple/FastFrames-L",
+      "learningId": "learn-huggingface-apple-fastframes-l",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-17T13:34:22.125Z",
+      "repository": "open-policy-agent/opa",
+      "learningId": "learn-github-open-policy-agent-opa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

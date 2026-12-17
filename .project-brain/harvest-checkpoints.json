@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T13:13:36.431Z",
+  "last_updated": "2026-12-17T13:34:22.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9291,14 +9291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-policy-agent-opa",
-      "content_hash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
-      "verified_at": "2026-12-16T08:51:02.481Z",
+      "content_hash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
+      "verified_at": "2026-12-17T13:34:22.128Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:51:02.481Z"
+      "last_updated": "2026-12-17T13:34:22.128Z"
     },
     "dragonflydb/dragonfly": {
       "repository": "dragonflydb/dragonfly",
@@ -19341,14 +19341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-apple-fastframes-l",
-      "content_hash": "1b2c52e83f8a9db54423be98c79f3dc6b63473c437803b4ff3fa6a748d4b73ee",
-      "verified_at": "2026-12-09T06:36:49.935Z",
+      "content_hash": "1f95ac72ebb69e581099c8c71e9cea6ae24d719d6fb5067b1c673c4a195107b1",
+      "verified_at": "2026-12-17T13:34:12.965Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T06:36:49.935Z"
+      "last_updated": "2026-12-17T13:34:12.965Z"
     },
     "spartan-ng/spartan": {
       "repository": "spartan-ng/spartan",

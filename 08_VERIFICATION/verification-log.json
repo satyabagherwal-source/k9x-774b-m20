@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-SD0V",
-    "timestamp": "2026-12-15T18:41:24.463Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "0954450c36f5314e6a13347ae545f43dfc8274c63a794f5a29d440ffd83fb6e1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-DHD9",
-    "timestamp": "2026-12-15T18:57:49.869Z",
-    "repository": "digitalbazaar/pyld",
-    "learningId": "learn-github-digitalbazaar-pyld",
-    "contentHash": "338c9cda9a6a7093026e8a9c8d4636265bae26dd3555debf21c0b3a7813a8738",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-DK77",
     "timestamp": "2026-12-15T18:57:53.539Z",
     "repository": "iPlug2/iPlug2",
@@ -7490,6 +7460,36 @@
     "repository": "zama-ai/tfhe-rs",
     "learningId": "learn-github-zama-ai-tfhe-rs",
     "contentHash": "52c3bcf7577dd028fa605c44e17de5fc2e5b41cacdce99e882036799495f7963",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-P0I6",
+    "timestamp": "2026-12-17T13:34:12.942Z",
+    "repository": "apple/FastFrames-L",
+    "learningId": "learn-huggingface-apple-fastframes-l",
+    "contentHash": "1f95ac72ebb69e581099c8c71e9cea6ae24d719d6fb5067b1c673c4a195107b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-P7KX",
+    "timestamp": "2026-12-17T13:34:22.113Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

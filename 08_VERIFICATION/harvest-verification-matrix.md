@@ -19732,3 +19732,5 @@
 | `CYCLE-20261217-Y8IR` | `2026-12-17T13:13:23.619Z` | `harness-hub/Qwen3.8-27B-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-qwen3.8-27b-pi-adapted-learnings.md` | Yes (`64d17ee5...`) |
 | `CYCLE-20261217-YAFK` | `2026-12-17T13:13:26.096Z` | `atanunq/viu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14601` | Yes (`1b06fe36...`) |
 | `CYCLE-20261217-YIE5` | `2026-12-17T13:13:36.413Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14602` | Yes (`52c3bcf7...`) |
+| `CYCLE-20261217-P0I6` | `2026-12-17T13:34:12.942Z` | `apple/FastFrames-L` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md` | Yes (`1f95ac72...`) |
+| `CYCLE-20261217-P7KX` | `2026-12-17T13:34:22.113Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14603` | Yes (`ffe06eb2...`) |

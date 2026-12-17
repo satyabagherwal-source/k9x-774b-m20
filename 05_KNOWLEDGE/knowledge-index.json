@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T13:13:47.390Z",
+  "last_updated": "2026-12-17T13:34:29.897Z",
   "total_verified_learnings": 9342,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37259,
+  "total_items": 37261,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215181,8 +215181,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "c0a60c29",
-      "content_hash": "1336e59bd6028a47ba5ccc0ec8debd5d49b8da99717a8252e7c4cb2cd869aa18",
+      "source_version": "acc48fb7",
+      "content_hash": "ffe06eb209bae309ea85b14396b06a725f84ea4d8236db70d2572b4c2e48a941",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -215285,6 +215285,11 @@
           "number": 14370,
           "title": "File Extension Equivalence in Cryptographic Hash Trees & Signatures",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14603,
+          "title": "v1/bundle: fix lazy validation of non-object data above manifest roots",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215292,7 +215297,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T08:51:01.862Z",
+      "verified_at": "2026-12-17T13:34:21.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215334,10 +215339,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "c0a60c29",
-      "content_hash": "740b151d6eb3ea6de762bb1c17234400ac8b9c183bd9a305efa1f398c72930e8",
+      "source_version": "acc48fb7",
+      "content_hash": "7b86469794d38c51d14be187f579e31a8b22994fa5ac4f56cc5e707704b5cd0a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:51:03.863Z"
+      "persisted_at": "2026-12-17T13:34:22.779Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -215346,10 +215351,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "c0a60c29",
-      "content_hash": "a4f4d10576e1062a5be794d9463356aa08660937bb989b97ab9e5ef32e86192d",
+      "source_version": "acc48fb7",
+      "content_hash": "b12818fd0d11610eb0fde8e0b1ce4cbbef86dfe77a9f8ba9781c692345868246",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:51:04.218Z"
+      "persisted_at": "2026-12-17T13:34:23.126Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -216080,9 +216085,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "e8daaa3fb63fb6d9bad6a1a39f11c14c7e384f1f4cdf0015035efb0019ad0294",
+      "content_hash": "4f13b214fc8f3e2e021acbca9e4f0dbb4a73f9fc50e349379c802780abb07497",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T08:52:47.331Z"
+      "persisted_at": "2026-12-17T13:34:27.936Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -216092,9 +216097,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "5510e6b891c49b82d7dc10f93417f3242e8ac0a5b671efd2624dbc7c4c9ef2cf",
+      "content_hash": "3fe3f8c74b414a216d4d66502dbf839ed17424b7cfc9a95c906b95b3dc3018e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T08:52:47.750Z"
+      "persisted_at": "2026-12-17T13:34:28.231Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -236166,9 +236171,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "2b5c75c04bb18f447750d0f02c91ead14f7605f0426f503391b72ad19dc3babb",
+      "content_hash": "1b43137370bae12c86cd3257cbacc58fd7babb2f869a6d5a547c2bcd3e9b01ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T11:28:14.980Z"
+      "persisted_at": "2026-12-17T13:34:29.607Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -236178,9 +236183,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccf370161e4d536543a8cc124e8dff53254b309e5309e2be22b2d633cd251741",
+      "content_hash": "f832714a4a9ed57e316d399e31e176228cd1d385eb295c8925894a24ac88cf31",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T11:28:15.337Z"
+      "persisted_at": "2026-12-17T13:34:29.897Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -304556,7 +304561,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/FastFrames-L",
       "source_version": "hf-apple-fastframes-l",
-      "content_hash": "1b2c52e83f8a9db54423be98c79f3dc6b63473c437803b4ff3fa6a748d4b73ee",
+      "content_hash": "1f95ac72ebb69e581099c8c71e9cea6ae24d719d6fb5067b1c673c4a195107b1",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-fastframes-l-learnings.md",
       "promoted_rules": [],
@@ -304565,7 +304570,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T06:36:49.545Z",
+      "verified_at": "2026-12-17T13:34:12.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304582,9 +304587,9 @@
       "title": "Research & Knowledge Intelligence: apple/FastFrames-L Core Invariants",
       "repository": "apple/FastFrames-L",
       "source_version": "hf-apple-fastframes-l",
-      "content_hash": "0dd94b8fe4c6d2aeb9348d526ff99583e62602c28495861bb7aadc6cf619af58",
+      "content_hash": "c9fef5a0cfbf9ef1bfbc3ae2efc78b6f5321f4f9353399144e16fbe41a9731e9",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:36:50.243Z"
+      "persisted_at": "2026-12-17T13:34:13.304Z"
     },
     "learn-huggingface-comfy-org-qwen-image-2-1": {
       "learning_id": "learn-huggingface-comfy-org-qwen-image-2-1",
@@ -304699,9 +304704,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-fastframes-l-learnings Core Invariants",
       "repository": "hf-apple-fastframes-l-learnings",
       "source_version": "HEAD",
-      "content_hash": "69f7cac0d327f7a5f4b2d147e254428cd771f76dc9db9db632b22315f0720c43",
+      "content_hash": "eaed98f9e197cde5b6c116dcd19a28fbf1ec9897a650e713c7b22cde681cc97e",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T06:37:09.222Z"
+      "persisted_at": "2026-12-17T13:34:26.518Z"
     },
     "candidate_directive-eventbus-add-clientadvertise-to-the-jetstream-eventbus": {
       "item_id": "candidate_directive-eventbus-add-clientadvertise-to-the-jetstream-eventbus",
@@ -458053,13 +458058,13 @@
       "item_id": "candidate_directive-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-70EV-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PD4M-android-register-newarch-oldarch-as-kotlin-source-directories-for-agp-9-built.md",
       "title": "android): register newarch/oldarch as Kotlin source directories for AGP 9 built-",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e5f327c4199c36995ab7c2f9b71899a16868178b95f3a105d7ef13b5ef61f59",
+      "content_hash": "48c9d328d616bdfff0c51b7a372005063fafdd2108190bbd3e0b4556d8ed2105",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T11:28:14.552Z"
+      "persisted_at": "2026-12-17T13:34:29.303Z"
     },
     "rule-12899": {
       "learning_id": "rule-12899",
@@ -522111,6 +522116,32 @@
       "content_hash": "e53869ce839d565942e018411fd6cf8d32bcd7d2640e2fb69e49b4c7caa1f0a0",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T13:13:46.605Z"
+    },
+    "rule-14603": {
+      "learning_id": "rule-14603",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14603,
+      "title": "v1/bundle: fix lazy validation of non-object data above manifest roots",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "acc48fb7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T13:34:21.750Z"
+    },
+    "candidate_directive-v1-bundle-fix-lazy-validation-of-non-object-data-above-manifest-roots": {
+      "item_id": "candidate_directive-v1-bundle-fix-lazy-validation-of-non-object-data-above-manifest-roots",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PBTJ-v1-bundle-fix-lazy-validation-of-non-object-data-above-manifest-roots.md",
+      "title": "v1/bundle: fix lazy validation of non-object data above manifest roots",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b1c60fe75a94cf6228d766b0fde073bea54f9378cad4fa714eba5d63252373ad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T13:34:27.607Z"
     }
   },
   "ai-builder-brain": {

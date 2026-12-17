@@ -19765,3 +19765,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-harness-hub-qwen3-8-27b-pi-adapted` | `https://huggingface.co/harness-hub/Qwen3.8-27B-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-17T13:13:23.626Z |
 | `learn-github-atanunq-viu` | `https://github.com/atanunq/viu` | `3a1be37a` | Multi-dimensional audit evidence | 2026-12-17T13:13:26.102Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `1f4dbcf1` | Multi-dimensional audit evidence | 2026-12-17T13:13:36.419Z |
+| `learn-huggingface-apple-fastframes-l` | `https://huggingface.co/apple/FastFrames-L` | `hf-apple-f` | Multi-dimensional audit evidence | 2026-12-17T13:34:12.948Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `acc48fb7` | Multi-dimensional audit evidence | 2026-12-17T13:34:22.119Z |
