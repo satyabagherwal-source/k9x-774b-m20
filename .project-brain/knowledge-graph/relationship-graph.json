@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T01:37:27.984Z",
+  "updated_at": "2026-12-17T02:50:24.466Z",
   "statistics": {
-    "total_nodes": 1039,
-    "total_edges": 371,
+    "total_nodes": 1040,
+    "total_edges": 373,
     "domain_distribution": {
       "D": 513,
       "M": 1,
-      "H": 273,
+      "H": 274,
       "J": 31,
       "K": 91,
       "L": 27,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 359,
+      "CONSTRAINED_BY_ARCHITECTURE": 361,
       "VERIFIED_BY_TEST": 8,
       "STYLED_BY_DESIGN": 4
     }
@@ -23157,6 +23157,30 @@
       ],
       "created_at": "2026-12-17T01:37:27.984Z",
       "updated_at": "2026-12-17T01:37:27.984Z"
+    },
+    "DOM-H-18B574FD": {
+      "id": "DOM-H-18B574FD",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): software-mansion/react-native-gesture-handler",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  \n> **Source**: github ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  \n> **Source**: github (",
+      "confidence": 0.71,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://software-mansion-react-native-gesture-handler/software-mansion-react-native-gesture-handler-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T02:49:39.765Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-gesture-handler)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "M",
+        "D"
+      ],
+      "created_at": "2026-12-17T02:50:24.465Z",
+      "updated_at": "2026-12-17T02:50:24.465Z"
     }
   },
   "edges": [
@@ -26869,6 +26893,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-F0BE80AF [F] with Domain G",
       "created_at": "2026-12-17T01:37:27.984Z"
+    },
+    {
+      "id": "EDGE-70779A5C61D7",
+      "sourceId": "DOM-H-18B574FD",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-18B574FD [H] with Domain M",
+      "created_at": "2026-12-17T02:50:24.465Z"
+    },
+    {
+      "id": "EDGE-B9BA6234F3DE",
+      "sourceId": "DOM-H-18B574FD",
+      "targetId": "NODE-D-domain-bridge-d",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-18B574FD [H] with Domain D",
+      "created_at": "2026-12-17T02:50:24.465Z"
     }
   ]
 }

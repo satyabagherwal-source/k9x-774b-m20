@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  
 > **Source**: github ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  
-> **Source Version**: `56b85271`  
+> **Source Version**: `9c70dd03`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-04T04:04:53.315Z  
+> **Timestamp**: 2026-12-17T02:49:25.015Z  
 > **Learning ID**: `learn-github-software-mansion-react-native-gesture-handler`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-04T04:04:53.310Z  
+> **Harvest Timestamp**: 2026-12-17T02:49:25.008Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Declarative API exposing platform native touch and gesture system to React Native.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6811 stars
+- **Stars / Engagement**: 6814 stars
 
 ---
 
@@ -1388,272 +1388,246 @@ class LongPressGestureHandler(context: Context) : GestureHandler() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56b85271` (2026-12-03)
-**Commit Message**: [iOS] Never destroy the static `_managers` map (#4712)
+### Incident Patch 1: `9c70dd03` (2026-12-16)
+**Commit Message**: [Expo] Use static app.json in expo-example (#4752)
 
 ## Description
 
-Fixes #4711
-
-`_managers` in `RNGestureHandlerModule.mm` is a namespace-scope static
-`std::unordered_map`, so its destructor is registered with
-`__cxa_atexit`. When the app quits through `exit()` (e.g.
-`-[NSApplication terminate:]` for an iPad app on Mac), the main thread
-destroys the map in `__cxa_finalize` while the mounting queue can still
-be in `flushOperations` -> `+handlerManagerForModuleId:` ->
-`_managers.find(...)`. That read of a destroyed hash table crashes the
-app at quit (stacks in the issue).
-
-This change allocates the map once and never destroys it (the
-construct-on-first-use / leaky-singleton idiom):
-
-```objc
-static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
-```
-
-Every use site (`find`, `end`, `operator[]`) is unchanged because
-`_managers` is now a reference to the same type. Nothing changes while
-the app runs; the only difference is that the map is no longer freed
-during process teardown, and the OS reclaims that memory at exit anyway.
+The expo-example config was changed to `app.config.js` in #3204 to read
+the `FABRIC_ENABLED` env var. That logic was removed later and the
+config is static again, so this PR moves it back to `app.json`. The
+content is the same.
 
 ## Test plan
 
-There is no unit-test harness for Objective-C++ static lifetime in this
-repo, and the crash is a race at process e
+Loaded both configs in Node and checked that the objects are identical.
 
-**File**: `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm` (modified, +4/-1)
+**File**: `apps/expo-example/app.config.js` (removed, +0/-53)
 ```diff
-@@ -47,7 +47,10 @@ @implementation RNGestureHandlerModule {
- 
- @synthesize viewRegistry_DEPRECATED = _viewRegistry_DEPRECATED;
- 
--static std::unordered_map<int, RNGestureHandlerManager *> _managers;
-+// Intentionally never destroyed. A static with a destructor is torn down by exit() (e.g. from
-+// -[NSApplication terminate:]) while the mounting queue may still be in flushOperations, which
-+// reads this map - a use-after-free at quit. The OS reclaims the memory at exit.
-+static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
- 
- + (RNGestureHandlerManager *)handlerManagerForModuleId:(int)moduleId
- {
+@@ -1,53 +0,0 @@
+-export default {
+-  expo: {
+-    name: 'ExpoExample',
+-    slug: 'ExpoExample',
+-    version: '1.0.0',
+-    orientation: 'portrait',
+-    icon: './assets/icon.png',
+-    userInterfaceStyle: 'light',
+-    newArchEnabled: true,
+-    splash: {
+-      image: './assets/splash.png',
+-      resizeMode: 'cover',
+-      backgroundColor: '#F8F9FF',
+-    },
+-    ios: {
+-      supportsTablet: true,
+-      bundleIdentifier: 'com.example.ExpoExample',
+-      buildNumber: '1',
+-    },
+-    android: {
+-      versionCode: 1,
+-      adaptiveIcon: {
+-        foregroundImage: './assets/adaptive-icon.png',
+-        backgroundColor: '#F8F9FF',
+-      },
+-      edgeToEdgeEnabled: true,
+-      package: 'com.example.ExpoExample',
+-    },
+-    web: {
+-      favicon: './assets/favicon.png',
+-    },
+-    plugins: [
+-      [
+-        'expo-camera',
+-        {
+-          cameraPermission: 'Allow RNGH example to access your camera',
+-        },
+-      ],
+-      [
+-        'expo-font',
+-        {
+-          fonts: [
+-            './node_modules/@swmansion/icons/fonts/broken/swm-icons-broken.ttf',
+-            './node_modules/@swmansion/icons/fonts/outline/swm-icons-outline.ttf',
+-            './node_modules/@swmansion/icons/fonts/curved/swm-icons-curved.ttf',
+-          ],
+-        },
+-      ],
+-      '@rnrepo/expo-config-plugin',
+-      'expo-status-bar',
+-    ],
+-  },
+-};
+```
+
+**File**: `apps/expo-example/app.json` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++{
++  "expo": {
++    "name": "ExpoExample",
++    "slug": "ExpoExample",
++    "version": "1.0.0",
++    "orientation": "portrait",
++    "icon": "./assets/icon.png",
++    "userInterfaceStyle": "light",
++    "newArchEnabled": true,
++    "splash": {
++      "image": "./assets/splash.png",
++      "resizeMode": "cover",
++      "backgroundColor": "#F8F9FF"
++    },
++    "ios": {
++      "supportsTablet": true,
++      "bundleIdentifier": "com.example.ExpoExample",
++      "buildNumber": "1"
++    },
++    "android": {
++      "versionCode": 1,
++      "adaptiveIcon": {
++        "foregroundImage": "./assets/adaptive-icon.png",
++        "backgroundColor": "#F8F9FF"
++      },
++      "edgeToEdgeEnabled": true,
++      "package": "com.example.ExpoExample"
++    },
++    "web": {
++      "favicon": "./assets/favicon.png"
++    },
++    "plugins": [
++      [
++        "expo-camera",
++        {
++          "cameraPermission": "Allow RNGH example to access your camera"
++        }
++      ],
++      [
++        "expo-font",
++        {
++          "fonts": [
++            "./node_modules/@swmansion/icons/fonts/broken/swm-icons-broken.ttf",
++            "./node_modules/@swmansion/icons/fonts/outline/swm-icons-outline.ttf",
++            "./node_modules/@swmansion/icons/fonts/curved/swm-icons-curved.ttf"
++          ]
++        }
++      ],
++      "@rnrepo/expo-config-plugin",
++      "expo-status-bar"
++    ]
++  }
++}
 ```
 
 ---
 
-### Incident Patch 2: `bea9db33` (2026-12-03)
-**Commit Message**: [General] Accept explicit undefined in Pressable's optional props (#4720)
+### Incident Patch 2: `ba89ed2e` (2026-12-16)
+**Commit Message**: [Docs] Serve testimonial avatars from the docs site (#4751)
 
 ## Description
 
-Fixes #4718
+Brandon Austin's avatar on the docs landing page was missing. The
+testimonial avatars were linked directly from `pbs.twimg.com`, and the
+linked image was removed after a profile picture change on X.
 
-With `exactOptionalPropertyTypes` enabled, `Pressable` rejected an
-explicit `undefined` for most of its optional props, so a wrapper could
-not pass its own optional props through (e.g. `<Pressable
-disabled={disabled} />`).
-
-This adds `| undefined` to every optional member of `PressableProps`,
-`LegacyPressableProps` and `CommonPressableProps` that was missing it,
-matching `immediatePressOut` and React Native's own `Pressable` types.
-Types only, no runtime change.
+This PR stores the avatars in `static/img/testimonials/` and loads them
+with `useBaseUrl`, the same way Reanimated docs do it
+(software-mansion/react-native-reanimated#11467). The images are copied
+from Reanimated docs. It also fixes the eslint errors that the
+pre-commit hook reported in the touched files.
 
 ## Test plan
 
-- Added `__typetests__/pressablePropsTest.ts`, which asserts that every
-optional prop of `PressableProps` and `LegacyPressableProps` accepts
-`undefined`. It fails on `main` and passes with this change.
-- `yarn ts-check` passes.
+Ran `docusaurus build` in `packages/docs-gesture-handler` and checked
+that `build/index.html` points all 4 avatars to
+`/react-native-gesture-handler/img/testimonials/...` and that the files
+are in the build output.
 
-**File**: `packages/react-native-gesture-handler/__typetests__/pressablePropsTest.ts` (added, +31/-0)
+**File**: `packages/docs-gesture-handler/src/components/Testimonials/TestimonialItem/index.tsx` (modified, +7/-5)
 ```diff
-@@ -0,0 +1,31 @@
-+/* eslint-disable @typescript-eslint/no-unused-vars */
-+import type {
-+  LegacyPressableProps,
-+  PressableProps,
-+} from '../src/components/Pressable';
+@@ -1,8 +1,10 @@
+-import React, { PropsWithChildren } from 'react';
+-import clsx from 'clsx';
+-import styles from './styles.module.css';
+-import QuoteIcon from './QuoteIcon';
+ import { useColorMode } from '@docusaurus/theme-common';
++import useBaseUrl from '@docusaurus/useBaseUrl';
++import type { PropsWithChildren } from 'react';
++import React from 'react';
 +
-+// Instantiate with a conditional type that resolves to `true` — a `false`
-+// result fails type-checking at the use site.
-+type StaticAssert<T extends true> = T;
-+
-+// Names of the optional members of `T` that refuse an explicit `undefined`
-+// under `exactOptionalPropertyTypes`.
-+type OptionalKeysRefusingUndefined<T> = {
-+  [K in keyof T]-?: object extends Pick<T, K>
-+    ? Record<K, undefined> extends Pick<T, K>
-+      ? never
-+      : K
-+    : never;
-+}[keyof T];
-+
-+// A wrapper passes its own optional props on (`<Pressable disabled={disabled} />`),
-+// so every optional prop has to take an explicit `undefined`.
-+type PressablePropsTakeUndefined = StaticAssert<
-+  OptionalKeysRefusingUndefined<PressableProps> extends never ? true : false
-+>;
-+
-+type LegacyPressablePropsTakeUndefined = StaticAssert<
-+  OptionalKeysRefusingUndefined<LegacyPressableProps> extends never
-+    ? true
-+    : false
-+>;
++import QuoteIcon from './QuoteIcon';
++import styles from './styles.module.css';
+ 
+ interface ImageProps {
+   alt: string;
+@@ -28,7 +30,7 @@ const TestimonialItem = ({ author, company, image, link, children }: Props) => {
+       />
+       <div className={styles.testimonialAuthor}>
+         <div className={styles.testimonialAuthorPhoto}>
+-          <img alt={image.alt} src={image.src} />
++          <img alt={image.alt} src={useBaseUrl(image.src)} />
+         </div>
+         <div className={styles.testimonialAuthorInfo}>
+           <h5 className={styles.testimonialAuthorName}>{author}</h5>
 ```
 
-**File**: `packages/react-native-gesture-handler/src/components/Pressable/PressableProps.tsx` (modified, +25/-25)
+**File**: `packages/docs-gesture-handler/src/components/Testimonials/TestimonialList/index.tsx` (modified, +7/-6)
 ```diff
-@@ -38,39 +38,39 @@ export interface LegacyPressableProps
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  simultaneousWithExternalGesture?: RelationPropType;
-+  simultaneousWithExternalGesture?: RelationPropType | undefined;
+@@ -1,7 +1,8 @@
+-import React, { useState, useEffect } from 'react';
++import TestimonialItem from '@site/src/components/Testimonials/TestimonialItem';
+ import clsx from 'clsx';
++import React, { useEffect, useState } from 'react';
++
+ import styles from './styles.module.css';
+-import TestimonialItem from '@site/src/components/Testimonials/TestimonialItem';
  
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  requireExternalGestureToFail?: RelationPropType;
-+  requireExternalGestureToFail?: RelationPropType | undefined;
- 
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  blocksExternalGesture?: RelationPropType;
-+  blocksExternalGesture?: RelationPropType | undefined;
- }
- 
- export interface PressableProps extends CommonPressableProps {
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  simultaneousWith?: AnyGesture | AnyGesture[];
-+  simultaneousWith?: AnyGesture | AnyGesture[] | undefined;
- 
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  requireToFail?: AnyGesture | AnyGesture[];
-+  requireToFail?: AnyGesture | AnyGesture[] | undefined;
- 
-   /**
-    * A gesture object or an array of gesture objects containing the configuration and callbacks to be
-    * used with the Pressable's gesture handlers.
-    */
--  block?: AnyGesture | AnyGesture[];
-+  block?: AnyGesture | AnyGesture[] | undefined;
- 
-   /**
-    * When the platform deferred the press, `onPressOut` is held so a quick tap keeps `pressed` for
-@@ -88,37 +88,37 @@ interface CommonPressableProps
-   /**
-    * Called when pointer is hovering over the element.
-    */
--  onHoverIn?: null | ((event: PressableEvent) => void);
-+  onHoverIn?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when pointer stops hovering over the element.
-    */
--  onHoverOut?: null | ((event: PressableEvent) => void);
-+  onHoverOut?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a single tap gesture is detected.
-    */
--  onPress?: null | ((event: PressableEvent) => void);
-+  onPress?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a touch is engaged before `onPress`.
-    */
--  onPressIn?: null | ((event: PressableEvent) => void);
-+  onPressIn?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called when a touch is released before `onPress`.
-    */
--  onPressOut?: null | ((event: PressableEvent) => void);
-+  onPressOut?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * Called immediately after pointer has been down for at least `delayLongPress` milliseconds (`500` ms by default).
-    */
--  onLongPress?: null | ((event: PressableEvent) => void);
-+  onLongPress?: null | ((event: PressableEvent) => void) | undefined;
- 
-   /**
-    * A reference to the pressable element.
-    */
--  ref?: React.Ref<React.ComponentRef<typeof View>>;
-+  ref?: React.Ref<React.ComponentRef<typeof View>> | undefined;
- 
-   /**
-    * Either children or a render prop that receives a boolean reflecting whether
-@@ -132,61 +132,61 @@ interface CommonPressableProps
-    * Whether a press gesture can be interrupted by a parent gesture such as a
-    * scroll event. Defaults to true.
-    */
--  cancelable?: null | boolean;
-+  cancelable?: null | boolean | undefined;
- 
-   /**
-    * Duration to wait after hover in before calling `onHoverIn`.
-    * @platform web macos
-    *
-    * NOTE: not present in RN docs
-    */
--  delayHoverIn?: number | null;
-+  delayHoverIn?: number | null | undefined;
- 
-   /**
-    * Duration to wait after hover out before calling `onHoverOut`.
-    * @platform web macos
-    *
-    * NOTE: not present in RN docs
-    */
--  delayHoverOut?: number | null;
-+  delayHoverOut?: number | null | undefined;
- 
-   /**
-    * Duration (in milliseconds) from `onPressIn` before `onLongPress` is called. Default value is `500` ms.
-    */
--  delayLongPress?: null | number;
-+  delayLongPress?: null | number | undefined;
- 
-   /**
-    * Whether the press behavior is disabled.
-    */
--  disabled?: null | boolean;
-+  disabled?: null | boolean | undefined;
- 
-   /**
-    * Additional distance outside of this view in which a press is detected.
-    */
--  hitSlop?: null | Insets | number;
-+  hitSlop?: null | Insets | number | undefined;
- 
-   /**
-    * Additional distance outside of this view in which a touch is considered a
-    * press before `onPressOut` is triggered.
-    */
--  pressRetentionOffset?: null | Insets | number;
-+  pressRetentionOffset?: null | Insets | number | undefined;
- 
-   /**
-    * If true, doesn't play system sound on touch.
-   
+ const items = [
+   {
+@@ -11,7 +12,7 @@ const items = [
+     link: 'https://twitter.com/mrousavy/status/1754909520571019756',
+     image: {
+       alt: 'marc rousavy',
+-      src: 'https://pbs.twimg.com/profile_images/1713946397391667200/l-LXWNl2_400x400.jpg',
++      src: '/img/testimonials/mrousavy.jpg',
+     },
+   },
+   {
+@@ -21,7 +22,7 @@ const items = [
+     link: 'https://twitter.com/alotoronto/status/1754905332709576823',
+     image: {
+       alt: 'andrew lo',
+-      src: 'https://pbs.twimg.com/profile_images/870388069819707393/WSdiZCDG_400x400.jpg',
++      src: '/img/testimonials/alotoronto.jpg',
+     },
+   },
+   {
+@@ -30,7 +31,7 @@ const items = [
+     link: 'https://twitter.com/gorhom/status/1754974706782896465',
+     image: {
+       alt: 'mo gorhom',
+-      src: 'https://pbs.twimg.com/profile_images/1699071865996869632/R09iQ1T5_400x400.jpg',
++      src: '/img/testimonials/gorhom.jpg',
+     },
+   },
+   {
+@@ -39,7 +40,7 @@ const items = [
+     link: 'https://twitter.com/bran_aust/status/1754907731536863670',
+     image: {
+       alt: 'brandon austin',
+-      src: 'https://pbs.twimg.com/profile_images/1886569538356977664/HSO3O8hT_400x400.jpg',
++      src: '/img/testimonials/bran_aust.jpg',
+     },
+   },
+ ];
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4752** (2026-12-16): [Expo] Use static app.json in expo-example (@j-piasecki)
+- **PR #4751** (2026-12-16): [Docs] Serve testimonial avatars from the docs site (@j-piasecki)
 - **PR #4720** (2026-12-03): [General] Accept explicit undefined in Pressable's optional props (@ljjunh)
 - **PR #4717** (2026-12-01): [iOS] Detach old API handlers from views recycled by Fabric (@j-piasecki)
 - **PR #4712** (2026-12-03): [iOS] Never destroy the static `_managers` map (@beqramo)
-- **PR #4699** (2026-11-16): Bump addressable from 2.9.0 to 2.9.1 in /apps/macos-example (@dependabot[bot])
-- **PR #4698** (closed): Bump addressable from 2.9.0 to 2.9.1 in /apps/basic-example (@dependabot[bot])
-- **PR #4696** (2026-12-01): Warn when a `Native` gesture wraps RNGH component (@m-bert)
+- **PR #4705** (closed): docs(use-native-gesture): disallow interruption example (@stussysenik)
 
 ---
 
@@ -1667,37 +1641,3 @@ optional prop of `PressableProps` and `LegacyPressableProps` accepts
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. [iOS] Never destroy the static `_managers` map
-
-**RULE**:
-When implementing operations in `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-gesture-handler. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `56b85271`: [iOS] Never destroy the static `_managers` map. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native-gesture-handler/apple/RNGestureHandlerModule.mm`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
-// Intentionally never destroyed. A static with a destructor is torn down by exit() (e.g. from
-// -[NSApplication terminate:]) while the mounting queue may still be in flushOperations, which
-// reads this map - a use-after-free at quit. The OS reclaims the memory at exit.
-static auto &_managers = *new std::unordered_map<int, RNGestureHandlerManager *>();
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-static std::unordered_map<int, RNGestureHandlerManager *> _managers;
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56b85271` are properly handled with clean fallback behavior.

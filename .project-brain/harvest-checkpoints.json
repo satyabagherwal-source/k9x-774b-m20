@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T02:35:09.467Z",
+  "last_updated": "2026-12-17T02:49:31.983Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6591,14 +6591,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-agent-field-agentfield",
-      "content_hash": "c2331c88a3f87a2ec53a4cceb6e5891832b1c6a1710eed1f4411ea86fb36ad6c",
-      "verified_at": "2026-12-11T23:58:37.908Z",
+      "content_hash": "f7544f9e9e4ba9ea38e4188b662fd16802f2cc3bd0fbe6deeb6c7bc79eadd735",
+      "verified_at": "2026-12-17T02:49:28.205Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T23:58:37.908Z"
+      "last_updated": "2026-12-17T02:49:28.205Z"
     },
     "typedb/typedb": {
       "repository": "typedb/typedb",
@@ -7311,14 +7311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-software-mansion-react-native-gesture-handler",
-      "content_hash": "b9ff443a685b50744793a1b63546395b746d10be8f0c670ef49d461679771faa",
-      "verified_at": "2026-12-04T04:04:54.776Z",
+      "content_hash": "d4247d9c2260dff277af02c1f0d5b7d263b9a5a97b701192c8c4f023ba78ee50",
+      "verified_at": "2026-12-17T02:49:26.207Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-04T04:04:54.776Z"
+      "last_updated": "2026-12-17T02:49:26.207Z"
     },
     "aws/aws-cdk": {
       "repository": "aws/aws-cdk",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
-      "verified_at": "2026-12-15T11:59:50.901Z",
+      "content_hash": "ad8b59105b4a52b9d5d94c5c34f87c0591a1d54719c6a8e4f0c3eaad434184c7",
+      "verified_at": "2026-12-17T02:49:19.729Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T11:59:50.901Z"
+      "last_updated": "2026-12-17T02:49:19.729Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
-      "verified_at": "2026-12-15T21:34:01.336Z",
+      "content_hash": "b330cefd11b248b9468454fdb0094af17277b57036423f4826fefa802f33d815",
+      "verified_at": "2026-12-17T02:49:31.982Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T21:34:01.336Z"
+      "last_updated": "2026-12-17T02:49:31.982Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
@@ -18351,14 +18351,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-audio-cpp-audio-cpp-gguf",
-      "content_hash": "c10abd8d95719c6d638ea86d44dfccad8e09145a7daef6385a41786424d50f90",
-      "verified_at": "2026-12-08T22:43:17.169Z",
+      "content_hash": "3cfeb7b54e51272e59c1f5fe99436bfe04c31b128a9b24ca29ca47263073e507",
+      "verified_at": "2026-12-17T02:49:16.490Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-08T22:43:17.169Z"
+      "last_updated": "2026-12-17T02:49:16.490Z"
     },
     "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF": {
       "repository": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic-i1-GGUF",

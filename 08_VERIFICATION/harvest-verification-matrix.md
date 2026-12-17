@@ -19604,3 +19604,9 @@
 | `CYCLE-20261217-KAQC` | `2026-12-17T02:18:42.132Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14517` | Yes (`6572937d...`) |
 | `CYCLE-20261217-KD97` | `2026-12-17T02:18:45.403Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14518` | Yes (`713e1759...`) |
 | `CYCLE-20261217-5GJG` | `2026-12-17T02:35:09.436Z` | `Viggle/Viggle-Remake` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-viggle-remake-learnings.md` | Yes (`33bad18c...`) |
+| `CYCLE-20261217-NM3W` | `2026-12-17T02:49:16.460Z` | `audio-cpp/audio.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md` | Yes (`3cfeb7b5...`) |
+| `CYCLE-20261217-NOM5` | `2026-12-17T02:49:19.709Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14519` | Yes (`ad8b5910...`) |
+| `CYCLE-20261217-NTLR` | `2026-12-17T02:49:26.175Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md` | Yes (`d4247d9c...`) |
+| `CYCLE-20261217-NV5L` | `2026-12-17T02:49:28.185Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14520` | Yes (`f7544f9e...`) |
+| `CYCLE-20261217-NY2I` | `2026-12-17T02:49:31.962Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14521` | Yes (`b330cefd...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T02:50:24.472Z` | `software-mansion-react-native-gesture-handler` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-18B574FD` [Domain H] | Yes (`f5882795...`) |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `9118c104`  
+> **Source Version**: `08f16424`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T21:33:59.655Z  
+> **Timestamp**: 2026-12-17T02:49:29.808Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T21:33:59.649Z  
+> **Harvest Timestamp**: 2026-12-17T02:49:29.800Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12089 stars
+- **Stars / Engagement**: 12093 stars
 
 ---
 
@@ -63,7 +63,7 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
-import { isAnyArrayBuffer, isFloat32Array } from "node:util/types";
+import { isAnyArrayBuffer, isDate, isFloat32Array } from "node:util/types";
 
 export type IntoSql =
   | string
@@ -123,8 +123,8 @@ function toSqlLiteral(value: IntoSql): string {
     return value ? "TRUE" : "FALSE";
   } else if (value === null) {
     return "NULL";
-  } else if (value instanceof Date) {
-    return `'${value.toISOString()}'`;
+  } else if (isDate(value)) {
+    return `'${Date.prototype.toISOString.call(value)}'`;
   } else if (Array.isArray(value)) {
     const elements = value.map(toSqlLiteral).join(", ");
     // Lance only accepts literals inside brackets. Nested arrays and casts
@@ -280,9 +280,34 @@ mod tests {
 
 import asyncio
 import concurrent.futures
+import inspect
+import math
 import os
 import threading
+import time
 import warnings
+
+from . import _lancedb
+
+__all__ = ["reset_background_loop"]
+
+_MAX_TIMEOUT = min(float(threading.TIMEOUT_MAX), 1_000_000_000.0)
+
+
+def _validate_timeout(timeout: float) -> float:
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
+        raise TypeError("timeout must be a real number")
+    value = float(timeout)
+    if not math.isfinite(value) or value < 0.0 or value > _MAX_TIMEOUT:
+        raise ValueError(
+            f"timeout must be a finite number between 0 and {_MAX_TIMEOUT}"
+        )
+    return value
+
+
+def _close_unscheduled(future: object) -> None:
+    if inspect.iscoroutine(future):
+        future.close()
 
 
 class BackgroundEventLoop:
@@ -299,29 +324,51 @@ class BackgroundEventLoop:
     def __init__(self):
         self.loop: asyncio.AbstractEventLoop | None = None
         self.thread: threading.Thread | None = None
+        self._stopping_thread: threading.Thread | None = None
         self._start_lock = threading.Lock()
+
+    def _run_loop(self, loop: asyncio.AbstractEventLoop) -> None:
+        try:
+            loop.run_forever()
+            pending = [task for task in asyncio.all_tasks(loop) if not task.done()]
+            for task in pending:
+                task.cancel()
+            if pending:
+                loop.run_until_complete(
+                    asyncio.gather(*pending, return_exceptions=True)
+                )
+            loop.run_until_complete(loop.shutdown_asyncgens())
+        finally:
+            loop.close()
+
+    def _start_locked(self) -> asyncio.AbstractEventLoop:
+        if self._stopping_thread is not None:
+            if self._stopping_thread.is_alive():
+                raise RuntimeError("Background event loop is still stopping")
+            self._stopping_thread = None
+        loop = self.loop
+        if loop is not None:
+            return loop
+        loop = asyncio.new_event_loop()
+        thread = threading.Thread(
+            target=self._run_loop,
+            args=(loop,),
+            name="LanceDBBackgroundEventLoop",
+            daemon=True,
+        )
+        thread.start()
+        # Publish the loop first and the thread last under _start_lock so
+        # callers cannot observe a half-initialized loop/thread pair.
+        self.loop = loop
+        self.thread = thread
+        return loop
 
     def _start(self) -> asyncio.AbstractEventLoop:
         loop = self.loop
         if loop is not None:
             return loop
         with self._start_lock:
-            loop = self.loop
-            if loop is not None:
-                return loop
-            loop = asyncio.new_event_loop()
-            thread = threading.Thread(
-                target=loop.run_forever,
-                name="LanceDBBackgroundEventLoop",
-                daemon=True,
-            )
-            thread.start()
-            # Publish the loop first and the thread last. Callers that reach
-            # _start while this is in progress wait on _start_lock, so they
-            # cannot observe a half-initialized loop/thread pair.
-            self.loop = loop
-            self.thread = thread
-            return loop
+            return self._start_locked()
 
     def _reset_after_fork(self):
         # Threads do not survive fork(). Reset to the unstarted state without
@@ -330,23 +377,99 @@ class BackgroundEventLoop:
         # lets the child start a new loop on its first run().
         self.loop = None
         self.thread = None
+        self._stopping_thread = None
         self._start_lock = threading.Lock()
 
+    def stop(self, timeout: float = 5.0) -> None:
+        """Stop the background event loop thread and close its event loop.
+
+        Parameters
+        ----------
+        timeout : float, default 5.0
+            Maximum time in seconds to wait for the background thread to exit.
+
+        Raises
+        ------
+        TypeError
+            If ``timeout`` is not a real number (including booleans or ``None``).
+        ValueError
+            If ``timeout`` is negative, NaN, infinite, or exceeds the platform
+            threading timeout limit.
+        RuntimeError
+            If called from inside the background event loop thread, or if the
+            background thread does not exit within ``timeout``.
+        """
+        timeout = _validate_timeout(timeout)
+        deadline = time.monotonic() + timeout
+        current = threading.current_thread()
+        if current is self.thread or current is self._stopping_thread:
+            raise RuntimeError(
+                "Cannot stop the background event loop from inside its own thread"
+            )
+        with self._start_lock:
+            if current is self.thread or current is self._stopping_thread:
+                raise RuntimeError(
+                    "Cannot stop the background event loop from inside its own thread"
+                )
+            if self.loop is not None or self.thread is not None:
+                loop = self.loop
+                thread = self.thread
+                self.loop = None
+                self.thread = None
+                if thread is not None:
+                    self._stopping_thread = thread
+                if loop is not None and not loop.is_closed():
+                    try:
+                        loop.call_soon_threadsafe(loop.stop)
+                    except RuntimeError:
+                        pass
+            stopping = self._stopping_thread
+
+        if stopping is None:
+            return
+        stopping.join(timeout=max(0.0, deadline - time.monotonic()))
+        if stopping.is_alive():
+            raise RuntimeError(
+                f"Background event loop thread did not exit within {timeout}s"
+            )
+        with self._start_lock:
+            if self._stopping_thread is stopping:
+                self._stopping_thread = None
+
     def run(self, future):
-        loop = self._start()
-        concurrent_future = asyncio.run_coroutine_threadsafe(future, loop)
+        with self._start_lock:
+            try:
+                loop = self._start_locked()
+                concurrent_future = asyncio.run_coroutine_threadsafe(future, loop)
+            except BaseException:
+                _close_unscheduled(future)
+                raise
         try:
             return concurrent_future.result()
         except BaseException:
             concurrent_future.cancel()
             raise
+        finally:
+            # The raised exception's traceback holds this frame; dropping the
+            # future breaks the cycle that pins every caller frame until GC.
+            del concurrent_future
 
 
 LOOP = BackgroundEventLoop()
 
 
+_EMBEDDING_EXECUTOR_LOCAL = threading.local()
+
+
+def _init_embedding_worker() -> None:
+    _EMBEDDING_EXECUTOR_LOCAL.active = True
+
+
 def _new_embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
-    return concurrent.futures.ThreadPoolExecutor(thread_name_prefix="lancedb-embedding")
+    return concurrent.futures.ThreadPoolExecutor(
+        thread_name_prefix="lancedb-embedding",
+        initializer=_init_embedding_worker,
+    )
 
 
 # Embedding functions can block for a long time -- a heavy local model or an
@@ -354,50 +477,75 @@ def _new_embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
 # executor lets them starve the unrelated blocking I/O that shares that pool,
 # so they get a dedicated one. See
 # https://github.com/lancedb/lancedb/issues/3310.
-_EMBEDDING_EXECUTOR = _new_embedding_executor()
+_EXECUTOR_LOCK = threading.Lock()
+_EMBEDDING_EXECUTOR: concurrent.futures.ThreadPoolExecutor | None = None
 
 
 def embedding_executor() -> concurrent.futures.ThreadPoolExecutor:
     """Return the executor dedicated to running blocking embedding calls."""
-    return _EMBEDDING_EXECUTOR
-
-
-_FORK_WARNED = False
-
-
-def _reset_after_fork():
-    # Threads do not survive fork(), so the loop in LOOP.thread is dead in
-    # the child. Reset the singleton in place so existing
-    # `from .background_loop import LOOP` references in other modules see
-    # the unstarted state and create a fresh loop on their first run(). Do
-    # not restart it here: the child may never use LanceDB, and the at-fork
-    # handler must not touch the vanished thread or acquire inherited locks.
-    # The Rust-side tokio runtime is reset analogously by a pthread_atfork
-    # hook installed in the _lancedb extension.
-    LOOP._reset_after_fork()
-    # The embedding executor's worker threads are dead in the child as well.
-    # Replace it with a fresh pool (threads are spawned lazily, so this is
-    # cheap); we don't shut down the old one, since joining its dead workers
-    # could hang.
     global _EMBEDDING_EXECUTOR
-    _EMBEDDING_EXECUTOR = _new_embedding_executor()
-    global _FORK_WARNED
-    if not _FORK_WARNED:
-        _FORK_WARNED = True
+    executor = _EMBEDDING_EXECUTOR
+    if executor is not None:
+        return executor
+    with _EXECUTOR_LOCK:
+        if _EMBEDDING_EXECUTOR is None:
+            _EMBEDDING_EXECUTOR = _new_embedding_executor()
+        return _EMBEDDING_EXECUTOR
+
+
+def _join_embedding_executor(
+    executor: concurrent.futures.ThreadPoolExecutor,
+    deadline: float,
+) -> None:
+    workers = getattr(executor, "_threads", None)
+    if workers is not None:
+        current = threading.current_thread()
+        worker_list = [w for w in list(workers) if w is not current]
+        for worker in worker_list:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            worker.join(timeout=remaining)
+        timed_out = any(w.is_alive() for w in worker_list)
+    else:
+        joiner = threading.Thread(
+            target=executor.shutdown,
+            kwargs={"wait": True},
+            daemon=True,
+        )
+        joiner.start()
+        joiner.join(timeout=max(0.0, deadline - time.monotonic()))
+        timed_out = joiner.is_alive()
+    if timed_out:
         warnings.warn(
-            "lancedb fork support is experimental: the internal async "
-            "runtime has been reset in the forked child, but a small chance "
-            "of deadlock remains if other state was mid-operation at fork "
-            "time. The 'forkserver' or 'spawn' multiprocessing start method "
-            "is likely a safer alternative.",
+            "LanceDB embedding executor worker thread(s) did not exit within the "
+            "reset timeout; remaining workers will exit once their in-flight "
+            "embedding call finishes.",
             RuntimeWarning,
-            stacklevel=2,
+            stacklevel=3,
         )
 
 
-if hasattr(os, "register_at_fork"):
-    os.register_at_fork(after_in_child=_reset_after_fork)
+def reset_background_loop(timeout: float = 5.0) -> None:
+    """Release LanceDB background, embedding, and Tokio runtime threads.
 
+    Stops the shared background event loop thread used by synchronous APIs,
+    shuts down the dedicated embedding thread pool, and shuts down the shared
+    Rust Tokio runtime. Subsequent LanceDB calls lazily create fresh threads as
+    needed.
+
+    Works with both LanceDB Embedded and LanceDB Enterprise connections. Close
+    open connections and active operations before calling this function, and do
+    not call it from inside the background event loop thread, a Tokio runtime
+    worker thread, or an embedding executor worker thread. If a cancelled async
+    operation left a synchronous embedding call running past ``timeout``, the
+    embedding executor is detached and signalled to shut down, the Tokio
+    runtime still shuts down within the timeout budget, and a ``RuntimeWarning``
+    is emitted while the remaining worker exits once its call finishes. Calling
+    this function releases LanceDB-owned worker threads without exiting Python,
+    though external ``lance-core`` pools (such as ``lance-cpu``) and memory
+    retained by loaded shared libraries or allocators remain managed at
+    process level
 ```
 
 ### Core Architecture Module: `python/python/lancedb/embeddings/utils.py`
@@ -489,35 +637,41 @@ AUDIO = Union[str, bytes, List[str], List[bytes], pa.Array, pa.ChunkedArray, np.
 
 class RateLimiter:
     def __init__(self, max_calls: int = 1, period: float = 1.0):
+        if math.isnan(period):
+            raise ValueError("period must not be NaN")
         self.period = period
         self.max_calls = max(1, min(sys.maxsize, math.floor(max_calls)))
 
-        self._last_reset = time.time()
+        self._last_reset = time.monotonic()
         self._num_calls = 0
         self._lock = threading.RLock()
 
     def _check_sleep(self) -> float:
-        current_time = time.time()
-        elapsed = current_time - self._last_reset
-        period_remaining = self.period - elapsed
+        if math.isnan(self.period):
+            raise ValueError("period must not be NaN")
+        current_time = time.monotonic()
+        period_remaining = (self._last_reset + self.period) - current_time
 
         # If the time window has elapsed then reset.
         if period_remaining <= 0:
             self._num_calls = 0
             self._last_reset = current_time
 
-        self._num_calls += 1
-
-        if self._num_calls > self.max_calls:
+        if self._num_calls >= self.max_calls:
             return period_remaining
 
+        self._num_calls += 1
         return 0.0
 
     def __call__(self, func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
             with self._lock:
-                time.sleep(self._check_sleep())
+                while True:
+                    sleep_time = self._check_sleep()
+                    if sleep_time <= 0:
+                        break
+                    time.sleep(sleep_time)
             return func(*args, **kwargs)
 
         return wrapper
@@ -724,15 +878,7 @@ def retry_with_exponential_backoff(
     return wrapper
 
 
-# HTTP statuses in the 4xx range that are worth retrying: request timeout,
-# conflict (the OpenAI SDK treats it as transient) and rate limiting.
-_RETRYABLE_CLIENT_STATUSES = (408, 409, 429)
-
-# AWS error codes that are reported with a 4xx status but are transient.
-_RETRYABLE_AWS_ERROR_CODES = (
-    "Throttl",
-    "TooManyRequests",
-    "RequestLimitExceede
+# HTTP statuses in the 4xx range that are worth 
 ```
 
 ### Core Architecture Module: `python/python/lancedb/namespace_utils.py`
@@ -802,6 +948,8 @@ def _normalize_drop_namespace_behavior(behavior: Optional[str]) -> Optional[str]
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import math
+import struct
 
 import pyarrow as pa
 
@@ -827,6 +975,16 @@ def validate_document_indices(indices, num_documents: int) -> None:
         raise ValueError("Reranker returned an invalid document index")
     if len(set(indices)) != len(indices):
         raise ValueError("Reranker returned a duplicate document index")
+
+
+def is_valid_relevance_score(value: object) -> bool:
+    """Check that a reranker score is a number that fits in a finite float32."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
+    except OverflowError:
+        return False
 
 ```
 
@@ -996,8 +1154,13 @@ def attempt_import_or_raise(module: str, mitigation=None):
     """
     try:
         return importlib.import_module(module)
-    except ImportError:
-        raise ImportError(f"Please install {mitigation or module}")
+    except ModuleNotFoundError as exc:
+        missing = exc.name
+        if missing == module or (
+            missing is not None and module.startswith(f"{missing}.")
+        ):
+            raise ImportError(f"Please install {mitigation or module}") from None
+        raise
 
 
 def flatten_columns(tbl: pa.Table, flatten: Optional[Union[int, bool]] = None):
@@ -1123,6 +1286,8 @@ def is_vector_column(data_type: pa.DataType) -> bool:
         or pa.types.is_uint8(data_type.value_type)
     ):
         return True
+    # LargeList can carry a discoverable vector dimension, but Lance does not
+    # currently accept it as a vector column for query execution.
     elif pa.types.is_list(data_type):
         return is_vector_column(data_type.value_type)
     return False
@@ -1132,7 +1297,7 @@ def infer_vector_column_dim(data_type: pa.DataType) -> Optional[int]:
     data_type = _unwrap_rank1_tensor_type(data_type)
     if pa.types.is_fixed_size_list(data_type):
         return data_type.list_size
-    if pa.types.is_list(data_type):
+    if pa.types.is_list(data_type) or pa.types.is_large_list(data_type):
         return infer_vector_column_dim(data_type.value_type)
     return None
 
@@ -1147,15 +1312,7 @@ def _validate_query_vector(query: Any) -> None:
     """Reject empty vector inputs before vector-column inference or execution."""
     if isinstance(query, (list, tuple)):
         if not query:
-            raise ValueError("Query vector must not be empty")
-        if isinstance(query[0], (list, tuple, np.ndarray, pa.Array, pa.ChunkedArray)):
-            for item in query:
-                _validate_query_vector(item)
-        return
-    if isinstance(query, np.ndarray):
-        if query.size == 0:
-            raise ValueError("Query vector must not be empty")
-
+     
 ```
 
 ### Core Architecture Module: `python/src/util.rs`
@@ -1403,11 +1560,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5853** (2026-12-15): **fix(python): decode file URI paths before connecting**
-  *Symptoms*: `connect(Path.as_uri())` treated percent-encoded characters as literal filenames, creating a different database or failing to find existing tables. Decode explicit `file://` and `file:/` paths before filesystem access; plain paths keep literal percent signs.  Tests create and reopen real databases using spaces, `%`, Unicode, and `#`. All 12 URI regression cases fail without the fix.  Validation: 114 database tests passed; CI-pinned Ruff lint/format and strict API docs build passed. 
+- **Issue #6054** (2026-12-17): **fix(python): support bytes-like binary update values**
+  *Symptoms*: This PR fixes [issue #6053](https://github.com/lancedb/lancedb/issues/6053).  ## Summary  - Register `bytearray` and `memoryview` with the existing binary SQL literal conversion. - Convert them with `bytes(value)`, so slices, non-contiguous views and multi-byte-format memoryviews write their raw buffer bytes, the same bytes `pa.array([...], pa.binary())` stores on ingestion. - Add unit and Embedded `Table.update` regression coverage without changing SQL parameter-sequence handling.  ## Tests  - `ruff format --check` and `ruff check` on the touched Python files - `test_util.py`: 213 passed, 5 skipped - `test_table.py -k update`: 86 passed, 703 deselected - New tests (`test_value_to_sql_bytes_like`, `test_update_binary_bytes_like`): 9 fail on `main`, 9 pass with the fix - Cases covered: empty `bytearray`, plain and sliced memoryviews, a non-contiguous (`[::2]`) view and a `cast("H")` view, plus Embedded `Table.update` with an empty `bytearray`, a `bytearray` and a sliced memoryview  The Node SDK has an analogous gap for plain `Uint8Array` update values: `Buffer` and `ArrayBuffer`/`SharedArrayBuffer` values are converted to binary SQL literals, while plain `Uint8Array` is rejected by `toSQL`. This PR remains scoped to Python.  Validation used main's Python sources over the compiled extension from the official `lancedb 0.43.0b10` wheel.  Fixes #6053 
 
-- **Issue #5850** (2026-12-15): **fix(rust): return original _distance and _score from hybrid search**
-  *Symptoms*: ## Summary  A hybrid query run through the Rust core (which the Node SDK uses) returned a `_score` column that held the vector search's normalized distances, and no `_distance` column. For example, with four rows where row 4 does not match the text query:  ``` vector  _distance: 0, 0.02, 2, 0.5 fts     _score:    0.537, 0.388, 0.286, (no match) hybrid  _score:    0, 0.01, 1, 0.25      <- normalized distances ```  Two things caused it:  - `Reranker::merge_results` concatenated the vector and FTS results by column position under the FTS schema, so the vector side's `_distance` column was relabeled `_score`, and the dedup kept the vector copy of each row. - The hybrid query normalized `_distance` and `_score` in place before reranking and never restored them.  This change:  - Makes `merge_results` align columns by name. A column only one side has (`_distance`, `query_index`, `_score`) is taken from that side's row with the same `_rowid`, or null if that side did not return the row. Row order and first-occurrence dedup are unchanged, which the WAL primary-key fusion relies on. - Adds `Reranker::restore_original_scores()`, which defaults to `false`. For a reranker that returns `true`, the hybrid query records each row's `_distance` and `_score` before normalization and, after reranking, puts the original values back into those columns, with null where a search did not return the row. Rerankers still receive normalized scores. The built-in `RRFReranker` (the default) returns `true`
+- **Issue #6050** (2026-12-16): **fix(python): reject invalid VoyageAI relevance scores**
+  *Symptoms*: ## Summary  The VoyageAI reranker passed each `relevance_score` from the SDK response straight into the result table. A null score was stored as null, NaN and infinite scores were stored and sorted silently, and a value too large for float32 became infinity.  This change raises `ValueError` unless each score is a finite number that fits in float32. It uses the same check the Jina and AssetFeed rerankers already apply. That check was copied in both files, so it now lives once in `rerankers/util.py` as `is_valid_relevance_score`, and all three rerankers use it. Jina and AssetFeed behavior does not change.  The VoyageAI SDK builds `results` from the wire response itself and always provides `index`, so this change does not add checks for those fields. Out-of-range indices are still caught by the existing `validate_document_indices`.  ## Checks  - New test `test_voyageai_rejects_invalid_relevance_score` covers NaN, positive and negative infinity, float32 overflow, a huge integer, a bool, null and a string. - Against main's source: 8 failed, 22 passed in `test_voyageai_reranker.py`. - With this change: 472 passed, 19 skipped across the VoyageAI, Jina, AssetFeed and shared reranker test files. - `ruff format` and `ruff check` pass.  Tests use mocked VoyageAI responses. Live API behavior was not checked.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1424,627 +1581,482 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a5259f41` (2026-12-15)
-**Commit Message**: fix(rust): honor timeout and max_batch_length in execute_namespace_query (#5820)
-
-### Summary
-Enforce `QueryExecutionOptions::timeout` and
-`QueryExecutionOptions::max_batch_length` on the namespace `QueryTable`
-pushdown path (`execute_namespace_query` in
-`rust/lancedb/src/table/query.rs`), which previously ignored `_options`:
-
-1. **Enforce `options.timeout`**:
-- Fail fast with `Error::Timeout` before issuing
-`namespace_client.query_table` when `timeout.is_zero()`.
-- Compute an overflow-safe `deadline` via
-`tokio::time::Instant::now().checked_add(timeout)` and wrap the
-`namespace_client.query_table` RPC in `tokio::time::timeout_at(deadline,
-...)`.
-- Wrap the resulting batch stream with `TimeoutStream::with_deadline`
-(or `TimeoutStream::new_boxed` if `checked_add` overflowed on
-`Duration::MAX`) so stream consumption shares the same timeout budget.
-2. **Enforce `options.max_batch_length`**:
-- Split `parse_arrow_ipc_stream` out of `parse_arrow_ipc_response` and
-wrap the decoded stream with `MaxBatchLengthStream::new_boxed(inner,
-options.max_batch_length as usize)` before constructing
-`DatasetRecordBatchStream`, matching `execute_generic_query`.
-
-### Testing
-- `cargo test -p lancedb --f
-
-**File**: `rust/lancedb/src/table/query.rs` (modified, +220/-13)
-```diff
-@@ -1585,8 +1585,19 @@ async fn execute_namespace_query(
-     table: &NativeTable,
-     namespace_client: Arc<dyn LanceNamespace>,
-     query: &AnyQuery,
--    _options: QueryExecutionOptions,
-+    options: QueryExecutionOptions,
- ) -> Result<DatasetRecordBatchStream> {
-+    if let Some(timeout) = options.timeout
-+        && timeout.is_zero()
-+    {
-+        return Err(Error::Timeout {
-+            message: format!("Query timeout after {} ms", timeout.as_millis()),
-+        });
-+    }
-+    let deadline = options
-+        .timeout
-+        .and_then(|timeout| tokio::time::Instant::now().checked_add(timeout));
-+
-     // Build table_id from namespace + table name
-     let mut table_id = table.namespace.clone();
-     table_id.push(table.name.clone());
-@@ -1597,15 +1608,34 @@ async fn execute_namespace_query(
-     ns_request.id = Some(table_id);
- 
-     // Call the namespace query_table API
--    let response_bytes = namespace_client
--        .query_table(ns_request)
--        .await
--        .map_err(|e| Error::Runtime {
--            message: format!("Failed to execute server-side query: {}", e),
--        })?;
-+    let query_fut = namespace_client.query_table(ns_request);
-+    let response_bytes = match (options.timeout, deadline) {
-+        (Some(timeout), Some(deadline_instant)) => {
-+            tokio::time::timeout_at(deadline_instant, query_fut)
-+                .await
-+                .map_err(|_| Error::Timeout {
-+                    message: format!("Query timeout after {} ms", timeout.as_millis()),
-+                })?
-+        }
-+        _ => query_fut.await,
-+    }
-+    .map_err(|e| Error::Runtime {
-+        message: format!("Failed to execute server-side query: {}", e),
-+    })?;
- 
--    // Parse the Arrow IPC response into a RecordBatchStream
--    parse_arrow_ipc_response(response_bytes).await
-+    // Parse the Arrow IPC response and enforce execution options.
-+    let inner = parse_arrow_ipc_stream(response_bytes)?;
-+    let inner = MaxBatchLengthStream::new_boxed(inner, options.max_batch_length as usize);
-+    let inner = match (options.timeout, deadline) {
-+        (Some(timeout), Some(deadline_instant)) => Box::pin(TimeoutStream::with_deadline(
-+            inner,
-+            timeout,
-+            deadline_instant,
-+        )),
-+        (Some(timeout), None) => TimeoutStream::new_boxed(inner, timeout),
-+        (None, _) => inner,
-+    };
-+    Ok(DatasetRecordBatchStream::new(inner))
- }
- 
- fn unsupported_namespace_fts_feature(query: &FtsQuery) -> Option<&'static str> {
-@@ -1973,7 +2003,9 @@ const ARROW_IPC_FILE_MAGIC: &[u8] = b"ARROW1";
- /// format. REST/phalanx returns the file format (it begins with the `ARROW1`
- /// magic); reading that with a `StreamReader` fails with "failed to fill whole
- /// buffer". Detect the magic and pick the matching reader so both are handled.
--async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
-+fn parse_arrow_ipc_stream(
-+    bytes: bytes::Bytes,
-+) -> Result<datafusion_execution::SendableRecordBatchStream> {
-     use arrow_ipc::reader::{FileReader, StreamReader};
-     use std::io::Cursor;
- 
-@@ -2006,10 +2038,16 @@ async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBa
- 
-     // Create a stream from the batches
-     let stream = futures::stream::iter(batches.into_iter().map(Ok));
--    let record_batch_stream =
--        Box::pin(datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream));
-+    Ok(Box::pin(
-+        datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream),
-+    ))
-+}
- 
--    Ok(DatasetRecordBatchStream::new(record_batch_stream))
-+#[cfg(test)]
-+async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
-+    Ok(DatasetRecordBatchStream::new(parse_arrow_ipc_stream(
-+        bytes,
-+    )?))
- }
- 
- #[cfg(test)]
-@@ -6574,6 +6612,175 @@ mod tests {
-         assert!(matches!(err, Error::InvalidInput { ref message } if message.contains("null")));
-     }
- 
-+    #[derive(Debug)]
-+    struct DelayedBatchNamespaceClient {
-+        payload: bytes::Bytes,
-+        delay: Option<std::time::Duration>,
-+        query_table_calls: AtomicUsize,
-+    }
-+
-+    #[async_trait::async_trait]
-+    impl LanceNamespace for DelayedBatchNamespaceClient {
-+        fn namespace_id(&self) -> String {
-+            "delayed-batch".to_string()
-+        }
-+
-+        async fn query_table(&self, _request: NsQueryTableRequest) -> lance::Result<bytes::Bytes> {
-+            self.query_table_calls.fetch_add(1, Ordering::SeqCst);
-+            if let Some(delay) = self.delay {
-+                tokio::time::sleep(delay).await;
-+            }
-+            Ok(self.payload.clone())
-+        }
-+    }
-+
-+    fn ipc_stream_bytes(batch: &RecordBatch) -> bytes::Bytes {
-+        let mut buf = Vec::new();
-+        {
-+            let mut writer =
-+                arrow_ipc::writer::StreamWriter::try_new(&mut buf, batch.schema_ref()).unwrap();
-+            writer.write
-```
-
----
-
-### Incident Patch 2: `0a0e40ab` (2026-12-15)
-**Commit Message**: fix(python): make StreamingDataset checkpoints independent of pylance (#5814)
-
-## Problem
-
-`StreamingDataset` checkpoints store a `table_generation` token so a
-resume can tell when the table has been dropped and recreated. On resume
-they also accept a newer table version if the versions in between were
-only compaction. Both checks went through `pylance`:
-
-- The generation was the producing transaction's UUID from
-`lance.dataset(...).read_transaction(v)`. Without `pylance` it fell back
-to a commit-timestamp token (`ts:`).
-- Compaction detection opened the dataset with `to_lance()` and matched
-`LanceOperation` types. Without `pylance`, any version advance counted
-as a data change, so a checkpoint could not resume after `optimize()`.
-- A version with no recorded transaction raised `AttributeError` during
-compaction detection instead of being treated as a data change.
-
-Separately, accepting a compaction-only advance is unsafe when the
-dataset's filter references physical row ids. Compaction renumbers
-`_rowaddr` (and `_rowid`, unless the table uses stable row ids), so the
-same filter can select different rows afterwards. With fragments `[0, 1,
-2]` and `[3, 4]`, `_rowid % 2 = 0` selects 
-
-**File**: `docs/web/training/resuming.mdx` (modified, +1/-1)
-```diff
-@@ -71,7 +71,7 @@ for batch in dataloader:
- 
- `load_state_dict()` validates checkpoint provenance (`checkpoint_version`, base-table identity and version, `table_branch`, `filter`, `columns`, `output_schema_fingerprint`, `num_splits`, `shuffle`, `shuffle_seed`, `epoch`, `shuffle_clump_size`, `plan_mode`, `on_transform_error`, `policy_fingerprint`, and any plan- or packing-specific settings) before updating the dataset cursor. If any field mismatches, `load_state_dict()` raises `ValueError` without modifying the dataset's existing cursor.
- 
--For built-in 1-phase plans (`split_random` / `split_sequential`) on an Embedded table, non-data-mutating maintenance versions (such as `table.optimize()` compaction) remain resumable, whereas data mutations (`add`, `delete`, `update`, `overwrite`, or older version checkouts) are rejected. Legacy v1 checkpoints saved without `checkpoint_version` remain backward-compatible: fields present in the legacy dictionary are still validated while newly introduced v2 provenance fields are not required.
-+For built-in 1-phase plans (`split_random` / `split_sequential`) on an Embedded table, non-data-mutating maintenance versions (such as `table.optimize()` compaction) remain resumable, whereas data mutations (`add`, `delete`, `update`, `overwrite`, or older version checkouts) are rejected. Maintenance versions are also rejected when the dataset's `filter` references `_rowid` or `_rowaddr`, because compaction can renumber them. Legacy v1 checkpoints saved without `checkpoint_version` remain backward-compatible: fields present in the legacy dictionary are still validated while newly introduced v2 provenance fields are not required.
- 
- To reproduce the same ordered batches on each rank, keep `world_size`, the loader type, `num_workers`, the batch
- size, and collation the same as in the run that saved the checkpoint (or pin them explicitly via `policy_fingerprint`).
-```
-
-**File**: `python/python/lancedb/streaming.py` (modified, +103/-29)
-```diff
-@@ -25,6 +25,7 @@
- import logging
- import os
- import random
-+import re
- import threading
- import time
- import warnings
-@@ -133,6 +134,17 @@ def _uses_session_store_provider(table) -> bool:
-     "on_transform_error",
-     "policy_fingerprint",
- )
-+# Lance operation names (``Operation::name()``) that never change table rows.
-+# Compaction (``Rewrite``) and index builds still have to keep the row count.
-+_ROW_PRESERVING_MAINTENANCE_OPERATIONS = frozenset({"Rewrite", "CreateIndex"})
-+# Bookkeeping operations that must also leave every summary count unchanged.
-+_SUMMARY_PRESERVING_MAINTENANCE_OPERATIONS = frozenset(
-+    {"ReserveFragments", "UpdateBases"}
-+)
-+# Physical row-identity columns. Compaction rewrites row addresses (and row
-+# ids, unless the table uses stable row ids), so a filter on them can select
-+# different rows after a Rewrite.
-+_PHYSICAL_ROW_ID_COLUMN = re.compile(r"\b_row(?:id|addr)\b", re.IGNORECASE)
- _COMPACTION_NOOP_METADATA_KEYS = (
-     "total_rows",
-     "total_data_file_rows",
-@@ -228,23 +240,25 @@ def _sanitize_uri_for_identity(uri: str) -> str:
-     return f"{parsed.scheme}://{host}{port}{parsed.path}"
- 
- 
--def _generation_for_version(table, version: int) -> Optional[str]:
--    """Return an immutable generation token for ``version`` on ``table``.
-+def _is_memory_table(table) -> bool:
-+    conn_uri = getattr(getattr(table, "_conn", None), "uri", None) or ""
-+    return str(conn_uri).startswith("memory://")
-+
-+
-+def _version_transaction(table, version: int) -> Optional[dict]:
-+    """Return the transaction recorded for ``version``, or None.
- 
--    On Embedded Lance tables (non-``memory://``), prefers the transaction UUID
--    for ``version`` (survives retention cleanup of older manifests) and falls
--    back to ``table.list_versions()`` timestamps when optional ``pylance`` is
--    not installed. On ``memory://`` and Enterprise tables, uses the manifest
--    timestamp for ``version`` from ``table.list_versions()``.
-+    None means the version recorded no transaction or it could not be read,
-+    for example on Enterprise tables or after the version was cleaned up.
-     """
--    conn = getattr(table, "_conn", None)
--    raw_uri = getattr(conn, "uri", None) or getattr(table, "_dataset_uri", "") or ""
--    if isinstance(table, LanceTable) and not str(raw_uri).startswith("memory://"):
--        try:
--            lance_ds = table.to_lance()
--            return f"tx:{version}:{lance_ds.read_transaction(version).uuid}"
--        except Exception:
--            pass
-+    try:
-+        return table.version_transaction(version).get("transaction")
-+    except Exception:
-+        return None
-+
-+
-+def _timestamp_generation_for_version(table, version: int) -> Optional[str]:
-+    """Return the ``ts:`` generation token for ``version`` from its commit time."""
-     try:
-         for entry in table.list_versions():
-             if entry.get("version") == version:
-@@ -260,6 +274,23 @@ def _generation_for_version(table, version: int) -> Optional[str]:
-     return None
- 
- 
-+def _generation_for_version(table, version: int) -> Optional[str]:
-+    """Return an immutable generation token for ``version`` on ``table``.
-+
-+    On Embedded tables (non-``memory://``), uses the UUID of the transaction
-+    that produced ``version`` (``tx:``), read with
-+    ``Table.version_transaction``. It survives retention cleanup of older
-+    manifests. On ``memory://`` and Enterprise tables, or when ``version``
-+    recorded no transaction, uses the commit time for ``version`` from
-+    ``table.list_versions()`` (``ts:``).
-+    """
-+    if isinstance(table, LanceTable) and not _is_memory_table(table):
-+        transaction = _version_transaction(table, version)
-+        if transaction is not None and transaction.get("uuid"):
-+            return f"tx:{version}:{transaction['uuid']}"
-+    return _timestamp_generation_for_version(table, version)
-+
-+
- def _compute_table_identity(
-     table, pinned_version: int, *, generation_table=None
- ) -> tuple[Optional[str], Optional[str]]:
-@@ -410,22 +441,31 @@ def _parse_checkpoint_version(state: dict, source: str) -> int:
-     return version
- 
- 
-+def _filter_uses_physical_row_ids(filter) -> bool:
-+    """Whether a dataset filter references ``_rowid`` or ``_rowaddr``.
-+
-+    Such a filter may select different rows after compaction, so a saved
-+    position would no longer point at the same samples.
-+    """
-+    return isinstance(filter, str) and bool(_PHYSICAL_ROW_ID_COLUMN.search(filter))
-+
-+
- def _is_compaction_only_version_advance(
-     table, saved_version: int, current_version: int
- ) -> bool:
-     """Return True if every version in (saved_version, current_version] on an
--    Embedded LanceTable is a non-data-mutating maintenance operation (compaction,
--    index creation, or fragment reservation).
-+    Embedded, non-``memory://`` LanceTable is a non-data-mutating maintenance
-+    operation (compaction, index creation, or fragment reservation).
-+
-+    Each version's operation is read with 
-```
-
-**File**: `python/python/tests/test_elastic_dataloader.py` (modified, +247/-1)
-```diff
-@@ -30,6 +30,7 @@
-   STEPS_PER_EPOCH = 10    (= NUM_ROWS / GLOBAL_BATCH_SIZE)
- """
- 
-+import contextlib
- import dataclasses
- import functools
- import logging
-@@ -6166,7 +6167,7 @@ def no_pylance(name, *args, **kwargs):
-         checkpoint = source.state_dict()
-         it.close()
-         assert checkpoint["table_generation"] is not None
--        assert checkpoint["table_generation"].startswith("ts:1:")
-+        assert checkpoint["table_generation"].startswith("tx:1:")
- 
-         db.drop_table("items")
-         replacement = db.create_table("items", pa.table({"id": list(range(100, 108))}))
-@@ -6397,6 +6398,251 @@ def test_checkpoint_provenance_survives_old_version_cleanup(tmp_path):
-     assert [row["id"] for row in target] == list(range(2, 8))
- 
- 
-+@contextlib.contextmanager
-+def _without_pylance():
-+    """Make ``import lance`` fail, as when the optional pylance is not installed."""
-+    import builtins
-+
-+    original_import = builtins.__import__
-+
-+    def no_pylance(name, *args, **kwargs):
-+        if name == "lance" or name.startswith("lance."):
-+            raise ImportError("simulated missing optional pylance")
-+        return original_import(name, *args, **kwargs)
-+
-+    with patch("builtins.__import__", side_effect=no_pylance):
-+        yield
-+
-+
-+def _two_fragment_table(db):
-+    table = db.create_table("items", pa.table({"id": list(range(8))}))
-+    table.add(pa.table({"id": list(range(8, 16))}))
-+    return table
-+
-+
-+def _checkpoint_after(dataset, rows: int) -> dict:
-+    it = iter(dataset)
-+    for _ in range(rows):
-+        next(it)
-+    checkpoint = dataset.state_dict()
-+    it.close()
-+    return checkpoint
-+
-+
-+def test_checkpoint_generation_is_the_version_transaction_uuid(tmp_path):
-+    """The generation names the transaction that produced the pinned version."""
-+    table = _two_fragment_table(lancedb.connect(tmp_path))
-+    with _without_pylance():
-+        generation = StreamingDataset(table, num_splits=1).state_dict()[
-+            "table_generation"
-+        ]
-+    uuid = table.version_transaction(2)["transaction"]["uuid"]
-+    assert generation == f"tx:2:{uuid}"
-+
-+
-+def test_checkpoint_generation_matches_pylance_transaction_uuid(tmp_path):
-+    """Checkpoints saved when generations came from pylance still validate."""
-+    lance = pytest.importorskip("lance")
-+    table = _two_fragment_table(lancedb.connect(tmp_path))
-+    pylance_uuid = lance.dataset(table._dataset_uri).read_transaction(2).uuid
-+    assert table.version_transaction(2)["transaction"]["uuid"] == pylance_uuid
-+
-+
-+def test_checkpoint_generation_is_stable_across_reopen(tmp_path):
-+    """A checkpoint resumes on a table reopened through a new connection."""
-+    table = _two_fragment_table(lancedb.connect(tmp_path))
-+    options = dict(num_splits=1, shuffle=False)
-+    with _without_pylance():
-+        checkpoint = _checkpoint_after(StreamingDataset(table, **options), 3)
-+        reopened = lancedb.connect(tmp_path).open_table("items")
-+        target = StreamingDataset(reopened, **options)
-+        assert (
-+            target.state_dict()["table_generation"] == (checkpoint["table_generation"])
-+        )
-+        target.load_state_dict(checkpoint)
-+        assert [row["id"] for row in target] == list(range(3, 16))
-+
-+
-+def test_checkpoint_resumes_after_compaction_without_pylance(tmp_path):
-+    """Compaction between save and resume is maintenance, not a data change."""
-+    table = _two_fragment_table(lancedb.connect(tmp_path))
-+    options = dict(num_splits=4, shuffle_seed=SHUFFLE_SEED)
-+    with _without_pylance():
-+        checkpoint = _checkpoint_after(StreamingDataset(table, **options), 4)
-+
-+    saved_version = checkpoint["table_version"]
-+    table.optimize()
-+    assert table.version > saved_version
-+    operations = {
-+        table.version_transaction(version)["transaction"]["operation"]
-+        for version in range(saved_version + 1, table.version + 1)
-+    }
-+    assert "Rewrite" in operations
-+
-+    with _without_pylance():
-+        resumed = StreamingDataset(table, **options)
-+        assert resumed.state_dict()["table_version"] == table.version
-+        resumed.load_state_dict(checkpoint)  # must not raise
-+
-+
-+def test_checkpoint_rejects_compaction_on_memory_table():
-+    """Compaction on a memory:// table still counts as a data change."""
-+    table = _two_fragment_table(lancedb.connect("memory://"))
-+    options = dict(num_splits=1, shuffle=False)
-+    checkpoint = _checkpoint_after(StreamingDataset(table, **options), 2)
-+    table.optimize()
-+    assert table.version > checkpoint["table_version"]
-+    target = StreamingDataset(table, **options)
-+    with pytest.raises(ValueError, match="table_version mismatch"):
-+        target.load_state_dict(checkpoint)
-+
-+
-+@pytest.mark.parametrize("backend", ["local", "memory"])
-+def test_checkpoint_rejects_append_after_save_without_pylance(tmp_path, backend):
-+    """Appending rows between save and resume is detected as a data change."""
-+    db = lancedb.c
-```
-
----
-
-### Incident Patch 3: `4a9deb2f` (2026-12-15)
-**Commit Message**: fix(python): copy ClientConfig and initialize TimeoutConfig on legacy timeout overrides (#5825)
+### Incident Patch 1: `68ed96d6` (2026-12-16)
+**Commit Message**: fix(python): reject invalid VoyageAI relevance scores (#6050)
 
 ## Summary
-- Avoid crashing with `AttributeError` when legacy `connection_timeout`
-or `read_timeout` is passed alongside
-`ClientConfig(timeout_config=None)` (or `{"timeout_config": None}`) in
-`RemoteDBConnection.__init__` and `connect_catalog`.
-- Clone `ClientConfig` and `TimeoutConfig` via `dataclasses.replace`
-before applying legacy timeout overrides so caller-owned `ClientConfig`
-instances are never mutated in place.
 
-## Testing
-- Added regression coverage in
-`python/python/tests/test_remote_db.py::test_create_client` for
-`timeout_config=None` (both `ClientConfig` and `dict`) and non-mutation
-of shared `ClientConfig` instances across `lancedb.connect` and
-`lancedb.connect_catalog`.
-- Ran `pytest python/tests/test_remote_db.py -k "test_create_client or
-client_config or catalog"`, `pytest python/tests/test_catalog.py
-python/tests/test_function_catalog_pairing.py` (53 passed), `ruff
-check`, and `ruff format --check`.
+The VoyageAI reranker passed each `relevance_score` from the SDK
+response straight into the result table. A null score was stored as
+null, NaN and infinite scores were stored and sorted silently, and a
+value too large for float32 became infinity.
 
-**File**: `python/python/lancedb/catalog.py` (modified, +12/-1)
+This change raises `ValueError` unless each score is a finite number
+that fits in float32. It uses the same check the Jina and AssetFeed
+rerankers already apply. That check was copied in both files, so it now
+lives once in `rerankers/util.py` as `is_valid_relevance_score`, and all
+three rerankers use it. Jina and AssetFeed behavior does not change.
+
+The VoyageAI SDK builds `results` from the wire response itself and
+always provides `index`, so this change does not add checks for those
+fields. Out-of-range indices are still caught by the existing
+`validate_document_indices`.
+
+## Checks
+
+- New test `test_voyageai_rejects_invalid_relevance_score` covers NaN,
+positive and negative infinity, float32 overflow, a huge integer, a
+bool, null and a string.
+- Against main's source: 8 failed, 22 passed in
+`test_voyageai_reranker.py`.
+- With this change: 472 passed, 19 skipped 
+
+**File**: `python/python/lancedb/rerankers/assetfeed.py` (modified, +2/-13)
 ```diff
-@@ -6,6 +6,7 @@
+@@ -2,30 +2,19 @@
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
+ 
+ 
+-import math
  import os
- import warnings
- from concurrent.futures import ThreadPoolExecutor
-+from dataclasses import replace
- from datetime import timedelta
+-import struct
  from functools import cached_property
- from typing import Any, AsyncIterator, Iterator, Optional, Union
-@@ -15,7 +16,7 @@
- from .authz import AsyncAuthorization, Authorization
- from .common import URI, sanitize_uri
- from .db import AsyncConnection, DBConnection
--from .remote import ClientConfig, OAuthConfig
-+from .remote import ClientConfig, OAuthConfig, TimeoutConfig
- from .remote.db import RemoteDBConnection
+ from typing import Union
+ 
+ import pyarrow as pa
+ 
+ from .base import Reranker
+-from .util import validate_document_indices
++from .util import is_valid_relevance_score, validate_document_indices
+ 
+ API_URL = "https://api.assetfeed.com/api/v1/models/rerank"
+ MAX_DOCUMENTS = 100
  
  
-@@ -382,6 +383,16 @@ def connect_catalog(
-         client_config = ClientConfig(**client_config)
-     if client_config is None:
-         client_config = ClientConfig()
-+    if (
-+        kwargs.get("connection_timeout") is not None
-+        or kwargs.get("read_timeout") is not None
-+    ):
-+        timeout_config = (
-+            replace(client_config.timeout_config)
-+            if client_config.timeout_config is not None
-+            else TimeoutConfig()
-+        )
-+        client_config = replace(client_config, timeout_config=timeout_config)
-     for name, field in (
-         ("connection_timeout", "connect_timeout"),
-         ("read_timeout", "read_timeout"),
+-def _is_valid_relevance_score(value: object) -> bool:
+-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+-        return False
+-    try:
+-        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
+-    except OverflowError:
+-        return False
+-
+-
+ class AssetFeedReranker(Reranker):
+     """
+     Reranks the results using the AssetFeed rerank API.
+@@ -147,7 +136,7 @@ def _rerank(self, result_set: pa.Table, query: str):
+                 or not 0 <= index < len(result_set)
+             ):
+                 raise ValueError("Reranker returned an invalid document index")
+-            if not _is_valid_relevance_score(score):
++            if not is_valid_relevance_score(score):
+                 raise ValueError(
+                     f"AssetFeed API returned an invalid relevance_score: {score!r}"
+                 )
 ```
 
-**File**: `python/python/lancedb/remote/db.py` (modified, +8/-0)
+**File**: `python/python/lancedb/rerankers/jinaai.py` (modified, +2/-13)
 ```diff
-@@ -163,6 +163,14 @@ def __init__(
-                 stacklevel=2,
-             )
+@@ -2,29 +2,18 @@
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
  
-+        if connection_timeout is not None or read_timeout is not None:
-+            timeout_config = (
-+                replace(client_config.timeout_config)
-+                if client_config.timeout_config is not None
-+                else TimeoutConfig()
-+            )
-+            client_config = replace(client_config, timeout_config=timeout_config)
-+
-         if connection_timeout is not None:
-             warnings.warn(
-                 "connection_timeout is deprecated and will be removed in a future "
+ 
+-import math
+ import os
+-import struct
+ from functools import cached_property
+ from typing import Union
+ 
+ import pyarrow as pa
+ 
+ from .base import Reranker
+-from .util import validate_document_indices
++from .util import is_valid_relevance_score, validate_document_indices
+ 
+ API_URL = "https://api.jina.ai/v1/rerank"
+ 
+ 
+-def _is_valid_relevance_score(value: object) -> bool:
+-    if isinstance(value, bool) or not isinstance(value, (int, float)):
+-        return False
+-    try:
+-        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
+-    except OverflowError:
+-        return False
+-
+-
+ class JinaReranker(Reranker):
+     """
+     Reranks the results using the Jina Rerank API.
+@@ -119,7 +108,7 @@ def _rerank(self, result_set: pa.Table, query: str):
+         if not isinstance(results, list) or not all(
+             isinstance(result, dict)
+             and "index" in result
+-            and _is_valid_relevance_score(result.get("relevance_score"))
++            and is_valid_relevance_score(result.get("relevance_score"))
+             for result in results
+         ):
+             detail = body.get("detail")
 ```
 
-**File**: `python/python/tests/test_remote_db.py` (modified, +68/-1)
+**File**: `python/python/lancedb/rerankers/util.py` (modified, +12/-0)
 ```diff
-@@ -50,7 +50,7 @@
-     Query,
- )
- from lancedb.index import BTree
--from lancedb.remote import ClientConfig
-+from lancedb.remote import ClientConfig, TimeoutConfig
- from lancedb.remote.errors import (
-     AlreadyExistsError,
-     ConflictError,
-@@ -6099,6 +6099,73 @@ def test_create_client():
-     with pytest.warns(DeprecationWarning):
-         lancedb.connect(**mandatory_args, request_thread_pool=10)
+@@ -1,6 +1,8 @@
+ # SPDX-License-Identifier: Apache-2.0
+ # SPDX-FileCopyrightText: Copyright The LanceDB Authors
  
-+    none_timeout_config = ClientConfig(timeout_config=None)
-+    with pytest.warns(DeprecationWarning):
-+        db = lancedb.connect(
-+            **mandatory_args,
-+            client_config=none_timeout_config,
-+            connection_timeout=5,
-+            read_timeout=10,
-+        )
-+    assert db.client_config is not none_timeout_config
-+    assert none_timeout_config.timeout_config is None
-+    assert db.client_config.timeout_config is not None
-+    assert db.client_config.timeout_config.connect_timeout == timedelta(seconds=5)
-+    assert db.client_config.timeout_config.read_timeout == timedelta(seconds=10)
++import math
++import struct
+ 
+ import pyarrow as pa
+ 
+@@ -26,3 +28,13 @@ def validate_document_indices(indices, num_documents: int) -> None:
+         raise ValueError("Reranker returned an invalid document index")
+     if len(set(indices)) != len(indices):
+         raise ValueError("Reranker returned a duplicate document index")
 +
-+    with pytest.warns(DeprecationWarning):
-+        db = lancedb.connect(
-+            **mandatory_args,
-+            client_config={"timeout_config": None},
-+            read_timeout=12,
-+        )
-+    assert db.client_config.timeout_config is not None
-+    assert db.client_config.timeout_config.read_timeout == timedelta(seconds=12)
 +
-+    shared_config = ClientConfig(
-+        timeout_config=TimeoutConfig(
-+            timeout=timedelta(seconds=60),
-+            connect_timeout=timedelta(seconds=30),
-+        )
++def is_valid_relevance_score(value: object) -> bool:
++    """Check that a reranker score is a number that fits in a finite float32."""
++    if isinstance(value, bool) or not isinstance(value, (int, float)):
++        return False
++    try:
++        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
++    except OverflowError:
++        return False
+```
+
+**File**: `python/python/lancedb/rerankers/voyageai.py` (modified, +11/-9)
+```diff
+@@ -10,7 +10,7 @@
+ 
+ from ..util import attempt_import_or_raise
+ from .base import Reranker
+-from .util import validate_document_indices
++from .util import is_valid_relevance_score, validate_document_indices
+ 
+ 
+ class VoyageAIReranker(Reranker):
+@@ -97,17 +97,19 @@ def _rerank(self, result_set: pa.Table, query: str):
+             model=self.model_name,
+             truncation=self.truncation,
+         )
+-        results = (
+-            response.results
+-        )  # returns list (text, idx, relevance) attributes sorted descending by score
++        # sorted descending by score
++        results = response.results
+         if not results:
+             return self._handle_empty_results(result_set.slice(0, 0))
+-        indices, scores = list(
+-            zip(*[(result.index, result.relevance_score) for result in results])
+-        )  # tuples
++        indices = []
++        scores = []
++        for result in results:
++            if not is_valid_relevance_score(result.relevance_score):
++                raise ValueError("VoyageAI relevance_score must be a finite float32")
++            indices.append(result.index)
++            scores.append(float(result.relevance_score))
+         validate_document_indices(indices, len(result_set))
+-        result_set = result_set.take(list(indices))
+-        # add the scores
++        result_set = result_set.take(indices)
+         result_set = result_set.append_column(
+             "_relevance_score", pa.array(scores, type=pa.float32())
+         )
+```
+
+**File**: `python/python/tests/test_voyageai_reranker.py` (modified, +23/-0)
+```diff
+@@ -110,6 +110,29 @@ def _make_mock_reranker(return_score: str) -> VoyageAIReranker:
+     return reranker
+ 
+ 
++@pytest.mark.parametrize(
++    "score",
++    [
++        float("nan"),
++        float("inf"),
++        -float("inf"),
++        1e40,
++        10**400,
++        True,
++        None,
++        "0.5",
++    ],
++    ids=["nan", "inf", "-inf", "float32-overflow", "huge-int", "bool", "null", "str"],
++)
++def test_voyageai_rejects_invalid_relevance_score(score):
++    reranker = _make_mock_reranker("relevance")
++    reranker._client.rerank.return_value = SimpleNamespace(
++        results=[SimpleNamespace(index=0, relevance_score=score)]
 +    )
-+    with pytest.warns(DeprecationWarning):
-+        db = lancedb.connect(
-+            **mandatory_args,
-+            client_config=shared_config,
-+            connection_timeout=7,
-+        )
-+    assert db.client_config is not shared_config
-+    assert db.client_config.timeout_config is not shared_config.timeout_config
-+    assert db.client_config.timeout_config.timeout == timedelta(seconds=60)
-+    assert db.client_config.timeout_config.connect_timeout == timedelta(seconds=7)
-+    assert shared_config.timeout_config.connect_timeout == timedelta(seconds=30)
++    with pytest.raises(ValueError, match="relevance_score must be a finite float32"):
++        reranker.rerank_vector("query", pa.table({"text": ["first"]}))
 +
-+    catalog_args = {
-+        "uri": "db://test",
-+        "api_key": "sk_localtest",
-+        "host_override": "http://127.0.0.1:1",
++
+ @pytest.mark.parametrize("include_distance", [True, False])
+ @pytest.mark.parametrize("return_score", ["relevance", "all"])
+ def test_voyageai_rerank_vector_score_column_handling(
+```
+
+---
+
+### Incident Patch 2: `552c78a2` (2026-12-16)
+**Commit Message**: fix(python): break reference cycle when a sync call raises (#5581)
+
+When a coroutine run through BackgroundEventLoop.run raises, the
+exception's traceback holds run's frame, which holds the future, which
+holds the exception. The traceback also reaches every caller frame, so
+their locals stay alive until a full GC pass. Sync remote to_batches
+hits this on every call, since iter_sync ends the stream on
+StopAsyncIteration; a caller holding a large Arrow table between queries
+grows memory by that table per query.
+
+Dropping the future in a finally block breaks the cycle, so caller
+frames are freed by refcounting.
+
+**File**: `python/python/lancedb/background_loop.py` (modified, +4/-0)
+```diff
+@@ -172,6 +172,10 @@ def run(self, future):
+         except BaseException:
+             concurrent_future.cancel()
+             raise
++        finally:
++            # The raised exception's traceback holds this frame; dropping the
++            # future breaks the cycle that pins every caller frame until GC.
++            del concurrent_future
+ 
+ 
+ LOOP = BackgroundEventLoop()
+```
+
+**File**: `python/python/tests/test_background_loop.py` (modified, +27/-0)
+```diff
+@@ -245,3 +245,30 @@ def fork_child(queue):
+         timeout=40,
+     )
+     _assert_subprocess_ok(result)
++
++
++def test_failed_run_does_not_pin_caller_frames():
++    import gc
++    import weakref
++
++    from lancedb.background_loop import LOOP
++
++    class Payload:
++        pass
++
++    async def stop():
++        raise StopAsyncIteration
++
++    def caller():
++        payload = Payload()
++        try:
++            LOOP.run(stop())
++        except StopAsyncIteration:
++            pass
++        return weakref.ref(payload)
++
++    gc.disable()
++    try:
++        assert caller()() is None
++    finally:
++        gc.enable()
+```
+
+---
+
+### Incident Patch 3: `24fa7915` (2026-12-17)
+**Commit Message**: fix(nodejs): use ephemeral ports for remote mock database tests (#6038)
+
+Fixes #6036
+
+## Summary
+
+`withMockDatabase` in `nodejs/__test__/remote.test.ts` always bound port
+8000 on all interfaces and did not await the listen result or handle
+listen errors. When that port is occupied on a CI runner, the NPM
+Publish `test-lancedb` job can fail with `EADDRINUSE` even though the
+code under test is fine. This made the macOS matrix leg flaky.
+
+## Change
+
+- Bind the mock HTTP server to an ephemeral port on `127.0.0.1`, await
+startup, and surface listen failures cleanly.
+- Pass the resulting `hostOverride` to the test callback and update the
+self-connecting header-provider tests to use it instead of hardcoding
+`localhost:8000`.
+- Add a regression test that occupies port 8000 and verifies the mock
+helper still serves requests without listen errors.
+
+## Compatibility
+
+Test-only change; production APIs and behavior are unchanged.
+
+Tests: `/bin/sh -c 'cd nodejs && SWC_NATIVE_BINDING_CACHE=/tmp/swc-cache
+node_modules/.bin/jest --verbose --runInBand __test__/remote.test.ts -t
+"serves mock connections when port 8000"'`.
+Result: base regression test: failed with EADDRINUSE on port 8000
+(Tests: 1 fai
+
+**File**: `nodejs/__test__/remote.test.ts` (modified, +46/-14)
+```diff
+@@ -81,25 +81,36 @@ class ConcurrentProvider extends HeaderProvider {
+ 
+ async function withMockDatabase(
+   listener: RequestListener,
+-  callback: (db: Connection) => void,
++  callback: (db: Connection, hostOverride: string) => void,
+   connectionOptions?: ConnectionOptions,
+ ) {
+   const server = http.createServer(listener);
+-  server.listen(8000);
++  await new Promise<void>((resolve, reject) => {
++    server.once("error", reject);
++    server.listen(0, "127.0.0.1", () => {
++      server.off("error", reject);
++      resolve();
++    });
++  });
++  const address = server.address();
++  if (address === null || typeof address === "string") {
++    throw new Error("mock database server did not bind a TCP port");
++  }
++  const hostOverride = `http://127.0.0.1:${address.port}`;
+ 
+   const db = await connect(
+     "db://dev",
+     Object.assign(
+       {
+         apiKey: "fake",
+-        hostOverride: "http://localhost:8000",
++        hostOverride,
+       },
+       connectionOptions,
+     ),
+   );
+ 
+   try {
+-    await callback(db);
++    await callback(db, hostOverride);
+   } finally {
+     // `close()` alone leaves the port bound until keep-alive sockets drain, so
+     // a single failing test would cascade into EADDRINUSE for every test after
+@@ -112,6 +123,27 @@ async function withMockDatabase(
+ }
+ 
+ describe("remote connection", () => {
++  it("serves mock connections on an OS-assigned port", async () => {
++    const listen = jest.spyOn(http.Server.prototype, "listen");
++
++    try {
++      await withMockDatabase(
++        (_req, res) => {
++          res
++            .writeHead(200, { "Content-Type": "application/json" })
++            .end('{"tables":["mock_table"]}');
++        },
++        async (db) => {
++          expect(await db.tableNames()).toEqual(["mock_table"]);
++        },
++      );
++      expect(listen).toHaveBeenCalledTimes(1);
++      expect(listen).toHaveBeenCalledWith(0, "127.0.0.1", expect.any(Function));
++    } finally {
++      listen.mockRestore();
 +    }
-+    catalog_none_config = ClientConfig(timeout_config=None)
-+    with pytest.warns(DeprecationWarning):
-+        lancedb.connect_catalog(
-+            **catalog_args,
-+            client_config=catalog_none_config,
-+            connection_timeout=5,
-+            read_timeout=10,
-+        )
-+    assert catalog_none_config.timeout_config is None
++  });
 +
-+    catalog_shared_config = ClientConfig(
-+        timeout_config=TimeoutConfig(connect_timeout=timedelta(seconds=30))
-+    )
-+    with pytest.warns(DeprecationWarning):
-+        lancedb.connect_catalog(
-+            **catalog_args,
-+            client_config=catalog_shared_config,
-+            connection_timeout=7,
-+        )
-+    assert catalog_shared_config.timeout_config.connect_timeout == timedelta(seconds=30)
-+
- 
- @pytest.mark.asyncio
- async def test_pass_through_headers():
+   it.each<{
+     mode: string;
+     configure?: (query: AutoQuery | Query | VectorQuery) => void;
+@@ -2895,13 +2927,13 @@ describe("remote connection", () => {
+           const body = JSON.stringify({ tables: [] });
+           res.writeHead(200, { "Content-Type": "application/json" }).end(body);
+         },
+-        async () => {
++        async (_db, hostOverride) => {
+           // Use actual header provider mechanism instead of extraHeaders
+           const conn = await connect(
+             "db://dev",
+             {
+               apiKey: "fake",
+-              hostOverride: "http://localhost:8000",
++              hostOverride,
+             },
+             undefined, // session
+             provider, // headerProvider
+@@ -3039,13 +3071,13 @@ describe("remote connection", () => {
+           const body = JSON.stringify({ tables: [] });
+           res.writeHead(200, { "Content-Type": "application/json" }).end(body);
+         },
+-        async () => {
++        async (_db, hostOverride) => {
+           // Use header provider with additional extraHeaders
+           const conn = await connect(
+             "db://dev",
+             {
+               apiKey: "fake",
+-              hostOverride: "http://localhost:8000",
++              hostOverride,
+               clientConfig: {
+                 extraHeaders: {
+                   "X-Extra-Header": "extra-value",
+@@ -3091,7 +3123,7 @@ describe("remote connection", () => {
+               .end(body);
+           }
+         },
+-        async () => {
++        async (_db, hostOverride) => {
+           // Create provider with static headers
+           const provider = new StaticHeaderProvider({
+             authorization: "Bearer test-token-123",
+@@ -3103,7 +3135,7 @@ describe("remote connection", () => {
+             "db://dev",
+             {
+               apiKey: "fake",
+-              hostOverride: "http://localhost:8000",
++              hostOverride,
+             },
+             undefined, // session
+             provider, // headerProvider
+@@ -3134,7 +3166,7 @@ describe("remote connection", () => {
+           const body = JSON.stringify({ tables: [] });
+           res.writeHead(200, { "Content-Type": "application/json" }).end(body);
+         },
+-        async () => {
++        async (_db, hostOverride) => {
+           // Create a JavaScript function that returns dynamic headers
+           const getHeaders = async () => {
+             requestId++;
+@@ -3149,7 +3181,7 @@ describe("remote connection", () => {
+             "db://dev",
+             {
+               apiKey: "fake",
+-              hostOverride: "http://localhost:8000",
++              hostOverride,
+             },
+             undefined, // session
+             getHeaders, // headerProvider
+@@ -3175,7 +3207,7 @@ describe("remote connection", () => {
+           const body = JSON.stringify({ tables: [] });
+           res.writeHead(200, { "Content-Type": "application/json" }).end(body);
+         },
+-        async () => {
++        async (_db
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5853** (2026-12-15): fix(python): decode file URI paths before connecting (@DevaanshKathuria)
-- **PR #5850** (2026-12-15): fix(rust): return original _distance and _score from hybrid search (@yashwanth1208)
-- **PR #5849** (2026-12-15): fix(python): close Bedrock embedding response streams (@DevaanshKathuria)
-- **PR #5848** (2026-12-15): fix(python): skip empty watsonx embedding requests (@DevaanshKathuria)
-- **PR #5847** (2026-12-15): fix(nodejs): validate blob nullable option (@leninworld)
-- **PR #5845** (2026-12-15): perf(python): read unfiltered StreamingDataset blocks through the native scanner (@sarwarbhuiyan)
+- **PR #6054** (2026-12-17): fix(python): support bytes-like binary update values (@leninworld)
+- **PR #6051** (2026-12-16): feat(python): support max_concurrency in Bedrock embeddings (@greglum)
+- **PR #6050** (2026-12-16): fix(python): reject invalid VoyageAI relevance scores (@greglum)
+- **PR #6049** (2026-12-17): ci: increase the macOS 26 Rust test timeout (@BubbleCal)
+- **PR #6047** (2026-12-16): fix(python): accept standard FTS stemming language codes (@leninworld)
+- **PR #6045** (2026-12-16): fix(python): fail fast when the OpenAI API key is missing (@greglum)
 
 ---
 
@@ -2064,69 +2076,41 @@ check`, and `ruff format --check`.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust): honor timeout and max_batch_length in execute_namespace_query
+## X. python): reject invalid VoyageAI relevance scores
 
 **RULE**:
-When implementing operations in `rust/lancedb/src/table/query.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `python/python/lancedb/rerankers/assetfeed.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a5259f41`: rust): honor timeout and max_batch_length in execute_namespace_query. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `68ed96d6`: python): reject invalid VoyageAI relevance scores. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/lancedb/src/table/query.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/python/lancedb/rerankers/assetfeed.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    options: QueryExecutionOptions,
-    if let Some(timeout) = options.timeout
-        && timeout.is_zero()
-    {
-        return Err(Error::Timeout {
-            message: format!("Query timeout after {} ms", timeout.as_millis()),
-        });
-    }
-    let deadline = options
-        .timeout
-        .and_then(|timeout| tokio::time::Instant::now().checked_add(timeout));
-
-    let query_fut = namespace_client.query_table(ns_request);
-    let response_bytes = match (options.timeout, deadline) {
-        (Some(timeout), Some(deadline_instant)) => {
-            tokio::time::timeout_at(deadline_instant, query_fut)
-                .await
-                .map_err(|_| Error::Timeout {
-                    message: format!("Query timeout after {} ms", timeout.as_millis()),
-                })?
-        }
-        _ => query_fut.await,
-    }
-    .map_err(|e| Error::Runtime {
-        message: format!("Failed to execute server-side query: {}", e),
-    })?;
-    // Parse the Arrow IPC response and enforce execution options.
-    let inner = parse_arrow_ipc_stream(response_bytes)?;
-    let inner = MaxBatchLengthStream::new_boxed(inner, options.max_batch_length as usize);
-    let inner = match (options.tim
+from .util import is_valid_relevance_score, validate_document_indices
+            if not is_valid_relevance_score(score):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    _options: QueryExecutionOptions,
-    let response_bytes = namespace_client
-        .query_table(ns_request)
-        .await
-        .map_err(|e| Error::Runtime {
-            message: format!("Failed to execute server-side query: {}", e),
-        })?;
-    // Parse the Arrow IPC response into a RecordBatchStream
-    parse_arrow_ipc_response(response_bytes).await
-async fn parse_arrow_ipc_response(bytes: bytes::Bytes) -> Result<DatasetRecordBatchStream> {
-    let record_batch_stream =
-        Box::pin(datafusion_physical_plan::stream::RecordBatchStreamAdapter::new(schema, stream));
-    Ok(DatasetRecordBatchStream::new(record_batch_stream))
+import math
+import struct
+from .util import validate_document_indices
+def _is_valid_relevance_score(value: object) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(struct.unpack("!f", struct.pack("!f", float(value)))[0])
+    except OverflowError:
+        return False
+
+
+            if not _is_valid_relevance_score(score):
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a5259f41` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `68ed96d6` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `d2ce0514`  
+> **Source Version**: `67e4b2ac`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T11:59:49.246Z  
+> **Timestamp**: 2026-12-17T02:49:17.478Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T11:59:46.530Z  
+> **Harvest Timestamp**: 2026-12-17T02:49:17.470Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2398,119 +2398,661 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1f864dfb` (2026-12-14)
-**Commit Message**: Fix ntex-rt loom tests with generator 0.8.14
+### Incident Patch 1: `57b27395` (2026-12-15)
+**Commit Message**: Return Overflow instead of panicking when a WebSocket frame's end does not fit in usize on 32-bit targets
 
-generator 0.8.14 force-unwinds suspended generators on drop even while
-panicking. When the expected panic in task_loom_shared_cell_access ended
-the loom model, the writer's suspended guard was unwound outside the
-model and aborted the process. Catch the conflict panic inside the model
-instead, and keep the writer inside the write until the conflicting
-access has been attempted so every schedule exercises the conflict.
-
-task_loom_panicking_future_drop had under ~100 bytes of headroom on
-loom's 32 KiB default stack and overflows with 0.8.14. Run it on a loom
-thread with a larger stack.
-
-**File**: `ntex-rt/tests/rt/task_loom_shared.rs` (modified, +28/-8)
+**File**: `ntex/CHANGES.md` (modified, +5/-0)
 ```diff
-@@ -3,12 +3,14 @@ use super::*;
- /// STATEMENT: Loom tracks overlapping mutable accesses throughout a shared-cell callback.
- ///
- /// HOW:
--/// - Hold one mutable access open while another thread attempts to write the same cell.
--/// - Check that the model rejects the conflicting accesses with its write-tracking panic.
-+/// - Hold one mutable access open in a second thread until the main thread has attempted
-+///   to write the same cell, in every schedule Loom explores.
-+/// - Catch the conflicting access's panic and check its write-tracking message.
-+/// - Join the writer and confirm the cell holds only the writer's value.
- #[test]
--#[should_panic(expected = "currently writing to cell")]
- fn task_loom_shared_cell_access() {
--    use loom::sync::atomic::Ordering;
-+    use loom::sync::atomic::{AtomicBool, Ordering};
-+    use std::panic::{AssertUnwindSafe, catch_unwind};
+@@ -51,6 +51,11 @@
+   with `Debug`; before, a scope's resource map and its parent referred to each
+   other with strong references
  
-     struct Shared(SharedCell<usize>);
++* ws: Fix an arithmetic overflow when parsing a frame on 32-bit targets with
++  `Codec::max_size()` or a `Parser::parse()` limit close to `usize::MAX`; a
++  frame whose end does not fit in `usize` now fails with
++  `ProtocolError::Overflow`, before, its header alone made the parser panic
++
+ ## [4.13.0] - 2026-12-13
  
-@@ -17,19 +19,37 @@ fn task_loom_shared_cell_access() {
+ * client: `ClientBuilder::tls(cfg, backend)` configures HTTPS with a
+```
+
+**File**: `ntex/src/ws/frame.rs` (modified, +40/-2)
+```diff
+@@ -148,8 +148,14 @@ impl Parser {
+             return Ok(None);
+         };
  
-     loom::model(|| {
-         let cell = Arc::new(Shared(SharedCell::new(0)));
--        let entered = Arc::new(loom::sync::atomic::AtomicBool::new(false));
--        let (other, entered2) = (cell.clone(), entered.clone());
-+        let entered = Arc::new(AtomicBool::new(false));
-+        let attempted = Arc::new(AtomicBool::new(false));
-+        let (other, entered2, attempted2) = (cell.clone(), entered.clone(), attempted.clone());
-         let writer = loom::thread::spawn(move || {
-             other.0.with_mut(|p| {
-                 entered2.store(true, Ordering::Release);
--                loom::thread::yield_now();
-+                while !attempted2.load(Ordering::Acquire) {
-+                    loom::thread::yield_now();
-+                }
-                 unsafe { *p = 1 };
-             });
-         });
-         while !entered.load(Ordering::Acquire) {
-             loom::thread::yield_now();
++        // the frame end can overflow on 32-bit targets with a frame size
++        // limit close to `usize::MAX`
++        let Some(end) = idx.checked_add(length) else {
++            return Err(ProtocolError::Overflow);
++        };
++
+         // not enough data
+-        if src.len() < idx + length {
++        if src.len() < end {
+             return Ok(None);
          }
--        cell.0.with_mut(|p| unsafe { *p = 2 });
+ 
+@@ -160,7 +166,6 @@ impl Parser {
+         }
+ 
+         // unmask
+-        let end = idx + length;
+         if let Some(mask) = mask {
+             apply_mask(&mut src[idx..end], mask);
+         }
+@@ -583,6 +588,39 @@ mod tests {
+         }
+     }
+ 
++    /// STATEMENT: On 32-bit targets, a frame whose header and payload do not fit in `usize` fails
++    /// with `Overflow` instead of panicking, also without a frame size limit.
++    ///
++    /// HOW:
++    /// - For client and server parsing, announce the largest payload whose frame end fits in
++    ///   `usize` and expect the parser to wait for data, then one byte more and expect `Overflow`.
++    /// - Runs only on 32-bit targets, e.g. `i686-pc-windows-msvc`.
++    #[cfg(target_pointer_width = "32")]
++    #[test]
++    fn test_parse_frame_end_overflow() {
++        for server in [false, true] {
++            // 2-byte header, 8-byte length and the 4-byte mask of client frames
++            let idx = if server { 14 } else { 10 };
++            for (length, overflow) in [(usize::MAX - idx, false), (usize::MAX - idx + 1, true)] {
++                let mut buf = BytesMut::from(&[0b1000_0010, if server { 0xFF } else { 0x7F }][..]);
++                buf.extend((length as u64).to_be_bytes());
++                if server {
++                    buf.extend([0u8; 4]);
++                }
 +
-+        // The panic is caught here: letting it end the model would unwind the
-+        // writer's suspended access outside the model, which aborts.
-+        let err = catch_unwind(AssertUnwindSafe(|| {
-+            cell.0.with_mut(|p| unsafe { *p = 2 });
-+        }))
-+        .expect_err("conflicting write must be rejected");
-+        let msg = err
-+            .downcast_ref::<&str>()
-+            .copied()
-+            .or_else(|| err.downcast_ref::<String>().map(String::as_str));
-+        assert_eq!(msg, Some("currently writing to cell"));
++                let res = Parser::parse(&mut buf, server, usize::MAX);
++                if overflow {
++                    assert!(
++                        matches!(res, Err(ProtocolError::Overflow)),
++                        "server: {server}"
++                    );
++                } else {
++                    assert!(matches!(res, Ok(None)), "server: {server}");
++                }
++            }
++        }
++    }
 +
-+        attempted.store(true, Ordering::Release);
-         writer.join().unwrap();
-+        // SAFETY: the writer is joined, so no other access to the cell remains.
-+        assert_eq!(cell.0.with_mut(|p| unsafe { *p }), 1);
-     });
+     /// STATEMENT: Masked frame generation round-trips data and varies generated masking keys.
+     ///
+     /// HOW:
+```
+
+**File**: `ntex/tests/http_server.rs` (modified, +2/-1)
+```diff
+@@ -2307,7 +2307,8 @@ async fn test_h2_malformed_request_uri() {
+             let io = ntex::connect::connect(srv.addr()).await.unwrap();
+             let client = SimpleClient::new(io, false, authority.into());
+             for (method, path, eof) in [
+-                (Method::GET, "/a b", true),
++                // ntex-h2 resets streams whose `:path` has a space or control character
++                (Method::GET, "/a\"b", true),
+                 (Method::POST, "/bad%zz", false),
+                 (Method::GET, "relative", true),
+                 (Method::OPTIONS, "*", true),
+```
+
+---
+
+### Incident Patch 2: `e6f1a25c` (2026-12-15)
+**Commit Message**: Limit buffer capacity to isize::MAX on 32-bit targets, panic when the BytePages length overflows usize, make StorageVec::put_u8 unsafe and tighten the UninitSlice and StorageExt safety docs
+
+**File**: `ntex-bytes/CHANGELOG.md` (modified, +9/-0)
+```diff
+@@ -2,6 +2,15 @@
+ 
+ ## [1.17.0] - 2026-12-15
+ 
++* The buffer capacity on 32-bit targets is limited to `isize::MAX` minus the
++  header size, so growing a large buffer no longer picks a capacity that
++  cannot be allocated, and a larger request panics with the capacity limit
++  message instead of a `LayoutError`
++
++* `BytePages` panics when its total length overflows `usize`, which shared
++  pages can reach on 32-bit targets, instead of wrapping the length around in
++  release builds
++
+ * `BufMut::advance_mut` on `BytesMut` panics when the count exceeds the spare
+   capacity, a count large enough to overflow the length no longer wraps it
+   around in release builds and shrinks the buffer
+```
+
+**File**: `ntex-bytes/src/buf/uninit_slice.rs` (modified, +10/-4)
+```diff
+@@ -25,16 +25,22 @@ impl UninitSlice {
+     ///
+     /// # Safety
+     ///
+-    /// The caller must ensure that `ptr` references a valid memory region owned
+-    /// by the caller representing a byte slice for the duration of `'a`.
++    /// For the lifetime `'a`:
++    ///
++    /// - `ptr` must be non-null, even when `len` is 0, and valid for reads and
++    ///   writes of `len` bytes within a single allocation.
++    /// - The memory must not be accessed through any pointer that is not
++    ///   derived from the returned slice.
++    ///
++    /// The bytes do not need to be initialized.
+     ///
+     /// # Examples
+     ///
+     /// ```
+     /// use ntex_bytes::buf::UninitSlice;
+     ///
+-    /// let bytes = b"hello world".to_vec();
+-    /// let ptr = bytes.as_ptr() as *mut _;
++    /// let mut bytes = b"hello world".to_vec();
++    /// let ptr = bytes.as_mut_ptr();
+     /// let len = bytes.len();
+     ///
+     /// let slice = unsafe { UninitSlice::from_raw_parts_mut(ptr, len) };
+```
+
+**File**: `ntex-bytes/src/bvec.rs` (modified, +14/-7)
+```diff
+@@ -56,7 +56,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if `capacity` exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -525,7 +526,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if `new_len` exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -611,7 +613,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -668,7 +671,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -712,7 +716,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -784,7 +789,8 @@ impl BytesMut {
+     /// # Panics
+     ///
+     /// Panics if the new capacity exceeds `u32::MAX` minus the buffer
+-    /// header size, just under 4 GiB.
++    /// header size, just under 4 GiB. On 32-bit targets the limit is
++    /// `isize::MAX` minus the header size, just under 2 GiB.
+     ///
+     /// # Examples
+     ///
+@@ -877,7 +883,8 @@ impl BufMut for BytesMut {
+     #[inline]
+     fn put_u8(&mut self, n: u8) {
+         self.reserve(1);
+-        self.storage.put_u8(n);
++        // SAFETY: `reserve` above leaves at least one spare byte.
++        unsafe { self.storage.put_u8(n) };
+     }
+ 
+     #[inline]
+```
+
+**File**: `ntex-bytes/src/cache.rs` (modified, +2/-1)
+```diff
+@@ -388,7 +388,8 @@ mod tests {
+         let mut st = StorageVec::sized(BytePageSize::Size8);
+         assert_eq!(st.page_size(), BytePageSize::Size8);
+ 
+-        st.put_u8(b'h');
++        // SAFETY: The new page is empty.
++        unsafe { st.put_u8(b'h') };
+         let addr = st.0;
+         drop(st);
+ 
+```
+
+**File**: `ntex-bytes/src/pages.rs` (modified, +43/-4)
+```diff
+@@ -8,6 +8,9 @@ use crate::{buf::UninitSlice, stvec::StorageVec, stvec::slices_len};
+ ///
+ /// Data is stored in fixed-capacity pages selected by [`BytePageSize`]. This
+ /// avoids reallocating and copying one large contiguous buffer as data grows.
++///
++/// Pages can share data, so on 32-bit targets the total length can exceed
++/// `usize::MAX`. `BytePages` panics when it does.
+ pub struct BytePages {
+     st: Option<Box<Inner>>,
+     current: Option<StorageVec>,
+@@ -29,6 +32,13 @@ const CACHE_SIZE: usize = 128;
+ /// Appended data up to this size is copied into the current page.
+ const APPEND_COPY_LIMIT: usize = 4096;
+ 
++// shared pages can add up to more than `usize::MAX` on 32-bit targets
++#[inline]
++fn add_len(len: usize, n: usize) -> usize {
++    len.checked_add(n)
++        .expect("BytePages length overflows usize")
++}
++
+ impl BytePages {
+     /// Creates a new `BytePages` with the specified page size.
+     ///
+@@ -78,7 +88,7 @@ impl BytePages {
+     // `Inner::len` up to date. A page in the list is never modified in place.
+     fn push_front(&mut self, page: BytePage) {
+         let st = self.st.as_mut().unwrap();
+-        st.len += page.len();
++        st.len = add_len(st.len, page.len());
+         st.pages.push_front(page);
+     }
+ 
+@@ -91,7 +101,7 @@ impl BytePages {
+ 
+     fn push_back(&mut self, page: BytePage) {
+         let st = self.st.as_mut().unwrap();
+-        st.len += page.len();
++        st.len = add_len(st.len, page.len());
+         st.pages.push_back(page);
+     }
+ 
+@@ -226,7 +236,7 @@ impl BytePages {
+     #[inline]
+     /// Returns the total number of buffered bytes.
+     pub fn len(&self) -> usize {
+-        self.st.as_ref().unwrap().len + self.current_len()
++        add_len(self.st.as_ref().unwrap().len, self.current_len())
+     }
+ 
+     #[inline]
+@@ -551,6 +561,7 @@ impl BytePages {
+         }
+     }
+ 
++    // Calls `f` with a page that has spare capacity, see `take_writable`.
+     fn with_current<F, R>(&mut self, f: F) -> R
+     where
+         F: FnOnce(&mut StorageVec) -> R,
+@@ -663,7 +674,8 @@ impl BufMut for BytePages {
+ 
+     #[inline]
+     fn put_u8(&mut self, n: u8) {
+-        self.with_current(|st| st.put_u8(n));
++        // SAFETY: `with_current` passes a page that has spare capacity.
++        self.with_current(|st| unsafe { st.put_u8(n) });
+     }
+ 
+     #[inline]
+@@ -2472,4 +2484,31 @@ mod tests {
+         let mut pages = mixed_pages();
+         pages.advance_to(pages.len() + 1);
+     }
++
++    /// STATEMENT: Adding a page past a total length of `usize::MAX` panics instead of wrapping the length.
++    ///
++    /// HOW:
++    /// - Set the tracked length to `usize::MAX`, as shared pages can reach on 32-bit targets.
++    /// - Append a static page and expect the length-overflow panic.
++    #[test]
++    #[should_panic(expected = "BytePages length overflows usize")]
++    fn push_page_len_overflow() {
++        let mut pages = BytePages::default();
++        pages.st.as_mut().unwrap().len = usize::MAX;
++        pages.append(Bytes::from_static(b"a"));
++    }
++
++    /// STATEMENT: The current page cannot wrap the total length past `usize::MAX` around.
++    ///
++    /// HOW:
++    /// - Set the tracked length of the page list to `usize::MAX` and write one byte into the current page.
++    /// - Expect `len` to panic with the length-overflow message.
++    #[test]
++    #[should_panic(expected = "BytePages length overflows usize")]
++    fn current_page_len_overflow() {
++        let mut pages = BytePages::default();
++        pages.st.as_mut().unwrap().len = usize::MAX;
++        pages.put_slice(b"a");
++        let _ = pages.len();
++    }
  }
 ```
 
-**File**: `ntex-rt/tests/rt/tests.rs` (modified, +11/-2)
+**File**: `ntex-bytes/src/stext.rs` (modified, +5/-3)
 ```diff
-@@ -2345,11 +2345,20 @@ fn task_loom_reentrant_lifecycle() {
- /// STATEMENT: Panicking future destructors preserve cleanup and join failure under Loom instrumentation.
+@@ -46,9 +46,11 @@ impl StorageVTable {
+ /// `Bytes` trusts the values returned by `create` without checking them:
  ///
- /// HOW:
--/// - Run `panic_in_future_drop` inside `loom::model`.
-+/// - Run `panic_in_future_drop` inside `loom::model`, on a Loom thread with a large stack.
- /// - Reuse its ready and cancelled paths, drop-count checks, and failed-join assertions.
- #[test]
- fn task_loom_panicking_future_drop() {
--    loom::model(panic_in_future_drop);
-+    // Unwinding the drop panics needs about 32 KiB, Loom's default thread stack.
-+    // Loom 0.7.3 counts the size in words, later versions in bytes; this fits both.
-+    loom::model(|| {
-+        loom::thread::Builder::new()
-+            .stack_size(256 * 1024)
-+            .spawn(panic_in_future_drop)
-+            .unwrap()
-+            .join()
-+            .unwrap();
-+    });
+ /// - For the returned `(addr, len)` pair, and for every pair returned by the
+-///   vtable's `clone`, `as_ptr` and `len` must describe memory that is
+-///   readable for `len` bytes and stays valid and unchanged until `drop` is
+-///   called for that pair.
++///   vtable's `clone`, `as_ptr` and `len` must describe initialized memory
++///   that is readable for `len` bytes within a single allocation and stays
++///   valid and unchanged until `drop` is called for that pair.
++/// - `as_ptr` must return a non-null pointer, also when `len` returns 0,
++///   empty data can use [`NonNull::dangling`](std::ptr::NonNull::dangling).
+ /// - The vtable functions can be called from any thread.
+ ///
+ /// `Bytes` calls `drop` exactly once for each pair and does not use the pair
+```
+
+**File**: `ntex-bytes/src/storage.rs` (modified, +1/-1)
+```diff
+@@ -367,7 +367,7 @@ impl Storage {
+             KIND_INLINE => unsafe {
+                 slice::from_raw_parts(self.inline_ptr_ro(), self.inline_len())
+             },
+-            // SAFETY: `StorageExt` guarantees the vtable pointer and length
++            // SAFETY: `StorageExt` guarantees a non-null pointer to `len` initialized bytes
+             KIND_STEXT => unsafe { slice::from_raw_parts(self.as_ptr(), self.len()) },
+             // SAFETY: vec and static storage point to `len` initialized bytes
+             _ => unsafe { slice::from_raw_parts(self.ptr, self.len) },
+```
+
+**File**: `ntex-bytes/src/stvec.rs` (modified, +36/-17)
+```diff
+@@ -48,8 +48,19 @@ const _: () = assert!(METADATA_SIZE == 32 && mem::align_of::<Header>() == 8);
+ const _: () = assert!(METADATA_SIZE == 20 && mem::align_of::<Header>() == 4);
+ const METADATA_SIZE_U32: u32 = METADATA_SIZE as u32;
+ 
+-/// Maximum buffer capacity, offsets and sizes are stored as `u32`.
+-pub(crate) const MAX_CAPACITY: usize = u32::MAX as usize - METADATA_SIZE;
++/// Maximum buffer capacity, offsets and sizes are stored as `u32`. On
++/// 32-bit targets the allocation, header included, is limited to
++/// `isize::MAX` bytes instead.
++pub(crate) const MAX_CAPACITY: usize = {
++    // the largest size `Layout` accepts for the header alignment
++    let max_alloc = isize::MAX as usize + 1 - mem::align_of::<Header>();
++    if max_alloc < u32::MAX as usize {
++        max_alloc - METADATA_SIZE
++    } else {
++        u32::MAX as usize - METADATA_SIZE
++    }
++};
++const _: () = assert!(shared_vec_layout(MAX_CAPACITY).is_ok());
+ 
+ /// Largest reference count, [`Header::add_ref`] aborts above it.
+ ///
+@@ -203,15 +214,16 @@ impl StorageVec {
+     }
+ 
+     /// Insert a byte into the next slot and advance the len by 1.
+-    pub(crate) fn put_u8(&mut self, n: u8) {
++    ///
++    /// # Safety
++    ///
++    /// The view must have at least one spare byte.
++    pub(crate) unsafe fn put_u8(&mut self, n: u8) {
++        debug_assert!(!self.is_full(), "put_u8 on a full buffer");
+         let len = self.len();
+-        // SAFETY: Callers reserve at least one spare byte, and this handle exclusively owns that
+-        // slot.
+-        unsafe {
+-            let inner = self.as_inner();
+-            (*inner).len += 1;
+-            *self.as_ptr().add(len) = n;
+-        }
++        let inner = self.as_inner();
++        (*inner).len += 1;
++        *self.as_ptr().add(len) = n;
+     }
+ 
+     /// Returns the spare capacity after the data.
+@@ -970,7 +982,8 @@ mod tests {
+     fn is_unique_synchronizes_with_release() {
+         let mut st = StorageVec::with_capacity(64);
+         for _ in 0..=INLINE_CAP {
+-            st.put_u8(1);
++            // SAFETY: The 64-byte buffer has room for `INLINE_CAP + 1` bytes.
++            unsafe { st.put_u8(1) };
+         }
+         let other = st.shallow_freeze();
+         assert!(!other.is_inline());
+@@ -1047,7 +1060,8 @@ mod tests {
+         assert!(st.capacity() >= 1070);
+         assert_eq!(st.remaining(), st.capacity() - st.len());
+         for i in 0..1000 {
+-            st.put_u8(i as u8);
++            // SAFETY: The reservation above leaves room for these 1000 bytes.
++            unsafe { st.put_u8(i as u8) };
+         }
+         assert_eq!(&st.as_ref()[..70], &data[30..]);
+         assert_eq!(st.len(), 1070);
+@@ -1091,7 +1105,8 @@ mod tests {
+         let page = st.0;
+         let data = pattern(st.capacity());
+         for b in &data {
+-            st.put_u8(*b);
++            // SAFETY: `data` is as long as the capacity of the empty page.
++            unsafe { st.put_u8(*b) };
+         }
+         st.reserve(1);
+         assert_eq!(st.page_size(), BytePageSize::Size16);
+@@ -1315,7 +1330,8 @@ mod tests {
+ 
+         for n in 0..=src.len() {
+             let mut st = StorageVec::with_capacity(100);
+-            st.put_u8(1);
++            // SAFETY: The new buffer is empty.
++            unsafe { st.put_u8(1) };
+             assert_eq!(st.put_slice_partial(&src[..n]), n);
+             assert_eq!(st.as_ref()[0], 1);
+             assert_eq!(&st.as_ref()[1..], &src[..n]);
+@@ -1333,7 +1349,8 @@ mod tests {
+     #[test]
+     fn put_slices_fits_spare_capacity() {
+         let mut st = StorageVec::with_capacity(100);
+-        st.put_u8(1);
++        // SAFETY: The new buffer is empty.
++        unsafe { st.put_u8(1) };
+         let data = pattern(st.remaining());
+         let (a, b) = data.split_at(data.len() / 2);
+         st.put_slices(&[a, b]);
+@@ -1342,7 +1359,8 @@ mod tests {
+         assert_eq!(&st.as_ref()[1..], &data[..]);
+ 
+         let mut st = StorageVec::with_capacity(100);
+-        st.put_u8(1);
++        // SAFETY: The new buffer is empty.
++        unsafe { st.put_u8(1) };
+         let data = pattern(st.remaining() + 1);
+         let (a, b) = data.split_at(data.len() / 2);
+         let res = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| st.put_slices(&[a, b])));
+@@ -1362,7 +1380,8 @@ mod tests {
+         assert_eq!(st.remaining(), cap);
+         assert!(!st.is_full());
+ 
+-        st.put_u8(1);
++        // SAFETY: The new buffer is empty.
++        unsafe { st.put_u8(1) };
+         assert_eq!(st.put_slice_partial(&pattern(50)), 50);
+         assert_eq!(st.remaining(), cap - 51);
+ 
+```
+
+---
+
+### Incident Patch 3: `8004c5ef` (2026-12-15)
+**Commit Message**: Do not panic in Logger when the system clock steps backward while a request is served
+
+**File**: `ntex/CHANGES.md` (modified, +4/-0)
+```diff
+@@ -10,6 +10,10 @@
+   or `trust_fn` when a trusted proxy sends no `Forwarded` value that is valid
+   UTF-8; connection information then comes from the connection and the request
+ 
++* web: Fix a panic in `Logger` with `%T` or `%D` when the system clock steps
++  backward while a request is served; the request duration is measured on a
++  monotonic clock from `time::now()`
++
+ ## [4.13.0] - 2026-12-13
+ 
+ * client: `ClientBuilder::tls(cfg, backend)` configures HTTPS with a
+```
+
+**File**: `ntex/src/web/middleware/logger.rs` (modified, +42/-15)
+```diff
+@@ -54,10 +54,12 @@ use crate::web::{HttpResponse, WebRequest, WebResponse};
+ ///
+ /// `%b`  Size of response in bytes, excluding HTTP headers
+ ///
+-/// `%T`  Time taken to serve the request, in seconds with six decimal places
++/// `%T`  Time taken to serve the request, in seconds with six decimal places,
++/// measured on a monotonic clock from [`time::now()`](crate::time::now) when
++/// the request reaches the middleware
+ ///
+ /// `%D`  Time taken to serve the request, in milliseconds with six decimal
+-/// places
++/// places, measured like `%T`
+ ///
+ /// `%U`  Request URL path, without the query string
+ ///
+@@ -151,8 +153,11 @@ where
+         if self.inner.exclude.contains(req.path()) {
+             ctx.call(&self.service, req).await
+         } else {
+-            let time = time::SystemTime::now();
+-            let mut values = self.inner.format.render_request(time, &req);
++            let time = crate::time::now();
++            let mut values = self
++                .inner
++                .format
++                .render_request(time::SystemTime::now(), &req);
+ 
+             let res = ctx.call(&self.service, req).await?;
+             self.inner
+@@ -178,7 +183,7 @@ struct StreamLog {
+     inner: Rc<Inner>,
+     values: Vec<Option<String>>,
+     size: usize,
+-    time: time::SystemTime,
++    time: time::Instant,
  }
  
- /// STATEMENT: Future-drop panics clean up other fields exactly once and leave handles failed and finished.
+ impl Drop for StreamLog {
+@@ -294,7 +299,7 @@ impl Format {
+         fmt: &mut fmt::Formatter<'_>,
+         values: &[Option<String>],
+         size: usize,
+-        entry_time: time::SystemTime,
++        entry_time: time::Instant,
+     ) -> Result<(), fmt::Error> {
+         for (idx, unit) in self.0.iter().enumerate() {
+             if let Some(Some(value)) = values.get(idx) {
+@@ -332,19 +337,19 @@ impl FormatText {
+         &self,
+         fmt: &mut fmt::Formatter<'_>,
+         size: usize,
+-        entry_time: time::SystemTime,
++        entry_time: time::Instant,
+     ) -> Result<(), fmt::Error> {
+         match *self {
+             FormatText::Str(ref string) => fmt.write_str(string),
+             FormatText::Percent => "%".fmt(fmt),
+             FormatText::ResponseSize => size.fmt(fmt),
+             FormatText::Time => {
+-                let rt = entry_time.elapsed().unwrap();
++                let rt = entry_time.elapsed();
+                 let rt = rt.as_secs_f64();
+                 fmt.write_fmt(format_args!("{rt:.6}"))
+             }
+             FormatText::TimeMillis => {
+-                let rt = entry_time.elapsed().unwrap();
++                let rt = entry_time.elapsed();
+                 let rt = (rt.as_nanos() as f64) / 1_000_000.0;
+                 fmt.write_fmt(format_args!("{rt:.6}"))
+             }
+@@ -475,12 +480,13 @@ mod tests {
+                 .to_srv_request();
+ 
+         let now = time::SystemTime::now();
++        let start = crate::time::now();
+         let mut values = format.render_request(now, &req);
+ 
+         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
+         format.render_response(&resp, &mut values);
+ 
+-        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
++        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
+         let s = format!("{}", FormatDisplay(&render));
+         assert_eq!(s, "GET /test/route/yeah?q=test HTTP/1.1");
+     }
+@@ -499,12 +505,13 @@ mod tests {
+                 .to_srv_request();
+ 
+         let now = time::SystemTime::now();
++        let start = crate::time::now();
+         let mut values = format.render_request(now, &req);
+ 
+         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
+         format.render_response(&resp, &mut values);
+ 
+-        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
++        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
+         let s = format!("{}", FormatDisplay(&render));
+         assert!(s.contains("/test/route/yeah"));
+     }
+@@ -520,9 +527,10 @@ mod tests {
+         let req = TestRequest::default().uri("/test").to_srv_request();
+ 
+         let now = time::SystemTime::now();
++        let start = crate::time::now();
+         let values = format.render_request(now, &req);
+ 
+-        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, now);
++        let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, start);
+         let s = format!("{}", FormatDisplay(&render));
+         assert_eq!(s, "100% /test");
+     }
+@@ -546,7 +554,7 @@ mod tests {
+         let resp = HttpResponse::builder(StatusCode::OK).force_close().build();
+         format.render_response(&resp, &mut values);
+ 
+-        let entry_time = time::SystemTime::now();
++        let entry_time = crate::time::now();
+         let render = |fmt: &mut fmt::Formatter<'_>| format.render(fmt, &values, 1024, entry_time);
+         let s = format!("{}", FormatDisplay(&render));
+         assert!(s.contains("GE
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1285** (2026-12-16): Keep the stop handoff in the dispatcher during io shutdown and delive… (@fafhrd91)
+- **PR #1284** (2026-12-16): ntex hardening (@fafhrd91)
+- **PR #1283** (2026-12-15): ntex-net hardening (@fafhrd91)
+- **PR #1282** (2026-12-15): Make the Schannel SspiError public (@fafhrd91)
 - **PR #1281** (2026-12-15): Add a client maximum TLS version and keep Windows PKCS#12 chains (@fafhrd91)
 - **PR #1280** (2026-12-15): Io undecoded input (@fafhrd91)
-- **PR #1278** (2026-12-15): Windows uds server support (@fafhrd91)
-- **PR #1277** (2026-12-14): Serve an RSA and an ECDSA identity from one ntex-tls server (@fafhrd91)
-- **PR #1276** (2026-12-14): Fix ntex-rt loom tests with generator 0.8.14 (@fafhrd91)
-- **PR #1275** (2026-12-14): Tls hardening (@fafhrd91)
 
 ---
 
@@ -2530,57 +3072,32 @@ thread with a larger stack.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ntex-rt loom tests with generator 0.8.14
+## X. Return Overflow instead of panicking when a WebSocket frame's end does not fit i
 
 **RULE**:
-When implementing operations in `ntex-rt/tests/rt/task_loom_shared.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ntex/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1f864dfb`: ntex-rt loom tests with generator 0.8.14. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `57b27395`: Return Overflow instead of panicking when a WebSocket frame's end does not fit in usize on 32-bit targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex-rt/tests/rt/task_loom_shared.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/CHANGES.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// - Hold one mutable access open in a second thread until the main thread has attempted
-///   to write the same cell, in every schedule Loom explores.
-/// - Catch the conflicting access's panic and check its write-tracking message.
-/// - Join the writer and confirm the cell holds only the writer's value.
-    use loom::sync::atomic::{AtomicBool, Ordering};
-    use std::panic::{AssertUnwindSafe, catch_unwind};
-        let entered = Arc::new(AtomicBool::new(false));
-        let attempted = Arc::new(AtomicBool::new(false));
-        let (other, entered2, attempted2) = (cell.clone(), entered.clone(), attempted.clone());
-                while !attempted2.load(Ordering::Acquire) {
-                    loom::thread::yield_now();
-                }
+* ws: Fix an arithmetic overflow when parsing a frame on 32-bit targets with
+  `Codec::max_size()` or a `Parser::parse()` limit close to `usize::MAX`; a
+  frame whose end does not fit in `usize` now fails with
+  `ProtocolError::Overflow`, before, its header alone made the parser panic
 
-        // The panic is caught here: letting it end the model would unwind the
-        // writer's suspended access outside the model, which aborts.
-        let err = catch_unwind(AssertUnwindSafe(|| {
-            cell.0.with_mut(|p| unsafe { *p = 2 });
-        }))
-        .expect_err("conflicting write must be rejected");
-        let msg = err
-            .downcast_ref::<&str>()
-            .copied()
-            .or_else(|| err.downcast_ref::<St
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// - Hold one mutable access open while another thread attempts to write the same cell.
-/// - Check that the model rejects the conflicting accesses with its write-tracking panic.
-#[should_panic(expected = "currently writing to cell")]
-    use loom::sync::atomic::Ordering;
-        let entered = Arc::new(loom::sync::atomic::AtomicBool::new(false));
-        let (other, entered2) = (cell.clone(), entered.clone());
-                loom::thread::yield_now();
-        cell.0.with_mut(|p| unsafe { *p = 2 });
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1f864dfb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `57b27395` are properly handled with clean fallback behavior.

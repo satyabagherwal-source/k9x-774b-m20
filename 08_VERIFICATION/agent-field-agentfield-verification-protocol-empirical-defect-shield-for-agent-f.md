@@ -4,22 +4,22 @@
 {
   "source_repository": "Agent-Field/agentfield",
   "source_url": "https://github.com/Agent-Field/agentfield",
-  "source_version": "8039fda6",
+  "source_version": "a891b5b0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-11T23:58:38.403Z",
+  "timestamp": "2026-12-17T02:49:28.694Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-agent-field-agentfield",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Agent-Field/agentfield](https://github.com/Agent-Field/agentfield) (Revision: `8039fda6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-11T23:58:38.403Z`  
+> **Provenance**: Harvested from [Agent-Field/agentfield](https://github.com/Agent-Field/agentfield) (Revision: `a891b5b0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T02:49:28.694Z`  
 > **Learning ID**: `learn-github-agent-field-agentfield`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `Agent-Field/agentfield` (Commit: `8039fda6`)
+- **Target Repository**: `Agent-Field/agentfield` (Commit: `a891b5b0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Agent-Field/agentfield](https://github.com/Agent-Field/agentfield))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T23:58:36.817Z  
+> **Harvest Timestamp**: 2026-12-17T02:49:25.830Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Build, run and scale AI agents like API and microservices
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2703 stars
+- **Stars / Engagement**: 2715 stars
 
 ---
 
@@ -1429,948 +1429,1666 @@ func (ds *DefaultDevService) GetDevStatus(path string) (*domain.DevStatus, error
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e8b978c4` (2026-12-11)
-**Commit Message**: fix(sdk/go): harness children respect the container's process budget (#1298)
+### Incident Patch 1: `b831e371` (2026-12-17)
+**Commit Message**: Handler tests pass under -race; Hub.Close waits for link handlers before storage closes (#1319)
 
-* fix(sdk/go): harness children respect the container's process budget
-
-SWE-AF runs every agent call as a harness child. On a container with a
-process/thread ceiling (Railway: 1,000; Kubernetes: the pod PID limit) a
-burst failed hard with pthread_create errors. Children now default to
-GOMAXPROCS=2 unless the parent or caller sets it
-(AGENTFIELD_HARNESS_CHILD_GOMAXPROCS, 0/off disables), in the one child
-environment merge every provider uses. Before starting a child, the
-harness waits FIFO, within the call's timeout, while cgroup pids usage is
-at or above a watermark (AGENTFIELD_HARNESS_PID_WATERMARK, default 70,
-0 disables); a call that times out waiting says it waited for process
-headroom and shows the numbers. harness.ProcessBudget() exposes them.
-Unknown budgets (no cgroup limit, macOS, Windows) keep today's behavior.
-
-Co-Authored-By: Codex <[REDACTED_EMAIL]>
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* Harness GOMAXPROCS default only under a small PID budget; zero limits are unknown; no endless wait
-
-Review of #1298:
-- GOMAXPROCS=2 was set on every child everywhere. It reaches everything a ch
-
-**File**: `docs/ENVIRONMENT_VARIABLES.md` (modified, +30/-0)
+**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +76/-19)
 ```diff
-@@ -373,6 +373,36 @@ On SIGTERM or a graceful `POST /shutdown`, the node immediately stops heartbeats
+@@ -36,13 +36,18 @@ func withApprovalCallbackBackoff(t *testing.T, b []time.Duration) {
+ 	t.Cleanup(func() { approvalCallbackBackoff = old })
+ }
  
- For Kubernetes, set `terminationGracePeriodSeconds` to a value greater than the shutdown budget. This leaves time for the terminal callback and normal process teardown after the reasoner drain. `app.serve()` owns the production uvicorn-aware signal lifecycle.
++type roundTripperFunc func(*http.Request) (*http.Response, error)
++
++func (f roundTripperFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
++
+ type linkRig struct {
+-	t     *testing.T
+-	store *storage.LocalStorage
+-	hub   *nodelink.Hub
+-	pipe  *nodelink.Pipe
+-	srv   *httptest.Server
+-	ws    string
++	t         *testing.T
++	store     *storage.LocalStorage
++	hub       *nodelink.Hub
++	pipe      *nodelink.Pipe
++	srv       *httptest.Server
++	ws        string
++	delivered chan int
+ }
  
-+### Harness process budget (Go SDK)
-+
-+These settings apply to every Go SDK harness provider, including legacy Aforge,
-+and to doctor version probes. They are SDK environment settings with no
-+control-plane YAML mapping; other SDKs are unchanged.
-+
-+- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
-+  used only when neither the parent environment nor the caller's environment map
-+  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
-+  invalid), children get `2` only inside a cgroup whose PID/thread limit is
-+  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
-+  caps a child's own `go build` / `go test` parallelism. `0` or `off`
-+  (case-insensitive) disables it. Per-call environment values override the
-+  parent setting.
-+  An explicit empty/unset `GOMAXPROCS` is respected.
-+- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
-+  `1`–`100`, read from the node's environment, not the child overlay. `0`
-+  disables admission; invalid values use `70`. On Linux, at or above this
-+  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
-+  order within the SDK process, polling every 100 ms. The call timeout includes
-+  this wait; a call with no timeout waits at most 10 minutes. Unlimited,
-+  unreadable or zero-limit cgroups and other platforms skip admission.
-+
-+The existing provider concurrency caps remain in force. Admission does not
-+reserve future threads or coordinate separate SDK processes. One log per wait
-+reports usage, budget and queued calls; a deadline reports `timed out waiting
-+for process headroom` with the budget numbers, without a fresh harness retry.
-+`harness.ProcessBudget()` exposes `Known`, `Budget`, `InUse`, and the local
-+`Waiting` count. See the [Go SDK documentation](../sdk/go/README.md#harness-process-budget).
-+
- ### OpenCode harness runs (all SDKs)
- 
- Python, Go, and TypeScript OpenCode harness runs use the generated per-run agent configuration by default.
-```
-
-**File**: `docs/harness-providers.md` (modified, +16/-0)
-```diff
-@@ -91,6 +91,22 @@ adapter and its original protocol, select `provider="aforge"` and set
- binary option). `af aforge ensure` still installs the original pinned AForge
- binary; it is a separate command, installation and marker.
- 
-+## Go SDK process headroom
-+
-+Inside a cgroup with a known PID/thread limit of 4,096 or less, every Go harness
-+child defaults to `GOMAXPROCS=2` unless explicitly configured by the parent or
-+caller; elsewhere nothing is set, since it would also cap a child's own
-+`go build` / `go test`. `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` sets a value that
-+applies everywhere; `0` / `off` disables it. On Linux, admission waits at or above 70% of
-+the own cgroup's PID/thread budget, within the call timeout, in FIFO order per
-+SDK process. `AGENTFIELD_HARNESS_PID_WATERMARK` configures the integer percentage
-+in the node environment (`0` disables). Unknown/unlimited budgets skip admission.
-+Provider concurrency semaphores remain in force. The SDK logs each wait once
-+and exports `harness.ProcessBudget()` for operators. See the
-+[Go SDK contract](../sdk/go/README.md#harness-process-budget) for precedence,
-+timeout wording and the limits of this headroom check. Python and TypeScript
-+behavior is unchanged.
-+
- ## Choosing a different provider
- 
- Provider selection follows one precedence chain:
-```
-
-**File**: `sdk/go/README.md` (modified, +36/-0)
-```diff
-@@ -181,6 +181,42 @@ sub2, err := a.Memory().OnChange(ctx, "user_*.preferences", func(ev agent.Memory
- 
- See the [environment-variable reference](../../docs/ENVIRONMENT_VARIABLES.md) for details.
- 
-+## Harness process budget
-+
-+Inside a cgroup with a known PID/thread limit of 4,096 or less (Railway's 1,000,
-+a Kubernetes pod PID limit), every Go SDK harness provider gives children
-+`GOMAXPROCS=2` when neither the parent nor the caller explicitly sets
-+`GOMAXPROCS`. Elsewhere (no limit, a larger one, macOS, Windows) nothing is set:
-+`GOMAXPROCS` reaches everything a child launches, and `go build` / `go test`
-+take their `-p` and `-parallel` from it. Set
-+`AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` to a positive integer to apply that value
-+everywhere, or `0` / `off` to disable the default. A per-call environment
-+override takes precedence. Explicit empty/unset `GOMAXPROCS` values are also
-+respected.
-+
-+On Linux, the launcher reads `pids.max` and `pids.current` in its own cgroup
-+(v2, falling back to the v1 pids controller). At or above 70% usage, calls wait
-+in a FIFO queue within this SDK process, rechecking usage every 100 ms. Set
-+`AGENTFIELD_HARNESS_PID_WATERMARK` in the **node's environment** to an integer
-+percentage from `1` to `100`, or `0` to disable admission. Invalid values use
-+`70`. This setting is not taken from the child's per-call environment.
-+The call's timeout and context include the admission wait. Each waiting call
-+logs once with the budget, usage, waiting count and watermark; expiration
-+reports `timed out waiting for process headroom (process budget=... in_use=...
-+watermark=...%)` and is not retried by the harness runner.
-+
-+Unlimited (`max`) or unreadable budgets, macOS and Windows keep immediate
-+launch behavior. Existing `AFORGE_MAX_CONCURRENT` / `CODEAF_MAX_CONCURRENT`
-+semaphores still apply. This is a headroom check, not a reservation: other
-+processes and children growing more threads after launch can consume the
-+remaining capacity. Independent SDK processes do not share a FIFO queue.
-+
-+Operators can call `harness.ProcessBudget()` to read `Known`, `Budget`, `InUse`
-+and `Waiting` without starting a sampler or exposing an endpoint. `Waiting`
-+counts this SDK process's admission queue; cgroup usage includes threads and
-+all processes in that cgroup. Unknown budgets report zero budget and usage.
-+These SDK settings are environment variables, not control-plane YAML keys.
-+
- ## Testing
- 
- ```bash
-```
-
-**File**: `sdk/go/harness/cli.go` (modified, +25/-38)
-```diff
-@@ -131,30 +131,13 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 
- 	c := exec.CommandContext(ctx, cmd[0], cmd[1:]...)
- 
--	// Legacy runners use empty values to unset variables; CodeAF keeps them.
--	merged := make(map[string]string)
--	for _, entry := range os.Environ() {
--		key, value, found := strings.Cut(entry, "=")
--		if !found {
--			continue
--		}
--		merged[key] = value
--	}
--	parentDepth, err := strconv.Atoi(merged["AGENTFIELD_HARNESS_DEPTH"])
-+	merged := mergedChildEnv(env, codeaf)
-+	parentDepth, err := strconv.Atoi(os.Getenv("AGENTFIELD_HARNESS_DEPTH"))
- 	if err != nil || parentDepth < 0 {
- 		parentDepth = 0
+ func newLinkRig(t *testing.T) *linkRig {
+@@ -56,7 +61,27 @@ func newLinkRig(t *testing.T) *linkRig {
+ 		t.Skip("sqlite3 compiled without FTS5")
  	}
--	merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
--	if codeaf {
--		delete(merged, "CODEAF_MODELS")
--		delete(merged, "AFORGE_MODELS")
--	}
--	for k, v := range env {
--		if v == "" && !codeaf {
--			delete(merged, k)
--		} else {
--			merged[k] = v
--		}
-+	if _, explicit := env["AGENTFIELD_HARNESS_DEPTH"]; !explicit {
-+		merged["AGENTFIELD_HARNESS_DEPTH"] = strconv.Itoa(parentDepth + 1)
- 	}
- 
- 	applyOpenRouterAttributionEnv(merged)
-@@ -165,11 +148,7 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 		}
- 	}
- 
--	var mergedEnv []string
--	for k, v := range merged {
--		mergedEnv = append(mergedEnv, k+"="+v)
--	}
--	c.Env = mergedEnv
-+	c.Env = processEnvList(merged)
- 
- 	if cwd != "" {
- 		c.Dir = cwd
-@@ -195,19 +174,27 @@ func runCLIWithEnvironment(ctx context.Context, cmd []string, env map[string]str
- 		return nil
- 	}
- 
--	stdoutPipe, err := c.StdoutPipe()
--	if err != nil {
--		return nil, err
--	}
--	stderrPipe, err := c.StderrPipe()
--	if err != nil {
--		return nil, err
--	}
--
--	if err := c.Start(); err != nil {
--		if isExecNotFound(err) {
--			return nil, err
-+	// Admission runs before pipes are opened, and within the call timeout.
-+	var stdoutPipe, stderrPipe io.ReadCloser
-+	start := func() error {
-+		var err error
-+		stdoutPipe, err = c.StdoutPipe()
-+		if err != nil {
-+			return err
- 		}
-+		stderrPipe, err = c.StderrPipe()
-+		if err != nil {
-+			stdoutPipe.Close()
-+			return err
+ 	require.NoError(t, err)
+-	r := &linkRig{t: t, store: ls}
++	r := &linkRig{t: t, store: ls, delivered: make(chan int, 16)}
++	oldCallbackClient := approvalCallbackClient
++	approvalCallbackClient = func(callbackURL string) *http.Client {
++		base := oldCallbackClient(callbackURL)
++		baseTransport := base.Transport
++		if baseTransport == nil {
++			baseTransport = http.DefaultTransport
 +		}
-+		if err := c.Start(); err != nil {
-+			stdoutPipe.Close()
-+			stderrPipe.Close()
-+			return err
-+		}
++		wrapped := *base
++		wrapped.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
++			resp, err := baseTransport.RoundTrip(req)
++			if err == nil && resp != nil && resp.StatusCode < 400 {
++				select {
++				case r.delivered <- resp.StatusCode:
++				default:
++				}
++			}
++			return resp, err
++		})
++		return &wrapped
++	}
+ 	r.hub = &nodelink.Hub{Agents: ls, Sweep: 10 * time.Millisecond,
+ 		Router: http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(http.StatusOK) })}
+ 	r.pipe = &nodelink.Pipe{Store: ls, Hub: r.hub, Retention: func() time.Duration { return time.Hour }}
+@@ -75,6 +100,7 @@ func newLinkRig(t *testing.T) *linkRig {
+ 	}
+ 	r.pipe.Start()
+ 	t.Cleanup(func() {
++		approvalCallbackClient = oldCallbackClient
+ 		r.pipe.Stop()
+ 		r.hub.Close()
+ 		r.srv.Close()
+@@ -84,6 +110,16 @@ func newLinkRig(t *testing.T) *linkRig {
+ 	return r
+ }
+ 
++func (r *linkRig) waitCallbackDelivered() {
++	r.t.Helper()
++	select {
++	case code := <-r.delivered:
++		require.Less(r.t, code, 400)
++	case <-time.After(5 * time.Second):
++		r.t.Fatal("timed out waiting for approval callback ack to reach control plane")
++	}
++}
++
+ // running makes exec a running root execution of run, owned by owner.
+ func (r *linkRig) running(run, exec, owner string) {
+ 	ctx := context.Background()
+@@ -120,12 +156,14 @@ func (r *linkRig) do(method, path, owner string, body any) (int, map[string]any)
+ }
+ 
+ type linkPeer struct {
+-	t      *testing.T
+-	conn   *websocket.Conn
+-	wmu    sync.Mutex
+-	frames chan nodelink.Frame
+-	seq    atomic.Int64
+-	serve  func(nodelink.DeliverBody) *nodelink.Ack
++	t       *testing.T
++	conn    *websocket.Conn
++	wmu     sync.Mutex
++	frames  chan nodelink.Frame
++	done    chan struct{}
++	closing atomic.Bool
++	seq     atomic.Int64
++	serve   func(nodelink.DeliverBody) *nodelink.Ack
+ }
+ 
+ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
+@@ -136,8 +174,12 @@ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.Delive
+ 	}
+ 	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", headers)
+ 	require.NoError(r.t, err)
+-	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
+-	r.t.Cleanup(func() { _ = conn.Close() })
++	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), done: make(chan struct{}), serve: serve}
++	r.t.Cleanup(func() {
++		p.closing.Store(true)
++		_ = conn.Close()
++		<-p.done
++	})
+ 	go p.read()
+ 	p.next(nodelink.TWelcome, nil)
+ 	instance := node
+@@ -150,6 +192,7 @@ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.Delive
+ }
+ 
+ func (p *linkPeer) read() {
++	defer close(p.done)
+ 	defer close(p.frames)
+ 	for {
+ 		_, raw, err := p.conn.ReadMessage()
+@@ -164,20 +207,31 @@ func (p *linkPeer) read() {
+ 			var d nodelink.DeliverBody
+ 			_ = json.Unmarshal(f.Body, &d)
+ 			if ack := p.serve(d); ack != nil {
+-				p.send(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack)
++				if err := p.write(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack); err != nil {
++					if !p.closing.Load() {
++						p.t.Errorf("send ack frame: %v", err)
++					}
++					return
++				}
+ 			}
+ 			continue
+ 		}
+ 		p.frames <- f
+ 	}
+ }
+ 
+-func (p *linkPeer) send(f nodelink.Frame, body any) {
++func (p *linkPeer) write(f nodelink.Frame, body any) error {
+ 	raw, err := nodelink.Encode(f, body)
+-	require.NoError(p.t, err)
++	if err != nil {
++		return err
++	}
+ 	p.wmu.Lock()
+ 	defer p.wmu.Unlock()
+-	require.NoError(p.t, p.conn.WriteMessage(websocket.TextMessage, raw))
++	return p.conn.WriteMessage(websocket.TextMessage, raw)
++}
++
++func (p *linkPeer) send(f nodelink.Frame, body any) {
++	require.NoError(p.t, p.write(f, body))
+ }
+ 
+ // next is the 
+```
+
+**File**: `control-plane/internal/handlers/coverage_additional_test.go` (modified, +18/-4)
+```diff
+@@ -203,6 +203,24 @@ func (s *nodeRESTStorageStub) UpdateAgentHeartbeat(ctx context.Context, id, vers
+ 	return nil
+ }
+ 
++func (s *nodeRESTStorageStub) heartbeatCount() int {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return len(s.heartbeats)
++}
++
++func (s *nodeRESTStorageStub) lastHeartbeatSnapshot() (string, string) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return s.lastHeartbeatID, s.lastVersion
++}
++
++func (s *nodeRESTStorageStub) healthUpdateSnapshot() []types.HealthStatus {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return append([]types.HealthStatus(nil), s.healthUpdates...)
++}
++
+ func (s *nodeRESTStorageStub) UpdateAgentHealth(ctx context.Context, id string, status types.HealthStatus) error {
+ 	s.mu.Lock()
+ 	defer s.mu.Unlock()
+@@ -300,7 +318,6 @@ func newExecution(executionID, runID, agentID, reasonerID, status string, starte
+ 
+ func TestRespondErrorHelpers(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	tests := []struct {
+ 		name       string
+@@ -385,7 +402,6 @@ func TestConcurrencyLimiterInitializationAndPreconditions(t *testing.T) {
+ 
+ func TestGetEventHistoryHandler_SuccessAndFailure(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	since := time.Now().UTC().Add(-time.Hour).Truncate(time.Second)
+ 	successStub := &eventHistoryStub{
+@@ -426,7 +442,6 @@ func TestGetEventHistoryHandler_SuccessAndFailure(t *testing.T) {
+ 
+ func TestCleanupWorkflowHandler_MapsErrorsAndSupportsBodyOverride(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	tests := []struct {
+ 		name         string
+@@ -704,7 +719,6 @@ func TestNodeRESTHandlers_SuccessPaths(t *testing.T) {
+ 
+ func TestVerifyAuditBundleAndDIDRoutes(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("empty and oversized audit bodies", func(t *testing.T) {
+ 		router := gin.New()
+```
+
+**File**: `control-plane/internal/handlers/coverage_handlers_90_additional_test.go` (modified, +6/-4)
+```diff
+@@ -734,8 +734,9 @@ func TestDiscoveryAndNodeHandlers_AdditionalCoverage(t *testing.T) {
+ 		router.ServeHTTP(rec, req)
+ 
+ 		require.Equal(t, http.StatusOK, rec.Code)
+-		require.Eventually(t, func() bool { return len(versionStore.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
+-		assert.Equal(t, "v2", versionStore.lastVersion)
++		require.Eventually(t, func() bool { return versionStore.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
++		_, gotVersion := versionStore.lastHeartbeatSnapshot()
++		assert.Equal(t, "v2", gotVersion)
+ 		require.NotNil(t, versionStore.updatedLifecycle)
+ 		assert.Equal(t, types.AgentStatusReady, *versionStore.updatedLifecycle)
+ 
+@@ -747,7 +748,8 @@ func TestDiscoveryAndNodeHandlers_AdditionalCoverage(t *testing.T) {
+ 		}
+ 
+ 		processHeartbeatAsync(errStore, nil, "node-error", "v1", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
+-		// Assert that the async goroutine does not record a heartbeat on error.
+-		require.Never(t, func() bool { return len(errStore.heartbeats) > 0 }, 200*time.Millisecond, 10*time.Millisecond)
++		// Wait for the async goroutine to finish and assert it did not record a heartbeat on error.
++		heartbeatAsyncWG.Wait()
++		require.Zero(t, errStore.heartbeatCount())
+ 	})
+ }
+```
+
+**File**: `control-plane/internal/handlers/coverage_handlers_92_target_test.go` (modified, +0/-7)
+```diff
+@@ -371,7 +371,6 @@ func TestLookupWorkflowIssuerDID(t *testing.T) {
+ 
+ func TestIsLightweightRequestQueryVariants(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	tests := []struct {
+ 		target string
+@@ -435,7 +434,6 @@ func TestDiscoveryLoggingIncludesOptionalRequestID(t *testing.T) {
+ 
+ func TestNodeRESTHandlersAdditionalBranches(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("status lease respects pending approval", func(t *testing.T) {
+ 		store := &nodeRESTStorageStub{
+@@ -531,7 +529,6 @@ func TestNodeRESTHandlersAdditionalBranches(t *testing.T) {
+ 
+ func TestCancelExecutionHandlerAdditionalErrorPaths(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("invalid json returns bad request", func(t *testing.T) {
+ 		router := gin.New()
+@@ -595,7 +592,6 @@ func TestCancelExecutionHandlerAdditionalErrorPaths(t *testing.T) {
+ 
+ func TestCleanupWorkflowHandlerAdditionalBranches(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("missing workflow id is rejected", func(t *testing.T) {
+ 		store := &cleanupStorageStub{}
+@@ -632,7 +628,6 @@ func TestCleanupWorkflowHandlerAdditionalBranches(t *testing.T) {
+ 
+ func TestWorkflowExecutionEventHandlerAdditionalBranches(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("invalid payload returns 400", func(t *testing.T) {
+ 		router := gin.New()
+@@ -734,7 +729,6 @@ func TestWorkflowExecutionEventHandlerAdditionalBranches(t *testing.T) {
+ 
+ func TestWorkflowDAGAdditionalBranches(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("dag error and not found", func(t *testing.T) {
+ 		errStore := &workflowDAGStorageStub{queryErr: errors.New("query failed")}
+@@ -848,7 +842,6 @@ func TestCheckLLMEndpointHealthAdditionalBranches(t *testing.T) {
+ 
+ func TestNodeHandlerAdditionalErrorBranches(t *testing.T) {
+ 	t.Parallel()
+-	gin.SetMode(gin.TestMode)
+ 
+ 	t.Run("list nodes surfaces storage error", func(t *testing.T) {
+ 		store := &nodeRESTStorageStub{listAgentsErr: errors.New("list failed")}
+```
+
+**File**: `control-plane/internal/handlers/coverage_low_branches_test.go` (modified, +31/-9)
+```diff
+@@ -46,7 +46,17 @@ func (s *hierarchyErrorStore) GetWorkflowExecution(ctx context.Context, executio
+ 	return s.testExecutionStorage.GetWorkflowExecution(ctx, executionID)
+ }
+ 
++func cloneAgentNode(agent *types.AgentNode) *types.AgentNode {
++	if agent == nil {
 +		return nil
 +	}
-+	if err := childProcessAdmission.start(ctx, resolvePIDWatermark(), start); err != nil {
- 		return nil, err
- 	}
- 
-```
-
-**File**: `sdk/go/harness/codeaf.go` (modified, +17/-0)
-```diff
-@@ -311,6 +311,14 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
- 			legacy.runCLI = p.runCLI
- 		}
- 		raw, err := legacy.Execute(runCtx, prompt, options)
-+		var budgetErr *processBudgetWaitError
-+		if errors.As(err, &budgetErr) {
-+			return nil, err
-+		}
-+		if raw != nil && strings.Contains(raw.ErrorMessage, processBudgetWaitMessage) {
-+			raw.Provider = ProviderAforge
-+			return raw, err
-+		}
- 		if ctx.Err() != nil {
- 			return nil, ctx.Err()
- 		}
-@@ -416,6 +424,15 @@ func (p *CodeAFProvider) Execute(ctx context.Context, prompt string, options Opt
- 		cli, err = runCLI(runCtx, cmd, env, "", int(math.Ceil(time.Until(deadline).Seconds())), 0, input)
- 	}
- 	elapsed := int(time.Since(started).Milliseconds())
-+	// Keep admission's budget details when the outer deadline expired in queue.
-+	var budgetErr *processBudgetWaitError
-+	if errors.As(err, &budgetErr) {
-+		if errors.Is(err, context.DeadlineExceeded) {
-+			return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
-+				ErrorMessage: err.Error(), Metrics: Metrics{DurationMS: elapsed, DurationAPIMS: elapsed, Model: model}}, nil
-+		}
-+		return nil, err
-+	}
- 	if errors.Is(runCtx.Err(), context.DeadlineExceeded) {
- 		return &RawResult{Provider: ProviderCodeAF, IsError: true, FailureType: FailureTimeout,
- 			ErrorMessage: fmt.Sprintf("CodeAF timed out after %ds", outerTimeout),
-```
-
-**File**: `sdk/go/harness/doctor.go` (modified, +16/-8)
-```diff
-@@ -220,22 +220,30 @@ func execVersionProbe(ctx context.Context, command []string) (string, error) {
- 	probeCtx, cancel := context.WithTimeout(ctx, versionProbeTimeout)
- 	defer cancel()
- 
--	cmd := exec.CommandContext(probeCtx, command[0], command[1:]...)
--	output, err := cmd.Output()
--	text := strings.TrimSpace(string(output))
--	if text == "" {
--		if exitErr, ok := err.(*exec.ExitError); ok {
--			text = strings.TrimSpace(string(exitErr.Stderr))
-+	result, err := runCLIWithStdinIdle(probeCtx, command, nil, "", 0, 0, nil)
-+	if err != nil {
-+		// Preserve the named process-budget failure instead of replacing it
-+		// with the generic probe deadline message.
-+		if strings.Contains(err.Error(), processBudgetWaitMessage) {
-+			return "", fmt.Errorf("version probe failed: %w", err)
-+		}
-+		if probeCtx.Err() == context.DeadlineExceeded {
-+			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
- 		}
-+		return "", fmt.Errorf("version probe failed: %w", err)
- 	}
--	if err != nil {
-+	text := strings.TrimSpace(result.Stdout)
-+	if result.ReturnCode != 0 {
-+		if text == "" {
-+			text = strings.TrimSpace(result.Stderr)
-+		}
- 		if probeCtx.Err() == context.DeadlineExceeded {
- 			return "", fmt.Errorf("version probe timed out after %s", versionProbeTimeout)
- 		}
- 		if text != "" {
- 			return "", fmt.Errorf("version probe failed: %s", firstLine(text))
- 		}
--		return "", fmt.Errorf("version probe failed: %w", err)
-+		return "", fmt.Errorf("version probe failed: exit status %d", result.ReturnCode)
- 	}
- 	if text == "" {
- 		return "unknown", nil
-```
-
-**File**: `sdk/go/harness/opencode.go` (modified, +1/-15)
-```diff
-@@ -769,19 +769,5 @@ func extractOpenCodeError(stderr string) string {
++	cp := *agent
++	return &cp
++}
++
+ func (s *statusManagerStorageStub) UpdateAgentHealth(ctx context.Context, id string, status types.HealthStatus) error {
++	s.mu.Lock()
++	defer s.mu.Unlock()
+ 	s.healthUpdates = append(s.healthUpdates, status)
+ 	if s.agent != nil && s.agent.ID == id {
+ 		s.agent.HealthStatus = status
+@@ -59,7 +69,14 @@ func (s *statusManagerStorageStub) UpdateAgentHealth(ctx context.Context, id str
+ 	return nil
  }
  
- func mergedProcessEnv(overrides map[string]string) map[string]string {
--	merged := make(map[string]string)
--	for _, entry := range os.Environ() {
--		key, value, found := strings.Cut(entry, "=")
--		if found {
--			merged[key] = value
--		}
--	}
--	for k, v := range overrides {
--		if v == "" {
--			delete(merged, k)
--		} else {
--			merged[k] = v
--		}
--	}
--	return merged
-+	return mergedChildEnv(overrides, false)
++func (s *statusManagerStorageStub) healthUpdateSnapshot() []types.HealthStatus {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return append([]types.HealthStatus(nil), s.healthUpdates...)
++}
++
+ func (s *statusManagerStorageStub) UpdateAgentHeartbeat(ctx context.Context, id, version string, ts time.Time) error {
++	s.mu.Lock()
+ 	if s.agent != nil && s.agent.ID == id {
+ 		s.agent.LastHeartbeat = ts
+ 	}
+@@ -68,16 +85,19 @@ func (s *statusManagerStorageStub) UpdateAgentHeartbeat(ctx context.Context, id,
+ 			agent.LastHeartbeat = ts
+ 		}
+ 	}
++	s.mu.Unlock()
+ 	return s.nodeRESTStorageStub.UpdateAgentHeartbeat(ctx, id, version, ts)
  }
+ 
+ func (s *statusManagerStorageStub) GetAgent(ctx context.Context, id string) (*types.AgentNode, error) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
+ 	if s.nodeRESTStorageStub.agent != nil && s.nodeRESTStorageStub.agent.ID == id {
+-		return s.nodeRESTStorageStub.agent, nil
++		return cloneAgentNode(s.nodeRESTStorageStub.agent), nil
+ 	}
+ 	for _, agent := range s.nodeRESTStorageStub.listAgents {
+ 		if agent != nil && agent.ID == id {
+-			return agent, nil
++			return cloneAgentNode(agent), nil
+ 		}
+ 	}
+ 	return nil, nil
+@@ -684,9 +704,10 @@ func TestHeartbeatHandler_AdditionalCoverage(t *testing.T) {
+ 		router.ServeHTTP(rec, req)
+ 
+ 		require.Equal(t, http.StatusOK, rec.Code)
+-		require.Eventually(t, func() bool { return len(store.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
+-		assert.Equal(t, "node-1", store.lastHeartbeatID)
+-		assert.Equal(t, "v1", store.lastVersion)
++		require.Eventually(t, func() bool { return store.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
++		lastID, lastVersion := store.lastHeartbeatSnapshot()
++		assert.Equal(t, "node-1", lastID)
++		assert.Equal(t, "v1", lastVersion)
+ 		require.NotNil(t, store.updatedLifecycle)
+ 		assert.Equal(t, types.AgentStatusReady, *store.updatedLifecycle)
+ 	})
+@@ -721,7 +742,7 @@ func TestHeartbeatHandler_AdditionalCoverage(t *testing.T) {
+ 		router.ServeHTTP(rec, req)
+ 
+ 		require.Equal(t, http.StatusOK, rec.Code)
+-		assert.NotEmpty(t, store.healthUpdates)
++		assert.NotEmpty(t, store.healthUpdateSnapshot())
+ 	})
+ 
+ 	t.Run("returns not found when node cannot be loaded for db update", func(t *testing.T) {
+@@ -749,8 +770,9 @@ func TestProcessHeartbeatAsync_UsesVersionFallback(t *testing.T) {
+ 
+ 	processHeartbeatAsync(store, nil, "node-async", "", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
+ 
+-	require.Eventually(t, func() bool { return len(store.heartbeats) == 1 }, 5*time.Second, 50*time.Millisecond)
+-	assert.Equal(t, "node-async", store.lastHeartbeatID)
++	require.Eventually(t, func() bool { return store.heartbeatCount() == 1 }, 5*time.Second, 50*time.Millisecond)
++	lastID, _ := store.lastHeartbeatSnapshot()
++	assert.Equal(t, "node-async", lastID)
+ }
+ 
+ func TestNodeStatusHandlers_WithStatusManager(t *testing.T) {
+@@ -801,7 +823,7 @@ func TestNodeStatusHandlers_WithStatusManager(t *testing.T) {
+ 		router.ServeHTTP(rec, req)
+ 
+ 		require.Equal(t, http.StatusOK, rec.Code)
+-		assert.NotEmpty(t, store.healthUpdates)
++		assert.NotEmpty(t, store.healthUpdateSnapshot())
+ 	})
+ 
+ 	t.Run("bulk node status succeeds", func(t *testing.T) {
 ```
 
-**File**: `sdk/go/harness/process_budget.go` (added, +176/-0)
+**File**: `control-plane/internal/handlers/coverage_raise_88_test.go` (modified, +3/-2)
 ```diff
-@@ -0,0 +1,176 @@
-+package harness
-+
-+import (
-+	"context"
-+	"fmt"
-+	"log"
-+	"os"
-+	"strconv"
-+	"strings"
-+	"sync"
-+	"time"
-+)
-+
-+// ProcessBudgetStatus is a point-in-time cgroup PID/thread budget and the number
-+// of calls queued for admission in this SDK process. Budget and InUse are zero
-+// when Known is false. It does not estimate future child thread growth.
-+type ProcessBudgetStatus struct {
-+	Known   bool
-+	Budget  int64
-+	InUse   int64
-+	Waiting int
-+}
-+
-+// ProcessBudget returns the current process budget even when admission is
-+// disabled. Non-Linux systems and unreadable/unlimited cgroups report unknown.
-+// No background sampler or HTTP endpoint is started.
-+func ProcessBudget() ProcessBudgetStatus {
-+	return childProcessAdmission.status()
-+}
-+
-+const processBudgetWaitMessage = "waiting for process headroom"
-+
-+// maxProcessBudgetWait bounds the headroom wait of a call that has no deadline.
-+var maxProcessBudgetWait = 10 * time.Minute
-+
-+type processBudgetWaitError struct {
-+	status    ProcessBudgetStatus
-+	watermark int
-+	cause     error
-+}
-+
-+func (e *processBudgetWaitError) Error() string {
-+	action := "canceled"
-+	if e.cause == context.DeadlineExceeded {
-+		action = "timed out"
-+	}
-+	return fmt.Sprintf("harness %s %s (process budget=%d in_use=%d watermark=%d%%): %v",
-+		action, processBudgetWaitMessage, e.status.Budget, e.status.InUse, e.watermark, e.cause)
-+}
-+
-+func (e *processBudgetWaitError) Unwrap() error { return e.cause }
-+
-+func resolvePIDWatermark() int {
-+	value, err := strconv.Atoi(strings.TrimSpace(os.Getenv("AGENTFIELD_HARNESS_PID_WATERMARK")))
-+	if err != nil || value < 0 || value > 100 {
-+		return 70
-+	}
-+	return value
-+}
-+
-+// A waiter holds its place until start returns, so FIFO applies to actual
-+// launches, including a newly arriving call when the budget has just dropped.
-+// Only the head polls; other waiters can still cancel immediately.
-+type processAdmission struct {
-+	mu    sync.Mutex
-+	queue []chan struct{}
-+	read  func() ProcessBudgetStatus
-+	poll  func(context.Context) error
-+	logf  func(string, ...any)
-+}
-+
-+func newProcessAdmission(read func() ProcessBudgetStatus) *processAdmission {
-+	return &processAdmission{
-+		read: read,
-+		poll: func(ctx context.Context) error {
-+			timer := time.NewTimer(100 * time.Millisecond)
-+			defer timer.Stop()
-+			select {
-+			case <-ctx.Done():
-+				return ctx.Err()
-+			case <-timer.C:
-+				return nil
-+			}
-+		},
-+		logf: log.Printf,
-+	}
-+}
-+
-+var childProcessAdmission = newProcessAdmission(readProcessBudget)
-+
-+func (a *processAdmission) status() ProcessBudgetStatus {
-+	s := a.read()
-+	a.mu.Lock()
-+	s.Waiting = len(a.queue)
-+	a.mu.Unlock()
-+	return s
-+}
-+
-+func (a *processAdmission) remove(turn chan struct{}) {
-+	a.mu.Lock()
-+	defer a.mu.Unlock()
-+	for i, item := range a.queue {
-+		if item == turn {
-+			copy(a.queue[i:], a.queue[i+1:])
-+			a.queue[len(a.queue)-1] = nil
-+			a.queue = a.queue[:len(a.queue)-1]
-+			if i == 0 && len(a.queue) > 0 {
-+				close(a.queue[0])
-+			}
-+			return
+@@ -692,8 +692,9 @@ func TestNodeHelpers_AdditionalCoverage(t *testing.T) {
+ 		}
+ 		processHeartbeatAsync(store, nil, "node-1", "v1", &CachedNodeData{LastDBUpdate: time.Now().UTC()})
+ 
+-		// Assert that the async goroutine does not record a heartbeat when version lookup fails.
+-		require.Never(t, func() bool { return len(store.heartbeats) > 0 }, 200*time.Millisecond, 10*time.Millisecond)
++		// Wait for the async goroutine to finish and assert it did not record a heartbeat when version lookup fails.
++		heartbeatAsyncWG.Wait()
++		require.Zero(t, store.heartbeatCount())
+ 	})
+ 
+ 	t.Run("status handlers exercise error branches", func(t *testing.T) {
+```
+
+**File**: `control-plane/internal/handlers/execute.go` (modified, +1/-0)
+```diff
+@@ -166,6 +166,7 @@ type asyncExecutionJob struct {
+ }
+ 
+ type asyncWorkerPool struct {
++	workerCount   int
+ 	queue         chan asyncExecutionJob
+ 	reservations  chan struct{}
+ 	workerCtx     context.Context
+```
+
+**File**: `control-plane/internal/handlers/execute_async_test.go` (modified, +6/-0)
+```diff
+@@ -29,6 +29,11 @@ func useAsyncPoolForTest(t *testing.T, pool *asyncWorkerPool) {
+ 	asyncPoolOnce = sync.Once{}
+ 	asyncPoolOnce.Do(func() {})
+ 	t.Cleanup(func() {
++		if pool != nil && pool.workerCount > 0 {
++			ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++			defer cancel()
++			pool.Stop(ctx)
 +		}
-+	}
-+}
-+
-+func (a *processAdmission) start(ctx context.Context, watermark int, start func() error) error {
-+	if watermark == 0 || !a.read().Known {
-+		return start()
-+	}
-+	// A call with no deadline still never waits for headroom forever: children
-+	// that hold PIDs (a stuck or idle one) may never let usage drop.
-+	if _, ok := ctx.Deadline(); !ok {
-+		var cancel context.CancelFunc
-+		ctx, cancel = context.WithTimeout(ctx, maxProcessBudgetWait)
-+		defer cancel()
-+	}
-+	turn := make(chan struct{})
-+	a.mu.Lock()
-+	queued := len(a.queue) > 0
-+	a.queue = append(a.queue, turn)
-+	if !queued {
-+		close(turn)
-+	}
-+	a.mu.Unlock()
-+	defer a.remove(turn)
-+
-+	last := a.status()
-+	logged := false
-+	logWait := func() {
-+		if !logged {
-+			a.logf("harness %s: process_budget=%d in_use=%d waiting=%d watermark=%d%% known=%t",
-+				processBudgetWaitMessage, last.Budget, last.InUse, last.Waiting, watermark, last.Known)
-+			logged = true
-+		}
-+	}
-+	if queued {
-+		logWait()
-+	}
-+	waitError := func() error {
-+		return &processBudgetWaitError{status: last, watermark: watermark, cause: ctx.Err()}
-+	}
-+	select {
-+	case <-ctx.Done():
-+		return waitError()
-+	case <-turn:
-+	}
-+	for {
-+		if ctx.Err() != nil {
-+			return waitError()
-+		}
-+		last = a.status()
-+		if ctx.Err() != nil {
-+			return waitError()
-+		}
-+		if !last.Known || float64(last.InUse) < float64(last.Budget)*float64(watermark)/100 {
-+			err := start()
-+			if err != nil && logged && ctx.Err() != nil {
-+				return waitError()
-+			}
-+			return err
-+		}
-+		logWait()
-+		if err := a.poll(ctx); err != nil {
-+			return &processBudgetWaitError{status: last, watermark: watermark, cause: err}
-+		}
-+	}
-+}
+ 		asyncPool = oldPool
+ 		asyncPoolOnce = sync.Once{}
+ 		if oldPool != nil {
+@@ -1133,6 +1138,7 @@ func TestAsyncWorkerPoolStopDoesNotStartQueuedJobsAfterReturn(t *testing.T) {
+ 
+ func TestExecuteAsyncHandler_WithWebhook(t *testing.T) {
+ 	gin.SetMode(gin.TestMode)
++	withTestAsyncPool(t)
+ 
+ 	var requestCount int32
+ 	agentServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 ```
 
 ---
 
-### Incident Patch 2: `4c408608` (2026-12-11)
-**Commit Message**: Several instances of one node share its work, and each build stays on its instance (#1297)
+### Incident Patch 2: `57825313` (2026-12-16)
+**Commit Message**: fix(sdk/python): send the instance id header and re-register once after a heartbeat 409 (#1309)
 
-* feat: several instances of one node share its work, and each build stays on its instance
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Until now the control plane kept one link per node id: a second swe-planner
-replaced the first instead of sharing work (nodelink/hub.go "one link per node; a
-newer link replaces an older one"). An organization therefore had exactly one
-container for SWE-AF, and that container's process limit capped the whole org at
-about 50 builds at once (about 100 with GOMAXPROCS=2) in the 2026-12-10 stress test.
-
-- SDK: one boot id per process, kept across reconnects, sent as the instance id
-  in registration, link hello, heartbeats, status and shutdown.
-- Control plane: instance records under the logical node; one link per instance;
-  a new root execution goes to the healthy, ready, non-draining instance with the
-  fewest in-flight executions (ties round-robin), reserved atomically and stamped
-  on the execution before delivery; every descendant follows its build's instance;
-  re-delivery, cancel, steer and approval callbacks reach the assigned instance;
-  load counts fall on terminal transitions.
-- Siblings are s
-
-**File**: `control-plane/internal/agenturl/link.go` (modified, +64/-0)
+**File**: `docs/node-instances.md` (modified, +7/-5)
 ```diff
-@@ -1,9 +1,12 @@
- package agenturl
+@@ -53,13 +53,15 @@ multi-control-plane link routing are outside this implementation.
  
- import (
-+	"context"
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
- 	"net/http"
- 	"strings"
- 	"sync/atomic"
-+	"time"
- )
- 
- // ── A NODE WITH NO ADDRESS, REACHED DOWN ITS LINK ───────────────────────────
-@@ -78,3 +81,64 @@ func (l linkAware) RoundTrip(req *http.Request) (*http.Response, error) {
- 	}
- 	return l.base.RoundTrip(req)
- }
+ The registration orphan-reap switch (`AGENTFIELD_AGENT_ORPHAN_REAP_ENABLED`, YAML
+ `agentfield.node_health.agent_orphan_reap_enabled`) still applies to nodes that
+-do not join an instance pool: SDKs that send `instance_id` in the body only
+-(Python, TypeScript). For them, re-registering with a new `instance_id` fails the
++omit the instance header, including older Python SDKs that send `instance_id`
++in the body only. For them, re-registering with a new `instance_id` fails the
+ old process's in-flight executions after `AGENTFIELD_AGENT_DRAIN_GRACE` (YAML
+ `agentfield.node_health.agent_drain_grace`), which also controls the logical-node
+-offline/restart admission wait. Pooled instances (they send `X-Agent-Instance-ID`
+-equal to `instance_id`, as the Go SDK does) never use either: registering a
+-sibling does not start a reap, and confirmed instance loss is always terminalized
++offline/restart admission wait.
 +
-+// InstanceCarrier owns execution placement below public node.reasoner targets.
-+type InstanceCarrier interface {
-+	RegisterInstance(context.Context, *types.AgentNode) error
-+	RenewInstance(context.Context, string, string, string, time.Duration) (string, error)
-+	AssignExecution(context.Context, *types.Execution) (string, string, error)
-+	ReleaseAssignment(context.Context, string, string)
-+}
-+
-+func instances() InstanceCarrier {
-+	box, _ := carrier.Load().(carrierBox)
-+	c, _ := box.c.(InstanceCarrier)
-+	return c
-+}
-+func RegisterInstance(ctx context.Context, a *types.AgentNode) error {
-+	if c := instances(); c != nil {
-+		return c.RegisterInstance(ctx, a)
-+	}
-+	return nil
-+}
-+func RenewInstance(ctx context.Context, node, id, phase string, ttl time.Duration) (string, error) {
-+	if c := instances(); c != nil {
-+		return c.RenewInstance(ctx, node, id, phase, ttl)
-+	}
-+	return phase, nil
-+}
-+func AssignExecution(ctx context.Context, e *types.Execution) (string, string, error) {
-+	if c := instances(); c != nil {
-+		return c.AssignExecution(ctx, e)
-+	}
-+	return e.InstanceID, "", nil
-+}
-+func ReleaseAssignment(ctx context.Context, node, exec string) {
-+	if c := instances(); c != nil {
-+		c.ReleaseAssignment(ctx, node, exec)
-+	}
-+}
-+
-+func CheckInstance(node, id string) error {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ CheckInstance(string, string) error }); ok {
-+		return c.CheckInstance(node, id)
-+	}
-+	return nil
-+}
-+
-+func InstanceEndpoint(node, id string) string {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ InstanceEndpoint(string, string) string }); ok {
-+		return c.InstanceEndpoint(node, id)
-+	}
-+	return ""
-+}
-+
-+func HasInstances(node string) bool {
-+	box, _ := carrier.Load().(carrierBox)
-+	if c, ok := box.c.(interface{ HasInstances(string) bool }); ok {
-+		return c.HasInstances(node)
-+	}
-+	return false
-+}
++The Go and Python SDKs opt into pooling by sending `X-Agent-Instance-ID` equal
++to the body’s `instance_id` on registration, heartbeat, status and shutdown.
++Registering a sibling does not start a reap, and confirmed instance loss is always terminalized
+ through the instance lease and link. A new boot also supersedes an old boot that
+ is not alive (lease expired or link gone), so a hard-killed process never locks out
+ its replacement; the version and capability contract is enforced only between boots
 ```
 
-**File**: `control-plane/internal/agenturl/link_instances_test.go` (added, +171/-0)
+**File**: `sdk/python/agentfield/agent.py` (modified, +37/-10)
 ```diff
-@@ -0,0 +1,171 @@
-+package agenturl
+@@ -30,7 +30,7 @@
+ )
+ from agentfield.agent_ai import AgentAI
+ from agentfield.agent_cli import AgentCLI
+-from agentfield.agent_field_handler import AgentFieldHandler
++from agentfield.agent_field_handler import AgentFieldHandler, report_instance_offline
+ from agentfield.agent_registry import clear_current_agent, set_current_agent
+ from agentfield.agent_server import AgentServer
+ from agentfield.agent_workflow import AgentWorkflow
+@@ -840,20 +840,38 @@ def __init__(
+ 
+         super().__init__(**kwargs)
+ 
++        base_lifespan = self.router.lifespan_context
++
++        @asynccontextmanager
++        async def _agent_lifespan(app: FastAPI):
++            async with base_lifespan(app) as state:
++                try:
++                    yield state
++                finally:
++                    if not getattr(self, "_server_lifespan_active", False):
++                        was_reported = getattr(self, "_offline_reported", False)
++                        await report_instance_offline(self)
++                        if not was_reported and getattr(
++                            self, "_offline_reported", False
++                        ):
++                            client = getattr(self, "client", None)
++                            if client is not None and hasattr(client, "aclose"):
++                                try:
++                                    await client.aclose()
++                                except Exception:
++                                    pass
++
++        self.router.lifespan_context = _agent_lifespan
++
+         self.node_id = node_id
+         self.agentfield_server = agentfield_server
+         self.version = version
+         self.description = description
+         self.agent_tags = tags or []
+         self.author = author
+ 
+-        # Per-process identifier sent in registration and heartbeats. The control
+-        # plane uses a change in this value across re-registrations to detect a
+-        # mid-flight redeploy and fail every in-flight execution that was
+-        # awaiting a result inside the previous OS process. A fresh UUID per
+-        # __init__ is exactly what we want — every Python process gets a unique
+-        # one, and a re-import in the same process keeps the same one (since the
+-        # same Agent instance is being used).
++        # Keep this identity across reconnects. Setting it to "" before
++        # serving opts out of instance pooling for legacy control planes.
+         import uuid as _uuid
+         self.agent_instance_id = _uuid.uuid4().hex
+ 
+@@ -3006,6 +3024,10 @@ async def _post_execution_status(
+             return
+ 
+         safe_payload = jsonable_encoder(payload)
++        headers = {"Content-Type": "application/json"}
++        if self.agent_instance_id:
++            safe_payload["instance_id"] = self.agent_instance_id
++            headers["X-Agent-Instance-ID"] = self.agent_instance_id
+         shutting_down = getattr(self, "_shutdown_cancelling", False)
+         attempts = 1 if shutting_down else max_retries
+         # Match the Go SDK: 30s per attempt, five attempts, backoff of
+@@ -3019,7 +3041,7 @@ async def _post_execution_status(
+                     "POST",
+                     callback_url,
+                     json=safe_payload,
+-                    headers={"Content-Type": "application/json"},
++                    headers=headers,
+                     timeout=request_timeout,
+                 )
+                 if 200 <= response.status_code < 300:
+@@ -5022,6 +5044,9 @@ async def _cleanup_async_resources(self) -> None:
+             if self.dev_mode:
+                 log_error(f"Error while shutdown notification dispatcher: {e}")
+ 
++        if getattr(self, "_shutdown_requested", False):
++            await report_instance_offline(self)
++
+         if getattr(self, "client", None) is not None:
+             try:
+                 await self.client.aclose()
+@@ -5552,7 +5577,9 @@ async def stop(self) -> None:
+                 and hasattr(self, "client")
+                 and self.client
+             ):
+-                success = await self.client.notify_graceful_shutdown(self.node_id)
++                success = await self.client.notify_graceful_shutdown(
++                    self.node_id, instance_id=self.agent_instance_id
++                )
+                 if self.dev_mode:
+                     from agentfield.logger import log_info
+ 
+```
+
+**File**: `sdk/python/agentfield/agent_field_handler.py` (modified, +133/-20)
+```diff
+@@ -1,11 +1,15 @@
+ import asyncio
+ import os
++import random
+ import signal
+ import threading
+ from datetime import datetime
++from time import monotonic
++from typing import Optional
+ 
+ import requests
+ from agentfield.types import AgentStatus, HeartbeatData
++from agentfield.connection_manager import register_current_agent
+ from agentfield.logger import (
+     log_heartbeat,
+     log_debug,
+@@ -17,6 +21,37 @@
+ )
+ 
+ 
++async def report_instance_offline(agent) -> None:
++    """Retire this boot after draining, without trying to register it again."""
++    instance_id = getattr(agent, "agent_instance_id", "")
++    if not instance_id or not getattr(agent, "agentfield_connected", False):
++        return
++    if getattr(agent, "_offline_reported", False):
++        return
++    agent._offline_reported = True
++    # A late ready heartbeat must not race the terminal update.
++    handler = getattr(agent, "agentfield_handler", None)
++    pending = getattr(handler, "_heartbeat_inflight", None)
++    if isinstance(pending, asyncio.Task) and not pending.done():
++        pending.cancel()
++        await asyncio.gather(pending, return_exceptions=True)
++    data = HeartbeatData(
++        status=AgentStatus.OFFLINE,
++        timestamp=datetime.now().isoformat(),
++        version=agent.version,
++        instance_id=instance_id,
++    )
++    try:
++        sent = await asyncio.wait_for(
++            agent.client.send_enhanced_heartbeat(agent.node_id, data, on_conflict=None),
++            timeout=5.0,
++        )
++        if not sent:
++            log_warn("Could not report the instance offline during shutdown")
++    except Exception as exc:
++        log_warn(f"Failed to report instance offline: {type(exc).__name__}")
++
++
+ class AgentFieldHandler:
+     """
+     AgentField Server Communication handler for Agent class.
+@@ -37,6 +72,10 @@ def __init__(self, agent_instance):
+             agent_instance: The Agent instance this handler belongs to
+         """
+         self.agent = agent_instance
++        self._heartbeat_inflight: Optional[asyncio.Task[bool]] = None
++        self._reregister_not_before = 0.0
++        self._retry_delay = 2.0
++        self.registration_stopped = False
+ 
+     async def register_with_agentfield_server(self, port: int):
+         """Register this agent node with AgentField server"""
+@@ -154,6 +193,7 @@ async def register_with_agentfield_server(self, port: int):
+                         f"Registered node '{self.agent.node_id}' with AgentField server"
+                     )
+                 self.agent.agentfield_connected = True
++                self.agent._current_status = AgentStatus.READY
+ 
+                 # Attempt DID registration after successful AgentField registration
+                 if self.agent.did_manager:
+@@ -162,7 +202,14 @@ async def register_with_agentfield_server(self, port: int):
+                         log_warn(
+                             "DID registration failed, continuing without DID functionality"
+                         )
++
++                # Pooled registrations join with Ready=false on the control plane;
++                # send an initial ready heartbeat now so immediate calls succeed.
++                if getattr(self.agent, "agent_instance_id", ""):
++                    await self.send_enhanced_heartbeat()
+             else:
++                if payload:
++                    self.stop_on_terminal_conflict(payload.get("error", ""))
+                 log_error("Registration failed")
+                 self.agent.agentfield_connected = False
+ 
+@@ -230,6 +277,13 @@ def send_heartbeat(self):
+             return  # Skip heartbeat if not connected to AgentField
+ 
+         try:
++            if getattr(self.agent, "agent_instance_id", ""):
++                if self.registration_stopped or self.agent._shutdown_requested:
++                    return
++                self.agent.client.send_enhanced_heartbeat_sync(
++                    self.agent.node_id, self._heartbeat_data()
++                )
++                return
+             headers = {"Content-Type": "application/json"}
+             if self.agent.api_key:
+                 headers["X-API-Key"] = self.agent.api_key
+@@ -284,37 +338,94 @@ def stop_heartbeat(self):
+             self.agent._heartbeat_stop_event.set()
+             self.agent._heartbeat_thread.join(timeout=5)
+ 
+-    async def send_enhanced_heartbeat(self) -> bool:
+-        """
+-        Send enhanced heartbeat with current status information.
++    def _heartbeat_data(self) -> HeartbeatData:
++        return HeartbeatData(
++            status=self.agent._current_status,
++            timestamp=datetime.now().isoformat(),
++            version=getattr(self.agent, "version", "") or "",
++            instance_id=getattr(self.agent, "agent_instance_id", "") or "",
++        )
+ 
+-        Returns:
+-            True if heartbeat was successful, False otherwise
+-        """
+-        if not self.agent.agentfield_connected:
++    @property
++    def recovery_pending(self) -> bool:
++        return self._re
+```
+
+**File**: `sdk/python/agentfield/agent_server.py` (modified, +40/-32)
+```diff
+@@ -8,6 +8,7 @@
+ from typing import Optional
+ 
+ import uvicorn
++from agentfield.agent_field_handler import report_instance_offline
+ from agentfield.agent_utils import AgentUtils
+ from agentfield.async_config import _env_flag_default_off
+ from agentfield.logger import log_debug, log_error, log_info, log_success, log_warn
+@@ -227,6 +228,7 @@ async def shutdown_agent(request: Request):
+                     try:
+                         success = self.agent.client.notify_graceful_shutdown_sync(
+                             self.agent.node_id,
++                            instance_id=getattr(self.agent, "agent_instance_id", ""),
+                             reason="http",
+                             timeout_seconds=timeout_seconds,
+                         )
+@@ -497,6 +499,7 @@ async def _graceful_shutdown(self, timeout_seconds: int = 30):
+             if self.agent.dev_mode:
+                 log_success("Graceful shutdown completed")
+ 
++            await report_instance_offline(self.agent)
+             # Exit the process
+             os._exit(0)
+ 
+@@ -553,6 +556,7 @@ def _begin_signal_shutdown(self, signum: int) -> None:
+             self._shutdown_notification_task = loop.create_task(
+                 self.agent.client.notify_graceful_shutdown(
+                     self.agent.node_id,
++                    instance_id=getattr(self.agent, "agent_instance_id", ""),
+                     reason="signal",
+                     timeout_seconds=self._shutdown_timeout,
+                 )
+@@ -885,28 +889,32 @@ def serve(
+ 
+         @asynccontextmanager
+         async def internal_lifespan(app: FastAPI):
+-            # Add startup event handler for resilient lifecycle
+-            await startup_resilient_lifecycle()
+-            loop = asyncio.get_running_loop()
+-            installed_signals = []
+-            if hasattr(loop, "add_signal_handler"):
+-                for shutdown_signal in (signal.SIGTERM, signal.SIGINT):
+-                    try:
+-                        loop.add_signal_handler(
+-                            shutdown_signal,
+-                            self._begin_signal_shutdown,
+-                            shutdown_signal,
+-                        )
+-                        installed_signals.append(shutdown_signal)
+-                    except (NotImplementedError, RuntimeError):
+-                        pass
++            self.agent._server_lifespan_active = True
+             try:
+-                yield
++                # Add startup event handler for resilient lifecycle
++                await startup_resilient_lifecycle()
++                loop = asyncio.get_running_loop()
++                installed_signals = []
++                if hasattr(loop, "add_signal_handler"):
++                    for shutdown_signal in (signal.SIGTERM, signal.SIGINT):
++                        try:
++                            loop.add_signal_handler(
++                                shutdown_signal,
++                                self._begin_signal_shutdown,
++                                shutdown_signal,
++                            )
++                            installed_signals.append(shutdown_signal)
++                        except (NotImplementedError, RuntimeError):
++                            pass
++                try:
++                    yield
++                finally:
++                    # Add shutdown event handler for cleanup
++                    await shutdown_cleanup()
++                    for shutdown_signal in installed_signals:
++                        loop.remove_signal_handler(shutdown_signal)
+             finally:
+-                # Add shutdown event handler for cleanup
+-                await shutdown_cleanup()
+-                for shutdown_signal in installed_signals:
+-                    loop.remove_signal_handler(shutdown_signal)
++                self.agent._server_lifespan_active = False
+ 
+         existing_lifespan = self.agent.router.lifespan_context
+ 
+@@ -943,17 +951,7 @@ def on_connected():
+                     log_info(
+                         "Connected to AgentField server - full functionality available"
+                     )
+-                # Kick a heartbeat immediately so the control plane renews the lease
+-                try:
+-                    self._track_task(
+-                        asyncio.create_task(
+-                            self.agent.agentfield_handler.send_enhanced_heartbeat()
+-                        )
+-                    )
+-                except RuntimeError:
+-                    # Event loop not running; the heartbeat worker will recover shortly
+-                    pass
+-                # Start enhanced heartbeat when connected
++                # The loop sends its first heartbeat before sleeping.
+                 if (
+                     not hasattr(self.agent, "_heartbeat_task")
+                     or self.agent._heartbeat_task.done()
+@@ -994,6 +992,14 @@ def on_disconnected():
+                         log_error(f"Memory event client connection failed: {e
+```
+
+**File**: `sdk/python/agentfield/client.py` (modified, +32/-25)
+```diff
+@@ -7,7 +7,7 @@
+ import time
+ import weakref
+ from dataclasses import dataclass
+-from typing import Any, Dict, List, Optional, Tuple, TYPE_CHECKING, Union
++from typing import Any, Awaitable, Callable, Dict, List, Optional, Tuple, TYPE_CHECKING, Union
+ 
+ import requests
+ 
+@@ -265,6 +265,12 @@ def _get_auth_headers(self) -> Dict[str, str]:
+             return {}
+         return {"X-API-Key": self.api_key}
+ 
++    def _lifecycle_headers(self, instance_id: Optional[str]) -> Dict[str, str]:
++        headers = {"Content-Type": "application/json", **self._get_auth_headers()}
++        if instance_id:
++            headers["X-Agent-Instance-ID"] = instance_id
++        return headers
++
+     def set_did_credentials(self, did: str, private_key_jwk: str) -> bool:
+         """
+         Set DID authentication credentials for agent-to-agent calls.
+@@ -727,7 +733,7 @@ def register_node(self, node_data: Dict[str, Any]) -> Dict[str, Any]:
+             response = requests.post(
+                 f"{self.api_base}/nodes/register",
+                 json=node_data,
+-                headers=self._get_auth_headers(),
++                headers=self._lifecycle_headers(node_data.get("instance_id")),
+             )
+             response.raise_for_status()
+             return response.json()
+@@ -796,10 +802,7 @@ async def register_agent(
+                 "reasoners": reasoners,
+                 "skills": skills,
+                 "proposed_tags": agent_tags,
+-                # instance_id distinguishes this OS process from any prior one.
+-                # Empty string is the back-compat sentinel; the control plane
+-                # treats empty as "no orphan-reap on this re-registration".
+-                "instance_id": instance_id or "",
++                **({"instance_id": instance_id} if instance_id else {}),
+                 "communication_config": {
+                     "protocols": ["http"],
+                     "websocket_endpoint": "",
+@@ -837,7 +840,7 @@ async def register_agent(
+                 "POST",
+                 f"{self.api_base}/nodes/register",
+                 json=registration_data,
+-                headers=self._get_auth_headers(),
++                headers=self._lifecycle_headers(instance_id),
+                 timeout=30.0,
+             )
+             payload: Optional[Dict[str, Any]] = None
+@@ -1304,28 +1307,33 @@ def _next_poll_interval(self, current: float) -> float:
+         return max(0.05, min(current * jitter, self.async_config.max_poll_interval))
+ 
+     async def send_enhanced_heartbeat(
+-        self, node_id: str, heartbeat_data: HeartbeatData
++        self,
++        node_id: str,
++        heartbeat_data: HeartbeatData,
++        *,
++        on_conflict: Optional[Callable[[str], Awaitable[bool]]] = None,
+     ) -> bool:
+         """
+         Send enhanced heartbeat with status information to AgentField server.
+ 
+         Args:
+             node_id: The agent node ID
+             heartbeat_data: Enhanced heartbeat data with status info
++            on_conflict: Handle a pooled heartbeat conflict and return the recovery result.
+ 
+         Returns:
+             True if heartbeat was successful, False otherwise
+         """
+         try:
+-            headers = {"Content-Type": "application/json"}
+-            headers.update(self._get_auth_headers())
+             response = await self._async_request(
+                 "POST",
+                 f"{self.api_base}/nodes/{node_id}/heartbeat",
+                 json=heartbeat_data.to_dict(),
+-                headers=headers,
++                headers=self._lifecycle_headers(heartbeat_data.instance_id),
+                 timeout=5.0,
+             )
++            if on_conflict and heartbeat_data.instance_id and response.status_code == 409:
++                return await on_conflict(response.json().get("error", ""))
+             response.raise_for_status()
+             return True
+         except Exception:
+@@ -1345,12 +1353,10 @@ def send_enhanced_heartbeat_sync(
+             True if heartbeat was successful, False otherwise
+         """
+         try:
+-            headers = {"Content-Type": "application/json"}
+-            headers.update(self._get_auth_headers())
+             response = requests.post(
+                 f"{self.api_base}/nodes/{node_id}/heartbeat",
+                 json=heartbeat_data.to_dict(),
+-                headers=headers,
++                headers=self._lifecycle_headers(heartbeat_data.instance_id),
+                 timeout=5.0,
+             )
+             response.raise_for_status()
+@@ -1362,6 +1368,7 @@ async def notify_graceful_shutdown(
+         self,
+         node_id: str,
+         *,
++        instance_id: Optional[str] = None,
+         reason: Optional[str] = None,
+         timeout_seconds: Optional[float] = None,
+     ) -> bool:
+@@ -1375,9 +1382,9 @@ async def notify_graceful_shutdown(
+             True if notification was successful, False otherwise
+         """
+         try:
+-            headers = {"Content-Type": "application/json"}
+-            
+```
+
+**File**: `sdk/python/agentfield/connection_manager.py` (modified, +40/-20)
+```diff
+@@ -9,11 +9,35 @@
+ import asyncio
+ import time
+ from enum import Enum
+-from typing import Optional, Callable, Any, Dict
++from typing import Optional, Callable
+ from dataclasses import dataclass
+ from agentfield.logger import log_debug, log_info, log_warn, log_error
+ 
+ 
++async def register_current_agent(agent):
++    """Register the current boot without restarting connection monitoring."""
++    handler = agent.agentfield_handler
++    if handler.registration_stopped is True:
++        return False, None
++    success, payload = await agent.client.register_agent_with_status(
++        node_id=agent.node_id,
++        reasoners=agent.reasoners,
++        skills=agent.skills,
++        base_url=agent.base_url,
++        status=agent._current_status,
++        discovery=agent._build_callback_discovery_payload(),
++        suppress_errors=True,  # Suppress verbose error logging for connection attempts
++        vc_metadata=agent._build_vc_metadata(),
++        version=agent.version,
++        agent_metadata=agent._build_agent_metadata(),
++        tags=agent.agent_tags,
++        instance_id=getattr(agent, "agent_instance_id", "") or "",
++    )
++    if not success and payload:
++        handler.stop_on_terminal_conflict(payload.get("error", ""))
++    return success, payload
++
++
+ class ConnectionState(Enum):
+     """Connection states for AgentField server connectivity"""
+ 
+@@ -127,26 +151,8 @@ async def _attempt_connection(self) -> bool:
+             httpx_logger.setLevel(logging.ERROR)
+             httpcore_logger.setLevel(logging.ERROR)
+ 
+-            discovery_payload = self.agent._build_callback_discovery_payload()
+-
+-            success = False
+-            payload: Optional[Dict[str, Any]] = None
+-
+             try:
+-                success, payload = await self.agent.client.register_agent_with_status(
+-                    node_id=self.agent.node_id,
+-                    reasoners=self.agent.reasoners,
+-                    skills=self.agent.skills,
+-                    base_url=self.agent.base_url,
+-                    status=self.agent._current_status,
+-                    discovery=discovery_payload,
+-                    suppress_errors=True,  # Suppress verbose error logging for connection attempts
+-                    vc_metadata=self.agent._build_vc_metadata(),
+-                    version=self.agent.version,
+-                    agent_metadata=self.agent._build_agent_metadata(),
+-                    tags=self.agent.agent_tags,
+-                    instance_id=getattr(self.agent, "agent_instance_id", "") or "",
+-                )
++                success, payload = await register_current_agent(self.agent)
+             finally:
+                 # Restore original logging levels
+                 httpx_logger.setLevel(original_httpx_level)
+@@ -193,6 +199,17 @@ async def _health_check_loop(self):
+                 success = await self.agent.agentfield_handler.send_enhanced_heartbeat()
+ 
+                 if not success:
++                    # A draining agent skips ready heartbeats but remains
++                    # connected until it can send the terminal update.
++                    if getattr(self.agent, "_shutdown_requested", False) is True:
++                        break
++                    handler = self.agent.agentfield_handler
++                    if handler.registration_stopped is True:
++                        self._on_connection_failure()
++                        break
++                    if handler.recovery_pending is True:
++                        # The heartbeat loop owns the registration cooldown.
++                        continue
+                     log_warn("Health check failed - connection lost")
+                     self._on_connection_failure()
+                     # Start reconnection attempts
+@@ -215,6 +232,9 @@ async def _reconnection_loop(self):
+         self.state = ConnectionState.RECONNECTING
+ 
+         while not self._shutdown_requested and self.state != ConnectionState.CONNECTED:
++            if self.agent.agentfield_handler.registration_stopped is True:
++                self.state = ConnectionState.DEGRADED
++                break
+             try:
+                 log_debug(
+                     f"Attempting reconnection in {self.config.retry_interval} seconds..."
+```
+
+**File**: `sdk/python/agentfield/types.py` (modified, +2/-4)
+```diff
+@@ -26,17 +26,15 @@ class HeartbeatData:
+     status: AgentStatus
+     timestamp: str
+     version: str = ""
+-    # Per-process identifier. Sent on every heartbeat so the control plane
+-    # can detect a redeploy even if the post-restart re-registration step
+-    # was missed (e.g. dropped while the new process was still booting).
++    # The registered boot whose lease this heartbeat renews. Empty for legacy nodes.
+     instance_id: str = ""
+ 
+     def to_dict(self) -> Dict[str, Any]:
+         return {
+             "status": self.status.value,
+             "timestamp": self.timestamp,
+             "version": self.version,
+-            "instance_id": self.instance_id,
++            **({"instance_id": self.instance_id} if self.instance_id else {}),
+         }
+ 
+ 
+```
+
+**File**: `sdk/python/tests/helpers.py` (modified, +3/-3)
+```diff
+@@ -81,16 +81,16 @@ async def register_agent_with_status(
+         )
+ 
+     async def send_enhanced_heartbeat(
+-        self, node_id: str, heartbeat: HeartbeatData
++        self, node_id: str, heartbeat: HeartbeatData, *, on_conflict=None
+     ) -> bool:
+         self.heartbeat_calls.append({"node_id": node_id, "heartbeat": heartbeat})
+         return True
+ 
+-    async def notify_graceful_shutdown(self, node_id: str) -> bool:
++    async def notify_graceful_shutdown(self, node_id: str, *, instance_id=None) -> bool:
+         self.shutdown_calls.append(node_id)
+         return True
+ 
+-    def notify_graceful_shutdown_sync(self, node_id: str) -> bool:
++    def notify_graceful_shutdown_sync(self, node_id: str, *, instance_id=None) -> bool:
+         self.shutdown_calls.append(node_id)
+         return True
+ 
+```
+
+---
+
+### Incident Patch 3: `c47354dc` (2026-12-16)
+**Commit Message**: fix(control-plane): accept heartbeats from agents that send their instance id only in the body (#1308)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +5/-1)
+```diff
+@@ -130,7 +130,11 @@ type linkPeer struct {
+ 
+ func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
+ 	r.t.Helper()
+-	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", nil)
++	headers := http.Header{}
++	if len(instances) > 0 {
++		headers.Set("X-Agent-Instance-ID", instances[0])
++	}
++	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", headers)
+ 	require.NoError(r.t, err)
+ 	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
+ 	r.t.Cleanup(func() { _ = conn.Close() })
+```
+
+**File**: `control-plane/internal/handlers/execute.go` (modified, +19/-11)
+```diff
+@@ -14,6 +14,7 @@ import (
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/config"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/events"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
++	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
+ 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+ 
+@@ -120,7 +121,6 @@ type BatchStatusRequest struct {
+ type BatchStatusResponse map[string]ExecutionStatusResponse
+ 
+ type executionStatusUpdateRequest struct {
+-	InstanceID   string                 `json:"instance_id,omitempty"`
+ 	Status       string                 `json:"status" binding:"required"`
+ 	StatusReason *string                `json:"status_reason,omitempty"`
+ 	Result       map[string]interface{} `json:"result,omitempty"`
+@@ -672,21 +672,29 @@ func (c *executionController) handleStatusUpdate(ctx *gin.Context) {
+ 		}
+ 	}
+ 
+-	if req.InstanceID == "" {
+-		req.InstanceID = ctx.GetHeader("X-Agent-Instance-ID")
+-	}
+-	if req.InstanceID != "" {
++	// Check the stored assignment even if the caller supplies no identity.
++	// Do this outside the storage update lock: the pool may itself use storage.
++	if !nodelink.IsInstanceExpiry(reqCtx) {
+ 		e, err := c.store.GetExecutionRecord(reqCtx, executionID)
+-		if err == nil && e != nil {
+-			if ownErr := agenturl.CheckInstance(e.AgentNodeID, req.InstanceID); ownErr != nil {
+-				ctx.JSON(http.StatusConflict, gin.H{"error": ownErr.Error()})
+-				return
+-			}
++		if err != nil {
++			ctx.JSON(http.StatusServiceUnavailable, gin.H{"error": "could not verify execution owner"})
++			return
+ 		}
+-		if err == nil && e != nil && e.InstanceID != "" && e.InstanceID != req.InstanceID {
++		if e == nil {
++			ctx.JSON(http.StatusNotFound, gin.H{"error": "execution not found"})
++			return
++		}
++		id := instanceHeader(ctx, e.AgentNodeID)
++		if e.InstanceID != "" && id != e.InstanceID && (id != "" || agenturl.HasInstances(e.AgentNodeID)) {
+ 			ctx.JSON(http.StatusConflict, gin.H{"error": "execution belongs to another node instance"})
+ 			return
+ 		}
++		if id != "" {
++			if err := agenturl.CheckInstance(e.AgentNodeID, id); err != nil {
++				ctx.JSON(http.StatusConflict, gin.H{"error": err.Error()})
++				return
++			}
++		}
+ 	}
+ 	resultURI := c.savePayload(reqCtx, resultBytes)
+ 	isTerminal := types.IsTerminalExecutionStatus(normalizedStatus)
+```
+
+**File**: `control-plane/internal/handlers/node_instance_fencing_test.go` (added, +164/-0)
+```diff
+@@ -0,0 +1,164 @@
++package handlers
 +
 +import (
 +	"context"
 +	"errors"
 +	"net/http"
++	"net/http/httptest"
++	"strings"
 +	"testing"
 +	"time"
 +
-+	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+// plainCarrier carries requests only: it knows nothing of instances or liveness.
-+type plainCarrier struct{ nodes []string }
-+
-+func (p *plainCarrier) RoundTripLink(node string, req *http.Request) (*http.Response, error) {
-+	p.nodes = append(p.nodes, node)
-+	return &http.Response{StatusCode: 204, Header: http.Header{}, Request: req}, nil
-+}
-+
-+// instanceTestCarrier also places executions and reports instance facts.
-+type instanceTestCarrier struct {
-+	plainCarrier
-+	registered []string
-+	renewed    []string
-+	released   []string
-+	err        error
-+}
-+
-+func (c *instanceTestCarrier) RegisterInstance(_ context.Context, a *types.AgentNode) error {
-+	c.registered = append(c.registered, a.InstanceID)
-+	return c.err
-+}
-+func (c *instanceTestCarrier) RenewInstance(_ context.Context, node, id, phase string, _ time.Duration) (string, error) {
-+	c.renewed = append(c.renewed, node+"/"+id+"/"+phase)
-+	return "agg-" + phase, c.err
-+}
-+func (c *instanceTestCarrier) AssignExecution(_ context.Context, e *types.Execution) (string, string, error) {
-+	return "boot-9", "ep", c.err
-+}
-+func (c *instanceTestCarrier) ReleaseAssignment(_ context.Context, node, exec string) {
-+	c.released = append(c.released, node+"/"+exec)
-+}
-+func (c *instanceTestCarrier) CheckInstance(node, id string) error {
-+	if id == "bad" {
-+		return errors.New("instance lost")
-+	}
-+	return nil
-+}
-+func (c *instanceTestCarrier) InstanceEndpoint(node, id string) string {
-+	return "http://" + id + "." + node + ".test"
-+}
-+func (c *instanceTestCarrier) HasInstances(node string) bool { return node == "pooled" }
-+func (c *instanceTestCarrier) Live(node string) bool         { return node == "live" }
-+
-+func TestInstanceHelpersAreNoOpsWithoutACarrier(t *testing.T) {
-+	SetLinkCarrier(nil)
-+	ctx := context.Background()
-+	require.False(t, LinkLive("live"))
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b"}))
-+	phase, err := RenewInstance(ctx, "n", "b", "ready", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "ready", phase, "no carrier: the phase passes through")
-+	id, ep, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
-+	require.NoError(t, err)
-+	require.Equal(t, "kept", id)
-+	require.Empty(t, ep)
-+	ReleaseAssignment(ctx, "n", "e") // must not panic
-+	require.NoError(t, CheckInstance("n", "bad"))
-+	require.Empty(t, InstanceEndpoint("n", "b"))
-+	require.False(t, HasInstances("pooled"))
-+}
-+
-+func TestInstanceHelpersWithACarrierThatKnowsNoInstances(t *testing.T) {
-+	c := &plainCarrier{}
-+	SetLinkCarrier(c)
-+	defer SetLinkCarrier(nil)
-+	ctx := context.Background()
-+	require.True(t, carrierInstalled())
-+	require.False(t, LinkLive("live"), "a carrier that cannot say is never live")
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n"}))
-+	phase, err := RenewInstance(ctx, "n", "b", "draining", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "draining", phase)
-+	id, _, err := AssignExecution(ctx, &types.Execution{InstanceID: "kept"})
-+	require.NoError(t, err)
-+	require.Equal(t, "kept", id)
-+	require.NoError(t, CheckInstance("n", "bad"))
-+	require.Empty(t, InstanceEndpoint("n", "b"))
-+	require.False(t, HasInstances("pooled"))
-+}
-+
-+func TestInstanceHelpersDelegateToTheCarrierAndSurfaceItsErrors(t *testing.T) {
-+	c := &instanceTestCarrier{}
-+	SetLinkCarrier(c)
-+	defer SetLinkCarrier(nil)
-+	ctx := context.Background()
-+
-+	require.True(t, LinkLive("live"))
-+	require.False(t, LinkLive("other"))
-+	require.NoError(t, RegisterInstance(ctx, &types.AgentNode{ID: "n", InstanceID: "b1"}))
-+	require.Equal(t, []string{"b1"}, c.registered)
-+	phase, err := RenewInstance(ctx, "n", "b1", "ready", time.Second)
-+	require.NoError(t, err)
-+	require.Equal(t, "agg-ready", phase)
-+	require.Equal(t, []string{"n/b1/ready"}, c.renewed)
-+	id, _, err := AssignExecution(ctx, &types.Execution{})
-+	require.NoError(t, err)
-+	require.Equal(t, "boot-9", id)
-+	ReleaseAssignment(ctx, "n", "e1")
-+	require.Equal(t, []string{"n/e1"}, c.released)
-+	require.NoError(t, CheckInstance("n", "good"))
-+	require.EqualError(t, CheckInstance("n", "bad"), "instance lost")
-+	require.Equal(t, "http://b1.n.test", InstanceEndpoint("n", "b1"))
-+	require.True(t, HasInstances("pooled"))
-+	require.False(t, HasInstances("solo"))
-+
-+	c.err = errors.New("pool closed")
-+	require.EqualError(t, RegisterInstance(ctx, &types.AgentNode{}), "pool closed")
-+	_, err = RenewInstance(ctx, "n", "b1", "ready", time.Second)
-+	require.EqualError(t, err, "pool closed")
-+	_, _, err = AssignExecution(ctx, &types.Execution{})
-+	require.EqualError(t, err, "pool closed")
-+}
-+
-+func TestLinkAwareRoutesLinkHostsToTheCarrierAndFallsBackOtherwise(t *testing.T) {
-+	var base int
-+	rt := linkAware{base: roundTripFn(func(*http.Request) (*http.Response, error) {
-+		
-```
-
-**File**: `control-plane/internal/config/config.go` (modified, +11/-9)
-```diff
-@@ -226,16 +226,18 @@ type NodeHealthConfig struct {
- 	// for a few seconds but the control plane has not noticed yet.
- 	// 0 = default 15s. Set to a negative duration to disable the wait.
- 	AgentRestartGrace time.Duration `yaml:"agent_restart_grace" mapstructure:"agent_restart_grace"`
--	// AgentDrainGrace delays instance-scoped orphan cleanup after a replacement
--	// registers, allowing the departing process to finish accepted work.
--	// 0 = default 60s. Set to a negative duration to disable deferred cleanup.
-+	// AgentDrainGrace bounds the legacy logical-node offline/restart admission
-+	// wait, and the delay before orphan reap runs, for nodes that do not join an
-+	// instance pool (SDKs that send instance_id only in the body, such as
-+	// Python and TypeScript). It does not defer loss of a pooled instance (one
-+	// that sends X-Agent-Instance-ID equal to its instance_id, as the Go SDK
-+	// does).
- 	AgentDrainGrace time.Duration `yaml:"agent_drain_grace" mapstructure:"agent_drain_grace"`
--	// AgentOrphanReapEnabled controls whether a replacement registration marks
--	// the departing instance's in-flight executions orphaned. Default true.
--	// Set false for deployments running replicas>1 behind one node id, where a
--	// sibling replica registering is indistinguishable from a replacement. A
--	// pointer preserves the distinction between omitted (default true) and an
--	// explicit false across YAML, Viper, database overlays, and programmatic use.
-+	// AgentOrphanReapEnabled gates the restart orphan reap for nodes that do not
-+	// join an instance pool (Python and TypeScript SDKs): a re-registration with
-+	// a new instance_id fails the old process's in-flight executions after
-+	// AgentDrainGrace. Pooled instances (Go SDK) never use it: registration does
-+	// not infer their loss, and their leases and links own cleanup.
- 	AgentOrphanReapEnabled *bool `yaml:"agent_orphan_reap_enabled" mapstructure:"agent_orphan_reap_enabled"`
- 	// ResumeInterruptedRuns enables bounded workflow-scope handoff for run roots
- 	// interrupted by agent or control-plane shutdown. Default false.
-```
-
-**File**: `control-plane/internal/handlers/approval_callback_legacy_test.go` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+package handlers
-+
-+import (
-+	"context"
-+	"net/http"
-+	"net/http/httptest"
-+	"testing"
-+
++	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
++	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
 +	"github.com/Agent-Field/agentfield/control-plane/internal/services"
++	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
 +	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
++	"github.com/gin-gonic/gin"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func TestApprovalCallbackWithoutInstanceRoutingUsesOriginalURL(t *testing.T) {
-+	store := newTestExecutionStorage(&types.AgentNode{ID: "worker"})
-+	require.NoError(t, store.CreateExecutionRecord(context.Background(), &types.Execution{
-+		ExecutionID: "legacy-exec", AgentNodeID: "worker",
-+	}))
-+	services.SetWebhookAllowedHosts([]string{"127.0.0.1"})
-+	t.Cleanup(func() { services.SetWebhookAllowedHosts(nil) })
-+
-+	for _, tc := range []struct {
-+		name string
-+		ctrl *webhookApprovalController
-+		exec string
-+	}{
-+		{"no store", &webhookApprovalController{}, "legacy-exec"},
-+		{"no execution record", &webhookApprovalController{store: store}, "missing-exec"},
-+		{"no instance assignment", &webhookApprovalController{store: store}, "legacy-exec"},
++func TestPooledNodeRejectsUnscopedLifecycle(t *testing.T) {
++	_, hub, do := instanceRESTRig(t)
++	for _, boot := range []string{"a", "b"} {
++		require.Equal(t, 201, do("POST", "/nodes/register", registerBody(t, boot, "build"), "X-Agent-Instance-ID", boot).Code)
++		require.Equal(t, 200, do("POST", "/nodes/worker/heartbeat", `{"status":"ready","version":"1"}`, "X-Agent-Instance-ID", boot).Code)
++	}
++	for _, tc := range []struct{ route, method, body string }{
++		{"heartbeat", "POST", `{"status":"offline","version":"1"}`},
++		{"status", "PATCH", `{"phase":"offline","version":"1","inflight":["one"]}`},
++		{"shutdown", "POST", `{"instance_id":"a","version":"1"}`},
 +	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			headers := make(chan http.Header, 1)
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				headers <- r.Header.Clone()
-+				w.WriteHeader(http.StatusOK)
-+			}))
-+			defer server.Close()
-+			retry, message := tc.ctrl.attemptApprovalCallback(approvalCallback{
-+				url: server.URL + "/webhooks/approval", executionID: tc.exec,
-+			}, []byte(`{"decision":"approved"}`))
-+			require.False(t, retry)
-+			require.Empty(t, message)
-+			got := <-headers
-+			require.Equal(t, tc.exec, got.Get("X-Execution-ID"))
-+			require.Empty(t, got.Get("X-Agent-Instance-ID"))
++		t.Run(tc.route, func(t *testing.T) {
++			for _, id := range []string{"", "worker"} {
++				w := do(tc.method, "/nodes/worker/"+tc.route, tc.body, "X-Agent-Instance-ID", id, "X-AgentField-Source", "nodelink")
++				require.Equal(t, http.StatusConflict, w.Code, w.Body.String())
++				require.Contains(t, w.Body.String(), "X-Agent-Instance-ID")
++			}
 +		})
 +	}
++	agent, err := hub.Agents.GetAgent(t.Context(), "worker")
++	require.NoError(t, err)
++	require.Equal(t, types.AgentStatusReady, agent.LifecycleStatus)
++}
++
++type heldLeaseStore struct {
++	storage.StorageProvider
++	offlineHolder
++	touches int
++}
++
++func (s *heldLeaseStore) UpdateExecutionRecord(context.Context, string, func(*types.Execution) (*types.Execution, error)) (*types.Execution, error) {
++	s.touches++
++	return nil, nil
++}
++
++func TestPooledLeaseCannotTouchOtherBootsWithoutHeader(t *testing.T) {
++	_, hub, do := instanceRESTRig(t)
++	require.Equal(t, 201, do("POST", "/nodes/register", registerBody(t, "a", "build"), "X-Agent-Instance-ID", "a").Code)
++	held := &instanceHeldStore{}
++	s := &heldLeaseStore{StorageProvider: hub.Agents.(storage.StorageProvider), offlineHolder: held}
++	g := gin.New()
++	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(s, nil, nil, nil, time.Hour))
++	w := httptest.NewRecorder()
++	g.ServeHTTP(w, httptest.NewRequest("PATCH", "/nodes/worker/status", strings.NewReader(`{"phase":"ready","inflight":["one"]}`)))
++	require.Empty(t, held.kept)
++	require.Empty(t, held.lost)
++	require.Zero(t, s.touches)
++	require.Equal(t, 409, w.Code)
++}
++
++func TestPooledStatusRequiresOwnerAndAllowsInternalExpiry(t *testing.T) {
++	store, ctx := setupTestStorage(t)
++	g := gin.New()
++	hub := &nodelink.Hub{Agents: store, Router: g, Sweep: 10 * time.Millisecond}
++	agenturl.SetLinkCarrier(hub)
++	t.Cleanup(func() { agenturl.SetLinkCarrier(nil); hub.Close() })
++	manager := services.NewStatusManager(store, services.StatusManagerConfig{}, nil, nil)
++	g.PATCH("/api/v1/nodes/:node_id/status", NodeStatusLeaseHandler(store, manager, nil, nil, time.Hour))
++	g.POST("/api/v1/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
++	node := &types.AgentNode{ID: "worker", Version: "1", InstanceID: "a", LifecycleStatus: types.AgentStatusReady, HealthStatus: types.HealthStatusActive}
++	require.NoError(t, store.RegisterAgent(ctx, node))
++	require.NoError(t, hub.RegisterInstance(ctx, node))
++	_, err := hub.RenewInstance(ctx, "worker", "a", "ready", time.Hour)
++	require.NoError(t, err)
++	for _, tc := range []struct{ id, header, body string }{
++		{"anonymous", "", `{"status":"failed","status_reason":"node_instance_lost"}`},
++		{"body-only", "", `{"status":"succeeded","instance_id":"a"}`},
++		{"node-id", "worker", `{"status":"succeeded"}`},
++		{"wrong-owner", "b", `{"status":"succeeded"}`},
++	} {
++		e := &types.Execution{ExecutionID: tc.id, AgentNodeID: "worker", Status: types.ExecutionStatusRunning}
++		e.InstanceID, _, err = hub.AssignExecution(ctx, e)
++		require.NoError(t, err)
++		require.NoError(t, store.CreateExecutionRecord(ctx, e))
++		t.Run(tc.id, func(t *testing.T) {
++			w := httptest.NewRecorder()
++			req := httptest.NewRequest("POST", "/api/v1/executions/"+tc.id+"/status", strings.NewReader(tc.body))
++			req.Header.Set("X-AgentField-Source", "nodelink")
++			req.Header.Set("X-Agent-Instance-ID", tc.header)
++			g.ServeHTTP(w, req)
++			require.Equal(t, 409, w.Code, w.Body.String())
++			saved, err := store.GetExecutionRecord(ctx, tc.id)
++			require.NoError(t, err)
++			require.Equal(t, types.ExecutionStatusRunning, saved.Status)
++		})
++	}
++	_, err = hub.RenewInstance(ctx, "worker", "a", "ready", time.Millisecond)
++	require.NoError(t, err)
++	require.Eventually(t, func() bool {
++		e, err := store.GetExec
+```
+
+**File**: `control-plane/internal/handlers/node_instances_rest_test.go` (modified, +70/-4)
+```diff
+@@ -1,6 +1,7 @@
+ package handlers
+ 
+ import (
++	"context"
+ 	"encoding/json"
+ 	"net/http"
+ 	"net/http/httptest"
+@@ -10,6 +11,7 @@ import (
+ 
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
++	"github.com/Agent-Field/agentfield/control-plane/internal/services"
+ 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+ 	"github.com/gin-gonic/gin"
+ 	"github.com/stretchr/testify/require"
+@@ -23,6 +25,9 @@ func instanceRESTRig(t *testing.T) (*gin.Engine, *nodelink.Hub, func(method, pat
+ 	agenturl.SetLinkCarrier(hub)
+ 	t.Cleanup(func() { agenturl.SetLinkCarrier(nil); hub.Close() })
+ 	g := gin.New()
++	manager := services.NewStatusManager(store, services.StatusManagerConfig{}, nil, nil)
++	g.POST("/nodes/:node_id/heartbeat", HeartbeatHandler(store, nil, nil, manager, nil))
++	g.POST("/execute/:target", ExecuteHandler(store, services.NewFilePayloadStore(t.TempDir()), nil, time.Second, ""))
+ 	g.POST("/nodes/register", RegisterNodeHandler(store, nil, nil, nil, nil, nil))
+ 	g.POST("/nodes/:node_id/shutdown", NodeShutdownHandler(store, nil, nil))
+ 	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(store, nil, nil, nil, time.Hour))
+@@ -41,7 +46,12 @@ func instanceRESTRig(t *testing.T) (*gin.Engine, *nodelink.Hub, func(method, pat
+ 
+ func registerBody(t *testing.T, instance, reasoner string) string {
+ 	t.Helper()
+-	raw, err := json.Marshal(types.AgentNode{ID: "worker", Version: "1", BaseURL: "http://127.0.0.1:18190", InstanceID: instance, Reasoners: []types.ReasonerDefinition{{ID: reasoner}}})
++	return registerBodyAt(t, instance, reasoner, "http://127.0.0.1:18190")
++}
++
++func registerBodyAt(t *testing.T, instance, reasoner, endpoint string) string {
++	t.Helper()
++	raw, err := json.Marshal(types.AgentNode{ID: "worker", Version: "1", BaseURL: endpoint, InstanceID: instance, Reasoners: []types.ReasonerDefinition{{ID: reasoner}}})
+ 	require.NoError(t, err)
+ 	return string(raw)
+ }
+@@ -59,7 +69,7 @@ func TestRegisterJoinsPoolOnlyWithInstanceHeaderAndRefusesAContractSplit(t *test
+ 	require.Equal(t, http.StatusConflict, w.Code, w.Body.String())
+ 	require.Contains(t, w.Body.String(), "same version and capabilities")
+ 
+-	// The body alone (Python SDKs) stays on the single-slot path: no pool entry.
++	// The body alone (older Python SDKs) stays on the single-slot path: no pool entry.
+ 	_, hub2, do2 := instanceRESTRig(t)
+ 	w = do2(http.MethodPost, "/nodes/register", registerBody(t, "boot-1", "build"))
+ 	require.Equal(t, 201, w.Code, w.Body.String())
+@@ -76,14 +86,14 @@ func TestLeaseRenewsAnInstanceAndReportsTheAggregate(t *testing.T) {
+ 	require.NoError(t, hub.CheckInstance("worker", "boot-1"))
+ 
+ 	// A zero health score makes this boot degraded, so no instance is ready.
+-	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","health_score":0,"instance_id":"boot-1"}`)
++	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","health_score":0,"instance_id":"boot-1"}`, "X-Agent-Instance-ID", "boot-1")
+ 	require.Equal(t, 200, w.Code, w.Body.String())
+ 	var resp map[string]any
+ 	require.NoError(t, json.Unmarshal(w.Body.Bytes(), &resp))
+ 	require.Contains(t, resp, "lease_seconds")
+ 
+ 	// A boot the pool does not know cannot renew.
+-	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","instance_id":"ghost"}`)
++	w = do(http.MethodPatch, "/nodes/worker/status", `{"version":"1","phase":"ready","instance_id":"ghost"}`, "X-Agent-Instance-ID", "ghost")
+ 	require.Equal(t, http.StatusConflict, w.Code)
+ 	require.Contains(t, w.Body.String(), "not registered")
+ }
+@@ -100,3 +110,59 @@ func TestShutdownOfAnUnknownInstanceIsAConflictAndOfAKnownOneDrainsIt(t *testing
+ 	require.Contains(t, w.Body.String(), "instance draining")
+ 	require.True(t, hub.HasInstances("worker"))
+ }
++
++func TestBodyOnlyInstanceLifecycle(t *testing.T) {
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		w.Header().Set("Content-Type", "application/json")
++		_, _ = w.Write([]byte(`{"answer":42}`))
++	}))
++	defer server.Close()
++	_, hub, do := instanceRESTRig(t)
++	body := registerBodyAt(t, "old-boot", "build", server.URL)
++	w := do(http.MethodPost, "/nodes/register", body)
++	require.Equal(t, http.StatusCreated, w.Code, w.Body.String())
++	require.False(t, hub.HasInstances("worker"))
++	t.Run("heartbeat and execute", func(t *testing.T) {
++		w := do(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"old-boot","version":"1","status":"ready"}`)
++		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
++		agent, err := hub.Agents.GetAgent(context.Background(), "worker")
++		require.NoError(t, err)
++		require.Equal(t, types.AgentStatusReady, agent.LifecycleStatus)
++		require.Equal(t, types.HealthStatusActive, agent.HealthStatus)
++		w = do(http.MethodPost, "/execute/worker.build", `{"input":{}}`)
++		require.Equal(t, http.StatusOK, w.Code, w.Body.String())
++		r
+```
+
+**File**: `control-plane/internal/handlers/node_instances_test.go` (modified, +23/-7)
+```diff
+@@ -77,27 +77,29 @@ func TestInstanceHandlersPersistPlacementRouteApprovalsAndDrainOneBoot(t *testin
+ 	g.POST("/nodes/:node_id/heartbeat", HeartbeatHandler(store, nil, nil, nil, nil))
+ 	g.PATCH("/nodes/:node_id/status", NodeStatusLeaseHandler(store, nil, nil, nil, time.Hour))
+ 	g.POST("/api/v1/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
+-	request := func(method, path, body string) *httptest.ResponseRecorder {
++	request := func(method, path, body, instance string) *httptest.ResponseRecorder {
+ 		w := httptest.NewRecorder()
+ 		r := httptest.NewRequest(method, path, strings.NewReader(body))
+ 		r.Header.Set("Content-Type", "application/json")
++		r.Header.Set("X-Agent-Instance-ID", instance)
+ 		g.ServeHTTP(w, r)
+ 		return w
+ 	}
+-	w := request(http.MethodPost, "/nodes/worker/shutdown", `{"instance_id":"boot-1","version":"1"}`)
++	w := request(http.MethodPost, "/nodes/worker/shutdown", `{"instance_id":"boot-1","version":"1"}`, "boot-1")
+ 	require.Equal(t, 202, w.Code, w.Body.String())
+ 	stillOnline, err := store.GetAgent(ctx, "worker")
+ 	require.NoError(t, err)
+ 	require.Equal(t, types.AgentStatusReady, stillOnline.LifecycleStatus)
+-	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"boot-1","version":"1","phase":"draining"}`)
++	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"boot-1","version":"1","phase":"draining"}`, "boot-1")
+ 	require.Equal(t, 200, w.Code, w.Body.String())
+-	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"unknown","version":"1","phase":"ready"}`)
++	w = request(http.MethodPost, "/nodes/worker/heartbeat", `{"instance_id":"unknown","version":"1","phase":"ready"}`, "unknown")
+ 	require.Equal(t, 409, w.Code)
+ 	require.Equal(t, "boot-2", prepare(nil).exec.InstanceID)
+ 	require.Equal(t, "boot-1", prepare(&a.exec.ExecutionID).exec.InstanceID, "draining build may create another child")
+-	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-1","status":"succeeded"}`)
++	// A body-only callback must not bypass an existing pooled assignment.
++	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-1","status":"succeeded"}`, "")
+ 	require.Equal(t, 409, w.Code)
+-	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-2","status":"succeeded"}`)
++	w = request(http.MethodPost, "/api/v1/executions/"+b.exec.ExecutionID+"/status", `{"instance_id":"boot-2","status":"succeeded"}`, "boot-2")
+ 	require.Equal(t, 200, w.Code, w.Body.String())
+ 	// Persisted leases/affinity work on a fresh hub, independently of node row InstanceID.
+ 	hub.Close()
+@@ -237,7 +239,11 @@ func TestTwoInstanceBuildCallbacksReconnectCancelAndDrain(t *testing.T) {
+ 	g.POST("/nodes/:node_id/shutdown", NodeShutdownHandler(r.store, nil, nil))
+ 	request := func(path, body string) int {
+ 		w := httptest.NewRecorder()
+-		g.ServeHTTP(w, httptest.NewRequest(http.MethodPost, path, strings.NewReader(body)))
++		req := httptest.NewRequest(http.MethodPost, path, strings.NewReader(body))
++		if strings.HasSuffix(path, "/shutdown") {
++			req.Header.Set("X-Agent-Instance-ID", "boot-1")
++		}
++		g.ServeHTTP(w, req)
+ 		return w.Code
+ 	}
+ 	require.Equal(t, 200, request("/executions/"+a.exec.ExecutionID+"/cancel", `{}`))
+@@ -274,3 +280,13 @@ func TestInstanceLossCannotBeUndoneByAConcurrentApproval(t *testing.T) {
+ 	require.Equal(t, types.ExecutionStatusFailed, e.Status)
+ 	require.Equal(t, reason, *e.StatusReason)
+ }
++
++func TestLegacyExecutionStatusWithBodyOnlyInstance(t *testing.T) {
++	store, ctx := setupTestStorage(t)
++	require.NoError(t, store.CreateExecutionRecord(ctx, &types.Execution{ExecutionID: "legacy", AgentNodeID: "worker", InstanceID: "old", Status: types.ExecutionStatusRunning}))
++	g := gin.New()
++	g.POST("/executions/:execution_id/status", UpdateExecutionStatusHandler(store, services.NopPayloadStore{}, nil, time.Second))
++	w := httptest.NewRecorder()
++	g.ServeHTTP(w, httptest.NewRequest(http.MethodPost, "/executions/legacy/status", strings.NewReader(`{"instance_id":"replacement","status":"succeeded"}`)))
++	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
 +}
 ```
 
-**File**: `control-plane/internal/handlers/approval_link_test.go` (modified, +6/-2)
+**File**: `control-plane/internal/handlers/nodes_heartbeat.go` (modified, +10/-8)
 ```diff
-@@ -128,15 +128,19 @@ type linkPeer struct {
- 	serve  func(nodelink.DeliverBody) *nodelink.Ack
- }
+@@ -8,6 +8,7 @@ import (
  
--func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack) *linkPeer {
-+func (r *linkRig) dial(node string, accepts []string, serve func(nodelink.DeliverBody) *nodelink.Ack, instances ...string) *linkPeer {
- 	r.t.Helper()
- 	conn, _, err := websocket.DefaultDialer.Dial(r.ws+node+"/link", nil)
- 	require.NoError(r.t, err)
- 	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
- 	r.t.Cleanup(func() { _ = conn.Close() })
- 	go p.read()
- 	p.next(nodelink.TWelcome, nil)
--	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: node, Accepts: accepts})
-+	instance := node
-+	if len(instances) > 0 {
-+		instance = instances[0]
-+	}
-+	p.send(nodelink.Frame{T: nodelink.THello, Seq: p.seq.Add(1)}, nodelink.Hello{InstanceID: instance, Accepts: accepts})
- 	p.next(nodelink.TOK, nil)
- 	return p
- }
-```
-
-**File**: `control-plane/internal/handlers/coverage_handlers_92_target_test.go` (modified, +3/-0)
-```diff
-@@ -13,6 +13,7 @@ import (
- 	"time"
- 
- 	"github.com/Agent-Field/agentfield/control-plane/internal/config"
-+	"github.com/Agent-Field/agentfield/control-plane/internal/events"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
++	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
  	"github.com/Agent-Field/agentfield/control-plane/internal/services"
  	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
  	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
-@@ -78,6 +79,8 @@ type cancelHandlerErrorStorage struct {
- 	storedWorkflowEvent *types.WorkflowExecutionEvent
- }
+@@ -118,7 +119,6 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
  
-+func (s *cancelHandlerErrorStorage) GetExecutionEventBus() *events.ExecutionEventBus { return nil }
-+
- func (s *cancelHandlerErrorStorage) GetExecutionRecord(_ context.Context, _ string) (*types.Execution, error) {
- 	if s.getExecErr != nil {
- 		return nil, s.getExecErr
-```
-
-**File**: `control-plane/internal/handlers/execute.go` (modified, +17/-0)
-```diff
-@@ -120,6 +120,7 @@ type BatchStatusRequest struct {
- type BatchStatusResponse map[string]ExecutionStatusResponse
- 
- type executionStatusUpdateRequest struct {
-+	InstanceID   string                 `json:"instance_id,omitempty"`
- 	Status       string                 `json:"status" binding:"required"`
- 	StatusReason *string                `json:"status_reason,omitempty"`
- 	Result       map[string]interface{} `json:"result,omitempty"`
-@@ -671,6 +672,22 @@ func (c *executionController) handleStatusUpdate(ctx *gin.Context) {
+ 		// Try to parse enhanced heartbeat data (optional)
+ 		var enhancedHeartbeat struct {
+-			InstanceID  string   `json:"instance_id,omitempty"`
+ 			Phase       string   `json:"phase,omitempty"`
+ 			Inflight    []string `json:"inflight"`
+ 			Version     string   `json:"version,omitempty"`
+@@ -137,20 +137,22 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
+ 			}
  		}
- 	}
  
-+	if req.InstanceID == "" {
-+		req.InstanceID = ctx.GetHeader("X-Agent-Instance-ID")
-+	}
-+	if req.InstanceID != "" {
-+		e, err := c.store.GetExecutionRecord(reqCtx, executionID)
-+		if err == nil && e != nil {
-+			if ownErr := agenturl.CheckInstance(e.AgentNodeID, req.InstanceID); ownErr != nil {
-+				ctx.JSON(http.StatusConflict, gin.H{"error": ownErr.Error()})
-+				return
-+			}
-+		}
-+		if err == nil && e != nil && e.InstanceID != "" && e.InstanceID != req.InstanceID {
-+			ctx.JSON(http.StatusConflict, gin.H{"error": "execution belongs to another node instance"})
+-		if enhancedHeartbeat.InstanceID == "" {
+-			enhancedHeartbeat.InstanceID = c.GetHeader("X-Agent-Instance-ID")
++		// Older SDKs also send instance_id in the body. Only the header opts into pooling.
++		instanceID, ok := lifecycleInstance(c, nodeID)
++		if !ok {
 +			return
-+		}
-+	}
- 	resultURI := c.savePayload(reqCtx, resultBytes)
- 	isTerminal := types.IsTerminalExecutionStatus(normalizedStatus)
- 	var elapsed time.Duration
+ 		}
+-		if enhancedHeartbeat.InstanceID != "" && enhancedHeartbeat.InstanceID != nodeID {
++		if instanceID != "" {
+ 			phase := enhancedHeartbeat.Phase
+ 			if phase == "" {
+ 				phase = enhancedHeartbeat.Status
+ 			}
+ 			if phase == "running" {
+ 				phase = "ready"
+ 			}
+-			aggregate, err := agenturl.RenewInstance(ctx, nodeID, enhancedHeartbeat.InstanceID, phase, DefaultLeaseTTL)
++			aggregate, err := agenturl.RenewInstance(ctx, nodeID, instanceID, phase, DefaultLeaseTTL)
+ 			if err != nil {
+-				c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
++				c.JSON(nodelink.CodeOf(err), gin.H{"error": err.Error()})
+ 				return
+ 			}
+ 			enhancedHeartbeat.Status = aggregate
+@@ -159,8 +161,8 @@ func HeartbeatHandler(storageProvider storage.StorageProvider, uiService *servic
+ 				enhancedHeartbeat.HealthScore = &score
+ 			}
+ 			if enhancedHeartbeat.Inflight != nil {
+-				ResolveOfflineHolds(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, enhancedHeartbeat.InstanceID)
+-				TouchInflightExecutions(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, enhancedHeartbeat.InstanceID)
++				ResolveOfflineHolds(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, instanceID)
++				TouchInflightExecutions(ctx, storageProvider, nodeID, enhancedHeartbeat.Inflight, instanceID)
+ 			}
+ 		}
+ 		// Check if database update is needed using caching
 ```
 
-**File**: `control-plane/internal/handlers/execute_agent_restart.go` (modified, +1/-0)
+**File**: `control-plane/internal/handlers/nodes_register.go` (modified, +1/-1)
 ```diff
-@@ -263,6 +263,7 @@ func (c *executionController) newAgentRequest(ctx context.Context, plan *prepare
- 	req.Header.Set("Content-Type", "application/json")
- 	req.Header.Set("X-Run-ID", plan.exec.RunID)
- 	req.Header.Set("X-Execution-ID", plan.exec.ExecutionID)
-+	req.Header.Set("X-Agent-Instance-ID", plan.exec.InstanceID)
- 	req.Header.Set("X-Workflow-ID", plan.exec.RunID)
- 	if lookupRunWatched(ctx, c.store, &c.watchedRuns, plan.exec.RunID) {
- 		req.Header.Set(RunWatchedHeader, "1")
+@@ -444,7 +444,7 @@ func RegisterNodeHandler(storageProvider storage.StorageProvider, uiService *ser
+ 
+ 		// Check if node with the same ID and version already exists
+ 		// Only a process that names itself in X-Agent-Instance-ID joins the node's
+-		// instance pool. SDKs that put instance_id in the body alone (Python) keep the
++		// instance pool. SDKs that put instance_id in the body alone (older Python clients) keep the
+ 		// single-slot behaviour: no pool, restart orphan cleanup below.
+ 		pooledInstance := newNode.InstanceID != "" && c.GetHeader("X-Agent-Instance-ID") == newNode.InstanceID
+ 		unlockRegistration := func() {}
+```
+
+**File**: `control-plane/internal/handlers/nodes_rest.go` (modified, +34/-16)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/agenturl"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/logger"
++	"github.com/Agent-Field/agentfield/control-plane/internal/nodelink"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/services"
+ 	"github.com/Agent-Field/agentfield/control-plane/internal/storage"
+ 	"github.com/Agent-Field/agentfield/control-plane/pkg/types"
+@@ -18,6 +19,23 @@ import (
+ // DefaultLeaseTTL is the lease duration returned to agents when explicit configuration is not yet available.
+ const DefaultLeaseTTL = 5 * time.Minute
+ 
++func instanceHeader(c *gin.Context, nodeID string) string {
++	id := c.GetHeader("X-Agent-Instance-ID")
++	if id == nodeID {
++		return ""
++	}
++	return id
++}
++
++func lifecycleInstance(c *gin.Context, nodeID string) (string, bool) {
++	id := instanceHeader(c, nodeID)
++	if id == "" && agenturl.HasInstances(nodeID) && !nodelink.IsInstanceExpiry(c.Request.Context()) {
++		c.JSON(http.StatusConflict, gin.H{"error": "X-Agent-Instance-ID header is required for pooled node"})
++		return "", false
++	}
++	return id, true
++}
++
+ // NodeStatusLeaseHandler processes lease-based status updates from agents.
+ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManager *services.StatusManager, healthMonitor *services.HealthMonitor, presenceManager *services.PresenceManager, leaseTTL time.Duration) gin.HandlerFunc {
+ 	if leaseTTL <= 0 {
+@@ -34,7 +52,6 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
+ 
+ 		var payload struct {
+ 			Phase       string `json:"phase"`
+-			InstanceID  string `json:"instance_id"`
+ 			Version     string `json:"version"`
+ 			HealthScore *int   `json:"health_score"`
+ 			// Conditions are accepted for future use but currently ignored by the control plane.
+@@ -63,17 +80,18 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
+ 			return
+ 		}
+ 
+-		if payload.InstanceID == "" {
+-			payload.InstanceID = c.GetHeader("X-Agent-Instance-ID")
++		instanceID, ok := lifecycleInstance(c, nodeID)
++		if !ok {
++			return
+ 		}
+-		if payload.InstanceID != "" && payload.InstanceID != nodeID {
++		if instanceID != "" {
+ 			phase := payload.Phase
+ 			if payload.HealthScore != nil && *payload.HealthScore == 0 {
+ 				phase = "degraded"
+ 			}
+-			aggregate, renewErr := agenturl.RenewInstance(ctx, nodeID, payload.InstanceID, phase, leaseTTL)
++			aggregate, renewErr := agenturl.RenewInstance(ctx, nodeID, instanceID, phase, leaseTTL)
+ 			if renewErr != nil {
+-				c.JSON(http.StatusConflict, gin.H{"error": renewErr.Error()})
++				c.JSON(nodelink.CodeOf(renewErr), gin.H{"error": renewErr.Error()})
+ 				return
+ 			}
+ 			payload.Phase = aggregate
+@@ -158,11 +176,11 @@ func NodeStatusLeaseHandler(storageProvider storage.StorageProvider, statusManag
+ 
+ 		// Settle what was held while the node was away before touching: a
+ 		// held execution it lists carries on, one it does not was lost.
+-		released, lost := 0, 0
+-		if payload.Inflight != nil {
+-			released, lost = ResolveOfflineHolds(ctx, storageProvider, nodeID, payload.Inflight, payload.InstanceID)
++		released, lost, touched := 0, 0, 0
++		if payload.Inflight != nil && !nodelink.IsInstanceExpiry(ctx) {
++			released, lost = ResolveOfflineHolds(ctx, storageProvider, nodeID, payload.Inflight, instanceID)
++			touched = TouchInflightExecutions(ctx, storageProvider, nodeID, payload.Inflight, instanceID)
+ 		}
+-		touched := TouchInflightExecutions(ctx, storageProvider, nodeID, payload.Inflight, payload.InstanceID)
+ 
+ 		c.JSON(http.StatusOK, gin.H{
+ 			"lease_seconds":      int(leaseTTL.Seconds()),
+@@ -306,7 +324,6 @@ func NodeShutdownHandler(storageProvider storage.StorageProvider, statusManager
+ 
+ 		var payload struct {
+ 			Reason          string `json:"reason"`
+-			InstanceID      string `json:"instance_id"`
+ 			Version         string `json:"version"`
+ 			ExpectedRestart string `json:"expected_restart"`
+ 		}
+@@ -324,12 +341,13 @@ func NodeShutdownHandler(storageProvider storage.StorageProvider, statusManager
+ 			return
+ 		}
+ 
+-		if payload.InstanceID == "" {
+-			payload.InstanceID = c.GetHeader("X-Agent-Instance-ID")
++		instanceID, ok := lifecycleInstance(c, nodeID)
++		if !ok {
++			return
+ 		}
+-		if payload.InstanceID != "" && payload.InstanceID != nodeID {
+-			if _, err := agenturl.RenewInstance(ctx, nodeID, payload.InstanceID, "draining", DefaultLeaseTTL); err != nil {
+-				c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
++		if instanceID != "" {
++			if _, err := agenturl.RenewInstance(ctx, nodeID, instanceID, "draining", DefaultLeaseTTL); err != nil {
++				c.JSON(nodelink.CodeOf(err), gin.H{"error": err.Error()})
+ 				return
+ 			}
+ 			c.JSON(http.StatusAccepted, gin.H{"message": "instance draining"})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1298** (2026-12-11): fix(sdk/go): harness children respect the container's process budget (@AbirAbbas)
-- **PR #1297** (2026-12-11): Several instances of one node share its work, and each build stays on its instance (@AbirAbbas)
-- **PR #1277** (2026-12-07): fix(sdk-ts): treat signal-killed codex and gemini runs as errors (@pcbeingused33)
-- **PR #1276** (2026-12-07): chore(deps): bump the npm_and_yarn group across 4 directories with 3 updates (@dependabot[bot])
-- **PR #1273** (closed): fix(python): exclude the FastAPI releases that 500 on every request (@OpenLucasKaka)
-- **PR #1270** (closed): feat(examples): add optional SpecStream search backend to deep_research (@Specstreamai)
+- **PR #1322** (2026-12-17): TypeScript SDK: a held call's error says where to poll, and a rejected agent stops (@AbirAbbas)
+- **PR #1321** (2026-12-17): Re-registration keeps only the approved tags an agent still requests; a client can never set its own approvals (@AbirAbbas)
+- **PR #1320** (2026-12-17): Go SDK: a caller waiting on a held child marks itself waiting, errors carry the wait reason, a rejected agent stops (@AbirAbbas)
+- **PR #1319** (2026-12-17): Handler tests pass under -race; Hub.Close waits for link handlers before storage closes (@AbirAbbas)
+- **PR #1318** (2026-12-17): Python SDK: a held or refused call fails once with its reason instead of being retried (@AbirAbbas)
+- **PR #1317** (2026-12-17): GetAgent returns the most recently registered version when an agent has no unversioned row (@AbirAbbas)
 
 ---
 
@@ -2390,50 +3108,87 @@ about 50 builds at once (about 100 with GOMAXPROCS=2) in the 2026-12-10 stress t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk/go): harness children respect the container's process budget
+## X. Handler tests pass under -race; Hub.Close waits for link handlers before storage
 
 **RULE**:
-When implementing operations in `docs/ENVIRONMENT_VARIABLES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `control-plane/internal/handlers/approval_link_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Agent-Field/agentfield. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e8b978c4`: sdk/go): harness children respect the container's process budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b831e371`: Handler tests pass under -race; Hub.Close waits for link handlers before storage closes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/ENVIRONMENT_VARIABLES.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `control-plane/internal/handlers/approval_link_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-### Harness process budget (Go SDK)
+type roundTripperFunc func(*http.Request) (*http.Response, error)
 
-These settings apply to every Go SDK harness provider, including legacy Aforge,
-and to doctor version probes. They are SDK environment settings with no
-control-plane YAML mapping; other SDKs are unchanged.
+func (f roundTripperFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
-- `AGENTFIELD_HARNESS_CHILD_GOMAXPROCS` (optional): Child-only `GOMAXPROCS`,
-  used only when neither the parent environment nor the caller's environment map
-  explicitly sets `GOMAXPROCS`. A positive integer applies everywhere. Unset (or
-  invalid), children get `2` only inside a cgroup whose PID/thread limit is
-  known and at most 4,096; elsewhere nothing is set, because `GOMAXPROCS` also
-  caps a child's own `go build` / `go test` parallelism. `0` or `off`
-  (case-insensitive) disables it. Per-call environment values override the
-  parent setting.
-  An explicit empty/unset `GOMAXPROCS` is respected.
-- `AGENTFIELD_HARNESS_PID_WATERMARK` (optional, default `70`): Integer percentage
-  `1`–`100`, read from the node's environment, not the child overlay. `0`
-  disables admission; invalid values use `70`. On Linux, at or above this
-  percentage of the own cgroup's PID/thread limit, child launches wait in FIFO
-  order within the SDK process, polli
+	t         *testing.T
+	store     *storage.LocalStorage
+	hub       *nodelink.Hub
+	pipe      *nodelink.Pipe
+	srv       *httptest.Server
+	ws        string
+	delivered chan int
+	r := &linkRig{t: t, store: ls, delivered: make(chan int, 16)}
+	oldCallbackClient := approvalCallbackClient
+	approvalCallbackClient = func(callbackURL string) *http.Client {
+		base := oldCallbackClient(callbackURL)
+		baseTransport := base.Transport
+		if baseTransport == nil {
+			baseTransport = http.DefaultTransport
+		}
+		wrapped := *base
+		wrapped.Transport = roundTripperFunc(func(req *http.Request) (*http.Response, error) {
+			resp, err := baseTransport.RoundTrip(req)
+			if err == nil && resp != nil && resp.StatusCode < 400 {
+				select {
+				case r.delivered <- resp.StatusCode:
+				default:
+				}
+			}
+			return resp, err
+		})
+		return &wrapped
+	}
+		approvalCallbackClient = oldCallbackClient
+func (r *linkRig) waitCallbackDelivered() {
+	r.t.Helper()
+	select {
+	case code := <-r.delivered:
+		require.Less(r.t, code, 400)
+	case <-time.After(5 * time.Second):
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	t     *testing.T
+	store *storage.LocalStorage
+	hub   *nodelink.Hub
+	pipe  *nodelink.Pipe
+	srv   *httptest.Server
+	ws    string
+	r := &linkRig{t: t, store: ls}
+	t      *testing.T
+	conn   *websocket.Conn
+	wmu    sync.Mutex
+	frames chan nodelink.Frame
+	seq    atomic.Int64
+	serve  func(nodelink.DeliverBody) *nodelink.Ack
+	p := &linkPeer{t: r.t, conn: conn, frames: make(chan nodelink.Frame, 256), serve: serve}
+	r.t.Cleanup(func() { _ = conn.Close() })
+				p.send(nodelink.Frame{T: nodelink.TAck, ID: f.ID, Exec: f.Exec}, ack)
+func (p *linkPeer) send(f nodelink.Frame, body any) {
+	require.NoError(p.t, err)
+	require.NoError(p.t, p.conn.WriteMessage(websocket.TextMessage, raw))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e8b978c4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b831e371` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

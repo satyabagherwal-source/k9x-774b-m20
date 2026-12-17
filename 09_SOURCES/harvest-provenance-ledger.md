@@ -19637,3 +19637,9 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `8cbf8545` | Multi-dimensional audit evidence | 2026-12-17T02:18:42.138Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d9aa1d6a` | Multi-dimensional audit evidence | 2026-12-17T02:18:45.409Z |
 | `learn-huggingface-viggle-viggle-remake` | `https://huggingface.co/Viggle/Viggle-Remake` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-17T02:35:09.444Z |
+| `learn-huggingface-audio-cpp-audio-cpp-gguf` | `https://huggingface.co/audio-cpp/audio.cpp-gguf` | `hf-audio-c` | Multi-dimensional audit evidence | 2026-12-17T02:49:16.466Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `67e4b2ac` | Multi-dimensional audit evidence | 2026-12-17T02:49:19.715Z |
+| `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `9c70dd03` | Multi-dimensional audit evidence | 2026-12-17T02:49:26.182Z |
+| `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `a891b5b0` | Multi-dimensional audit evidence | 2026-12-17T02:49:28.192Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `08f16424` | Multi-dimensional audit evidence | 2026-12-17T02:49:31.969Z |
+| `learn-dom-h-18b574fd` | `project://software-mansion-react-native-gesture-handler` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md` | 2026-12-17T02:50:24.472Z |

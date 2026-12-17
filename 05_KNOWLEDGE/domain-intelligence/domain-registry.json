@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T02:35:26.014Z",
-  "total_records": 4250,
+  "last_updated": "2026-12-17T02:50:27.330Z",
+  "total_records": 4251,
   "domains": {
     "A": {
       "total": 46,
@@ -2391,7 +2391,7 @@
       ]
     },
     "H": {
-      "total": 1145,
+      "total": 1146,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3537,7 +3537,8 @@
         "domain_intelligence-technical-construction-intelligence-wasm-bindgen-wasm-pack-learnings-core-invari",
         "DOM-H-1489B840",
         "domain_intelligence-technical-construction-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invaria",
-        "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings"
+        "domain_intelligence-technical-construction-intelligence-hf-unsloth-qwen3-8-flash-next-gguf-learnings",
+        "DOM-H-18B574FD"
       ]
     },
     "I": {
@@ -13221,8 +13222,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "03ea31540e217054a3bce0c9d2f1a02ac10f9fafffb330c3fe42898095afbb38",
-      "created_at": "2026-12-15T11:59:51.551Z"
+      "content_hash": "d14ea41bfa1a6d0bf5341a0d2ef82d4615e1859d4bd5f93df76377d309f190a7",
+      "created_at": "2026-12-17T02:49:20.703Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -13257,8 +13258,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "66c7bc94fa1c52237a4bf198f1b52a7dd89791e521b0be63177fdcbefb0acc1d",
-      "created_at": "2026-12-15T12:00:05.927Z"
+      "content_hash": "ce239786609d1c228cc5f2d88b98f02658e67eb6655431b0f8b0e99d1c436ab1",
+      "created_at": "2026-12-17T02:49:38.021Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -18499,8 +18500,8 @@
       "title": "Technical Construction Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-technical-construction-intelligence-agent-field-agentfiel.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "2ebb0998a9d67da6a22cae61bc3cd2b55357f532f9a3d11d6c8c719734c3911c",
-      "created_at": "2026-12-08T06:08:21.876Z"
+      "content_hash": "5b2704ede68d41c23ca9d25af8d4fbfd73d3824b8efc4ca98cf286913d2467d5",
+      "created_at": "2026-12-17T02:49:29.122Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants",
@@ -22744,8 +22745,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "ec0e219a63359102b3fede1d9460154dd80a7269c8a10d0f65a16aaac3634c90",
-      "created_at": "2026-12-15T21:34:01.977Z"
+      "content_hash": "6d5f0a87f90abd7a220827379fde724eab4703727722767b4f54c8f91de939ee",
+      "created_at": "2026-12-17T02:49:32.919Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -31218,8 +31219,8 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-research-knowledge-intelligence-audio-cpp-audio-cpp-.md",
       "repository": "audio-cpp/audio.cpp-gguf",
-      "content_hash": "db8fb70c3e08e5b92288cb6d11e27cdf41e3d00b8763e694184eca4838f5c9d6",
-      "created_at": "2026-12-08T22:43:17.470Z"
+      "content_hash": "3e62d365a0ac8a743be2bfa76bf92f107f1bd56cf2575a33b29ea14c3ec3ecac",
+      "created_at": "2026-12-17T02:49:16.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-audio-cpp-audio-cpp-gguf-learnings-core-invar",
@@ -31227,8 +31228,8 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-audio-cpp-audio-cpp-gguf-learnings-research-knowledge-intelligence-hf-audio-c.md",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
-      "content_hash": "8875efb5765c00dd2c7888ff10709d61b4f76ef05393f21748ddb16ac1c98aea",
-      "created_at": "2026-12-08T22:43:36.357Z"
+      "content_hash": "931dc224a800f80804163ef16994bdd2de15476f3a0ccefe59d5f89350b66304",
+      "created_at": "2026-12-17T02:49:39.329Z"
     },
     "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-black-forest-labs-flux-1-dev-core-invariants",
@@ -57610,8 +57611,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-gesture-handler-learnings-technical-construction-i.md",
       "repository": "software-mansion-react-native-gesture-handler-learnings",
-      "content_hash": "fe060f817977847f5128853302346ee4f79524508ca1e6355a3689849153b6aa",
-      "created_at": "2026-12-04T04:05:09.162Z"
+      "content_hash": "7f907f80bf7ab8897936d5b150bf15091c04802e5ef0cc63fb0835b74b6251c3",
+      "created_at": "2026-12-17T02:50:27.330Z"
     },
     "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-argoproj-argo-events-core-invariants",
@@ -75970,6 +75971,54 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-17T01:37:27.926Z"
+    },
+    "DOM-H-18B574FD": {
+      "record_id": "DOM-H-18B574FD",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        },
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): software-mansion/react-native-gesture-handler",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  \n> **Source**: github ([https://github.com/software-mansion/react-native-gesture-handler](https://github.com/software-mansion/react-native-gesture-handler))  \n> **Source Version**: `9",
+      "content_hash": "f588279516e6da58d5342e2289c184e9555190708bbd2da772300a9761a8d3f2",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  \n> **Source**: github ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md`  \n> **Source**: github (",
+      "provenance": {
+        "source_uri": "project://software-mansion-react-native-gesture-handler/software-mansion-react-native-gesture-handler-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T02:49:39.765Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-gesture-handler)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of software-mansion-react-native-gesture-handler"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M",
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-17T02:50:24.383Z"
     }
   }
 }

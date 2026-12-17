@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-17T02:35:26.865Z",
+  "last_updated": "2026-12-17T02:50:27.330Z",
   "total_verified_learnings": 9337,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37003,
+  "total_items": 37009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -219468,8 +219468,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "9118c104",
-      "content_hash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
+      "source_version": "08f16424",
+      "content_hash": "b330cefd11b248b9468454fdb0094af17277b57036423f4826fefa802f33d815",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -219637,6 +219637,11 @@
           "number": 14233,
           "title": "honor timeout and max_batch_length in execute_namespace_query",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14521,
+          "title": "reject invalid VoyageAI relevance scores",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219644,7 +219649,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T21:34:00.967Z",
+      "verified_at": "2026-12-17T02:49:31.491Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219698,10 +219703,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "9118c104",
-      "content_hash": "f36e0faf9a97313057a3185afd8b73ea6d0f2c959f1083a78d9a7875523d00ae",
+      "source_version": "08f16424",
+      "content_hash": "a86fb4f457afb57445983c4e1f9799f1650b27efd8f349da18c0eaf027d18f99",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T21:34:02.308Z"
+      "persisted_at": "2026-12-17T02:49:33.417Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -220166,8 +220171,8 @@
       "slug": "ntex-rs-ntex",
       "platform": "github",
       "source_url": "https://github.com/ntex-rs/ntex",
-      "source_version": "d2ce0514",
-      "content_hash": "35e1b3fb7854e668d4bed71fc82e7ab8966d435b84ad6eb0b3a8fd386b959b10",
+      "source_version": "67e4b2ac",
+      "content_hash": "ad8b59105b4a52b9d5d94c5c34f87c0591a1d54719c6a8e4f0c3eaad434184c7",
       "dossier_path": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md",
       "promoted_rules": [
@@ -220225,6 +220230,11 @@
           "number": 14161,
           "title": "ntex-rt loom tests with generator 0.8.14",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14519,
+          "title": "Return Overflow instead of panicking when a WebSocket frame's end does not fit i",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220232,7 +220242,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T11:59:50.555Z",
+      "verified_at": "2026-12-17T02:49:19.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220274,10 +220284,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "repository": "ntex-rs/ntex",
-      "source_version": "d2ce0514",
-      "content_hash": "03ea31540e217054a3bce0c9d2f1a02ac10f9fafffb330c3fe42898095afbb38",
+      "source_version": "67e4b2ac",
+      "content_hash": "d14ea41bfa1a6d0bf5341a0d2ef82d4615e1859d4bd5f93df76377d309f190a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T11:59:51.551Z"
+      "persisted_at": "2026-12-17T02:49:20.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex",
@@ -220286,10 +220296,10 @@
       "relative_path": "08_VERIFICATION/ntex-rs-ntex-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex.md",
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs/ntex",
       "repository": "ntex-rs/ntex",
-      "source_version": "d2ce0514",
-      "content_hash": "062495e6dc9671f9a6a5197b735960776d9155993d166af13710e68946afab02",
+      "source_version": "67e4b2ac",
+      "content_hash": "a57b24f3474b8a0a2f737207a4781b28898cca87e41f8d701b2856fa6b1733f0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T11:59:51.903Z"
+      "persisted_at": "2026-12-17T02:49:21.215Z"
     },
     "learn-github-callstack-react-native-paper": {
       "learning_id": "learn-github-callstack-react-native-paper",
@@ -220706,9 +220716,9 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "66c7bc94fa1c52237a4bf198f1b52a7dd89791e521b0be63177fdcbefb0acc1d",
+      "content_hash": "ce239786609d1c228cc5f2d88b98f02658e67eb6655431b0f8b0e99d1c436ab1",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T12:00:05.927Z"
+      "persisted_at": "2026-12-17T02:49:38.021Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ntex-rs-ntex-learnings",
@@ -220718,9 +220728,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ntex-rs-ntex-learnings",
       "repository": "ntex-rs-ntex-learnings",
       "source_version": "HEAD",
-      "content_hash": "dce068476fe1a87687d9e19c2775d4b62407f3cc47637762f51ad0ae7a1b9c57",
+      "content_hash": "d67b98e11daef8b8df862715e4f039b65baa3954eb992302c217572547a92b21",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T12:00:06.186Z"
+      "persisted_at": "2026-12-17T02:49:38.418Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-t5-t5-small-learnings-core-invariants",
@@ -236168,8 +236178,8 @@
       "slug": "software-mansion-react-native-gesture-handler",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
-      "source_version": "56b85271",
-      "content_hash": "b9ff443a685b50744793a1b63546395b746d10be8f0c670ef49d461679771faa",
+      "source_version": "9c70dd03",
+      "content_hash": "d4247d9c2260dff277af02c1f0d5b7d263b9a5a97b701192c8c4f023ba78ee50",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "promoted_rules": [
@@ -236204,7 +236214,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-04T04:04:54.454Z",
+      "verified_at": "2026-12-17T02:49:25.684Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242248,8 +242258,8 @@
       "slug": "agent-field-agentfield",
       "platform": "github",
       "source_url": "https://github.com/Agent-Field/agentfield",
-      "source_version": "8039fda6",
-      "content_hash": "c2331c88a3f87a2ec53a4cceb6e5891832b1c6a1710eed1f4411ea86fb36ad6c",
+      "source_version": "a891b5b0",
+      "content_hash": "f7544f9e9e4ba9ea38e4188b662fd16802f2cc3bd0fbe6deeb6c7bc79eadd735",
       "dossier_path": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/agent-field-agentfield-learnings.md",
       "promoted_rules": [
@@ -242317,6 +242327,11 @@
           "number": 12899,
           "title": "control plane and UI fixes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14520,
+          "title": "Handler tests pass under -race; Hub.Close waits for link handlers before storage",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242324,7 +242339,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T23:58:37.384Z",
+      "verified_at": "2026-12-17T02:49:27.696Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242366,10 +242381,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-technical-construction-intelligence-agent-field-agentfiel.md",
       "title": "Technical Construction Intelligence: Agent-Field/agentfield Core Invariants",
       "repository": "Agent-Field/agentfield",
-      "source_version": "43ee81c5",
-      "content_hash": "2ebb0998a9d67da6a22cae61bc3cd2b55357f532f9a3d11d6c8c719734c3911c",
+      "source_version": "a891b5b0",
+      "content_hash": "5b2704ede68d41c23ca9d25af8d4fbfd73d3824b8efc4ca98cf286913d2467d5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-08T06:08:21.876Z"
+      "persisted_at": "2026-12-17T02:49:29.122Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-agent-field-agentfield",
@@ -242378,10 +242393,10 @@
       "relative_path": "08_VERIFICATION/agent-field-agentfield-verification-protocol-empirical-defect-shield-for-agent-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for Agent-Field/agentfield",
       "repository": "Agent-Field/agentfield",
-      "source_version": "8039fda6",
-      "content_hash": "7a3e77647185f5f4c6a22036344a598a584306d544994749b3fd00756991ee8b",
+      "source_version": "a891b5b0",
+      "content_hash": "6a81a9380bc7b951c290b278f4e4f67100381a8d7a352134c0c70fc66a89e5c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T23:58:39.156Z"
+      "persisted_at": "2026-12-17T02:49:29.616Z"
     },
     "learn-github-trinodb-trino": {
       "learning_id": "learn-github-trinodb-trino",
@@ -260820,10 +260835,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "9118c104",
-      "content_hash": "ec0e219a63359102b3fede1d9460154dd80a7269c8a10d0f65a16aaac3634c90",
+      "source_version": "08f16424",
+      "content_hash": "6d5f0a87f90abd7a220827379fde724eab4703727722767b4f54c8f91de939ee",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T21:34:01.977Z"
+      "persisted_at": "2026-12-17T02:49:32.919Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -300986,7 +301001,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "c10abd8d95719c6d638ea86d44dfccad8e09145a7daef6385a41786424d50f90",
+      "content_hash": "3cfeb7b54e51272e59c1f5fe99436bfe04c31b128a9b24ca29ca47263073e507",
       "dossier_path": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-audio-cpp-audio.cpp-gguf-learnings.md",
       "promoted_rules": [],
@@ -300995,7 +301010,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-08T22:43:16.800Z",
+      "verified_at": "2026-12-17T02:49:15.995Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -301012,9 +301027,9 @@
       "title": "Research & Knowledge Intelligence: audio-cpp/audio.cpp-gguf Core Invariants",
       "repository": "audio-cpp/audio.cpp-gguf",
       "source_version": "hf-audio-cpp-audio.cpp-gguf",
-      "content_hash": "db8fb70c3e08e5b92288cb6d11e27cdf41e3d00b8763e694184eca4838f5c9d6",
+      "content_hash": "3e62d365a0ac8a743be2bfa76bf92f107f1bd56cf2575a33b29ea14c3ec3ecac",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:43:17.470Z"
+      "persisted_at": "2026-12-17T02:49:16.967Z"
     },
     "rule-9075": {
       "learning_id": "rule-9075",
@@ -301088,9 +301103,9 @@
       "title": "Research & Knowledge Intelligence: hf-audio-cpp-audio.cpp-gguf-learnings Core Invariants",
       "repository": "hf-audio-cpp-audio.cpp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8875efb5765c00dd2c7888ff10709d61b4f76ef05393f21748ddb16ac1c98aea",
+      "content_hash": "931dc224a800f80804163ef16994bdd2de15476f3a0ccefe59d5f89350b66304",
       "domain_letter": "D",
-      "persisted_at": "2026-12-08T22:43:36.357Z"
+      "persisted_at": "2026-12-17T02:49:39.329Z"
     },
     "learn-huggingface-black-forest-labs-flux-1-dev": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-1-dev",
@@ -429115,9 +429130,9 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
       "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "fe060f817977847f5128853302346ee4f79524508ca1e6355a3689849153b6aa",
+      "content_hash": "7f907f80bf7ab8897936d5b150bf15091c04802e5ef0cc63fb0835b74b6251c3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-04T04:05:09.162Z"
+      "persisted_at": "2026-12-17T02:50:27.330Z"
     },
     "rule-12169": {
       "learning_id": "rule-12169",
@@ -518368,6 +518383,84 @@
       "content_hash": "d1e092e2626357b5253036d57434bfee058c99d28e7a5cf5eded6db360c0e1b1",
       "domain_letter": "H",
       "persisted_at": "2026-12-17T02:18:45.913Z"
+    },
+    "rule-14519": {
+      "learning_id": "rule-14519",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14519,
+      "title": "Return Overflow instead of panicking when a WebSocket frame's end does not fit i",
+      "source_url": "https://github.com/ntex-rs/ntex",
+      "source_version": "67e4b2ac",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:49:19.215Z"
+    },
+    "candidate_directive-return-overflow-instead-of-panicking-when-a-websocket-frame-s-end-does-not-fit-i": {
+      "item_id": "candidate_directive-return-overflow-instead-of-panicking-when-a-websocket-frame-s-end-does-not-fit-i",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O2F4-return-overflow-instead-of-panicking-when-a-websocket-frame-s-end-does-not-fit-i.md",
+      "title": "Return Overflow instead of panicking when a WebSocket frame's end does not fit i",
+      "repository": "ntex-rs-ntex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "297de44fcc8c771fe24a74b1f14abd1c2471d6e6a6fd3a469bfa47d491f4ac9e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-17T02:49:37.602Z"
+    },
+    "rule-14520": {
+      "learning_id": "rule-14520",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14520,
+      "title": "Handler tests pass under -race; Hub.Close waits for link handlers before storage",
+      "source_url": "https://github.com/Agent-Field/agentfield",
+      "source_version": "a891b5b0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:49:27.696Z"
+    },
+    "candidate_directive-handler-tests-pass-under-race-hub-close-waits-for-link-handlers-before-storage": {
+      "item_id": "candidate_directive-handler-tests-pass-under-race-hub-close-waits-for-link-handlers-before-storage",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NVJP-handler-tests-pass-under-race-hub-close-waits-for-link-handlers-before-storage.md",
+      "title": "Handler tests pass under -race; Hub.Close waits for link handlers before storage",
+      "repository": "Agent-Field/agentfield",
+      "source_version": "a891b5b0",
+      "content_hash": "b484f76d9147c4a7104c5a9725a3ab3fc1a1dcf0aa44b3ffcce92d4a2c964b3f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-17T02:49:28.695Z"
+    },
+    "rule-14521": {
+      "learning_id": "rule-14521",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14521,
+      "title": "reject invalid VoyageAI relevance scores",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "08f16424",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-17T02:49:31.491Z"
+    },
+    "candidate_directive-reject-invalid-voyageai-relevance-scores": {
+      "item_id": "candidate_directive-reject-invalid-voyageai-relevance-scores",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NYH4-reject-invalid-voyageai-relevance-scores.md",
+      "title": "reject invalid VoyageAI relevance scores",
+      "repository": "lancedb/lancedb",
+      "source_version": "08f16424",
+      "content_hash": "2ef50e6718a076523b7c700b347e4cc21e5a37c41762451ac69799f5a15f98ec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-17T02:49:32.490Z"
     }
   },
   "ai-builder-brain": {
