@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261215-IXZ8",
-    "timestamp": "2026-12-15T21:22:02.756Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "4e16d0e6edeff0755ed5e120e4f911c08b68b9dc23737e9d75e0dd20594d3693",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-Y5G7",
-    "timestamp": "2026-12-15T21:33:52.279Z",
-    "repository": "webpack/webpack",
-    "learningId": "learn-github-webpack-webpack",
-    "contentHash": "067ebd5ce2a198dc83d4aa1d3139651b40097d0c8100bfdec8b9a8c3f9b99fe0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-Y82T",
-    "timestamp": "2026-12-15T21:33:55.685Z",
-    "repository": "dragonflyoss/dragonfly",
-    "learningId": "learn-github-dragonflyoss-dragonfly",
-    "contentHash": "1cb0723c4a9912c63a2aa858bd784096ea11de26af448d826842eda57c5697e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-YCFD",
-    "timestamp": "2026-12-15T21:34:01.321Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "78a01d0ed608fc2ef24ef0a3af10ea437d27d53070710f97604f118836260c90",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261215-GKYY",
-    "timestamp": "2026-12-15T21:48:12.202Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "b2a27f677934089deb7717fd5b68833a3c4f9434814804b7416e649429dd6ffb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261215-IA2G",
     "timestamp": "2026-12-15T21:49:31.384Z",
     "repository": "rollup/rollup",
@@ -7490,6 +7415,81 @@
     "repository": "astral-sh/uv",
     "learningId": "learn-github-astral-sh-uv",
     "contentHash": "e0290ee9b650c9abe4f7f8c5ee44be4a0d4476855cc4eb7684be18773a1cf8bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1925",
+    "timestamp": "2026-12-17T16:31:41.597Z",
+    "repository": "Cloudflare/clairic",
+    "learningId": "learn-huggingface-cloudflare-clairic",
+    "contentHash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1C8G",
+    "timestamp": "2026-12-17T16:31:45.712Z",
+    "repository": "pola-rs/polars",
+    "learningId": "learn-github-pola-rs-polars",
+    "contentHash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1G82",
+    "timestamp": "2026-12-17T16:31:50.882Z",
+    "repository": "tw93/Mole",
+    "learningId": "learn-github-tw93-mole",
+    "contentHash": "e73fbae722cb44bd59e681a2a446205afb219d9d692efbb4feba8be442b7b65a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1I93",
+    "timestamp": "2026-12-17T16:31:53.511Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261217-1KHT",
+    "timestamp": "2026-12-17T16:31:56.417Z",
+    "repository": "sfu-db/connector-x",
+    "learningId": "learn-github-sfu-db-connector-x",
+    "contentHash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

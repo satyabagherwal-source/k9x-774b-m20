@@ -19762,3 +19762,9 @@
 | `CYCLE-20261217-UK2Y` | `2026-12-17T15:58:29.674Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14620` | Yes (`58c88026...`) |
 | `CYCLE-20261217-HK56` | `2026-12-17T16:16:22.842Z` | `thejagstudio/tessera-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-thejagstudio-tessera-small-learnings.md` | Yes (`da51f5ee...`) |
 | `CYCLE-20261217-HMHW` | `2026-12-17T16:16:25.892Z` | `astral-sh/uv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14618` | Yes (`e0290ee9...`) |
+| `CYCLE-20261217-1925` | `2026-12-17T16:31:41.597Z` | `Cloudflare/clairic` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clairic-learnings.md` | Yes (`66e28f39...`) |
+| `CYCLE-20261217-1C8G` | `2026-12-17T16:31:45.712Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14621` | Yes (`75483e84...`) |
+| `CYCLE-20261217-1G82` | `2026-12-17T16:31:50.882Z` | `tw93/Mole` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14622` | Yes (`e73fbae7...`) |
+| `CYCLE-20261217-1I93` | `2026-12-17T16:31:53.511Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14623` | Yes (`4c2a6f6f...`) |
+| `CYCLE-20261217-1KHT` | `2026-12-17T16:31:56.417Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13789` | Yes (`ef5991db...`) |
+| `CYCLE-2026-12-17-PROJ-EVOLVE` | `2026-12-17T16:32:43.562Z` | `tw93-mole` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-L-FE3E60C6` [Domain L] | Yes (`c306b848...`) |

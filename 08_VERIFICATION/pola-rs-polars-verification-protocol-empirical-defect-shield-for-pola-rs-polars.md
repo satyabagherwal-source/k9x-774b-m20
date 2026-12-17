@@ -4,22 +4,22 @@
 {
   "source_repository": "pola-rs/polars",
   "source_url": "https://github.com/pola-rs/polars",
-  "source_version": "810c68cc",
+  "source_version": "2421d95d",
   "license": "MIT",
-  "timestamp": "2026-12-16T01:26:34.673Z",
+  "timestamp": "2026-12-17T16:31:46.258Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pola-rs-polars",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `810c68cc`).  
-> **License**: MIT | **Timestamp**: `2026-12-16T01:26:34.673Z`  
+> **Provenance**: Harvested from [pola-rs/polars](https://github.com/pola-rs/polars) (Revision: `2421d95d`).  
+> **License**: MIT | **Timestamp**: `2026-12-17T16:31:46.258Z`  
 > **Learning ID**: `learn-github-pola-rs-polars`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `pola-rs/polars` (Commit: `810c68cc`)
+- **Target Repository**: `pola-rs/polars` (Commit: `2421d95d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T01:26:32.270Z  
+> **Harvest Timestamp**: 2026-12-17T16:31:43.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40785 stars
+- **Stars / Engagement**: 40796 stars
 
 ---
 
@@ -1708,11 +1708,13 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31661** (2026-12-16): **`delete_iceberg` deletes too many rows when timestamp upper bounds are truncated to milliseconds**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import struct import tempfile from datetime import datetime from pathlib import Path  import polars as pl import pyarrow as pa import pyarrow.parquet as pq from pyiceberg.catalog.sql import SqlCatalog from pyiceberg.manifest import DataFile, DataFileContent, FileFormat from pyiceberg.schema import Schema from pyiceberg.typedef import Record from pyiceberg.types import NestedField, TimestampType  tmp = Path(tempfile.mkdtemp()) catalog = SqlCatalog("test", uri=f"sqlite:///{tmp}/catalog.db", warehouse=f"file://{tmp}") catalog.create_namespace("ns") table = catalog.create_table("ns.t", Schema(NestedField(1, "ts", TimestampType())))  # Two rows, with the upper bound truncated to milliseconds, as OneLake writes it. values = [datetime(2026, 1, 1, 0, 0, 0, 123000), datetime(2026, 1, 1, 0, 0, 0, 123900)] field = pa.field("ts", pa.timestamp("us"), metadata={"PARQUET:field_id": "1"}) path = tmp / "data.parquet" pq.write_table(pa.table([values], schema=pa.schema([field])), path) bound = struct.pack("<q", pa.scalar(values[0], pa.timestamp("us")).value) file = DataFile.from_args(     content=DataFileContent.DATA,     file_path=f"file://{path}",     file_format=FileFormat.PARQUET,     partition=Record(),     record_count=2,     file_size_in_bytes=path.stat().st_size,   
+  **Post-Mortem & Fix Analysis**:
+  > Duplicate of #31660
+
 - **Issue #31552** (2026-12-11): **`search_sorted` returns wrong indices for nested dtypes containing a `Categorical`**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import polars as pl  # Register "c" and "b" before "a", so the physical codes don't follow the string order. # The series has to stay alive to keep the codes assigned. codes = pl.Series(["c", "b", "a"], dtype=pl.Categorical)  s = pl.Series([["a"], ["b"], ["b"], ["c"]], dtype=pl.List(pl.Categorical)) assert s.is_sorted() print(s.search_sorted(s).to_list())  s = pl.Series([{"x": v} for v in ["a", "b", "b", "c"]], dtype=pl.Struct({"x": pl.Categorical})) assert s.is_sorted() print(s.search_sorted(s).to_list()) ```  ### Log output  ```shell [4, 4, 4, 4] [4, 4, 4, 4] ```  ### Issue description  `search_sorted` returns wrong indices when the dtype is a `List`, `Array` or `Struct` that contains a `Categorical`. A plain `Categorical` series is fine, because it is cast to `String` first.  For nested dtypes, `search_sorted` row-encodes the sorted series and the search values and binary-searches the encoded rows. The sorted series is converted to its physical representation first, so its categoricals are encoded as their physical codes, while `sort` orders them by their strings.  On 2.2.0 the search values are encoded from the logical dtype, so the two encodings don't match and the result is wrong regardless of how the codes were assigned. With #31526 both sides are 
-
-- **Issue #31530** (2026-12-10): **SQL: `CASE`/`IF` turns a date/time branch into text when another branch is a string literal**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the latest version of Polars.  ### Reproducible example  ```python import datetime as dt import polars as pl  ctx = pl.SQLContext(t=pl.DataFrame({     "i": [0, 1, 2],     "ts": [dt.datetime(2020, 1, 1, 12), dt.datetime(2020, 1, 2), None], }))  ctx.execute("SELECT CASE WHEN ts IS NULL THEN '2021-01-01' ELSE ts END AS x FROM t", eager=True) # observed: String ['2020-01-01 12:00:00.000000', '2020-01-02 00:00:00.000000', '2021-01-01'] # expected: Datetime [2020-01-01 12:00:00, 2020-01-02 00:00:00, 2021-01-01 00:00:00]  ctx.execute("SELECT i FROM t WHERE CASE WHEN ts IS NULL THEN '2021-01-01' ELSE ts END = '2020-01-02'", eager=True) # observed: no rows # expected: [1] ```  ### Issue description  A `CASE` or `IF` whose branches mix a date, datetime or time value with a string literal returns a String column: the temporal values are cast to text instead of the literal being read as a date/time. Comparisons on the result then compare text and miss rows. `COALESCE`, `IFNULL`, `NULLIF`, `GREATEST` and `LEAST` read the literal as a date/time already (#30464).  The simple form `CASE ts WHEN '2020-01-02' THEN ...` raises "cannot compare 'date/datetime/time' to a string value".  ### Expected behavior  As PostgreSQL and DuckDB: the literal takes the type of the temporal branches.  ### Installed versions  2.2.0 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1729,932 +1731,609 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71a13c0d` (2026-12-15)
-**Commit Message**: fix: Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and speed it up (#31129)
+### Incident Patch 1: `fee81040` (2026-12-17)
+**Commit Message**: fix: Keep row groups whose statistics overflow an order-keeping predicate expression (#30669)
 
-**File**: `crates/polars-core/src/chunked_array/temporal/duration.rs` (modified, +397/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/polars-io/src/predicates.rs` (modified, +6/-2)
 ```diff
-@@ -1,5 +1,14 @@
-+use std::cmp::Ordering;
-+
- use chrono::Duration as ChronoDuration;
-+use polars_arrow::array::{PrimitiveArray, Splitable};
-+use polars_arrow::bitmap::Bitmap;
-+use polars_arrow::compute::utils::combine_validities_and;
-+use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
-+use polars_compute::min_max::MinMaxKernel;
-+use polars_utils::broadcast::broadcast_len;
- 
-+use crate::chunked_array::ops::arity::{broadcast_binary_elementwise, unary_elementwise};
- use crate::fmt::{fmt_duration_string, iso_duration_string};
- use crate::prelude::DataType::Duration;
- use crate::prelude::*;
-@@ -82,3 +91,391 @@ impl DurationChunked {
-         Int64Chunked::from_iter_options(name, vals).into_duration(tu)
+@@ -635,8 +635,12 @@ impl RuntimeRangeHint {
+         let column = Column::new_scalar(self.column.clone(), value.clone(), 1);
+         let df = DataFrame::new(1, vec![column]).ok()?;
+         let out = expr.evaluate_io(&df).ok()?;
+-        let value = out.get(0).ok()?.into_static();
+-        Some(Scalar::new(out.dtype().clone(), value))
++        let out_value = out.get(0).ok()?.into_static();
++        // `expr` gives null for a non-null value only where it overflows.
++        if out_value.is_null() && !value.is_null() {
++            return None;
++        }
++        Some(Scalar::new(out.dtype().clone(), out_value))
      }
  }
-+
-+/// Nanoseconds in each (weeks, days, hours, minutes, seconds, milliseconds,
-+/// microseconds, nanoseconds) component of [`impl_duration`].
-+const COMPONENT_NS: [i64; 8] = [
-+    7 * NANOSECONDS_IN_DAY,
-+    NANOSECONDS_IN_DAY,
-+    3_600 * NANOSECONDS,
-+    60 * NANOSECONDS,
-+    NANOSECONDS,
-+    TimeUnit::Milliseconds.nanoseconds(),
-+    TimeUnit::Microseconds.nanoseconds(),
-+    1,
-+];
-+
-+/// The duration in `time_unit` of the (weeks, days, hours, minutes, seconds, milliseconds,
-+/// microseconds, nanoseconds) inputs: the exact integer sum plus the float sum (summed in float
-+/// precision), truncated once; null where the total does not fit. Integer inputs must fit Int64
-+/// (the type coercion and the literal fold both cast them to it).
-+pub fn impl_duration(s: &[Column], time_unit: TimeUnit) -> PolarsResult<Column> {
-+    polars_ensure!(
-+        s.len() == 8 && s.iter().all(|c| c.dtype().is_integer() || c.dtype().is_float()),
-+        InvalidOperation: "duration expects 8 integer or float inputs"
-+    );
-+    let name = s[0].name().clone();
-+    let dtype = Duration(time_unit);
-+    let unit_ns = time_unit.nanoseconds();
-+    // (an empty input only broadcasts against scalars)
-+    let len = broadcast_len(s.iter())?;
-+    if len == 0 {
-+        return Ok(Column::new_empty(name, &dtype));
-+    }
-+
-+    // (a null scalar makes every result null)
-+    let is_scalar = |c: &Column| c.len() == 1 || matches!(c, Column::Scalar(_));
-+    if s.iter().any(|c| is_scalar(c) && c.has_nulls()) {
-+        return Ok(Column::full_null(name, len, &dtype));
-+    }
-+
-+    // The inputs other than zero scalars, with their units
-+    let is_zero = |c: &Column| is_scalar(c) && c.get(0).is_ok_and(|v| v.extract() == Some(0.0));
-+    let (ints, floats): (Vec<_>, Vec<_>) = s
-+        .iter()
-+        .zip(COMPONENT_NS)
-+        .filter(|(c, _)| !is_zero(c))
-+        .partition(|(c, _)| c.dtype().is_integer());
-+
-+    // Floats are rescaled to `time_unit` (dividing exactly, unlike `Column / f64`) and summed
-+    let mut float_sum = None;
-+    for (c, component_ns) in floats {
-+        let c = c.cast(&DataType::Float64)?;
-+        let c = c.as_materialized_series_maintain_scalar().f64()?.clone();
-+        let term = match component_ns.cmp(&unit_ns) {
-+            Ordering::Equal => c,
-+            Ordering::Greater => &c * (component_ns / unit_ns) as f64,
-+            Ordering::Less => {
-+                let divisor = (unit_ns / component_ns) as f64;
-+                c.apply_values(|v| v / divisor)
-+            },
-+        };
-+        float_sum = Some(match float_sum {
-+            Some(sum) => &sum + &term,
-+            None => term,
-+        });
-+    }
-+
-+    // Integers are summed exactly, then truncated to `time_unit` together with the floats.
-+    let total = match (ints.as_slice(), float_sum) {
-+        ([], Some(sum)) => sum.into_column(),
-+        ([], None) => Column::new_scalar(name.clone(), 0i64.into(), len),
-+        (ints, float_sum) => {
-+            let int_len = if ints.iter().all(|(c, _)| is_scalar(c)) {
-+                1
+ 
+```
+
+**File**: `crates/polars-mem-engine/src/scan_predicate/functions.rs` (modified, +8/-3)
+```diff
+@@ -26,7 +26,7 @@ use polars_plan::plans::predicates::{
+     aexpr_to_column_predicates, aexpr_to_skip_batch_predicate, null_count_dtype,
+ };
+ use polars_plan::plans::{
+-    AExpr, ExprIRDisplay, FileInfo, IR, IRFunctionExpr, MintermIter, OrderKeeping,
++    AExpr, ExprIRDisplay, FileInfo, IR, IRFunctionExpr, MintermIter, ToFieldContext,
+     order_keeping_column,
+ };
+ use polars_plan::utils::aexpr_to_leaf_names_iter;
+@@ -347,17 +347,22 @@ fn runtime_range_hint(
+             constant: None,
+         }));
+     }
+-    let Some(OrderKeeping { column, .. }) = order_keeping_column(input, expr_arena, schema) else {
++    let Some(order_keeping) = order_keeping_column(input, expr_arena, schema) else {
+         return Ok(None);
+     };
++    // Bounds of row groups where the expression overflows are null, so unknown.
++    let dtype = expr_arena
++        .get(input)
++        .to_dtype(&ToFieldContext::new(expr_arena, schema))?;
++    let input = order_keeping.null_on_overflow(input, &dtype, expr_arena);
+     let expr = create_physical_expr(
+         &ExprIR::from_node(input, expr_arena),
+         expr_arena,
+         schema,
+         state,
+     )?;
+     Ok(Some(RuntimeRangeHint {
+-        column,
++        column: order_keeping.column,
+         order_keeping_expr: Some(Arc::new(OrderKeepingExpr(expr))),
+         source,
+         constant: None,
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/mod.rs` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ pub use function_expr::*;
+ pub use minterm_iter::MintermIter;
+ #[cfg(feature = "round_series")]
+ pub(crate) use order_keeping::int_literal;
+-pub use order_keeping::{OrderKeeping, order_keeping_column};
++pub use order_keeping::{OrderKeeping, is_order_keeping_column, null_unless, order_keeping_column};
+ use polars_core::chunked_array::cast::CastOptions;
+ use polars_core::prelude::*;
+ use polars_core::utils::{get_time_units, try_get_supertype};
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/order_keeping.rs` (modified, +645/-17)
+```diff
+@@ -3,7 +3,7 @@ use polars_core::utils::get_numeric_upcast_supertype_lossless;
+ use polars_utils::arena::{Arena, Node};
+ use polars_utils::pl_str::PlSmallStr;
+ 
+-use super::{AExpr, IRFunctionExpr, ToFieldContext};
++use super::{AExpr, AExprBuilder, IRFunctionExpr, ToFieldContext};
+ use crate::dsl::Operator;
+ use crate::plans::{DynLiteralValue, LiteralValue};
+ 
+@@ -13,25 +13,353 @@ pub struct OrderKeeping {
+     pub column: PlSmallStr,
+     /// Whether `a <= b` gives `f(a) <= f(b)`. Otherwise it gives `f(a) >= f(b)`.
+     pub increasing: bool,
++    /// The physical values of the column for which no step overflows, as a lower and upper bound.
++    /// `None` is no bound.
++    pub safe: (Option<i128>, Option<i128>),
++    column_physical: DataType,
++    column_dtype: DataType,
+ }
+ 
+ impl OrderKeeping {
++    /// Whether the column values are all within [`OrderKeeping::safe`], given expressions of the
++    /// column for its lowest and highest value (they may be one node), or `None` when every value
++    /// of the column is.
++    pub fn in_safe_range(
++        &self,
++        lowest: Node,
++        highest: Node,
++        arena: &mut Arena<AExpr>,
++    ) -> Option<Node> {
++        let physical = |node: Node, arena: &mut Arena<AExpr>| {
++            let b = AExprBuilder::new_from_node(node);
++            if self.column_physical == self.column_dtype {
++                b
 +            } else {
-+                len
-+            };
-+            integer_sum(ints, unit_ns, int_len, float_sum.as_ref())?
-+        },
-+    };
-+    let mut duration = total.cast(&dtype)?;
-+    duration.broadcast_in_place_to(len)?;
-+    Ok(duration.with_name(name))
++                b.to_physical(arena)
++            }
++        };
++        let same = highest == lowest;
++        let lowest = physical(lowest, arena);
++        let highest = if same {
++            lowest
++        } else {
++            physical(highest, arena)
++        };
++        let mut in_range: Option<AExprBuilder> = None;
++        for (bound, value, op) in [
++            (self.safe.0, lowest, Operator::GtEq),
++            (self.safe.1, highest, Operator::LtEq),
++        ] {
++            let Some(bound) = bound else { continue };
++            let bound = self.bound_literal(bound, arena);
++            let cmp = value.binary_op(bound, op, arena);
++            in_range = Some(match in_range {
++                Some(in_range) => in_range.and(cmp, arena),
++                None => cmp,
++            });
++        }
++        in_range.map(|in_range| in_range.node())
++    }
++
++    /// The literal `bound` of the physical dtype of the column.
++    fn bound_literal(&self, bound: i128, arena: &mut Arena<AExpr>) -> AExprBuilder {
++        let value = match &self.column_physical {
++            DataType::Int8 => i8::try_from(bound).ok().map(AnyValue::Int8),
++            DataType::Int16 => i16::try_from(bound).ok().map(AnyValue::Int16),
++            DataType::Int32 => i32::try_from(bound).ok().map(AnyValue::Int32),
++            DataType::Int64 => i64::try_from(bound).ok().map(AnyValue::Int64),
++            DataType::UInt8 => u8::try_from(bound).ok().map(AnyValue::UInt8),
++            DataType::UInt16 => u16::try_from(bound).ok().map(AnyValue::UInt16),
++            DataType::UInt32 => u32::try_from(bound).ok().map(AnyValue::UInt32),
++            DataType::UInt64 => u64::try_from(bound).ok().map(AnyValue::UInt64),
++            _ => None,
++        };
++        match value {
++            Some(value) => {
++                AExprBuilder::lit_scalar(Scalar::new(self.column_physical.clone(), value), arena)
++            },
++            None => AExprBuilder::lit(LiteralValue::Dyn(DynLiteralValue::Int(bound)), arena)
++                .cast(self.column_physical.clone(), arena),
++        }
++    }
++
++    /// `expr`, this order-keeping expression of type `dtype`, giving null for a column value where
++    /// a step overflows, so that it keeps the order of the values it gives non-null.
++    pub fn null_on_overflow(&self, expr: Node, dtype: &DataType, arena: &mut Arena<AExpr>) -> Node {
++        let column = arena.add(AExpr::Column(self.column.clone()));
++        match self.in_safe_range(column, column, arena) {
++            Some(in_range) => null_unless(in_range, expr, dtype, arena),
++            None => expr,
++        }
++    }
 +}
 +
-+/// The exact sum of the integer `terms` in the finest unit that they need (so that rescaling
-+/// them only multiplies), plus `floats`, truncated once to `time_unit`; null where the final
-+/// duration does not fit.
-+fn integer_sum(
-+    terms: &[(&Column, i64)],
-+    unit_ns: i64,
-+    len: usize,
-+    floats: Option<&Float64Chunked>,
-+) -> PolarsResult<Column> {
-+    // Sum scalar integers once, then broadcast over the float column if present.
-+    if len == 1 {
-+        let mut total_ns = 0i128;
-+        for &(c, component_ns) in terms {
-+            let c = c.strict_cast(&DataType::Int64)?;
-+            total_ns += c.get(0)?.extract::<i64>().unwrap() as i128 * component_ns as i128;
-+        }
-+        let q = total_ns / unit_ns as i128;
-+        let r = (total_ns % unit_ns as i128) as i64;
-+        let Some(f) = floats else {
-+            let scalar = Scalar::new(DataType::Int64, i64::tr
++/// `expr`, of type `dtype`, where `predicate` holds, and null elsewhere.
++pub fn null_unless(
++    predicate: Node,
++    expr: Node,
++    dtype: &DataType,
++    arena: &mut Arena<AExpr>,
++) -> Node {
++    let null = AExprBuilder::lit_scalar(Scalar::new(dtype.clone(), AnyValue::Null), arena);
++    AExprBuilder::new_from_node(predicate)
++        .ternary(expr, null, arena)
++        .node()
++}
++
++/// A range of integers, with `None` for no bound.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct Interval {
++    lo: Option<i128>,
++    hi: Option<i128>,
++}
++
++/// An integer that is beyond `i128` in a direction.
++#[derive(Debug, Clone, Copy)]
++enum Overflow {
++    Below,
++    Above,
++}
++
++type Wide = Result<i128, Overflow>;
++
++impl Interval {
++    const ALL: Self = Self { lo: None, hi: None };
++
++    /// The interval between two bounds. `None` if it is empty, which also covers a bound that
++    /// isn't exact: a lower bound beyond `
 ```
 
-**File**: `crates/polars-core/src/chunked_array/temporal/mod.rs` (modified, +2/-0)
+**File**: `crates/polars-plan/src/plans/aexpr/predicates/skip_batches.rs` (modified, +26/-11)
 ```diff
-@@ -22,6 +22,8 @@ use chrono::NaiveTime;
- use chrono::TimeZone as _;
- #[cfg(feature = "timezones")]
- use chrono_tz::Tz;
-+#[cfg(feature = "dtype-duration")]
-+pub use duration::impl_duration;
- #[cfg(feature = "timezones")]
- use polars_arrow::legacy::kernels::{Ambiguous, NonExistent, convert_to_naive_local};
- #[cfg(feature = "timezones")]
-```
-
-**File**: `crates/polars-ops/src/series/ops/duration.rs` (removed, +0/-91)
-```diff
-@@ -1,91 +0,0 @@
--use polars_arrow::temporal_conversions::{MICROSECONDS, MILLISECONDS, NANOSECONDS, SECONDS_IN_DAY};
--use polars_core::datatypes::{AnyValue, DataType, TimeUnit};
--use polars_core::prelude::Column;
--use polars_error::PolarsResult;
--use polars_utils::broadcast::broadcast_len;
--
--pub fn impl_duration(s: &[Column], time_unit: TimeUnit) -> PolarsResult<Column> {
--    if s.iter().any(|s| s.is_empty()) {
--        return Ok(Column::new_empty(
--            s[0].name().clone(),
--            &DataType::Duration(time_unit),
--        ));
--    }
--
--    // TODO: Handle overflow for UInt64
--    let weeks = &s[0];
--    let days = &s[1];
--    let hours = &s[2];
--    let minutes = &s[3];
--    let seconds = &s[4];
--    let mut milliseconds = s[5].clone();
--    let mut microseconds = s[6].clone();
--    let mut nanoseconds = s[7].clone();
--
--    let is_scalar = |s: &Column| s.len() == 1;
--    let is_zero = |av: AnyValue<'_>| match av {
--        v if v.is_integer() => v == AnyValue::Int64(0),
--        v if v.is_float() => v == AnyValue::Float64(0.0),
--        _ => false,
--    };
--    let is_zero_scalar = |s: &Column| is_scalar(s) && is_zero(s.get(0).unwrap());
--
--    // Process subseconds
--    let max_len = broadcast_len(s.iter())?;
--    let mut duration = match time_unit {
--        TimeUnit::Microseconds => {
--            microseconds.broadcast_in_place_to(max_len)?;
--            if !is_zero_scalar(&nanoseconds) {
--                microseconds = (microseconds + (nanoseconds.wrapping_trunc_div_scalar(1_000)))?;
--            }
--            if !is_zero_scalar(&milliseconds) {
--                microseconds = (microseconds + milliseconds * 1_000)?;
--            }
--            microseconds
--        },
--        TimeUnit::Nanoseconds => {
--            nanoseconds.broadcast_in_place_to(max_len)?;
--            if !is_zero_scalar(&microseconds) {
--                nanoseconds = (nanoseconds + microseconds * 1_000)?;
--            }
--            if !is_zero_scalar(&milliseconds) {
--                nanoseconds = (nanoseconds + milliseconds * 1_000_000)?;
--            }
--            nanoseconds
--        },
--        TimeUnit::Milliseconds => {
--            milliseconds.broadcast_in_place_to(max_len)?;
--            if !is_zero_scalar(&nanoseconds) {
--                milliseconds = (milliseconds + (nanoseconds.wrapping_trunc_div_scalar(1_000_000)))?;
--            }
--            if !is_zero_scalar(&microseconds) {
--                milliseconds = (milliseconds + (microseconds.wrapping_trunc_div_scalar(1_000)))?;
--            }
--            milliseconds
--        },
--    };
--
--    // Process other duration specifiers
--    let multiplier = match time_unit {
--        TimeUnit::Nanoseconds => NANOSECONDS,
--        TimeUnit::Microseconds => MICROSECONDS,
--        TimeUnit::Milliseconds => MILLISECONDS,
--    };
--    if !is_zero_scalar(seconds) {
--        duration = (duration + seconds * multiplier)?;
--    }
--    if !is_zero_scalar(minutes) {
--        duration = (duration + minutes * (multiplier * 60))?;
--    }
--    if !is_zero_scalar(hours) {
--        duration = (duration + hours * (multiplier * 60 * 60))?;
--    }
--    if !is_zero_scalar(days) {
--        duration = (duration + days * (multiplier * SECONDS_IN_DAY))?;
--    }
--    if !is_zero_scalar(weeks) {
--        duration = (duration + weeks * (multiplier * SECONDS_IN_DAY * 7))?;
--    }
--
--    duration.cast(&DataType::Duration(time_unit))
--}
-```
-
-**File**: `crates/polars-ops/src/series/ops/mod.rs` (modified, +2/-4)
-```diff
-@@ -153,11 +153,9 @@ mod not;
- #[cfg(feature = "dtype-array")]
- pub mod concat_arr;
- pub mod concat_list;
--#[cfg(feature = "dtype-duration")]
--pub(crate) mod duration;
--#[cfg(feature = "dtype-duration")]
--pub use duration::*;
- pub use not::*;
-+#[cfg(feature = "dtype-duration")]
-+pub use polars_core::chunked_array::temporal::impl_duration;
+@@ -21,8 +21,8 @@ use crate::plans::expr_ir::ExprIR;
+ #[cfg(feature = "is_in")]
+ use crate::plans::predicates::try_extract_is_in_haystack;
+ use crate::plans::{
+-    AExprBuilder, OrderKeeping, aexpr_to_leaf_names_iter, is_scalar_ae, is_single_literal_ae,
+-    order_keeping_column, rename_columns,
++    AExprBuilder, OrderKeeping, ToFieldContext, aexpr_to_leaf_names_iter, is_scalar_ae,
++    is_single_literal_ae, null_unless, order_keeping_column, rename_columns,
+ };
  
- pub trait SeriesSealed {
-     fn as_series(&self) -> &Series;
-```
-
-**File**: `crates/polars-plan/src/dsl/functions/temporal.rs` (modified, +29/-86)
-```diff
-@@ -1,7 +1,7 @@
- use chrono::{Datelike, Timelike};
--use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
-+#[cfg(feature = "dtype-duration")]
-+use polars_core::chunked_array::temporal::impl_duration;
- use polars_defs::time::date_diff::DateDiffUnit;
--use polars_utils::array;
- 
- use super::*;
- 
-@@ -335,106 +335,49 @@ impl DurationArgs {
-     impl_unit_setter!(with_microseconds(microseconds));
-     impl_unit_setter!(with_nanoseconds(nanoseconds));
- 
--    fn as_literal(&self) -> Option<Expr> {
--        use time_unit::convert_time_units;
--
--        let extract_i64_as_i128 = |e: &Expr| {
-+    #[cfg(feature = "dtype-duration")]
-+    fn as_literal(input: &[Expr; 8], time_unit: TimeUnit) -> Option<Expr> {
-+        // Fold by evaluating the function expr on the literals, cast as type coercion casts
-+        // them (other dtypes, nulls, and integers that do not fit into i64 are not folded)
-+        let to_column = |e: &Expr| {
-             let Expr::Literal(lv) = e else { return None };
-             let av = lv.to_any_value()?;
--            if !av.is_integer() {
-+            let scalar = if av.is_integer() {
-+                Scalar::from(av.extract::<i64>()?)
-+            } else if av.is_float() {
-+                Scalar::from(av.extract::<f64>()?)
-+            } else {
-                 return None;
-             };
--            av.extract::<i64>().map(i128::from)
--        };
--        let extract_f64 = |e: &Expr| {
--            let Expr::Literal(lv) = e else { return None };
--            let av = lv.to_any_value()?;
--            av.extract::<f64>()
-+            Some(scalar.into_column(PlSmallStr::EMPTY))
-         };
--        let overflows_i64 = |e: &&Expr| {
--            let Expr::Literal(lv) = e else { return false };
--            let av = lv.to_any_value();
--            match av {
--                Some(AnyValue::UInt128(x)) => x > i64::MAX as u128,
--                Some(AnyValue::UInt64(x)) => x > i64::MAX as u64,
--                Some(AnyValue::Int128(x)) => x < i64::MIN as i128 || x > i64::MAX as i128,
--                _ => false,
--            }
--        };
--
--        let fields = [
--            &self.weeks,
--            &self.days,
--            &self.hours,
--            &self.minutes,
--            &self.seconds,
--            &self.milliseconds,
--            &self.microseconds,
--            &self.nanoseconds,
--        ];
--
--        // go into the function expr implementation to throw an error
--        if fields.iter().any(overflows_i64) {
--            return None;
--        }
--
--        let d = if let Some(fields) = array::try_map(fields, extract_i64_as_i128) {
--            let [w, d, h, m, s, ms, us, ns] = fields;
- 
--            let total_ns = w * 7 * NANOSECONDS_IN_DAY as i128
--                + d * NANOSECONDS_IN_DAY as i128
--                + h * 3600 * NANOSECONDS as i128
--                + m * 60 * NANOSECONDS as i128
--                + s * NANOSECONDS as i128
--                + ms * 1_000_000
--                + us * 1_000
--                + ns;
-+        let inputs = input.iter().map(to_column).collect::<Option<Vec<_>>>()?;
-+        let d = impl_duration(&inputs, time_unit).ok()?;
- 
--            convert_time_units(total_ns, TimeUnit::Nanoseconds, self.time_unit) as i64
--        } else if let Some(fields) = array::try_map(fields, extract_f64) {
--            let [w, d, h, m, s, ms, us, ns] = fields;
--
--            let total_ns = w * 7.0 * NANOSECONDS_IN_DAY as f64
--                + d * NANOSECONDS_IN_DAY as f64
--                + h * 3600.0 * NANOSECONDS as f64
--                + m * 60.0 * NANOSECONDS as f64
--                + s * NANOSECONDS as f64
--                + ms * 1_000_000.0
--                + us * 1_000.0
--                + ns;
--
--            convert_time_units(total_ns, TimeUnit::Nanoseconds, self.time_unit) as i64
--        } else {
--            return None;
--        };
--
--        Some(
--            Expr::Literal(LiteralValue::Scalar(Scalar::new(
--                DataType::Duration(self.time_unit),
--                AnyValue::Duration(d, self.time_unit),
--            )))
--            .alias(PlSmallStr::from_static("duration")),
--        )
-+        let scalar = Scalar::new(DataType::Duration(time_unit), d.get(0).ok()?.into_static());
-+        Some(lit(scalar).alias(PlSmallStr::from_static("duration")))
-     }
+ /// A resolved reference to a (possibly nested) statistics target: a top-level column,
+@@ -39,9 +39,8 @@ struct StatTarget {
+     /// Field path into a struct column, outermost first. Empty for a whole column.
+     #[cfg_attr(not(feature = "dtype-struct"), allow(dead_code))]
+     path: Vec<PlSmallStr>,
+-    /// An order-keeping expression of `col` to take the statistics of instead, and whether it is
+-    /// increasing.
+-    order_keeping: Option<(Node, bool)>,
++    /// An order-keeping expression of `col` to take the statistics of instead, and its dtype.
++    order_keeping: Option<(Node, OrderKeeping, DataType)>,
  }
  
- /// Construct a column of [`Duration`] from the provided [`DurationArgs`]
- #[cfg(feature = "dtype-duration")]
- pub fn duration(args: DurationArgs) -> Expr {
--    if let Some(e) = args.as_literal() {
-+    let input = [
-+        args.weeks,
-+        args.days,
-+        args.hours,
-+        args.minutes,
-+        args.seconds,
-+        args.milliseconds,
-+        args.microseconds,
-+        args.nanoseconds,
-+    ];
-+    if let Some(e) = DurationArgs::as_literal(&input, args.time_unit) {
-         return e;
+ impl StatTarget {
+@@ -67,15 +66,27 @@ impl StatTarget {
+         self.min_or_max(false, arena)
      }
-     Expr::Function {
--        input: vec![
--            args.weeks,
--            args.days,
--            args.hours,
--            args.minutes,
--            ar
+     fn min_or_max(&self, min: bool, arena: &mut Arena<AExpr>) -> AExprBuilder {
+-        let Some((expr, increasing)) = self.order_keeping else {
++        let Some((expr, order_keeping, dtype)) = &self.order_keeping else {
+             return self.stat(if min { "min" } else { "max" }, arena);
+         };
+-        let suffix = if min == increasing { "min" } else { "max" };
++        let suffix = if min == order_keeping.increasing {
++            "min"
++        } else {
++            "max"
++        };
+         let stat_names = PlIndexMap::from_iter([(
+             self.col.clone(),
+             format_pl_smallstr!("{}_{suffix}", self.col),
+         )]);
+-        AExprBuilder::new_from_node(rename_columns(expr, arena, &stat_names))
++        let bound = rename_columns(*expr, arena, &stat_names);
++        // The expression keeps the order of the values between `min` and `max` only if it overflows
++        // for neither. Otherwise the bound is null, which leaves it unknown.
++        let [col_min, col_max] = ["min", "max"]
++            .map(|suffix| arena.add(AExpr::Column(format_pl_smallstr!("{}_{suffix}", self.col))));
++        let Some(in_range) = order_keeping.in_safe_range(col_min, col_max, arena) else {
++            return AExprBuilder::new_from_node(bound);
++        };
++        AExprBuilder::new_from_node(null_unless(in_range, bound, dtype, arena))
+     }
+     fn null_count(&self, arena: &mut Arena<AExpr>) -> AExprBuilder {
+         self.stat("nc", arena)
+@@ -111,11 +122,15 @@ fn resolve_stat_target(e: Node, arena: &Arena<AExpr>, schema: &Schema) -> Option
+             Some(inner)
+         },
+         _ => {
+-            let OrderKeeping { column, increasing } = order_keeping_column(e, arena, schema)?;
++            let order_keeping = order_keeping_column(e, arena, schema)?;
++            let dtype = arena
++                .get(e)
++                .to_dtype(&ToFieldContext::new(arena, schema))
++                .ok()?;
+             Some(StatTarget {
+-                col: column,
++                col: order_keeping.column.clone(),
+                 path: Vec::new(),
+-                order_keeping: Some((e, increasing)),
++                order_keeping: Some((e, order_keeping, dtype)),
+             })
+         },
+     }
 ```
 
-**File**: `crates/polars-utils/src/array.rs` (modified, +0/-13)
+**File**: `crates/polars-plan/src/plans/optimizer/predicate_pushdown/utils.rs` (modified, +1/-1)
 ```diff
-@@ -3,19 +3,6 @@ use std::mem::ManuallyDrop;
- #[repr(C)]
- struct ArrayPair<T, const NUM_LEFT: usize, const NUM_RIGHT: usize>([T; NUM_LEFT], [T; NUM_RIGHT]);
- 
--pub fn try_map<T, U, const N: usize>(
--    array: [T; N],
--    f: impl FnMut(T) -> Option<U>,
--) -> Option<[U; N]> {
--    let mut array = array.map(f);
--
--    if array.iter().any(Option::is_none) {
--        return None;
--    }
--
--    Some(std::array::from_fn(|n| array[n].take().unwrap()))
--}
--
- /// Concatenate 2 arrays.
- pub fn array_concat<T, const NUM_LEFT: usize, const NUM_RIGHT: usize, const NUM_TOTAL: usize>(
-     left: [T; NUM_LEFT],
+@@ -552,7 +552,7 @@ pub fn pushdown_eligibility(
+             let input_schema = input_schema.get_or_insert_with(|| input_ir.schema(ir_arena));
+             (is_parquet_scan
+                 && substitutable_cast_input(e.node(), expr_arena, input_schema).is_some())
+-                || order_keeping_column(e.node(), expr_arena, input_schema).is_some()
++                || is_order_keeping_column(e.node(), expr_arena, input_schema)
+         };
+         if can_substitute {
+             substitutions.insert(e.output_name().clone(), e.node());
 ```
 
-**File**: `py-polars/src/polars/functions/as_datatype.py` (modified, +5/-0)
+**File**: `py-polars/tests/unit/io/test_order_keeping_pushdown.py` (modified, +158/-0)
 ```diff
-@@ -333,6 +333,11 @@ def duration(
-     For non-fixed durations such as "calendar month" or "calendar day",
-     please use :meth:`polars.Expr.dt.offset_by` instead.
+@@ -14,6 +14,7 @@
+ if TYPE_CHECKING:
+     from pathlib import Path
  
-+    Integer components are combined exactly, and float components with float
-+    precision; their sum is then truncated (towards zero) to `time_unit`. Totals that
-+    do not fit into `time_unit`, or are not finite, are null (integer inputs that do
-+    not fit into Int64 raise an error).
++    from polars._typing import EngineType
+     from tests.conftest import PlMonkeyPatch
+ 
+ N_ROW_GROUPS = 200
+@@ -267,3 +268,160 @@ def test_expression_that_raises_is_evaluated(
+     q = pl.scan_parquet(path).with_columns(k=expr).filter(pl.col("k").is_null())
+     with pytest.raises(pl.exceptions.PolarsError):
+         q.collect()
 +
-     Examples
-     --------
-     >>> from datetime import datetime
++
++OVERFLOWING = [
++    (pl.Int64, 2**63 - 1, pl.col("x") + 86_400),
++    (pl.Int64, -(2**63), pl.col("x") - 86_400),
++    (pl.Int64, -(2**63), 5 - pl.col("x")),
++    (pl.Int64, -(2**63), -pl.col("x")),
++    (pl.Int64, 2**62, pl.col("x") * 4),
++    (pl.Int64, -(2**63), pl.col("x") * -3),
++    (pl.Int64, -(2**63), pl.col("x") // -1),
++    (pl.Int32, 2**31 - 1, (pl.col("x") + 1).cast(pl.Int64) - 7),
++    (pl.UInt8, 0, pl.col("x") - 1),
++    (pl.Datetime("us"), 2**63 - 1, pl.col("x") + timedelta(days=1)),
++]
++
++
++@pytest.mark.parametrize(("dtype", "extreme", "expr"), OVERFLOWING)
++def test_overflow_in_row_group_keeps_its_other_rows(
++    dtype: pl.DataType, extreme: int, expr: pl.Expr, tmp_path: Path
++) -> None:
++    # https://github.com/pola-rs/polars/issues/30655: one value of a row group
++    # overflowing the expression made its statistics skip the row group, with the
++    # other rows that match.
++    values = [1, 50, 100, extreme, 2, 3, 4, 5]
++    df = pl.DataFrame({"x": pl.Series(values).cast(dtype)})
++    path = tmp_path / "data.parquet"
++    df.write_parquet(path, row_group_size=4)
++    scan = pl.scan_parquet(path)
++
++    k = df.select(expr).to_series()
++    physical = k.to_physical()
++    # Below, inside and above the wrapped range of values.
++    unique = physical.unique().sort()
++    for v in [unique[0], unique[len(unique) // 2], unique[-1]]:
++        t = pl.lit(v, dtype=physical.dtype)
++        if k.dtype != physical.dtype:
++            t = t.cast(k.dtype)
++        for predicate in [expr < t, expr <= t, expr > t, expr >= t, expr == t]:
++            q = scan.filter(predicate)
++            expected = df.filter(predicate)
++            assert_frame_equal(
++                q.collect(engine="in-memory"), expected, check_row_order=False
++            )
++            assert_frame_equal(
++                q.collect(engine="streaming"), expected, check_row_order=False
++            )
++
++    for descending in [False, True]:
++        q = scan.with_columns(k=expr).sort("k", descending=descending).head(3)
++        expected = df.with_columns(k=expr).sort("k", descending=descending).head(3)
++        assert_frame_equal(q.collect(engine="streaming"), expected)
++
++
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
++def test_int128_multiply_overflowing_with_table_statistics(
++    tmp_path: Path, engine: EngineType
++) -> None:
++    # Parquet has no Int128 statistics, so the statistics are given.
++    df = pl.DataFrame({"x": pl.Series([1, 2, 3, 2**126], dtype=pl.Int128)})
++    path = tmp_path / "data.parquet"
++    df.write_parquet(path)
++    stats = df.select(
++        pl.len(),
++        pl.col("x").min().alias("x_min"),
++        pl.col("x").max().alias("x_max"),
++        pl.col("x").null_count().alias("x_nc"),
++    )
++
++    # `x * 2` wraps to a negative number at the upper bound.
++    lf = pl.scan_parquet(path, _table_statistics=stats)
++    for predicate in [pl.col("x") * 2 == 6, pl.col("x") * 2 < 8, pl.col("x") * 2 > 8]:
++        assert_frame_equal(
++            lf.filter(predicate).collect(engine=engine),
++            df.filter(predicate),
++            check_row_order=False,
++        )
++
++
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
++def test_uint128_overflow_with_table_statistics(
++    tmp_path: Path, engine: EngineType
++) -> None:
++    x = pl.Series("x", [1, 2**128 - 1], dtype=pl.UInt128)
++    df = pl.DataFrame({"x": x})
++    path = tmp_path / "data.parquet"
++    df.write_parquet(path)
++    stats = df.select(
++        pl.len(),
++        pl.col("x").min().alias("x_min"),
++        pl.col("x").max().alias("x_max"),
++        pl.col("x").null_count().alias("x_nc"),
++    )
++
++    # The expression gives 1 at the lower bound and wraps to 0 at the upper bound.
++    expr = (pl.col("x") // 3) * 3 + 1
++    q = pl.scan_parquet(path, _table_statistics=stats).filter(expr == 1)
++    assert_frame_equal(q.collect(engine=engine), df.head(1))
++
++
++def test_long_chain_overflowing_in_row_group_keeps_its_other_rows(
++    tmp_path: Path,
++) -> None:
++    values = [1, 2, 3, 4, 5, 6, 7, 2**60, 9, 10, 11, 12, 13, 14, 15, 16]
++    df = pl.DataFrame({"x": pl.Series(values, dtype=pl.Int64)})
++    path = tmp_path / "data.parquet"
++    df.write_parquet(path, row_group_size=8)
++
++    x = pl.col("x")
++    expr = ((((x + 1) * 2 + 3) * 2 + 5) * 2 + 7) * 2 + 9
++    k = df.select(expr).to_series()
++    scan = pl.scan_parquet(path)
++    for v in [*k.sort().head(3), 0]:
++        for predicate in [expr == v, expr < v, expr > v]:
++            expected = df.filter(predicate)
++            engines: list[EngineType] = ["in-memory", 
 ```
 
-**File**: `py-polars/tests/unit/functions/as_datatype/test_duration.py` (modified, +156/-0)
+---
+
+### Incident Patch 2: `f930f417` (2026-12-17)
+**Commit Message**: fix: Raise error instead of panicking on non-categorical input to `cat` string methods (#31649)
+
+**File**: `crates/polars-expr/src/dispatch/cat.rs` (modified, +5/-5)
 ```diff
-@@ -1,11 +1,13 @@
+@@ -30,16 +30,16 @@ pub fn function_expr_to_udf(func: IRCategoricalFunction) -> SpecialEq<Arc<dyn Co
+ 
+ // Determine mapping between categories and underlying physical. For local, this is just 0..n.
+ // For global, this is the global indexes.
+-fn _get_cat_phys_map(col: &Column) -> (StringChunked, Series) {
+-    let mapping = col.dtype().cat_mapping().unwrap();
++fn _get_cat_phys_map(col: &Column) -> PolarsResult<(StringChunked, Series)> {
++    let mapping = col.dtype().cat_mapping()?;
+     let cats =
+         unsafe { StringChunked::from_chunks(col.name().clone(), vec![mapping.to_arrow(true)]) };
+     let mut phys = col.to_physical_repr();
+     if phys.dtype() != &IDX_DTYPE {
+         phys = phys.cast(&IDX_DTYPE).unwrap();
+     }
+     let phys = phys.as_materialized_series().clone();
+-    (cats, phys)
++    Ok((cats, phys))
+ }
+ 
+ /// Fast path: apply a string function to the categories of a categorical column and broadcast the
+@@ -49,7 +49,7 @@ where
+     F: FnMut(StringChunked) -> ChunkedArray<T>,
+     T: PolarsPhysicalType<HasViews = FalseT, IsStruct = FalseT, IsNested = FalseT>,
+ {
+-    let (categories, phys) = _get_cat_phys_map(c);
++    let (categories, phys) = _get_cat_phys_map(c)?;
+     let result = op(categories);
+     // SAFETY: physical idx array is valid.
+     let out = unsafe { result.take_unchecked(phys.idx().unwrap()) };
+@@ -79,7 +79,7 @@ fn ends_with(c: &Column, suffix: &str) -> PolarsResult<Column> {
+ #[cfg(feature = "strings")]
+ fn slice(c: &Column, offset: i64, length: Option<usize>) -> PolarsResult<Column> {
+     let length = length.unwrap_or(usize::MAX) as u64;
+-    let (categories, phys) = _get_cat_phys_map(c);
++    let (categories, phys) = _get_cat_phys_map(c)?;
+ 
+     let result = unsafe {
+         categories.apply_views(|view, val| {
+```
+
+**File**: `crates/polars-plan/src/plans/aexpr/function_expr/cat.rs` (modified, +14/-7)
+```diff
+@@ -20,17 +20,24 @@ pub enum IRCategoricalFunction {
+ impl IRCategoricalFunction {
+     pub(super) fn get_field(&self, mapper: FieldsMapper) -> PolarsResult<Field> {
+         use IRCategoricalFunction::*;
++        #[cfg(feature = "strings")]
++        let is_cat = |dt: &DataType| dt.is_categorical() || dt.is_enum();
+         match self {
+             #[cfg(feature = "strings")]
+-            LenBytes => mapper.with_dtype(DataType::UInt32),
++            LenBytes | LenChars => {
++                mapper.ensure_input(self, is_cat)?;
++                mapper.with_dtype(DataType::UInt32)
++            },
+             #[cfg(feature = "strings")]
+-            LenChars => mapper.with_dtype(DataType::UInt32),
++            StartsWith(_) | EndsWith(_) => {
++                mapper.ensure_input(self, is_cat)?;
++                mapper.with_dtype(DataType::Boolean)
++            },
+             #[cfg(feature = "strings")]
+-            StartsWith(_) => mapper.with_dtype(DataType::Boolean),
+-            #[cfg(feature = "strings")]
+-            EndsWith(_) => mapper.with_dtype(DataType::Boolean),
+-            #[cfg(feature = "strings")]
+-            Slice(_, _) => mapper.with_dtype(DataType::String),
++            Slice(_, _) => {
++                mapper.ensure_input(self, is_cat)?;
++                mapper.with_dtype(DataType::String)
++            },
+             To(dt, _strict) => mapper.with_dtype(dt.clone()),
+             Physical => mapper.try_map_dtype(|dt| Ok(DataType::from(dt.cat_physical()?))),
+         }
+```
+
+**File**: `py-polars/tests/unit/operations/namespaces/test_categorical.py` (modified, +35/-2)
+```diff
+@@ -1,16 +1,17 @@
  from __future__ import annotations
  
- from datetime import date, datetime, timedelta
-+from decimal import Decimal
++from datetime import date
+ from io import BytesIO
  from typing import TYPE_CHECKING
  
  import pytest
  
  import polars as pl
-+from polars.exceptions import InvalidOperationError, ShapeError
- from polars.testing import assert_frame_equal
+-from polars.exceptions import ComputeError
++from polars.exceptions import ComputeError, InvalidOperationError
+ from polars.testing import assert_frame_equal, assert_series_equal
  
  if TYPE_CHECKING:
-@@ -17,6 +19,13 @@ def test_empty_duration() -> None:
-     assert s.dtypes == [pl.Duration("us")]
-     assert s.shape == (0, 1)
+-    from polars._typing import PolarsDataType
++    from polars._typing import EngineType, PolarsDataType
  
-+    # (an empty input only broadcasts against scalars)
-+    df = pl.DataFrame({"a": [1, 2, 3]})
-+    empty = pl.col("a").filter(pl.col("a") > 100)
-+    assert df.select(pl.duration(days=1, hours=empty)).shape == (0, 1)
-+    with pytest.raises(ShapeError):
-+        df.select(pl.duration(days="a", hours=empty))
-+
  
- @pytest.mark.parametrize(
-     ("time_unit", "expected"),
-@@ -261,3 +270,150 @@ def test_duration_from_i128_23050() -> None:
-             )
-         ),
-     )
+ def test_categorical_lexical_sort() -> None:
+@@ -265,3 +266,35 @@ def test_cat_to_from_physical(cat_kind: str) -> None:
+ 
+     with pytest.raises(ComputeError):
+         pl.Series(cats + [4], dtype=phys).cat.to(dtype)
 +
 +
++@pytest.mark.parametrize("engine", ["in-memory", "streaming"])
 +@pytest.mark.parametrize(
-+    ("components", "unit", "expected"),
++    "s",
 +    [
-+        # Sum integers before truncating towards zero in the output unit.
-+        ({"microseconds": 1, "nanoseconds": 999_999}, "ms", 1),
-+        ({"milliseconds": 2, "nanoseconds": -2_000_999}, "us", 0),
-+        ({"weeks": 50_000, "days": -349_999}, "ns", 86_400 * 10**9),
-+        ({"weeks": -50_000, "days": 349_999}, "ns", -86_400 * 10**9),
-+        ({"days": 300 * 365, "nanoseconds": 1}, "us", 300 * 365 * 86_400 * 10**6),
-+        ({"weeks": 15_000, "days": 2_000}, "ns", None),
-+        # Sum floats before truncating. Multiplying by a reciprocal can round up.
-+        ({"seconds": 1.0, "microseconds": -1.0}, "ms", 999),
-+        ({"nanoseconds": 4_413_651_200_609_999.5}, "us", 4_413_651_200_609),
-+        ({"nanoseconds": 71, "microseconds": 0.9289999999999999}, "us", 0),
-+        # Add the float subtotal to the exact integer subtotal, then truncate once.
-+        ({"nanoseconds": 999, "microseconds": 0.9995}, "us", 1),
-+        ({"nanoseconds": 500, "microseconds": -1.2}, "us", 0),
-+        ({"seconds": 1, "nanoseconds": -1, "milliseconds": 0.5}, "ms", 1_000),
-+        ({"nanoseconds": 2**53 + 1, "seconds": 0.0}, "ns", 2**53 + 1),
-+        (
-+            {"nanoseconds": 2**53 + 1, "seconds": 0.5, "milliseconds": -500.0},
-+            "ns",
-+            2**53 + 1,
-+        ),
-+        (
-+            {"seconds": 10**10, "nanoseconds": 1_000, "microseconds": 0.0},
-+            "us",
-+            10**16 + 1,
-+        ),
-+        ({"days": 200_000, "hours": -4_800_000.0}, "ns", 0),
-+        ({"nanoseconds": -(9 * 10**18), "seconds": 1.8e10}, "ns", 9 * 10**18),
-+        # Add the float subtotal's integer part exactly, rounding only the fractions.
-+        ({"nanoseconds": 2**53 + 1, "microseconds": 0.5}, "ns", 2**53 + 501),
-+        ({"nanoseconds": 2**60 + 1, "seconds": 1e-9}, "ns", 2**60 + 2),
-+        ({"nanoseconds": 2**60, "microseconds": -0.0005}, "ns", 2**60 - 1),
-+        ({"nanoseconds": -(2**60), "microseconds": 0.0005}, "ns", -(2**60) + 1),
-+        (
-+            {"nanoseconds": 9_100_000_000_000_001_999, "microseconds": 1.5},
-+            "us",
-+            9_100_000_000_000_003,
-+        ),
-+        (
-+            {"nanoseconds": 1_700_000_000_123_456_789, "seconds": 0.5},
-+            "ns",
-+            1_700_000_000_623_456_789,
-+        ),
-+        (
-+            {"days": 200_000, "nanoseconds": 1, "hours": -4_800_000.5},
-+            "us",
-+            -1_799_999_999,
-+        ),
-+        # Near the Int64 limits.
-+        ({"nanoseconds": -(2**63), "microseconds": -0.0005}, "ns", -(2**63)),
-+        ({"nanoseconds": 2**63 - 2, "microseconds": 0.0015}, "ns", 2**63 - 1),
-+        ({"nanoseconds": 2**63 - 2, "microseconds": 0.0025}, "ns", None),
-+        ({"days": 1, "seconds": float("nan")}, "ns", None),
-+        ({"milliseconds": float("inf")}, "ms", None),
-+        ({"milliseconds": float(2**63)}, "ms", None),
-+        ({"milliseconds": float(2**63 - 1024)}, "ms", 2**63 - 1024),
-+        ({"milliseconds": float(-(2**63))}, "ms", -(2**63)),
++        pl.Series("a", [1, 2], dtype=pl.Int64),
++        pl.Series("a", [1, 2], dtype=pl.UInt8),
++        pl.Series("a", [1.5, 2.5], dtype=pl.Float64),
++        pl.Series("a", ["x", "y"], dtype=pl.String),
++        pl.Series("a", [True, False], dtype=pl.Boolean),
++        pl.Series("a", [b"x", b"y"], dtype=pl.Binary),
++        pl.Series("a", [date(2024, 1, 1), date(2024, 1, 2)], dtype=pl.Date),
++        pl.Series("a", [[1], [2]], dtype=pl.List(pl.Int64)),
++        pl.Series("a", [{"x": 1}, {"x": 2}], dtype=pl.Struct({"x": pl.Int64})),
 +    ],
 +)
-+def test_duration_combines_components(
-+    components: dict[str, float], unit: TimeUnit, expected: int | None
++@pytest.mark.parametrize(
++    "expr",
++    [
++        pl.col("a").cat.len_bytes(),
++        pl.col("a").cat.len_chars(),
++        pl.col("a").cat.starts_with("x"),
++        pl.col("a").cat.ends_with("x"),
++        pl.col("a").cat.slice(0, 1),
++    ],
++)
++def test_cat_string_ops_non_categorical_raises(
++    s: pl.Series, expr: pl.Expr, engine: EngineType
 +) -> None:
-+    folded = pl.duration(**components, time_unit=unit)  # type: ignore[arg-type]
-+    assert folded.meta.is_literal(allow_aliasing=True)
-+    assert pl.select(folded.to_physical())["duration"].item() == expected
-+
-+    df = pl.DataFrame({k: [v, None] for k, v in components.items()})
-+    columns = {k: pl.col(k) for k in components}
-+    physical = pl.duration(**columns, time_unit=unit).to_physical()  # type: ignore[arg-type]
-+    assert df.select(physical).to_series().to_list() == [expected, None]
-+    assert df.head(1).select(physical).item() == expected
-+
-+
-+def test_duration_broadcast_scalars() -> None:
-+    df = pl.DataFrame(
-+        {"h": [-4_800_000.0, -4_799_999.0, None], "i": [2, -25, 2**61]}
-+    ).with_columns(ns=pl.lit(1501), missing=pl.lit(None, dtype=pl.Int64))
-+    result = df.select(
-+        wide=
++    with pytest.raises(InvalidOperationError, match="not supported for dtype"):
++        s.to_frame().lazy().select(expr).collect(engine=engine)
 ```
 
 ---
 
-### Incident Patch 2: `af4d900d` (2026-12-15)
-**Commit Message**: fix: Don't keep the sorted flag through a wrapping cast that can overflow (#31419)
+### Incident Patch 3: `538f7660` (2026-12-17)
+**Commit Message**: fix: Don't coredump on POLARS_TIMEOUT_MS (#31688)
 
-**File**: `crates/polars-core/src/chunked_array/cast.rs` (modified, +9/-3)
+**File**: `crates/polars-python/src/timeout.rs` (modified, +9/-0)
 ```diff
-@@ -10,7 +10,9 @@ use super::flags::StatisticsFlags;
- #[cfg(feature = "dtype-datetime")]
- use crate::prelude::DataType::Datetime;
- use crate::prelude::*;
--use crate::utils::{handle_array_casting_failures, handle_casting_failures};
-+use crate::utils::{
-+    get_numeric_upcast_supertype_lossless, handle_array_casting_failures, handle_casting_failures,
-+};
- 
- #[derive(Copy, Clone, Debug, Default, PartialEq, Hash, Eq)]
- #[cfg_attr(feature = "serde-lazy", derive(Serialize, Deserialize))]
-@@ -197,11 +199,15 @@ where
-                 // maintain sorted if data types
-                 // - remain signed
-                 // - unsigned -> signed
--                // this may still fail with overflow?
-+                // - nothing wraps: other overflow raises or becomes null (caught by the null
-+                //   count) but a wrapping cast reorders values unless the target holds them all
-                 let to_signed = dtype.is_signed_integer();
-                 let unsigned2unsigned =
-                     self.dtype().is_unsigned_integer() && dtype.is_unsigned_integer();
--                let allowed = to_signed || unsigned2unsigned;
-+                let allowed = (to_signed || unsigned2unsigned)
-+                    && (options != CastOptions::Overflowing
-+                        || get_numeric_upcast_supertype_lossless(self.dtype(), dtype).as_ref()
-+                            == Some(dtype));
- 
-                 if (allowed)
-                     && (s.null_count() == self.null_count())
-```
-
-**File**: `py-polars/tests/unit/io/test_parquet.py` (modified, +6/-3)
-```diff
-@@ -3172,22 +3172,25 @@ def test_conserve_sortedness(
-         }
-     )
- 
--    for col, descending, nulls_last in [("a", False, False), ("c", True, True)]:
-+    for col, descending, nulls_first in [("a", False, False), ("c", True, True)]:
-         col_idx = df.get_column_index(col)
-         f.seek(0)
-         pq.write_table(
-             df.to_arrow(),
-             f,
-             sorting_columns=[
--                pq.SortingColumn(col_idx, descending, nulls_last),
-+                pq.SortingColumn(col_idx, descending, nulls_first),
-             ],
-         )
-         f.truncate()
-         f.seek(0)
- 
-         plmonkeypatch.setenv("POLARS_VERBOSE", "1")
- 
--        df = pl.scan_parquet(f, parallel=parallel).filter(pl.col.f > 1).collect()
-+        # drop a middle row, so the null at either end is kept
-+        out = pl.scan_parquet(f, parallel=parallel).filter(pl.col.f != 2).collect()
-+        assert out[col].null_count() == 1
-+        assert out[col].flags["SORTED_DESC" if descending else "SORTED_ASC"]
- 
-         captured = capfd.readouterr().err
- 
-```
-
-**File**: `py-polars/tests/unit/operations/test_cast.py` (modified, +39/-0)
-```diff
-@@ -717,6 +717,45 @@ def test_cast_temporal_in_range_keeps_sorted_flag_30077(
-     assert s.cast(to_dtype, strict=False).flags["SORTED_ASC"]
- 
- 
-+@pytest.mark.parametrize("descending", [False, True])
-+@pytest.mark.parametrize(
-+    ("values", "from_dtype", "to_dtype"),
-+    [
-+        ([0, 1, 2**32], pl.Int64, pl.Int32),
-+        ([1, 2, 2**31], pl.UInt32, pl.Int32),
-+        ([1, 2, 256], pl.UInt64, pl.UInt8),
-+        ([1.0, 2.0, float("nan")], pl.Float64, pl.Int32),
-+    ],
-+)
-+def test_cast_wrapping_overflow_unsets_sorted_flag(
-+    values: list[Any],
-+    from_dtype: PolarsDataType,
-+    to_dtype: PolarsDataType,
-+    descending: bool,
-+) -> None:
-+    s = pl.Series(values, dtype=from_dtype).sort(descending=descending)
-+    assert s.flags["SORTED_DESC" if descending else "SORTED_ASC"]
-+
-+    # the last value wraps (or NaN becomes 0), so the result is no longer sorted
-+    result = s.cast(to_dtype, wrap_numerical=True)
-+    assert not result.flags["SORTED_ASC"]
-+    assert not result.flags["SORTED_DESC"]
-+    assert result.min() == min(result.to_list())
-+    assert result.max() == max(result.to_list())
-+
-+
-+@pytest.mark.parametrize(
-+    ("from_dtype", "to_dtype"),
-+    [(pl.Int32, pl.Int64), (pl.UInt32, pl.Int64), (pl.UInt8, pl.UInt16)],
-+)
-+def test_cast_wrapping_lossless_keeps_sorted_flag(
-+    from_dtype: PolarsDataType, to_dtype: PolarsDataType
-+) -> None:
-+    # scans cast to a lossless supertype with wrapping (to skip overflow checks)
-+    s = pl.Series([None, 1, 2], dtype=from_dtype).sort()
-+    assert s.cast(to_dtype, wrap_numerical=True).flags["SORTED_ASC"]
-+
-+
- def test_cast_integer_to_decimal() -> None:
-     s = pl.Series([1, 2, 3])
-     result = s.cast(pl.Decimal(10, 2))
-```
-
----
-
-### Incident Patch 3: `94a24914` (2026-12-15)
-**Commit Message**: fix: Deadlock in block_in_place_on inside rayon (#31555)
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -3091,6 +3091,7 @@ dependencies = [
-  "polars-error",
-  "polars-utils",
-  "rand",
-+ "rayon",
-  "slotmap",
-  "tokio",
- ]
-```
-
-**File**: `crates/polars-async/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -17,6 +17,7 @@ hwlocality-sys = { workspace = true, optional = true }
- parking_lot = { workspace = true }
- pin-project-lite = { workspace = true }
- rand = { workspace = true }
-+rayon = { workspace = true }
- slotmap = { workspace = true }
- tokio = { workspace = true, features = ["rt-multi-thread", "sync", "net", "time"] }
- 
-```
-
-**File**: `crates/polars-async/src/lib.rs` (modified, +80/-1)
-```diff
-@@ -1,7 +1,12 @@
-+use std::pin::Pin;
-+use std::sync::atomic::{AtomicBool, Ordering};
- use std::sync::{Arc, LazyLock};
-+use std::task::{Context, Poll, Waker};
-+use std::time::Duration;
- 
- use polars_error::polars_warn;
- use polars_utils::relaxed_cell::RelaxedCell;
-+use polars_utils::with_drop::WithDrop;
- use tokio::runtime::{Builder, Runtime};
- 
- use crate::executor::{THREAD_SPAWNED_BY_POLARS_EXECUTOR, is_scheduling_polars_executor_thread};
-@@ -74,15 +79,89 @@ impl RuntimeManager {
-     /// simultaneously a deadlock may occur.
-     pub fn block_in_place_on<F>(&self, future: F) -> F::Output
-     where
--        F: Future,
-+        F: Future + Send,
-+        F::Output: Send,
-     {
-         if THREAD_SPAWNED_BY_POLARS_EXECUTOR.get() {
-             executor::block_in_place(|| self.rt.block_on(future))
-+        } else if rayon::current_thread_index().is_some() {
-+            self.block_on_rayon_worker(future)
-         } else {
-             tokio::task::block_in_place(|| self.rt.block_on(future))
-         }
-     }
- 
-+    /// Evaluates the future on this rayon worker. If the future has to wait, it continues as a
-+    /// task on the async runtime while this worker runs other rayon jobs, so that rayon jobs the
-+    /// future waits on can still make progress.
-+    fn block_on_rayon_worker<F>(&self, future: F) -> F::Output
-+    where
-+        F: Future + Send,
-+        F::Output: Send,
-+    {
-+        let mut out = None;
-+        let join_result = {
-+            let done = AtomicBool::new(false);
-+            let waiter = std::thread::current();
-+            let mut task = std::pin::pin!(async {
-+                out = Some(future.await);
-+                done.store(true, Ordering::Release);
-+                waiter.unpark();
-+            });
-+
-+            // Many calls finish without waiting, which needs no task.
-+            let ready = {
-+                let _guard = self.rt.enter();
-+                task.as_mut()
-+                    .poll(&mut Context::from_waker(Waker::noop()))
-+                    .is_ready()
-+            };
-+            if ready {
-+                Ok(())
-+            } else {
-+                let task: Pin<&mut (dyn Future<Output = ()> + Send + '_)> = task;
-+
-+                // SAFETY: we wait until the task has finished before returning from here,
-+                // after which the runtime no longer accesses it. If for whatever reason we
-+                // unwind we abort.
-+                let abort = WithDrop::new((), |()| std::process::abort());
-+                let task: Pin<&'static mut (dyn Future<Output = ()> + Send)> =
-+                    unsafe { std::mem::transmute(task) };
-+                let mut handle = self.rt.spawn(task);
-+
-+                while !handle.is_finished() {
-+                    match rayon::yield_now() {
-+                        Some(rayon::Yield::Executed) => {},
-+                        // Sleep until the task is done, but wake up now and then to run new
-+                        // rayon jobs.
-+                        Some(rayon::Yield::Idle) if !done.load(Ordering::Acquire) => {
-+                            std::thread::park_timeout(Duration::from_millis(1))
-+                        },
-+                        Some(rayon::Yield::Idle) => std::thread::yield_now(),
-+                        None => unreachable!(),
-+                    }
-+                }
-+
-+                WithDrop::dismiss(abort);
-+                // Unconstrained, as the coop budget could make it return Pending even though
-+                // the task has finished.
-+                let Poll::Ready(join_result) =
-+                    std::pin::pin!(tokio::task::unconstrained(&mut handle))
-+                        .poll(&mut Context::from_waker(Waker::noop()))
-+                else {
-+                    unreachable!()
+@@ -103,6 +103,15 @@ fn watchdog(timeout: Duration) {
+                 "exiting the process, POLARS_TIMEOUT_MS exceeded by a call on thread 0x{python_thread_ident:0width$x}, aborting to let faulthandler dump the Python stacks",
+                 width = 2 * size_of::<std::ffi::c_ulong>()
+             );
++            // Writing a core dump can take minutes, we're only interested in the stack trace.
++            #[cfg(unix)]
++            unsafe {
++                let limit = libc::rlimit {
++                    rlim_cur: 0,
++                    rlim_max: 0,
 +                };
-+                join_result
++                libc::setrlimit(libc::RLIMIT_CORE, &limit);
 +            }
-+        };
-+
-+        match join_result {
-+            Ok(()) => out.unwrap(),
-+            Err(e) if e.is_panic() => std::panic::resume_unwind(e.into_panic()),
-+            Err(e) => panic!("{e}"),
-+        }
-+    }
-+
-     /// Blocks this thread to evaluate the given future.
-     ///
-     /// Panics if the current thread is an async runtime worker thread.
-```
-
-**File**: `crates/polars-plan/src/lib.rs` (modified, +1/-0)
-```diff
-@@ -1,3 +1,4 @@
-+#![recursion_limit = "256"]
- #![cfg_attr(docsrs, feature(doc_cfg))]
- #![cfg_attr(feature = "nightly", allow(clippy::needless_pass_by_ref_mut))] // remove once stable
- #![cfg_attr(feature = "nightly", allow(clippy::blocks_in_conditions))] // Remove once stable.
-```
-
-**File**: `crates/polars-plan/src/plans/conversion/dsl_to_ir/mod.rs` (modified, +4/-3)
-```diff
-@@ -142,9 +142,10 @@ async fn fetch_metadata(
- 
-     // A resolver's schema may call a plugin on a blocking thread, which can't be aborted: it is
-     // waited for when anything fails, so that it doesn't keep running after the query returned.
--    let mut futures = FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>::new();
-+    let mut futures =
-+        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>::new();
-     let mut resolver_futures =
--        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>::new();
-+        FuturesUnordered::<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>::new();
- 
-     for dsl in lp.into_iter() {
-         match dsl {
-@@ -211,7 +212,7 @@ async fn fetch_metadata(
- 
- /// Runs the futures until the first error.
- async fn run_all(
--    futures: &mut FuturesUnordered<Pin<Box<dyn Future<Output = PolarsResult<()>>>>>,
-+    futures: &mut FuturesUnordered<Pin<Box<dyn Future<Output = PolarsResult<()>> + Send>>>,
- ) -> PolarsResult<()> {
-     use futures::stream::StreamExt;
-     while let Some(result) = futures.next().await {
-```
-
-**File**: `crates/polars-plan/src/plans/optimizer/call_dsl_resolvers.rs` (modified, +4/-2)
-```diff
-@@ -33,7 +33,7 @@ pub(super) fn call_dsl_resolvers(
-     opt_flags: OptFlags,
-     hooks: ExecutionHooks,
- ) -> PolarsResult<()> {
--    let mut resolve_tasks: FuturesUnordered<Pin<Box<dyn Future<Output = _>>>> =
-+    let mut resolve_tasks: FuturesUnordered<Pin<Box<dyn Future<Output = _> + Send>>> =
-         FuturesUnordered::new();
-     // We can have same args pointing to same cache. This means the same resolver was referenced
-     // multiple times in the plan, but were not CSE'd, so we must split the caches.
-@@ -376,7 +376,9 @@ pub(super) fn call_dsl_resolvers(
- /// when another one failed. A resolver may call a plugin on a blocking thread, which can't be
- /// aborted: it should not keep running after the query has returned its error, but one that never
- /// returns must not hang the error.
--fn drain_resolve_tasks<T>(resolve_tasks: &mut FuturesUnordered<Pin<Box<dyn Future<Output = T>>>>) {
-+fn drain_resolve_tasks<T>(
-+    resolve_tasks: &mut FuturesUnordered<Pin<Box<dyn Future<Output = T> + Send>>>,
-+) {
-     if !resolve_tasks.is_empty()
-         && ASYNC.block_in_place_on(crate::utils::drain_bounded(resolve_tasks))
-         && verbose()
-```
-
-**File**: `crates/polars-plan/src/plans/optimizer/expand_datasets.rs` (modified, +5/-6)
-```diff
-@@ -7,7 +7,7 @@ use std::sync::Arc;
- use std::sync::Mutex;
- 
- use futures::StreamExt;
--use futures::future::LocalBoxFuture;
-+use futures::future::BoxFuture;
- use futures::stream::FuturesUnordered;
- use polars_core::config;
- use polars_core::error::{PolarsResult, polars_bail, polars_ensure};
-@@ -49,8 +49,7 @@ pub(super) fn expand_datasets(
-     prune_hive_filters: bool,
-     apply_scan_predicate_to_scan_ir: ApplyScanPredicateFn,
- ) -> PolarsResult<()> {
--    // Polled locally by block_in_place_on; the continuations do not need Send.
--    let mut expansion_tasks: FuturesUnordered<LocalBoxFuture<'static, (Node, PolarsResult<IR>)>> =
-+    let mut expansion_tasks: FuturesUnordered<BoxFuture<'static, (Node, PolarsResult<IR>)>> =
-         FuturesUnordered::new();
-     let mut hive_filter_nodes = Vec::new();
- 
-@@ -282,11 +281,11 @@ fn expand_concurrently(
-     scans: Vec<(Node, Option<Arc<[PlSmallStr]>>)>,
-     ir_arena: &mut Arena<IR>,
-     expr_arena: &Arena<AExpr>,
--    mut on_expanded: impl FnMut(&mut Arena<IR>, Node, PolarsResult<IR>) -> PolarsResult<()>,
-+    mut on_expanded: impl FnMut(&mut Arena<IR>, Node, PolarsResult<IR>) -> PolarsResult<()> + Send,
- ) -> PolarsResult<()> {
-     let py_scan_resolve_threadpool =
-         Arc::new(PyScanResolveThreadPool::new_scan_resolve_thread_pool());
--    let mut expansion_tasks: FuturesUnordered<LocalBoxFuture<'static, (Node, PolarsResult<IR>)>> =
-+    let mut expansion_tasks: FuturesUnordered<BoxFuture<'static, (Node, PolarsResult<IR>)>> =
-         FuturesUnordered::new();
- 
-     for (node, columns) in scans {
-@@ -490,7 +489,7 @@ fn spawn_expansion(
-     ir: IR,
-     args: DatasetScanArgs,
-     py_scan_resolve_threadpool: Arc<PyScanResolveThreadPool>,
--) -> LocalBoxFuture<'static, (Node, PolarsResult<IR>)> {
-+) -> BoxFuture<'static, (Node, PolarsResult<IR>)> {
-     assert!(matches!(ir, IR::Scan { .. }));
- 
-     let handle = AbortOnDropHandle(ASYNC.spawn_blocking(move || {
+             // Unlike std::process::abort, this raises SIGABRT on Windows too,
+             // which triggers faulthandler.
+             unsafe { libc::abort() }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31642** (closed): feat: add lsuffix and rsuffix support to join (@ChickenisLegit)
-- **PR #31641** (2026-12-15): feat: Cherry pick PR#31547 onto 2026-12-01 nanook backport branch (@lun3x)
-- **PR #31631** (2026-12-15): fix: Raise if the current snapshot of an Iceberg table is missing (@kdn36)
-- **PR #31620** (2026-12-15): feat: Read Iceberg deletion vectors natively (@kdn36)
-- **PR #31617** (2026-12-14): perf: Fill the tail of the merge indicator with one `resize` (@dsprenkels)
-- **PR #31616** (2026-12-14): refactor: Replace `contains_dtype_recursive` with `satisfies_recursive` (@dsprenkels)
+- **PR #31690** (2026-12-17): refactor(rust): Remove WithDrop in favor of stabilized DropGuard (@orlp)
+- **PR #31689** (2026-12-17): fix: Make `approx_n_unique` independent of categorical codes (@dancsi)
+- **PR #31688** (2026-12-17): fix: Don't coredump on POLARS_TIMEOUT_MS (@orlp)
+- **PR #31686** (2026-12-17): chore: Bump Rust nightly version (@orlp)
+- **PR #31683** (closed): fix: Raise on non-Boolean predicate in `remove` (@ItsEarlyButYouFoundBillionaire)
+- **PR #31680** (closed): fix(python): Preserve temporal dtype metadata on non-strict overflow (@nameexhaustion)
 
 ---
 
@@ -2674,58 +2353,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and 
+## X. Keep row groups whose statistics overflow an order-keeping predicate expression
 
 **RULE**:
-When implementing operations in `crates/polars-core/src/chunked_array/temporal/duration.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-io/src/predicates.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `71a13c0d`: Make `pl.duration` overflow-safe, constant-fold it exactly as it evaluates, and speed it up. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fee81040`: Keep row groups whose statistics overflow an order-keeping predicate expression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-core/src/chunked_array/temporal/duration.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-io/src/predicates.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use std::cmp::Ordering;
-
-use polars_arrow::array::{PrimitiveArray, Splitable};
-use polars_arrow::bitmap::Bitmap;
-use polars_arrow::compute::utils::combine_validities_and;
-use polars_arrow::temporal_conversions::{NANOSECONDS, NANOSECONDS_IN_DAY};
-use polars_compute::min_max::MinMaxKernel;
-use polars_utils::broadcast::broadcast_len;
-use crate::chunked_array::ops::arity::{broadcast_binary_elementwise, unary_elementwise};
-
-/// Nanoseconds in each (weeks, days, hours, minutes, seconds, milliseconds,
-/// microseconds, nanoseconds) component of [`impl_duration`].
-const COMPONENT_NS: [i64; 8] = [
-    7 * NANOSECONDS_IN_DAY,
-    NANOSECONDS_IN_DAY,
-    3_600 * NANOSECONDS,
-    60 * NANOSECONDS,
-    NANOSECONDS,
-    TimeUnit::Milliseconds.nanoseconds(),
-    TimeUnit::Microseconds.nanoseconds(),
-    1,
-];
-
-/// The duration in `time_unit` of the (weeks, days, hours, minutes, seconds, milliseconds,
-/// microseconds, nanoseconds) inputs: the exact integer sum plus the float sum (summed in float
-/// precision), truncated once; null where the total does not fit. Integer inputs must fit Int64
-/// (the type coercion and the literal fold both cast them to it).
-pub fn impl_duration(s: &[Column], time_
+        let out_value = out.get(0).ok()?.into_static();
+        // `expr` gives null for a non-null value only where it overflows.
+        if out_value.is_null() && !value.is_null() {
+            return None;
+        }
+        Some(Scalar::new(out.dtype().clone(), out_value))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        let value = out.get(0).ok()?.into_static();
+        Some(Scalar::new(out.dtype().clone(), value))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `71a13c0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fee81040` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

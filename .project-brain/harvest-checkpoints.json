@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T16:16:25.912Z",
+  "last_updated": "2026-12-17T16:31:56.436Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
-      "verified_at": "2026-12-16T08:34:17.419Z",
+      "content_hash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
+      "verified_at": "2026-12-17T16:31:56.435Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T08:34:17.419Z"
+      "last_updated": "2026-12-17T16:31:56.435Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",
@@ -11106,14 +11106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tw93-mole",
-      "content_hash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
-      "verified_at": "2026-12-14T07:20:38.825Z",
+      "content_hash": "e73fbae722cb44bd59e681a2a446205afb219d9d692efbb4feba8be442b7b65a",
+      "verified_at": "2026-12-17T16:31:50.901Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T07:20:38.825Z"
+      "last_updated": "2026-12-17T16:31:50.901Z"
     },
     "siderolabs/talos": {
       "repository": "siderolabs/talos",
@@ -11661,14 +11661,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pola-rs-polars",
-      "content_hash": "ae05d2a96fe974c87fb22c3693de032069db2ec17d6ad904ed41f5bb7d61c2d9",
-      "verified_at": "2026-12-16T01:26:34.247Z",
+      "content_hash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
+      "verified_at": "2026-12-17T16:31:45.731Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T01:26:34.247Z"
+      "last_updated": "2026-12-17T16:31:45.731Z"
     },
     "mrkai77/Loop": {
       "repository": "mrkai77/Loop",
@@ -19596,14 +19596,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clairic",
-      "content_hash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
-      "verified_at": "2026-12-09T09:09:11.948Z",
+      "content_hash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
+      "verified_at": "2026-12-17T16:31:41.625Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T09:09:11.948Z"
+      "last_updated": "2026-12-17T16:31:41.625Z"
     },
     "Kianuni/Erosion-CN": {
       "repository": "Kianuni/Erosion-CN",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "248453f89ba9d8054c234e05e22f7a491a84e2f11e34129e2ebfcc0a60b4f76e",
-      "verified_at": "2026-12-17T00:53:34.760Z",
+      "content_hash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
+      "verified_at": "2026-12-17T16:31:53.530Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:53:34.760Z"
+      "last_updated": "2026-12-17T16:31:53.530Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

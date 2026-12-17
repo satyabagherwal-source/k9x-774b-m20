@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T07:20:45.553Z",
+  "timestamp": "2026-12-17T16:32:44.665Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tw93-mole-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tw93-mole-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T07:20:45.553Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T16:32:44.665Z`  
 > **Learning ID**: `LEARN-EVO-tw93-mole-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
-> **Source Version**: `1b414c50`  
+> **Source Version**: `c6ce40ae`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T07:20:37.194Z  
+> **Timestamp**: 2026-12-17T16:31:48.727Z  
 > **Learning ID**: `learn-github-tw93-mole`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-mole-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Mole](https://github.com/tw93/Mole))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T07:20:37.187Z  
+> **Harvest Timestamp**: 2026-12-17T16:31:48.719Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🐹 Open-source Mac and PC cleaner. Keep your machine clean, light, and running like new. Fast CLI, plus native Mac and Windows apps.
 - **Primary Language / Ecosystem**: Shell
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 78092 stars
+- **Stars / Engagement**: 78355 stars
 
 ---
 
@@ -629,6 +629,11 @@ const (
 	subdirCacheMinSize      = 10 << 20
 	analyzerCacheMaxEntries = 5000
 	analyzerCacheMaxBytes   = 50 << 20
+	// Bound per-session in-memory directory snapshots in model.cache so long
+	// browsing sessions on low-memory machines do not retain unbounded entries.
+	// The current path and history ancestors stay pinned; evicted paths fall
+	// back to the on-disk analyzer cache or a fresh scan.
+	maxInMemoryCacheEntries = 64
 	cacheDirReadBatch       = 512
 	legacySweepWorkers      = 4
 	staleTempFileTTL        = time.Hour
@@ -2088,11 +2093,14 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2417** (2026-12-13): **mo clean causes Gmail sessions to be logged out in Brave Browser**
-  *Symptoms*: ## Before submitting  - [ ] I updated and reproduced the problem, or this report explains why I cannot update.  ## Describe the bug  After running `mo clean` on macOS, I am logged out of my Gmail accounts in Brave Browser.  It appears that the cleaning process may be removing cookies or other session-related data required to maintain Google authentication.  This behavior is unexpected because routine cache cleaning should not invalidate active browser login sessions.  ## Steps to reproduce  1. Open Brave Browser. 2. Sign in to one or more Gmail accounts. 3. Verify that the Gmail sessions are active. 4. Run `mo clean` in Terminal. 5. Open Brave Browser and navigate to Gmail. 6. Observe that the Gmail accounts have been logged out and require authentication again.  ## Expected behavior  Mole should clean unnecessary browser cache and temporary files without removing authentication cookies or invalidating active login sessions.  Browser authentication data should be preserved by default unless the user explicitly chooses to remove it.  ## Debug logs  Pending collection.  ## Environment  - Operating system: macOS - Architecture: Apple Silicon (M4) - Browser: Brave Browser - Mole version: Pending verification  ## Additional context  The issue affects multiple Gmail accounts. Interestingly, my YouTube session remains active while my Gmail sessions are invalidated.  I have not yet identified which specific files or browser data are responsible for this behavior.  Could you investiga
+- **Issue #2543** (2026-12-17): **[BUG] With Raycast script commands it opens two window of terminal instead of one**
+  *Symptoms*: Description is overhead; sorry it takes too much time for such a simple bug.  Raycast Version 1.104.39  Mole version 1.77.0 macOS: 15.8.3 Architecture: arm64 Kernel: 24.6.0 SIP: Enabled Disk Free: 142.71GB Install: Homebrew Shell: /bin/zsh  
+  **Post-Mortem & Fix Analysis**:
+  > @uigywnkiub If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down.  I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast.  If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell. 
+  > <!-- Failed to upload "Screen Recording 2026-12-17 at 13.11.51.mov" -->  > [@uigywnkiub](https://github.com/uigywnkiub) If you're using Apple's Terminal.app, does the extra window show just a shell prompt, and only when Terminal wasn't already running? Running **Mole Status** again from Raycast with Terminal still open would help narrow this down. >  > I generated all five launchers and captured the AppleScript with a stub. Each made one `osascript` call. The [Terminal branch](https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh#L131-L138) calls `activate` before `do script targetCommand`. On a cold start that could open a default shell first, then a separate window for Mole. I haven't verified the window count in Raycast. >  > If that matches, I'd try moving `activate` immediately after `do script targetCommand` in that branch. That keeps Mole in its own window without sending input to an existing shell.  Yes, it's the default Mac
 
-- **Issue #2408** (2026-12-13): **[Mac App Bug] 占用分析里查不到 Mole 本体；空闲内存占用 300-500MB 过高**
-  *Symptoms*: ### Mole Mac app version  1.25.0 (432)  ### macOS version  27.2.1  ### Mac model  Mac14,10 (Apple M2 Pro)  ### Affected area  Analyze  ### What happened?  两个问题，均已在本机复现（macOS 27.2.1, Mac14,10 / Apple M2 Pro）：  ## 1. 占用分析查不到 Mole 自己 在 Mole 的「查询每个系统占用」列表里，看不到 Mole 本体这个进程，但在 macOS 自带的活动监视器里可以正常看到（见截图，Mole 进程实际占用 300MB+）。怀疑进程枚举时把自身过滤掉了，或者统计口径有问题，请检查一下这块的实现。  ## 2. 空闲内存占用过高（300-500MB） Mole 对我来说是一个极轻量化的清理工具。就算只是打开软件、界面停着不做任何清理操作，内存也稳定占用 300MB 以上，有时会飙到 400-500MB。因为这个面板好看，我几乎常驻运行，结果一个常驻清理工具吃掉 400MB 左右，非常离谱。  想确认一下技术栈：是不是用了 Electron、里面塞了 Chrome？一个简单的清理软件不应该有这个体量。建议： - 加入内存自清理 / 缓存回收机制，空闲时把内存压到几十 MB 级别； - 或提供设置项，让用户可以关掉不需要的自动运行模块，而不是所有东西都自己跑。  ### Steps to reproduce  1. 打开 Mole 1.25.0 (432)，不做任何清理操作，仅保持主界面打开 2. 打开 Mole 的占用分析 / 进程列表，查找列表中是否有 Mole 自身进程 —— 结果没有 3. 同时打开 macOS 活动监视器对比，可以看到 Mole 进程存在，内存占用约 300MB+ 4. 让 Mole 保持空闲运行一段时间，观察活动监视器中内存从 300MB 逐渐涨到 400-500MB  ### Expected behavior  1. 占用分析列表应如实列出包括 Mole 自身在内的所有进程，和活动监视器一致； 2. 空闲状态下内存占用应显著降低（几十 MB 级别），或提供设置项关闭后台自动运行模块 / 增加内存自清理。  ### Screenshots or safe logs  <img width="589" height="319" alt="clipboard-2026-12-13T05-59-27-303Z-9886d3bc" src="https://github.com/user-attachments/assets/f72c7b33-022c-4207-9adc-6af061f45ba8" />  ### Before submitting  - [x] I updated to the latest stable Mole Mac app, reopened it, and reproduced this problem (or this report explains why I cannot update). - [x] I did not include license keys, order numbers, or private data.
+- **Issue #2504** (2026-12-16): **mo clean removes files in com.apple.mediaanalysisd's tmp folder, which breaks the macOS Visual Intelligence shortcut until the next OS update**
+  *Symptoms*: **Describe the bug**  After a real `mo clean` run, the macOS Visual Intelligence / Siri screen shortcut (`Shift–Command–6`) fails with "Siri Unavailable — Unable to connect to Siri." It stays broken through restarts and only recovers after a macOS update. Running `mo clean` again breaks it again.  The system log during the failure shows `screencapture` stopping before Siri is ever contacted:  ``` checkRichAnalysisAvailability(.macScreenCapture): unavailable — reasons=[VisualIntelligenceServices.SaliencySession.UnavailabilityReason.unknown("CoreRecognition: OCR models not yet compiled")] ```  `visualintelligenced` reports `ocrReady=false — OCR recognizers not yet compiled` on every attempt. It does this even though the OCR models load from cache without errors and the log says "OCR preheat complete." Some state the readiness check depends on appears to be lost and never rebuilt.  **Timeline (from `~/Library/Logs/mole/operations.log`)**  - **2026-11-24 11:28:** real `mo clean` run (run=20261124112824-3251-701-8714). - **2026-12-05:** shortcut found broken. Restarting the Mac and turning Siri off and on did not fix it. The Dec 5 Mole run was only `--dry-run`. - **2026-12-15 morning:** after updating to macOS 27.3 (26C62), the shortcut works again. - **2026-12-15 23:14:** real `mo clean` run (run=20261215231448-50716-21531-828, 676 items). The shortcut is broken again immediately afterward.  **Apple-owned items removed in both breaking runs**  ``` ~/Library/Containers/com.apple.m
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2109,556 +2117,417 @@ func jsonFileEntriesFromFileEntries(files []fileEntry) []jsonFileEntry {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `af03228c` (2026-12-14)
-**Commit Message**: docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards implemented
+### Incident Patch 1: `13b09a83` (2026-12-17)
+**Commit Message**: fix(uninstall): skip unreadable APFS Backup-role volumes in sibling scan (#2527)
 
-Update tw93/Mole SYNC.md to record Linux PR #2418 (08b0dd74, lock order alignment) and Windows PR #2419 (59b609d8, CLI-SYNC-40, I-37/I-38 616189a1 for selection clearing, visible-target confirmation, failed-scan cleanup, and resize scroll clamping), keeping d84167c0 notice rendering pending on Windows.
+A mounted Time Machine APFS destination carries role (Backup) and blocks directory listing without Full Disk Access, which caused the same-bundle sibling scan to fail closed and keep all shared leftovers on every mo uninstall.
 
-Verified with ./scripts/check.sh --no-format.
+Lazily query /usr/sbin/diskutil apfs list once per scan only when an unreadable mounted volume is encountered, and skip the volume only on an exact Mount Point match under an APFS (Backup) volume block. Non-Backup volumes, Snapshot Mount Points, symlinks, and failed or interrupted diskutil probes stay fail-closed (or propagate signals).
 
-**File**: `SYNC.md` (modified, +3/-3)
+**File**: `.claude/rules/uninstall.md` (modified, +1/-1)
 ```diff
-@@ -294,7 +294,7 @@ Source: `git log V1.76.0..f7588c89` on `main`, read against `origin/linux` at `6
- | Rows logged after a run's end marker count in that run (`7f2e0a83`, I-182) and an aborted or signaled `mo clean` writes its end marker (`5ff46085`) | Not applicable (Mole CLI (Linux): `lib/core/log.sh` writes no session markers and `bin/history.sh` groups rows by command and run id only; Mole CLI (Windows): `Write-MoleOperation` writes only a start marker and `Read-MoleHistory` groups by command and run id, so a late row joins its run either way) | `mo history adds rows logged after a run's end marker to that run` in `tests/history.bats`, `clean writes session end marker on early abort and signal without duplicating normal exit` in `tests/clean_summary_cancel.bats`. No next check. |
- | `mo analyze` sizes a loose file in the 90-day Old Downloads row by allocated blocks, so a sparse file no longer counts at its logical length (`7cf82968`) | Implemented in Mole CLI (Linux) source (`e1a0f9fc`, released in V0.10.0-linux); Implemented already (Mole CLI (Windows): `measureOldDownloads` in `cmd/analyze/overview.go` counts loose files through `limiter.countFile`, which returns `diskSize`) | `TestMeasureOldDownloadsCountsAllocatedBytesOfSparseFiles`; Linux `TestOldDownloadsOverviewCountsAllocatedBytesOfSparseFiles`. No next check. |
- | `mo analyze --json` `total_files` counts the files inside folded directories (`8394de6c`) | Implemented in Mole CLI (Linux) source (`fd0c19e2`, released in V0.10.0-linux: `du` keeps the allocated bytes and the same folded subtree counts the eligible names; extended in `34f0b3e3`, PR `#2411`, falling back to a stat walk and `foldedChildDirs` estimates when folded `du` fails or returns zero); Implemented in Mole CLI (Windows) source (`41a0376c`, PR `#2416`, `I-36` `5633e124`: `walkDirSizeWithDedup` returns the subtree file count via `scanFoldedDir` for `scanResult.TotalFiles`) | `TestPerformScanForJSONCountsFilesInsideFoldedDirectories` on `main` and `windows` (`5/5` PR CI + `Check` `49163520537` green); Linux `TestFoldedDirectoryFileCountKeepsDUSize` and fallback test `cmd/analyze/folded_fallback_test.go` (`3/3` PR CI green). No next check. |
--| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux `TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing` and `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port all three to Windows. |
-+| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Partially implemented in Mole CLI (Windows) source (`59b609d8`, PR `#2419`, `CLI-SYNC-40`, `I-37`/`I-38` `616189a1` covers `7bb20848` selection clearing + visible-row confirmation and `55aa7776` failed-scan listing clearing); Pending on Windows: wrapped partial Recycle Bin results and log warnings in directory views (`d84167c0`) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget`, `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux PR #2365 (`TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`); Windows PR #2419 (`TestBackDropsChildSelectionBeforeDelete`, `TestTopFilesRoundTripClearsBothSelections`, `TestDeleteRequiresCurrentRows`, `TestConfirmRequiresSameVisibleSelection`, `TestFailedScanDropsPreviousListing`, 5/5 PR CI). Next check: evaluate `d84167c0` wrapped Recycle Bin failure/audit notice rendering for Windows. |
- | A full browse of Hom
+@@ -55,7 +55,7 @@ Uninstall changes at minimum: run `MOLE_TEST_NO_AUTH=1 bats tests/uninstall.bats
+ - UUID containers require an exact `MCMMetadataIdentifier`, rechecked after sizing and by the final individual Trash/permanent sink; never send them through the generic Trash batch. NativeMessaging manifests require a regular bounded JSON file whose path points inside the selected app, with physical containment checked while it exists. Reuse the identity/hash/app-absence sink contract after the bundle moves; do not claim hosts installed elsewhere. Locks are the UUID and native-manifest tests in `tests/uninstall_safety.bats` and `tests/uninstall_remove_file_list.bats`.
+ - **Sibling guard.** Any new uninstall teardown path (launch services, login items, cask zap, helper bootout) must route through the shared-bundle-id sibling guard, covering `/Volumes` copies, inverse-name, and shared-identity variants, with a Bats regression per variant.
+   - A symlink used as an application scan root is unknown, not proof of absence: default `find` does not traverse it. Keep shared leftovers in preview and execution, without expanding traversal with `find -L`; `tests/uninstall.bats` covers physical positive/negative controls and the final recheck.
+-  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, and a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive); a mounted disk with that name, unverified metadata, an unknown mount table, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope.
++  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive), and an unreadable mounted APFS volume whose `/usr/sbin/diskutil apfs list` role is `(Backup)` with an exact `Mount Point:` match (loaded lazily once per scan only when an unreadable mounted volume is encountered, #2527); a mounted disk with that name, a `Snapshot Mount Point`, a non-Backup role, unverified metadata, an unknown mount table or failed `diskutil` probe, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope. Locked by `APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)` and `same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)` in `tests/uninstall.bats`.
+   - find fails on an unresolvable entry before `-prune` is evaluated, so each remaining volume is scanned one level down as its own start point, which keeps the original depth-two candidates. The preview and final recheck share this policy.
+ - **Family ownership.** Uninstall ownership includes independent dot-continuation bundle IDs and channel-stripped same-name products, not only identical IDs. Keep the whole leftover family when a survivor exists or the inventory is incomplete; embedded helpers still belong to their host.
+   - Name-family filtering may retain every discovered row, including when another app-name directory lacks metadata. An empty result succeeds without expanding an empty array under Bash 3.2 nounset. Locked by `find_app_files accepts an empty family-filtered result under Bash 3.2 nounset`.
+```
+
+**File**: `lib/uninstall/batch.sh` (modified, +75/-0)
+```diff
+@@ -1528,6 +1528,62 @@ _uninstall_volume_is_unmounted_unreadable_folder() {
+     [[ "$entry_device" =~ ^[0-9]+$ && "$entry_device" == "$root_device" ]]
+ }
+ 
++# Read APFS volume roles once when an unreadable mounted volume is seen.
++# Uses /usr/sbin/diskutil directly so DiskArbitration metadata stays readable
++# without Full Disk Access; errors leave the output empty (fail-closed) while
++# preserving signal exit codes.
++_uninstall_apfs_volume_list() {
++    local deadline_seconds="$1"
++    local probe_timeout="" probe_rc=0
++    probe_timeout=$(_mole_timeout_with_deadline "$MOLE_TIMEOUT_MEDIUM_PROBE_SEC" "$deadline_seconds") || return $?
++    local output=""
++    output=$(run_with_timeout "$probe_timeout" /usr/sbin/diskutil apfs list < /dev/null 2> /dev/null) || probe_rc=$?
++    [[ $probe_rc -ge 128 ]] && return "$probe_rc"
++    [[ $probe_rc -eq 0 ]] || return 1
++    printf '%s\n' "$output"
++}
++
++# An unreadable mounted APFS volume with role Backup is a Time Machine
++# destination (#2527): TCC blocks directory listings without Full Disk Access,
++# and Backup-role volumes hold snapshots rather than live installed apps.
++# Only an exact Mount Point match under a (Backup) volume block is skipped;
++# any other role, Snapshot Mount Point, or unknown output stays in scope.
++_uninstall_volume_is_apfs_backup() {
++    local entry="$1"
++    local apfs_list="$2"
++    [[ -n "$entry" && -n "$apfs_list" ]] || return 1
++    [[ -d "$entry" && ! -L "$entry" ]] || return 1
++    [[ ! -r "$entry" || ! -x "$entry" ]] || return 1
++    local target="$entry"
++    while [[ "$target" != "/" && "$target" == */ ]]; do
++        target="${target%/}"
++    done
++    MOLE_APFS_TARGET_MP="$target" /usr/bin/awk '
++        BEGIN { target = ENVIRON["MOLE_APFS_TARGET_MP"] }
++        /APFS Volume Disk \(Role\):/ {
++            is_backup = ($0 ~ /\(Backup\)[[:space:]]*$/)
++            next
++        }
++        /^\+-- Container / {
++            is_backup = 0
++            next
++        }
++        /Snapshot Mount Point:/ {
++            next
++        }
++        /Mount Point:[[:space:]]+/ {
++            mp = $0
++            sub(/^.*Mount Point:[[:space:]]+/, "", mp)
++            sub(/[[:space:]]+$/, "", mp)
++            if (is_backup && mp == target) {
++                found = 1
++                exit 0
++            }
++        }
++        END { exit (found ? 0 : 1) }
++    ' <<< "$apfs_list"
++}
++
+ # Return 0 for one or more other live installs, 1 only for a complete
+ # proof of absence, 2 for incomplete/unknown state, and preserve signals.
+ # A deadline timeout degrades to MOLE_UNINSTALL_SCAN_PARTIAL: out of budget
+@@ -1630,6 +1686,8 @@ uninstall_live_bundle_has_other_install() {
+         # entries ever being visited.
+         local -a volume_starts=()
+         local volume_entry restore_glob_options="" share_rc=0
++        local apfs_list_loaded=false
++        local apfs_list=""
+         if [[ ! -r "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT" || ! -x "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT" ]]; then
+             # An empty glob here would read as "no volumes" and prove absence.
+             debug_log "Sibling volumes root cannot be listed: $(mole_terminal_safe_text "$_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT")"
+@@ -1663,6 +1721,23 @@ uninstall_live_bundle_has_other_install() {
+                     rm -f -- "$volume_roots_file" "$scan_file" "$pkg_paths_file" 2> /dev/null || true # SAFE: exact tracked temp files created above
+                     return "$share_rc"
+                 fi
++                if [[ -d "$volume_entry" && ! -L "$volume_entry" && (! -r "$volume_entry" || ! -x "$volume_entry") ]]; then
++                    if [[ "$apfs_list_loaded" == false ]]; then
++                        apfs_list_loaded=true
++                        local apfs_rc=0
++                        apfs_list=$(_uninstall_apfs_volume_list "$deadline_seconds") || apfs_rc=$?
++                        if [[ $apfs_rc -ge 128 ]]; then
++                            eval "$restore_glob_options"
++                            rm -f -- "$volume_roots_file" "$scan_file" "$pkg_paths_file" 2> /dev/null || true # SAFE: exact tracked temp files created above
++                            return "$apfs_rc"
++                        fi
++                        [[ $apfs_rc -eq 0 ]] || apfs_list=""
++                    fi
++                    if _uninstall_volume_is_apfs_backup "$volume_entry" "$apfs_list"; then
++                        debug_log "Skipping unreadable APFS Backup volume: $(mole_terminal_safe_text "$volume_entry")"
++                        continue
++                    fi
++                fi
+                 volume_starts+=("$volume_entry")
+             done
+             eval "$restore_glob_options"
+```
+
+**File**: `tests/uninstall.bats` (modified, +116/-0)
+```diff
+@@ -1743,6 +1743,122 @@ EOF
+     assert_time_machine_volume_scan interrupted 130
+ }
+ 
++@test "APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -euo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/uninstall/batch.sh"
++tm="$HOME/vols-2527/Time Machine [USB]"
++tm_prefix="$HOME/vols-2527/Time Machine [USB]-2"
++tm_readable="$HOME/vols-2527/Time Machine Readable"
++data_vol="$HOME/vols-2527/External Data"
++snap_vol="$HOME/vols-2527/Snap Target"
++tm_link="$HOME/vols-2527/Time Machine Link"
++mkdir -p "$tm" "$tm_prefix" "$tm_readable" "$data_vol" "$snap_vol"
++ln -s "$tm" "$tm_link"
++chmod 000 "$tm" "$tm_prefix" "$data_vol" "$snap_vol"
++cleanup() { chmod 755 "$tm" "$tm_prefix" "$data_vol" "$snap_vol" 2>/dev/null || true; }
++trap cleanup EXIT
++
++apfs_list="+-- Container disk5
++|   +-> Volume disk5s1
++|   |   APFS Volume Disk (Role):   disk5s1 (Backup)
++|   |   Name:                      Time Machine [USB] (Case-sensitive)
++|   |   Mount Point:               $tm
++|   |
++|   +-> Volume disk5s2
++|   |   APFS Volume Disk (Role):   disk5s2 (Backup)
++|   |   Name:                      Time Machine Readable (Case-sensitive)
++|   |   Mount Point:               $tm_readable
++|   |
++|   +-> Volume disk5s3
++|   |   APFS Volume Disk (Role):   disk5s3 (Backup)
++|   |   Name:                      SnapOnly (Case-sensitive)
++|   |   Mount Point:               Not Mounted
++|   |   Snapshot Mount Point:      $snap_vol
++|   |
++|   +-> Volume disk5s4
++|   |   APFS Volume Disk (Role):   disk5s4 (Data)
++|   |   Name:                      External Data (Case-insensitive)
++|   |   Mount Point:               $data_vol"
++
++_uninstall_volume_is_apfs_backup "$tm" "$apfs_list" || { echo "MISSED_BACKUP"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$tm_prefix" "$apfs_list" || { echo "PREFIX_MATCHED"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$tm_readable" "$apfs_list" || { echo "READABLE_SKIPPED"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$data_vol" "$apfs_list" || { echo "DATA_VOL_SKIPPED"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$snap_vol" "$apfs_list" || { echo "SNAP_MP_SKIPPED"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$tm_link" "$apfs_list" || { echo "SYMLINK_SKIPPED"; exit 1; }
++! _uninstall_volume_is_apfs_backup "$tm" "" || { echo "EMPTY_LIST_SKIPPED"; exit 1; }
++echo OK
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [ "$output" = OK ]
++}
++
++@test "same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)" {
++    run env HOME="$HOME" PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc << 'EOF'
++set -uo pipefail
++source "$PROJECT_ROOT/lib/core/common.sh"
++source "$PROJECT_ROOT/lib/uninstall/batch.sh"
++
++vols="$HOME/vols-2527-e2e"
++apps="$HOME/apps-2527-e2e"
++selected="$apps/Target.app"
++tm="$vols/TimeMachine"
++other="$vols/LockedDisk"
++rm -rf "$vols" "$apps"
++mkdir -p "$selected/Contents" "$tm" "$other"
++cat > "$selected/Contents/Info.plist" << 'PLIST'
++<?xml version="1.0" encoding="UTF-8"?>
++<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++<plist version="1.0"><dict>
++<key>CFBundleIdentifier</key><string>com.example.tm2527</string>
++<key>CFBundleName</key><string>Target</string>
++</dict></plist>
++PLIST
++chmod 000 "$tm" "$other"
++cleanup() { chmod 755 "$tm" "$other" 2>/dev/null || true; }
++trap cleanup EXIT
++
++_MOLE_UNINSTALL_LIVE_APP_ROOTS=("$apps")
++_MOLE_UNINSTALL_LIVE_VOLUMES_ROOT="$vols"
++# Stub pkgutil receipts and unmounted-folder check so both unreadable dirs
++# behave like mounted volumes (different device from /Volumes).
++_uninstall_materialize_complete_pkg_apps() { : > "$1"; return 0; }
++_uninstall_volume_is_unmounted_unreadable_folder() { return 1; }
++
++# Case 1: only TimeMachine (Backup role) is present -> scan completes with absence (rc=1).
++rmdir "$other" 2>/dev/null || { chmod 755 "$other"; rm -rf "$other"; }
++_uninstall_apfs_volume_list() {
++    cat << APFS
+++-- Container disk5
++|   +-> Volume disk5s3
++|   |   APFS Volume Disk (Role):   disk5s3 (Backup)
++|   |   Mount Point:               $tm
++APFS
++}
++rc=0
++uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
++echo "BACKUP_ONLY_RC=$rc"
++
++# Case 2: diskutil probe fails -> fail closed (partial rc=3).
++_uninstall_apfs_volume_list() { return 1; }
++rc=0
++uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
++echo "FAIL_CLOSED_RC=$rc UNREADABLE=$_MOLE_UNINSTALL_SCAN_UNREADABLE"
++
++# Case 3: signal during APFS probe cancels sibling discovery (rc=130).
++_uninstall_apfs_volume_list() { return 130; }
++rc=0
++uninstall_live_bundle_has_other_install "com.example.tm2527" "$selected" || rc=$?
++echo "SIGNAL_RC=$rc"
++EOF
++    [ "$status" -eq 0 ] || { echo "$output"; return 1; }
++    [[ "$output" == *"BACKUP_ONLY_RC=1"*
 ```
 
 ---
 
-### Incident Patch 2: `e458cb0b` (2026-12-12)
-**Commit Message**: fix(analyze): preserve overview snapshots across processes (#2398)
+### Incident Patch 2: `19062997` (2026-12-17)
+**Commit Message**: fix(cli): identify Homebrew opt aliases in version output (#2545)
 
-Guard overview snapshot read/modify/write transactions with a separate lock file in cmd/analyze/cache.go and reuse cached snapshots while the underlying file identity stays unchanged, adding TestOverviewSnapshotAcrossProcesses and SYNC/incident coverage. Verified with go test -race, ./scripts/check.sh --no-format, and 12/12 PR CI.
-
-**File**: `SYNC.md` (modified, +6/-0)
-```diff
-@@ -311,3 +311,9 @@ Source: `git log f7588c89..afafcd2b` on `main`, read against `origin/linux` at `
- | Old Downloads counts two visible names for one aged hardlinked file once ([I-213](docs/incidents.md#incidents), `232163fe`) | Implemented in Mole CLI (Linux) source (`db42a495`, released in V0.10.0-linux); Pending (Mole CLI (Windows): `measureOldDownloads` counts through `limiter.countFile`, which skips a repeated NTFS file ID, so it likely holds already) | `TestOldDownloadsCountsHardlinksOnce` on `main` and `linux`. Next check: a hardlinked pair in Downloads on NTFS before marking Implemented. |
- | `deletions.log` rotates at 5 MB like `operations.log`, `mo history` reads `deletions.log.old`, audit logs stay `0600`, and a symlinked audit log is refused (`3adae42c`, PR `#2305`) | Pending (Mole CLI (Linux): no `deletions.log`, and `lib/core/log.sh` appends to `operations.log` without a mode or symlink check); Pending (Mole CLI (Windows): no `deletions.log`; `Write-MoleOperation` in `lib/core/log.ps1` writes without a reparse-point check) | `rotate_log_once rotates deletions.log over 5MB without eagerly creating it`, `audit log writers refuse symlinked deletions.log and operations.log`, `mo history keeps deletions the log rotation moved to deletions.log.old`. Next check: on each sibling, whether its operations log can be a symlink planted by another account; the rotation half is Not applicable where no deletions log exists. |
- | `mo analyze` Back to a directory whose mtime alone moved keeps its rows and selection while it rescans, and a file path is named as not a directory (`30d10f8e`) | Implemented in Mole CLI (Linux) source (`c4983c6a`, released in V0.10.0-linux); Not applicable (Mole CLI (Windows): its in-session history is keyed by path with no directory version, so Back never drops rows) | `TestGoBackKeepsRowsWhenOnlySameDirectoryMtimeChanged` and `TestReadDirectoryVersionNamesAFileAsNotADirectory` on `main` and `linux`. |
-+
-+## 2026-12-12 Analyze overview snapshot publication
-+
-+| Contract | Destinations | Evidence and next check |
-+| --- | --- | --- |
-+| Independent Analyze processes update and invalidate overview measurements without republishing an older copy of the shared snapshot | Implemented in Mole CLI (macOS) source in `cmd/analyze/cache.go`. Pending in Mole CLI (Linux): `cmd/analyze/cache.go` still memoizes and rewrites the whole `overview_sizes.json` per process. Mole CLI (Windows) has no equivalent shared overview JSON store. | `TestOverviewSnapshotAcrossProcesses` warms two readers, then checks interleaved updates and invalidation from a third process and the existing readers. Next check for Linux: run the same process-level regression against its own cache implementation. |
-```
-
-**File**: `cmd/analyze/analyze_test.go` (modified, +26/-11)
-```diff
-@@ -31,7 +31,7 @@ const liveScanCancellationBudget = 250 * time.Millisecond
- func resetOverviewSnapshotForTest() {
- 	overviewSnapshotMu.Lock()
- 	overviewSnapshotCache = nil
--	overviewSnapshotLoaded = false
-+	overviewSnapshotFile = nil
- 	overviewSnapshotMu.Unlock()
- }
- 
-@@ -1287,15 +1287,16 @@ func TestStoreOverviewSizeSkipsWriteWhenValueUnchanged(t *testing.T) {
- 	if err != nil {
- 		t.Fatalf("getOverviewSizeStorePath: %v", err)
- 	}
--	if err := os.Remove(storePath); err != nil {
--		t.Fatalf("remove store: %v", err)
-+	before, err := os.Stat(storePath)
-+	if err != nil {
-+		t.Fatal(err)
- 	}
--
- 	if err := storeOverviewSize(target, 4096); err != nil {
- 		t.Fatalf("storeOverviewSize(repeat): %v", err)
- 	}
--	if _, err := os.Stat(storePath); !os.IsNotExist(err) {
--		t.Fatalf("expected repeat save of an unchanged size to skip the write, stat err: %v", err)
-+	after, err := os.Stat(storePath)
-+	if err != nil || !os.SameFile(before, after) {
-+		t.Fatalf("unchanged save replaced the stored snapshot, stat err: %v", err)
- 	}
- 
- 	if err := storeOverviewSize(target, 8192); err != nil {
-@@ -1356,7 +1357,6 @@ func TestEvictOverviewSnapshotsKeepsNewest(t *testing.T) {
- 	base := time.Now().Add(-time.Duration(overviewCacheMaxEntries+1) * time.Minute)
- 	overviewSnapshotMu.Lock()
- 	overviewSnapshotCache = make(map[string]overviewSizeSnapshot, overviewCacheMaxEntries+1)
--	overviewSnapshotLoaded = true
- 	for i := range overviewCacheMaxEntries + 1 {
- 		overviewSnapshotCache[fmt.Sprintf("/dir-%04d", i)] = overviewSizeSnapshot{
- 			Size:          int64(i + 1),
-@@ -1405,17 +1405,29 @@ func TestInvalidateCacheTreeDropsChildSnapshotsInOneSave(t *testing.T) {
- 		}
- 	}
- 
-+	unrelated := filepath.Join(home, "unrelated")
-+	if err := storeOverviewSize(unrelated, 2048); err != nil {
-+		t.Fatal(err)
-+	}
- 	storePath, err := getOverviewSizeStorePath()
- 	if err != nil {
- 		t.Fatalf("getOverviewSizeStorePath: %v", err)
- 	}
--	if err := os.Remove(storePath); err != nil {
--		t.Fatalf("remove store: %v", err)
-+	before, err := os.Stat(storePath)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	invalidateCacheTree(parent)
-+	after, err := os.Stat(storePath)
-+	if err != nil || os.SameFile(before, after) {
-+		t.Fatalf("the invalidation did not replace the store: %v", err)
- 	}
--
- 	invalidateCacheTree(parent)
-+	repeated, err := os.Stat(storePath)
-+	if err != nil || !os.SameFile(after, repeated) {
-+		t.Fatalf("repeating the invalidation rewrote the store: %v", err)
-+	}
- 
--	// Exactly one save recreated the file, and it holds none of the tree.
- 	data, err := os.ReadFile(storePath)
- 	if err != nil {
- 		t.Fatalf("expected the invalidation to persist once: %v", err)
-@@ -1424,6 +1436,9 @@ func TestInvalidateCacheTreeDropsChildSnapshotsInOneSave(t *testing.T) {
- 	if err := json.Unmarshal(data, &persisted); err != nil {
- 		t.Fatalf("unmarshal store: %v", err)
- 	}
-+	if persisted[unrelated].Size != 2048 {
-+		t.Fatalf("unrelated snapshot was dropped: %+v", persisted)
-+	}
- 	for _, dir := range []string{parent, childA, childB} {
- 		if _, ok := persisted[dir]; ok {
- 			t.Fatalf("expected %s snapshot to be dropped", dir)
-```
-
-**File**: `cmd/analyze/cache.go` (modified, +95/-69)
-```diff
-@@ -21,6 +21,7 @@ import (
- 	"time"
- 
- 	"github.com/cespare/xxhash/v2"
-+	"golang.org/x/sys/unix"
- )
- 
- // cacheSchemaVersion is bumped whenever directory-size semantics change so
-@@ -54,9 +55,9 @@ type overviewSizeSnapshot struct {
- }
- 
- var (
--	overviewSnapshotMu     sync.Mutex
--	overviewSnapshotCache  map[string]overviewSizeSnapshot
--	overviewSnapshotLoaded bool
-+	overviewSnapshotMu    sync.Mutex
-+	overviewSnapshotCache map[string]overviewSizeSnapshot
-+	overviewSnapshotFile  os.FileInfo
- )
- 
- func snapshotFromModel(m model) historyEntry {
-@@ -107,34 +108,48 @@ func historyEntryFromScanResult(path string, result scanResult, previous history
- }
- 
- func ensureOverviewSnapshotCacheLocked() error {
--	if overviewSnapshotLoaded {
--		return nil
--	}
- 	storePath, err := getOverviewSizeStorePath()
- 	if err != nil {
- 		return err
- 	}
--	data, err := os.ReadFile(storePath)
-+	return refreshOverviewSnapshotCacheLocked(storePath)
-+}
-+
-+// Atomic replacement gives each published file a new identity. Reuse the
-+// decoded map until another writer updates the file.
-+func refreshOverviewSnapshotCacheLocked(storePath string) error {
-+	info, err := os.Stat(storePath)
-+	if errors.Is(err, os.ErrNotExist) {
-+		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
-+		overviewSnapshotFile = nil
-+		return nil
-+	}
- 	if err != nil {
--		if os.IsNotExist(err) {
--			overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
--			overviewSnapshotLoaded = true
--			return nil
--		}
- 		return err
- 	}
--	if len(data) == 0 {
--		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
--		overviewSnapshotLoaded = true
-+	if old := overviewSnapshotFile; old != nil && os.SameFile(old, info) &&
-+		old.ModTime().Equal(info.ModTime()) && old.Size() == info.Size() {
- 		return nil
- 	}
-+
-+	file, err := os.Open(storePath)
-+	if err != nil {
-+		return err
-+	}
-+	defer file.Close() //nolint:errcheck
-+	info, err = file.Stat()
-+	if err != nil {
-+		return err
-+	}
-+	data, err := io.ReadAll(file)
-+	if err != nil {
-+		return err
-+	}
- 	var snapshots map[string]overviewSizeSnapshot
- 	if err := json.Unmarshal(data, &snapshots); err != nil || snapshots == nil {
--		backupPath := storePath + ".corrupt"
--		_ = os.Rename(storePath, backupPath)
--		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
--		overviewSnapshotLoaded = true
--		return nil
-+		// A cache miss is safe. Readers never rename the file, since a writer
-+		// may have already replaced the bad data with a valid snapshot.
-+		snapshots = make(map[string]overviewSizeSnapshot)
- 	}
- 	// Drop what the loader would refuse anyway. Snapshots were only ever added,
- 	// so without this every directory ever browsed stayed in the file forever,
-@@ -146,7 +161,7 @@ func ensureOverviewSnapshotCacheLocked() error {
- 		}
- 	}
- 	overviewSnapshotCache = snapshots
--	overviewSnapshotLoaded = true
-+	overviewSnapshotFile = info
- 	return nil
- }
- 
-@@ -240,32 +255,26 @@ func storeOverviewSnapshot(path string, size int64, partial, filtered bool) erro
- 		return fmt.Errorf("invalid overview size")
- 	}
- 	path = filepath.Clean(path)
--	overviewSnapshotMu.Lock()
--	defer overviewSnapshotMu.Unlock()
--	if err := ensureOverviewSnapshotCacheLocked(); err != nil {
--		return err
--	}
--	if overviewSnapshotCache == nil {
--		overviewSnapshotCache = make(map[string]overviewSizeSnapshot)
--	}
--	// Re-measuring a directory usually returns the size already on record, and
--	// every save re-serializes and rewrites the entire store. Skip the write
--	// while the recorded value still stands; the timestamp is only refreshed
--	// often enough to keep a live entry from aging out.
--	if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
--		existing.Filtered == filtered &&
--		stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
--		return nil
--	}
--	overviewSnapshotCache[path] = overviewSizeSnapshot{
--		Size:          size,
--		Partial:       partial,
--		Filtered:      filtered,
--		Updated:       time.Now(),
--		SchemaVersion: cacheSchemaVersion,
--	}
--	evictOverviewSnapshotsLocked()
--	return persistOverviewSnapshotLocked()
-+	return updateOverviewSnapshots(func() bool {
-+		// Re-measuring a directory usually returns the size already on record, and
-+		// every save re-serializes and rewrites the entire store. Skip the write
-+		// while the recorded value still stands; the timestamp is only refreshed
-+		// often enough to keep a live entry from aging out.
-+		if existing, ok := overviewSnapshotCache[path]; ok && existing.Size == size && existing.Partial == partial &&
-+			existing.Filtered == filtered &&
-+			stampWithin(time.Now(), existing.Updated, overviewCacheTTL/overviewRefreshDivisor) {
-+			return false
-+		}
-+		overviewSnapshotCache[path] = overviewSizeSnapshot{
-+			Size:          size,
-+			Partial:       partial,
-+			Filtered:      filtered,
-+			Updated:       time.Now(),
-+			SchemaVersion: cacheSchemaVersion,
-+		}
-+		evictOverviewSnapshotsLocked()
-+		return true
-+
-```
-
-**File**: `cmd/analyze/overview_cache_process_test.go` (added, +117/-0)
-```diff
-@@ -0,0 +1,117 @@
-+//go:build darwin
-+
-+package main
-+
-+import (
-+	"bufio"
-+	"context"
-+	"fmt"
-+	"os"
-+	"os/exec"
-+	"path/filepath"
-+	"testing"
-+	"time"
-+)
-+
-+// Warm two process-local views before either saves, then verify the readers'
-+// changes and invalidations against the same on-disk snapshot.
-+func TestOverviewSnapshotAcrossProcesses(t *testing.T) {
-+	home := t.TempDir()
-+	t.Setenv("HOME", home)
-+	resetOverviewSnapshotForTest()
-+	t.Cleanup(resetOverviewSnapshotForTest)
-+	first, second := filepath.Join(home, "first"), filepath.Join(home, "second")
-+	if err := storeOverviewSize(first, 100); err != nil {
-+		t.Fatal(err)
-+	}
-+	a := startOverviewCacheProcess(t, first, second)
-+	b := startOverviewCacheProcess(t, first, second)
-+	a("read", "100 0")
-+	b("read", "100 0")
-+	a("refresh", "ok")
-+	b("store", "ok")
-+	c := startOverviewCacheProcess(t, first, second)
-+	c("read", "200 300")
-+	a("read", "200 300")
-+	b("read", "200 300")
-+	a("invalidate", "ok")
-+	b("refresh-second", "ok")
-+	a("read", "0 400")
-+	b("read", "0 400")
-+	c("read", "0 400")
-+}
-+
-+func startOverviewCacheProcess(t *testing.T, first, second string) func(string, string) {
-+	t.Helper()
-+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-+	t.Cleanup(cancel)
-+	cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestOverviewCacheChildProcess$")
-+	cmd.Env = append(os.Environ(), "MOLE_OVERVIEW_TEST_FIRST="+first, "MOLE_OVERVIEW_TEST_SECOND="+second)
-+	cmd.Stderr = os.Stderr
-+	input, err := cmd.StdinPipe()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	output, err := cmd.StdoutPipe()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := cmd.Start(); err != nil {
-+		t.Fatal(err)
-+	}
-+	t.Cleanup(func() {
-+		_ = input.Close()
-+		if err := cmd.Wait(); err != nil {
-+			t.Errorf("overview fixture child: %v", err)
-+		}
-+	})
-+	scanner := bufio.NewScanner(output)
-+	return func(command, expected string) {
-+		t.Helper()
-+		if _, err := fmt.Fprintln(input, command); err != nil {
-+			t.Fatal(err)
-+		}
-+		if !scanner.Scan() {
-+			t.Fatalf("%s: no reply (%v)", command, scanner.Err())
-+		}
-+		if got := scanner.Text(); got != expected {
-+			t.Fatalf("%s: got %q, want %q", command, got, expected)
-+		}
-+	}
-+}
-+
-+func TestOverviewCacheChildProcess(t *testing.T) {
-+	first := os.Getenv("MOLE_OVERVIEW_TEST_FIRST")
-+	if first == "" {
-+		return
-+	}
-+	second := os.Getenv("MOLE_OVERVIEW_TEST_SECOND")
-+	scanner := bufio.NewScanner(os.Stdin)
-+	for scanner.Scan() {
-+		var err error
-+		switch scanner.Text() {
-+		case "read":
-+			a, _ := loadStoredOverviewSize(first)
-+			b, _ := loadStoredOverviewSize(second)
-+			fmt.Println(a, b)
-+			continue
-+		case "refresh":
-+			err = storeOverviewSize(first, 200)
-+		case "store":
-+			err = storeOverviewSize(second, 300)
-+		case "invalidate":
-+			removeOverviewSnapshots(first)
-+		case "refresh-second":
-+			err = storeOverviewSize(second, 400)
-+		default:
-+			t.Fatalf("unknown fixture command %q", scanner.Text())
-+		}
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		fmt.Println("ok")
-+	}
-+	if err := scanner.Err(); err != nil {
-+		t.Fatal(err)
-+	}
-+}
-```
+Recognize same-prefix opt/mole/bin/mole symlinks matching Cellar/mole/<keg>/libexec/mole by file identity for mole --version display only, leaving update and removal ownership checks unchanged.
 
 **File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -266,3 +266,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
- | I-229 | 2026-12-12 | Shell completion and `mo uninstall` kept scanning options past a literal `--`, and the interactive dispatch status check did too, so an operand after the separator could be read as a flag; the I-209 fix covered only the router | unknown | 32e50eba | review | `bash analyze completion suggests literal paths after the terminator`, `uninstall passes option-shaped names after the terminator to the matcher` |
- | I-230 | 2026-12-12 | `mo analyze` disk and navigation caches matched a directory by path and mtime only, so a directory replaced at the same path could reuse the old listing or progress estimate | unknown | d6bb624b | review | `TestDirectoryCacheRejectsReplacement` |
- | I-233 | 2026-12-12 | When an interface skipped a successful counter poll, Status used its older byte count but the most recent global interval. A steady 1 MiB/s appeared as 2 MiB/s when the interface returned. | unknown | f651fa5d | unit | `TestNetworkRatesUseEachInterfacesLastSample` |
-+| I-234 | 2026-12-12 | Two Analyze processes could each load the same overview snapshot, then publish separate changes. The second write could restore the first process's old size or lose its new entry. | unknown | cc3dc835 | unit | `TestOverviewSnapshotAcrossProcesses` |
+@@ -274,3 +274,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-237 | 2026-12-16 | `mo status` displayed non-ASCII process names such as `睡眠` in vis-encoded escapes (`M-gM^]...`) because `runCmd` ran `ps` under `LC_ALL=C` (#2490) | afc83fc5 | ad71ee8d | unit | `TestRunCmdKeepsNonASCIIProcessNamesFromPS` |
+ | I-238 | 2026-12-16 | `mo clean` deleted `com.apple.mediaanalysisd` (`Data/tmp` and `Data/Library/Caches`), `SiriEntityCache`, and `~/Library/Suggestions`, breaking the macOS Visual Intelligence / Siri screen shortcut (`OCR models not yet compiled`) until Siri was reset or macOS updated (#2504) | unknown | 242c90d3 | field | `mo clean protects mediaanalysisd, SiriEntityCache, and Suggestions (#2504)` |
+ | I-239 | 2026-12-16 | `mo uninstall` stranded pkg-installed input methods under `/Library/MoleTrashStaging` when recursive `chown -Rhx` on the staged payload returned `EPERM` on macOS 26, even though moving the bundle into `~/.Trash` only needed ownership of the staging directory itself (#2505) | unknown | e81cdd14 | field | `sudo Trash falls back to staging directory chown when payload chown returns EPERM (#2505)` |
++| I-240 | 2026-12-17 | `mole --version` reported Manual through the Homebrew opt alias because bin/mole points to ../libexec/mole | unknown | 7123d047 | unit | `mole --version recognizes only a same-prefix Homebrew opt alias` |
+```
+
+**File**: `lib/manage/update.sh` (modified, +10/-1)
+```diff
+@@ -1135,6 +1135,15 @@ ${GREEN}|_|  |_|\___/|_|\___|${NC}  ${GREEN}${MOLE_TAGLINE}${NC}
+ EOF
+ }
+ 
++# Display only. Never use an opt alias to authorize an update or removal.
++_version_is_homebrew_opt_alias() {
++    local entry prefix resolved="${SCRIPT_PATH:-}"
++    entry=$(resolve_mole_source_path) || return 1
++    [[ "$entry" == */opt/mole/bin/mole && -L "$entry" ]] || return 1
++    prefix=$(cd -P "${entry%/opt/mole/bin/mole}" 2> /dev/null && pwd) || return 1
++    [[ "$resolved" =~ ^"$prefix"/Cellar/mole/[^/]+/libexec/mole$ && "$entry" -ef "$resolved" ]]
++}
++
+ show_version() {
+     local os_ver
+     if command -v sw_vers > /dev/null; then
+@@ -1163,7 +1172,7 @@ show_version() {
+     local install_method="Manual"
+     if is_nix_install; then
+         install_method="Nix"
+-    elif is_homebrew_install; then
++    elif is_homebrew_install || _version_is_homebrew_opt_alias; then
+         install_method="Homebrew"
+         # A --HEAD build keeps the release number in VERSION; only its keg
+         # name says which main commit it built.
+```
+
+**File**: `tests/cli.bats` (modified, +26/-0)
+```diff
+@@ -1592,3 +1592,29 @@ PY
+ 	run env MOLE_TEST_NO_AUTH=1 PYTHONDONTWRITEBYTECODE=1 python3 "$PROJECT_ROOT/tests/e2e_harness_test.py"
+ 	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
+ }
++
++@test "mole --version recognizes only a same-prefix Homebrew opt alias" {
++	local prefix="$BATS_TEST_TMPDIR/brew prefix" keg root
++	mkdir -p "$prefix/opt" "$prefix/other/opt"
++	for keg in 9.9.9 HEAD-1a2b3c4; do
++		root="$prefix/Cellar/mole/$keg"
++		mkdir -p "$root/bin" "$root/libexec"
++		cp "$PROJECT_ROOT/mole" "$root/libexec/mole"
++		ln -s "$PROJECT_ROOT/lib" "$root/libexec/lib"
++		ln -s "$PROJECT_ROOT/bin" "$root/libexec/bin"
++		ln -s ../libexec/mole "$root/bin/mole"
++		ln -sfn "../Cellar/mole/$keg" "$prefix/opt/mole"
++		run "$prefix/opt/mole/bin/mole" --version
++		[ "$status" -eq 0 ] || { echo "$output"; return 1; }
++		if [[ "$keg" == HEAD-* ]]; then
++			[[ "$output" == *"Install: Homebrew (HEAD 1a2b3c4)"* ]] || return 1
++		else
++			[[ "$output" == *"Install: Homebrew"$'\n'* ]] || return 1
++		fi
++	done
++
++	ln -s "$root" "$prefix/other/opt/mole"
++	run "$prefix/other/opt/mole/bin/mole" --version
++	[ "$status" -eq 0 ] || { echo "$output"; return 1; }
++	[[ "$output" == *"Install: Manual"* ]] || return 1
++}
 ```
 
 ---
 
-### Incident Patch 3: `0f73b626` (2026-12-13)
-**Commit Message**: fix(analyze): acquire overview file lock before mutex in updateOverviewSnapshots (#2406)
+### Incident Patch 3: `3e4ded35` (2026-12-17)
+**Commit Message**: fix(raycast): avoid blank Terminal window on cold start (#2549)
 
-Acquire the cross-process overview_sizes.json flock before locking overviewSnapshotMu so concurrent readers of the last completed snapshot do not stall behind another process holding the file lock.
+Run do script targetCommand before activate in the generated Terminal.app AppleScript so a cold start opens only one Mole window instead of an extra blank shell.
 
-Verified locally with go test -race -count=1 ./cmd/... and ./scripts/check.sh --no-format, plus 12/12 PR CI passing.
+Fixes #2543
 
-**File**: `cmd/analyze/cache.go` (modified, +4/-2)
+**File**: `docs/incidents.md` (modified, +1/-0)
 ```diff
-@@ -280,8 +280,6 @@ func evictOverviewSnapshotsLocked() {
- // change the inode that writers lock. Hold it only for the read/edit/write
- // transaction; directory scans never run while it is held.
- func updateOverviewSnapshots(update func() bool) error {
--	overviewSnapshotMu.Lock()
--	defer overviewSnapshotMu.Unlock()
- 	storePath, err := getOverviewSizeStorePath()
- 	if err != nil {
- 		return err
-@@ -294,6 +292,10 @@ func updateOverviewSnapshots(update func() bool) error {
- 	if err := unix.Flock(int(lock.Fd()), unix.LOCK_EX); err != nil {
- 		return err
- 	}
-+	// Wait for other processes without blocking reads of the last complete
-+	// snapshot. The in-process mutex still protects all edits and publication.
-+	overviewSnapshotMu.Lock()
-+	defer overviewSnapshotMu.Unlock()
- 	if err := refreshOverviewSnapshotCacheLocked(storePath); err != nil {
- 		return err
- 	}
+@@ -276,3 +276,4 @@ when it was confirmed by reading the history, otherwise `unknown`.
+ | I-239 | 2026-12-16 | `mo uninstall` stranded pkg-installed input methods under `/Library/MoleTrashStaging` when recursive `chown -Rhx` on the staged payload returned `EPERM` on macOS 26, even though moving the bundle into `~/.Trash` only needed ownership of the staging directory itself (#2505) | unknown | e81cdd14 | field | `sudo Trash falls back to staging directory chown when payload chown returns EPERM (#2505)` |
+ | I-240 | 2026-12-17 | `mole --version` reported Manual through the Homebrew opt alias because bin/mole points to ../libexec/mole | unknown | 19062997 | unit | `mole --version recognizes only a same-prefix Homebrew opt alias` |
+ | I-241 | 2026-12-17 | A read-only clean-list.txt stopped `mo clean --dry-run` before the terminal preview | unknown | af12f28a | unit | `mo clean --dry-run keeps the terminal preview when the detailed list is read-only` |
++| I-242 | 2026-12-17 | Raycast opened a blank shell alongside the Mole window when Terminal was not running (#2543) | unknown | edb0b743 | unit | `Raycast runs the command before activating Terminal on cold start (#2543)` |
 ```
 
-**File**: `cmd/analyze/plan_overview_lock_test.go` (added, +98/-0)
+**File**: `scripts/setup-quick-launchers.sh` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,98 @@
-+//go:build darwin
-+
-+package main
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"runtime"
-+	"strings"
-+	"testing"
-+	"time"
-+
-+	"golang.org/x/sys/unix"
-+)
-+
-+func TestPlanOverviewReadDuringWriterContention(t *testing.T) {
-+	home := t.TempDir()
-+	t.Setenv("HOME", home)
-+	resetOverviewSnapshotForTest()
-+	t.Cleanup(resetOverviewSnapshotForTest)
-+	path := filepath.Join(home, "fixture")
-+	if err := storeOverviewSize(path, 100); err != nil {
-+		t.Fatal(err)
-+	}
-+	store, err := getOverviewSizeStorePath()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	lock, err := os.OpenFile(store+".lock", os.O_RDWR, 0600)
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if err = unix.Flock(int(lock.Fd()), unix.LOCK_EX); err != nil {
-+		lock.Close()
-+		t.Fatal(err)
-+	}
-+	defer lock.Close()
-+
-+	writeDone := make(chan error, 1)
-+	go func() { writeDone <- storeOverviewSize(path, 200) }()
-+	deadline := time.Now().Add(2 * time.Second)
-+	sawWriter := false
-+	for time.Now().Before(deadline) {
-+		var buf [65536]byte
-+		n := runtime.Stack(buf[:], true)
-+		for g := range strings.SplitSeq(string(buf[:n]), "\n\n") {
-+			if strings.Contains(g, "[syscall]") && strings.Contains(g, ".updateOverviewSnapshots(") {
-+				sawWriter = true
-+				break
-+			}
-+		}
-+		if sawWriter {
-+			break
-+		}
-+		time.Sleep(time.Millisecond)
-+	}
-+	if !sawWriter {
-+		if err = unix.Flock(int(lock.Fd()), unix.LOCK_UN); err != nil {
-+			t.Fatal(err)
-+		}
-+		<-writeDone
-+		t.Fatal("did not observe the writer waiting on the fixture lock")
-+	}
-+	type readResult struct {
-+		size int64
-+		err  error
-+	}
-+	readDone := make(chan readResult, 1)
-+	go func() { size, err := loadStoredOverviewSize(path); readDone <- readResult{size, err} }()
-+	blocked := false
-+	select {
-+	case r := <-readDone:
-+		if r.err != nil || r.size != 100 {
-+			t.Errorf("read while locked: %d, %v", r.size, r.err)
-+		}
-+	case <-time.After(350 * time.Millisecond):
-+		blocked = true
-+	}
-+
-+	if err = unix.Flock(int(lock.Fd()), unix.LOCK_UN); err != nil {
-+		t.Fatal(err)
-+	}
-+	select {
-+	case err = <-writeDone:
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+	case <-time.After(3 * time.Second):
-+		t.Fatal("writer did not recover")
-+	}
-+	if blocked {
-+		<-readDone
-+		t.Error("reader stalled behind a writer waiting for the external lock")
-+	}
-+	if final, err := loadStoredOverviewSize(path); err != nil || final != 200 {
-+		t.Fatalf("after unlock: %d, %v", final, err)
-+	}
+@@ -133,8 +133,8 @@ launch_with_app() {
+                 osascript <<APPLESCRIPT
+ set targetCommand to "\${MO_BIN_ESCAPED} \${MO_SUBCOMMAND}"
+ tell application "Terminal"
+-    activate
+     do script targetCommand
++    activate
+ end tell
+ APPLESCRIPT
+                 return 0
+```
+
+**File**: `tests/scripts.bats` (modified, +27/-1)
+```diff
+@@ -381,7 +381,7 @@ EOF
+     [ "$status" -eq 0 ]
+ }
+ 
+-@test "setup-quick-launchers.sh generates Raycast scripts with discoverable metadata" {
++generate_raycast_scripts() {
+     local fake_bin="$HOME/fake-bin"
+     mkdir -p "$fake_bin"
+     cat > "$fake_bin/mo" <<'EOF'
+@@ -392,6 +392,10 @@ EOF
+ 
+     run env HOME="$HOME" TERM="dumb" PATH="$fake_bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+         "$PROJECT_ROOT/scripts/setup-quick-launchers.sh"
 +}
++
++@test "setup-quick-launchers.sh generates Raycast scripts with discoverable metadata" {
++    generate_raycast_scripts
+     [ "$status" -eq 0 ]
+     [[ "$output" == *"Raycast: Mole Clean | Alfred keyword: clean"* ]] || return 1
+     [[ "$output" == *"Raycast: Mole Status | Alfred keyword: status"* ]] || return 1
+@@ -434,6 +438,28 @@ EOF
+     [ "$status" -eq 0 ]
+ }
+ 
++@test "Raycast runs the command before activating Terminal on cold start (#2543)" {
++    generate_raycast_scripts
++    [ "$status" -eq 0 ]
++    local fake_bin="$HOME/fake-bin"
++    cat > "$fake_bin/osascript" <<'EOF'
++#!/bin/bash
++cat >> "$HOME/terminal.applescript"
++EOF
++    chmod +x "$fake_bin/osascript"
++
++    run env TERM=dumb MO_LAUNCHER_APP=Terminal PATH="$fake_bin:/usr/bin:/bin" \
++        "$HOME/Library/Application Support/Raycast/script-commands/mole-status.sh"
++    [ "$status" -eq 0 ]
++    run cat "$HOME/terminal.applescript"
++    [ "$status" -eq 0 ]
++    [ "$output" = "set targetCommand to \"$fake_bin/mo status\"
++tell application \"Terminal\"
++    do script targetCommand
++    activate
++end tell" ]
++}
++
+ @test "install.sh supports dev branch installs" {
+     run env PROJECT_ROOT="$PROJECT_ROOT" /bin/bash --noprofile --norc <<'EOF'
+ set -euo pipefail
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2422** (2026-12-14): fix(analyze): keep counting Linux Home entries after a symlinked .cache when du fails (@r266-tech)
-- **PR #2421** (2026-12-14): perf(uninstall): reuse a per-token brew info answer within one pass (@Yuxin-Qiao)
-- **PR #2420** (2026-12-14): fix(windows): discard cached Analyze listings when a folder is replaced (@r266-tech)
-- **PR #2419** (2026-12-14): fix(windows): keep Analyze selections and confirmations on the current listing (@r266-tech)
-- **PR #2418** (2026-12-14): fix(analyze): keep Linux overview reads responsive while a writer waits for flock (@r266-tech)
-- **PR #2416** (2026-12-13): fix(windows): count files in folded directories in Analyze JSON (@r266-tech)
+- **PR #2549** (2026-12-17): fix(raycast): avoid an extra Terminal window on cold start (@r266-tech)
+- **PR #2547** (2026-12-17): fix(clean): keep dry-run output when the preview list is read-only (@Yuxin-Qiao)
+- **PR #2546** (2026-12-17): test(analyze): cover resize and Ctrl+C during a live scan (@Yuxin-Qiao)
+- **PR #2545** (2026-12-17): fix(cli): identify Homebrew opt aliases in version output (@Yuxin-Qiao)
+- **PR #2544** (2026-12-17): chore(release): flag skill version changes for distribution review (@Yuxin-Qiao)
+- **PR #2542** (2026-12-17): fix(install): abort Windows setup when a tool checksum mismatches (@Yuxin-Qiao)
 
 ---
 
@@ -2678,31 +2547,31 @@ Verified locally with go test -race -count=1 ./cmd/... and ./scripts/check.sh --
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards impleme
+## X. uninstall): skip unreadable APFS Backup-role volumes in sibling scan
 
 **RULE**:
-When implementing operations in `SYNC.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/uninstall.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Mole. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `af03228c`: docs(sync): mark #2418 Linux lock order and #2419 Windows Analyze guards implemented. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13b09a83`: uninstall): skip unreadable APFS Backup-role volumes in sibling scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `SYNC.md`.
+Subsystems managing Shell data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/uninstall.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```shell
 // Verified production-grade fix pattern:
-| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Partially implemented in Mole CLI (Windows) source (`59b609d8`, PR `#2419`, `CLI-SYNC-40`, `I-37`/`I-38` `616189a1` covers `7bb20848` selection clearing + visible-row confirmation and `55aa7776` failed-scan listing clearing); Pending on Windows: wrapped partial Recycle Bin results and log warnings in directory views (`d84167c0`) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget`, `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux PR #2365 (`TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing`, `TestDeleteFailurePartialAndAuditWarni
+  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive), and an unreadable mounted APFS volume whose `/usr/sbin/diskutil apfs list` role is `(Backup)` with an exact `Mount Point:` match (loaded lazily once per scan only when an unreadable mounted volume is encountered, #2527); a mounted disk with that name, a `Snapshot Mount Point`, a non-Backup role, unverified metadata, an unknown mount table or failed `diskutil` probe, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope. Locked by `APFS Backup volume predicate skips only unreadable Backup-role mount points (#2527)` and `same-bundle scan skips unreadable APFS Backup volume while keeping non-Backup volumes fail-closed (#2527)` in `tests/uninstall.bats`.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```shell
 // Induced defect failure mode:
-| `mo analyze` clears a multi-selection on going back and on leaving a view, and Delete acts only on visible rows (`7bb20848`); a failed scan leaves no row of another listing actionable (`55aa7776`); a refused or partial Trash move and a log warning wrap in directory views (`d84167c0`) | Mole CLI (macOS): released in V1.77.0. Implemented in Mole CLI (Linux) source, released in V0.10.0-linux: `7bb20848` as `2a6da462` (PR #2365), `55aa7776` as `baff4dfb`, `d84167c0` as `899e88ef`. Pending (Mole CLI (Windows): `cmd/analyze/update.go` still collects deletions with `for path := range m.multiSelected`, `goBack` keeps the selection, and a scan failure only sets `m.status` to `Scan failed`, the pre-fix shape) | `TestGoBackClearsSelectionAndPreventsSilentChildDelete`, `TestDeleteConfirmPrunesStaleSelectionAndRequiresVisibleTarget` (`cmd/analyze/selection_navigation_test.go`, Linux PR #2365 3/3 CI green), `TestEnterUncachedDirClearsParentRowsAndScanFailureCannotDeleteParent`, `TestDeleteFailurePartialAndAuditWarningRenderInViews`; Linux `TestFailedDirectoryScanDropsStaleRows`, `TestFailedRescanInvalidatesListing` and `TestDeleteFailurePartialAndAuditWarningRenderInViews`. Next check: port al
+  - Volume discovery excludes the exact `com.apple.TimeMachine.localsnapshots` directory only when both it and the volume root are real root-owned directories on the same device, and a mount point that the mount table lists as smbfs, nfs, afpfs or webdav and that a bounded lstat reports as ENOENT (a share whose server is gone, such as a stopped Parallels VM's drive); a mounted disk with that name, unverified metadata, an unknown mount table, a slow or reconnecting share, any other lstat error, an unlistable volumes root, and every other unreadable volume remain in scope.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `af03228c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13b09a83` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

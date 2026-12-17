@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-17T16:16:34.693Z",
+  "updated_at": "2026-12-17T16:32:44.014Z",
   "stats": {
-    "total_discovered": 19749,
-    "approved_pending_harvest": 18790,
+    "total_discovered": 19752,
+    "approved_pending_harvest": 18792,
     "harvested_count": 0,
-    "rejected_count": 959,
+    "rejected_count": 960,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 18744,
+      "COMMUNITY_AND_EXPERT": 18747,
       "OFFICIAL_DOCUMENTATION": 581,
       "STANDARDS_AND_SPECIFICATIONS": 239,
       "ENGINEERING_BLOGS": 11,
@@ -427795,6 +427795,65 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/astral-sh-uv-learnings.md",
         "fileName": "astral-sh-uv-learnings.md"
+      }
+    },
+    "SRC-568EE735F75C": {
+      "id": "SRC-568EE735F75C",
+      "url": "https://github.com/pola-rs/polars/issues/30655",
+      "title": "https://github.com/pola-rs/polars/issues/30655",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T16:32:01.342Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pola-rs-polars-learnings.md",
+        "fileName": "pola-rs-polars-learnings.md"
+      }
+    },
+    "SRC-C785B9219499": {
+      "id": "SRC-C785B9219499",
+      "url": "https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh",
+      "title": "https://github.com/tw93/Mole/blob/13b09a8376b674b9b721e08cb271b195471d54bb/scripts/setup-quick-launchers.sh",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-17T16:32:43.778Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
+      }
+    },
+    "SRC-B8B84F32CB33": {
+      "id": "SRC-B8B84F32CB33",
+      "url": "https://github.com/uigywnkiub",
+      "title": "https://github.com/uigywnkiub",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-17T16:32:44.014Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md",
+        "fileName": "tw93-mole-learnings.md"
       }
     }
   }

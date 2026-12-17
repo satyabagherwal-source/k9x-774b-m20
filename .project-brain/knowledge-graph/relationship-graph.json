@@ -2,17 +2,17 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-17T15:10:52.526Z",
+  "updated_at": "2026-12-17T16:32:43.556Z",
   "statistics": {
-    "total_nodes": 1056,
-    "total_edges": 378,
+    "total_nodes": 1057,
+    "total_edges": 379,
     "domain_distribution": {
       "D": 517,
       "M": 1,
       "H": 280,
       "J": 33,
       "K": 91,
-      "L": 28,
+      "L": 29,
       "G": 1,
       "F": 66,
       "B": 12,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 365,
+      "CONSTRAINED_BY_ARCHITECTURE": 366,
       "VERIFIED_BY_TEST": 9,
       "STYLED_BY_DESIGN": 4
     }
@@ -23538,6 +23538,29 @@
       ],
       "created_at": "2026-12-17T15:10:52.526Z",
       "updated_at": "2026-12-17T15:10:52.526Z"
+    },
+    "DOM-L-FE3E60C6": {
+      "id": "DOM-L-FE3E60C6",
+      "domain": "L",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "uninstall): skip unreadable APFS Backup-role volumes in sibling scan",
+      "summary": "Prevents defects observed in production commit `13b09a83`: uninstall): skip unreadable APFS Backup-role volumes in sibling scan. Unvalidated -> When implementing operations in `.claude/rules/uninstall.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, a",
+      "confidence": 0.87,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://tw93-mole/tw93-mole-learnings.md",
+        "source_version": "c6ce40ae",
+        "observed_at": "2026-12-17T16:31:48.727Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (tw93-mole)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "L",
+        "Deployment & Operations Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-17T16:32:43.556Z",
+      "updated_at": "2026-12-17T16:32:43.556Z"
     }
   },
   "edges": [
@@ -27320,6 +27343,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-797CAD5D [D] with Domain M",
       "created_at": "2026-12-17T09:21:15.990Z"
+    },
+    {
+      "id": "EDGE-9D3ADAFAA582",
+      "sourceId": "DOM-L-FE3E60C6",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-L-FE3E60C6 [L] with Domain G",
+      "created_at": "2026-12-17T16:32:43.556Z"
     }
   ]
 }

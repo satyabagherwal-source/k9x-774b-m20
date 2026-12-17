@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "5ffb9831",
+    "sourceVersion": "9d670fad",
     "license": "MIT",
-    "contentHash": "f076660079ba5d9265243b96ca9bbf287390a386eed087112655158f102eb720",
-    "lastHarvestedAt": "2026-12-16T08:34:17.410Z",
+    "contentHash": "ef5991db79722df990c0b1efe31fd19b56528fe8c7e124fc91f7d696880a2ca9",
+    "lastHarvestedAt": "2026-12-17T16:31:56.423Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {
@@ -7373,10 +7373,10 @@
     "repository": "tw93/Mole",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Mole",
-    "sourceVersion": "1b414c50",
+    "sourceVersion": "c6ce40ae",
     "license": "GPL-3.0",
-    "contentHash": "6d28bcc174096ed28f65725b9ace6c2868bc01446b23d2bef57110f81491aed7",
-    "lastHarvestedAt": "2026-12-14T07:20:38.817Z",
+    "contentHash": "e73fbae722cb44bd59e681a2a446205afb219d9d692efbb4feba8be442b7b65a",
+    "lastHarvestedAt": "2026-12-17T16:31:50.889Z",
     "learningId": "learn-github-tw93-mole"
   },
   "siderolabs-talos": {
@@ -7743,10 +7743,10 @@
     "repository": "pola-rs/polars",
     "platform": "github",
     "sourceUrl": "https://github.com/pola-rs/polars",
-    "sourceVersion": "810c68cc",
+    "sourceVersion": "2421d95d",
     "license": "MIT",
-    "contentHash": "ae05d2a96fe974c87fb22c3693de032069db2ec17d6ad904ed41f5bb7d61c2d9",
-    "lastHarvestedAt": "2026-12-16T01:26:34.237Z",
+    "contentHash": "75483e844a9c596e5f7a5580ea77a5908d758848e8283bf78f9918bb17781853",
+    "lastHarvestedAt": "2026-12-17T16:31:45.718Z",
     "learningId": "learn-github-pola-rs-polars"
   },
   "mrkai77-loop": {
@@ -13005,8 +13005,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clairic",
     "sourceVersion": "hf-cloudflare-clairic",
     "license": "Open-Source",
-    "contentHash": "d07e94ea234363edb91106e781c4eba51d8bbf0635821389a209d24583be3e57",
-    "lastHarvestedAt": "2026-12-09T09:09:11.940Z",
+    "contentHash": "66e28f39bbd67df3afe3d7f02489112e761a9f2388ca8824a5418319e55ad4df",
+    "lastHarvestedAt": "2026-12-17T16:31:41.603Z",
     "learningId": "learn-huggingface-cloudflare-clairic"
   },
   "kianuni-erosion-cn": {
@@ -13123,10 +13123,10 @@
     "repository": "dosco/deeporg",
     "platform": "github",
     "sourceUrl": "https://github.com/dosco/deeporg",
-    "sourceVersion": "268769b6",
+    "sourceVersion": "6354bbbf",
     "license": "Apache-2.0",
-    "contentHash": "038ecdcbcd40dd563df93926f6ce87654c3a52588e735becbe7d54377afd1742",
-    "lastHarvestedAt": "2026-12-16T12:22:05.592Z",
+    "contentHash": "4c2a6f6f1a422edf445736b362395532f12e56cf3d4184ba293c4b10f80681d0",
+    "lastHarvestedAt": "2026-12-17T16:31:53.517Z",
     "learningId": "learn-github-dosco-deeporg"
   },
   "hf-openai-clip-vit-large-patch14": {

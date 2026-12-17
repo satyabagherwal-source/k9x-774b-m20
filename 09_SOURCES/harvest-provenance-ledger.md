@@ -19795,3 +19795,9 @@ Every entry in this ledger must capture:
 | `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `53a60af6` | Multi-dimensional audit evidence | 2026-12-17T15:58:29.679Z |
 | `learn-huggingface-thejagstudio-tessera-small` | `https://huggingface.co/thejagstudio/tessera-small` | `hf-thejags` | Multi-dimensional audit evidence | 2026-12-17T16:16:22.848Z |
 | `learn-github-astral-sh-uv` | `https://github.com/astral-sh/uv` | `c5a1cc3a` | Multi-dimensional audit evidence | 2026-12-17T16:16:25.899Z |
+| `learn-huggingface-cloudflare-clairic` | `https://huggingface.co/Cloudflare/clairic` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-17T16:31:41.603Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `2421d95d` | Multi-dimensional audit evidence | 2026-12-17T16:31:45.718Z |
+| `learn-github-tw93-mole` | `https://github.com/tw93/Mole` | `c6ce40ae` | Multi-dimensional audit evidence | 2026-12-17T16:31:50.889Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `6354bbbf` | Multi-dimensional audit evidence | 2026-12-17T16:31:53.517Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `9d670fad` | Multi-dimensional audit evidence | 2026-12-17T16:31:56.423Z |
+| `learn-dom-l-fe3e60c6` | `project://tw93-mole` | `c6ce40ae` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tw93-mole-learnings.md` | 2026-12-17T16:32:43.562Z |
