@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T04:28:32.230Z",
-    "lastVerified": "2026-12-18T04:28:32.230Z",
+    "lastChecked": "2026-12-18T04:42:47.347Z",
+    "lastVerified": "2026-12-18T04:42:47.347Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -144,8 +144,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T03:49:58.285Z",
-    "lastVerified": "2026-12-18T03:49:58.285Z",
+    "lastChecked": "2026-12-18T04:42:38.536Z",
+    "lastVerified": "2026-12-18T04:42:38.536Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -580,22 +580,21 @@
     "revisionIdentifier": "2568fb93"
   },
   "vectifyai-pageindex": {
-    "name": "PageIndex",
+    "name": "VectifyAI/PageIndex",
     "officialUrl": "https://github.com/VectifyAI/PageIndex",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-16T22:54:43.486Z",
-    "lastVerified": "2026-12-16T22:54:43.486Z",
+    "lastChecked": "2026-12-18T04:42:40.948Z",
+    "lastVerified": "2026-12-18T04:42:40.948Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "54b7c0d77408a1f6c885f9a42492652b77f7a49dc56b548adea9f05577c86392",
+    "contentHash": "465af93db6c4b05759a687ca945fca7ccec538f59467dba2844193bacd8356bc",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "d6edcddf"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "iii-hq-iii": {
     "name": "iii-hq/iii",
@@ -2191,14 +2190,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T21:47:09.655Z",
-    "lastVerified": "2026-12-17T21:47:09.655Z",
+    "lastChecked": "2026-12-18T04:42:37.743Z",
+    "lastVerified": "2026-12-18T04:42:37.743Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
+    "contentHash": "2160e85e31ed032670942603d1eb15abca046235f952f270c40ba20fa724a07e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2377,22 +2376,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
-    "name": "zeron",
+    "name": "zeronsh/zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T14:20:55.441Z",
-    "lastVerified": "2026-12-16T14:20:55.441Z",
+    "lastChecked": "2026-12-18T04:42:28.103Z",
+    "lastVerified": "2026-12-18T04:42:28.103Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
-    "contentHash": "62061b8aaf8c6592e1cf3ea51024da0601a201ab8cbcf5188262f0a26c75e152",
+    "contentHash": "7cc369f13b709c6ae996561a4fd4859aa483e7c3c218e5b0b91e51dae1f20305",
     "promotedRulesCount": 1,
-    "recentFixesCount": 3,
+    "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "83e15135"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -3799,9 +3797,9 @@
   "go-dev-frame-sponge": {
     "name": "sponge",
     "officialUrl": "https://github.com/go-dev-frame/sponge",
-    "lastChecked": "2026-12-17T01:22:18.674Z",
+    "lastChecked": "2026-12-18T04:42:31.133Z",
     "revisionIdentifier": "beef9eec",
-    "lastVerified": "2026-12-17T01:22:18.674Z"
+    "lastVerified": "2026-12-18T04:42:31.133Z"
   },
   "parthsarthi03-raptor": {
     "name": "raptor",
@@ -9502,9 +9500,9 @@
   "nsh07-tomato": {
     "name": "Tomato",
     "officialUrl": "https://github.com/nsh07/Tomato",
-    "lastChecked": "2026-12-14T21:37:50.367Z",
+    "lastChecked": "2026-12-18T04:42:28.766Z",
     "revisionIdentifier": "30d4172b",
-    "lastVerified": "2026-12-14T21:37:50.367Z"
+    "lastVerified": "2026-12-18T04:42:28.766Z"
   },
   "turbopress-x-seo-auditing-software": {
     "name": "seo-auditing-software",
@@ -15786,6 +15784,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-rightnowai-duplex-v0",
     "contentHash": "634e7a1ea477d290aca9aa29f17042d44d3e425e71ed23f451ec262f984d976c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ashmotv-h3-style-transfer-lora": {
+    "name": "Ashmotv/H3-Style-Transfer-LoRA",
+    "officialUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T04:42:26.409Z",
+    "lastVerified": "2026-12-18T04:42:26.409Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+    "contentHash": "61b55a0c8ecac73a5c50750160cc8d9a45de0e17301c893017dfdc1b08614d0e",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

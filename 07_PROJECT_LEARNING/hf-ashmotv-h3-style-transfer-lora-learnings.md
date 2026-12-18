@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ashmotv-h`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-10T02:23:17.040Z  
+> **Timestamp**: 2026-12-18T04:42:26.563Z  
 > **Learning ID**: `learn-huggingface-ashmotv-h3-style-transfer-lora`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA](https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-10T02:23:16.894Z  
+> **Harvest Timestamp**: 2026-12-18T04:42:26.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 11601 downloads | 435 likes
+- **Stars / Engagement**: 13282 downloads | 448 likes
 
 ---
 

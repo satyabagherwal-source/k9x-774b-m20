@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T04:28:24.528Z",
+  "last_updated": "2026-12-18T04:42:43.090Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5271,14 +5271,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zeronsh-zeron",
-      "content_hash": "62061b8aaf8c6592e1cf3ea51024da0601a201ab8cbcf5188262f0a26c75e152",
-      "verified_at": "2026-12-15T00:09:56.304Z",
+      "content_hash": "7cc369f13b709c6ae996561a4fd4859aa483e7c3c218e5b0b91e51dae1f20305",
+      "verified_at": "2026-12-18T04:42:30.362Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T00:09:56.304Z"
+      "last_updated": "2026-12-18T04:42:30.362Z"
     },
     "welldone-software/why-did-you-render": {
       "repository": "welldone-software/why-did-you-render",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "7962d250f6d6ca23557ce6b1621a0370a85bc8b6b4f00edd37e151b73217f48f",
-      "verified_at": "2026-12-17T21:47:11.088Z",
+      "content_hash": "2160e85e31ed032670942603d1eb15abca046235f952f270c40ba20fa724a07e",
+      "verified_at": "2026-12-18T04:42:39.878Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T21:47:11.088Z"
+      "last_updated": "2026-12-18T04:42:39.878Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "54b7c0d77408a1f6c885f9a42492652b77f7a49dc56b548adea9f05577c86392",
-      "verified_at": "2026-12-15T17:14:57.971Z",
+      "content_hash": "465af93db6c4b05759a687ca945fca7ccec538f59467dba2844193bacd8356bc",
+      "verified_at": "2026-12-18T04:42:43.089Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T17:14:57.971Z"
+      "last_updated": "2026-12-18T04:42:43.089Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -20916,14 +20916,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ashmotv-h3-style-transfer-lora",
-      "content_hash": "a61193a4aac91252b9e78bf55315e8525c3e85b6bf81d7bb53cc64ec00867076",
-      "verified_at": "2026-12-10T02:23:17.740Z",
+      "content_hash": "61b55a0c8ecac73a5c50750160cc8d9a45de0e17301c893017dfdc1b08614d0e",
+      "verified_at": "2026-12-18T04:42:27.633Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-10T02:23:17.740Z"
+      "last_updated": "2026-12-18T04:42:27.633Z"
     },
     "ibm-granite/granite-docling-v2-500m": {
       "repository": "ibm-granite/granite-docling-v2-500m",

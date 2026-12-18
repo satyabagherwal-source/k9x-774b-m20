@@ -19977,3 +19977,7 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `25d4e224` | Multi-dimensional audit evidence | 2026-12-18T04:14:30.319Z |
 | `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-18T04:28:21.075Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `dbf11276` | Multi-dimensional audit evidence | 2026-12-18T04:28:24.504Z |
+| `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2026-12-18T04:42:27.611Z |
+| `learn-github-zeronsh-zeron` | `https://github.com/zeronsh/zeron` | `59afbb46` | Multi-dimensional audit evidence | 2026-12-18T04:42:30.350Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `4c8d345d` | Multi-dimensional audit evidence | 2026-12-18T04:42:39.866Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `75804be8` | Multi-dimensional audit evidence | 2026-12-18T04:42:43.076Z |

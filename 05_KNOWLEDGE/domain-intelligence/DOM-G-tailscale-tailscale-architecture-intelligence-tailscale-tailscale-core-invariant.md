@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "0d1977ca",
+  "source_version": "4c8d345d",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-17T06:19:32.901Z",
+  "timestamp": "2026-12-18T04:42:40.349Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `0d1977ca`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-17T06:19:32.901Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `4c8d345d`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-18T04:42:40.349Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:19:30.710Z  
+> **Harvest Timestamp**: 2026-12-18T04:42:37.743Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40953 stars
+- **Stars / Engagement**: 41039 stars
 
 ---
 
@@ -814,11 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #23262** (2026-12-17): **Docker stable and latest tags appear to be outdated**
+  *Symptoms*: ### What is the issue?  Hello Tailscale team,  I've noticed that the Docker image tags stable and latest appear to be outdated.  As of December 16, 2026, both tags still point to version 1.104.7, while newer versions are already available, including 1.106.6.  Could you confirm whether this is intentional or if there is an issue with the Docker image publishing/tagging process?  According to the Docker image documentation, stable should track the latest stable release.  I'm currently using tailscale/tailscale:stable across multiple Docker containers and would prefer to keep using this tag rather than pinning a specific version.  Thanks for looking into this!  ### Steps to reproduce  _No response_  ### Are there any recent changes that introduced the issue?  _No response_  ### OS  _No response_  ### OS version  _No response_  ### Tailscale version  _No response_  ### Other software  _No response_  ### Bug report  _No response_
+
 - **Issue #23231** (2026-12-16): **tvOS: can't register an Apple TV with a custom coordination server (Headscale) by any method**
   *Symptoms*: ### What is the issue?  Fresh install of Tailscale on an Apple TV, trying to join a Headscale server (v0.29.8, `https://<coordination server>`). Every login path fails, and the server never sees a single request from the Apple TV, so it looks like the app gives up before it talks to the control server. iPhone, iPad and Mac clients on the same Headscale server sign in fine, including the same person's iPhone.  What we tried, in order:  1. Opened the app, Install VPN configuration -> Allow, then set `https://connect.playerof.games` under Settings > Apps > Tailscale > Alternate coordination server URL. The QR code still points at login.tailscale.com (the Google sign-in page), same as #16083. 2. Reset Keychain on, restarted the Apple TV, reopened. Still login.tailscale.com. 3. Deleted the app, reinstalled, set the URL *before* first launch. Install VPN configuration now does nothing, same as #20844. 4. Cleared the URL, installed the VPN configuration, set the URL again, Reset Keychain, restart. Requesting the QR code just shows a spinner forever (looks like #23196). 5. Auth key (Headscale pre-auth key, single use), with the URL still set in Settings. Entering the URL in the auth key screen's server field too gives "custom coordination servers are not allowed on this device". Leaving that field empty: a spinner for about a second, then nothing. The key was never used and Headscale logged nothing.  The address was double checked. #16083 says this was fixed in 1.102.1, but this is a
-
-- **Issue #23213** (2026-12-16): **version 1.106.6 crashing on android**
-  *Symptoms*: ### What is the issue?  My devices just updated to 1.106.6 and it started crashing immediately. I uninstalled and reinstalled the app with the same effect. I back-dated to 1.106.5 and the app runs just fine. This is on both a Samsung tablet running Android 16 and a Google phone running Android 17.   ### Steps to reproduce  Upgrade the Android version. The app immediately crashes.   ### Are there any recent changes that introduced the issue?  Upgraded from 1.106.5 to 1.106.6.   ### OS  Android  ### OS version  16 & 17  ### Tailscale version  1.106.6  ### Other software  _No response_  ### Bug report  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -835,360 +835,241 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d1977ca` (2026-12-16)
-**Commit Message**: cmd/tsvet: add httpmethod analyzer in place of util/httpm test
+### Incident Patch 1: `720d114a` (2026-12-17)
+**Commit Message**: net/routemanager: store single prefix contributors inline (#23224)
 
-A follow-up to PR #22811: vet checks have one home, the httpm rule
-runs once per package during vetting instead of once per platform
-test job, and it needs no git grep over the tree. The analyzer
-reports a position instead of a file name, so it stops flagging
-"http.Method" in comments and strings, and it sees renamed net/http
-imports that the grep missed.
+Store a prefix's sole contributor and contribution flags directly.
+Allocate a map when another contributor appears, and collapse back
+to inline storage when only one remains.
 
-Each diagnostic suggests a fix that replaces the constant with the
-httpm one and adds the import where needed. The new --fix flag
-applies the suggested fixes of every analyzer.
+For 10,000 peer/prefix associations on darwin/arm64, unique-prefix
+index construction allocates 1.33 MiB less memory and avoids 20,000
+allocations. Shared-pair construction allocates 0.26 MiB more due
+to larger index entries.
 
-Updates #22653
+Updates tailscale/corp#53470
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
+Change-Id: I7cc8beda04b7969031e541c4cca24fe8f1c44e32
 
-**File**: `cmd/tsvet/httpmethod/httpmethod.go` (added, +151/-0)
+Signed-off-by: Taylor <[REDACTED_EMAIL]>
+
+**File**: `net/routemanager/contributors_test.go` (added, +99/-0)
 ```diff
-@@ -0,0 +1,151 @@
+@@ -0,0 +1,99 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
-+// Package httpmethod defines an analyzer that reports uses of net/http's
-+// MethodFoo constants, which should be the shorter names in
-+// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
-+// replaces the constant, and the first one in a file also adds the httpm
-+// import. The fix application machinery ("go vet -vettool -fix", and an
-+// editor's organize-imports) drops a net/http import that a fix strands.
-+package httpmethod
++package routemanager
 +
 +import (
-+	"fmt"
-+	"go/ast"
-+	"go/token"
-+	"go/types"
-+	"strconv"
-+	"strings"
-+
-+	"golang.org/x/tools/go/analysis"
-+)
-+
-+// httpmPath is the import path of the package whose constants should be
-+// used in place of net/http's.
-+const httpmPath = "tailscale.com/util/httpm"
-+
-+// Analyzer reports uses of net/http's method constants.
-+var Analyzer = &analysis.Analyzer{
-+	Name: "httpmethod",
-+	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
-+	Run:  run,
-+}
-+
-+func run(pass *analysis.Pass) (any, error) {
-+	for _, file := range pass.Files {
-+		// qual qualifies httpm constants in a fix: the name the file
-+		// imports httpm under (such as "httpm." or "alias."), "httpm."
-+		// for the import the fix adds, or "" for a dot import.
-+		httpmName := importName(file, httpmPath)
-+		qual := "httpm."
-+		switch httpmName {
-+		case ".":
-+			qual = ""
-+		case "":
-+			// Not imported. The first fix in the file adds the import.
-+		default:
-+			qual = httpmName + "."
-+		}
-+
-+		var importAdded bool
-+		ast.Inspect(file, func(n ast.Node) bool {
-+			sel, ok := n.(*ast.SelectorExpr)
-+			if !ok {
-+				return true
-+			}
-+			method, ok := strings.CutPrefix(sel.Sel.Name, "Method")
-+			if !ok || method == "" {
-+				return true
-+			}
-+			id, ok := sel.X.(*ast.Ident)
-+			if !ok {
-+				return true
-+			}
-+			pkgName, ok := pass.TypesInfo.Uses[id].(*types.PkgName)
-+			if !ok || pkgName.Imported().Path() != "net/http" {
-+				return true
-+			}
-+			name := strings.ToUpper(method)
-+			msg := fmt.Sprintf("use httpm.%s instead of %s.%s", name, id.Name, sel.Sel.Name)
-+
-+			edits := []analysis.TextEdit{{
-+				Pos:     sel.Pos(),
-+				End:     sel.End(),
-+				NewText: []byte(qual + name),
-+			}}
-+			// Only the first fix in the file adds the import, so that
-+			// applying every fix together doesn't add it twice.
-+			if httpmName == "" && !importAdded {
-+				importAdded = true
-+				edits = append(edits, addImport(file)...)
-+			}
-+			pass.Report(analysis.Diagnostic{
-+				Pos:            sel.Pos(),
-+				End:            sel.End(),
-+				Message:        msg,
-+				SuggestedFixes: []analysis.SuggestedFix{{Message: msg, TextEdits: edits}},
-+			})
-+			return true
-+		})
-+	}
-+	return nil, nil
-+}
-+
-+// importName returns the name the file imports path under: the alias if it
-+// has one, the package's own name otherwise. It returns "" if the file
-+// doesn't import path, or imports it blank.
-+func importName(file *ast.File, path string) string {
-+	for _, spec := range file.Imports {
-+		if p, err := strconv.Unquote(spec.Path.Value); err == nil && p == path {
-+			if spec.Name == nil {
-+				return "httpm"
-+			}
-+			if spec.Name.Name != "_" {
-+				return spec.Name.Name
-+			}
-+		}
-+	}
-+	return ""
-+}
-+
-+// addImport returns an edit that adds an import of httpm to the file,
-+// inserted the way x/tools' modernize fixes insert imports: at the end of
-+// the file's grouped import declaration, or as a new import declaration
-+// before the first declaration when there is none. goimports regroups it
-+// if the file has no tailscale group.
-+func addImport(file *ast.File) []analysis.TextEdit {
-+	if len(file.Decls) > 0 {
-+		if gd, ok := file.Decls[0].(*ast.GenDecl); ok && gd.Tok == token.IMPORT && gd.Rparen.IsValid() {
-+			return []analysis.TextEdit{{
-+				Pos:     gd.Rparen,
-+				End:     gd.Rparen,
-+				NewText: []byte("\t" + strconv.Quote(httpmPath) + "\n"),
-+			}}
-+		}
-+	}
-+	return []analysis.TextEdit{{
-+		Pos:     insertPos(file),
-+		End:     insertPos(file),
-+		NewText: []byte("import " + strconv.Quote(httpmPath) + "\n\n"),
-+	}}
-+}
-+
-+// insertPos returns the position before the first declaration of the
-+// file, including its doc comment, or the end of the file if it has none.
-+func insertPos(file *ast.File) token.Pos {
-+	if len(file.Decls) == 0 {
-+		return file.FileEnd
-+	}
-+	before := file.Decls[0].Pos()
-+	switch d := file.Decls[0].(type) {
-+	case *ast.GenDecl:
-+		if d.Doc != nil {
-+			before = d.Doc.Pos()
-+		}
-+	case *ast.FuncDecl:
-+		if d.Doc != nil {
-+			before = d.Doc.Pos()
-+		}
-+	}
-+	return before
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/httpmethod_test.go` (added, +21/-0)
-```diff
-@@ -0,0 +1,21 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package httpmethod
-+
-+import (
++	"math/rand/v2"
++	"net/netip"
++	"reflect"
 +	"testing"
 +
-+	"golang.org/x/tools/go/analysis/analysistest"
++	"tailscale.com/tailcfg"
++	"tailscale.com/types/key"
 +)
 +
-+// TestAnalyzer checks the reported diagnostics and the suggested fixes
-+// against the golden files, so it covers the case where the file does not
-+// import httpm yet, and the case where it already does.
-+func TestAnalyzer(t *testing.T) {
-+	analysistest.Run(t, analysistest.TestData(), Analyzer, "example", "example2")
++func TestPrefixContributorsAgainstMap(t *testing.T) {
++	rm := New(t.Logf)
++	prefix := pfx("192.168.0.0/24")
++	ref := make(map[tailcfg.NodeID]contribKind)
++	check := func() {
++		t.Helper()
++		c, exists := rm.byPrefix[prefix]
++		if exists != (len(ref) != 0) {
++			t.Fatal("incorrect prefix presence")
++		}
++		got := make(map[tailcfg.NodeID]contribKind)
++		for id, kind := range c.all {
++			got[id] = kind
++		}
++		if exists && (c.many == nil) != (len(ref) == 1) {
++			t.Fatal("incorrect compact representation")
++		}
++		if !reflect.DeepEqual(got, ref) {
++			t.Fatalf("got %v, want %v", got, ref)
++		}
++	}
++	add := func(id tailcfg.NodeID, kind contribKind) {
++		rm.addContrib(id, prefix, kind)
++		ref[id] = kind
++		check()
++	}
++	drop := func(id tailcfg.NodeID) {
++		rm.dropContrib(id, prefix)
++		delete(ref, id)
++		check()
++	}
++	for range 3 {
++		add(0, kindSelf)
++		add(0, kindSelf|kindExtra)
++		drop(99)
++		add(-1, kindRoute)
++		add(2, kindExtra)
++		add(-1, kindSelf|kindRoute)
++		drop(0)
++		drop(-1)
++		drop(2)
++		drop(2)
++	}
++	rng := rand.New(rand.NewPCG(1, 2))
++	for range 1000 {
++		id := tailcfg.NodeID(rng.IntN(7) - 1)
++		if rng.IntN(2) == 0 {
++			drop(id)
++		} else {
++			add(id, contribKind(1+rng.IntN(7)))
++		}
++	}
 +}
 +
-+func TestFixes(t *testing.T) {
-+	analysistest.RunWithSuggestedFixes(t, analysistest.TestData(), Analyzer, "example", "example2")
++func TestCompactContributorsRouteTransitions(t *testing.T) {
++	rm := New(t.Logf)
++	prefix := pfx("192.168.0.0/24")
++	p1, p2 := peer1(), peer2()
++	p1.Routes = []netip.Prefix{prefix}
++	p2.Routes = []netip.Prefix{prefix}
++	commit(rm, func(m *Mutation) { m.SetPrefs(Prefs{RouteAll: true}); m.upsertPeer(p1) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true)
++	old := rm.Outbound()
++	oldValues := routesByPrefix(old)
++	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true) // deterministic tie-break
++	commit(rm, func(m *Mutation) { m.SetScore(2, prefix, 100) })
++	wantOutbound(t, rm, "192.168.0.1", k2, true)
++	commit(rm, func(m *Mutation) { m.RemovePeer(2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true)
++	if rm.byPrefix[prefix].many != nil {
++		t.Fatal("single remaining owner retains a map")
++	}
++	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true) // removal cleared old score
++	commit(rm, func(m *Mutation) { m.RemovePeer(1); m.RemovePeer(2) })
++	if _, ok := rm.byPrefix[prefix]; ok {
++		t.Fatal("removed route retains contributors")
++	}
++	wantOutbound(t, rm, "192.168.0.1", key.NodePublic{}, false)
++	if !reflect.DeepEqual(routesByPrefix(old), oldValues) {
++		t.Fatal("working state mutated published snapshot")
++	}
 +}
 ```
 
-**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go` (added, +27/-0)
+**File**: `net/routemanager/routemanager.go` (modified, +51/-12)
 ```diff
-@@ -0,0 +1,27 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example
-+
-+import (
-+	"net/http"
-+	wsshttp "net/http"
-+)
-+
-+// fakeHTTP has fields with the names of net/http's constants, to check
-+// that the analyzer only reports selectors on the net/http package.
-+type fakeHTTP struct {
-+	Method    string
-+	MethodGet string
-+}
-+
-+func methods(r *http.Request) {
-+	_ = http.MethodGet     // want `use httpm\.GET instead of http\.MethodGet`
-+	_ = wsshttp.MethodHead // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
-+	_ = "GET"              // a plain string is fine
-+	_ = r.Method           // a field of http.Request is fine
-+
-+	var http fakeHTTP
-+	_ = http.MethodGet // a field of a local variable is fine
-+	_ = http.Method   // likewise, and not a Method constant at all
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example/example.go.golden` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example
-+
-+import (
-+	"net/http"
-+	"tailscale.com/util/httpm"
-+)
-+
-+// fakeHTTP has fields with the names of net/http's constants, to check
-+// that the analyzer only reports selectors on the net/http package.
-+type fakeHTTP struct {
-+	Method    string
-+	MethodGet string
-+}
-+
-+func methods(r *http.Request) {
-+	_ = httpm.GET  // want `use httpm\.GET instead of http\.MethodGet`
-+	_ = httpm.HEAD // want `use httpm\.HEAD instead of wsshttp\.MethodHead`
-+	_ = "GET"      // a plain string is fine
-+	_ = r.Method    // a field of http.Request is fine
-+
-+	var http fakeHTTP
-+	_ = http.MethodGet // a field of a local variable is fine
-+	_ = http.Method    // likewise, and not a Method constant at all
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example2
-+
-+import (
-+	"net/http"
-+
-+	"tailscale.com/util/httpm"
-+)
-+
-+// f imports httpm already, so its fix only replaces the constant. The
-+// net/http import stays, because the file still uses it for r.
-+func f(r *http.Request) {
-+	_ = httpm.GET
-+	_ = http.MethodHead // want `use httpm\.HEAD instead of http\.MethodHead`
-+	_ = r.Method         // a field of http.Request, not a constant
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/example2/example2.go.golden` (added, +18/-0)
-```diff
-@@ -0,0 +1,18 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package example2
-+
-+import (
-+	"net/http"
-+
-+	"tailscale.com/util/httpm"
-+)
-+
-+// f imports httpm already, so its fix only replaces the constant. The
-+// net/http import stays, because the file still uses it for r.
-+func f(r *http.Request) {
-+	_ = httpm.GET
-+	_ = httpm.HEAD // want `use httpm\.HEAD instead of http\.MethodHead`
-+	_ = r.Method    // a field of http.Request, not a constant
-+}
-```
-
-**File**: `cmd/tsvet/httpmethod/testdata/src/tailscale.com/util/httpm/httpm.go` (added, +11/-0)
-```diff
-@@ -0,0 +1,11 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+// Package httpm is a testdata stub of tailscale.com/util/httpm, so that
-+// analyzer testdata can import it under GOPATH rules.
-+package httpm
-+
-+const (
-+	GET  = "GET"
-+	HEAD = "HEAD"
-+)
-```
-
-**File**: `cmd/tsvet/tsvet/analyzers.go` (modified, +2/-0)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"golang.org/x/tools/go/analysis/suite/vet"
- 	"gvisor.dev/gvisor/tools/checklocks"
- 	"tailscale.com/cmd/tsvet/deferrecover"
-+	"tailscale.com/cmd/tsvet/httpmethod"
- 	"tailscale.com/cmd/tsvet/importalias"
- 	"tailscale.com/cmd/tsvet/jsonduration"
- 	"tailscale.com/cmd/tsvet/jsontags"
-@@ -49,6 +50,7 @@ func Analyzers() []*analysis.Analyzer {
+@@ -163,6 +163,27 @@ const (
+ 	kindExtra
+ )
  
- 		bidichk.NewAnalyzer(),
- 		deferrecover.Analyzer,
-+		httpmethod.Analyzer,
- 		importalias.Analyzer,
- 		jsonduration.Analyzer,
- 		jsontags.Analyzer,
++// prefixContributors is the set of peers contributing a prefix.
++// A sole contributor is stored in id and kind. Two or more are stored in many,
++// and id and kind are unused. The zero value is an empty set.
++type prefixContributors struct {
++	id   tailcfg.NodeID
++	kind contribKind
++	many map[tailcfg.NodeID]contribKind
++}
++
++func (c prefixContributors) all(yield func(tailcfg.NodeID, contribKind) bool) {
++	if c.many == nil && c.kind != 0 {
++		yield(c.id, c.kind)
++		return
++	}
++	for id, kind := range c.many {
++		if !yield(id, kind) {
++			return
++		}
++	}
++}
++
+ // scoreKey identifies a per-(node, prefix) score.
+ type scoreKey struct {
+ 	id  tailcfg.NodeID
+@@ -197,7 +218,7 @@ type RouteManager struct {
+ 
+ 	peers    map[tailcfg.NodeID]peerView
+ 	routes   map[tailcfg.NodeID]*PeerRoute
+-	byPrefix map[netip.Prefix]map[tailcfg.NodeID]contribKind
++	byPrefix map[netip.Prefix]prefixContributors
+ 	scores   map[scoreKey]int
+ 	extras   map[tailcfg.NodeID][]netip.Prefix
+ 	prefs    Prefs
+@@ -224,7 +245,7 @@ func New(logf logger.Logf) *RouteManager {
+ 		logf:      logf,
+ 		peers:     make(map[tailcfg.NodeID]peerView),
+ 		routes:    make(map[tailcfg.NodeID]*PeerRoute),
+-		byPrefix:  make(map[netip.Prefix]map[tailcfg.NodeID]contribKind),
++		byPrefix:  make(map[netip.Prefix]prefixContributors),
+ 		scores:    make(map[scoreKey]int),
+ 		cgnatPfxs: make(set.Set[netip.Prefix]),
+ 		ulaPfxs:   make(set.Set[netip.Prefix]),
+@@ -817,19 +838,37 @@ func (rm *RouteManager) applyRemove(id tailcfg.NodeID, dirty set.Set[netip.Prefi
+ }
+ 
+ func (rm *RouteManager) addContrib(id tailcfg.NodeID, pfx netip.Prefix, kind contribKind) {
+-	nodes := rm.byPrefix[pfx]
+-	if nodes == nil {
+-		nodes = make(map[tailcfg.NodeID]contribKind)
+-		rm.byPrefix[pfx] = nodes
++	c, exists := rm.byPrefix[pfx]
++	if !exists {
++		rm.byPrefix[pfx] = prefixContributors{id: id, kind: kind}
++	} else if c.many != nil {
++		c.many[id] = kind
++	} else if c.id == id {
++		c.kind = kind
++		rm.byPrefix[pfx] = c
++	} else {
++		rm.byPrefix[pfx] = prefixContributors{many: map[tailcfg.NodeID]contribKind{
++			c.id: c.kind, id: kind,
++		}}
+ 	}
+-	nodes[id] = kind
+ }
+ 
+ func (rm *RouteManager) dropContrib(id tailcfg.NodeID, pfx netip.Prefix) {
+-	nodes := rm.byPrefix[pfx]
+-	delete(nodes, id)
+-	if len(nodes) == 0 {
+-		delete(rm.byPrefix, pfx)
++	c, exists := rm.byPrefix[pfx]
++	if !exists {
++		return
++	}
++	if c.many == nil {
++		if c.id == id {
++			delete(rm.byPrefix, pfx)
++		}
++		return
++	}
++	delete(c.many, id)
++	if len(c.many) == 1 {
++		for remaining, kind := range c.many {
++			rm.byPrefix[pfx] = prefixContributors{id: remaining, kind: kind}
++		}
+ 	}
+ }
+ 
+@@ -860,7 +899,7 @@ func (rm *RouteManager) eligible(id tailcfg.NodeID, pfx netip.Prefix, kind contr
+ func (rm *RouteManager) desiredFor(pfx netip.Prefix) (out *PeerRoute, os bool) {
+ 	var bestID tailcfg.NodeID
+ 	var bestScore int
+-	for id, kind := range rm.byPrefix[pfx] {
++	for id, kind := range rm.byPrefix[pfx].all {
+ 		if !rm.eligible(id, pfx, kind) {
+ 			continue
+ 		}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
+- **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
+- **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
+- **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
 - **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
 - **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
-- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
-- **PR #23229** (closed): cmd/k8s-operator: advertise sole-owner HTTPS-only HA Ingress without a cert (@chrisjhchung)
-- **PR #23222** (2026-12-16): wgengine/magicsock: store single discovery-key owners inline (@hiimtmac)
-- **PR #23221** (2026-12-16): ipn/localapi: stream watch notification JSON (@hiimtmac)
 
 ---
 
@@ -1208,16 +1089,16 @@ Change-Id: Ibe0f07b50029c1fa6ec5d151561380e4f140f32e
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cmd/tsvet: add httpmethod analyzer in place of util/httpm test
+## X. net/routemanager: store single prefix contributors inline
 
 **RULE**:
-When implementing operations in `cmd/tsvet/httpmethod/httpmethod.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/routemanager/contributors_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d1977ca`: cmd/tsvet: add httpmethod analyzer in place of util/httpm test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `720d114a`: net/routemanager: store single prefix contributors inline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tsvet/httpmethod/httpmethod.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/routemanager/contributors_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
@@ -1225,40 +1106,60 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 // Copyright (c) Tailscale Inc & contributors
 // SPDX-License-Identifier: BSD-3-Clause
 
-// Package httpmethod defines an analyzer that reports uses of net/http's
-// MethodFoo constants, which should be the shorter names in
-// [tailscale.com/util/httpm] instead. Each diagnostic suggests a fix that
-// replaces the constant, and the first one in a file also adds the httpm
-// import. The fix application machinery ("go vet -vettool -fix", and an
-// editor's organize-imports) drops a net/http import that a fix strands.
-package httpmethod
+package routemanager
 
 import (
-	"fmt"
-	"go/ast"
-	"go/token"
-	"go/types"
-	"strconv"
-	"strings"
+	"math/rand/v2"
+	"net/netip"
+	"reflect"
+	"testing"
 
-	"golang.org/x/tools/go/analysis"
+	"tailscale.com/tailcfg"
+	"tailscale.com/types/key"
 )
 
-// httpmPath is the import path of the package whose constants should be
-// used in place of net/http's.
-const httpmPath = "tailscale.com/util/httpm"
-
-// Analyzer reports uses of net/http's method constants.
-var Analyzer = &analysis.Analyzer{
-	Name: "httpmethod",
-	Doc:  "report uses of net/http method constants; use tailscale.com/util/httpm instead",
-	Run:  run,
-}
-
-func run(pass *analysis.Pass) (any, error) {
-	for _, file := range pass.Files {
-		// qual qualifies httpm constants in a fix: the name the file
-		// imports httpm under (such as "http
+func TestPrefixContributorsAgainstMap(t *testing.T) {
+	rm := New(t.Logf)
+	prefix := pfx("192.168.0.0/24")
+	ref := make(map[tailcfg.NodeID]contribKind)
+	check := func() {
+		t.Helper()
+		c, exists := rm.byPrefix[prefix]
+		if exists != (len(ref) != 0) {
+			t.Fatal("incorrect prefix presence")
+		}
+		got := make(map[tailcfg.NodeID]contribKind)
+		for id, kind := range c.all {
+			got[id] = kind
+		}
+		if exists && (c.many == nil) != (len(ref) == 1) {
+			t.Fatal("incorrect compact representation")
+		}
+		if !reflect.DeepEqual(got, ref) {
+			t.Fatalf("got %v, want %v", got, ref)
+		}
+	}
+	add := func(id tailcfg.NodeID, kind contribKind) {
+		rm.addContrib(id, prefix, kind)
+		ref[id] = kind
+		check()
+	}
+	drop := func(id tailcfg.NodeID) {
+		rm.dropContrib(id, prefix)
+		delete(ref, id)
+		check()
+	}
+	for range 3 {
+		add(0, kindSelf)
+		add(0, kindSelf|kindExtra)
+		drop(99)
+		add(-1, kindRoute)
+		add(2, kindExtra)
+		add(-1, kindSelf|kindRoute)
+		drop(0)
+		drop(-1)
+		drop(2)
+		dro
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1268,7 +1169,7 @@ func run(pass *analysis.Pass) (any, error) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d1977ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `720d114a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

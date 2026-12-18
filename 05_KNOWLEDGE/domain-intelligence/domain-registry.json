@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T04:28:36.988Z",
+  "last_updated": "2026-12-18T04:42:51.719Z",
   "total_records": 4347,
   "domains": {
     "A": {
@@ -10234,8 +10234,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "3c2f1425a8785a5d9d31386539daccf477cc3ff4656c30e9e8452eade593ce3a",
-      "created_at": "2026-12-17T06:19:33.289Z"
+      "content_hash": "d49ee57b21c8a0016c1b2b6767b50ebbf2d70522146b16939f8823e4dbb1535a",
+      "created_at": "2026-12-18T04:42:40.774Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -15261,8 +15261,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "b68e8ecc502523ec7d5d3a57aba25a7aa1b74cd9aad049ed7d8373aa32bbcfcd",
-      "created_at": "2026-12-17T06:19:40.536Z"
+      "content_hash": "3147d7795dfebca7bf1be2eff7758d1ea90d97e77aedf29b5cc435f2f87fc564",
+      "created_at": "2026-12-18T04:42:51.719Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -21537,8 +21537,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "065b957fcd836cf2555bab7402c7d1632fe6fa168e74473d19d0798c7afd02cc",
-      "created_at": "2026-12-15T17:14:58.830Z"
+      "content_hash": "db55917cbe71a0c0e3823712995159916ce415a9fc71f61833575ca1ef55a08b",
+      "created_at": "2026-12-18T04:42:43.986Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -21855,8 +21855,8 @@
       "title": "Architecture Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeronsh-zeron-architecture-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "fc85490229cbededf8dd713284f169f824ff5d6e58b3b10bafcfffe6a2ea9b69",
-      "created_at": "2026-12-09T11:33:43.580Z"
+      "content_hash": "05a5d10bf99f56f9fced69bcc506c775671dac2a345c5261cc46f2241984aaf0",
+      "created_at": "2026-12-18T04:42:31.308Z"
     },
     "domain_intelligence-technical-construction-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-inva",
@@ -21873,8 +21873,8 @@
       "title": "Architecture Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zeronsh-zeron-learnings-architecture-intelligence-zeronsh-zeron-learnings-core-i.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "39384450462caada4a8e81326b641599bda9a6efe343e3d5439e7082f302abdc",
-      "created_at": "2026-12-09T11:33:54.792Z"
+      "content_hash": "afefc2477358da30270bcfc42d365aa5de9933f945ca016a2d3f43efb957f922",
+      "created_at": "2026-12-18T04:42:48.796Z"
     },
     "domain_intelligence-technical-construction-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learni": {
       "record_id": "domain_intelligence-technical-construction-intelligence-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learni",
@@ -54335,8 +54335,8 @@
       "title": "Research & Knowledge Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-research-knowledge-intelligence-ashmotv-h3-sty.md",
       "repository": "Ashmotv/H3-Style-Transfer-LoRA",
-      "content_hash": "0572414ed46bb705fd9d17d0099a25e9ebbb6d5ec88d5514188747e803c9f147",
-      "created_at": "2026-12-10T02:23:18.046Z"
+      "content_hash": "c711df03790e1d92b6939be41acb56b76efc0d102687b5bf77794b86d8b464ea",
+      "created_at": "2026-12-18T04:42:28.142Z"
     },
     "DOM-D-7CBB73C6": {
       "record_id": "DOM-D-7CBB73C6",
@@ -54386,8 +54386,8 @@
       "title": "Research & Knowledge Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
-      "content_hash": "e580ee55ca933a2f40bf1044f265cde3cfea36d3af88f4426e325aad1aa272a7",
-      "created_at": "2026-12-10T02:23:38.414Z"
+      "content_hash": "96c25ec2601de31bed614cbce1ae34ed9c82f3d90fc7560cdcb1593cbffb7b30",
+      "created_at": "2026-12-18T04:42:50.087Z"
     },
     "domain_intelligence-content-information-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",

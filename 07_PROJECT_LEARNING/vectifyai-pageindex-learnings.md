@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source**: github ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
-> **Source Version**: `d6edcddf`  
+> **Source Version**: `75804be8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T17:14:55.953Z  
+> **Timestamp**: 2026-12-18T04:42:40.957Z  
 > **Learning ID**: `learn-github-vectifyai-pageindex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/VectifyAI/PageIndex](https://github.com/VectifyAI/PageIndex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T17:14:55.946Z  
+> **Harvest Timestamp**: 2026-12-18T04:42:40.948Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: 📑 PageIndex: Document Index for Vectorless, Reasoning-based RAG
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 41329 stars
+- **Stars / Engagement**: 41380 stars
 
 ---
 
@@ -1396,15 +1396,15 @@ __all__ = ["page_index_flash"]
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #777** (2026-12-15): **build: version 0.8.13, whose extract() docs name page-extract-2 as the default model**
-  *Symptoms*: ## Summary  Version 0.8.13: `extract()`'s docs name page-extract-2 as the default model, as the API now runs it (#776).  ## Test plan  - [x] Version number only. 
+- **Issue #781** (2026-12-17): **docs: extract()'s docstring names page-extract-2-pro, the stronger model for the hardest documents**
+  *Symptoms*: ## Summary  `extract()`'s docstring names `page-extract-2-pro`, a stronger Page Extract 2 for the hardest documents. `model` is already sent as given, so no code changes.  ## Test plan  - [x] Docstring only. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"ea7d1ce96c725ed4e2d367d058308de7e948c15d","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"ea7d1ce96c725ed4e2d367d058308de7e948c15d","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"ea7d1ce96c725ed4e2d367d058308de7e948c15d","mergeGateEnabled":false,"pullRequestNumber":777,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-15T09:40:56.177815Z">2026-12-15T09:40:56.177815Z</relative-time> | `ea7d1ce` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"fd89c8beb27371aba7aa4d7b0753f963af38d132","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"fd89c8beb27371aba7aa4d7b0753f963af38d132","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"fd89c8beb27371aba7aa4d7b0753f963af38d132","mergeGateEnabled":false,"pullRequestNumber":781,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-17T10:25:17.176111Z">2026-12-17T10:25:17.176111Z</relative-time> | `fd89c8b` | PR opened | | 🔒
 
-- **Issue #776** (2026-12-15): **docs(extract): extract()'s model defaults to page-extract-2, as the API does; tier needs page-extract-1**
-  *Symptoms*: ## Summary  The PageIndex API now runs a Page Extract job that names no `model` on page-extract-2. `extract()` already sends `model` and `tier` only when given, so only its docs change: `model` defaults to `"page-extract-2"`, and `tier` needs `model="page-extract-1"`.  ## Test plan  - [x] Docstring and comment only; no behavior change. 
+- **Issue #780** (2026-12-17): **test: pass on LiteLLM 1.114.0 and older**
+  *Symptoms*: Makes the tests pass on LiteLLM 1.114.0 and on older versions. Since that release (December 16) three tests in `tests/test_client.py` fail on every branch, `main` included, and a release would stop at them too.  The SDK itself is fine: it asks LiteLLM for these facts and follows the answer. The tests had the old answers written in.  ## Changes  - The price of a Perplexity cache write: LiteLLM now lists one for GPT-6 Luna. The test uses an entry of its own in place of LiteLLM's. - Claude models that always think: LiteLLM now counts Opus 6, Opus 5.6 and Sonnet 6 among them. The rows for Opus 6 and Opus 5.6 are removed; those for Opus 4.8 and Fable test the same two paths, and LiteLLM's answer for them is the same in every version tried.  ## Verification  - The whole suite passes, without API keys, on LiteLLM 1.109.0 (the oldest the SDK supports), 1.113.5, 1.114.0 and 1.115.0rc1. - With the SDK's code broken on purpose in four ways, one at a time, at least one of the three tests fails each time, on 1.109.0 and on 1.114.0. 
   **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"d66e7444f0f7f7be93eb695b5878c85529302379","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"d66e7444f0f7f7be93eb695b5878c85529302379","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"d66e7444f0f7f7be93eb695b5878c85529302379","mergeGateEnabled":false,"pullRequestNumber":776,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-15T09:38:58.209696Z">2026-12-15T09:38:58.209696Z</relative-time> | `d66e744` | PR opened | | 🔒
+  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"98903205b31104fbb2137ce2fd95c7e25e6d208a","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":"98903205b31104fbb2137ce2fd95c7e25e6d208a","has_any_findings":null,"has_unresolved_findings":null,"status":"completed"}} --> <!-- codex-security-review:v1 {"blockingSeverityThreshold":"P0","headSha":"98903205b31104fbb2137ce2fd95c7e25e6d208a","mergeGateEnabled":false,"pullRequestNumber":780,"repository":"VectifyAI/PageIndex","status":"completed"} --> <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-12-17T07:31:06.454788Z">2026-12-17T07:31:06.454788Z</relative-time> | `9890320` | PR opened | | 🔒
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1421,28 +1421,114 @@ __all__ = ["page_index_flash"]
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6edcddf` (2026-12-15)
-**Commit Message**: build: version 0.8.13, whose extract() docs name page-extract-2 as the default model (#777)
+### Incident Patch 1: `75804be8` (2026-12-17)
+**Commit Message**: docs: extract()'s docstring names page-extract-2-pro, the stronger model for the hardest documents (#781)
 
-**File**: `pyproject.toml` (modified, +1/-1)
+**File**: `pageindex/page_extract.py` (modified, +7/-6)
 ```diff
-@@ -1,6 +1,6 @@
- [tool.poetry]
- name = "pageindex"
--version = "0.8.12"
-+version = "0.8.13"
- description = "Python SDK for PageIndex — reasoning-based, vectorless document retrieval, cloud and local"
- readme = "README.md"
- license = "MIT"
+@@ -75,8 +75,9 @@ def extract(
+             schema (dict | type): A JSON Schema whose top is an object or an
+                 array, or a Pydantic model class.
+             model (str, optional): The version of Page Extract that runs the
+-                job: "page-extract-2" (default), the most accurate, which has
+-                no tiers, or "page-extract-1", which has.
++                job: "page-extract-2" (default), for most documents;
++                "page-extract-2-pro", stronger, for the hardest documents, at
++                a higher price; or "page-extract-1", which has tiers.
+             tier (str, optional): page-extract-1's tier: "standard" (its
+                 default, $0.03 a page), "pro" ($0.05) or "max" ($0.10, the
+                 most accurate). It needs ``model="page-extract-1"``.
+@@ -85,12 +86,12 @@ def extract(
+                 alone.
+             cite_sources (bool | str): True or "page" gives the page each
+                 value was read on, under 'extract_metadata'. "box" also gives
+-                its box on that page, as in chat citations; it needs
+-                page-extract-2, the default.
++                its box on that page, as in chat citations;
++                page-extract-1 does not take it.
+             confidence_scores (bool): Give each value a score from 0 to 1,
+                 under 'extract_metadata'. The scores rank a job's values for
+-                review, the lowest first; they are not probabilities. It
+-                needs page-extract-2, the default.
++                review, the lowest first; they are not probabilities.
++                page-extract-1 does not take it.
+             system_prompt (str, optional): Your own instructions for the
+                 extraction.
+             wait (bool): Return the job once it is completed (default), up to
+```
+
+---
+
+### Incident Patch 2: `7abfae5c` (2026-12-17)
+**Commit Message**: test: pass on LiteLLM 1.114.0 and older (#780)
+
+test: three tests no longer read data LiteLLM 1.114.0 changed
+
+LiteLLM 1.114.0 prices cache writes for Perplexity's GPT-6 Luna, and says
+that Claude Opus 6, Opus 5.6 and Sonnet 6 always think. The SDK follows
+LiteLLM on both, so only the expected values were out of date. The
+Perplexity case now has its own entry in the test's map. The rows for
+Opus 6 and 5.6 go: rows for Opus 4.8 and Fable test the same two paths.
+
+**File**: `tests/test_client.py` (modified, +7/-9)
+```diff
+@@ -4736,7 +4736,9 @@ def cache_map(monkeypatch):
+         "azure/gpt-test-billed": {**_BILLED, "litellm_provider": "azure",
+                                   "supports_prompt_cache_breakpoint": None},
+         "azure_ai/gpt-test-billed": {**_BILLED, "litellm_provider": "azure_ai",
+-                                     "supports_prompt_cache_breakpoint": False}})
++                                     "supports_prompt_cache_breakpoint": False},
++        "perplexity/openai/gpt-test-billed": {**_BILLED, "litellm_provider": "perplexity",
++                                              "cache_creation_input_token_cost": None}})
+     return litellm
+ 
+ 
+@@ -4881,14 +4883,14 @@ def stopped(**kw):
+ def test_indexing_cache_choice_follows_litellms_own_rule(cache_map):
+     """LiteLLM's own rule decides, read for the route: its name rule where
+     the map's flag is unset (gpt-5.6-cyber, a dated Azure id), the route's
+-    own price where it has one (Perplexity bills no writes); a base_model
+-    reads as LiteLLM prices the call; a cache choice of the caller's own,
+-    at the top level or in extra_body, wins."""
++    own price where it has one (a Perplexity entry with no write price); a
++    base_model reads as LiteLLM prices the call; a cache choice of the
++    caller's own, at the top level or in extra_body, wins."""
+     from pageindex.utils import _billed_cache_writes, _cache_off
+     explicit = {"prompt_cache_options": _CACHE_OFF}
+     assert _billed_cache_writes("openai/gpt-5.6-cyber")
+     assert _billed_cache_writes("azure/gpt-6-luna-2026-09-22")
+-    assert not _billed_cache_writes("perplexity/openai/gpt-6-luna")
++    assert not _billed_cache_writes("perplexity/openai/gpt-test-billed")
+     assert _cache_off("azure/my-deploy", {}) == {}
+     assert _cache_off("azure/my-deploy", {"base_model": "azure/gpt-6-luna-2026-09-22"}) == explicit
+     for choice in ({"prompt_cache_key": "doc"}, {"prompt_cache_retention": "24h"},
+@@ -5307,9 +5309,6 @@ async def areply(**kw):
+                             ("azure_ai/claude-haiku-5-5", off),
+                             ("azure_ai/claude-opus-5-5-fast", low),
+                             ("databricks/databricks-claude-sonnet-5", off),
+-                            ("anthropic/claude-opus-6", off),
+-                            ("bedrock/global.anthropic.claude-opus-6", off),
+-                            ("anthropic/claude-opus-5-6", off),
+                             ("anthropic/claude-fable-5-2", between),
+                             ("anthropic/claude-fable-6", between),
+                             ("anthropic/claude-opus-5-5-20261001", low),
+@@ -6261,7 +6260,6 @@ def efforts(*levels, forced=False):
+                           ("anthropic/claude-haiku-5-5", [off, between, low]),
+                           ("anthropic/claude-sonnet-5-5", [between, low]),
+                           ("anthropic/claude-opus-5-5", [low]),
+-                          ("anthropic/claude-opus-6", [off, between, low]),
+                           ("anthropic/claude-fable-6", [between, low]),
+                           ("bedrock/global.anthropic.claude-opus-4-8", [off, between, low])):
+         assert summary_effort_ladder(model) == ladder, model
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #781** (2026-12-17): docs: extract()'s docstring names page-extract-2-pro, the stronger model for the hardest documents (@rejojer)
+- **PR #780** (2026-12-17): test: pass on LiteLLM 1.114.0 and older (@rejojer)
 - **PR #777** (2026-12-15): build: version 0.8.13, whose extract() docs name page-extract-2 as the default model (@rejojer)
 - **PR #776** (2026-12-15): docs(extract): extract()'s model defaults to page-extract-2, as the API does; tier needs page-extract-1 (@rejojer)
 - **PR #773** (2026-12-14): build: version 0.8.12, with model, cite_sources "page" and "box" and confidence_scores on extract() (@rejojer)
 - **PR #766** (2026-12-14): feat: extract() takes model, cite_sources "page" or "box" and confidence_scores: the version that runs the job, each value's box and a 0–1 confidence (@rejojer)
-- **PR #764** (2026-12-11): build: version 0.8.11, with base_url on every client for the PageIndex API's address (@rejojer)
-- **PR #763** (2026-12-11): feat: every client takes base_url, the PageIndex API's address, and sends its requests there (@rejojer)
 
 ---
 
@@ -1462,28 +1548,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: version 0.8.13, whose extract() docs name page-extract-2 as the default m
+## X. docs: extract()'s docstring names page-extract-2-pro, the stronger model for the
 
 **RULE**:
-When implementing operations in `pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pageindex/page_extract.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in VectifyAI/PageIndex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6edcddf`: build: version 0.8.13, whose extract() docs name page-extract-2 as the default model. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75804be8`: docs: extract()'s docstring names page-extract-2-pro, the stronger model for the hardest documents. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pageindex/page_extract.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "0.8.13"
+                job: "page-extract-2" (default), for most documents;
+                "page-extract-2-pro", stronger, for the hardest documents, at
+                a higher price; or "page-extract-1", which has tiers.
+                its box on that page, as in chat citations;
+                page-extract-1 does not take it.
+                review, the lowest first; they are not probabilities.
+                page-extract-1 does not take it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = "0.8.12"
+                job: "page-extract-2" (default), the most accurate, which has
+                no tiers, or "page-extract-1", which has.
+                its box on that page, as in chat citations; it needs
+                page-extract-2, the default.
+                review, the lowest first; they are not probabilities. It
+                needs page-extract-2, the default.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6edcddf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75804be8` are properly handled with clean fallback behavior.

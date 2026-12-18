@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T21:47:19.513Z",
+  "timestamp": "2026-12-18T04:42:51.088Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T21:47:19.513Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T04:42:51.088Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `c3c5be12`  
+> **Source Version**: `4c8d345d`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T21:47:09.659Z  
+> **Timestamp**: 2026-12-18T04:42:37.750Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T21:47:09.655Z  
+> **Harvest Timestamp**: 2026-12-18T04:42:37.743Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 41021 stars
+- **Stars / Engagement**: 41039 stars
 
 ---
 
@@ -846,649 +846,241 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `78e6d297` (2026-12-17)
-**Commit Message**: all, .github/workflows: fix GOOS=android test builds and guard in CI
+### Incident Patch 1: `720d114a` (2026-12-17)
+**Commit Message**: net/routemanager: store single prefix contributors inline (#23224)
 
-Several *_test.go files lacked !android (or matching OS) build constraints
-corresponding to their implementation files, causing `GOOS=android go test`
-compilation to fail because GOOS=android implies the linux and unix build
-tags:
+Store a prefix's sole contributor and contribution flags directly.
+Allocate a map when another contributor appears, and collapse back
+to inline storage when only one remains.
 
-- feature/taildrop/peerapi_test.go (matches fileops_fs.go: !android)
-- net/dns/direct_test.go (matches direct.go: !android && !ios)
-- net/dns/direct_linux_test.go (linux && !android)
-- net/dns/direct_unix_test.go (unix && !android && !ios)
-- net/dns/manager_linux_test.go (matches manager_linux.go: !android)
-- net/netmon/interfaces_linux_test.go (matches interfaces_linux.go: !android)
-- net/netns/netns_linux_test.go (matches netns_linux.go: !android)
-- net/routetable/routetable_linux_test.go (matches routetable_linux.go: linux && !android)
-- ssh/tailssh/privs_test.go (matches incubator.go)
-- util/cloudinfo/cloudinfo_test.go (matches cloudinfo.go: !(ios || android || js))
-- wgengine/router/osrouter/router_linux_test.go (matches router_linux.go: !android)
-
-Update the android job in .github/workflows/test.yml to align with the
-cross job: set CGO_ENABLED=0, cache ~/.cache/go-build, build al
-
-**File**: `.github/workflows/test.yml` (modified, +44/-9)
-```diff
-@@ -578,33 +578,68 @@ jobs:
-         key: ${{ runner.os }}-${{ matrix.goos }}-${{ matrix.goarch }}-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
- 
-   android:
--    # similar to cross above, but android fails to build a few pieces of the
--    # repo. We should fix those pieces, they're small, but as a stepping stone,
--    # only test the subset of android that our past smoke test checked.
-+    # similar to cross above, excluding systray packages that depend on
-+    # fyne.io/systray (which does not support GOOS=android).
-     runs-on: ubuntu-24.04
--    timeout-minutes: 15
-+    timeout-minutes: 30
-     needs: gomod-cache
-     steps:
-     - name: checkout
-       uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-       with:
-         path: src
--      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
--      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
--      # some Android breakages early.
-+      # Non-CGO Android arm64 build and test compilation check.
-       # TODO(bradfitz): better; see https://github.com/tailscale/tailscale/issues/4482
-     - name: Restore Go module cache
-       uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-       with:
-         path: gomodcache
-         key: ${{ needs.gomod-cache.outputs.cache-key }}
-         enableCrossOsArchive: true
--    - name: build some
-+    - name: Restore Cache
-+      id: restore-cache
-+      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-+      with:
-+        # Note: this is only restoring the build cache. Mod cache is shared amongst
-+        # all jobs in the workflow.
-+        path: |
-+          ~/.cache/go-build
-+          ~\AppData\Local\go-build
-+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
-+        restore-keys: |
-+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
-+          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
-+          ${{ runner.os }}-android-arm64-go-
-+    - name: build all
-+      working-directory: src
-+      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
-+      env:
-+        GOOS: android
-+        GOARCH: arm64
-+        CGO_ENABLED: "0"
-+    - name: build tests
-       working-directory: src
--      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
-+      run: ./tool/go test -exec=true $(./tool/go list ./... | grep -vE '^tailscale\.com/(client/systray|cmd/systray|cmd/tailscale(/cli)?)$')
-       env:
-         GOOS: android
-         GOARCH: arm64
-+        CGO_ENABLED: "0"
-+    - name: Tidy cache
-+      working-directory: src
-+      shell: bash
-+      run: |
-+        find $(go env GOCACHE) -type f -mmin +90 -delete
-+    - name: Save Cache
-+      # Save cache even on failure, but only on cache miss and main branch to avoid thrashing.
-+      if: always() && steps.restore-cache.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
-+      uses: actions/cache/save@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-+      with:
-+        # Note: this is only saving the build cache. Mod cache is shared amongst
-+        # all jobs in the workflow.
-+        path: |
-+          ~/.cache/go-build
-+          ~\AppData\Local\go-build
-+        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
- 
-   wasm: # builds tsconnect, which is the only wasm build we support
-     runs-on: ubuntu-24.04
-```
-
-**File**: `feature/taildrop/peerapi_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
-+
- package taildrop
- 
- import (
-```
-
-**File**: `net/dns/direct_linux_test.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
--//go:build linux
-+//go:build linux && !android
- 
- package dns
- 
-```
-
-**File**: `net/dns/direct_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android && !ios
-+
- package dns
- 
- import (
-```
-
-**File**: `net/dns/direct_unix_test.go` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
--//go:build unix
-+//go:build unix && !android && !ios
- 
- package dns
- 
-```
-
-**File**: `net/dns/manager_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
-+
- package dns
- 
- import (
-```
-
-**File**: `net/netmon/interfaces_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
-+
- package netmon
- 
- import (
-```
-
-**File**: `net/netns/netns_linux_test.go` (modified, +2/-0)
-```diff
-@@ -1,6 +1,8 @@
- // Copyright (c) Tailscale Inc & contributors
- // SPDX-License-Identifier: BSD-3-Clause
- 
-+//go:build !android
-+
- package netns
- 
- import (
-```
-
----
-
-### Incident Patch 2: `029de60e` (2026-12-17)
-**Commit Message**: net/routemanager: build initial route tables before publishing (#23223)
-
-Use the existing full-rebuild path when a mutation starts with no
-peers and changes routing prefixes. This avoids repeatedly copying
-persistent tree paths for intermediate tables that are never published.
-
-Keep incremental updates for mutations starting with existing peers.
-
-For 10,000 dual-stack peers on darwin/arm64, initial route construction
-allocations fall from 320.43 MB to 44.44 MB (86%), and execution time
-falls from 69.54 ms to 19.21 ms.
+For 10,000 peer/prefix associations on darwin/arm64, unique-prefix
+index construction allocates 1.33 MiB less memory and avoids 20,000
+allocations. Shared-pair construction allocates 0.26 MiB more due
+to larger index entries.
 
 Updates tailscale/corp#53470
 
-Change-Id: Idd4aa78f9e925cf49027faf7fd6ba413b2ea2df7
+Change-Id: I7cc8beda04b7969031e541c4cca24fe8f1c44e32
 
 Signed-off-by: Taylor <[REDACTED_EMAIL]>
 
-**File**: `net/routemanager/initial_build_test.go` (added, +84/-0)
+**File**: `net/routemanager/contributors_test.go` (added, +99/-0)
 ```diff
-@@ -0,0 +1,84 @@
+@@ -0,0 +1,99 @@
 +// Copyright (c) Tailscale Inc & contributors
 +// SPDX-License-Identifier: BSD-3-Clause
 +
 +package routemanager
 +
 +import (
++	"math/rand/v2"
 +	"net/netip"
 +	"reflect"
 +	"testing"
 +
-+	"github.com/gaissmai/bart"
++	"tailscale.com/tailcfg"
 +	"tailscale.com/types/key"
 +)
 +
-+func initialBuildSnapshotValues(table *bart.Table[*PeerRoute]) map[netip.Prefix]PeerRoute {
-+	out := make(map[netip.Prefix]PeerRoute)
-+	for prefix, route := range table.All() {
-+		out[prefix] = *route
++func TestPrefixContributorsAgainstMap(t *testing.T) {
++	rm := New(t.Logf)
++	prefix := pfx("192.168.0.0/24")
++	ref := make(map[tailcfg.NodeID]contribKind)
++	check := func() {
++		t.Helper()
++		c, exists := rm.byPrefix[prefix]
++		if exists != (len(ref) != 0) {
++			t.Fatal("incorrect prefix presence")
++		}
++		got := make(map[tailcfg.NodeID]contribKind)
++		for id, kind := range c.all {
++			got[id] = kind
++		}
++		if exists && (c.many == nil) != (len(ref) == 1) {
++			t.Fatal("incorrect compact representation")
++		}
++		if !reflect.DeepEqual(got, ref) {
++			t.Fatalf("got %v, want %v", got, ref)
++		}
 +	}
-+	return out
++	add := func(id tailcfg.NodeID, kind contribKind) {
++		rm.addContrib(id, prefix, kind)
++		ref[id] = kind
++		check()
++	}
++	drop := func(id tailcfg.NodeID) {
++		rm.dropContrib(id, prefix)
++		delete(ref, id)
++		check()
++	}
++	for range 3 {
++		add(0, kindSelf)
++		add(0, kindSelf|kindExtra)
++		drop(99)
++		add(-1, kindRoute)
++		add(2, kindExtra)
++		add(-1, kindSelf|kindRoute)
++		drop(0)
++		drop(-1)
++		drop(2)
++		drop(2)
++	}
++	rng := rand.New(rand.NewPCG(1, 2))
++	for range 1000 {
++		id := tailcfg.NodeID(rng.IntN(7) - 1)
++		if rng.IntN(2) == 0 {
++			drop(id)
++		} else {
++			add(id, contribKind(1+rng.IntN(7)))
++		}
++	}
 +}
 +
-+// Compare the initial bulk path with the existing incremental algorithm.
-+// A route-less sentinel keeps the reference manager nonempty until the batch,
-+// then is removed in that batch. It contributes no routes to either snapshot.
-+func TestInitialBuildMatchesIncremental(t *testing.T) {
-+	for _, tc := range []struct {
-+		name  string
-+		prefs Prefs
-+		cfg   TailnetConfig
-+	}{
-+		{name: "default"},
-+		{name: "subnets", prefs: Prefs{RouteAll: true}},
-+		{name: "coarse", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{OneCGNAT: true}},
-+		{name: "ipv6-only", prefs: Prefs{RouteAll: true}, cfg: TailnetConfig{DisableIPv4: true}},
-+		{name: "exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true, ExitNodeID: 1}},
-+		{name: "unresolved-exit", prefs: Prefs{RouteAll: true, ExitNodeSelected: true}},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			bulk, incremental := New(t.Logf), New(t.Logf)
-+			for _, rm := range []*RouteManager{bulk, incremental} {
-+				commit(rm, func(m *Mutation) { m.SetPrefs(tc.prefs); m.SetTailnetConfig(tc.cfg) })
-+			}
-+			commit(incremental, func(m *Mutation) { m.upsertPeer(peerView{ID: -1, Key: key.NewNode().Public()}) })
-+			p1, p2 := peer1(), peer2()
-+			p1.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("0.0.0.0/0"), pfx("::/0"), pfx("100.64.0.0/10"), pfx("fd7a:115c:a1e0::/48")}
-+			p2.Routes = []netip.Prefix{pfx("192.168.0.0/16"), pfx("192.168.1.0/24")}
-+			p2.Jailed = true
-+			p2.MasqAddr4 = addr("100.64.0.99")
-+			oldOut, oldOS := bulk.Outbound(), bulk.OSRoutes()
-+			oldValues, oldOSCopy := initialBuildSnapshotValues(oldOut), oldOS.Clone()
-+			got := commit(bulk, func(m *Mutation) { m.upsertPeer(p1); m.upsertPeer(p2) })
-+			want := commit(incremental, func(m *Mutation) { m.RemovePeer(-1); m.upsertPeer(p1); m.upsertPeer(p2) })
-+			want.PeersRemoved-- // Exclude the reference-only sentinel.
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
-+				t.Fatal("bulk routing snapshots differ from incremental results")
-+			}
-+			got.Outbound, want.Outbound = nil, nil
-+			got.OSRoutes, want.OSRoutes = nil, nil
-+			if !reflect.DeepEqual(got, want) {
-+				t.Fatalf("commit results differ: got %+v, want %+v", got, want)
-+			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(oldOut), oldValues) || !oldOS.Equal(oldOSCopy) {
-+				t.Fatal("initial build mutated an existing snapshot")
-+			}
-+
-+			// A later update must preserve the bulk-built snapshots and match
-+			// the reference, including peer removal and data-plane attributes.
-+			publishedOut, publishedOS := bulk.Outbound(), bulk.OSRoutes()
-+			publishedValues, publishedOSCopy := initialBuildSnapshotValues(publishedOut), publishedOS.Clone()
-+			p2.Jailed = false
-+			p2.Routes = []netip.Prefix{pfx("192.168.2.0/24")}
-+			for _, rm := range []*RouteManager{bulk, incremental} {
-+				commit(rm, func(m *Mutation) { m.RemovePeer(1); m.upsertPeer(p2) })
-+			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(bulk.Outbound()), initialBuildSnapshotValues(incremental.Outbound())) || !bulk.OSRoutes().Equal(incremental.OSRoutes()) {
-+				t.Fatal("subsequent delta differs")
-+			}
-+			if !reflect.DeepEqual(initialBuildSnapshotValues(publishedOut), publishedValues) || !publishedOS.Equal(publishedOSCopy) {
-+				t.Fatal("delta mutated the published bulk snapshot")
-+			}
-+		})
++func TestCompactContributorsRouteTransitions(t *testing.T) {
++	rm := New(t.Logf)
++	prefix := pfx("192.168.0.0/24")
++	p1, p2 := peer1(), peer2()
++	p1.Routes = []netip.Prefix{prefix}
++	p2.Routes = []netip.Prefix{prefix}
++	commit(rm, func(m *Mutation) { m.SetPrefs(Prefs{RouteAll: true}); m.upsertPeer(p1) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true)
++	old := rm.Outbound()
++	oldValues := routesByPrefix(old)
++	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true) // deterministic tie-break
++	commit(rm, func(m *Mutation) { m.SetScore(2, prefix, 100) })
++	wantOutbound(t, rm, "192.168.0.1", k2, true)
++	commit(rm, func(m *Mutation) { m.RemovePeer(2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true)
++	if rm.byPrefix[prefix].many != nil {
++		t.Fatal("single remaining owner retains a map")
++	}
++	commit(rm, func(m *Mutation) { m.upsertPeer(p2) })
++	wantOutbound(t, rm, "192.168.0.1", k1, true) // removal cleared old score
++	commit(rm, func(m *Mutation) { m.RemovePeer(1); m.RemovePeer(2) })
++	if _, ok := rm.byPrefix[prefix]; ok {
++		t.Fatal("removed route retains contributors")
++	}
++	wantOutbound(t, rm, "192.168.0.1", key.NodePublic{}, false)
++	if !reflect.DeepEqual(routesByPrefix(old), oldValues) {
++		t.Fatal("working state mutated published snapshot")
 +	}
 +}
 ```
 
-**File**: `net/routemanager/routemanager.go` (modified, +7/-1)
+**File**: `net/routemanager/routemanager.go` (modified, +51/-12)
 ```diff
-@@ -527,6 +527,7 @@ func (m *Mutation) Commit() Result {
- 	var res Result
- 	dirty := make(set.Set[netip.Prefix])
- 	fullRebuild := false
-+	startedWithoutPeers := len(rm.peers) == 0
- 
- 	// before records each affected peer's key and allowed prefixes
- 	// as of the start of the commit, so Result.AllowedIPs can be
-@@ -617,7 +618,12 @@ func (m *Mutation) Commit() Result {
- 		}
- 	}
- 
--	if fullRebuild {
-+	// When populating an empty manager, build private tables in place and
-+	// publish once. Persistent insertion per prefix repeatedly copies tree
-+	// paths whose intermediate versions are never published, causing large
-+	// temporary allocations on initial full maps. Updates to populated
-+	// managers keep the incremental path and its snapshot isolation.
-+	if fullRebuild || (startedWithoutPeers && len(dirty) > 0) {
- 		rm.rebuildAll(&res)
- 	} else if len(dirty) > 0 {
- 		rm.applyDirty(dirty, &res)
-```
-
----
-
-### Incident Patch 3: `c3814693` (2026-12-15)
-**Commit Message**: ipn/ipnstate,ipn/ipnlocal,wgengine: add StatusBuilder.MutatePeerStatus
-
-Add StatusBuilder.MutatePeerStatus, mirroring MutateSelfStatus, so
-userspaceEngine, magicsock, and LocalBackend can populate disjoint
-PeerStatus fields in place instead of allocating and merging temporary
-PeerStatus structs per peer. This also avoids the redundant KeyExpiry
-allocation in AddPeer and lets SetPeerStatus hooks (including Taildrop)
-mutate the peer status directly without a feature-specific hook.
-
-Updates tailscale/corp#53470
-
-Change-Id: I5ba5f074e3c2bee64faa029f6f3bf40d06cebc5e
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-
-**File**: `ipn/ipnlocal/local.go` (modified, +37/-37)
-```diff
-@@ -1698,6 +1698,7 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
- 	exitNodeID := b.pm.CurrentPrefs().ExitNodeID()
- 	blankHostinfo := new(tailcfg.Hostinfo).View()
- 	lastProtocols := cn.PeerLastProtocols()
-+	setPeerStatusHooks := b.extHost.Hooks().SetPeerStatus
- 	for _, p := range cn.Peers() {
- 		tailscaleIPs := make([]netip.Addr, 0, p.Addresses().Len())
- 		for i := range p.Addresses().Len() {
-@@ -1710,45 +1711,44 @@ func (b *LocalBackend) populatePeerStatusLocked(sb *ipnstate.StatusBuilder) {
- 		if !hostinfo.Valid() {
- 			hostinfo = blankHostinfo
- 		}
--		ps := &ipnstate.PeerStatus{
--			InNetworkMap:    true,
--			UserID:          p.User(),
--			AltSharerUserID: p.Sharer(),
--			TailscaleIPs:    tailscaleIPs,
--			HostName:        hostinfo.Hostname(),
--			DNSName:         p.Name(),
--			OS:              hostinfo.OS(),
--			LastSeen:        p.LastSeen().Get(),
--			Online:          p.Online().Get(),
--			ShareeNode:      hostinfo.ShareeNode(),
--			ExitNode:        p.StableID() != "" && p.StableID() == exitNodeID,
--			SSH_HostKeys:    hostinfo.SSH_HostKeys().AsSlice(),
--			Location:        hostinfo.Location().AsStruct(),
--			Capabilities:    p.Capabilities().AsSlice(),
--			Protocol:        b.peerWGState[p.StableID()].Protocol,
--		}
--		// The current session comes first, so that LastProtocol
--		// is never empty while Protocol is set.
--		ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
--		for _, f := range b.extHost.Hooks().SetPeerStatus {
--			f(ps, p, cn)
--		}
--		if cm := p.CapMap(); cm.Len() > 0 {
--			ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
--			for k, v := range cm.All() {
--				ps.CapMap[k] = v.AsSlice()
-+		sb.MutatePeerStatus(p.Key(), func(ps *ipnstate.PeerStatus) {
-+			ps.InNetworkMap = true
-+			ps.UserID = p.User()
-+			ps.AltSharerUserID = p.Sharer()
-+			ps.TailscaleIPs = tailscaleIPs
-+			ps.HostName = hostinfo.Hostname()
-+			ps.DNSName = p.Name()
-+			ps.OS = hostinfo.OS()
-+			ps.LastSeen = p.LastSeen().Get()
-+			ps.Online = p.Online().Get()
-+			ps.ShareeNode = hostinfo.ShareeNode()
-+			ps.ExitNode = p.StableID() != "" && p.StableID() == exitNodeID
-+			ps.SSH_HostKeys = hostinfo.SSH_HostKeys().AsSlice()
-+			ps.Location = hostinfo.Location().AsStruct()
-+			ps.Capabilities = p.Capabilities().AsSlice()
-+			ps.Protocol = b.peerWGState[p.StableID()].Protocol
-+			// The current session comes first, so that LastProtocol
-+			// is never empty while Protocol is set.
-+			ps.LastProtocol = cmp.Or(ps.Protocol, lastProtocols[p.Key()])
-+			for _, f := range setPeerStatusHooks {
-+				f(ps, p, cn)
- 			}
--		}
--		peerStatusFromNode(ps, p)
-+			if cm := p.CapMap(); cm.Len() > 0 {
-+				ps.CapMap = make(tailcfg.NodeCapMap, cm.Len())
-+				for k, v := range cm.All() {
-+					ps.CapMap[k] = v.AsSlice()
-+				}
-+			}
-+			peerStatusFromNode(ps, p)
- 
--		p4, p6 := peerAPIPorts(p)
--		if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
--			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
--		}
--		if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
--			ps.PeerAPIURL = append(ps.PeerAPIURL, u)
--		}
--		sb.AddPeer(p.Key(), ps)
-+			p4, p6 := peerAPIPorts(p)
-+			if u := peerAPIURL(nodeIP(p, netip.Addr.Is4), p4); u != "" {
-+				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
-+			}
-+			if u := peerAPIURL(nodeIP(p, netip.Addr.Is6), p6); u != "" {
-+				ps.PeerAPIURL = append(ps.PeerAPIURL, u)
-+			}
-+		})
- 	}
- }
- 
-```
-
-**File**: `ipn/ipnstate/ipnstate.go` (modified, +27/-0)
-```diff
-@@ -453,6 +453,33 @@ func (sb *StatusBuilder) MutateSelfStatus(f func(*PeerStatus)) {
- 	f(sb.st.Self)
- }
- 
-+// MutatePeerStatus calls f with the [PeerStatus] of peer to mutate,
-+// creating an entry with PublicKey set if one does not already exist.
-+//
-+// The callback f must not assume other fields of PeerStatus are already
-+// populated, must not retain or write to the PeerStatus after f returns,
-+// and must not call back into sb.
-+func (sb *StatusBuilder) MutatePeerStatus(peer key.NodePublic, f func(*PeerStatus)) {
-+	if sb.locked {
-+		log.Printf("[unexpected] ipnstate: MutatePeerStatus after Locked")
-+		return
-+	}
-+	e := sb.st.Peer[peer]
-+	if e == nil {
-+		e = sb.initPeer(peer)
-+	}
-+	f(e)
-+}
-+
-+func (sb *StatusBuilder) initPeer(peer key.NodePublic) *PeerStatus {
-+	if sb.st.Peer == nil {
-+		sb.st.Peer = make(map[key.NodePublic]*PeerStatus)
-+	}
-+	e := &PeerStatus{PublicKey: peer}
-+	sb.st.Peer[peer] = e
-+	return e
-+}
-+
- // AddUser adds a user profile to the status.
- func (sb *StatusBuilder) AddUser(id tailcfg.UserID, up tailcfg.UserProfileView) {
- 	if sb.locked {
-```
-
-**File**: `ipn/ipnstate/ipnstate_test.go` (modified, +84/-0)
-```diff
-@@ -6,10 +6,12 @@ package ipnstate_test
- import (
- 	"net/netip"
- 	"testing"
-+	"time"
- 
- 	"tailscale.com/ipn/ipnstate"
- 	"tailscale.com/tailcfg"
- 	"tailscale.com/tailcfg/nodecap"
-+	"tailscale.com/types/key"
- 	"tailscale.com/types/views"
+@@ -163,6 +163,27 @@ const (
+ 	kindExtra
  )
  
-@@ -211,3 +213,85 @@ func TestIsConn25Connector(t *testing.T) {
- 		})
++// prefixContributors is the set of peers contributing a prefix.
++// A sole contributor is stored in id and kind. Two or more are stored in many,
++// and id and kind are unused. The zero value is an empty set.
++type prefixContributors struct {
++	id   tailcfg.NodeID
++	kind contribKind
++	many map[tailcfg.NodeID]contribKind
++}
++
++func (c prefixContributors) all(yield func(tailcfg.NodeID, contribKind) bool) {
++	if c.many == nil && c.kind != 0 {
++		yield(c.id, c.kind)
++		return
++	}
++	for id, kind := range c.many {
++		if !yield(id, kind) {
++			return
++		}
++	}
++}
++
+ // scoreKey identifies a per-(node, prefix) score.
+ type scoreKey struct {
+ 	id  tailcfg.NodeID
+@@ -197,7 +218,7 @@ type RouteManager struct {
+ 
+ 	peers    map[tailcfg.NodeID]peerView
+ 	routes   map[tailcfg.NodeID]*PeerRoute
+-	byPrefix map[netip.Prefix]map[tailcfg.NodeID]contribKind
++	byPrefix map[netip.Prefix]prefixContributors
+ 	scores   map[scoreKey]int
+ 	extras   map[tailcfg.NodeID][]netip.Prefix
+ 	prefs    Prefs
+@@ -224,7 +245,7 @@ func New(logf logger.Logf) *RouteManager {
+ 		logf:      logf,
+ 		peers:     make(map[tailcfg.NodeID]peerView),
+ 		routes:    make(map[tailcfg.NodeID]*PeerRoute),
+-		byPrefix:  make(map[netip.Prefix]map[tailcfg.NodeID]contribKind),
++		byPrefix:  make(map[netip.Prefix]prefixContributors),
+ 		scores:    make(map[scoreKey]int),
+ 		cgnatPfxs: make(set.Set[netip.Prefix]),
+ 		ulaPfxs:   make(set.Set[netip.Prefix]),
+@@ -817,19 +838,37 @@ func (rm *RouteManager) applyRemove(id tailcfg.NodeID, dirty set.Set[netip.Prefi
+ }
+ 
+ func (rm *RouteManager) addContrib(id tailcfg.NodeID, pfx netip.Prefix, kind contribKind) {
+-	nodes := rm.byPrefix[pfx]
+-	if nodes == nil {
+-		nodes = make(map[tailcfg.NodeID]contribKind)
+-		rm.byPrefix[pfx] = nodes
++	c, exists := rm.byPrefix[pfx]
++	if !exists {
++		rm.byPrefix[pfx] = prefixContributors{id: id, kind: kind}
++	} else if c.many != nil {
++		c.many[id] = kind
++	} else if c.id == id {
++		c.kind = kind
++		rm.byPrefix[pfx] = c
++	} else {
++		rm.byPrefix[pfx] = prefixContributors{many: map[tailcfg.NodeID]contribKind{
++			c.id: c.kind, id: kind,
++		}}
+ 	}
+-	nodes[id] = kind
+ }
+ 
+ func (rm *RouteManager) dropContrib(id tailcfg.NodeID, pfx netip.Prefix) {
+-	nodes := rm.byPrefix[pfx]
+-	delete(nodes, id)
+-	if len(nodes) == 0 {
+-		delete(rm.byPrefix, pfx)
++	c, exists := rm.byPrefix[pfx]
++	if !exists {
++		return
++	}
++	if c.many == nil {
++		if c.id == id {
++			delete(rm.byPrefix, pfx)
++		}
++		return
++	}
++	delete(c.many, id)
++	if len(c.many) == 1 {
++		for remaining, kind := range c.many {
++			rm.byPrefix[pfx] = prefixContributors{id: remaining, kind: kind}
++		}
  	}
  }
-+
-+func TestStatusBuilderMutatePeerStatus(t *testing.T) {
-+	var sb ipnstate.StatusBuilder
-+	k := key.NewNode().Public()
-+	expiry := time.Unix(1000, 0)
-+	loc := &tailcfg.Location{Country: "US"}
-+
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InEngine = true
-+		ps.RxBytes = 123
-+	})
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InMagicSock = true
-+		ps.Relay = "nyc"
-+	})
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InNetworkMap = true
-+		ps.HostName = "peer1"
-+		ps.KeyExpiry = &expiry
-+		ps.Location = loc
-+	})
-+
-+	// A nil map entry set via MutateStatus is initialized instead of panicking.
-+	kNil := key.NewNode().Public()
-+	sb.MutateStatus(func(st *ipnstate.Status) {
-+		st.Peer[kNil] = nil
-+	})
-+	sb.MutatePeerStatus(kNil, func(ps *ipnstate.PeerStatus) {
-+		ps.HostName = "recovered"
-+	})
-+
-+	st := sb.Status()
-+	got := st.Peer[k]
-+	if got == nil {
-+		t.Fatal("missing peer status")
-+	}
-+	if got.PublicKey != k {
-+		t.Errorf("PublicKey = %v, want %v", got.PublicKey, k)
-+	}
-+	if !got.InEngine || !got.InMagicSock || !got.InNetworkMap {
-+		t.Errorf("flags = (%v, %v, %v), want all true", got.InEngine, got.InMagicSock, got.InNetworkMap)
-+	}
-+	if got.RxBytes != 123 || got.Relay != "nyc" || got.HostName != "peer1" {
-+		t.Errorf("fields = (%d, %q, %q), want (123, nyc, peer1)", got.RxBytes, got.Relay, got.HostName)
-+	}
-+	if got.KeyExpiry != &expiry || got.Location != loc {
-+		t.Errorf("KeyExpiry/Location not preserved")
-+	}
-+	if gotNil := st.Peer[kNil]; gotNil == nil || gotNil.PublicKey != kNil || gotNil.HostName != "recovered" {
-+		t.Errorf("recovered nil entry = %+v, want HostName=recovered", gotNil)
-+	}
-+
-+	// Mutating after Status locks the builder must be a no-op.
-+	called := false
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		called = true
-+		ps.HostName = "after-lock"
-+	})
-+	if called || st.Peer[k].HostName != "peer1" {
-+		t.Fatalf("MutatePeerStatus ran after Status(): called=%v HostName=%q", called, st.Peer[k].HostName)
-+	}
-+}
-+
-+func TestStatusBuilderMutatePeerStatusNoAlloc(t *testing.T) {
-+	var sb ipnstate.StatusBuilder
-+	k := key.NewNode().Public()
-+	sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+		ps.InEngine = true
-+	})
-+
-+	hostName := "peer"
-+	rxBytes := int64(42)
-+	if got := testing.AllocsPerRun(100, func() {
-+		sb.MutatePeerStatus(k, func(ps *ipnstate.PeerStatus) {
-+			ps.HostName = hostName
-+			ps.RxBytes = rxBytes
-+			ps.InNetworkMap = true
-+		})
-+	}); got != 0 {
-+		t.Fatalf("existing peer mutation allocated %v times, want 0", got)
-+	}
-+}
-```
-
-**File**: `tsnet/tsnet_test.go` (modified, +1/-1)
-```diff
-@@ -2316,7 +2316,7 @@ func TestPingSelfReturnsIsLocalIP(t *testing.T) {
- // wireguard session is reported as InEngine=true in the local
- // [ipnstate.Status]. This exercises [wgengine.Engine.UpdateStatus] ->
- // userspaceEngine.getStatus -> the active-wgdev-peer iteration ->
--// [ipnstate.StatusBuilder.AddPeer] with InEngine=true. It's the only
-+// [ipnstate.StatusBuilder.MutatePeerStatus] with InEngine=true. It's the only
- // signal in the tree that exercises getStatus's peer-list path; the
- // wgengine and ipnlocal unit tests don't assert on it.
- func TestStatusReportsPeerInEngine(t *testing.T) {
-```
-
-**File**: `wgengine/magicsock/magicsock.go` (modified, +4/-3)
-```diff
-@@ -4334,9 +4334,10 @@ func (c *Conn) UpdateStatus(sb *ipnstate.StatusBuilder) {
  
- 	if sb.WantPeers {
- 		c.peerMap.forEachEndpoint(func(ep *endpoint) {
--			ps := &ipnstate.PeerStatus{InMagicSock: true}
--			ep.populatePeerStatus(ps)
--			sb.AddPeer(ep.publicKey, ps)
-+			sb.MutatePeerStatus(ep.publicKey, func(ps *ipnstate.PeerStatus) {
-+				ps.InMagicSock = true
-+				ep.populatePeerStatus(ps)
-+			})
- 		})
- 	}
- 
-```
-
-**File**: `wgengine/userspace.go` (modified, +5/-5)
-```diff
-@@ -1269,11 +1269,11 @@ func (e *userspaceEngine) UpdateStatus(sb *ipnstate.StatusBuilder) {
- 	}
- 	if sb.WantPeers {
- 		for _, ps := range st.Peers {
--			sb.AddPeer(ps.NodeKey, &ipnstate.PeerStatus{
--				RxBytes:       int64(ps.RxBytes),
--				TxBytes:       int64(ps.TxBytes),
--				LastHandshake: ps.LastHandshake,
--				InEngine:      true,
-+			sb.MutatePeerStatus(ps.NodeKey, func(p *ipnstate.PeerStatus) {
-+				p.RxBytes = int64(ps.RxBytes)
-+				p.TxBytes = int64(ps.TxBytes)
-+				p.LastHandshake = ps.LastHandshake
-+				p.InEngine = true
- 			})
+@@ -860,7 +899,7 @@ func (rm *RouteManager) eligible(id tailcfg.NodeID, pfx netip.Prefix, kind contr
+ func (rm *RouteManager) desiredFor(pfx netip.Prefix) (out *PeerRoute, os bool) {
+ 	var bestID tailcfg.NodeID
+ 	var bestScore int
+-	for id, kind := range rm.byPrefix[pfx] {
++	for id, kind := range rm.byPrefix[pfx].all {
+ 		if !rm.eligible(id, pfx, kind) {
+ 			continue
  		}
- 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #23288** (2026-12-18): tailcfg, types/key, ipn/ipnlocal: advertise more machine key types to control (@bradfitz)
 - **PR #23284** (2026-12-17): go.mod: bump github.com/tailscale/wf (@tailscale-code-updater[bot])
 - **PR #23279** (2026-12-17): cmd/derper: add --mesh-with-file flag with SIGHUP live reload (@mikeodr)
 - **PR #23268** (2026-12-17): all, .github/workflows: fix GOOS=android test builds and guard in CI (@raggi)
 - **PR #23264** (2026-12-17): cmd/tsvet: add httpmethod analyzer in place of util/httpm test (@bradfitz)
 - **PR #23259** (2026-12-16): tool/listpkgs: avoid NeedCompiledGoFiles and parallelize build-tag scans (@bradfitz)
-- **PR #23256** (2026-12-16): fuzz: remove FuzzAppendToLower from oss-fuzz (@jentfoo)
 
 ---
 
@@ -1508,65 +1100,87 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all, .github/workflows: fix GOOS=android test builds and guard in CI
+## X. net/routemanager: store single prefix contributors inline
 
 **RULE**:
-When implementing operations in `.github/workflows/test.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `net/routemanager/contributors_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `78e6d297`: all, .github/workflows: fix GOOS=android test builds and guard in CI. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `720d114a`: net/routemanager: store single prefix contributors inline. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/test.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `net/routemanager/contributors_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    # similar to cross above, excluding systray packages that depend on
-    # fyne.io/systray (which does not support GOOS=android).
-    timeout-minutes: 30
-      # Non-CGO Android arm64 build and test compilation check.
-    - name: Restore Cache
-      id: restore-cache
-      uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
-      with:
-        # Note: this is only restoring the build cache. Mod cache is shared amongst
-        # all jobs in the workflow.
-        path: |
-          ~/.cache/go-build
-          ~\AppData\Local\go-build
-        key: ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-${{ github.run_id }}
-        restore-keys: |
-          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-${{ github.job }}-
-          ${{ runner.os }}-android-arm64-go-${{ hashFiles('**/go.sum') }}-
-          ${{ runner.os }}-android-arm64-go-
-    - name: build all
-      working-directory: src
-      run: ./tool/go build $(./tool/go list ./cmd/... | grep -vE '^tailscale\.com/cmd/(systray|tailscale(/cli)?)$')
-      env:
-        GOOS: android
-        GOARCH: arm64
-        CGO_ENABLED: "0"
-    - name: build tests
-      run:
+// Copyright (c) Tailscale Inc & contributors
+// SPDX-License-Identifier: BSD-3-Clause
+
+package routemanager
+
+import (
+	"math/rand/v2"
+	"net/netip"
+	"reflect"
+	"testing"
+
+	"tailscale.com/tailcfg"
+	"tailscale.com/types/key"
+)
+
+func TestPrefixContributorsAgainstMap(t *testing.T) {
+	rm := New(t.Logf)
+	prefix := pfx("192.168.0.0/24")
+	ref := make(map[tailcfg.NodeID]contribKind)
+	check := func() {
+		t.Helper()
+		c, exists := rm.byPrefix[prefix]
+		if exists != (len(ref) != 0) {
+			t.Fatal("incorrect prefix presence")
+		}
+		got := make(map[tailcfg.NodeID]contribKind)
+		for id, kind := range c.all {
+			got[id] = kind
+		}
+		if exists && (c.many == nil) != (len(ref) == 1) {
+			t.Fatal("incorrect compact representation")
+		}
+		if !reflect.DeepEqual(got, ref) {
+			t.Fatalf("got %v, want %v", got, ref)
+		}
+	}
+	add := func(id tailcfg.NodeID, kind contribKind) {
+		rm.addContrib(id, prefix, kind)
+		ref[id] = kind
+		check()
+	}
+	drop := func(id tailcfg.NodeID) {
+		rm.dropContrib(id, prefix)
+		delete(ref, id)
+		check()
+	}
+	for range 3 {
+		add(0, kindSelf)
+		add(0, kindSelf|kindExtra)
+		drop(99)
+		add(-1, kindRoute)
+		add(2, kindExtra)
+		add(-1, kindSelf|kindRoute)
+		drop(0)
+		drop(-1)
+		drop(2)
+		dro
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    # similar to cross above, but android fails to build a few pieces of the
-    # repo. We should fix those pieces, they're small, but as a stepping stone,
-    # only test the subset of android that our past smoke test checked.
-    timeout-minutes: 15
-      # Super minimal Android build that doesn't even use CGO and doesn't build everything that's needed
-      # and is only arm64. But it's a smoke build: it's not meant to catch everything. But it'll catch
-      # some Android breakages early.
-    - name: build some
-      run: ./tool/go install ./net/netns ./ipn/ipnlocal ./wgengine/magicsock/ ./wgengine/ ./wgengine/router/ ./wgengine/netstack ./util/dnsname/ ./ipn/ ./net/netmon ./wgengine/router/ ./tailcfg/ ./types/logger/ ./net/dns ./hostinfo ./version ./ssh/tailssh
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `78e6d297` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `720d114a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

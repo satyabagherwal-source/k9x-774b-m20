@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-15T00:10:10.573Z",
+  "timestamp": "2026-12-18T04:42:48.153Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-15T00:10:10.573Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T04:42:48.153Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `83e15135`  
+> **Source Version**: `59afbb46`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-15T00:09:54.631Z  
+> **Timestamp**: 2026-12-18T04:42:28.114Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T00:09:54.470Z  
+> **Harvest Timestamp**: 2026-12-18T04:42:28.103Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3951 stars
+- **Stars / Engagement**: 3976 stars
 
 ---
 
@@ -1500,612 +1500,496 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b139cf68` (2026-12-13)
-**Commit Message**: fix(chat): prevent crashes and OOMs when attaching large files (#1853)
+### Incident Patch 1: `59afbb46` (2026-12-17)
+**Commit Message**: Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, last-tab close) (#1800)
 
-- Bound harness attachment image reads (Claude, Muse, Pi/Cursor/ACP) with bounded_file::read_if_header on blocking threads so large, non-image, or special files are never read into memory.
-- Pass local file paths directly in local chats for non-image files of any size, workspace images, and oversized images instead of copying/uploading and rejecting > 24 MB.
-- Stream remote/ephemeral uploads in 510 KB chunks in apps/zgx and stream-decode UploadCommit atomically off Tokio workers in zeron-engine.
-- Guard oversized local image previews (> 24 MB) in both Rust and Luau UI so ui.image never reads huge files synchronously on the UI thread.
-- Surface file_too_large errors, stop swallowing new-chat send failures, clean up failed optimistic pending entries, and restore attachment cargo on send failure.
+* Panel: arrowing along the tabs keeps focus on the strip
 
-Co-authored-by: Wing <[REDACTED_EMAIL]>
+Arrow, Home and End on the panel's tab strip selected the next tab through state.activate, which asks the tab for the keyboard; a terminal took it on the next frame, so the next arrow went to its shell. state.activate takes keys = false, and the strip's arrow navigation passes it. Clicking a tab still gives it the keyboard.
 
-**File**: `apps/zgx/src/appshots/mod.rs` (modified, +1/-1)
+* Panel: an unresolved session doesn't take the new chat's panel
+
+With no_project on, the panel fell back to the no-project key whenever its session and project were unresolved, which includes a restored session still loading at startup. A terminal opened then went into the new chat's panel and vanished once the session resolved. The fallback now applies only on the home route (fixtures without the route module keep the old fallback).
+
+* Panel: its keys reach it only while it's on screen
+
+Settings keeps the chat's panel mounted behind it, and a narrow window can hide the panel with its open flag still set. ⌘W closed the hidden panel's active tab and swallowed the window close, ⌘J focused a hidden termi
+
+**File**: `apps/zgx/src/split_tests.rs` (modified, +28/-0)
 ```diff
-@@ -224,7 +224,7 @@ pub fn stage(captured: Captured, dir: &std::path::Path) -> Result<Staged, Captur
-     })
- }
- 
--fn appshot_dir() -> PathBuf {
-+pub(crate) fn appshot_dir() -> PathBuf {
-     std::env::temp_dir().join("zeron-zgx-appshots")
- }
- 
-```
-
-**File**: `apps/zgx/src/chat.rs` (modified, +279/-43)
-```diff
-@@ -948,6 +948,10 @@ pub fn install(_cx: &mut WindowContext, host: &ScriptHost) {
-     });
- 
-     reply_functions(host);
-+    host.function("chat.image_previewable", |arg| {
-+        let path = text(&arg);
-+        Value::Bool(path.is_empty() || previewable_local_image(&path))
-+    });
-     let v = view.clone();
-     host.action("chat.open", move |id| {
-         let id = text(&id);
-@@ -3829,6 +3833,10 @@ impl View {
-             chats.after_create.borrow_mut().entry(id).or_default().push(req);
-             return Ok(());
-         }
-+        let field = |key: &str| req.field(key).map(text).filter(|s| !s.is_empty());
-+        let cwd = field("cwd")
-+            .or_else(|| chat["cwd"].as_str().map(Into::into))
-+            .unwrap_or_else(|| "~".into());
-         let mut paths = Vec::new();
-         let mut images = 0;
-         let mut sent_as: std::collections::HashMap<String, String> = std::collections::HashMap::new();
-@@ -3840,10 +3848,13 @@ impl View {
-             if path.is_empty() {
-                 continue;
-             }
--            if a.field("kind").map(text).as_deref() == Some("image") {
-+            let is_img = a.field("kind").map(text).as_deref() == Some("image") || is_image(&path);
-+            if is_img {
-                 images += 1;
-             }
--            if a.field("on_host").is_some_and(Value::truthy) {
-+            if a.field("on_host").is_some_and(Value::truthy)
-+                || use_local_path_directly(&path, is_img, Some(&cwd), target.as_deref())
-+            {
-                 paths.push(path);
-                 continue;
-             }
-@@ -3869,7 +3880,12 @@ impl View {
-                     paths.push(at)
-                 }
-                 Err(why) => {
--                    self.mark_failed(&id, &message_id, None);
-+                    if fresh {
-+                        chats.starting.borrow_mut().remove(&id);
-+                        chats.publish_views();
-+                    }
-+                    self.forget_pending(&id, &message_id);
-+                    self.publish_messages();
-                     return Err(why);
-                 }
-             }
-@@ -3929,10 +3945,6 @@ impl View {
-         }
-         let set_config = fresh.then(|| json!({ "op": "setChatConfig", "chatId": id, "config": config }));
-         let switching = fresh && changes_agent(&chat["config"], &config);
--        let field = |key: &str| req.field(key).map(text).filter(|s| !s.is_empty());
--        let cwd = field("cwd")
--            .or_else(|| chat["cwd"].as_str().map(Into::into))
--            .unwrap_or_else(|| "~".into());
-         let mut request = run_request(&config, &cwd);
-         request["prompt"] = json!(prompt);
-         if !paths.is_empty() {
-@@ -4313,6 +4325,7 @@ impl View {
-             "action": action,
-         });
-         let target = chats.target(&chat);
-+        let cwd = chat["cwd"].as_str();
-         if action == "commit" {
-             params["text"] = json!(args.field("text").map(text).unwrap_or_default());
-             params["expectedTextHash"] = lease.hash.clone();
-@@ -4323,7 +4336,11 @@ impl View {
-                     if path.is_empty() {
-                         continue;
-                     }
--                    if a.field("on_host").is_some_and(Value::truthy) {
-+                    let is_img =
-+                        a.field("kind").map(text).as_deref() == Some("image") || is_image(&path);
-+                    if a.field("on_host").is_some_and(Value::truthy)
-+                        || use_local_path_directly(&path, is_img, cwd, target.as_deref())
-+                    {
-                         paths.push(path);
-                         continue;
-                     }
-@@ -4627,6 +4644,58 @@ async fn command_with(chat: &str, command: Json, transfers: &[Json]) -> Result<(
- }
- 
- const MAX_ATTACHMENT_BYTES: u64 = 24 * 1024 * 1024;
-+const MAX_IMAGE_PREVIEW_BYTES: u64 = MAX_ATTACHMENT_BYTES;
-+const UPLOAD_RAW_CHUNK: usize = (CHUNK / 4) * 3;
-+
-+fn previewable_local_image(path: &str) -> bool {
-+    match std::fs::metadata(path) {
-+        Ok(meta) => meta.is_file() && meta.len() <= MAX_IMAGE_PREVIEW_BYTES,
-+        Err(_) => true,
-+    }
-+}
-+
-+fn path_is_within(path: &std::path::Path, root: &std::path::Path) -> bool {
-+    if path.as_os_str().is_empty() || root.as_os_str().is_empty() {
-+        return false;
-+    }
-+    if let (Ok(canon_path), Ok(canon_root)) =
-+        (std::fs::canonicalize(path), std::fs::canonicalize(root))
-+    {
-+        return canon_path.starts_with(&canon_root);
-+    }
-+    path.starts_with(root)
-+}
-+
-+fn use_local_path_directly(
-+    path: &str,
-+    is_img: bool,
-+    cwd: Option<&str>,
-+    target: Option<&str>,
-+) -> bool {
-+    if target.is_some() {
-+        return false;
-+    }
-+    let file = std::path::Path::new(path);
-+    if path_is_within(file, &crate::pasted::folder())
-+        || path_is_within(file, &crate::appshots::appshot_dir())
-+    {
-+        return false;
-+    }
-+    if is_img {
-+        let in_cwd = cwd
-+            .filter(|d
-```
-
-**File**: `apps/zgx/src/composer_atoms_tests.rs` (modified, +30/-0)
-```diff
-@@ -901,5 +901,35 @@ fn side_chat_attach_and_drop_insert_inline_chips() {
-     }
+@@ -413,6 +413,34 @@ fn compose(t: &Path, id: &str) -> PathBuf {
+     at
  }
  
 +#[test]
-+fn dropping_huge_image_attaches_as_file_without_ui_image_src() {
-+    let dir = std::env::temp_dir().join(format!("zeron-huge-drop-{}", std::process::id()));
-+    std::fs::create_dir_all(&dir).unwrap();
-+    let huge = dir.join("gigantic.png");
-+    let file = std::fs::File::create(&huge).unwrap();
-+    file.set_len(2 * 1024 * 1024 * 1024).unwrap();
-+    drop(file);
++fn v2_settings_keeps_commands_out_of_the_hidden_panel() {
++    let root = scratch("v2-settings-panel");
++    let t = root.join("templates");
++    live::sync_zeron(&ui(), &t).unwrap();
++    let mut app = mount_at(&compose(&t, "zeron-v2").join("shell_fixture.luau"), &root.join("state"));
++    open(&mut app, "Fix the build");
++    assert!(app.host.run_command("fixture.show_files"));
++    app.frames(30);
++    assert!(has(&mut app, "#files-pane"));
++    let files = panel_active(&app, "a1").expect("Files is active");
 +
-+    let mut app = mount_fixture("chat_fixture.luau");
-+    run_cmd(&app, "go_s6");
-+    app.frames(25);
++    assert!(app.host.run_command("shell.settings"));
++    app.frames(30);
++    assert!(has(&mut app, "#shell-settings"));
++    assert!(app.host.run_command("fixture.show_files"));
++    assert_eq!(state_of(&app, "fixture_show_files_handled"), zgx_script::Value::Bool(false));
++    assert!(app.host.run_command("shell.toggle_terminal"));
++    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
 +
-+    let composer = app.bounds("#chat-composer");
-+    app.ui.dispatch(InputEvent::FilesDrop {
-+        x: composer.x + composer.width * 0.5,
-+        y: composer.y + composer.height * 0.5,
-+        paths: vec![huge.clone()].into(),
-+    });
-+    app.frames(15);
- 
-+    let cargo = read_state(&app, "chat.composer.cargo");
-+    let Value::List(items) = cargo else {
-+        panic!("expected cargo list, got {cargo:?}");
-+    };
-+    assert_eq!(items.len(), 1);
-+    assert_eq!(items[0].field("kind"), Some(&Value::from("file")));
-+    assert_eq!(items[0].field("src"), None);
-+    assert_eq!(items[0].field("name"), Some(&Value::from("gigantic.png")));
- 
-+    let _ = std::fs::remove_dir_all(&dir);
++    let closed = std::rc::Rc::new(std::cell::Cell::new(false));
++    let asked = closed.clone();
++    app.host.action("close", move |_| asked.set(true));
++    assert!(app.host.run_command("shell.close"));
++    assert!(closed.get());
++    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
 +}
++
+ #[test]
+ fn zeron_v2_is_installed_as_zeron_s_and_runs_one_page() {
+     let root = scratch("v2");
 ```
 
-**File**: `apps/zgx/src/images.rs` (modified, +3/-0)
+**File**: `apps/zgx/ui/files_stub.luau` (modified, +2/-1)
 ```diff
-@@ -39,6 +39,9 @@ fn path_of(arg: &Value) -> Result<String, String> {
+@@ -75,8 +75,9 @@ local function note(what: string)
+ end
  
- fn decode(path: &str) -> Result<Arc<zgx::image::ImageData>, String> {
-     let meta = std::fs::metadata(path).map_err(|e| e.to_string())?;
-+    if !meta.is_file() {
-+        return Err("The image isn't a regular file".into());
-+    }
-     if meta.len() > MAX_BYTES {
-         return Err("The image is too large to copy".into());
-     }
+ local due: { () -> () } = {}
++local hold_replies = ui.state("test_hold_stub_replies", false)
+ ui.every(16, function()
+-	if #due > 0 then
++	if #due > 0 and not hold_replies:peek() then
+ 		local now = due
+ 		due = {}
+ 		for _, f in now do
 ```
 
-**File**: `apps/zgx/src/pasted.rs` (modified, +1/-1)
+**File**: `apps/zgx/ui/panel_fixture.luau` (modified, +63/-7)
 ```diff
-@@ -25,7 +25,7 @@ pub fn install(host: &ScriptHost, platform: Rc<RefCell<Option<PlatformService>>>
-     });
+@@ -19,14 +19,50 @@ tapi.start = function(_target: any): any
+ 	term_note(`open:term-{opened}`)
+ 	return settle({ command = `bridge term-{opened}`, claim = `claim-{opened}` })
+ end
++local claim_ready = ui.state("test_term_claim_ready", true)
+ tapi.claimed = function(claim: string): any
+-	return settle(`term-{string.match(claim, "%d+")}`)
++	local id = `term-{string.match(claim, "%d+")}`
++	if claim_ready:peek() then
++		return settle(id)
++	end
++	return {
++		after = function(_, done: (string) -> ())
++			ui.every(16, function(): boolean
++				if not claim_ready:peek() then
++					return true
++				end
++				done(id)
++				return false
++			end)
++		end,
++	}
+ end
+ tapi.command = function(id: string, _device: string?): any
+ 	return settle(`bridge {id}`)
+ end
++local defer_status = ui.state("test_defer_term_status", false)
++local reply_status: (() -> ())? = nil
++ui.command {
++	id = "test.reply_term_status",
++	title = "Reply to Terminal Status",
++	run = function()
++		local reply = reply_status
++		reply_status = nil
++		if reply then
++			reply()
++		end
++	end,
++}
+ tapi.status = function(_id: string, _device: string?): any
+-	return settle({ busy = busy:peek(), exited = false })
++	local status = { busy = busy:peek(), exited = false }
++	if defer_status:peek() then
++		return { after = function(_, done: (any) -> ())
++			reply_status = function()
++				done(status)
++			end
++		end }
++	end
++	return settle(status)
+ end
+ tapi.close = function(id: string, _device: string?): any
+ 	term_note(`close:{id}`)
+@@ -324,6 +360,14 @@ ui.command {
+ 		closed:set(tostring(Panel.close_active_tab()))
+ 	end,
+ }
++ui.command {
++	id = "test.close_and_switch_chat",
++	title = "Close Tab and Switch Chat",
++	run = function()
++		Panel.close_active_tab()
++		session:set({ id = "chat-2", cwd = "/proj" })
++	end,
++}
+ local stepped = ui.state("test_panel_stepped", "")
+ ui.command {
+ 	id = "test.step_tab",
+@@ -354,12 +398,15 @@ ui.command {
+ 	end,
+ }
+ local found = ui.state("test_find_in_browser", "")
++local function find_in_browser(): boolean
++	local handled = Panel.find_in_browser()
++	found:set(tostring(handled))
++	return handled
++end
+ ui.command {
+ 	id = "test.find",
+ 	title = "Find",
+-	run = function()
+-		found:set(tostring(Panel.find_in_browser()))
+-	end,
++	run = find_in_browser,
+ }
+ local open_url = ui.state("test_open_url", "")
+ ui.command {
+@@ -378,12 +425,13 @@ ui.command {
+ 		Panel.open_file(session:peek(), open_path:peek(), nil, open_at:peek())
+ 	end,
+ }
++local git_session = ui.state("test_git_session", nil :: string?)
+ ui.command {
+ 	id = "test.open_git",
+ 	title = "Open Git's Changes",
+ 	run = function()
+-		local s = session:peek()
+-		Panel.open_plugin_tab(s.id, { plugin = "git", kind = "git-changes", title = "Changes", icon = "file-diff", data = { session = s.id } })
++		local id = git_session:peek() or session:peek().id
++		Panel.open_plugin_tab(id, { plugin = "git", kind = "git-changes", title = "Changes", icon = "file-diff", data = { session = id } })
+ 	end,
+ }
+ ui.command {
+@@ -413,6 +461,13 @@ return ui.column {
+ 		Panel.focus_moved()
+ 	end,
+ 	on_key = function(e): boolean
++		if e.cmd and string.lower(e.key) == "f" then
++			return find_in_browser()
++		end
++		if e.ctrl and string.lower(e.key) == "tab" then
++			stepped:set(tostring(Panel.step_tab(if e.shift then -1 else 1)))
++			return stepped:peek() == "true"
++		end
+ 		return Panel.home_key(e)
+ 	end,
+ 	ui.presence(function(): string
+@@ -430,6 +485,7 @@ return ui.column {
+ 			project = { id = "p1", path = "/proj", name = "proj" },
+ 			on_last_closed = function()
+ 				panel_closed:set(panel_closed:peek() + 1)
++				require("@app/screens/shell/view").set_files(false)
+ 			end,
+ 			w_full = true,
+ 			h_full = true,
+```
+
+**File**: `apps/zgx/ui/panel_route_fixture.luau` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++local ds = require("@ds")
++ds.setup()
++local route = require("@app/screens/shell/route")
++route.open_session("unresolved")
++
++local Panel = require("@app/screens/panel")
++ui.command { id = "test.new_chat", title = "New Chat", run = function()
++	route.new_chat("none")
++end }
++
++return Panel.Panel { no_project = true, w_full = true, h_full = true }
+```
+
+**File**: `apps/zgx/ui/screens/panel/home.luau` (modified, +2/-1)
+```diff
+@@ -125,6 +125,7 @@ export type Props = {
+ 	open_subagent: ((session: string, sub: any) -> ())?,
+ 	open_url: ((session: string, url: string) -> ())?,
+ 	showing: () -> boolean,
++	keys_on: (() -> boolean)?,
+ 	above: number?,
  }
  
--fn folder() -> PathBuf {
-+pub(crate) fn folder() -> PathBuf {
-     std::env::temp_dir().join("zeron-zgx-pasted")
- }
- 
-```
-
-**File**: `apps/zgx/ui/locales/en.json` (modified, +2/-0)
-```diff
-@@ -3143,6 +3143,7 @@
-       "side_chat": "Side chat",
-       "placeholder": "Ask the side chat…",
-       "didnt_send": "Your message didn't send",
-+      "file_too_large": "That file is too large to upload (24 MB max).",
-       "couldnt_fork": "Couldn't fork this chat",
-       "forking": "Forking…",
-       "retry": "Retry"
-@@ -3230,6 +3231,7 @@
-       "edit_conflict": "The queued message changed meanwhile: your edit wasn't saved",
-       "edit_not_saved": "Your edit wasn't saved",
-       "didnt_send": "Your message didn't send",
-+      "file_too_large": "That file is too large to upload (24 MB max).",
-       "didnt_remove": "Couldn't remove that message",
-       "starting_cloud": "Starting a Cloud machine…",
-       "starting": "Starting the chat…",
-```
-
-**File**: `apps/zgx/ui/locales/zh-Hans.json` (modified, +2/-0)
-```diff
-@@ -3143,6 +3143,7 @@
-       "side_chat": "侧边对话",
-       "placeholder": "询问侧边对话…",
-       "didnt_send": "消息未发送",
-+      "file_too_large": "文件太大，无法上传（最大 24 MB）。",
-       "couldnt_fork": "无法分叉此对话",
-       "forking": "正在分叉…",
-       "retry": "重试"
-@@ -3230,6 +3231,7 @@
-       "edit_conflict": "队列中的消息已更改：你的编辑未保存",
-       "edit_not_saved": "你的编辑未保存",
-       "didnt_send": "消息未发送",
-+      "file_too_large": "文件太大，无法上传（最大 24 MB）。",
-       "didnt_remove": "无法移除这条消息",
-       "starting_cloud": "正在启动 Cloud 设备…",
-       "starting": "正在开始对话…",
-```
-
-**File**: `apps/zgx/ui/screens/chat/asks.luau` (modified, +1/-1)
-```diff
-@@ -58,7 +58,7 @@ function M.queue_edits(e: Edits): { [string]: any }
- 		end)
- 		store.queue_finish(id, now.item, action, if action == "commit" then words else nil, if action == "commit" then files else nil):after(function() end, function(err: any)
- 			local why = err and err.message
--			e.say("danger", if why == "conflict" then "chat.composer.edit_conflict" else "chat.composer.edit_not_saved")
-+			e.say("danger", if why == "conflict" then "chat.composer.edit_conflict" elseif why == "too_large" then "chat.composer.file_too_large" else "chat.composer.edit_not_saved")
- 		end)
+@@ -1117,7 +1118,7 @@ M.Page = ui.component(function(props: Props): Node
  	end
- 	return {
+ 	local mine: Live = {
+ 		letters = letters,
+-		showing = props.showing,
++		showing = props.keys_on or props.showing,
+ 		pass = function(letter: string)
+ 			passed:set({ key = letter, n = passed:peek().n + 1 })
+ 		end,
 ```
 
----
-
-### Incident Patch 2: `d9be8e07` (2026-12-14)
-**Commit Message**: fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (#1858)
-
-* MCP sign-in: ask for offline_access when the authorization server offers it
-
-Ory Hydra (Tripo's authorization server, and others) issues a refresh token
-only when `offline_access` is granted. Zeron's MCP sign-in asked for the
-resource's own scopes, which never include it, so such a connection got an
-access token alone and dropped to signed-out when it expired (about an
-hour), with nothing to refresh it.
-
-- The scopes a sign-in asks for get `offline_access` added when the
-  authorization server advertises it and neither it nor Hydra's `offline`
-  alias is already there. This applies whatever their source: a server's
-  WWW-Authenticate hint, resource or server metadata, a connection's stored
-  scopes (a re-sign-in reuses them, which would otherwise repeat the gap
-  forever), or scopes asked for explicitly.
-- Dynamic client registration names the scopes the client will ask for
-  (RFC 7591 `scope`), so a server that limits a client to its registered
-  scopes allows them all.
-
-* MCP sign-in: register again without scope when a server refuses it
-
-Some authorization servers may reject RFC 7591 client met
-
-**File**: `crates/engine/src/agent_accounts.rs` (modified, +1/-0)
+**File**: `apps/zgx/ui/screens/panel/init.luau` (modified, +213/-72)
 ```diff
-@@ -10253,6 +10253,7 @@ sys.exit(0)
-             saved_at: 1,
-             created_at: None,
-             store_key: None,
-+            credentials_verified: false,
-             source_fingerprint: None,
-         };
-         let outcome = accounts.antigravity_usage(&slot).await;
-```
-
-**File**: `crates/engine/src/mcp_servers/oauth.rs` (modified, +283/-25)
-```diff
-@@ -53,6 +53,9 @@ pub struct DiscoveredOAuth {
-     pub registration_endpoint: Option<String>,
-     pub resource: Option<String>,
-     pub scopes: Vec<String>,
-+    /// The authorization server advertises `offline_access`, the scope under
-+    /// which it issues a refresh token (see [`with_offline_access`]).
-+    pub offline_access: bool,
- }
+@@ -116,13 +116,34 @@ local strip_offsets = ui.state("panel_strip_offsets", {} :: { [string]: number }
  
- #[derive(Clone)]
-@@ -130,6 +133,11 @@ struct DynamicClientRegistrationRequest {
-     grant_types: Vec<String>,
-     response_types: Vec<String>,
-     token_endpoint_auth_method: String,
-+    /// The scopes the client will ask for (RFC 7591): a server that limits a
-+    /// client to its registered scopes (Ory Hydra) then allows them all,
-+    /// `offline_access` included.
-+    #[serde(skip_serializing_if = "Option::is_none")]
-+    scope: Option<String>,
- }
+ local focus_in: string? = nil
+ local claimed = false
++local close_gen: { [string]: number } = {}
+ local closer: ((id: string) -> ())? = nil
++local held_id: ((k: string) -> string?)? = nil
++local finish_hold: ((key: string) -> ())? = nil
+ local shown_key: (() -> string?)? = nil
+ local is_shown: (() -> boolean)? = nil
  
- #[derive(Debug, Deserialize)]
-@@ -272,6 +280,48 @@ fn names_server(resource: &Url, server: &Url) -> bool {
-     path == above || path.strip_prefix(above).is_some_and(|rest| rest.starts_with('/'))
- }
- 
-+const OFFLINE_ACCESS: &str = "offline_access";
++local function active_tab(k: string): Tab?
++	local id = state.of(k).active
++	return if id and not (held_id and held_id(k) == id) then state.find(k, id) else nil
++end
 +
-+/// `scopes` with `offline_access` added when the authorization server
-+/// advertises it and neither it nor Hydra's `offline` alias is asked for yet.
-+/// Resource metadata lists the resource's own scopes and never
-+/// `offline_access`, and servers such as Ory Hydra issue a refresh token only
-+/// when it is granted: without it the vault has nothing to refresh with, and
-+/// the connection drops to signed-out when the access token expires.
-+/// Applied to every sign-in's scopes, not only discovered ones: a re-sign-in
-+/// asks for the scopes its connection was stored with, and a connection
-+/// first signed in without `offline_access` would otherwise lack a refresh
-+/// token for good.
-+pub(crate) fn with_offline_access(mut scopes: Vec<String>, advertised: bool) -> Vec<String> {
-+    if advertised
-+        && !scopes.is_empty()
-+        && !scopes.iter().any(|s| s == OFFLINE_ACCESS || s == "offline")
-+    {
-+        scopes.push(OFFLINE_ACCESS.to_owned());
-+    }
-+    scopes
++local function live_tabs(k: string, skip: string?): { Tab }
++	local list = state.of(k).tabs
++	if not skip then
++		return list
++	end
++	local live: { Tab } = {}
++	for _, tab in list do
++		if tab.id ~= skip then
++			table.insert(live, tab)
++		end
++	end
++	return live
++end
++
+ local function terminal_focused(k: string): boolean
+-	local s = state.of(k)
+-	local tab = if s.active then state.find(k, s.active) else nil
++	local tab = active_tab(k)
+ 	if not tab or tab.kind ~= "terminal" then
+ 		return false
+ 	end
+@@ -155,11 +176,16 @@ end
+ 
+ local no_project_panel = false
+ 
+-local function route_key(): string?
++local function shell_route(): any
+ 	local ok, route = pcall(function(): any
+ 		return (require :: any)("@app/screens/shell/route")
+ 	end)
+-	if not ok or not route then
++	return if ok then route else nil
++end
++
++local function route_key(): string?
++	local route = shell_route()
++	if not route then
+ 		return nil
+ 	end
+ 	local session = if route.session then route.session:peek() else nil
+@@ -184,15 +210,32 @@ local function set_panel(on: boolean)
+ 	end
+ end
+ 
++local function open_if_shown(k: string)
++	if k == (route_key() or (if shown_key then shown_key() else nil)) then
++		set_panel(true)
++	end
++end
++
++local function finish_before_open(k: string)
++	if finish_hold then
++		finish_hold(k)
++	end
++end
++
+ local function toggle_kind(kind: state.Kind): boolean
+ 	local k = route_key() or (if shown_key then shown_key() else nil)
+ 	if not k then
+ 		return false
+ 	end
++	finish_before_open(k)
+ 	local s = state.of(k)
+-	local active = if s.active then state.find(k, s.active) else nil
++	local active = active_tab(k)
+ 	if panel_open() and active and active.kind == kind then
+-		set_panel(false)
++		if is_shown == nil or is_shown() then
++			set_panel(false)
++		else
++			set_panel(true)
++		end
+ 		return true
+ 	end
+ 	local first: string? = nil
+@@ -216,9 +259,11 @@ local function show_kind(kind: state.Kind): boolean
+ 	if not k then
+ 		return false
+ 	end
+-	local s = state.of(k)
+-	local active = if s.active then state.find(k, s.active) else nil
++	local active = active_tab(k)
+ 	if panel_open() and active and active.kind == kind then
++		if is_shown and not is_shown() then
++			set_panel(true)
++		end
+ 		return true
+ 	end
+ 	return toggle_kind(kind)
+@@ -233,6 +278,7 @@ function M.show_terminal(): boolean
+ 	if not k then
+ 		return false
+ 	end
++	finish_before_open(k)
+ 	state.open(k, "terminal")
+ 	set_panel(true)
+ 	return true
+@@ -246,34 +292,42 @@ function M.toggle_terminal(): boolean
+ 	return toggle_kind("terminal")
+ end
+ 
++local function visible_key(): string?
++	if is_shown and not is_shown() then
++		return nil
++	end
++	return if shown_key then shown_key() else nil
++end
++
+ function M.step_tab(by: number): boolean
+-	local k = if shown_key then shown_key() else nil
++	local k = visible_key()
+ 	if not k or (focus_in ~= k and not terminal_focused(k)) then
+ 		return false
+ 	end
+-	local s = state.of(k)
+-	local n = #s.tabs
++	local tabs = live_tabs(k, if held_id then held_id(k) else nil)
++	local n = #tabs
+ 	if n == 0 then
+ 		return false
+ 	end
++	finish_before_open(k)
++	local active = state.of(k).active
+ 	local at = 0
+-	for i, t in s.tabs do
+-		if t.id == s.active then
++	for i, t in tabs do
++		if t.id == active then
+ 			at = i
+ 		end
+ 	end
+ 	local to = ((at - 1 + by) % n) + 1
+-	state.activate(k, s.tabs[to].id)
++	state.activate(k, tabs[to].id)
+ 	return true
+ end
+ 
+ function M.find_in_browser(): boolean
+-	local k = if shown_key then shown_key() else nil
++	local k = visible_key()
+ 	if not k or not Browser then
+ 		return false
+ 	end
+-	local s = state.of(k)
+-	local tab = if s.active then state.find(k, s.active) else nil
++	local tab = active_tab(k)
+ 	if not tab or tab.kind ~= "browser" then
+ 		return false
+ 	end
+@@ -285,25 +339,23 @@ function M.find_in_browser(): boolean
+ end
+ 
+ function M.find_in_lane(): boolean
+-	local k = if shown_key then shown_key() else nil
++	local k = visible_key()
+ 	if not k or not Lanes or focus_in ~= k then
+ 		return false
+ 	end
+-	local s = state.of(k)
+-	local tab = if s.active then state.find(k, s.active) else nil
++	local tab = active_tab(k)
+ 	if not tab or (tab.kind ~= "side_chat" and tab.kind ~= "subagent") then
+ 		return false
+ 	end
+ 	return Lanes.open_find(tab)
+ end
+ 
+ function M.model_in_lane(): boolean
+-	local k = if shown_key then shown_key() else nil
++	local k = visible_key()
+ 	if not k or not Lanes or focus_in ~= k then
+ 		return false
+ 	end
+-	
+```
+
+**File**: `apps/zgx/ui/screens/panel/state.luau` (modified, +12/-9)
+```diff
+@@ -157,18 +157,21 @@ function M.open(key: string, kind: Kind, extra: { [string]: any }?): string
+ 	return id
+ end
+ 
+-function M.activate(key: string, id: string?)
++function M.activate(key: string, id: string?, keys: boolean?)
++	if keys == false and id then
++		wanted[`{key}\0{id}`] = nil
++	end
+ 	local s = copy(peek(key))
+-	if s.active == id then
++	if s.active ~= id then
++		s.active = id
++		visit(s, id)
++		ui.batch(function()
++			write(key, s)
++		end)
++	end
++	if keys ~= false then
+ 		M.want_keys(key, id)
+-		return
+ 	end
+-	s.active = id
+-	visit(s, id)
+-	ui.batch(function()
+-		write(key, s)
+-	end)
+-	M.want_keys(key, id)
+ end
+ 
+ function M.find(key: string, id: string): Tab?
+```
+
+**File**: `apps/zgx/ui/shell_fixture.luau` (modified, +8/-0)
+```diff
+@@ -98,6 +98,14 @@ end
+ tapi.view = function(props: any): Node
+ 	return ui.column { grow = 1, label = "Terminal", ui.text { `terminal {props.label}`, literal = true } }
+ end
++local files_handled = ui.state("fixture_show_files_handled", nil :: boolean?)
++ui.command {
++	id = "fixture.show_files",
++	title = "Show Files",
++	run = function()
++		files_handled:set(require("@app/screens/panel").show_files())
++	end,
 +}
-+
-+/// The scopes to ask for: the server's `WWW-Authenticate` hint, else the
-+/// protected resource's `scopes_supported`, else the authorization server's;
-+/// with `offline_access` when the authorization server offers it.
-+fn discovered_scopes(
-+    hint: Option<&str>,
-+    resource_scopes: &[String],
-+    server_scopes: &[String],
-+) -> Vec<String> {
-+    let scopes: Vec<String> = match hint {
-+        Some(hint) => hint.split_whitespace().map(str::to_owned).collect(),
-+        None if !resource_scopes.is_empty() => resource_scopes.to_vec(),
-+        None => server_scopes.to_vec(),
-+    };
-+    with_offline_access(scopes, offers_offline_access(server_scopes))
-+}
-+
-+fn offers_offline_access(server_scopes: &[String]) -> bool {
-+    server_scopes.iter().any(|s| s == OFFLINE_ACCESS)
-+}
-+
- fn bound_resource(
-     server: &Url,
-     stated: Option<&str>,
-@@ -471,15 +521,13 @@ pub async fn discover_oauth(
-         )
-     })?;
+ require("./settings_stub")
  
--    let scopes = if let Some(hint) = hinted_scope {
--        hint.split_whitespace().map(str::to_owned).collect()
--    } else if let Some(ref p) = prm
--        && !p.scopes_supported.is_empty()
--    {
--        p.scopes_supported.clone()
--    } else {
--        auth_meta.scopes_supported
--    };
-+    let scopes = discovered_scopes(
-+        hinted_scope.as_deref(),
-+        prm.as_ref()
-+            .map(|p| p.scopes_supported.as_slice())
-+            .unwrap_or_default(),
-+        &auth_meta.scopes_supported,
-+    );
- 
-     let mut endpoints = vec![
-         auth_meta.authorization_endpoint.as_str(),
-@@ -499,36 +547,63 @@ pub async fn discover_oauth(
-         registration_endpoint: auth_meta.registration_endpoint,
-         resource,
-         scopes,
-+        offline_access: offers_offline_access(&auth_meta.scopes_supported),
-     })
- }
- 
- async fn register_dynamic_client(
-     http: &reqwest::Client,
-     registration_endpoint: &str,
-     redirect_uri: &str,
-+    scopes: &[String],
- ) -> Result<(String, Option<String>), String> {
--    let payload = DynamicClientRegistrationRequest {
-+    let mut payload = DynamicClientRegistrationRequest {
-         client_name: "Zeron".into(),
-         redirect_uris: vec![redirect_uri.to_owned()],
-         grant_types: vec!["authorization_code".into(), "refresh_token".into()],
-         response_types: vec!["code".into()],
-         token_endpoint_auth_method: "none".into(),
-+        scope: (!scopes.is_empty()).then(|| scopes.join(" ")),
-     };
-+    match register_once(http, registration_endpoint, &payload).await? {
-+        Ok(client) => Ok(client),
-+        // A server that refuses the client metadata over its `scope`
-+        // (RFC 7591 lets it): registered as before, without one.
-+        Err((400 | 422, _)) if payload.scope.is_some() => {
-+            payload.scope = None;
-+            register_once(http, registration_endpoint, &payload)
-+                .await?
-+                .map_err(registration_rejected)
-+        }
-+       
-```
-
----
-
-### Incident Patch 3: `adcb126a` (2026-12-13)
-**Commit Message**: fix(vault): accept up to 1024 MCP OAuth scopes (#1857)
-
-Cloudflare's MCP sign-in grants up to 405 scopes; the vault capped a connection at 64, so the save failed after a successful sign-in with "scopes must be a list of scope strings". Raise the cap to 1024, accept a space-delimited scope string, name the limits in the refusal, and raise the /vault body cap to 512 KiB to fit.
-
-**File**: `edge/src/vault-routes.ts` (modified, +7/-4)
-```diff
-@@ -24,7 +24,7 @@ import { cloudAccountName } from "./cloud/policy";
- 
- const ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
- const KEY_RE = /^[A-Za-z0-9_-]{1,128}$/;
--const MAX_BODY_BYTES = 64 * 1024;
-+const MAX_BODY_BYTES = 512 * 1024;
- const MAX_AUTHORIZED_DEVICES = 64;
- const MAX_CONNECTION_BATCH = 100;
- 
-@@ -426,10 +426,13 @@ export const handleVaultRoute = async (
-         }
-         let scopes: string[] | undefined;
-         if (b.scopes !== undefined) {
--          if (!Array.isArray(b.scopes) || !b.scopes.every((s) => typeof s === "string")) {
--            return bad("scopes must be a list of strings.");
-+          if (typeof b.scopes === "string") {
-+            scopes = b.scopes.split(/\s+/).filter(Boolean);
-+          } else if (Array.isArray(b.scopes) && b.scopes.every((s) => typeof s === "string")) {
-+            scopes = b.scopes as string[];
-+          } else {
-+            return bad("scopes must be a list of strings or one space-separated string.");
-           }
--          scopes = b.scopes as string[];
-         }
-         const req: PutConnectionRequest = {
-           name: b.name,
-```
-
-**File**: `edge/test/workerd/vault-routes.workerd.test.ts` (modified, +7/-1)
-```diff
-@@ -145,7 +145,7 @@ describe("/vault routes → VAULT service binding", () => {
-     await bad("POST", "/vault/org1/accounts/codex/active", { slot: "bad id!" });
-     await bad("POST", "/vault/org1/accounts/codex/active", {});
-     await bad("DELETE", "/vault/org1/accounts/codex/bad%20id");
--    await bad("PUT", "/vault/org1/credentials/codex", { material: { key: "x".repeat(70_000) }, authorizedDevices: [] });
-+    await bad("PUT", "/vault/org1/credentials/codex", { material: { key: "x".repeat(600_000) }, authorizedDevices: [] });
-     expect((await call("GET", "/vault/other-org", bearer)).status).toBe(403);
-     expect((await call("GET", "/vault/org1/nope", bearer)).status).toBe(404);
-   });
-@@ -191,6 +191,12 @@ describe("/vault routes → VAULT service binding", () => {
-     expect(await putRes.json()).toMatchObject({ id: "mcp:linear", kind: "mcp", name: "Linear" });
-     expect((await lastCall("putConnection")).args).toEqual([caller, "mcp:linear", putBody]);
- 
-+    const granted = Array.from({ length: 405 }, (_, i) => `account.zone-${i}:read`);
-+    const oauthBody = { name: "Cloudflare", url: "https://mcp.cloudflare.com/mcp", authKind: "oauth" };
-+    expect((await call("PUT", "/vault/org1/connections/mcp:cloudflare", bearer, { ...oauthBody, scopes: granted.join(" ") })).status).toBe(200);
-+    expect((await lastCall("putConnection")).args).toEqual([caller, "mcp:cloudflare", { ...oauthBody, scopes: granted }]);
-+    expect((await call("PUT", "/vault/org1/connections/mcp:cloudflare", bearer, { ...oauthBody, scopes: 7 })).status).toBe(400);
-+
-     expect((await call("PATCH", "/vault/org1/connections/mcp%3Alinear", bearer, { enabled: false, accountLabel: null })).status).toBe(200);
-     expect((await lastCall("updateConnection")).args).toEqual([caller, "mcp:linear", { enabled: false, accountLabel: null }]);
- 
-```
-
-**File**: `edge/vault/src/connections.ts` (modified, +7/-4)
-```diff
-@@ -47,8 +47,10 @@ const MAX_LABEL_LENGTH = 200;
- const MAX_AUTHORIZED_DEVICES = 32;
- const MAX_HEADERS = 32;
- const MAX_HEADER_VALUE_LENGTH = 8192;
--const MAX_SCOPES = 64;
-+const MAX_SCOPES = 1024;
- const MAX_SCOPE_LENGTH = 128;
-+const SCOPES_MESSAGE = (what: string) =>
-+  `${what} must be a list of scope strings (or one space-separated string): at most ${MAX_SCOPES}, each 1-${MAX_SCOPE_LENGTH} characters`;
- const MAX_TOKEN_LENGTH = 16384;
- const MAX_CLIENT_ID_LENGTH = 512;
- const MAX_CLIENT_SECRET_LENGTH = 4096;
-@@ -143,7 +145,8 @@ const parseAuthorizedDevices = (value: unknown): string[] | undefined => {
-   return out;
- };
- 
--const parseScopes = (value: unknown): string[] | undefined => {
-+const parseScopes = (raw: unknown): string[] | undefined => {
-+  const value = typeof raw === "string" ? raw.split(/\s+/).filter(Boolean) : raw;
-   if (!Array.isArray(value) || value.length > MAX_SCOPES) return undefined;
-   const out: string[] = [];
-   const seen = new Set<string>();
-@@ -263,7 +266,7 @@ const validateMaterial = (
-   let scopes: string[] | undefined;
-   if (raw.scopes !== undefined) {
-     scopes = parseScopes(raw.scopes);
--    if (!scopes) return fail("bad_request", "oauth scopes must be a list of scope strings");
-+    if (!scopes) return fail("bad_request", SCOPES_MESSAGE("oauth scopes"));
-   }
-   let resource: string | undefined;
-   if (raw.resource !== undefined) {
-@@ -451,7 +454,7 @@ export class VaultConnections extends DurableObject<Env> {
-       let requestScopes: string[] = [];
-       if (request.scopes !== undefined) {
-         const parsedScopes = parseScopes(request.scopes);
--        if (!parsedScopes) return fail("bad_request", "scopes must be a list of scope strings");
-+        if (!parsedScopes) return fail("bad_request", SCOPES_MESSAGE("scopes"));
-         requestScopes = parsedScopes;
-       }
- 
-```
-
-**File**: `edge/vault/test/workerd/connections.workerd.test.ts` (modified, +26/-1)
-```diff
-@@ -1,7 +1,7 @@
- import { env, exports } from "cloudflare:workers";
- import { runInDurableObject } from "cloudflare:test";
- import { afterEach, describe, expect, it, vi } from "vitest";
--import type { ConnectionGrantManyRequest, ConnectionGrantRequest, VaultCaller } from "../../src/api";
-+import type { ConnectionGrantManyRequest, ConnectionGrantRequest, PutConnectionRequest, VaultCaller } from "../../src/api";
- import { connectionAad } from "../../src/connections";
- import { envelopeKid, loadKeyring, open, sealJson } from "../../src/crypto";
- import { connectionsStub, devicesStub } from "../../src/names";
-@@ -282,6 +282,31 @@ describe("VaultConnections CRUD, views & encryption", () => {
-       ).toMatchObject({ ok: false, error: "bad_request", status: 400 });
-     }
-   });
-+
-+  it("saves an OAuth sign-in that granted hundreds of scopes, as a list or one space-separated string", async () => {
-+    const { caller } = await setup();
-+    const granted = Array.from({ length: 405 }, (_, i) => `account.zone-${i}:read`);
-+    const put = (scopes: unknown) =>
-+      vault().putConnection(caller, "mcp:cloudflare", {
-+        name: "Cloudflare",
-+        url: "https://mcp.cloudflare.com/mcp",
-+        authKind: "oauth",
-+        scopes,
-+        material: {
-+          kind: "oauth",
-+          accessToken: "at-cf",
-+          tokenEndpoint: "https://mcp.cloudflare.com/token",
-+          clientId: "client-cf",
-+          scopes
-+        }
-+      } as unknown as PutConnectionRequest);
-+
-+    expect(value(await put(granted)).scopes).toEqual(granted);
-+    expect(value(await put(`${granted.join(" ")}  ${granted[0]}`)).scopes).toEqual(granted);
-+    const tooMany = await put(Array.from({ length: 1025 }, (_, i) => `s${i}`));
-+    expect(tooMany).toMatchObject({ ok: false, error: "bad_request", status: 400 });
-+    expect(tooMany.ok ? "" : tooMany.message).toContain("at most 1024");
-+  });
- });
- 
- describe("VaultConnections grants, device authorization, runners & kill switches", () => {
+ local stub_actions = actions :: any
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1867** (2026-12-17): Codex: offer to continue a disconnected turn after macOS wakes (@qvipin)
 - **PR #1858** (2026-12-14): fix(mcp): request offline_access so OAuth MCP servers issue refresh tokens (@Gratenes)
 - **PR #1857** (2026-12-13): fix(vault): accept up to 1024 MCP OAuth scopes (@Gratenes)
 - **PR #1855** (2026-12-13): iOS: keep a chat's real model, level, provider and sandbox when they're newer than the app (@wingleeio)
 - **PR #1854** (2026-12-13): Zeron 0.3.32 (@wingleeio)
 - **PR #1853** (2026-12-13): fix(chat): prevent crashes and OOMs when attaching large files (@wingleeio)
-- **PR #1847** (2026-12-12): Zeron 0.3.31 (@wingleeio)
 
 ---
 
@@ -2125,31 +2009,56 @@ Cloudflare's MCP sign-in grants up to 405 scopes; the vault capped a connection 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chat): prevent crashes and OOMs when attaching large files
+## X. Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, la
 
 **RULE**:
-When implementing operations in `apps/zgx/src/appshots/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/zgx/src/split_tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b139cf68`: chat): prevent crashes and OOMs when attaching large files. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `59afbb46`: Panel: four fixes in one (unresolved session, strip focus, hidden-panel keys, last-tab close). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/appshots/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/src/split_tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-pub(crate) fn appshot_dir() -> PathBuf {
+#[test]
+fn v2_settings_keeps_commands_out_of_the_hidden_panel() {
+    let root = scratch("v2-settings-panel");
+    let t = root.join("templates");
+    live::sync_zeron(&ui(), &t).unwrap();
+    let mut app = mount_at(&compose(&t, "zeron-v2").join("shell_fixture.luau"), &root.join("state"));
+    open(&mut app, "Fix the build");
+    assert!(app.host.run_command("fixture.show_files"));
+    app.frames(30);
+    assert!(has(&mut app, "#files-pane"));
+    let files = panel_active(&app, "a1").expect("Files is active");
+
+    assert!(app.host.run_command("shell.settings"));
+    app.frames(30);
+    assert!(has(&mut app, "#shell-settings"));
+    assert!(app.host.run_command("fixture.show_files"));
+    assert_eq!(state_of(&app, "fixture_show_files_handled"), zgx_script::Value::Bool(false));
+    assert!(app.host.run_command("shell.toggle_terminal"));
+    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&files));
+
+    let closed = std::rc::Rc::new(std::cell::Cell::new(false));
+    let asked = closed.clone();
+    app.host.action("close", move |_| asked.set(true));
+    assert!(app.host.run_command("shell.close"));
+    assert!(closed.get());
+    assert_eq!(panel_active(&app, "a1").as_ref(), Some(&f
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-fn appshot_dir() -> PathBuf {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b139cf68` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `59afbb46` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
