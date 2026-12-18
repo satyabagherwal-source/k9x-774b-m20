@@ -19882,3 +19882,8 @@
 | `CYCLE-20261217-ZU78` | `2026-12-17T23:30:29.924Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14694` | Yes (`c8fd48f3...`) |
 | `CYCLE-20261217-HJBK` | `2026-12-17T23:44:15.632Z` | `KRAFTON/Raon-1-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-krafton-raon-1-mini-learnings.md` | Yes (`e11e7ec2...`) |
 | `CYCLE-20261217-HKTZ` | `2026-12-17T23:44:17.591Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14695` | Yes (`63c4b44e...`) |
+| `CYCLE-20261217-0HEW` | `2026-12-17T23:58:59.624Z` | `sand-ai/MAGI-2-preview` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md` | Yes (`87ace658...`) |
+| `CYCLE-20261217-0JBO` | `2026-12-17T23:59:02.100Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14696` | Yes (`1b1cdf04...`) |
+| `CYCLE-20261217-0M89` | `2026-12-17T23:59:05.865Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`f410dfb1...`) |
+| `CYCLE-20261217-0TZ0` | `2026-12-17T23:59:15.900Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14697` | Yes (`f7ea069b...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T00:00:02.297Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-540CBB4B` [Domain D] | Yes (`c730a846...`) |

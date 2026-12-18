@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/sand-ai/MAGI-2-preview",
   "source_version": "hf-sand-ai-magi-2-preview",
   "license": "Open-Source",
-  "timestamp": "2026-12-09T17:55:08.332Z",
+  "timestamp": "2026-12-17T23:59:00.130Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-sand-ai-magi-2-preview",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sand-ai/MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview) (Revision: `hf-sand-ai`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-09T17:55:08.332Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-17T23:59:00.130Z`  
 > **Learning ID**: `learn-huggingface-sand-ai-magi-2-preview`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-sand-ai-magi-2-preview-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/sand-ai/MAGI-2-preview](https://huggingface.co/sand-ai/MAGI-2-preview))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-09T17:55:07.004Z  
+> **Harvest Timestamp**: 2026-12-17T23:58:58.412Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 0 downloads | 590 likes
+- **Stars / Engagement**: 0 downloads | 601 likes
 
 ---
 

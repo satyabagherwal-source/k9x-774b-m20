@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source**: github ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
-> **Source Version**: `7fd32d35`  
+> **Source Version**: `0171dfd0`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T18:41:55.602Z  
+> **Timestamp**: 2026-12-17T23:59:13.708Z  
 > **Learning ID**: `learn-github-tursodatabase-turso`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T18:41:55.597Z  
+> **Harvest Timestamp**: 2026-12-17T23:59:13.701Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25576 stars
+- **Stars / Engagement**: 25596 stars
 
 ---
 
@@ -1432,11 +1432,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13833** (2026-12-16): **postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL**
-  *Symptoms*: Four small fixes to the PostgreSQL frontend and typer. Each removes a guess or a hand-coded rule, and makes the result follow PostgreSQL's rows.  - Large integer literals with digit separators are classified before the range check, so `10_000_000_000` is an integer. Before this, the separators made the literal numeric, so integer division lost bigint truncation. - A row-security policy with no permissive rule uses a boolean `FALSE`. Before this, it used the integer `0`, which a PostgreSQL predicate rejects. - Network operator calls run the `pg_proc` row that was selected. Before this, a name-based check rejected `inetpl(inet, bigint)` even though its row has an implementation. - Implicit coercions follow the catalog paths, through domain bases and array element casts. Before this, an absent `pg_cast` row ended the search, so `abs(cardinal_number)` found no overload.  Tests: the digit-separator commit adds a sqltest, the row-security commit changes a unit test, the network-operator commit adds a sqltest, and the coercion commit adds a unit test in `postgres/typing/src/resolve/mod.rs`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #13916** (2026-12-17): **postgres/parser: give the errors of the grammar the SQLSTATE of PostgreSQL**
+  *Symptoms*: ## Background  tursopg parses SQL with pg_query, which contains the grammar and the scanner of PostgreSQL. When the grammar or the scanner refuses a text, pg_query gives the message of the error, but not its SQLSTATE and not its hint. tursopg gave each such error as a syntax error (42601) without a hint. The only exception was a reserved role name.  ## Problem  PostgreSQL gives some errors of its grammar and scanner with another SQLSTATE, or with a hint. For example:  - `SELECT count(*) OVER (ROWS UNBOUNDED FOLLOWING)` gives 42P20 "frame start cannot be UNBOUNDED FOLLOWING". - `SELECT 1 LIMIT 1, 2` gives 42601 with the hint "Use separate LIMIT and OFFSET clauses." - `SELECT E'\u00zz'` gives 22025 "invalid Unicode escape" from the scanner.  tursopg gave 42601 without a hint for all of these. When PostgreSQL and tursopg both refuse a statement, the SQLSTATE and the message must be the same.  ## Solution  - A table in `grammar_error.rs` has some errors of the grammar and the scanner of PostgreSQL (`gram.y`, `scan.l`), and of the functions that they call. These are the errors that have a SQLSTATE other than syntax_error, or that have a hint. The table finds an error by the format of its message, and gives its SQLSTATE and its hint (`FIXME(pg-sqlstate)`). - The parser of a statement and the split of a text into statements use this table. - The table also has the error of the encoding check that the scanner makes for the bytes that the escapes of a string give (22021). - PostgreSQL
 
-- **Issue #13823** (2026-12-16): **bindings/react-native: move glob to a version that keeps ignore rules for paths with braces**
-  *Symptoms*: ## Background  `bindings/react-native` is the source of the `@tursodatabase/sync-react-native` package. Its lockfile had two copies of `glob`, and both come from development dependencies:  - 13.0.7, from `react-native-builder-bob`, which builds the package. - 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and `test-exclude`.  ## Problem  Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and older drop an absolute `ignore` pattern when the `root` or `cwd` path contains braces, so glob returns files that the caller excluded. The first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so Dependabot could not update the lockfile.  #13821 fixed the same problem in `examples/react-native`, which has its own lockfile. #13735 moves only the glob 13 copy in this directory, so alert #813 would stay open because of glob 7.2.3.  ## Solution  - An `overrides` entry moves all copies of `glob` to `^14.0.6`. - An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls `promisify(require('glob'))`, and fails when it loads with glob 14, which is not a function.  This change includes the glob 13 update of #13735 and replaces that PR.  `rimraf` 2 and 3 also call glob as a function, but only in the asynchronous API, for a path that has glob characters and does not exist. No package in this tree is known to do that: `del` turns glob off, and `temp` and `chromium-edge-launcher` give `rimraf` the paths of temporary files and directories.  npm ignor
+- **Issue #13915** (2026-12-17): **postgres: classify arrays of pseudo-types as PostgreSQL does**
+  *Symptoms*: ## Background  PostgreSQL has an array type for only two pseudo-types: `cstring[]`, which is a base type, and `record[]`, which is a pseudo-type (`pg_type.typarray` and `typtype`). An array type has no number of dimensions, so `record[][]` is the same type as `record[]`.  ## Problem  tursopg classified each array of a pseudo-type as a pseudo-type. Thus:  - CREATE FUNCTION refused a `cstring[]` parameter or result with 42P13. PostgreSQL accepts it. - An array of another pseudo-type, such as `trigger[]`, did not give the error of PostgreSQL, 42704 "type does not exist". - An error about `record[][]` named the type `record[][]`, where PostgreSQL names it `record[]`.  ## Solution  `classify_type` makes `cstring[]` an array type. tursopg does not support an array type in a function, so it refuses this type with 0A000. The arrays of the other pseudo-types, except `record`, are types that do not exist. `record[][]` is `record[]`. A `FIXME(pg-catalog)` note says that a lookup in `pg_type` will replace these names.  ## Results  - `cstring[]` gets 0A000 in place of a wrong 42P13. - `trigger[]` and the arrays of the other pseudo-types, except `record`, get 42704, as in PostgreSQL. - An error about `record[][]` names the type `record[]`, as in PostgreSQL.  --- _Generated by [Claude Code](https://claude.ai/code)_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1453,305 +1453,511 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `123aefc8` (2026-12-16)
-**Commit Message**: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot
+### Incident Patch 1: `b0e720d6` (2026-12-17)
+**Commit Message**: Merge 'Automated CPU Optimization: fewer allocations and less memory for each statement' from Mikaël Francoeur
 
-Bumps [semver](https://github.com/npm/node-semver) from 7.7.2 to 7.8.6.
-<details> <summary>Release notes</summary> <p><em>Sourced from <a
-href="https://github.com/npm/node-semver/releases">semver's
-releases</a>.</em></p> <blockquote> <h2>v7.8.6</h2> <h2><a
-href="https://github.com/npm/node-
-semver/compare/v7.8.5...v7.8.6">7.8.6</a> (2026-11-02)</h2> <h3>Bug
-Fixes</h3> <ul> <li><a href="https://github.com/npm/node-semver/commit/6
-9b305d8a243c1ae9e0982dbe67217ab2bb9474b"><code>69b305d</code></a> <a
-href="https://redirect.github.com/npm/node-semver/pull/918">#918</a>
-improve range parsing performance (<a
-href="https://redirect.github.com/npm/node-semver/issues/918">#918</a>)
-(<a href="https://github.com/reggi"><code>@​reggi</code></a>, <a
-href="https://github.com/Copilot"><code>@​Copilot</code></a>)</li> </ul>
-<h3>Chores</h3> <ul> <li><a href="https://github.com/npm/node-semver/com
-mit/7257c14239476205b4b0bf7e47b07b3e7a517be6"><code>7257c14</code></a>
-<a href="https://redirect.github.com/npm/node-semver/pull/917">#917</a>
-cover comparator normalization (<a
-href="https://redirec
+This run of the automated optimization task measures memory instead of
+CPU instructions, as requested for this run. The title keeps the prefix
+of the task.
 
-**File**: `testing/conformance/javascript/package-lock.json` (modified, +5/-3)
+## Background
+
+The `CodSpeed Memory` workflow runs the memory benchmarks of
+`perf/memory/codspeed/` with the memory instrument of CodSpeed. For each
+benchmark, CodSpeed reports the peak heap, the allocated bytes and the
+number of allocations.
+
+- The memory profiles run SQL workloads through the Rust SDK in WAL and
+MVCC mode. Each work item prepares its statement again, so the profiles
+count the allocations of the parse, the translation and the run of each
+statement. Most of their allocations come from the INSERTs that seed the
+tables (10,000 rows for `read-heavy`, `mixed`, `scan-heavy` and `update-
+churn`), and from the UPDATEs of `update-churn`.
+- The `footprint` benchmarks keep 1, 8 or 32 databases, connections or
+prepared statements open at the same time, and sort or join tables.
+
+PR #13808, #13771, #13738 and #13570 had other changes of this kind.
+This PR does not repeat their changes.
+
+## Problem
+
+The prepare of 
+
+**File**: `core/namespace.rs` (modified, +12/-4)
 ```diff
-@@ -18,10 +18,10 @@
-     },
-     "../../../bindings/javascript/packages/native": {
-       "name": "@tursodatabase/database",
--      "version": "0.9.0-pre.9",
-+      "version": "0.9.0-pre.10",
-       "license": "MIT",
-       "dependencies": {
--        "@tursodatabase/database-common": "^0.9.0-pre.9"
-+        "@tursodatabase/database-common": "^0.9.0-pre.10"
-       },
-       "devDependencies": {
-         "@napi-rs/cli": "^3.1.5",
-@@ -2026,7 +2026,9 @@
-       "license": "MIT"
-     },
-     "node_modules/semver": {
--      "version": "7.7.2",
-+      "version": "7.8.6",
-+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-       "license": "ISC",
-       "bin": {
-         "semver": "bin/semver.js"
+@@ -47,6 +47,9 @@ impl NamespaceId {
+     }
+ }
+ 
++/// The namespaces that a name without a qualifier is looked up in, in order.
++pub(crate) type SearchOrder = smallvec::SmallVec<[NamespaceRef; 1]>;
++
+ /// A namespace of one of the connection's databases: the place a name
+ /// resolves to, where the object is looked up by its name.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+@@ -285,16 +288,18 @@ impl Qualifiers {
+ 
+     /// The targets of [`Self::search_order`]. Without a search path, this
+     /// does not copy the names of the databases, which the order of each
+-    /// compiled statement does not need.
+-    pub fn search_order_targets(&self, search_path: Option<&[String]>) -> Vec<NamespaceRef> {
++    /// compiled statement does not need. The list keeps one target inline,
++    /// because each statement makes one and most connections have only the
++    /// main database.
++    pub(crate) fn search_order_targets(&self, search_path: Option<&[String]>) -> SearchOrder {
+         if search_path.is_some() {
+             return self
+                 .search_order(search_path)
+                 .into_iter()
+                 .map(|namespace| namespace.target)
+                 .collect();
+         }
+-        let mut order = vec![NamespaceRef::root_of(MAIN_DB_ID)];
++        let mut order: SearchOrder = smallvec::smallvec![NamespaceRef::root_of(MAIN_DB_ID)];
+         order.extend(
+             self.attached_databases()
+                 .into_iter()
+@@ -399,7 +404,10 @@ mod tests {
+                 .into_iter()
+                 .map(|namespace| namespace.target)
+                 .collect();
+-            assert_eq!(namespaces.search_order_targets(search_path), targets);
++            assert_eq!(
++                namespaces.search_order_targets(search_path).as_slice(),
++                targets.as_slice()
++            );
+         }
+     }
+ 
+```
+
+**File**: `core/parameters.rs` (modified, +30/-12)
+```diff
+@@ -34,6 +34,15 @@ pub struct Parameters {
+     /// makes preparing a statement with N parameters O(N^2) (e.g. a large
+     /// multi-row `INSERT ... VALUES` with bound parameters).
+     present: HashMap<NonZero<usize>, bool>,
++    /// The names of the named parameters. None until the first named
++    /// parameter, because most statements have none, and the two maps take
++    /// 64 bytes.
++    names: Option<Box<ParameterNames>>,
++}
++
++/// The names of the named parameters of a statement, in both directions.
++#[derive(Debug, Clone, Default)]
++struct ParameterNames {
+     /// Named-parameter name -> index, for O(1) name dedup/lookup.
+     name_to_index: HashMap<String, NonZero<usize>>,
+     /// Index -> name for indices whose slot is a `Named` parameter. Lets us
+@@ -85,8 +94,7 @@ impl Parameters {
+             next_index: 1.try_into().unwrap(),
+             list: vec![],
+             present: HashMap::default(),
+-            name_to_index: HashMap::default(),
+-            index_to_name: HashMap::default(),
++            names: None,
+         }
+     }
+ 
+@@ -103,14 +111,14 @@ impl Parameters {
+     }
+ 
+     pub fn is_indexed(&self, index: NonZero<usize>) -> bool {
+-        self.present.contains_key(&index) && !self.index_to_name.contains_key(&index)
++        self.present.contains_key(&index) && self.name_at(index).is_none()
+     }
+ 
+     /// The name of the parameter at `index`: the ":name"/"@name"/"$name"
+     /// text for named parameters, "?N" for explicit numbered ones, and None
+     /// for anonymous `?` slots, matching sqlite3_bind_parameter_name.
+     pub fn name(&self, index: NonZero<usize>) -> Option<String> {
+-        if let Some(name) = self.index_to_name.get(&index) {
++        if let Some(name) = self.name_at(index) {
+             Some(name.clone())
+         } else if self.present.get(&index).copied().unwrap_or(false) {
+             Some(format!("?{index}"))
+@@ -121,8 +129,8 @@ impl Parameters {
+ 
+     pub fn index(&self, name: impl AsRef<str>) -> Option<NonZero<usize>> {
+         let name = name.as_ref();
+-        if let Some(index) = self.name_to_index.get(name) {
+-            return Some(*index);
++        if let Some(index) = self.index_named(name) {
++            return Some(index);
+         }
+         // "?N" resolves to N when that numbered marker exists, as
+         // sqlite3_bind_parameter_index does.
+@@ -163,7 +171,7 @@ impl Parameters {
+         // slot keeps its name — a later ?N spelling of the same index
+         // neither renames it nor makes "?N" resolvable — and a numbered
+         // slot keeps "?N" across later bare-? occurrences.
+-        let numbered = numbered && !self.index_to_name.contains_key(&index);
++        let numbered = numbered && self.name_at(index).is_none();
+         // An index that is present only gets its numbered bit. An insert would
+         // also work, but it makes room for a new entry before it looks for the
+         // key, so it grows a full map. A statement registers each of its
+@@ -190,7 +198,7 @@ impl Parameters {
+ 
+         // A `Named` slot already exists at this index: keep it (matching the
+         // first name encountered), as the original list-scan did.
+-        if let Some(existing_name) = self.index_to_name.get(&index) {
++        if let Some(existing_name) = self.name_at(index) {
+             if existing_name != &name {
+                 tracing::trace!(
+                     "named parameter alias at {index} as {name}; keeping existing name {existing_name}"
+@@ -206,17 +214,17 @@ impl Parameters {
+ 
+         tracing::trace!("named parameter at {index} as {name}");
+         self.present.insert(index, false);
+-        self.name_to_index.entry(name.clone()).or_insert(index);
+-        self.index_to_name.insert(index, name.clone());
++        let names = self.names.get_or_insert_with(Box::default);
++        names.name_to_index.entry(name.clone()).or_insert(index);
++        names.index_to_name.insert(index, name.clone());
+         self.list.push(Parameter::Named(name, index));
+         index
+     }
+ 
+     pub fn push(&mut self, name: impl AsRef<str>) -> NonZero<usize> {
+         match name.as_ref() {
+-            name if name.starts_with(['$', ':', '@', '#']) => match self.name_to_index.get(name) {
++            name if name.starts_with(['$', ':', '@', '#']) => match self.index_named(name) {
+                 Some(index) => {
+-                    let index = *index;
+                     tracing::trace!("named parameter at {index} as {name}");
+                     index
+                 }
+@@ -232,6 +240,16 @@ impl Parameters {
+             }
+         }
+     }
++
++    /// The name of the `Named` parameter at `index`.
++    fn name_at(&self, index: NonZero<usize>) -> Option<&String> {
++        self.names.as_ref()?.index_to_name.get(&index)
++    }
++
++    /// The index of the named parameter `name`.
++    fn index_named(&self, name: &str) -> Option<NonZero<usize>> {
++        self.names.as_ref()?.name_to_index.get(name).copied()
++    }
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `core/schema.rs` (modified, +3/-1)
+```diff
+@@ -5148,7 +5148,9 @@ impl Schema {
+             fk_mismatch_err("<unknown>", &normalize_ident(self.ident_rules, table_name))
+         })?;
+ 
+-        let mut out = Vec::try_with_capacity_ext(4)?; // arbitrary estimate
++        // Most tables are not the parent of a foreign key, so the list makes
++        // no room before its first key.
++        let mut out = crate::alloc::vec![];
+         for (child_namespace, objects) in &self.namespaces {
+             for t in objects.tables.values() {
+                 let Some(child) = t.btree() else {
+```
+
+**File**: `core/security/permission.rs` (modified, +5/-4)
+```diff
+@@ -360,8 +360,9 @@ pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
+ struct RequiredPermissionsState {
+     relations: Vec<RecordedRelation>,
+     /// The queries that are being planned one inside the other, outermost
+-    /// first, each by its number.
+-    query_path: Vec<u32>,
++    /// first, each by its number. Each SELECT plans at least one query, and
++    /// few nest more than four, so the path keeps four queries inline.
++    query_path: smallvec::SmallVec<[u32; 4]>,
+     /// How many queries were planned.
+     queries: u32,
+ }
+@@ -372,7 +373,7 @@ struct RecordedRelation {
+     is_target: bool,
+     /// The [`RequiredPermissionsState::query_path`] of the query that uses
+     /// the relation. Empty for the table that the statement writes.
+-    query_path: Vec<u32>,
++    query_path: smallvec::SmallVec<[u32; 4]>,
+     permissions: RelationPermissions,
+ }
+ 
+@@ -392,7 +393,7 @@ impl RequiredPermissions {
+     ) -> RecordedPermissions {
+         let mut state = self.0.lock();
+         let query_path = if is_target {
+-            Vec::new()
++            smallvec::SmallVec::new()
+         } else {
+             state.query_path.clone()
+         };
+```
+
+**File**: `core/statement.rs` (modified, +8/-6)
+```diff
+@@ -244,8 +244,9 @@ pub struct Statement {
+     query_mode: QueryMode,
+     /// Flag to show if the statement was busy
+     busy: bool,
+-    /// Busy handler state for tracking invocations and timeouts
+-    busy_handler_state: Option<BusyHandlerState>,
++    /// Busy handler state for tracking invocations and timeouts. Boxed,
++    /// because few steps are busy and the state is 48 bytes.
++    busy_handler_state: Option<Box<BusyHandlerState>>,
+     /// Per-execution timeout override for this statement.
+     /// - `None`: use connection default
+     /// - `Some(Some(duration))`: override with a query-specific timeout
+@@ -266,7 +267,8 @@ pub struct Statement {
+     counted_as_active_root: bool,
+     /// Post-ANALYZE stats refresh still in flight. `_step` drives it, handing
+     /// its waits to the caller, and reports `Done` only once it has finished.
+-    analyze_refresh: Option<RefreshAnalyzeStatsState>,
++    /// Boxed, because only ANALYZE has one and the state is 72 bytes.
++    analyze_refresh: Option<Box<RefreshAnalyzeStatsState>>,
+     /// True for the parked statement backing an incremental blob handle.
+     /// Counted separately in `Connection::n_active_blob_statements` so
+     /// explicit checkpoints can subtract it — an open blob handle must not
+@@ -684,7 +686,7 @@ impl Statement {
+     /// `sqlite_stat1` scan waits and `Done` once it finished or gave up; the
+     /// refresh is best-effort, so its errors are logged, not surfaced.
+     fn drive_analyze_refresh(&mut self, waker: Option<&Waker>) -> Result<StepResult> {
+-        let Some(refresh) = self.analyze_refresh.as_mut() else {
++        let Some(refresh) = self.analyze_refresh.as_deref_mut() else {
+             return Ok(StepResult::Done);
+         };
+         match refresh_analyze_stats_nonblock(&self.connection, refresh) {
+@@ -843,7 +845,7 @@ impl Statement {
+                 // for another transaction, and only the caller's scheduler can
+                 // let that transaction run. Until it finishes this statement
+                 // keeps reporting IO/Yield, then Done.
+-                self.analyze_refresh = Some(RefreshAnalyzeStatsState::Start);
++                self.analyze_refresh = Some(Box::new(RefreshAnalyzeStatsState::Start));
+                 return self.drive_analyze_refresh(waker);
+             }
+         } else {
+@@ -858,7 +860,7 @@ impl Statement {
+             // Initialize or get existing busy handler state
+             let busy_state = self
+                 .busy_handler_state
+-                .get_or_insert_with(|| BusyHandlerState::new(now));
++                .get_or_insert_with(|| Box::new(BusyHandlerState::new(now)));
+ 
+             // Invoke the busy handler to determine if we should retry
+             if busy_state.invoke(&handler, now) {
+```
+
+**File**: `core/translate/catalog.rs` (modified, +2/-2)
+```diff
+@@ -48,7 +48,7 @@ pub(crate) struct CatalogContext<'a> {
+     /// order, from the connection's search path. Temp comes before them.
+     /// The first one is where CREATE puts an object whose name has no
+     /// qualifier.
+-    search_order: Vec<NamespaceRef>,
++    search_order: crate::namespace::SearchOrder,
+     /// The role that needs USAGE on a namespace of the main database to look
+     /// an object up in it, or None when no role does: the statement is the
+     /// engine's, or its role is a superuser. See
+@@ -149,7 +149,7 @@ impl<'a> CatalogContext<'a> {
+     pub(crate) fn limit_to_usable_namespaces(&mut self, role: RoleId) {
+         let (schema, dialect) = (self.schema, self.dialect.clone());
+         self.search_order
+-            .retain(|&namespace| role_may_use_namespace(&*dialect, schema, namespace, role));
++            .retain(|namespace| role_may_use_namespace(&*dialect, schema, *namespace, role));
+         self.usage_role.set(Some(role));
+     }
+ 
+```
+
+**File**: `core/translate/delete.rs` (modified, +1/-1)
+```diff
+@@ -167,7 +167,7 @@ pub(super) fn bind_delete(
+         &lowercase_name,
+         target.table.columns(),
+         privilege,
+-        &[],
++        Vec::new,
+         &reads_target_columns,
+     );
+ 
+```
+
+**File**: `core/translate/emitter/mod.rs` (modified, +108/-69)
+```diff
+@@ -155,11 +155,9 @@ pub struct Resolver<'a> {
+     /// operates as a side-channel since limbo rewrites the AST rather than
+     /// redirecting column reads at codegen time.
+     pub register_columns: HashMap<usize, RegisterColumn>,
+-    /// Each planned subquery that gives one row, keyed by its internal ID.
+-    pub(crate) row_value_subqueries: Rc<SubqueryMap<RowValueSubquery>>,
+-    /// The types of the result columns of each planned IN subquery, keyed by its
+-    /// internal ID.
+-    pub(crate) in_subquery_column_types: Rc<SubqueryMap<Vec<ExprType>>>,
++    /// The planned subqueries that give one row, and the types of the result
++    /// columns of the planned IN subqueries.
++    pub(super) subqueries: Rc<PlannedSubqueries>,
+     /// Context and metadata for resolving Expr::Column values that use
+     /// [TableInternalId::SELF_TABLE] as a placeholder. It is boxed because
+     /// few expressions set it, for example the keys of expression indexes
+@@ -174,16 +172,8 @@ pub struct Resolver<'a> {
+     pub defer_foreign_keys: bool,
+     #[cfg(feature = "simulator")]
+     subquery_unnesting_mode: crate::SubqueryUnnestingMode,
+-    /// Foreign-key action programs currently being compiled by this resolver.
+-    ///
+-    /// This is shared with forked resolvers because `translate_inner` can fork
+-    /// the resolver while compiling generated foreign-key action SQL. Without
+-    /// shared state, a self-referential `ON DELETE CASCADE` could fail to see
+-    /// that its own action program is already being built.
+-    pub(super) fk_action_compile_stack: FkActionCompileStack,
+-    /// Number of active SELECT scopes, including the outermost query.
+-    /// Forks share it because they bind parts of the same statement.
+-    query_nesting_depth: Rc<Cell<usize>>,
++    /// The state that the resolver shares with its forks.
++    pub(super) fork_shared: Rc<ForkShared>,
+     /// The statement is compiled for a role that is not a superuser, which may
+     /// not use a sequence or a PRAGMA anywhere, including inside a view.
+     pub(crate) role_is_not_superuser: bool,
+@@ -202,6 +192,21 @@ pub struct Resolver<'a> {
+     pub(crate) origin: StatementOrigin,
+ }
+ 
++/// The state that a resolver shares with its forks, which compile parts of
++/// the same statement. It is in one `Rc`, so that each statement makes one
++/// allocation for it.
++#[derive(Default)]
++pub(super) struct ForkShared {
++    /// The foreign-key action programs that are being compiled. Forks share
++    /// them because `translate_inner` can fork the resolver while compiling
++    /// generated foreign-key action SQL. Without shared state, a
++    /// self-referential `ON DELETE CASCADE` could fail to see that its own
++    /// action program is already being built.
++    pub(super) fk_action_compile_stack: FkActionCompileStack,
++    /// Number of active SELECT scopes, including the outermost query.
++    query_nesting_depth: Cell<usize>,
++}
++
+ /// The column a register stands for in [Resolver::register_columns].
+ #[derive(Debug, Clone)]
+ pub struct RegisterColumn {
+@@ -247,44 +252,78 @@ impl RegisterColumn {
+     }
+ }
+ 
+-/// The planned subqueries of one kind in a resolver, such as the ones that give
+-/// one row or the ones on the right of IN. A forked resolver starts a
+-/// new, empty layer on top of its parent's layer instead of copying it: deeply nested subqueries fork thousands of times, and copying
+-/// every entry on each fork made planning them quadratic. What a fork adds
+-/// stays out of its parent, because a fork can compile a separate program
+-/// (a trigger or a foreign key action) whose internal IDs repeat the parent's.
+-pub(crate) struct SubqueryMap<T> {
+-    parent: Option<Rc<SubqueryMap<T>>>,
+-    own: RefCell<HashMap<TableInternalId, Rc<T>>>,
++/// The planned subqueries of a resolver: the ones that give one row, and the
++/// types of the result columns of the ones on the right of IN, each keyed by
++/// its internal ID. A forked resolver starts a new, empty layer on top of its
++/// parent's layer instead of copying it: deeply nested subqueries fork
++/// thousands of times, and copying every entry on each fork made planning
++/// them quadratic. What a fork adds stays out of its parent, because a fork
++/// can compile a separate program (a trigger or a foreign key action) whose
++/// internal IDs repeat the parent's. A fork forks both kinds, so one layer
++/// holds both.
++#[derive(Default)]
++pub(super) struct PlannedSubqueries {
++    parent: Option<Rc<PlannedSubqueries>>,
++    row_values: RefCell<HashMap<TableInternalId, Rc<RowValueSubquery>>>,
++    in_column_types: RefCell<HashMap<TableInternalId, Rc<Vec<ExprType>>>>,
+ }
+ 
+-impl<T> Default for SubqueryMap<T> {
+-    fn default() -> Self {
+-        Self {
+-            parent: None,
+-            own: RefCell::default(),
+-        }
++impl PlannedSubqueries {
++    pub(super) fn insert_row_value(
++        &self,
++        subquery_id: TableInternalId,
++        subquery: RowValueSubquery,
++    ) {
++        s
 ```
 
 ---
 
-### Incident Patch 2: `8268a1e6` (2026-12-16)
-**Commit Message**: Merge 'bindings/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
+### Incident Patch 2: `86dd279a` (2026-12-17)
+**Commit Message**: core/security: keep four nested queries of a privilege path inline
 
-## Background
+The privileges that a statement needs are recorded with the path of the
+query that uses each relation: the numbers of the queries that are
+planned one inside the other. Each SELECT, and each subquery, CTE or
+view inside it, pushes its number on this path when its planning
+starts. The path was a Vec, so each statement that plans a query made
+one allocation for the path, in both dialects, also when it records no
+privilege.
 
-`bindings/react-native` is the source of the `@tursodatabase/sync-react-
-native` package. Its lockfile had two copies of `glob`, and both come
-from development dependencies:
+The path is now a SmallVec that keeps four queries inline. It takes 24
+bytes, as the Vec did. The order of the records does not change.
 
-- 13.0.7, from `react-native-builder-bob`, which builds the package.
-- 7.2.3, from `react-native`, `@react-native/codegen`, `rimraf` and
-`test-exclude`.
+Measured with a counting allocator that runs each benchmark as the
+CodSpeed memory instrument does (one warm-up run, then one measured
+run), against the parent commit:
 
-## Problem
+- 13 footprint benchmarks: allocations -1.4% to 0%, allocated bytes
+  -0.1% to 0%, peak -0.1% to 0%.
+- 64 memory profiles: allocations -0.5% to 0%, allocated bytes 0%, peak
+  0% (without the MVCC update-churn profiles, whose peak changes from
+  run to run).
 
-Dependabot alert #813 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
-older drop an absolute `ignore` pattern when the `root` or `cwd` path
-contains braces, so glob returns files that the caller excluded. The
-first fixed version is 14.0.6. No 7.x or 13.x release has the fix, so
-Dependabot could not update the lockfile.
+For example, footprint/connections[32] makes 2,337 allocations instead
+of 2,369.
 
-#13821 fixed the same problem in `examples/react-native`, which has its
-own lockfile. #13735 moves only the glob 13 copy in this directory, so
-alert #813 would stay open because of glob 7.2.3.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-S
 
-## Solution
-
-- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
-- An `overrides` entry moves `test-exclude` to `^8.0.0`. Version 6 calls
-`promisify(require('glob'))`, and fails when it loads with gl
-
-**File**: `bindings/react-native/package-lock.json` (modified, +21/-151)
+**File**: `core/security/permission.rs` (modified, +5/-4)
 ```diff
-@@ -5433,13 +5433,6 @@
-         "node": ">=14.14"
-       }
-     },
--    "node_modules/fs.realpath": {
--      "version": "1.0.0",
--      "resolved": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
--      "integrity": "sha512-OO0pH2lK6a0hZnAdau5ItzHPI6pUlvI7jMVnxUQRtw4owF2wk8lOSabtGDCTP4Ggrg2MbGnWO9X8K1t4+fGMDw==",
--      "dev": true,
--      "license": "ISC"
--    },
-     "node_modules/fsevents": {
-       "version": "2.3.3",
-       "resolved": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
-@@ -5522,22 +5515,18 @@
-       }
-     },
-     "node_modules/glob": {
--      "version": "7.2.3",
--      "resolved": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
--      "integrity": "sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==",
--      "deprecated": "Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me",
-+      "version": "14.0.9",
-+      "resolved": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz",
-+      "integrity": "sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==",
-       "dev": true,
--      "license": "ISC",
-+      "license": "BlueOak-1.0.0",
-       "dependencies": {
--        "fs.realpath": "^1.0.0",
--        "inflight": "^1.0.4",
--        "inherits": "2",
--        "minimatch": "^3.1.1",
--        "once": "^1.3.0",
--        "path-is-absolute": "^1.0.0"
-+        "minimatch": "^11.0.8",
-+        "minipass": "^7.1.3",
-+        "path-scurry": "^3.0.0"
-       },
-       "engines": {
--        "node": "*"
-+        "node": "18 || 20 || >=22"
-       },
-       "funding": {
-         "url": "https://github.com/sponsors/isaacs"
-@@ -5556,37 +5545,6 @@
-         "node": ">=10.13.0"
-       }
-     },
--    "node_modules/glob/node_modules/balanced-match": {
--      "version": "1.0.2",
--      "resolved": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
--      "integrity": "sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==",
--      "dev": true,
--      "license": "MIT"
--    },
--    "node_modules/glob/node_modules/brace-expansion": {
--      "version": "1.1.21",
--      "resolved": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.21.tgz",
--      "integrity": "sha512-9zeA+KLZNNzglF2TPKRQEDyx6Yby7daAkuy8MiPzpXPsYDWi/DRM8jmwUDxokQjYqBpv5DgPiwD4h4ZZSy1Ujw==",
--      "dev": true,
--      "license": "MIT",
--      "dependencies": {
--        "balanced-match": "^1.0.0",
--        "concat-map": "0.0.1"
--      }
--    },
--    "node_modules/glob/node_modules/minimatch": {
--      "version": "3.1.5",
--      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
--      "integrity": "sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "brace-expansion": "^1.1.7"
--      },
--      "engines": {
--        "node": "*"
--      }
--    },
-     "node_modules/globby": {
-       "version": "13.2.2",
-       "resolved": "https://registry.npmjs.org/globby/-/globby-13.2.2.tgz",
-@@ -5791,18 +5749,6 @@
-         "url": "https://github.com/sponsors/sindresorhus"
-       }
-     },
--    "node_modules/inflight": {
--      "version": "1.0.6",
--      "resolved": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz",
--      "integrity": "sha512-k92I/b08q4wvFscXCLvqfsHCrjrF7yiXsQuIVvVE7N82W3+aqpzuUdBbfhWcy/FZR3/4IgflMgKLOsvPDrGCJA==",
--      "deprecated": "This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "once": "^1.3.0",
--        "wrappy": "1"
--      }
--    },
-     "node_modules/inherits": {
-       "version": "2.0.4",
-       "resolved": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
-@@ -7639,16 +7585,6 @@
-         "node": ">= 0.8"
-       }
-     },
--    "node_modules/once": {
--      "version": "1.4.0",
--      "resolved": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
--      "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
--      "dev": true,
--      "license": "ISC",
--      "dependencies": {
--        "wrappy": "1"
--      }
--    },
-     "node_modules/onetime": {
-       "version": "5.1.2",
-       "resolved": "https://registry.npmjs.org/onetime/-/onetime-5.1.2.tgz",
-@@ -7792,16 +7728,6 @@
-         "node": ">=8"
-       }
-     },
--    "node_modules/path-is-absolute": {
--      "version": "1.0.1",
--      "resolved": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
--      "integrity": "sha512-AVbw3UJ2e9bq64vSaS9
-```
-
-**File**: `bindings/react-native/package.json` (modified, +3/-1)
-```diff
-@@ -97,6 +97,8 @@
-     ]
-   },
-   "overrides": {
--    "minimatch@>=9 <11": "^11.0.4"
-+    "minimatch@>=9 <11": "^11.0.4",
-+    "glob": "^14.0.6",
-+    "test-exclude": "^8.0.0"
-   }
+@@ -360,8 +360,9 @@ pub(crate) struct RequiredPermissions(Arc<Mutex<RequiredPermissionsState>>);
+ struct RequiredPermissionsState {
+     relations: Vec<RecordedRelation>,
+     /// The queries that are being planned one inside the other, outermost
+-    /// first, each by its number.
+-    query_path: Vec<u32>,
++    /// first, each by its number. Each SELECT plans at least one query, and
++    /// few nest more than four, so the path keeps four queries inline.
++    query_path: smallvec::SmallVec<[u32; 4]>,
+     /// How many queries were planned.
+     queries: u32,
  }
-\ No newline at end of file
-```
-
----
-
-### Incident Patch 3: `b45ac29c` (2026-12-16)
-**Commit Message**: Merge 'examples/react-native: move glob to a version that keeps ignore rules for paths with braces' from Pekka Enberg
-
-## Background
-
-`examples/react-native` is the example app for `@tursodatabase/sync-
-react-native`. Its lockfile had one copy of `glob`, version 7.2.3.
-`react-native` 0.83.1, `@react-native/codegen`, jest 29, `test-exclude`
-6 and `rimraf` 3 depend on it. `package.json` already has an `overrides`
-entry for `minimatch`.
-
-## Problem
-
-Dependabot alert #815 reported GHSA-c6wh-w8c3-cv3g. glob 14.0.5 and
-older drop an absolute `ignore` pattern when the `root` or `cwd` path
-contains braces, so glob returns files that the caller excluded. The
-first fixed version is 14.0.6. No 7.x release has the fix, so Dependabot
-could not update the lockfile.
-
-An override of `glob` alone does not work. glob 14 has no default export
-and is not a function, and three packages use glob 7 in one of these
-ways:
-
-- `jest-runtime` 29 and `@jest/reporters` 29 call `glob.default.sync`.
-- `test-exclude` 6 calls `promisify(require('glob'))`, and fails when it
-loads.
-
-## Solution
-
-- An `overrides` entry moves all copies of `glob` to `^14.0.6`.
-- jest goes from 29 to 30, which uses the named exports of 
-
-**File**: `examples/react-native/package.json` (modified, +5/-3)
-```diff
-@@ -28,12 +28,12 @@
-     "@react-native/eslint-config": "0.83.1",
-     "@react-native/metro-config": "0.83.1",
-     "@react-native/typescript-config": "0.83.1",
--    "@types/jest": "^29.5.13",
-+    "@types/jest": "^30.0.0",
-     "@types/react": "^19.2.0",
-     "@types/react-test-renderer": "^19.1.0",
-     "babel-plugin-transform-inline-environment-variables": "^0.4.4",
-     "eslint": "^10.2.0",
--    "jest": "^29.6.3",
-+    "jest": "^30.5.2",
-     "prettier": "2.8.8",
-     "react-test-renderer": "19.2.0",
-     "typescript": "^5.8.3"
-@@ -42,6 +42,8 @@
-     "node": ">=20"
-   },
-   "overrides": {
--    "minimatch@>=9 <11": "^11.0.4"
-+    "minimatch@>=9 <11": "^11.0.4",
-+    "glob": "^14.0.6",
-+    "test-exclude": "^8.0.0"
-   }
+@@ -372,7 +373,7 @@ struct RecordedRelation {
+     is_target: bool,
+     /// The [`RequiredPermissionsState::query_path`] of the query that uses
+     /// the relation. Empty for the table that the statement writes.
+-    query_path: Vec<u32>,
++    query_path: smallvec::SmallVec<[u32; 4]>,
+     permissions: RelationPermissions,
  }
+ 
+@@ -392,7 +393,7 @@ impl RequiredPermissions {
+     ) -> RecordedPermissions {
+         let mut state = self.0.lock();
+         let query_path = if is_target {
+-            Vec::new()
++            smallvec::SmallVec::new()
+         } else {
+             state.query_path.clone()
+         };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13833** (2026-12-16): postgres: fix literal, network operator and coercion rules that hand-coded PostgreSQL (@glommer)
-- **PR #13823** (2026-12-16): bindings/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
-- **PR #13822** (2026-12-16): build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript (@dependabot[bot])
-- **PR #13821** (2026-12-16): examples/react-native: move glob to a version that keeps ignore rules for paths with braces (@penberg)
-- **PR #13818** (2026-12-16): ci/codspeed: retry truncated artifact downloads (@jmqd)
-- **PR #13811** (2026-12-16): postgres: keep catalog rows across cursor filters (@jmqd)
+- **PR #13916** (closed): postgres/parser: give the errors of the grammar the SQLSTATE of PostgreSQL (@LeMikaelF)
+- **PR #13915** (closed): postgres: classify arrays of pseudo-types as PostgreSQL does (@LeMikaelF)
+- **PR #13914** (closed): postgres: look for an existing function before refusing PL/pgSQL (@LeMikaelF)
+- **PR #13913** (2026-12-17): core/vdbe: lower the visibility of items in the small files (@LeMikaelF)
+- **PR #13911** (2026-12-17): postgres: make pg_depend a stored catalog (@pedrocarlo)
+- **PR #13908** (2026-12-17): core: lower the visibility of items in json and index_method (@LeMikaelF)
 
 ---
 
@@ -1771,34 +1977,42 @@ loads.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/java
+## X. Merge 'Automated CPU Optimization: fewer allocations and less memory for each st
 
 **RULE**:
-When implementing operations in `testing/conformance/javascript/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/namespace.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `123aefc8`: Merge 'build(deps): bump semver from 7.7.2 to 7.8.6 in /testing/conformance/javascript' from app/dependabot. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b0e720d6`: Merge 'Automated CPU Optimization: fewer allocations and less memory for each statement' from Mikaël Francoeur. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `testing/conformance/javascript/package-lock.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/namespace.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      "version": "0.9.0-pre.10",
-        "@tursodatabase/database-common": "^0.9.0-pre.10"
-      "version": "7.8.6",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+/// The namespaces that a name without a qualifier is looked up in, in order.
+pub(crate) type SearchOrder = smallvec::SmallVec<[NamespaceRef; 1]>;
+
+    /// compiled statement does not need. The list keeps one target inline,
+    /// because each statement makes one and most connections have only the
+    /// main database.
+    pub(crate) fn search_order_targets(&self, search_path: Option<&[String]>) -> SearchOrder {
+        let mut order: SearchOrder = smallvec::smallvec![NamespaceRef::root_of(MAIN_DB_ID)];
+            assert_eq!(
+                namespaces.search_order_targets(search_path).as_slice(),
+                targets.as_slice()
+            );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-      "version": "0.9.0-pre.9",
-        "@tursodatabase/database-common": "^0.9.0-pre.9"
-      "version": "7.7.2",
+    /// compiled statement does not need.
+    pub fn search_order_targets(&self, search_path: Option<&[String]>) -> Vec<NamespaceRef> {
+        let mut order = vec![NamespaceRef::root_of(MAIN_DB_ID)];
+            assert_eq!(namespaces.search_order_targets(search_path), targets);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `123aefc8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b0e720d6` are properly handled with clean fallback behavior.

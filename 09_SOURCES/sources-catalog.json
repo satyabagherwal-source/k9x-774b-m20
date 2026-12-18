@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "b18c2309",
+    "sourceVersion": "7b983960",
     "license": "Apache-2.0",
-    "contentHash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
-    "lastHarvestedAt": "2026-12-16T07:25:57.877Z",
+    "contentHash": "1b1cdf04c59bac25dc1ad40d50f05b88b11029571ccb3675253c7e83c64bf3b0",
+    "lastHarvestedAt": "2026-12-17T23:59:02.107Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "7fd32d35",
+    "sourceVersion": "0171dfd0",
     "license": "MIT",
-    "contentHash": "49aab20dbc3d57149196729e68c7b834806ebc2f8607c69b5a2e6ca7d2450f03",
-    "lastHarvestedAt": "2026-12-16T18:41:57.314Z",
+    "contentHash": "f7ea069bd43d0db9aae32762bf565a31cafe868db1840fe356f59fab44de5c94",
+    "lastHarvestedAt": "2026-12-17T23:59:15.907Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "7793f32c",
+    "sourceVersion": "86ff47d2",
     "license": "MIT",
-    "contentHash": "acd789f6c4ab7b5f421247c7330898d649843c2cbe9606ab926b0f7f7f44dbd1",
-    "lastHarvestedAt": "2026-12-14T16:50:50.193Z",
+    "contentHash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
+    "lastHarvestedAt": "2026-12-17T23:59:05.874Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -13515,8 +13515,8 @@
     "sourceUrl": "https://huggingface.co/sand-ai/MAGI-2-preview",
     "sourceVersion": "hf-sand-ai-magi-2-preview",
     "license": "Open-Source",
-    "contentHash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
-    "lastHarvestedAt": "2026-12-09T17:55:07.965Z",
+    "contentHash": "87ace6583c7395bc013a8c895e3e34842147e494307f2557e9408db26dace7d8",
+    "lastHarvestedAt": "2026-12-17T23:58:59.631Z",
     "learningId": "learn-huggingface-sand-ai-magi-2-preview"
   },
   "kividbio-kividb": {

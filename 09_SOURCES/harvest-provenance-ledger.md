@@ -19915,3 +19915,8 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `63792154` | Multi-dimensional audit evidence | 2026-12-17T23:30:29.932Z |
 | `learn-huggingface-krafton-raon-1-mini` | `https://huggingface.co/KRAFTON/Raon-1-mini` | `hf-krafton` | Multi-dimensional audit evidence | 2026-12-17T23:44:15.638Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `5d024a8b` | Multi-dimensional audit evidence | 2026-12-17T23:44:17.597Z |
+| `learn-huggingface-sand-ai-magi-2-preview` | `https://huggingface.co/sand-ai/MAGI-2-preview` | `hf-sand-ai` | Multi-dimensional audit evidence | 2026-12-17T23:58:59.631Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `7b983960` | Multi-dimensional audit evidence | 2026-12-17T23:59:02.107Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `86ff47d2` | Multi-dimensional audit evidence | 2026-12-17T23:59:05.874Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `0171dfd0` | Multi-dimensional audit evidence | 2026-12-17T23:59:15.907Z |
+| `learn-dom-d-540cbb4b` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-18T00:00:02.297Z |

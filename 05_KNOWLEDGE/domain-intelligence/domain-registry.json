@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-17T23:44:31.014Z",
-  "total_records": 4340,
+  "last_updated": "2026-12-18T00:00:03.023Z",
+  "total_records": 4341,
   "domains": {
     "A": {
       "total": 47,
@@ -124,7 +124,7 @@
       ]
     },
     "D": {
-      "total": 1415,
+      "total": 1416,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1540,7 +1540,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-nano-95b-a7b-preview-lear",
         "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core",
         "DOM-D-FA0FADDF",
-        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l"
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l",
+        "DOM-D-540CBB4B"
       ]
     },
     "E": {
@@ -10549,10 +10550,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "bbe6cf603f2d88962cb589bea50e354f067dca5d183bbf80dfb4843de7407a3a",
-      "created_at": "2026-12-17T00:39:13.298Z"
+      "content_hash": "16da29d831065b4b60f2ff420566896e1fb89716eb9d3daa41b6edcce13e0407",
+      "created_at": "2026-12-17T23:59:16.816Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -20297,8 +20298,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "79e39772643ea8498927e0519915d6e2d3fd552c4457dee1f57a23c7dea8c493",
-      "created_at": "2026-12-16T07:25:58.697Z"
+      "content_hash": "566672292a54a66acc3be4874f1207f40b7823628bcabdf8ea548c176f969e9e",
+      "created_at": "2026-12-17T23:59:03.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -20306,8 +20307,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "ef722aebb1b94f1f03f328e666f8c245726f0acb5febae0a19927a397140dbc9",
-      "created_at": "2026-12-16T07:26:17.970Z"
+      "content_hash": "92d800b143a9c7bd981876437dac51aa6f47ec69827a88179131a1106d0d4f48",
+      "created_at": "2026-12-17T23:59:22.130Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -47636,8 +47637,8 @@
       "title": "Research & Knowledge Intelligence: sand-ai/MAGI-2-preview Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-research-knowledge-intelligence-sand-ai-magi-2-preview.md",
       "repository": "sand-ai/MAGI-2-preview",
-      "content_hash": "3124a91a4ac0b817dc4106808b2443d4fcd2f1a6fa614eedf0a4c0fc2d5479f7",
-      "created_at": "2026-12-09T17:55:08.333Z"
+      "content_hash": "138ee9438cdfd011950531b0a803406520d85c6d3e0206651337740c9077ff6c",
+      "created_at": "2026-12-17T23:59:00.132Z"
     },
     "DOM-D-B8D29B23": {
       "record_id": "DOM-D-B8D29B23",
@@ -47687,8 +47688,8 @@
       "title": "Research & Knowledge Intelligence: hf-sand-ai-magi-2-preview-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sand-ai-magi-2-preview-learnings-research-knowledge-intelligence-hf-sand-ai-m.md",
       "repository": "hf-sand-ai-magi-2-preview-learnings",
-      "content_hash": "b859277f074da9886d050d1fc977736d7552b843ba651aa80d2f392df9aeaa6d",
-      "created_at": "2026-12-09T17:55:22.775Z"
+      "content_hash": "00a670844d347d38ff8abd1c877a6d38ec5a43fde53c31c74d8d6a4f2092404f",
+      "created_at": "2026-12-17T23:59:23.388Z"
     },
     "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-sentence-transformers-all-minilm-l6-v2-core-",
@@ -53507,8 +53508,8 @@
       "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
       "repository": "momenbasel/PureMac",
-      "content_hash": "7d1ae4334116e93b1862421b0d81aca0bb00ef671b96e96f59a80ea5f3e4a6cf",
-      "created_at": "2026-12-14T16:50:50.664Z"
+      "content_hash": "285380d7e754c194dfe92fc6ee4740848d121fca595f7b67a99c84466a8e4959",
+      "created_at": "2026-12-17T23:59:06.481Z"
     },
     "DOM-D-C3063963": {
       "record_id": "DOM-D-C3063963",
@@ -53558,8 +53559,8 @@
       "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
       "repository": "momenbasel-puremac-learnings",
-      "content_hash": "119f2ba9e13ec4ee6d65a84d0f0cf51a75d592a1b90d3e1b4929f2415351c3ca",
-      "created_at": "2026-12-14T16:51:46.250Z"
+      "content_hash": "91871f61f94cab2b3b016fa05cbac25b76b8434b0dd5d3afb5fe3626f9fe55ae",
+      "created_at": "2026-12-18T00:00:03.023Z"
     },
     "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
@@ -77528,6 +77529,48 @@
       "repository": "hf-inclusionai-lingsante-3.1-air-vl-learnings",
       "content_hash": "f1842e0d2428a239b378346d8f6c1780bf193e176b15f318edaf1e38328d0352",
       "created_at": "2026-12-17T22:59:28.328Z"
+    },
+    "DOM-D-540CBB4B": {
+      "record_id": "DOM-D-540CBB4B",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): momenbasel/PureMac",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  \n> **Source Version**: `86ff47d2`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synth",
+      "content_hash": "c730a84626ae0a82303a63ab3b1f944ed76627ea36d3225b23fc653a2a664d2d",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba",
+      "provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-17T23:59:23.780Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of momenbasel-puremac"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T00:00:02.210Z"
     }
   }
 }

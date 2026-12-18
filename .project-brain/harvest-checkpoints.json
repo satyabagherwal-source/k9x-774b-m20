@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-17T23:44:17.607Z",
+  "last_updated": "2026-12-17T23:59:15.919Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "384f546722b3c369a851b8943517fa36fe52bc04fd68a2cdecfaeeeb7fb51b19",
-      "verified_at": "2026-12-16T07:25:57.888Z",
+      "content_hash": "1b1cdf04c59bac25dc1ad40d50f05b88b11029571ccb3675253c7e83c64bf3b0",
+      "verified_at": "2026-12-17T23:59:02.118Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T07:25:57.888Z"
+      "last_updated": "2026-12-17T23:59:02.118Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "35c07b36e8ab854712ccb75971d178e979e18ba73775504ea2dfc442e0ab0ef2",
-      "verified_at": "2026-12-17T00:39:12.679Z",
+      "content_hash": "f7ea069bd43d0db9aae32762bf565a31cafe868db1840fe356f59fab44de5c94",
+      "verified_at": "2026-12-17T23:59:15.919Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T00:39:12.679Z"
+      "last_updated": "2026-12-17T23:59:15.919Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -12036,14 +12036,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-momenbasel-puremac",
-      "content_hash": "acd789f6c4ab7b5f421247c7330898d649843c2cbe9606ab926b0f7f7f44dbd1",
-      "verified_at": "2026-12-14T16:50:50.206Z",
+      "content_hash": "f410dfb192f468eda44c2df04b28fb74c5b9611726ba490005c3a24e6d2140bf",
+      "verified_at": "2026-12-17T23:59:05.904Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T16:50:50.206Z"
+      "last_updated": "2026-12-17T23:59:05.904Z"
     },
     "nalexn/clean-architecture-swiftui": {
       "repository": "nalexn/clean-architecture-swiftui",
@@ -20391,14 +20391,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sand-ai-magi-2-preview",
-      "content_hash": "1f312c08e6dcca4685d46dac3fc5221b291b5272b6491540ff84b4ea43f6768b",
-      "verified_at": "2026-12-09T17:55:07.976Z",
+      "content_hash": "87ace6583c7395bc013a8c895e3e34842147e494307f2557e9408db26dace7d8",
+      "verified_at": "2026-12-17T23:58:59.653Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T17:55:07.976Z"
+      "last_updated": "2026-12-17T23:58:59.653Z"
     },
     "kividbio/kividb": {
       "repository": "kividbio/kividb",

@@ -4,22 +4,22 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "b18c2309",
+  "source_version": "7b983960",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T07:25:58.301Z",
+  "timestamp": "2026-12-17T23:59:02.572Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `b18c2309`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T07:25:58.301Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `7b983960`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-17T23:59:02.572Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `max-sixty/worktrunk` (Commit: `b18c2309`)
+- **Target Repository**: `max-sixty/worktrunk` (Commit: `7b983960`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T07:25:55.979Z  
+> **Harvest Timestamp**: 2026-12-17T23:58:59.854Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 13046 stars
+- **Stars / Engagement**: 13069 stars
 
 ---
 
@@ -2025,1254 +2025,839 @@ impl<'a> HookAnnouncer<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3721284` (2026-12-15)
-**Commit Message**: test: fix integration tests that could not fail (#5161)
+### Incident Patch 1: `0ea9e6d0` (2026-12-17)
+**Commit Message**: test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (#5182)
 
-Four integration tests or checks in tonight's survey of
-`tests/integration_tests/` couldn't fail when the behavior they cover
-broke. This fixes two, and deletes two that didn't test Worktrunk.
+Follow-ups from tonight's review of the recent test commits
+(#5176–#5179). The one fix: the PowerShell completion check in
+`test_powershell_completion_registered` could never pass. The rest are
+cleanups that move three tests onto the shared helpers those commits
+introduced.
 
-- **`merge.rs` `test_step_commit_dry_run_stage_none`** only checked that
-`untracked.txt` was absent from stdout, so a failed command passed. It
-now also requires success and the printed prompt.
-- **`readme_sync.rs` `test_config_source_templates_are_in_sync`**
-skipped a commit template whose markers were missing from
-`src/cli/mod.rs`, so that template stopped syncing silently. It now
-panics, as `extract_config_section` already does.
-- **`remove.rs` `test_remove_stale_staging_dir_from_crashed_removal`**
-never ran `wt`: it renamed a worktree into `.git/wt/trash` itself and
-asserted the result. Removed;
-`test_remove_drains_leftover_trash_entries` covers what `wt` does with
-leftover trash entries.
-- **`nushell_default_config_dir.rs`** backed a docstring on
-`src/shell/paths.rs::nushell_config_dir`, which no longer exists. `wt`
-now asks `nu` for its directories, so the file only tested `nu`'s own
-behavior. Removed.
+- **PowerShell completion check.** The script called
+`Get-ArgumentCompleter -Native`, but PowerShell has no such cmdlet, so
+it always printed `COMPLETION_NOT_REGISTERED`. The old assertion
+(`exit_code == 0 || contains("COMPLETION")`) passed anyway. The one
+#5179 tightened it to fails every time. CI doesn't run the test (it's
+`#[ignore]`d and Windows-only), so nothing is red today. The script now
+asks `TabExpansion2` to complete `wt sw` and expects `switch`. I checked
+this with pwsh 7.6 on Linux against `wt config shell init powershell`:
+it prints `COMPLETION_REGISTERED` with the init sourced and
+`COMPLETION_NOT_REGISTERED` without it. The test itself still needs
+Windows ConPTY, so it went unrun here.
+- **Stale test name.**
+`test_switch_with_post_start_command_no_directive_leak` has asserted the
+final directory sinc
 
-The two changed tests pass
-
-**File**: `tests/integration_tests/merge.rs` (modified, +6/-0)
+**File**: `tests/integration_tests/for_each.rs` (modified, +25/-62)
 ```diff
-@@ -4112,6 +4112,12 @@ command = "cat >/dev/null && echo 'fallback'"
-     .output()
-     .expect("wt step commit --dry-run --stage=none failed");
-     let stdout = String::from_utf8(output.stdout).unwrap();
-+    assert!(
-+        output.status.success() && stdout.contains("<diff>"),
-+        "--dry-run should print the prompt; got status {:?}, stderr:\n{}",
-+        output.status,
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-     assert!(
-         !stdout.contains("untracked.txt"),
-         "--stage=none should skip untracked files in the dry-run prompt; got stdout:\n{stdout}"
-```
-
-**File**: `tests/integration_tests/mod.rs` (modified, +0/-1)
-```diff
-@@ -43,7 +43,6 @@ pub mod list_progressive;
- pub mod merge;
- pub mod merge_source;
- pub mod merge_tree_probe;
--pub mod nushell_default_config_dir;
- pub mod output_system_guard;
- pub mod packaged_assets;
- pub mod post_start_commands;
-```
-
-**File**: `tests/integration_tests/nushell_default_config_dir.rs` (removed, +0/-58)
-```diff
-@@ -1,58 +0,0 @@
--//! Verify Nushell's actual `$nu.default-config-dir` behavior on Unix.
--//!
--//! Backs the docstring claim in `src/shell/paths.rs::nushell_config_dir` (PR
--//! #2881): `$nu.default-config-dir` honors `XDG_CONFIG_HOME` when it is set
--//! (non-empty, absolute), and on macOS falls back to
--//! `~/Library/Application Support/nushell` otherwise. Source of truth:
--//! `nu_path::nu_config_dir` →
--//! <https://github.com/nushell/nushell/blob/0.112.2/crates/nu-path/src/helpers.rs#L22-L44>.
--//!
--//! Gated on `shell-integration-tests` so the test only compiles when the CI
--//! `test-setup` action has installed `nu` (it is installed unconditionally on
--//! non-Windows runners, alongside the other shells these tests need).
+@@ -402,26 +402,9 @@ fn test_for_each_json_preserves_caught_exit_on_controller_term(
+     repo: TestRepo,
+     #[case] exit_code: i32,
+ ) {
+-    use nix::sys::signal::{Signal, kill, killpg};
++    use nix::sys::signal::{Signal, kill};
+     use nix::unistd::Pid;
+-    use std::os::unix::process::CommandExt;
+-    use std::process::{Child, Command, Stdio};
 -
--#![cfg(all(unix, feature = "shell-integration-tests"))]
--
--use std::process::Command;
--
--fn run_nu_default_config_dir(configure_env: impl FnOnce(&mut Command)) -> String {
--    let mut cmd = Command::new("nu");
--    cmd.args(["--no-config-file", "-c", "echo $nu.default-config-dir"]);
--    configure_env(&mut cmd);
--    let output = cmd
--        .output()
--        .expect("nu must be on PATH (installed by .github/actions/test-setup)");
--    assert!(
--        output.status.success(),
--        "nu exited non-zero:\nstdout: {}\nstderr: {}",
--        String::from_utf8_lossy(&output.stdout),
--        String::from_utf8_lossy(&output.stderr)
--    );
--    String::from_utf8(output.stdout).unwrap().trim().to_string()
--}
--
--/// `XDG_CONFIG_HOME`, when set to an absolute path, wins on every Unix
--/// (including macOS).
--#[test]
--fn nu_default_config_dir_uses_xdg_when_set() {
--    let temp = worktrunk::testing::tempdir().unwrap();
--    let xdg = temp.path().join("custom-xdg");
--    let actual = run_nu_default_config_dir(|cmd| {
--        cmd.env("XDG_CONFIG_HOME", &xdg);
--    });
--    assert_eq!(actual, xdg.join("nushell").to_string_lossy());
--}
--
--/// Without `XDG_CONFIG_HOME`, macOS falls back to
--/// `~/Library/Application Support/nushell` (via `dirs::config_dir()`), not
--/// `~/.config/nushell`.
--#[cfg(target_os = "macos")]
--#[test]
--fn nu_default_config_dir_macos_fallback_is_library_application_support() {
--    let home = std::env::var("HOME").expect("HOME is set on macOS");
--    let actual = run_nu_default_config_dir(|cmd| {
--        cmd.env_remove("XDG_CONFIG_HOME");
--    });
--    let expected = format!("{home}/Library/Application Support/nushell");
--    assert_eq!(actual, expected);
--}
-```
-
-**File**: `tests/integration_tests/readme_sync.rs` (modified, +19/-17)
-```diff
-@@ -1428,30 +1428,32 @@ fn test_config_source_templates_are_in_sync() {
- 
-     // Helper to replace a template section in markdown format
-     let mut replace_template = |pattern: &Regex, name: &str, key: &str| {
--        if let Some(cap) = pattern.captures(&updated_content.clone()) {
--            let full_match = cap.get(0).unwrap();
--            let prefix = cap.get(1).unwrap().as_str();
--            let suffix = cap.get(2).unwrap().as_str();
--
--            let template = templates
--                .get(name)
--                .unwrap_or_else(|| panic!("{name} not found in src/llm.rs"));
--
--            // Format as markdown code block
--            let replacement = format!(
--                r#"{prefix}```toml
-+        let content = updated_content.clone();
-+        let cap = pattern
-+            .captures(&content)
-+            .unwrap_or_else(|| panic!("{name} markers not found in src/cli/mod.rs"));
-+        let full_match = cap.get(0).unwrap();
-+        let prefix = cap.get(1).unwrap().as_str();
-+        let suffix = cap.get(2).unwrap().as_str();
-+
-+        let template = templates
-+            .get(name)
-+            .unwrap_or_else(|| panic!("{name} not found in src/llm.rs"));
-+
-+        // Format as markdown code block
-+        let replacement = format!(
-+            r#"{prefix}```toml
- [commit.generation]
- {key} = """
- {template}
- """
- ```
- {suffix}"#
--            );
-+        );
- 
--            if full_match.as_str() != replacement {
--                updated_content = updated_content.replace(full_match.as_str(), &replacement);
--                updated_count += 1;
+-    struct OwnedJob {
+-        keeper: Child,
+-        child: Option<Child>,
+-    }
+-    impl Drop for OwnedJob {
+-        fn drop(&mut self) {
+-            // The keeper is never reaped before this signal: its PID reserves
+-            // the group even if wt has already exited and been collected.
+-            let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
+-            if let Some(child) = &mut self.child {
+-                let _ = child.wait();
 -            }
-+        if full_match.as_str() != replacement {
-+            updated_content = updated_content.replace(full_match.as_str(), &replacement);
-+            updated_count += 1;
-         }
-     };
+-            let _ = self.keeper.wait();
+-        }
+-    }
++    use std::process::Stdio;
  
+     let markers = worktrunk::testing::tempdir().unwrap();
+     let ready = markers.path().join("ready");
+@@ -436,51 +419,34 @@ while True:
+     signal.pause()
+ "#;
+ 
+-    let mut job = OwnedJob {
+-        keeper: Command::new("sleep")
+-            .arg("300")
+-            .stdin(Stdio::null())
+-            .stdout(Stdio::null())
+-            .stderr(Stdio::null())
+-            .process_group(0)
+-            .spawn()
+-            .unwrap(),
+-        child: None,
+-    };
+-    job.child = Some(
+-        repo.wt_command()
+-            .args([
+-                "-vv",
+-                "step",
+-                "for-each",
+-                "--format=json",
+-                "--",
+-                "python3",
+-                "-c",
+-            ])
+-            .arg(worker)
+-            .arg(&ready)
+-            .arg(exit_code.to_string())
+-            .env("RUST_LOG", crate::common::FOREGROUND_TRACE_FILTER)
+-            .stdin(Stdio::null())
+-            .stdout(Stdio::piped())
+-            .stderr(Stdio::piped())
+-            .process_group(job.keeper.id() as i32)
+-            .spawn()
+-            .unwrap(),
+-    );
++    let mut command = repo.wt_command();
++    command
++        .args([
++            "-vv",
++            "step",
++            "for-each",
++            "--format=json",
++            "--",
++            "python3",
++            "-c",
++        ])
++        .arg(worker)
++        .arg(&ready)
++        .arg(exit_code.to_string())
++        .stdin(Stdio::null())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped());
++    let mut job =
++        crate::common::SignalJob::spawn_command(&repo, command, markers.path().join("release"));
+ 
+     crate::common::wait_for("for-each command readiness", || {
+-        assert!(
+-            job.child.as_mut().unwrap().try_wait().unwrap().is_none(),
+-            "wt exited before its command became ready"
+-        );
++        assert!(job.running(), "wt exited before its command became ready");
+         std::fs::read_dir(&ready).unwrap().next().is_some()
+     });
+     let entry = std::fs::read_dir(&ready).unwrap().next().unwrap().unwrap();
+     let metadata: serde_json::Value =
+         serde_json::from_slice(&std::fs::read(entry.path()).unwrap()).unwrap();
+-    let controller = job.child.as_ref().unwrap().id() as i32;
++    let controller = job.pid().as_raw();
+     assert_eq!(metadata["parent"], controller);
+     crate::common::wait_for_foreground_admission(
+         &repo,
+@@ -491,14 +457,11 @@ while True:
+             Pid::from_raw(metadata["pid"].as_i64().unwrap() as i32)
+         ))
+         .unwrap(),
+-        Pid::from_raw(job.keeper.id() as i32),
++        job.group(),
+     );
+     kill(Pid::from_raw(controller), Signal::SIGTERM).unwrap();
+ 
+-    crate::common::wait_for("cancelled for-each completion", || {
+-        job.child.as_mut().unwrap().try_wait().unwrap().is_some()
+-    });
+-    let output = job.child.take().unwrap().wait_with_output().unwrap();
++    let output = job.output();
+     assert_eq!(crate::common::shell_exit_code(&output.status), Some(143));
+     let json: serde_json::Value = serde_json::from_slice(&output.stdout)
+         .unwrap_or_else(|e| panic!("cancelled run must emit JSON: {e}\n{output:?}"));
 ```
 
-**File**: `tests/integration_tests/remove.rs` (modified, +0/-38)
+**File**: `tests/integration_tests/foreground_jobs.rs` (modified, +3/-1)
 ```diff
-@@ -4707,44 +4707,6 @@ fn test_remove_background_fallback_detached_worktree(mut repo: TestRepo) {
-     let _ = std::fs::remove_file(&staged_path);
- }
+@@ -33,7 +33,9 @@ impl Shell {
+         command.env("PS1", "job-test> ");
+         command.env("TERM", "dumb");
+         command.env("WT_JOB_TEST_BINARY", wt_bin());
+-        command.env("WORKTRUNK_CONFIG_PATH", repo.test_config_path());
++        for (key, value) in repo.test_env_vars() {
++            command.env(key, value);
++        }
+         let pair = open_pty();
+         let child = pair.slave.spawn_command(command).unwrap();
+         drop(pair.slave);
+```
+
+**File**: `tests/integration_tests/shell_wrapper.rs` (modified, +10/-33)
+```diff
+@@ -1645,9 +1645,8 @@ approved-commands = [
+     // ========================================================================
  
--/// Stale staging directories from crashed removals are contained in `.git/wt/trash/`.
--///
--/// If `wt remove` is killed after `fs::rename()` succeeds but before the background
--/// `rm -rf` spawns, the staging directory is left behind inside `.git/wt/trash/`.
--/// Unlike the old sibling-path approach, these are hidden from the user's workspace.
--/// When the same worktree is re-created and removed again, the new staging path uses
--/// a fresh timestamp so there is no collision.
--#[rstest]
--fn test_remove_stale_staging_dir_from_crashed_removal(mut repo: TestRepo) {
--    let worktree_path = repo.add_worktree("feature-crash");
--
--    // Calculate the deterministic staging path (TEST_EPOCH is fixed in tests)
--    let git_common_dir = crate::common::resolve_git_common_dir(repo.root_path());
--    let trash_dir = git_common_dir.join("wt/trash");
--    std::fs::create_dir_all(&trash_dir).unwrap();
--    let staged_path = trash_dir.join(format!(
--        "{}-{}",
--        worktree_path.file_name().unwrap().to_string_lossy(),
--        crate::common::TEST_EPOCH
--    ));
--
--    // Simulate a crashed removal: rename the worktree to the staging path manually,
--    // then prune git metadata — but never run the background rm -rf.
--    std::fs::rename(&worktree_path, &staged_path).unwrap();
--    repo.run_git(&["worktree", "prune"]);
--
--    // Verify the crash state: original path gone, stale staging dir remains in .git/wt/trash/
--    assert!(!worktree_path.exists());
--    assert!(staged_path.exists());
--
--    // The stale dir is inside .git/ — invisible to the user, unlike the old
--    // sibling-path approach that left confusingly-named dirs in the workspace.
--    assert!(
--        staged_path.starts_with(&git_common_dir),
--        "Stale staging dir should be inside .git/"
--    );
--}
--
- /// `wt remove` deletes entries an interrupted removal left in `.git/wt/trash/`.
- ///
- /// Each staged removal and each internal sweep starts a detached
+     #[rstest]
+-    fn test_switch_with_post_start_command_no_directive_leak(repo: TestRepo) {
+-        // Configure a post-start command in the project config (this is where the bug manifests)
+-        // The println! in handle_post_start_commands causes directive leaks
++    fn test_switch_with_post_start_command_changes_directory(repo: TestRepo) {
++        // A post-start hook prints while the wrapper waits to apply the cd
+         let config_dir = repo.root_path().join(".config");
+         fs::create_dir_all(&config_dir).unwrap();
+         fs::write(
+@@ -2042,34 +2041,12 @@ cargo [run] [--bin] [wt] [--quiet] [--] [list] [--source]
+             _ => format!("( {} ) 2>&1", script),
+         };
+ 
+-        let config_path = repo.test_config_path().to_string_lossy().to_string();
+-        let approvals_path = repo.test_approvals_path().to_string_lossy().to_string();
+-        let stub_marker_path = stub_marker.to_string_lossy().to_string();
+-        let fixture_home = repo.home_path().to_string_lossy().to_string();
+-        let xdg_config = repo
+-            .home_path()
+-            .join(".config")
+-            .to_string_lossy()
+-            .to_string();
+-        let env_vars: Vec<(&str, &str)> = vec![
+-            ("HOME", &fixture_home),
+-            ("XDG_CONFIG_HOME", &xdg_config),
+-            ("PATH", &stub_path),
+-            ("WORKTRUNK_TEST_CARGO_STUB_MARKER", &stub_marker_path),
+-            ("CLICOLOR_FORCE", "1"),
+-            ("WORKTRUNK_CONFIG_PATH", &config_path),
+-            ("WORKTRUNK_APPROVALS_PATH", &approvals_path),
+-            ("TERM", "xterm"),
+-            ("GIT_AUTHOR_NAME", "Test User"),
+-            ("GIT_AUTHOR_EMAIL", "test@example.com"),
+-            ("GIT_COMMITTER_NAME", "Test User"),
+-            ("GIT_COMMITTER_EMAIL", "test@example.com"),
+-            ("GIT_AUTHOR_DATE", "2025-01-01T00:00:00Z"),
+-            ("GIT_COMMITTER_DATE", "2025-01-01T00:00:00Z"),
+-            ("LANG", "C"),
+-            ("LC_ALL", "C"),
+-            ("WORKTRUNK_TEST_EPOCH", "1735776000"),
+-        ];
++        let mut env_vars = build_test_env_vars(&repo);
++        env_vars.push(("PATH".to_string(), stub_path));
++        env_vars.push((
++            "WORKTRUNK_TEST_CARGO_STUB_MARKER".to_string(),
++            stub_marker.to_string_lossy().to_string(),
++        ));
+ 
+         // Run non-interactively: this test only checks that the `--source`
+         // branch forwards wt's error, never job-control output. Skipping `-i`
+@@ -4239,8 +4216,8 @@ mod windows_tests {
+              $env:WORKTRUNK_CONFIG_PATH = {}\n\
+              $env:WORKTRUNK_APPROVALS_PATH = {}\n\
+              {}\n\
+-             $completers = Get-ArgumentCompleter -Native\n\
+-             if ($completers | Where-Object {{ $_.CommandName -eq 'wt' }}) {{\n\
++             $completion = TabExpansion2 -inputScript 'wt sw' -cursorColumn 5\n\
++             if ($completion.CompletionMatches | Where-Object {{ $_.CompletionText -eq 'switch' }}) {{\n\
+                  Write-Host 'COMPLETION_REGISTERED'\n\
+                  exit 0\n\
+              }} else {{\n\
 ```
 
 ---
 
-### Incident Patch 2: `373d60d3` (2026-12-15)
-**Commit Message**: test: share one PATH-prepend helper and build wt commands from the test repo (#5166)
+### Incident Patch 2: `4889c5a6` (2026-12-16)
+**Commit Message**: test: use shared helpers for signal jobs, removal waits, detaches and shell init; fix stale comments (#5178)
 
-This replaces about ten copies of the test PATH-prepend logic with one
-`worktrunk::testing::prepend_path`. It also stops two tests from
-inheriting the host's HOME, Git and `WORKTRUNK_*` variables, routes
-manually built `wt` commands through `repo.wt_command()`, and moves
-misplaced tests to the right files. These are the duplication and
-placement findings from #5108. No production code changes, and no
-snapshot content changes apart from one moved file.
+This PR replaces the integration tests' local copies of shared test
+helpers with the helpers themselves, and corrects stale comments. These
+are the "Duplicated helpers and stale comments" findings in #5174. Of
+the 15 findings, 10 held up and are fixed here. The other 5 turned out
+to be local copies that differ on purpose, so they stay, and the table
+below says why.
 
-- **`prepend_path(cmd, dir)`** replaces the copies in `ci_status.rs`,
-`custom.rs`, `merge.rs` (`make_path_with_mock_bin`), `completion.rs`,
-`configure_shell.rs` (`mock_pwsh`), `config_show.rs`,
-`doc_templates.rs`, `switch.rs`, `step_prune.rs` and
-`TestRepo::configure_mock_commands`. The copies behaved differently:
-some matched `PATH` case-sensitively, `config_show.rs` fell back to
-`/usr/bin:/bin`, and `doc_templates.rs` joined with `:`. The helper uses
-`split_paths`/`join_paths` and matches `PATH` case-insensitively on
-Windows. It prepends to any `PATH` already set on the command, so calls
-stack, and it drops empty entries, which Unix reads as the c
+**Changes**
+- **`SignalJob` gains `spawn_command` and `output()`** in
+`tests/common/mod.rs`. That lets step_prune.rs drop `PruneSignalJob`,
+which copied its process-group setup and teardown but needed a command
+the caller builds and captured output. The SIGINT/SIGTERM tests in
+user_hooks.rs also move onto `SignalJob`. For the prune tests the hang
+timeout drops from 60s to `SignalJob`'s 20s, and they now get its hang
+report.
+- **Removal waits and detaches.** user_hooks.rs's two hand-written
+removal polls now call `wait_for_worktree_removed`. The detaches in
+step_promote.rs, statusline.rs and repository.rs call
+`repo.detach_head*()`; the step_promote.rs and statusline.rs copies used
+to ignore git's exit status.
+- 
 
-**File**: `src/shell_exec.rs` (modified, +15/-0)
+**File**: `tests/common/mod.rs` (modified, +24/-6)
 ```diff
-@@ -3345,6 +3345,21 @@ print(*counts)
-         );
-     }
- 
-+    /// A capture deadline covers output EOF: a descendant that holds the pipes
-+    /// of a child that already exited does not extend it.
-+    #[test]
-+    #[cfg(unix)]
-+    fn test_cmd_timeout_bounds_output_held_by_exited_children_descendant() {
-+        let start = std::time::Instant::now();
-+        let err = Cmd::new("sh")
-+            .args(["-c", "sleep 60 & exit 0"])
-+            .timeout(Duration::from_millis(200))
-+            .run()
-+            .unwrap_err();
-+        assert_eq!(err.kind(), std::io::ErrorKind::TimedOut);
-+        assert!(start.elapsed() < Duration::from_secs(30));
-+    }
-+
-     #[test]
-     fn test_cmd_without_timeout_completes() {
-         let result = Cmd::new("echo").arg("no timeout").run();
-```
-
-**File**: `src/testing/mod.rs` (modified, +81/-17)
-```diff
-@@ -827,6 +827,38 @@ pub fn scrub_git_path_vars(cmd: &mut Command) {
-     }
- }
- 
-+/// Put `dir` first on `cmd`'s `PATH`.
-+///
-+/// Prepends to the `PATH` already set on `cmd`, so calls stack and a narrowed
-+/// `PATH` stays narrowed; otherwise to this process's `PATH`. Keeps the
-+/// variable's existing spelling, since Windows matches it case-insensitively
-+/// (`Path`).
-+pub fn prepend_path(cmd: &mut Command, dir: &Path) {
-+    #[cfg(windows)]
-+    let is_path = |key: &std::ffi::OsStr| key.eq_ignore_ascii_case("PATH");
-+    #[cfg(not(windows))]
-+    let is_path = |key: &std::ffi::OsStr| key == "PATH";
-+    let (key, base) = match cmd.get_envs().find(|(key, _)| is_path(key)) {
-+        Some((key, value)) => (key.to_owned(), value.map(|v| v.to_owned())),
-+        None => std::env::vars_os()
-+            .find(|(key, _)| is_path(key))
-+            .map(|(key, value)| (key, Some(value)))
-+            .unwrap_or_else(|| ("PATH".into(), None)),
-+    };
-+    cmd.env(key, path_with_first(dir, base.as_deref()));
-+}
-+
-+/// `base` as a `PATH` value with `dir` first. Empty entries in `base` are
-+/// dropped: Unix reads them as the current directory.
-+pub fn path_with_first(dir: &Path, base: Option<&std::ffi::OsStr>) -> std::ffi::OsString {
-+    let rest = base
-+        .into_iter()
-+        .flat_map(std::env::split_paths)
-+        .filter(|entry| !entry.as_os_str().is_empty());
-+    std::env::join_paths(std::iter::once(dir.to_path_buf()).chain(rest))
-+        .expect("test PATH entries contain no separator")
-+}
-+
- /// Root for every temp directory the test fixtures create: one subdirectory of
- /// the system temp dir rather than hundreds of siblings directly inside it.
- ///
-@@ -952,7 +984,14 @@ fn isolated_test_cwd() -> &'static Path {
- ///   `cmd.current_dir(...)`; `repo.wt_command()` does so automatically.
- #[must_use]
- pub fn wt_command() -> Command {
--    let mut cmd = Command::new(wt_bin());
-+    command_with_wt_env(wt_bin())
-+}
-+
-+/// `program` with the environment and cwd [`wt_command`] gives `wt` — for a
-+/// shell that drives `wt`, or `wt` reached under another name.
-+#[must_use]
-+pub fn command_with_wt_env(program: impl AsRef<std::ffi::OsStr>) -> Command {
-+    let mut cmd = Command::new(program);
-     configure_cli_command(&mut cmd);
-     cmd.current_dir(isolated_test_cwd());
-     cmd
-@@ -3118,23 +3157,8 @@ impl TestRepo {
-             // Tell the mock playback where to find config files directly, avoiding PATH search
-             cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", mock_bin);
- 
--            // On Windows, env vars are case-insensitive but Rust stores them
--            // case-sensitively. Find the actual PATH variable name to avoid
--            // creating a duplicate with different case.
--            let (path_var_name, current_path) = std::env::vars_os()
--                .find(|(k, _)| k.eq_ignore_ascii_case("PATH"))
--                .map(|(k, v)| (k.to_string_lossy().into_owned(), Some(v)))
--                .unwrap_or(("PATH".to_string(), None));
--
--            let mut paths: Vec<PathBuf> = current_path
--                .as_deref()
--                .map(|p| std::env::split_paths(p).collect())
--                .unwrap_or_default();
--
-             // Prepend mock bin to PATH so our mocks are found first
--            paths.insert(0, mock_bin.clone());
--            let new_path = std::env::join_paths(&paths).unwrap();
--            cmd.env(&path_var_name, new_path);
-+            prepend_path(cmd, mock_bin);
-         }
- 
-         // AI CLI detection. `setup_mock_clis_on_path()` drops the
-@@ -3601,6 +3625,46 @@ pub fn wait_for(description: &str, mut check: impl FnMut() -> bool) {
- mod tests {
-     use super::*;
- 
-+    fn path_entries(cmd: &Command) -> Vec<PathBuf> {
-+        let (_, value) = cmd
-+            .get_envs()
-+            .find(|(key, _)| key.eq_ignore_ascii_case("PATH"))
-+            .expect("PATH set");
-+        std::env::split_paths(value.expect("PATH not removed")).collect()
-+    }
-+
-+    /// A second prepend keeps the first and a PATH already set on the command,
-+    /// rather than rebuilding from this process's PATH.
-+    #[test]
-+    fn test_prepend_path_stacks_on_the_commands_path() {
-+        let base = std::env::join_paths([Path::new("/base")]).unwrap();
-+        let mut cmd = Command::new("true");
-+        cmd.env("PATH", &base);
-+        prepend_path(&mut cmd, Path::new("/first"));
-+        prepend_path(&mut cmd, Path::new("/second"));
-+        assert_eq!(
-+            path_entries(&cmd),
-+            [
-+                PathBuf::from("/second"),
-+                PathBuf::from("/first"),
-+                PathBuf::from("/base"),
-+            ]
-+        );
-+    }
-+
-+    /// Empty entries would put the cwd on PATH; an unset PATH yields `dir`.
-+    #[test]
-+    fn test_path_with_first_drops_empty_entries() {
-+        let sep = if cfg!(windows) { ";" } else { ":" };
-+        let base = std::ffi::OsString::from(format!("{sep}/base{sep}"));
-+        let joined = path_with_first(Path::new
-```
-
-**File**: `tests/common/mod.rs` (modified, +20/-0)
-```diff
-@@ -300,6 +300,26 @@ pub fn temp_home() -> TempDir {
-     test_tempdir()
- }
- 
-+/// Set up push tracking so `branch.push_remote_url()` resolves a push
-+/// destination.
-+///
-+/// `%(push:remotename)` reads the `branch.<name>.{remote,merge}` config. The
-+/// remote-tracking ref that fetch/push would normally create is set up
-+/// alongside it, so the fixture matches a real clone.
-+pub fn setup_push_tracking(repo: &TestRepo, branch: &str, remote: &str) {
-+    repo.run_git(&["config", &format!("branch.{branch}.remote"), remote]);
-+    repo.run_git(&[
-+        "config",
-+        &format!("branch.{branch}.merge"),
-+        &format!("refs/heads/{branch}"),
-+    ]);
-+    repo.run_git(&[
-+        "update-ref",
-+        &format!("refs/remotes/{remote}/{branch}"),
-+        branch,
-+    ]);
-+}
-+
- /// Canonicalize a `temp_home` for use as a base when building paths that
- /// production code will compare against the exported HOME.
- ///
-```
-
-**File**: `tests/integration_tests/ci_status.rs` (modified, +5/-32)
-```diff
-@@ -6,7 +6,7 @@
- use crate::common::{
-     TestRepo, make_snapshot_cmd,
-     mock_commands::{MockConfig, MockResponse, mock_calls},
--    repo, setup_snapshot_settings, wt_command,
-+    repo, setup_push_tracking, setup_snapshot_settings, wt_command,
- };
- use ansi_str::AnsiStr;
- use insta_cmd::assert_cmd_snapshot;
-@@ -19,26 +19,11 @@ fn branch_sha(repo: &TestRepo, branch: &str) -> String {
-     repo.git_output(&["rev-parse", branch])
- }
- 
--/// Set up tracking for all branches so `push_remote_url()` resolves a push
--/// destination.
--///
--/// `%(push:remotename)` reads the `branch.<name>.{remote,merge}` config. The
--/// remote-tracking ref that fetch/push would normally create is set up
--/// alongside it, so the fixture matches a real clone.
-+/// Set up push tracking for all branches so `push_remote_url()` resolves a
-+/// push destination.
- fn setup_tracking_for_all_branches(repo: &TestRepo, remote: &str) {
-     for branch in ["feature", "feature-a", "feature-b", "feature-c", "main"] {
--        repo.run_git(&["config", &format!("branch.{}.remote", branch), remote]);
--        repo.run_git(&[
--            "config",
--            &format!("branch.{}.merge", branch),
--            &format!("refs/heads/{}", branch),
--        ]);
--        // Create the remote-tracking ref
--        repo.run_git(&[
--            "update-ref",
--            &format!("refs/remotes/{}/{}", remote, branch),
--            branch,
--        ]);
-+        setup_push_tracking(repo, branch, remote);
-     }
- }
- 
-@@ -86,19 +71,7 @@ fn setup_mock_gh_with_api_data(
- /// Configure command environment for local gh/glab mocks.
- fn configure_mock_ci_env(cmd: &mut Command, mock_bin: &Path) {
-     cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", mock_bin);
--
--    let (path_var_name, current_path) = std::env::vars_os()
--        .find(|(k, _)| k.eq_ignore_ascii_case("PATH"))
--        .map(|(k, v)| (k.to_string_lossy().into_owned(), Some(v)))
--        .unwrap_or(("PATH".to_string(), None));
--
--    let mut paths: Vec<std::path::PathBuf> = current_path
--        .as_deref()
--        .map(|p| std::env::split_paths(p).collect())
--        .unwrap_or_default();
--    paths.insert(0, mock_bin.to_path_buf());
--    let new_path = std::env::join_paths(&paths).unwrap();
--    cmd.env(path_var_name, new_path);
-+    crate::common::prepend_path(cmd, mock_bin);
- }
- 
- /// Setup a repo with GitHub remote and feature worktree, returns head SHA
-```
-
-**File**: `tests/integration_tests/completion.rs` (modified, +10/-38)
-```diff
-@@ -1,7 +1,7 @@
- use crate::common::{
-     TestRepo,
-     mock_commands::{MockConfig, MockResponse},
--    repo, wt_command, wt_completion_command,
-+    prepend_path, repo, wt_command, wt_completion_command,
- };
- use insta::Settings;
- use rstest::rstest;
-@@ -2316,22 +2316,6 @@ pre = ["npm install", "wt switch {{ args }}"]
-     );
- }
- 
--/// Prepend a directory to PATH on a Command.
--fn prepend_path(cmd: &mut std::process::Command, dir: &std::path::Path) {
--    let (path_var, current) = std::env::vars_os()
--        .find(|(k, _)| k.eq_ignore_ascii_case("PATH"))
--        .map(|(k, v)| (k.to_string_lossy().into_owned(), Some(v)))
--        .unwrap_or(("PATH".to_string(), None));
--
--    let mut paths: Vec<std::path::PathBuf> = current
--        .as_deref()
--        .map(|p| std::env::split_paths(p).collect())
--        .unwrap_or_default();
--    paths.insert(0, dir.to_path_buf());
--    let new_path = std::env::join_paths(&paths).unwrap();
--    cmd.env(path_var, new_path);
--}
--
- /// External `wt-*` binaries on PATH appear as subcommand completion candidates.
- #[rstest]
- fn test_complete_custom_subcommand_listed(repo: TestRepo) {
-@@ -2548,7 +2532,7 @@ printf -- '--external-flag\n'
- ///
- /// Driven through a real bash so the whole chain is exercised: init output →
- /// loader function → eval → clap's completer must exist afterwards.
--#[cfg(unix)]
-+#[cfg(all(unix, feature = "shell-integration-tests"))]
- #[rstest]
- #[case("wot", "_clap_complete_wot")]
- // A `-` is not valid in a clap-escaped function name, so the documented
-@@ -2569,11 +2553,10 @@ declare -F {clap_fn} >/dev/null && echo DEFINED || echo MISSING
- "#
-     );
- 
--    let output = std::process::Command::new("bash")
--        .arg("-c")
--        .arg(&script)
--        .output()
--        .unwrap();
-+    let mut cmd = crate::common::command_with_wt_env("bash");
-+    let home = crate::common::test_tempdir();
-+    crate::common::set_temp_home_env(&mut cmd, home.path());
-+    let output = cmd.arg("-c").arg(&script).output().unwrap();
-     let stdout = String::from_utf8_lossy(&output.stdout);
- 
-     assert!(
-@@ -2687,21 +2670,10 @@ fn test_completion_registration_falls_back_when_binary_name_is_invalid() {
-     let link = dir.path().join("wt+odd");
-     std::os::unix::fs::symlink(crate::common::wt_bin(), &link).unwrap();
- 
--    // Borrow the isolated environment `wt_command` sets up — only the program
--    // itself differs, and `Command` can't have its program swapped.
--    let template = wt_command();
--    let mut cmd = std::process::Command::new(&link);
--    for (key, value) in template.get_envs() {
--        match value {
--            Some(value) => cmd.env(key, value),
--            None => cmd.env_remove(key),
--        };
--    }
--    if let Some(cwd) = template.get_current_dir() {
--        cmd.current_dir(cwd);
--    }
--
--    let output = cmd.env("COMPLETE", "bash").output().unwrap();
-+    let output = crate::common::command_with_wt_env(&link)
-+        .env("COMPLETE", "bash")
-+        .output()
-+        .unwrap();
-     let stdout = String::from_utf8_lossy(&output.stdout);
- 
-     assert!(
-```
-
-**File**: `tests/integration_tests/config_show.rs` (modified, +2/-6)
-```diff
-@@ -7209,7 +7209,6 @@ mod plugin_prompt_pty {
-     use crate::common::pty::{build_pty_command, exec_cmd_in_pty_prompted};
-     use crate::common::{TestRepo, repo, temp_home, wt_bin};
-     use rstest::rstest;
--    use std::path::PathBuf;
-     use tempfile::TempDir;
- 
-     /// Build env vars for plugin PTY tests, including mock binary PATH.
-@@ -7227,11 +7226,8 @@ mod plugin_prompt_pty {
-             ));
- 
-             // Prepend mock bin to PATH
--            let current_path =
--                std::env::var("PATH").unwrap_or_else(|_| "/usr/bin:/bin".to_string());
--            let mut paths: Vec<PathBuf> = std::env::split_paths(&current_path).collect();
--            paths.insert(0, mock_bin.to_path_buf());
--            let new_path = std::env::join_paths(&paths).unwrap();
-+            let new_path =
-+                crate::common::path_with_first(mock_bin, std::env::var_os("PATH").as_deref());
-             vars.retain(|(k, _)| k != "PATH");
-             vars.push(("PATH".to_string(), new_path.to_string_lossy().to_string()));
-         }
-```
-
-**File**: `tests/integration_tests/configure_shell.rs` (modified, +1/-4)
-```diff
-@@ -1877,10 +1877,7 @@ fn mock_pwsh(
-         .command("_default", response)
-         .write(&mock_bin);
-     cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", &mock_bin);
--    let path = std::env::var_os("PATH").unwrap_or_default();
--    let mut paths = vec![mock_bin.clone()];
--    paths.extend(std::env::split_paths(&path));
--    cmd.env("PATH", std::env::join_paths(paths).unwrap());
-+    crate::common::prepend_path(cmd, &mock_bin);
-     mock_bin
- }
- 
-```
-
-**File**: `tests/integration_tests/custom.rs` (modified, +2/-22)
-```diff
-@@ -2,34 +2,17 @@
- 
- use crate::common::{
-     mock_commands::{MockConfig, MockResponse},
--    setup_home_snapshot_settings, wt_command,
-+    prepend_path, setup_home_snapshot_settings, wt_command,
- };
- // Used only by the `#[cfg(unix)]` non-UTF-8 test below; gate the import to
- // match, or it reads as unused on Windows under `-D warnings`.
+@@ -78,6 +78,23 @@ pub struct SignalJob {
  #[cfg(unix)]
- use crate::common::TestRepo;
- use ansi_str::AnsiStr;
- use insta_cmd::assert_cmd_snapshot;
--use std::path::{Path, PathBuf};
- use std::process::Command;
- use tempfile::TempDir;
+ impl SignalJob {
+     pub fn spawn(repo: &TestRepo, args: &[&str], stderr: std::process::Stdio) -> Self {
++        let mut command = repo.wt_command();
++        command
++            .args(args)
++            .current_dir(repo.root_path())
++            .stdout(std::process::Stdio::null())
++            .stderr(stderr);
++        Self::spawn_command(repo, command, repo.root_path().join("release"))
++    }
++
++    /// Run a caller-built wt command, such as one with a PATH wrapper, as the
++    /// job. Dropping the job writes `release`, so a fixture barrier outside
++    /// the group opens even when an assertion fails first.
++    pub fn spawn_command(
++        repo: &TestRepo,
++        mut command: std::process::Command,
++        release: std::path::PathBuf,
++    ) -> Self {
+         use std::os::unix::process::CommandExt;
+         // This owned, unreaped child reserves the caller group's numeric ID
+         // even after wt finishes or a group interrupt kills the keeper.
+@@ -92,16 +109,11 @@ impl SignalJob {
+         let mut job = Self {
+             child: None,
+             keeper,
+-            release: repo.root_path().join("release"),
++            release,
+             trace: resolve_git_common_dir(repo.root_path()).join("wt/logs/trace.jsonl"),
+         };
+-        let mut command = repo.wt_command();
+-        command.args(args);
+         command
+-            .current_dir(repo.root_path())
+             .env("RUST_LOG", crate::common::FOREGROUND_TRACE_FILTER)
+-            .stdout(std::process::Stdio::null())
+-            .stderr(stderr)
+             .process_group(job.group().as_raw());
+         job.child = Some(command.spawn().unwrap());
+         job
+@@ -137,6 +149,12 @@ impl SignalJob {
+         nix::sys::signal::killpg(self.group(), nix::sys::signal::Signal::SIGINT).unwrap();
+     }
  
--/// Prepend `dir` to PATH on the given command.
--fn prepend_path(cmd: &mut Command, dir: &Path) {
--    let (path_var, current) = std::env::vars_os()
--        .find(|(k, _)| k.eq_ignore_ascii_case("PATH"))
--        .map(|(k, v)| (k.to_string_lossy().into_owned(), Some(v)))
--        .unwrap_or(("PATH".to_string(), None));
++    /// Wait for wt, then collect what its piped streams captured.
++    pub fn output(mut self) -> std::process::Output {
++        self.wait();
++        self.child.take().unwrap().wait_with_output().unwrap()
++    }
++
+     pub fn wait(&mut self) -> std::process::ExitStatus {
+         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(20);
+         loop {
+```
+
+**File**: `tests/integration_tests/repository.rs` (modified, +1/-4)
+```diff
+@@ -1197,10 +1197,7 @@ fn test_branch_returns_none_for_detached_head() {
+     let repo = TestRepo::with_initial_commit();
+     let root = repo.root_path().to_path_buf();
+ 
+-    // Detach HEAD by checking out a specific commit
+-    let sha = repo.git_output(&["rev-parse", "HEAD"]);
 -
--    let mut paths: Vec<PathBuf> = current
--        .as_deref()
--        .map(|p| std::env::split_paths(p).collect())
--        .unwrap_or_default();
--    paths.insert(0, dir.to_path_buf());
--    let new_path = std::env::join_paths(&paths).unwrap();
--    cmd.env(path_var, new_path);
+-    repo.run_git(&["checkout", "--detach", &sha]);
++    repo.detach_head();
+ 
+     // Create a fresh repository instance to avoid cached result
+     let repository = Repository::at(&root).unwrap();
+```
+
+**File**: `tests/integration_tests/shell_integration_prompt.rs` (modified, +0/-1)
+```diff
+@@ -759,7 +759,6 @@ mod pty_tests {
+         fs::write(&legacy_file, "wt config shell init fish | source").unwrap();
+ 
+         let mut env_vars = repo.test_env_vars();
+-        env_vars.retain(|(k, _)| k != "WORKTRUNK_DIRECTIVE_FILE");
+         env_vars.push(("SHELL".to_string(), "/bin/bash".to_string()));
+ 
+         let cmd = build_pty_command(
+```
+
+**File**: `tests/integration_tests/shell_wrapper.rs` (modified, +10/-39)
+```diff
+@@ -31,8 +31,11 @@
+ // =============================================================================
+ 
+ // Shared imports (both platforms)
+-use crate::common::{TestRepo, shell::shell_binary, wt_bin};
+-use std::process::Command;
++use crate::common::{
++    TestRepo,
++    shell::{generate_init_code as generate_wrapper, shell_binary},
++    wt_bin,
++};
+ 
+ use worktrunk::shell;
+ 
+@@ -41,7 +44,7 @@ use worktrunk::shell;
+ use {
+     crate::common::{add_pty_filters, canonicalize, wait_for_file_content},
+     insta::assert_snapshot,
+-    std::{fs, path::PathBuf, sync::LazyLock},
++    std::{fs, path::PathBuf, process::Command, sync::LazyLock},
+ };
+ 
+ /// Output from executing a command through a shell wrapper
+@@ -132,38 +135,6 @@ fn shell_wrapper_settings() -> insta::Settings {
+     settings
+ }
+ 
+-/// Generate a shell wrapper script using the actual `wt config shell init` command
+-fn generate_wrapper(repo: &TestRepo, shell: &str) -> String {
+-    let wt_bin = wt_bin();
+-
+-    let mut cmd = Command::new(&wt_bin);
+-    cmd.arg("config").arg("shell").arg("init").arg(shell);
+-
+-    // Configure environment
+-    repo.configure_wt_cmd(&mut cmd);
+-
+-    let output = cmd.output().unwrap_or_else(|e| {
+-        panic!(
+-            "Failed to run wt config shell init {}: {} (binary: {})",
+-            shell,
+-            e,
+-            wt_bin.display()
+-        )
+-    });
+-
+-    if !output.status.success() {
+-        panic!(
+-            "wt config shell init {} failed with exit code: {:?}\nOutput:\n{}",
+-            shell,
+-            output.status.code(),
+-            String::from_utf8_lossy(&output.stderr)
+-        );
+-    }
+-
+-    String::from_utf8(output.stdout)
+-        .unwrap_or_else(|_| panic!("wt config shell init {} produced invalid UTF-8", shell))
 -}
 -
- /// Create a mock `wt-<name>` binary in a temp dir, and return the dir.
- fn mock_bin_dir(name: &str, response: MockResponse) -> TempDir {
-     let dir = worktrunk::testing::tempdir().unwrap();
-@@ -338,10 +321,7 @@ fn custom_subcommand_alias_outside_repo_wins_over_path_binary() {
+ /// Generate shell completions script for the given shell
+ ///
+ /// Note: Fish completions are custom (use $WORKTRUNK_BIN to bypass shell wrapper).
+@@ -194,7 +165,9 @@ fn quote_arg(arg: &str) -> String {
+ }
+ 
+ /// Always quote a string for shell use, properly escaping single quotes.
+-/// Handles paths like `/path/to/worktrunk.'∅'/target/debug/wt`
++/// Handles paths like `/path/to/worktrunk.'∅'/target/debug/wt`. Unlike
++/// `shell_escape`, it quotes plain paths too, which Nushell's `$env.KEY = …`
++/// assignments in `wrapper_env_vars` need.
+ fn shell_quote(s: &str) -> String {
+     format!("'{}'", s.replace('\'', r"'\''"))
+ }
+@@ -346,8 +319,6 @@ fn build_shell_script(shell: &str, repo: &TestRepo, subcommand: &str, args: &[&s
+     match shell {
+         "fish" => {
+             // Fish uses begin...end for grouping
+-            // Note: This exposes a Fish wrapper buffering bug where child output appears out of order
+-            // (see templates/fish.fish - psub causes buffering). Tests document current behavior.
+             format!("begin\n{}\nend 2>&1", script)
+         }
+         "nu" => {
+@@ -3946,7 +3917,7 @@ mod windows_tests {
+     // redirected. This is a known Windows limitation documented in:
+     // https://github.com/microsoft/terminal/issues/11276
+     //
+-    // The simplified PowerShell template (`& $wtBin @Arguments`) works correctly
++    // The simplified PowerShell template (`& $wtBin @args`) works correctly
+     // in normal terminal usage. Only the test harness is affected because cargo
+     // test redirects stdout to capture test output.
+     //
+```
+
+**File**: `tests/integration_tests/statusline.rs` (modified, +1/-5)
+```diff
+@@ -574,11 +574,7 @@ fn test_statusline_detached_head(mut repo: TestRepo) {
+     let feature_path = repo.add_worktree("feature");
+ 
+     // Detach HEAD
+-    repo.git_command()
+-        .args(["checkout", "--detach"])
+-        .current_dir(&feature_path)
+-        .run()
+-        .unwrap();
++    repo.detach_head_in_worktree("feature");
+ 
+     // Verify the statusline names a detached worktree the way its `wt list`
+     // row does — by the abbreviated HEAD — and not by the prior branch name.
+```
+
+**File**: `tests/integration_tests/step_alias.rs` (modified, +2/-4)
+```diff
+@@ -1036,12 +1036,10 @@ echo-stdin = "cat"
+         "wt step echo-stdin failed: stdout={stdout}\nstderr={stderr}",
      );
  
-     let mut cmd = wt_command();
--    // No `set_git_only_path` here: `prepend_path` rebuilds PATH from this
--    // process's environment, so a git-only PATH set above it would be
--    // discarded. The unique alias name is what keeps host `wt-*` binaries
--    // out of the way.
-+    // The unique alias name is what keeps host `wt-*` binaries out of the way.
-     prepend_path(&mut cmd, bin_dir.path());
-     cmd.env("WORKTRUNK_TEST_MOCK_CONFIG_DIR", bin_dir.path());
-     cmd.env("WORKTRUNK_CONFIG_PATH", &config_path);
+-    // stderr carries the "Running alias" banner; the alias body's stdout is
+-    // redirected to stderr for deterministic ordering (see
+-    // `execute_shell_command`). Check the combined output.
++    // An alias body's stdout passes through to wt's stdout (#2478).
+     let combined = format!("{stdout}{stderr}");
+     assert!(
+-        combined.contains(sentinel),
++        stdout.contains(sentinel),
+         "alias body should read the parent's stdin ({sentinel} expected), \
+          got stdout={stdout:?} stderr={stderr:?}",
+     );
+```
+
+**File**: `tests/integration_tests/step_promote.rs` (modified, +2/-26)
+```diff
+@@ -422,19 +422,7 @@ fn test_promote_detached_head_main(mut repo: TestRepo) {
+     let _feature_path = repo.add_worktree("feature");
+ 
+     // Detach HEAD in main worktree
+-    let sha = repo
+-        .git_command()
+-        .args(["rev-parse", "HEAD"])
+-        .current_dir(repo.root_path())
+-        .run()
+-        .unwrap();
+-    let sha = String::from_utf8_lossy(&sha.stdout).trim().to_string();
+-
+-    repo.git_command()
+-        .args(["checkout", "--detach", &sha])
+-        .current_dir(repo.root_path())
+-        .run()
+-        .unwrap();
++    repo.detach_head();
+ 
+     // Promote should fail due to detached HEAD
+     assert_cmd_snapshot!(make_snapshot_cmd(
+@@ -1131,19 +1119,7 @@ fn test_promote_detached_head_linked(mut repo: TestRepo) {
+     let feature_path = repo.add_worktree("feature");
+ 
+     // Detach HEAD in the linked worktree
+-    let sha = repo
+-        .git_command()
+-        .args(["rev-parse", "HEAD"])
+-        .current_dir(&feature_path)
+-        .run()
+-        .unwrap();
+-    let sha = String::from_utf8_lossy(&sha.stdout).trim().to_string();
+-
+-    repo.git_command()
+-        .args(["checkout", "--detach", &sha])
+-        .current_dir(&feature_path)
+-        .run()
+-        .unwrap();
++    repo.detach_head_in_worktree("feature");
+ 
+     // No-arg promote from linked worktree should fail due to detached HEAD
+     assert_cmd_snapshot!(make_snapshot_cmd(
+```
+
+**File**: `tests/integration_tests/step_prune.rs` (modified, +20/-82)
+```diff
+@@ -135,9 +135,9 @@ fn test_prune_skips_unmerged(mut repo: TestRepo) {
+ 
+ /// Min-age guard: worktrees younger than threshold are skipped.
+ ///
+-/// With test epoch (Jan 2025) and real file creation (Feb 2026), epoch_now()
+-/// returns a time before the file was created, so age is 0 — always younger
+-/// than any positive threshold. This verifies the guard works.
++/// With test epoch (Jan 2025) and real file creation (the current time),
++/// epoch_now() returns a time before the file was created, so age is 0 — always
++/// younger than any positive threshold. This verifies the guard works.
+ #[rstest]
+ fn test_prune_min_age_skips_young(mut repo: TestRepo) {
+     repo.commit("initial");
+@@ -465,7 +465,7 @@ fn test_prune_orphan_branches(mut repo: TestRepo) {
+ /// Orphan branches (no worktree) respect the min-age guard via reflog timestamps.
+ ///
+ /// The branch is created at GIT_COMMITTER_DATE=2025-01-01T00:00:00Z, so its
+-/// reflog entry is epoch 1735689600, and TEST_EPOCH 30 minutes later
++/// reflog entry is epoch 1735689600, and a test epoch 30 minutes later
+ /// (1735691400) makes it 30 minutes old, younger than the default 1d. The
+ /// commit it points at is a month older: the guard ages the branch, not the
+ /// commit, so `git branch <name> main` on a days-old tip still counts as new.
+@@ -911,16 +911,16 @@ fn test_prune_keeps_stale_entries_holding_work(mut repo: TestRepo) {
+ 
+ /// Min-age check passes when worktrees are old enough.
+ ///
+-/// Uses a far-future epoch (2030) so real worktrees (created Feb 2026) appear
+-/// ~4 years old, passing the default 1d min-age. This exercises the age
+-/// fall-through path that `--min-age=0s` bypasses entirely.
++/// Uses a far-future epoch (2030) so real worktrees (created at the current
++/// time) appear years old, passing the default 1d min-age. This exercises the
++/// age fall-through path that `--min-age=0s` bypasses entirely.
+ #[rstest]
+ fn test_prune_min_age_passes(mut repo: TestRepo) {
+     repo.commit("initial");
+ 
+     repo.add_worktree("old-merged");
+ 
+-    // Far-future epoch: worktrees appear ~4 years old
++    // Far-future epoch: worktrees appear years old
+     let mut cmd = make_snapshot_cmd(&repo, "step", &["prune", "--dry-run"], None);
+     cmd.env("WORKTRUNK_TEST_EPOCH", "1893456000"); // 2030-01-01
+ 
+@@ -2487,68 +2487,6 @@ touch {0}/completed-{{{{ branch }}}}
+     }
+ }
+ 
+-#[cfg(unix)]
+-struct PruneSignalJob {
+-    keeper: std::process::Child,
+-    child: Option<std::process::Child>,
+-    release: std::path::PathBuf,
+-}
+-
+-#[cfg(unix)]
+-impl PruneSignalJob {
+-    fn spawn(mut cmd: std::process::Command, release: std::path::PathBuf) -> Self {
+-        use std::os::unix::process::CommandExt;
+-        use std::process::{Command, Stdio};
+-
+-        let mut job = Self {
+-            keeper: Command::new("sleep")
+-                .arg("300")
+-                .stdin(Stdio::null())
+-                .stdout(Stdio::null())
+-                .stderr(Stdio::null())
+-                .process_group(0)
+-                .spawn()
+-                .unwrap(),
+-            child: None,
+-            release,
+-        };
+-        job.child = Some(
+-            cmd.stdin(Stdio::null())
+-                .stdout(Stdio::piped())
+-                .stderr(Stdio::piped())
+-                .process_group(job.keeper.id() as i32)
+-                .spawn()
+-                .unwrap(),
+-        );
+-        job
+-    }
+-
+-    fn output(mut self) -> std::process::Output {
+-        crate::common::wait_for("parallel prune completion", || {
+-            self.child.as_mut().unwrap().try_wait().unwrap().is_some()
+-        });
+-        self.child.take().unwrap().wait_with_output().unwrap()
+-    }
+-}
+-
+-#[cfg(unix)]
+-impl Drop for PruneSignalJob {
+-    fn drop(&mut self) {
+-        use nix::sys::signal::{Signal, killpg};
+-        use nix::unistd::Pid;
+-
+-        // Captured Git commands own separate groups. Release their fixture
+-        // barriers even when an assertion prevents the normal path.
+-        let _ = std::fs::write(&self.release, "");
+-        // The unreaped keeper reserves the group even if wt was collected.
+-        let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
+-        if let Some(child) = &mut self.child {
+-            let _ = child.wait();
+-        }
+-        let _ = self.keeper.wait();
+-    }
+-}
+-
+ /// A signal wt receives cancels the operation before the running hooks finish.
+ /// Release a later worktree's scan once wt has the signal, while one hook of
+ /// the earlier worktree is still running.
+@@ -2622,8 +2560,10 @@ esac
+     crate::common::prepend_path(&mut cmd, &wrapper);
+     cmd.args(["-vv", "step", "prune", "--yes", "--min-age=0s"])
+         .env("RAYON_NUM_THREADS", "2")
+-        .env("RUST_LOG", "worktrunk::wt_trace=debug");
+-    let job = PruneSignalJob::spawn(cmd, barriers.join("release-c"));
++        .stdin(std::process::Stdio::null())
++        .stdout(std::process::Stdio::piped())
++        .stderr(std::process::Stdio::piped());
++   
 ```
 
 ---
 
-### Incident Patch 3: `80a31ab3` (2026-12-15)
-**Commit Message**: fix: decide which worktrees wt step relocate moves before moving any (#5154)
+### Incident Patch 3: `7b983960` (2026-12-17)
+**Commit Message**: docs: fix stale references in repo skills, clawpatch specs and cloud.sh (#5183)
 
-`wt step relocate` could print "Relocated" for a move that git actually
-made inside another worktree, since `git worktree move` into an existing
-directory moves inside it. Two layouts reached it: branches whose
-template targets coincide (`fix/ui` and `fix-ui` under `{{ branch |
-sanitize }}`), and a branch whose target is the main worktree's
-directory, which never empties when main relocates.
+Tonight's rolling survey checked the repo-local skills,
+`.codex/cloud.sh` and the clawpatch feature specs, and found text that
+no longer matches the code. Each edit is the smallest change that makes
+the text true again. No code changes.
 
-Rather than patch the executor again, this replaces its scheduler. The
-old one ordered moves through a dependency graph with incremental state
-(who sits where, moved and blocked sets, blocked-occupant propagation,
-per-move nesting checks, a finalize step for parked worktrees), and most
-past relocate fixes added to that state. Now `RelocationExecutor::new`
-decides which candidates move before any does: a target is free once
-every moving linked worktree has left its directory, stationary blockers
-are judged first, the first candidate free to take a target keeps it,
-and the pass repeats until it skips nothing. `execute` moves whatever
-nothing pending is in the way of and parks the deepest worktree in
-staging when all wa
+- **`.codex/cloud.sh`**: the comment pointed at a standing TODO in
+`approval_pty.rs`, which #5164 removed. It now gives a grep that finds
+the tests that skip or adjust under root, since there is no shared
+helper to point at.
+- **`writing-user-outputs`**: it said `RAW_STDERR_ALLOWED_PATHS` lists
+only `progress.rs`, but the list in `output_system_guard.rs` also has
+`git/merge_tree_probe.rs`. The wording no longer claims the list is
+complete. Its two mentions of `-vv` logging now say `tracing::debug!`:
+`src/` has 127 `tracing::debug!` sites and 11 `log::debug!`.
+- **`release` and `running-tend/references/review-pr.md`**: the lists of
+shipped automation to check for destructive changes left out the Codex
+plugins' inline hooks (`plugins/*/.codex-plugin/plugin.json`) and the
+`wt.cmd` Windows shims.
+- **`release`**: it credited AGENTS.md › Project Status with "maturing
+mode" 
 
-**File**: `src/commands/relocate.rs` (modified, +240/-413)
+**File**: `.claude/skills/release/SKILL.md` (modified, +3/-3)
 ```diff
-@@ -1,35 +1,27 @@
- //! Worktree relocation logic for `wt step relocate`.
- //!
--//! This module implements the algorithm for moving worktrees to their expected
--//! paths based on the `worktree-path` template. It handles:
--//!
--//! - Simple relocations (target is empty)
--//! - Swap/cycle scenarios (worktrees occupy each other's targets)
--//! - Blocked targets (non-worktree paths, with optional `--clobber`)
--//! - Worktrees holding another worktree, and targets containing one (moving
--//!   either would carry that worktree along, see `held_worktrees`)
--//! - Main worktree special handling (can't use `git worktree move`)
--//!
--//! The algorithm uses explicit types to represent each stage of the pipeline:
-+//! This module moves worktrees to the paths the `worktree-path` template
-+//! gives them:
- //!
- //! ```text
- //! gather_candidates() → Vec<RelocationCandidate>
- //!         ↓
- //! validate_candidates() → Vec<ValidatedCandidate>
- //!         ↓
--//! RelocationExecutor::new() → executor with dependency graph
-+//! RelocationExecutor::new() → which candidates move; skips the rest
- //!         ↓
--//! executor.execute() → performs moves in topological order
-+//! executor.execute() → moves them, breaking cycles through staging
- //! ```
-+//!
-+//! `RelocationExecutor` describes when a target counts as free.
+@@ -95,7 +95,7 @@ Give each a distinct charter. At least two receive no grep and no keyword list,
  
--use std::collections::{HashMap, HashSet};
- use std::path::{Path, PathBuf};
+ - **Behavioral (no grep):** read each change and ask what it could destroy: files, branches, worktrees, uncommitted or untracked work, committed-but-unpushed commits. Flag any change whose worst case is lost user data.
+ - **Blast-radius (no grep):** for every function and file the diff touches, trace callers and callees. Flag any path that can now reach a destructive primitive (branch deletion, worktree removal, filesystem removal, history rewrite), even when that call sits outside the diff.
+-- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
++- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/.codex-plugin/plugin.json` (inline hooks), `plugins/*/hooks/wt.sh`, `plugins/*/hooks/wt.cmd`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
+ - **Keyword scan (grep):** one finder runs the pattern filter over the full diff as a cross-check, never as the primary method. It takes no pathspec; a path allowlist would recreate the blind spots the no-grep finders exist to avoid (the densest destructive code, the tree walk in `src/remove_dir.rs`, sits outside `src/git/`).
+   ```bash
+   git log v<last-version>..HEAD -p \
+@@ -367,11 +367,11 @@ Recommendation: Minor release (0.3.0) — new features, no breaking changes
+ - **Second digit** (0.1.0 → 0.2.0): Backward incompatible changes
+ - **Third digit** (0.1.0 → 0.1.1): Everything else
  
- use anyhow::{Context, bail};
- use color_print::cformat;
- use worktrunk::config::UserConfig;
- use worktrunk::git::{ErrorExt, Repository, WorktreeInfo, format_unresolved_conflicts};
--use worktrunk::path::{format_path_for_display, paths_match};
-+use worktrunk::path::{canonicalize_with_parents, format_path_for_display, paths_match};
- use worktrunk::styling::{
-     eprintln, format_with_gutter, hint_message, info_message, println, progress_message,
-     success_message, warning_message,
-@@ -80,13 +72,6 @@ impl ValidatedCandidate {
+-Current project status: maturing mode (see [AGENTS.md › Project Status](../../../AGENTS.md)). External interfaces — the config file format (`wt.toml`, user config) and CLI flags/arguments — carry compatibility weight, so breaks there need justification (a real improvement, not cleanup) and prefer deprecation warnings over silent breaks. Everything else, including the internal and library APIs, stays flexible: worktrunk ships breaking library changes freely and bumps the version each time, putting no weight on the existing internal APIs.
++Per [AGENTS.md › Project Status](../../../AGENTS.md), config formats (`wt.toml`, user config), CLI arguments and exit statuses are protected interfaces. They carry compatibility weight, so breaks there need justification (a real improvement, not cleanup) and prefer deprecation warnings over silent breaks. Everything else, including the internal and library APIs, stays flexible: worktrunk ships breaking library changes freely and bumps the version each time, putting no weight on the existing internal APIs.
+ 
+ ## Library API Compatibility
+ 
+-Worktrunk is a CLI tool. The `[lib]` crate in `Cargo.toml` does expose a public API, but it is **not a compatibility surface** — per [AGENTS.md › Project Status](../../../AGENTS.md) there are no Rust library compatibility concerns, and the project ships breaking library changes freely, bumping the version each time (see the "Breaking library API" entries in `CHANGELOG.md`). Downstream crates are expected to pin.
++Worktrunk is a CLI tool. The `[lib]` crate in `Cargo.toml` does expose a public API, but it is **not a compatibility surface** — [AGENTS.md › Project Status](../../../AGENTS.md) lists internal APIs as flexible, and the project ships breaking library changes freely, bumping the version each time (see the "Breaking library API" entries in `CHANGELOG.md`). Downstream crates are expected to pin.
+ 
+ `cargo-semver-checks` is therefore an **advisory bump-level input**, not a gate that commits us to keeping the API stable for downstream crates. It compares the current public API against the last version published to crates.io and reports semver-relevant changes — a useful signal for choosing the bump:
+ 
+```
+
+**File**: `.claude/skills/running-tend/SKILL.md` (modified, +2/-2)
+```diff
+@@ -65,8 +65,8 @@ Don't try to `cargo install` them in the sandbox — past attempts at
+ source-compiling installs cascaded into bash-tool interrupts that blocked
+ even `pwd` and `echo`. Instead, query Codecov directly, following
+ `tests/AGENTS.md` → **Coverage Investigation** for the endpoints and their
+-traps. The scratch paths there and below go to `${TMPDIR:-/tmp}` — write new
+-ones the same way.
++traps. The scratch paths below go to `${TMPDIR:-/tmp}` — write new ones the
++same way.
+ 
+ If the Codecov API markers aren't enough, download the `code-coverage-report`
+ artifact from the PR head's `coverage` workflow run — it contains a
+```
+
+**File**: `.claude/skills/running-tend/references/review-pr.md` (modified, +2/-1)
+```diff
+@@ -16,7 +16,8 @@ lets `wt remove` delete a branch. Deletions include:
+ - `git reset --hard`, `git checkout -f`, `git clean` with `-f` / `-d` / `-x`
+ - `rm -rf`, `std::fs::remove_dir_all`, `std::fs::remove_file`
+ - shipped automation that runs the above: `plugins/*/hooks/hooks.json`,
+-  `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
++  `plugins/*/hooks.json`, `plugins/*/.codex-plugin/plugin.json` (inline hooks),
++  `plugins/*/hooks/wt.sh`, `plugins/*/hooks/wt.cmd`, and skill or alias examples users copy
+ 
+ The hold is for what a user can't get back: a worktree, a repository, a branch,
+ uncommitted work, or a file worktrunk writes on their behalf (its own config and
+```
+
+**File**: `.claude/skills/writing-user-outputs/SKILL.md` (modified, +4/-4)
+```diff
+@@ -84,8 +84,8 @@ right where std's macro is right throughout.
+ A write that names no macro misses that scan entirely, since the scan looks for
+ the name: `writeln!(std::io::stderr(), …)`, `std::io::stderr().write_all(…)`, a
+ locked handle, a bound one. `check_raw_stderr_writes_go_through_anstream`
+-refuses those shapes too, with its own `RAW_STDERR_ALLOWED_PATHS` — currently
+-just `progress.rs`, whose spinner holds one lock across a frame (anstream's
++refuses those shapes too, with its own `RAW_STDERR_ALLOWED_PATHS` — such as
++`progress.rs`, whose spinner holds one lock across a frame (anstream's
+ `stderr()` has none) and is tty-gated, so nothing of its output ever reaches a
+ redirected stderr. The shape to watch for is a message rendered in one place
+ and printed several layers below, where the printer has no idea it is handling
+@@ -1066,7 +1066,7 @@ In a command pipeline the executor already separates the block from the next
+ output, so the expansion adds nothing.
+ 
+ **`-vv` (debug):** Developer-facing logging output. MAY violate these guidelines.
+-Uses `log::debug!()` with structured format for deep debugging. Not intended for
++Uses `tracing::debug!()` with structured format for deep debugging. Not intended for
+ regular users.
+ 
+ ## Path Formatting
+@@ -1122,7 +1122,7 @@ eprintln!("{}", success_message(format!(
+ - Dry-run previews
+ 
+ **Exceptions:**
+-- Debug logging (`log::debug!`) — full paths help debugging
++- Debug logging (`tracing::debug!`) — full paths help debugging
+ - Paths passed to git commands — must be real paths
+ 
+ ## Table Column Alignment
+```
+
+**File**: `.codex/cloud.sh` (modified, +3/-2)
+```diff
+@@ -14,8 +14,9 @@
+ # needs. `setup` installs them; `maintain` re-warms the toolchain and caches for
+ # an environment restored from cache. Both run as root, which is how Codex Cloud
+ # runs the agent — so the tests that need an unprivileged uid skip, as they
+-# already do under `task setup-web`. The standing TODO is in
+-# tests/integration_tests/approval_pty.rs.
++# already do under `task setup-web`. There is no shared helper; each such test
++# probes whether mode bits restrict it, and
++# `grep -rniE 'elevated privileges|root ignores' src tests` finds them.
+ #
+ # The gate runs `--all-features`, so nu and pwsh drive PTY snapshots their own
+ # versions can move. cargo-insta, cargo-nextest, and nu are kept level with the
+```
+
+**File**: `.config/clawpatch/features/feat_custom_approval_gate.json` (modified, +5/-1)
+```diff
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "featureId": "feat_custom_approval_gate",
+   "title": "Project-command approval gate and command execution",
+-  "summary": "Worktrunk runs arbitrary project-defined hook commands, alias steps, and --execute bodies. These must only run after the approval gate (`Approvals` + `approve_command_batch` / `approve_or_skip`) clears them. Bypassing the gate = remote code execution on `wt switch`. Also handles cancellation: a Ctrl-C wt receives while a command runs aborts the pipeline rather than running the next step. See AGENTS.md > Project Commands Run Only After Approval and Signal Handling.",
++  "summary": "Worktrunk runs arbitrary project-defined hook commands, alias steps, and --execute bodies. These must only run after the approval gate (`Approvals` + `approve_command_batch` / `approve_or_skip`) clears them; an operation that mutates state between approval and execution runs only the `ApprovedHookPlan` it selected once. Bypassing the gate = remote code execution on `wt switch`. Also handles cancellation: a Ctrl-C wt receives while a command runs aborts the pipeline rather than running the next step. See AGENTS.md > Project Commands Run Only After Approval and Signal Handling.",
+   "kind": "library",
+   "source": "manual",
+   "confidence": "high",
+@@ -23,6 +23,10 @@
+       "path": "src/commands/command_executor.rs",
+       "reason": "hook/alias/pipeline execution and signal forwarding"
+     },
++    {
++      "path": "src/commands/hook_plan.rs",
++      "reason": "approve-once hook plans (ApprovedHookPlan)"
++    },
+     {
+       "path": "src/commands/for_each.rs",
+       "reason": "per-worktree loop signal handling"
+```
+
+**File**: `.config/clawpatch/features/feat_custom_config_deprecation.json` (modified, +5/-1)
+```diff
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "featureId": "feat_custom_config_deprecation",
+   "title": "Config loading, deprecation, and migration",
+-  "summary": "Pre-deserialization TOML migration rewrites deprecated patterns into canonical form. A silent migration bug here changes user-facing behavior without warning. Must: emit warnings exactly once per process, never drop unknown keys silently, and produce a stable .new file. Config format is an external interface (AGENTS.md > Project Status). See AGENTS.md > Config Deprecation.",
++  "summary": "Pre-deserialization TOML migration rewrites deprecated patterns into canonical form. A silent migration bug here changes user-facing behavior without warning. Must: never drop a key silently, warn at most once per config path per process, fire a warning exactly when `wt config update` would change the file, and leave updated output that loads without deprecation or unknown-field warnings. Config format is an external interface (AGENTS.md > Project Status). See AGENTS.md > Config Deprecation.",
+   "kind": "library",
+   "source": "manual",
+   "confidence": "high",
+@@ -58,6 +58,10 @@
+     {
+       "path": "tests/integration_tests/config_show.rs",
+       "command": "cargo test --test integration config_"
++    },
++    {
++      "path": "src/config/deprecation.rs",
++      "command": "cargo test --lib config::deprecation"
      }
- }
- 
--/// Tracks a worktree temporarily moved to break a cycle.
--struct TempRelocation {
--    index: usize,
--    temp_path: PathBuf,
--    original_path: PathBuf,
--}
--
- /// Where the user's shell stands: its cwd and the pending worktree holding it.
- #[derive(Clone, Copy)]
- struct ShellPosition<'a> {
-@@ -111,7 +96,19 @@ pub struct SkippedEntry {
-     pub reason: &'static str,
- }
- 
--/// Executes relocations in dependency order, handling cycles via temp moves.
-+/// Moves validated candidates to their targets.
-+///
-+/// `new` settles which candidates move before anything does. A candidate
-+/// moves only if its target is free once every moving linked worktree has left
-+/// its directory; the main worktree's directory never empties, since relocating
-+/// main checks its branch out elsewhere. Skipping one candidate keeps its
-+/// directory occupied, which can block another, so the check repeats until a
-+/// pass skips nothing. `execute` then moves each candidate that no pending
-+/// worktree is in the way of, and when every one left waits on another (a swap,
-+/// or a longer cycle), parks one in staging to break the cycle.
-+///
-+/// `git worktree move` into an existing directory moves inside it, so a
-+/// destination that exists anyway when its move comes up is never moved into.
- ///
- /// Git commands route through `repo.worktree_at(path).run_command(...)` rather
- /// than raw `Cmd::new("git").run()`. `Cmd::run()` returns `Ok(Output)` on
-@@ -121,16 +118,14 @@ pub struct SkippedEntry {
- pub struct RelocationExecutor<'a> {
-     repo: &'a Repository,
-     pending: Vec<ValidatedCandidate>,
--    /// Maps canonical current path → index in pending (for cycle detection)
--    current_locations: HashMap<PathBuf, usize>,
--    /// Indices blocked by external factors
--    blocked: HashSet<usize>,
--    /// Indices already moved (directly or to temp)
--    moved: HashSet<usize>,
--    /// Worktrees moved to temp location, awaiting final move
--    temp_relocated: Vec<TempRelocation>,
--    /// Temp directory for cycle breaking
--    temp_dir: PathBuf,
-+    /// Each candidate's directory now, canonical; a parked one's is in staging
-+    current: Vec<PathBuf>,
-+    /// Each candidate's target, canonical
-+    targets: Vec<PathBuf>,
-+    /// Candidates still to move, in candidate order
-+    left: Vec<usize>,
-+    /// Where `execute` parks a worktree to break a cycle, canonical
-+    staging: PathBuf,
-     /// Per-branch records (used for JSON output and counting).
-     pub relocated_entries: Vec<RelocatedEntry>,
-     pub skipped_entries: Vec<SkippedEntry>,
-@@ -428,205 +423,239 @@ pub fn validate_candidates(
- // ============================================================================
- 
- impl<'a> RelocationExecutor<'a> {
--    /// Create executor and classify targets (handling blockers with optional clobber).
-+    /// Decide which candidates move, skipping the rest; with `clobber`, back
-+    /// up the plain paths in the way of those that move.
-     pub fn new(
-         repo: &'a Repository,
-         validated: Vec<ValidatedCandidate>,
- 
-```
-
-**File**: `tests/integration_tests/step_relocate.rs` (modified, +134/-204)
-```diff
-@@ -874,6 +874,28 @@ fn test_relocate_main_worktree(repo: TestRepo) {
-     );
- }
- 
-+/// The template maps branch `repo` to the main worktree's directory, which
-+/// stays put when main relocates, while main's branch `feat` targets the
-+/// directory `repo` stands in. Neither can move: `repo` isn't parked in staging
-+/// and then moved inside the main worktree.
-+#[rstest]
-+fn test_relocate_target_is_main_worktree(mut repo: TestRepo) {
-+    let parent = worktree_parent(&repo);
-+    repo.run_git(&["checkout", "-b", "feat"]);
-+    let linked = repo.add_worktree_at_path("repo", &parent.join("feat"));
-+    repo.write_test_config("worktree-path = \"{{ repo_path }}/../{{ branch }}\"\n");
-+
-+    assert_cmd_snapshot!(make_snapshot_cmd(
-+        &repo,
-+        "step",
-+        &["relocate", "feat", "repo"],
-+        None
-+    ));
-+
-+    assert_branch_at(&repo, repo.root_path(), "feat");
-+    assert_branch_at(&repo, &linked, "repo");
-+}
-+
- /// Regression: a branch literally named `-foo` (creatable via `git
- /// update-ref refs/heads/-foo HEAD`) must round-trip through main worktree
- /// relocation without `git worktree add` parsing the ref as a flag.
-@@ -947,151 +969,11 @@ fn test_relocate_swap(repo: TestRepo) {
-     assert_staging_empty(&repo);
- }
- 
--/// Two independent relocation cycles must not share a temporary worktree path.
--///
--/// These branch names produce the same filename under the current 3-character
--/// hash. The first cycle keeps its worktree in staging until all cycles have
--/// been broken, so the second cycle used to fail when it tried to reuse that
--/// live path.
--#[rstest]
--fn test_relocate_disjoint_swaps_with_colliding_temp_names(repo: TestRepo) {
--    const FIRST: &str = "a/a-a-a/a-a/a/a-a/a";
--    const SECOND: &str = "a-a-a-a/a/a-a/a/a-a";
--    assert_eq!(
--        worktrunk::path::sanitize_for_filename(FIRST),
--        worktrunk::path::sanitize_for_filename(SECOND),
--        "test premise: both branches must sanitize to the same filename"
--    );
--
--    let parent = worktree_parent(&repo);
--    let first_source = parent.join("aaa-first");
--    let first_target = parent.join("bbb-first-partner");
--    let second_source = parent.join("ccc-second");
--    let second_target = parent.join("ddd-second-partner");
--
--    for (branch, path) in [
--        (FIRST, &first_source),
--        ("first-partner", &first_target),
--        (SECOND, &second_source),
--        ("second-partner", &second_target),
--    ] {
--        repo.run_git(&["worktree", "add", "-b", branch, path.to_str().unwrap()]);
--    }
--
--    let worktrunk_config = format!(
--        r#"
--worktree-path = "{{% if branch == '{FIRST}' %}}{}{{% elif branch == 'first-partner' %}}{}{{% elif branch == '{SECOND}' %}}{}{{% elif branch == 'second-partner' %}}{}{{% else %}}../{{{{ repo }}}}.{{{{ branch | sanitize }}}}{{% endif %}}"
--"#,
--        first_target.to_slash_lossy(),
--        first_source.to_slash_lossy(),
--        second_target.to_slash_lossy(),
--        second_source.to_slash_lossy(),
--    );
--    fs::write(repo.test_config_path(), worktrunk_config).unwrap();
--
--    let output = repo
--        .wt_command()
--        .args([
--            "step",
--            "relocate",
--            FIRST,
--            "first-partner",
--            SECOND,
--            "second-partner",
--        ])
--        .output()
--        .unwrap();
--    assert!(
--        output.status.success(),
--        "both swaps should relocate; stderr:\n{}",
--        String::from_utf8_lossy(&output.stderr)
--    );
--
--    for (path, branch) in [
--        (&first_target, FIRST),
--        (&first_source, "first-partner"),
--        (&second_target, SECOND),
--        (&second_source, "second-partner"),
--    ] {
--        assert_branch_at(&repo, path, branch);
--    }
--}
--
--/// A worktree whose target is occupied by a *blocked* worktree must itself be
--/// skipped, not temp-moved.
--///
--/// Regression: `beta` sits at `alpha`'s target, so `alpha` depends on `beta`
--/// vacating — but `beta`'s own target is a plain non-worktree file with no
--/// `--clobber`, so `beta` is blocked and never moves. Previously the no-progress
--/// branch treated `alpha` as a cycle, temp-moved it into the staging dir, and
--/// `finalize` then failed moving it into the still-occupied target — erroring
--/// out and stranding `alpha` in `.git/wt/staging/relocate/`.
--#[rstest]
--fn test_relocate_blocked_occupant_skips_dependent(repo: TestRepo) {
--    let parent = worktree_parent(&repo);
--
--    // beta occupies alpha's expected path (repo.alpha).
--    let path_alpha = parent.join("repo.alpha");
--    repo.run_git(&[
--        "worktree",
--        "add",
--        "-b",
--        "beta",
--        path_alpha.to_str().unwrap(),
--    ]);
--
--    // alpha lives at a non-standard location and wants repo.alpha.
--    let wrong_alpha = parent.join("wrong-alpha");
--    repo.run_git(&[
--        "worktree",
--        "add",
--        "-b",
--        "alpha",
--        wrong_alpha.to_str().unwrap(),
--    ]);
--
--    // Block beta's target (repo
-```
-
-**File**: `tests/snapshots/integration__integration_tests__step_relocate__relocate_refuses_occupied_staging_slot.snap` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+---
-+source: tests/integration_tests/step_relocate.rs
-+assertion_line: 1838
-+info:
-+  program: wt
-+  args:
-+    - step
-+    - relocate
-+    - a
-+    - b
-+  env:
-+    APPDATA: "[TEST_CONFIG_HOME]"
-+    CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-+    CLICOLOR_FORCE: "1"
-+    COLUMNS: "500"
-+    GIT_ALLOW_PROTOCOL: file
-+    GIT_AUTHOR_DATE: "2025-01-01T00:00:00Z"
-+    GIT_AUTHOR_EMAIL: test@example.com
-+    GIT_AUTHOR_NAME: Test User
-+    GIT_COMMITTER_DATE: "2025-01-01T00:00:00Z"
-+    GIT_COMMITTER_EMAIL: test@example.com
-+    GIT_COMMITTER_NAME: Test User
-+    GIT_CONFIG_COUNT: "2"
-+    GIT_CONFIG_GLOBAL: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_KEY_0: user.useConfigOnly
-+    GIT_CONFIG_KEY_1: rerere.enabled
-+    GIT_CONFIG_SYSTEM: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_VALUE_0: "true"
-+    GIT_CONFIG_VALUE_1: "false"
-+    GIT_TERMINAL_PROMPT: "0"
-+    HOME: "[TEST_HOME]"
-+    LANG: C
-+    LC_ALL: C
-+    LLVM_PROFILE_FILE: "[LLVM_PROFILE_FILE]"
-+    OPENCODE_CONFIG_DIR: "[TEST_OPENCODE_CONFIG]"
-+    PATH: "[PATH]"
-+    TERM: alacritty
-+    USERPROFILE: "[TEST_HOME]"
-+    WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-+    WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-+    WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-+    WORKTRUNK_TEST_BASH_INSTALLED: "0"
-+    WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-+    WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
-+    WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-+    WORKTRUNK_TEST_EPOCH: "1735776000"
-+    WORKTRUNK_TEST_FISH_INSTALLED: "0"
-+    WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-+    WORKTRUNK_TEST_OMP_INSTALLED: "0"
-+    WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-+    WORKTRUNK_TEST_PARENT_SHELL: ""
-+    WORKTRUNK_TEST_PI_INSTALLED: "0"
-+    WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-+    WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-+    WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-+    WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-+    WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-+    XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-+---
-+success: false
-+exit_code: 1
-+----- stdout -----
-+
-+----- stderr -----
-+[36m◎[39m [36mMoving [1ma[22m to temporary location...[39m
-+[31m✗[39m [31mCannot move [1ma[22m to _REPO_/.git/wt/staging/relocate/0-a — path already exists; it stays @ _PARENT_/wt/b[39m
-```
-
-**File**: `tests/snapshots/integration__integration_tests__step_relocate__relocate_same_target_skips_later_branch.snap` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+---
-+source: tests/integration_tests/step_relocate.rs
-+assertion_line: 1203
-+info:
-+  program: wt
-+  args:
-+    - step
-+    - relocate
-+    - old
-+    - fix/ui
-+    - fix-ui
-+  env:
-+    APPDATA: "[TEST_CONFIG_HOME]"
-+    CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-+    CLICOLOR_FORCE: "1"
-+    COLUMNS: "500"
-+    GIT_ALLOW_PROTOCOL: file
-+    GIT_AUTHOR_DATE: "2025-01-01T00:00:00Z"
-+    GIT_AUTHOR_EMAIL: test@example.com
-+    GIT_AUTHOR_NAME: Test User
-+    GIT_COMMITTER_DATE: "2025-01-01T00:00:00Z"
-+    GIT_COMMITTER_EMAIL: test@example.com
-+    GIT_COMMITTER_NAME: Test User
-+    GIT_CONFIG_COUNT: "2"
-+    GIT_CONFIG_GLOBAL: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_KEY_0: user.useConfigOnly
-+    GIT_CONFIG_KEY_1: rerere.enabled
-+    GIT_CONFIG_SYSTEM: /nonexistent/wt/gitconfig
-+    GIT_CONFIG_VALUE_0: "true"
-+    GIT_CONFIG_VALUE_1: "false"
-+    GIT_TERMINAL_PROMPT: "0"
-+    HOME: "[TEST_HOME]"
-+    LANG: C
-+    LC_ALL: C
-+    LLVM_PROFILE_FILE: "[LLVM_PROFILE_FILE]"
-+    OPENCODE_CONFIG_DIR: "[TEST_OPENCODE_CONFIG]"
-+    PATH: "[PATH]"
-+    TERM: alacritty
-+    USERPROFILE: "[TEST_HOME]"
-+    WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-+    WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-+    WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-+    WORKTRUNK_TEST_BASH_INSTALLED: "0"
-+    WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-+    WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
-+    WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-+    WORKTRUNK_TEST_EPOCH: "1735776000"
-+    WORKTRUNK_TEST_FISH_INSTALLED: "0"
-+    WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-+    WORKTRUNK_TEST_OMP_INSTALLED: "0"
-+    WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-+    WORKTRUNK_TEST_PARENT_SHELL: ""
-+    WORKTRUNK_TEST_PI_INSTALLED: "0"
-+    WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-+    WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-+    WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-+    WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-+    WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-+    XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-+---
-+success: true
-+exit_code: 0
-+----- stdout -----
-+
-+----- stderr -----
-+[33m▲[39m [33mSkipping [1mfix-ui[22m (same target as [1mfix/ui[22m)[39m
-+[32m✓[39m [32mRelocated [1mold[22m: _REPO_.fix-ui → _REPO_.old[39m
-+[32m✓[39m [32mRelocated [1mfix/ui[22m: _PARENT_/elsewhere-1 → _REPO_.fix-ui[39m
-+
-+[32m✓[39m [32mRelocated 2 worktrees, skipped 1 worktree[39m
-```
-
-**File**: `tests/snapshots/integration__integration_tests__step_relocate__relocate_skips_target_an_earlier_move_filled.snap` (renamed, +9/-6)
-```diff
-@@ -1,12 +1,13 @@
- ---
- source: tests/integration_tests/step_relocate.rs
-+assertion_line: 1816
- info:
-   program: wt
-   args:
-     - step
-     - relocate
--    - alpha
--    - beta
-+    - foo/bar
-+    - feature/foo
-   env:
-     APPDATA: "[TEST_CONFIG_HOME]"
-     CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-@@ -38,22 +39,24 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -63,7 +66,7 @@ exit_code: 0
- ----- stdout -----
- 
- ----- stderr -----
--[32m✓[39m [32mRelocated [1malpha[22m: _PARENT_/wrong-location-1 → _REPO_/repo.shared[39m
--[33m▲[39m [33mSkipping [1mbeta[22m (path already exists @ _REPO_/repo.shared)[39m
-+[32m✓[39m [32mRelocated [1mfeature/foo[22m: _PARENT_/ff → _PARENT_/wt/foo[39m
-+[33m▲[39m [33mSkipping [1mfoo/bar[22m (path already exists @ _PARENT_/wt/foo/bar)[39m
- 
- [32m✓[39m [32mRelocated 1 worktree, skipped 1 worktree[39m
-```
-
-**File**: `tests/snapshots/integration__integration_tests__step_relocate__relocate_target_is_main_worktree.snap` (renamed, +9/-7)
-```diff
-@@ -1,12 +1,13 @@
- ---
- source: tests/integration_tests/step_relocate.rs
-+assertion_line: 888
- info:
-   program: wt
-   args:
-     - step
-     - relocate
--    - alpha
--    - beta
-+    - feat
-+    - repo
-   env:
-     APPDATA: "[TEST_CONFIG_HOME]"
-     CLAUDE_CONFIG_DIR: "[TEST_CLAUDE_CONFIG]"
-@@ -38,22 +39,24 @@ info:
-     WORKTRUNK_APPROVALS_PATH: "[TEST_APPROVALS]"
-     WORKTRUNK_CONFIG_PATH: "[TEST_CONFIG]"
-     WORKTRUNK_SYSTEM_CONFIG_PATH: "[TEST_SYSTEM_CONFIG]"
-+    WORKTRUNK_TEST_AGY_INSTALLED: "0"
-     WORKTRUNK_TEST_BASH_INSTALLED: "0"
-     WORKTRUNK_TEST_CLAUDE_INSTALLED: "0"
-     WORKTRUNK_TEST_CODEX_INSTALLED: "0"
-+    WORKTRUNK_TEST_COPILOT_INSTALLED: "0"
-     WORKTRUNK_TEST_DELAYED_STREAM_MS: "-1"
-     WORKTRUNK_TEST_EPOCH: "1735776000"
-     WORKTRUNK_TEST_FISH_INSTALLED: "0"
--    WORKTRUNK_TEST_GEMINI_INSTALLED: "0"
-     WORKTRUNK_TEST_MOCK_CONFIG_DIR: "[TEST_MOCK_CONFIG]"
--    WORKTRUNK_TEST_NUSHELL_ENV: "0"
-+    WORKTRUNK_TEST_NU_INSTALLED: "0"
-     WORKTRUNK_TEST_OMP_INSTALLED: "0"
-     WORKTRUNK_TEST_OPENCODE_INSTALLED: "0"
-     WORKTRUNK_TEST_PARENT_SHELL: ""
-     WORKTRUNK_TEST_PI_INSTALLED: "0"
-     WORKTRUNK_TEST_POWERSHELL_ENV: "0"
-     WORKTRUNK_TEST_POWERSHELL_INSTALLED: "0"
-     WORKTRUNK_TEST_PROBE_TIMEOUT_MS: "60000"
-+    WORKTRUNK_TEST_PWSH_INSTALLED: "0"
-     WORKTRUNK_TEST_SKIP_URL_HEALTH_CHECK: "1"
-     WORKTRUNK_TEST_ZSH_INSTALLED: "0"
-     XDG_CONFIG_HOME: "[TEST_CONFIG_HOME]"
-@@ -63,8 +66,7 @@ exit_code: 0
- ----- stdout -----
- 
- ----- stderr -----
--[33m▲[39m [33mSkipping [1mbeta[22m (path already exists @ _REPO_.beta)[39m
--[2m↳[22m [2mTo back up blocking paths before relocating, use [4m--clobber[24m[22m
--[33m▲[39m [33mSkipping [1malpha[22m (blocked by [1mbeta[22m, which can't be relocated)[39m
-+[33m▲[39m [33mSkipping [1mrepo[22m (target is main worktree)[39m
-+[33m▲[39m [33mSkipping [1mfeat[22m (blocked by [1mrepo[22m, which can't be relocated)[39m
- 
- [2m○[22m Relocated 0 worktrees, skipped 2 worktrees
-```
-
-**File**: `tests/snapshots/integration__integration_tests__step_relocate__relocate_waits_for_worktree_holding_target.snap` (renamed, +3/-2)
-```diff
-@@ -1,5 +1,6 @@
- ---
- source: tests/integration_tests/step_relocate.rs
-+assertion_line: 1893
- info:
-   program: wt
-   args:
-@@ -65,7 +66,7 @@ exit_code: 0
- ----- stdout -----
- 
- ----- stderr -----
-+[32m✓[39m [32mRelocated [1mb[22m: _PARENT_/wt/a → _PARENT_/wt/b[39m
- [32m✓[39m [32mRelocated [1ma/y[22m: _PARENT_/elsewhere → _PARENT_/wt/a/y[39m
--[33m▲[39m [33mSkipping [1mb[22m (contains worktree for [1ma/y[22m)[39m
- 
--[32m✓[39m [32mRelocated 1 worktree, skipped 1 worktree[39m
-+[32m✓[39m [32mRelocated 2 worktrees[39m
+   ],
+   "tags": [
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5171** (2026-12-16): test: run the hung-capture test in an existing directory so it passes under nix (@worktrunk-bot)
-- **PR #5170** (2026-12-16): chore: bump clechasseur/rs-cargo from 5.1.2 to 5.1.3 (@dependabot[bot])
-- **PR #5169** (2026-12-16): chore: bump taiki-e/install-action from 2.91.0 to 2.91.1 (@dependabot[bot])
-- **PR #5168** (closed): feat: add wt remove --interactive to choose a worktree in the picker (@soniah)
-- **PR #5167** (2026-12-15): test: stop configure_shell tests writing wt.nu into the real XDG_DATA_HOME (@worktrunk-bot)
-- **PR #5166** (2026-12-15): test: share one PATH-prepend helper and build wt commands from the test repo (@worktrunk-bot)
+- **PR #5183** (2026-12-17): docs: fix stale references in repo skills, clawpatch specs and cloud.sh (@worktrunk-bot)
+- **PR #5182** (2026-12-17): test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers (@worktrunk-bot)
+- **PR #5181** (2026-12-17): chore: update tend workflows (0.3.33 → 0.3.34) (@worktrunk-bot)
+- **PR #5179** (2026-12-16): test: make 18 checks that couldn't fail able to fail (@worktrunk-bot)
+- **PR #5178** (2026-12-16): test: use shared helpers for signal jobs, removal waits, detaches and shell init; fix stale comments (@worktrunk-bot)
+- **PR #5177** (2026-12-16): test: run shell-wrapper, PowerShell and hook test children in the test environment (@worktrunk-bot)
 
 ---
 
@@ -3292,36 +2877,93 @@ staging when all wa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: fix integration tests that could not fail
+## X. test: fix the PowerShell completion check and reuse shared PTY env and SignalJob
 
 **RULE**:
-When implementing operations in `tests/integration_tests/merge.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration_tests/for_each.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3721284`: test: fix integration tests that could not fail. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ea9e6d0`: test: fix the PowerShell completion check and reuse shared PTY env and SignalJob helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/merge.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/for_each.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    assert!(
-        output.status.success() && stdout.contains("<diff>"),
-        "--dry-run should print the prompt; got status {:?}, stderr:\n{}",
-        output.status,
-        String::from_utf8_lossy(&output.stderr)
-    );
+    use nix::sys::signal::{Signal, kill};
+    use std::process::Stdio;
+    let mut command = repo.wt_command();
+    command
+        .args([
+            "-vv",
+            "step",
+            "for-each",
+            "--format=json",
+            "--",
+            "python3",
+            "-c",
+        ])
+        .arg(worker)
+        .arg(&ready)
+        .arg(exit_code.to_string())
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped());
+    let mut job =
+        crate::common::SignalJob::spawn_command(&repo, command, markers.path().join("release"));
+        assert!(job.running(), "wt exited before its command became ready");
+    let controller = job.pid().as_raw();
+        job.group(),
+    let output = job.output();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    use nix::sys::signal::{Signal, kill, killpg};
+    use std::os::unix::process::CommandExt;
+    use std::process::{Child, Command, Stdio};
+
+    struct OwnedJob {
+        keeper: Child,
+        child: Option<Child>,
+    }
+    impl Drop for OwnedJob {
+        fn drop(&mut self) {
+            // The keeper is never reaped before this signal: its PID reserves
+            // the group even if wt has already exited and been collected.
+            let _ = killpg(Pid::from_raw(self.keeper.id() as i32), Signal::SIGKILL);
+            if let Some(child) = &mut self.child {
+                let _ = child.wait();
+            }
+            let _ = self.keeper.wait();
+        }
+    }
+    let mut job = OwnedJob {
+        keeper: Command::new("sleep")
+            .arg("300")
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .process_group(0)
+            .spawn()
+            .unwrap(),
+        child: None,
+    };
+    job.child = Some(
+        repo.wt_command()
+            .args([
+                "-vv",
+                "step",
+                "for-each",
+                "--format=json",
+                "--",
+                "python3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3721284` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ea9e6d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
