@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T00:13:06.533Z",
+  "last_updated": "2026-12-18T00:25:07.448Z",
   "total_records": 4341,
   "domains": {
     "A": {
@@ -27448,8 +27448,8 @@
       "title": "Content & Information Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-content-information-intelligence-karmada-io-karmada-core-inva.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "72f06f2c3f0b002827796fe70dbcb0c3720af97afdbc6c929cdd4651ec747dd8",
-      "created_at": "2026-12-14T15:34:24.016Z"
+      "content_hash": "37f4fd78f4b2cd7543534929bcb2e4858b81992117c41d233a3807c5f5510e79",
+      "created_at": "2026-12-18T00:24:59.409Z"
     },
     "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -27457,8 +27457,8 @@
       "title": "Content & Information Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-karmada-io-karmada-learnings-content-information-intelligence-karmada-io-karmada.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "381bc504d26800a55bfd054f83da784bac20c6922aeef13a96dc5b15a1888d5b",
-      "created_at": "2026-12-09T01:40:24.245Z"
+      "content_hash": "dd7510594209f37f9a2aad504f24fa65c4176e74109b4ab1bd85c2df45145c37",
+      "created_at": "2026-12-18T00:25:05.409Z"
     },
     "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-digitalbazaar-pyld-core-invariants",
@@ -48315,8 +48315,8 @@
       "title": "Research & Knowledge Intelligence: kandinskylab/Kandinsky-ImageSR-2.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-research-knowledge-intelligence-kandinskyl.md",
       "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
-      "content_hash": "0fcb21ed80efd2f4dd048701435bb52def10a814bf972770a170122757272eb2",
-      "created_at": "2026-12-09T18:19:26.751Z"
+      "content_hash": "6b341caef49e16ff55d8da3a49c4506e77a588fac7ebebe2045d10feda1456b2",
+      "created_at": "2026-12-18T00:24:47.583Z"
     },
     "DOM-D-95F35A51": {
       "record_id": "DOM-D-95F35A51",
@@ -48366,8 +48366,8 @@
       "title": "Research & Knowledge Intelligence: hf-kandinskylab-kandinsky-imagesr-2.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-kandinskylab-kandinsky-imagesr-2-0-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-kandinskylab-kandinsky-imagesr-2.0-learnings",
-      "content_hash": "ff63633bdb0398c96a3a27ff548865558bb04016cdc03432cef85a3714f444af",
-      "created_at": "2026-12-09T18:19:38.224Z"
+      "content_hash": "c3bfd8ae590842f13f0a9620dcdc7dd76b12efa650d62f2dd528ae385e6df222",
+      "created_at": "2026-12-18T00:25:03.400Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-core-invariants",
@@ -76125,8 +76125,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "0c4b27349e6b61e3b4611297a1822127714834ff2b0e714861e641341ad95b62",
-      "created_at": "2026-12-17T23:44:31.014Z"
+      "content_hash": "ede7cf8e986c818e22ab6b4cc2ff971afdc5fe4bc1504975e966bf512af9f502",
+      "created_at": "2026-12-18T00:25:07.448Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

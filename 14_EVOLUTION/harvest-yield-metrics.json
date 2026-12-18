@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T00:12:56.008Z",
-  "total_cycles_completed": 18708,
-  "total_learnings_persisted": 18708,
-  "total_rules_promoted": 15906,
+  "last_updated": "2026-12-18T00:24:58.744Z",
+  "total_cycles_completed": 18710,
+  "total_learnings_persisted": 18710,
+  "total_rules_promoted": 15907,
   "history": [
-    {
-      "timestamp": "2026-12-17T07:34:18.608Z",
-      "repository": "adventists-ai/Sophon-Realtime-v1",
-      "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T07:34:34.538Z",
-      "repository": "matrixorigin/matrixone",
-      "learningId": "learn-github-matrixorigin-matrixone",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T07:34:36.575Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-18T00:12:56.008Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:24:47.226Z",
+      "repository": "kandinskylab/Kandinsky-ImageSR-2.0",
+      "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T00:24:58.744Z",
+      "repository": "karmada-io/karmada",
+      "learningId": "learn-github-karmada-io-karmada",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

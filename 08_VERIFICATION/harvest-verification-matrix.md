@@ -19890,3 +19890,5 @@
 | `CYCLE-20261218-I1F8` | `2026-12-18T00:12:38.708Z` | `llamaindex/OCRia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-llamaindex-ocria-1-learnings.md` | Yes (`976f91ad...`) |
 | `CYCLE-20261218-I89I` | `2026-12-18T00:12:47.574Z` | `easegress-io/easegress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14698` | Yes (`f75d6f85...`) |
 | `CYCLE-20261218-IERA` | `2026-12-18T00:12:55.990Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14699` | Yes (`54e085f0...`) |
+| `CYCLE-20261218-XNJG` | `2026-12-18T00:24:47.212Z` | `kandinskylab/Kandinsky-ImageSR-2.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-kandinskylab-kandinsky-imagesr-2.0-learnings.md` | Yes (`c88c42ad...`) |
+| `CYCLE-20261218-XWFG` | `2026-12-18T00:24:58.732Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14700` | Yes (`7092538b...`) |

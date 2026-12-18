@@ -19923,3 +19923,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-llamaindex-ocria-1` | `https://huggingface.co/llamaindex/OCRia-1` | `hf-llamain` | Multi-dimensional audit evidence | 2026-12-18T00:12:38.716Z |
 | `learn-github-easegress-io-easegress` | `https://github.com/easegress-io/easegress` | `1616633b` | Multi-dimensional audit evidence | 2026-12-18T00:12:47.581Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `5dcc6993` | Multi-dimensional audit evidence | 2026-12-18T00:12:55.998Z |
+| `learn-huggingface-kandinskylab-kandinsky-imagesr-2-0` | `https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0` | `hf-kandins` | Multi-dimensional audit evidence | 2026-12-18T00:24:47.219Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `a2c9d112` | Multi-dimensional audit evidence | 2026-12-18T00:24:58.737Z |

@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "dfb714d0",
+    "sourceVersion": "a2c9d112",
     "license": "Apache-2.0",
-    "contentHash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
-    "lastHarvestedAt": "2026-12-14T15:34:23.358Z",
+    "contentHash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
+    "lastHarvestedAt": "2026-12-18T00:24:58.737Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -13575,8 +13575,8 @@
     "sourceUrl": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
     "sourceVersion": "hf-kandinskylab-kandinsky-imagesr-2.0",
     "license": "Open-Source",
-    "contentHash": "d474b0c00d30c46bc6086a726b52780c71d207f7358afadb4bb07d6da1aa62af",
-    "lastHarvestedAt": "2026-12-09T18:19:26.336Z",
+    "contentHash": "c88c42ad352fcc35396cb464c94bde485e7d44cfc4d7f26b3846be566d8e469f",
+    "lastHarvestedAt": "2026-12-18T00:24:47.219Z",
     "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0"
   },
   "arxhr007-aliens_eye": {

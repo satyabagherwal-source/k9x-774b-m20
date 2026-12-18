@@ -21,8 +21,8 @@
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-17T23:30:23.987Z",
-    "lastVerified": "2026-12-17T23:30:23.987Z",
+    "lastChecked": "2026-12-18T00:24:58.360Z",
+    "lastVerified": "2026-12-18T00:24:58.360Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T00:13:00.223Z",
-    "lastVerified": "2026-12-18T00:13:00.223Z",
+    "lastChecked": "2026-12-18T00:25:02.772Z",
+    "lastVerified": "2026-12-18T00:25:02.772Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -105,12 +105,12 @@
     "lastVerified": "2026-12-17T16:44:48.094Z"
   },
   "gravitl-netmaker": {
-    "name": "gravitl/netmaker",
+    "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T17:40:43.077Z",
-    "lastVerified": "2026-12-17T17:40:43.077Z",
+    "lastChecked": "2026-12-18T00:24:53.351Z",
+    "lastVerified": "2026-12-18T00:24:53.351Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gravitl-netmaker",
@@ -119,7 +119,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4d63d9a6"
   },
   "mintplex-labs-anything-llm": {
     "name": "Mintplex-Labs/anything-llm",
@@ -939,9 +940,9 @@
   "burntsushi-ripgrep": {
     "name": "ripgrep",
     "officialUrl": "https://github.com/BurntSushi/ripgrep",
-    "lastChecked": "2026-12-16T07:58:13.742Z",
+    "lastChecked": "2026-12-18T00:24:43.327Z",
     "revisionIdentifier": "3e85c6c1",
-    "lastVerified": "2026-12-16T07:58:13.742Z"
+    "lastVerified": "2026-12-18T00:24:43.327Z"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
     "name": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -2756,22 +2757,21 @@
     "lastVerified": "2026-12-16T20:15:32.778Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada",
+    "name": "karmada-io/karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-16T21:34:35.114Z",
-    "lastVerified": "2026-12-16T21:34:35.114Z",
+    "lastChecked": "2026-12-18T00:24:57.028Z",
+    "lastVerified": "2026-12-18T00:24:57.028Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "58a93ac2fc9998b6b40e913da6a6d23c7a0c745b9965d98fade12326c30c0ca2",
+    "contentHash": "7092538b45e9e618f48b1bf4dec553367de6ec622c5f480d874aa61540c9446a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "dfb714d0"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -7368,12 +7368,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "tickernelz-opencode-mem": {
-    "name": "tickernelz/opencode-mem",
+    "name": "opencode-mem",
     "officialUrl": "https://github.com/tickernelz/opencode-mem",
     "sourceType": "github",
     "technology": "TypeScript",
-    "lastChecked": "2026-12-16T19:09:40.213Z",
-    "lastVerified": "2026-12-16T19:09:40.213Z",
+    "lastChecked": "2026-12-18T00:24:55.800Z",
+    "lastVerified": "2026-12-18T00:24:55.800Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tickernelz-opencode-mem",
@@ -7382,7 +7382,8 @@
     "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f97c5f3a"
   },
   "str4d-rage": {
     "name": "rage",
@@ -9167,9 +9168,9 @@
   "siteline-swiftui-introspect": {
     "name": "swiftui-introspect",
     "officialUrl": "https://github.com/siteline/swiftui-introspect",
-    "lastChecked": "2026-12-14T17:27:44.668Z",
+    "lastChecked": "2026-12-18T00:24:48.519Z",
     "revisionIdentifier": "44764c65",
-    "lastVerified": "2026-12-14T17:27:44.668Z"
+    "lastVerified": "2026-12-18T00:24:48.519Z"
   },
   "mesamirh-moviebox-tui": {
     "name": "MovieBox-Tui",
@@ -15458,6 +15459,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-llamaindex-ocria-1",
     "contentHash": "976f91ad6cf6c1c3c531b6a2c7a9d0b6793f913c86806505163d8cdec07a3a2d",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-kandinskylab-kandinsky-imagesr-2.0": {
+    "name": "kandinskylab/Kandinsky-ImageSR-2.0",
+    "officialUrl": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T00:24:46.239Z",
+    "lastVerified": "2026-12-18T00:24:46.239Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-kandinskylab-kandinsky-imagesr-2-0",
+    "contentHash": "c88c42ad352fcc35396cb464c94bde485e7d44cfc4d7f26b3846be566d8e469f",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
