@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "61cf8955",
+    "sourceVersion": "a73dc7e7",
     "license": "Apache-2.0",
-    "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
-    "lastHarvestedAt": "2026-12-17T05:26:45.067Z",
+    "contentHash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
+    "lastHarvestedAt": "2026-12-18T08:51:58.780Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {
@@ -8373,10 +8373,10 @@
     "repository": "touchlab/SKIE",
     "platform": "github",
     "sourceUrl": "https://github.com/touchlab/SKIE",
-    "sourceVersion": "25bb2b91",
+    "sourceVersion": "573bcae6",
     "license": "Apache-2.0",
-    "contentHash": "a256d453f2ca6bffa2215fff9e80d2021ac60e6085755afd287cf9d6030300e1",
-    "lastHarvestedAt": "2026-10-25T21:15:16.524Z",
+    "contentHash": "7e8ee49ffc89b804bf31db4011cd85f512bc8a6daf7e1850ae1db480313988fa",
+    "lastHarvestedAt": "2026-12-18T08:46:54.612Z",
     "learningId": "learn-github-touchlab-skie"
   },
   "touchlab-xcode-kotlin": {
@@ -14155,8 +14155,8 @@
     "sourceUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
     "sourceVersion": "hf-openuncensored-qwen4-35b-a3b-uncensored",
     "license": "Open-Source",
-    "contentHash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
-    "lastHarvestedAt": "2026-12-09T10:12:26.320Z",
+    "contentHash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
+    "lastHarvestedAt": "2026-12-18T08:46:51.239Z",
     "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored"
   },
   "hf-atomicchat-qwen4-35b-a3b-uncensored-gguf": {

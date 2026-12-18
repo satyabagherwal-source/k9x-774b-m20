@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:31:47.266Z",
-  "total_cycles_completed": 18808,
-  "total_learnings_persisted": 18808,
-  "total_rules_promoted": 15976,
+  "last_updated": "2026-12-18T08:51:58.787Z",
+  "total_cycles_completed": 18811,
+  "total_learnings_persisted": 18811,
+  "total_rules_promoted": 15978,
   "history": [
-    {
-      "timestamp": "2026-12-17T17:40:45.355Z",
-      "repository": "gravitl/netmaker",
-      "learningId": "learn-github-gravitl-netmaker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T17:54:32.172Z",
-      "repository": "apple/DepthPro2",
-      "learningId": "learn-huggingface-apple-depthpro2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T17:54:37.653Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T17:54:41.696Z",
       "repository": "CrossPaste/crosspaste-desktop",
@@ -1403,6 +1382,27 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T08:46:51.246Z",
+      "repository": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+      "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T08:46:54.620Z",
+      "repository": "touchlab/SKIE",
+      "learningId": "learn-github-touchlab-skie",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T08:51:58.787Z",
+      "repository": "pulumi/pulumi",
+      "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T08:31:47.270Z",
+  "last_updated": "2026-12-18T08:51:58.791Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
-      "verified_at": "2026-12-17T05:26:45.079Z",
+      "content_hash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
+      "verified_at": "2026-12-18T08:51:58.790Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T05:26:45.079Z"
+      "last_updated": "2026-12-18T08:51:58.790Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -12606,14 +12606,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-touchlab-skie",
-      "content_hash": "a256d453f2ca6bffa2215fff9e80d2021ac60e6085755afd287cf9d6030300e1",
-      "verified_at": "2026-10-25T21:15:16.533Z",
+      "content_hash": "7e8ee49ffc89b804bf31db4011cd85f512bc8a6daf7e1850ae1db480313988fa",
+      "verified_at": "2026-12-18T08:46:54.624Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-25T21:15:16.533Z"
+      "last_updated": "2026-12-18T08:46:54.624Z"
     },
     "touchlab/xcode-kotlin": {
       "repository": "touchlab/xcode-kotlin",
@@ -21396,14 +21396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
-      "content_hash": "d29f0e0526a56dfe49b6cbe18c836cf407e84736cd8c4406e8aa4f5b059b9093",
-      "verified_at": "2026-12-09T10:12:26.332Z",
+      "content_hash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
+      "verified_at": "2026-12-18T08:46:51.258Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T10:12:26.332Z"
+      "last_updated": "2026-12-18T08:46:51.258Z"
     },
     "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",

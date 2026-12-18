@@ -19997,3 +19997,6 @@
 | `CYCLE-20261218-BK83` | `2026-12-18T08:31:29.571Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14759, Rule 14760, Rule 14761` | Yes (`6e263f7f...`) |
 | `CYCLE-20261218-BXV8` | `2026-12-18T08:31:47.252Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14762, Rule 14763, Rule 14764` | Yes (`bd3f5767...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T08:32:31.430Z` | `aquasecurity-trivy` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AE980527` [Domain K] | Yes (`eba954b3...`) |
+| `CYCLE-20261218-VBDU` | `2026-12-18T08:46:51.234Z` | `OpenUncensored/Qwen4-35B-A3B-Uncensored` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openuncensored-qwen4-35b-a3b-uncensored-learnings.md` | Yes (`6cd91f25...`) |
+| `CYCLE-20261218-VDZI` | `2026-12-18T08:46:54.606Z` | `touchlab/SKIE` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14765` | Yes (`7e8ee49f...`) |
+| `CYCLE-20261218-1WOM` | `2026-12-18T08:51:58.774Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14766` | Yes (`b7c25bce...`) |

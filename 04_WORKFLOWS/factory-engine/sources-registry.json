@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T08:31:52.301Z",
-    "lastVerified": "2026-12-18T08:31:52.301Z",
+    "lastChecked": "2026-12-18T08:52:02.987Z",
+    "lastVerified": "2026-12-18T08:52:02.987Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -323,8 +323,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T07:34:22.092Z",
-    "lastVerified": "2026-12-18T07:34:22.092Z",
+    "lastChecked": "2026-12-18T08:46:58.124Z",
+    "lastVerified": "2026-12-18T08:46:58.124Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1338,9 +1338,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-18T02:20:48.982Z",
+    "lastChecked": "2026-12-18T08:46:53.223Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-18T02:20:48.982Z"
+    "lastVerified": "2026-12-18T08:46:53.223Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2121,9 +2121,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-12-17T03:05:31.689Z",
+    "lastChecked": "2026-12-18T08:46:55.722Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-12-17T03:05:31.689Z"
+    "lastVerified": "2026-12-18T08:46:55.722Z"
   },
   "flox-flox": {
     "name": "flox/flox",
@@ -3370,9 +3370,9 @@
   "nasiko-labs-nasiko": {
     "name": "nasiko",
     "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
-    "lastChecked": "2026-12-16T19:20:43.508Z",
+    "lastChecked": "2026-12-18T08:46:42.966Z",
     "revisionIdentifier": "380e7a82",
-    "lastVerified": "2026-12-16T19:20:43.508Z"
+    "lastVerified": "2026-12-18T08:46:42.966Z"
   },
   "hf-cloudflare-clef": {
     "name": "Cloudflare/clef",
@@ -4895,14 +4895,14 @@
     "officialUrl": "https://github.com/pulumi/pulumi",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T05:26:42.953Z",
-    "lastVerified": "2026-12-17T05:26:42.953Z",
+    "lastChecked": "2026-12-18T08:46:55.681Z",
+    "lastVerified": "2026-12-18T08:46:55.681Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-pulumi-pulumi",
-    "contentHash": "50f8a0be1ee1fd9ce955fd7f95731927a1225a7d6de857b86e67dc85a1386ad9",
+    "contentHash": "b7c25bce5717fa2a0ddce8f7f5560f5614641310e2c0effbd61dd2dc74c3e679",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9808,11 +9808,21 @@
     "lastVerified": "2026-12-15T01:23:57.938Z"
   },
   "touchlab-skie": {
-    "name": "SKIE",
+    "name": "touchlab/SKIE",
     "officialUrl": "https://github.com/touchlab/SKIE",
-    "lastChecked": "2026-12-15T01:24:00.425Z",
-    "revisionIdentifier": "25bb2b91",
-    "lastVerified": "2026-12-15T01:24:00.425Z"
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-18T08:46:51.500Z",
+    "lastVerified": "2026-12-18T08:46:51.500Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-touchlab-skie",
+    "contentHash": "7e8ee49ffc89b804bf31db4011cd85f512bc8a6daf7e1850ae1db480313988fa",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "melbahja-seo": {
     "name": "seo",
@@ -16136,6 +16146,23 @@
     "learningId": "learn-huggingface-orcarouter-qwen4-35b-a3b-abliterated-gguf",
     "contentHash": "58776e407e9ac78d7dc6a977b2f4b09e1bc57d4c28c8b5369178409ed84d0048",
     "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openuncensored-qwen4-35b-a3b-uncensored": {
+    "name": "OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "officialUrl": "https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T08:46:45.625Z",
+    "lastVerified": "2026-12-18T08:46:45.625Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored",
+    "contentHash": "6cd91f254dbfbb8371ea558a6bf579dcbf5c667dff3df4b6c01857206db8876f",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

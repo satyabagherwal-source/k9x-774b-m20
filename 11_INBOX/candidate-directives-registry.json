@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T08:32:37.048Z",
+  "last_updated": "2026-12-18T08:52:10.848Z",
   "directives": [
     {
       "id": "CD-001",
@@ -163625,6 +163625,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-21LR",
+      "directive_title": "Add support for Kotlin 2.5.0",
+      "source_repo": "touchlab-skie-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-21LR-add-support-for-kotlin-2-5-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-25ZY",
+      "directive_title": "Update dependency semver to v7.8.6 [SECURITY]",
+      "source_repo": "pulumi-pulumi-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-25ZY-update-dependency-semver-to-v7-8-6-security.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-E724DF",
+      "directive_title": "Add support for Kotlin 2.5.0",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "touchlab-skie",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E724DF-add-support-for-kotlin-2-5-0.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-5845A0",
+      "directive_title": "Update dependency semver to v7.8.6 [SECURITY]",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pulumi-pulumi",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5845A0-update-dependency-semver-to-v7-8-6-secur.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

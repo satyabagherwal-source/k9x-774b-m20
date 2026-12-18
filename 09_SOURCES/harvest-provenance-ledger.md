@@ -20030,3 +20030,6 @@ Every entry in this ledger must capture:
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `92e68bc8` | Multi-dimensional audit evidence | 2026-12-18T08:31:29.577Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `65a99e54` | Multi-dimensional audit evidence | 2026-12-18T08:31:47.258Z |
 | `learn-dom-k-ae980527` | `project://aquasecurity-trivy` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | 2026-12-18T08:32:31.430Z |
+| `learn-huggingface-openuncensored-qwen4-35b-a3b-uncensored` | `https://huggingface.co/OpenUncensored/Qwen4-35B-A3B-Uncensored` | `hf-openunc` | Multi-dimensional audit evidence | 2026-12-18T08:46:51.239Z |
+| `learn-github-touchlab-skie` | `https://github.com/touchlab/SKIE` | `573bcae6` | Multi-dimensional audit evidence | 2026-12-18T08:46:54.612Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `a73dc7e7` | Multi-dimensional audit evidence | 2026-12-18T08:51:58.780Z |
