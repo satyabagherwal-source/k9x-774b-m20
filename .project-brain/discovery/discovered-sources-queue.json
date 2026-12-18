@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-18T09:46:24.574Z",
+  "updated_at": "2026-12-18T10:02:43.625Z",
   "stats": {
-    "total_discovered": 20017,
-    "approved_pending_harvest": 19044,
+    "total_discovered": 20021,
+    "approved_pending_harvest": 19048,
     "harvested_count": 0,
     "rejected_count": 973,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 19006,
+      "COMMUNITY_AND_EXPERT": 19010,
       "OFFICIAL_DOCUMENTATION": 584,
       "STANDARDS_AND_SPECIFICATIONS": 240,
       "ENGINEERING_BLOGS": 11,
@@ -433593,6 +433593,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/thebaselab-codeapp-learnings.md",
         "fileName": "thebaselab-codeapp-learnings.md"
+      }
+    },
+    "SRC-5F09460A8662": {
+      "id": "SRC-5F09460A8662",
+      "url": "https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800179409&installation_model_id=427204&pr_number=2888&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2888&variant=prove_it_works&signature=1cdd2",
+      "title": "https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800179409&installation_model_id=427204&pr_number=2888&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2888&variant=prove_it_works&signature=1cdd2",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:02:41.068Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-F09B8109D4D7": {
+      "id": "SRC-F09B8109D4D7",
+      "url": "https://encore.dev/docs/platform/cloud-mcp",
+      "title": "https://encore.dev/docs/platform/cloud-mcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:02:41.242Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-091231770E1D": {
+      "id": "SRC-091231770E1D",
+      "url": "https://encore.dev/docs/ai-integration",
+      "title": "https://encore.dev/docs/ai-integration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:02:41.414Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/encoredev-encore-learnings.md",
+        "fileName": "encoredev-encore-learnings.md"
+      }
+    },
+    "SRC-2E41454B9FE3": {
+      "id": "SRC-2E41454B9FE3",
+      "url": "https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy",
+      "title": "https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-18T10:02:43.624Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
+        "fileName": "nucleoidai-nucleoid-learnings.md"
       }
     }
   }

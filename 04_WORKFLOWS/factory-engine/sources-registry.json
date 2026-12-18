@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T09:44:43.703Z",
-    "lastVerified": "2026-12-18T09:44:43.703Z",
+    "lastChecked": "2026-12-18T10:02:39.813Z",
+    "lastVerified": "2026-12-18T10:02:39.813Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T08:46:58.124Z",
-    "lastVerified": "2026-12-18T08:46:58.124Z",
+    "lastChecked": "2026-12-18T10:02:34.227Z",
+    "lastVerified": "2026-12-18T10:02:34.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
+    "contentHash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "4364e667"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1671,9 +1670,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-18T03:22:36.693Z",
+    "lastChecked": "2026-12-18T10:02:25.547Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-18T03:22:36.693Z"
+    "lastVerified": "2026-12-18T10:02:25.547Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2441,9 +2440,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-12-17T03:56:50.747Z",
+    "lastChecked": "2026-12-18T10:02:27.868Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-12-17T03:56:50.747Z"
+    "lastVerified": "2026-12-18T10:02:27.868Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -5137,14 +5136,14 @@
     "officialUrl": "https://github.com/encoredev/encore",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T06:19:28.635Z",
-    "lastVerified": "2026-12-17T06:19:28.635Z",
+    "lastChecked": "2026-12-18T10:02:26.930Z",
+    "lastVerified": "2026-12-18T10:02:26.930Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-encoredev-encore",
-    "contentHash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
+    "contentHash": "54cd1efe828ce46f8abb1804d6900572e1fa71dc362475ccffe3366cf5d26faa",
     "promotedRulesCount": 1,
-    "recentFixesCount": 5,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9887,9 +9886,9 @@
   "oliviertassinari-react-swipeable-views": {
     "name": "react-swipeable-views",
     "officialUrl": "https://github.com/oliviertassinari/react-swipeable-views",
-    "lastChecked": "2026-12-15T02:08:16.956Z",
+    "lastChecked": "2026-12-18T10:02:20.372Z",
     "revisionIdentifier": "c637ad7d",
-    "lastVerified": "2026-12-15T02:08:16.956Z"
+    "lastVerified": "2026-12-18T10:02:20.372Z"
   },
   "matthews-wong-structured-data-validator": {
     "name": "structured-data-validator",
@@ -10063,12 +10062,12 @@
     "lastVerified": "2026-12-15T04:29:17.469Z"
   },
   "beautifulrem-tdl-next": {
-    "name": "beautifulrem/tdl-next",
+    "name": "tdl-next",
     "officialUrl": "https://github.com/beautifulrem/tdl-next",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-16T20:31:38.598Z",
-    "lastVerified": "2026-12-16T20:31:38.598Z",
+    "lastChecked": "2026-12-18T10:02:15.372Z",
+    "lastVerified": "2026-12-18T10:02:15.372Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-beautifulrem-tdl-next",
@@ -10077,7 +10076,8 @@
     "recentFixesCount": 18,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fdd37d1f"
   },
   "tmolavi-siteprobe": {
     "name": "siteprobe",
@@ -16225,6 +16225,23 @@
     "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
     "contentHash": "bf7fe893370183495612faf9a4abd87403f8e37e663022938fdbfab72ca200bd",
     "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-black-forest-labs-flung-8b": {
+    "name": "black-forest-labs/flung-8b",
+    "officialUrl": "https://huggingface.co/black-forest-labs/flung-8b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T10:02:18.011Z",
+    "lastVerified": "2026-12-18T10:02:18.011Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+    "contentHash": "41b2cae4dbf986fdc607866014487ed3eff2c89beacf08383f5dc223b8cf87a7",
+    "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

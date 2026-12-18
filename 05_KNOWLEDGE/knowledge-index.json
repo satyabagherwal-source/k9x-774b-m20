@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T09:46:28.833Z",
+  "last_updated": "2026-12-18T10:02:44.686Z",
   "total_verified_learnings": 9354,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37757,
+  "total_items": 37762,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112370,10 +112370,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "877d5d33",
-      "content_hash": "59c3ee45631c6a52b29db57dac590d0a12ac20cbc86b73d89014d0fce0e8edbb",
+      "source_version": "d5b54503",
+      "content_hash": "065a5e2ea4fced466e6edb6be892461e0d9a8bbf55eefaae2005afe8f1fbcf0b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:19:31.344Z"
+      "persisted_at": "2026-12-18T10:02:29.372Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112394,10 +112394,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "526e6275",
-      "content_hash": "ee98cb547d559a27c19d6ef7fb79e027e15ea13bed311649b4210b59c18dd0d5",
+      "source_version": "d5b54503",
+      "content_hash": "0d925e497b758da89bb0f08ca7b4bcf174e2b3dfeb4bf3f720d963ee42ae2ea2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T03:21:10.745Z"
+      "persisted_at": "2026-12-18T10:02:29.660Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112515,9 +112515,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "8efd09c12240b4a1958bba367ad60d0bb98efff6f1faab1d692cbb5154ae41d0",
+      "content_hash": "0b01b8f575bbffbf3afff55232267d3a12bcebb170a5f49153ae962b17dcb547",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T06:19:38.761Z"
+      "persisted_at": "2026-12-18T10:02:42.186Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112539,9 +112539,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "a38bbea1e41909dfde1d537f5ad202a0f60f6665d9b726d7db3b7fc0f9cc47d1",
+      "content_hash": "fbe6bf0dbdb16083388030fa6daca78ec74a5c5f21487fea5a07353c263adcef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T06:19:39.071Z"
+      "persisted_at": "2026-12-18T10:02:42.479Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -237707,8 +237707,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "4364e667",
-      "content_hash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
+      "source_version": "0aa53912",
+      "content_hash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238371,6 +238371,11 @@
           "number": 14739,
           "title": "Draft NUC 230 Comma-Separated Assignment Values",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14777,
+          "title": "Draft NUC 231 Interactive Session Saving",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238378,7 +238383,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T05:53:06.679Z",
+      "verified_at": "2026-12-18T10:02:35.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238420,10 +238425,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4364e667",
-      "content_hash": "fedd37d2ec724dd0627edc9c2943a5afdb4ae02a9503fa41d8d18a9e3eb1f11a",
+      "source_version": "0aa53912",
+      "content_hash": "5af4259c669475e7d53686748f3e36e79fcf4e475d4efaa8817894df42706717",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:53:07.663Z"
+      "persisted_at": "2026-12-18T10:02:36.686Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238432,10 +238437,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "4364e667",
-      "content_hash": "049d41516e5bc48ef0877d8a47bc4c839c35cc11108fb62b8da08c58f3c80525",
+      "source_version": "0aa53912",
+      "content_hash": "8ff720ec9158a2bbb57793b6f1cf38ca2ae5a50a48dcff451f81601438be4b32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:53:08.064Z"
+      "persisted_at": "2026-12-18T10:02:37.024Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -239978,9 +239983,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "76d1e5976a1c7690579139b68e04ea9ef549facff751312d894272fa805e1721",
+      "content_hash": "9a80a5850e3ba6289fa9d03c7909fba2526c307280284e73fac8b584aeab193f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T05:53:14.898Z"
+      "persisted_at": "2026-12-18T10:02:44.391Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -239990,9 +239995,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "754ef797cb0b01ec1b653a0a74de4900a11f0147f7a060e2f7fef7362dac4451",
+      "content_hash": "ff9e47e86810a56ed49ddc690c5f826b59168744ad461973f6d4dc869fa05eef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T05:53:15.154Z"
+      "persisted_at": "2026-12-18T10:02:44.686Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -355223,8 +355228,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "877d5d33",
-      "content_hash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
+      "source_version": "d5b54503",
+      "content_hash": "54cd1efe828ce46f8abb1804d6900572e1fa71dc362475ccffe3366cf5d26faa",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -355302,6 +355307,11 @@
           "number": 14547,
           "title": "explain empty builds for frontend-only apps",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14776,
+          "title": "sync signed-out CLI discovery with Cloud telemetry tools",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -355309,7 +355319,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T06:19:29.997Z",
+      "verified_at": "2026-12-18T10:02:28.268Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -438093,7 +438103,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
+      "content_hash": "41b2cae4dbf986fdc607866014487ed3eff2c89beacf08383f5dc223b8cf87a7",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md",
       "promoted_rules": [],
@@ -438102,7 +438112,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T23:25:08.710Z",
+      "verified_at": "2026-12-18T10:02:22.065Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -438119,9 +438129,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "repository": "black-forest-labs/flung-8b",
       "source_version": "hf-black-forest-labs-flung-8b",
-      "content_hash": "9e3c4a191e8e31ac4defc29714878e509760264640ef1be01fcf9b123d550a82",
+      "content_hash": "50ea740bf6bf2781e7904c2afff082695176c556c7140bab1fabf32a247192f5",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T23:25:09.336Z"
+      "persisted_at": "2026-12-18T10:02:22.871Z"
     },
     "rule-12373": {
       "learning_id": "rule-12373",
@@ -438183,9 +438193,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "606eb80bf167539aa49010324d746bea8659cd2a2c3e372ab9f5f0c8490ba1b4",
+      "content_hash": "dfac590d13fc0950cae60d6a4ed186a682866a46143bfc94ebd12f1bb85c0d14",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T23:25:23.585Z"
+      "persisted_at": "2026-12-18T10:02:40.454Z"
     },
     "rule-12375": {
       "learning_id": "rule-12375",
@@ -529468,6 +529478,70 @@
       "content_hash": "c14a4a1d66b50bef991362d89ad29f6caa4303c5460875cdc982452720c4b28f",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T09:46:26.195Z"
+    },
+    "rule-14776": {
+      "learning_id": "rule-14776",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14776,
+      "title": "sync signed-out CLI discovery with Cloud telemetry tools",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "d5b54503",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:02:28.268Z"
+    },
+    "candidate_directive-sync-signed-out-cli-discovery-with-cloud-telemetry-tools": {
+      "item_id": "candidate_directive-sync-signed-out-cli-discovery-with-cloud-telemetry-tools",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KKS8-sync-signed-out-cli-discovery-with-cloud-telemetry-tools.md",
+      "title": "sync signed-out CLI discovery with Cloud telemetry tools",
+      "repository": "encoredev/encore",
+      "source_version": "d5b54503",
+      "content_hash": "23d29ae346efd44e95bbf8903f33f33712c9c3de899ad45c895ab20dbca66b14",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-18T10:02:29.049Z"
+    },
+    "rule-14777": {
+      "learning_id": "rule-14777",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14777,
+      "title": "Draft NUC 231 Interactive Session Saving",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "0aa53912",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T10:02:35.594Z"
+    },
+    "candidate_directive-draft-nuc-231-interactive-session-saving": {
+      "item_id": "candidate_directive-draft-nuc-231-interactive-session-saving",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KWDI-draft-nuc-231-interactive-session-saving.md",
+      "title": "Draft NUC 231 Interactive Session Saving",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ca2584e547d908d75cda9a48c1fb3177ebe9c1aa69a2f35268d0793b69256153",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T10:02:44.071Z"
+    },
+    "candidate_directive-mcp-sync-signed-out-cli-discovery-with-cloud-telemetry-tools": {
+      "item_id": "candidate_directive-mcp-sync-signed-out-cli-discovery-with-cloud-telemetry-tools",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUOD-mcp-sync-signed-out-cli-discovery-with-cloud-telemetry-tools.md",
+      "title": "mcp): sync signed-out CLI discovery with Cloud telemetry tools",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b584890021205f675c66d691dd322a07517172d8e7a062552b2062add7d34ebf",
+      "domain_letter": "M",
+      "persisted_at": "2026-12-18T10:02:41.869Z"
     }
   },
   "ai-builder-brain": {

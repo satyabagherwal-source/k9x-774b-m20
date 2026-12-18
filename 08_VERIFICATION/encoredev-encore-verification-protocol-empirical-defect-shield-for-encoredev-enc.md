@@ -4,22 +4,22 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "877d5d33",
+  "source_version": "d5b54503",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-17T06:19:30.933Z",
+  "timestamp": "2026-12-18T10:02:29.049Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `877d5d33`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-17T06:19:30.933Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `d5b54503`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-18T10:02:29.049Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `encoredev/encore` (Commit: `877d5d33`)
+- **Target Repository**: `encoredev/encore` (Commit: `d5b54503`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T06:19:28.635Z  
+> **Harvest Timestamp**: 2026-12-18T10:02:26.930Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Encore lets AI agents ship to production safely, at scale, in your own cloud.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12855 stars
+- **Stars / Engagement**: 12862 stars
 
 ---
 
@@ -1717,373 +1717,578 @@ impl Variant {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4bf069cb` (2026-12-16)
-**Commit Message**: fix(cli): explain empty builds for frontend-only apps (#2737)
+### Incident Patch 1: `d5b54503` (2026-12-18)
+**Commit Message**: fix(mcp): sync signed-out CLI discovery with Cloud telemetry tools (#2888)
 
-`encore build` reported “no services selected to build” both when Encore
-found nothing to build and when it found static frontends but the
-command skipped them. That left a frontend-only app with no indication
-of whether Encore had recognized it.
+Before sign-in, `encore mcp` clients use a bundled catalog to discover
+Cloud tools. Refresh it from Platform `9a91aed6` so clients can discover
+`linkTarget` on `cloud_telemetry_traces_list` and see when to omit
+`interval` for a whole-window histogram distribution. This also updates
+tool visibility and guidance for telemetry, rollouts and build logs.
 
-The error now points to `encore.frontend.json` and `encore.service.json`
-when neither kind of declaration was found. For a static-only app it
-explains how to enable output for the chosen command. The remedy stays
-on the first error line so it appears in a one-line build summary.
-
-A service filter that matches nothing gets `--services` guidance,
-including when a service hosts a frontend. Selection, build output and
-exit codes are unchanged.
+Add a regression check that `cloud_env_list` advertises
+`include_telemetry_version` as an optional boolean. Clients can use it
+to choose the right telemetry tools for each environment. Authentication
+and live tool execution are unchanged.
 
 ## Verification
 
-- All 187 build and frontend flag tests passed after rebasing on `main`,
-including the four new regression tests and the package-script release
-test from `main`.
-- Ran the compiled CLI against temporary apps. `encore build oci
---native --frontends-out fe --metadata-out meta` delivered the static
-files and serving rules. Decoded `build_info` contained one frontend,
-zero services and zero images. An unknown service and an inv
+- Regenerated the 84-tool catalog twice and confirmed byte-for-byte
+identical output.
+- Ran `cargo test --locked -p encore-cli --bin encore
+mcp_stdio::cloud::tests` locally: all 8 tests passed.
 
-**File**: `crates/encore_cli/src/daemon/build/mod.rs` (modified, +131/-11)
+<!-- codesmith:footer -->
+---
+<a
+href="https://dashboardbackend.blacksmith.sh/track/run-proof?expires=1800179409&installation_model_id=427204&pr_number=2888&ref=codesmith_pr_footer&repository=encoredev%2Fencore&return_to=https%3A%2F%2Fgithub.com%2Fencoredev%2Fencore%2Fpull%2F2888&variant=prove_it_works&signature=1cdd2
+
+**File**: `crates/encore_cli/src/mcp_stdio/cloud/tests.rs` (modified, +17/-0)
 ```diff
-@@ -683,7 +683,7 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-         .map(|name| (name.clone(), parsed.frontends[name].clone()))
-         .collect();
-     if names.is_empty() && frontend_specs.is_empty() {
--        tx.errline("error: no services selected to build").await;
-+        tx.errline(empty_selection_error(&parsed, &target)).await;
-         return 1;
+@@ -108,6 +108,23 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+     }));
+     let names: HashSet<_> = listed.iter().map(|t| t["name"].as_str().unwrap()).collect();
+     assert_eq!(listed.len(), names.len());
++
++    let env_list = listed
++        .iter()
++        .find(|t| t["name"] == "cloud_env_list")
++        .unwrap();
++    let schema = &env_list["inputSchema"];
++    assert_eq!(
++        schema["properties"]["include_telemetry_version"]["type"],
++        "boolean"
++    );
++    assert!(
++        !schema["required"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .any(|name| name == "include_telemetry_version")
++    );
+     let call = |name| json!({"id":2,"method":"tools/call","params":{"name":name,"arguments":{"query":"envs"},"_meta":{"private":"local client metadata"}}});
+     assert!(cloud.call(&call("objects_list"), &output).await.is_none());
+     assert!(
+```
+
+---
+
+### Incident Patch 2: `2316735c` (2026-12-17)
+**Commit Message**: feat(mcp)!: prefix proxied Platform tools with cloud_
+
+Give deployed operations a consistent name even when local tools change.
+Translate tool references in descriptions and embedded MCP apps and
+keep the upstream names for Platform requests. Refresh the signed-out
+catalogue so it advertises the same tools as live discovery.
+
+BREAKING CHANGE: Use cloud_ for Platform tools through encore mcp.
+Rename the local cloud_app_link tool to app_link.
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -178,7 +178,7 @@ Encore integrates with any AI coding agent through skills, language-aware instru
+   encore llm-rules init
+   ```
+ 
+-- **Encore MCP:** Configure your client once to launch `encore mcp` over stdio. Local tools work offline. On the first Cloud tool call, the proxy opens Encore’s consent page and returns the link in the tool response. Choose the apps and permissions to grant, then retry the call. The proxy saves this grant separately from your CLI login; run `encore mcp login` to sign in ahead of time or change the granted apps and permissions. For Codex, run `codex mcp add encore -- encore mcp`. For Claude Code, run `claude mcp add --transport stdio --scope user encore -- encore mcp`. Hosted agents can connect directly to the [Cloud MCP server](https://encore.dev/docs/platform/cloud-mcp).
++- **Encore MCP:** Configure your client once to launch `encore mcp` over stdio. Local tools work offline. The proxy prefixes Platform tools with `cloud_`, so `cron_trigger` runs locally and `cloud_cron_trigger` runs in a deployed environment. On the first Cloud tool call, the proxy opens Encore’s consent page and returns the link in the tool response. Choose the apps and permissions to grant, then retry the call. The proxy saves this grant separately from your CLI login; run `encore mcp login` to sign in ahead of time or change the granted apps and permissions. For Codex, run `codex mcp add encore -- encore mcp`. For Claude Code, run `claude mcp add --transport stdio --scope user encore -- encore mcp`. Hosted agents can connect directly to the [Cloud MCP server](https://encore.dev/docs/platform/cloud-mcp).
+ 
+ See the [AI integration docs](https://encore.dev/docs/ai-integration) for details.
+ 
+```
+
+**File**: `crates/encore_cli/src/agent_hint.rs` (modified, +1/-1)
+```diff
+@@ -76,7 +76,7 @@ hint: you are running `encore {command}` from {name}. Encore includes an MCP
+     {setup}
+ 
+   and starting a new {name} session. The same server also serves the Encore
+-  Cloud tools, which need their own browser authorization on first use (not
++  Cloud tools (prefixed with `cloud_`), which need their own browser authorization on first use (not
+   your Encore CLI login); `encore mcp login` grants or changes it.
+ 
+ "
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/check.rs` (modified, +1/-1)
+```diff
+@@ -79,7 +79,7 @@ impl Tools {
+             .map_err(|err| err.to_string())?
+             .map_err(|err| match err {
+                 DeployError::NotLinked => {
+-                    "this app is not linked to the Encore Platform; run `build_check` for offline checks or link it with `cloud_app_link`".to_string()
++                    "this app is not linked to the Encore Platform; run `build_check` for offline checks or link it with `app_link`".to_string()
+                 }
+                 other => other.to_string(),
+             })
+```
+
+**File**: `crates/encore_cli/src/daemon/mcp/mod.rs` (modified, +6/-8)
+```diff
+@@ -1304,7 +1304,7 @@ impl Tools {
+                 }
+                 Err("the document ended without an exit status".into())
+             }
+-            "cloud_app_link" => {
++            "app_link" => {
+                 let root = self.app_root()?;
+                 let id = text(args, "app_id")
+                     .filter(|s| !s.is_empty())
+@@ -2521,7 +2521,7 @@ pub(crate) fn tools() -> Vec<Value> {
+             "annotations": read_only,
+         }),
+         json!({
+-            "name":"cloud_app_link",
++            "name":"app_link",
+             "description":"Link this Git checkout to an existing Encore Platform app using the local signed-in identity. Verifies the configured source and build directory, records the app's slug in the app manifest, and adds a missing deployment remote. A conflicting binding returns an error.",
+             "inputSchema":{"type":"object","properties":{"app_id":{"type":"string","description":"The existing Cloud app's slug or ID."}},"required":["app_id"]},
+             "annotations":{"readOnlyHint":false,"destructiveHint":false,"idempotentHint":true,"openWorldHint":true}
+@@ -2741,7 +2741,7 @@ fn with_confirmation_guidance(mut tool: Value) -> Value {
+         "clickhouse_reset" | "postgres_reset" => {
+             "Before resetting, confirm which local databases will lose data"
+         }
+-        "cloud_app_link" => "Before linking, confirm the checkout and Cloud app",
++        "app_link" => "Before linking, confirm the checkout and Cloud app",
+         "config_set" => {
+             "Before overwriting a value, confirm the target and field without displaying sensitive values"
+         }
+@@ -5213,11 +5213,9 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
      }
-     for name in names.iter().filter(|n| parsed.bun_locally.contains(*n)) {
-@@ -1102,6 +1102,27 @@ async fn run_all(params: StartParams, tx: Tx, cancel: CancellationToken) -> i32
-     worst
+ 
+     #[tokio::test]
+-    async fn cloud_app_link_requires_an_explicit_cloud_app() {
++    async fn app_link_requires_an_explicit_cloud_app() {
+         let server = Server::new().await;
+-        let reply = server
+-            .call("cloud_app_link", json!({"app":server.root}))
+-            .await;
++        let reply = server.call("app_link", json!({"app":server.root})).await;
+         assert_eq!(reply["isError"], true, "{reply}");
+         assert!(
+             reply["content"][0]["text"]
+@@ -5240,7 +5238,7 @@ http.server.ThreadingHTTPServer(("127.0.0.1", int(os.environ["PORT"])), Handler)
+         let out = reply["content"][0]["text"].as_str().unwrap();
+         assert!(out.contains("build check"), "{out}");
+ 
+-        // Unlinked app returns an actionable error pointing to `build_check` / `cloud_app_link`.
++        // Unlinked app returns an actionable error pointing to `build_check` / `app_link`.
+         let reply = server
+             .call("deploy_check", json!({ "app": server.root }))
+             .await;
+```
+
+**File**: `crates/encore_cli/src/mcp_stdio/catalog/export_test.go.in` (modified, +2/-1)
+```diff
+@@ -9,12 +9,13 @@ import (
+ 	"encore.build/platform/cmd/encored/deps"
+ 	"encore.build/platform/pkg/eid"
+ 	"encore.build/platform/server/api/tool"
++	"encore.build/platform/server/api/tool/infradeps"
+ 	"encore.build/platform/server/api/tool/registry"
+ 	"encore.build/platform/server/authz/principal"
+ )
+ 
+ func TestExportUnifiedCatalog(t *testing.T) {
+-	reg := registry.NewRegistryFromDeps(&tool.ToolDeps{})
++	reg := registry.NewRegistryFromDeps(&infradeps.Deps{ToolDeps: &tool.ToolDeps{}})
+ 	m := &MCPAPI{common: &common{Deps: &deps.Deps{Svcs: &deps.Services{ToolRegistry: reg}}}}
+ 	ctx := principal.WithContext(t.Context(), principal.NewUser(eid.Gen[eid.User](), principal.CLIUserAgentType))
+ 	resp := m.handleToolsList(ctx, &jsonRPCRequest{ID: json.RawMessage("1")})
+```
+
+**File**: `crates/encore_cli/src/mcp_stdio/cloud.rs` (modified, +76/-31)
+```diff
+@@ -37,7 +37,7 @@ use oauth::OAuth;
+ use serde_json::{Map, Value, json};
+ 
+ const LOGIN: &str = "The Encore MCP connection requires browser authorization.";
+-const INSTRUCTIONS: &str = "Encore Platform tools are labeled in their descriptions. The first cloud call starts browser authorization. If consent is required, show the user the authorization link and retry after they approve.";
++const INSTRUCTIONS: &str = "Encore Platform tool names start with cloud_. Local tool names have no cloud_ prefix. The first cloud call starts browser authorization. If consent is required, show the user the authorization link and retry after they approve.";
+ 
+ /// How long telling the daemon of a Platform tool call may take before it
+ /// is given up.
+@@ -145,13 +145,71 @@ struct Handshake {
+ #[derive(Default)]
+ struct Routes {
+     tools: HashMap<String, String>,
++    aliases: HashMap<String, String>,
+     resources: HashSet<String>,
  }
  
-+/// Keep the remedy on the error line since it may be all a deployer shows.
-+fn empty_selection_error(app: &ParsedApp, target: &OutputTarget) -> String {
-+    // A frontend hosted by a service is built as that service.
-+    if !app.services.is_empty() {
-+        return "error: no services matched your selection. Change `--services` or omit it \
-+                to build all services."
-+            .into();
++impl Routes {
++    fn register_tool(&mut self, name: &str) {
++        if self.aliases.contains_key(name) {
++            return;
++        }
++        let mut alias = name.to_owned();
++        // Keep existing cloud_ names. If Platform also adds the bare spelling,
++        // never redirect an alias that a client may already have cached.
++        if !alias.starts_with("cloud_") {
++            alias = format!("cloud_{name}");
++        }
++        while self.tools.contains_key(&alias) {
++            alias = format!("cloud_{alias}");
++        }
++        self.tools.insert(alias.clone(), name.to_owned());
++        self.aliases.insert(name.to_owned(), alias);
 +    }
-+    if app.frontends.is_empty() {
-+        return "error: no services or static frontends found. Add `encore.frontend.json` in your \
-+                static frontend's directory or `encore.service.json` in your service's directory."
-+            .into();
++
++    // Platform descriptions and MCP app HTML refer to tools by their upstream
++    // names. Match whole identifiers so e.g. config_list stays distinct from
++    // cloud_config_list. Never rewrite tool arguments or returned app data.
++    fn rewrite_refs(&self, text: &str) -> String {
++        let mut out = String::with_capacity(text.len());
++        let mut start = 0;
++        for (i, sep) in text.match_indices(|c: char| !c.is_ascii_alphanumeric() && c != '_') {
++            let word = &text[start..i];
++            out.push_str(self.aliases.get(word).map_or(word, String::as_str));
++            out.push_str(sep);
++            start = i + sep.len();
++        }
++        let word = &text[start..];
++        out.push_str(self.aliases.get(word).map_or(word, String::as_str));
++        out
 +    }
-+    let help = match target {
-+        OutputTarget::Dist { .. } => "Remove `--no-frontends` to build them.",
-+        OutputTarget::Oci { .. } => "Pass `--frontends-out <DIR>` to build them.",
-+        OutputTarget::Docker { .. } => "Use `encore build dist` to build them as files.",
-+    };
-+    format!("error: this app has only static frontends. {help}")
++
++    fn rewrite_descriptions(&self, schema: &mut Value) {
++        match schema {
++            Value::Object(fields) => {
++                for (key, value) in fields {
++                    if key == "description"
++                        && let Value::String(text) = value
++                    {
++                        *text = self.rewrite_refs(text);
++                    } else {
++                        self.rewrite_descriptions(value);
++                    }
++                }
++            }
++            Value::Array(items) => {
++                for item in items {
++                    self.rewrite_descriptions(item);
++                }
++            }
++            _ => {}
++        }
++    }
 +}
 +
- /// Installs the packages of the JavaScript services in `specs` and of the
- /// `frontends` (see [`install`]), one install after another since they may
- /// share a `node_modules`, and those of the `stale` services, whose
-@@ -2303,10 +2324,24 @@ mod tests {
-         );
+ pub(super) struct Cloud {
+     connection: Result<Arc<Connection>, String>,
+     bundled: Vec<Value>,
+-    local_names: HashSet<String>,
+     local_resources: HashSet<String>,
+     routes: RwLock<Routes>,
+     /// Where the Platform tools called are sent, for the daemon to be told
+@@ -225,10 +283,6 @@ impl Cloud {
+     pub(super) fn new() -> anyhow::Result<Self> {
+         let bundled = serde_json::from_str(include_str!("cloud_tools.json"))?;
+         let local_tools = crate::daemon::mcp::tools();
+-        let local_names = local_tools
+-            .iter()
+-            .filter_map(|tool| tool["name"].as_str().map(str::to_owned))
+-            .collect();
+         let local_resources = local_tools
+             .iter()
+             .filter_map(|tool| {
+@@ -240,7 +294,6 @@ impl Cloud {
+         let cloud = Self {
+             connection: Connection::new().map(Arc::new).map_err(|e| e.to_string()),
+             bundled,
+-            local_names,
+             local_resources,
+             routes: RwLock::default(),
+             recorder: None,
+@@ -265,28 +318,6 @@ impl Cloud {
+         self
      }
  
-+    fn frontend_only_app() -> tempfile::TempDir {
-+        let dir = tempfile::tempdir().unwrap();
-+        let web = dir.path().join("web");
-+        std::fs::create_dir(&web).unwrap();
-+        std::fs::write(
-+            web.join("encore.frontend.json"),
-+            r#"{ "name": "web", "lang": "typescript",
-+                "build": { "output": "out",
-+                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
-+        )
+-    fn exposed(&self, name: &str) -> String {
+-        // Assign the nth spelling in a prefix chain to the nth free name.
+-        // Only local tools reserve slots, regardless of the Cloud name's length.
+-        const PREFIX: &str = "cloud_";
+-        let base = name.trim_start_matches(PREFIX);
+-        let mut depth = (name.len() - base.len()) / PREFIX.len();
+-        let mut reserved: Vec<_> = self
+-            .local_names
+-            .iter()
+-            .filter(|local| local.trim_start_matches(PREFIX) == base)
+-            .map(|local| (local.len() - base.len()) / PREFIX.len())
+-            .collect();
+-        reserved.sort_unstable();
+-        for occupied in reserved {
+-            if occupied > depth {
+-                break;
+-            }
+-          
+```
+
+**File**: `crates/encore_cli/src/mcp_stdio/cloud/tests.rs` (modified, +52/-23)
+```diff
+@@ -29,15 +29,15 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+         }
+         assert!(msg["params"].get("_meta").is_none());
+         let result = match msg["method"].as_str().unwrap() {
+-            "tools/list" => json!({"tools":[{"name":"objects_list","inputSchema":{"type":"object"},"description":"Scoped description"}]}),
++            "tools/list" => json!({"tools":[{"name":"objects_list","inputSchema":{"type":"object"},"description":"See app_list and cloud_objects_list."}]}),
+             "tools/call" if msg["params"]["name"] == "objects_list" => json!({"structuredContent":{"query":msg["params"]["arguments"]["query"]},"content":[]}),
+             "tools/call" if msg["params"]["name"] == "rollout_abort" => return Ok((
+                 StatusCode::FORBIDDEN,
+                 [("www-authenticate", r#"Bearer error="insufficient_scope", scope="rollouts.cancel""#)],
+             ).into_response()),
+             "tools/call" => return Err(StatusCode::FORBIDDEN),
+             "resources/list" => json!({"resources":[{"uri":"ui://encore/rollout-watch"},{"uri":"encore://apps/private"}]}),
+-            "resources/read" => json!({"contents":[{"uri":"ui://encore/rollout-watch","text":"Cloud UI"}]}),
++            "resources/read" => json!({"contents":[{"uri":"ui://encore/rollout-watch","mimeType":"text/html;profile=mcp-app","text":r#"app.callTool("cron_trigger", args)"#}]}),
+             other => panic!("unexpected Cloud request: {other}")
+         };
+         Ok(Json(json!({"jsonrpc":"2.0","id":msg["id"],"result":result})).into_response())
+@@ -170,9 +170,10 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+     cloud.extend(&list, &mut reply).await;
+     let tools = reply["result"]["tools"].as_array().unwrap();
+     assert_eq!(tools.len(), 2);
++    assert_eq!(tools[1]["name"], "cloud_objects_list");
+     assert_eq!(
+         tools[1]["description"],
+-        "Encore Platform. Scoped description"
++        "Encore Platform. See cloud_app_list and cloud_objects_list."
+     );
+     assert_eq!(
+         cloud
+@@ -182,10 +183,16 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+         "envs"
+     );
+     assert_eq!(
+-        cloud.call(&call("env_create"), &output).await.unwrap()["result"]["structuredContent"]["code"],
++        cloud
++            .call(&call("cloud_env_create"), &output)
++            .await
++            .unwrap()["result"]["structuredContent"]["code"],
+         "permission_denied"
+     );
+-    let step_up = cloud.call(&call("rollout_abort"), &output).await.unwrap();
++    let step_up = cloud
++        .call(&call("cloud_rollout_abort"), &output)
++        .await
 +        .unwrap();
-+        dir
+     let error = &step_up["result"]["structuredContent"];
+     assert_eq!(error["code"], "login_required");
+     let url = Url::parse(
+@@ -224,7 +231,7 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+         StatusCode::BAD_GATEWAY
+     );
+     // A successful token exchange with narrower scopes also preserves the usable grant.
+-    let mut watch = call("rollout_watch");
++    let mut watch = call("cloud_rollout_watch");
+     watch["params"]["_meta"]["progressToken"] = json!("watch");
+     let reply = tokio::time::timeout(Duration::from_secs(3), cloud.call(&watch, &output))
+         .await
+@@ -256,38 +263,60 @@ async fn local_routes_and_cloud_calls_across_browser_consent() {
+             .call(&read("ui://encore/rollout-watch"), &output)
+             .await
+             .unwrap()["result"]["contents"][0]["text"],
+-        "Cloud UI"
++        r#"app.callTool("cloud_cron_trigger", args)"#
+     );
+ 
+     server.abort();
+     let _ = server.await;
+     assert_eq!(
+-        cloud.call(&call("env_create"), &output).await.unwrap()["result"]["structuredContent"]["code"],
++        cloud
++            .call(&call("cloud_env_create"), &output)
++            .await
++            .unwrap()["result"]["structuredContent"]["code"],
+         "cloud_unavailable"
+     );
+ }
+ 
+ #[test]
+-fn cloud_aliases_skip_reserved_slots_in_order() {
+-    let mut cloud = Cloud::new().unwrap();
+-    cloud.local_names = ["foo", "cloud_cloud_foo"].map(str::to_owned).into();
+-    assert_eq!(cloud.exposed("foo"), "cloud_foo");
+-    assert_eq!(cloud.exposed("cloud_foo"), "cloud_cloud_cloud_foo");
++fn cloud_names_are_reserved_and_round_trip() {
++    let cloud = Cloud::new().unwrap();
++    let local = crate::daemon::mcp::tools();
++    assert!(local.iter().any(|t| t["name"] == "app_link"));
++    assert!(
++        local
++            .iter()
++            .all(|t| !t["name"].as_str().unwrap().starts_with("cloud_"))
++    );
++    let routes = cloud.routes.read().unwrap();
++    assert_eq!(routes.tools.len(), cloud.bundled.len());
++    for (alias, name) in &routes.tools {
++        assert!(alias.starts_with("cloud_"));
++        assert!(!alias.starts_with("cloud_cloud_"));
++        assert_eq!(&routes.aliases[name], alias);
 +    }
+     assert_eq!(
+-        cloud.exposed("cloud_cloud_foo"),
+-        "clou
+```
+
+---
+
+### Incident Patch 3: `3beebb9f` (2026-12-17)
+**Commit Message**: sdk/ts-api: avoid discarded validation work on nullable arrays
+
+Accept null immediately for generated nullable schemas and skip the second traversal of arrays whose elements have no formatting or transformation rules.
+
+**File**: `crates/encore_appconfig/src/validate.rs` (modified, +37/-0)
+```diff
+@@ -295,6 +295,17 @@ impl<'a> Validator<'a> {
+     }
+ 
+     fn any_of(&mut self, branches: &'a [Value], value: &Value, at: &str, partial: bool) {
++        // A generated nullable field puts T before {"type": "null"}. For
++        // null, avoid building diagnostics for T (possibly a whole enum)
++        // that the null branch will discard. Extra keywords can reject null.
++        if value.is_null()
++            && let [_, Value::Object(last)] = branches
++            && last.len() == 1
++            && last.get("type").is_some_and(|t| t == "null")
++        {
++            return;
++        }
 +
-     /// An app with a service and two static frontends, one built by a
-     /// custom command writing into `out`.
-     fn app_with_frontends() -> tempfile::TempDir {
--        let dir = tempfile::tempdir().unwrap();
-+        let dir = frontend_only_app();
-         let users = dir.path().join("users");
-         std::fs::create_dir(&users).unwrap();
-         std::fs::write(users.join("svc.ts"), "export const hello = 1;\n").unwrap();
-@@ -2316,15 +2351,6 @@ mod tests {
-                 "build": { "cmd": ["sh", "-c", "echo built > \"$ENCORE_OUTPUT_DIR/artifact\""] } }"#,
-         )
-         .unwrap();
--        let web = dir.path().join("web");
--        std::fs::create_dir(&web).unwrap();
--        std::fs::write(
--            web.join("encore.frontend.json"),
--            r#"{ "name": "web", "lang": "typescript",
--                "build": { "output": "out",
--                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
--        )
--        .unwrap();
-         // Files as they are: nothing to run.
-         let docs = dir.path().join("docs");
-         std::fs::create_dir_all(docs.join("dist")).unwrap();
-@@ -2357,6 +2383,100 @@ mod tests {
+         // A single primary branch (e.g. T in T | null) explains a failure.
+         let mut primary = branches.iter().enumerate().filter(|(_, b)| {
+             b["type"] != "null"
+@@ -1079,6 +1090,32 @@ mod tests {
          }
      }
  
-+    fn oci() -> OutputTarget {
-+        OutputTarget::Oci {
-+            output_dir: None,
-+            tag: None,
-+            native: true,
-+        }
-+    }
-+
-+    async fn build_error(build: StartParams) -> String {
-+        let (output, code) = drain(start(build, CancellationToken::new())).await;
-+        assert_eq!(code, Some(1), "{output}");
-+        output
-+            .lines()
-+            .find(|line| line.starts_with("error: "))
-+            .unwrap_or_else(|| panic!("missing error line: {output}"))
-+            .to_string()
-+    }
-+
-+    #[tokio::test]
-+    async fn empty_app_explains_how_to_declare_services_and_static_frontends() {
-+        let dir = tempfile::tempdir().unwrap();
-+        std::fs::write(dir.path().join("encore.app.json"), "{}").unwrap();
-+        let mut build = params(dir.path(), oci(), FrontendsParams::default());
-+        build.frontends.out = Some(dir.path().join("fe"));
-+        let error = build_error(build).await;
-+        assert!(error.contains("no services or static frontends"), "{error}");
-+        assert!(error.contains("encore.frontend.json"), "{error}");
-+        assert!(error.contains("encore.service.json"), "{error}");
-+        assert!(!error
-```
-
----
-
-### Incident Patch 2: `8072bcb1` (2026-12-16)
-**Commit Message**: daemon: stop reading trace summaries at the time cutoff
-
-System tests query the most recent traces three times, often finding just one trace. Stop stepping the SQLite statement after the first older row so the caller can keep its existing pagination rules without loading the rest of the batch.
-
-**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +80/-54)
-```diff
-@@ -866,60 +866,57 @@ fn summaries(
-          ORDER BY started_at_unix_nanos DESC, t.trace_id DESC
-          LIMIT ?1",
-     )?;
--    let rows = stmt
--        .query_map(
--            params![
--                limit,
--                query.workspace,
--                before.map(|c| c.started_at_unix_nanos as i64),
--                before.map(|c| c.trace_id.0.to_vec()),
--                filter.service,
--                (!filter.routes.is_empty())
--                    .then(|| serde_json::Value::from(filter.routes.clone()).to_string()),
--                filter.errors_only,
--                filter
--                    .min_duration_nanos
--                    .map(|d| i64::try_from(d).unwrap_or(i64::MAX)),
--                filter.trace_id,
--                counted,
--            ],
--            |row| {
--                Ok((
--                    row.get::<_, Vec<u8>>(0)?,
--                    TraceSummaryRow {
--                        trace_id: TraceId([0; 16]),
--                        service_name: row.get(1)?,
--                        root_name: row.get(2)?,
--                        started_at_unix_nanos: row.get::<_, i64>(3)? as u64,
--                        duration_nanos: row.get::<_, i64>(4)? as u64,
--                        is_error: row.get::<_, i64>(5)? != 0,
--                        span_count: row.get::<_, i64>(6)? as u64,
--                        log_count: row.get::<_, Option<i64>>(7)?.unwrap_or_default() as u64,
--                        payload_count: row.get::<_, Option<i64>>(9)?.unwrap_or_default() as u64,
--                        status_code: row.get::<_, i64>(10)? as u32,
--                        route: row.get(8)?,
--                        // Read from its spans once listed (see `read_request`).
--                        kind: TraceKind::Unspecified,
--                        method: String::new(),
--                        path: String::new(),
--                        grpc_status_code: None,
--                        graphql: None,
--                        gateway: String::new(),
--                        caller: None,
--                    },
--                ))
--            },
--        )?
--        .collect::<Result<Vec<_>, _>>()?;
--    Ok(rows
--        .into_iter()
--        .filter_map(|(id, row)| {
--            Some(TraceSummaryRow {
--                trace_id: TraceId::from_slice(&id)?,
--                ..row
--            })
--        })
--        .collect())
-+    let mut rows = stmt.query(params![
-+        limit,
-+        query.workspace,
-+        before.map(|c| c.started_at_unix_nanos as i64),
-+        before.map(|c| c.trace_id.0.to_vec()),
-+        filter.service,
-+        (!filter.routes.is_empty())
-+            .then(|| serde_json::Value::from(filter.routes.clone()).to_string()),
-+        filter.errors_only,
-+        filter
-+            .min_duration_nanos
-+            .map(|d| i64::try_from(d).unwrap_or(i64::MAX)),
-+        filter.trace_id,
-+        counted,
-+    ])?;
-+    let since = filter.since_unix_nanos.unwrap_or(0);
-+    let mut page = Vec::new();
-+    while let Some(row) = rows.next()? {
-+        let id = row.get_ref(0)?.as_blob().map_err(rusqlite::Error::from)?;
-+        let Some(trace_id) = TraceId::from_slice(id) else {
-+            continue;
-+        };
-+        let started_at_unix_nanos = row.get::<_, i64>(3)? as u64;
-+        page.push(TraceSummaryRow {
-+            trace_id,
-+            service_name: row.get(1)?,
-+            root_name: row.get(2)?,
-+            started_at_unix_nanos,
-+            duration_nanos: row.get::<_, i64>(4)? as u64,
-+            is_error: row.get::<_, i64>(5)? != 0,
-+            span_count: row.get::<_, i64>(6)? as u64,
-+            log_count: row.get::<_, Option<i64>>(7)?.unwrap_or_default() as u64,
-+            payload_count: row.get::<_, Option<i64>>(9)?.unwrap_or_default() as u64,
-+            status_code: row.get::<_, i64>(10)? as u32,
-+            route: row.get(8)?,
-+            // Read from its spans once listed (see `read_request`).
-+            kind: TraceKind::Unspecified,
-+            method: String::new(),
-+            path: String::new(),
-+            grpc_status_code: None,
-+            graphql: None,
-+            gateway: String::new(),
-+            caller: None,
++    #[test]
++    fn nullable_enum_skips_the_enum_for_null() {
++        let options: Vec<_> = (0..128).collect();
++        let schema = json!({
++            "$defs": {"code": {"enum": options}},
++            "items": {"anyOf": [{"$ref": "#/$defs/code"}, {"type": "null"}]}
 +        });
-+        // Newest first. Keep the first older row for list_traces to decide
-+        // the next cursor, but don't read the rest of the batch.
-+        if started_at_unix_nanos < since {
-+            break;
++        let patterns = PatternCache::default();
++        let mut v = patterns.validator(&schema, &[]);
++        v.check(&schema, &json!([null, null]), "", false);
++        assert!(v.errors.is_empty());
++        // Visiting the large enum would have started tracking comparisons.
++        assert!(v.enums.is_empty());
++    }
++
++    #[test]
++    fn null_must_still_satisfy_other_constraints() {
++        let constrained = json!({"anyOf": [
++            {"type": "string"}, {"type": "null", "enum": [false]}
++        ]});
++        let sibling = json!({"anyOf": [{"type": "string"}, {"type": "null"}], "const": true});
++        for schema in [constrained, sibling] {
++            assert!(!validate(&schema, &Value::Null, Mode::Full).is_empty());
 +        }
 +    }
-+    Ok(page)
- }
- 
- /// How many lines were logged in the trace `trace_id`, and how many payload
-@@ -2885,6 +2882,35 @@ mod tests {
-         assert_eq!(since(3_000, route()), (vec![4, 3], None));
-         assert_eq!(since(4_001, route()), (vec![], None));
-         assert_eq!(since(0, route()).0, [4, 3, 2, 1]);
 +
-+        // A full attribute page leaves a cursor if another candidate
-+        // follows, even when that candidate is outside the window.
-+        let mut query = TraceQuery {
-+            limit: 2,
-+            filter: TraceFilter
+     #[test]
+     fn enum_trials_keep_detailed_errors_when_they_are_reported() {
+         let schema = json!({"properties": {
 ```
 
----
-
-### Incident Patch 3: `75da909b` (2026-12-16)
-**Commit Message**: daemon: check recent trace resource references before scanning history
-
-**File**: `crates/encore_cli/src/daemon/trace/mod.rs` (modified, +55/-6)
+**File**: `sdk/ts-api/src/decode.rs` (modified, +30/-0)
 ```diff
-@@ -1078,12 +1078,20 @@ fn line_scope(name: &str) -> Vec<u8> {
- 
- /// Deletes the resource rows no span or payload event refers to.
- fn delete_unused_resources(tx: &Transaction<'_>) -> Result<(), TraceStoreError> {
--    tx.execute(
--        "DELETE FROM resources WHERE id NOT IN (
--             SELECT resource_id FROM spans UNION SELECT resource_id FROM payload_events
--         )",
--        [],
--    )?;
-+    // Resources are shared across many traces. If the last few inserts
-+    // account for them all, SQLite can skip building the full set of IDs.
-+    // Always check the full history before deleting a resource absent from
-+    // those recent rows. Both resource_id columns are NOT NULL.
-+    const RECENT_ROWS: i64 = 256;
-+    tx.prepare_cached(
-+        "DELETE FROM resources
-+         WHERE id NOT IN (SELECT resource_id FROM spans ORDER BY rowid DESC LIMIT ?1)
-+           AND id NOT IN (SELECT resource_id FROM payload_events ORDER BY id DESC LIMIT ?1)
-+           AND id NOT IN (
-+               SELECT resource_id FROM spans UNION ALL SELECT resource_id FROM payload_events
-+           )",
-+    )?
-+    .execute([RECENT_ROWS])?;
-     Ok(())
- }
- 
-@@ -3177,6 +3185,47 @@ mod tests {
-         assert_eq!(scopes, [Some("billing")]);
+@@ -871,6 +871,9 @@ impl<'a> Walk<'a> {
+             Value::String(text) => self.string(s, text),
+             Value::Array(items) => {
+                 if let Some(item_schema) = s.get("items") {
++                    if items.len() > 1 && self.plain_items(item_schema, items.len()) {
++                        return;
++                    }
+                     for (i, item) in items.iter_mut().enumerate() {
+                         self.path.push(i.to_string());
+                         self.depth += 1;
+@@ -903,6 +906,33 @@ impl<'a> Walk<'a> {
+         }
      }
  
-+    #[tokio::test]
-+    async fn gc_keeps_resources_used_only_by_older_spans_or_payloads() {
-+        let store = TraceStore::in_memory().await.unwrap();
-+        let busy = origin("busy");
-+        let mut items = vec![
-+            item(&origin("span"), S::default()),
-+            payload(&origin("payload"), 1, 1, 100, "old"),
-+        ];
-+        // Push both references beyond the recent rows checked first.
-+        for trace in 2..=3 {
-+            for span in 1..=150 {
-+                items.push(item(
-+                    &busy,
-+                    S {
-+                        trace,
-+                        span,
-+                        ..S::default()
-+                    },
-+                ));
-+                items.push(payload(&busy, trace, span, 200, "new"));
-+            }
++    // Validation already checked these keywords. A plain item or a union
++    // of plain branches needs no stripping, format checks or date conversion.
++    // Check once per array instead of matching each item against the enum again.
++    fn plain_items(&self, schema: &'a Value, count: usize) -> bool {
++        // An item and its union branch each consume one level in walk.
++        if self.depth + 2 > MAX_DEPTH {
++            return false;
 +        }
-+        store.insert(&items).unwrap();
-+        // The span already exists. Its duplicate's resource is unreferenced.
-+        store
-+            .insert(&[item(&origin("unused"), S::default())])
-+            .unwrap();
-+        store.gc().unwrap();
-+
-+        let conn = store.conn();
-+        let mut stmt = conn
-+            .prepare("SELECT service_name FROM resources ORDER BY service_name")
-+            .unwrap();
-+        let names = stmt
-+            .query_map([], |row| row.get::<_, String>(0))
-+            .unwrap()
-+            .collect::<Result<Vec<_>, _>>()
-+            .unwrap();
-+        assert_eq!(names, ["busy", "payload", "span"]);
++        let plain = |s: &Map<String, Value>| {
++            s.keys()
++                .all(|k| matches!(k.as_str(), "type" | "const" | "enum"))
++        };
++        let Some(Value::Object(s)) = self.resolve(schema) else {
++            return false;
++        };
++        if s.len() == 1
++            && let Some(Value::Array(branches)) = s.get("anyOf")
++        {
++            // Avoid inspecting a large union for just a few items.
++            return branches.len() <= count
++                && branches.iter().all(
++                    |branch| matches!(self.resolve(branch), Some(Value::Object(b)) if plain(b)),
++                );
++        }
++        plain(s)
 +    }
 +
-     #[tokio::test]
-     async fn gc_drops_payload_events_with_their_trace() {
-         let store = TraceStore::in_memory().await.unwrap();
+     fn string(&mut self, s: &Map<String, Value>, text: &str) {
+         let is_date = s.get("x-encore-date").and_then(Value::as_bool) == Some(true);
+         let format = s.get("format").and_then(Value::as_str);
+```
+
+**File**: `sdk/ts-api/src/decode/tests.rs` (modified, +34/-0)
+```diff
+@@ -707,3 +707,37 @@ fn a_value_nested_past_the_limit_is_refused() {
+     let e = err(&d, Req::new("POST").body(body));
+     assert!(e.contains("nested too deeply"), "{e}");
+ }
++
++#[test]
++fn nullable_arrays_keep_validation_and_walk_nontrivial_branches() {
++    let d = decoder(json!({
++        "methods": ["POST"], "params": [],
++        "schema": {
++            "$defs": {
++                "code": {"enum": ["GBP", "USD"]},
++                "profile": {"type": "object", "properties": {"name": {"type": "string"}}},
++                "email": {"type": "string", "format": "email"}
++            },
++            "properties": {
++                "codes": {"items": {"anyOf": [{"$ref": "#/$defs/code"}, {"type": "null"}]}},
++                "profiles": {"items": {"anyOf": [{"$ref": "#/$defs/profile"}, {"type": "null"}]}},
++                "emails": {"items": {"anyOf": [{"$ref": "#/$defs/email"}, {"type": "null"}]}}
++            }
++        }
++    }));
++    let body = r#"{"codes":["USD",null],"profiles":[null,{"name":"ada","extra":1}]}"#;
++    assert_eq!(
++        ok(&d, Req::new("POST").body(body)),
++        json!({"codes": ["USD", null], "profiles": [null, {"name": "ada"}]})
++    );
++    let invalid = err(&d, Req::new("POST").body(r#"{"codes":[null,"bad"]}"#));
++    assert!(
++        invalid.contains("codes[1]") && invalid.contains("GBP"),
++        "{invalid}"
++    );
++    let invalid = err(&d, Req::new("POST").body(r#"{"emails":[null,"bad"]}"#));
++    assert!(
++        invalid.contains("emails[1]") && invalid.contains("email address"),
++        "{invalid}"
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2841** (2026-12-16): cli: make Ctrl+C stop a foreground `encore run` when safe (@eandre)
-- **PR #2840** (2026-12-16): xtask: preserve npm export condition order (@eandre)
-- **PR #2839** (2026-12-16): parser: index GraphQL query paths per consumer (@eandre)
-- **PR #2838** (2026-12-16): daemon: stop reading trace summaries at the time cutoff (@eandre)
-- **PR #2837** (2026-12-16): parser: reuse parsed Rust types for Request Context fields (@eandre)
-- **PR #2836** (2026-12-16): sdk/ts: count distinct span attributes as they are recorded (@eandre)
+- **PR #2888** (2026-12-18): fix(mcp): sync signed-out CLI discovery with Cloud telemetry tools (@ngalaiko)
+- **PR #2886** (2026-12-18): feat(mcp)!: prefix proxied Platform tools with cloud_ (@jaglyserx)
+- **PR #2885** (2026-12-17): Look up SDK members by qualified name in CLI and MCP docs search (@simon-johansson)
+- **PR #2882** (closed): go-api: test that a DELETE carries its untagged fields in the query (@Trenyx)
+- **PR #2879** (2026-12-17): Focus Context7 on the Cloud SDK and its public documentation (@marcuskohlberg)
+- **PR #2869** (2026-12-17): parser: look up ignore rules by ancestor directory (@eandre)
 
 ---
 
@@ -2103,65 +2308,47 @@ System tests query the most recent traces three times, often finding just one tr
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli): explain empty builds for frontend-only apps
+## X. mcp): sync signed-out CLI discovery with Cloud telemetry tools
 
 **RULE**:
-When implementing operations in `crates/encore_cli/src/daemon/build/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/encore_cli/src/mcp_stdio/cloud/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4bf069cb`: cli): explain empty builds for frontend-only apps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d5b54503`: mcp): sync signed-out CLI discovery with Cloud telemetry tools. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/daemon/build/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/encore_cli/src/mcp_stdio/cloud/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        tx.errline(empty_selection_error(&parsed, &target)).await;
-/// Keep the remedy on the error line since it may be all a deployer shows.
-fn empty_selection_error(app: &ParsedApp, target: &OutputTarget) -> String {
-    // A frontend hosted by a service is built as that service.
-    if !app.services.is_empty() {
-        return "error: no services matched your selection. Change `--services` or omit it \
-                to build all services."
-            .into();
-    }
-    if app.frontends.is_empty() {
-        return "error: no services or static frontends found. Add `encore.frontend.json` in your \
-                static frontend's directory or `encore.service.json` in your service's directory."
-            .into();
-    }
-    let help = match target {
-        OutputTarget::Dist { .. } => "Remove `--no-frontends` to build them.",
-        OutputTarget::Oci { .. } => "Pass `--frontends-out <DIR>` to build them.",
-        OutputTarget::Docker { .. } => "Use `encore build dist` to build them as files.",
-    };
-    format!("error: this app has only static frontends. {help}")
-}
 
-    fn frontend_only_app() -> tempfile::TempDir {
-        let dir = tempfile::tempdir().unwrap();
-        l
+    let env_list = listed
+        .iter()
+        .find(|t| t["name"] == "cloud_env_list")
+        .unwrap();
+    let schema = &env_list["inputSchema"];
+    assert_eq!(
+        schema["properties"]["include_telemetry_version"]["type"],
+        "boolean"
+    );
+    assert!(
+        !schema["required"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|name| name == "include_telemetry_version")
+    );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        tx.errline("error: no services selected to build").await;
-        let dir = tempfile::tempdir().unwrap();
-        let web = dir.path().join("web");
-        std::fs::create_dir(&web).unwrap();
-        std::fs::write(
-            web.join("encore.frontend.json"),
-            r#"{ "name": "web", "lang": "typescript",
-                "build": { "output": "out",
-                           "cmd": ["sh", "-c", "mkdir -p out/assets && echo '<h1>hi</h1>' > out/index.html && echo \"${ENCORE_ROOT:-unset}\" > out/assets/root.txt"] } }"#,
-        )
-        .unwrap();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4bf069cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d5b54503` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

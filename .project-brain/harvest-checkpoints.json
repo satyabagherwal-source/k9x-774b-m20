@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T09:44:38.421Z",
+  "last_updated": "2026-12-18T10:02:36.002Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "71aa7a2ec406ec6a9ef2ec094286f7f164070b009efc75f6310658b350d1cc9a",
-      "verified_at": "2026-12-18T05:53:07.067Z",
+      "content_hash": "adaee9725dcecc2711c163745f26bf697129052677667394a33451c69498e500",
+      "verified_at": "2026-12-18T10:02:36.001Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T05:53:07.067Z"
+      "last_updated": "2026-12-18T10:02:36.001Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7476,14 +7476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-encoredev-encore",
-      "content_hash": "7119b09f878603c002279c7c246fb619a701c5186db73eeb08d2ac70cb8d32c4",
-      "verified_at": "2026-12-17T06:19:30.503Z",
+      "content_hash": "54cd1efe828ce46f8abb1804d6900572e1fa71dc362475ccffe3366cf5d26faa",
+      "verified_at": "2026-12-18T10:02:28.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T06:19:30.503Z"
+      "last_updated": "2026-12-18T10:02:28.700Z"
     },
     "rqlite/rqlite": {
       "repository": "rqlite/rqlite",
@@ -21501,14 +21501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-black-forest-labs-flung-8b",
-      "content_hash": "824f22a677e52b0e57b3dab13489ad7430995b4fd288f7c7c9c5ebbe246a136b",
-      "verified_at": "2026-12-09T23:25:09.037Z",
+      "content_hash": "41b2cae4dbf986fdc607866014487ed3eff2c89beacf08383f5dc223b8cf87a7",
+      "verified_at": "2026-12-18T10:02:22.507Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T23:25:09.037Z"
+      "last_updated": "2026-12-18T10:02:22.507Z"
     },
     "uzairansaruzi/hermex": {
       "repository": "uzairansaruzi/hermex",

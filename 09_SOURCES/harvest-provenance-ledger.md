@@ -20043,3 +20043,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ai-coustics-quail-voice-focus` | `https://huggingface.co/ai-coustics/quail-voice-focus` | `hf-ai-cous` | Multi-dimensional audit evidence | 2026-12-18T09:44:38.408Z |
 | `learn-dom-h-9ef00c13` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-18T09:45:25.223Z |
 | `learn-dom-k-736000c0` | `project://hf-ai-coustics-quail-voice-focus` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-coustics-quail-voice-focus-learnings.md` | 2026-12-18T09:46:16.526Z |
+| `learn-huggingface-black-forest-labs-flung-8b` | `https://huggingface.co/black-forest-labs/flung-8b` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-18T10:02:22.489Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `d5b54503` | Multi-dimensional audit evidence | 2026-12-18T10:02:28.690Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0aa53912` | Multi-dimensional audit evidence | 2026-12-18T10:02:35.992Z |

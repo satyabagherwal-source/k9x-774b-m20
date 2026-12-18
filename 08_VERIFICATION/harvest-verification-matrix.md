@@ -20010,3 +20010,6 @@
 | `CYCLE-20261218-XMO2` | `2026-12-18T09:44:38.402Z` | `ai-coustics/quail-voice-focus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14773, Rule 14774, Rule 14775` | Yes (`bf7fe893...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:45:25.223Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-9EF00C13` [Domain H] | Yes (`24b95128...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T09:46:16.526Z` | `hf-ai-coustics-quail-voice-focus` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-736000C0` [Domain K] | Yes (`3a9f7cc1...`) |
+| `CYCLE-20261218-KFPU` | `2026-12-18T10:02:22.482Z` | `black-forest-labs/flung-8b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flung-8b-learnings.md` | Yes (`41b2cae4...`) |
+| `CYCLE-20261218-KKI4` | `2026-12-18T10:02:28.684Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14776` | Yes (`54cd1efe...`) |
+| `CYCLE-20261218-KQ4Y` | `2026-12-18T10:02:35.986Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14777` | Yes (`adaee972...`) |

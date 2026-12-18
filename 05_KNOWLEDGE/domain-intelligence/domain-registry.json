@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T09:46:28.403Z",
+  "last_updated": "2026-12-18T10:02:44.391Z",
   "total_records": 4371,
   "domains": {
     "A": {
@@ -10249,8 +10249,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "59c3ee45631c6a52b29db57dac590d0a12ac20cbc86b73d89014d0fce0e8edbb",
-      "created_at": "2026-12-17T06:19:31.344Z"
+      "content_hash": "065a5e2ea4fced466e6edb6be892461e0d9a8bbf55eefaae2005afe8f1fbcf0b",
+      "created_at": "2026-12-18T10:02:29.372Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -10336,8 +10336,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "8efd09c12240b4a1958bba367ad60d0bb98efff6f1faab1d692cbb5154ae41d0",
-      "created_at": "2026-12-17T06:19:38.761Z"
+      "content_hash": "0b01b8f575bbffbf3afff55232267d3a12bcebb170a5f49153ae962b17dcb547",
+      "created_at": "2026-12-18T10:02:42.186Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -17450,8 +17450,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "fedd37d2ec724dd0627edc9c2943a5afdb4ae02a9503fa41d8d18a9e3eb1f11a",
-      "created_at": "2026-12-18T05:53:07.663Z"
+      "content_hash": "5af4259c669475e7d53686748f3e36e79fcf4e475d4efaa8817894df42706717",
+      "created_at": "2026-12-18T10:02:36.686Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17900,8 +17900,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "76d1e5976a1c7690579139b68e04ea9ef549facff751312d894272fa805e1721",
-      "created_at": "2026-12-18T05:53:14.898Z"
+      "content_hash": "9a80a5850e3ba6289fa9d03c7909fba2526c307280284e73fac8b584aeab193f",
+      "created_at": "2026-12-18T10:02:44.391Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -59415,8 +59415,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flung-8b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-research-knowledge-intelligence-black-forest-labs-.md",
       "repository": "black-forest-labs/flung-8b",
-      "content_hash": "9e3c4a191e8e31ac4defc29714878e509760264640ef1be01fcf9b123d550a82",
-      "created_at": "2026-12-09T23:25:09.336Z"
+      "content_hash": "50ea740bf6bf2781e7904c2afff082695176c556c7140bab1fabf32a247192f5",
+      "created_at": "2026-12-18T10:02:22.871Z"
     },
     "DOM-D-D60D1B95": {
       "record_id": "DOM-D-D60D1B95",
@@ -59466,8 +59466,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flung-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flung-8b-learnings-research-knowledge-intelligence-hf-black.md",
       "repository": "hf-black-forest-labs-flung-8b-learnings",
-      "content_hash": "606eb80bf167539aa49010324d746bea8659cd2a2c3e372ab9f5f0c8490ba1b4",
-      "created_at": "2026-12-09T23:25:23.585Z"
+      "content_hash": "dfac590d13fc0950cae60d6a4ed186a682866a46143bfc94ebd12f1bb85c0d14",
+      "created_at": "2026-12-18T10:02:40.454Z"
     },
     "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-autoflow-core-invariants",

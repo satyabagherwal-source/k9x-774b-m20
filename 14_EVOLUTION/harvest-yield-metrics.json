@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T09:44:38.416Z",
-  "total_cycles_completed": 18818,
-  "total_learnings_persisted": 18818,
-  "total_rules_promoted": 15987,
+  "last_updated": "2026-12-18T10:02:35.998Z",
+  "total_cycles_completed": 18821,
+  "total_learnings_persisted": 18821,
+  "total_rules_promoted": 15989,
   "history": [
-    {
-      "timestamp": "2026-12-17T18:30:00.962Z",
-      "repository": "thinkingmachines/Inkling-2-Mini",
-      "learningId": "learn-huggingface-thinkingmachines-inkling-2-mini",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T18:30:11.498Z",
-      "repository": "touchlab/KaMPKit",
-      "learningId": "learn-github-touchlab-kampkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T18:30:12.055Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T18:30:18.197Z",
       "repository": "trinodb/trino",
@@ -1403,6 +1382,27 @@
       "repository": "ai-coustics/quail-voice-focus",
       "learningId": "learn-huggingface-ai-coustics-quail-voice-focus",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:02:22.496Z",
+      "repository": "black-forest-labs/flung-8b",
+      "learningId": "learn-huggingface-black-forest-labs-flung-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:02:28.697Z",
+      "repository": "encoredev/encore",
+      "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T10:02:35.998Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

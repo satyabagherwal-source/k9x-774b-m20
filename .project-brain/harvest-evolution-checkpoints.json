@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T09:46:29.223Z",
+  "last_updated": "2026-12-18T10:02:44.942Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T09:10:39.723Z",
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-18T05:53:13.614Z",
+      "processed_at": "2026-12-18T10:02:42.795Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1033,7 +1033,7 @@
       "staged_for_review": 1
     },
     "encoredev-encore-learnings.md": {
-      "processed_at": "2026-12-17T06:19:37.762Z",
+      "processed_at": "2026-12-18T10:02:40.810Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4423,7 +4423,7 @@
       "staged_for_review": 0
     },
     "hf-black-forest-labs-flung-8b-learnings.md": {
-      "processed_at": "2026-12-09T23:25:23.218Z",
+      "processed_at": "2026-12-18T10:02:40.032Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5043,7 +5043,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11832,
+  "total_dossiers_evaluated": 11835,
   "total_canonical_promoted": 1059,
-  "total_staged_for_review": 8759
+  "total_staged_for_review": 8761
 }
