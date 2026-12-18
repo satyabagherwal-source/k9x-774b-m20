@@ -20074,3 +20074,7 @@
 | `CYCLE-20261218-1FNR` | `2026-12-18T16:47:30.183Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14811` | Yes (`129a5566...`) |
 | `CYCLE-20261218-1I0T` | `2026-12-18T16:47:33.245Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14812` | Yes (`ec374bf8...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T16:48:23.980Z` | `chrisbanes-skills` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-B50AEC7D` [Domain K] | Yes (`980f238c...`) |
+| `CYCLE-20261218-NAA7` | `2026-12-18T17:04:29.647Z` | `facebook/universal-brain-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md` | Yes (`c65e1d93...`) |
+| `CYCLE-20261218-NCSJ` | `2026-12-18T17:04:32.899Z` | `salvo-rs/salvo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14813` | Yes (`d4c43e29...`) |
+| `CYCLE-20261218-NINV` | `2026-12-18T17:04:40.507Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14814` | Yes (`b29e6f83...`) |
+| `CYCLE-20261218-NLET` | `2026-12-18T17:04:44.069Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7938` | Yes (`1919d425...`) |

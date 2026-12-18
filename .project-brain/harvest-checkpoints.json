@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T16:47:33.267Z",
+  "last_updated": "2026-12-18T17:04:44.088Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "d651e29b425d596d02b88c6183c284541d9a6c09fbe7bbcccaa9a0b683fb3c41",
-      "verified_at": "2026-12-18T08:02:16.272Z",
+      "content_hash": "1919d4258f97ab6ed07114598d435d6619f9e9b182519a4216cab606572a6ea7",
+      "verified_at": "2026-12-18T17:04:44.087Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T08:02:16.272Z"
+      "last_updated": "2026-12-18T17:04:44.087Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -8346,14 +8346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-salvo-rs-salvo",
-      "content_hash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
-      "verified_at": "2026-12-15T09:31:53.457Z",
+      "content_hash": "d4c43e29bd5d64393983419328857a0ca00b58f610efd85e8d3dbc8818fbcb14",
+      "verified_at": "2026-12-18T17:04:32.917Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T09:31:53.457Z"
+      "last_updated": "2026-12-18T17:04:32.917Z"
     },
     "react/metro": {
       "repository": "react/metro",
@@ -9066,14 +9066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rook-rook",
-      "content_hash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
-      "verified_at": "2026-12-17T12:52:52.518Z",
+      "content_hash": "b29e6f83afe3674ee0becb9caabc446c95422cf2d02f11c05a115e036196831f",
+      "verified_at": "2026-12-18T17:04:40.525Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:52:52.518Z"
+      "last_updated": "2026-12-18T17:04:40.525Z"
     },
     "genkit-ai/genkit": {
       "repository": "genkit-ai/genkit",
@@ -22236,14 +22236,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-universal-brain-base",
-      "content_hash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
-      "verified_at": "2026-12-11T22:34:41.344Z",
+      "content_hash": "c65e1d934a5d4355ddff4981a7b6fc495f1c969ae53b0382ba46c304f1313bec",
+      "verified_at": "2026-12-18T17:04:29.676Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T22:34:41.344Z"
+      "last_updated": "2026-12-18T17:04:29.676Z"
     },
     "ehl-markets/R2R": {
       "repository": "ehl-markets/R2R",

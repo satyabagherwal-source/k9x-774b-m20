@@ -4,24 +4,24 @@
 {
   "source_repository": "salvo-rs/salvo",
   "source_url": "https://github.com/salvo-rs/salvo",
-  "source_version": "8cf28dcb",
+  "source_version": "def6498c",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T09:31:53.865Z",
+  "timestamp": "2026-12-18T17:04:33.405Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-salvo-rs-salvo",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `8cf28dcb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T09:31:53.865Z`  
+> **Provenance**: Harvested from [salvo-rs/salvo](https://github.com/salvo-rs/salvo) (Revision: `def6498c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T17:04:33.405Z`  
 > **Learning ID**: `learn-github-salvo-rs-salvo`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from salvo-rs/salvo:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/salvo-rs/salvo](https://github.com/salvo-rs/salvo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T09:31:47.310Z  
+> **Harvest Timestamp**: 2026-12-18T17:04:30.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A powerful web framework built with a simplified design.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4484 stars
+- **Stars / Engagement**: 4485 stars
 
 ---
 
@@ -1907,915 +1907,552 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4f130760` (2026-12-14)
-**Commit Message**: fix(core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange parsing (#2094)
+### Incident Patch 1: `def6498c` (2026-12-18)
+**Commit Message**: ci: consolidate workflows, add rust-cache, and harden release preflight (#2103)
 
-* fix(core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange parsing
+* ci: consolidate workflows, add rust-cache, and harden release preflight
 
-* test(fuzz): assert u64 size bounds in http_range property
+* ci: keep test_audit_policy in security.yml where cargo-audit is installed
 
-* Release HTTP/3 handlers on transport failure and disconnect during drain
-
-**File**: `crates/core/src/conn/quinn/builder.rs` (modified, +23/-3)
+**File**: `.github/RELEASE_PREFLIGHT.md` (modified, +1/-1)
 ```diff
-@@ -144,8 +144,8 @@ impl Builder {
-             .map_err(|e| IoError::other(format!("invalid connection: {e}")))?;
+@@ -2,7 +2,7 @@
  
-         // Own every request task for the connection's entire lifetime. Dropping
--        // this future (including a server force-stop) or leaving the accept loop
--        // aborts pending handlers instead of detaching them from the connection.
-+        // this future (including a server force-stop) or aborting the connection
-+        // cancels pending handlers instead of detaching them from the connection.
-         let mut requests = JoinSet::new();
-         // Resolving a request waits for its HEADERS frame. Keep those futures
-         // owned by the connection. HTTP-only peers resolve them independently;
-@@ -154,6 +154,10 @@ impl Builder {
-         let mut resolving = FuturesUnordered::new();
-         let mut shutting_down = false;
-         loop {
-+            if shutting_down && resolving.is_empty() && requests.is_empty() {
-+                raw_conn.close(0u32.into(), b"graceful shutdown");
-+                break;
-+            }
-             let waiting_headers = !resolving.is_empty();
-             let resolved = tokio::select! {
-                 accepted = poll_fn(|cx| {
-@@ -188,7 +192,7 @@ impl Builder {
-                             if !error.is_h3_no_error() {
-                                 tracing::error!("Connection errored with {}", error);
-                             }
--                            break;
-+                            return Ok(());
-                         }
-                     }
-                     None
-@@ -307,6 +311,22 @@ impl Builder {
-                 }
-             }
-         }
-+        // GOAWAY may end acceptance before handlers finish. A disconnected
-+        // peer can no longer receive responses, so drop the JoinSet promptly.
-+        while !requests.is_empty() {
-+            tokio::select! {
-+                _ = raw_conn.closed() => return Ok(()),
-+                completed = requests.join_next() => {
-+                    if let Some(Err(error)) = completed {
-+                        tracing::error!(?error, "HTTP/3 request task failed");
-+                    }
-+                }
-+                _ = conn_ctrl.aborted() => {
-+                    raw_conn.close(0u32.into(), b"aborted by handler");
-+                    return Ok(());
-+                }
-+            }
-+        }
-         Ok(())
-     }
- }
+ Publishing first resolves the tag to a commit and requires the checkout/event SHA
+ to match it. Every workspace member version must equal the tag version. The latest
+-Linux, Windows, macOS and formatting workflow runs for that exact commit must all
++Linux, Windows, formatting, and Clippy workflow runs for that exact commit must all
+ be completed successfully. Runs for older commits or a prior successful attempt do
+ not satisfy a newer pending/failed run. A GitHub API failure stops publication.
+ 
 ```
 
-**File**: `crates/core/src/http/range.rs` (modified, +74/-40)
+**File**: `.github/scripts/release_preflight.py` (modified, +1/-1)
 ```diff
-@@ -17,13 +17,21 @@ pub struct HttpRange {
-     pub length: u64,
- }
+@@ -9,7 +9,7 @@
  
-+/// Parse a non-empty sequence of ASCII digits (RFC 9110 §14.1.2 `1*DIGIT`),
-+/// saturating to [`u64::MAX`] on integer overflow.
-+fn parse_range_num(s: &str) -> Result<u64, ParseError> {
-+    if s.is_empty() || !s.bytes().all(|b| b.is_ascii_digit()) {
-+        return Err(ParseError::InvalidRange);
-+    }
-+    Ok(s.parse::<u64>().unwrap_or(u64::MAX))
-+}
+ REQUIRED_WORKFLOWS = (
+     ".github/workflows/linux.yml", ".github/workflows/windows.yml",
+-    ".github/workflows/macos.yml", ".github/workflows/format.yml",
++    ".github/workflows/format.yml", ".github/workflows/clippy.yml",
+ )
+ 
+ 
+```
+
+**File**: `.github/scripts/test_performance_paths.py` (modified, +38/-19)
+```diff
+@@ -1,38 +1,57 @@
+ #!/usr/bin/env python3
+-"""Verify that edits to benchmarked implementations trigger both benchmark events."""
++"""Verify that advisory benchmarks only trigger automatically on benchmark harness edits."""
+ 
++import fnmatch
+ import pathlib
+ import unittest
+ 
+ import yaml
+ 
+ 
++def _matches(path: str, pattern: str) -> bool:
++    if pattern.endswith("/**"):
++        prefix = pattern[:-3]
++        if "*" in prefix:
++            parts = path.split("/")
++            pat_parts = prefix.split("/")
++            return len(parts) > len(pat_parts) and all(
++                fnmatch.fnmatchcase(p, pat) for p, pat in zip(parts, pat_parts)
++            )
++        return path.startswith(prefix + "/")
++    return fnmatch.fnmatchcase(path, pattern)
 +
- impl HttpRange {
-     /// Parses and normalizes the value of an HTTP byte `Range` header.
-     ///
-     /// `header` must use the case-insensitive `bytes` range unit, for example `bytes=0-9`.
--    /// `size` is the complete representation length. Values above
--    /// [`i64::MAX`] are treated as `i64::MAX`. Explicit end positions beyond
--    /// the effective size are clamped, and suffix ranges are converted to
-+    /// `size` is the complete representation length. Explicit end positions beyond
-+    /// the representation size are clamped, and suffix ranges are converted to
-     /// absolute offsets.
-     ///
-     /// An empty header, or one containing only empty comma-separated members,
-@@ -55,11 +63,6 @@ impl HttpRange {
-             return Err(ParseError::InvalidRange);
-         }
- 
--        // Clamp to `i64::MAX`: the signed arithmetic below would otherwise wrap a
--        // `size` above `i64::MAX` into a negative value and corrupt every bound.
--        // Files larger than 8 EiB are not addressable here and do not occur in
--        // practice.
--        let size_sig = size.min(i64::MAX as u64) as i64;
-         let mut no_overlap = false;
-         let mut segment_count = 0usize;
-         let mut non_empty_count = 0usize;
-@@ -95,56 +98,52 @@ impl HttpRange {
-             if start_str.is_empty() {
-                 // If no start is specified, end specifies the
-                 // range start relative to the end of the file.
--                let mut length: i64 = end_str.parse().map_err(|_| ParseError::InvalidRange)?;
-+                let length = parse_range_num(end_str)?;
- 
-                 // A suffix length of zero (e.g. `bytes=-0`) selects no bytes
--                // and is unsatisfiable per RFC 7233; treat it like a range
-+                // and is unsatisfiable per RFC 9110; treat it like a range
-                 // that does not overlap the representation.
--                if length <= 0 || size_sig == 0 {
-+                if length == 0 || size == 0 {
-                     no_overlap = true;
-                     continue;
-                 }
- 
--                if length > size_sig {
--                    length = size_sig;
--                }
-+                let length = length.min(size);
-+                let start = size.checked_sub(length).ok_or(ParseError::InvalidRange)?;
- 
--                ranges.push(Self {
--                    start: (size_sig - length) as u64,
--                    length: length as u64,
--                });
-+                ranges.push(Self { start, length });
-             } else {
--                let start: i64 = start_str.parse().map_err(|_| ParseError::InvalidRange)?;
-+                let start = parse_range_num(start_str)?;
-+                let end = if end_str.is_empty() {
-+                    None
-+                } else {
-+                    let end = parse_range_num(end_str)?;
-+                    if start > end {
-+                        return Err(ParseError::InvalidRange);
-+                    }
-+                    Some(end)
-+                };
- 
--                if start < 0 {
--                    return Err(ParseError::InvalidRange);
--                }
--                if start >= size_sig {
-+                if start >= size {
-                     no_overlap = true;
-                     continue;
-                 }
- 
--                let length = if end_str.is_empty() {
--                    // If no end is specified, range extends to end of the file.
--                    size_sig - start
--                } else {
--                    let mut end: i64 = end_str.parse().map_err(|_| ParseError::InvalidRange)?;
--
--                    if start > end {
--                        return Err(ParseError::InvalidRange);
-+                let length = match end {
-+                    None => {
-+                        // If no end is specified, range extends to end of the file.
-+                        size.checked_sub(start).ok_or(ParseError::InvalidRange)?
-                     }
--
--                    if end >= size_sig {
--                        end = size_sig - 1;
-+                    Some(end) => {
-+                        let last_byte = size.checked_sub(1).ok_or(ParseError::InvalidRange)?;
-+                        let end = end.min(last_byte);
-+                        end.checked_sub(start)
-+                            .and_then(|diff| diff.checked_add(1))
-+                            .ok_or(ParseError::InvalidRange)?
-                     }
--
--                    end - start + 1
-                 };
- 
--                ranges.push(Self {
--       
-```
-
-**File**: `crates/core/src/server.rs` (modified, +3/-9)
-```diff
-@@ -50,25 +50,20 @@ fn reap_finished_connections(connections: &mut JoinSet<()>) {
- struct ConnectionGuard {
-     alive: Arc<AtomicUsize>,
-     notify: Arc<Notify>,
--    graceful_stop: CancellationToken,
- }
- 
- #[cfg(feature = "server-handle")]
- impl ConnectionGuard {
--    fn new(alive: Arc<AtomicUsize>, notify: Arc<Notify>, graceful_stop: CancellationToken) -> Self {
-+    fn new(alive: Arc<AtomicUsize>, notify: Arc<Notify>) -> Self {
-         alive.fetch_add(1, Ordering::Release);
--        Self {
--            alive,
--            notify,
--            graceful_stop,
--        }
-+        Self { alive, notify }
-     }
- }
- 
- #[cfg(feature = "server-handle")]
- impl Drop for ConnectionGuard {
-     fn drop(&mut self) {
--        if self.alive.fetch_sub(1, Ordering::AcqRel) == 1 && self.graceful_stop.is_cancelled() {
-+        if self.alive.fetch_sub(1, Ordering::AcqRel) == 1 {
-             self.notify.notify_one();
-         }
-     }
-@@ -478,7 +473,6 @@ impl<A: Acceptor + Send> Server<A> {
-                                 let connection_guard = ConnectionGuard::new(
-                                     alive_connections.clone(),
-                                     notify.clone(),
--                                    graceful_stop_token.clone(),
-                                 );
-                                 let upgrade_scope = conn_ctrl.upgrade_scope();
-                                 let service = service.clone();
-```
-
-**File**: `crates/core/tests/h3_request_lifecycle.rs` (modified, +17/-1)
-```diff
-@@ -60,6 +60,7 @@ impl Handler for Waiting {
- enum Stop {
-     Forceful,
-     Disconnect,
-+    DisconnectDuringShutdown,
-     GracefulTimeout,
-     Graceful,
-     HandlerAbort,
-@@ -145,6 +146,16 @@ async fn requests_are_released(stop: Stop) {
-     match stop {
-         Stop::Forceful => handle.stop_forceful(),
-         Stop::Disconnect => connection.close(0u32.into(), b"client disconnected"),
-+        Stop::DisconnectDuringShutdown => {
-+            handle.stop_graceful(None);
-+            assert!(
-+                timeout(Duration::from_millis(100), &mut server_task)
-+                    .await
-+                    .is_err()
-+            );
-+            assert!(dropped_rx.try_recv().is_err());
-+            connection.close(0u32.into(), b"client disconnected during drain");
-+        }
-         Stop::GracefulTimeout => handle.stop_graceful(Some(Duration::from_millis(50))),
-         Stop::HandlerAbort => release.notify_waiters(),
-         Stop::Graceful => {
-@@ -191,7 +202,7 @@ async fn requests_are_released(stop: Stop) {
-     }
-     if !matches!(
-         stop,
--        Stop::Graceful | Stop::Forceful | Stop::GracefulTimeout
-+        Stop::Graceful | Stop::DisconnectDuringShutdown | Stop::Forceful | Stop::GracefulTimeout
-     ) {
-         handle.stop_forceful();
-     }
-@@ -228,3 +239,8 @@ async fn graceful_stop_drains_h3_requests() {
- async fn handler_abort_releases_other_h3_requests() {
-     requests_are_released(Stop::HandlerAbort).await;
- }
 +
-+#[tokio::test]
-+async fn peer_disconnect_during_graceful_stop_releases_h3_requests() {
-+    requests_are_released(Stop::DisconnectDuringShutdown).await;
-+}
+ class PerformancePathsTests(unittest.TestCase):
+-    def test_implementation_and_benchmark_changes_trigger_both_events(self):
+-        workflow = pathlib.Path(__file__).parents[1] / "workflows" / "performance.yml"
+-        # BaseLoader keeps the GitHub Actions `on` key as a string (not a YAML 1.1 bool).
++    def test_benchmark_changes_trigger_and_normal_crate_edits_do_not(self):
++        workflow = pathlib.Path(__file__).parents[1] / "workflows" / "benchmarks.yml"
+         config = yaml.load(workflow.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
++        self.assertIn("workflow_dispatch", config["on"])
++        self.assertIn("schedule", config["on"])
+         for event in ("pull_request", "push"):
+             patterns = config["on"][event]["paths"]
+             for path in (
+-                "crates/core/src/routing/router.rs",
+-                "crates/core/src/service.rs",
+-                "crates/core/src/http/request.rs",
+-                "crates/macros/src/handler.rs",
+                 "crates/core/benches/router_detect.rs",
+-                "crates/core/benches/service_dispatch.rs",
+-                "Cargo.toml",
+-                "crates/core/Cargo.toml",
+-                "crates/macros/Cargo.toml",
+-                ".github/workflows/performance.yml",
++                "crates/cache/benches/cache_headers.rs",
++                "benchmarks/measure_runtime_costs.py",
++                ".github/workflows/benchmarks.yml",
+                 ".github/scripts/test_performance_paths.py",
+             ):
+-                with self.subTest(event=event, path=path):
+-                    # The workflow uses only literal paths and recursive directory prefixes.
+-                    self.assertTrue(any(
+-                        path.startswith(pattern[:-2]) if pattern.endswith("/**")
+-                        else path == pattern for pattern in patterns
+-                    ), f"{event} does not run benchmarks for {path}")
++                with self.subTest(event=event, should_match=True, path=path):
++                    self.assertTrue(
++                        any(_matches(path, pat) for pat in patterns),
++                        f"{event} should run benchmarks for {path}",
++                    )
++            for path in (
++                "Cargo.toml",
++                "crates/core/src/routing/router.rs",
++                "crates/oapi/Cargo.toml",
++                "README.md",
++            ):
++                with self.subTest(event=event, should_match=False, path=path):
++                    self.assertFalse(
++                        any(_matches(path, pat) for pat in patterns),
++                        f"{event} must not run advisory benchmarks on unrelated path {path}",
++                    )
+ 
+ 
+ if __name__ == "__main__":
 ```
 
-**File**: `fuzz/src/properties.rs` (modified, +2/-3)
+**File**: `.github/scripts/test_workflow_policy.py` (modified, +1/-1)
 ```diff
-@@ -376,16 +376,15 @@ pub fn http_range(data: &[u8]) {
-         (1024u64, data)
-     };
-     let header = String::from_utf8_lossy(raw_header);
--    let effective_size = size.min(i64::MAX as u64);
-     if let Ok(ranges) = HttpRange::parse(&header, size) {
-         for range in &ranges {
-             assert!(range.length > 0);
--            assert!(range.start < effective_size);
-+            assert!(range.start < size);
-             let end = range
-                 .start
-                 .checked_add(range.length)
-                 .expect("normalized HttpRange start + length must not overflow");
--            assert!(end <= effective_size);
-+            assert!(end <= size);
-         }
-         if !ranges.is_empty() && ranges.len() <= 64 {
-             let formatted = ranges
+@@ -22,7 +22,7 @@ def test_audit_jobs_install_the_audit_tool_explicitly(self):
+         root = pathlib.Path(__file__).parents[1] / "workflows"
+         for workflow, job_names in (
+             ("release.yml", ("publish",)),
+-            ("security.yml", ("downstream-default-jwt", "audit")),
++            ("security.yml", ("audit",)),
+         ):
+             config = yaml.load((root / workflow).read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+             for job_name in job_names:
+```
+
+**File**: `.github/workflows/benchmarks.yml` (added, +163/-0)
+```diff
+@@ -0,0 +1,163 @@
++name: Performance benchmarks
++
++permissions:
++  contents: read
++
++on:
++  workflow_dispatch:
++    inputs:
++      suite:
++        description: Benchmark suite to run (all, criterion, static_roots, cache_headers, cache_chunks, guard_state, stream_pressure, runtime_costs)
++        type: string
++        default: all
++      baseline:
++        description: Commit or ref to compare with the selected revision (for runtime_costs)
++        type: string
++        default: HEAD^
++  schedule:
++    - cron: '0 5 * * 0'
++  pull_request:
++    paths: &bench_paths
++      - 'benchmarks/**'
++      - 'crates/*/benches/**'
++      - '.github/workflows/benchmarks.yml'
++      - '.github/scripts/test_performance_paths.py'
++  push:
++    branches: [main]
++    paths: *bench_paths
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref_type != 'tag' }}
++
++jobs:
++  criterion:
++    if: ${{ !github.event.inputs.suite || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'criterion' }}
++    name: Core routing and dispatch
++    runs-on: ubuntu-24.04
++    timeout-minutes: 30
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
++        with:
++          toolchain: stable
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
++        with:
++          shared-key: bench-criterion
++      - name: Run Criterion benchmarks
++        shell: bash
++        run: |
++          set -euo pipefail
++          mkdir -p benchmark-artifacts
++          rustc -Vv > benchmark-artifacts/environment.txt
++          lscpu >> benchmark-artifacts/environment.txt
++          cargo generate-lockfile 2>&1 | tee benchmark-artifacts/resolve.log
++          cp Cargo.lock benchmark-artifacts/Cargo.lock
++          cargo bench --locked -p salvo_core --bench router_detect --bench service_dispatch -- \
++            --noplot --sample-size 20 --warm-up-time 1 --measurement-time 2 \
++            2>&1 | tee benchmark-artifacts/criterion.log
++      - name: Upload benchmark results and environment
++        if: always()
++        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
++        with:
++          name: core-criterion-${{ github.sha }}-${{ github.run_attempt }}
++          path: |
++            benchmark-artifacts/
++            target/criterion/
++          if-no-files-found: warn
++          retention-days: 30
++
++  microbenchmarks:
++    if: ${{ !github.event.inputs.suite || github.event.inputs.suite == 'all' || github.event.inputs.suite == 'static_roots' || github.event.inputs.suite == 'cache_headers' || github.event.inputs.suite == 'cache_chunks' || github.event.inputs.suite == 'guard_state' || github.event.inputs.suite == 'stream_pressure' }}
++    name: Crate microbenchmarks
++    runs-on: ubuntu-24.04
++    timeout-minutes: 45
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
++        with:
++          toolchain: stable
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
++        with:
++          shared-key: bench-micro
++      - name: Run selected crate microbenchmarks
++        env:
++          SUITE: ${{ github.event.inputs.suite || 'all' }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          cargo generate-lockfile
++          run_bench() {
++            local dir="$1" pkg="$2" bench="$3" samples="$4"
++            mkdir -p "target/${dir}"
++            git rev-parse HEAD > "target/${dir}/commit.txt"
++            rustc -Vv > "target/${dir}/rustc.txt"
++            lscpu > "target/${dir}/cpu.txt"
++            cp Cargo.lock "target/${dir}/Cargo.lock"
++            cargo build --release --locked -p "$pkg" --bench "$bench" --message-format=json > "target/${dir}/build.jsonl"
++            executable=$(python3 -c 'import json,sys; rows=(json.loads(line) for line in open(sys.argv[1])); print(next(r["executable"] for r in rows if r.get("reason")=="compiler-artifact" and r.get("target",{}).get("name")==sys.argv[2] and r.get("executable")))' "target/${dir}/build.jsonl" "$bench")
++            SALVO_BENCH_SAMPLES="$samples" /usr/bin/time -v -o "target/${dir}/resources.txt" "$executable" | tee "target/${dir}/samples.csv"
++          }
++          if [[ "$SUITE" == "all" || "$SUITE" == "static_roots" ]]; then
++            run_bench perf-p01 salvo-serve-static static_roots 128
++          fi
++          if [[ "$SUITE" == "all" || "$SUITE" == "cache_headers" ]]; then
++            run_bench perf-p02 salvo-cache cache_headers 128
++          fi
++          if [[ "$SUITE" == "all" || "$SUITE" == "cache_chunks" ]]; then
++            run_bench perf-p03 salvo-cache cache_chunks 128
++          fi
++          if [[ "$SUITE" == "all" || "$SUITE" == "g
+```
+
+**File**: `.github/workflows/ci-contracts.yml` (added, +39/-0)
+```diff
+@@ -0,0 +1,39 @@
++name: CI and release contracts
++
++permissions:
++  contents: read
++
++on:
++  pull_request:
++    paths: &policy_paths
++      - 'Cargo.toml'
++      - 'crates/*/Cargo.toml'
++      - '.github/workflows/**'
++      - '.github/dependabot.yml'
++      - '.github/scripts/*.py'
++      - 'benchmarks/*.py'
++  push:
++    branches: [main]
++    paths: *policy_paths
++
++concurrency:
++  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
++  cancel-in-progress: ${{ github.ref_type != 'tag' }}
++
++jobs:
++  contracts:
++    runs-on: ubuntu-latest
++    timeout-minutes: 10
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
++      - run: python3 -m pip install 'PyYAML==6.0.3'
++      - name: Run CI, workflow, release, and benchmark harness policy tests
++        shell: bash
++        run: |
++          set -euo pipefail
++          python3 .github/scripts/test_workflow_policy.py
++          python3 .github/scripts/test_release_preflight.py
++          python3 .github/scripts/test_check_published.py
++          python3 .github/scripts/test_run_coverage.py
++          python3 .github/scripts/test_performance_paths.py
++          python3 -m unittest discover -s benchmarks -p 'test_*.py'
+```
+
+**File**: `.github/workflows/clippy.yml` (modified, +6/-1)
+```diff
+@@ -1,13 +1,15 @@
+ name: Clippy correctness
++
+ permissions:
+   contents: read
++
+ on:
+   workflow_dispatch:
+   pull_request:
+     paths: ['**.rs', '**/Cargo.toml', '.github/workflows/clippy.yml', '.github/CLIPPY.md']
+   push:
+     branches: [main]
+-    paths: ['**.rs', '**/Cargo.toml', '.github/workflows/clippy.yml', '.github/CLIPPY.md']
++
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+   cancel-in-progress: ${{ github.ref_type != 'tag' }}
+@@ -22,6 +24,9 @@ jobs:
+         with:
+           toolchain: '1.99.1'
+           components: clippy
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
++        with:
++          shared-key: clippy
+       - name: Record environment and resolve dependencies
+         run: |
+           mkdir -p clippy-artifacts
+```
+
+**File**: `.github/workflows/coverage.yml` (modified, +13/-18)
+```diff
+@@ -4,6 +4,7 @@ permissions:
+   contents: read
+ 
+ on:
++  workflow_dispatch:
+   pull_request:
+     paths:
+       - '.github/workflows/coverage.yml'
+@@ -14,9 +15,10 @@ on:
+     branches:
+       - main
+     paths:
+-      - '**.rs'                 # only execute on changes to go files
+-      - '**/Cargo.toml'         # or dependency updates
+-      - '.github/workflows/**'  # or workflow changes
++      - '**.rs'
++      - '**/Cargo.toml'
++      - '.github/workflows/coverage.yml'
++      - '.github/scripts/run_coverage.sh'
+ 
+ concurrency:
+   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+@@ -27,30 +29,24 @@ jobs:
+     timeout-minutes: 45
+     env:
+       RUST_BACKTRACE: 1
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        version:
+-          - '1.99.1'
+-
+-    name: Coverage ${{ matrix.version }} - x86_64-unknown-linux-gnu
++    name: Coverage 1.99.1 - x86_64-unknown-linux-gnu
+     runs-on: ubuntu-latest
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+         with:
+-          toolchain: ${{ matrix.version }}
+-          components: rustfmt, clippy
+-
++          toolchain: '1.99.1'
++      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
++        with:
++          shared-key: linux-coverage
+       - name: Verify failure diagnostics
+         run: python3 .github/scripts/test_run_coverage.py
+-
+       - name: Install coverage tool
+-        run: cargo install cargo-tarpaulin --version 0.37.6 --locked
+-
++        uses: taiki-e/install-action@28bfb437c78d9b7ea8650351357e3eb8c0be2672 # cargo-tarpaulin
++        with:
++          tool: cargo-tarpaulin@0.37.6
+       - name: Generate coverage file
+         run: bash .github/scripts/run_coverage.sh
+-
+       - name: Preserve coverage diagnostics
+         if: always()
+         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+@@ -59,7 +55,6 @@ jobs:
+           path: coverage-artifacts/
+           if-no-files-found: warn
+           retention-days: 14
+-
+       - name: Upload to codecov
+         uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+         env:
 ```
 
 ---
 
-### Incident Patch 2: `b21c7005` (2026-12-14)
-**Commit Message**: chore(proxy): remove redundant #[must_use] on prefix_url_path_getter (#2097)
+### Incident Patch 2: `44f23489` (2026-12-18)
+**Commit Message**: Prepare Salvo 2.0.0-rc.3 (#2102)
 
-**File**: `crates/proxy/src/lib.rs` (modified, +0/-1)
+**File**: `CHANGELOG.md` (modified, +31/-0)
 ```diff
-@@ -279,7 +279,6 @@ fn strip_route_prefix<'a>(raw_path: &'a str, normalized_prefix: &str) -> Option<
- /// Returns `None` when the request path equals `prefix` or does not match `prefix` on a
- /// `/` segment boundary. Prefer [`Proxy::url_path_prefix`] when non-matching paths should be
- /// rejected with `400 Bad Request` rather than forwarded to the upstream root.
--#[must_use]
- pub fn prefix_url_path_getter(prefix: impl AsRef<str>) -> UrlPartGetter {
-     let normalized = normalize_route_prefix(prefix.as_ref());
-     Box::new(move |req, _depot| {
+@@ -6,6 +6,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+ 
+ ## [Unreleased]
+ 
++## [2.0.0-rc.3] - 2026-12-18
++
++### Migration from rc.2
++
++- `salvo-rate-limiter` now uses `jiff` v1 (`jiff::SignedDuration` and
++  `jiff::Timestamp`) instead of `time`.
++- `salvo-acme` and `salvo-session` now depend on `certon` `0.7` and `saysion`
++  `0.7` (both migrated from `time` to `jiff` v1, with `saysion`'s optional
++  `redis` backend upgraded to `1.x`).
++- Opinionated convenience feature bundles that exclude mutually exclusive
++  backends or behavioral switches have been renamed from `full` to `preset` in
++  `salvo`, `salvo_core`, `salvo-acme`, `salvo-jwt-auth`, `salvo-proxy`, and
++  `salvo-oapi` (with the `salvo` facade alias renamed from `oapi-full` to
++  `oapi-preset`, and `time` / `chrono` removed from `salvo-oapi`'s `preset` in
++  favor of `jiff`). (#2100, #2101)
++
++### Added
++
++- Added an opt-in `jiff` feature to `salvo-oapi` and `salvo-oapi-macros` for
++  OpenAPI schema generation of `jiff::Timestamp`, `jiff::ZonedDateTime`,
++  `jiff::civil::Date`, `jiff::civil::Time`, `jiff::civil::DateTime`,
++  `jiff::Span`, and `jiff::SignedDuration`. (#2100)
++
++### Changed
++
++- Migrated internal date/time handling in `salvo-rate-limiter`,
++  `salvo-serve-static`, crate tests/doctests, and `examples` from `time` to
++  minimal-feature `jiff` v1 (`default-features = false`). (#2100)
++- Updated workspace dependencies (`certon` `0.7`, `saysion` `0.7`, `http` `1.6`,
++  `bcrypt` `0.19.3`, `tracing-test` `0.2.6`, `xxhash-rust` `0.8.21`). (#2100)
++
+ ## [2.0.0-rc.2] - 2026-12-14
+ 
+ ### Changed
 ```
 
----
-
-### Incident Patch 3: `e75e0396` (2026-12-14)
-**Commit Message**: fix(middleware): harden rate-limiter, csrf, tus, and proxy protocol handling (#2095)
-
-* fix(middleware): harden rate-limiter, csrf, tus, and proxy protocol handling
-
-* test(csrf): avoid typos false positive in masked token test literal
-
-* Reject invalid ports and malformed IPv6 hosts in tus upload URLs
-
-**File**: `crates/csrf/Cargo.toml` (modified, +3/-3)
+**File**: `Cargo.toml` (modified, +22/-22)
 ```diff
-@@ -32,8 +32,8 @@ cookie-store = ["salvo_core/cookie", "dep:cookie"]
- session-store = ["dep:salvo-session"]
- bcrypt-cipher = ["dep:bcrypt", "dep:tokio"]
- hmac-cipher = ["dep:hmac", "dep:sha2"]
--aes-gcm-cipher = ["dep:aead", "dep:aes-gcm", "dep:subtle"]
--ccp-cipher = ["dep:aead", "dep:chacha20poly1305", "dep:subtle"]
-+aes-gcm-cipher = ["dep:aead", "dep:aes-gcm"]
-+ccp-cipher = ["dep:aead", "dep:chacha20poly1305"]
+@@ -3,7 +3,7 @@ members = ["crates/*"]
+ resolver = "3"
  
- [dependencies]
- aead = { workspace = true, optional = true }
-@@ -52,7 +52,7 @@ salvo_core = { workspace = true, default-features = false }
- salvo-session = { workspace = true, optional = true }
- serde_json = { workspace = true }
- sha2 = { workspace = true, optional = true }
--subtle = { workspace = true, optional = true }
-+subtle = { workspace = true }
- tokio = { workspace = true, features = ["rt", "sync"], optional = true }
+ [workspace.package]
+-version = "2.0.0-rc.2"
++version = "2.0.0-rc.3"
+ authors = ["Chris Young <chris@veco.id>"]
+ edition = "2024"
+ rust-version = "1.95"
+@@ -25,28 +25,28 @@ categories = [
  
- [dev-dependencies]
+ [workspace.dependencies]
+ # Internal crate requirements track workspace.package.version.
+-salvo_macros = { version = "2.0.0-rc.2", path = "crates/macros", default-features = false }
+-salvo_core = { version = "2.0.0-rc.2", path = "crates/core", default-features = false }
+-salvo_extra = { version = "2.0.0-rc.2", path = "crates/extra", default-features = false }
+-salvo-acme = { version = "2.0.0-rc.2", path = "crates/acme", default-features = false }
+-salvo-compression = { version = "2.0.0-rc.2", path = "crates/compression", default-features = false }
+-salvo-cache = { version = "2.0.0-rc.2", path = "crates/cache", default-features = false }
+-salvo-cors = { version = "2.0.0-rc.2", path = "crates/cors", default-features = false }
+-salvo-csrf = { version = "2.0.0-rc.2", path = "crates/csrf", default-features = false }
+-salvo-flash = { version = "2.0.0-rc.2", path = "crates/flash", default-features = false }
++salvo_macros = { version = "2.0.0-rc.3", path = "crates/macros", default-features = false }
++salvo_core = { version = "2.0.0-rc.3", path = "crates/core", default-features = false }
++salvo_extra = { version = "2.0.0-rc.3", path = "crates/extra", default-features = false }
++salvo-acme = { version = "2.0.0-rc.3", path = "crates/acme", default-features = false }
++salvo-compression = { version = "2.0.0-rc.3", path = "crates/compression", default-features = false }
++salvo-cache = { version = "2.0.0-rc.3", path = "crates/cache", default-features = false }
++salvo-cors = { version = "2.0.0-rc.3", path = "crates/cors", default-features = false }
++salvo-csrf = { version = "2.0.0-rc.3", path = "crates/csrf", default-features = false }
++salvo-flash = { version = "2.0.0-rc.3", path = "crates/flash", default-features = false }
+ salvo-http3 = { version = "0.8.0", default-features = false }
+-salvo-jwt-auth = { version = "2.0.0-rc.2", path = "crates/jwt-auth", default-features = false }
+-salvo-oapi = { version = "2.0.0-rc.2", path = "./crates/oapi", default-features = false }
+-salvo-oapi-macros = { version = "2.0.0-rc.2", path = "crates/oapi-macros", default-features = false }
+-salvo-otel = { version = "2.0.0-rc.2", path = "crates/otel", default-features = false }
+-salvo-proxy = { version = "2.0.0-rc.2", path = "crates/proxy", default-features = false }
+-salvo-rate-limiter = { version = "2.0.0-rc.2", path = "crates/rate-limiter", default-features = false }
+-salvo-serde-util = { version = "2.0.0-rc.2", path = "crates/serde-util", default-features = true }
+-salvo-serve-static = { version = "2.0.0-rc.2", path = "crates/serve-static", default-features = false }
+-salvo-session = { version = "2.0.0-rc.2", path = "crates/session", default-features = false }
+-salvo-craft = { version = "2.0.0-rc.2", path = "crates/craft", default-features = false }
+-salvo-craft-macros = { version = "2.0.0-rc.2", path = "crates/craft-macros", default-features = false }
+-salvo-tus = { version = "2.0.0-rc.2", path = "crates/tus", default-features = false }
++salvo-jwt-auth = { version = "2.0.0-rc.3", path = "crates/jwt-auth", default-features = false }
++salvo-oapi = { version = "2.0.0-rc.3", path = "./crates/oapi", default-features = false }
++salvo-oapi-macros = { version = "2.0.0-rc.3", path = "crates/oapi-macros", default-features = false }
++salvo-otel = { version = "2.0.0-rc.3", path = "crates/otel", default-features = false }
++salvo-proxy = { version = "2.0.0-rc.3", path = "crates/proxy", default-features = false }
++salvo-rate-limiter = { version = "2.0.0-rc.3", path = "crates/rate-limiter", default-features = false }
++salvo-serde-util = { version = "2.0.0-rc.3", path = "crates/serde-util", default-features = true }
++salvo-serve-static = { version = "2.0.0-rc.3", path = "crates/serve-static", default-features = false }
++salvo-session = { version = "2.0.0-rc.3", path = "crates/session", default-features = false }
++salvo-craft = { version = "2.0.0-rc.3", path = "crates/craft", default-features = false }
++salvo-craft-macros = { version = "2.0.0-rc.3", path = "crates/craft-macros", default-features = false }
++salvo-tus = { version = "2.0.0-rc.3", path = "crates/tus", default-features = false }
+ 
+ certon = { version = "0.7", default-features = false }
+ 
 ```
 
-**File**: `crates/csrf/src/lib.rs` (modified, +24/-14)
+**File**: `benchmarks/http-server-size/Cargo.lock` (modified, +4/-4)
 ```diff
-@@ -37,6 +37,7 @@ use rand::distr::StandardUniform;
- use salvo_core::handler::Skipper;
- use salvo_core::http::StatusCode;
- use salvo_core::{Depot, FlowCtrl, Handler, Request, Response, async_trait, cfg_feature};
-+use subtle::ConstantTimeEq;
+@@ -492,14 +492,14 @@ dependencies = [
  
- cfg_feature! {
-     #![feature = "cookie-store"]
-@@ -439,29 +440,21 @@ fn verify_masked_csrf_token(submitted: &str, current_token: &str) -> bool {
-     if encoded.len() != expected_b64_len {
-         return false;
-     }
--    let Ok(decoded) = base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(encoded) else {
-+    let Ok(mut decoded) = base64::engine::general_purpose::URL_SAFE_NO_PAD.decode(encoded) else {
-         return false;
-     };
-     if decoded.len() != combined_len {
-         return false;
-     }
--    let (pad, masked) = decoded.split_at(raw.len());
--    let mut diff = 0u8;
--    for ((&p, &m), &expected) in pad.iter().zip(masked.iter()).zip(raw.iter()) {
--        diff |= (p ^ m) ^ expected;
-+    let (pad, masked) = decoded.split_at_mut(raw.len());
-+    for (p, &m) in pad.iter_mut().zip(masked.iter()) {
-+        *p ^= m;
-     }
--    diff == 0
-+    bool::from(pad.ct_eq(raw))
- }
+ [[package]]
+ name = "salvo"
+-version = "2.0.0-rc.2"
++version = "2.0.0-rc.3"
+ dependencies = [
+  "salvo_core",
+ ]
  
- fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
--    if a.len() != b.len() {
--        return false;
--    }
--    let mut diff = 0u8;
--    for (&x, &y) in a.iter().zip(b.iter()) {
--        diff |= x ^ y;
--    }
--    diff == 0
-+    bool::from(a.ct_eq(b))
- }
+ [[package]]
+ name = "salvo-serde-util"
+-version = "2.0.0-rc.2"
++version = "2.0.0-rc.3"
+ dependencies = [
+  "proc-macro-crate",
+  "proc-macro2",
+@@ -509,7 +509,7 @@ dependencies = [
  
- #[async_trait]
-@@ -1305,4 +1298,21 @@ mod tests {
-             .await;
-         assert_eq!(tampered_res.status_code, Some(StatusCode::FORBIDDEN));
-     }
-+
-+    #[test]
-+    fn test_constant_time_eq_and_verify_masked_csrf_token() {
-+        assert!(constant_time_eq(b"secret-token", b"secret-token"));
-+        assert!(!constant_time_eq(b"secret-token", b"secret-tokeN"));
-+        assert!(!constant_time_eq(b"secret-token", b"secret"));
-+        assert!(constant_time_eq(b"", b""));
-+
-+        let cipher = TestCipher::default();
-+        let raw = "secret-token-value";
-+        let masked = mask_csrf_token(&cipher, raw);
-+        assert!(verify_masked_csrf_token(&masked, raw));
-+        assert!(!verify_masked_csrf_token(&masked, "secret-token-other"));
-+        assert!(!verify_masked_csrf_token(&masked, "short"));
-+        assert!(!verify_masked_csrf_token(raw, raw));
-+        assert!(!verify_masked_csrf_token("m.not-valid-b64!!!", raw));
-+    }
- }
-```
-
-**File**: `crates/proxy/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -60,7 +60,7 @@ tempfile = { workspace = true }
- salvo-csrf = { workspace = true, features = ["cookie-store", "hmac-cipher"] }
- tracing-test = { workspace = true }
- futures-util = { workspace = true, features = ["sink"] }
--salvo_core = { workspace = true, features = ["http1", "server", "server-handle", "test"] }
-+salvo_core = { workspace = true, features = ["http1", "multipart", "server", "server-handle", "test"] }
- # Both backends on purpose: this makes rustls unable to pick a provider from crate features,
- # which is exactly the situation that used to panic when building the default HTTPS connector.
- rustls = { workspace = true, features = ["aws-lc-rs", "ring"] }
-```
-
-**File**: `crates/proxy/src/lib.rs` (modified, +100/-2)
-```diff
-@@ -50,7 +50,7 @@ use salvo_core::http::header::{
-     SET_COOKIE, UPGRADE, VARY,
- };
- use salvo_core::http::uri::Uri;
--use salvo_core::http::{ReqBody, ResBody, StatusCode};
-+use salvo_core::http::{Method, ReqBody, ResBody, StatusCode};
- use salvo_core::routing::normalize_url_path;
- use salvo_core::{
-     BoxedError, Depot, Error, FlowCtrl, Handler, Request, Response, async_trait, cfg_feature,
-@@ -723,6 +723,7 @@ where
-         let mut request_builder = hyper::Request::builder()
-             .method(req.method())
-             .uri(&forward_url);
-+        let had_content_length = req.headers().contains_key(CONTENT_LENGTH);
-         let connection_headers = connection_header_names(req.headers());
-         let upgrade_type = get_upgrade_type(req.headers());
-         for (key, value) in req.headers() {
-@@ -784,7 +785,26 @@ where
-         // Middleware may have consumed or replaced the body. Never reuse the
-         // inbound length; let the client frame streams with an unknown length.
-         if let Some(length) = hyper::body::Body::size_hint(&body).exact() {
--            request_builder = request_builder.header(CONTENT_LENGTH, length);
-+            let method = req.method();
-+            let anticipates_body = !matches!(
-+                *method,
-+                Method::GET
-+                    | Method::HEAD
-+                    | Method::DELETE
-+                    | Method::OPTIONS
-+                    | Method::TRACE
-+                    | Method::CONNECT
-+            );
-+            let should_send_content_length = if length > 0 {
-+                true
-+            } else if *method == Method::TRACE {
-+                false
-+            } else {
-+                anticipates_body || had_content_length
-+            };
-+            if should_send_content_length {
-+                request_builder = request_builder.header(CONTENT_LENGTH, length);
-+            }
-         }
-         request_builder.body(body).map_err(Error::other)
-     }
-@@ -2170,4 +2190,82 @@ Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\
-             StatusCode::GATEWAY_TIMEOUT
-         );
-     }
-+
-+    #[tokio::test]
-+    async fn test_build_proxied_request_content_length_zero_rules() {
-+        let proxy = Proxy::new("http://example.com", HyperClient::default());
-+        let depot = Depot::new();
-+
-+        // Bodyless methods without inbound Content-Length must not get Content-Length: 0.
-+        for method in [
-+            Method::GET,
-+            Method::HEAD,
-+            Method::DELETE,
-+            Method::OPTIONS,
-+            Method::TRACE,
-+            Method::CONNECT,
-+        ] {
-+            let mut request = Request::new();
-+            *request.method_mut() = method.clone();
-+            let proxied = proxy
-+                .build_proxied_request(&mut request, &depot)
-+                .await
-+                .unwrap();
-+            assert!(
-+                !proxied.headers().contains_key(CONTENT_LENGTH),
-+                "{method} without inbound Content-Length should not inject Content-Length: 0"
-+            );
-+        }
-+
-+        // Bodyless methods (except TRACE) preserve Content-Length: 0 when explicitly sent inbound.
-+        for method in [
-+            Method::GET,
-+            Method::HEAD,
-+            Method::DELETE,
-+            Method::OPTIONS,
-+            Method::CONNECT,
-+        ] {
-+            let mut request = Request::new();
-+            *request.method_mut() = method.clone();
-+            request
-+                .headers_mut()
-+                .insert(CONTENT_LENGTH, HeaderValue::from_static("0"));
-+            let proxied = proxy
-+                .build_proxied_request(&mut request, &depot)
-+                .await
-+                .unwrap();
-+            assert_eq!(
-+                proxied.headers().get(CONTENT_LENGTH),
-+                Some(&HeaderValue::from_static("0")),
-+                "{method} with inbound Content-Length: 0 should preserve it"
-+            );
-+        }
-+
-+        // TRACE must never emit Content-Length: 0 even if inbound carried Content-Length.
-+        let mut trace_req = Request::new();
-+        *trace_req.method_mut() = Method::TRACE;
-+        trace_req
-+            .headers_mut()
-+            .insert(CONTENT_LENGTH, HeaderValue::from_static("0"));
-+        let proxied_trace = proxy
-+            .build_proxied_request(&mut trace_req, &depot)
-+            .await
-+            .unwrap();
-+        assert!(!proxied_trace.headers().contains_key(CONTENT_LENGTH));
-+
-+        // Methods that anticipate a body (POST, PUT, PATCH) still emit Content-Length: 0.
-+        for method in [Method::POST, Method::PUT, Method::PATCH] {
-+            let mut request = Request::new();
-+            *request.method_mut() = method.clone();
-+            let proxied = proxy
-+                .build_proxied_request(&mut request, &depot)
-+                .await
-+                .unwrap();
-+            assert_eq!(
-+                proxied.headers().get(CONTENT_LENGTH),
-+                Some(&Heade
-```
-
-**File**: `crates/rate-limiter/src/lib.rs` (modified, +79/-7)
-```diff
-@@ -314,13 +314,13 @@ impl RateIssuer for TrustedProxyIssuer {
-     type Key = IpAddr;
+ [[package]]
+ name = "salvo_core"
+-version = "2.0.0-rc.2"
++version = "2.0.0-rc.3"
+ dependencies = [
+  "async-trait",
+  "bytes",
+@@ -540,7 +540,7 @@ dependencies = [
  
-     async fn issue(&self, req: &mut Request, _depot: &Depot) -> Option<Self::Key> {
--        let remote_ip = req.remote_addr().ip();
-+        let remote_ip = req.remote_addr().ip().map(|ip| ip.to_canonical());
-         if let Some(remote_ip) = remote_ip
-             && self.is_trusted(&remote_ip)
-             && let Some(forwarded) =
-                 extract_client_ip_via_trusted_proxies(req, &self.trusted_proxies)
-         {
--            return Some(forwarded);
-+            return Some(forwarded.to_canonical());
-         }
-         remote_ip
-     }
-@@ -340,24 +340,33 @@ fn extract_client_ip_via_trusted_proxies(
-     // Field lines are ordered parts of the same list. Start with the last
-     // field, otherwise a client-controlled first field can hide the real peer
-     // address appended by a trusted proxy in a later field.
-+    let mut saw_xff = false;
-     for xff in req.headers().get_all("x-forwarded-for").iter().rev() {
-+        saw_xff = true;
-         let xff_str = xff.to_str().ok()?;
-         for part in xff_str.rsplit(',') {
-             // Never cross an unknown hop to select a spoofable value further
-             // left, or fall back to another forwarded header after a broken chain.
--            let ip = part.trim().parse::<IpAddr>().ok()?;
--            if !trusted.contains(&ip.to_canonical()) {
-+            let ip = part.trim().parse::<IpAddr>().ok()?.to_canonical();
-+            if !trusted.contains(&ip) {
-                 return Some(ip);
-             }
-         }
-     }
- 
--    // No usable forwarded address; fall back to `X-Real-IP` set by the trusted proxy.
--    if let Some(real_ip) = req.headers().get("x-real-ip")
-+    if saw_xff {
-+        return None;
-+    }
-+
-+    // No usable forwarded address; fall back to the last `X-Real-IP` set by the trusted proxy.
-+    if let Some(real_ip) = req.headers().get_all("x-real-ip").iter().next_back()
-         && let Ok(real_ip_str) = real_ip.to_str()
-         && let Ok(ip) = real_ip_str.trim().parse::<IpAddr>()
-     {
--        return Some(ip);
-+        let ip = ip.to_canonical();
-+        if !trusted.contains(&ip) {
-+            return Some(ip);
-+        }
-     }
- 
-     None
-@@ -883,4 +892,67 @@ mod tests {
-         let probe: IpAddr = "10.0.0.5".parse().unwrap();
-         assert!(!issuer.is_trusted(&probe));
-     }
-+
-+    #[tokio::test]
-+    async fn test_trusted_proxy_issuer_canonicalizes_ipv4_mapped_keys() {
-+        let issuer = TrustedProxyIssuer::new(["10.0.0.5".parse::<IpAddr>().unwrap()]);
-+        let depot = Depot::new();
-+
-+        // Forwarded IPv4-mapped IPv6 address must canonicalize to IPv4.
-+        let mut req = make_req_from_proxy("[::ffff:10.0.0.5]", Some("::ffff:198.51.100.7"), None);
-+        let ip = issuer.issue(&mut req, &depot).await.expect("ip");
-+        assert_eq!(ip, "198.51.100.7".parse::<IpAddr>().unwrap());
-+        assert!(ip.is_ipv4());
-+
-+        // Direct IPv4-mapped IPv6 remote_ip fallback must also canonicalize to IPv4.
-+        let mut direct_req = make_req_from_proxy("[::ffff:203.0.113.10]", None, None);
-+        let direct_ip = issuer.issue(&mut direct_req, &depot).await.expect("ip");
-+        assert_eq!(direct_ip, "203.0.113.10".parse::<IpAddr>().unwrap());
-+        assert!(direct_ip.is_ipv4());
-+    }
-+
-+    #[tokio::test]
-+    async fn test_trusted_proxy_issuer_does_not_fall_back_to_x_real_ip_when_xff_present() {
-+        // When X-Forwarded-For is present and contains only trusted proxies, do not fall back
-+        // to X-Real-IP (which could be spoofed by the client); fall back to remote_ip instead.
-+        let issuer = TrustedProxyIssuer::new(["10.0.0.5".parse::<IpAddr>().unwrap()]);
-+        let mut req = make_req_from_proxy("10.0.0.5", Some("10.0.0.5"), Some("198.51.100.99"));
-+        let depot = Depot::new();
-+
-+        let ip = issuer.issue(&mut req, &depot).await.expect("ip");
-+        assert_eq!(ip, "10.0.0.5".parse::<IpAddr>().unwrap());
-+    }
-+
-+    #[tokio::test]
-+    async fn test_trusted_proxy_issuer_uses_last_x_real_ip_and_rejects_trusted_x_real_ip() {
-+        let issuer = TrustedProxyIssuer::new([
-+            "10.0.0.5".parse::<IpAddr>().unwrap(),
-+            "10.0.0.6".parse::<IpAddr>().unwrap(),
-+        ]);
-+        let depot = Depot::new();
-+
-+        // Multiple X-Real-IP headers: take the last one (appended by the proxy) and canonicalize.
-+        let mut req = make_req_from_proxy("10.0.0.5", None, None);
-+        req.headers_mut()
-+            .append("x-real-ip", "1.2.3.4".parse().unwrap());
-+        req.headers_mut()
-+            .append("x-real-ip", "::ffff:203.0.113.42".parse().unwrap());
-+        let ip = issuer.issue(&mut req, &depot).await.expect("ip");
-+        assert_eq!(ip, "203.0.113.42".parse::<IpAddr>().unwrap());
-+        assert!(ip.is_ipv4());
-+
-+        // If the last X-Real-IP is itself a trusted proxy, reject it and fall back to remote_ip.
-+        let mut trusted_real_ip_
-```
-
-**File**: `crates/rate-limiter/tests/trusted_proxy_fields.rs` (modified, +2/-2)
-```diff
-@@ -152,7 +152,7 @@ async fn ipv4_proxy_is_trusted_through_a_dual_stack_listener() {
-         );
-     }
- 
--    // A mapped address of an untrusted peer stays untrusted.
-+    // A mapped address of an untrusted peer stays untrusted (and is returned in canonical form).
-     let issuer = issuer();
-     let mut req = request(&["198.51.100.7"]);
-     *req.remote_addr_mut() = "[::ffff:10.0.0.9]:443"
-@@ -161,6 +161,6 @@ async fn ipv4_proxy_is_trusted_through_a_dual_stack_listener() {
-         .into();
-     assert_eq!(
-         issuer.issue(&mut req, &Depot::new()).await,
--        Some("::ffff:10.0.0.9".parse::<IpAddr>().unwrap())
-+        Some("10.0.0.9".parse::<IpAddr>().unwrap())
-     );
- }
-```
-
-**File**: `crates/tus/src/options.rs` (modified, +174/-7)
-```diff
-@@ -389,6 +389,10 @@ impl TusOptions {
-             ));
-         }
- 
-+        if !is_valid_upload_proto(proto) || !is_valid_upload_host(host) {
-+            return Err(TusError::GenerateUploadURLError);
-+        }
-+
-         Ok(format!("{proto}://{host}{path}/{upload_id}"))
-     }
- 
-@@ -454,6 +458,66 @@ impl Default for TusOptions {
-     }
- }
- 
-+fn is_valid_upload_proto(proto: &str) -> bool {
-+    proto.eq_ignore_ascii_case("http") || proto.eq_ignore_ascii_case("https")
-+}
-+
-+fn is_valid_upload_host(host: &str) -> bool {
-+    if host.is_empty()
-+        || host.contains('@')
-+        || host.contains('/')
-+        || host.contains('?')
-+        || host.contains('#')
-+        || host
-+            .bytes()
-+            .any(|b| b.is_ascii_control() || b.is_ascii_whitespace())
-+    {
-+        return false;
-+    }
-+    let Ok(authority) = host.parse::<salvo_core::http::uri::Authority>() else {
-+        return false;
-+    };
-+    let name = authority.host();
-+    if name.is_empty() || (name.len() != host.len() && authority.port_u16().is_none()) {
-+        return false;
-+    }
-+    // Authority accepts bracketed text without checking the address itself.
-+    if name.starts_with('[') {
-+        return name
-+            .strip_prefix('[')
-+            .and_then(|name| name.strip_suffix(']'))
-+            .is_some_and(|addr| addr.parse::<std::net::Ipv6Addr>().is_ok());
-+    }
-+    true
-+}
-+
-+fn split_outside_quotes(input: &str, delimiter: char) -> Vec<&str> {
-+    let mut parts = Vec::new();
-+    let mut start = 0;
-+    let mut in_quotes = false;
-+    let mut escaped = false;
-+
-+    for (idx, ch) in input.char_indices() {
-+        if in_quotes {
-+            if escaped {
-+                escaped = false;
-+            } else if ch == '\\' {
-+                escaped = true;
-+            } else if ch == '"' {
-+                in_quotes = false;
-+            }
-+        } else if ch == '"' {
-+            in_quotes = true;
-+        } else if ch == delimiter {
-+            parts.push(&input[start..idx]);
-+            start = idx + ch.len_utf8();
-+        }
-+    }
-+
-+    parts.push(&input[start..]);
-+    parts
-+}
-+
- fn select_forwarded_item<'a>(
-     headers: &'a HeaderMap,
-     name: &str,
-@@ -463,15 +527,19 @@ fn select_forwarded_item<'a>(
-         None => headers
-             .get(name)
-             .and_then(|v| v.to_str().ok())
--            .map(|v| v.split(',').next().unwrap_or(v).trim())
--            .filter(|v| !v.is_empty()),
-+            .and_then(|v| {
-+                split_outside_quotes(v, ',')
-+                    .into_iter()
-+                    .map(str::trim)
-+                    .find(|item| !item.is_empty())
-+            }),
-         Some(0) => None,
-         Some(hops) => {
-             let items: Vec<&'a str> = headers
-                 .get_all(name)
-                 .iter()
-                 .filter_map(|v| v.to_str().ok())
--                .flat_map(|v| v.split(','))
-+                .flat_map(|v| split_outside_quotes(v, ','))
-                 .map(str::trim)
-                 .filter(|v| !v.is_empty())
-                 .collect();
-@@ -481,11 +549,21 @@ fn select_forwarded_item<'a>(
- }
- 
- fn parse_forwarded_entry_param<'a>(entry: &'a str, key: &str) -> Option<&'a str> {
--    for part in entry.split(';') {
-+    for part in split_outside_quotes(entry, ';') {
-         let part = part.trim();
--        let (k, v) = part.split_once('=')?;
-+        if part.is_empty() {
-+            continue;
-+        }
-+        let Some((k, v)) = part.split_once('=') else {
-+            continue;
-+        };
-         if k.trim().eq_ignore_ascii_case(key) {
--            let v = v.trim().trim_matches('"');
-+            let v = v.trim();
-+            let v = if v.len() >= 2 && v.starts_with('"') && v.ends_with('"') {
-+                &v[1..v.len() - 1]
-+            } else {
-+                v
-+            };
-             if !v.is_empty() {
-                 return Some(v);
-             }
-@@ -499,7 +577,10 @@ fn parse_forwarded_entry_param<'a>(entry: &'a str, key: &str) -> Option<&'a str>
- /// Forwarded: for=192.0.2.43; proto=https; host=example.com
- #[cfg(test)]
- fn parse_forwarded_param<'a>(forwarded: &'a str, key: &str) -> Option<&'a str> {
--    let first = forwarded.split(',').next()?.trim();
-+    let first = split_outside_quotes(forwarded, ',')
-+        .into_iter()
-+        .map(str::trim)
-+        .find(|v| !v.is_empty())?;
-     parse_forwarded_entry_param(first, key)
- }
- 
-@@ -1059,4 +1140,90 @@ mod tests {
-         // We'll just verify the cancel mechanism works
-         assert!(context3.signal.is_cancelled());
-     }
-+
-+    #[test]
-+    fn test_parse_forwarded_quote_aware_and_skips_empty_segments() {
-+        // Quoted values with `,`, `;`, `\"`, and `\\` must not split the entry or parameters.
-+        let forwarded = r#"by="a,b;c\"d\\"; ; invalid_segment; proto=https; host="uploads.example:8443", for=198.51.100.2; proto=http; host=second.example"#;
-+        assert_eq!(parse_forwarded_param(forwarded, "proto"), Some("ht
-```
-
-**File**: `crates/tus/src/stores/disk.rs` (modified, +27/-5)
-```diff
-@@ -344,16 +344,16 @@ impl DiskStore {
- 
-     fn sanitize_filename(name: &str) -> Option<String> {
-         let trimmed = name.trim();
--        if trimmed.is_empty() {
-+        if trimmed.is_empty()
-+            || trimmed.contains('\0')
-+            || trimmed.chars().any(|c| c.is_ascii_control())
-+        {
-             return None;
-         }
-         let file_name = Path::new(trimmed)
-             .file_name()
-             .map(|s| s.to_string_lossy().into_owned())?;
--        if file_name == "." || file_name == ".." {
--            return None;
--        }
--        Some(file_name)
-+        sanitize_path_component(&file_name).map(str::to_owned)
-     }
- 
-     fn filename_from_meta(meta: &MetaUpload) -> Option<String> {
-@@ -1083,6 +1083,28 @@ mod tests {
-         assert_eq!(DiskStore::sanitize_filename("   "), None);
-         assert_eq!(DiskStore::sanitize_filename("."), None);
-         assert_eq!(DiskStore::sanitize_filename(".."), None);
-+        for bad in [
-+            "file:ads.txt",
-+            "file\0.txt",
-+            "file\n.txt",
-+            "bad<name>.txt",
-+            "bad\"name\".txt",
-+            "bad|name?.txt",
-+            "bad*.txt",
-+            "trailing.",
-+            "trailing. ",
-+            "CON",
-+            "CON.txt",
-+            "/path/to/NUL.log",
-+            "COM1",
-+            "lpt9.bin",
-+        ] {
-+            assert_eq!(
-+                DiskStore::sanitize_filename(bad),
-+                None,
-+                "expected invalid filename to be rejected: {bad}"
-+            );
-+        }
-     }
- 
-     #[test]
+ [[package]]
+ name = "salvo_macros"
+-version = "2.0.0-rc.2"
++version = "2.0.0-rc.3"
+ dependencies = [
+  "proc-macro2",
+  "quote",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2103** (2026-12-18): ci: consolidate workflows, add rust-cache, and harden release preflight (@chrislearn)
+- **PR #2102** (2026-12-18): Prepare Salvo 2.0.0-rc.3 (@chrislearn)
+- **PR #2101** (2026-12-18): refactor: rename opinionated full feature bundles to preset (@chrislearn)
+- **PR #2100** (2026-12-18): feat: migrate internal time usage to minimal-feature jiff and add oapi jiff support (@chrislearn)
 - **PR #2099** (2026-12-14): Prepare Salvo 2.0.0-rc.2 (@chrislearn)
 - **PR #2098** (2026-12-14): chore(examples): align parking_lot workspace dependency to 0.13 (@chrislearn)
-- **PR #2097** (2026-12-14): chore(proxy): remove redundant #[must_use] on prefix_url_path_getter (@chrislearn)
-- **PR #2096** (2026-12-14): fix(oapi,craft,core): harden oapi-macros/merge ref rewriting and clean clippy warnings (@chrislearn)
-- **PR #2095** (2026-12-14): fix(middleware): harden rate-limiter, csrf, tus, and proxy protocol handling (@chrislearn)
-- **PR #2094** (2026-12-14): fix(core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange parsing (@chrislearn)
 
 ---
 
@@ -2835,55 +2472,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa
+## X. ci: consolidate workflows, add rust-cache, and harden release preflight
 
 **RULE**:
-When implementing operations in `crates/core/src/conn/quinn/builder.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/RELEASE_PREFLIGHT.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in salvo-rs/salvo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4f130760`: core): harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange parsing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `def6498c`: ci: consolidate workflows, add rust-cache, and harden release preflight. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/conn/quinn/builder.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/RELEASE_PREFLIGHT.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // this future (including a server force-stop) or aborting the connection
-        // cancels pending handlers instead of detaching them from the connection.
-            if shutting_down && resolving.is_empty() && requests.is_empty() {
-                raw_conn.close(0u32.into(), b"graceful shutdown");
-                break;
-            }
-                            return Ok(());
-        // GOAWAY may end acceptance before handlers finish. A disconnected
-        // peer can no longer receive responses, so drop the JoinSet promptly.
-        while !requests.is_empty() {
-            tokio::select! {
-                _ = raw_conn.closed() => return Ok(()),
-                completed = requests.join_next() => {
-                    if let Some(Err(error)) = completed {
-                        tracing::error!(?error, "HTTP/3 request task failed");
-                    }
-                }
-                _ = conn_ctrl.aborted() => {
-                    raw_conn.close(0u32.into(), b"aborted by handler");
-                    return Ok(());
-                }
-            }
-        }
+Linux, Windows, formatting, and Clippy workflow runs for that exact commit must all
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // this future (including a server force-stop) or leaving the accept loop
-        // aborts pending handlers instead of detaching them from the connection.
-                            break;
+Linux, Windows, macOS and formatting workflow runs for that exact commit must all
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4f130760` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `def6498c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

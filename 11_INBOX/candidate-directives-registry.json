@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T16:48:28.457Z",
+  "last_updated": "2026-12-18T17:04:54.463Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1632,13 +1632,13 @@
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base"
     },
     {
-      "id": "CD-TIBA",
+      "id": "CD-NLS7",
       "directive_title": "Empirical Invariant Guard in mod.rs",
-      "source_repo": "embassy-rs-embassy-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TIBA-empirical-invariant-guard-in-mod-rs.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "source_repo": "aleo-labs-protocol/snarkOS",
+      "source_commit": "7c97739d",
+      "staged_file": "11_INBOX/candidate-directives/CD-NLS7-empirical-invariant-guard-in-mod-rs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-18",
       "domain_letter": "D"
     },
@@ -164623,6 +164623,48 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-ND6L",
+      "directive_title": "consolidate workflows, add rust-cache, and harden release preflight",
+      "source_repo": "salvo-rs/salvo",
+      "source_commit": "def6498c",
+      "staged_file": "11_INBOX/candidate-directives/CD-ND6L-consolidate-workflows-add-rust-cache-and-harden-release-preflight.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NTFJ",
+      "directive_title": "Empirical Invariant Guard in spec.go",
+      "source_repo": "rook-rook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NTFJ-empirical-invariant-guard-in-spec-go.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NQLF",
+      "directive_title": "ci: consolidate workflows, add rust-cache, and harden release preflight",
+      "source_repo": "salvo-rs-salvo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NQLF-ci-consolidate-workflows-add-rust-cache-and-harden-release-preflight.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-C09388",
+      "directive_title": "Empirical Invariant Guard in spec.go",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rook-rook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C09388-empirical-invariant-guard-in-spec-go.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

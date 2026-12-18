@@ -20107,3 +20107,7 @@ Every entry in this ledger must capture:
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `a9434f7d` | Multi-dimensional audit evidence | 2026-12-18T16:47:30.191Z |
 | `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `787c8c52` | Multi-dimensional audit evidence | 2026-12-18T16:47:33.253Z |
 | `learn-dom-k-b50aec7d` | `project://chrisbanes-skills` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/chrisbanes-skills-learnings.md` | 2026-12-18T16:48:23.980Z |
+| `learn-huggingface-facebook-universal-brain-base` | `https://huggingface.co/facebook/universal-brain-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-18T17:04:29.653Z |
+| `learn-github-salvo-rs-salvo` | `https://github.com/salvo-rs/salvo` | `def6498c` | Multi-dimensional audit evidence | 2026-12-18T17:04:32.906Z |
+| `learn-github-rook-rook` | `https://github.com/rook/rook` | `c3be58c3` | Multi-dimensional audit evidence | 2026-12-18T17:04:40.513Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `7c97739d` | Multi-dimensional audit evidence | 2026-12-18T17:04:44.076Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T16:48:29.509Z",
+  "last_updated": "2026-12-18T17:04:55.571Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37863,
+  "total_items": 37868,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112826,10 +112826,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "741e511b",
-      "content_hash": "6fb106f6c1a424ff73fcf8357e6041b71225b8be91b1ae72b7abde8302194779",
+      "source_version": "7c97739d",
+      "content_hash": "6f1771ee07f6477af5b4cc39e1be07b865a0e72c69a82af9fcd6fa063c4f8a05",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T08:02:17.502Z"
+      "persisted_at": "2026-12-18T17:04:44.964Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112838,10 +112838,10 @@
       "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "741e511b",
-      "content_hash": "6c6541c648689f265884d52da203fbb58848c2bf1d4bf79085e0aee41f7456c9",
+      "source_version": "7c97739d",
+      "content_hash": "40464118011625c1cef3fd174eaa678359f792467b34e752c8287c42a95a2e52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T08:02:18.068Z"
+      "persisted_at": "2026-12-18T17:04:45.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -213671,26 +213671,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7938,
       "title": "Empirical Invariant Guard in mod.rs",
-      "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "251511c3",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "7c97739d",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-18T15:45:02.854Z"
+      "verified_at": "2026-12-18T17:04:43.603Z"
     },
     "candidate_directive-empirical-invariant-guard-in-mod-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-mod-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TIBA-empirical-invariant-guard-in-mod-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-NLS7-empirical-invariant-guard-in-mod-rs.md",
       "title": "Empirical Invariant Guard in mod.rs",
-      "repository": "embassy-rs-embassy-learnings",
-      "source_version": "HEAD",
-      "content_hash": "de409627cb749a7ad4d247f910c7a1233942f84d1cdd46d32ebe592470b59a5c",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "7c97739d",
+      "content_hash": "0f9575e10cb3c4a06e17587066911030fb95754ff2b15811acdf216efb712695",
       "domain_letter": "D",
-      "persisted_at": "2026-12-18T15:45:21.143Z"
+      "persisted_at": "2026-12-18T17:04:44.553Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-core-invariants",
@@ -213942,8 +213942,8 @@
       "slug": "rook-rook",
       "platform": "github",
       "source_url": "https://github.com/rook/rook",
-      "source_version": "962e1f95",
-      "content_hash": "f89d99f5aea84727bc74faa2c124018c69f0844750c105c13ff950534a6a7760",
+      "source_version": "c3be58c3",
+      "content_hash": "b29e6f83afe3674ee0becb9caabc446c95422cf2d02f11c05a115e036196831f",
       "dossier_path": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rook-rook-learnings.md",
       "promoted_rules": [
@@ -214056,6 +214056,11 @@
           "number": 14600,
           "title": "Empirical Invariant Guard in keyring-update.sh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14814,
+          "title": "Empirical Invariant Guard in spec.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214063,7 +214068,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T12:52:52.052Z",
+      "verified_at": "2026-12-18T17:04:40.032Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214105,10 +214110,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rook-rook-architecture-intelligence-rook-rook-core-invariants.md",
       "title": "Architecture Intelligence: rook/rook Core Invariants",
       "repository": "rook/rook",
-      "source_version": "962e1f95",
-      "content_hash": "0febe60633ff0058685e2db7096d969e6020747fe6e7387bc2a129502b698b63",
+      "source_version": "c3be58c3",
+      "content_hash": "7219ef96203a9b77b85722cb000540d11df861de91925d2e17149f00511a8a3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:52:53.405Z"
+      "persisted_at": "2026-12-18T17:04:41.412Z"
     },
     "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-autonomous-specialist-persona",
@@ -214117,10 +214122,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/rook-rook-agent-contract-rook-rook-autonomous-specialist-persona.md",
       "title": "Agent Contract: rook/rook Autonomous Specialist Persona",
       "repository": "rook/rook",
-      "source_version": "962e1f95",
-      "content_hash": "3de7153e25ac9a1026a5955cb853101caf142db86546aa620e9bd0f33e0aad25",
+      "source_version": "c3be58c3",
+      "content_hash": "051755bd6847d1684a9898bb00abe6b1af8ca41cf4ad174d877cc8f5d72c6dec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:52:53.853Z"
+      "persisted_at": "2026-12-18T17:04:41.837Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook",
@@ -214129,10 +214134,10 @@
       "relative_path": "08_VERIFICATION/rook-rook-verification-protocol-empirical-defect-shield-for-rook-rook.md",
       "title": "Verification Protocol: Empirical Defect Shield for rook/rook",
       "repository": "rook/rook",
-      "source_version": "962e1f95",
-      "content_hash": "9534247501ff105ff75d6135eb0da10b94ecceaaf32c5f50404844bceaf87f9d",
+      "source_version": "c3be58c3",
+      "content_hash": "2fb337606a9b95e381f4e31bbd36f5878148a8cef82265d51547582bfd58ce00",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:52:54.184Z"
+      "persisted_at": "2026-12-18T17:04:42.161Z"
     },
     "learn-github-zama-ai-tfhe-rs": {
       "learning_id": "learn-github-zama-ai-tfhe-rs",
@@ -216699,8 +216704,8 @@
       "slug": "salvo-rs-salvo",
       "platform": "github",
       "source_url": "https://github.com/salvo-rs/salvo",
-      "source_version": "8cf28dcb",
-      "content_hash": "cb8b114eed33b5936fe10bdf5c3da7f31e1e904efaa4756fa747130cf1544bde",
+      "source_version": "def6498c",
+      "content_hash": "d4c43e29bd5d64393983419328857a0ca00b58f610efd85e8d3dbc8818fbcb14",
       "dossier_path": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/salvo-rs-salvo-learnings.md",
       "promoted_rules": [
@@ -216733,6 +216738,11 @@
           "number": 14144,
           "title": "harden HTTP/3 graceful shutdown, ConnectionGuard notify, and HttpRange pa",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14813,
+          "title": "consolidate workflows, add rust-cache, and harden release preflight",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216740,7 +216750,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T09:31:52.977Z",
+      "verified_at": "2026-12-18T17:04:32.421Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216768,10 +216778,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-salvo-rs-salvo-technical-construction-intelligence-salvo-rs-salvo-core-invariant.md",
       "title": "Technical Construction Intelligence: salvo-rs/salvo Core Invariants",
       "repository": "salvo-rs/salvo",
-      "source_version": "8cf28dcb",
-      "content_hash": "d2ecccb64ca6b3a515a8b130c09edad7b5d9dc1c15e95dffeebb19d58e9e5dcc",
+      "source_version": "def6498c",
+      "content_hash": "609c126fd70d5fed3f7ce713c4cac842c8f05c0b11a9002fb25ea07ac4fff152",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:31:54.283Z"
+      "persisted_at": "2026-12-18T17:04:33.835Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo",
@@ -216780,10 +216790,10 @@
       "relative_path": "12_DECISIONS/ADR-salvo-rs-salvo-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "8cf28dcb",
-      "content_hash": "109f7a6929e2ec489cdcb2ec887c27114f9ededbb07deba88c02a1da757f81c5",
+      "source_version": "def6498c",
+      "content_hash": "79670291741b5d12c6f7d9dae3631a6e7ce8c539ba621cf431318acaf7d54805",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:31:54.748Z"
+      "persisted_at": "2026-12-18T17:04:34.269Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo",
@@ -216792,10 +216802,10 @@
       "relative_path": "08_VERIFICATION/salvo-rs-salvo-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo.md",
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs/salvo",
       "repository": "salvo-rs/salvo",
-      "source_version": "8cf28dcb",
-      "content_hash": "b1bf2c5b2a4608380dc3d7e40d97b6a532ab14f455da1672fd4282f3f1486771",
+      "source_version": "def6498c",
+      "content_hash": "00c9053c1bd71f61bb9db9e73f81a778681211a2fd955d7b83b42b08878e3ea1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:31:55.057Z"
+      "persisted_at": "2026-12-18T17:04:34.602Z"
     },
     "learn-github-zulip-zulip": {
       "learning_id": "learn-github-zulip-zulip",
@@ -217136,9 +217146,9 @@
       "title": "Technical Construction Intelligence: salvo-rs-salvo-learnings Core Invariants",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "56472e166e9fdcd7690ad8498ac915eacd06ae3fd24fb52ba2a7e32f8b01c675",
+      "content_hash": "da6778135341ff7206798c2e1baf6b5d41bc9b9be4b24c22101aa66cc26ecff8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:32:10.703Z"
+      "persisted_at": "2026-12-18T17:04:51.200Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-salvo-rs-salvo-learnings",
@@ -217148,9 +217158,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "aad59ab9243d2beb5924e3a7603928353ca08e93233fb6f8397089f365f4d2fc",
+      "content_hash": "0fc8257783978df56eb1ea1b589c116be40a2be65cd408bfe006e598d9ca5fa6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T09:32:11.077Z"
+      "persisted_at": "2026-12-18T17:04:51.574Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-salvo-rs-salvo-learnings",
@@ -217160,9 +217170,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for salvo-rs-salvo-learnings",
       "repository": "salvo-rs-salvo-learnings",
       "source_version": "HEAD",
-      "content_hash": "e25817595f1587abdef7cf44352b48d12310f11c5257c03cf67f26f2530ab986",
+      "content_hash": "02851a27584084b1c459bb6fdf8bc9d156d709eb573f7ef670cffcb297542aee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T09:32:11.388Z"
+      "persisted_at": "2026-12-18T17:04:51.901Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-flash-learnings-core-invarian",
@@ -218088,8 +218098,8 @@
       "slug": "provablehq-snarkos",
       "platform": "github",
       "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "741e511b",
-      "content_hash": "d651e29b425d596d02b88c6183c284541d9a6c09fbe7bbcccaa9a0b683fb3c41",
+      "source_version": "7c97739d",
+      "content_hash": "1919d4258f97ab6ed07114598d435d6619f9e9b182519a4216cab606572a6ea7",
       "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
@@ -218339,7 +218349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T08:02:15.919Z",
+      "verified_at": "2026-12-18T17:04:43.603Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257751,9 +257761,9 @@
       "title": "Architecture Intelligence: rook-rook-learnings Core Invariants",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "59c52823e6fc771ef1f027b0a2b0b995e3363d9478fdc4b0e8f8ac2f23a701b2",
+      "content_hash": "1d5f530fbe427ff609dfce8064e4e047d88abcdb6e0f73b98f2b259187c46554",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:52:59.746Z"
+      "persisted_at": "2026-12-18T17:04:54.877Z"
     },
     "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-rook-rook-learnings-autonomous-specialist-persona",
@@ -257763,9 +257773,9 @@
       "title": "Agent Contract: rook-rook-learnings Autonomous Specialist Persona",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "11ef7d1ed70426c63332b07845639c9502a57ca3de29dee115fd7a968347d834",
+      "content_hash": "e08429b418c717558abb2971f3abfdf38ea05efd2a2b477b76b7157bc49aac6b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:53:00.122Z"
+      "persisted_at": "2026-12-18T17:04:55.246Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rook-rook-learnings",
@@ -257775,9 +257785,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rook-rook-learnings",
       "repository": "rook-rook-learnings",
       "source_version": "HEAD",
-      "content_hash": "617712dd0aa3a8c4f0f1e7c872f8dabc5e0a7454991875b5527aca01d8ef6c1f",
+      "content_hash": "402e3ab806288e5eec1b5fd68639fce6ffcb64a87baf9c554fa655d04758d549",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:53:00.460Z"
+      "persisted_at": "2026-12-18T17:04:55.571Z"
     },
     "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy": {
       "learning_id": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
@@ -283609,13 +283619,13 @@
       "item_id": "agent_contract-agent-contract-aleo-labs-protocol-snarkos-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/aleo-labs-protocol-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/provablehq-snarkos-agent-contract-aleo-labs-protocol-snarkos-autonomous-speciali.md",
       "title": "Agent Contract: aleo-labs-protocol/snarkOS Autonomous Specialist Persona",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d85ca18d",
-      "content_hash": "81b7f42cc4b1eeb985bf4ee97d67e246703358e18d5cdce6e651dc088415121a",
+      "source_version": "7c97739d",
+      "content_hash": "5ccc42ac9c933305a88912b89dfee4fda484a5e27d723e2930fbd5d6b59ccfa0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T06:43:51.257Z"
+      "persisted_at": "2026-12-18T17:04:45.349Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -483475,7 +483485,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/facebook/universal-brain-base",
       "source_version": "hf-facebook-universal-brain-base",
-      "content_hash": "5141dc314d0247d12f4aac6cd9ab84fe739522e0da76f18756d75bf9fd11f157",
+      "content_hash": "c65e1d934a5d4355ddff4981a7b6fc495f1c969ae53b0382ba46c304f1313bec",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md",
       "promoted_rules": [],
@@ -483484,7 +483494,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T22:34:41.029Z",
+      "verified_at": "2026-12-18T17:04:29.185Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -483501,9 +483511,9 @@
       "title": "Research & Knowledge Intelligence: facebook/universal-brain-base Core Invariants",
       "repository": "facebook/universal-brain-base",
       "source_version": "hf-facebook-universal-brain-base",
-      "content_hash": "20e8b21a46dbdd798476e9e014a5da738b0d63263d89c7308536daa98bf89cd1",
+      "content_hash": "028362b2ca861e98b3c77f13fbe3f67e4b71c850f790283810d1a84485d78402",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:34:41.645Z"
+      "persisted_at": "2026-12-18T17:04:30.179Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebook-universal-brain-base-learnings-core-",
@@ -483513,9 +483523,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-universal-brain-base-learnings Core Invariants",
       "repository": "hf-facebook-universal-brain-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "e04f44e915b29def08ccada7925dde3dc3f05ccbc5a7b3126541bb6a9b4d363a",
+      "content_hash": "a65464d12690a0788b5c523c349c2010a80f449658fb96ba0925fab06064741f",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T22:35:24.484Z"
+      "persisted_at": "2026-12-18T17:04:52.837Z"
     },
     "rule-13565": {
       "learning_id": "rule-13565",
@@ -531038,6 +531048,70 @@
       "content_hash": "beefccb4cbcae1bb39336359114200eb7192b9daec360fcdbe55e3637e0f57f8",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T16:48:28.457Z"
+    },
+    "rule-14813": {
+      "learning_id": "rule-14813",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14813,
+      "title": "consolidate workflows, add rust-cache, and harden release preflight",
+      "source_url": "https://github.com/salvo-rs/salvo",
+      "source_version": "def6498c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T17:04:32.421Z"
+    },
+    "candidate_directive-consolidate-workflows-add-rust-cache-and-harden-release-preflight": {
+      "item_id": "candidate_directive-consolidate-workflows-add-rust-cache-and-harden-release-preflight",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ND6L-consolidate-workflows-add-rust-cache-and-harden-release-preflight.md",
+      "title": "consolidate workflows, add rust-cache, and harden release preflight",
+      "repository": "salvo-rs/salvo",
+      "source_version": "def6498c",
+      "content_hash": "2226689eb19eaa1ba362a93b44a0f4fe8bb072da53afef4360a88eb8bdf41f12",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T17:04:33.407Z"
+    },
+    "rule-14814": {
+      "learning_id": "rule-14814",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14814,
+      "title": "Empirical Invariant Guard in spec.go",
+      "source_url": "https://github.com/rook/rook",
+      "source_version": "c3be58c3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T17:04:40.032Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-spec-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-spec-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NTFJ-empirical-invariant-guard-in-spec-go.md",
+      "title": "Empirical Invariant Guard in spec.go",
+      "repository": "rook-rook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6284a50a27d1ff1c81c7d1dd27882604e45c7562e533245392d29562917e3c41",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T17:04:54.463Z"
+    },
+    "candidate_directive-ci-consolidate-workflows-add-rust-cache-and-harden-release-preflight": {
+      "item_id": "candidate_directive-ci-consolidate-workflows-add-rust-cache-and-harden-release-preflight",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQLF-ci-consolidate-workflows-add-rust-cache-and-harden-release-preflight.md",
+      "title": "ci: consolidate workflows, add rust-cache, and harden release preflight",
+      "repository": "salvo-rs-salvo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e557bce9e0c9ceae8e240f3bf6dc42615aace028bc8f843124b3ceffad87a12d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T17:04:50.788Z"
     }
   },
   "ai-builder-brain": {

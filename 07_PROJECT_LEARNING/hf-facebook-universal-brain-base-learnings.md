@@ -3,7 +3,7 @@
 > **Source Version**: `hf-facebook-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T22:34:40.615Z  
+> **Timestamp**: 2026-12-18T17:04:28.528Z  
 > **Learning ID**: `learn-huggingface-facebook-universal-brain-base`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-facebook-universal-brain-base-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/facebook/universal-brain-base](https://huggingface.co/facebook/universal-brain-base))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T22:34:40.422Z  
+> **Harvest Timestamp**: 2026-12-18T17:04:28.372Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ML Foundation Model
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 19657 downloads | 285 likes
+- **Stars / Engagement**: 80538 downloads | 561 likes
 
 ---
 
