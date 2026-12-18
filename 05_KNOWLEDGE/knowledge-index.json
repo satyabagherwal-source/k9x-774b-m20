@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T02:56:16.550Z",
+  "last_updated": "2026-12-18T03:08:55.002Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37573,
+  "total_items": 37582,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -236788,8 +236788,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "359f13dc",
-      "content_hash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
+      "source_version": "aa6674cd",
+      "content_hash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -236942,6 +236942,11 @@
           "number": 14228,
           "title": "handle digest-pinned tags in version checks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14716,
+          "title": "share single Canvas2D context and ResizeObserver across MiddleEllipsis",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -236949,7 +236954,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T23:43:42.352Z",
+      "verified_at": "2026-12-18T03:08:39.954Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236991,10 +236996,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "3905d800",
-      "content_hash": "6c3f5510ad6c699a8f9e3782edff093b75e155c1c0f95edeccac11081fe387d6",
+      "source_version": "aa6674cd",
+      "content_hash": "007b7d125e5a08dc82262d44f04da7a8921d9110ec7bc95f6c1b21e7bb909940",
       "domain_letter": "G",
-      "persisted_at": "2026-12-15T21:09:13.035Z"
+      "persisted_at": "2026-12-18T03:08:41.283Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -237003,10 +237008,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "359f13dc",
-      "content_hash": "33f8a41428612368f9d60a7be5b262099091bad00300b719d0d1a7dab01ff774",
+      "source_version": "aa6674cd",
+      "content_hash": "7cbcf32f2fc333b48a8bc7d14691feb42c597d322e0f1779073814884f1de52c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T23:43:44.006Z"
+      "persisted_at": "2026-12-18T03:08:41.772Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -243933,8 +243938,8 @@
       "slug": "starrocks-starrocks",
       "platform": "github",
       "source_url": "https://github.com/StarRocks/starrocks",
-      "source_version": "39cf8de7",
-      "content_hash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
+      "source_version": "37bf4b34",
+      "content_hash": "c2d91b3df086858135d3044dcdf78b1b830dc9282197137d7524b4680c6ecd6a",
       "dossier_path": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/starrocks-starrocks-learnings.md",
       "promoted_rules": [
@@ -244102,6 +244107,11 @@
           "number": 14485,
           "title": "[BugFix] Hash column_name for statistics tables to avoid PK overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14717,
+          "title": "[UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244109,7 +244119,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T21:22:27.990Z",
+      "verified_at": "2026-12-18T03:08:45.515Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244151,10 +244161,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "repository": "StarRocks/starrocks",
-      "source_version": "39cf8de7",
-      "content_hash": "c5fe7370931cea378382606594143c6ca70ab04e596c36c10dd7f18994427237",
+      "source_version": "37bf4b34",
+      "content_hash": "a62a81d970bf1ea075e7bc23af90ecb113708ed55bc4c62bb96238b3b5cc0e3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:22:28.981Z"
+      "persisted_at": "2026-12-18T03:08:46.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-starrocks-starrocks",
@@ -244163,10 +244173,10 @@
       "relative_path": "08_VERIFICATION/starrocks-starrocks-verification-protocol-empirical-defect-shield-for-starrocks-.md",
       "title": "Verification Protocol: Empirical Defect Shield for StarRocks/starrocks",
       "repository": "StarRocks/starrocks",
-      "source_version": "39cf8de7",
-      "content_hash": "839f3c173bd51d33e20af06ef0f9eede2d2dd6e5d2e971c8d49e63316180ab44",
+      "source_version": "37bf4b34",
+      "content_hash": "7e18d8b1d003158fcfff3357f2c523d9d9c18843a13dc52fabbc98c83f254dfc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:22:29.274Z"
+      "persisted_at": "2026-12-18T03:08:47.267Z"
     },
     "learn-huggingface-autotrust-jev-27b-vl": {
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
@@ -255398,8 +255408,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "03e8ae34",
-      "content_hash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
+      "source_version": "4fe359d8",
+      "content_hash": "e26786dd81e45c0801a06cde7f3562ad7b35b1cb27298808dc39faa05ad3fd3d",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -255542,6 +255552,11 @@
           "number": 14407,
           "title": "Delimited Boundary Anchoring for Multi-Tenant Header Infiltration",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14714,
+          "title": "describe the operator's license grace during backend outages (INT-1539)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255549,7 +255564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T11:38:25.206Z",
+      "verified_at": "2026-12-18T03:08:31.911Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255591,10 +255606,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "03e8ae34",
-      "content_hash": "28f5c4d94591a53cda9b6ce0f9581112cb3909228cd2ec49e1e5700141e49c33",
+      "source_version": "4fe359d8",
+      "content_hash": "d232c1fbfed631f343856cad1169c72a7894ae25a2aff6cf344ce87680083bd7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:38:26.845Z"
+      "persisted_at": "2026-12-18T03:08:33.392Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -255603,10 +255618,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "03e8ae34",
-      "content_hash": "ed176aeafd647bd3155f208482ab59e2340cec352ddc71400ba6ce4c86339795",
+      "source_version": "4fe359d8",
+      "content_hash": "138e7fb381da60bb7caf7d9f76b139a723af0198f392844e83021423032ee6a6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:38:27.144Z"
+      "persisted_at": "2026-12-18T03:08:33.909Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -255782,9 +255797,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f2a8080ecacbfbf66ad651961ad30ff8d7144abd4fada868c9ace95185ff781",
+      "content_hash": "28a4eacd280f3306a19dcfd697d358cf30ef6c8f3d80308844b43880872c721f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T11:38:31.382Z"
+      "persisted_at": "2026-12-18T03:08:51.546Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -255794,9 +255809,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "41e48211db8a75029911732142daa925d6e479e9d7dba415f1ede1af54ee2610",
+      "content_hash": "70ba5ea84a1e83b3b82a5e6f10bfcc4239939507e0eb8969a5d4c0a66b269809",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T11:38:31.661Z"
+      "persisted_at": "2026-12-18T03:08:51.859Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -321484,8 +321499,8 @@
       "slug": "vanniktech-gradle-maven-publish-plugin",
       "platform": "github",
       "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-      "source_version": "9c109159",
-      "content_hash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
+      "source_version": "e942de48",
+      "content_hash": "e5392703dd2c46a462c8a1f67596a3e118d6b6ff848e878285e56e66932c5e63",
       "dossier_path": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "promoted_rules": [
@@ -321518,6 +321533,11 @@
           "number": 13407,
           "title": "Update Gradle to v9.9.4",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14715,
+          "title": "Update dependency org.apache.maven:maven-model to v3.10.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -321525,7 +321545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T05:56:15.705Z",
+      "verified_at": "2026-12-18T03:08:37.168Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -321567,10 +321587,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "source_version": "9c109159",
-      "content_hash": "d180f8f5ba1e39dd6b7ec39bc45ca6903ad436b615f080dd5b50152a53eadb87",
+      "source_version": "e942de48",
+      "content_hash": "821f8137ecd6a5877468cc24e77cafe20f406d7c13f542d3b118ad39f872140a",
       "domain_letter": "L",
-      "persisted_at": "2026-12-11T05:56:16.654Z"
+      "persisted_at": "2026-12-18T03:08:38.575Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis",
@@ -321580,9 +321600,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vanniktech-gradle-maven-publish-plugin-learnings",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a169e16ae3b38286046d3168e565fe00288c382b5d759e05d083b63e9bed829",
+      "content_hash": "3abb9503a8ad1c8555f466d3ba166b5edca97efbe61dccdc4926f990866f80f5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-11T05:56:32.167Z"
+      "persisted_at": "2026-12-18T03:08:55.002Z"
     },
     "rule-9462": {
       "learning_id": "rule-9462",
@@ -321656,9 +321676,9 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5684d8dee1e01985fb99f38c85bd4fb44d033923298d6d93ce1ed3550889eff",
+      "content_hash": "c057944b81badd89c7b3b0f9c4cd1897580abebde11257360fd1b13c6cb8c184",
       "domain_letter": "L",
-      "persisted_at": "2026-12-11T05:56:31.901Z"
+      "persisted_at": "2026-12-18T03:08:54.548Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -402885,7 +402905,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
       "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
-      "content_hash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
+      "content_hash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
       "dossier_path": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md",
       "promoted_rules": [],
@@ -402894,7 +402914,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:27:41.735Z",
+      "verified_at": "2026-12-18T03:08:30.117Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -402911,9 +402931,9 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
       "source_version": "hf-sliderforthewin-looped-qwen3.8-27b",
-      "content_hash": "ad888f7db8d57a877b36bdd7e47787e72b345a63d27831deb225d4deae5283b5",
+      "content_hash": "68c181621a1eed2b8ddd4bf34e90066753e06f71b0ae593aa97978194bbfa4ae",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:27:42.615Z"
+      "persisted_at": "2026-12-18T03:08:31.033Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -402961,9 +402981,9 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
       "source_version": "HEAD",
-      "content_hash": "0943eaaf3f0a725bab8ee5705bfb508359338df577b96c1defaaf6122fa3a916",
+      "content_hash": "f14ff4191db349656483ce680be731180b5af0fd5aec3fbad767d9de1f0a8af7",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:27:55.886Z"
+      "persisted_at": "2026-12-18T03:08:52.689Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in": {
       "item_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in",
@@ -526765,6 +526785,122 @@
       "content_hash": "eb13f5261968e9f10e4b87bacdbed258657407d905f478541aa9576cdefbc048",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T02:56:15.564Z"
+    },
+    "rule-14714": {
+      "learning_id": "rule-14714",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14714,
+      "title": "describe the operator's license grace during backend outages (INT-1539)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "4fe359d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:08:31.911Z"
+    },
+    "candidate_directive-describe-the-operator-s-license-grace-during-backend-outages-int-1539": {
+      "item_id": "candidate_directive-describe-the-operator-s-license-grace-during-backend-outages-int-1539",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S937-describe-the-operator-s-license-grace-during-backend-outages-int-1539.md",
+      "title": "describe the operator's license grace during backend outages (INT-1539)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "4fe359d8",
+      "content_hash": "50839fe217fe28b2e8fbc5a2cf82f76a6b8fb31279989d84cf84eed87f205e62",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T03:08:32.900Z"
+    },
+    "rule-14715": {
+      "learning_id": "rule-14715",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14715,
+      "title": "Update dependency org.apache.maven:maven-model to v3.10.3",
+      "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+      "source_version": "e942de48",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:08:37.168Z"
+    },
+    "candidate_directive-update-dependency-org-apache-maven-maven-model-to-v3-10-3": {
+      "item_id": "candidate_directive-update-dependency-org-apache-maven-maven-model-to-v3-10-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SPGE-update-dependency-org-apache-maven-maven-model-to-v3-10-3.md",
+      "title": "Update dependency org.apache.maven:maven-model to v3.10.3",
+      "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5453047cafc8863223081b143ab17c8594abf0f7d006cc58d7ff763bf18d4767",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-18T03:08:54.111Z"
+    },
+    "rule-14716": {
+      "learning_id": "rule-14716",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14716,
+      "title": "share single Canvas2D context and ResizeObserver across MiddleEllipsis",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "aa6674cd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:08:39.954Z"
+    },
+    "candidate_directive-share-single-canvas2d-context-and-resizeobserver-across-middleellipsis": {
+      "item_id": "candidate_directive-share-single-canvas2d-context-and-resizeobserver-across-middleellipsis",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SF7Z-share-single-canvas2d-context-and-resizeobserver-across-middleellipsis.md",
+      "title": "share single Canvas2D context and ResizeObserver across MiddleEllipsis",
+      "repository": "skyhook-io/radar",
+      "source_version": "aa6674cd",
+      "content_hash": "c6e920ae0ba49508a72cc4fd2750612e56ae6336629fa417c943d2de7560da9b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T03:08:40.848Z"
+    },
+    "rule-14717": {
+      "learning_id": "rule-14717",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14717,
+      "title": "[UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE",
+      "source_url": "https://github.com/StarRocks/starrocks",
+      "source_version": "37bf4b34",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:08:45.515Z"
+    },
+    "candidate_directive-ut-fix-test_lake_prepared_split_skew_gate-on-multi-cn-clusters-and-restore-be": {
+      "item_id": "candidate_directive-ut-fix-test_lake_prepared_split_skew_gate-on-multi-cn-clusters-and-restore-be",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SJHC-ut-fix-test_lake_prepared_split_skew_gate-on-multi-cn-clusters-and-restore-be.md",
+      "title": "[UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE",
+      "repository": "StarRocks/starrocks",
+      "source_version": "37bf4b34",
+      "content_hash": "126aada7b36d3c829739fbb6e073a5fe7c6215ca14907f66bff0c5936c1fcd31",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T03:08:46.370Z"
+    },
+    "candidate_directive-docs-describe-the-operator-s-license-grace-during-backend-outages-int-1539": {
+      "item_id": "candidate_directive-docs-describe-the-operator-s-license-grace-during-backend-outages-int-1539",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SN6S-docs-describe-the-operator-s-license-grace-during-backend-outages-int-1539.md",
+      "title": "docs: describe the operator's license grace during backend outages (INT-1539)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7ae96910e571a86849b599fbc3dc4e0fb8e59564238efcde8f42ebc0931f469c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T03:08:51.173Z"
     }
   },
   "ai-builder-brain": {

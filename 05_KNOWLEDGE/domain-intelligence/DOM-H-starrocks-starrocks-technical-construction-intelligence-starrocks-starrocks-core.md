@@ -4,24 +4,24 @@
 {
   "source_repository": "StarRocks/starrocks",
   "source_url": "https://github.com/StarRocks/starrocks",
-  "source_version": "39cf8de7",
+  "source_version": "37bf4b34",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T21:22:28.726Z",
+  "timestamp": "2026-12-18T03:08:46.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-starrocks-starrocks",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `39cf8de7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T21:22:28.726Z`  
+> **Provenance**: Harvested from [StarRocks/starrocks](https://github.com/StarRocks/starrocks) (Revision: `37bf4b34`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T03:08:46.369Z`  
 > **Learning ID**: `learn-github-starrocks-starrocks`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from StarRocks/starrocks:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:22:26.953Z  
+> **Harvest Timestamp**: 2026-12-18T03:08:44.126Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1828,550 +1828,385 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7fc4d2e` (2026-12-16)
-**Commit Message**: [BugFix] Hash column_name for statistics tables to avoid PK overflow (#84728)
+### Incident Patch 1: `34ada0f3` (2026-12-17)
+**Commit Message**: [UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE configs in CLEANUP (#87264)
 
-Signed-off-by: Felix Gillich <[REDACTED_EMAIL]>
+Signed-off-by: Yunpei Zhou <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java` (modified, +5/-3)
+**File**: `test/sql/test_tablet_internal_parallel/R/test_lake_prepared_physical_split_scan` (modified, +6/-15)
 ```diff
-@@ -23,6 +23,7 @@
- import com.starrocks.common.Config;
- import com.starrocks.common.DdlException;
- import com.starrocks.common.util.DebugUtil;
-+import com.starrocks.common.util.SqlUtils;
- import com.starrocks.common.util.UUIDUtil;
- import com.starrocks.qe.ConnectContext;
- import com.starrocks.qe.QueryState;
-@@ -209,10 +210,11 @@ public void collectStatisticSync(String sql, ConnectContext context, AnalyzeStat
-                 continue;
-             }
-             String partitionName = StringEscapeUtils.escapeSql(partition.getName());
-+            String storedColumnName = StatisticUtils.toStoredColumnName(data.getColumnName());
- 
-             params.add(String.valueOf(table.getId()));
-             params.add(String.valueOf(data.getPartitionId()));
--            params.add("'" + StringEscapeUtils.escapeSql(data.getColumnName()) + "'");
-+            params.add("'" + SqlUtils.escapeSqlString(storedColumnName) + "'");
-             params.add(String.valueOf(db.getId()));
-             params.add("'" + tableName + "'");
-             params.add("'" + partitionName + "'");
-@@ -227,7 +229,7 @@ public void collectStatisticSync(String sql, ConnectContext context, AnalyzeStat
-             // int
-             row.add(new IntLiteral(table.getId(), IntegerType.BIGINT)); // table id, 8 byte
-             row.add(new IntLiteral(data.getPartitionId(), IntegerType.BIGINT)); // partition id, 8 byte
--            row.add(new StringLiteral(data.getColumnName())); // column name, 20 byte
-+            row.add(new StringLiteral(storedColumnName)); // column name, 20 byte
-             row.add(new IntLiteral(db.getId(), IntegerType.BIGINT)); // db id, 8 byte
-             row.add(new StringLiteral(tableName)); // table name, 50 byte
-             row.add(new StringLiteral(partitionName)); // partition name, 10 byte
-@@ -331,7 +333,7 @@ private String buildBatchCollectFullStatisticSQL(Table table, Partition partitio
-         StringBuilder builder = new StringBuilder();
-         VelocityContext context = new VelocityContext();
- 
--        String columnNameStr = StringEscapeUtils.escapeSql(columnName);
-+        String columnNameStr = SqlUtils.escapeSqlString(columnName);
-         String quoteColumnName = StatisticUtils.quoting(table, columnName);
-         String quoteColumnKey = "`column_key`";
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/NativeHistogramTraits.java` (modified, +2/-2)
-```diff
-@@ -168,7 +168,7 @@ String buildBucketsQuery(ConnectContext context, AnalyzeStatus analyzeStatus, St
-     List<Expr> buildInsertRow(String columnName, String buckets, String mcvJson) {
-         List<Expr> row = new ArrayList<>();
-         row.add(new IntLiteral(table.getId(), IntegerType.BIGINT));
--        row.add(new StringLiteral(columnName));
-+        row.add(new StringLiteral(StatisticUtils.toStoredHistogramColumnName(columnName)));
-         row.add(new IntLiteral(db.getId(), IntegerType.BIGINT));
-         row.add(new StringLiteral(db.getOriginName() + "." + table.getName()));
-         row.add(buildBucketsLiteral(buckets));
-@@ -181,7 +181,7 @@ List<Expr> buildInsertRow(String columnName, String buckets, String mcvJson) {
-     String buildInsertRowSql(String columnName, String buckets, String mcvJson) {
-         List<String> values = new ArrayList<>();
-         values.add(String.valueOf(table.getId()));
--        values.add(quoteSqlString(columnName));
-+        values.add(quoteSqlString(StatisticUtils.toStoredHistogramColumnName(columnName)));
-         values.add(String.valueOf(db.getId()));
-         values.add(quoteSqlString(db.getOriginName() + "." + table.getName()));
-         values.add(buildBucketsSql(buckets));
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticExecutor.java` (modified, +8/-2)
-```diff
-@@ -271,6 +271,7 @@ private static Table lookupTable(Long dbId, Long tableId) {
-             String statsSql = StatisticSQLBuilder.buildQueryFullStatisticsSQL(tableId, columnNamesForStats, 
-                     columnTypesForStats, partitionIds);
-             List<TStatisticData> tStatisticData = executeStatisticDQL(context, statsSql);
-+            StatisticUtils.restoreColumnNames(tStatisticData, columnNamesForStats, false);
-             columnStats.addAll(tStatisticData);
-         }
-         if (CollectionUtils.isNotEmpty(columnWithSampleStats)) {
-@@ -283,6 +284,7 @@ private static Table lookupTable(Long dbId, Long tableId) {
-                 String statsSql = StatisticSQLBuilder.buildQueryFullStatisticsSQL(
-                         tableId, columnNamesForStats, columnTypesForStats, partitionIds);
-                 List<TStatisticData> tStatisticData = executeStatisticDQL(context, statsSql);
-+                StatisticUtils.restoreColumnNames(tStatisticData, columnNamesForStats, false);
-                 columnStats.addAll(tStatisticData);
-             } else {
-                 String statsSql = StatisticSQLBuilder.buildQuerySampleStatisticsSQL(dbId, tableId, columnNamesForStats);
-@@ -489,7 +491,9 @@ public boolean dropTableInvalidPartitionStatistics(ConnectContext statsConnectCt
- 
-     public List<TStatisticData> queryHistogram(ConnectContext statsConnectCtx, Long tableId, List<String> columnNames) {
-         String sql = StatisticSQLBuilder.buildQueryHistogramStatisticsSQL(tableId, columnNames);
--        return executeStatisticDQL(statsConnectCtx, sql);
-+        List<TStatisticData> rows = executeStatisticDQL(statsConnectCtx, sql);
-+        StatisticUtils.restoreColumnNames(rows, columnNames, true);
-+        return rows;
-     }
- 
-     public List<TStatisticData> queryHistogram(ConnectContext statsConnectCtx, String tableUUID, List<String> columnNames) {
-@@ -642,7 +646,9 @@ public List<TStatisticData> queryTableStats(ConnectContext context, Long tableId
-     public List<TStatisticData> queryPartitionLevelColumnNDV(ConnectContext context, long tableId,
-                                                              List<Long> partitions, List<String> columns) {
-         String sql = StatisticSQLBuilder.buildQueryPartitionStatisticsSQL(tableId, partitions, columns);
--        return executeStatisticDQL(context, sql);
-+        List<TStatisticData> rows = executeStatisticDQL(context, sql);
-+        StatisticUtils.restoreColumnNames(rows, columns, false);
-+        return rows;
-     }
- 
-     private static List<TStatisticData> deserializerStatisticData(List<TResultBatch> sqlResult) throws TException {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticSQLBuilder.java` (modified, +14/-4)
-```diff
-@@ -225,7 +225,8 @@ public static String buildQueryPartitionStatisticsSQL(Long tableId, List<Long> p
-                         partitionIds.stream().map(String::valueOf).collect(Collectors.joining(", ")) + ")";
-         String columnPredicate = CollectionUtils.isEmpty(columns) ? "" :
-                 " AND `column_name` in (" +
--                        columns.stream().map(Strings::quote).collect(Collectors.joining(",")) + ")";
-+                        storedColumnNames(columns, false).stream().map(Strings::quote)
-+                                .collect(Collectors.joining(",")) + ")";
-         context.put("predicate", tablePredicate + partitionPredicate + columnPredicate);
- 
-         return build(context, QUERY_PARTITION_STATISTIC_TEMPLATE);
-@@ -277,7 +278,8 @@ public static String buildQueryFullStatisticsSQL(Long tableId, List<String> colu
-             StringBuilder predicateBuilder = new StringBuilder();
-             predicateBuilder.append("table_id = ").append(tableId);
-             predicateBuilder.append(" and column_name in (")
--                    .append(names.stream().map(c -> "\"" + c + "\"").collect(Collectors.joining(", ")))
-+                    .append(storedColumnNames(names, false).stream().map(c -> "\"" + c + "\"")
-+                            .collect(Collectors.joining(", ")))
-                     .append(")");
-             if (partitionIds != null && !partitionIds.isEmpty()) {
-                 predicateBuilder.append(" and partition_id in (")
-@@ -557,7 +559,8 @@ public static String buildQueryHistogramStatisticsSQL(Long tableId, List<String>
- 
-         if (!columnNames.isEmpty()) {
-             predicateList.add("column_name in (" + Joiner.on(", ")
--                    .join(columnNames.stream().map(c -> "'" + c + "'").collect(Collectors.toList())) + ")");
-+                    .join(storedColumnNames(columnNames, true).stream().map(c -> "'" + c + "'")
-+                            .collect(Collectors.toList())) + ")");
-         }
- 
-         context.put("predicate", Joiner.on(" and ").join(predicateList));
-@@ -584,7 +587,14 @@ public static String buildQueryConnectorHistogramStatisticsSQL(String tableUUID,
-     public static String buildDropHistogramSQL(Long tableId, List<String> columnNames) {
-         return "delete from " + StatsConstants.HISTOGRAM_STATISTICS_TABLE_NAME + " where table_id = "
-                 + tableId + " and column_name in (" + Joiner.on(", ")
--                .join(columnNames.stream().map(c -> "'" + c + "'").collect(Collectors.toList())) + ")";
-+                .join(storedColumnNames(columnNames, true).stream().map(c -> "'" + c + "'")
-+                        .collect(Collectors.toList())) + ")";
-+    }
-+
-+    // The distinct names as they are stored, see StatisticUtils.toStoredName.
-+    private static List<String> storedColumnNames(List<String> names, boolean histogram) {
-+        return names.stream().map(name -> StatisticUtils.toStoredName(name, histogram)).distinct()
-+                .collect(Collectors.toList());
-     }
- 
-     public static String buildDropHistogramSQL(List<Long> tableIds) {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/StatisticUtils.java` (modified, +68/-0)
-```diff
-@@ -47,6 +47,7 @@
- import com.starrocks.qe.DmlType;
- import com.starrocks.qe.SimpleExecutor;
- import com.starrocks.server.GlobalStateMgr;
-+import com.starrocks.server.RunMode;
- import com.starrocks.server.WarehouseManager;
- import com.starrocks.sql.ast.AggregateType;
- import com.starrocks.sql.ast.ColumnDef;
-@@ -61,6 +62,7 @@
- import com.starrocks.sql.common.StarRocksPlannerException;
- import com.starrocks.sql.optimizer.statistics.StatisticsEstimateCoefficient;
- import com.starrocks.thrift.TResultSinkType;
-+import com.starrocks.thrift.TStatisticData;
- import com.starrocks.transaction.InsertOverwriteJobStats;
- import com.starrocks.transaction.TransactionState;
- import com.starrocks.type.DateType;
-@@ -76,6 +78,7 @@
- import org.apache.logging.log4j.LogManager;
- import org.apache.logging.log4j.Logger;
- 
-+import java.nio.charset.StandardCharsets;
- import java.time.Clock;
- import java.time.Instant;
- import java.time.LocalDateTime;
-@@ -84,6 +87,7 @@
- import java.util.Collection;
- import java.util.Collections;
- import java.util.Comparator;
-+import java.util.HashMap;
- import java.util.HashSet;
- import java.util.LinkedHashSet;
- import java.util.List;
-@@ -522,6 +526,70 @@ public static String hashTableUuidForPkStorage(String tableUuid) {
-         return Hashing.murmur3_128().hashUnencodedChars(tableUuid).toString();
-     }
- 
-+    // Largest column_name that the BE accepts for the table's PK is the default of primary_key_limit_size (128B)
-+    // column_statistics PK is (table_id BIGINT, partition_id BIGINT, column_name VARCHAR): 128 - 2 * 8
-+    static final int COLUMN_NAME_PK_MAX_BYTES = 112;
-+
-+    // histogram_statistics PK is (table_id BIGINT, column_name VARCHAR): 128 - 8
-+    static final int HISTOGRAM_COLUMN_NAME_PK_MAX_BYTES = 120;
-+
-+    // Marks a stored column_name as a hash. Raw names with this prefix are hashed as well, so a stored
-+    // name that starts with it is always a hash and can never be the raw name of another column.
-+    static final String HASHED_COLUMN_NAME_PREFIX = "__sr_pk_hash_";
-+
-+    // The column_name stored in column_statistics: the raw name, or HASHED_COLUMN_NAME_PREFIX plus a
-+    // deterministic, fixed-length (32 hex chars) hash if it exceeds the PK size limit.
-+    public static String toStoredColumnName(String columnName) {
-+        return toStoredColumnName(columnName, COLUMN_NAME_PK_MAX_BYTES);
-+    }
-+
-+    // The column_name stored in histogram_statistics, same as toStoredColumnName.
-+    public static String toStoredHistogramColumnName(String columnName) {
-+        return toStoredColumnName(columnName, HISTOGRAM_COLUMN_NAME_PK_MAX_BYTES);
-+    }
-+
-+    static String toStoredName(String columnName, boolean histogram) {
-+        return histogram ? toStoredHistogramColumnName(columnName) : toStoredColumnName(columnName);
-+    }
-+
-+    static String toStoredColumnName(String columnName, int maxBytes) {
-+        // The size limit only applies to PRIMARY_KEYS tables. column_statistics and histogram_statistics are
-+        // PRIMARY_KEYS in shared-nothing and UNIQUE_KEYS in shared-data.
-+        if (RunMode.isSharedDataMode()) {
-+            return columnName;
-+        }
-+        if (columnName.getBytes(StandardCharsets.UTF_8).length <= maxBytes
-+                && !columnName.startsWith(HASHED_COLUMN_NAME_PREFIX)) {
-+            return columnName;
-+        }
-+        return HASHED_COLUMN_NAME_PREFIX + Hashing.murmur3_128().hashUnencodedChars(columnName);
-+    }
-+
-+    // Statistics rows come back with the stored column_name, which is a hash for long names. The statistics caches
-+    // match on the real name, and a hash cannot be reversed. We map the stored names of the requested columns back to
-+    // the real ones. histogram selects the limit of histogram_statistics instead of column_statistics.
-+    public static void restoreColumnNames(List<TStatisticData> rows, Collection<String> requestedNames,
-+                                          boolean histogram) {
-+        Map<String, String> storedToReal = new HashMap<>();
-+        for (String name : requestedNames) {
-+            String stored = toStoredName(name, histogram);
-+            if (!stored.equals(name)) {
-+                storedToReal.put(stored, name);
-+            }
-+        }
-+        // If we have no hashed names we are done
-+        if (storedToReal.isEmpty()) {
-+            return;
-+        }
-+
-+        for (TStatisticData row : rows) {
-+            String real = storedToReal.get(row.getColumnName());
-+            if (real != null) {
-+                row.setColumnName(real);
-+            }
-+        }
-+    }
-+
-     public static Optional<Double> convertStatisticsToDouble(Type type, String statistic) {
-         if (!type.canStatistic()) {
-             // No statistics for this type (e.g. VARBINARY): the caller estimates without a value, as for VARCHAR.
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/BaseColumnStats.java` (modified, +8/-2)
-```diff
-@@ -14,9 +14,9 @@
- 
- package com.starrocks.statistic.base;
- 
-+import com.starrocks.common.util.SqlUtils;
- import com.starrocks.statistic.sample.SampleInfo;
- import com.starrocks.type.Type;
--import org.apache.commons.lang.StringEscapeUtils;
- 
- import static com.starrocks.sql.optimizer.statistics.ColumnStatistic.DEFAULT_COLLECTION_SIZE;
- 
-@@ -48,8 +48,14 @@ public Type getColumnType() {
-         return columnType;
-     }
- 
-+    @Override
-+    public String getColumnName() {
-+        return columnName;
-+    }
-+
-+    @Override
-     public String getColumnNameStr() {
--        return StringEscapeUtils.escapeSql(columnName);
-+        return SqlUtils.escapeSqlString(columnName);
-     }
- 
-     public String getQuotedColumnName() {
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/ColumnStats.java` (modified, +3/-0)
-```diff
-@@ -24,6 +24,9 @@ public interface ColumnStats {
- 
-     String getColumnNameStr();
- 
-+    // The raw, unescaped column name.
-+    String getColumnName();
-+
-     String getQuotedColumnName();
- 
-     String getCombinedMultiColumnKey();
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/statistic/base/MultiColumnStats.java` (modified, +7/-2)
-```diff
-@@ -36,11 +36,16 @@ public MultiColumnStats(List<DefaultColumnStats> columnGroup, List<StatisticsTyp
-     }
- 
-     @Override
--    public String getColumnNameStr() {
-+    public String getColumnName() {
-         return columnGroup.stream()
-                 .sorted(Comparator.comparingInt(DefaultColumnStats::getColumnId))
-                 .map(columnStats -> String.valueOf(columnStats.getColumnId()))
--                .collect(Collectors.collectingAndThen(Collectors.joining(COLUMN_ID_SEPARATOR), s -> "'" + s + "'"));
-+                .collect(Collectors.joining(COLUMN_ID_SEPARATOR));
-+    }
-+
-+    @Override
-+    public String getColumnNameStr() {
-+        return "'" + getColumnName() + "'";
-     }
- 
-     @Override
-```
-
----
-
-### Incident Patch 2: `9bed822a` (2026-12-16)
-**Commit Message**: [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (#85029)
-
-Signed-off-by: Yaqi Zhang <[REDACTED_EMAIL]>
-Co-authored-by: Claude <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/optimizer/rule/transformation/SkewJoinOptimizeRule.java` (modified, +12/-0)
-```diff
-@@ -14,6 +14,7 @@
- 
- package com.starrocks.sql.optimizer.rule.transformation;
- 
-+import com.google.common.collect.ImmutableSet;
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
- import com.starrocks.catalog.Function;
-@@ -94,6 +95,12 @@ public class SkewJoinOptimizeRule extends TransformationRule {
- 
-     private static final String RAND_COL = "rand_col";
- 
-+    // The rewrite replaces the join hint with SKEW, which makes the join a shuffle join on rand_col. These hints ask
-+    // for a different distribution, so the statistics-based rewrite must not override them. A SHUFFLE hint is not in
-+    // this set, because the rewritten join is still a shuffle join.
-+    private static final ImmutableSet<String> NON_SHUFFLE_DISTRIBUTION_HINTS = ImmutableSet.of(
-+            HintNode.HINT_JOIN_BROADCAST, HintNode.HINT_JOIN_BUCKET, HintNode.HINT_JOIN_COLOCATE);
-+
-     public SkewJoinOptimizeRule() {
-         super(RuleType.TF_SKEW_JOIN_OPTIMIZE_RULE,
-                 Pattern.create(OperatorType.LOGICAL_JOIN, OperatorType.PATTERN_LEAF, OperatorType.PATTERN_LEAF));
-@@ -149,6 +156,11 @@ public boolean check(OptExpression input, OptimizerContext context) {
-             return false;
-         }
- 
-+        // respect a join hint that asks for a distribution other than shuffle
-+        if (NON_SHUFFLE_DISTRIBUTION_HINTS.contains(joinOperator.getJoinHint())) {
-+            return false;
-+        }
-+
-         ColumnRefSet leftOutputColumns = input.inputAt(0).getOutputColumns();
-         ColumnRefSet rightOutputColumns = input.inputAt(1).getOutputColumns();
- 
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/SkewJoinTest.java` (modified, +25/-0)
-```diff
-@@ -324,6 +324,31 @@ public void testSkewJoinWithStats() throws Exception {
-                 "  |  equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
-     }
- 
-+    @Test
-+    public void testSkewJoinWithStatsRespectsBroadcastHint() throws Exception {
-+        // Without a hint, statistics make the rule salt this join (see testSkewJoinWithStats). The rewrite replaces
-+        // the join hint with SKEW, which makes a shuffle join. A BROADCAST hint must stay a broadcast join.
-+        String sql = "select * from test.customer join [broadcast] test.part on c_mktsegment = p_name";
-+        String sqlPlan = getFragmentPlan(sql);
-+        assertNotContains(sqlPlan, "rand_col");
-+        assertCContains(sqlPlan, "join op: INNER JOIN (BROADCAST)");
-+        assertCContains(sqlPlan, "equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
-+
-+        sql = "select * from test.customer left join [broadcast] test.part on c_mktsegment = p_name";
-+        sqlPlan = getFragmentPlan(sql);
-+        assertNotContains(sqlPlan, "rand_col");
-+        assertCContains(sqlPlan, "join op: LEFT OUTER JOIN (BROADCAST)");
-+    }
-+
-+    @Test
-+    public void testSkewJoinWithStatsAndShuffleHintStillRewritten() throws Exception {
-+        // The rewritten join is still a shuffle join, so a SHUFFLE hint does not stop the rewrite.
-+        String sql = "select * from test.customer join [shuffle] test.part on c_mktsegment = p_name";
-+        String sqlPlan = getFragmentPlan(sql);
-+        assertCContains(sqlPlan, "equal join conjunct: 20: rand_col = 27: rand_col\n" +
-+                "  |  equal join conjunct: 7: C_MKTSEGMENT = 11: P_NAME");
-+    }
-+
-     @Test
-     public void testSkewJoinWithStats2() throws Exception {
-         // test hive partitioned table
-```
-
----
-
-### Incident Patch 3: `3af774a5` (2026-12-16)
-**Commit Message**: [Refactor] Dedup short-circuit IN keys with equals() alone (#86930)
-
-Signed-off-by: trueeyu <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/rowstore/RowStoreUtils.java` (modified, +6/-19)
-```diff
-@@ -84,27 +84,18 @@ public static Optional<List<List<LiteralExpr>>> extractPointsLiteral(List<Expr>
-                 // a point scan once the tuple count passes MAX_RETURN_ROWS (2048), and real point
-                 // lookups carry a handful of keys.
-                 //
--                // Two literals count as the same key only if they agree BOTH ways, because neither
--                // test is exact on its own:
--                //   - equals() goes through LiteralExpr.equalsWithoutChild -> compareLiteral, and
--                //     DateLiteral compares getDoubleValue(). A DATETIME key column does store
--                //     microseconds, but at the 10^13 magnitude of yyyyMMddHHmmss a double's ulp is
--                //     about 0.004, so '2025-01-01 00:00:00.000001' and '...000002' -- two distinct
--                //     rows -- compare equal. Deduping on that alone drops one key tuple and loses a
--                //     row.
--                //   - getStringValue() is exact for every type that can be a key column (DATE and
--                //     DATETIME print their microseconds; LARGEINT prints the full BigInteger), but
--                //     it is a rendering, not the value, so requiring equals() as well keeps a literal
--                //     whose text happens to collide.
--                // Disagreement therefore keeps both literals: a duplicated key tuple returns a row
--                // twice, which is the bug above, while a dropped one loses the row silently.
-+                // equals() goes through LiteralExpr.equalsWithoutChild -> compareLiteral, which is
-+                // exact for every type that can be a key column: DATETIME compares the seconds and
-+                // then the microseconds, so values a microsecond apart stay two keys, and VARCHAR
-+                // compares byte for byte, NUL included, so 'a' and 'a\0b' stay two keys. CHAR keeps
-+                // a looser NUL rule, but a CHAR column cannot be a primary key.
-                 List<LiteralExpr> literalExprs = new ArrayList<>();
-                 for (Expr literal : expr.getChildren().subList(1, expr.getChildren().size())) {
-                     if (!(literal instanceof LiteralExpr)) {
-                         continue;
-                     }
-                     LiteralExpr value = (LiteralExpr) literal;
--                    if (literalExprs.stream().noneMatch(seen -> isSameKeyValue(seen, value))) {
-+                    if (literalExprs.stream().noneMatch(seen -> seen.equals(value))) {
-                         literalExprs.add(value);
-                     }
-                 }
-@@ -123,8 +114,4 @@ public static Optional<List<List<LiteralExpr>>> extractPointsLiteral(List<Expr>
-         List<List<LiteralExpr>> cartesianProduct = Lists.cartesianProduct(values);
-         return Optional.of(cartesianProduct);
-     }
--
--    private static boolean isSameKeyValue(LiteralExpr left, LiteralExpr right) {
--        return left.equals(right) && left.getStringValue().equals(right.getStringValue());
--    }
- }
+@@ -193,18 +193,9 @@ select count(*) from t join ds8 on t.k2 = ds8.id;
+ -- result:
+ 200000
+ -- !result
+-function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+--- result:
+-None
+--- !result
+-function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+--- result:
+-None
+--- !result
+-function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+--- result:
+-None
+--- !result
+-drop database db_${uuid0};
+--- result:
+--- !result
+\ No newline at end of file
++CLEANUP {
++    function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
++    function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
++    function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
 \ No newline at end of file
 ```
 
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/plan/ShortCircuitTest.java` (modified, +32/-6)
+**File**: `test/sql/test_tablet_internal_parallel/R/test_lake_prepared_split_skew_gate` (modified, +9/-21)
 ```diff
-@@ -127,11 +127,8 @@ public void testShortCircuitDeduplicatesRepeatedInLiterals() throws Exception {
-     @Test
-     public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() throws Exception {
-         // A DATETIME key column stores microseconds, and two values a microsecond apart are two
--        // rows. The dedup above must not merge them: LiteralExpr.equals goes through
--        // DateLiteral.compareLiteral, which compares getDoubleValue(), and at the 10^13 magnitude
--        // of yyyyMMddHHmmss a double's ulp is about 0.004 -- so every sub-millisecond difference,
--        // and most differences up to a few milliseconds, compares equal. Merging them would drop a
--        // key tuple and silently lose a row, which is worse than the duplicate this dedup fixes.
-+        // rows. The dedup above must not merge them: merging would drop a key tuple and silently
-+        // lose a row, which is worse than the duplicate this dedup fixes.
-         starRocksAssert.withTable("CREATE TABLE `tprimary_dt` (\n" +
-                 "  `pk1` datetime NOT NULL COMMENT \"\",\n" +
-                 "  `v1` int NOT NULL\n" +
-@@ -146,7 +143,7 @@ public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() th
-         try {
-             assertKeyTupleCount("select * from tprimary_dt where pk1 in " +
-                     "('2025-01-01 00:00:00.000001', '2025-01-01 00:00:00.000002')", 2);
--            // a millisecond apart is still inside one ulp
-+            // and so are two values a millisecond apart
-             assertKeyTupleCount("select * from tprimary_dt where pk1 in " +
-                     "('2025-01-01 00:00:00.001000', '2025-01-01 00:00:00.002000')", 2);
-             // the same instant written twice is still one key
-@@ -162,6 +159,35 @@ public void testShortCircuitKeepsDatetimeKeysThatDifferBelowDoublePrecision() th
-         }
+@@ -25,7 +25,7 @@ create table t (
+     k int,
+     v bigint
+ ) duplicate key(k)
+-distributed by hash(k) buckets 4
++distributed by hash(k) buckets 16
+ properties('replication_num' = '1');
+ -- result:
+ -- !result
+@@ -44,7 +44,7 @@ set enable_lake_tablet_internal_parallel = true;
+ set tablet_internal_parallel_mode = "auto";
+ -- result:
+ -- !result
+-set pipeline_dop = 4;
++set pipeline_dop = 2;
+ -- result:
+ -- !result
+ set enable_query_cache = false;
+@@ -90,22 +90,10 @@ select count(*) from t where k = 0;
+ -- result:
+ 40000
+ -- !result
+-function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+--- result:
+-None
+--- !result
+-function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+--- result:
+-None
+--- !result
+-function: update_be_config('lake_prepared_split_max_splitted_scan_rows', '262144')
+--- result:
+-None
+--- !result
+-function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+--- result:
+-None
+--- !result
+-drop database db_${uuid0};
+--- result:
+--- !result
+\ No newline at end of file
++CLEANUP {
++    function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
++    function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
++    function: update_be_config('lake_prepared_split_max_splitted_scan_rows', '262144')
++    function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
+\ No newline at end of file
+```
+
+**File**: `test/sql/test_tablet_internal_parallel/T/test_lake_prepared_physical_split_scan` (modified, +7/-6)
+```diff
+@@ -105,9 +105,10 @@ select k2, count(*) from t group by k2 order by k2;
+ select k, k2 from t order by k limit 5;
+ select count(*) from t join ds8 on t.k2 = ds8.id;
+ 
+--- Restore the split-tuning BE configs to their defaults.
+-function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+-function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+-function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+-
+-drop database db_${uuid0};
++-- Restore the split-tuning BE configs to their defaults even if an assertion fails above.
++CLEANUP {
++    function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
++    function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
++    function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
+```
+
+**File**: `test/sql/test_tablet_internal_parallel/T/test_lake_prepared_split_skew_gate` (modified, +14/-12)
+```diff
+@@ -14,14 +14,15 @@ function: update_be_config('lake_tablet_rows_splitted_ratio', '1.0')
+ create database db_${uuid0};
+ use db_${uuid0};
+ 
+--- 4 buckets => up to 4 tablets; pipeline_dop is set to 4 below so the scan-range count reaches dop and the
+--- plain count gate says "no split". A single dominant key (0) creates one skewed big tablet; a spread of
+--- other keys keeps the remaining buckets non-empty so num_scan_ranges reaches pipeline_dop.
++-- 16 buckets with pipeline_dop = 2 so even on a multi-CN shared-data cluster each CN receives at least
++-- pipeline_dop non-empty scan ranges and the per-CN count gate says "no split" unless the skew gate fires.
++-- A single dominant key (0) creates one skewed big tablet; a spread of other keys keeps all remaining
++-- buckets non-empty.
+ create table t (
+     k int,
+     v bigint
+ ) duplicate key(k)
+-distributed by hash(k) buckets 4
++distributed by hash(k) buckets 16
+ properties('replication_num' = '1');
+ 
+ -- ~40k rows all with k=0 => one dominant (skewed) tablet; ~4k rows over k=1..4000 => the other buckets.
+@@ -31,7 +32,7 @@ insert into t select generate_series, generate_series from table(generate_series
+ set enable_lake_prepared_physical_split_scan = true;
+ set enable_lake_tablet_internal_parallel = true;
+ set tablet_internal_parallel_mode = "auto";
+-set pipeline_dop = 4;
++set pipeline_dop = 2;
+ set enable_query_cache = false;
+ set enable_profile = true;
+ set enable_async_profile = false;
+@@ -58,10 +59,11 @@ select assert_true(max(cast(coalesce(nullif(regexp_extract(line, '.*- RefinedMor
+ select count(*), sum(v) from t;
+ select count(*) from t where k = 0;
+ 
+--- Restore the split-tuning BE configs to their defaults.
+-function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+-function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+-function: update_be_config('lake_prepared_split_max_splitted_scan_rows', '262144')
+-function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+-
+-drop database db_${uuid0};
++-- Restore the split-tuning BE configs to their defaults even if an assertion fails above.
++CLEANUP {
++    function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
++    function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
++    function: update_be_config('lake_prepared_split_max_splitted_scan_rows', '262144')
++    function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
++    drop database if exists db_${uuid0} force;
++} END CLEANUP
+```
+
+---
+
+### Incident Patch 2: `37bf4b34` (2026-12-18)
+**Commit Message**: [BugFix] Return NULL from json_keys for an all-NULL argument instead of failing (#87313)
+
+Co-authored-by: stdpain <[REDACTED_EMAIL]>
+Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `be/src/exprs/json_functions.cpp` (modified, +3/-0)
+```diff
+@@ -926,6 +926,9 @@ StatusOr<ColumnPtr> JsonFunctions::_full_json_length(FunctionContext* context, c
+ }
+ 
+ StatusOr<ColumnPtr> JsonFunctions::json_keys(FunctionContext* context, const Columns& columns) {
++    // An all-NULL argument is a const column whose data column is no JsonColumn, so it must not reach the
++    // is_flat_json() probe below
++    RETURN_IF_COLUMNS_ONLY_NULL(columns);
+     if (columns.size() < 2) {
+         return _json_keys_without_path(context, columns);
+     }
+```
+
+**File**: `be/test/exprs/json_functions_test.cpp` (modified, +26/-0)
+```diff
+@@ -1711,6 +1711,32 @@ INSTANTIATE_TEST_SUITE_P(JsonKeysTest, JsonKeysTestFixture,
+ 
+ // clang-format on
+ 
++// A JSON argument that is NULL for the whole chunk arrives as an only-null const column, whose data column is no
++// JsonColumn, e.g. a CASE that folds to NULL on one fragment.
++TEST(JsonKeysOnlyNullTest, only_null_json_argument) {
++    std::unique_ptr<FunctionContext> ctx(FunctionContext::create_test_context());
++    ASSERT_OK(JsonFunctions::native_json_path_prepare(ctx.get(), FunctionContext::FunctionStateScope::FRAGMENT_LOCAL));
++    DeferOp close([&] {
++        ASSERT_OK(
++                JsonFunctions::native_json_path_close(ctx.get(), FunctionContext::FunctionStateScope::FRAGMENT_LOCAL));
++    });
++
++    Columns with_path{ColumnHelper::create_const_null_column(3),
++                      ColumnHelper::create_const_column<TYPE_VARCHAR>("$.k1", 3)};
++    ASSIGN_OR_ABORT(auto result, JsonFunctions::json_keys(ctx.get(), with_path));
++    ASSERT_EQ(3, result->size());
++    for (size_t i = 0; i < result->size(); i++) {
++        EXPECT_TRUE(result->is_null(i));
++    }
++
++    Columns without_path{ColumnHelper::create_const_null_column(2)};
++    ASSIGN_OR_ABORT(result, JsonFunctions::json_keys(ctx.get(), without_path));
++    ASSERT_EQ(2, result->size());
++    for (size_t i = 0; i < result->size(); i++) {
++        EXPECT_TRUE(result->is_null(i));
++    }
++}
++
+ // 1: JSON Input
+ // 2. Path
+ // 3. get_json_int execpted result
+```
+
+**File**: `test/sql/test_json/R/test_json_keys_null_argument` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++-- name: test_json_keys_null_argument
++CREATE TABLE t_jk (k INT, j JSON) DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 3 PROPERTIES ("replication_num" = "1");
++-- result:
++-- !result
++INSERT INTO t_jk VALUES (1, parse_json('{"a": {"b": 1, "c": 2}}')), (2, parse_json('{"a": 1}')), (3, NULL), (4, parse_json('{"x": 1}'));
++-- result:
++-- !result
++SELECT k, json_keys(CASE WHEN k > 100 THEN j END, '$.a') FROM t_jk ORDER BY k;
++-- result:
++1	None
++2	None
++3	None
++4	None
++-- !result
++SELECT k, json_keys(CASE WHEN k > 100 THEN j END) FROM t_jk ORDER BY k;
++-- result:
++1	None
++2	None
++3	None
++4	None
++-- !result
++SELECT k, json_keys(IF(k > 100, parse_json('{"a": {"b": 1}}'), NULL), '$.a') FROM t_jk ORDER BY k;
++-- result:
++1	None
++2	None
++3	None
++4	None
++-- !result
++SELECT k, json_keys(j, CASE WHEN k > 100 THEN '$.a' END) FROM t_jk ORDER BY k;
++-- result:
++1	None
++2	None
++3	None
++4	None
++-- !result
++SELECT k, json_keys(CASE WHEN k IN (SELECT k + 100 FROM t_jk) THEN j END, '$.a') FROM t_jk ORDER BY k;
++-- result:
++1	None
++2	None
++3	None
++4	None
++-- !result
++SELECT k, json_keys(j, '$.a') FROM t_jk ORDER BY k;
++-- result:
++1	["b", "c"]
++2	None
++3	None
++4	None
++-- !result
+\ No newline at end of file
+```
+
+**File**: `test/sql/test_json/T/test_json_keys_null_argument` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++-- name: test_json_keys_null_argument
++CREATE TABLE t_jk (k INT, j JSON) DUPLICATE KEY(k) DISTRIBUTED BY HASH(k) BUCKETS 3 PROPERTIES ("replication_num" = "1");
++INSERT INTO t_jk VALUES (1, parse_json('{"a": {"b": 1, "c": 2}}')), (2, parse_json('{"a": 1}')), (3, NULL), (4, parse_json('{"x": 1}'));
++SELECT k, json_keys(CASE WHEN k > 100 THEN j END, '$.a') FROM t_jk ORDER BY k;
++SELECT k, json_keys(CASE WHEN k > 100 THEN j END) FROM t_jk ORDER BY k;
++SELECT k, json_keys(IF(k > 100, parse_json('{"a": {"b": 1}}'), NULL), '$.a') FROM t_jk ORDER BY k;
++SELECT k, json_keys(j, CASE WHEN k > 100 THEN '$.a' END) FROM t_jk ORDER BY k;
++SELECT k, json_keys(CASE WHEN k IN (SELECT k + 100 FROM t_jk) THEN j END, '$.a') FROM t_jk ORDER BY k;
++SELECT k, json_keys(j, '$.a') FROM t_jk ORDER BY k;
+```
+
+---
+
+### Incident Patch 3: `92363f25` (2026-12-17)
+**Commit Message**: [BugFix] Sort NULL values in SHOW PIPES ORDER BY instead of failing (#87185)
+
+Signed-off-by: Gavin <[REDACTED_EMAIL]>
+Co-authored-by: Gavin <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/ListComparator.java` (modified, +4/-1)
+```diff
+@@ -19,6 +19,7 @@
+ 
+ import com.google.common.base.Preconditions;
+ import com.starrocks.sql.ast.OrderByPair;
++import org.apache.commons.lang3.ObjectUtils;
+ 
+ import java.util.Comparator;
+ import java.util.List;
+@@ -59,7 +60,9 @@ public int compare(T firstList, T secondList) {
+         for (int i = 0; i < indicesLen; ++i) {
+             if (i < minLen) {
+                 orderByPair = orderByPairs[i];
+-                int ret = firstList.get(orderByPair.getIndex()).compareTo(secondList.get(orderByPair.getIndex()));
++                // A null is the smallest value, so it comes first ascending and last descending, as in SQL.
++                int ret = ObjectUtils.compare(firstList.get(orderByPair.getIndex()),
++                        secondList.get(orderByPair.getIndex()));
+                 if (ret != 0) {
+                     return orderByPair.isDesc() ? -ret : ret;
+                 }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/common/util/ListComparatorTest.java` (modified, +15/-0)
+```diff
+@@ -39,6 +39,7 @@
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
+ 
++import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.LinkedList;
+ import java.util.List;
+@@ -194,4 +195,18 @@ public void test_5() {
+         Assertions.assertEquals(list3, listCollection.get(0));
      }
  
 +    @Test
-+    public void testShortCircuitKeepsVarcharKeysThatDifferAfterNul() throws Exception {
-+        // 'a', 'a\0' and 'a\0b' are three distinct VARCHAR keys. StringLiteral.compareLiteral compares
-+        // VARCHAR byte for byte, NUL included, so the dedup keeps all of them; merging them would drop
-+        // a key tuple and silently lose a row.
-+        starRocksAssert.withTable("CREATE TABLE `tprimary_vc` (\n" +
-+                "  `pk1` varchar(20) NOT NULL COMMENT \"\",\n" +
-+                "  `v1` int NOT NULL\n" +
-+                ") ENGINE=OLAP\n" +
-+                "PRIMARY KEY(`pk1`)\n" +
-+                "DISTRIBUTED BY HASH(`pk1`) BUCKETS 1\n" +
-+                "PROPERTIES (\"replication_num\" = \"1\");");
-+        boolean oldShortCircuit = connectContext.getSessionVariable().isEnableShortCircuit();
-+        boolean oldUnitTest = FeConstants.runningUnitTest;
-+        connectContext.getSessionVariable().setEnableShortCircuit(true);
-+        FeConstants.runningUnitTest = true;
-+        try {
-+            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a', 'a\\0b')", 2);
-+            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a', 'a\\0')", 2);
-+            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a\\0b', 'a\\0c')", 2);
-+            // the same value written twice is still one key
-+            assertKeyTupleCount("select * from tprimary_vc where pk1 in ('a\\0b', 'a\\0b')", 1);
-+        } finally {
-+            connectContext.getSessionVariable().setEnableShortCircuit(oldShortCircuit);
-+            FeConstants.runningUnitTest = oldUnitTest;
-+            starRocksAssert.dropTable("tprimary_vc");
-+        }
++    public void testNullSortsFirstAscendingAndLastDescending() {
++        List<Comparable> nullRow = Arrays.asList(1L, null);
++        List<Comparable> aRow = Arrays.asList(2L, "a");
++        List<Comparable> bRow = Arrays.asList(3L, "b");
++
++        listCollection.addAll(List.of(bRow, nullRow, aRow));
++        listCollection.sort(new ListComparator<>(new OrderByPair(1, false)));
++        Assertions.assertEquals(List.of(nullRow, aRow, bRow), listCollection);
++
++        listCollection.sort(new ListComparator<>(new OrderByPair(1, true)));
++        Assertions.assertEquals(List.of(bRow, aRow, nullRow), listCollection);
 +    }
 +
-     private void assertKeyTupleCount(String sql, int expected) throws Exception {
-         ExecPlan plan = getExecPlan(sql);
-         OlapScanNode scan = (OlapScanNode) plan.getScanNodes().stream()
+ }
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/pipe/PipeManagerTest.java` (modified, +7/-0)
+```diff
+@@ -1370,6 +1370,13 @@ public void showPipes() throws Exception {
+                         "{\"loadedFiles\":0,\"loadedBytes\":0,\"loadingFiles\":0}", null),
+                 resultShowByNameEqual.getResultRows().get(0).subList(2, resultShowByNameEqual.numColumns() - 1));
+ 
++        // order by a column that is NULL for both pipes
++        for (String order : List.of("", " desc")) {
++            ShowPipeStmt orderByNull = (ShowPipeStmt) UtFrameUtils.parseStmtWithNewParser(
++                    "show pipes where name like 'show%' order by last_error" + order, ctx);
++            Assertions.assertEquals(2, ShowExecutor.execute(orderByNull, ctx).getResultRows().size());
++        }
++
+         // desc
+         sql = "desc pipe show_1";
+         DescPipeStmt descPipeStmt = (DescPipeStmt) UtFrameUtils.parseStmtWithNewParser(sql, ctx);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #87217** (2026-12-16): [Refactor] Dedup short-circuit IN keys with equals() alone (backport #86930) (@mergify[bot])
-- **PR #87213** (2026-12-16): [Tool] Add sql-test storage and CLEANUP rules for agents, ls to storage-cli, and convert the remaining cases (@starrocks-bot[bot])
-- **PR #87204** (2026-12-16): [Refactor] Add is_geo_type and lt_is_geo type predicates (@trueeyu)
-- **PR #87198** (2026-12-16): [BugFix] Compare VARCHAR literals byte for byte, NUL included (backport #87053) (@mergify[bot])
-- **PR #87196** (2026-12-16): [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (backport #85029) (@mergify[bot])
-- **PR #87195** (2026-12-16): [BugFix] Do not let the statistics-based skew join rewrite override BROADCAST, BUCKET and COLOCATE hints (backport #85029) (@mergify[bot])
+- **PR #87370** (2026-12-18): [BugFix] Return NULL or raise consistently when casting an out-of-range VARIANT number (backport #87298) (@mergify[bot])
+- **PR #87369** (2026-12-18): [Enhancement] Merge per-partition ANALYZE statistics per tenant when an Iceberg table has too many partitions (backport #87365) (@mergify[bot])
+- **PR #87365** (2026-12-18): [Enhancement] Merge per-partition ANALYZE statistics per tenant when an Iceberg table has too many partitions (@starrocks-bot[bot])
+- **PR #87363** (2026-12-17): [BugFix] Print a TIME value of a VARIANT in its JSON text (backport #85037) (@mergify[bot])
+- **PR #87362** (2026-12-17): [BugFix] Render and convert VARIANT timestamps in the session time zone (backport #83725) (@mergify[bot])
+- **PR #87361** (2026-12-18): [BugFix] Count variant nulls in count(VARIANT) and keep scalar types in CAST(VARIANT AS JSON) (backport #83939) (@mergify[bot])
 
 ---
 
@@ -2391,37 +2226,42 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Hash column_name for statistics tables to avoid PK overflow
+## X. [UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE 
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `test/sql/test_tablet_internal_parallel/R/test_lake_prepared_physical_split_scan`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7fc4d2e`: [BugFix] Hash column_name for statistics tables to avoid PK overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `34ada0f3`: [UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE configs in CLEANUP. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/statistic/FullStatisticsCollectJob.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `test/sql/test_tablet_internal_parallel/R/test_lake_prepared_physical_split_scan`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-import com.starrocks.common.util.SqlUtils;
-            String storedColumnName = StatisticUtils.toStoredColumnName(data.getColumnName());
-            params.add("'" + SqlUtils.escapeSqlString(storedColumnName) + "'");
-            row.add(new StringLiteral(storedColumnName)); // column name, 20 byte
-        String columnNameStr = SqlUtils.escapeSqlString(columnName);
+CLEANUP {
+    function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+    function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+    function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+    drop database if exists db_${uuid0} force;
+} END CLEANUP
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            params.add("'" + StringEscapeUtils.escapeSql(data.getColumnName()) + "'");
-            row.add(new StringLiteral(data.getColumnName())); // column name, 20 byte
-        String columnNameStr = StringEscapeUtils.escapeSql(columnName);
+function: update_be_config('tablet_internal_parallel_min_splitted_scan_rows', '16384')
+None
+function: update_be_config('tablet_internal_parallel_max_splitted_scan_rows', '1048576')
+None
+function: update_be_config('lake_tablet_rows_splitted_ratio', '1.5')
+None
+drop database db_${uuid0};
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7fc4d2e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `34ada0f3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

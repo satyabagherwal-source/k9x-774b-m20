@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T02:56:16.089Z",
+  "last_updated": "2026-12-18T03:08:54.548Z",
   "total_records": 4343,
   "domains": {
     "A": {
@@ -17266,8 +17266,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "6c3f5510ad6c699a8f9e3782edff093b75e155c1c0f95edeccac11081fe387d6",
-      "created_at": "2026-12-15T21:09:13.035Z"
+      "content_hash": "007b7d125e5a08dc82262d44f04da7a8921d9110ec7bc95f6c1b21e7bb909940",
+      "created_at": "2026-12-18T03:08:41.283Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -18904,8 +18904,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "c5fe7370931cea378382606594143c6ca70ab04e596c36c10dd7f18994427237",
-      "created_at": "2026-12-16T21:22:28.981Z"
+      "content_hash": "a62a81d970bf1ea075e7bc23af90ecb113708ed55bc4c62bb96238b3b5cc0e3a",
+      "created_at": "2026-12-18T03:08:46.775Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -21332,8 +21332,8 @@
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "repository": "metalbear-co/mirrord",
-      "content_hash": "28f5c4d94591a53cda9b6ce0f9581112cb3909228cd2ec49e1e5700141e49c33",
-      "created_at": "2026-12-16T11:38:26.845Z"
+      "content_hash": "d232c1fbfed631f343856cad1169c72a7894ae25a2aff6cf344ce87680083bd7",
+      "created_at": "2026-12-18T03:08:33.392Z"
     },
     "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-core-invariants",
@@ -21359,8 +21359,8 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-learnings-technical-construction-intelligence-metalbear-co-.md",
       "repository": "metalbear-co-mirrord-learnings",
-      "content_hash": "0f2a8080ecacbfbf66ad651961ad30ff8d7144abd4fada868c9ace95185ff781",
-      "created_at": "2026-12-16T11:38:31.382Z"
+      "content_hash": "28a4eacd280f3306a19dcfd697d358cf30ef6c8f3d80308844b43880872c721f",
+      "created_at": "2026-12-18T03:08:51.546Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -36439,8 +36439,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "content_hash": "d180f8f5ba1e39dd6b7ec39bc45ca6903ad436b615f080dd5b50152a53eadb87",
-      "created_at": "2026-12-11T05:56:16.654Z"
+      "content_hash": "821f8137ecd6a5877468cc24e77cafe20f406d7c13f542d3b118ad39f872140a",
+      "created_at": "2026-12-18T03:08:38.575Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants",
@@ -36457,8 +36457,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-learnings-deployment-operations-intellige.md",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
-      "content_hash": "b5684d8dee1e01985fb99f38c85bd4fb44d033923298d6d93ce1ed3550889eff",
-      "created_at": "2026-12-11T05:56:31.901Z"
+      "content_hash": "c057944b81badd89c7b3b0f9c4cd1897580abebde11257360fd1b13c6cb8c184",
+      "created_at": "2026-12-18T03:08:54.548Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -53156,8 +53156,8 @@
       "title": "Research & Knowledge Intelligence: sliderforthewin/Looped-Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-research-knowledge-intelligence-sliderfort.md",
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
-      "content_hash": "ad888f7db8d57a877b36bdd7e47787e72b345a63d27831deb225d4deae5283b5",
-      "created_at": "2026-12-09T20:27:42.615Z"
+      "content_hash": "68c181621a1eed2b8ddd4bf34e90066753e06f71b0ae593aa97978194bbfa4ae",
+      "created_at": "2026-12-18T03:08:31.033Z"
     },
     "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
@@ -53216,8 +53216,8 @@
       "title": "Research & Knowledge Intelligence: hf-sliderforthewin-looped-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sliderforthewin-looped-qwen3-8-27b-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-sliderforthewin-looped-qwen3.8-27b-learnings",
-      "content_hash": "0943eaaf3f0a725bab8ee5705bfb508359338df577b96c1defaaf6122fa3a916",
-      "created_at": "2026-12-09T20:27:55.886Z"
+      "content_hash": "f14ff4191db349656483ce680be731180b5af0fd5aec3fbad767d9de1f0a8af7",
+      "created_at": "2026-12-18T03:08:52.689Z"
     },
     "DOM-D-CF919B8A": {
       "record_id": "DOM-D-CF919B8A",

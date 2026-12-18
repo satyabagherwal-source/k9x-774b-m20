@@ -19951,3 +19951,8 @@ Every entry in this ledger must capture:
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `25c4fc45` | Multi-dimensional audit evidence | 2026-12-18T02:55:22.191Z |
 | `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `c1e6678e` | Multi-dimensional audit evidence | 2026-12-18T02:55:26.429Z |
 | `learn-dom-d-8b027418` | `project://kumahq-kuma` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | 2026-12-18T02:56:13.657Z |
+| `learn-huggingface-sliderforthewin-looped-qwen3-8-27b` | `https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B` | `hf-sliderf` | Multi-dimensional audit evidence | 2026-12-18T03:08:30.554Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `4fe359d8` | Multi-dimensional audit evidence | 2026-12-18T03:08:32.457Z |
+| `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `e942de48` | Multi-dimensional audit evidence | 2026-12-18T03:08:37.713Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `aa6674cd` | Multi-dimensional audit evidence | 2026-12-18T03:08:40.412Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `37bf4b34` | Multi-dimensional audit evidence | 2026-12-18T03:08:45.951Z |

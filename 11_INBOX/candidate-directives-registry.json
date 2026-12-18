@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T02:56:15.564Z",
+  "last_updated": "2026-12-18T03:08:54.111Z",
   "directives": [
     {
       "id": "CD-001",
@@ -162620,6 +162620,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-S937",
+      "directive_title": "describe the operator's license grace during backend outages (INT-1539)",
+      "source_repo": "metalbear-co/mirrord",
+      "source_commit": "4fe359d8",
+      "staged_file": "11_INBOX/candidate-directives/CD-S937-describe-the-operator-s-license-grace-during-backend-outages-int-1539.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SPGE",
+      "directive_title": "Update dependency org.apache.maven:maven-model to v3.10.3",
+      "source_repo": "vanniktech-gradle-maven-publish-plugin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SPGE-update-dependency-org-apache-maven-maven-model-to-v3-10-3.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-SF7Z",
+      "directive_title": "share single Canvas2D context and ResizeObserver across MiddleEllipsis",
+      "source_repo": "skyhook-io/radar",
+      "source_commit": "aa6674cd",
+      "staged_file": "11_INBOX/candidate-directives/CD-SF7Z-share-single-canvas2d-context-and-resizeobserver-across-middleellipsis.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-SJHC",
+      "directive_title": "[UT] Fix test_lake_prepared_split_skew_gate on multi-CN clusters and restore BE",
+      "source_repo": "StarRocks/starrocks",
+      "source_commit": "37bf4b34",
+      "staged_file": "11_INBOX/candidate-directives/CD-SJHC-ut-fix-test_lake_prepared_split_skew_gate-on-multi-cn-clusters-and-restore-be.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-SN6S",
+      "directive_title": "docs: describe the operator's license grace during backend outages (INT-1539)",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SN6S-docs-describe-the-operator-s-license-grace-during-backend-outages-int-1539.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-101A8E",
+      "directive_title": "Update dependency org.apache.maven:maven-model to v3.10.3",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "vanniktech-gradle-maven-publish-plugin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-101A8E-update-dependency-org-apache-maven-maven.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

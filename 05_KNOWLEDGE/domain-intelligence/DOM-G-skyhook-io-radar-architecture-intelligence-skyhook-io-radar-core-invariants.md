@@ -4,24 +4,24 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "3905d800",
+  "source_version": "aa6674cd",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-15T21:09:12.630Z",
+  "timestamp": "2026-12-18T03:08:40.847Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `3905d800`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-15T21:09:12.630Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `aa6674cd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T03:08:40.847Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), E (Creative Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io/radar:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T21:09:10.043Z  
+> **Harvest Timestamp**: 2026-12-18T03:08:38.489Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4452 stars
+- **Stars / Engagement**: 4482 stars
 
 ---
 
@@ -2347,106 +2347,868 @@ func (s *Store) saveLocked(st State) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3905d800` (2026-12-15)
-**Commit Message**: fix(chart): handle digest-pinned tags in version checks (#3197)
+### Incident Patch 1: `21d07f26` (2026-12-17)
+**Commit Message**: perf(ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis (#3305)
 
-Compare only the version portion of `image.tag` so digest-pinned tags
-pass the chart’s version checks and retain the digest in the rendered
-image.
+## Summary
+`MiddleEllipsis` previously created a new offscreen `<canvas>`
+(`CanvasRenderingContext2D`) and `ResizeObserver` for every mounted
+instance. On views with many rows (for example, Home's Active Issues
+list with ~100 issues × 2 `MiddleEllipsis` instances per row), that
+allocated **200+ live `CanvasRenderingContext2D` objects** and **400+
+Blink/WebKit text-shaping font hash tables (~5–6 MiB native heap in
+Chromium alone)**.
 
-Tested with Helm using plain and digest-pinned tags, including an
-unsupported version.
+Sharing one lazy module-level Canvas2D context and one shared
+`ResizeObserver` across all `MiddleEllipsis` instances eliminates that
+O(N) native memory overhead with zero visual or behavioral change.
 
-**File**: `deploy/helm/radar/templates/clusterrole.yaml` (modified, +1/-1)
+## What changed
+- **`packages/k8s-ui/src/components/ui/MiddleEllipsis.tsx`**:
+- Added a lazy module-level `sharedMeasureCtx` (`getMeasureCtx()`)
+reused across all `MiddleEllipsis` instances instead of calling
+`document.createElement('canvas').getContext('2d')` inside every
+`useEffect`. Only live, non-null contexts (`!isContextLost?.()`) are
+cached so a transient failure retries on subsequent mounts.
+- Reset `ctx.font` to `'10px sans-serif'` before assigning the comput
+
+**File**: `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx` (added, +274/-0)
 ```diff
-@@ -10,7 +10,7 @@
- {{- /* A pinned image older than the mode would ignore it and keep impersonating,
-        while this chart drops the impersonate grant: every call would 403.
-        Only release-style tags are checked; others can't be compared. */}}
--{{- $tag := toString .Values.image.tag }}
-+{{- $tag := first (splitList "@" (toString .Values.image.tag)) }}
- {{- if and (include "radar.userTokenMode" . | eq "true") (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $tag) (semverCompare "<1.18.0-0" $tag) }}
- {{- fail (printf "auth.kubernetesCredentials=user-token requires Radar 1.18.0 or later, but image.tag pins %s. Unset image.tag to use the chart's version, or pin 1.18.0 or later." $tag) }}
- {{- end }}
-```
-
-**File**: `deploy/helm/radar/templates/deployment.yaml` (modified, +5/-5)
-```diff
-@@ -36,7 +36,7 @@
- {{- fail (printf "extraArgs %s conflicts with rbac.namespaces, which sets Radar's namespaces. Remove it from extraArgs." $arg) }}
- {{- end }}
- {{- end }}
--{{- $tag := toString $.Values.image.tag }}
-+{{- $tag := first (splitList "@" (toString $.Values.image.tag)) }}
- {{- if and (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $tag) (semverCompare "<1.19.1-0" $tag) }}
- {{- fail (printf "rbac.namespaces requires Radar 1.19.1 or later, but image.tag pins %s. Unset image.tag to use the chart's version, or pin 1.19.1 or later." $tag) }}
- {{- end }}
-@@ -57,15 +57,15 @@
- {{- $typedFlags = append $typedFlags (list "disable-exec" "disableExec=true" "--disable-exec") }}
- {{- end }}
- {{- if .Values.disableSelfUpgrade }}
--{{- $suTag := toString .Values.image.tag }}
-+{{- $suTag := first (splitList "@" (toString .Values.image.tag)) }}
- {{- if and (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $suTag) (semverCompare "<1.23.0-0" $suTag) }}
- {{- fail (printf "disableSelfUpgrade=true requires Radar 1.23.0 or later, but image.tag pins %s, which doesn't know --disable-self-upgrade and would not start. Unset image.tag to use the chart's version, or pin 1.23.0 or later." $suTag) }}
- {{- end }}
- {{- $typedFlags = append $typedFlags (list "disable-self-upgrade" "disableSelfUpgrade=true" "--disable-self-upgrade") }}
- {{- end }}
- {{- if include "radar.secretAccessRestricted" . | eq "true" }}
- {{- $saValue := toString .Values.rbac.secretAccess }}
--{{- $saTag := toString .Values.image.tag }}
-+{{- $saTag := first (splitList "@" (toString .Values.image.tag)) }}
- {{- if and (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $saTag) (semverCompare "<1.23.0-0" $saTag) }}
- {{- fail (printf "rbac.secretAccess=%s requires Radar 1.23.0 or later, but image.tag pins %s, which doesn't know --secret-access=%s and would not start. Unset image.tag to use the chart's version, or pin 1.23.0 or later." $saValue $saTag $saValue) }}
- {{- end }}
-@@ -118,15 +118,15 @@
- {{- end }}
- {{- end }}
- {{- if $remoteSecret }}
--{{- $rcTag := toString .Values.image.tag }}
-+{{- $rcTag := first (splitList "@" (toString .Values.image.tag)) }}
- {{- if and (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $rcTag) (semverCompare "<1.23.2-0" $rcTag) }}
- {{- fail (printf "remoteCluster.kubeconfigSecret requires a Radar release after 1.23.1, but image.tag pins %s, which doesn't know --remote-cluster and would not start. Unset image.tag to use the chart's version, or pin a later release." $rcTag) }}
- {{- end }}
- {{- end }}
- {{- /* Older images don't know the enrollment flags and refuse to start.
-        Only release-style tags are checked; others can't be compared. */}}
- {{- if $enroll }}
--{{- $tag := toString .Values.image.tag }}
-+{{- $tag := first (splitList "@" (toString .Values.image.tag)) }}
- {{- if and (regexMatch "^v?[0-9]+\\.[0-9]+\\.[0-9]+" $tag) (semverCompare "<1.18.2-0" $tag) }}
- {{- fail (printf "cloud.enrollment requires Radar 1.18.2 or later, but image.tag pins %s. Unset image.tag to use the chart's version, or pin 1.18.2 or later." $tag) }}
- {{- end }}
-```
-
-**File**: `deploy/helm/radar/tests/disable_self_upgrade_test.yaml` (modified, +10/-0)
-```diff
-@@ -40,6 +40,16 @@ tests:
-           path: spec.template.spec.containers[0].args
-           content: --disable-self-upgrade
- 
-+  - it: preserves the digest when checking the image version
-+    template: deployment.yaml
-+    set:
-+      image.tag: "1.23.1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
-+      disableSelfUpgrade: true
-+    asserts:
-+      - equal:
-+          path: spec.template.spec.containers[0].image
-+          value: "ghcr.io/skyhook-io/radar:1.23.1@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+@@ -0,0 +1,274 @@
++// @vitest-environment jsdom
++import { act } from 'react'
++import { createRoot, type Root } from 'react-dom/client'
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 +
-   - it: rejects a string value at install time
-     template: deployment.yaml
-     set:
++vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
++
++class MockResizeObserver {
++  static instances: MockResizeObserver[] = []
++  observed = new Set<Element>()
++  private cb: ResizeObserverCallback
++
++  constructor(cb: ResizeObserverCallback) {
++    this.cb = cb
++    MockResizeObserver.instances.push(this)
++  }
++
++  observe(el: Element) {
++    this.observed.add(el)
++  }
++
++  unobserve(el: Element) {
++    this.observed.delete(el)
++  }
++
++  disconnect() {
++    this.observed.clear()
++  }
++
++  trigger(target: Element) {
++    this.cb([{ target } as ResizeObserverEntry], this as unknown as ResizeObserver)
++  }
++
++  triggerBatch(targets: Element[]) {
++    this.cb(targets.map((target) => ({ target } as ResizeObserverEntry)), this as unknown as ResizeObserver)
++  }
++}
++
++function makeMockCtx(rejectFont?: (font: string) => boolean) {
++  let currentFont = '10px sans-serif'
++  return {
++    get font() {
++      return currentFont
++    },
++    set font(v: string) {
++      if (rejectFont?.(v)) return
++      currentFont = v
++    },
++    // Fixed 10px per character so width math is deterministic.
++    measureText: (s: string) => ({ width: s.length * 10 }) as TextMetrics,
++  } as unknown as CanvasRenderingContext2D
++}
++
++let root: Root | undefined
++let host: HTMLDivElement | undefined
++let origResizeObserver: typeof globalThis.ResizeObserver | undefined
++let origGetContext: typeof HTMLCanvasElement.prototype.getContext
++
++beforeEach(() => {
++  vi.resetModules()
++  MockResizeObserver.instances = []
++  origResizeObserver = globalThis.ResizeObserver
++  origGetContext = HTMLCanvasElement.prototype.getContext
++  globalThis.ResizeObserver = MockResizeObserver as unknown as typeof ResizeObserver
++})
++
++afterEach(() => {
++  act(() => root?.unmount())
++  host?.remove()
++  root = undefined
++  host = undefined
++  if (origResizeObserver === undefined) {
++    delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver
++  } else {
++    globalThis.ResizeObserver = origResizeObserver
++  }
++  HTMLCanvasElement.prototype.getContext = origGetContext
++  vi.restoreAllMocks()
++})
++
++describe('MiddleEllipsis shared resources', () => {
++  it('shares one Canvas2D context and one ResizeObserver across many instances and cleans up on unmount', async () => {
++    const getContextSpy = vi.fn(() => makeMockCtx())
++    HTMLCanvasElement.prototype.getContext = getContextSpy as unknown as typeof HTMLCanvasElement.prototype.getContext
++
++    const widths = new WeakMap<Element, number>()
++    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
++      const w = widths.get(this) ?? 60
++      return { width: w, height: 16, top: 0, left: 0, right: w, bottom: 16, x: 0, y: 0, toJSON: () => ({}) } as DOMRect
++    })
++
++    const { MiddleEllipsis } = await import('./MiddleEllipsis')
++
++    host = document.createElement('div')
++    document.body.appendChild(host)
++    root = createRoot(host)
++
++    act(() => {
++      root!.render(
++        <div>
++          <MiddleEllipsis key="alpha" text="alpha-long-resource-name" />
++          <MiddleEllipsis key="bravo" text="bravo-long-resource-name" />
++          <MiddleEllipsis key="charlie" text="charlie-long-resource-name" />
++        </div>,
++      )
++    })
++
++    expect(getContextSpy).toHaveBeenCalledTimes(1)
++    expect(MockResizeObserver.instances).toHaveLength(1)
++
++    const observer = MockResizeObserver.instances[0]
++    const [alphaEl, bravoEl, charlieEl] = [...host.querySelectorAll('div > span')] as HTMLElement[]
++    expect([alphaEl, bravoEl, charlieEl]).toHaveLength(3)
++    expect(observer.observed.size).toBe(3)
++
++    // Each starts truncated at 60px (6 chars at 10px/char).
++    expect(alphaEl.lastElementChild?.textContent).toContain('…')
++
++    // Unmount the first instance while preserving sibling identities; only the
++    // unmounted element is unobserved and resizing a surviving sibling still updates it.
++    act(() => {
++      root!.render(
++        <div>
++          <MiddleEllipsis key="bravo" text="bravo-long-resource-name" />
++          <MiddleEllipsis key="charlie" text="charlie-long-resource-name" />
++        </div>,
++      )
++    })
++    expect(observer.observed.has(alphaEl)).toBe(false)
++    expect(observer.observed.has(bravoEl)).toBe(true)
++    expect(observer.observed.has(charlieEl)).toBe(true)
++    expect(observer.observed.size).toBe(2)
++
++    const remaining = [...host.querySelectorAll('div > span')] as HTMLElement[]
++    expect(remaining[0]).toBe(bravoEl)
++    expect(remaining[1]).toBe(charlieEl)
++    widths.set(bravoEl, 300)
++    act(() => observer.trigger(bravoEl))
++    expect(bravoEl.lastElementChild?.textContent).toBe('bravo-long-resource-name')
++    expect(charlieEl.lastElementChild?.textContent).toContain('…')
++  })
++
++  it(
+```
+
+**File**: `packages/k8s-ui/src/components/ui/MiddleEllipsis.tsx` (modified, +56/-11)
+```diff
+@@ -25,6 +25,53 @@ import { useEffect, useRef, useState } from 'react'
+ 
+ const ELLIPSIS = '…'
+ 
++// Single shared offscreen Canvas 2D context for text measurement.
++// Creating a new canvas per MiddleEllipsis instance allocates a full
++// CanvasRenderingContext2D + Blink/WebKit HarfBuzz/PlainText font cache
++// (~25–30 KiB native heap each — 200+ instances on Home = ~5–6 MiB).
++// Cache only a live, non-null context so a transient failure (or a jsdom
++// worker before a test mocks getContext) retries on the next mount.
++let sharedMeasureCtx: CanvasRenderingContext2D | null = null
++function getMeasureCtx(): CanvasRenderingContext2D | null {
++  if (sharedMeasureCtx && !sharedMeasureCtx.isContextLost?.()) {
++    return sharedMeasureCtx
++  }
++  sharedMeasureCtx = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d')
++  return sharedMeasureCtx
++}
++
++// Single shared ResizeObserver across all MiddleEllipsis instances.
++const resizeCallbacks = new WeakMap<Element, () => void>()
++let sharedResizeObserver: ResizeObserver | null = null
++let sharedResizeObserverCtor: typeof ResizeObserver | null = null
++function observeResize(el: Element, cb: () => void): () => void {
++  if (typeof ResizeObserver === 'undefined') return () => {}
++  // Recreate if the global constructor changed (e.g. shared jsdom test workers stubbing ResizeObserver).
++  if (!sharedResizeObserver || sharedResizeObserverCtor !== ResizeObserver) {
++    sharedResizeObserverCtor = ResizeObserver
++    sharedResizeObserver = new ResizeObserver((entries) => {
++      for (const entry of entries) {
++        try {
++          resizeCallbacks.get(entry.target)?.()
++        } catch (err) {
++          // Isolate per-instance callback errors so one failing listener
++          // (e.g. onTruncatedChange) cannot skip sibling resize updates.
++          if (typeof reportError === 'function') reportError(err)
++          else console.error(err)
++        }
++      }
++    })
++  }
++  const observer = sharedResizeObserver
++  resizeCallbacks.set(el, cb)
++  observer.observe(el)
++  return () => {
++    resizeCallbacks.delete(el)
++    // Optional call: several jsdom test stubs implement only observe() and disconnect().
++    observer.unobserve?.(el)
++  }
++}
++
+ export interface MiddleEllipsisProps {
+   text: string
+   className?: string
+@@ -51,7 +98,7 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
+   useEffect(() => {
+     const node = wrapperRef.current
+     if (!node || typeof window === 'undefined') return
+-    const ctx = document.createElement('canvas').getContext('2d')
++    const ctx = getMeasureCtx()
+     if (!ctx) {
+       setDisplay(text)
+       return
+@@ -81,13 +128,13 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
+       const width = scaleX > 0 ? rawWidth / scaleX : rawWidth
+       const cs = window.getComputedStyle(node)
+       // Include fontStyle in the shorthand so italic faces measure correctly.
+-      // If the assignment ever silently fails (malformed family quoting,
+-      // exotic computed values), the browser leaves ctx.font at its previous
+-      // value — on first call that's the default `10px sans-serif`, which
+-      // under-measures and would cause over-truncation. Detect by reading
+-      // back: if ctx.font normalised to the default but we didn't ask for
+-      // it, bail to full-text render (clipped by overflow:hidden) rather
+-      // than render a wrongly-truncated string.
++      // Reset to the default before assigning on the shared context: if the
++      // assignment silently fails (malformed family quoting, exotic computed
++      // values), the browser leaves ctx.font at `10px sans-serif` instead of
++      // inheriting another element's font. Detect by reading back: if ctx.font
++      // stayed at the default when we didn't ask for it, bail to full-text
++      // render (clipped by overflow:hidden) rather than over-truncate.
++      ctx.font = '10px sans-serif'
+       ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+       if (ctx.font === '10px sans-serif' && cs.fontSize !== '10px') {
+         setDisplay(text)
+@@ -103,9 +150,7 @@ export function MiddleEllipsis({ text, className, title, onTruncatedChange }: Mi
+     }
+ 
+     recompute()
+-    const observer = new ResizeObserver(recompute)
+-    observer.observe(node)
+-    return () => observer.disconnect()
++    return observeResize(node, recompute)
+   }, [text, onTruncatedChange])
+ 
+   return (
+```
+
+---
+
+### Incident Patch 2: `58e48b51` (2026-12-17)
+**Commit Message**: fix(gitops): read Flux Operator objects' and suspended notifications' health in the tree (#3288)
+
+## Description
+
+The GitOps tree reads a nested object's own verdict for Argo CD
+Applications, Flux reconcilers, sources and ArtifactGenerators. Two Flux
+families were left out and read as Unknown:
+
+- **Flux Operator reconcilers**: ResourceSet, ResourceSetInputProvider
+and FluxInstance now report `FluxStatus` from their conditions (Healthy
+/ Degraded / Progressing / Unknown before the first reconcile), and
+`fluxcd.controlplane.io/reconcile: disabled` reads as Suspended,
+matching their drawers. FluxReport stays without health (it is a summary
+the operator writes, not a reconciler).
+- **Alert, Provider**: no status since notification v1beta3, so
+`spec.suspend: true` is the only state they have; it now reads
+Suspended. One that isn't suspended still has no health (see the
+question in #3287).
+
+`docs/gitops.md` (Per-resource health) gains a paragraph on how Flux
+nodes get their health.
+
+Screenshots: kind with Flux and flux-operator CRDs (controllers stopped,
+statuses set by hand), a Kustomization whose inventory holds a Ready
+ResourceSet and ResourceSetInputProvider, a suspended Alert, anoth
+
+**File**: `docs/gitops.md` (modified, +2/-0)
+```diff
+@@ -127,6 +127,8 @@ Two things follow from that. A resource Argo has no health check for (so Argo ig
+ 
+ To see Argo's per-resource verdicts instead of Radar's read, connect Radar to your Argo CD server in Settings (the notice links there), or set `controller.resource.health.persist: "true"` in `argocd-cmd-params-cm` and restart the application controller. Radar switches to Argo's values automatically either way.
+ 
++Flux records no health per object in its inventory. A managed object that is itself a Flux reconciler reports its own verdict from its conditions, as on its own page: a Kustomization, HelmRelease, source, ArtifactGenerator, or a Flux Operator ResourceSet, ResourceSetInputProvider or FluxInstance. A Flux Operator object with `fluxcd.controlplane.io/reconcile: disabled` reads as Suspended. Alerts and Providers have had no status since notification v1beta3, so they show a health only when `spec.suspend` is set (Suspended); otherwise they have none.
++
+ ## Lifecycle awareness
+ 
+ When a GitOps resource is being deleted (`metadata.deletionTimestamp` set), its Sync and Health values are leftovers from the last reconcile *before* deletion was triggered. Showing them as if they're current produces contradictory state ("Syncing · Progressing · Terminating") that misleads operators into trying to fix routine sync problems on a resource the cluster is actively tearing down.
+```
+
+**File**: `pkg/gitops/tree/graph.go` (modified, +13/-1)
+```diff
+@@ -396,7 +396,8 @@ func Summarize(nodes []Node) Summary {
+ 
+ // ownHealth is a nested GitOps object's own controller verdict: an Argo CD
+ // Application's status.health, or a Flux reconciler's, source's or artifact
+-// generator's conditions and pause. Empty for anything else.
++// generator's conditions and pause, a Flux Operator reconciler's conditions and
++// reconcile annotation, or a suspended notification object. Empty for anything else.
+ func ownHealth(obj *unstructured.Unstructured) string {
+ 	if obj == nil {
+ 		return ""
+@@ -414,6 +415,17 @@ func ownHealth(obj *unstructured.Unstructured) string {
+ 			return "Suspended"
+ 		}
+ 		return gitops.FluxStatus(obj).Health
++	case "fluxcd.controlplane.io/ResourceSet", "fluxcd.controlplane.io/ResourceSetInputProvider",
++		"fluxcd.controlplane.io/FluxInstance":
++		if obj.GetAnnotations()["fluxcd.controlplane.io/reconcile"] == "disabled" {
++			return "Suspended"
++		}
++		return gitops.FluxStatus(obj).Health
++	case "notification.toolkit.fluxcd.io/Alert", "notification.toolkit.fluxcd.io/Provider":
++		// No status since v1beta3, so suspension is the only state they have.
++		if suspended, _, _ := unstructured.NestedBool(obj.Object, "spec", "suspend"); suspended {
++			return "Suspended"
++		}
+ 	}
+ 	return ""
+ }
+```
+
+**File**: `pkg/gitops/tree/graph_ownhealth_test.go` (modified, +54/-0)
+```diff
+@@ -19,3 +19,57 @@ func TestOwnHealthReadsAPausedArtifactGenerator(t *testing.T) {
+ 		t.Errorf("ownHealth(Deployment) = %q, want empty", got)
+ 	}
+ }
++
++func fluxOperatorObject(kind string, annotations map[string]any, conditions ...map[string]any) *unstructured.Unstructured {
++	conds := make([]any, len(conditions))
++	for i, c := range conditions {
++		conds[i] = c
++	}
++	return &unstructured.Unstructured{Object: map[string]any{
++		"apiVersion": "fluxcd.controlplane.io/v1", "kind": kind,
++		"metadata": map[string]any{"name": "wrappers", "namespace": "flux-system", "generation": int64(2), "annotations": annotations},
++		"status":   map[string]any{"conditions": conds},
++	}}
++}
++
++func TestOwnHealthReadsFluxOperatorKinds(t *testing.T) {
++	ready := map[string]any{"type": "Ready", "status": "True", "reason": "ReconciliationSucceeded", "observedGeneration": int64(2)}
++	failed := map[string]any{"type": "Ready", "status": "False", "reason": "BuildFailed", "observedGeneration": int64(2)}
++	stalled := map[string]any{"type": "Stalled", "status": "True", "reason": "BuildFailed"}
++	cases := []struct {
++		name string
++		obj  *unstructured.Unstructured
++		want string
++	}{
++		{"ResourceSet ready", fluxOperatorObject("ResourceSet", nil, ready), "Healthy"},
++		{"ResourceSetInputProvider failed", fluxOperatorObject("ResourceSetInputProvider", nil, failed), "Degraded"},
++		{"FluxInstance stalled", fluxOperatorObject("FluxInstance", nil, stalled), "Degraded"},
++		{"ResourceSet reconcile disabled", fluxOperatorObject("ResourceSet", map[string]any{"fluxcd.controlplane.io/reconcile": "disabled"}, ready), "Suspended"},
++		{"ResourceSet before its first reconcile", fluxOperatorObject("ResourceSet", nil), "Unknown"},
++		// FluxReport is a read-only summary the operator writes, not a reconciler.
++		{"FluxReport", fluxOperatorObject("FluxReport", nil, ready), ""},
++	}
++	for _, tc := range cases {
++		if got := ownHealth(tc.obj); got != tc.want {
++			t.Errorf("%s: ownHealth = %q, want %q", tc.name, got, tc.want)
++		}
++	}
++}
++
++func TestOwnHealthReadsASuspendedNotification(t *testing.T) {
++	for _, kind := range []string{"Alert", "Provider"} {
++		obj := &unstructured.Unstructured{Object: map[string]any{
++			"apiVersion": "notification.toolkit.fluxcd.io/v1beta3", "kind": kind,
++			"metadata": map[string]any{"name": "github-status", "namespace": "flux-system"},
++			"spec":     map[string]any{"suspend": true},
++		}}
++		if got := ownHealth(obj); got != "Suspended" {
++			t.Errorf("suspended %s: ownHealth = %q, want Suspended", kind, got)
++		}
++		// Notification objects carry no status since v1beta3: nothing to report.
++		unstructured.RemoveNestedField(obj.Object, "spec", "suspend")
++		if got := ownHealth(obj); got != "" {
++			t.Errorf("%s: ownHealth = %q, want empty", kind, got)
++		}
++	}
++}
+```
+
+---
+
+### Incident Patch 3: `8d87d0d0` (2026-12-17)
+**Commit Message**: perf(ui): lazy-load resourceHosts kind lists and detail panels out of ResourcesView (#3337)
+
+## Summary
+
+Decouples `ResourcesView` from the static `resourceHosts` registry so
+opening standard resource tables (Pods, Deployments, Services, etc.) no
+longer eagerly fetches and parses ~2.3 MB of CRD detail renderers and
+custom kind-list views (`resourceHosts`, `AgentSandboxTables`,
+`JobSetAdmission`, `WorkloadView`, `ResourceDetailDrawer`).
+
+### Changes
+- **Single authoritative lazy kind-list registry
+(`web/src/integrations/resourceHostMeta.ts`)**:
+- Consolidates all 12 custom kind-list registrations (CNPG, Velero,
+Substrate, Agent Sandbox, kagent) with duplicate-kind collision checks
+and `lazyNamed` + `Suspense` rendering (`renderResourceKindList`,
+`resourceKindListMode`, `resourceKindListTitle`,
+`resourceKindListNamespaceFilterTooltip`, `useResourceHostFeatures`).
+- Removes the redundant `kindLists` registrations from `ResourceHost`
+and the 5 integration host files and removes the duplicate helper
+functions from `resourceHosts.tsx`.
+- Updates `web/src/components/resources/ResourcesView.tsx` to import
+`renderResourceKindList`, `resourceKindListMode`, and
+`useResourceHostFeatures` from 
+
+**File**: `web/src/App.tsx` (modified, +19/-2)
+```diff
+@@ -99,7 +99,14 @@ const AuditView = lazyNamed(() => import('./components/audit/AuditView'), 'Audit
+ const IssuesPane = lazyNamed(() => import('./components/issues/IssuesPane'), 'IssuesPane')
+ const WorkloadViewRoute = lazyNamed(() => import('./components/workload/WorkloadView'), 'WorkloadViewRoute')
+ const CompareViewRoute = lazyNamed(() => import('./components/compare/CompareViewRoute'), 'CompareViewRoute')
+-const ResourceDetailDrawer = lazyNamed(() => import('./components/resources/ResourceDetailDrawer'), 'ResourceDetailDrawer')
++let resourceDetailDrawerPromise: Promise<typeof import('./components/resources/ResourceDetailDrawer')> | null = null
++function loadResourceDetailDrawer() {
++  return (resourceDetailDrawerPromise ??= import('./components/resources/ResourceDetailDrawer').catch((err) => {
++    resourceDetailDrawerPromise = null
++    throw err
++  }))
++}
++const ResourceDetailDrawer = lazyNamed(loadResourceDetailDrawer, 'ResourceDetailDrawer')
+ const HelmReleaseDrawer = lazyNamed(() => import('./components/helm/HelmReleaseDrawer'), 'HelmReleaseDrawer')
+ const DiagnoseSurface = lazyNamed(() => import('./components/diagnose/DiagnoseSurface'), 'DiagnoseSurface')
+ const BottomDock = lazyNamed(() => import('./components/dock/BottomDock'), 'BottomDock')
+@@ -2374,7 +2381,17 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+       {/* inert while a fullscreen detail overlay covers the views — keeps the
+           retained background list out of the focus order + a11y tree (the visual
+           cover already blocks pointer events). */}
+-      {(contentReady || shellDuringSync) && <div className={phoneScroll ? 'flex-1 flex overflow-x-auto overflow-y-hidden' : 'flex-1 flex overflow-hidden'} inert={expandedView}>
++      {(contentReady || shellDuringSync) && <div
++        className={phoneScroll ? 'flex-1 flex overflow-x-auto overflow-y-hidden' : 'flex-1 flex overflow-hidden'}
++        inert={expandedView}
++        onPointerDownCapture={(e) => {
++          if (resourceDetailDrawerPromise || mainView !== 'resources') return
++          if (e.pointerType === 'touch' || e.button !== 0) return
++          if (!(e.target instanceof Element)) return
++          if (!e.target.closest('tbody tr') || e.target.closest('button, a, input, [role="checkbox"]')) return
++          void loadResourceDetailDrawer().catch(() => {})
++        }}
++      >
+         {/* A view without a phone layout keeps its desktop width on a phone and
+             scrolls sideways; `contents` leaves every other layout untouched. */}
+         <div className={phoneScroll ? 'flex flex-1 min-h-0 min-w-[800px]' : 'contents'}>
+```
+
+**File**: `web/src/components/agentsandbox/host.test.ts` (modified, +4/-2)
+```diff
+@@ -1,20 +1,22 @@
+ import { describe, expect, it } from 'vitest'
+ import { composeResourceHosts } from '../../integrations/resourceHost'
+ import { resourceHosts } from '../../integrations/resourceHosts'
++import { resourceHostMetaList } from '../../integrations/resourceHostMeta'
+ import { agentSandboxResourceHost } from './host'
+ import { agentSandboxWorkspaceRoute } from './workspaceRoute'
+ 
+ describe('Agent Sandbox registration', () => {
+   it('owns the three kind lists without colliding with another host', () => {
+     expect(resourceHosts).toContain(agentSandboxResourceHost)
+     expect(() => composeResourceHosts(resourceHosts)).not.toThrow()
+-    expect(agentSandboxResourceHost.kindLists?.map((l) => `${l.kind.group}/${l.kind.name}`)).toEqual([
++    const sandboxMeta = resourceHostMetaList.find((h) => h.id === 'agent-sandbox')
++    expect(sandboxMeta?.kindLists?.map((l) => `${l.kind.group}/${l.kind.name}`)).toEqual([
+       'agents.x-k8s.io/sandboxes',
+       'extensions.agents.x-k8s.io/sandboxclaims',
+       'extensions.agents.x-k8s.io/sandboxwarmpools',
+     ])
+     // Read from the generic lists every Radar serves: no capability decides them.
+-    for (const list of agentSandboxResourceHost.kindLists ?? []) expect(list.mode('unsupported', false)).toBe('view')
++    for (const list of sandboxMeta?.kindLists ?? []) expect(list.mode('unsupported', false)).toBe('view')
+   })
+ 
+   it('applies the namespace filter and owns only its own path', () => {
+```
+
+**File**: `web/src/components/agentsandbox/host.tsx` (modified, +37/-23)
+```diff
+@@ -1,15 +1,18 @@
++import { Suspense } from 'react'
+ import { Link, useLocation } from 'react-router-dom'
++import { PaneLoader } from '@skyhook-io/k8s-ui'
+ import type { DetailSlots, HostResource, ResourceHost } from '../../integrations/resourceHost'
++import { lazyNamed } from '../../utils/lazyNamed'
+ import type { SelectedResource } from '../../types'
+ import { kindToPluralWithGroup, withCrossViewParams } from '../../utils/navigation'
+ import { DrawerTrailBack } from '../workspace/DrawerTrailBack'
+-import { AgentSandboxDrawerActions, AgentSandboxStatusBadge, AgentSandboxSummary, type AgentSandboxSummaryKind } from './AgentSandboxSummary'
+-import { SandboxClaimsKindList, SandboxWarmPoolsKindList, SandboxesKindList } from './AgentSandboxKindLists'
++import type { AgentSandboxSummaryKind } from './AgentSandboxSummary'
+ import { AGENT_SANDBOX_OVERVIEW, SANDBOX_CLAIM_KIND, SANDBOX_KIND, SANDBOX_TEMPLATE_KIND, SANDBOX_WARM_POOL_KIND, SANDBOXES_PATH, SANDBOX_CLAIMS_PATH, SANDBOX_WARM_POOLS_PATH, ownsAgentSandboxPath } from './routes'
+ 
+-// Read client-side from the generic list endpoint every Radar serves, so no
+-// capability gates them.
+-const always = () => 'view' as const
++const loadAgentSandboxSummary = () => import('./AgentSandboxSummary')
++const LazyAgentSandboxSummary = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxSummary')
++const LazyAgentSandboxStatusBadge = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxStatusBadge')
++const LazyAgentSandboxDrawerActions = lazyNamed(loadAgentSandboxSummary, 'AgentSandboxDrawerActions')
+ 
+ const KIND_BY_PLURAL: Record<string, string> = Object.fromEntries(
+   [SANDBOX_KIND, SANDBOX_CLAIM_KIND, SANDBOX_WARM_POOL_KIND, SANDBOX_TEMPLATE_KIND].map((k) => [k.name, k.kind]),
+@@ -62,28 +65,39 @@ export const agentSandboxResourceHost: ResourceHost = {
+       breadcrumb: <AgentSandboxBreadcrumb kind={kind} />,
+       renderSummary: ({ apiKind, group, namespace, name, resource: data, context, onNavigate, leadContent }) =>
+         data?.kind === kind ? (
+-          <AgentSandboxSummary
+-            kind={kind}
+-            apiKind={apiKind}
+-            group={group}
+-            namespace={namespace}
+-            name={name}
+-            resource={data}
+-            framed={context === 'expanded'}
+-            onNavigate={onNavigate}
+-            leadContent={leadContent}
+-          />
++          <Suspense fallback={<PaneLoader label="Loading summary…" className="h-40" />}>
++            <LazyAgentSandboxSummary
++              kind={kind}
++              apiKind={apiKind}
++              group={group}
++              namespace={namespace}
++              name={name}
++              resource={data}
++              framed={context === 'expanded'}
++              onNavigate={onNavigate}
++              leadContent={leadContent}
++            />
++          </Suspense>
+         ) : null,
+-      renderStatusBadge: (data: any) => <AgentSandboxStatusBadge data={data} />,
++      renderStatusBadge: (data: any) => (
++        <Suspense fallback={null}>
++          <LazyAgentSandboxStatusBadge data={data} />
++        </Suspense>
++      ),
+       renderHeaderActions: ({ resource: data, context, onNavigate }) =>
+         context === 'drawer' && data?.kind === kind ? (
+-          <AgentSandboxDrawerActions kind={kind} apiKind={kindToPluralWithGroup(resource.kind, resource.group ?? '')} group={resource.group} namespace={resource.namespace} name={resource.name} resource={data} onNavigate={onNavigate} />
++          <Suspense fallback={null}>
++            <LazyAgentSandboxDrawerActions
++              kind={kind}
++              apiKind={kindToPluralWithGroup(resource.kind, resource.group ?? '')}
++              group={resource.group}
++              namespace={resource.namespace}
++              name={resource.name}
++              resource={data}
++              onNavigate={onNavigate}
++            />
++          </Suspense>
+         ) : null,
+     }
+   },
+-  kindLists: [
+-    { kind: SANDBOX_KIND, title: 'Sandboxes', mode: always, Component: SandboxesKindList },
+-    { kind: SANDBOX_CLAIM_KIND, title: 'Sandbox claims', mode: always, Component: SandboxClaimsKindList },
+-    { kind: SANDBOX_WARM_POOL_KIND, title: 'Sandbox warm pools', mode: always, Component: SandboxWarmPoolsKindList },
+-  ],
+ }
+```
+
+**File**: `web/src/components/cnpg/CNPGKindList.tsx` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++import { useState } from 'react'
++import type { KindListProps } from '../../integrations/resourceHost'
++import { CNPGClustersKindView } from './CNPGClustersKindView'
++import { CNPGCreateClusterDialog } from './CNPGCreateClusterDialog'
++
++export function CNPGKindList(props: KindListProps) {
++  const [creating, setCreating] = useState(false)
++  return (
++    <>
++      <CNPGClustersKindView {...props} onCreate={() => setCreating(true)} />
++      {creating && (
++        <CNPGCreateClusterDialog
++          namespaces={props.namespaces}
++          onClose={() => setCreating(false)}
++          onCreated={props.onInspect}
++        />
++      )}
++    </>
++  )
++}
+```
+
+**File**: `web/src/components/cnpg/CNPGSummaryHost.tsx` (modified, +6/-12)
+```diff
+@@ -22,7 +22,6 @@ import {
+   FactSource,
+   FactValue,
+   PaneLoader,
+-  isApiGroup,
+   refToSelectedResource,
+   type NavigateToRef,
+   type ResourceRef,
+@@ -40,7 +39,7 @@ import { CNPGMaintenanceBanner } from './actions/CNPGMaintenanceBanner'
+ import { CNPG_CONNECT_PARAM, cnpgConnectParamValue } from './actions/CNPGConnectButton'
+ import { CNPGOperatorBanner } from './CNPGOperatorBanner'
+ import { cnpgClusterFullPath, cnpgDimensionPath, cnpgDimensionTabLabel, cnpgWithinDetail } from './paths'
+-import { cnpgScreenPath } from './routes'
++import { cnpgScreenPath, cnpgSummaryGroup } from './routes'
+ import { currentPageLabel, issuesPathForSubject } from '../../utils/page-links'
+ import { useFromDrawerState } from '../workspace/useCollapseToDrawer'
+ import { CNPGRestoreProgress } from './recovery/CNPGRestoreProgress'
+@@ -242,17 +241,8 @@ function PoolerSummaryHost({ ctx }: { ctx: SummaryContext }) {
+   return <CNPGPoolerSummary resource={ctx.resource} workspace={workspace} onNavigate={go} live={live} lead={<RefreshFailedNotice queries={queries} />} />
+ }
+ 
+-// The object's own apiVersion decides: Velero also ships a Backup kind.
+-function groupOf(ctx: SummaryContext): string | undefined {
+-  const apiVersion = ctx.resource?.apiVersion
+-  if (typeof apiVersion !== 'string') return ctx.group
+-  if (isApiGroup(apiVersion, CNPG_GROUP)) return CNPG_GROUP
+-  if (isApiGroup(apiVersion, CNPG_BARMAN_OBJECTSTORE_GROUP)) return CNPG_BARMAN_OBJECTSTORE_GROUP
+-  return undefined
+-}
+-
+ function renderSummaryFor(ctx: SummaryContext): ReactNode {
+-  const group = groupOf(ctx)
++  const group = cnpgSummaryGroup(ctx.resource?.apiVersion, ctx.group)
+   const kind = ctx.resource?.kind
+   if (group === CNPG_BARMAN_OBJECTSTORE_GROUP && kind === 'ObjectStore') {
+     return <ObjectSummaryHost ctx={ctx} Summary={CNPGObjectStoreSummary} />
+@@ -273,6 +263,10 @@ export function renderCNPGSummary(ctx: SummaryContext): ReactNode {
+   return summary ? <IssueLinks>{summary}</IssueLinks> : null
+ }
+ 
++export function CNPGSummarySlot(ctx: SummaryContext) {
++  return <>{renderCNPGSummary(ctx)}</>
++}
++
+ // "See in Issues →" on every CNPG problem: the Issues page narrowed to the
+ // problem's subject (it has no link to a single issue). Omitted where the host
+ // takes Issues over, since its page does not read the subject.
+```
+
+**File**: `web/src/components/cnpg/host.tsx` (modified, +22/-24)
+```diff
+@@ -1,16 +1,13 @@
++import { Suspense } from 'react'
+ import { useRadarFeature } from '../../api/client'
+-import { useState } from 'react'
+-import { isApiGroup } from '@skyhook-io/k8s-ui'
++import { isApiGroup, PaneLoader } from '@skyhook-io/k8s-ui'
+ import type { RenderDiagnoseAction } from '../../context/DiagnoseCustomization'
+-import { CNPGClustersKindView } from './CNPGClustersKindView'
+-import { CNPGCreateClusterDialog } from './CNPGCreateClusterDialog'
+-import { CNPGClusterLogs } from './CNPGClusterLogs'
++import { lazyNamed } from '../../utils/lazyNamed'
+ import { CNPGDrawerTrailBack } from './CNPGDrawerTrail'
+ import { CNPGInvestigationAction } from './CNPGClusterTabs'
+-import { renderCNPGSummary } from './CNPGSummaryHost'
+ import { renderCNPGHeaderActions } from './actions/renderCNPGHeaderActions'
+-import { CNPG_CLUSTER_KIND, CNPG_DETAIL_KINDS, cnpgClusterKindListMode, cnpgDetailKindFor, cnpgDetailPath } from './routes'
+-import type { DetailSlots, HostResource, KindListProps, ResourceHost } from '../../integrations/resourceHost'
++import { CNPG_CLUSTER_KIND, CNPG_DETAIL_KINDS, cnpgDetailKindFor, cnpgDetailPath, hasCNPGSummary } from './routes'
++import type { DetailSlots, HostResource, ResourceHost } from '../../integrations/resourceHost'
+ import { kindToPluralWithGroup } from '../../utils/navigation'
+ import { CNPGObjectStoreRenderer } from '../resources/renderers/CNPGObjectStoreRenderer'
+ import { CNPGClusterRenderer } from '../resources/renderers/CNPGClusterRenderer'
+@@ -21,6 +18,9 @@ import {
+   CNPGSubscriptionRenderer,
+ } from '../resources/renderers/CNPGDeclarativeRenderer'
+ 
++const LazyCNPGSummarySlot = lazyNamed(() => import('./CNPGSummaryHost'), 'CNPGSummarySlot')
++const LazyCNPGClusterLogs = lazyNamed(() => import('./CNPGClusterLogs'), 'CNPGClusterLogs')
++
+ export const cnpgHost = {
+   clusterKind: CNPG_CLUSTER_KIND,
+ 
+@@ -42,7 +42,14 @@ export const cnpgHost = {
+   detailSlots(namespace: string, name: string, group?: string): DetailSlots {
+     return {
+       renderHeaderActions: ({ resource, context, onNavigate }) => renderCNPGHeaderActions({ resource, namespace, name, compact: context === 'drawer', onNavigate }),
+-      renderSummary: (props) => renderCNPGSummary({ ...props, group }),
++      renderSummary: (props) => {
++        if (!hasCNPGSummary(props.resource, group)) return null
++        return (
++          <Suspense fallback={<PaneLoader label="Loading summary…" className="h-40" />}>
++            <LazyCNPGSummarySlot {...props} group={group} />
++          </Suspense>
++        )
++      },
+     }
+   },
+ 
+@@ -53,7 +60,12 @@ export const cnpgHost = {
+   },
+ 
+   logs(kind: string, resource: { apiVersion?: string } | null | undefined, namespace: string, name: string) {
+-    return kind === 'Cluster' && isApiGroup(resource?.apiVersion, 'postgresql.cnpg.io') ? <CNPGClusterLogs namespace={namespace} name={name} /> : null
++    if (kind !== 'Cluster' || !isApiGroup(resource?.apiVersion, 'postgresql.cnpg.io')) return null
++    return (
++      <Suspense fallback={<PaneLoader label="Loading…" className="flex-1" />}>
++        <LazyCNPGClusterLogs namespace={namespace} name={name} />
++      </Suspense>
++    )
+   },
+ }
+ 
+@@ -64,14 +76,6 @@ function CNPGDiagnoseForServer({ render, context }: { render: RenderDiagnoseActi
+     : render(context)
+ }
+ 
+-function CNPGKindList(props: KindListProps) {
+-  const [creating, setCreating] = useState(false)
+-  return <>
+-    <CNPGClustersKindView {...props} onCreate={() => setCreating(true)} />
+-    {creating && <CNPGCreateClusterDialog namespaces={props.namespaces} onClose={() => setCreating(false)} onCreated={props.onInspect} />}
+-  </>
+-}
+-
+ export const cnpgResourceHost: ResourceHost = {
+   id: 'cnpg',
+   renderers: {
+@@ -90,10 +94,4 @@ export const cnpgResourceHost: ResourceHost = {
+     ownsPath: pathname => pathname === '/cnpg' || pathname.startsWith('/cnpg/'),
+     Component: CNPGDrawerTrailBack,
+   },
+-  kindLists: [{
+-    kind: cnpgHost.clusterKind,
+-    title: 'CloudNativePG Clusters',
+-    mode: (support, pending) => cnpgClusterKindListMode(cnpgHost.clusterKind, support, pending),
+-    Component: CNPGKindList,
+-  }],
+ }
+```
+
+**File**: `web/src/components/cnpg/routes.ts` (modified, +20/-0)
+```diff
+@@ -1,4 +1,5 @@
+ import { CNPG_KIND_BY_KEY, type CNPGWorkspaceKey } from '@skyhook-io/k8s-ui'
++import { isApiGroup } from '@skyhook-io/k8s-ui/components/resources/resource-primitives'
+ import type { RadarFeatureSupport } from '../../api/radarFeatures'
+ 
+ export type CNPGScreen = 'overview' | 'protection' | 'declarations' | 'pooling' | 'operator'
+@@ -124,3 +125,22 @@ export function cnpgDetailPath(target: Omit<CNPGDetailTarget, 'group'>, ctx?: st
+ export function cnpgScreenPath(screen: CNPGScreen): string {
+   return CNPG_SCREENS.find((s) => s.id === screen)?.path ?? '/cnpg'
+ }
++
++const CNPG_DETAIL_ENTRIES = Object.values(CNPG_DETAIL_KINDS)
++
++/** Resolves the CNPG API group for an object, preferring its observed apiVersion over the route group. */
++export function cnpgSummaryGroup(apiVersion: unknown, fallbackGroup: string | undefined): string | undefined {
++  if (typeof apiVersion !== 'string') return fallbackGroup
++  for (const spec of CNPG_DETAIL_ENTRIES) {
++    if (isApiGroup(apiVersion, spec.group)) return spec.group
++  }
++  return undefined
++}
++
++/** Whether a CNPG object has a composed Overview summary in CNPGSummaryHost. */
++export function hasCNPGSummary(resource: { apiVersion?: unknown; kind?: unknown } | null | undefined, fallbackGroup: string | undefined): boolean {
++  const group = cnpgSummaryGroup(resource?.apiVersion, fallbackGroup)
++  const kind = resource?.kind
++  if (!group || typeof kind !== 'string') return false
++  return CNPG_DETAIL_ENTRIES.some((spec) => spec.group === group && spec.kind === kind)
++}
+```
+
+**File**: `web/src/components/kagent/KagentKindLists.tsx` (added, +59/-0)
+```diff
+@@ -0,0 +1,59 @@
++import type { KindListProps } from '../../integrations/resourceHost'
++import { refToSelectedResource } from '../../utils/navigation'
++import { useConnection } from '../../context/ConnectionContext'
++import { useCapabilities, useRadarFeature } from '../../api/client'
++import { useKagentWorkspace, type KagentRef } from '../../api/kagent'
++import { useWorkspaceNavigate } from '../workspace/useWorkspaceNavigate'
++import { RefreshFailedNotice, ScreenBody } from '../workspace/layout'
++import { KagentAgentsTable, KagentMCPServers, KagentModels } from './KagentLists'
++import { CoverageNotice, KagentGate, useKagentRuntime } from './shared'
++import { kagentPath } from './routes'
++
++function KagentKindList({ screen, namespaces, onInspect }: KindListProps & { screen: 'agents' | 'mcpservers' | 'models' }) {
++  const feature = useRadarFeature('kagentWorkspace')
++  const { isPending: checking } = useCapabilities()
++  const query = useKagentWorkspace(namespaces)
++  const runtime = useKagentRuntime(namespaces, screen === 'agents')
++  const navigate = useWorkspaceNavigate()
++  const { connection } = useConnection()
++  const onOpen = (ref: KagentRef) => {
++    const path = kagentPath(ref, connection.context)
++    if (path) navigate(path)
++    else onInspect(refToSelectedResource(ref))
++  }
++  return (
++    <KagentGate
++      support={feature.support}
++      checking={checking}
++      loading={query.isPending}
++      error={query.error && !query.data ? query.error : undefined}
++      installed={query.data?.installed}
++    >
++      {query.data && (
++        <ScreenBody>
++          <RefreshFailedNotice queries={[query]} />
++          <CoverageNotice coverage={query.data.coverage} />
++          {screen === 'agents' ? (
++            <KagentAgentsTable data={query.data} runtime={runtime} onOpen={onOpen} />
++          ) : screen === 'mcpservers' ? (
++            <KagentMCPServers data={query.data} onOpen={onOpen} />
++          ) : (
++            <KagentModels data={query.data} onOpen={onOpen} />
++          )}
++        </ScreenBody>
++      )}
++    </KagentGate>
++  )
++}
++
++export function KagentAgentsKindList(props: KindListProps) {
++  return <KagentKindList {...props} screen="agents" />
++}
++
++export function KagentMCPServersKindList(props: KindListProps) {
++  return <KagentKindList {...props} screen="mcpservers" />
++}
++
++export function KagentModelsKindList(props: KindListProps) {
++  return <KagentKindList {...props} screen="models" />
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3252** (2026-12-15): Chart: constrained impersonation reads credential-holding CRD kinds only with the secrets grant (@hisco)
-- **PR #3249** (2026-12-15): Show suspended and unknown GitOps children as they are (@arlenvasconcelos)
-- **PR #3247** (2026-12-15): Live Traffic: don't wait on a DNS lookup before connecting to Hubble or Calico (@arlenvasconcelos)
-- **PR #3242** (2026-12-13): fix(gitops): keep the row actions menu on screen on narrow windows (@hisco)
-- **PR #3240** (2026-12-13): Keep the namespace pick when opening a resource from the Timeline or a resource page (@hisco)
-- **PR #3238** (2026-12-13): fix(gitops): keep the namespace pick when opening GitOps objects (@mkhlz)
+- **PR #3347** (2026-12-18): perf(ui): remove permanent idle animate-pulse on connected FreshnessControl and PortForward indicator (@nadaverell)
+- **PR #3346** (2026-12-18): perf(web): skip idle ConnectionContext, ContextSwitchContext, and timeline ring poll re-renders (@nadaverell)
+- **PR #3345** (2026-12-17): perf(web): eliminate idle SSE re-renders, ChangesCard layout thrash, and Cloud listener churn (@nadaverell)
+- **PR #3344** (2026-12-17): Enable GPU efficiency advisories by default (remove RADAR_GPU_ADVISORY gate) (@nadaverell)
+- **PR #3340** (2026-12-17): feat(redact): add RedactKnownSecrets, without the base64 catch-all (@nadaverell)
+- **PR #3339** (2026-12-17): feat(mcp): improve kind-discovery hints, CEL search coverage clarity, and CRD summaries (@nadaverell)
 
 ---
 
@@ -2466,31 +3228,79 @@ unsupported version.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. chart): handle digest-pinned tags in version checks
+## X. ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis
 
 **RULE**:
-When implementing operations in `deploy/helm/radar/templates/clusterrole.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3905d800`: chart): handle digest-pinned tags in version checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21d07f26`: ui): share single Canvas2D context and ResizeObserver across MiddleEllipsis. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/helm/radar/templates/clusterrole.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/ui/MiddleEllipsis.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-{{- $tag := first (splitList "@" (toString .Values.image.tag)) }}
+// @vitest-environment jsdom
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+
+class MockResizeObserver {
+  static instances: MockResizeObserver[] = []
+  observed = new Set<Element>()
+  private cb: ResizeObserverCallback
+
+  constructor(cb: ResizeObserverCallback) {
+    this.cb = cb
+    MockResizeObserver.instances.push(this)
+  }
+
+  observe(el: Element) {
+    this.observed.add(el)
+  }
+
+  unobserve(el: Element) {
+    this.observed.delete(el)
+  }
+
+  disconnect() {
+    this.observed.clear()
+  }
+
+  trigger(target: Element) {
+    this.cb([{ target } as ResizeObserverEntry], this as unknown as ResizeObserver)
+  }
+
+  triggerBatch(targets: Element[]) {
+    this.cb(targets.map((target) => ({ target } as ResizeObserverEntry)), this as unknown as ResizeObserver)
+  }
+}
+
+function makeMockCtx(rejectFont?: (font: string) => boolean) {
+  let currentFont = '10px sans-serif'
+  return {
+    get font() {
+      return currentFont
+    },
+    set font(v: string) {
+      if (rejectFont?.(v)) return
+      currentFont = v
+    },
+    // Fixed 10px per ch
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-{{- $tag := toString .Values.image.tag }}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3905d800` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21d07f26` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

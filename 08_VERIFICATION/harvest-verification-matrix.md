@@ -19918,3 +19918,8 @@
 | `CYCLE-20261218-BAYW` | `2026-12-18T02:55:22.184Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`03e61fa6...`) |
 | `CYCLE-20261218-BE8M` | `2026-12-18T02:55:26.422Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14713` | Yes (`a5dbab5f...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T02:56:13.657Z` | `kumahq-kuma` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8B027418` [Domain D] | Yes (`99440472...`) |
+| `CYCLE-20261218-S79W` | `2026-12-18T03:08:30.548Z` | `sliderforthewin/Looped-Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | Yes (`36f9d1ed...`) |
+| `CYCLE-20261218-S8QR` | `2026-12-18T03:08:32.451Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14714` | Yes (`e26786dd...`) |
+| `CYCLE-20261218-SCSR` | `2026-12-18T03:08:37.707Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14715` | Yes (`e5392703...`) |
+| `CYCLE-20261218-SEVQ` | `2026-12-18T03:08:40.406Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14716` | Yes (`dab01bc7...`) |
+| `CYCLE-20261218-SJ5M` | `2026-12-18T03:08:45.946Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14717` | Yes (`c2d91b3d...`) |

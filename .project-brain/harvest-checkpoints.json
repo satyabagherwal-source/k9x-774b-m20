@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T02:55:26.447Z",
+  "last_updated": "2026-12-18T03:08:45.963Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
-      "verified_at": "2026-12-16T11:38:25.603Z",
+      "content_hash": "e26786dd81e45c0801a06cde7f3562ad7b35b1cb27298808dc39faa05ad3fd3d",
+      "verified_at": "2026-12-18T03:08:32.468Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T11:38:25.603Z"
+      "last_updated": "2026-12-18T03:08:32.468Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -5211,14 +5211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-skyhook-io-radar",
-      "content_hash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
-      "verified_at": "2026-12-16T23:43:42.895Z",
+      "content_hash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
+      "verified_at": "2026-12-18T03:08:40.422Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T23:43:42.895Z"
+      "last_updated": "2026-12-18T03:08:40.422Z"
     },
     "mitmproxy/mitmproxy": {
       "repository": "mitmproxy/mitmproxy",
@@ -7956,14 +7956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-starrocks-starrocks",
-      "content_hash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
-      "verified_at": "2026-12-16T21:22:28.414Z",
+      "content_hash": "c2d91b3df086858135d3044dcdf78b1b830dc9282197137d7524b4680c6ecd6a",
+      "verified_at": "2026-12-18T03:08:45.962Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:22:28.414Z"
+      "last_updated": "2026-12-18T03:08:45.962Z"
     },
     "lobehub/lobe-ui": {
       "repository": "lobehub/lobe-ui",
@@ -12216,14 +12216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vanniktech-gradle-maven-publish-plugin",
-      "content_hash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
-      "verified_at": "2026-12-11T05:56:16.066Z",
+      "content_hash": "e5392703dd2c46a462c8a1f67596a3e118d6b6ff848e878285e56e66932c5e63",
+      "verified_at": "2026-12-18T03:08:37.723Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T05:56:16.066Z"
+      "last_updated": "2026-12-18T03:08:37.723Z"
     },
     "MohamedRejeb/Calf": {
       "repository": "MohamedRejeb/Calf",
@@ -20766,14 +20766,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b",
-      "content_hash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
-      "verified_at": "2026-12-09T20:27:42.170Z",
+      "content_hash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
+      "verified_at": "2026-12-18T03:08:30.575Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:27:42.170Z"
+      "last_updated": "2026-12-18T03:08:30.575Z"
     },
     "ibm-granite/granite-docling-v2-2b": {
       "repository": "ibm-granite/granite-docling-v2-2b",

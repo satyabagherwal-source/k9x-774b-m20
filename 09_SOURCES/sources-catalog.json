@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "03e8ae34",
+    "sourceVersion": "4fe359d8",
     "license": "MIT",
-    "contentHash": "3bc36113ba49200a8a08e9c7d5b3436eff7918c2ab21ba3f18995ba64f4a068a",
-    "lastHarvestedAt": "2026-12-16T11:38:25.595Z",
+    "contentHash": "e26786dd81e45c0801a06cde7f3562ad7b35b1cb27298808dc39faa05ad3fd3d",
+    "lastHarvestedAt": "2026-12-18T03:08:32.457Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -3393,10 +3393,10 @@
     "repository": "skyhook-io/radar",
     "platform": "github",
     "sourceUrl": "https://github.com/skyhook-io/radar",
-    "sourceVersion": "359f13dc",
+    "sourceVersion": "aa6674cd",
     "license": "Apache-2.0",
-    "contentHash": "d5587fd522f60aa16746591674833808346fac588378c5c17084851e0e918f1b",
-    "lastHarvestedAt": "2026-12-16T23:43:42.776Z",
+    "contentHash": "dab01bc7b713d4fca1f48e228d6adde45452f2930af99b970a8a5eba074881ad",
+    "lastHarvestedAt": "2026-12-18T03:08:40.412Z",
     "learningId": "learn-github-skyhook-io-radar"
   },
   "mitmproxy-mitmproxy": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "39cf8de7",
+    "sourceVersion": "37bf4b34",
     "license": "Apache-2.0",
-    "contentHash": "af749fc692063da627df94cc7263c94dc9e3bc11a2d0d1c9638687da291753a6",
-    "lastHarvestedAt": "2026-12-16T21:22:28.406Z",
+    "contentHash": "c2d91b3df086858135d3044dcdf78b1b830dc9282197137d7524b4680c6ecd6a",
+    "lastHarvestedAt": "2026-12-18T03:08:45.951Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -8123,10 +8123,10 @@
     "repository": "vanniktech/gradle-maven-publish-plugin",
     "platform": "github",
     "sourceUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-    "sourceVersion": "9c109159",
+    "sourceVersion": "e942de48",
     "license": "Apache-2.0",
-    "contentHash": "cd40e4c2e58dbdba3ffa853b82474827ad8de77e489f0847a48a1461c7d0ffb5",
-    "lastHarvestedAt": "2026-12-11T05:56:16.057Z",
+    "contentHash": "e5392703dd2c46a462c8a1f67596a3e118d6b6ff848e878285e56e66932c5e63",
+    "lastHarvestedAt": "2026-12-18T03:08:37.713Z",
     "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin"
   },
   "mohamedrejeb-calf": {
@@ -13735,8 +13735,8 @@
     "sourceUrl": "https://huggingface.co/sliderforthewin/Looped-Qwen3.8-27B",
     "sourceVersion": "hf-sliderforthewin-looped-qwen3.8-27b",
     "license": "Open-Source",
-    "contentHash": "39687eace6f5538cfa03b5105d737f2ebab02f28bc20e00e0e78738b1c4d9fd4",
-    "lastHarvestedAt": "2026-12-09T20:27:42.154Z",
+    "contentHash": "36f9d1edcd8cf53b917a15ae95f995e8f5086f8302a152fc7025fb7b71c246d0",
+    "lastHarvestedAt": "2026-12-18T03:08:30.554Z",
     "learningId": "learn-huggingface-sliderforthewin-looped-qwen3-8-27b"
   },
   "hf-ibm-granite-granite-docling-v2-2b": {
