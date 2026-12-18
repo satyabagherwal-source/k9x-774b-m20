@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T15:45:16.709Z",
+  "last_updated": "2026-12-18T16:01:09.239Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -22056,14 +22056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
-      "content_hash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
-      "verified_at": "2026-12-09T19:35:06.829Z",
+      "content_hash": "067a05f9418f3906b70b48b57bb1e298383bd4b69ae31ba5f858e778f5816283",
+      "verified_at": "2026-12-18T16:01:09.238Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T19:35:06.829Z"
+      "last_updated": "2026-12-18T16:01:09.238Z"
     },
     "Nanbeige/Nanbeige4.3-3B": {
       "repository": "Nanbeige/Nanbeige4.3-3B",

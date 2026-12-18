@@ -20062,3 +20062,4 @@
 | `CYCLE-20261218-TC2D` | `2026-12-18T15:45:13.045Z` | `gravitl/netmaker` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | Yes (`678dcf1b...`) |
 | `CYCLE-20261218-TEVS` | `2026-12-18T15:45:16.696Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14807` | Yes (`028095c5...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T15:45:51.481Z` | `gravitl-netmaker` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-79D6066F` [Domain D] | Yes (`95aa61d9...`) |
+| `CYCLE-20261218-DTUQ` | `2026-12-18T16:01:09.218Z` | `ideogram-ai/Ideogram-4.6-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-learnings.md` | Yes (`067a05f9...`) |

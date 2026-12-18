@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:45:16.706Z",
-  "total_cycles_completed": 18863,
-  "total_learnings_persisted": 18863,
+  "last_updated": "2026-12-18T16:01:09.228Z",
+  "total_cycles_completed": 18864,
+  "total_learnings_persisted": 18864,
   "total_rules_promoted": 16021,
   "history": [
-    {
-      "timestamp": "2026-12-17T21:07:21.955Z",
-      "repository": "apache/incubator-pegasus",
-      "learningId": "learn-github-apache-incubator-pegasus",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T21:19:24.306Z",
       "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
@@ -1403,6 +1396,13 @@
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:01:09.228Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

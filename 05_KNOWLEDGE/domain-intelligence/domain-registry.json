@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T15:45:52.918Z",
+  "last_updated": "2026-12-18T16:01:24.436Z",
   "total_records": 4390,
   "domains": {
     "A": {
@@ -33486,8 +33486,8 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zulip-zulip-learnings-technical-construction-intelligence-zulip-zulip-learnings-.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "45c346dc3bbca2b0106c8ba004ef4f6ef4e6dfc09618a072f00d67a5593b6bb9",
-      "created_at": "2026-12-18T15:16:00.756Z"
+      "content_hash": "3d85de5ff14e3710be9529265dc057ed68728d01830affecd754c0dd2f265dfc",
+      "created_at": "2026-12-18T16:01:24.436Z"
     },
     "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-software-mansion-argent-core-invariants",
@@ -66094,8 +66094,8 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-research-knowledge-intelligence-ideogram-ai-ideo.md",
       "repository": "ideogram-ai/Ideogram-4.6-dev",
-      "content_hash": "0dce8362299409474e140bc067a808b46e96fa8f40a26d84b89d3cb870a67b6b",
-      "created_at": "2026-12-09T19:35:07.137Z"
+      "content_hash": "9320a7358b97437114557dfe94b3d3a215aca3807afc16e3f760647b43896bef",
+      "created_at": "2026-12-18T16:01:09.570Z"
     },
     "DOM-D-9BC484B8": {
       "record_id": "DOM-D-9BC484B8",
@@ -66145,8 +66145,8 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-learnings-research-knowledge-intelligence-hf-ide.md",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-learnings",
-      "content_hash": "9d6f2a7b217bf0f97f1e065e9bad684074a491bf1df50ad22bab6f61f92fd113",
-      "created_at": "2026-12-09T19:36:01.902Z"
+      "content_hash": "631025a8ac7860f18ce57f1f347e13b4c578d57a2833e113ec6a4fe225d6f13b",
+      "created_at": "2026-12-18T16:01:21.389Z"
     },
     "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gardener-gardener-core-invariants",
@@ -76174,8 +76174,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "da0685de86f30b47abc8e62d08387f22e013b7299538bd34231cb2c7b64590be",
-      "created_at": "2026-12-18T14:57:15.272Z"
+      "content_hash": "7447ee5e2e4990797781a870398764a94554c5de6000c9dc76f9c15692c0b28b",
+      "created_at": "2026-12-18T16:01:22.872Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",

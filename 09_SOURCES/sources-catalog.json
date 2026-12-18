@@ -14565,8 +14565,8 @@
     "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
     "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev",
     "license": "Open-Source",
-    "contentHash": "ff1b75e5cf5e9e617a78e73ff4f1dde8d90faf973a4c4fc93488bbed8ed6e278",
-    "lastHarvestedAt": "2026-12-09T19:35:06.819Z",
+    "contentHash": "067a05f9418f3906b70b48b57bb1e298383bd4b69ae31ba5f858e778f5816283",
+    "lastHarvestedAt": "2026-12-18T16:01:09.222Z",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev"
   },
   "hf-nanbeige-nanbeige4.3-3b": {

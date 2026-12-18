@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T15:45:53.253Z",
+  "last_updated": "2026-12-18T16:01:24.923Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-18T15:15:59.470Z",
+      "processed_at": "2026-12-18T16:01:23.527Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-18T14:57:13.642Z",
+      "processed_at": "2026-12-18T16:01:21.776Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4668,8 +4668,8 @@
       "staged_for_review": 1
     },
     "hf-ideogram-ai-ideogram-4.6-dev-learnings.md": {
-      "processed_at": "2026-12-09T19:36:00.352Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-18T16:01:21.001Z",
+      "promoted_canonical": 0,
       "staged_for_review": 0
     },
     "hf-nanbeige-nanbeige4.3-3b-learnings.md": {
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11886,
+  "total_dossiers_evaluated": 11889,
   "total_canonical_promoted": 1066,
-  "total_staged_for_review": 8792
+  "total_staged_for_review": 8794
 }

@@ -20095,3 +20095,4 @@ Every entry in this ledger must capture:
 | `learn-github-gravitl-netmaker` | `https://github.com/gravitl/netmaker` | `23163c07` | Multi-dimensional audit evidence | 2026-12-18T15:45:13.050Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `ece48ea4` | Multi-dimensional audit evidence | 2026-12-18T15:45:16.700Z |
 | `learn-dom-d-79d6066f` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T15:45:51.481Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev` | `hf-ideogra` | Multi-dimensional audit evidence | 2026-12-18T16:01:09.222Z |
