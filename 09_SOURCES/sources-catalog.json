@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "54b6d2a6",
+    "sourceVersion": "a1512cbb",
     "license": "Apache-2.0",
-    "contentHash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
-    "lastHarvestedAt": "2026-12-18T16:32:06.803Z",
+    "contentHash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
+    "lastHarvestedAt": "2026-12-18T18:52:31.026Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -6463,10 +6463,10 @@
     "repository": "temporalio/temporal",
     "platform": "github",
     "sourceUrl": "https://github.com/temporalio/temporal",
-    "sourceVersion": "721a37b4",
+    "sourceVersion": "1716fcc9",
     "license": "MIT",
-    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
-    "lastHarvestedAt": "2026-12-17T14:47:18.189Z",
+    "contentHash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
+    "lastHarvestedAt": "2026-12-18T18:52:24.297Z",
     "learningId": "learn-github-temporalio-temporal"
   },
   "mintplex-labs-anything-llm": {
@@ -14805,8 +14805,8 @@
     "sourceUrl": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
     "sourceVersion": "hf-bilgem-ai-bilge-9b-base",
     "license": "Open-Source",
-    "contentHash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
-    "lastHarvestedAt": "2026-12-13T02:05:23.172Z",
+    "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
+    "lastHarvestedAt": "2026-12-18T18:54:06.886Z",
     "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base"
   },
   "wrong-nebula-sculta": {

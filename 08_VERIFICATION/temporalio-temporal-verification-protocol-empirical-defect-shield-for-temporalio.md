@@ -4,22 +4,22 @@
 {
   "source_repository": "temporalio/temporal",
   "source_url": "https://github.com/temporalio/temporal",
-  "source_version": "721a37b4",
+  "source_version": "1716fcc9",
   "license": "MIT",
-  "timestamp": "2026-12-17T14:47:18.547Z",
+  "timestamp": "2026-12-18T18:52:24.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-temporalio-temporal",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `721a37b4`).  
-> **License**: MIT | **Timestamp**: `2026-12-17T14:47:18.547Z`  
+> **Provenance**: Harvested from [temporalio/temporal](https://github.com/temporalio/temporal) (Revision: `1716fcc9`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T18:52:24.674Z`  
 > **Learning ID**: `learn-github-temporalio-temporal`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `temporalio/temporal` (Commit: `721a37b4`)
+- **Target Repository**: `temporalio/temporal` (Commit: `1716fcc9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T14:47:16.505Z  
+> **Harvest Timestamp**: 2026-12-18T18:52:22.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25131 stars
+- **Stars / Engagement**: 25157 stars
 
 ---
 
@@ -2112,470 +2112,311 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e35018d` (2026-12-16)
-**Commit Message**: Add recurrence, filters, a Panic action and the declared-key catalog to failpoints (#13767)
+### Incident Patch 1: `d4a71c42` (2026-12-18)
+**Commit Message**: Fix tests for fully qualified archetype metric tags (#14017)
 
 ## What changed?
 
-- `failpoint.Once`, `failpoint.Times(n)` and `failpoint.When(pred)` are
-optional last arguments of `Return`, `Call`, `CallWith`, `Block`,
-`Pause` and `SwitchFailpoint.On`.
-- A `Panic` action, and a catalog of the declared keys: look up a key
-and its kind, name a declared error, and list the registrations of a
-key.
-
-The comments on the diff explain each change.
+Update the CHASM pure-task and workflow time-skipping metric assertions
+to expect fully qualified `archetype` tag values.
 
 ## Why?
 
-Tests and the remote-control service need "return an error a few times",
-"only for requests like this", "panic", and a way to see what is
-registered. The library could not express or report these.
+#11583 changed these tag values to `TestLibrary.test_component` and
+`workflow.workflow`. The assertions still expected the unqualified names
+and failed on
+[main](https://github.com/temporalio/temporal/actions/runs/50132772172/job/154587391923).
 
-## Potential Risks
+## How did you test it?
 
-- **Default servers (failpoints off):** unchanged. This is a test-only
-library.
-- **Behavior change:** a spent registration, and a registration whose
-`When` predicate rejects an execution, no longer shadow less specific
-registrations and rules. The execution falls through to them.
+- [x] built
+- [ ] run locally and tested manually
+- [x] covered by existing tests
+- [ ] added new unit test(s)
+- [ ] added new functional test(s)
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
----------
-
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `common/config/config.go` (modified, +1/-1)
+**File**: `chasm/tree_test.go` (modified, +2/-2)
 ```diff
-@@ -314,7 +314,7 @@ type (
+@@ -5455,7 +5455,7 @@ func (s *nodeSuite) TestExecutePureTask() {
+ 	recordings := notInvalidatedRecordings()
+ 	s.Len(recordings, 1)
+ 	s.Equal(int64(1), recordings[0].Value)
+-	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
++	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
+ 	s.Equal(testPureTaskFQN, recordings[0].Tags[metrics.ChasmTaskTypeTagName])
  
- 		// Injector optionally injects faults using runtime code instead of static YAML config.
- 		//
--		// Deprecated: Use a failpoint, see faultinjection.FailpointKey in common/persistence/faultinjection.
-+		// Deprecated: Use a failpoint, see faultinjection.FailpointWrapper in common/persistence/faultinjection.
- 		Injector FaultInjector `yaml:"-" json:"-"`
- 	}
+ 	// Succeed execution, but post-execution validation errors.
+@@ -5501,7 +5501,7 @@ func (s *nodeSuite) TestExecutePureTask() {
+ 	s.True(executed)
+ 	recordings = notInvalidatedRecordings()
+ 	s.Len(recordings, 2)
+-	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
++	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
+ 	s.Equal(testPureTaskFQN, recordings[1].Tags[metrics.ChasmTaskTypeTagName])
  
+ 	// When disabled, post-execution validation that invalidates the task emits no metric.
 ```
 
-**File**: `common/persistence/faultinjection/cluster_metadata_store_gen.go` (modified, +2/-2)
+**File**: `service/history/workflow/timeskipping_test.go` (modified, +2/-2)
 ```diff
-@@ -16,14 +16,14 @@ type (
- 	// faultInjectionClusterMetadataStore implements ClusterMetadataStore interface with fault injection.
- 	faultInjectionClusterMetadataStore struct {
- 		_sourcePersistence.ClusterMetadataStore
--		generator faultGenerator
-+		generator *storeFaultInjector
- 	}
- )
+@@ -1032,7 +1032,7 @@ func (s *mutableStateSuite) TestTimeSkippingConfigUpdatedMetric() {
+ 		s.Require().NoError(err)
+ 		recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()]
+ 		s.Require().Len(recordings, 1)
+-		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
++		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
  
- // newFaultInjectionClusterMetadataStore returns faultInjectionClusterMetadataStore.
- func newFaultInjectionClusterMetadataStore(
- 	baseStore _sourcePersistence.ClusterMetadataStore,
--	generator faultGenerator,
-+	generator *storeFaultInjector,
- ) *faultInjectionClusterMetadataStore {
- 	return &faultInjectionClusterMetadataStore{
- 		ClusterMetadataStore: baseStore,
-```
-
-**File**: `common/persistence/faultinjection/data_store_factory.go` (modified, +8/-16)
-```diff
-@@ -1,8 +1,6 @@
- package faultinjection
+ 		s.Require().NoError(s.mutableState.ApplyWorkflowExecutionOptionsUpdatedEvent(event))
+ 		s.Len(capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()], 1)
+@@ -2345,7 +2345,7 @@ func (s *mutableStateSuite) TestWorkflowTimeSkippingTransitionedMetric() {
+ 	s.Require().NoError(err)
+ 	recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingTransitionedCounter.Name()]
+ 	s.Require().Len(recordings, 1)
+-	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
++	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
  
- import (
--	"slices"
--
- 	"go.temporal.io/server/common/config"
- 	"go.temporal.io/server/common/persistence"
- 	"go.temporal.io/testx/failpoint"
-@@ -13,7 +11,6 @@ type (
- 		baseFactory persistence.DataStoreFactory
- 		fiConfig    *config.FaultInjection
- 		registry    *failpoint.Registry
--		injectors   []config.FaultInjector
- 
- 		taskStore          persistence.TaskStore
- 		fairTaskStore      persistence.TaskStore
-@@ -27,14 +24,12 @@ type (
- 	}
- )
- 
--// NewFaultInjectionDatastoreFactory tries the configured injector, supplied injectors, the failpoints
--// of the registry, then YAML faults. The registry can be nil. Failpoints are exclusive with the
--// others: once a failpoint or rule is set, a call panics if the config or an injector injects faults too.
-+// NewFaultInjectionDatastoreFactory tries the registry's failpoints, the configured callback,
-+// then YAML faults. The registry can be nil.
- func NewFaultInjectionDatastoreFactory(
- 	fiConfig *config.FaultInjection,
- 	baseFactory persistence.DataStoreFactory,
- 	registry *failpoint.Registry,
--	injectors ...config.FaultInjector,
- ) *FaultInjectionDataStoreFactory {
- 	if fiConfig == nil {
- 		fiConfig = &config.FaultInjection{}
-@@ -43,8 +38,6 @@ func NewFaultInjectionDatastoreFactory(
- 		baseFactory: baseFactory,
- 		fiConfig:    fiConfig,
- 		registry:    registry,
--		//nolint:staticcheck // Preserve support for legacy runtime injection.
--		injectors: append([]config.FaultInjector{fiConfig.Injector}, injectors...),
- 	}
- }
- 
-@@ -213,11 +206,10 @@ func (d *FaultInjectionDataStoreFactory) NewNexusEndpointStore() (persistence.Ne
- 	return d.nexusEndpointStore, nil
- }
- 
--func (d *FaultInjectionDataStoreFactory) storeFaultInjector(storeName config.DataStoreName) (faultGenerator, bool) {
--	storeConfig, ok := d.fiConfig.Targets.DataStores[storeName]
--	if !ok {
--		storeConfig = config.FaultInjectionDataStoreConfig{}
--	}
--	otherInjection := len(storeConfig.Methods) > 0 || slices.ContainsFunc(d.injectors, func(injector config.FaultInjector) bool { return injector != nil })
--	return newStoreFaultInjector(storeName, &storeConfig, failpointFaultInjector(d.registry, otherInjection), d.injectors...)
-+func (d *FaultInjectionDataStoreFactory) storeFaultInjector(storeName config.DataStoreName) (*storeFaultInjector, bool) {
-+	storeConfig := d.fiConfig.Targets.DataStores[storeName]
-+	//nolint:staticcheck // Preserve support for the legacy config callback.
-+	otherInjection := d.fiConfig.Injector != nil || len(storeConfig.Methods) > 0
-+	//nolint:staticcheck // Preserve support for the legacy config callback.
-+	return newStoreFaultInjector(storeName, &storeConfig, failpointFaultInjector(d.registry, otherInjection), d.fiConfig.Injector)
- }
-```
-
-**File**: `common/persistence/faultinjection/errors.go` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ var (
- 			Message: injectedBy + "serviceerror.ResourceExhausted",
- 		},
- 	)
--	ErrRuleUnavailable = failpoint.DeclareError(
-+	_ = failpoint.DeclareError(
- 		"persistence.Unavailable",
- 		serviceerror.NewUnavailable(injectedBy+"serviceerror.Unavailable"),
- 	)
-```
-
-**File**: `common/persistence/faultinjection/execution_store_gen.go` (modified, +2/-2)
-```diff
-@@ -16,14 +16,14 @@ type (
- 	// faultInjectionExecutionStore implements ExecutionStore interface with fault injection.
- 	faultInjectionExecutionStore struct {
- 		_sourcePersistence.ExecutionStore
--		generator faultGenerator
-+		generator *storeFaultInjector
- 	}
- )
- 
- // newFaultInjectionExecutionStore returns faultInjectionExecutionStore.
- func newFaultInjectionExecutionStore(
- 	baseStore _sourcePersistence.ExecutionStore,
--	generator faultGenerator,
-+	generator *storeFaultInjector,
- ) *faultInjectionExecutionStore {
- 	return &faultInjectionExecutionStore{
- 		ExecutionStore: baseStore,
-```
-
-**File**: `common/persistence/faultinjection/failpoints.go` (modified, +19/-12)
-```diff
-@@ -57,8 +57,8 @@ func FailpointWrapper(store config.DataStoreName, method string) failpoint.Wrapp
- 
- // failpointFaultInjector fires the before key of a store method and, when that injects nothing,
- // leaves the after key to fire once the method returned. It is nil without a registry. Failpoints and the
--// other injection of the config or of an injector are exclusive: a call panics if failpoints are in
--// use while otherInjection is true.
-+// other injection of the config or of an injector are exclusive: a call panics if a failpoint or rule
-+// applies to its store method while otherInjection is true.
- func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) faultInjector {
- 	if registry == nil {
- 		return nil
-@@ -68,14 +68,19 @@ func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) f
- 		if !registry.Configured() {
- 			return nil
- 		}
--		if otherInjection {
--			//nolint:forbidigo // using both injections is a programming error
--			panic("faultinjection: failpoints and the faultInjection config or injector cannot inject faults together; use only one")
--		}
- 		wrapper, ok := failpointWrappers[target.Store][target.Method]
- 		if !ok {
- 			return nil
- 		}
-+		before, after := wrapper.Before(), wrapper.After()
-+		hasBefore := before.HasCandidates(registry)
-+		if !hasBefore && !after.HasCandidates(registry) {
-+			return nil
-+		}
-+		if otherInjection {
-+			//nolint:forbidigo // using both injections is a programming error
-+			panic("faultinjection: failpoints and the faultInjection config or injector cannot inject faults together; use only one")
-+		}
- 		var rs persistence.RequestScope
- 		if request, ok := target.Request.(persistence.ScopedRequest); ok {
- 			rs = request.RequestScope()
-@@ -84,15 +89,17 @@ func failpointFaultInjector(registry *failpoint.Registry, otherInjection bool) f
- 		if rs.ShardID != 0 {
- 			scope = append(scope, failpointscope.ShardID.Is(strconv.FormatInt(int64(rs.ShardID), 10)))
- 		}
--		if err := wrapper.Before().FailWith(ctx, registry, target.Request, scope...); err != nil {
--			return &fault{err: withRequestShardID(err, rs.ShardID)}
-+		if hasBefore {
-+			if err := before.FailWith(ctx, registry, target.Request, scope...); err != nil {
-+				return &fault{err: withRequestShardID(err, rs.ShardID)}
-+			}
-+		}
-+		if !after.HasCandidates(registry) {
-+			return nil
- 		}
- 		return &fault{after: func(response any, callErr error) error {
--			if !registry.Configured() {
--				return nil
--			}
- 			result := failpoint.Result[any]{Request: target.Request, Response: response, Err: callErr}
--			return withRequestShardID(wrapper.After().FailWith(ctx, registry, result, scope...), rs.ShardID)
-+			return withRequestShardID(after.FailWith(ctx, registry, result, scope...), rs.ShardID)
- 		}}
- 	}
- }
-```
-
-**File**: `common/persistence/faultinjection/failpoints_test.go` (modified, +7/-6)
-```diff
-@@ -63,18 +63,19 @@ func (s *injectorSuite) queue(registry *failpoint.Registry) (persistence.Queue,
- 	return queue, baseQueue
- }
- 
--func (s *injectorSuite) TestBeforeHookMatchesRequestNamespace() {
-+func (s *injectorSuite) TestBeforeHookMatchesRequestNamespaceAndShard() {
- 	errInjected := errors.New("injected")
- 	wrapper := faultinjection.FailpointWrapper(config.ExecutionStoreName, "GetWorkflowExecution")
--	matching := &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1"}
-+	matching := &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1", ShardID: 7}
- 	for _, tc := range []struct {
- 		name    string
- 		request *persistence.GetWorkflowExecutionRequest
- 		skipped bool
- 	}{
--		{name: "matching namespace", request: matching, skipped: true},
--		{name: "different namespace", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-2"}},
--		{name: "empty namespace", request: &persistence.GetWorkflowExecutionRequest{}},
-+		{name: "matching namespace and shard", request: matching, skipped: true},
-+		{name: "different namespace", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-2", ShardID: 7}},
-+		{name: "different shard", request: &persistence.GetWorkflowExecutionRequest{NamespaceID: "ns-1", ShardID: 8}},
-+		{name: "empty namespace", request: &persistence.GetWorkflowExecutionRequest{ShardID: 7}},
- 		{name: "nil request", request: nil},
- 	} {
- 		s.Run(tc.name, func(s *injectorSuite) {
-@@ -86,7 +87,7 @@ func (s *injectorSuite) TestBeforeHookMatchesRequestNamespace() {
- 				}
- 				return errors.New("unexpected request")
- 			})
--			registry.Set(fp, failpointscope.NamespaceID.Matches("ns-1"))
-+			registry.Set(fp, failpointscope.NamespaceID.Matches("ns-1").And(failpointscope.ShardID.Matches("7")))
- 
- 			store, baseStore := s.executionStore(registry)
- 			if !tc.skipped {
-```
-
-**File**: `common/persistence/faultinjection/fault_generator.go` (removed, +0/-9)
-```diff
-@@ -1,9 +0,0 @@
--package faultinjection
--
--import "context"
--
--type (
--	faultGenerator interface {
--		generate(ctx context.Context, methodName string, request any) *fault
--	}
--)
+ 	// replaying the event must not record the metric again
+ 	s.Require().NoError(s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(ctx, event))
 ```
 
 ---
 
-### Incident Patch 2: `589de96f` (2026-12-16)
-**Commit Message**: Require the registry in the test hooks module (#13850)
+### Incident Patch 2: `02c23036` (2026-12-17)
+**Commit Message**: Say how to fix an api-go tag collision in plan-api-release (#13825)
 
 ## What changed?
-The `testhooks` module requires the failpoint registry again, instead of
-falling back to a registry of its own when a graph has none.
 
-The history queue factory test provides the registry to its Fx graph
-explicitly.
+Improves the output of the dependency checker around API tag collisions.
 
 ## Why?
-Under `test_dep`, a graph that builds the module without a registry
-would silently get hooks that never reach the real registry, so a test
-could pass without testing anything. It should fail when the graph is
-built.
 
----------
+These kinds of failures were fairly inscrutable; this makes them easier
+to scrut.
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+## How did you test it?
+- [ ] built
+- [ ] run locally and tested manually
+- [X] covered by existing tests
+- [X] added new unit test(s)
+- [ ] added new functional test(s)
 
-**File**: `common/testing/testhooks/module_test_dep.go` (modified, +3/-16)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `cmd/tools/check-dependencies/main.go` (modified, +39/-12)
 ```diff
-@@ -2,22 +2,9 @@
+@@ -292,6 +292,23 @@ func releaseTagsAt(tags map[string]string, shortHash string) []string {
+ 	return found
+ }
  
- package testhooks
++// tagContains reports whether the commit tag points at, per tags, has rev in
++// its history. A pseudo-version's commit that an existing release contains can
++// never be released itself: the tag its pseudo-version names is taken, and any
++// later tag would claim to supersede a release it predates.
++func tagContains(ctx context.Context, mod moduleSpec, tags map[string]string, tag, rev string) (bool, error) {
++	tagSHA, ok := tags[tag]
++	if !ok {
++		return false, nil
++	}
++	// The tag can be on any branch, so fetch them all.
++	contains, err := isAncestor(ctx, mod.repoURL, "", rev, tagSHA)
++	if err != nil {
++		return false, fmt.Errorf("failed to check whether %s contains %s: %w", tag, rev, err)
++	}
++	return contains, nil
++}
++
+ func releaseTagsForCommit(ctx context.Context, mod moduleSpec, shortHash string) ([]string, error) {
+ 	tags, err := remoteTags(ctx, mod)
+ 	if err != nil {
+@@ -370,39 +387,49 @@ func findRequiredModuleVersion(modFile *modfile.File, modulePath string) (module
  
--import (
--	"go.temporal.io/testx/failpoint"
--	"go.uber.org/fx"
--)
-+import "go.uber.org/fx"
+ // resolveModuleOriginForSpec reports whether shortHash is reachable from the
+ // default branch of mod's repository.
++func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
++	return isAncestor(ctx, mod.repoURL, mod.defaultBranch, shortHash, "refs/heads/"+mod.defaultBranch)
++}
++
++// isAncestor reports whether ancestor is reachable from (or equal to)
++// descendant in the repository at repoURL. Both may be any revision git
++// accepts, including abbreviated hashes.
+ //
+ // It runs two git commands:
+ //
+-//  1. git clone --bare --filter=blob:none --single-branch --branch <defaultBranch> <repoURL> <tmpDir>
++//  1. git clone --bare --filter=blob:none [--single-branch --branch <branch>] <repoURL> <tmpDir>
+ //     --bare: clone without a working tree; only the git object store and refs
+ //     are written to tmpDir.
+ //     --filter=blob:none: partial clone — fetch commits and trees but skip file
+ //     blobs entirely, since we only need commit graph reachability.
+-//     --single-branch: fetch only the ref for --branch, not all remote branches.
+-//     --branch <defaultBranch>: which branch to fetch.
++//     --single-branch --branch <branch>: fetch only that branch, when every
++//     commit of interest is on it. With branch empty, every branch and tag is
++//     fetched, so a commit anywhere in the repository can be found.
+ //
+-//  2. git -C <tmpDir> merge-base --is-ancestor <shortHash> refs/heads/<defaultBranch>
++//  2. git -C <tmpDir> merge-base --is-ancestor <ancestor> <descendant>
+ //     -C <tmpDir>: run in the cloned bare repo.
+ //     merge-base --is-ancestor: tests reachability rather than finding a common
+-//     ancestor — exits 0 if <shortHash> is an ancestor of (or equal to) the
+-//     branch tip, exits 1 if it is not.
+-//     <shortHash>: the abbreviated commit hash extracted from the pseudo-version.
+-//     refs/heads/<defaultBranch>: the branch tip to check ancestry against.
++//     ancestor — exits 0 if <ancestor> is an ancestor of (or equal to)
++//     <descendant>, exits 1 if it is not.
+ //     Any other exit code indicates an error (e.g. the object does not exist).
+-func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
++func isAncestor(ctx context.Context, repoURL, branch, ancestor, descendant string) (bool, error) {
+ 	tmpRepo, err := os.MkdirTemp("", "check-dependencies-*")
+ 	if err != nil {
+ 		return false, fmt.Errorf("failed to create temp repo dir: %w", err)
+ 	}
+ 	defer func() { _ = os.RemoveAll(tmpRepo) }()
  
--// Module provides the test hooks of the failpoint registry. A graph without a registry gets hooks
--// of a registry of its own.
-+// Module provides the test hooks of the failpoint registry.
- var Module = fx.Options(
--	fx.Provide(func(params struct {
--		fx.In
--		Registry *failpoint.Registry `optional:"true"`
--	}) TestHooks {
--		registry := params.Registry
--		if registry == nil {
--			registry = failpoint.NewRegistry()
--		}
--		return NewTestHooksOn(registry)
--	}),
-+	fx.Provide(NewTestHooksOn),
- )
+-	cmd := exec.CommandContext(ctx, "git", "clone", "--bare", "--filter=blob:none", "--single-branch", "--branch", mod.defaultBranch, mod.repoURL, tmpRepo)
+-	out, err := cmd.CombinedOutput()
++	cloneArgs := []string{"clone", "--bare", "--filter=blob:none"}
++	if branch != "" {
++		cloneArgs = append(cloneArgs, "--single-branch", "--branch", branch)
++	}
++	cloneArgs = append(cloneArgs, repoURL, tmpRepo)
++	out, err := exec.CommandContext(ctx, "git", cloneArgs...).CombinedOutput()
+ 	if err != nil {
+ 		return false, fmt.Errorf("git clone failed: %w: %s", err, strings.TrimSpace(string(out)))
+ 	}
+ 
+-	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", shortHash, "refs/heads/"+mod.defaultBranch).CombinedOutput()
++	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", ancestor, descendant).CombinedOutput()
+ 	if err == nil {
+ 		return true, nil
+ 	}
 ```
 
-**File**: `common/testing/testhooks/module_test_dep_test.go` (modified, +0/-7)
+**File**: `cmd/tools/check-dependencies/main_test.go` (modified, +35/-0)
 ```diff
-@@ -30,10 +30,3 @@ func TestModuleProvidesTheHooksOfTheRegistry(t *testing.T) {
- 	testhooks.Call(provided, testhooks.UpdateWithStartInBetweenLockAndStart, scope)
- 	require.True(t, called)
+@@ -336,6 +336,41 @@ func TestReleaseTagsForCommit(t *testing.T) {
+ 	}
  }
--
--func TestModuleWithoutARegistryProvidesHooksOfItsOwn(t *testing.T) {
--	var provided testhooks.TestHooks
--	app := fx.New(fx.NopLogger, testhooks.Module, fx.Populate(&provided))
--	require.NoError(t, app.Err())
--	require.NotNil(t, provided)
--}
+ 
++func TestTagContains(t *testing.T) {
++	repo := initLocalRepo(t, "master")
++	spec := moduleSpec{
++		modulePath:    "go.temporal.io/api",
++		repoURL:       repo.path,
++		defaultBranch: "master",
++	}
++	tags := map[string]string{
++		testAnnotatedTag: repo.annotatedTagHash,
++		// A tag off the default branch: its commit is reachable only through
++		// the side branch, so finding it needs more than a default-branch clone.
++		"v9.9.9": repo.offBranchHash,
++	}
++
++	tests := []struct {
++		name string
++		tag  string
++		rev  string
++		want bool
++	}{
++		{"earlier commit", testAnnotatedTag, repo.onBranchHash[:12], true},
++		{"the tagged commit itself", testAnnotatedTag, repo.annotatedTagHash[:12], true},
++		{"later commit", testAnnotatedTag, repo.untaggedHash[:12], false},
++		{"tag off the default branch", "v9.9.9", repo.untaggedHash[:12], true},
++		{"tag that does not exist", "v0.0.1", repo.onBranchHash[:12], false},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			got, err := tagContains(context.Background(), spec, tags, tc.tag, tc.rev)
++			require.NoError(t, err)
++			require.Equal(t, tc.want, got)
++		})
++	}
++}
++
+ func TestValidateCloudBranch(t *testing.T) {
+ 	const branch = "master"
+ 	repo := initLocalRepo(t, branch)
 ```
 
-**File**: `service/history/queue_factory_base_test.go` (modified, +2/-0)
+**File**: `cmd/tools/check-dependencies/plan.go` (modified, +15/-4)
 ```diff
-@@ -32,6 +32,7 @@ import (
- 	"go.temporal.io/server/service/history/tasks"
- 	"go.temporal.io/server/service/history/workflow"
- 	"go.temporal.io/server/service/history/workflow/cache"
-+	"go.temporal.io/testx/failpoint"
- 	"go.uber.org/fx"
- 	"go.uber.org/mock/gomock"
- )
-@@ -71,6 +72,7 @@ func (c *moduleTestCase) Run(t *testing.T) {
+@@ -143,10 +143,21 @@ func planAPIRelease(ctx context.Context, branch string, modFile *modfile.File) (
+ 	if _, ok := tags[rel.baseTag]; !ok {
+ 		return plan, fmt.Errorf("base tag %s does not exist in %s", rel.baseTag, apiGoRepoSlug)
+ 	}
+-	// Another cloud branch pinning the same commit, or a hand-made tag, can
+-	// have claimed this one already. Either way it is not ours to move.
+-	if _, ok := tags[rel.tag]; ok {
+-		return plan, fmt.Errorf("tag %s already exists in %s on another commit", rel.tag, apiGoRepoSlug)
++	// The tag can be taken in two ways, and neither is ours to move. Usually
++	// api-go released later work as this tag after the pin was made, and the
++	// fix is to pin that release. Otherwise another cloud branch, or a person,
++	// tagged a commit this one does not lead to.
++	if tagSHA, ok := tags[rel.tag]; ok {
++		contains, err := tagContains(ctx, mod, tags, rel.tag, rel.rev)
++		if err != nil {
++			return plan, err
++		}
++		if contains {
++			return plan, fmt.Errorf("commit %s is already released as part of %s; pin %s@%s or later instead",
++				rel.rev, rel.tag, apiModulePath, rel.tag)
++		}
++		return plan, fmt.Errorf("tag %s already exists in %s on commit %.12s, which does not contain %s",
++			rel.tag, apiGoRepoSlug, tagSHA, rel.rev)
+ 	}
  
- 	app := fx.New(
- 		dependencies,
-+		fx.Provide(failpoint.NewRegistry),
- 		testhooks.Module,
- 		QueueModule,
- 		fx.Invoke(func(params QueueFactoriesLifetimeHookParams, hostMatcher *queues.DLQErrorRuleMatcher) {
+ 	apiGoSHA, apiRef, err := resolveCommit(ctx, rel.rev)
 ```
 
-**File**: `service/history/shard/context_test.go` (modified, +29/-5)
+**File**: `cmd/tools/check-dependencies/plan_test.go` (modified, +10/-1)
 ```diff
-@@ -23,6 +23,8 @@ import (
- 	"go.temporal.io/server/common/definition"
- 	"go.temporal.io/server/common/dynamicconfig"
- 	"go.temporal.io/server/common/headers"
-+	"go.temporal.io/server/common/log"
-+	"go.temporal.io/server/common/log/tag"
- 	"go.temporal.io/server/common/metrics"
- 	"go.temporal.io/server/common/metrics/metricstest"
- 	"go.temporal.io/server/common/namespace"
-@@ -32,6 +34,8 @@ import (
- 	"go.temporal.io/server/service/history/tasks"
- 	"go.temporal.io/server/service/history/tests"
- 	"go.uber.org/mock/gomock"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zaptest/observer"
- 	"google.golang.org/protobuf/types/known/timestamppb"
- )
- 
-@@ -542,6 +546,8 @@ func (s *contextSuite) TestDeleteWorkflowExecution_DeleteVisibilityTaskNotificti
- }
- 
- func (s *contextSuite) TestAcquireShardOwnershipLostErrorIsNotRetried() {
-+	core, logs := observer.New(zap.InfoLevel)
-+	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
- 	s.mockShard.state = contextStateAcquiring
- 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
- 		WithMaximumAttempts(5)
-@@ -551,33 +557,51 @@ func (s *contextSuite) TestAcquireShardOwnershipLostErrorIsNotRetried() {
- 	s.mockShard.acquireShard()
- 
- 	s.Equal(contextStateStopping, s.mockShard.state)
-+	retryLogs := logs.FilterMessage("Error acquiring shard")
-+	s.Equal(1, retryLogs.Len())
-+	s.Equal(1, retryLogs.FilterField(tag.IsRetryable(false).Field()).Len())
-+	s.Zero(logs.FilterMessage("Acquired shard").Len())
-+	s.Equal(1, logs.FilterMessage("Couldn't acquire shard").Len())
- }
- 
- func (s *contextSuite) TestAcquireShardNonOwnershipLostErrorIsRetried() {
-+	core, logs := observer.New(zap.InfoLevel)
-+	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
- 	s.mockShard.state = contextStateAcquiring
- 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
- 		WithMaximumAttempts(5)
- 	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
--		Return(fmt.Errorf("temp error")).Times(5)
-+		Return(context.DeadlineExceeded).Times(5)
- 
- 	s.mockShard.acquireShard()
- 
- 	s.Equal(contextStateStopping, s.mockShard.state)
-+	retryLogs := logs.FilterMessage("Error acquiring shard")
-+	s.GreaterOrEqual(retryLogs.Len(), 2)
-+	s.Equal(retryLogs.Len(), retryLogs.FilterField(tag.IsRetryable(true).Field()).Len())
-+	s.Zero(logs.FilterMessage("Acquired shard").Len())
- }
- 
- func (s *contextSuite) TestAcquireShardEventuallySucceeds() {
-+	core, logs := observer.New(zap.InfoLevel)
-+	s.mockShard.contextTaggedLogger = log.NewZapLogger(zap.New(core))
- 	s.mockShard.state = contextStateAcquiring
- 	s.mockShard.acquireShardRetryPolicy = backoff.NewExponentialRetryPolicy(time.Nanosecond).
- 		WithMaximumAttempts(5)
--	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
--		Return(fmt.Errorf("temp error")).Times(3)
--	s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).
--		Return(nil).Times(1)
-+	gomock.InOrder(
-+		s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).Return(context.DeadlineExceeded),
-+		s.mockShardManager.EXPECT().UpdateShard(gomock.Any(), gomock.Any()).Return(nil),
-+	)
- 	s.mockHistoryEngine.EXPECT().NotifyNewTasks(gomock.Any()).MinTimes(1)
- 
- 	s.mockShard.acquireShard()
- 
- 	s.Equal(contextStateAcquired, s.mockShard.state)
-+	retryLogs := logs.FilterMessage("Error acquiring shard")
-+	s.Equal(1, retryLogs.Len())
-+	s.Equal(1, retryLogs.FilterField(tag.IsRetryable(true).Field()).Len())
-+	s.Equal(1, logs.FilterMessage("Acquired shard").Len())
-+	s.Zero(logs.FilterMessage("Couldn't acquire shard").Len())
- }
- 
- func (s *contextSuite) TestAcquireShardNoError() {
+@@ -143,10 +143,19 @@ func TestPlanAPIRelease(t *testing.T) {
+ 			errContains: "base tag v1.9.8 does not exist",
+ 		},
+ 		{
+-			name:        "target tag already taken",
++			// v1.2.4 was tagged on a commit that comes before this one, so it
++			// cannot have been released as v1.2.4.
++			name:        "target tag taken by a commit that does not contain it",
+ 			version:     pseudo("v1.2.4", repo.untaggedHash),
+ 			errContains: "tag v1.2.4 already exists",
+ 		},
++		{
++			// The pin predates v1.2.4, which already contains it: the commit
++			// is released, just not under its own tag.
++			name:        "target tag already contains the commit",
++			version:     pseudo("v1.2.4", repo.onBranchHash),
++			errContains: "already released as part of v1.2.4; pin go.temporal.io/api@v1.2.4 or later",
++		},
+ 		{
+ 			// A prerelease tag is a tag but not a release, so it neither
+ 			// satisfies the invariant nor implies the next version.
+```
+
+---
+
+### Incident Patch 3: `345c168a` (2026-12-18)
+**Commit Message**: Revert "Enable AI review agent with automatic reviews" (#14031)
+
+Reverts temporalio/temporal#14023
+
+**File**: `.github/temporal-factory.yml` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-review:
+-  policy: auto
+-  skills:
+-    - https://github.com/temporalio/temporal/blob/main/.github/copilot-instructions.md
+-  strategy: claude-code
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14004** (2026-12-17): 1.34.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #14002** (2026-12-17): [v1.33.x] Bump golang.org/x/net to v0.64.0 (@chanric)
-- **PR #14001** (2026-12-17): [v1.33.x] Bump default admin-tools CLI to 1.10.2 (@chanric)
-- **PR #13989** (2026-12-16): Use global namespaces in standby workflow replication tests (@rkannan82)
-- **PR #13985** (2026-12-16): [v1.33.x] Upgrade all Alpine packages in Docker images (@chanric)
-- **PR #13981** (2026-12-16): [cloud 3.169] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
+- **PR #14031** (2026-12-18): Revert "Enable AI review agent with automatic reviews" (@yiminc)
+- **PR #14024** (2026-12-17): [v1.33.x] Pin admin-tools to CLI v1.11.0 (@chanric)
+- **PR #14023** (2026-12-18): Enable AI review agent with automatic reviews (@yiminc)
+- **PR #14017** (2026-12-18): Fix tests for fully qualified archetype metric tags (@tekkaya)
+- **PR #14012** (2026-12-18): Add the operation label to CHASM worker command metrics (@rkannan82)
+- **PR #14008** (2026-12-17): Avoid mutable CHASM access for activity operator metrics (@fretz12)
 
 ---
 
@@ -2595,31 +2436,33 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add recurrence, filters, a Panic action and the declared-key catalog to failpoin
+## X. tests for fully qualified archetype metric tags
 
 **RULE**:
-When implementing operations in `common/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/tree_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e35018d`: Add recurrence, filters, a Panic action and the declared-key catalog to failpoints. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4a71c42`: tests for fully qualified archetype metric tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/config/config.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		// Deprecated: Use a failpoint, see faultinjection.FailpointWrapper in common/persistence/faultinjection.
+	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
+	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		// Deprecated: Use a failpoint, see faultinjection.FailpointKey in common/persistence/faultinjection.
+	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
+	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e35018d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4a71c42` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:38:02.308Z",
+  "last_updated": "2026-12-18T18:54:51.159Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-17T14:47:25.345Z",
+      "processed_at": "2026-12-18T18:54:46.789Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -773,7 +773,7 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-18T13:03:33.831Z",
+      "processed_at": "2026-12-18T18:54:48.934Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4823,7 +4823,7 @@
       "staged_for_review": 1
     },
     "hf-bilgem-ai-bilge-9b-base-learnings.md": {
-      "processed_at": "2026-12-13T02:06:13.825Z",
+      "processed_at": "2026-12-18T18:54:42.988Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -5053,7 +5053,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 11916,
-  "total_canonical_promoted": 1069,
-  "total_staged_for_review": 8811
+  "total_dossiers_evaluated": 11919,
+  "total_canonical_promoted": 1070,
+  "total_staged_for_review": 8813
 }

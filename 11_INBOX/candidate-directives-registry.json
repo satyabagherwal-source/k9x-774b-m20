@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:38:00.976Z",
+  "last_updated": "2026-12-18T18:54:50.173Z",
   "directives": [
     {
       "id": "CD-001",
@@ -164895,6 +164895,68 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-18",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-L4YK",
+      "directive_title": "tests for fully qualified archetype metric tags",
+      "source_repo": "temporalio-temporal-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L4YK-tests-for-fully-qualified-archetype-metric-tags.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-L6PO",
+      "directive_title": "Draft NUC 234 Python-Style True and False",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L6PO-draft-nuc-234-python-style-true-and-false.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-L1L1",
+      "directive_title": "Invariant Tensor Deserialization & Memory Pre-allocation Rule",
+      "source_repo": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1L1-invariant-tensor-deserialization-memory-pre-allocation-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-L1L2",
+      "directive_title": "RoPE (Rotary Position Embedding) Invariant Alignment Rule",
+      "source_repo": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-L1L2-rope-rotary-position-embedding-invariant-alignment-rule.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-18",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-236090",
+      "directive_title": "tests for fully qualified archetype metric tags",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "temporalio-temporal",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-236090-tests-for-fully-qualified-archetype-metr.md",
+      "staged_date": "2026-12-18"
+    },
+    {
+      "id": "CD-REV-F56B5F",
+      "directive_title": "Draft NUC 234 Python-Style True and False",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F56B5F-draft-nuc-234-python-style-true-and-fals.md",
+      "staged_date": "2026-12-18"
     }
   ]
 }

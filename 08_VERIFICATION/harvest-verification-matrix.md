@@ -20093,3 +20093,7 @@
 | `CYCLE-20261218-Z0D1` | `2026-12-18T18:37:35.509Z` | `facebook/grog3d` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-grog3d-learnings.md` | Yes (`23f43af5...`) |
 | `CYCLE-20261218-Z6YY` | `2026-12-18T18:37:44.074Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md` | Yes (`6d05905d...`) |
 | `CYCLE-20261218-ZCHQ` | `2026-12-18T18:37:51.230Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14825` | Yes (`15dc2bcb...`) |
+| `CYCLE-20261218-I25F` | `2026-12-18T18:52:24.291Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14826` | Yes (`8406dc0c...`) |
+| `CYCLE-20261218-I7CD` | `2026-12-18T18:52:31.021Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14827` | Yes (`10696592...`) |
+| `CYCLE-20261218-K9B4` | `2026-12-18T18:54:06.880Z` | `BILGEM-AI/Bilge-9B-base` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14828, Rule 14829, Rule 14830` | Yes (`3565dd60...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T18:54:42.987Z` | `hf-bilgem-ai-bilge-9b-base` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-6F1A27E3` [Domain F] | Yes (`26119050...`) |

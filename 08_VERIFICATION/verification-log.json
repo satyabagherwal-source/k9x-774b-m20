@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-GA8Z",
-    "timestamp": "2026-12-16T22:03:38.339Z",
-    "repository": "wasm-bindgen/wasm-pack",
-    "learningId": "learn-github-wasm-bindgen-wasm-pack",
-    "contentHash": "88a49ca5f8f06b8a6f0c8f0a450ded7d2ee83c2880fbbea54677d832703146e0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-YORH",
-    "timestamp": "2026-12-16T22:17:56.957Z",
-    "repository": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF",
-    "learningId": "learn-huggingface-unsloth-deepseek-v4-1-flash-1017-gguf",
-    "contentHash": "24dfe8e4970bed10e885df5ab20177bf26e7d74763c9d94947cdcce6ddc8f9d8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-C8QP",
-    "timestamp": "2026-12-16T22:28:29.377Z",
-    "repository": "divagr1925/Qwen3.5-4B-Qwenputer",
-    "learningId": "learn-huggingface-divagr1925-qwen3-5-4b-qwenputer",
-    "contentHash": "5f588fb90773347b8585f3ceed159549d5d3a99312140f17ab299241ae5cb8c5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-CG2S",
     "timestamp": "2026-12-16T22:28:38.884Z",
     "repository": "beclab/Olares",
@@ -7492,6 +7447,51 @@
     "contentHash": "15dc2bcb72b6071ae42c39897cdf9f5ba421a888427a85c250af54369d2aded6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I25F",
+    "timestamp": "2026-12-18T18:52:24.291Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-I7CD",
+    "timestamp": "2026-12-18T18:52:31.021Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-K9B4",
+    "timestamp": "2026-12-18T18:54:06.880Z",
+    "repository": "BILGEM-AI/Bilge-9B-base",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+    "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

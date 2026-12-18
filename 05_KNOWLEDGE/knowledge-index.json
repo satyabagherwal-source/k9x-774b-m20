@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T18:38:01.937Z",
+  "last_updated": "2026-12-18T18:54:50.871Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37903,
+  "total_items": 37919,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217255,8 +217255,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "721a37b4",
-      "content_hash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
+      "source_version": "1716fcc9",
+      "content_hash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -217394,6 +217394,11 @@
           "number": 14612,
           "title": "Add recurrence, filters, a Panic action and the declared-key catalog to failpoin",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14826,
+          "title": "tests for fully qualified archetype metric tags",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217401,7 +217406,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T14:47:17.818Z",
+      "verified_at": "2026-12-18T18:52:23.889Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217443,10 +217448,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "d97384f4",
-      "content_hash": "710402f925379bec15d88112c4ec031e79f62fc4b3ef28baeffbdc7eb0c7c57f",
+      "source_version": "1716fcc9",
+      "content_hash": "d5397da9c25142e7bbe6b1089f4d501928c70900334856465ff967c11f7a3101",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T04:51:08.943Z"
+      "persisted_at": "2026-12-18T18:52:24.993Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal",
@@ -217455,10 +217460,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "721a37b4",
-      "content_hash": "c0c4fe29aaf242e0022b2459ef8fd4b9f41c3997b45735dbc50ff82a32e477cf",
+      "source_version": "1716fcc9",
+      "content_hash": "38386cd64f38bf2bb5a414438bf823e1e32bb420b7dacb6adcf3e93067aa3527",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:47:19.184Z"
+      "persisted_at": "2026-12-18T18:52:25.322Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -217663,9 +217668,9 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "93c2ea73a81ae328c9c535465cb5b7445fd1391e6ea2c7940bb12f465988a27f",
+      "content_hash": "89376bef76d59f892e00826d6ab514762518ddc866aec8d87642a8258d20b40a",
       "domain_letter": "I",
-      "persisted_at": "2026-12-14T04:51:19.654Z"
+      "persisted_at": "2026-12-18T18:54:48.266Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-temporalio-temporal-learnings",
@@ -217675,9 +217680,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "7b5b4acfe1d20c1c9a479e94e820f66fd1d944d9c5c4c16e767daaec2ffd2253",
+      "content_hash": "97390d4b8b538c101a40a102bec89fcc9761aa80a1efe3cb85842bb79daf2e91",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T14:47:26.596Z"
+      "persisted_at": "2026-12-18T18:54:48.580Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -237787,8 +237792,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "54b6d2a6",
-      "content_hash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
+      "source_version": "a1512cbb",
+      "content_hash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238466,6 +238471,11 @@
           "number": 14810,
           "title": "Draft NUC 233 Reactive Common Divisors and Multiples",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14827,
+          "title": "Draft NUC 234 Python-Style True and False",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238473,7 +238483,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T16:32:06.335Z",
+      "verified_at": "2026-12-18T18:52:30.677Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238515,10 +238525,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b2677f71",
-      "content_hash": "185b2acbd9f537c7b33f54039003e3bc4b7aa111402652e1a845354558626659",
+      "source_version": "a1512cbb",
+      "content_hash": "b48e12d7af977b6abc626f5554fa93bf24822f31061397ec2a91dc520a120ca2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T13:01:21.183Z"
+      "persisted_at": "2026-12-18T18:52:31.684Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -238527,10 +238537,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "54b6d2a6",
-      "content_hash": "ce2d6ab8048f15e14e170bf79908c7d19c558fb65e959dd8823a69f02194906a",
+      "source_version": "a1512cbb",
+      "content_hash": "1d0ca975e6106dda941bae3ff641a8a7fd85f315317aad76a835990ce923d28e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:32:07.957Z"
+      "persisted_at": "2026-12-18T18:52:32.005Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240073,9 +240083,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "d481b24c91bacc1e9e2a7c3fcf451de97b82a61469e77b60850098ce4d035824",
+      "content_hash": "00393244ac5da2c9ed824ec5559d49578889e8c88653f62dfbc4e65fd78a766b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T13:03:35.263Z"
+      "persisted_at": "2026-12-18T18:54:50.542Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -240085,9 +240095,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "18108e94acb0679b4060b8fae054da7e8abce7364c55f974870f8a992efda4d5",
+      "content_hash": "e191191427738a73d1d52a6e314256d5388866a79ddcca7ce933922d1309eaae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T13:03:35.566Z"
+      "persisted_at": "2026-12-18T18:54:50.871Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -492381,16 +492391,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
       "source_version": "hf-bilgem-ai-bilge-9b-base",
-      "content_hash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
+      "content_hash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
       "dossier_path": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 14828,
+          "title": "Invariant Tensor Deserialization & Memory Pre-allocation Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14829,
+          "title": "Autoregressive Generation Loop Termination Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14830,
+          "title": "RoPE (Rotary Position Embedding) Invariant Alignment Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T02:05:22.663Z",
+      "verified_at": "2026-12-18T18:54:06.526Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -531610,6 +531636,208 @@
       "content_hash": "93284428744f07e6d672d399d0b4372a08492b1c10e70cd0d2bb2155c45401dc",
       "domain_letter": "K",
       "persisted_at": "2026-12-18T18:38:00.976Z"
+    },
+    "rule-14826": {
+      "learning_id": "rule-14826",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14826,
+      "title": "tests for fully qualified archetype metric tags",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "1716fcc9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:52:23.889Z"
+    },
+    "candidate_directive-tests-for-fully-qualified-archetype-metric-tags": {
+      "item_id": "candidate_directive-tests-for-fully-qualified-archetype-metric-tags",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L4YK-tests-for-fully-qualified-archetype-metric-tags.md",
+      "title": "tests for fully qualified archetype metric tags",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e24a93011615646124a5cbd96b3ea3c3b12b2f719f4add163ac82221e82112ab",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T18:54:47.901Z"
+    },
+    "rule-14827": {
+      "learning_id": "rule-14827",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14827,
+      "title": "Draft NUC 234 Python-Style True and False",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "a1512cbb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:52:30.677Z"
+    },
+    "candidate_directive-draft-nuc-234-python-style-true-and-false": {
+      "item_id": "candidate_directive-draft-nuc-234-python-style-true-and-false",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L6PO-draft-nuc-234-python-style-true-and-false.md",
+      "title": "Draft NUC 234 Python-Style True and False",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4254e6c337470157826877e231a1d307dc0f35284e0b5740ecf0eb8dcf8c3c8c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T18:54:50.173Z"
+    },
+    "rule-14828": {
+      "learning_id": "rule-14828",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14828,
+      "title": "Invariant Tensor Deserialization & Memory Pre-allocation Rule",
+      "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:54:06.526Z"
+    },
+    "rule-14829": {
+      "learning_id": "rule-14829",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14829,
+      "title": "Autoregressive Generation Loop Termination Invariant",
+      "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:54:06.526Z"
+    },
+    "rule-14830": {
+      "learning_id": "rule-14830",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14830,
+      "title": "RoPE (Rotary Position Embedding) Invariant Alignment Rule",
+      "source_url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T18:54:06.526Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bilgem-ai-bilge-9b-base-technical-construction-intelligence-bilgem-ai-bilge-9.md",
+      "title": "Technical Construction Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "content_hash": "9c523518ea294c0c8ce8e22ae476554da1ebffb9a2a9aaf2b97c6eb69f3bf62d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:54:07.673Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-bilgem-ai-bilge-9b-base": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-bilgem-ai-bilge-9b-base",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-bilgem-ai-bilge-9b-base-adr-subsystem-boundary-modular-decoupling-in-bilgem-a.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in BILGEM-AI/Bilge-9B-base",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "content_hash": "d7b15fff399dd60fcadf15c2e13f73cd43eca6477b823b5e3b2026496cad0551",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:54:08.004Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-bilgem-ai-bilge-9b-base": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bilgem-ai-bilge-9b-base",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-bilgem-ai-bilge-9b-base-verification-protocol-empirical-defect-shield-for-bil.md",
+      "title": "Verification Protocol: Empirical Defect Shield for BILGEM-AI/Bilge-9B-base",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "source_version": "hf-bilgem-ai-bilge-9b-base",
+      "content_hash": "ad9ed8b6423f682bf4b6800c479131e703e46bc853894ee0a8ef77834a907175",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:54:08.264Z"
+    },
+    "candidate_directive-invariant-tensor-deserialization-memory-pre-allocation-rule": {
+      "item_id": "candidate_directive-invariant-tensor-deserialization-memory-pre-allocation-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1L1-invariant-tensor-deserialization-memory-pre-allocation-rule.md",
+      "title": "Invariant Tensor Deserialization & Memory Pre-allocation Rule",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "11e55e33710d901c9e939a40315fd21315400cd26e6d66f6bb70a889d8908c62",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:54:43.527Z"
+    },
+    "candidate_directive-autoregressive-generation-loop-termination-invariant": {
+      "item_id": "candidate_directive-autoregressive-generation-loop-termination-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1L2-autoregressive-generation-loop-termination-invariant.md",
+      "title": "Autoregressive Generation Loop Termination Invariant",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0f440f1bba0322cfc62db19a4392cfeb1ba36b52dc5e9dd13b57021e88c1907f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:54:43.897Z"
+    },
+    "candidate_directive-rope-rotary-position-embedding-invariant-alignment-rule": {
+      "item_id": "candidate_directive-rope-rotary-position-embedding-invariant-alignment-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L1L2-rope-rotary-position-embedding-invariant-alignment-rule.md",
+      "title": "RoPE (Rotary Position Embedding) Invariant Alignment Rule",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43b405c399c820f61fc9757790ce48e175ca4093dda44774ee05ef78798ae808",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:54:45.409Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bilgem-ai-bilge-9b-base-learnings-technical-construction-intelligence-hf-bilg.md",
+      "title": "Technical Construction Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e866a7f061c9a8c1268ff8a7242c4d1ad1accb52662bd4bb118c06f885cda775",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:54:45.796Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-bilgem-ai-bilge-9b-base-learning": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-bilgem-ai-bilge-9b-base-learning",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-hf-bilgem-ai-bilge-9b-base-learnings-adr-subsystem-boundary-modular-decoupling-i.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-bilgem-ai-bilge-9b-base-learnings",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d68a0b9c5d464b66cc273debb3bc7acbc1c860b75b00b0d1224b3da688e5cad",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T18:54:46.121Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-bilgem-ai-bilge-9b-base-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-bilgem-ai-bilge-9b-base-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-bilgem-ai-bilge-9b-base-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-bilgem-ai-bilge-9b-base-learnings",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1cc85b553efcf9c6c65f3c172da7b82c3ec03c57b37cc0c5f9c3312b7a800362",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-18T18:54:46.431Z"
     }
   },
   "ai-builder-brain": {

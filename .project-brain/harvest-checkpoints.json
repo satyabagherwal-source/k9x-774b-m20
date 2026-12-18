@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T18:37:51.250Z",
+  "last_updated": "2026-12-18T18:54:06.897Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
-      "verified_at": "2026-12-18T16:32:06.813Z",
+      "content_hash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
+      "verified_at": "2026-12-18T18:52:31.035Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T16:32:06.813Z"
+      "last_updated": "2026-12-18T18:52:31.035Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
-      "verified_at": "2026-12-17T14:47:18.198Z",
+      "content_hash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
+      "verified_at": "2026-12-18T18:52:24.307Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T14:47:18.198Z"
+      "last_updated": "2026-12-18T18:52:24.307Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -22416,14 +22416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bilgem-ai-bilge-9b-base",
-      "content_hash": "b8d50bf8ca9b544a8978125b1a8ef63f5350aad12d6c24b4a903e73f6bb7e101",
-      "verified_at": "2026-12-13T02:05:23.184Z",
+      "content_hash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
+      "verified_at": "2026-12-18T18:54:06.896Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T02:05:23.184Z"
+      "last_updated": "2026-12-18T18:54:06.896Z"
     },
     "wrong-nebula/sculta": {
       "repository": "wrong-nebula/sculta",

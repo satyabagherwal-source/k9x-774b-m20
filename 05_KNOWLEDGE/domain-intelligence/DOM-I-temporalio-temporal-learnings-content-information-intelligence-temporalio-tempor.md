@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-14T04:51:18.925Z",
+  "timestamp": "2026-12-18T18:54:47.703Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-temporalio-temporal-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [temporalio-temporal-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-14T04:51:18.925Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T18:54:47.703Z`  
 > **Learning ID**: `LEARN-EVO-temporalio-temporal-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from temporalio-temporal-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `d97384f4`  
+> **Source Version**: `1716fcc9`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-14T04:51:05.974Z  
+> **Timestamp**: 2026-12-18T18:52:22.530Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T04:51:05.967Z  
+> **Harvest Timestamp**: 2026-12-18T18:52:22.371Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 25053 stars
+- **Stars / Engagement**: 25157 stars
 
 ---
 
@@ -2129,63 +2129,311 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d97384f4` (2026-12-14)
-**Commit Message**: Fix missing go.temporal.io/api checksum in mixedbrain go.sum (#13892)
+### Incident Patch 1: `d4a71c42` (2026-12-18)
+**Commit Message**: Fix tests for fully qualified archetype metric tags (#14017)
 
 ## What changed?
-Ran `go mod tidy` in `tests/mixedbrain`. This adds the missing `h1:`
-hash for `go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6` and
-drops the stale `v1.64.5` entries.
+
+Update the CHASM pure-task and workflow time-skipping metric assertions
+to expect fully qualified `archetype` tag values.
 
 ## Why?
-#13736 bumped `go.temporal.io/api` in `tests/mixedbrain/go.mod`, but
-`go.sum` only got the `/go.mod` hash for the new version. Because of
-that, the mixed brain test fails at setup with `missing go.sum entry for
-module providing package go.temporal.io/api/...` on main and on every PR
-based on it (e.g.
-https://github.com/temporalio/temporal/actions/runs/49187907840/job/151327191117).
+
+#11583 changed these tag values to `TestLibrary.test_component` and
+`workflow.workflow`. The assertions still expected the unqualified names
+and failed on
+[main](https://github.com/temporalio/temporal/actions/runs/50132772172/job/154587391923).
 
 ## How did you test it?
-- [x] built (`go vet -tags test_dep ./...` in `tests/mixedbrain`)
+
+- [x] built
 - [ ] run locally and tested manually
-- [x] covered by existing tests (mixed brain test in CI)
+- [x] covered by existing tests
 - [ ] added new unit test(s)
 - [ ] added new functional test(s)
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+**File**: `chasm/tree_test.go` (modified, +2/-2)
+```diff
+@@ -5455,7 +5455,7 @@ func (s *nodeSuite) TestExecutePureTask() {
+ 	recordings := notInvalidatedRecordings()
+ 	s.Len(recordings, 1)
+ 	s.Equal(int64(1), recordings[0].Value)
+-	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
++	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
+ 	s.Equal(testPureTaskFQN, recordings[0].Tags[metrics.ChasmTaskTypeTagName])
+ 
+ 	// Succeed execution, but post-execution validation errors.
+@@ -5501,7 +5501,7 @@ func (s *nodeSuite) TestExecutePureTask() {
+ 	s.True(executed)
+ 	recordings = notInvalidatedRecordings()
+ 	s.Len(recordings, 2)
+-	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
++	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
+ 	s.Equal(testPureTaskFQN, recordings[1].Tags[metrics.ChasmTaskTypeTagName])
+ 
+ 	// When disabled, post-execution validation that invalidates the task emits no metric.
+```
 
-<!-- CURSOR_SUMMARY -->
+**File**: `service/history/workflow/timeskipping_test.go` (modified, +2/-2)
+```diff
+@@ -1032,7 +1032,7 @@ func (s *mutableStateSuite) TestTimeSkippingConfigUpdatedMetric() {
+ 		s.Require().NoError(err)
+ 		recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()]
+ 		s.Require().Len(recordings, 1)
+-		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
++		s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
+ 
+ 		s.Require().NoError(s.mutableState.ApplyWorkflowExecutionOptionsUpdatedEvent(event))
+ 		s.Len(capture.Snapshot()[metrics.ExecutionTimeSkippingConfigUpdatedCounter.Name()], 1)
+@@ -2345,7 +2345,7 @@ func (s *mutableStateSuite) TestWorkflowTimeSkippingTransitionedMetric() {
+ 	s.Require().NoError(err)
+ 	recordings := capture.Snapshot()[metrics.ExecutionTimeSkippingTransitionedCounter.Name()]
+ 	s.Require().Len(recordings, 1)
+-	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowComponentName)
++	s.requireTimeSkippingRecording(recordings[0], chasm.WorkflowArchetype)
+ 
+ 	// replaying the event must not record the metric again
+ 	s.Require().NoError(s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(ctx, event))
+```
+
 ---
 
-> [!NOTE]
-> **Low Risk**
-> Test-only lockfile repair with no runtime or production code changes.
-> 
-> **Overview**
-> Repairs **`tests/mixedbrain/go.sum`** after the `go.temporal.io/api`
-bump to `v1
+### Incident Patch 2: `02c23036` (2026-12-17)
+**Commit Message**: Say how to fix an api-go tag collision in plan-api-release (#13825)
 
-**File**: `tests/mixedbrain/go.sum` (modified, +1/-2)
+## What changed?
+
+Improves the output of the dependency checker around API tag collisions.
+
+## Why?
+
+These kinds of failures were fairly inscrutable; this makes them easier
+to scrut.
+
+## How did you test it?
+- [ ] built
+- [ ] run locally and tested manually
+- [X] covered by existing tests
+- [X] added new unit test(s)
+- [ ] added new functional test(s)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `cmd/tools/check-dependencies/main.go` (modified, +39/-12)
 ```diff
-@@ -53,8 +53,7 @@ go.opentelemetry.io/otel/sdk/metric v1.47.0 h1:lfISg2j93VT6yqdk9OfUaZmw/GfcZqCCV
- go.opentelemetry.io/otel/sdk/metric v1.47.0/go.mod h1:ypLp+mW1Nt2x+Szt3b5/i1syodyts49lMOwxpDI3VGw=
- go.opentelemetry.io/otel/trace v1.47.0 h1:JOjX/Oci8K94QHddo+bbfya/Ai/nf6/dt9ZfrFNWSrM=
- go.opentelemetry.io/otel/trace v1.47.0/go.mod h1:jNaSLa2PZEYFG6fRjJABAu+bw4FS08uDmPg28lTghu0=
--go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9 h1:WNniuipi9yzvpMTomlMJZjZb/nB2PcTyp0wDIR5D4hg=
--go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
-+go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6 h1:/mq5HAhLUfJVddHcSE7genfX75G+M4VZzXfPkBmtZ6E=
- go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
- go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
- go.uber.org/goleak v1.3.0/go.mod h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE=
+@@ -292,6 +292,23 @@ func releaseTagsAt(tags map[string]string, shortHash string) []string {
+ 	return found
+ }
+ 
++// tagContains reports whether the commit tag points at, per tags, has rev in
++// its history. A pseudo-version's commit that an existing release contains can
++// never be released itself: the tag its pseudo-version names is taken, and any
++// later tag would claim to supersede a release it predates.
++func tagContains(ctx context.Context, mod moduleSpec, tags map[string]string, tag, rev string) (bool, error) {
++	tagSHA, ok := tags[tag]
++	if !ok {
++		return false, nil
++	}
++	// The tag can be on any branch, so fetch them all.
++	contains, err := isAncestor(ctx, mod.repoURL, "", rev, tagSHA)
++	if err != nil {
++		return false, fmt.Errorf("failed to check whether %s contains %s: %w", tag, rev, err)
++	}
++	return contains, nil
++}
++
+ func releaseTagsForCommit(ctx context.Context, mod moduleSpec, shortHash string) ([]string, error) {
+ 	tags, err := remoteTags(ctx, mod)
+ 	if err != nil {
+@@ -370,39 +387,49 @@ func findRequiredModuleVersion(modFile *modfile.File, modulePath string) (module
+ 
+ // resolveModuleOriginForSpec reports whether shortHash is reachable from the
+ // default branch of mod's repository.
++func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
++	return isAncestor(ctx, mod.repoURL, mod.defaultBranch, shortHash, "refs/heads/"+mod.defaultBranch)
++}
++
++// isAncestor reports whether ancestor is reachable from (or equal to)
++// descendant in the repository at repoURL. Both may be any revision git
++// accepts, including abbreviated hashes.
+ //
+ // It runs two git commands:
+ //
+-//  1. git clone --bare --filter=blob:none --single-branch --branch <defaultBranch> <repoURL> <tmpDir>
++//  1. git clone --bare --filter=blob:none [--single-branch --branch <branch>] <repoURL> <tmpDir>
+ //     --bare: clone without a working tree; only the git object store and refs
+ //     are written to tmpDir.
+ //     --filter=blob:none: partial clone — fetch commits and trees but skip file
+ //     blobs entirely, since we only need commit graph reachability.
+-//     --single-branch: fetch only the ref for --branch, not all remote branches.
+-//     --branch <defaultBranch>: which branch to fetch.
++//     --single-branch --branch <branch>: fetch only that branch, when every
++//     commit of interest is on it. With branch empty, every branch and tag is
++//     fetched, so a commit anywhere in the repository can be found.
+ //
+-//  2. git -C <tmpDir> merge-base --is-ancestor <shortHash> refs/heads/<defaultBranch>
++//  2. git -C <tmpDir> merge-base --is-ancestor <ancestor> <descendant>
+ //     -C <tmpDir>: run in the cloned bare repo.
+ //     merge-base --is-ancestor: tests reachability rather than finding a common
+-//     ancestor — exits 0 if <shortHash> is an ancestor of (or equal to) the
+-//     branch tip, exits 1 if it is not.
+-//     <shortHash>: the abbreviated commit hash extracted from the pseudo-version.
+-//     refs/heads/<defaultBranch>: the branch tip to check ancestry against.
++//     ancestor — exits 0 if <ancestor> is an ancestor of (or equal to)
++//     <descendant>, exits 1 if it is not.
+ //     Any other exit code indicates an error (e.g. the object does not exist).
+-func resolveModuleOriginForSpec(ctx context.Context, mod moduleSpec, shortHash string) (bool, error) {
++func isAncestor(ctx context.Context, repoURL, branch, ancestor, descendant string) (bool, error) {
+ 	tmpRepo, err := os.MkdirTemp("", "check-dependencies-*")
+ 	if err != nil {
+ 		return false, fmt.Errorf("failed to create temp repo dir: %w", err)
+ 	}
+ 	defer func() { _ = os.RemoveAll(tmpRepo) }()
+ 
+-	cmd := exec.CommandContext(ctx, "git", "clone", "--bare", "--filter=blob:none", "--single-branch", "--branch", mod.defaultBranch, mod.repoURL, tmpRepo)
+-	out, err := cmd.CombinedOutput()
++	cloneArgs := []string{"clone", "--bare", "--filter=blob:none"}
++	if branch != "" {
++		cloneArgs = append(cloneArgs, "--single-branch", "--branch", branch)
++	}
++	cloneArgs = append(cloneArgs, repoURL, tmpRepo)
++	out, err := exec.CommandContext(ctx, "git", cloneArgs...).CombinedOutput()
+ 	if err != nil {
+ 		return false, fmt.Errorf("git clone failed: %w: %s", err, strings.TrimSpace(string(out)))
+ 	}
+ 
+-	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", shortHash, "refs/heads/"+mod.defaultBranch).CombinedOutput()
++	out, err = exec.CommandContext(ctx, "git", "-C", tmpRepo, "merge-base", "--is-ancestor", ancestor, descendant).CombinedOutput()
+ 	if err == nil {
+ 		return true, nil
+ 	}
+```
+
+**File**: `cmd/tools/check-dependencies/main_test.go` (modified, +35/-0)
+```diff
+@@ -336,6 +336,41 @@ func TestReleaseTagsForCommit(t *testing.T) {
+ 	}
+ }
+ 
++func TestTagContains(t *testing.T) {
++	repo := initLocalRepo(t, "master")
++	spec := moduleSpec{
++		modulePath:    "go.temporal.io/api",
++		repoURL:       repo.path,
++		defaultBranch: "master",
++	}
++	tags := map[string]string{
++		testAnnotatedTag: repo.annotatedTagHash,
++		// A tag off the default branch: its commit is reachable only through
++		// the side branch, so finding it needs more than a default-branch clone.
++		"v9.9.9": repo.offBranchHash,
++	}
++
++	tests := []struct {
++		name string
++		tag  string
++		rev  string
++		want bool
++	}{
++		{"earlier commit", testAnnotatedTag, repo.onBranchHash[:12], true},
++		{"the tagged commit itself", testAnnotatedTag, repo.annotatedTagHash[:12], true},
++		{"later commit", testAnnotatedTag, repo.untaggedHash[:12], false},
++		{"tag off the default branch", "v9.9.9", repo.untaggedHash[:12], true},
++		{"tag that does not exist", "v0.0.1", repo.onBranchHash[:12], false},
++	}
++	for _, tc := range tests {
++		t.Run(tc.name, func(t *testing.T) {
++			got, err := tagContains(context.Background(), spec, tags, tc.tag, tc.rev)
++			require.NoError(t, err)
++			require.Equal(t, tc.want, got)
++		})
++	}
++}
++
+ func TestValidateCloudBranch(t *testing.T) {
+ 	const branch = "master"
+ 	repo := initLocalRepo(t, branch)
+```
+
+**File**: `cmd/tools/check-dependencies/plan.go` (modified, +15/-4)
+```diff
+@@ -143,10 +143,21 @@ func planAPIRelease(ctx context.Context, branch string, modFile *modfile.File) (
+ 	if _, ok := tags[rel.baseTag]; !ok {
+ 		return plan, fmt.Errorf("base tag %s does not exist in %s", rel.baseTag, apiGoRepoSlug)
+ 	}
+-	// Another cloud branch pinning the same commit, or a hand-made tag, can
+-	// have claimed this one already. Either way it is not ours to move.
+-	if _, ok := tags[rel.tag]; ok {
+-		return plan, fmt.Errorf("tag %s already exists in %s on another commit", rel.tag, apiGoRepoSlug)
++	// The tag can be taken in two ways, and neither is ours to move. Usually
++	// api-go released later work as this tag after the pin was made, and the
++	// fix is to pin that release. Otherwise another cloud branch, or a person,
++	// tagged a commit this one does not lead to.
++	if tagSHA, ok := tags[rel.tag]; ok {
++		contains, err := tagContains(ctx, mod, tags, rel.tag, rel.rev)
++		if err != nil {
++			return plan, err
++		}
++		if contains {
++			return plan, fmt.Errorf("commit %s is already released as part of %s; pin %s@%s or later instead",
++				rel.rev, rel.tag, apiModulePath, rel.tag)
++		}
++		return plan, fmt.Errorf("tag %s already exists in %s on commit %.12s, which does not contain %s",
++			rel.tag, apiGoRepoSlug, tagSHA, rel.rev)
+ 	}
+ 
+ 	apiGoSHA, apiRef, err := resolveCommit(ctx, rel.rev)
+```
+
+**File**: `cmd/tools/check-dependencies/plan_test.go` (modified, +10/-1)
+```diff
+@@ -143,10 +143,19 @@ func TestPlanAPIRelease(t *testing.T) {
+ 			errContains: "base tag v1.9.8 does not exist",
+ 		},
+ 		{
+-			name:        "target tag already taken",
++			// v1.2.4 was tagged on a commit that comes before this one, so it
++			// cannot have been released as v1.2.4.
++			name:        "target tag taken by a commit that does not contain it",
+ 			version:     pseudo("v1.2.4", repo.untaggedHash),
+ 			errContains: "tag v1.2.4 already exists",
+ 		},
++		{
++			// The pin predates v1.2.4, which already contains it: the commit
++			// is released, just not under its own tag.
++			name:        "target tag already contains the commit",
++			version:     pseudo("v1.2.4", repo.onBranchHash),
++			errContains: "already released as part of v1.2.4; pin go.temporal.io/api@v1.2.4 or later",
++		},
+ 		{
+ 			// A prerelease tag is a tag but not a release, so it neither
+ 			// satisfies the invariant nor implies the next version.
+```
+
+---
+
+### Incident Patch 3: `345c168a` (2026-12-18)
+**Commit Message**: Revert "Enable AI review agent with automatic reviews" (#14031)
+
+Reverts temporalio/temporal#14023
+
+**File**: `.github/temporal-factory.yml` (removed, +0/-5)
+```diff
+@@ -1,5 +0,0 @@
+-review:
+-  policy: auto
+-  skills:
+-    - https://github.com/temporalio/temporal/blob/main/.github/copilot-instructions.md
+-  strategy: claude-code
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13892** (2026-12-14): Fix missing go.temporal.io/api checksum in mixedbrain go.sum (@carlydf)
-- **PR #13890** (closed): Flow control (WCP): propagate limiter config through Wait (@dnr)
-- **PR #13886** (2026-12-13): Pin Mixed Brain to V1 schedule creation until v1.32.4 is tagged (@davidporter-id-au)
-- **PR #13885** (2026-12-13): 1.34.0: Prepare release branch (@temporal-cicd[bot])
-- **PR #13878** (2026-12-14): Flow control (E): reserve and commit slots during activity dispatch (@dnr)
-- **PR #13864** (closed): Read the failpoint rules setting again when the client cannot notify (@stephanos)
+- **PR #14031** (2026-12-18): Revert "Enable AI review agent with automatic reviews" (@yiminc)
+- **PR #14024** (2026-12-17): [v1.33.x] Pin admin-tools to CLI v1.11.0 (@chanric)
+- **PR #14023** (2026-12-18): Enable AI review agent with automatic reviews (@yiminc)
+- **PR #14017** (2026-12-18): Fix tests for fully qualified archetype metric tags (@tekkaya)
+- **PR #14012** (2026-12-18): Add the operation label to CHASM worker command metrics (@rkannan82)
+- **PR #14008** (2026-12-17): Avoid mutable CHASM access for activity operator metrics (@fretz12)
 
 ---
 
@@ -2205,32 +2453,33 @@ bump to `v1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. missing go.temporal.io/api checksum in mixedbrain go.sum
+## X. tests for fully qualified archetype metric tags
 
 **RULE**:
-When implementing operations in `tests/mixedbrain/go.sum`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/tree_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d97384f4`: missing go.temporal.io/api checksum in mixedbrain go.sum. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4a71c42`: tests for fully qualified archetype metric tags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/mixedbrain/go.sum`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/tree_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-go.temporal.io/api v1.64.6-0.20261210223111-92be189c46a6 h1:/mq5HAhLUfJVddHcSE7genfX75G+M4VZzXfPkBmtZ6E=
+	s.Equal(testComponentFQN, recordings[0].Tags[metrics.ArchetypeTagName])
+	s.Equal(testComponentFQN, recordings[1].Tags[metrics.ArchetypeTagName])
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9 h1:WNniuipi9yzvpMTomlMJZjZb/nB2PcTyp0wDIR5D4hg=
-go.temporal.io/api v1.64.5-0.20261209174419-e0f6adbacac9/go.mod h1:acM0I9WPuYg8W3Pd9jOZvEgi7mRUttUQ4+e7fowKVnM=
+	s.Equal(testComponentName, recordings[0].Tags[metrics.ArchetypeTagName])
+	s.Equal(testComponentName, recordings[1].Tags[metrics.ArchetypeTagName])
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d97384f4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4a71c42` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

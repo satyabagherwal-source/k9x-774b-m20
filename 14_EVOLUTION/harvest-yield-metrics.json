@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T18:37:51.245Z",
-  "total_cycles_completed": 18891,
-  "total_learnings_persisted": 18891,
-  "total_rules_promoted": 16041,
+  "last_updated": "2026-12-18T18:54:06.893Z",
+  "total_cycles_completed": 18894,
+  "total_learnings_persisted": 18894,
+  "total_rules_promoted": 16046,
   "history": [
-    {
-      "timestamp": "2026-12-17T22:58:51.750Z",
-      "repository": "inclusionAI/LingSante-3.1-air-VL",
-      "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T23:15:39.467Z",
-      "repository": "thinkingmachines/TML-d24-varloop-research",
-      "learningId": "learn-huggingface-thinkingmachines-tml-d24-varloop-research",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T23:15:48.551Z",
-      "repository": "authzed/spicedb",
-      "learningId": "learn-github-authzed-spicedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T23:15:54.698Z",
       "repository": "duckdb/duckdb",
@@ -1403,6 +1382,27 @@
       "repository": "risingwavelabs/risingwave",
       "learningId": "learn-github-risingwavelabs-risingwave",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:52:24.304Z",
+      "repository": "temporalio/temporal",
+      "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:52:31.032Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T18:54:06.893Z",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

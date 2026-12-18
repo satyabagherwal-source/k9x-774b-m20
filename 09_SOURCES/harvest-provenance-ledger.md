@@ -20126,3 +20126,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-facebook-grog3d` | `https://huggingface.co/facebook/grog3d` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-18T18:37:35.517Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `1e91994b` | Multi-dimensional audit evidence | 2026-12-18T18:37:44.081Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `79e29154` | Multi-dimensional audit evidence | 2026-12-18T18:37:51.237Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `1716fcc9` | Multi-dimensional audit evidence | 2026-12-18T18:52:24.297Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `a1512cbb` | Multi-dimensional audit evidence | 2026-12-18T18:52:31.026Z |
+| `learn-huggingface-bilgem-ai-bilge-9b-base` | `https://huggingface.co/BILGEM-AI/Bilge-9B-base` | `hf-bilgem-` | Multi-dimensional audit evidence | 2026-12-18T18:54:06.886Z |
+| `learn-dom-f-6f1a27e3` | `project://hf-bilgem-ai-bilge-9b-base` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-bilgem-ai-bilge-9b-base-learnings.md` | 2026-12-18T18:54:42.987Z |

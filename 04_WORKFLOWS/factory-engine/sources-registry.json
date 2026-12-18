@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T18:37:55.579Z",
-    "lastVerified": "2026-12-18T18:37:55.579Z",
+    "lastChecked": "2026-12-18T18:54:11.501Z",
+    "lastVerified": "2026-12-18T18:54:11.501Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T17:40:22.383Z",
-    "lastVerified": "2026-12-18T17:40:22.383Z",
+    "lastChecked": "2026-12-18T18:52:29.316Z",
+    "lastVerified": "2026-12-18T18:52:29.316Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
+    "contentHash": "10696592d5d367a1f0353784c6557d77b9a09383f3eb06ccf024431a3ea23491",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "54b6d2a6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -1670,9 +1669,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-18T10:02:25.547Z",
+    "lastChecked": "2026-12-18T18:52:19.359Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-18T10:02:25.547Z"
+    "lastVerified": "2026-12-18T18:52:19.359Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -4189,9 +4188,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-12-17T11:24:07.249Z",
+    "lastChecked": "2026-12-18T18:52:21.709Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-12-17T11:24:07.249Z"
+    "lastVerified": "2026-12-18T18:52:21.709Z"
   },
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
@@ -5344,9 +5343,9 @@
   "cloudwego-volo": {
     "name": "volo",
     "officialUrl": "https://github.com/cloudwego/volo",
-    "lastChecked": "2026-12-17T02:35:05.474Z",
+    "lastChecked": "2026-12-18T18:52:09.432Z",
     "revisionIdentifier": "aaa298e5",
-    "lastVerified": "2026-12-17T02:35:05.474Z"
+    "lastVerified": "2026-12-18T18:52:09.432Z"
   },
   "hf-aleph-alpha-kolibri-1": {
     "name": "Aleph-Alpha/Bienenelfe-1",
@@ -7001,14 +7000,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T14:47:16.505Z",
-    "lastVerified": "2026-12-17T14:47:16.505Z",
+    "lastChecked": "2026-12-18T18:52:22.371Z",
+    "lastVerified": "2026-12-18T18:52:22.371Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "6f1bfb00a74cb228ae1c8f2f256dcb230cd618a627d98eeb546ef1e111ddbed3",
+    "contentHash": "8406dc0cc5bd38da14e65c3a4ff0103137da4f2b4365f32af85c75c3084271f6",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10470,9 +10469,9 @@
   "gonzalezreal-swift-markdown-ui": {
     "name": "swift-markdown-ui",
     "officialUrl": "https://github.com/gonzalezreal/swift-markdown-ui",
-    "lastChecked": "2026-12-15T08:00:45.066Z",
+    "lastChecked": "2026-12-18T18:52:14.218Z",
     "revisionIdentifier": "8371aeb3",
-    "lastVerified": "2026-12-15T08:00:45.066Z"
+    "lastVerified": "2026-12-18T18:52:14.218Z"
   },
   "scrapy-plugins-scrapy-splash": {
     "name": "scrapy-splash",
@@ -16805,6 +16804,23 @@
     "learningId": "learn-huggingface-facebook-grog3d",
     "contentHash": "23f43af5f85bc668e6a7c7f0eacdba77df8046869987d61b93e8101b96507c54",
     "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-bilgem-ai-bilge-9b-base": {
+    "name": "BILGEM-AI/Bilge-9B-base",
+    "officialUrl": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T18:52:12.079Z",
+    "lastVerified": "2026-12-18T18:52:12.079Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-bilgem-ai-bilge-9b-base",
+    "contentHash": "3565dd60f0d6ad3aadaade9f75af585f44a4b69ab4ca279686d73aaf1d503b1a",
+    "promotedRulesCount": 3,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
     "verificationMethod": "public-api-audit",

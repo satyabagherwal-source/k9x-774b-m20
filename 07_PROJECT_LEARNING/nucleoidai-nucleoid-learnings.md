@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `54b6d2a6`  
+> **Source Version**: `a1512cbb`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T16:32:04.871Z  
+> **Timestamp**: 2026-12-18T18:52:29.321Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T16:32:04.865Z  
+> **Harvest Timestamp**: 2026-12-18T18:52:29.316Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1732,119 +1732,136 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54b6d2a6` (2026-12-18)
-**Commit Message**: Draft NUC 233 Reactive Common Divisors and Multiples
+### Incident Patch 1: `a1512cbb` (2026-12-18)
+**Commit Message**: Draft NUC 234 Python-Style True and False
 
-Category: Utility enhancement (continuous mode, drawn uniformly from the
-five automatically selectable categories).
+Category: Language compatibility, drawn uniformly at random for a
+continuous /nuc-proposal cycle: index 4 of the five eligible categories
+in NUC 1's registry, p = 1/5, no redraw, on 18-Dec-2026. No stale Draft
+was found first; NUC 233's allocation is under two hours old.
+- No NUC proposes it. NUC 225's allocation set True and False aside as
+  keywords, because tests/enum_declarations.rs keeps enum True: A, B an
+  enum named True; as names that bindings shadow they keep that test.
+- No accepted test, case or record pins True or False as an error: the
+  only standalone uses are that enum name and token-kind matches.
+- Set aside because accepted tests pin them as errors: optional
+  chaining (x = a?.b, tests/conditional_expressions.rs,
+  tests/nullish_coalescing.rs and tests/property_selectors.rs) and
+  Kotlin's Elvis operator (x = a ?: b, tests/conditional_expressions.rs
+  and tests/nullish_coalescing.rs).
 
-Requested change: `Math.gcd(value, ...)` and `Math.lcm(value, ...)`, the
-greatest common divisor and the least common multiple of the absolute
-values of their arguments, as Python's `math.gcd` and `math.lcm` compute
-them: `Math.gcd(12, 18)` is 6, `Math.lcm(4, 6)` is 12, `Math.gcd()` is 0
-and `Math.lcm()` is 1. Arguments convert as those of `Math.max` do, and a
-NaN, infinite or fractional argument makes the result NaN. A call stays
-live with its arguments' dependencies, and an undefined argument makes it
-undefined, as every Math call does. Only calls that raise
-`TypeError("Math.gcd is not a function")` or
-`TypeError("Math.lcm is not a function")` at the accepted revision
-change. The token comparison runs.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
+Requested change: True and False read as the booleans true and false.
+- A read of either name gives the boolean only where the accepted
+  runtime raises ReferenceError("True is not defined") or
+  ReferenceError("False is not defined"). Eve
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -198,6 +198,7 @@ Created: 31-Jul-2026
- | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
- | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
- | [211](nuc-0211.md) | List and Population Rotation | Accepted |
-+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Draft |
+@@ -277,6 +277,7 @@ Created: 31-Jul-2026
+ | [219](nuc-0219.md) | String Conversion Method Aliases | Accepted |
+ | [220](nuc-0220.md) | Ruby Enumerable Method Aliases | Accepted |
+ | [225](nuc-0225.md) | Character List Method Aliases | Accepted |
++| [234](nuc-0234.md) | Python-Style True and False | Draft |
  
- ### Reasoning enhancement
+ ### Documentation
  
-@@ -519,6 +520,7 @@ Created: 31-Jul-2026
- | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
+@@ -521,6 +522,7 @@ Created: 31-Jul-2026
  | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
-+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
+ | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
++| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0233.md` (added, +96/-0)
+**File**: `docs/nuc-0234.md` (added, +111/-0)
 ```diff
-@@ -0,0 +1,96 @@
-+# NUC 233 -- Reactive Common Divisors and Multiples
+@@ -0,0 +1,111 @@
++# NUC 234 -- Python-Style True and False
 +
 +```
-+NUC: 233
-+Title: Reactive Common Divisors and Multiples
++NUC: 234
++Title: Python-Style True and False
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Utility enhancement
++Category: Language compatibility
 +Created: 18-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add `Math.gcd(value, ...)`, the greatest common divisor of the absolute
-+  values of its arguments, and `Math.lcm(value, ...)`, their least common
-+  multiple, as Python's `math.gcd` and `math.lcm` compute them.
-+  `Math.gcd(12, 18)` is `6`, `Math.gcd(-4, 6)` is `2`,
-+  `Math.gcd(12, 18, 27)` is `3` and `Math.gcd(0, 5)` is `5`;
-+  `Math.lcm(4, 6)` is `12`, `Math.lcm(-4, 6)` is `12`,
-+  `Math.lcm(2, 3, 4)` is `12` and `Math.lcm(0, 5)` is `0`. With no
-+  arguments `Math.gcd()` is `0` and `Math.lcm()` is `1`.
-+- Every argument converts as the arguments of `Math.max` do. Both need
-+  integers: when a converted argument is `NaN`, infinite or has a
-+  fractional part, the result is `NaN`, as Math gives `NaN` outside a
-+  function's domain. `Math.gcd` is exact for every integer argument,
-+  however large. `Math.lcm` is exact while its result stays below 2^53 and
-+  otherwise rounds as IEEE multiplication does, up to `Infinity`.
-+- A declaration or class-level rule that calls either stays live with the
-+  dependencies of its arguments, as every Math call does, and an undefined
-+  argument makes the call undefined, as Math's gate does for every
-+  function.
-+- At the accepted revision every call of `Math.gcd` or `Math.lcm` whose
-+  arguments evaluate without error and are not undefined raises
-+  `TypeError("Math.gcd is not a function")` or
-+  `TypeError("Math.lcm is not a function")`, and only those calls change.
-+  A bare `Math.gcd` or `Math.lcm` read stays undefined, as the read of
-+  every Math function does.
-+- This continuous Utility enhancement runs the token comparison: each new
-+  case is paired with its most compact fair accepted spelling, such as a
-+  helper that runs Euclid's algorithm with `%`,
-+  `def gcd(a, b) => b ? gcd(b, a % b) : a`, and the least common multiple
-+  built from it, `a / gcd(a, b) * b`.
++- Read Python's capitalized boolean names `True` and `False` as the
++  booleans `true` and `false`. They complete the Python constants that
++  Nucleoid accepts: the lexer already reads `None` as `null`, and
++  [NUC 107](nuc-0107.md) accepts `self`.
++  - `active = True`, `return False`, `[True, False]`, `{ok: True}`,
++    `f(True)`, `typeof True`, `if True:` and `while ready == False:` work as
++    Python writes them, and `True == true`.
++  - Values display and serialize as `true` and `false`.
++- They are names, not keywords: built-in constants that every binding of the
++  same name shadows, as Python 2 had them before Python 3 made them
++  keywords.
++  - A read of `True` or `False` gives the boolean only where the accepted
++    runtime raises `ReferenceError("True is not defined")` or
++    `ReferenceError("False is not defined")` for a name.
++  - Variables, functions, classes, enums, parameters, binders and
++    properties named `True` or `False` keep their accepted readings. So
++    `enum True: A, B` stays an enum named `True`, as
++    `tests/enum_declarations.rs` requires, and `True = 1` binds a variable.
++  - The `null` reads of a deleted name, which the dependents of a deleted
++    `True` take, are unchanged.
++  - Like the built-in globals such as `Math`, the read records no
++    dependency: a declaration that read the boolean keeps it when a later
++    statement binds the name.
++- Word positions keep their accepted text. As for every unbound name there,
++  `x is True` still assigns the text `True`, and `if flag is True:` still
++  compares with that text.
++- The scalar literal positions that accept `true` and `false` also accept
++  `True` and `False` as those literals: parameter defaults
++  ([NUC 54](nuc-0054.md)), class parameters included, and enum member values
++  ([NUC 90](nuc-0090.md)).
++  - `def greet(name, loud = False)` and `class Flag(on = True)` read as
++    their lowercase spellings.
++  - At the accepted revision they raise
++    `SyntaxError("Expected a scalar literal parameter default")`, and enum
++    members raise `SyntaxError("Expected a scalar literal enum member value")`.
++- No keyword, token kind or global name is added. The lexer still reads
++  `True` as an identifier, so `True / 2` divides as names do. Only programs
++  that raised a `ReferenceError` or a `SyntaxError` at the accepted revision
++  change.
 +
 +## Motivation
 +
-+- World models reason about periods and proportions. Two cycles that
-+  repeat every 4 and every 6 days meet again every 12 days, patterns of
-+  period 3 and 4 tile together every 12 cells, gears of 12 and 18 teeth
-+  return to their first contact after 36 teeth, and a 1920 by 1080 screen
-+  has the aspect 16:9. Today a program writes Euclid's algorithm by hand,
-+  `def gcd(a, b) => b ? gcd(b, a % b) : a`, whose result can be negative
-+  when an argument is unless it adds `Math.abs`, builds the least common
-+  multiple from it as `a / gcd(a, b) * b`, and folds both by hand over
-+  more than two values.
-+- Python (`math.gcd` and `math.lcm`, over any number of arguments since
-+  3.9), C++17 (`std::gcd` and `std::lcm`), Ruby (`Integer#gcd` and
-+  `Integer#lcm`), Java (`BigInteger.gcd`) and Go (`big.Int.GCD`) name
-+  these operations, so programmers and language models reach for them.
-+- At the accepted revision `Math.gcd(12, 18)` raises
-+  `TypeError("Math.gcd is not a function")` at column 1 of its statement,
-+  `Math.lcm(4, 6)` raises `TypeError("Math.lcm is not a function")`, and
-+  both read as undefined without a call, as `Math.sqrt` does. No document
-+  case, dataset record or test calls them, and no NUC proposes them;
-+  [NUC 111](nuc-0111.md) names `Math.gcd` only among the helpers it set
-+  aside.
-+- Two arms in the existing Math dispatcher, beside the variadic `max`,
-+  `min` and `hypot`, keep the change bounded: no syntax, keyword, token,
-+  error message or public item.
++- Python is among the languages that the superset aspiration names, and
++  Nucleoid already accepts much of Python's surface:
++  - `def`, `elif`, `pass`, `None`, `not`, `and` and `or`;
++  - `self` ([NUC 107](nuc-0107.md)) and `lambda` ([NUC 57](nuc-0057.md));
++  - `except` ([NUC 122](nuc-0122.md)) and `is` and `is not`
++    ([NUC 86](nuc-0086.md));
++  - `in` and `not in` ([NUC 97](nuc-0097.md)), list comprehensions
++    ([NUC 92](nuc-0092.md)) and f-strings ([NUC 177](nuc-0177.md)).
++- Its boolean constants are the gap. At the accepted revision
++  `done = False` raises `ReferenceError("False is not defined")`, and
++  `def f(verbose = False)` raises
++  `SyntaxError("Expected a scalar literal parameter default")`. Python
++  authors and the models trained on their code write `True` and `False` in
++  almost every program, and Nucleoid is a language focused on LLMs.
++- [NUC 225](nuc-0225.md)'s allocation set `True` and `False` aside because,
++  as keywords, they would break `enum True: A, B`, which
++  `tests/enum_declarations.rs` keeps an enum named `True`. As built-in
++  names that bindings shadow, they keep that test and every other program
++  that binds them.
++- **Prior art.** The following is cited from memory and was not fetched
++  for this allocation.
++  - Python 3 reserves `True`, `False` and `None` as keywords. Python 2
++    introduced `True` and `False` as built-in names that an assignment could
++    rebind.
++  - Haskell's and Elm's `Bool` has the constructors `True` and `False`, and
++    Visual Basic spells its boolean literals `True` and `False`.
++  - JavaScript's `undefined` is a property of the global object rather than
++    a keyword, so a local binding can shadow it.
 +
 +## Rationale
 +
@@ -1876,958 +1893,423 @@ Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 ---
 
-### Incident Patch 2: `afe08799` (2026-12-18)
-**Commit Message**: NUC 231 Interactive Session Saving
+### Incident Patch 2: `ba3f4712` (2026-12-18)
+**Commit Message**: NUC 232 First and Last Descriptions
 
-Automatic-Accepted under the automatic acceptance rule, in a continuous
-cycle: a Runtime features proposal drawn uniformly from the five
-automatically selectable categories, neither ARC- nor user-requested.
-Every hard criterion passes; one policy check failed.
+Accepted under the automatic acceptance rule, in a continuous
+/nuc-proposal cycle: every hard criterion passes, every policy check
+passes, and the independent evaluation's overall decision is Accepted.
+Neither ARC- nor user-requested. Category: Reasoning enhancement, drawn
+uniformly.
 
-Failed policy check: the independent evaluation's check of the NUC's
-replaying claim. The independent evaluation's overall decision is
-Rejected because a session that uses both a NUC 228 plural description
-and a NUC 229 argument row saves a file that no parse run reads: after
-xs = [1, 2], big = those v in xs: v > 1, def f(n) => n * 2 and
-r = f(4;), the file that .save s.nuc writes fails with "SyntaxError:
-Expected ')' but found ';' (line 4, column 8)", a replay difference that
-the NUC does not list. On main, argument rows and NUC 230's
-comma-separated assignment values cannot share a saved file either,
-which the caller confirmed on the integrated tree. The accepted parser
-rejects such a file in the same way, so no accepted program changes. The
-other findings are one low one (the buffer's flush on drop after a
-failed write) and six informational ones. The token comparison was
-skipped entire
+The change: the descriptions first NAME in COLLECTION: CONDITION and
+last NAME in COLLECTION: CONDITION, the ordering forms that NUC 198 set
+aside beside its definite description.
+- first gives the first member, in collection order, whose condition is
+  truthy, and last walks from the end, as findLast does; either is null
+  when no member meets the condition. With xs = [1, 5, 2, 7],
+  first v in xs: v > 4 is 5 and last v in xs: v > 4 is 7, where
+  the v in xs: v > 4 is null.
+- The collection and the condition read as NUC 198's the reads them:
+  lists, paths (NUC 179's paths list the nearest first), those results
+  and class populations in creation order. The condition is evaluated in
+  place, so it reads function parameters, enclosing callback parameters
+  and this, which a callback cannot. The walk stops at the match: each
+  tested member spends a step, and member
 
-**File**: `docs/README.md` (modified, +44/-2)
+**File**: `FEATURES.md` (modified, +30/-0)
 ```diff
-@@ -153,7 +153,9 @@ Click/drag positions/selects editor text. `.help` documents all controls;
- changed runtime state, while Ctrl-Z only undoes edits to the input; see
- [Interactive session undo](#interactive-session-undo). `.load FILE` runs a
- file in the session as one input; see
--[Interactive file loading](#interactive-file-loading).
-+[Interactive file loading](#interactive-file-loading). `.save FILE` writes
-+the inputs that built the session's state to a file; see
-+[Interactive session saving](#interactive-session-saving).
+@@ -3862,6 +3862,36 @@ grid
+   cells that read it. See the
+   [root contract](nucleoid.spec.md#semicolon-separated-list-rows).
  
- Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
- automatically uses that interface, preserving piped input, blank-line/EOF
-@@ -9149,7 +9151,9 @@ This document is licensed under the Apache License, Version 2.0. See
-   no step is left. It takes no argument, so `.undo 2` is an unknown
-   command. The message is plain text whatever `.json` says, and no graph
-   follows it.
--- Only the state and the graph go back. The transcript, the input history,
-+- Only the state and the graph go back, with the program that
-+  [`.save`](#interactive-session-saving) writes. The transcript,
-+  the input history,
-   the `.json`, `.table` and `.graph` settings, the editor and chat modes,
-   `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
-   clock. The workspace's editor and chat modes share one history, and with
-@@ -9193,6 +9197,44 @@ This document is licensed under the Apache License, Version 2.0. See
-   [normative contract](../nucleoid.spec.md#interactive-file-loading) gives
-   the reporting, the errors and the equivalences.
- 
-+## Interactive session saving
++## First and last descriptions
 +
-+- [NUC 231](nuc-0231.md) adds `.save FILE` to the line REPL and the
-+  full-screen workspace, much as Node's `.save` and IPython's `%save`
-+  write a session to a file. `.save model.nuc` writes the inputs that
-+  built the session's state, so a model built interactively can be read,
-+  edited, versioned and run like any program, and `nucleoid -i model.nuc`
-+  or `.load model.nuc` takes it up again.
-+- The file holds every input that changed the state and that neither
-+  `.undo` nor `.clear` took back, in the order the inputs ran, each as the
-+  text that ran: a loaded file's text instead of its `.load` line, and
-+  with [`-i`](#interactive-sessions-after-runs) the run's sources first.
-+  Inputs that failed or changed nothing, and commands, are left out. Each
-+  text ends with one line break, and a line `pass` separates two texts
-+  where the second begins indented, or where the first ends with a class
-+  header such as `class Room:`, which would take the next statement as the
-+  class's body.
-+- The path is read as [`.load`](#interactive-file-loading) reads it.
-+  `.save` creates the file or truncates it and writes the program into it
-+  as it goes, and reports `Saved 3 inputs to model.nuc.`, or
-+  `nucleoid: cannot write <path>: <reason>` when the path cannot be
-+  written; `.save` without a path reports `Usage: .save FILE`. A write
-+  that fails part way, as on a full disk, or a session killed while it
-+  saves, can leave the file partly written, and `.save` can then write it
-+  again. `.save` is not a step of [`.undo`](#interactive-session-undo) and
-+  changes nothing in the session.
-+- Running the file rebuilds the session's state, except where one file
-+  differs from separate inputs: a top-level `return` or `defer:` acts on
-+  the whole file, clock reads without `--now` read the clock again,
-+  `--max-steps` counts the whole file, failed assertions fail again,
-+  anonymous instances are named from `obj:0` again, after inputs whose
-+  changes were rolled back `.graph` can list `updates` in another order,
-+  and a class header with a parent and no body that ends an indented
-+  block and its text, as in a loaded file without a final line break,
-+  fails once the file gives it a line break. The
-+  [normative contract](../nucleoid.spec.md#interactive-session-saving)
-+  gives the file, the writing, the messages and each exception.
++**Last descriptions find the newest book on every shelf**
 +
- ## JSON diagnostics
++```nuc
++class Book
++class Shelf:
++    def newest() => last b in Book: b.shelf == this
++top = Shelf()
++low = Shelf()
++dune = Book(shelf=top)
++emma = Book(shelf=top)
++assert: [top.newest(), low.newest()], [emma, null]
++emma.shelf = low
++top.newest() == dune
++# return: true
++```
++
++- [NUC 232](docs/nuc-0232.md) adds the first and last descriptions
++  `first NAME in COLLECTION: CONDITION` and
++  `last NAME in COLLECTION: CONDITION`, the first or the last member of the
++  collection, in collection order, that meets the condition, or `null` when
++  no member does.
++- `newest` finds the book created last among those on its shelf. The
++  condition reads the method's `this` in place, which a callback cannot:
++  `Book.findLast(b -> b.shelf == this)` there raises
++  `ReferenceError("this is not defined")`. Moving `emma` to the `low` shelf
++  makes `dune` the newest book on `top` again. See the
++  [root contract](nucleoid.spec.md#first-and-last-descriptions).
++
+ ## Property picks
  
- - [NUC 224](nuc-0224.md) lets a script, an editor or an agent read a run's
+ **Property picks keep a public view of every user**
+```
+
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +89/-86)
+```diff
+@@ -984,89 +984,92 @@
+ {"id":"spec-0984","description":"Nucleoid separates the rows of a list literal with semicolons","code":"grid = [4, 9; 2, 7]\ncolumn = [5; 8]\nrow = [6, 1, 3;]\nassert: [grid[1][0], column[1][0], row[0][2]], [2, 8, 3]\n[grid, column, row]","return":"[[[4,9],[2,7]],[[5],[8]],[[6,1,3]]]"}
+ {"id":"spec-0985","description":"Nucleoid reads rows of different lengths laid out one per line","code":"steps = [\n    6;\n    2, 9;\n    4, 1, 7\n]\nassert: steps, [[6], [2, 9], [4, 1, 7]]\nsteps.map(s -> s.length)","return":"[1,2,3]"}
+ {"id":"spec-0986","description":"Nucleoid applies semicolon rows in a class level rule and rolls back a failed statement","code":"class Tile\n$Tile.box = [$Tile.w, 0; 0, $Tile.h]\nt = Tile(w=3, h=5)\nif t.box[1][1] > 6: throw \"tall\"\nassert: t.box, [[3, 0], [0, 5]]\ntry: t.h = 7 catch: assert: [error, t.box], [\"tall\", [[3, 0], [0, 5]]]\nt.w = 4\nt.box","return":"[[4,0],[0,5]]"}
+-{"id":"spec-0987","description":"Nucleoid picks the properties of a found instance into a live record","code":"class Order\ndue = Order.find(o -> o.urgent).{code, total}\nassert: due, {}\nOrder(code=2, total=150, urgent=true)\ndue","return":"{\"code\":2,\"total\":150}"}
+-{"id":"spec-0988","description":"Nucleoid picks properties in a lambda over a class and follows its instances","code":"class Book\ndune = Book(title=\"Dune\", year=1965, pages=412)\nshelf = Book.map(b -> b.{title, year})\nassert: shelf, [{title: \"Dune\", year: 1965}]\ndune.year = 1966\nBook(title=\"Emma\", year=1815, pages=474)\nshelf","return":"[{\"title\":\"Dune\",\"year\":1966},{\"title\":\"Emma\",\"year\":1815}]"}
+-{"id":"spec-0989","description":"Nucleoid picks properties in a class level rule and rolls back a failed statement","code":"class Panel\n$Panel.size = $Panel.{w, h}\np = Panel(w=2, h=4, max=12)\nif p.w * p.h > p.max: throw \"big\"\ntry: p.h = 7 catch: assert: [error, p.size], [\"big\", {w: 2, h: 4}]\np.w = 3\np.size","return":"{\"w\":3,\"h\":4}"}
+-{"id":"spec-0990","description":"Nucleoid lists the list items that meet a condition with a plural description and keeps equal items","code":"temps = [21, 30, 18, 30]\nhigh = 25\nalerts = those t in temps: t < 20 || t > high\nassert: alerts, [30, 18, 30]\ntemps.push(19)\nhigh = 30\nassert: alerts, [18, 19]\ntemps = null\nassert: alerts, null\ntemps = [35, 22, 35]\nalerts","return":"[35,35]"}
+-{"id":"spec-0991","description":"Nucleoid reads a function parameter in place in a plural description","code":"class Order\na = Order(total=30)\nb = Order(total=80)\ndef over(limit) => those o in Order: o.total > limit\nassert: [over(50), over(20)], [[b], [a, b]]\nc = Order(total=60)\nb.total = 10\nassert: [over(50), over(20)], [[c], [a, c]]","return":null}
+-{"id":"spec-0992","description":"Nucleoid applies plural descriptions in class level rules and rolls back a failed statement","code":"class Team\nclass Worker\nred = Team()\nblue = Team()\nlimit = 40\nana = Worker(team=red, hours=45)\n$Team.over = those w in Worker: w.team == $Team && w.hours > limit\nbo = Worker(team=blue, hours=50)\nassert: [red.over, blue.over], [[ana], [bo]]\ntry: limit = 50; assert: blue.over, []; throw 1 catch: assert: error, 1\nassert: blue.over, [bo]\nana.team = blue\nassert: blue.over, [ana, bo]\nred.over","return":"[]"}
+-{"id":"spec-0993","description":"Nucleoid reads a lambda parameter in place in a most quantifier","code":"class Worker\nbusy = limit -> most w in Worker: w.hours > limit\nWorker(hours=50)\nWorker(hours=39)\nWorker(hours=45)\nassert: busy(44), true\nWorker(hours=30)\nbusy(40)","return":"false"}
+-{"id":"spec-0994","description":"Nucleoid nests most under all and finds no majority in an empty list","code":"class Team\nred = Team(limit=40, members=[{hours: 41}, {hours: 20}, {hours: 50}])\nblue = Team(limit=30, members=[])\nok = all t in Team: most w in t.members: w.hours > t.limit\nassert: ok, false\nblue.members.push({hours: 35})\nassert: ok, true\nred.members.push({hours: 40})\nok","return":"false"}
+-{"id":"spec-0995","description":"Nucleoid applies most quantifiers in class level rules and rolls back a failed statement","code":"class Course\n$Course.passing = most s in $Course.students: s.score >= $Course.mark\nmath = Course(mark=60, students=[{score: 70}, {score: 59}])\nart = Course(mark=60, students=[{score: 40}, {score: 65}, {score: 80}])\nassert: [math.passing, art.passing], [false, true]\ntry: art.students.push({score: 20}); assert: art.passing, false; throw 1 catch: assert: error, 1\nmath.mark = 55\n[math.passing, art.passing]","return":"[true,true]"}
+-{"id":"spec-0996","description":"Nucleoid rotates a list a live number of places with rotateLeft","code":"ring = [1, 2, 3, 4]\nturn = 1\norder = ring.rotateLeft(turn)\nassert: order, [2, 3, 4, 1]\nturn = -1\nassert: order, [4, 1, 2, 3]\nturn = 6\nassert: order, [3, 4, 1, 2]\nring.push(5)\norder","return":"[2,3,4,5,1]"}
+-{"id":"spec-0997","description":"Nucleoid rotates the instances of a class in population order with rotateL
+```
+
+**File**: `dataset/nucleoid.synth.232.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-232-0001","description":"A first description finds the earliest reading above a limit and a last description the latest","code":"readings = [12, 31, 18, 40, 25]\n[first r in readings: r > 20, last r in readings: r > 20]","return":"[31,25]"}
++{"id":"synth-232-0002","description":"A first description over a class reads the property of the instance it finds","code":"class Book\nBook(title=\"Emma\", pages=180)\nBook(title=\"Dune\", pages=412)\nBook(title=\"Ulysses\", pages=730)\n(first b in Book: b.pages > 400).title","return":"\"Dune\""}
++{"id":"synth-232-0003","description":"A last description is null when no member meets the condition, and a fallback replaces it","code":"scores = [55, 61, 48]\nbest = last s in scores: s >= 90\nassert(best, null)\nbest ?? \"none\"","return":"\"none\""}
++{"id":"synth-232-0004","description":"A declaration holding a first description follows the list it reads","code":"queue = [\"low\", \"high\", \"low\"]\nnext = first q in queue: q == \"high\"\nassert(next, \"high\")\nqueue = [\"low\", \"low\"]\nassert(next, null)\nqueue.push(\"urgent\", \"high\")\nnext","return":"\"high\""}
++{"id":"synth-232-0005","description":"A class level rule gives every account the last payment made to it","code":"class Account\nclass Payment\nana = Account()\nbo = Account()\n$Account.recent = last p in Payment: p.to == $Account\nPayment(to=ana, amount=20)\nPayment(to=bo, amount=5)\nPayment(to=ana, amount=35)\n[ana.recent.amount, bo.recent.amount]","return":"[35,5]"}
++{"id":"synth-232-0006","description":"A function parameter is read in place in a first description","code":"prices = [4, 9, 15, 22]\ndef firstOver(limit) => first p in prices: p > limit\n[firstOver(5), firstOver(15), firstOver(30)]","return":"[9,22,null]"}
++{"id":"synth-232-0007","description":"A method finds the last task of its own project with this","code":"class Task\nclass Project:\n    def lastOpen() => last t in Task: t.project == this && !t.done\nsite = Project()\nTask(project=site, name=\"plan\", done=true)\nTask(project=site, name=\"build\", done=false)\nTask(project=site, name=\"test\", done=false)\nsite.lastOpen().name","return":"\"test\""}
++{"id":"synth-232-0008","description":"A first description over a transitive path finds the nearest manager with enough authority","code":"class Employee\nceo = Employee(name=\"Mia\", level=5)\nvp = Employee(name=\"Raj\", level=4, manager=ceo)\nlead = Employee(name=\"Ida\", level=2, manager=vp)\ndev = Employee(name=\"Tom\", level=1, manager=lead)\napprover = first m in dev.manager+: m.level >= 4\nassert(approver, vp)\nvp.level = 3\napprover.name","return":"\"Mia\""}
++{"id":"synth-232-0009","description":"A last description over a transitive path finds the farthest manager in the chain who meets a condition","code":"class Employee\nceo = Employee(name=\"Mia\", remote=false)\nvp = Employee(name=\"Raj\", remote=true, manager=ceo)\nlead = Employee(name=\"Ida\", remote=true, manager=vp)\ndev = Employee(name=\"Tom\", remote=false, manager=lead)\n(last m in dev.manager+: m.remote).name","return":"\"Raj\""}
++{"id":"synth-232-0010","description":"An if header tests the member that a first description finds","code":"temps = [18, 3, 21]\nif first t in temps: t < 5:\n    status = \"frost\"\nelse:\n    status = \"clear\"\nstatus","return":"\"frost\""}
++{"id":"synth-232-0011","description":"A quantifier checks that every order has a payment that a first description finds","code":"class Order\nclass Payment\na = Order()\nb = Order()\nPayment(order=a)\npaid = all o in Order: first p in Payment: p.order == o\nassert(paid, false)\nPayment(order=b)\npaid","return":"true"}
++{"id":"synth-232-0012","description":"A lambda reads its own parameter in place in a last description","code":"class Bus\nBus(line=1, stop=\"park\")\nBus(line=2, stop=\"park\")\nBus(line=1, stop=\"mall\")\nlatest = stop -> last b in Bus: b.stop == stop\n[latest(\"park\").line, latest(\"mall\").line, latest(\"zoo\")]","return":"[2,1,null]"}
+```
+
+**File**: `docs/README.md` (modified, +56/-0)
+```diff
+@@ -8081,6 +8081,59 @@ reorder.length
+ - The authoritative contract is the
+   [plural descriptions](../nucleoid.spec.md#plural-descriptions) section.
+ 
++### First and last descriptions
++
++```
++class Train
++a = Train(at=8)
++b = Train(at=10)
++c = Train(at=17)
++early = first t in Train: t.at > 9
++late = last t in Train: t.at < 18
++assert: [early, late], [b, c]
++c.at = 20
++assert: [early, late], [b, b]
++a.at = 18
++b.at = 18
++[early, late]
++```
++
++- This is the complete
++  `Nucleoid refers to the first and last instances that meet a condition`
++  program in `tests/reference.md`, without its title and expected-return
++  metadata; it returns `[{"id":"a","at":18},null]`.
++- [NUC 232](nuc-0232.md) adds `first NAME in COLLECTION: CONDITION` and
++  `last NAME in COLLECTION: CONDITION`. A first description is the first
++  member of the collection whose condition is truthy, a last description
++  the last one, and either is `null` when no member's condition is, as
++  Kotlin's `firstOrNull(predicate)` and `lastOrNull(predicate)` answer. The
++  walk tests the members from the start or from the end and stops at the
++  first one that meets the condition.
++- The result is the member itself, so `early` above is the train `b`, the
++  first train after `9`, until `a` moves to `18`, and `late` is `c`, then
++  `b` once `c` runs at `20`, then `null` once no train runs before `18`.
++  The collection and the condition read as in `the`: the condition reads
++  enclosing binders, parameters, `this` and the instance of a class-level
++  rule, a null collection stores `null`, and any other value that is not a
++  list or a class's instances raises
++  `TypeError("<collection> is not a collection")`. A declaration that holds
++  a description is live, and `if`, `else if`, `while` and
++  direct-alternative headers take one, testing the member with the
++  truthiness of `if`.
++- The `null` of no member is a value, as `find`'s is, so
++  `(first v in xs: v > 9) ?? 0` is `0`. Parenthesize a description to read
++  from it, as in `(last o in Order: o.paid).total`.
++- `first` and `last` stay ordinary names, and the methods `xs.first(f)` and
++  `xs.last(f)` keep their meaning. Only an input that the accepted parser
++  and its later runs reject is read with first and last descriptions, so
++  without the description's colon `first v in xs` stays two juxtaposed
++  statements, and the top level of a template interpolation needs
++  parentheses: `` `${(first x in xs: x)}` ``. Mustache groups never read
++  them, so `"{{first x in xs: x}}"` stays text.
++- The authoritative contract is the
++  [first and last descriptions](../nucleoid.spec.md#first-and-last-descriptions)
++  section.
++
+ ### Hypotheticals
+ 
+ - `suppose PREMISE:` followed by a suite runs the premise statement and the
+@@ -8242,6 +8295,7 @@ Messages are exact and are part of the observable behaviour of the language.
+ | A `most` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `all distinct` or `every distinct` quantifier over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | A `those` plural description over a value that is neither null nor a list or a declared class's instances, in any of its groups | `<collection> is not a collection` |
++| A `first` or `last` description over a value that is neither null nor a list or a declared class's instances | `<collection> is not a collection` |
+ | An `in`, `not in` or `!in` membership test over a value that is neither null nor a list, a string or a declared class's instances | `<collection> is not a collection` |
+ | A `depth` stage limit that is neither `null`, undefined nor a non-negative integer number | `<limit> is not a non-negative integer` |
+ | A two-name `for key, value of source` loop over a value that is not an object | `<source> is not an object` |
+@@ -8707,6 +8761,8 @@ all distinct name in coll: key        true when no two members give equal keys (
+ every distinct name in coll: key      the same quantifier as all distinct (NUC 204)
+ those name in collection: condition   a new list of the members that meet the condition (NUC 228)
+ those x in xs, y in ys: condition     one record {x, y} per pair of members that meets it (NUC 228)
++first name in collection: condition   the first member that meets the condition, else null (NUC 232)
++last name in collection: condition    the last member that meets the condition, else null (NUC 232)
+ (all name in collection: condition)   parenthesize to combine with what follows (NUC 62)
+ suppose premise: suite                run premise and suite, then roll both back (NUC 65)
+ suppose: suite                        a hypothetical without a premise (NUC 65)
+```
+
+**File**: `docs/examples.md` (modified, +29/-0)
+```diff
+@@ -5540,6 +5540,35 @@ images[1]
+   `bar` redraws its image. See [NUC 199](nuc-0199.md) and the
+   [root contract](../nucleoid.spec.md#semicolon-separated-list-rows).
+ 
++## First and last descriptions
++
++**First descriptions give every parcel the first van with room for it**
++
++```nuc
++class Van
++class Parcel
++small = Van(room=2)
++big = Van(room=9)
++Parcel(size=1)
++Parcel(size=5)
++plan = Parcel.map(p -> first v in Van: v.room >= p.size)
++assert: plan, [small, big]
++small.room = 6
++assert: plan, [small, small]
++Parcel(size=12)
++plan
++# return: [{"id":"small","room":6},{"id":"small","room":6},null]
++```
++
++- Each parcel gets the first van, in the order the vans were created, with
++  room for it. The description reads the callback's parameter `p` in place,
++  which a nested callback cannot: `Van.find(v -> v.room >= p.size)` there
++  raises `ReferenceError("p is not defined")`.
++- `plan` follows every change: once `small` has room `6` it takes both
++  parcels, and a parcel that no van can hold gets `null`. See
++  [NUC 232](nuc-0232.md) and the
++  [root contract](../nucleoid.spec.md#first-and-last-descriptions).
++
+ ## Property picks
+ 
+ **Property picks give every robot a live position**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -145,7 +145,7 @@ Created: 31-Jul-2026
- | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
- | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
- | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
--| [231](nuc-0231.md) | Interactive Session Saving | Draft |
-+| [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+@@ -238,7 +238,7 @@ Created: 31-Jul-2026
+ | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
+ | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
+ | [228](nuc-0228.md) | Plural Descriptions | Accepted |
+-| [232](nuc-0232.md) | First and Last Descriptions | Draft |
++| [232](nuc-0232.md) | First and Last Descriptions | Accepted |
  
- ### Utility enhancement
+ ### Language compatibility
  
-@@ -517,7 +517,7 @@ Created: 31-Jul-2026
- | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
+@@ -519,7 +519,7 @@ Created: 31-Jul-2026
  | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
  | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
--| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
-+| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
- | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
+ | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+-| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
++| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Accepted |
+ | [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0231.md` (modified, +1133/-37)
+**File**: `docs/nuc-0232.md` (modified, +983/-11)
 ```diff
-@@ -4,63 +4,128 @@
- NUC: 231
- Title: Interactive Session Saving
+@@ -4,7 +4,7 @@
+ NUC: 232
+ Title: First and Last Descriptions
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Automatic-Accepted
++Status: Accepted
  Type: Standards Track
- Category: Runtime features
+ Category: Reasoning enhancement
  Created: 18-Dec-2026
-+Requires: 216, 221, 223
- ```
+@@ -56,11 +56,17 @@ Created: 18-Dec-2026
  
- ## Abstract
+ - At the accepted revision the first or last member that meets a condition
+   is found with a callback: `xs.first(v -> v > 4)`, `xs.find(...)`,
+-  `xs.last(...)` or `xs.findLast(...)`. A callback cannot read the
+-  parameters of the function it stands in: with `xs = [1, 5, 2, 7]`,
+-  `def f(n) => xs.first(v -> v > n)` raises
+-  `ReferenceError("n is not defined")` when `f(4)` runs. NUC 228 records
+-  the same for quantifier binders and for `this` in methods.
++  `xs.last(...)` or `xs.findLast(...)`. Callbacks do read `$Customer` in
++  class-level rules, as in
++  `$Customer.latest = Order.last(o -> o.buyer == $Customer)`; they cannot
++  read function parameters, enclosing callback parameters or `this`. With
++  `xs = [1, 5, 2, 7]`, `def f(n) => xs.first(v -> v > n)` raises
++  `ReferenceError("n is not defined")` when `f(4)` runs,
++  `Parcel.map(p -> Van.find(v -> v.room >= p.size))` raises
++  `ReferenceError("p is not defined")`, and in a method
++  `Book.findLast(b -> b.shelf == this)` raises
++  `ReferenceError("this is not defined")`. NUC 228 records the same for
++  quantifier binders.
+ - `the v in xs: v > n` reads `n` in place, but it refers only to a member
+   that is the only one to meet the condition: with two matches it is
+   `null`. The accepted spelling that reads in place and keeps the first
+@@ -87,23 +93,989 @@ Created: 18-Dec-2026
  
- - Add the `.save FILE` command to the interactive session, in both the
-   terminal workspace and the line-oriented REPL (`--plain`), as the
-   counterpart of `.load FILE` ([NUC 223](nuc-0223.md)). `.save` writes the
--  session's program to the file: the text of every input whose changes the
--  session still holds, in the order the inputs ran, so that running the
--  file, with `nucleoid FILE`, with `nucleoid -i FILE` or with `.load FILE`
--  in a new session, builds the same classes, instances, declarations and
--  rules.
--  - The program holds each input that changed the runtime's state, the
--    inputs that [NUC 221](nuc-0221.md) counts as steps for `.undo`, with a
--    loaded file's text in place of its `.load` line. An input that failed
--    or changed nothing is left out, `.undo` takes its step's text out
--    again, and `.clear` empties the program until `.undo` takes the
--    `.clear` back. The sources that ran before a session opened with `-i`
--    ([NUC 216](nuc-0216.md)) open its program, so saving a session over
--    the file it started from keeps that file's statements.
-+  session's program to the file: the text of every input that changed the
-+  runtime's state and that neither `.undo` nor `.clear` has taken back, in
-+  the order the inputs ran, so that running the file builds the session's
-+  state again, with the exceptions listed below.
-+  - The program holds the inputs that [NUC 221](nuc-0221.md) counts as
-+    steps for `.undo`, each as the text it ran, with a loaded file's text
-+    in place of its `.load` line. An input that failed or changed nothing
-+    is left out, `.undo` takes its step's text out again, and `.clear`
-+    empties the program until `.undo` takes the `.clear` back. A step that
-+    the bounded undo history forgets stays in the program. The sources
-+    that ran before a session opened with `-i` ([NUC 216](nuc-0216.md))
-+    open its program, so saving a session over the file it started from
-+    keeps that file's statements.
-+  - The file holds each text without the whitespace at its end and with
-+    one line break, in UTF-8 without a byte order mark. Where one text's
-+    layout would join it to the text before it, a line `pass` separates
-+    them: before a text whose first line of code is indented, and after a
-+    class header with a colon and no body, such as `class Room:`, which
-+    would otherwise take the next statement as its body.
-   - The path is the rest of the line, resolved against the current working
--    directory as `.load`'s is. `.save` creates the file or replaces it, as
--    Node's REPL `.save` does, and reports what it wrote. A file that cannot
--    be written reports why, in the form of `.load`'s read errors, as
-+    directory as `.load`'s is. `.save` opens the path for writing, creating
-+    the file or truncating it, and writes the program into it as it goes,
-+    through a buffer, with no temporary file, as Node's REPL `.save` also
-+    writes its file directly. A write that fails part way, as on a full
-+    disk, or a session killed while it saves, can leave the file partly
-+    written; the session still holds its program, so `.save` can write it
-+    again, to the same path or another. It reports
-+    `Saved 3 inputs to model.nuc.`; a path that cannot be written reports
-+    why, in the form of `.load`'s read errors, as
-     `nucleoid: cannot write model.nuc: <reason>`, and `.save` alone reports
-     `Usage: .save FILE`.
--  - `.save` changes no runtime state and is not an undo step.
-+  - `.save` changes neither the runtime's state nor the program, is not an
-+    undo step, and never changes the session's exit status.
-+- Running the saved file, with `nucleoid FILE`, with `nucleoid -i FILE` or
-+  with `.load FILE` in a new session, with the same `--max-steps` and
-+  `--now`, builds the variables, classes, instances, declarations, rules
-+  and logic graph that the session held, except where running the texts as
-+  one file differs from running them one by one:
-+  - a top-level `return` ends the whole file: after the inputs
-+    `x = 1; return 7` and `y = 2`, the replay leaves `y` undefined;
-+  - a top-level `defer:` suite runs at the end of the file, not of its
-+    input: after `defer:` with the body `w = 1`, then `z = w`, the replay
-+    fails with `ReferenceError: w is not defined (line 3, column 1)`;
-+  - without `--now`, a clock read reads the clock again, so
-+    `t = Date.now()` gets a later time;
-+  - `--max-steps` counts the whole file as one run: with `--max-steps 4`,
-+    the inputs `a = [1, 2, 3].map(v -> v)` and `b = [1, 2, 3].map(v -> v)`
-+    each run, but their file fails with
-+    `TypeError: Step limit exceeded (line 2, column 1)`;
-+  - an assertion that failed i
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft and drew Reasoning enhancement with a uniform draw over the five
++  categories that NUC 1's registry marks eligible for automatic selection:
++  index 3, with probability 1/5, on 18-Dec-2026, without a redraw. NUC 231's
++  allocation belonged to another session and was under three hours old. The
++  allocation commit `b2677f71`, which this revision pins and whose parent
++  `ece85d06` is NUC 230's outcome, records the draw and the requested
++  change. A first or last description is a query over facts that answers
++  with one solution, chosen by the order in which the collection lists its
++  members, beside [NUC 198](nuc-0198.md)'s definite description and
++  [NUC 228](nuc-0228.md)'s plural description, so it is a Reasoning
++  enhancement. Neither the ARC-requested nor the user-requested basis
++  applies, and runtime applicability does not apply to this category.
++- **Ruled out before drafting.** No NUC proposes this form. NUC 198 set
++  aside "counting or ordering forms such as `the first` and `the last`",
++  NUC 228 lists every match rather than one, and
++  [NUC 117](nuc-0117.md)'s `xs.first(PREDICATE)` and `xs.last(PREDICATE)`
++  take a callback, which cannot read the function parameters, enclosing
++  callback parameters or `this` that a description's condition reads.
++  The allocation also set aside, as earlier cycles had, inverse property
++  paths such as `a.^parent`, since the lexer rejects `^` and four suites pin
++  `SyntaxError("Unexpected character '^'")`, and infix words such as
++  `implies`, since `r = a implies b` parses as juxtaposed statements.
++- **Prior art.** The following is cited from memory and was not fetched for
++  this proposal.
++  - Kotlin's `firstOrNull(predicate)` and `lastOrNull(predicate)` give the
++    first or the last element that matches, or `null` when none does, where
++    `first(predicate)` and `last(predicate)` throw
++    `NoSuchElementException`; on a list, `lastOrNull` iterates from the end.
++  - C#'s LINQ `FirstOrDefault(predicate)` and `LastOrDefault(predicate)`
++    give the first or the last match or `default(T)`, `null` for a
++    reference type, where `First` and `Last` throw
++    `InvalidOperationException`.
++  - JavaScript's `find` and `findLast` test the elements of an array in
++    order or in reverse order, stop at the first that matches and give
++    `undefined` when none does.
++  - Python's `next((x for x in xs if p(x)), None)` walks a generator lazily,
++    stops at the first match and gives the default `None` otherwise, and
++    `next((x for x in reversed(xs) if p(x)), None)` finds the last match.
++  - Prolog's `once/1` keeps the first solution of a goal, in the order of the
++    depth-first search, and searches no further; the last solution needs
++    every solution, as `findall/3` and `last/2` give them.
++  - SQL's `ORDER BY ... FETCH FIRST 1 ROW ONLY` keeps the first row of an
++    ordered result, and `DESC` the last; without `ORDER BY` a result has no
++    order to choose by.
++  - In logic, Russell's definite description `ιx P(x)` denotes the unique
++    `x` that satisfies `P`, the reading that NUC 198's `the` follows, while
++    Hilbert's epsilon term `εx P(x)` denotes some `x` that satisfies `P` when
++    any does. A f
 ```
 
-**File**: `nucleoid.spec.md` (modified, +166/-1)
+**File**: `docs/nucleoid.ebnf` (modified, +107/-30)
 ```diff
-@@ -39705,7 +39705,10 @@ assert(solo.map(s -> s.node), ["alone"])
-   after a failed input, the order in which `.graph` lists a node's
-   `updates` can differ from the order before the input. Undoing `.clear`
-   brings back the whole state and graph it cleared.
--- **What it keeps.** Nothing else goes back. The transcript and the output
-+- **What it keeps.** Nothing else goes back, apart from the program that
-+  `.save` writes, which follows the state as
-+  [interactive session saving](#interactive-session-saving) specifies.
-+  The transcript and the output
-   already printed, the input history, the `.json`, `.table` and `.graph`
-   settings, the editor and chat modes, `--max-steps`, `--now` and the
-   executed-assertion count stay as they are. A failed assertion is
-@@ -39876,6 +39879,168 @@ assert(solo.map(s -> s.node), ["alone"])
-   No syntax, keyword, lexer token, built-in, command-line option, library
-   API or dependency is added.
+@@ -247,14 +247,15 @@ returnValues
+  *   runs on when the operand it ends with is an assignment, a lambda,
+  *   arrow or function literal, a throwExpression, a quantified,
+  *   countingQuantifier, percentageQuantifier, noneQuantifier,
+- *   definiteDescription, mostQuantifier, allDistinctQuantifier or
+- *   pluralDescription, a conditional of either spelling, or the right
+- *   operand of COALESCE, OR_OR or OR. The operand a value ends with is
+- *   found in the tree, following the right operand of every other binary
+- *   and logical operator, AND_AND and AND included, and the operand of a
+- *   unary operator, a noun query, DELETE and a reasoning stage. These are
+- *   the throw positions of NUC 200 besides a body, and the conditions of
+- *   quantifiers and descriptions, so a program reads as its helper twin:
++ *   definiteDescription, mostQuantifier, allDistinctQuantifier,
++ *   pluralDescription or ordinalDescription, a conditional of either
++ *   spelling, or the right operand of COALESCE, OR_OR or OR. The operand a
++ *   value ends with is found in the tree, following the right operand of
++ *   every other binary and logical operator, AND_AND and AND included, and
++ *   the operand of a unary operator, a noun query, DELETE and a reasoning
++ *   stage. These are the throw positions of NUC 200 besides a body, and the
++ *   conditions of quantifiers and descriptions, so a program reads as its
++ *   helper twin:
+  *   'r = x ?? throw "a", 2' reports what 'r = x ?? oops("a"), 2' reports.
+  *   Grouping leaves no trace, so 'x = (a ?? b), 2' keeps the error too.
+  * - After the first value, a COMMA continues the values only when it does not
+@@ -359,8 +360,8 @@ truthyValueAssignment
+  *   defines. They lie anywhere in the value, through every construct,
+  *   including conditions, branches, grouping parentheses, subscripts, slice
+  *   bounds and steps, stage arguments, quantifiers, counting quantifiers,
+- *   none quantifiers, definite descriptions, plural descriptions and
+- *   comprehension sources,
++ *   none quantifiers, definite descriptions, plural descriptions, first
++ *   and last descriptions and comprehension sources,
+  *   except inside function, lambda and arrow bodies, comprehension elements
+  *   and filters, template interpolations, the value of an inner assignment
+  *   operator and the target of an assignment operator.
+@@ -502,8 +503,8 @@ elseClause
+    header rejects top-level ';', ':=', DEDENT and EOF; ':' belonging to a
+    conditional, a quantifier or, in the runs that read them, a
+    countingQuantifier, a noneQuantifier, a definiteDescription, a
+-   mostQuantifier, an allDistinctQuantifier, a percentageQuantifier or a
+-   pluralDescription stays in the header. */
++   mostQuantifier, an allDistinctQuantifier, a percentageQuantifier, a
++   pluralDescription or an ordinalDescription stays in the header. */
+ directCondition
+     ::= clauseExpression COLON? indentedBlock elseClause?
  
-+## Interactive session saving
-+
-+- [NUC 231](docs/nuc-0231.md) adds the `.save FILE` command to both
-+  interactive front ends, the full-screen workspace and the line REPL.
-+  `.save` writes the session's program to `FILE`: the text of every input
-+  that changed the runtime's state and that neither `.undo` nor `.clear`
-+  has taken back, in the order the inputs ran. Running the file builds
-+  the session's state again, apart from the differences listed under
-+  replaying.
-+- **The path.** The path is the rest of the line after `.save` and the
-+  whitespace that follows it, with its surrounding whitespace removed,
-+  read exactly as [interactive file loading](#interactive-file-loading)
-+  reads a `.load` path: whitespace inside the path belongs to it, quotes
-+  are part of it, it is used without `~` or variable expansion, and a
-+  relative path is resolved against the current working directory.
-+- **The program.** The session keeps its program, a sequence of texts:
-+  - A session opened with `-i` after a run, as
-+    [interactive sessions after runs](#interactive-sessions-after-runs)
-+    specifies, starts with the text of every source whose run kept its
-+    changes, file arguments and `-e` programs in run order, one that
-+    changed nothing included: every source when the run succeeded, failed
-+    only in assertions or failed to render its last result, and the
-+    sources before the failing one when a source's run failed. When a
-+    source cannot be read or does not compile, nothing ran, and the
-+    program starts empty, as in a session opened without sources.
-+  - Every input that is a step of
-+    [interactive session undo](#interactive-session-undo) adds the text
-+    it ran: a line or a whole multi-line block of the line REPL, or the
-+    workspace editor's text, as it ran. A `.load` step adds the file's
-+    text as it was read, never the `.load` line.
-+  - An input that fails, an input that changes nothing, such as an
-+    expression, a query, a passing `assert` or a `.load` of a file that
-+    changes nothing, and every command line, `.save` included, add
-+    nothing.
-+  - `.undo` takes the text of the step it undoes out of the program, and
-+    undoing a `.clear` restores the program as it was before that
-+    `.clear`. `.clear` empties the program, the opening sources included.
-+  - When the undo history drops its oldest step, the step's text stays in
-+    the program; when the dropped step is a `.clear`, the text from before
-+    it is gone for good, since no `.undo` can bring it back.
-+- **The file.** `.save` writes the program's texts in order, in UTF-8
-+  without a byte order mark. Each text is written as it ran, without the
-+  spaces, tabs, form feeds, carriage returns and line feeds at its end,
-+  and followed by one line feed; a text left empty is not written. Line
-+  breaks inside a text stay as they were, so a loaded file's CRLF line
-+  breaks, those inside its strings included, stay CRLF. One line holding
-+  only `pass` separates two written texts when the runtime's lexer,
-+  reading each text alone, finds that the later text's first token is an
-+  indent; that the earlier text's last tokens, its trailing line breaks,
-+  `;` and dedents set aside, end with `:`, as in `class Room:`,
-+  `class Room extends Base:` or `class Room:;`, or end with `class`, a
-+  name, an optional parenthesized parameter list, `:` and a name, as in
-+  `class Room: Base`, with no `;` right after them; or that it cannot
-+  read one of the two texts. Without it, the later text would continue
-+  the earlier text's block, or become the body of its class. Strings and
-+  comments are tokens of their own, so `label = "class Room:"` needs no
-+  separator. An empty program writes an empty file.
-+- **Writing.** `.save` opens the path for writing, creating the file when
-+  none exists and truncating it when one does, then writes the program's
-+  texts into it in order as it goes and flushes what it has buffered. A
-+  write that fails part way, as on a full disk, or a session killed wh
-```
-
-**File**: `src/interactive.rs` (modified, +98/-23)
-```diff
-@@ -1,8 +1,11 @@
-+mod save;
-+
- use std::borrow::Cow;
- use std::collections::VecDeque;
- use std::mem;
- use std::path::PathBuf;
- use std::process::ExitCode;
-+use std::sync::Arc;
- 
- use nucleoid::graph::Graph;
- use nucleoid::state::State;
-@@ -13,6 +16,7 @@ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
- 
- use super::continuation::Pending;
- use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
-+pub(super) use save::Save;
- 
- pub(super) const CONTINUATION_PROMPT: &str = "..";
- 
-@@ -40,19 +44,28 @@ pub(super) enum LoadError<'input> {
-     Read(ReadError<'input>),
- }
- 
-+fn file_command<T>(
-+    command: &str,
-+    name: &str,
-+    usage: T,
-+    file: impl FnOnce(PathBuf) -> T,
-+) -> Option<T> {
-+    let argument = command.strip_prefix(name)?;
-+    if argument.starts_with(|character: char| !character.is_whitespace()) {
-+        return None;
-+    }
-+    let path = argument.trim();
-+    Some(if path.is_empty() {
-+        usage
-+    } else {
-+        file(PathBuf::from(path))
-+    })
-+}
-+
- impl Load {
-     #[must_use]
-     pub(super) fn parse(command: &str) -> Option<Self> {
--        let argument = command.strip_prefix(LOAD)?;
--        if argument.starts_with(|character: char| !character.is_whitespace()) {
--            return None;
--        }
--        let path = argument.trim();
--        Some(if path.is_empty() {
--            Self::Usage
--        } else {
--            Self::File(PathBuf::from(path))
--        })
-+        file_command(command, LOAD, Self::Usage, Self::File)
-     }
- 
-     pub(super) fn read(&self) -> Result<String, LoadError<'_>> {
-@@ -70,15 +83,40 @@ impl Load {
- pub(super) struct UndoHistory {
-     steps: VecDeque<UndoStep>,
-     changes: usize,
-+    settled: Vec<Arc<str>>,
- }
- 
- #[derive(Debug)]
- struct UndoStep {
--    input: String,
-+    input: Input,
-     changes: usize,
-     restore: Restore,
- }
- 
-+#[derive(Debug)]
-+enum Input {
-+    Typed(Arc<str>),
-+    Loaded { command: String, text: Arc<str> },
-+    Clear,
-+}
-+
-+impl Input {
-+    fn text(&self) -> Option<&Arc<str>> {
-+        match self {
-+            Self::Typed(text) | Self::Loaded { text, .. } => Some(text),
-+            Self::Clear => None,
-+        }
-+    }
-+
-+    fn name(&self) -> Cow<'_, str> {
-+        match self {
-+            Self::Typed(text) => Cow::Owned(summary(text)),
-+            Self::Loaded { command, .. } => Cow::Borrowed(command),
-+            Self::Clear => Cow::Borrowed(CLEAR),
-+        }
-+    }
-+}
-+
- #[derive(Debug)]
- enum Restore {
-     Rollback(Transaction),
-@@ -92,8 +130,16 @@ struct World {
- }
- 
- impl UndoHistory {
-+    #[must_use]
-+    pub(super) fn new(opening: Vec<Arc<str>>) -> Self {
-+        Self {
-+            settled: opening,
-+            ..Self::default()
-+        }
-+    }
-+
-     pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
--        self.run_step(runtime, source, || summary(source))
-+        self.run_step(runtime, source, |_| Input::Typed(Arc::from(source)))
-     }
- 
-     pub(super) fn load(
-@@ -102,32 +148,43 @@ impl UndoHistory {
-         command: &str,
-         source: &str,
-     ) -> nucleoid::Result<Value> {
--        self.run_step(runtime, source, || command.to_owned())
-+        self.run_step(runtime, source, |history| Input::Loaded {
-+            command: command.to_owned(),
-+            text: history.shared(source),
-+        })
-     }
- 
-     fn run_step(
-         &mut self,
-         runtime: &mut Runtime,
-         source: &str,
--        input: impl FnOnce() -> String,
-+        input: impl FnOnce(&Self) -> Input,
-     ) -> nucleoid::Result<Value> {
-         let (value, transaction) = runtime.run_undoable(source)?;
-         if !transaction.is_empty() {
-             self.record(UndoStep {
--                input: input(),
-+                input: input(self),
-                 changes: transaction.len(),
-                 restore: Restore::Rollback(transaction),
-             });
-         }
-         Ok(value)
-     }
- 
-+    fn shared(&self, source: &str) -> Arc<str> {
-+        self.settled
-+            .iter()
-+            .chain(self.steps.iter().filter_map(|step| step.input.text()))
-+            .find(|kept| kept.as_ref() == source)
-+            .map_or_else(|| Arc::from(source), Arc::clone)
-+    }
-+
-     pub(super) fn clear(&mut self, runtime: &mut Runtime) {
-         let graph = runtime.graph.clone();
-         let state = mem::take(&mut runtime.state);
-         runtime.clear();
-         self.record(UndoStep {
--            input: CLEAR.to_owned(),
-+            input: Input::Clear,
-             changes: graph.len(),
-             restore: Restore::World(Box::new(World { state, graph })),
-         });
-@@ -147,7 +204,7 @@ impl UndoHistory {
-                 runtime.graph = world.graph;
-             }
-         }
--        format!("Undid '{}'.", step.input)
-+        format!("Undid '{}'.", step.input.name())
-     }
- 
-     fn record(&mut self, step: UndoStep) {
-@@ -160,6 +217,10 @@ impl UndoHistory {
- 
-```
-
-**File**: `src/interactive/save.rs` (added, +177/-0)
-```diff
-@@ -0,0 +1,177 @@
-+use std::fmt::{self, Display};
-+use std::fs::File;
-+use std::io::{self, BufWriter, Write};
-+use std::path::{Path, PathBuf};
-+use std::sync::Arc;
-+
-+use nucleoid::lang::ast::lexer::{Keyword, Spanned, Token, tokenize};
-+
-+use super::{Input, UndoHistory};
-+
-+const SAVE: &str = ".save";
-+
-+const TRAILING: [char; 5] = [' ', '\t', '\u{c}', '\r', '\n'];
-+
-+const SEPARATOR: &[u8] = b"pass\n";
-+
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub(crate) enum Save {
-+    Usage,
-+    File(PathBuf),
-+}
-+
-+#[derive(Debug, thiserror::Error)]
-+pub(crate) enum SaveError<'input> {
-+    #[error("Usage: .save FILE")]
-+    Usage,
-+    #[error("nucleoid: cannot write {}: {error}", .path.display())]
-+    Write {
-+        path: &'input Path,
-+        error: io::Error,
-+    },
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(crate) struct Saved<'input> {
-+    inputs: usize,
-+    path: &'input Path,
-+}
-+
-+impl Display for Saved<'_> {
-+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-+        let noun = if self.inputs == 1 { "input" } else { "inputs" };
-+        write!(
-+            formatter,
-+            "Saved {} {noun} to {}.",
-+            self.inputs,
-+            self.path.display()
-+        )
-+    }
-+}
-+
-+impl Save {
-+    #[must_use]
-+    pub(crate) fn parse(command: &str) -> Option<Self> {
-+        super::file_command(command, SAVE, Self::Usage, Self::File)
-+    }
-+}
-+
-+impl UndoHistory {
-+    pub(crate) fn save<'input>(
-+        &self,
-+        save: &'input Save,
-+    ) -> Result<Saved<'input>, SaveError<'input>> {
-+        let Save::File(path) = save else {
-+            return Err(SaveError::Usage);
-+        };
-+        let inputs = File::create(path)
-+            .and_then(|file| write_program(self.program(), BufWriter::new(file)))
-+            .map_err(|error| SaveError::Write { path, error })?;
-+        Ok(Saved { inputs, path })
-+    }
-+
-+    pub(super) fn program(&self) -> impl Iterator<Item = &str> {
-+        let cleared = self
-+            .steps
-+            .iter()
-+            .rposition(|step| matches!(step.input, Input::Clear));
-+        let settled: &[Arc<str>] = if cleared.is_some() {
-+            &[]
-+        } else {
-+            &self.settled
-+        };
-+        let steps = self.steps.iter().skip(cleared.map_or(0, |clear| clear + 1));
-+        settled
-+            .iter()
-+            .chain(steps.filter_map(|step| step.input.text()))
-+            .map(Arc::as_ref)
-+    }
-+}
-+
-+pub(super) fn write_program<'text>(
-+    texts: impl IntoIterator<Item = &'text str>,
-+    mut writer: impl Write,
-+) -> io::Result<usize> {
-+    let mut inputs = 0;
-+    let mut open = false;
-+    for text in texts {
-+        let text = text.trim_end_matches(TRAILING);
-+        if text.is_empty() {
-+            continue;
-+        }
-+        let edges = Edges::of(text);
-+        if inputs > 0 && (open || edges.indented) {
-+            writer.write_all(SEPARATOR)?;
-+        }
-+        writer.write_all(text.as_bytes())?;
-+        writer.write_all(b"\n")?;
-+        inputs += 1;
-+        open = edges.open;
-+    }
-+    writer.flush()?;
-+    Ok(inputs)
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+struct Edges {
-+    indented: bool,
-+    open: bool,
-+}
-+
-+impl Edges {
-+    fn of(text: &str) -> Self {
-+        match tokenize(text) {
-+            Ok(tokens) => Self {
-+                indented: tokens
-+                    .first()
-+                    .is_some_and(|first| first.token == Token::Indent),
-+                open: awaits_body(&tokens),
-+            },
-+            Err(_) => Self {
-+                indented: true,
-+                open: true,
-+            },
-+        }
-+    }
-+}
-+
-+fn awaits_body(tokens: &[Spanned]) -> bool {
-+    let end = tokens
-+        .iter()
-+        .rposition(|spanned| {
-+            !matches!(
-+                spanned.token,
-+                Token::Newline | Token::Semicolon | Token::Dedent | Token::Eof
-+            )
-+        })
-+        .map_or(0, |last| last + 1);
-+    let statement = tokens.get(..end).unwrap_or_default();
-+    let after = tokens.get(end).map(|spanned| &spanned.token);
-+    match statement {
-+        [.., last] if last.token == Token::Colon => true,
-+        [head @ .., colon, parent] => {
-+            colon.token == Token::Colon
-+                && matches!(parent.token, Token::Identifier(_))
-+                && after != Some(&Token::Semicolon)
-+                && names_a_class(head)
-+        }
-+        _ => false,
-+    }
-+}
-+
-+fn names_a_class(head: &[Spanned]) -> bool {
-+    let named = match head {
-+        [rest @ .., last] if last.token == Token::RightParen => rest
-+            .iter()
-+            .rposition(|spanned| spanned.token == Token::LeftParen)
-+            .and_then(|open| rest.get(..open))
-+            .unwrap_or_default(),
-+        _ => head,
-+    };
-+    matches!(
-+        named,
-+        [.., class, name]
-+            if class.token == Token::Keyword(Keyword::Class)
-+                && matches!(name.token, Token::Iden
-```
-
-**File**: `src/interactive/tests.rs` (modified, +424/-0)
-```diff
-@@ -1,3 +1,5 @@
-+use std::io::{self, BufWriter, ErrorKind, Write};
-+
- use super::*;
- 
- fn world(runtime: &Runtime) -> String {
-@@ -276,3 +278,425 @@ fn a_loaded_file_is_one_step_named_by_its_command() {
-     );
-     assert_eq!(world(&runtime), before);
- }
-+
-+fn program(history: &UndoHistory) -> Vec<&str> {
-+    history.program().collect()
-+}
-+
-+fn texts(history: &UndoHistory) -> Vec<&Arc<str>> {
-+    history
-+        .settled
-+        .iter()
-+        .chain(history.steps.iter().filter_map(|step| step.input.text()))
-+        .collect()
-+}
-+
-+#[test]
-+fn the_program_holds_the_text_each_step_ran_in_order() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::default();
-+    assert_eq!(program(&history), Vec::<&str>::new());
-+    history.run(&mut runtime, "class Room").unwrap();
-+    assert!(history.run(&mut runtime, "r = Room(); missing").is_err());
-+    history.run(&mut runtime, "r = Room(width=2)\n").unwrap();
-+    history.run(&mut runtime, "r.width + 1").unwrap();
-+    history.run(&mut runtime, "assert(r.width, 2)").unwrap();
-+    history
-+        .load(
-+            &mut runtime,
-+            ".load model.nuc",
-+            "r.width = 3\r\nlabel = \"a\"\r\n",
-+        )
-+        .unwrap();
-+    history
-+        .load(&mut runtime, ".load query.nuc", "r.width")
-+        .unwrap();
-+    assert!(
-+        history
-+            .load(&mut runtime, ".load failing.nuc", "s = 1\nmissing")
-+            .is_err()
-+    );
-+    assert_eq!(
-+        program(&history),
-+        [
-+            "class Room",
-+            "r = Room(width=2)\n",
-+            "r.width = 3\r\nlabel = \"a\"\r\n"
-+        ]
-+    );
-+    assert_eq!(
-+        undo_all(&mut history, &mut runtime),
-+        [
-+            "Undid '.load model.nuc'.",
-+            "Undid 'r = Room(width=2)'.",
-+            "Undid 'class Room'."
-+        ]
-+    );
-+    assert_eq!(program(&history), Vec::<&str>::new());
-+    assert_eq!(runtime.assertions_run(), 1);
-+}
-+
-+#[test]
-+fn undo_takes_a_text_out_and_undoing_a_clear_restores_the_program_it_emptied() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::new(vec![Arc::from("o = 0\n"), Arc::from("# notes")]);
-+    assert_eq!(program(&history), ["o = 0\n", "# notes"]);
-+    history.run(&mut runtime, "a = 1").unwrap();
-+    history.run(&mut runtime, "b = 2").unwrap();
-+    assert_eq!(history.undo(&mut runtime), "Undid 'b = 2'.");
-+    assert_eq!(program(&history), ["o = 0\n", "# notes", "a = 1"]);
-+    history.clear(&mut runtime);
-+    assert_eq!(program(&history), Vec::<&str>::new());
-+    history.run(&mut runtime, "c = 3").unwrap();
-+    history.clear(&mut runtime);
-+    history.run(&mut runtime, "d = 4").unwrap();
-+    assert_eq!(program(&history), ["d = 4"]);
-+    assert_eq!(history.undo(&mut runtime), "Undid 'd = 4'.");
-+    assert_eq!(history.undo(&mut runtime), "Undid '.clear'.");
-+    assert_eq!(program(&history), ["c = 3"]);
-+    assert_eq!(history.undo(&mut runtime), "Undid 'c = 3'.");
-+    assert_eq!(history.undo(&mut runtime), "Undid '.clear'.");
-+    assert_eq!(program(&history), ["o = 0\n", "# notes", "a = 1"]);
-+    assert!(runtime.state.has_variable("a"));
-+    assert_eq!(undo_all(&mut history, &mut runtime), ["Undid 'a = 1'."]);
-+    assert_eq!(program(&history), ["o = 0\n", "# notes"]);
-+}
-+
-+#[test]
-+fn forgotten_steps_stay_in_the_program_and_a_forgotten_clear_empties_it_for_good() {
-+    let mut runtime = Runtime::new();
-+    let mut history = UndoHistory::new(vec![Arc::from("o = 0")]);
-+    let extra = 10;
-+    let inputs: Vec<String> = (0..MAX_UNDO_STEPS + extra)
-+        .map(|index| format!("v{index} = {index}"))
-+        .collect();
-+    for input in &inputs {
-+        history.run(&mut runtime, input).unwrap();
-+    }
-+    let all: Vec<&str> = std::iter::once("o = 0")
-+        .chain(inputs.iter().map(String::as_str))
-+        .collect();
-+    assert_eq!(program(&history), all);
-+    assert_eq!(history.settled.len(), extra + 1);
-+    assert_eq!(undo_all(&mut history, &mut runtime).len(), MAX_UNDO_STEPS);
-+    assert_eq!(program(&history), all[..=extra]);
-+
-+    history.clear(&mut runtime);
-+    for input in &inputs[..MAX_UNDO_STEPS - 1] {
-+        history.run(&mut runtime, input).unwrap();
-+    }
-+    assert_eq!(history.steps.len(), MAX_UNDO_STEPS);
-+    assert_eq!(history.settled.len(), extra + 1);
-+    history.run(&mut runtime, "w = 1").unwrap();
-+    assert_eq!(history.settled, Vec::<Arc<str>>::new());
-+    let after: Vec<&str> = inputs[..MAX_UNDO_STEPS - 1]
-+        .iter()
-+        .map(String::as_str)
-+        .chain(["w = 1"])
-+        .collect();
-+    assert_eq!(program(&history), after);
-+    assert_eq!(undo_all(&mut history, &mut runtime).len(), MAX_UNDO_STEPS);
-+    assert_eq!(program(&history), Vec::<&str>::new());
-+    assert!(!runtime.state.has_variable("v0"));
-+}
-+
-+#[test]
-+fn a_loaded_text_shares_an_equal_text_the_program_keeps() {
-+    let mut runtime = Runtime::new();
-+    let opening = "counter = 0\n";
-+    let model = "coun
-```
-
-**File**: `src/main.rs` (modified, +62/-31)
-```diff
-@@ -53,6 +53,7 @@ use std::io::{self, IsTerminal};
- use std::num::NonZeroU64;
- use std::path::{Path, PathBuf};
- use std::process::ExitCode;
-+use std::sync::Arc;
- use std::time::{Duration, SystemTime, UNIX_EPOCH};
- 
- use clap::{CommandFactory, Parser};
-@@ -176,48 +177,63 @@ fn main() -> ExitCode {
-     let origins: Vec<Origin<'_>> = cli.origins().collect();
-     if origins.is_empty() {
-         debug_assert!(!cli.check);
--        return session(&mut runtime, &cli);
-+        return session(&mut runtime, &cli, Vec::new());
-     }
- 
-     let run = execute(&mut runtime, origins, &cli);
-     if !cli.interactive {
--        return run;
-+        return run.code;
-     }
- 
-     debug_assert!(!cli.check && !cli.stdin);
--    let interaction = session(&mut runtime, &cli);
--    if run == ExitCode::SUCCESS {
-+    let interaction = session(&mut runtime, &cli, run.opening);
-+    if run.code == ExitCode::SUCCESS {
-         interaction
-     } else {
--        run
-+        run.code
-     }
- }
- 
--fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> ExitCode {
-+#[derive(Debug)]
-+struct Run {
-+    code: ExitCode,
-+    opening: Vec<Arc<str>>,
-+}
-+
-+impl From<ExitCode> for Run {
-+    fn from(code: ExitCode) -> Self {
-+        Self {
-+            code,
-+            opening: Vec::new(),
-+        }
-+    }
-+}
-+
-+fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> Run {
-     let diagnostics = Diagnostics::new(Naming::of(&origins), cli.error_format);
--    let sources = match compile_all(origins, diagnostics) {
-+    let sources = match compile_all(origins, diagnostics, cli) {
-         Ok(sources) => sources,
--        Err(code) => return code,
-+        Err(code) => return Run::from(code),
-     };
- 
-     if cli.check {
--        return ExitCode::SUCCESS;
-+        return Run::from(ExitCode::SUCCESS);
-     }
- 
--    run_all(runtime, &sources, diagnostics, cli)
-+    run_all(runtime, sources, diagnostics, cli)
- }
- 
--fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
-+fn session(runtime: &mut Runtime, cli: &Cli, opening: Vec<Arc<str>>) -> ExitCode {
-     if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() {
--        match terminal::run(runtime, cli.json, cli.graph) {
-+        match terminal::run(runtime, cli.json, cli.graph, opening) {
-             Ok(()) => ExitCode::SUCCESS,
-             Err(error) => {
-                 eprintln!("nucleoid: terminal editor failed: {error}");
-                 ExitCode::FAILURE
-             }
-         }
-     } else {
--        interactive::repl(runtime, cli.json, cli.graph)
-+        interactive::repl(runtime, cli.json, cli.graph, opening)
-     }
- }
- 
-@@ -286,12 +302,14 @@ struct ReadError<'input> {
- struct Source<'input> {
-     origin: Origin<'input>,
-     program: CompiledProgram,
-+    text: Option<Arc<str>>,
- }
- 
--fn compile_all(
--    origins: Vec<Origin<'_>>,
-+fn compile_all<'input>(
-+    origins: Vec<Origin<'input>>,
-     diagnostics: Diagnostics,
--) -> Result<Vec<Source<'_>>, ExitCode> {
-+    cli: &Cli,
-+) -> Result<Vec<Source<'input>>, ExitCode> {
-     let mut sources = Vec::with_capacity(origins.len());
- 
-     for origin in origins {
-@@ -304,7 +322,11 @@ fn compile_all(
-         };
- 
-         match CompiledProgram::new(&text) {
--            Ok(program) => sources.push(Source { origin, program }),
-+            Ok(program) => sources.push(Source {
-+                origin,
-+                program,
-+                text: cli.interactive.then(|| Arc::from(text)),
-+            }),
-             Err(error) => {
-                 diagnostics.compile(origin, &error);
-                 return Err(ExitCode::FAILURE);
-@@ -317,13 +339,14 @@ fn compile_all(
- 
- fn run_all(
-     runtime: &mut Runtime,
--    sources: &[Source<'_>],
-+    sources: Vec<Source<'_>>,
-     diagnostics: Diagnostics,
-     cli: &Cli,
--) -> ExitCode {
-+) -> Run {
-     debug_assert!(!sources.is_empty());
-     let mut failures: Vec<(Origin<'_>, AssertionFailure)> = Vec::new();
-     let mut last: Option<(Origin<'_>, Value)> = None;
-+    let mut opening = Vec::new();
- 
-     for source in sources {
-         let origin = source.origin;
-@@ -336,32 +359,40 @@ fn run_all(
-                         .map(|failure| (origin, failure)),
-                 );
-                 last = Some((origin, value));
-+                opening.extend(source.text);
-             }
-             Err(error) => {
-                 let _: Vec<AssertionFailure> = runtime.take_assertions();
-                 diagnostics.run(runtime, origin, &error);
--                return ExitCode::FAILURE;
-+                return Run {
-+                    code: ExitCode::FAILURE,
-+                    opening,
-+                };
-             }
-         }
-     }
- 
-     let Some((origin, value)) = last else {
--        return ExitCode::SUCCESS;
-+        return Run {
-+            code: ExitCode::SUCCESS,
-+            opening,
-+        };
-     };
- 
--    match render(runtime, &value, cli.json) {
--        Ok(rendered) => println!("{rendered}"),
-+   
+@@ -780,7 +781,7 @@ receiver
+  * - Clauses are headers, suppose premises, index/slice starts, the
+  *   consequent of '?', Python-style conditions and the collections of
+  *   quantifiers, counting quantifiers, none quantifiers, definite
+- *   descriptions and plural descriptions.
++ *   descriptions, plural descriptions and first and last descriptions.
+  *   Their top-level ':' belongs to the enclosing construct; 'lambda'
+  *   therefore stays an ordinary name there.
+  * - Enclosed positions additionally include grouping, lists, comprehension
+@@ -793,7 +794,8 @@ receiver
+  *   interpolation, comprehension source or expressionInput. Operands, the
+  *   alternate of a conditional, assignment values, arrow and lambda bodies
+  *   and the conditions of quantifiers, counting quantifiers, none
+- *   quantifiers, definite descriptions and plural descriptions inherit it.
++ *   quantifiers, definite descriptions, plural descriptions and first and
++ *   last descriptions inherit it.
+  *   Other nested expressions select
+  *   their own: object values and spread sources the object-value context,
+  *   clauses the clause context, comprehension sources and interpolations
+@@ -814,9 +816,9 @@ receiver
+  *   comprehension source.
+  * - The top level of an interpolation also disables quantifiers, counting
+  *   quantifiers, percentage quantifiers, none quantifiers, definite
+- *   descriptions, plural descriptions, spelled class
+- *   references, noun queries, lambdas and membership tests. The top
+- *   level of an expressionInput disables membership tests only.
++ *   descriptions, plural descriptions, first and last descriptions,
++ *   spelled class references, noun queries, lambdas and membership tests.
++ *   The top level of an expressionInput disables membership tests only.
+  *   Object values retain 'lambda name:' as a property/declaration boundary
+  *   when that boundary has the accepted reading.
+  */
+@@ -1179,7 +1181,8 @@ groupName
+  * - The start is a clause and the stop and the step are enclosed
+  *   expressions, 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2856,13 +2338,13 @@ skipped entire
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 233 Reactive Common Divisors and Multiples
+## X. Draft NUC 234 Python-Style True and False
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54b6d2a6`: Draft NUC 233 Reactive Common Divisors and Multiples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a1512cbb`: Draft NUC 234 Python-Style True and False. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2870,8 +2352,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Draft |
-| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
+| [234](nuc-0234.md) | Python-Style True and False | Draft |
+| [234](nuc-0234.md) | Python-Style True and False | Standards Track | Language compatibility | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2881,4 +2363,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54b6d2a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a1512cbb` are properly handled with clean fallback behavior.

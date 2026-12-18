@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T18:38:01.477Z",
-  "total_records": 4399,
+  "last_updated": "2026-12-18T18:54:50.542Z",
+  "total_records": 4402,
   "domains": {
     "A": {
       "total": 49,
@@ -1569,7 +1569,7 @@
       ]
     },
     "F": {
-      "total": 205,
+      "total": 206,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1775,7 +1775,8 @@
         "domain_intelligence-design-intelligence-igorescodro-alkaa-core-invariants",
         "domain_intelligence-design-intelligence-igorescodro-alkaa-learnings-core-invariants",
         "DOM-F-72CA00B5",
-        "DOM-F-5B4135A8"
+        "DOM-F-5B4135A8",
+        "DOM-F-6F1A27E3"
       ]
     },
     "G": {
@@ -2457,7 +2458,7 @@
       ]
     },
     "H": {
-      "total": 1188,
+      "total": 1190,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3646,7 +3647,9 @@
         "DOM-H-E404788F",
         "DOM-H-B2202E85",
         "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant"
+        "domain_intelligence-technical-construction-intelligence-kubeshark-kubeshark-learnings-core-invariant",
+        "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in"
       ]
     },
     "I": {
@@ -12788,8 +12791,8 @@
       "title": "Content & Information Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-content-information-intelligence-temporalio-temporal-core-in.md",
       "repository": "temporalio/temporal",
-      "content_hash": "710402f925379bec15d88112c4ec031e79f62fc4b3ef28baeffbdc7eb0c7c57f",
-      "created_at": "2026-12-14T04:51:08.943Z"
+      "content_hash": "d5397da9c25142e7bbe6b1089f4d501928c70900334856465ff967c11f7a3101",
+      "created_at": "2026-12-18T18:52:24.993Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-core-invariants",
@@ -12815,8 +12818,8 @@
       "title": "Content & Information Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-temporalio-temporal-learnings-content-information-intelligence-temporalio-tempor.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "93c2ea73a81ae328c9c535465cb5b7445fd1391e6ea2c7940bb12f465988a27f",
-      "created_at": "2026-12-14T04:51:19.654Z"
+      "content_hash": "89376bef76d59f892e00826d6ab514762518ddc866aec8d87642a8258d20b40a",
+      "created_at": "2026-12-18T18:54:48.266Z"
     },
     "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-alibaba-zvec-learnings-core-invariants",
@@ -17478,8 +17481,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "185b2acbd9f537c7b33f54039003e3bc4b7aa111402652e1a845354558626659",
-      "created_at": "2026-12-18T13:01:21.183Z"
+      "content_hash": "b48e12d7af977b6abc626f5554fa93bf24822f31061397ec2a91dc520a120ca2",
+      "created_at": "2026-12-18T18:52:31.684Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -17928,8 +17931,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "d481b24c91bacc1e9e2a7c3fcf451de97b82a61469e77b60850098ce4d035824",
-      "created_at": "2026-12-18T13:03:35.263Z"
+      "content_hash": "00393244ac5da2c9ed824ec5559d49578889e8c88653f62dfbc4e65fd78a766b",
+      "created_at": "2026-12-18T18:54:50.542Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -78737,6 +78740,58 @@
       "repository": "kubeshark-kubeshark-learnings",
       "content_hash": "47e1e7b217a930e3e585601e729d445bd18d1d7d1b7bd0d2480dfa0af06834bd",
       "created_at": "2026-12-18T18:05:28.586Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-bilgem-ai-bilge-9b-base-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: BILGEM-AI/Bilge-9B-base Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bilgem-ai-bilge-9b-base-technical-construction-intelligence-bilgem-ai-bilge-9.md",
+      "repository": "BILGEM-AI/Bilge-9B-base",
+      "content_hash": "9c523518ea294c0c8ce8e22ae476554da1ebffb9a2a9aaf2b97c6eb69f3bf62d",
+      "created_at": "2026-12-18T18:54:07.673Z"
+    },
+    "DOM-F-6F1A27E3": {
+      "record_id": "DOM-F-6F1A27E3",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "Base Checkpoint Missing Generation Configuration Stop Tokens (BUG-BILGE-01)",
+      "content": "A foundation model checkpoint is incomplete without an explicit, validated `generation_config.json` pinning all control token identifiers.",
+      "content_hash": "26119050e1190d634456055e974cee82d87e37cdde91087274254cad2a4c216e",
+      "summary": "Hugging Face model repositories omitting an explicit `generation_config.json` force runtime serializers to infer token IDs from `tokenizer_c -> A foundation model checkpoint is incomplete without an explicit, validated `generation_config.json` pinning all control token identifiers.",
+      "provenance": {
+        "source_uri": "project://hf-bilgem-ai-bilge-9b-base/hf-bilgem-ai-bilge-9b-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T18:54:11.685Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bilgem-ai-bilge-9b-base)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Empty manifests / missing `generation_config.json` leading to fallback onto default base class behavior where `eos_token_id` is ambiguous."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T18:54:42.921Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-hf-bilgem-ai-bilge-9b-base-learnings-core-in",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: hf-bilgem-ai-bilge-9b-base-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-hf-bilgem-ai-bilge-9b-base-learnings-technical-construction-intelligence-hf-bilg.md",
+      "repository": "hf-bilgem-ai-bilge-9b-base-learnings",
+      "content_hash": "e866a7f061c9a8c1268ff8a7242c4d1ad1accb52662bd4bb118c06f885cda775",
+      "created_at": "2026-12-18T18:54:45.796Z"
     }
   }
 }

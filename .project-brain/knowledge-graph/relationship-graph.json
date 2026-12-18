@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T17:44:09.540Z",
+  "updated_at": "2026-12-18T18:54:42.982Z",
   "statistics": {
-    "total_nodes": 1082,
+    "total_nodes": 1083,
     "total_edges": 381,
     "domain_distribution": {
       "D": 527,
@@ -14,7 +14,7 @@
       "K": 95,
       "L": 29,
       "G": 1,
-      "F": 69,
+      "F": 70,
       "B": 12,
       "E": 3,
       "I": 22,
@@ -24113,6 +24113,28 @@
       ],
       "created_at": "2026-12-18T17:44:09.539Z",
       "updated_at": "2026-12-18T17:44:09.539Z"
+    },
+    "DOM-F-6F1A27E3": {
+      "id": "DOM-F-6F1A27E3",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Base Checkpoint Missing Generation Configuration Stop Tokens (BUG-BILGE-01)",
+      "summary": "Hugging Face model repositories omitting an explicit `generation_config.json` force runtime serializers to infer token IDs from `tokenizer_c -> A foundation model checkpoint is incomplete without an explicit, validated `generation_config.json` pinning all control token identifiers.",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-bilgem-ai-bilge-9b-base/hf-bilgem-ai-bilge-9b-base-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T18:54:11.685Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-bilgem-ai-bilge-9b-base)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence"
+      ],
+      "created_at": "2026-12-18T18:54:42.982Z",
+      "updated_at": "2026-12-18T18:54:42.982Z"
     }
   },
   "edges": [
