@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-0KOX",
-    "timestamp": "2026-12-16T19:59:26.913Z",
-    "repository": "LoyalAI/loyal-6gb",
-    "learningId": "learn-huggingface-loyalai-loyal-6gb",
-    "contentHash": "dfec0c0af4808c1641145c6671d245266fe7f7d546aa0ca7b29e1fdfd43dc4b4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-0N3H",
-    "timestamp": "2026-12-16T19:59:30.029Z",
-    "repository": "Edge0/Audio8-TTS-Realistic-Air",
-    "learningId": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
-    "contentHash": "e6ae58f48ebfca0da72fb195cbfaef3e2261769b1ca7e46686fb5cc6027721b9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-0TDS",
     "timestamp": "2026-12-16T19:59:38.176Z",
     "repository": "invertase/react-native-firebase",
@@ -7492,6 +7462,36 @@
     "contentHash": "067a05f9418f3906b70b48b57bb1e298383bd4b69ae31ba5f858e778f5816283",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-YWCV",
+    "timestamp": "2026-12-18T16:17:32.239Z",
+    "repository": "Nanbeige/Nanbeige4.3-3B",
+    "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+    "contentHash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-Z37X",
+    "timestamp": "2026-12-18T16:17:41.133Z",
+    "repository": "doobidoo/mcp-memory-service",
+    "learningId": "learn-github-doobidoo-mcp-memory-service",
+    "contentHash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

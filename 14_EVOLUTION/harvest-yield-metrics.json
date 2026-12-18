@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T16:01:09.228Z",
-  "total_cycles_completed": 18864,
-  "total_learnings_persisted": 18864,
-  "total_rules_promoted": 16021,
+  "last_updated": "2026-12-18T16:17:41.145Z",
+  "total_cycles_completed": 18866,
+  "total_learnings_persisted": 18866,
+  "total_rules_promoted": 16022,
   "history": [
-    {
-      "timestamp": "2026-12-17T21:19:24.306Z",
-      "repository": "nari-labs/Qwen3.8-27B-NariQ-GGUF",
-      "learningId": "learn-huggingface-nari-labs-qwen3-8-27b-nariq-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:19:28.823Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T21:19:34.366Z",
       "repository": "loft-sh/vcluster",
@@ -1403,6 +1389,20 @@
       "repository": "ideogram-ai/Ideogram-4.6-dev",
       "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:17:32.252Z",
+      "repository": "Nanbeige/Nanbeige4.3-3B",
+      "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:17:41.145Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

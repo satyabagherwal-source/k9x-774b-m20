@@ -4,17 +4,17 @@
 {
   "source_repository": "doobidoo/mcp-memory-service",
   "source_url": "https://github.com/doobidoo/mcp-memory-service",
-  "source_version": "1b167bf7",
+  "source_version": "967e35c1",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-16T02:42:45.898Z",
+  "timestamp": "2026-12-18T16:17:41.571Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-doobidoo-mcp-memory-service",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `1b167bf7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-16T02:42:45.898Z`  
+> **Provenance**: Harvested from [doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service) (Revision: `967e35c1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T16:17:41.571Z`  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`
 
 
@@ -30,7 +30,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T02:42:43.956Z  
+> **Harvest Timestamp**: 2026-12-18T16:17:39.244Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of doobidoo/mcp-memory-service, modular boundaries, perfo
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2214 stars
+- **Stars / Engagement**: 2216 stars
 
 ---
 
@@ -2838,11 +2838,11 @@ Commands:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2250** (2026-12-14): **sqlite_vec: hash fallback and a model backend can write to the same database, and the marker can survive it**
-  *Symptoms*: ### Summary  The hash-fallback guard decides once, when a storage is opened. Two processes that have the same SQLite file open, one on the hash fallback and one on a real embedding model, both keep writing, and the database ends up with hash pseudo-vectors and model vectors in the same `memory_embeddings` table. Depending on which process opened first, the `hash_fallback` marker from #2243 then either is gone or still says the database holds only hash vectors.  @Corden404 found the first ordering while working on #2226 and [asked](https://github.com/doobidoo/mcp-memory-service/issues/2226#issuecomment-7581013715) whether it should be tracked separately. It should, and this is that issue. The second ordering I found while reproducing his.  ### What happens  Reproduced on `main` at 821155aa, `MCP_MEMORY_ALLOW_HASH_EMBEDDINGS` unset, fresh database, 384 dimensions on both sides.  | Order of opening | Marker after both opened | After both wrote | Next start without a backend | |---|---|---|---| | 1. hash first, model second | cleared by the model process | 1 hash vector, 1 model vector, no marker | refused | | 2. model first, hash second | set by the hash process | 1 hash vector, 1 model vector, marker `1` | allowed |  Ordering 1 mixes the vectors, but the database is at least protected afterwards. Ordering 2 is the worse one: the model process ran `_revoke_hash_fallback_for_model()` before the marker existed, so nothing clears it again, and a database that holds real embeddings 
+- **Issue #2262** (2026-12-17): **[Bug]: 26 auto-assignment tests fail on Windows due to a hardcoded POSIX path separator**
+  *Symptoms*: ### Bug Description  While working on #2257, I ran the pre-PR checks and noticed that several unrelated tests in `tests/ci/test_auto_assign_claim.py` were failing on Windows.  I initially thought these failures might be related to my changes, so I reproduced them against an unmodified copy of the latest `main` branch.  It turns out that 26 tests fail because a shared test helper assumes that filesystem paths always use forward slashes (`/`).  On Windows, Python's `pathlib.Path` produces paths with backslashes (`\`), causing the assertion to fail even when the correct script is being invoked.  Since I came across this while working on another issue, I thought it would be worth reporting separately to make local testing easier for Windows contributors.  ### Steps to Reproduce  1. Clone the repository on Windows and check out the latest `main` branch. 2. Set up the development environment with the project dependencies. 3. Run the following command from the repository root:     ```powershell    .venv\Scripts\python.exe -m pytest tests/ci/test_auto_assign_claim.py -q    ```  4. Observe that 26 tests fail with the same assertion error at line 175.  The issue can also be reproduced by running the pre-PR quality gate through Git Bash:  ```bash bash scripts/pr/pre_pr_check.sh ```  To reproduce a single affected test:  ```powershell .venv\Scripts\python.exe -m pytest tests/ci/test_auto_assign_claim.py::test_claim_assigns_confirms_and_cleans_pending -q ```  ### Expected Behavior  The au
 
-- **Issue #2226** (2026-12-13): **[Bug]: SQLite hash fallback: tag-only lookup succeeds after the first write but fails after restart**
-  *Symptoms*: ### Bug Description  I first encountered this on Windows while using WorkBuddy to save a download preference. With no embedding model backend available, MCP Memory Service accepted a write to a fresh SQLite database and immediately returned the memory in a tag-only lookup. After restarting the service with the same configuration, the identical lookup failed during storage initialization.  I then reproduced this independently using the standard Python MCP client over stdio. The reproduction requires neither WorkBuddy nor a database import or migration.  ### Steps to Reproduce  1. Set `MCP_MEMORY_STORAGE_BACKEND=sqlite_vec`, point `MCP_MEMORY_SQLITE_PATH` at a database file that does not yet exist, and start the memory server. 2. Call `memory_store` with one memory tagged `github`. The service reports that the write succeeded. 3. In the same server process, call `memory_search` with only the `github` tag and `limit: 1`. It returns the stored memory. 4. Stop the server. Start a new process with the same command, environment, and database path. Repeat step 3. The lookup fails during SQLite storage initialization.  ### Expected Behavior  Once the service acknowledges the write, I would expect to be able to retrieve that memory by tag after a restart. If this configuration is only usable for a single process lifetime, I would expect the service to make that limitation clear by the time it accepts the first write.  ### Actual Behavior  The server reported that the memory was stored 
+- **Issue #2257** (2026-12-17): **[Bug]: Dashboard Search shows a false error after successfully saving memories, leaves results stale, and breaks Ctrl+K**
+  *Symptoms*: ### Bug Description  When creating or editing a memory in the dashboard's Search view, the operation succeeds, but two contradictory notifications appear in succession:  - A green success notification. - A red error notification stating that the memory failed to save.  The search results also remain stale until the user manually performs the search again.  Additionally, pressing Ctrl+K (or Cmd+K) fails to focus the search input and triggers a JavaScript exception.  Both issues appear to share the same root cause: references to a nonexistent DOM element.  I personally reproduced and confirmed the issue manually using the Chinese dashboard interface.  ### Steps to Reproduce  ### Scenario 1 — Editing an existing memory  1. Create a memory with the following content and tag:    - Content: `Weekly meeting location: Room A`    - Tag: `m11-en` 2. Navigate to the **Search** view. 3. Enter `m11-en` in the **Tags** filter and click **Search**. 4. Confirm that one matching memory is displayed. 5. Click the memory card and select **Edit**. 6. Change `Room A` to `Room B`. 7. Click **Update Memory**. 8. Observe the notifications and the search results. 9. Manually perform the same search again to verify that the updated content was successfully persisted.  ### Scenario 2 — Creating a new memory  1. Remain in the **Search** view with the same tag filter applied. 2. Click **Add Memory**. 3. Enter the following information:    - Content: `Bring a projector to the weekly meeting.`    - Tag: `m
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2859,557 +2859,373 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `84998d1c` (2026-12-15)
-**Commit Message**: fix(storage): hide consolidation run logs from search and recall (#2117) (#2225)
+### Incident Patch 1: `58a03129` (2026-12-18)
+**Commit Message**: fix(time-parser): extract "last N weeks" in recall queries (#2268)
 
-* fix(storage): hide consolidation run logs from search and recall (#2117)
+* fix(time-parser): extract "last N weeks" in recall queries
 
-Run logs are the newest rows, so time-only recall (the session-start
-hook's /api/search/by-time call) and semantic search returned them
-instead of memories. Search and recall now leave the run log type out
-unless the caller filters by a tag the logs carry, or asks
-MemoryService.retrieve_memories for that memory_type. Listing paths,
-including GET /api/consolidation/runs, are unchanged.
+Assisted-by: Claude Code:claude-opus-5-5
 
-The filter sits inside each backend's query so n_results comes back
-full: the sqlite-vec KNN subquery, both recall branches and the BM25
-leg; the Milvus filter expression; and on Cloudflare one D1 read of
-the whole Vectorize page, which applies the store, type and tag checks
-and loads tags only for the rows returned. The skipped rows are
-reported in debug_info. search_memories in hybrid and ranked mode and
-MemoryService.retrieve_memories now pass tags down instead of only
-filtering afterwards.
+* style(time-parser): use double quotes in the new pattern
 
-The hidden types live in SEARCH_HIDDEN_TYPE_TAGS in models/ontology.py,
-next to RUN_LOG_TYPE and RUN_LOG_TAG. The type keeps its released name.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-Refs #21
+---------
 
-**File**: `changelog.d/2117.fixed.md` (added, +12/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2267.fixed.md` (added, +7/-0)
 ```diff
-@@ -0,0 +1,12 @@
-+- **Consolidation run logs no longer crowd out search and recall (#2117, seung-waedet).**
-+  Every consolidation run stores a `consolidation-run` memory (#2097). Those are the
-+  newest rows, so time-only recall, including the session-start hook, returned run logs
-+  instead of memories, and semantic search returned them too. Search and recall now
-+  leave them out unless the caller filters by one of their tags or asks for their type
-+  (`retrieve_memories(memory_type="consolidation-run")`, which finds them even after a tag edit). Listing and
-+  `GET /api/consolidation/runs` still return them.
-+  `retrieve()` takes `memory_type`, applied in the query before the limit, so
-+  `retrieve_memories(memory_type=...)` finds a type even when nearer memories of other types fill
-+  its window (Cloudflare: within Vectorize's 100-neighbour page).
-+  Exact search (`search_memories` with `mode="exact"`) without a tag no longer finds run logs.
-+  `search_memories` in `ranked` and `hybrid` mode now applies `tags` in the search, not after it.
+@@ -0,0 +1,7 @@
++- **recall_memory ignored "last 2 weeks" when the query had another time word (#2267).**
++  `extract_time_expression` had no pattern for "last N days/weeks/months/years", so
++  in "recent auth notes from the last 2 weeks" only "recent" was read (7 days), and
++  "summer project progress in the last 2 weeks" searched the summer season. A query
++  that was only "last 3 days" also went to semantic search with "last 3 days" as the
++  search text instead of a time-only recall. The phrase is now extracted, so the
++  window is the one asked for and the words leave the search text.
 ```
 
-**File**: `src/mcp_memory_service/consolidation/compression.py` (modified, +2/-1)
+**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +3/-0)
 ```diff
-@@ -25,13 +25,14 @@
- from .base import ConsolidationBase, ConsolidationConfig, MemoryCluster
- from ..compat import _sanitize_log_value
- from ..models.memory import Memory
-+from ..models.ontology import RUN_LOG_TAG
- 
- # Tags on memories the service or its hooks write without the user: discovered
- # associations, consolidation run logs and auto-captured session summaries
- # (Claude Code and opencode hooks). Earlier compression output is matched by
- # COMPRESSION_OUTPUT_TAGS.
- SELF_GENERATED_TAGS = frozenset({
--    'association', 'consolidation-run', 'session-consolidation', 'session-summary',
-+    'association', RUN_LOG_TAG, 'session-consolidation', 'session-summary',
- })
- 
- # _aggregate_tags puts both on every pattern this engine writes. 'compressed'
+@@ -1000,6 +1000,9 @@ def extract_time_expression(query: str) -> Tuple[str, Tuple[Optional[float], Opt
+         r'\b\d+\s+weeks?\s+ago\b',
+         r'\b\d+\s+months?\s+ago\b',
+         r'\b\d+\s+years?\s+ago\b',
++        # "last 2 weeks": unmatched, a word such as "recent" or "summer"
++        # elsewhere in the query set the window instead.
++        r"\blast\s+\d{1,4}\s+(?:days?|weeks?|months?|years?)\b",
+         r'\blast\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
+         r'\bthis\s+(day|week|month|year|summer|spring|winter|fall|autumn)\b',
+         # The span comes first, so "1 to 10 november 2025" is not cut
 ```
 
-**File**: `src/mcp_memory_service/consolidation/consolidator.py` (modified, +2/-1)
+**File**: `tests/test_time_parser.py` (modified, +21/-0)
 ```diff
-@@ -45,7 +45,8 @@
-     RelationshipInferenceEngine,
-     apply_review_band,
- )
--from .run_log import RUN_LOG_TYPE, build_run_log, store_run_log
-+from ..models.ontology import RUN_LOG_TYPE
-+from .run_log import build_run_log, store_run_log
- from .run_tracker import RunTracker
- from ..compat import _sanitize_log_value
- from ..utils.time_parser import memory_statement_time
-```
-
-**File**: `src/mcp_memory_service/consolidation/insights.py` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@
+@@ -969,6 +969,27 @@ def test_extract_recently_does_not_leave_ly(self):
+         assert lately_cleaned == "the auth service failed"
+         assert lately_start is not None
  
- from ..compat import _sanitize_log_value
- from ..models.memory import Memory
--from .run_log import RUN_LOG_TYPE
-+from ..models.ontology import RUN_LOG_TYPE
- 
- 
- @dataclass
-```
-
-**File**: `src/mcp_memory_service/consolidation/run_log.py` (modified, +2/-3)
-```diff
-@@ -5,12 +5,11 @@
- from datetime import datetime
- 
- from ..models.memory import Memory
-+from ..models.ontology import RUN_LOG_TAG, RUN_LOG_TYPE
- from ..storage.base import MemoryStorage
- from ..utils.hashing import generate_content_hash
- from .base import ConsolidationReport
- 
--RUN_LOG_TYPE = "consolidation-run"
--
- _MAX_ERRORS = 10
- _MAX_ERROR_CHARS = 500
- 
-@@ -37,7 +36,7 @@ def build_run_log(
-     return Memory(
-         content=content,
-         content_hash=generate_content_hash(content),
--        tags=[RUN_LOG_TYPE, f"horizon:{report.time_horizon}", f"node:{node}"],
-+        tags=[RUN_LOG_TAG, f"horizon:{report.time_horizon}", f"node:{node}"],
-         memory_type=RUN_LOG_TYPE,
-         metadata={
-             "run_id": run_id,
-```
-
-**File**: `src/mcp_memory_service/models/ontology.py` (modified, +13/-1)
-```diff
-@@ -208,6 +208,18 @@ class BaseMemoryType(str, Enum):
-     COMMUNICATION = "communication"
- 
- 
-+# One memory per consolidation run (#2097). The type and the tag are separate
-+# constants so either can change on its own; they live here because storage
-+# imports the ontology and consolidation imports storage.
-+RUN_LOG_TYPE: Final[str] = "consolidation-run"
-+RUN_LOG_TAG: Final[str] = "consolidation-run"
++    def test_extract_last_n_periods(self, monkeypatch):
++        """Issue #2267: `last 2 weeks` was not extracted, so another word set the window."""
++        _freeze_clock(monkeypatch, date(2026, 11, 15))
++        two_weeks = parse_time_expression("last 2 weeks")
++        assert datetime.fromtimestamp(two_weeks[0]) == datetime(2026, 10, 26)  # noqa: DTZ006
 +
-+# Types that search and recall leave out unless the caller filters by tag or
-+# asks for the type (#2117). Listing paths still return them. Widening this
-+# changes search results for existing data.
-+SEARCH_HIDDEN_TYPES: Final[frozenset[str]] = frozenset({RUN_LOG_TYPE})
++        # "recent" alone is 7 days, "summer" alone the season.
++        for query, search_text in (
++            ("recent auth notes from the last 2 weeks", "auth notes from the"),
++            ("summer project progress in the last 2 weeks", "project progress in the"),
++        ):
++            cleaned, window = extract_time_expression(query)
++            assert window == two_weeks, query
++            assert cleaned == search_text
 +
++        # Nothing but the time expression: time-only recall, no search text.
++        for query in ("last 3 days", "last 6 months", "last 1 year"):
++            cleaned, window = extract_time_expression(query)
++            assert cleaned == "", query
++            assert window == parse_time_expression(query)
 +
- # Taxonomy hierarchy: base types → subtypes
- TAXONOMY: Final[Dict[str, List[str]]] = {
-     # Software Development (26 types)
-@@ -225,7 +237,7 @@ class BaseMemoryType(str, Enum):
-         "user_correction",
-         "tool_outcome",
-         "preference_signal",
--        "consolidation-run",
-+        RUN_LOG_TYPE,
-     ],
-     "decision": [
-         "architecture",
-```
-
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +8/-8)
-```diff
-@@ -911,18 +911,18 @@ async def retrieve_memories(
-             Dictionary with search results
-         """
-         try:
--            # Retrieve memories using semantic search.
--            # Note: storage.retrieve() only supports query and n_results, so the
--            # tags/type filters below are applied AFTER retrieval. Fetching only
--            # ``n_results`` and then filtering throws away the whole result set
--            # whenever the matching rows are not in that first window — that is
--            # why ``mistake_note_search`` returned empty over a populated table.
-+            # The storage applies memory_type in its query, before its limit,
-+            # so a rare type is not crowded out by nearer memories of other
-+            # types (#2117). The post-filter below still checks both filters,
-+            # and the over-fetch keeps a tag filter from coming up short.
-             fetch_n = n_results
-             if tags or memory_type:
-                 fetch_n = max(n_results * 10, n_results + 50)
-+            # Sent only when set, so a storage written before memory_type
-+            # still serves every other search.
-+            extra = {"memory_type": memory_type} if memory_type else {}
-             memories = await self.storage.retrieve(
--                query=query,
--                n_results=fetch_n
-+                query=query, n_results=fetch_n, tags=tags or None, **extra
-             )
- 
-             # Apply optional post-filtering
-```
-
-**File**: `src/mcp_memory_service/storage/base.py` (modified, +26/-3)
-```diff
-@@ -25,10 +25,20 @@
- from datetime import datetime, timezone, timedelta, date
- from ..compat import _sanitize_log_value
- from ..models.memory import Memory, MemoryQueryResult
-+from ..models.ontology import SEARCH_HIDDEN_TYPES
- 
- logger = logging.getLogger(__name__)
- 
- 
-+def _without_search_hidden(results: list[MemoryQueryResult]) -> list[MemoryQueryResult]:
-+    """Drop search-hidden types (#2117) from a path that reads without a limit.
-+
-+    The exact and time-only searches load every match and truncate afterwards,
-+    so dropping here, before the truncation, still fills the limit.
-+    """
-+    return [r for r in results if r.memory.memory_type not in SEARCH_HIDDEN_TYPES]
-+
-+
- class StorageError(RuntimeError):
-     """A read could not be carried out, as opposed to finding nothing.
- 
-@@ -239,7 +249,7 @@ async def store_batch(self, memories: List[Memory], recreate: Optional[bool] = N
-         return final_results
- 
-     @abstractmethod
--    async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str]] = None, min_confidence: float = 0.0, include_superseded: bool = False, start_time: Optional[float] = None, end_time: Optional[float] = None, store: Optional[str] = None, as_of: Optional[float] = None) -> List[MemoryQueryResult]:
-+    async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str]] = None, min_confidence: float = 0.0, include_superseded: bool = False, start_time: Optional[float] = None, end_time: Optional[float] = None, store: Optional[str] = None, as_of: Optional[float] = None, memory_type: Optional[str] = None) -> List[MemoryQueryResult]:
-         """Retrieve memories by semantic search.
- 
-         Args:
-@@ -254,6 +264,10 @@ async def retrieve(self, query: str, n_results: int = 5, tags: Optional[List[str
-             as_of: Optional epoch seconds for a point-in-time query (issue
-                   #1724): only memories with created_at <= as_of that had not
-                   yet been superseded at as_of are returned. None disables.
-+            memory_type: Optional type to keep, applied in the query before
-+                  the limit, so rarer types are not crowded out by nearer
-+                  memories of other types. Asking for a search-hidden type
-+                  (#2117) returns it, whatever its tags.
-         """
-         pass
- 
-@@ -1567,11 +1581,14 @@ async def search_memories(
-                         "error": "query required for ranked mode"
-                     }
-                 from ..reasoning.ranked_search import apply_ranked_rerank, RankedSearchWeights
--                # Over-fetch without pre-filtering: the shared tail applies
--                # tag_match and time filters uniformly (fixes #1028 review).
-+                # Over-fetch; the shared tail applies tag_match and time filters
-+                # uniformly (fixes #1028 review). Tags still go down: retrieve()
-+                # keeps any-tag rows, a superset of either tag_match, and a tag
-+                # filter is what lets search-hidden types through (#2117).
-                 oversample = limit * 5 if (tags or start_time or end_time or agent_id) else limit * 3
-                 candidates = await self.retrieve(
-                     query, n_results=oversample,
-+                    tags=tags,
-                     include_superseded=include_superseded,
-                     store=store,
-                     as_of=as_of_ts,
-@@ -1610,6 +1627,8 @@ async def search_memories(
-                     results = self._post_filter_as_of(results, as_of_ts)
-                 elif not include_superseded:
-                     results = await self._drop_superseded(results, store=store)
-+                if not tags:
-+                    results = _without_search_hidden(results)
-                 pre_filter_count = len(results)
- 
-             elif mode in ("semantic", "hybrid"):
-@@ -1652,6 +1671,7 @@ async def search_memories(
-                                 include_superseded=include_superseded,
-                                 store=store,
-                                 as_of=as_of_ts,
-+                                tags=tags,
-                             )
-                         else:
-                             # Fall back to semantic if hybrid disabled in config
-@@ -1724,6 +1744,9 @@ async def search_memories(
-                         # Issue #1803: hide superseded versions, as retrieve() does.
-                         results = await self._drop_superseded(results, store=store)
-                         pre_filter_count = len(results)
-+                    if not tags:
-+                        results = _without_search_hidden(results)
-+                        pre_filter_count = len(results)
- 
-             # Apply time filters
-             if start_time is not None or end_time is not None:
+     def test_day_before_yesterday_is_two_days_ago(self, monkeypatch):
+         """Issue #2029: "day before yesterday" was parsed as yesterday."""
+         _freeze_clock(monkeypatch, date(2026, 11, 15))
 ```
 
 ---
 
-### Incident Patch 2: `b1014ca8` (2026-12-15)
-**Commit Message**: fix(time): read a day-first date as that day (#2254)
+### Incident Patch 2: `169bd11a` (2026-12-17)
+**Commit Message**: fix(ci): compare the claim re-check script by file name in the auto-assign tests (#2263)
 
-* fix(time): read a day-first date as that day
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
 
-15 january 2025 was searched as the whole month, and a comma before
-the year dropped the year. A day-first date with a four-digit year is
-now that one day.
-
-Fixes #2253
-
-Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
-
-* fix(time): read a same-month day span as those days
-
-"1 to 10 november 2025" matched only 10 November, so the earlier days
-dropped out. A day number and a range word before a day-first date is
-now the 1st through the 10th, and the whole month when that span is
-not a real pair of days.
-
-Fixes #2253
-
-Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
-
-**File**: `changelog.d/2253.fixed.md` (added, +8/-0)
+**File**: `tests/ci/test_auto_assign_claim.py` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,8 @@
-+- **A day written before the month searched the whole month, or the wrong year (#2253, danyiimp).**
-+  `15 january 2025` was read as all of January 2025, and `5 november, 2025` dropped
-+  the year and searched the latest November. Both ends of
-+  `from 1 november 2025 to 10 november 2025` did the same. A day-first date with
-+  a four-digit year, with or without a comma, full name or abbreviation, is now
-+  that one day. A span in that month, such as `1 to 10 november 2025` or
-+  `1st-10th november 2025`, is the 1st through the 10th. `january 15, 2025`
-+  and `january 2025` are unchanged.
+@@ -172,7 +172,7 @@ def run_cli(tmp_path, monkeypatch, api, trigger=None, dry=False):
+     monkeypatch.setattr(mark, "gh", api.gh)
+ 
+     def rerun(args, **kwargs):
+-        assert args[1].endswith("/check_issue_claim.py")
++        assert Path(args[1]).name == "check_issue_claim.py"
+         assert args[2:] == ["--repo", "owner/repo", "--issue", "42", "--wait-for-check"]
+         api.calls.append((tuple(args), None))
+         if api.fail_recheck:
 ```
 
-**File**: `src/mcp_memory_service/utils/time_parser.py` (modified, +134/-24)
+---
+
+### Incident Patch 3: `8ce7d89c` (2026-12-17)
+**Commit Message**: fix(dashboard): refresh search results after saving memories and restore Ctrl+K (#2257) (#2266)
+
+* fix(dashboard): refresh filtered searches after saves and restore Ctrl+K (#2257)
+
+* fix(dashboard): replay submitted searches and ignore stale results (#2257)
+
+Keep input drafts separate from the search behind the results. Give header searches, filter requests and post-save refreshes a shared request identity so only the latest response can update the list, count and loading state.
+
+**File**: `changelog.d/2257.fixed.md` (added, +1/-0)
 ```diff
-@@ -92,29 +92,126 @@
-     f"(?:{PATTERNS[name].pattern})" for name in _RANGE_ENDPOINT_PATTERNS
- )
- _BARE_MONTH = re.compile(PATTERNS["month_name"].pattern)
--# "march 2024", or one day of it: "march 5, 2024", "march 5th 2024"
-+# Full names before abbreviations, so "january" is not cut down to "jan".
-+# "may" is only the full name; "sept" is tried before "sep".
-+_MONTH_NAMES = (
-+    "january|february|march|april|may|june|july|august|september|october|"
-+    "november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec"
-+)
-+_MONTH_TOKEN = rf"\b({_MONTH_NAMES})\b"
-+_ORDINAL_DAY = r"(\d{1,2})(?:st|nd|rd|th)?"
-+_MONTH_YEAR_SEP = r"(?:\s+|\s*,\s*)"
-+# "15 january 2025", "15th jan, 2025". The year is required: "15 january"
-+# stays a bare month, the same rule as "january 15".
-+_RANGE_DAY_MONTH_YEAR = re.compile(
-+    rf"\b{_ORDINAL_DAY}\s+{_MONTH_TOKEN}{_MONTH_YEAR_SEP}(\d{{4}})"
-+)
-+# "march 2024", or one day of it: "march 5, 2024", "jan 15, 2025"
- _RANGE_MONTH_YEAR = re.compile(
--    rf"{PATTERNS['month_name'].pattern}\s+"
--    rf"(?:(\d{{1,2}})(?:st|nd|rd|th)?(?:\s+|\s*,\s*))?(\d{{4}})"
-+    rf"{_MONTH_TOKEN}\s+(?:{_ORDINAL_DAY}{_MONTH_YEAR_SEP})?(\d{{4}})"
-+)
-+# Day-first first, so "15 january 2025" is not read as the tail "january 2025".
-+_RANGE_CALENDAR_ENDPOINT = (
-+    f"(?:{_RANGE_DAY_MONTH_YEAR.pattern}|{_RANGE_MONTH_YEAR.pattern})"
- )
--# The same "march 2024" anywhere in a query. Whole words only, so a longer
--# number ("march 20245") is not cut down to a year, and the year of a date
--# that follows ("march 2024-07-17") is not taken for the month's.
--_MONTH_YEAR = re.compile(rf"\b{_RANGE_MONTH_YEAR.pattern}\b(?![-/]\d)")
-+# Whole words only, so a longer number ("march 20245") is not cut down to a
-+# year, and the year of a date that follows ("march 2024-07-17") is not taken
-+# for the month's.
-+_MONTH_YEAR = re.compile(rf"\b{_RANGE_CALENDAR_ENDPOINT}\b(?![-/]\d)")
-+# "1 to 10 november 2025", "1st-10th nov, 2025". The day-first match is only
-+# the end day; this is the day number and range word sitting in front of it.
-+_DAY_RANGE_HEAD = re.compile(
-+    r"\b\d{1,2}(?:st|nd|rd|th)?\s*(?:-|to|and|&)\s*$"
-+)
-+_DAY_SPAN = re.compile(
-+    rf"\b{_ORDINAL_DAY}\s*(?:-|to|and|&)\s*{_ORDINAL_DAY}\s+"
-+    rf"{_MONTH_TOKEN}{_MONTH_YEAR_SEP}(\d{{4}})\b(?![-/]\d)"
-+)
-+_DATED_MONTH = re.compile(rf"\b(?:{_MONTH_NAMES})\b")
- PATTERNS["date_range"] = re.compile(
-     rf"between\s+(\S[^&]{{0,50}}?)\s+and\s+"
--    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
-+    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_CALENDAR_ENDPOINT}|{_RANGE_ENDPOINT}|now)"
-     rf"(?=[\s.,;:!?]|$)"
- )
- PATTERNS["from_to"] = re.compile(
-     rf"from\s+(\S[^&]{{0,50}}?)\s+to\s+"
--    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_MONTH_YEAR.pattern}|{_RANGE_ENDPOINT}|now)"
-+    rf"({_RANGE_DAYPART_ENDPOINT.pattern}|{_RANGE_CALENDAR_ENDPOINT}|{_RANGE_ENDPOINT}|now)"
-     # Sentence punctuation may follow a complete endpoint; only "\s|$" made
-     # "march 2024." fall back to "march" and dropped "2024-03-31." entirely.
-     rf"(?=[\s.,;:!?]|$)"
- )
- 
- 
-+def _explicit_date_in(query: str) -> Optional[Tuple[str, Optional[str], str]]:
-+    """Month, day, and year of the first explicit calendar date in ``query``.
-+
-+    Day-first fills the first three groups ("15 january 2025", "15 jan, 2025")
-+    and month-first the last three ("january 15, 2025", "january 2025"). The
-+    day is None for a bare month and year, and when the day-first match is
-+    only the end of a span ("1 to 10 november 2025"). Returns None when no
-+    four-digit year follows.
-+    """
-+    match = _MONTH_YEAR.search(query)
-+    if match is None:
-+        return None
-+    day, month, year, alt_month, alt_day, alt_year = match.groups()
-+    if month is not None:
-+        # "1 to 10 november 2025": this match is only the end day.
-+        if _DAY_RANGE_HEAD.search(query[:match.start()]):
-+            return month, None, year
-+        return month, day, year
-+    return alt_month, alt_day, alt_year
-+
-+
-+def _real_day_span(
-+    start_ts: Optional[float],
-+    end_ts: Optional[float],
-+    start_day: int,
-+    end_day: int,
-+) -> bool:
-+    """True when the timestamps are exactly those days, first then last."""
-+    if start_ts is None or end_ts is None or start_ts > end_ts:
-+        return False
-+    started = datetime.fromtimestamp(start_ts).day == start_day
-+    ended = datetime.fromtimestamp(end_ts).day == end_day
-+    return started and ended
-+
-+
-+def _same_month_day_span(query: str) -> Optional[Tuple[float, float]]:
-+    """``1 to 10 november 2025`` as those days, or None.
-+
-+    A second month name stays the whole month. So does a pair of numbers
-+    that are not real days in order.
-+    """
-+    if _dated_month_count(query) != 1:
-+        return None
-+    match = _DAY_SPAN.search(query)
-+    if match is None:
-+        return None
-+    start_day = int(match.group(1))
-+    end_day = int(match.group(2))
-+    month_name = match.grou
+@@ -0,0 +1 @@
++- **Dashboard Search refreshes after creating or editing a memory (#2257, Corden404).** Successful saves no longer show a false error or leave filtered results stale, even for tag-only searches. Ctrl+K and Cmd+K focus the search box again.
 ```
 
-**File**: `tests/test_time_parser.py` (modified, +125/-1)
+**File**: `src/mcp_memory_service/web/static/app.js` (modified, +59/-57)
 ```diff
-@@ -201,7 +201,131 @@ def test_month_day_year_range_sides(self, monkeypatch):
-             "from november 1, 2025 to november 31, 2025",
-         ):
-             assert parse_time_expression(query) == november_2025, query
--    
+@@ -883,9 +883,9 @@ class MemoryDashboard {
+ 
+         // Keyboard shortcuts
+         document.addEventListener('keydown', (e) => {
+-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
++            if (quickSearch && (e.ctrlKey || e.metaKey) && e.key === 'k') {
+                 e.preventDefault();
+-                document.getElementById('searchInput').focus();
++                quickSearch.focus();
+             }
+             if ((e.ctrlKey || e.metaKey) && e.key === 'm') {
+                 e.preventDefault();
+@@ -3240,17 +3240,9 @@ class MemoryDashboard {
+     async handleSearch(query) {
+         if (!query.trim()) return;
+ 
++        if (this.debounceTimer) clearTimeout(this.debounceTimer);
+         this.switchView('search');
+-
+-        try {
+-            const results = await this.searchMemories(query);
+-            this.searchResults = results;
+-            this.renderSearchResults(results);
+-            this.updateResultsCount(results.length);
+-        } catch (error) {
+-            console.error('Search error:', error);
+-            this.showToast(this.t('toast.searchFailed', 'Search failed'), 'error');
+-        }
++        return this._runSearch({ source: 'header', query });
+     }
+ 
+     /**
+@@ -3293,22 +3285,33 @@ class MemoryDashboard {
+      * Handle filter changes in search view
+      */
+     async handleFilterChange() {
+-        const tagFilter = document.getElementById('tagFilter')?.value;
+-        const dateFilter = document.getElementById('dateFilter')?.value;
+-        const typeFilter = document.getElementById('typeFilter')?.value;
+-        const query = document.getElementById('quickSearch')?.value?.trim() || '';
++        return this._runSearch({
++            source: 'filters',
++            query: document.getElementById('quickSearch')?.value?.trim() || '',
++            tagFilter: document.getElementById('tagFilter')?.value,
++            dateFilter: document.getElementById('dateFilter')?.value,
++            typeFilter: document.getElementById('typeFilter')?.value,
++        });
++    }
+ 
+-        // A newer filter search or Clear All makes this one outdated: it must
+-        // stop paging and must not replace what the newer one shows.
+-        const searchId = this.filterSearchId = (this.filterSearchId || 0) + 1;
+-        const isCurrent = () => searchId === this.filterSearchId;
++    _setFilterLoading(loading) {
++        const button = document.getElementById('applyFiltersBtn');
++        if (!button) return;
++        if (loading) button.classList.add('loading');
++        else button.classList.remove('loading');
++        button.disabled = loading;
++    }
+ 
+-        // Add loading state
+-        const applyBtn = document.getElementById('applyFiltersBtn');
+-        if (applyBtn) {
+-            applyBtn.classList.add('loading');
+-            applyBtn.disabled = true;
+-        }
++    /**
++     * Header searches, filters and save refreshes share one results list.
++     * Give even a replay of the same criteria its own request identity.
++     */
++    async _runSearch(criteria) {
++        const request = { ...criteria };
++        const { query, tagFilter, dateFilter, typeFilter } = request;
++        this.pendingSearch = request;
++        const isCurrent = () => this.pendingSearch === request;
++        this._setFilterLoading(request.source === 'filters');
+ 
+         try {
+             let results = [];
+@@ -3398,21 +3401,23 @@ class MemoryDashboard {
+             }
+ 
+             if (!isCurrent()) return;
++            this.activeSearch = request;
+             this.searchResults = results;
+             this.renderSearchResults(results);
+             this.updateResultsCount(results.length);
+             this.updateActiveFilters();
+ 
+         } catch (error) {
+             if (!isCurrent()) return;
+-            console.error('Filter search error:', error);
+-            this.showToast(this.t('toast.filterSearchFailed', 'Filter search failed'), 'error');
++            console.error('Search error:', error);
++            const message = request.source === 'filters'
++                ? this.t('toast.filterSearchFailed', 'Filter search failed')
++                : this.t('toast.searchFailed', 'Search failed');
++            this.showToast(message, 'error');
+         } finally {
+-            // Remove loading state, unless a newer search owns it now
+-            const applyBtn = document.getElementById('applyFiltersBtn');
+-            if (applyBtn && isCurrent()) {
+-                applyBtn.classList.remove('loading');
+-                applyBtn.disabled = false;
++            if (isCurrent()) {
++                this.pendingSearch = null;
++                this._setFilterLoading(false);
+             }
+         }
+     }
+@@ -3544,26 +3549,24 @@ class MemoryDashboard {
+             // Reset editing state
+             this.editingMemory = null;
+             this.resetAddMemoryModal();
+-
+-            // Refresh current view if needed
+-            if (this.currentView === 'dashboard') {
+-                this.loadDas
+```
+
+**File**: `tests/web/test_dashboard_memory_edit.cjs` (modified, +207/-3)
+```diff
+@@ -4,10 +4,18 @@ const assert = require('node:assert/strict');
+ const fs = require('node:fs');
+ const vm = require('node:vm');
+ 
+-function dashboard(fields, editingMemory) {
++function dashboard(fields, editingMemory, ...searches) {
++    const keydowns = [];
+     const context = vm.createContext({
+         console: { log() {}, error() {} },
+-        document: { getElementById: id => fields[id], addEventListener() {} },
++        document: {
++            getElementById: id => fields[id] || null,
++            querySelector: () => null,
++            querySelectorAll: () => [],
++            addEventListener(type, fn) {
++                if (type === 'keydown') keydowns.push(fn);
++            },
++        },
+         navigator: { userAgent: 'node-test' },
+         window: { addEventListener() {} },
+     });
+@@ -22,13 +30,18 @@ function dashboard(fields, editingMemory) {
+     app.currentView = '';
+     app.apiCall = async (path, method, payload) => {
+         calls.push({ path, method, payload });
++        if (path.startsWith('/search')) {
++            const results = await searches.shift();
++            if (results instanceof Error) throw results;
++            return { results };
++        }
+         return { success: true, content_hash: 'updated-hash' };
+     };
+     app.t = (_key, fallback, vars) => fallback.replace('{reason}', vars?.reason ?? '');
+     app.showToast = (message, kind) => events.push({ message, kind });
+     app.closeModal = () => events.push({ kind: 'close' });
+     app.resetAddMemoryModal = () => events.push({ kind: 'reset' });
+-    return { app, calls, events };
++    return { app, calls, events, keydowns };
+ }
+ 
+ function fields(content, tags = 'memory, test', type = 'note') {
+@@ -92,3 +105,194 @@ test('new memories still use the create endpoint', async () => {
+     assert.equal(calls[0].method, 'POST');
+     assert.equal(calls[0].path, '/memories');
+ });
 +
-+    def test_day_first_date_is_that_day(self, monkeypatch):
-+        """Issue #2253: the day was dropped, and a comma before the year hid it."""
-+        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        january_15 = parse_time_expression("2025-01-15")
-+        for query in (
-+            "15 january 2025",
-+            "15 january, 2025",
-+            "15th january 2025",
-+            "15 jan 2025",
-+            "15 jan, 2025",
-+            "15th jan, 2025",
-+            "January 15 2025",
-+            "jan 15, 2025",
-+            "notes from 15 january 2025.",
-+        ):
-+            assert parse_time_expression(query) == january_15, query
++test('creating a memory refreshes a tag-only search and its count', async () => {
++    const form = searchForm('Projector');
++    const room = { memory: { content: 'Room B' } };
++    const { app, calls, events } = dashboard(form, null, [room], [
++        room,
++        { memory: { content: 'Projector' } },
++    ]);
++    app.currentView = 'search';
++    await app.handleFilterChange();
++    assert.equal(form.resultsCount.dataset.count, '1');
++    calls.length = 0;
 +
-+        november_5 = parse_time_expression("2025-11-05")
-+        for query in ("5 november 2025", "5 november, 2025", "5th nov, 2025"):
-+            assert parse_time_expression(query) == november_5, query
++    await app.handleSaveMemory();
 +
-+        # "sept" is longer than "sep", and "march" longer than "mar".
-+        for query, iso_query in (
-+            ("15 september 2025", "2025-09-15"),
-+            ("15 sept, 2025", "2025-09-15"),
-+            ("15 sep 2025", "2025-09-15"),
-+            ("sept 15, 2025", "2025-09-15"),
-+            ("15 march 2025", "2025-03-15"),
-+            ("15 mar, 2025", "2025-03-15"),
-+        ):
-+            assert parse_time_expression(query) == parse_time_expression(iso_query), query
++    assert.deepEqual(events.filter(e => e.message).map(e => e.kind), ['success']);
++    assert.deepEqual(calls.map(c => c.path), ['/memories', '/search/by-tag']);
++    assert.deepEqual([...calls[1].payload.tags], ['meeting']);
++    assert.match(form.searchResultsList.innerHTML, /Projector/);
++    assert.equal(form.resultsCount.dataset.count, '2');
++});
 +
-+        # A day the month does not have leaves the month and year, same as
-+        # "february 29, 2025". A real leap day is that day.
-+        february_2025 = parse_time_expression("february 2025")
-+        assert parse_time_expression("29 february 2025") == february_2025
-+        assert parse_time_expression("29 february 2024") == parse_time_expression(
-+            "2024-02-29"
-+        )
++test('editing a memory reuses the search query, type and tag filters', async () => {
++    const original = { content: 'Room A', content_hash: 'original' };
++    const form = searchForm();
++    form.quickSearch.value = 'room';
++    form.typeFilter = { value: 'note' };
++    const { app, calls, events } = dashboard(form, original, [
++        { memory: { ...original, tags: ['meeting'] } },
++    ], [
++        { memory: { content: 'Room B', tags: ['meeting'] } },
++        { memory: { content: 'Room C', tags: ['other'] } },
++    ]);
++    app.currentView = 'search';
++    await app.handleFilterChange();
++    calls.length = 0;
++    form.quickSearch.value = 'draft';
++    form.tagFilter.value = 'other';
 +
-+        # Without a four-digit year, a day in front of a month name is still
-+        # that month. An abbreviation with no year is not a date.
-+        latest_january = parse_time_expression("january")
-+        for query in ("15 january", "15th january", "january 15"):
-+            assert parse_time_expression(query) == latest_january, query
-+        assert parse_time_expression("15 jan") == (None, None)
-+        assert parse_time_expression("jan 15") == (None, None)
++    await app.handleSaveMemory();
 +
-+        january_2025 = parse_time_expression("january 2025")
-+        assert datetime.fromtimestamp(january_2025[0]).date() == date(2025, 1, 1)
-+        assert datetime.fromtimestamp(january_2025[1]).date() == date(2025, 1, 31)
++    assert.deepEqual(events.filter(e => e.message).map(e => e.kind), ['success']);
++    assert.deepEqual(calls.map(c => c.path), ['/memories/original', '/search']);
++    assert.equal(calls[1].payload.query, 'room');
++    assert.equal(calls[1].payload.type, 'note');
++    assert.equal(form.quickSearch.value, 'draft');
++    assert.equal(form.tagFilter.value, 'other');
++    assert.match(form.searchResultsList.innerHTML, /Room B/);
++    assert.doesNotMatch(form.searchResultsList.innerHTML, /Room [AC]/);
++});
 +
-+    def test_day_first_range_sides(self, monkeypatch):
-+        """Both sides of a day-first range dropped the day (#2253)."""
-+        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        for query, iso_query in (
-+            (
-+                "from 1 november 2025 to 10 november 2025",
-+                "from 2025-11-01 to 2025-11-10",
-+            ),
-+            (
-+                "from 1 november, 2025 to 10 november, 2025",
-+                "from 2025-11-01 to 2025-11-10",
-+            ),
-+            (
-+                "between 28 december 2024 and 3 january 2025",
-+                "between 2024-12-28 and 2025-01-03",
-+            ),
-+            (
-+                "between 28 dec, 2024 and 3 jan 2025",
-+                "between 2024-12-28 and 2025-01-03",
-+            ),
-+            ("from 1 november 2025 to now", "from 2025-11-01 to now"),
-+        ):
-+            assert parse_time_expression(query) == parse_time_expression(iso_query), query
++test('a failed refresh reports a search error after a successful save', async () => {
++    const { app, events } = dashboard(searchForm(), null, [], new Error('Search unavailable'));
++    app.currentView = 'search';
++    await app.handleFilterChange();
 +
-+    def test_day_span_inside_one_month(self, monkeypatch):
-+        """A day span in one month is those days, not the last day (#2253)."""
-+        _freeze_clock(monkeypatch, date(2026, 12, 10))
-+        start = datetime(2025, 11, 1, 0, 0, 0)
-+        end = datetime(2025, 11, 10, 23, 59, 59, 999999)
-+        for query in (
-+            "between 1 and 10 november 2025",
-+            "from 1 to 10 november 2025",
-+            "1st-10th november 2025",
-+            "1 to 10 november 2025",
-+        ):
-+            start_ts, end_ts = parse_time_expression(query)
-+            assert datetime.fromtimestamp(start_ts) == start, query
-+            assert datetime.fromtimestamp(end_ts) == end, query
++    await app.handleSaveMemory();
 +
-+        for query in (
-+            "notes between 1 and 10 november 2025",
-+            "notes from 1 to 10 november 2025",
-+            "notes 1st-10th november 2025",
-+            "notes 1 to 10 november 2025",
-+        ):
-+            cleaned, (start_ts, end_ts) = extract_time_expression(query)
-+            assert cleaned == "notes", query
-+            assert datetime.fromtimestamp(start_ts) == start, query
-+            assert datetime.fromtimestamp(end_ts) == end, query
++    assert.deepEqual(events.filter(e => e.message).map(e => e.message), [
++        'Memory saved successfully', 'Filter search failed',
++    ]);
++});
 +
-+    def test_extract_day_first_date(self, monkeypatch):
-+        """Recall kept the day as search text and searched the whole month."""
-+        _
++function searchForm(content = 'Room B') {
++    return {
++        ...fields(content, 'meeting'),
++        quickSearch: { value: '' },
++        tagFilter: { value: 'meeting' },
++        activeFilters: { style: {} },
++        activeFiltersList: {},
++        applyFiltersBtn: { classList: { add() {}, remove() {} } },
++        resultsCount: { dataset: {} },
++        searchResultsList: { querySelectorAll: () => [] },
++    };
++}
++
++test('manual search keeps the applied tag and leaves the draft untouched', async () => {
++    const form 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2256** (2026-12-15): chore(release): v13.4.0 (@doobidoo)
-- **PR #2254** (2026-12-15): fix(time): read a day-first date as that day (@danyiimp)
-- **PR #2252** (2026-12-14): fix(storage): guard SQLite hash fallback across concurrent writers (@Corden404)
-- **PR #2251** (2026-12-14): fix(time-parser): keep the day and year typed after a month name (#2231) (@agerescue)
-- **PR #2248** (2026-12-14): fix(plugin): pin CPython 3.12 for the uvx MCP server (@Twiink)
-- **PR #2247** (2026-12-14): fix(time_parser): anchor a yearless start month to the range end's year (@Twiink)
+- **PR #2273** (2026-12-18): chore(release): v13.5.0 (@doobidoo)
+- **PR #2270** (2026-12-18): feat(plugin): keep remember-session memories short enough to be found (@doobidoo)
+- **PR #2268** (2026-12-18): fix(time-parser): extract "last N weeks" in recall queries (@Rhys-Lindmark)
+- **PR #2266** (2026-12-17): fix(dashboard): refresh search results after saving memories and restore Ctrl+K (#2257) (@Corden404)
+- **PR #2265** (2026-12-16): feat(mcp): add tool profiles and clarify write and maintenance operations (@doobidoo)
+- **PR #2263** (2026-12-17): fix(ci): detect the claim re-check script by name in auto-assign tests (@abu-tahir-0)
 
 ---
 
@@ -3429,32 +3245,27 @@ Co-authored-by: Daniil Malai <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): hide consolidation run logs from search and recall
+## X. time-parser): extract "last N weeks" in recall queries
 
 **RULE**:
-When implementing operations in `changelog.d/2117.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2267.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `84998d1c`: storage): hide consolidation run logs from search and recall. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58a03129`: time-parser): extract "last N weeks" in recall queries. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2117.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2267.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **Consolidation run logs no longer crowd out search and recall (#2117, seung-waedet).**
-  Every consolidation run stores a `consolidation-run` memory (#2097). Those are the
-  newest rows, so time-only recall, including the session-start hook, returned run logs
-  instead of memories, and semantic search returned them too. Search and recall now
-  leave them out unless the caller filters by one of their tags or asks for their type
-  (`retrieve_memories(memory_type="consolidation-run")`, which finds them even after a tag edit). Listing and
-  `GET /api/consolidation/runs` still return them.
-  `retrieve()` takes `memory_type`, applied in the query before the limit, so
-  `retrieve_memories(memory_type=...)` finds a type even when nearer memories of other types fill
-  its window (Cloudflare: within Vectorize's 100-neighbour page).
-  Exact search (`search_memories` with `mode="exact"`) without a tag no longer finds run logs.
-  `search_memories` in `ranked` and `hybrid` mode now applies `tags` in the search, not after it.
+- **recall_memory ignored "last 2 weeks" when the query had another time word (#2267).**
+  `extract_time_expression` had no pattern for "last N days/weeks/months/years", so
+  in "recent auth notes from the last 2 weeks" only "recent" was read (7 days), and
+  "summer project progress in the last 2 weeks" searched the summer season. A query
+  that was only "last 3 days" also went to semantic search with "last 3 days" as the
+  search text instead of a time-only recall. The phrase is now extracted, so the
+  window is the one asked for and the words leave the search text.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3464,7 +3275,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `84998d1c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58a03129` are properly handled with clean fallback behavior.
 
 
 ## Consequences

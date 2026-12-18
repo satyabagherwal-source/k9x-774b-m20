@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T16:01:24.436Z",
-  "total_records": 4390,
+  "last_updated": "2026-12-18T16:18:24.736Z",
+  "total_records": 4391,
   "domains": {
     "A": {
       "total": 49,
@@ -2457,7 +2457,7 @@
       ]
     },
     "H": {
-      "total": 1184,
+      "total": 1185,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -3642,7 +3642,8 @@
         "domain_intelligence-technical-construction-intelligence-hf-obliteratus-qwen4-35b-a3b-obliterated-lea",
         "DOM-H-53FCFEEF",
         "DOM-H-D23749F1",
-        "DOM-H-D88EB7DB"
+        "DOM-H-D88EB7DB",
+        "DOM-H-E404788F"
       ]
     },
     "I": {
@@ -15340,8 +15341,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "41972943bb5ab859785e78574d594e5df8bef60ea3873f02beeb1c17f43047e3",
-      "created_at": "2026-12-17T08:06:41.707Z"
+      "content_hash": "d745b15bafb55dc8b81986f101287d2055a4d8130c466589963fb6d7a2245f96",
+      "created_at": "2026-12-18T16:17:41.986Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -24056,8 +24057,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "291cddf82a014602c706ae9484448b32fc362ab0939671cd1ee126c2009ea07b",
-      "created_at": "2026-12-17T08:09:14.070Z"
+      "content_hash": "a8b919ddc7cbe214f25592245ddbaf906f81e15903751d01453d35345c3d87f3",
+      "created_at": "2026-12-18T16:18:21.911Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -66190,8 +66191,8 @@
       "title": "Research & Knowledge Intelligence: Nanbeige/Nanbeige4.3-3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-research-knowledge-intelligence-nanbeige-nanbeige4-3-.md",
       "repository": "Nanbeige/Nanbeige4.3-3B",
-      "content_hash": "2b555fa42cb3b98bc1ad4252535946fd1459158b1d2fb050c53f0d194f7ef48a",
-      "created_at": "2026-12-09T20:14:32.633Z"
+      "content_hash": "2960296ee3c04ab491596d7b30a57bf6c56983dd7579b7ecee7c35cee8a36754",
+      "created_at": "2026-12-18T16:17:32.681Z"
     },
     "DOM-D-6CE4CE3C": {
       "record_id": "DOM-D-6CE4CE3C",
@@ -66241,8 +66242,8 @@
       "title": "Research & Knowledge Intelligence: hf-nanbeige-nanbeige4.3-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nanbeige-nanbeige4-3-3b-learnings-research-knowledge-intelligence-hf-nanbeige.md",
       "repository": "hf-nanbeige-nanbeige4.3-3b-learnings",
-      "content_hash": "7f8041070e33bf1e4d1429887981d0053f34e53c9a5c2ad991e2eb3dccdce399",
-      "created_at": "2026-12-09T20:15:22.926Z"
+      "content_hash": "b7f2ad4b7cb3893b7fe8808de62a24ecabe2eb85ab0f7035eeeae65681633a53",
+      "created_at": "2026-12-18T16:17:46.478Z"
     },
     "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openziti-zrok-core-invariants",
@@ -76174,8 +76175,8 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zseven-w-openpencil-learnings-architecture-intelligence-zseven-w-openpencil-lear.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "7447ee5e2e4990797781a870398764a94554c5de6000c9dc76f9c15692c0b28b",
-      "created_at": "2026-12-18T16:01:22.872Z"
+      "content_hash": "0dbcf950c339344b3680e33398a6f34cade92a6d81719f2e2557595b0b7f79ca",
+      "created_at": "2026-12-18T16:18:24.736Z"
     },
     "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-crazycodeboy-react-native-splash-screen-core",
@@ -78564,6 +78565,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T15:45:51.416Z"
+    },
+    "DOM-H-E404788F": {
+      "record_id": "DOM-H-E404788F",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "time-parser): extract \"last N weeks\" in recall queries",
+      "content": "When implementing operations in `changelog.d/2267.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "7f1ddc32dc7c81d93c879e4fad00ba8405e3c20e4ffc3f02e57a3cff39a60c7d",
+      "summary": "Prevents defects observed in production commit `58a03129`: time-parser): extract \"last N weeks\" in recall queries. Unvalidated execution pat -> When implementing operations in `changelog.d/2267.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, an",
+      "provenance": {
+        "source_uri": "project://doobidoo-mcp-memory-service/doobidoo-mcp-memory-service-learnings.md",
+        "source_version": "967e35c1",
+        "observed_at": "2026-12-18T16:17:39.250Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (doobidoo-mcp-memory-service)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of doobidoo-mcp-memory-service"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T16:18:20.554Z"
     }
   }
 }

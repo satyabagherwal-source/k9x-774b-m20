@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "53a5293c",
+    "sourceVersion": "967e35c1",
     "license": "Apache-2.0",
-    "contentHash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
-    "lastHarvestedAt": "2026-12-17T08:06:39.953Z",
+    "contentHash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
+    "lastHarvestedAt": "2026-12-18T16:17:41.139Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -14575,8 +14575,8 @@
     "sourceUrl": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B",
     "sourceVersion": "hf-nanbeige-nanbeige4.3-3b",
     "license": "Open-Source",
-    "contentHash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
-    "lastHarvestedAt": "2026-12-09T20:14:32.341Z",
+    "contentHash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
+    "lastHarvestedAt": "2026-12-18T16:17:32.245Z",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b"
   },
   "react-react-native-web": {

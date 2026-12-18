@@ -20096,3 +20096,6 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `ece48ea4` | Multi-dimensional audit evidence | 2026-12-18T15:45:16.700Z |
 | `learn-dom-d-79d6066f` | `project://gravitl-netmaker` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gravitl-netmaker-learnings.md` | 2026-12-18T15:45:51.481Z |
 | `learn-huggingface-ideogram-ai-ideogram-4-6-dev` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev` | `hf-ideogra` | Multi-dimensional audit evidence | 2026-12-18T16:01:09.222Z |
+| `learn-huggingface-nanbeige-nanbeige4-3-3b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-3B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-18T16:17:32.245Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `967e35c1` | Multi-dimensional audit evidence | 2026-12-18T16:17:41.139Z |
+| `learn-dom-h-e404788f` | `project://doobidoo-mcp-memory-service` | `967e35c1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-18T16:18:20.642Z |

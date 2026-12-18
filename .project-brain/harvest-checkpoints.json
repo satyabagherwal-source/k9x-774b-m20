@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T16:01:09.239Z",
+  "last_updated": "2026-12-18T16:17:41.149Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "cf8f2f32476f75ba76ce1094c65ddebfdd714909afafffb55ad7495dae5a3b64",
-      "verified_at": "2026-12-17T08:06:39.964Z",
+      "content_hash": "98fcf5bc576022ce450b60ca779836da523e5b9c7c91caafee99e5441c371218",
+      "verified_at": "2026-12-18T16:17:41.149Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T08:06:39.964Z"
+      "last_updated": "2026-12-18T16:17:41.149Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -22071,14 +22071,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nanbeige-nanbeige4-3-3b",
-      "content_hash": "6ca553b8558bda3c952ae56bb0366c7fc7bb24d81e798ace9091d30576d6091c",
-      "verified_at": "2026-12-09T20:14:32.349Z",
+      "content_hash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
+      "verified_at": "2026-12-18T16:17:32.264Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:14:32.349Z"
+      "last_updated": "2026-12-18T16:17:32.264Z"
     },
     "react/react-native-web": {
       "repository": "react/react-native-web",
