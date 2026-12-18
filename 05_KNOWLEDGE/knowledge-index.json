@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T22:31:43.223Z",
+  "last_updated": "2026-12-18T22:44:34.397Z",
   "total_verified_learnings": 9358,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112215,9 +112215,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "28955bd1e450e97119557f14a981ff93df89023f2718bd692a3e2bad365c997c",
+      "content_hash": "f278f82e68887e399f22b97c137ceeaa421d209cb98501e9f8dd699a2d9cc54d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T16:01:24.695Z"
+      "persisted_at": "2026-12-18T22:44:34.397Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113739,9 +113739,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "886c6e5b0e94e392b014fdad0ca2366b8881ebed350e09ffd7ba67434036f586",
+      "content_hash": "c12038f8fb973e3e4c00b8052278820f37bede847e1973b9d0612469cadfb50d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T22:17:33.255Z"
+      "persisted_at": "2026-12-18T22:44:32.793Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -303912,7 +303912,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "cd7e7bb2c4217be08a2f105de5cae50123d59681036c636b7d08ef77860ec271",
+      "content_hash": "4bc34cd55e6e1cc569293598876ba3b5901ede9077de74341e83eade4cc96206",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -303921,7 +303921,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:22:01.173Z",
+      "verified_at": "2026-12-18T22:44:18.385Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303938,9 +303938,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "d1a981c74dabb114c182778fa7632b6d1a568a4aa67ed9ac273dbca8ec869f34",
+      "content_hash": "9326a192721e7ea0daecca2d3c7418a4640282979c926b2b08412a7298680d04",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T10:22:02.170Z"
+      "persisted_at": "2026-12-18T22:44:19.110Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -303976,9 +303976,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "47ded41fc1b8734758e79da9d1c463034b9a1170487b889dc9f8a3f17ccfa4b9",
+      "content_hash": "0b50bbfce2a45cbd2423b5db85bb51095f165252a3fb134780cb206479661ac3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T10:22:23.131Z"
+      "persisted_at": "2026-12-18T22:44:30.919Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -310967,9 +310967,9 @@
       "title": "Technical Construction Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d85de5ff14e3710be9529265dc057ed68728d01830affecd754c0dd2f265dfc",
+      "content_hash": "9030018afbe347e6bbe51ba3f7dd0278a28794dff534c5431d157e06eac92a8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:01:24.436Z"
+      "persisted_at": "2026-12-18T22:44:34.096Z"
     },
     "learn-github-software-mansion-argent": {
       "learning_id": "learn-github-software-mansion-argent",
@@ -516993,13 +516993,13 @@
       "item_id": "candidate_directive-email_mirror-fix-the-text-of-attached-emails-being-dropped",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E5BX-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SM72-email_mirror-fix-the-text-of-attached-emails-being-dropped.md",
       "title": "email_mirror: Fix the text of attached emails being dropped.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bfceaaf481ed8906b97653804eb3cb756bd5303c8d4092a9f98e1b9d995fbc1",
+      "content_hash": "6418d01bbeb0ae8d27b10605c80d22e6305ecc9bcbec633f1151c75faac2147b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-18T16:01:24.093Z"
+      "persisted_at": "2026-12-18T22:44:33.758Z"
     },
     "rule-14442": {
       "learning_id": "rule-14442",
@@ -520187,13 +520187,13 @@
       "item_id": "candidate_directive-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TVA9-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKYP-variables-keep-overflowing-variant-columns-reachable-in-the-variables-panel.md",
       "title": "variables): keep overflowing variant columns reachable in the variables panel",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4627de63d62ff40deb6752d44d5f62de41958b29d5c701d37ea7dfc3094fa753",
+      "content_hash": "0e82c189f7ba78c7ab64a32065ef4c325cf67e885f1b2527720d97e880c90e49",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T22:17:32.578Z"
+      "persisted_at": "2026-12-18T22:44:32.162Z"
     },
     "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zseven-w-openpencil-learnings-core-invariants",
@@ -520203,9 +520203,9 @@
       "title": "Architecture Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "63076365b421f0024a29c1bfa203b98bb52364ffdf99346956d4fca02d1e082d",
+      "content_hash": "1651917d22ab385b82e57d95edad45257b492f7580a80bf9c7c026fca75b63a7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-18T22:17:32.935Z"
+      "persisted_at": "2026-12-18T22:44:32.488Z"
     },
     "rule-14526": {
       "learning_id": "rule-14526",

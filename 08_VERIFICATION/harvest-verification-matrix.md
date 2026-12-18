@@ -20146,3 +20146,4 @@
 | `CYCLE-20261218-BKWG` | `2026-12-18T22:31:18.928Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`3a080fe4...`) |
 | `CYCLE-20261218-BQY9` | `2026-12-18T22:31:26.769Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`49a57fe2...`) |
 | `CYCLE-20261218-BU5P` | `2026-12-18T22:31:30.925Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14852` | Yes (`703ad3c9...`) |
+| `CYCLE-20261218-SAM0` | `2026-12-18T22:44:18.744Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`4bc34cd5...`) |

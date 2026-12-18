@@ -20179,3 +20179,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-18T22:31:18.934Z |
 | `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `ae5312ae` | Multi-dimensional audit evidence | 2026-12-18T22:31:26.775Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1514ec7f` | Multi-dimensional audit evidence | 2026-12-18T22:31:30.931Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-18T22:44:18.750Z |

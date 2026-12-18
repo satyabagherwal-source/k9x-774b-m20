@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T22:31:30.944Z",
+  "last_updated": "2026-12-18T22:44:18.767Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -395,14 +395,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "content_hash": "cd7e7bb2c4217be08a2f105de5cae50123d59681036c636b7d08ef77860ec271",
-      "verified_at": "2026-12-13T10:22:01.738Z",
+      "content_hash": "4bc34cd55e6e1cc569293598876ba3b5901ede9077de74341e83eade4cc96206",
+      "verified_at": "2026-12-18T22:44:18.766Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:22:01.738Z"
+      "last_updated": "2026-12-18T22:44:18.766Z"
     },
     "Lightricks/LTX-2.5": {
       "repository": "Lightricks/LTX-2.5",
