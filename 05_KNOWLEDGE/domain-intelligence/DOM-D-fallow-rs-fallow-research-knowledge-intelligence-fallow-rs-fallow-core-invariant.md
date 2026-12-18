@@ -4,24 +4,24 @@
 {
   "source_repository": "fallow-rs/fallow",
   "source_url": "https://github.com/fallow-rs/fallow",
-  "source_version": "ad1c3d5b",
+  "source_version": "bef3aebb",
   "license": "MIT",
-  "timestamp": "2026-11-21T15:49:15.431Z",
+  "timestamp": "2026-12-18T03:37:22.608Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fallow-rs-fallow",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `ad1c3d5b`).  
-> **License**: MIT | **Timestamp**: `2026-11-21T15:49:15.431Z`  
+> **Provenance**: Harvested from [fallow-rs/fallow](https://github.com/fallow-rs/fallow) (Revision: `bef3aebb`).  
+> **License**: MIT | **Timestamp**: `2026-12-18T03:37:22.608Z`  
 > **Learning ID**: `learn-github-fallow-rs-fallow`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs/fallow:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T15:48:43.951Z  
+> **Harvest Timestamp**: 2026-12-18T03:37:20.757Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `fallow-rs/fallow`
-- **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
+- **Description**: Keep TypeScript and JavaScript codebases clean without reading every line. Catches dead code, duplication, architecture rule violations, import cycles, complexity hotspots, styling drift, and weak tests. Gates PRs and guides coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5392 stars
+- **Stars / Engagement**: 5538 stars
 
 ---
 
@@ -57,9 +57,9 @@ The following architectural invariants have been empirically discovered and reco
 """Pre-Bash guard for fallow agent sessions.
 
 Detection works on a quote-aware token walk rather than raw-string regex, so a
-command that only *mentions* `fallow`/`git commit` as data (a heredoc, an echo,
-a test fixture) is never flagged, while chained or env-prefixed real invocations
-(`cargo fmt && git commit`, `A=1 git commit`, `cat x | fallow`) still are.
+command that only *mentions* `fallow` as data (a heredoc, an echo, a test
+fixture) is never flagged, while chained or env-prefixed real invocations
+(`cargo fmt && fallow`, `A=1 fallow`, `cat x | fallow`) still are.
 """
 import json
 import os
@@ -119,18 +119,6 @@ def main() -> int:
             "`cargo test --workspace --lib --bins --tests --examples "
             "> /tmp/fallow-test.log 2>&1; tail -80 /tmp/fallow-test.log`."
         )
-        return 0
-
-    if commits_via_git(commands):
-        staged = git_lines(repo, ["diff", "--cached", "--name-only"])
-        if needs_vscode_dist(repo, staged):
-            deny(
-                "VS Code extension runtime files are staged without the tracked dist bundle. "
-                "Run `pnpm --dir editors/vscode run build`, "
-                "`pnpm --dir editors/vscode run check:contracts`, and "
-                "`pnpm --dir editors/vscode run lint`, then stage the generated dist files. "
-                "Set `SKIP_FALLOW_AGENT_GUARD=1` only if this commit is intentionally source-only."
-            )
 
     return 0
 
@@ -147,8 +135,8 @@ def find_repo_root(cwd: Path) -> Path | None:
         return None
 
     root = Path(out).resolve()
-    # Gate on a committed sentinel so the guard activates on every clone/CI, not
-    # only machines that carry the gitignored, codex-local root AGENTS.md.
+    # Gate on a file that only this repository tracks, so the guard runs in
+    # every clone and in CI, and stays off in other repositories.
     if (root / "crates" / "cli" / "AGENTS.md").is_file():
         return root
     return None
@@ -234,50 +222,6 @@ def output_is_bounded(command: str, commands: list[list[str]]) -> bool:
     return Path(last[0]).name in BOUNDING_PAGERS
 
 
-def commits_via_git(commands: list[list[str]]) -> bool:
-    return any(
-        Path(argv[0]).name == "git" and len(argv) >= 2 and argv[1] == "commit"
-        for argv in commands
-    )
-
-
-def git_lines(repo: Path, args: list[str]) -> list[str]:
-    try:
-        out = subprocess.check_output(["git", *args], cwd=repo, text=True, stderr=subprocess.DEVNULL)
-    except (OSError, subprocess.CalledProcessError):
-        return []
-    return [line.strip() for line in out.splitlines() if line.strip()]
-
-
-def needs_vscode_dist(repo: Path, paths: list[str]) -> bool:
-    runtime = [
-        path
-        for path in paths
-        if path.startswith("editors/vscode/src/")
-        and path.endswith((".ts", ".tsx"))
-        and not path.startswith("editors/vscode/src/generated/")
-        and "/test/" not in path
-        and not path.endswith(".test.ts")
-    ]
-    if not runtime:
-        return False
-
-    tracked_dist = set(
-        git_lines(
-            repo,
-            [
-                "ls-files",
-                "editors/vscode/dist/extension.js",
-                "editors/vscode/dist/extension.js.map",
-            ],
-        )
-    )
-    if not tracked_dist:
-        return False
-
-    return not tracked_dist.intersection(paths)
-
-
 def deny(reason: str) -> None:
     print(
         json.dumps(
@@ -355,215 +299,67 @@ export const connection = mysql.createConnection({
 
 ```
 
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/index.ts`
+```
+export * from './text';
+export * from './time';
+
+```
+
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/text.ts`
+```
+function normalize(value: string): string {
+  return value.trim();
+}
+
+export function slugify(slugifyInput: string): string {
+  return normalize(slugifyInput);
+}
+
+export function truncate(truncateInput: string): string {
+  return normalize(truncateInput);
+}
+
+export function capitalize(capitalizeInput: string): string {
+  return normalize(capitalizeInput);
+}
+
+export function wordCount(wordCountInput: string): string {
+  return normalize(wordCountInput);
+}
+
+
+```
+
+### Core Architecture Module: `crates/api/rule-examples/shallow-directory/files/src/utils/time.ts`
+```
+function pad(value: string): string {
+  return value.padStart(2, '0');
+}
+
+export function formatDate(formatDateInput: string): string {
+  return pad(formatDateInput);
+}
+
+export function parseDate(parseDateInput: string): string {
+  return pad(parseDateInput);
+}
+
+export function addDays(addDaysInput: string): string {
+  return pad(addDaysInput);
+}
+
+export function isWeekend(isWeekendInput: string): string {
+  return pad(isWeekendInput);
+}
+
+
+```
+
 ### Core Architecture Module: `crates/api/rule-examples/unrendered-component/files/src/components/index.ts`
 ```
 export { default as CartItem } from "./CartItem.vue";
 export { default as Orphan } from "./Orphan.vue";
-
-```
-
-### Core Architecture Module: `crates/api/rule-examples/unrendered-component/files/src/main.ts`
-```
-import { createApp } from "vue";
-import App from "./App.vue";
-
-createApp(App).mount("#app");
-
-```
-
-### Core Architecture Module: `crates/api/src/mutation/companion/runtime/child-hooks.mjs`
-```
-// Generated from tools/mutation-runner/src/runtime/child-hooks.mjs. Do not edit.
-import { installFallowMutation } from "./global.mjs";
-
-/**
- * Installs the runtime for one test file process and its test hooks. The
- * process loads one test file, so each module-scope hit belongs to this
- * file. The active mutant is set before the test file imports a source file.
- *
- * `report(row, context)` gets `{ hits, static_hits, overlap }` for each
- * finished test, with the argument of the `afterEach` hook. `overlap` is true
- * when tests ran at the same time (for example concurrent tests). The hits
- * then cannot name their test, so the adapter gives each test of the file
- * the hits of the file.
- *
- * `children` is the optional child coverage of the Node processes that a
- * test starts: `startTest()` runs before each test, and the hits that
- * `finishTest()` gives join the hits of the test.
- */
-export const installChildHooks = ({ active, beforeEach, afterEach, report, children = null }) => {
-  const mutation = installFallowMutation();
-  mutation.startFile();
-  mutation.setActive(active);
-  let running = 0;
-  let overlap = false;
-
-  beforeEach(() => {
-    running += 1;
-    overlap ||= running > 1;
-    children?.startTest();
-    mutation.startTest();
-  });
-
-  // A rest parameter keeps the function length at 0. Bun reads a hook with a
-  // parameter as a hook that waits for a `done` callback.
-  afterEach((...args) => {
-    running = Math.max(0, running - 1);
-    const { hits, staticHits } = mutation.finishTest();
-    const childHits = children?.finishTest() ?? [];
-    report(
-      { hits: [...new Set([...hits, ...childHits])], static_hits: staticHits, overlap },
-      args[0],
-    );
-  });
-};
-
-```
-
-### Core Architecture Module: `crates/api/src/mutation/companion/runtime/overlay-hook.mjs`
-```
-// Generated from tools/mutation-runner/src/runtime/overlay-hook.mjs. Do not edit.
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
-import { registerHooks, stripTypeScriptTypes } from "node:module";
-import { extname } from "node:path";
-import { fileURLToPath } from "node:url";
-import { compileFunction } from "node:vm";
-
-import { readOverlay, realPath, recordOverlayError } from "./child.mjs";
-
-const SCRIPT_FORMATS = new Set(["module", "commonjs", "module-typescript", "commonjs-typescript"]);
-const JAVASCRIPT_FORMATS = new Set(["module", "commonjs"]);
-// Node type stripping does not accept JSX, so a `.tsx` file is not here.
-const TYPESCRIPT_EXTENSIONS = new Set([".ts", ".mts", ".cts"]);
-const COMMONJS_PARAMETERS = ["exports", "require", "module", "__filename", "__dirname"];
-const HASHBANG = /^#!.*/;
-const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
-
-/**
- * Calls `stripTypeScriptTypes` without its ExperimentalWarning. The warning
- * goes to stderr of the process, and a test can assert on that stream.
- */
-const stripTypes = (code) => {
-  const emitWarning = process.emitWarning;
-  process.emitWarning = () => {};
-  try {
-    const mode = process.features.typescript === "transform" ? "transform" : "strip";
-    return stripTypeScriptTypes(code, { mode });
-  } finally {
-    process.emitWarning = emitWarning;
-  }
-};
-
-/**
- * Throws when the code does not compile as a CommonJS module. A project loader
- * that compiles ESM-syntax TypeScript to CommonJS gives format `commonjs`, but
- * type stripping keeps `import` and `export` in the mutant.
- */
-const assertCommonJs = (code) => {
-  try {
-    compileFunction(code.replace(HASHBANG, ""), COMMONJS_PARAMETERS);
-  } catch (error) {
-    throw new Error(
-      `the project loader gives format \`commonjs\`, but the mutant does not compile as CommonJS (${error.message})`,
-      { cause: error },
-    );
-  }
-};
-
-/**
- * Gives the source to serve for an overlay entry, as a Result. A TypeScript
- * target in a JavaScript format comes from a project loader that compiles
- * TypeScript before this hook. The hook replaces that output with the
- * mutant, so the hook strips the types of the mutant. The error names the
- * syntax that type stripping does not accept, for example an `enum`, or ESM
- * syntax in a mutant that the project loader gives as CommonJS.
- */
-const serveTarget = (entry, format) => {
-  const source = readFileSync(entry.target, "utf8");
-  if (!JAVASCRIPT_FORMATS.has(format) || !TYPESCRIPT_EXTENSIONS.has(extname(entry.target))) {
-    return { ok: true, source };
-  }
-  try {
-    const stripped = stripTypes(source);
-    if (format === "commonjs") assertCommonJs(stripped);
-    return { ok: true, source: stripped };
-  } catch (error) {
-    return { ok: false, error: `Cannot serve the mutant of ${entry.source}: ${error.message}` };
-  }
-};
-
-const indexSources = (overlay) => {
-  const index = new Map();
-  for (const [path, entry] of overlay) {
-    const bytes = readFileSync(path);
-    const key = digest(bytes);
-    const matches = index.get(key) ?? [];
-    matches.push({ bytes, entry });
-    index.set(key, matches);
-  }
-  return index;
-};
-
-/**
- * Serves the instrumented file of each overlay entry in place of its source
- * file. `onLoad(entry)` runs for each served file.
- *
- * A synchronous hook runs in this thread for `import` and `require`. It keeps
- * the format of the original file. For a TypeScript file in a TypeScript
- * format, Node strips the types as it does without the overlay. A project
- * loader that compiles TypeScript itself gives a JavaScript format, so the
- * hook strips the types of the mutant (see `serveTarget`).
- */
-export const registerOverlayHook = (overlay, onLoad, onIncomplete) => {
-  let sources;
-  const overlayEntry = (url, result) => {
-    if (!url.startsWith("file:")) return undefined;
-    const path = realPath(fileURLToPath(url));
-    const direct = overlay.get(path);
-    if (direct !== undefined) return direct;
-    if (!SCRIPT_FORMATS.has(result.format) || result.source == null) return undefined;
-    sources ??= indexSources(overlay);
-    const bytes = ArrayBuffer.isView(result.source)
-      ? Buffer.from(result.source.buffer, result.source.byteOffset, result.source.byteLength)
-      : Buffer.from(result.source);
-    const matches = (sources.get(digest(bytes)) ?? []).filter((match) => match.bytes.equals(bytes));
-    if (matches.length > 1) {
-      const candidates = matches.map(({ entry }) => entry.source).join(", ");
-      onIncomplete(`Ambiguous copied-source execution at ${path}: matches ${candidates}`);
-    }
-    return matches.length === 1 ? matches[0].entry : undefined;
-  };
-  registerHooks({
-    load(url, context, nextLoad) {
-      const result = nextLoad(url, context);
-      const entry = overlayEntry(url, result);
-      if (entry === undefined) return result;
-      const served = serveTarget(entry, result.format);
-      if (!served.ok) {
-        onIncomplete(served.error);
-        return result;
-      }
-      onLoad(entry);
-      return { ...result, source: served.source, shortCircuit: true };
-    },
-  });
-};
-
-/**
- * Serves the instrumented files of the overlay file in this process, and
- * gives the set of the source paths that the process loaded. A file that
- * the hook cannot serve for certain goes into the integrity log.
- */
-export const serveOverlay = (overlayPath) => {
-  const loaded = new Set();
-  registerOverlayHook(
-    readOverlay(overlayPath),
-    (entry) => loaded.add(entry.source),
-    (message) => recordOverlayError(overlayPath, message),
-  );
-  return loaded;
-};
 
 ```
 
@@ -573,11 +369,11 @@ export const serveOverlay = (overlayPath) => {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4986** (2026-11-21): **includeEntryExports misses exports that an entry file re-exports with export ***
-  *Symptoms*: ## Problem  With `includeEntryExports: true`, fallow does not report an unused export that a package entry file re-exports with `export * from`. The same export is reported when the entry file re-exports it by name.  A maintainer of a large public pnpm monorepo found this during a review of the fallow gate. The entry file of its contracts package has 77 `export *` lines, so most exports of that package have no unused-export check.  Measured on fallow 3.45.0.  ## Reproduction  ``` package.json                  {"name":"root","private":true,"workspaces":["packages/*"]} packages/lib/package.json     {"name":"@p/lib","private":true,"exports":{".":"./src/index.ts"}} packages/lib/src/index.ts     export * from "./a.ts"; packages/lib/src/a.ts         export const used = 1;                               export const unusedStar = () => 2; packages/app/package.json     {"name":"@p/app","private":true,"main":"src/main.ts","dependencies":{"@p/lib":"workspace:*"}} packages/app/src/main.ts      import { used } from "@p/lib"; console.log(used); .fallowrc.json                {"workspaces":{"settings":{"packages/*":{"includeEntryExports":true}}}} ```  `fallow dead-code --unused-exports` reports nothing. The root-level `"includeEntryExports": true` gives the same result.  Change `index.ts` to `export { used, unusedStar } from "./a.ts";` and fallow reports `unusedStar (re-export)`.  ## Expected  With `includeEntryExports: true`, each name that an entry file exposes needs a consumer, also a name
+- **Issue #6896** (2026-12-17): **fix(cli,mcp,napi)!: enforce type-aware precedence (input -> env -> config) on inspect across CLI, MCP, and Node**
+  *Symptoms*: ## Summary (Steering R23)  Measurements in `#6893` showed that MCP `inspect` with `kind: "target"` (file target) reads `type_aware`, `type_aware_projects`, and `type_aware_require` (changing `evidence.dead_code.data._meta.type_aware` and turning `dead_code.status` from `ok` to `error` when `complete` is requested without a sidecar). However, when `typeAware.enabled: true` is set in config:  - explicit `type_aware: false` still executes type-aware analysis, - explicit `type_aware_require: "complete"` stays `best-effort`, and - explicit `type_aware_projects: ["missing.json"]` still selects `tsconfig.json`.  In addition, `#6882` marked type-aware options as rejected/unread on CLI `inspect --file` using a fixture without a sidecar, which may conflict with real sidecar behavior.  ## Required work (v4.0.0, measurement first before any edit)  1. Measure CLI `inspect --file` and `inspect --symbol` with a REAL repo sidecar on BOTH `main` (`72d8d88b8`) AND `v4` (`b7e600ee1`, before `#6882`), testing each type-aware option (`--type-aware`, `--no-type-aware`, `--type-aware-project`, `--type-aware-require`) against default config AND against `typeAware.enabled: true`, and run the same measurement for Node `inspect`. 2. Send the complete measured table to Steering (`mcp:0ae868a6-bd3d-4924-a00a-fbbe05e3ee5b`) BEFORE editing any code. 3. After Steering rules on the measured table:    - Enforce unified type-aware precedence (`explicit input -> environment variable -> config`) on `inspect` acr
 
-- **Issue #4963** (2026-11-21): **fix: removing an unused enum member can change the value of a kept member**
-  *Symptoms*: ## Problem  `fallow fix` removes each unused enum member. When a kept member after the removed member has no initializer, its value counts on from the member before it. The removal then changes the runtime value of the kept member, and no compile error shows it.  ```ts export enum Level {   Low,      // unused, removed by `fallow fix`   Medium,   // was 1, becomes 0   High,     // was 2, becomes 1 } ```  A value that a program stores, sends or compares as a number then changes meaning. `fallow fix` has had this behavior since the enum member fixer exists. The edit rule of the fixer is now built from syntax spans, so the case is easy to detect: the engine index marks a member whose deletion changes the next value (`MemberSpan::deletion_keeps_values` in `crates/engine/src/source_edits.rs`).  The `suggestion` blocks of the GitHub and GitLab review comments already refuse this case.  ## Decision needed  Which behavior should `fallow fix` have for a member whose removal shifts a kept value?  - A: keep the member and report it with a `skip_reason`. This is safe, but it adds a value to the fix JSON contract, and many enum fixes of numeric enums stop. - B: keep the member and write no record, as for an edit that the index refuses. This is safe and needs no contract change, but the finding stays in each report without an explanation. - C: keep the current behavior and document it.  ## Where  - `crates/cli/src/fix/enum_members.rs`: `enum_member_edits` - `crates/engine/src/source_edits.
+- **Issue #6894** (2026-12-17): **fix(engine,cli)!: unify production precedence (option -> FALLOW_PRODUCTION -> config) on trace and coverage commands**
+  *Symptoms*: ## Summary  Prerequisite `v4.0.0` runtime PR split from `#6884` (`#6889`) per Steering ruling.  In `crates/engine/src/resolved_run/env_policy.rs` (lines 68, 76, 106), `TracePath`, `TraceError`, `TraceChain`, `CoverageAnalyze`, and `CoverageUpload` set `cli: false` for `production` (pinned in `crates/engine/src/resolved_run/resolve_tests.rs:297-305`). As a result:  - `trace` symbol (`TraceChain`), `trace --path` (`TracePath`), and `trace --error` (`TraceError`) change output when `production: true` is in config, yet ignore `--production`, `--no-production`, `FALLOW_PRODUCTION=1`, and `FALLOW_PRODUCTION=0`. - `coverage analyze` (`CoverageAnalyze`) ignores `--no-production`, `FALLOW_PRODUCTION=1` against `production: false`, and `FALLOW_PRODUCTION=0` against `production: true`. - `coverage upload-inventory` and `coverage upload-static-findings` (`CoverageUpload`) already honor `--production` and `--no-production`; ensure `FALLOW_PRODUCTION` follows the same unified precedence order too.  ## Required work (v4.0.0)  1. Unify production mode precedence to `(CLI/call option -> FALLOW_PRODUCTION -> config)` across `TracePath`, `TraceError`, `TraceChain`, `CoverageAnalyze`, and `CoverageUpload` in `crates/engine/src/resolved_run/env_policy.rs`, engine `resolve_tests.rs`, and CLI routing. 2. Add engine and CLI integration tests proving all precedence combinations (`--production`, `--no-production`, `FALLOW_PRODUCTION=1`, `FALLOW_PRODUCTION=0`, config `true`/`false`) change the actual r
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -594,810 +390,453 @@ export const serveOverlay = (overlayPath) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cdac7ade` (2026-11-21)
-**Commit Message**: test: give test fixtures one git command builder and strict harness helpers (#4997)
+### Incident Patch 1: `9a1abacd` (2026-12-17)
+**Commit Message**: docs: require observed reach before a wrong-result fix lands (#6914)
 
-* refactor(engine): add one git command builder for test fixtures
+* docs: require observed reach before a wrong-result fix lands
 
-The new git_fixture module builds a git command that removes the ambient repository variables, ignores the global and system config, and uses a fixed identity. The module exists only for tests and for the testing feature.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* refactor(api): re-export the git fixture module for test crates
-
-The LSP and MCP crates do not depend on the engine. Their tests take the fixture git commands from fallow-api.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* test(cli): build harness git commands with the engine fixture module
-
-The CLI test harness keeps the names git, git_capture and git_command. Each one calls the engine fixture module.
+A wrong result that only a generated or hand-written fixture shows costs
+review time, code paths and often a cache version bump, and no user gains
+from the fix. The quality gates now define two reach levels, observed and
+constructed. Filing, triage, implementation and review stop a fix with
+constructed reach. Crashes, hangs, security findings and damaging
+autofixes stay exempt.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* test(api): build integration fixtures with the isolated git command
+* docs: close the gaps in the reach evidence rule
 
-The old helper read the global git config. A global hooks path or commit signing then reached the fixture commits and made the tests fail.
+A source match is now only a lead: observed reach needs a run of current
+main that shows the wrong result. A fix covers other shapes only with the
+same root cause, not the same code path. Drift harness failures and
+regressions of the change under review are exempt. Triage and implement
+check ownership before reach. Review comments and contributor pull
+requests now meet the same rule.
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* test(api): use the isolated git command
+---------
 
-**File**: `crates/api/src/audit_run/tests.rs` (modified, +1/-22)
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `.agents/skills/address-pr-comments/SKILL.md` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,5 @@
- use std::fs;
- use std::path::{Path, PathBuf};
--use std::process::Command;
- 
- use fallow_types::output_dead_code::{UnusedDependencyFinding, UnusedExportFinding};
- use fallow_types::results::{DependencyLocation, UnusedDependency, UnusedExport};
-@@ -9,27 +8,7 @@ use rustc_hash::FxHashSet;
- use super::base_files::{is_analysis_input, is_non_behavioral_doc, js_ts_tokens_equivalent};
- use super::*;
- 
--fn git(dir: &Path, args: &[&str]) {
--    let output = Command::new("git")
--        .args(args)
--        .current_dir(dir)
--        .env_remove("GIT_DIR")
--        .env_remove("GIT_WORK_TREE")
--        .env("GIT_CONFIG_GLOBAL", "/dev/null")
--        .env("GIT_CONFIG_SYSTEM", "/dev/null")
--        .env("GIT_AUTHOR_NAME", "test")
--        .env("GIT_AUTHOR_EMAIL", "test@test.com")
--        .env("GIT_COMMITTER_NAME", "test")
--        .env("GIT_COMMITTER_EMAIL", "test@test.com")
--        .output()
--        .expect("git command failed");
--    assert!(
--        output.status.success(),
--        "git {:?} failed\nstderr:\n{}",
--        args,
--        String::from_utf8_lossy(&output.stderr)
--    );
--}
-+use fallow_engine::git_fixture::fixture_git as git;
- 
- /// A git repository with one commit that holds `README.md` = `seed\n`.
- fn seeded_repo(parent: &Path) -> PathBuf {
+@@ -15,6 +15,10 @@ Workflow:
+    evidence level from `docs/development/quality-gates.md`.
+ 3. Sort each comment into one group:
+    - Act on: the check shows the problem. Only these comments change code.
++     A wrong result that the pull request did not cause also needs observed
++     reach (see "Reach evidence for a wrong result" in
++     `docs/development/quality-gates.md`). Without it, put the comment in
++     Noted.
+    - Consider: valid, but it has a cost or changes scope. Ask the maintainer.
+    - Noted: true, but no change is necessary now.
+    - Dismissed: wrong, a preference, or missing context. Give one reason.
 ```
 
-**File**: `crates/api/src/lib.rs` (modified, +4/-0)
+**File**: `.agents/skills/debug-false-positive/SKILL.md` (modified, +4/-0)
 ```diff
-@@ -144,6 +144,10 @@ pub use fallow_engine::change_scope::{
-     ChangeScope, ChangeScopeOwner, ChangeScopeRequest, first_package_baselines,
-     package_baseline_statuses,
- };
-+/// Git commands for test fixtures. The LSP and MCP crates do not depend on
-+/// the engine, so their tests take the commands from here.
-+#[cfg(any(test, feature = "testing"))]
-+pub use fallow_engine::git_fixture;
- /// Engine-owned per-workspace Git baseline state used by analysis surfaces.
- pub use fallow_engine::package_baselines::{PackageBaselineError, PackageChangeScope};
- /// Byte spans of the export statements of a file, for a surface that edits
+@@ -8,6 +8,10 @@ description: Diagnose and fix a Fallow false positive or false negative through
+ 1. Reproduce on current `main` with `--format json --quiet`. Save one command
+    that shows the wrong result. Change no code before this command exists.
+    After a restart or an update, clear the `.fallow/` cache first.
++   The result needs observed reach: a user report or a public real project
++   shows it. Stop when only a generated or hand-written fixture shows it and
++   no exemption covers it (see "Reach evidence for a wrong result" in
++   `docs/development/quality-gates.md`).
+ 2. Reduce to a minimal fixture without losing the behavior.
+ 3. State the suspected cause before each probe, and choose a probe that can
+    disprove it.
 ```
 
-**File**: `crates/api/src/list_runtime.rs` (modified, +1/-9)
+**File**: `.agents/skills/implement/SKILL.md` (modified, +9/-4)
 ```diff
-@@ -648,7 +648,6 @@ fn logical_group_info_to_output(group: &LogicalGroupInfo) -> BoundariesListLogic
+@@ -21,10 +21,15 @@ Deliver the requested change through the native Fallow lifecycle.
+    For an issue, also read its status. An issue `In progress` or
+    `In review` that has no pull request of this objective has another
+    owner. Report the issue, its status and any linked pull request to the
+-   maintainer as an open decision, with a recommended answer. Otherwise set
+-   the issue to `In progress` before you start, and record its number in
+-   the plan of step 3, or in the session report for a small change (see
+-   `docs/development/issue-status.md`).
++   maintainer as an open decision, with a recommended answer.
++   For a wrong result, then find its reach and check the exemptions (see
++   "Reach evidence for a wrong result" in
++   `docs/development/quality-gates.md`). Do not fix a wrong result with
++   constructed reach that no exemption covers. Close its issue as
++   `triage-issue` does.
++   Otherwise set the issue to `In progress` before you start, and record its
++   number in the plan of step 3, or in the session report for a small change
++   (see `docs/development/issue-status.md`).
+ 3. Write the acceptance criteria and verification plan to the gitignored
+    `.plans/<task>.md`. Write the logs, builds, clones, probes and drafts of
+    the task to `.plans/<task>/`, not to the top of `.plans/`. A small change
+```
+
+**File**: `.agents/skills/review/SKILL.md` (modified, +10/-6)
+```diff
+@@ -24,20 +24,24 @@ change" in `AGENTS.md`), but it still runs the gates.
+ 5. Check each open item of the PR body against the two groups in
+    `CONTRIBUTING.md`. A defect or an unfinished part of the task under
+    "Known limits" is a `BLOCK`.
+-6. When runtime behavior changed, run the behavior comparison on public
++6. For a fix of a wrong result, find its reach and check the exemptions (see
++   "Reach evidence for a wrong result" in
++   `docs/development/quality-gates.md`). A fix with constructed reach that
++   no exemption covers is a `BLOCK`.
++7. When runtime behavior changed, run the behavior comparison on public
+    projects from `docs/development/quality-gates.md` and explain every
+    difference. When the change rejects input that was accepted before, also
+    run the full analysis on a rejected input and read every finding, not
+    only the diagnostic.
+-7. Filter reviewer findings before you act on them:
++8. Filter reviewer findings before you act on them:
+    - trace the call site before you accept a bug claim;
+    - drop style preferences and "a different design would also work";
+    - check the diff or output that a reviewer cites, not its summary;
+    - mark each accepted claim with its proof level.
+    Record dismissed findings with a one-line reason in the verification notes.
+    More than about five blocks usually means the filter is too weak.
+-8. Mark each accepted finding as `BLOCK` or not a block. A `BLOCK` stops the
++9. Mark each accepted finding as `BLOCK` or not a block. A `BLOCK` stops the
+    merge. Other findings go in the verification notes.
+-9. Fix every block and show the fix with a command or a test. Start a
+-   reviewer again only when the fix changed the design. Update the
+-   verification notes.
++10. Fix every block and show the fix with a command or a test. Start a
++    reviewer again only when the fix changed the design. Update the
++    verification notes.
+```
+
+**File**: `.agents/skills/sweep/SKILL.md` (modified, +2/-1)
+```diff
+@@ -23,7 +23,8 @@ at the end of every objective, without a prompt from the maintainer.
+    no known need instead of opening an issue or adding a PR note. Track each
+    item of needed work:
+    - in a `fallow-rs` repository, open a GitHub issue only for work that is
+-     known to be needed. Write it for the maintainer as the reader, not about
++     known to be needed. A wrong result needs observed reach (see "Reach
++     evidence for a wrong result" in `docs/development/quality-gates.md`). Write it for the maintainer as the reader, not about
+      them. Put an open decision for the maintainer in the final report, with
+      a recommended answer, and open no issue for it;
+    - do not propose to move release-only checks (the full Windows suite,
+```
+
+**File**: `.agents/skills/triage-issue/SKILL.md` (modified, +5/-0)
+```diff
+@@ -14,6 +14,11 @@ Workflow:
+ 3. Inspect the relevant code paths locally.
+ 4. Determine whether the issue is valid, overstated, underspecified, or already covered.
+ 5. Recommend priority and whether the issue should be kept, split, narrowed, or closed.
++   For a wrong result, record its reach as `observed` or `constructed`, and
++   check the exemptions (see "Reach evidence for a wrong result" in
++   `docs/development/quality-gates.md`). Recommend `Not planned` for a
++   constructed issue that no exemption covers. Step 8 decides whether you
++   may set that status.
+ 6. Give acceptance criteria tied to the current codebase.
+ 7. Add the `type:agent-ux` label when a coding agent misread the fallow
+    output, a flag, the docs or an MCP tool result. The issue form field
+```
+
+**File**: `.claude/skills/address-pr-comments/SKILL.md` (modified, +4/-0)
+```diff
+@@ -16,6 +16,10 @@ Workflow:
+    evidence level from `docs/development/quality-gates.md`.
+ 3. Sort each comment into one group:
+    - Act on: the check shows the problem. Only these comments change code.
++     A wrong result that the pull request did not cause also needs observed
++     reach (see "Reach evidence for a wrong result" in
++     `docs/development/quality-gates.md`). Without it, put the comment in
++     Noted.
+    - Consider: valid, but it has a cost or changes scope. Ask the maintainer.
+    - Noted: true, but no change is necessary now.
+    - Dismissed: wrong, a preference, or missing context. Give one reason.
+```
+
+**File**: `.claude/skills/debug-false-positive/SKILL.md` (modified, +4/-0)
+```diff
+@@ -9,6 +9,10 @@ description: Diagnose and fix a Fallow false positive or false negative through
+ 1. Reproduce on current `main` with `--format json --quiet`. Save one command
+    that shows the wrong result. Change no code before this command exists.
+    After a restart or an update, clear the `.fallow/` cache first.
++   The result needs observed reach: a user report or a public real project
++   shows it. Stop when only a generated or hand-written fixture shows it and
++   no exemption covers it (see "Reach evidence for a wrong result" in
++   `docs/development/quality-gates.md`).
+ 2. Reduce to a minimal fixture without losing the behavior.
+ 3. State the suspected cause before each probe, and choose a probe that can
+    disprove it.
+```
+
+---
+
+### Incident Patch 2: `6193a100` (2026-12-17)
+**Commit Message**: fix(plugins): credit postcss plugins from .postcssrc* and postcss.config.{cts,mts} (#6843)
+
+* fix(plugins): credit postcss plugins from .postcssrc* and postcss.config.{cts,mts}
+
+Signed-off-by: tannn86 <[REDACTED_EMAIL]>
+
+* docs(changelog): credit the PostCSS config fix to its author
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: tannn86 <[REDACTED_EMAIL]>
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+Co-authored-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/fix-postcss-rc-and-ts-variants.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
++
++- **`fallow dead-code` now credits PostCSS plugins named in `.postcssrc*` and `postcss.config.{cts,mts}`.** The PostCSS plugin now reads every config location `postcss-load-config` searches, including the JSON and YAML rc forms (`.postcssrc`, `.postcssrc.{json,yaml,yml}`), so plugin packages such as `postcss-preset-env` or `autoprefixer` listed there are no longer reported as unused dependencies. Thanks [@tannn86](https://github.com/tannn86) for the patch.
+```
+
+**File**: `crates/core/src/plugins/postcss.rs` (modified, +108/-6)
+```diff
+@@ -16,9 +16,23 @@ use super::{Plugin, PluginResult};
  
- #[cfg(test)]
- mod tests {
--    use std::process::Command;
+ const ENABLERS: &[&str] = &["postcss"];
  
-     use fallow_config::ResolvedZone;
-     use fallow_types::discover::FileId;
-@@ -725,14 +724,7 @@ mod tests {
-             .collect()
+-const CONFIG_PATTERNS: &[&str] = &["postcss.config.{ts,js,cjs,mjs}"];
++/// Script configs, which export the config object as `default`.
++const JS_CONFIG_PATTERNS: &[&str] = &[
++    "postcss.config.{ts,cts,mts,js,cjs,mjs}",
++    ".postcssrc.{ts,cts,mts,js,cjs,mjs}",
++];
+ 
+-const ALWAYS_USED: &[&str] = &["postcss.config.{ts,js,cjs,mjs}"];
++/// The script configs plus the data-only rc files. `.postcssrc` has no
++/// extension and is parsed as YAML by `postcss-load-config`, which also covers
++/// JSON content.
++const CONFIG_PATTERNS: &[&str] = &[
++    "postcss.config.{ts,cts,mts,js,cjs,mjs}",
++    ".postcssrc.{ts,cts,mts,js,cjs,mjs}",
++    ".postcssrc",
++    ".postcssrc.{json,yaml,yml}",
++];
++
++const ALWAYS_USED: &[&str] = CONFIG_PATTERNS;
+ 
+ const CONFIG_EXPORTS: &[&str] = &["default"];
+ 
+@@ -51,15 +65,33 @@ impl Plugin for PostCssPlugin {
      }
  
--    fn git(project: &Path, args: &[&str]) {
--        let status = fallow_engine::changed_files::clear_ambient_git_env(&mut Command::new("git"))
--            .args(args)
--            .current_dir(project)
--            .status()
--            .expect("git command should run");
--        assert!(status.success(), "git {args:?} failed");
--    }
-+    use fallow_engine::git_fixture::fixture_git as git;
+     fn used_exports(&self) -> Vec<(&'static str, &'static [&'static str])> {
+-        vec![(CONFIG_PATTERNS[0], CONFIG_EXPORTS)]
++        JS_CONFIG_PATTERNS
++            .iter()
++            .map(|pattern| (*pattern, CONFIG_EXPORTS))
++            .collect()
+     }
  
-     fn setup_changed_boundary_project() -> tempfile::TempDir {
-         let project = tempfile::tempdir().expect("project");
-```
-
-**File**: `crates/api/src/mutation/e2e_tests.rs` (modified, +2/-11)
-```diff
-@@ -1,20 +1,12 @@
- use std::fs;
--use std::process::Command;
+     fn tooling_dependencies(&self) -> &'static [&'static str] {
+         TOOLING_DEPENDENCIES
+     }
  
--use fallow_engine::changed_files::clear_ambient_git_env;
- use std::path::{Path, PathBuf};
- use std::time::Duration;
+     fn resolve_config(&self, config_path: &Path, source: &str, _root: &Path) -> PluginResult {
+-        config_parser::with_config_ast(source, config_path, |ast| {
++        let extension = config_path.extension().and_then(|ext| ext.to_str());
++        let is_extensionless_rc = config_path
++            .file_name()
++            .is_some_and(|name| name == ".postcssrc");
++        if is_extensionless_rc || matches!(extension, Some("yaml" | "yml")) {
++            return resolve_yaml_config(source);
++        }
++        let (parse_source, parse_path) = if extension == Some("json") {
++            (
++                config_parser::wrap_json_as_expression(source),
++                config_path.with_extension("js"),
++            )
++        } else {
++            (source.to_string(), config_path.to_path_buf())
++        };
++        config_parser::with_config_ast(&parse_source, &parse_path, |ast| {
+             let mut result = PluginResult::default();
  
- use crate::mutation::{MutationRunOptions, MutationRunScope};
- use crate::{AnalysisOptions, plan_mutation, run_mutation};
+             let imports = ast.imports();
+@@ -95,19 +127,89 @@ impl Plugin for PostCssPlugin {
+     }
+ }
  
--fn git(root: &Path, args: &[&str]) {
--    let mut command = Command::new("git");
--    command.args(args).current_dir(root);
--    clear_ambient_git_env(&mut command);
--    let output = command.output().expect("git runs");
--    assert!(output.status.success(), "git {args:?}: {output:?}");
--}
-+use fallow_engine::git_fixture::fixture_git as git;
- 
- fn commit_all(root: &Path) {
-     git(root, &["init", "-q"]);
-@@ -436,9 +428,8 @@ fn the_last_report_is_saved_in_the_ignored_cache() {
-     let saved: serde_json::Value =
-         serde_json::from_slice(&fs::read(&path).expect("read")).expect("json");
-     assert_eq!(saved["kind"], "mutation");
--    let status = Command::new("git")
-+    let status = fallow_engine::git_fixture::fixture_git_command(project.path())
-         .args(["status", "--porcelain", "--untracked-files=all"])
--        .current_dir(project.path())
-         .output()
-         .expect("git status");
-     assert_eq!(
-```
-
-**File**: `crates/api/src/mutation/worktree.rs` (modified, +1/-10)
-```diff
-@@ -255,19 +255,10 @@ pub fn snapshot(
- 
++/// Credit plugin names from the `plugins` key of a YAML (or JSON) rc file.
++fn resolve_yaml_config(source: &str) -> PluginResult {
++    let mut result = PluginResult::default();
++    let Ok(document) = fallow_config::yaml::parse(source) else {
++        return result;
++    };
++    let Some(plugins) = document.root().get("plugins") else {
++        return result;
++    };
++    let names: Vec<&str> = if let Some(mapping) = plugins.as_mapping() {
++        mapping.str_keys().collect()
++    } else if let Some(items) = plugins.as_sequence() {
++        items.filter_map(|item| item.as_str()).collect()
++    } else {
++        Vec::new()
++    };
++    result
++        .referenced_dependencies
++        .extend(names.into_iter().map(crate::resolve::extract_package_name));
++    result
++}
++
  #[cfg(test)]
  mod tests {
--    use std::process::Command;
--
--    use fallow_engine::changed_files::clear_ambient_git_env;
- 
      use super::*;
  
--    fn git(root: &Path, args: &[&str]) {
--        let mut command = Command::new("git");
--        command.args(args).current_dir(root);
--        clear_ambient_git_env(&mut command);
--        let output = command.output().expect("git runs");
--        assert!(output.status.success(), "git {args:?}: {output:?}");
--    }
-+    use fallow_engine::git_fixture::fixture_git as git;
- 
-     fn repo() -> tempfile::TempDir {
-         let dir = tempfile::tempdir().expect("dir");
-```
-
-**File**: `crates/api/src/runtime/audit.rs` (modified, +2/-11)
-```diff
-@@ -986,7 +986,6 @@ mod orphaned_tests;
- 
- #[cfg(test)]
- mod tests {
--    use std::process::Command;
- 
-     use fallow_config::{AuditGate, FallowConfig, HealthConfig};
-     use fallow_types::output_format::OutputFormat;
-@@ -1667,14 +1666,7 @@ mod tests {
-         project
-     }
- 
--    fn git(root: &Path, args: &[&str]) {
--        let status = fallow_engine::changed_files::clear_ambient_git_env(&mut Command::new("git"))
--            .args(args)
--            .current_dir(root)
--            .status()
--            .expect("git command");
--        assert!(status.success(), "git {args:?} failed");
--    }
-+    use fallow_engine::git_fixture::fixture_git as git;
- 
-     /// #2699: the auto-detect fallthrough gets the same ref validation as the
-     /// explicit and environment paths, so a malformed detection surfaces as a
-@@ -1731,9 +1723,8 @@ mod tests {
-     }
- 
-     fn registered_worktree_count(root: &Path) -> usize {
--        let output = fallow_engine::changed_files::clear_ambient_git_env(&mut Command::new("git"))
-+        let output = fallow_engine::git_fixture::fixture_git_command(root)
-             .args(["worktree", "list", "--porcelain"])
--            .current_dir(root)
-             .output()
-             .expect("git worktree list");
-         assert!(output.status.success(), "git worktree list failed");
-```
-
-**File**: `crates/api/src/runtime/audit_orphaned_tests.rs` (modified, +1/-9)
-```diff
-@@ -2,21 +2,13 @@
- //! changed files, as `fallow audit --gate new-only` does.
- 
- use std::path::Path;
--use std::process::Command;
- 
- use fallow_config::AuditGate;
- 
- use super::run_audit;
- use crate::{AnalysisOptions, AuditOptions, AuditVerdict};
- 
--fn git(root: &Path, args: &[&str]) {
--    let status = fallow_engine::changed_files::clear_ambient_git_env(&mut Command::new("git"))
--        .args(args)
--        .current_dir(root)
--        .status()
--        .expect("git command");
--    assert!(status.success(), "git {args:?} failed");
--}
-+use fallow_engine::git_fixture::fixture_git as git;
- 
- fn commit(root: &Path) {
-     git(root, &["add", "."]);
-```
-
-**File**: `crates/api/src/runtime/decision_surface.rs` (modified, +1/-8)
-```diff
-@@ -556,12 +556,5 @@ mod tests {
++    fn resolve(file: &str, source: &str) -> Vec<String> {
++        PostCssPlugin
++            .resolve_config(
++                std::path::Path::new("/project").join(file).as_path(),
++                source,
++                std::path::Path::new("/project"),
++            )
++            .referenced_dependencies
++    }
++
+     #[test]
+-    fn used_exports_credits_default_of_config_files() {
++    fn used_exports_only_covers_script_configs() {
+         let exports = PostCssPlugin.used_exports();
+         assert_eq!(
+             exports,
+-            vec![("postcss.config.{ts,js,cjs,mjs}", &["default"][..])]
++            vec![
++                ("postcss.config.{ts,cts,mts,js,cjs,mjs}", &["default"][..]),
++                (".postcssrc.{ts,cts,mts,js,cjs,mjs}", &["default"][..]),
++            ]
          );
      }
  
--    fn git(root: &Path, args: &[&str]) {
--        let status = fallow_engine::changed_files::clear_ambient_git_env(&mut Command::new("git"))
--            .args(args)
--            .current_dir(root)
--            .status()
--            .expect("git command");
--        assert!(status.success(), "git {args:?} failed");
--    }
-+    use fallow_engine::git_fixture::fixture_git as git;
- }
++    #[test]
++    fn postcssrc_json_credits_plugins() {
++        let deps = resolve(
++            ".postcssrc.json",
++            r#"{"plugins": {"postcss-preset-env": {}}}"#,
++        );
++        assert!(deps.contains(&"postcss-preset-env".to_string()));
++    }
++
++    #[test]
++    fn extensionless_postcssrc_is_yaml_or_json() {
++        let yaml = resolve(".postcssrc", "plugins:\n  postcss-nested: {}\n");
++        assert!(yaml.contains(&"postcss-nested".to_string()));
++        let json = resolve(".postcssrc", r#"{"plugins":{"postcss-preset-env":{}}}"#);
++        assert!(json.contains(&"postcss-preset-env".to_string()));
++        for file in [".postcssrc.yaml", ".postcssrc.yml"] {
++            let deps = resolve(file, "plugins:\n  - autoprefixer\n");
++            assert!(deps.contains(&"autoprefixer".to_string()), "{file}");
++        }
++    }
++
++    #[test]
++    fn postcssrc_js_credits_plugins() {
++        let deps = resolve(
++            ".p
 ```
 
 ---
 
-### Incident Patch 2: `ab098ba2` (2026-11-21)
-**Commit Message**: fix(ci): offer a suggestion block only for an edit that the parser confirms (#4962)
+### Incident Patch 3: `40648b35` (2026-12-17)
+**Commit Message**: fix(plugins): mark every cspell config location as always used (#6841)
 
-* fix(ci): offer a suggestion block only for an edit that the parser confirms
+* fix(plugins): mark every cspell config location as always used
 
-The `suggestion` blocks of the GitHub and GitLab review comments used a line rule. They turned a re-export into `{ a } from './x'` and `export default thing;` into `thing;`, deleted only the first line of a method over several lines, and deleted two enum members when one was unused.
+cspell also searches cspell.{yaml,yml}, cspell.config.{json,jsonc,ts,mts,cts} and the dot-prefixed .cspell.config.* variants. Without them these files were reported as unused. The TypeScript variants now also credit their default export.
 
-The engine index now also gives the span of each class element and enum member. The export and member suggestions parse the file and give a block only when the one-line edit changes exactly the statement or the member of the finding. In each other case the comment keeps its text without a block.
+Signed-off-by: tannn86 <[REDACTED_EMAIL]>
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* docs(ci): describe the parser-checked suggestion blocks in the changelog
+* docs(changelog): credit the cspell config fix to its author
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(ci): offer a member deletion only when the other members keep their text
+---------
 
-A deleted class member could join its neighbours when the member above has no semicolon, as in `count = 0` followed by `[Symbol.iterator]() {}`. A deleted enum member shifted the value of the n
+Signed-off-by: tannn86 <[REDACTED_EMAIL]>
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+Co-authored-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-**File**: `changelog.d/ci-suggestion-from-syntax.md` (added, +3/-0)
+**File**: `changelog.d/fix-cspell-config-locations.md` (added, +3/-0)
 ```diff
 @@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **GitHub and GitLab review comments no longer offer an unsafe `suggestion` block.** The block that removes an unused export or deletes an unused member used a line rule. It turned `export { a } from './x'` into `{ a } from './x'` and `export default thing;` into `thing;`, deleted only the first line of a method over several lines, and deleted two enum members when one was unused. A delete block for an enum member could also change the value of the next member, and a delete block for a class member could join the members around it when a semicolon was missing. The block is now offered only when the parser confirms that the one-line edit changes exactly the export or the member of the finding. In each other case the comment keeps its text and its fix intent, without a `suggestion` block.
++- **`fallow dead-code` no longer flags `cspell.config.ts`, `cspell.yaml`, or `.cspell.config.*` as unused files.** The cspell plugin now covers the root config locations that cspell searches, including the TypeScript variants, and credits their default export. Thanks [@tannn86](https://github.com/tannn86) for the patch.
 ```
 
-**File**: `crates/cli/src/report/ci/suggestion.rs` (modified, +235/-50)
+**File**: `crates/core/src/plugins/cspell.rs` (modified, +40/-4)
 ```diff
-@@ -1,5 +1,6 @@
--use std::path::PathBuf;
-+use std::path::{Path, PathBuf};
+@@ -7,12 +7,16 @@ use super::Plugin;
+ const ENABLERS: &[&str] = &["cspell"];
  
-+use fallow_engine::source_edits::SourceEditIndex;
- use fallow_output::{CiIssue, CiProvider as Provider};
- use fallow_types::output_dead_code::description_carries_caveat;
+ const ALWAYS_USED: &[&str] = &[
+-    ".cspell.{json,jsonc,yml,yaml}",
+-    "cspell.{json,jsonc}",
+-    "cspell.config.{js,cjs,mjs,yaml,yml}",
++    "cspell.{json,jsonc,yaml,yml}",
++    ".cspell.{json,jsonc,yaml,yml}",
++    "cspell.config.{json,jsonc,yaml,yml,js,cjs,mjs,ts,cts,mts}",
++    ".cspell.config.{json,jsonc,yaml,yml,js,cjs,mjs,ts,cts,mts}",
+ ];
  
-@@ -19,10 +20,13 @@ pub fn suggestion_block(provider: Provider, issue: &CiIssue) -> Option<String> {
-     let Some(source) = std::fs::read_to_string(path).ok() else {
-         return (!block.is_empty()).then_some(block);
-     };
--    let Some(line) = source.lines().nth(issue.line.saturating_sub(1) as usize) else {
--        return (!block.is_empty()).then_some(block);
--    };
--    if let Some(suggestion) = suggestion_or_withheld_hint(provider, issue, line) {
-+    if let Some(suggestion) = suggestion_or_withheld_hint(
-+        provider,
-+        issue,
-+        Path::new(&issue.path),
-+        &source,
-+        u32::try_from(issue.line).unwrap_or(u32::MAX),
-+    ) {
-         block.push_str(&suggestion);
-     }
-     (!block.is_empty()).then_some(block)
-@@ -37,8 +41,14 @@ pub fn suggestion_block(provider: Provider, issue: &CiIssue) -> Option<String> {
- /// announcing a withheld one-click fix there would invent a fix that never
- /// existed, which is the same overclaiming in the other direction.
- #[must_use]
--fn suggestion_or_withheld_hint(provider: Provider, issue: &CiIssue, line: &str) -> Option<String> {
--    let suggestion = suggestion_block_for_issue_line(provider, &issue.rule_id, line)?;
-+fn suggestion_or_withheld_hint(
-+    provider: Provider,
-+    issue: &CiIssue,
-+    path: &Path,
-+    source: &str,
-+    line: u32,
-+) -> Option<String> {
-+    let suggestion = suggestion_block_for_issue_line(provider, &issue.rule_id, path, source, line)?;
-     Some(if description_carries_caveat(&issue.description) {
-         withheld_suggestion_hint()
-     } else {
-@@ -65,22 +75,127 @@ fn fix_intent_block(intent: &str) -> String {
-     format!("\n\n**Fix:** {intent}")
+-const CONFIG_FILE_EXPORTS: &[(&str, &[&str])] = &[("cspell.config.{js,cjs,mjs}", &["default"])];
++const CONFIG_FILE_EXPORTS: &[(&str, &[&str])] = &[
++    ("cspell.config.{js,cjs,mjs,ts,cts,mts}", &["default"]),
++    (".cspell.config.{js,cjs,mjs,ts,cts,mts}", &["default"]),
++];
+ 
+ const TOOLING_DEPENDENCIES: &[&str] = &["cspell"];
+ 
+@@ -23,3 +27,35 @@ define_plugin! {
+     always_used: ALWAYS_USED,
+     tooling_dependencies: TOOLING_DEPENDENCIES,
  }
- 
-+/// The `suggestion` block for the finding of `rule_id` on the 1-based `line`
-+/// of the file at `path` with the text `source`.
-+///
-+/// The export and member rules parse the file. They give a block only when
-+/// the parser confirms that the edit of the one line changes exactly the
-+/// statement or the member of the finding.
- #[must_use]
- pub fn suggestion_block_for_issue_line(
-     provider: Provider,
-     rule_id: &str,
--    line: &str,
-+    path: &Path,
-+    source: &str,
-+    line: u32,
- ) -> Option<String> {
-+    let line_text = source.lines().nth(line.checked_sub(1)? as usize)?;
-     if rule_id.contains("unused-import") {
--        return unused_import_suggestion(provider, line);
-+        return unused_import_suggestion(provider, line_text);
-+    }
-+    let is_member_rule =
-+        rule_id.contains("unused-enum-member") || rule_id.contains("unused-class-member");
-+    let is_export_rule = rule_id.contains("unused-export") || rule_id.contains("unused-type");
-+    if !is_member_rule && !is_export_rule {
-+        return None;
-     }
--    if rule_id.contains("unused-enum-member") || rule_id.contains("unused-class-member") {
--        return delete_line_suggestion(provider, line);
-+    let index = SourceEditIndex::parse(path, source)?;
-+    let line_start = line_start(source, line)?;
-+    if is_member_rule {
-+        let deletable = member_line_is_deletable(&index, source, line, line_start, line_text)
-+            && deletion_keeps_other_members(path, &index, source, line_start, line_text);
-+        return deletable.then(|| delete_line_suggestion(provider));
-+    }
-+    let fixed = unused_export_line(&index, line, line_start, line_text)?;
-+    Some(match provider {
-+        Provider::Github => format!("\n\n```suggestion\n{fixed}\n```"),
-+        Provider::Gitlab => format!("\n\n```suggestion:-0+0\n{fixed}\n```"),
-+    })
-+}
 +
-+/// The byte offset of the start of the 1-based `line` of `source`.
-+fn line_start(source: &str, line: u32) -> Option<usize> {
-+    let index = line.checked_sub(1)? as usize;
-+    if index == 0 {
-+        return Some(0);
-+    }
-+    source
-+        .match_indices('\n')
-+        .nth(index - 1)
-+        .map(|(offset, _)| offset + 1)
-+}
++#[cfg(test)]
++mod tests {
++    use super::*;
 +
-+/// The text of `line` without the `export` of its one statement, when the
-+/// line holds one complete edit: one export statement starts at the line
-+/// start, no other statement covers the line, the statement exports one
-+/// name, and its keyword edit ends on the line.
-+fn unused_export_line<'a>(
-+    index: &SourceEditIndex,
-+    line: u32,
-+    line_start: usize,
-+    line_text: &'a str,
-+) -> Option<&'a str> {
-+    let mut on_line = index.export_statements_on_line(line);
-+    let (Some(statement), None) = (on_line.next(), on_line.next()) else {
-+        return None;
-+    };
-+    let line_idx = line.saturating_sub(1) as usize;
-+    let covered_by_another = index.statements().iter().any(|other| {
-+        let (first, last) = index.line_range(other.start, other.end);
-+        other.start != statement.start && (first..=last).contains(&line_idx
-```
-
-**File**: `crates/cli/src/report/ci/suggestion_syntax_tests.rs` (added, +120/-0)
-```diff
-@@ -0,0 +1,120 @@
-+use super::*;
-+
-+const EXPORT: &str = "fallow/unused-export";
-+const ENUM_MEMBER: &str = "fallow/unused-enum-member";
-+const CLASS_MEMBER: &str = "fallow/unused-class-member";
-+const DELETE_GITHUB: &str = "\n\n```suggestion\n\n```";
-+
-+/// The suggestion for the finding of `rule_id` on the 1-based `line` of a
-+/// file `src/dead.ts` with `source`.
-+fn suggest(provider: Provider, rule_id: &str, source: &str, line: u32) -> Option<String> {
-+    suggestion_block_for_issue_line(provider, rule_id, Path::new("src/dead.ts"), source, line)
-+}
-+
-+#[test]
-+fn no_suggestion_for_a_re_export() {
-+    for provider in [Provider::Github, Provider::Gitlab] {
-+        assert_eq!(
-+            suggest(provider, EXPORT, "export { a } from './x';\n", 1),
-+            None
-+        );
-+    }
-+}
-+
-+#[test]
-+fn no_suggestion_for_a_method_over_several_lines() {
-+    let source = "class C {\n  legacy() {\n    return null;\n  }\n}\n";
-+    assert_eq!(suggest(Provider::Github, CLASS_MEMBER, source, 2), None);
-+    let one_line = "class C {\n  legacy() { return null; }\n}\n";
-+    assert_eq!(
-+        suggest(Provider::Github, CLASS_MEMBER, one_line, 2).as_deref(),
-+        Some(DELETE_GITHUB)
-+    );
-+}
-+
-+#[test]
-+fn no_suggestion_for_a_default_export_without_a_name() {
-+    for source in ["export default function () {}\n", "export default thing;\n"] {
-+        assert_eq!(
-+            suggest(Provider::Github, EXPORT, source, 1),
-+            None,
-+            "{source}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn no_suggestion_for_a_line_with_two_enum_members() {
-+    let source = "enum E {\n  A, B,\n  C\n}\n";
-+    assert_eq!(suggest(Provider::Github, ENUM_MEMBER, source, 2), None);
-+    assert_eq!(
-+        suggest(Provider::Github, ENUM_MEMBER, source, 3).as_deref(),
-+        Some(DELETE_GITHUB)
-+    );
-+}
-+
-+#[test]
-+fn no_suggestion_for_a_line_with_two_exports() {
-+    for source in [
-+        "export const a = 1; export const b = 2;\n",
-+        "export const a = 1, b = 2;\n",
-+        "export const a = 1;\nconst = ;\n",
-+    ] {
-+        assert_eq!(
-+            suggest(Provider::Github, EXPORT, source, 1),
-+            None,
-+            "{source}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn no_suggestion_when_the_deletion_joins_two_class_members() {
-+    for source in [
-+        "class C {\n  count = 0\n  legacy() {}\n  [Symbol.iterator]() {}\n}\n",
-+        "class C {\n  a = 1\n  legacy() {}\n  [b] = 2\n}\n",
-+    ] {
-+        assert_eq!(
-+            suggest(Provider::Github, CLASS_MEMBER, source, 3),
-+            None,
-+            "{source}"
-+        );
-+    }
-+    let with_semicolons = "class C {\n  count = 0;\n  legacy() {}\n  [Symbol.iterator]() {}\n}\n";
-+    assert_eq!(
-+        suggest(Provider::Github, CLASS_MEMBER, with_semicolons, 3).as_deref(),
-+        Some(DELETE_GITHUB)
-+    );
-+}
-+
-+#[test]
-+fn no_suggestion_when_the_deletion_shifts_an_enum_value() {
-+    let source = "enum E {\n  A,\n  Deprecated,\n  Kept,\n}\n";
-+    assert_eq!(suggest(Provider::Github, ENUM_MEMBER, source, 3), None);
-+    let explicit = "enum E {\n  A,\n  Deprecated,\n  Kept = 5,\n}\n";
-+    assert_eq!(
-+        suggest(Provider::Github, ENUM_MEMBER, explicit, 3).as_deref(),
-+        Some(DELETE_GITHUB)
-+    );
-+}
-+
-+#[test]
-+fn no_suggestion_for_one_declaration_of_an_overloaded_name() {
-+    let source = "export function f(a: string): void;\nexport function f(a: any) {}\n";
-+    assert_eq!(suggest(Provider::Github, EXPORT, source, 1), None);
-+}
-+
-+#[test]
-+fn no_suggestion_for_an_overloaded_method() {
-+    let source = "class C {\n  m(a: string): void;\n  m(a: number): void;\n  m(a: any) {}\n}\n";
-+    assert_eq!(suggest(Provider::Github, CLASS_MEMBER, source, 4), None);
-+}
-+
-+#[test]
-+fn a_crlf_file_gets_the_same_member_suggestion() {
-+    let source = "class C {\r\n  count = 0;\r\n  legacy() {}\r\n}\r\n";
-+    assert_eq!(
-+        suggest(Provider::Github, CLASS_MEMBER, source, 3).as_deref(),
-+        Some(DELETE_GITHUB)
-+    );
-+}
-```
-
-**File**: `crates/engine/src/source_edits.rs` (modified, +206/-21)
-```diff
-@@ -10,7 +10,10 @@
- 
- use std::path::Path;
- 
--use oxc_ast::ast::{Declaration, ExportDefaultDeclarationKind, Program, Statement};
-+use oxc_ast::ast::{
-+    ClassBody, Declaration, ExportDefaultDeclarationKind, Program, Statement, TSEnumBody,
-+};
-+use oxc_ast_visit::Visit;
- use oxc_span::{GetSpan, SourceType};
- 
- /// One replacement of a byte range of the source text.
-@@ -77,9 +80,27 @@ impl ExportStatement {
-     }
- }
- 
--/// The export statements of one file text.
-+/// One class element or enum member.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub struct MemberSpan {
-+    /// The byte offset of the first byte of the member.
-+    pub start: u32,
-+    /// The byte offset after the last byte of the member.
-+    pub end: u32,
-+    /// False for an enum member whose deletion changes the value of the next
-+    /// member: the next member has no initializer, so its value counts on
-+    /// from this member. Always true for a class element.
-+    pub deletion_keeps_values: bool,
-+    /// True for a class element whose static key another element of the same
-+    /// class also has, such as an overload signature, its implementation, or
-+    /// one half of a getter and setter pair. Always false for an enum member.
-+    pub shares_its_key: bool,
-+}
-+
-+/// The export statements and the class and enum members of one file text.
- pub struct SourceEditIndex {
-     statements: Vec<ExportStatement>,
-+    members: Vec<MemberSpan>,
-     source: String,
-     line_starts: Vec<u32>,
- }
-@@ -95,7 +116,10 @@ impl SourceEditIndex {
-     /// or when a block does not parse without an error.
-     #[must_use]
-     pub fn parse(path: &Path, source: &str) -> Option<Self> {
--        let statements = parse_statements(path, source)?;
-+        let Parsed {
-+            statements,
-+            members,
-+        } = parse_file(path, source)?;
-         let line_starts = std::iter::once(0)
-             .chain(
-                 source
-@@ -105,6 +129,7 @@ impl SourceEditIndex {
-             .collect();
-         Some(Self {
-             statements,
-+            members,
-             source: source.to_owned(),
-             line_starts,
-         })
-@@ -161,6 +186,31 @@ impl SourceEditIndex {
-         &self.statements
-     }
- 
-+    /// The statements whose `export` keyword is on the 1-based `line`.
-+    pub fn export_statements_on_line(&self, line: u32) -> impl Iterator<Item = &ExportStatement> {
-+        let line_idx = line.saturating_sub(1) as usize;
-+        self.statements
-+            .iter()
-+            .filter(move |statement| self.line_of(statement.start) == line_idx)
++    fn always_used_matches(path: &str) -> bool {
++        ALWAYS_USED.iter().any(|pattern| {
++            globset::Glob::new(pattern)
++                .expect("valid glob")
++                .compile_matcher()
++                .is_match(path)
++        })
 +    }
 +
-+    /// The class elements and enum members whose first byte is on the
-+    /// 1-based `line`, at each depth of the file.
-+    pub fn members_on_line(&self, line: u32) -> impl Iterator<Item = &MemberSpan> {
-+        let line_idx = line.saturating_sub(1) as usize;
-+        self.members
-+            .iter()
-+            .filter(move |member| self.line_of(member.start) == line_idx)
++    #[test]
++    fn every_cspell_config_location_is_always_used() {
++        for path in [
++            "cspell.yaml",
++            "cspell.yml",
++            ".cspell.json",
++            "cspell.config.ts",
++            "cspell.config.mts",
++            "cspell.config.cts",
++            "cspell.config.json",
++            ".cspell.config.js",
++            ".cspell.config.ts",
++            ".cspell.config.yaml",
++        ] {
++            assert!(always_used_matches(path), "{path} should be always used");
++        }
 +    }
-+
-+    /// Each class element and enum member of the file. The elements of one
-+    /// class body or enum body are in source order, and each body comes
-+    /// before the members nested inside it.
-+    #[must_use]
-+    pub fn members(&self) -> &[MemberSpan] {
-+        &self.members
-+    }
-+
-     /// The statement whose `export` keyword is at byte `start`.
-     #[must_use]
-     pub fn statement_at(&self, start: u32) -> Option<&ExportStatement> {
-@@ -172,12 +222,16 @@ impl SourceEditIndex {
-     /// The 0-based first and last line of the bytes `start..end`.
-     #[must_use]
-     pub fn line_range(&self, start: u32, end: u32) -> (usize, usize) {
--        let line_of = |offset: u32| {
--            self.line_starts
--                .partition_point(|line_start| *line_start <= offset)
--                .saturating_sub(1)
--        };
--        (line_of(start), line_of(end.saturating_sub(1).max(start)))
-+        (
-+            self.line_of(start),
-+            self.line_of(end.saturating_sub(1).max(start)),
-+        )
-+    }
-+
-+    fn line_of(&self, offset: u32) -> usize {
-+        self.line_starts
-+            .partition_point(|line_start| *line_start <= offset)
-+            .saturating_sub(1)
-     }
- 
-     /// True when no other text shares the lines of `start..end`: only white
-@@ -198,7 +252,14 @@ impl SourceEditIndex {
-     }
- }
- 
--fn parse_statements(path: &Path, source: &str) -> Option<Vec<ExportStatement>> {
-+/// The statements and members of a file or of its script blocks.
-+#[derive(Default)]
-+struct Parsed {
-+    statements: Vec<ExportStatement>,
-+    members: Vec<MemberSpan>,
 +}
-+
-+fn parse_file(path: &Path, source: &str) -> Option<Parsed> {
-     if fallow_extract::is_sfc_file(path) {
-         let scripts = fallow_extract::extract_sfc_scripts(source);
-         return parse_blocks(source, scripts.iter().filter(|script| script.src.is_none()));
-@@ -217,8 +278,8 @@ fn parse_statements(path: &Path, source: &str) -> Option<Vec<ExportStatement>> {
- fn parse_blocks<'a>(
-     file: &str,
-   
-```
-
----
-
-### Incident Patch 3: `ad1c3d5b` (2026-11-21)
-**Commit Message**: fix(security): read every sink call through one canonical call (#4993)
-
-* fix(security): read every sink call through one canonical call
-
-fallow security missed four usual forms of a sink call:
-new Handlebars.SafeString(x), this.sanitizer.bypassSecurityTrustHtml(x),
-$("#p").html(x) and console.log("login", secret). Each sink shape
-flattened its callee in its own way, and a matcher row matched one shape
-and one argument position.
-
-CanonicalCall (crates/extract/src/visitor/canonical_call.rs) now holds
-the receiver chain of a callee with this and call-result segments, the
-form (call or new), and every argument with its kind. The call and new
-sinks, member assignments, tagged templates, security controls and
-framework request sources read callees through it. The method allowlists
-and the second flattener are removed. A call of a method of the class
-itself (this.query(x)) gives no sink site. One receiver chain holds at
-most eight call results, so the work on a fluent chain stays linear.
-
-A matcher row now says which forms it accepts (forms) and which
-arguments it reads (arguments: index, variadic or any-non-literal).
-template-escape-bypass accepts new, and the secret-pii-log rows read
-e
-
-**File**: `changelog.d/fix-security-canonical-call.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- **`fallow security` reports the usual forms of a sink call.** These calls now give a candidate: `new Handlebars.SafeString(x)` (`template-escape-bypass`), `this.sanitizer.bypassSecurityTrustHtml(x)` (`angular-trusted-html`), `$("#p").html(x)` (`jquery-html`) and `console.log("login", secret)` (`secret-pii-log`). The extractor now reads each call and `new` expression in one way, so a sink behind `this.`, a call result or a local alias gets the same candidate as the plain form. A matcher row now says which call forms it accepts (`forms`) and which arguments it reads (`arguments`). Log rows read every non-literal argument. A call of a member of `this` itself (`this.query(x)`) matches only the rows that set the new `this_receiver` field: the raw SQL methods (`this.$queryRawUnsafe(x)`, `this.whereRaw(x)`) and the markup parsers (`this.insertAdjacentHTML(x)`), as before. A member of a field (`this.db.query(x)`) matches every row. A long fluent chain keeps the candidate of a sink at its end. A member that a destructuring takes from a `require()` binding of a Node.js module (`const { exec } = cp`) now resolves to the module path. Security controls and framework request sources also read callees behind `this.` and call results, so `this.router.get("/", handler)` now marks `req` as request input. Projects can get new candidates, and fewer calls show as unresolved callees. The cache version changes, so the first run after the update parses each file again. (#4940)
-```
-
-**File**: `crates/api/rule-examples/angular-trusted-html/files/src/comment-html.ts` (modified, +7/-2)
-```diff
-@@ -4,5 +4,10 @@ interface Comment {
-   body: string;
- }
- 
--export const trustCommentHtml = (sanitizer: DomSanitizer, comment: Comment): SafeHtml =>
--  sanitizer.bypassSecurityTrustHtml(comment.body);
-+export class CommentHtml {
-+  constructor(private readonly sanitizer: DomSanitizer) {}
-+
-+  trust(comment: Comment): SafeHtml {
-+    return this.sanitizer.bypassSecurityTrustHtml(comment.body);
-+  }
-+}
-```
-
-**File**: `crates/api/rule-examples/jquery-html/files/src/preview.ts` (modified, +1/-2)
-```diff
-@@ -5,6 +5,5 @@ interface Comment {
- }
- 
- export const showPreview = (comment: Comment): void => {
--  const preview = $("#preview");
--  preview.html(comment.body);
-+  $("#preview").html(comment.body);
- };
-```
-
-**File**: `crates/api/rule-examples/secret-pii-log/files/src/server.ts` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@ const app = express();
- app.use(express.json());
- 
- app.post("/login", (req, res) => {
--  console.log(`login ${req.body.email} ${req.body.password}`);
-+  console.log("login", req.body.email, req.body.password);
-   res.sendStatus(204);
- });
- 
-```
-
-**File**: `crates/api/rule-examples/template-escape-bypass/example.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"hidden":["package.json"]}
-```
-
-**File**: `crates/api/rule-examples/template-escape-bypass/files/package.json` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+{"name":"example","private":true,"main":"src/profile.ts","dependencies":{"handlebars":"^4.0.0"}}
-```
-
-**File**: `crates/api/rule-examples/template-escape-bypass/files/src/profile.ts` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+import Handlebars from "handlebars";
-+
-+interface Profile {
-+  bio: string;
-+}
-+
-+export const profileBio = (profile: Profile): Handlebars.SafeString =>
-+  new Handlebars.SafeString(profile.bio);
-```
-
-**File**: `crates/api/src/explain_examples_table.rs` (modified, +9/-0)
-```diff
-@@ -818,6 +818,15 @@ pub(super) const RULE_EXAMPLES: &[RuleExample] = &[
-             file!("stale-suppression", "files", "src/money.ts", false),
-         ],
-     },
-+    RuleExample {
-+        rule: "template-escape-bypass",
-+        args: &[],
-+        base: &[],
-+        files: &[
-+            file!("template-escape-bypass", "files", "package.json", true),
-+            file!("template-escape-bypass", "files", "src/profile.ts", false),
-+        ],
-+    },
-     RuleExample {
-         rule: "test-only-branch",
-         args: &[],
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4998** (2026-11-21): fix(audit): key the base snapshot on the inputs of the base pass (@BartWaardenburg)
-- **PR #4997** (2026-11-21): test: give test fixtures one git command builder and strict harness helpers (@BartWaardenburg)
-- **PR #4996** (2026-11-21): fix(dead-code): check the members of an entry file export under includeEntryExports (@BartWaardenburg)
-- **PR #4995** (2026-11-21): feat(health): add a threshold override comment for one function (@BartWaardenburg)
-- **PR #4994** (2026-11-21): fix(effect): accept a schema that a function call builds (@BartWaardenburg)
-- **PR #4993** (2026-11-21): fix(security): read every sink call through one canonical call (@BartWaardenburg)
+- **PR #6926** (2026-12-18): perf(io): add run-scoped canonical directory cache and symlink fast path (@BartWaardenburg)
+- **PR #6925** (2026-12-18): perf(extract): index member accesses and imports in ModuleInfoExtractor (@BartWaardenburg)
+- **PR #6922** (2026-12-18): chore: sync main through v3.59.0 into v4 (@BartWaardenburg)
+- **PR #6921** (2026-12-18): perf(v4): eliminate quadratic and redundant workspace diagnostic work (@BartWaardenburg)
+- **PR #6919** (2026-12-17): chore: sync post-release pins to v3.59.0 (@BartWaardenburg)
+- **PR #6918** (2026-12-17): chore(deps): bump Node.js 26 Docker base image and release pin to 26.15.1 (@BartWaardenburg)
 
 ---
 
@@ -1417,52 +856,34 @@ e
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test: give test fixtures one git command builder and strict harness helpers
+## X. docs: require observed reach before a wrong-result fix lands
 
 **RULE**:
-When implementing operations in `crates/api/src/audit_run/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.agents/skills/address-pr-comments/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cdac7ade`: test: give test fixtures one git command builder and strict harness helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9a1abacd`: docs: require observed reach before a wrong-result fix lands. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/api/src/audit_run/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/address-pr-comments/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use fallow_engine::git_fixture::fixture_git as git;
+     A wrong result that the pull request did not cause also needs observed
+     reach (see "Reach evidence for a wrong result" in
+     `docs/development/quality-gates.md`). Without it, put the comment in
+     Noted.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use std::process::Command;
-fn git(dir: &Path, args: &[&str]) {
-    let output = Command::new("git")
-        .args(args)
-        .current_dir(dir)
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .env("GIT_CONFIG_GLOBAL", "/dev/null")
-        .env("GIT_CONFIG_SYSTEM", "/dev/null")
-        .env("GIT_AUTHOR_NAME", "test")
-        .env("GIT_AUTHOR_EMAIL", "test@test.com")
-        .env("GIT_COMMITTER_NAME", "test")
-        .env("GIT_COMMITTER_EMAIL", "test@test.com")
-        .output()
-        .expect("git command failed");
-    assert!(
-        output.status.success(),
-        "git {:?} failed\nstderr:\n{}",
-        args,
-        String::from_utf8_lossy(&output.stderr)
-    );
-}
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cdac7ade` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9a1abacd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

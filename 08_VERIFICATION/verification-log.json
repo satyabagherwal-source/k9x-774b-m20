@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261216-A5JT",
-    "timestamp": "2026-12-16T09:51:02.297Z",
-    "repository": "fishaudio/realtime1-mini-thinker",
-    "learningId": "learn-huggingface-fishaudio-realtime1-mini-thinker",
-    "contentHash": "89e04bf780d9c591b988213a69c9ab1279a2931e3c87314765835f2ba5facf52",
-    "status": "VERIFIED",
-    "promotedRulesCount": 2,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-1ZXB",
-    "timestamp": "2026-12-16T10:12:41.375Z",
-    "repository": "Comfy-Org/Fibo-2.0",
-    "learningId": "learn-huggingface-comfy-org-fibo-2-0",
-    "contentHash": "992c7b852e62846b7b2f8370da24521a245b00645eb0e9edb72dc2bde02fb928",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-23FB",
-    "timestamp": "2026-12-16T10:12:45.911Z",
-    "repository": "temporalio/temporal",
-    "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "e0ed9b5b6bc12908710c8b0406ce77ae895024bcbb3e1b548ef0b059f03022b5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261216-263S",
-    "timestamp": "2026-12-16T10:12:49.384Z",
-    "repository": "rqlite/rqlite",
-    "learningId": "learn-github-rqlite-rqlite",
-    "contentHash": "6157992e66c79b91083b49f51da67480b7930687d94c8ab629843bedb29a0579",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261216-4XSM",
     "timestamp": "2026-12-16T10:14:58.583Z",
     "repository": "cachix/devenv",
@@ -7490,6 +7430,66 @@
     "repository": "Mintplex-Labs/anything-llm",
     "learningId": "learn-github-mintplex-labs-anything-llm",
     "contentHash": "9a264b42398936c59e49e20ccb8df1ba3e5b210fcfa38ffbeac5bc552df60e3e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-T9CN",
+    "timestamp": "2026-12-18T03:37:19.511Z",
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TBH8",
+    "timestamp": "2026-12-18T03:37:22.268Z",
+    "repository": "fallow-rs/fallow",
+    "learningId": "learn-github-fallow-rs-fallow",
+    "contentHash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TFGT",
+    "timestamp": "2026-12-18T03:37:27.437Z",
+    "repository": "MohamedRejeb/Calf",
+    "learningId": "learn-github-mohamedrejeb-calf",
+    "contentHash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-TLDA",
+    "timestamp": "2026-12-18T03:37:35.086Z",
+    "repository": "meilisearch/meilisearch",
+    "learningId": "learn-github-meilisearch-meilisearch",
+    "contentHash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

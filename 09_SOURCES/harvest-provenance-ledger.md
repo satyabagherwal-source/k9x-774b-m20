@@ -19959,3 +19959,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ibm-granite-granite-docling-v2-2b` | `https://huggingface.co/ibm-granite/granite-docling-v2-2b` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-18T03:22:30.332Z |
 | `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `8901f30a` | Multi-dimensional audit evidence | 2026-12-18T03:22:33.527Z |
 | `learn-github-mintplex-labs-anything-llm` | `https://github.com/Mintplex-Labs/anything-llm` | `f4634c2a` | Multi-dimensional audit evidence | 2026-12-18T03:22:46.273Z |
+| `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-18T03:37:19.516Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `bef3aebb` | Multi-dimensional audit evidence | 2026-12-18T03:37:22.272Z |
+| `learn-github-mohamedrejeb-calf` | `https://github.com/MohamedRejeb/Calf` | `549cf072` | Multi-dimensional audit evidence | 2026-12-18T03:37:27.442Z |
+| `learn-github-meilisearch-meilisearch` | `https://github.com/meilisearch/meilisearch` | `39c21696` | Multi-dimensional audit evidence | 2026-12-18T03:37:35.090Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "MohamedRejeb/Calf",
   "source_url": "https://github.com/MohamedRejeb/Calf",
-  "source_version": "b64a67a7",
+  "source_version": "549cf072",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-14T20:21:06.336Z",
+  "timestamp": "2026-12-18T03:37:27.780Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-mohamedrejeb-calf",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf) (Revision: `b64a67a7`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-14T20:21:06.336Z`  
+> **Provenance**: Harvested from [MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf) (Revision: `549cf072`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-18T03:37:27.780Z`  
 > **Learning ID**: `learn-github-mohamedrejeb-calf`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `MohamedRejeb/Calf` (Commit: `b64a67a7`)
+- **Target Repository**: `MohamedRejeb/Calf` (Commit: `549cf072`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MohamedRejeb/Calf](https://github.com/MohamedRejeb/Calf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-14T20:21:04.149Z  
+> **Harvest Timestamp**: 2026-12-18T03:37:25.918Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Calf is a library that allows you to easily create adaptive UIs and access platform specific APIs with Compose Multiplatform (Adaptive UI, File Picker, WebView, Permissions...).
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1762 stars
+- **Stars / Engagement**: 1782 stars
 
 ---
 
@@ -276,348 +276,260 @@ internal object IOUtil {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b221ad7` (2026-12-14)
-**Commit Message**: fix(ui): bar host no longer lays out UIKit while Compose measures
+### Incident Patch 1: `043a7657` (2026-12-14)
+**Commit Message**: fix(ui): locals forwarded into another composition no longer write back
 
-Compose Multiplatform 1.13 measures the scene inside the Compose view's
-layoutSubviews. The bar host applied a screen's bars the moment they
-were published, which for bars in a scaffold's slots is while Compose
-measures: the forced layout changed the Compose view's safe area, UIKit
-laid that view out in the same pass, and Compose threw
-"performMeasureAndLayout called during measure layout". Opening any
-hosted screen with bars crashed.
+The iOS bottom sheet and calf-navigation's iOS entries run in their own
+compositions and are given the composition locals of the place that
+shows them. A provider that is given new values writes them into the
+states its previous values came with. For forwarded locals those states
+belong to the providers of the other composition, so when the caller
+moved under other providers, the new values were written into the ones
+it had left.
 
-Inside a snapshot (Compose measuring or placing) the change now waits
-for the end of the main-thread turn, where everything was applied a
-second time already. Outside one it is still applied at once. A screen
-coming in gets the insets of its own bars by its second frame instead
-of its first, and the docs say so.
+With a sheet open in a Navigation 3 list-detail, a change from two panes
+to one (folding an iPhone Duo, resizing a window) moves the detail entry
+to another scene. The sheet then wrote the new scene's set of entries to
+leave out into the outgoing scene, which composed the entry a second
+time, and Navigation 3 threw "Key … was used multiple times".
 
-Checked on the iOS 18.5, 26.2 and 27.1 (iPhone Duo) simulators.
+ForwardedCompositionLocals gives every new set of locals a provider of
+its own and moves the content into it with its state. The sheet and the
+entry hosts use it.
 
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveBarHostUIViewController.kt` (modified, +13/-5)
+**File**: `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt` (modified, +2/-1)
 ```diff
-@@ -5,6 +5,7 @@ package com.mohamedrejeb.calf.ui.navigation
- import androidx.compose.runtime.Composable
- import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.runtime.SideEffect
-+import androidx.compose.runtime.snapshots.Snapshot
- import androidx.compose.ui.platform.LocalDensity
- import androidx.compose.ui.unit.dp
- import androidx.compose.ui.window.ComposeUIViewController
-@@ -169,13 +170,20 @@ internal class BarHostContainer(
-     }
- 
-     /**
--     * A change the containers must show now is applied right away: an entering screen publishes its
--     * bars while Compose lays it out, and its content, composed next in the same pass, then gets
--     * the insets of those bars on its first frame instead of the previous screen's. Everything is
--     * applied again at the end of the main-thread turn, which also ends the generation.
-+     * A change the containers must show now is applied right away, so what Compose lays out next
-+     * already gets the insets of the new bars. Everything is applied again at the end of the
-+     * main-thread turn, which also ends the generation.
-+     *
-+     * Not from inside a snapshot, where Compose is measuring or placing: applying lays the
-+     * containers out, the Compose view with them, and since Compose Multiplatform 1.13 that view
-+     * measures in `layoutSubviews` and throws when it already is measuring. Bars in a scaffold's
-+     * slots are composed there, so they wait for the end of the turn.
-      */
-     private fun onBarsChange(immediate: Boolean) {
--        if (immediate && hasAppliedBars) applyNow()
-+        // shortcut: a screen whose bars take another room than the previous screen's is laid out
-+        // once with the previous insets (the first frame of its transition); remember the insets
-+        // per arrangement of bars and start from those if that frame ever shows.
-+        if (immediate && hasAppliedBars && !Snapshot.isInSnapshot) applyNow()
-         scheduleApply()
-     }
- 
+@@ -24,6 +24,7 @@ import androidx.navigation3.runtime.NavKey
+ import androidx.savedstate.compose.LocalSavedStateRegistryOwner
+ import com.mohamedrejeb.calf.navigation.AdaptivePaneRole
+ import com.mohamedrejeb.calf.navigation.ExperimentalCalfNavigationApi
++import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
+ import com.mohamedrejeb.calf.ui.navigation.LargeTitleScrollMirror
+ import kotlinx.cinterop.ExperimentalForeignApi
+ import kotlinx.cinterop.useContents
+@@ -148,7 +149,7 @@ internal class EntryHostingController(
+             // AdaptiveTabDisplay, a WebView, …) attaches to the parent surface,
+             // whose Compose layer has no node for it, and never gets touches.
+             val surfaceLocals = currentCompositionLocalContext
+-            CompositionLocalProvider(parentLocals.value) {
++            ForwardedCompositionLocals(parentLocals.value) {
+                 CompositionLocalProvider(surfaceLocals) {
+                     CompositionLocalProvider(
+                         LocalLifecycleOwner provides entryScope,
 ```
 
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveScaffold.ios.kt` (modified, +2/-2)
+**File**: `calf-ui/src/commonMain/kotlin/com/mohamedrejeb/calf/ui/ForwardedCompositionLocals.kt` (added, +36/-0)
 ```diff
-@@ -175,8 +175,8 @@ private fun HostedScaffoldLayout(
-             contentWindowInsets =
-                 if (host.isMeasured) contentWindowInsets.exclude(HostCoveredInsets) else contentWindowInsets,
-         ) { scaffoldPadding ->
--            // Read here, where Scaffold composes the content after the bars: a bar this screen
--            // just published is already in the host's insets (see BarHost's onBarsChange).
-+            // The host's insets follow the bars it shows: a bar this screen just published in its
-+            // slot counts from the end of the main-thread turn (see BarHostContainer's onBarsChange).
-             val hostInsets = host.contentInsetsOf(scaffold)
-             val padding = scaffoldPadding.withNativeBarInsets(
-                 insets = (hostInsets?.reaching(boxOffsets) ?: IosBarEdgeInsets.Zero)
-```
-
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/BarHost.kt` (modified, +4/-4)
-```diff
-@@ -22,10 +22,10 @@ import platform.UIKit.UIViewController
-  * @param contentViewController the one Compose view controller of the container. Only scaffolds
-  *   composed in it take part; a sheet's or a calf-navigation entry's content has its own.
-  * @param onBarsChange asks the container to apply the bars again. `immediate` when the owner or
-- *   the shown bars changed: the container applies and measures right away, so a screen composing
-- *   its content in the same layout pass already gets the insets of its own bars. Anything else,
-- *   the owner's column included (it moves on every frame of a pane's slide), is applied once per
-- *   main-thread turn.
-+ *   the shown bars changed: the container applies and measures right away where it can, so what
-+ *   Compose lays out next already gets the insets of the new bars. Anything else, the owner's
-+ *   column included (it moves on every frame of a pane's slide), is applied once per main-thread
-+ *   turn.
-  */
- internal class BarHost(
-     val contentViewController: UIViewController,
-```
-
-**File**: `docs/ui.md` (modified, +1/-1)
-```diff
-@@ -81,7 +81,7 @@ What you get:
- - **Large titles** (`UIKitNavigationBarConfiguration(prefersLargeTitles = true)`) expand and collapse with your content's scrolling. Any nested-scrolling child (`LazyColumn`, `verticalScroll`) takes part.
- - **iPhone Duo:** the bar items, the toolbar items and the tab bar move into the vertical bar next to the content, on the side iOS picks, and the content is inset on that side. When the vertical bar is full, items go to its overflow menu, lowest `visibilityPriority` first. With the Duo open in portrait the bar shares the status bar row, as native apps do.
- - **Padding:** `AdaptiveScaffold` passes the room the containers' bars leave to its `content`, on all four edges, as far as it reaches that scaffold. A scaffold nested in a padded one, or a pane beside another, is not padded twice. Compose's own `WindowInsets` include the containers' bars too.
--- **Stable during transitions:** a screen coming in is laid out with the insets of its own bars from its first frame, and a screen going out keeps the insets it had until it is gone, however long the transition or the back gesture takes. Neither resizes while Compose moves them.
-+- **Stable during transitions:** a screen coming in takes the insets of its own bars as its transition starts (by its second frame), and a screen going out keeps the insets it had until it is gone, however long the transition or the back gesture takes. Neither resizes while Compose moves them.
- - **Two panes:** when the screen that owns the bars is a pane (the detail of a list-detail layout on an iPad or an open iPhone Duo), the bars cover only that pane, the way a split view's detail column has its own bar: the title starts after the list, the items still go to the Duo's vertical bar, and the list keeps its own insets.
- 
- <!-- MEDIA: #530 before / after: the same Navigation 3 push on an iPhone, standalone bars sliding with the page vs. the hosted bar staying put -->
-```
-
----
-
-### Incident Patch 2: `1af28905` (2026-12-14)
-**Commit Message**: Merge pull request #556 from kevinguitar/fix/ios-onplaced-detached-coordinates
-
-Fix iOS crash when onPlaced runs on a detached node.
-
-Conflicts with the release branch: AdaptiveTopBar and AdaptiveNavigationBar no longer
-read their position themselves, so their guards move to where this branch reads it,
-IosBarPlaceholder and the hosted AdaptiveScaffold.
-
-**File**: `calf-ui/build.gradle.kts` (modified, +4/-0)
-```diff
-@@ -28,6 +28,10 @@ kotlin {
-         implementation(compose.desktop.currentOs)
-     }
- 
-+    sourceSets.iosTest.dependencies {
-+        implementation(libs.compose.ui.test)
-+    }
+@@ -0,0 +1,36 @@
++package com.mohamedrejeb.calf.ui
 +
-     sourceSets.androidMain.dependencies {
-         implementation(libs.activity.compose)
-         implementation(libs.kotlinx.coroutines.android)
-```
-
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/dropdown/AdaptiveDropDown.ios.kt` (modified, +1/-0)
-```diff
-@@ -141,6 +141,7 @@ actual fun BoxScope.AdaptiveDropDown(
-         modifier = modifier
-             .matchParentSize()
-             .onPlaced {
-+                if (!it.isAttached) return@onPlaced
-                 val position = it.positionInWindow()
-                 posX = position.x.toDouble() / density.density
-                 posY = position.y.toDouble() / density.density
-```
-
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveScaffold.ios.kt` (modified, +1/-0)
-```diff
-@@ -158,6 +158,7 @@ private fun HostedScaffoldLayout(
-         Scaffold(
-             modifier = modifier
-                 .onPlaced {
-+                    if (!it.isAttached) return@onPlaced
-                     boxOffsets = it.offsetsInRoot(density)
-                     host.setSpan(scaffold, it.spanInRoot(density))
-                 }
-```
-
-**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/IosBarLayoutObserver.kt` (modified, +2/-1)
-```diff
-@@ -178,7 +178,8 @@ internal fun IosBarPlaceholder(layout: () -> IosBarLayout) {
- 
-     Box(
-         modifier = Modifier
--            .onPlaced { positionInRoot = it.positionInRoot() }
-+            // A row a lazy list keeps but has detached is still placed, and has no position.
-+            .onPlaced { if (it.isAttached) positionInRoot = it.positionInRoot() }
-             .graphicsLayer {
-                 val barLayout = layout()
-                 translationX = barLayout.x.toPx() - positionInRoot.x
-```
-
-**File**: `calf-ui/src/iosTest/kotlin/com/mohamedrejeb/calf/ui/dropdown/AdaptiveDropDownIosTest.kt` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+package com.mohamedrejeb.calf.ui.dropdown
-+
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.height
-+import androidx.compose.foundation.lazy.LazyColumn
-+import androidx.compose.foundation.pager.HorizontalPager
-+import androidx.compose.foundation.pager.rememberPagerState
-+import androidx.compose.material3.Text
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalContext
 +import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.platform.testTag
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.onNodeWithTag
-+import androidx.compose.ui.test.performTouchInput
-+import androidx.compose.ui.test.swipeLeft
-+import androidx.compose.ui.test.swipeRight
-+import androidx.compose.ui.test.v2.runComposeUiTest
-+import androidx.compose.ui.uikit.LocalUIViewController
-+import androidx.compose.ui.unit.dp
-+import com.mohamedrejeb.calf.ui.ExperimentalCalfUiApi
-+import platform.UIKit.UIViewController
-+import kotlin.test.Test
++import androidx.compose.runtime.key
++import androidx.compose.runtime.movableContentOf
++import androidx.compose.runtime.remember
++import com.mohamedrejeb.calf.core.InternalCalfApi
 +
-+@OptIn(ExperimentalTestApi::class, ExperimentalCalfUiApi::class)
-+class AdaptiveDropDownIosTest {
-+
-+    @Test
-+    fun `swiping pages with lists of different lengths does not crash`() = runComposeUiTest {
-+        val pageCount = 10
-+
-+        setContent {
-+            CompositionLocalProvider(LocalUIViewController provides UIViewController()) {
-+                HorizontalPager(
-+                    state = rememberPagerState { pageCount },
-+                    modifier = Modifier.fillMaxSize().testTag("pager"),
-+                ) { page ->
-+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-+                        items(30 - page * 3) { index ->
-+                            Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
-+                                Text("Page $page, item $index")
-+                                AdaptiveDropDown(
-+                                    expanded = false,
-+                                    onDismissRequest = {},
-+                                    iosItems = emptyList(),
-+                                    materialContent = {},
-+                                )
-+                            }
-+                        }
-+                    }
-+                }
-+            }
-+        }
-+
-+        repeat(pageCount - 1) {
-+            onNodeWithTag("pager").performTouchInput { swipeLeft() }
-+            waitForIdle()
-+        }
-+        repeat(pageCount - 1) {
-+            onNodeWithTag("pager").performTouchInput { swipeRight() }
-+            waitForIdle()
-+        }
++/**
++ * Provides [locals], taken in another composition with `currentCompositionLocalContext`, to
++ * [content], and follows them when they change.
++ *
++ * A provider that is given new values writes them into the states of the values it had. For
++ * locals taken from another composition those states are not this provider's own: they belong to
++ * the providers the caller was under. When the caller moves under other providers, as a
++ * Navigation 3 entry does when it goes from one scene to another, an update in place writes the
++ * new providers' values into the ones the caller left, for everything still below those. The
++ * outgoing scene then got the incoming scene's set of entries to leave out, composed the entry a
++ * second time, and Navigation 3 threw "Key … was used multiple times".
++ *
++ * So every new set of locals gets a provider of its own, and [content] moves into it with its
++ * state. Two sets are the same as long as no value and no provider behind them changed.
++ */
++@InternalCalfApi
++@Composable
++public fun ForwardedCompositionLocals(
++    locals: CompositionLocalContext,
++    content: @Composable () -> Unit,
++) {
++    val movableContent = remember { movableContentOf<@Composable () -> Unit> { it() } }
++    key(locals) {
++        CompositionLocalProvider(locals) { movableContent(content) }
 +    }
 +}
 ```
 
----
-
-### Incident Patch 3: `482f517d` (2026-11-23)
-**Commit Message**: test(ui): cover AdaptiveDropDown placed while detached on iOS
-
-A pager page goes into the reuse pool, and its LazyColumn deactivates
-its rows but keeps their place order. If the page is then reused for a
-page with fewer rows, the leftover rows stay detached. When the
-LazyColumn is placed again, Compose marks those rows as placed and runs
-their onPlaced callbacks, and the drop-down's positionInWindow() call
-threw IllegalStateException.
-
-**File**: `calf-ui/build.gradle.kts` (modified, +4/-0)
+**File**: `calf-ui/src/desktopTest/kotlin/com/mohamedrejeb/calf/ui/ForwardedCompositionLocalsTest.kt` (added, +85/-0)
 ```diff
-@@ -23,6 +23,10 @@ kotlin {
-         implementation(compose.desktop.currentOs)
-     }
- 
-+    sourceSets.iosTest.dependencies {
-+        implementation(libs.compose.ui.test)
+@@ -0,0 +1,85 @@
++package com.mohamedrejeb.calf.ui
++
++import androidx.compose.runtime.Composable
++import androidx.compose.runtime.CompositionLocalContext
++import androidx.compose.runtime.CompositionLocalProvider
++import androidx.compose.runtime.State
++import androidx.compose.runtime.compositionLocalOf
++import androidx.compose.runtime.currentCompositionLocalContext
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.remember
++import androidx.compose.runtime.rememberUpdatedState
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.test.ExperimentalTestApi
++import androidx.compose.ui.test.v2.runComposeUiTest
++import com.mohamedrejeb.calf.core.InternalCalfApi
++import kotlin.test.Test
++import kotlin.test.assertEquals
++import kotlin.test.assertSame
++
++/**
++ * Locals taken under one provider and forwarded elsewhere, then taken under another provider
++ * while the first one is still composed: what an iOS sheet's content sees when the Navigation 3
++ * entry that opened it moves from the outgoing scene to the incoming one.
++ */
++@OptIn(ExperimentalTestApi::class, InternalCalfApi::class)
++class ForwardedCompositionLocalsTest {
++    private var callerIsUnderSecond by mutableStateOf(false)
++    private var seenUnderFirst = ""
++    private var seenByForwarded = ""
++    private var stateOfForwarded: Any? = null
++
++    /** Two providers that both stay composed, and [forward] with the locals of the one the caller is under. */
++    @Composable
++    private fun TwoProviders(forward: @Composable (CompositionLocalContext, @Composable () -> Unit) -> Unit) {
++        lateinit var first: State<CompositionLocalContext>
++        lateinit var second: State<CompositionLocalContext>
++        CompositionLocalProvider(LocalLabel provides "first") {
++            first = rememberUpdatedState(currentCompositionLocalContext)
++            ReadLabel { seenUnderFirst = it }
++        }
++        CompositionLocalProvider(LocalLabel provides "second") {
++            second = rememberUpdatedState(currentCompositionLocalContext)
++        }
++        forward(if (callerIsUnderSecond) second.value else first.value) {
++            ReadLabel { seenByForwarded = it }
++            stateOfForwarded = remember { Any() }
++        }
 +    }
 +
-     sourceSets.androidMain.dependencies {
-         implementation(libs.activity.compose)
-         implementation(libs.kotlinx.coroutines.android)
-```
-
-**File**: `calf-ui/src/iosTest/kotlin/com/mohamedrejeb/calf/ui/dropdown/AdaptiveDropDownIosTest.kt` (added, +65/-0)
-```diff
-@@ -0,0 +1,65 @@
-+package com.mohamedrejeb.calf.ui.dropdown
-+
-+import androidx.compose.foundation.layout.Box
-+import androidx.compose.foundation.layout.fillMaxSize
-+import androidx.compose.foundation.layout.fillMaxWidth
-+import androidx.compose.foundation.layout.height
-+import androidx.compose.foundation.lazy.LazyColumn
-+import androidx.compose.foundation.pager.HorizontalPager
-+import androidx.compose.foundation.pager.rememberPagerState
-+import androidx.compose.material3.Text
-+import androidx.compose.runtime.CompositionLocalProvider
-+import androidx.compose.ui.Modifier
-+import androidx.compose.ui.platform.testTag
-+import androidx.compose.ui.test.ExperimentalTestApi
-+import androidx.compose.ui.test.onNodeWithTag
-+import androidx.compose.ui.test.performTouchInput
-+import androidx.compose.ui.test.swipeLeft
-+import androidx.compose.ui.test.swipeRight
-+import androidx.compose.ui.test.v2.runComposeUiTest
-+import androidx.compose.ui.uikit.LocalUIViewController
-+import androidx.compose.ui.unit.dp
-+import com.mohamedrejeb.calf.ui.ExperimentalCalfUiApi
-+import platform.UIKit.UIViewController
-+import kotlin.test.Test
-+
-+@OptIn(ExperimentalTestApi::class, ExperimentalCalfUiApi::class)
-+class AdaptiveDropDownIosTest {
++    @Composable
++    private fun ReadLabel(onLabel: (String) -> Unit) = onLabel(LocalLabel.current)
 +
 +    @Test
-+    fun `swiping pages with lists of different lengths does not crash`() = runComposeUiTest {
-+        val pageCount = 10
++    fun `the forwarded locals follow the caller and leave the provider it left alone`() = runComposeUiTest {
++        setContent { TwoProviders { locals, content -> ForwardedCompositionLocals(locals, content) } }
++        waitForIdle()
++        assertEquals("first", seenByForwarded)
++        val stateBefore = stateOfForwarded
 +
-+        setContent {
-+            CompositionLocalProvider(LocalUIViewController provides UIViewController()) {
-+                HorizontalPager(
-+                    state = rememberPagerState { pageCount },
-+                    modifier = Modifier.fillMaxSize().testTag("pager"),
-+                ) { page ->
-+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-+                        items(30 - page * 3) { index ->
-+                            Box(modifier = Modifier.fillMaxWidth().height(48.dp)) {
-+                                Text("Page $page, item $index")
-+                                AdaptiveDropDown(
-+                                    expanded = false,
-+                                    onDismissRequest = {},
-+                                    iosItems = emptyList(),
-+                                    materialContent = {},
-+                                )
-+                            }
-+                        }
-+                    }
-+                }
-+            }
-+        }
++        callerIsUnderSecond = true
++        waitForIdle()
 +
-+        repeat(pageCount - 1) {
-+            onNodeWithTag("pager").performTouchInput { swipeLeft() }
-+            waitForIdle()
-+        }
-+        repeat(pageCount - 1) {
-+            onNodeWithTag("pager").performTouchInput { swipeRight() }
-+            waitForIdle()
-+        }
++        assertEquals("second", seenByForwarded)
++        assertEquals("first", seenUnderFirst)
++        assertSame(stateBefore, stateOfForwarded, "the content was composed again instead of moved")
++    }
++
++    @Test
++    fun `a provider updated in place writes the new locals into the provider that was left`() = runComposeUiTest {
++        setContent { TwoProviders { locals, content -> CompositionLocalProvider(locals, content) } }
++        waitForIdle()
++
++        callerIsUnderSecond = true
++        waitForIdle()
++
++        assertEquals(
++            "second",
++            seenUnderFirst,
++            "Compose no longer writes forwarded locals into the provider they came from; ForwardedCompositionLocals can go",
++        )
 +    }
 +}
++
++private val LocalLabel = compositionLocalOf { "none" }
+```
+
+**File**: `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/sheet/AdaptiveBottomSheet.ios.kt` (modified, +2/-1)
+```diff
+@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Shape
+ import androidx.compose.ui.platform.LocalLayoutDirection
+ import androidx.compose.ui.uikit.LocalUIViewController
+ import androidx.compose.ui.unit.Dp
++import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
+ import com.mohamedrejeb.calf.ui.navigation.IosBarEdgeInsets
+ import com.mohamedrejeb.calf.ui.utils.surfaceColorAtElevation
+ 
+@@ -96,7 +97,7 @@ actual fun AdaptiveBottomSheet(
+             content = {
+                 val sheetCompositionLocalContext = currentCompositionLocalContext
+ 
+-                CompositionLocalProvider(compositionLocalContext.value) {
++                ForwardedCompositionLocals(compositionLocalContext.value) {
+                     CompositionLocalProvider(sheetCompositionLocalContext) {
+                         // The surface fills the whole sheet, not just the content's height, so the
+                         // sheet is one colour from the grabber to the bottom edge whatever the detent.
+```
+
+---
+
+### Incident Patch 2: `549cf072` (2026-12-16)
+**Commit Message**: Merge pull request #564 from MohamedRejeb/docs/fix-hidden-component-gifs
+
+docs: show the component GIFs on GitHub
+
+**File**: `README.md` (modified, +4/-4)
+```diff
+@@ -51,10 +51,10 @@ Every component is documented with its parameters and platform notes. Each cell
+ 
+ | | | | |
+ |:---:|:---:|:---:|:---:|
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="docs/images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /><br/>Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="docs/images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /><br/>Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="docs/images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /><br/>Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="docs/images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /><br/>Toolbar</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="docs/images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /><br/>Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="docs/images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /><br/>Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="docs/images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /><br/>Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="docs/images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clickable" /><br/>Clickable</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-date-picker/"><img src="docs/images/gif/AdaptiveDatePicker-ios-liquid-glass.gif" width="160" alt="Date Picker" /><br/>Date Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-time-picker/"><img src="docs/images/AdaptiveTimePicker-ios-liquid-glass.png" width="160" alt="Time Picker" /><br/>Time Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-circular-progress-indicator/"><img src="docs/images/AdaptiveCircularProgressIndicator-ios-liquid-glass.png" width="160" alt="Progress Indicator" /><br/>Progress Indicator</a> | <a href="https://mohamedrejeb.github.io/Calf/sf-symbols/"><img src="docs/images/CupertinoIcons-ios-liquid-glass.png" width="160" alt="Cupertino Icons" /><br/>Cupertino Icons</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-top-bar/"><img src="docs/images/gif/AdaptiveTopAppBar-ios-liquid-glass.gif" width="160" alt="Top Bar" /><br/>Top Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-navigation-bar/"><img src="docs/images/gif/AdaptiveNavigationBar-ios-liquid-glass.gif" width="160" alt="Navigation Bar" /><br/>Navigation Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/"><img src="docs/images/AdaptiveScaffold-ios-liquid-glass.png" width="160" alt="Scaffold" /><br/>Scaffold</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-icon-button/"><img src="docs/images/AdaptiveButton-ios-liquid-glass.png" width="160" alt="Icon Button" /><br/>Icon Button</a> |
++| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="docs/images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/">Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="docs/images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/">Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="docs/images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/">Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="docs/images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/">Toolbar</a> |
++| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="docs/images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/">Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="docs/images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/">Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="docs/images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/">Drop Down Menu</a> | <a href="https://mohamedrejeb.github.i
+```
+
+**File**: `docs/index.md` (modified, +4/-4)
+```diff
+@@ -51,10 +51,10 @@ Every component is documented with its parameters and platform notes. Each cell
+ 
+ | | | | |
+ |:---:|:---:|:---:|:---:|
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /><br/>Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /><br/>Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /><br/>Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /><br/>Toolbar</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /><br/>Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /><br/>Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /><br/>Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clickable" /><br/>Clickable</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-date-picker/"><img src="images/gif/AdaptiveDatePicker-ios-liquid-glass.gif" width="160" alt="Date Picker" /><br/>Date Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-time-picker/"><img src="images/AdaptiveTimePicker-ios-liquid-glass.png" width="160" alt="Time Picker" /><br/>Time Picker</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-circular-progress-indicator/"><img src="images/AdaptiveCircularProgressIndicator-ios-liquid-glass.png" width="160" alt="Progress Indicator" /><br/>Progress Indicator</a> | <a href="https://mohamedrejeb.github.io/Calf/sf-symbols/"><img src="images/CupertinoIcons-ios-liquid-glass.png" width="160" alt="Cupertino Icons" /><br/>Cupertino Icons</a> |
+-| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-top-bar/"><img src="images/gif/AdaptiveTopAppBar-ios-liquid-glass.gif" width="160" alt="Top Bar" /><br/>Top Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-navigation-bar/"><img src="images/gif/AdaptiveNavigationBar-ios-liquid-glass.gif" width="160" alt="Navigation Bar" /><br/>Navigation Bar</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/"><img src="images/AdaptiveScaffold-ios-liquid-glass.png" width="160" alt="Scaffold" /><br/>Scaffold</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-icon-button/"><img src="images/AdaptiveButton-ios-liquid-glass.png" width="160" alt="Icon Button" /><br/>Icon Button</a> |
++| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/"><img src="images/gif/AdaptiveButton-ios-liquid-glass.gif" width="160" alt="Button" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-button/">Button</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/"><img src="images/gif/AdaptiveSwitch-ios-liquid-glass.gif" width="160" alt="Switch" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-switch/">Switch</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/"><img src="images/gif/AdaptiveSlider-ios-liquid-glass.gif" width="160" alt="Slider" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-slider/">Slider</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/"><img src="images/gif/AdaptiveToolbar-ios-liquid-glass.gif" width="160" alt="Toolbar" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-toolbar/">Toolbar</a> |
++| <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/"><img src="images/gif/AdaptiveAlertDialog-ios-liquid-glass.gif" width="160" alt="Alert Dialog" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-alert-dialog/">Alert Dialog</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/"><img src="images/gif/AdaptiveBottomSheet-ios-liquid-glass.gif" width="160" alt="Bottom Sheet" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-bottom-sheet/">Bottom Sheet</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/"><img src="images/gif/AdaptiveDropdownMenu-ios-liquid-glass.gif" width="160" alt="Drop Down Menu" /></a><br/><a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-drop-down/">Drop Down Menu</a> | <a href="https://mohamedrejeb.github.io/Calf/ui/adaptive-clickable/"><img src="images/gif/AdaptiveClickable-ios-liquid-glass.gif" width="160" alt="Clicka
+```
+
+---
+
+### Incident Patch 3: `7c3be1a9` (2026-12-15)
+**Commit Message**: ci: build the macOS native libraries on macos-26, GitHub retired macos-14
+
+**File**: `.github/workflows/build-native-libs.yml` (modified, +1/-1)
+```diff
+@@ -19,7 +19,7 @@ permissions:
+ 
+ jobs:
+   build-macos:
+-    runs-on: macos-14
++    runs-on: macos-26
+     steps:
+       - uses: actions/checkout@v6
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #556** (2026-12-14): Fix iOS crash when onPlaced runs on a detached node (@kevinguitar)
-- **PR #555** (2026-12-14): fix(navigation): a tap on a list-detail tab reaches the tab state (@macsystems)
-- **PR #554** (2026-12-14): fix(navigation): SavedStateHandle for ViewModels in navigation entries (@macsystems)
-- **PR #553** (2026-12-14): feat: native iOS navigation, foldables and the iPhone Duo, Material 3 1.13 for Calf 1.0.0 (@MohamedRejeb)
-- **PR #552** (2026-12-14): AdaptiveNavigationBar: Painter images and native appearance styling on iOS (@sparafinski)
-- **PR #551** (2026-11-11): Fix file picker export and getPath; add onError, bookmarks and web save dialog (@MohamedRejeb)
+- **PR #564** (2026-12-16): docs: show the component GIFs on GitHub (@MohamedRejeb)
+- **PR #562** (2026-12-15): Update version to 1.0.0 (@github-actions[bot])
+- **PR #561** (2026-12-15): Remove the web demo link and the in-progress modules from the home page (@MohamedRejeb)
+- **PR #560** (2026-12-15): Build the macOS native libraries on macos-26 (@MohamedRejeb)
+- **PR #559** (2026-12-15): fix(ui): locals forwarded into another composition no longer write back (@MohamedRejeb)
+- **PR #558** (2026-12-14): fix(ui): a screen without a navigation bar follows the top inset live (@MohamedRejeb)
 
 ---
 
@@ -637,47 +549,32 @@ threw IllegalStateException.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): bar host no longer lays out UIKit while Compose measures
+## X. ui): locals forwarded into another composition no longer write back
 
 **RULE**:
-When implementing operations in `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveBarHostUIViewController.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/Calf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MohamedRejeb/Calf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b221ad7`: ui): bar host no longer lays out UIKit while Compose measures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `043a7657`: ui): locals forwarded into another composition no longer write back. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `calf-ui/src/iosMain/kotlin/com/mohamedrejeb/calf/ui/navigation/AdaptiveBarHostUIViewController.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `calf-navigation/src/iosMain/kotlin/com.mohamedrejeb.calf/navigation/internal/EntryHostingController.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.compose.runtime.snapshots.Snapshot
-     * A change the containers must show now is applied right away, so what Compose lays out next
-     * already gets the insets of the new bars. Everything is applied again at the end of the
-     * main-thread turn, which also ends the generation.
-     *
-     * Not from inside a snapshot, where Compose is measuring or placing: applying lays the
-     * containers out, the Compose view with them, and since Compose Multiplatform 1.13 that view
-     * measures in `layoutSubviews` and throws when it already is measuring. Bars in a scaffold's
-     * slots are composed there, so they wait for the end of the turn.
-        // shortcut: a screen whose bars take another room than the previous screen's is laid out
-        // once with the previous insets (the first frame of its transition); remember the insets
-        // per arrangement of bars and start from those if that frame ever shows.
-        if (immediate && hasAppliedBars && !Snapshot.isInSnapshot) applyNow()
+import com.mohamedrejeb.calf.ui.ForwardedCompositionLocals
+            ForwardedCompositionLocals(parentLocals.value) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-     * A change the containers must show now is applied right away: an entering screen publishes its
-     * bars while Compose lays it out, and its content, composed next in the same pass, then gets
-     * the insets of those bars on its first frame instead of the previous screen's. Everything is
-     * applied again at the end of the main-thread turn, which also ends the generation.
-        if (immediate && hasAppliedBars) applyNow()
+            CompositionLocalProvider(parentLocals.value) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b221ad7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `043a7657` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

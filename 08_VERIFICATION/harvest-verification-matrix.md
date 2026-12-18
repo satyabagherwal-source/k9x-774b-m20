@@ -19926,3 +19926,7 @@
 | `CYCLE-20261218-A791` | `2026-12-18T03:22:30.325Z` | `ibm-granite/granite-docling-v2-2b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-2b-learnings.md` | Yes (`9b405fc5...`) |
 | `CYCLE-20261218-A9PS` | `2026-12-18T03:22:33.520Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`a1c4d8c7...`) |
 | `CYCLE-20261218-AJJV` | `2026-12-18T03:22:46.267Z` | `Mintplex-Labs/anything-llm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14718` | Yes (`9a264b42...`) |
+| `CYCLE-20261218-T9CN` | `2026-12-18T03:37:19.511Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`18e1bee0...`) |
+| `CYCLE-20261218-TBH8` | `2026-12-18T03:37:22.268Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14719` | Yes (`72707558...`) |
+| `CYCLE-20261218-TFGT` | `2026-12-18T03:37:27.437Z` | `MohamedRejeb/Calf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14720` | Yes (`1f20d8d1...`) |
+| `CYCLE-20261218-TLDA` | `2026-12-18T03:37:35.086Z` | `meilisearch/meilisearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 13627` | Yes (`9462bc6d...`) |

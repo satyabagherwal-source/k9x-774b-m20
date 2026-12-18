@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T03:22:46.285Z",
+  "last_updated": "2026-12-18T03:37:35.099Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
-      "verified_at": "2026-12-16T12:21:58.540Z",
+      "content_hash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
+      "verified_at": "2026-12-18T03:37:22.280Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T12:21:58.540Z"
+      "last_updated": "2026-12-18T03:37:22.280Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -9726,14 +9726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meilisearch-meilisearch",
-      "content_hash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
-      "verified_at": "2026-12-16T21:50:36.978Z",
+      "content_hash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
+      "verified_at": "2026-12-18T03:37:35.099Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:50:36.978Z"
+      "last_updated": "2026-12-18T03:37:35.099Z"
     },
     "dip/cmdk": {
       "repository": "dip/cmdk",
@@ -12231,14 +12231,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mohamedrejeb-calf",
-      "content_hash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
-      "verified_at": "2026-12-14T20:21:05.950Z",
+      "content_hash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
+      "verified_at": "2026-12-18T03:37:27.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-14T20:21:05.950Z"
+      "last_updated": "2026-12-18T03:37:27.449Z"
     },
     "GitLiveApp/firebase-kotlin-sdk": {
       "repository": "GitLiveApp/firebase-kotlin-sdk",
@@ -20796,14 +20796,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
-      "verified_at": "2026-12-09T20:49:51.499Z",
+      "content_hash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
+      "verified_at": "2026-12-18T03:37:19.532Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:49:51.499Z"
+      "last_updated": "2026-12-18T03:37:19.532Z"
     },
     "poseljacob/Inkling-2-Mini-tweet-v5": {
       "repository": "poseljacob/Inkling-2-Mini-tweet-v5",

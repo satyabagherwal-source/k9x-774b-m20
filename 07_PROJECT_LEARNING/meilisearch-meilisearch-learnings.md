@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source**: github ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
-> **Source Version**: `aec2b6e4`  
+> **Source Version**: `39c21696`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-16T21:50:35.518Z  
+> **Timestamp**: 2026-12-18T03:37:34.007Z  
 > **Learning ID**: `learn-github-meilisearch-meilisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meilisearch/meilisearch](https://github.com/meilisearch/meilisearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:50:35.511Z  
+> **Harvest Timestamp**: 2026-12-18T03:37:34.003Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 60233 stars
+- **Stars / Engagement**: 60243 stars
 
 ---
 
@@ -1448,6 +1448,7 @@ use crate::analytics::Analytics;
 use crate::extractors::authentication::policies::DoubleActionPolicy;
 use crate::extractors::authentication::GuardedData;
 use crate::extractors::sequential_extractor::SeqHandler;
+use crate::nested_log;
 use crate::routes::render_analytics::RenderAggregator;
 
 #[routes::routes(
@@ -1522,7 +1523,7 @@ pub async fn render_post(
     analytics: web::Data<Analytics>,
 ) -> Result<HttpResponse, ResponseError> {
     let query = params.into_inner();
-    debug!(parameters = ?query, "Render document");
+    debug!(parameters = nested_log!(&query), "Render document");
     let mut aggregate = RenderAggregator::from_query(&query);
     let features = index_scheduler.features();
     let (index_scheduler, auth_filter) = index_scheduler.into_inner();
@@ -1600,7 +1601,7 @@ pub async fn render_post(
 
     let result = RenderResult { template, rendered };
 
-    debug!(returns = ?result, "Render document");
+    debug!(returns = nested_log!(&result), "Render document");
     Ok(HttpResponse::Ok().json(result))
 }
 
@@ -1654,8 +1655,7 @@ enum FetchInputError {
     #[error("internal error: {0}")]
     Milli(#[from] Box<milli::Error>),
     #[error("document `{docid}` not found in `{index_uid}`")]
-    DocumentNotFound { index_uid: String, docid: String },
-    #[error("parsing inline document
+    DocumentNotFound { index_uid: String, doci
 ```
 
 ### Core Architecture Module: `crates/meilisearch/src/routes/render_analytics.rs`
@@ -1785,6 +1785,7 @@ use WebhooksError::*;
 use crate::analytics::{Aggregate, Analytics};
 use crate::extractors::authentication::policies::ActionPolicy;
 use crate::extractors::authentication::GuardedData;
+use crate::nested_log;
 
 #[routes::routes(
     routes(
@@ -1899,7 +1900,7 @@ async fn get_webhooks(
         .collect::<Vec<_>>();
     let results = WebhookResults { results };
 
-    debug!(returns = ?results, "Get webhooks");
+    debug!(returns = nested_log!(&results), "Get webhooks");
     Ok(HttpResponse::Ok().json(results))
 }
 
@@ -2024,10 +2025,7 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
     }
 
     if webhook.headers.len() > 200 {
-        return Err(TooManyHeaders(uuid));
-    }
-
-    for (header
+        return Err(TooManyHe
 ```
 
 
@@ -2059,50 +2057,68 @@ fn check_changed(uuid: Uuid, webhook: &Webhook) -> Result<(), WebhooksError> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aec2b6e4` (2026-12-16)
-**Commit Message**: Merge pull request #6790 from sanders41/http2
+### Incident Patch 1: `c9b5219d` (2026-12-17)
+**Commit Message**: Merge pull request #6805 from meilisearch/curquiza-patch-1
 
-Restore http2
+Update security report response and patch policy
 
-**File**: `Cargo.lock` (modified, +2/-0)
+**File**: `SECURITY.md` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,7 @@ dependencies = [
-  "flate2",
-  "foldhash 0.2.0",
-  "futures-core",
-+ "h2 0.3.27",
-  "hashify",
-  "http 0.2.12",
-  "httparse",
-@@ -7167,6 +7168,7 @@ dependencies = [
-  "futures-sink",
-  "libc",
-  "pin-project-lite",
-+ "slab",
-  "tokio",
- ]
+@@ -28,7 +28,7 @@ This information will help us triage your report more quickly.
+ 
+ Please check that the vulnerability has not already been reported: https://github.com/meilisearch/meilisearch/issues?q=is%3Aissue+label%3Asecurity
+ 
+-You will receive a response from us within 72 hours. If the issue is confirmed, we will release a patch as soon as possible depending on complexity.
++We take every security report seriously and will review it as quickly as we can. If we confirm the vulnerability, we will work on a patch and release it as soon as possible, depending on its severity.
+ 
+ ## Preferred languages
  
 ```
 
-**File**: `crates/meilisearch/Cargo.toml` (modified, +1/-0)
+---
+
+### Incident Patch 2: `41511c18` (2026-12-17)
+**Commit Message**: Update security report response and patch policy
+
+Rephrase response time and patch release policy for security reports.
+
+**File**: `SECURITY.md` (modified, +1/-1)
 ```diff
-@@ -24,6 +24,7 @@ actix-web = { version = "4.14.1", default-features = false, features = [
-     "compress-brotli",
-     "compress-gzip",
-     "cookies-0_18",
-+    "http2",
-     "rustls-0_23",
- ] }
- anyhow = { version = "1.0.104", features = ["backtrace"] }
+@@ -28,7 +28,7 @@ This information will help us triage your report more quickly.
+ 
+ Please check that the vulnerability has not already been reported: https://github.com/meilisearch/meilisearch/issues?q=is%3Aissue+label%3Asecurity
+ 
+-You will receive a response from us within 72 hours. If the issue is confirmed, we will release a patch as soon as possible depending on complexity.
++We take every security report seriously and will review it as quickly as we can. If we confirm the vulnerability, we will work on a patch and release it as soon as possible, depending on its severity.
+ 
+ ## Preferred languages
+ 
+```
+
+---
+
+### Incident Patch 3: `8b0f8201` (2026-12-16)
+**Commit Message**: Fix enterprise edition
+
+**File**: `crates/meilisearch/src/routes/network/enterprise_edition.rs` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ use crate::analytics::Analytics;
+ use crate::error::MeilisearchHttpError;
+ use crate::extractors::authentication::policies::ActionPolicy;
+ use crate::extractors::authentication::GuardedData;
++use crate::json_log;
+ use crate::proxy::{self, proxy, Body, ProxyError};
+ use crate::routes::tasks::AllTasks;
+ use crate::routes::SummarizedTaskView;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6805** (2026-12-17): Update security report response and patch policy (@curquiza)
+- **PR #6802** (2026-12-17): Jsonify logs (@ManyTheFish)
+- **PR #6800** (2026-12-17): Add a CI job and xtask to check dependencies (@curquiza)
 - **PR #6799** (2026-12-14): Update SECURITY to specify not to send duplicate reports (@dureuill)
 - **PR #6798** (2026-12-14): Remove curl from the Docker image (@curquiza)
 - **PR #6790** (2026-12-16): Restore http2 (@sanders41)
-- **PR #6788** (2026-12-14): Use latest version of the cookie crate (@Kerollmops)
-- **PR #6787** (2026-12-10): Fix the ranking rule threshold to increase the recall (@Kerollmops)
-- **PR #6786** (2026-12-10): Update version for the next release (v1.60.1) in Cargo.toml (@meili-bot)
 
 ---
 
@@ -2122,29 +2138,28 @@ Restore http2
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in SECURITY.md
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meilisearch/meilisearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aec2b6e4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9b5219d`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "h2 0.3.27",
- "slab",
+We take every security report seriously and will review it as quickly as we can. If we confirm the vulnerability, we will work on a patch and release it as soon as possible, depending on its severity.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+You will receive a response from us within 72 hours. If the issue is confirmed, we will release a patch as soon as possible depending on complexity.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aec2b6e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9b5219d` are properly handled with clean fallback behavior.

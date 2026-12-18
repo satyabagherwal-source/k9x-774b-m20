@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T03:22:56.535Z",
+  "last_updated": "2026-12-18T03:37:45.465Z",
   "total_verified_learnings": 9350,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37584,
+  "total_items": 37592,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113822,10 +113822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "repository": "meilisearch/meilisearch",
-      "source_version": "aec2b6e4",
-      "content_hash": "85bec24e30ee793fe4c98db93a88d2f79113676bdc1e8bff7c93facfbd65d445",
+      "source_version": "39c21696",
+      "content_hash": "898fd78fb892d03607881366c3414834e75a0fb782f60577e77ae9d2e72da057",
       "domain_letter": "H",
-      "persisted_at": "2026-12-16T21:50:37.854Z"
+      "persisted_at": "2026-12-18T03:37:35.769Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meilisearch-meilisearch",
@@ -113834,10 +113834,10 @@
       "relative_path": "08_VERIFICATION/meilisearch-meilisearch-verification-protocol-empirical-defect-shield-for-meilis.md",
       "title": "Verification Protocol: Empirical Defect Shield for meilisearch/meilisearch",
       "repository": "meilisearch/meilisearch",
-      "source_version": "aec2b6e4",
-      "content_hash": "69526b781f8ebeeddf1ec9db52311c0477b754ff618eb89e1ff4e58e09fad49b",
+      "source_version": "39c21696",
+      "content_hash": "56a0c6b3d0cdbb7c006acb20827dfd2026531f61f20757b33b1e6e0dea140116",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T21:50:38.210Z"
+      "persisted_at": "2026-12-18T03:37:36.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learning",
@@ -256108,8 +256108,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "c801d2d1",
-      "content_hash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
+      "source_version": "bef3aebb",
+      "content_hash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -256192,6 +256192,11 @@
           "number": 14413,
           "title": "judge all findings in explicit gates and never cut gates with --top",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14719,
+          "title": "require observed reach before a wrong-result fix lands",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256199,7 +256204,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T12:21:58.155Z",
+      "verified_at": "2026-12-18T03:37:21.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256239,10 +256244,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "c801d2d1",
-      "content_hash": "b20274f4878ee0ff543e09cedeae449182dfc271e977c064dbc1efe3f4967c18",
+      "source_version": "bef3aebb",
+      "content_hash": "11a30a0f3fc0006846e4170a357ef0ebc44e3f81f510b930229de370828bf5b7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:21:59.482Z"
+      "persisted_at": "2026-12-18T03:37:23.437Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -256376,9 +256381,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "517d4ed1dbd36a2d2df27c9bd6a5ca3fd08f923dd3d8e0643ac912c0e87e54b4",
+      "content_hash": "3487a54a1beffc9e45bca8b7fd945b596ee57a6dd0729b446b1f706c2f17d113",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T12:25:54.081Z"
+      "persisted_at": "2026-12-18T03:37:40.653Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -274517,8 +274522,8 @@
       "slug": "meilisearch-meilisearch",
       "platform": "github",
       "source_url": "https://github.com/meilisearch/meilisearch",
-      "source_version": "aec2b6e4",
-      "content_hash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
+      "source_version": "39c21696",
+      "content_hash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
       "dossier_path": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meilisearch-meilisearch-learnings.md",
       "promoted_rules": [
@@ -274586,6 +274591,11 @@
           "number": 13488,
           "title": "Update jsonwebtoken to fix security issues",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 13627,
+          "title": "Empirical Invariant Guard in SECURITY.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -274593,7 +274603,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-16T21:50:36.483Z",
+      "verified_at": "2026-12-18T03:37:34.699Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311325,10 +311335,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-fallow-rs-fallow-research-knowledge-intelligence-fallow-rs-fallow-core-invariant.md",
       "title": "Research & Knowledge Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "ad1c3d5b",
-      "content_hash": "076c83f29b72034238d371d2f3193136c539d66a5b032e3760e6c32ec960dab5",
+      "source_version": "bef3aebb",
+      "content_hash": "318abc7c0ed6a0a02bf4ad5be5bf524b768475b0629734f0e4fba913daffd601",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T15:49:15.603Z"
+      "persisted_at": "2026-12-18T03:37:22.997Z"
     },
     "rule-9237": {
       "learning_id": "rule-9237",
@@ -311364,9 +311374,9 @@
       "title": "Research & Knowledge Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "82c0b95b98b8851dc0ddbcd0fc1e2f243abbff3784a993e337f48ca22cd4410a",
+      "content_hash": "e7c54d5ee55267563b325d1f168133b87a3229972bc47992426d5bf4e07223c2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T15:49:48.495Z"
+      "persisted_at": "2026-12-18T03:37:40.345Z"
     },
     "rule-9238": {
       "learning_id": "rule-9238",
@@ -403520,7 +403530,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
+      "content_hash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
       "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
       "promoted_rules": [],
@@ -403529,7 +403539,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-09T20:49:51.139Z",
+      "verified_at": "2026-12-18T03:37:19.083Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -403546,9 +403556,9 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
       "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
-      "content_hash": "f53db4dedd8d16d6aa008e9be961056270c863a7ba4c99dadba328210b391380",
+      "content_hash": "6fb987dc8801849cc3fdd1be9fedcb4f5c8ff656fcfaf1984d9702a6f7a2dd78",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:49:51.791Z"
+      "persisted_at": "2026-12-18T03:37:19.857Z"
     },
     "rule-11460": {
       "learning_id": "rule-11460",
@@ -403610,9 +403620,9 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "dde061f350ad1e52ae4f291d46f32a9860d8b0123bf18e65b668fecdda59799e",
+      "content_hash": "6538f852e8bf3c5ea09ae2631369c40e5bcb62efa533da2e25022c2e1002e1e3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-09T20:50:07.709Z"
+      "persisted_at": "2026-12-18T03:37:41.380Z"
     },
     "rule-11462": {
       "learning_id": "rule-11462",
@@ -485769,26 +485779,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 13627,
       "title": "Empirical Invariant Guard in SECURITY.md",
-      "source_url": "https://github.com/rook/rook",
-      "source_version": "0ceb8845",
+      "source_url": "https://github.com/meilisearch/meilisearch",
+      "source_version": "39c21696",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-12T07:31:20.278Z"
+      "verified_at": "2026-12-18T03:37:34.699Z"
     },
     "candidate_directive-empirical-invariant-guard-in-security-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-security-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KI0E-empirical-invariant-guard-in-security-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TLN2-empirical-invariant-guard-in-security-md.md",
       "title": "Empirical Invariant Guard in SECURITY.md",
-      "repository": "krakend-krakend-ce-learnings",
-      "source_version": "HEAD",
-      "content_hash": "57ae1e94f80f35cd3b9384a68cbc3d5aabdf92c7c75cb2d7853c80381144a47c",
+      "repository": "meilisearch/meilisearch",
+      "source_version": "39c21696",
+      "content_hash": "8cd22a7bea5384d734c45d563323cf3419f6a6ede865cfea316da8b8bb594082",
       "domain_letter": "D",
-      "persisted_at": "2026-12-17T02:18:51.567Z"
+      "persisted_at": "2026-12-18T03:37:35.439Z"
     },
     "learn-github-kuratlielia-uiarc": {
       "learning_id": "learn-github-kuratlielia-uiarc",
@@ -501635,14 +501645,19 @@
       "slug": "mohamedrejeb-calf",
       "platform": "github",
       "source_url": "https://github.com/MohamedRejeb/Calf",
-      "source_version": "b64a67a7",
-      "content_hash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
+      "source_version": "549cf072",
+      "content_hash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
       "dossier_path": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/mohamedrejeb-calf-learnings.md",
       "promoted_rules": [
         {
           "number": 14040,
           "title": "bar host no longer lays out UIKit while Compose measures",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14720,
+          "title": "locals forwarded into another composition no longer write back",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -501651,7 +501666,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-14T20:21:05.527Z",
+      "verified_at": "2026-12-18T03:37:27.062Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -501705,10 +501720,10 @@
       "relative_path": "08_VERIFICATION/mohamedrejeb-calf-verification-protocol-empirical-defect-shield-for-mohamedrejeb.md",
       "title": "Verification Protocol: Empirical Defect Shield for MohamedRejeb/Calf",
       "repository": "MohamedRejeb/Calf",
-      "source_version": "b64a67a7",
-      "content_hash": "0c08a757fe93beec5be85de8f8abcaeac26b4d6bcb001291fa89c48a967981a4",
+      "source_version": "549cf072",
+      "content_hash": "f28b6213301b80c29ed98bfa1ed64fc266a4b09e0d227988b87b7856eee35924",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:21:07.073Z"
+      "persisted_at": "2026-12-18T03:37:28.560Z"
     },
     "candidate_directive-cover-reset-behavior-in-known-answer-tests": {
       "item_id": "candidate_directive-cover-reset-behavior-in-known-answer-tests",
@@ -501792,9 +501807,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for mohamedrejeb-calf-learnings",
       "repository": "mohamedrejeb-calf-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd8b2bbbbe02cff22bdf26ae22a3301c2a563e2152d677a6c7fc16c0ed7748ce",
+      "content_hash": "161bee6a9f33fc655555cf3ed9a8fe23cf0cbe8c4294a903d26a322c52824891",
       "domain_letter": "K",
-      "persisted_at": "2026-12-14T20:21:23.716Z"
+      "persisted_at": "2026-12-18T03:37:45.465Z"
     },
     "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests": {
       "item_id": "candidate_directive-skein-cover-reset-behavior-in-known-answer-tests",
@@ -526932,6 +526947,106 @@
       "content_hash": "39af4829b6db36acd106ab1f735ad29f4a79696ac9c787b4f5b994e231a06b16",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T03:22:55.750Z"
+    },
+    "rule-14719": {
+      "learning_id": "rule-14719",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14719,
+      "title": "require observed reach before a wrong-result fix lands",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "bef3aebb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:37:21.871Z"
+    },
+    "candidate_directive-require-observed-reach-before-a-wrong-result-fix-lands": {
+      "item_id": "candidate_directive-require-observed-reach-before-a-wrong-result-fix-lands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TBQN-require-observed-reach-before-a-wrong-result-fix-lands.md",
+      "title": "require observed reach before a wrong-result fix lands",
+      "repository": "fallow-rs/fallow",
+      "source_version": "bef3aebb",
+      "content_hash": "ec24f3285b45c23a0840f349f11982562bd5dc0d59b116f7a0e06222974e76bf",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T03:37:22.608Z"
+    },
+    "rule-14720": {
+      "learning_id": "rule-14720",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14720,
+      "title": "locals forwarded into another composition no longer write back",
+      "source_url": "https://github.com/MohamedRejeb/Calf",
+      "source_version": "549cf072",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T03:37:27.062Z"
+    },
+    "candidate_directive-locals-forwarded-into-another-composition-no-longer-write-back": {
+      "item_id": "candidate_directive-locals-forwarded-into-another-composition-no-longer-write-back",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFQC-locals-forwarded-into-another-composition-no-longer-write-back.md",
+      "title": "locals forwarded into another composition no longer write back",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "549cf072",
+      "content_hash": "ce1e85f9f81359698dfed94d65eafd7cab564f61c6684e58ba04eb87ea3a8201",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T03:37:27.781Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-calf-architecture-intelligence-mohamedrejeb-calf-core-invariants.md",
+      "title": "Architecture Intelligence: MohamedRejeb/Calf Core Invariants",
+      "repository": "MohamedRejeb/Calf",
+      "source_version": "549cf072",
+      "content_hash": "b79e70d6cf7eaabcb7d70441ab8b3b0c4eb58b70cb7507566912c44e446046cc",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T03:37:28.137Z"
+    },
+    "candidate_directive-docs-require-observed-reach-before-a-wrong-result-fix-lands": {
+      "item_id": "candidate_directive-docs-require-observed-reach-before-a-wrong-result-fix-lands",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TP4H-docs-require-observed-reach-before-a-wrong-result-fix-lands.md",
+      "title": "docs: require observed reach before a wrong-result fix lands",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "275e5d648a6230abbe0dd4f56dc7577192ae8d19ea196e6569ef9b587454feab",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-18T03:37:39.954Z"
+    },
+    "candidate_directive-ui-locals-forwarded-into-another-composition-no-longer-write-back": {
+      "item_id": "candidate_directive-ui-locals-forwarded-into-another-composition-no-longer-write-back",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TSUS-ui-locals-forwarded-into-another-composition-no-longer-write-back.md",
+      "title": "ui): locals forwarded into another composition no longer write back",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5d3b4e4d767b8791c03e17047a6882361086d11ef424116ad5f0be268ddfb3e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T03:37:44.789Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-calf-learnings-architecture-intelligence-mohamedrejeb-calf-learning.md",
+      "title": "Architecture Intelligence: mohamedrejeb-calf-learnings Core Invariants",
+      "repository": "mohamedrejeb-calf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "657d7b16c7eced15eb2fc0308ccf665fc93844194d820258b71ca1d2f20e9af8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-18T03:37:45.127Z"
     }
   },
   "ai-builder-brain": {

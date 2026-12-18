@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T03:22:56.164Z",
-  "total_records": 4343,
+  "last_updated": "2026-12-18T03:37:45.127Z",
+  "total_records": 4345,
   "domains": {
     "A": {
       "total": 47,
@@ -1761,7 +1761,7 @@
       ]
     },
     "G": {
-      "total": 665,
+      "total": 667,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -2427,7 +2427,9 @@
         "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-core-invariants",
         "domain_intelligence-architecture-intelligence-oblador-react-native-vector-icons-learnings-core-invar",
         "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-core-invaria",
-        "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co"
+        "domain_intelligence-architecture-intelligence-pointfreeco-swift-composable-architecture-learnings-co",
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants",
+        "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants"
       ]
     },
     "H": {
@@ -11103,8 +11105,8 @@
       "title": "Technical Construction Intelligence: meilisearch/meilisearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meilisearch-meilisearch-technical-construction-intelligence-meilisearch-meilisea.md",
       "repository": "meilisearch/meilisearch",
-      "content_hash": "85bec24e30ee793fe4c98db93a88d2f79113676bdc1e8bff7c93facfbd65d445",
-      "created_at": "2026-12-16T21:50:37.854Z"
+      "content_hash": "898fd78fb892d03607881366c3414834e75a0fb782f60577e77ae9d2e72da057",
+      "created_at": "2026-12-18T03:37:35.769Z"
     },
     "DOM-D-F5004225": {
       "record_id": "DOM-D-F5004225",
@@ -33628,8 +33630,8 @@
       "title": "Research & Knowledge Intelligence: fallow-rs/fallow Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-fallow-rs-fallow-research-knowledge-intelligence-fallow-rs-fallow-core-invariant.md",
       "repository": "fallow-rs/fallow",
-      "content_hash": "076c83f29b72034238d371d2f3193136c539d66a5b032e3760e6c32ec960dab5",
-      "created_at": "2026-11-21T15:49:15.603Z"
+      "content_hash": "318abc7c0ed6a0a02bf4ad5be5bf524b768475b0629734f0e4fba913daffd601",
+      "created_at": "2026-12-18T03:37:22.997Z"
     },
     "domain_intelligence-research-knowledge-intelligence-fallow-rs-fallow-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-fallow-rs-fallow-learnings-core-invariants",
@@ -33637,8 +33639,8 @@
       "title": "Research & Knowledge Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-fallow-rs-fallow-learnings-research-knowledge-intelligence-fallow-rs-fallow-lear.md",
       "repository": "fallow-rs-fallow-learnings",
-      "content_hash": "82c0b95b98b8851dc0ddbcd0fc1e2f243abbff3784a993e337f48ca22cd4410a",
-      "created_at": "2026-11-21T15:49:48.495Z"
+      "content_hash": "e7c54d5ee55267563b325d1f168133b87a3229972bc47992426d5bf4e07223c2",
+      "created_at": "2026-12-18T03:37:40.345Z"
     },
     "domain_intelligence-human-need-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-crate-crate-core-invariants",
@@ -53354,8 +53356,8 @@
       "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
-      "content_hash": "f53db4dedd8d16d6aa008e9be961056270c863a7ba4c99dadba328210b391380",
-      "created_at": "2026-12-09T20:49:51.791Z"
+      "content_hash": "6fb987dc8801849cc3fdd1be9fedcb4f5c8ff656fcfaf1984d9702a6f7a2dd78",
+      "created_at": "2026-12-18T03:37:19.857Z"
     },
     "DOM-D-83164F17": {
       "record_id": "DOM-D-83164F17",
@@ -53405,8 +53407,8 @@
       "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
-      "content_hash": "dde061f350ad1e52ae4f291d46f32a9860d8b0123bf18e65b668fecdda59799e",
-      "created_at": "2026-12-09T20:50:07.709Z"
+      "content_hash": "6538f852e8bf3c5ea09ae2631369c40e5bcb62efa533da2e25022c2e1002e1e3",
+      "created_at": "2026-12-18T03:37:41.380Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
@@ -77657,6 +77659,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T02:56:13.552Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: MohamedRejeb/Calf Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-calf-architecture-intelligence-mohamedrejeb-calf-core-invariants.md",
+      "repository": "MohamedRejeb/Calf",
+      "content_hash": "b79e70d6cf7eaabcb7d70441ab8b3b0c4eb58b70cb7507566912c44e446046cc",
+      "created_at": "2026-12-18T03:37:28.137Z"
+    },
+    "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-mohamedrejeb-calf-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: mohamedrejeb-calf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mohamedrejeb-calf-learnings-architecture-intelligence-mohamedrejeb-calf-learning.md",
+      "repository": "mohamedrejeb-calf-learnings",
+      "content_hash": "657d7b16c7eced15eb2fc0308ccf665fc93844194d820258b71ca1d2f20e9af8",
+      "created_at": "2026-12-18T03:37:45.127Z"
     }
   }
 }

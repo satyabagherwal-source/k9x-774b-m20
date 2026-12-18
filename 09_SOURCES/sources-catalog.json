@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "c801d2d1",
+    "sourceVersion": "bef3aebb",
     "license": "MIT",
-    "contentHash": "2d42dde1f923699c5651fb119dca563e4bdf8484de148fa5de6bc6fd84686923",
-    "lastHarvestedAt": "2026-12-16T12:21:58.530Z",
+    "contentHash": "72707558f3be921c848bd50d636d02540b4a7f6bd8b4c30aef3c4b95a9281f90",
+    "lastHarvestedAt": "2026-12-18T03:37:22.272Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -6423,10 +6423,10 @@
     "repository": "meilisearch/meilisearch",
     "platform": "github",
     "sourceUrl": "https://github.com/meilisearch/meilisearch",
-    "sourceVersion": "aec2b6e4",
+    "sourceVersion": "39c21696",
     "license": "NOASSERTION",
-    "contentHash": "fb04b1a8be43dfcce92a7b2ed122f879d04c90f3f1de55727712b20fa993f5f0",
-    "lastHarvestedAt": "2026-12-16T21:50:36.967Z",
+    "contentHash": "9462bc6d161dbcceb74a0a3fc64301c0100b2895ebd6c71b641000487a969933",
+    "lastHarvestedAt": "2026-12-18T03:37:35.090Z",
     "learningId": "learn-github-meilisearch-meilisearch"
   },
   "pacocoursey-cmdk": {
@@ -8133,10 +8133,10 @@
     "repository": "MohamedRejeb/Calf",
     "platform": "github",
     "sourceUrl": "https://github.com/MohamedRejeb/Calf",
-    "sourceVersion": "b64a67a7",
+    "sourceVersion": "549cf072",
     "license": "Apache-2.0",
-    "contentHash": "7a90a66d4c8736e85b19371ade1fd343ac7784fd99833a98e401f9c9a5c86655",
-    "lastHarvestedAt": "2026-12-14T20:21:05.939Z",
+    "contentHash": "1f20d8d122fa4ef557492d0c67869bc749a78810daed942c7260dcfb0ab481b8",
+    "lastHarvestedAt": "2026-12-18T03:37:27.442Z",
     "learningId": "learn-github-mohamedrejeb-calf"
   },
   "gitliveapp-firebase-kotlin-sdk": {
@@ -13755,8 +13755,8 @@
     "sourceUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
     "sourceVersion": "hf-mistralai-mistral-multimodal-embed-1b",
     "license": "Open-Source",
-    "contentHash": "5430a681bee876eacaaa35ec7ae3646939afe372586708c995e042fcb2661f2b",
-    "lastHarvestedAt": "2026-12-09T20:49:51.490Z",
+    "contentHash": "18e1bee09963f2f4259857c1f79309c49a87686c0ab72d6b3f8e5c4a03c2263d",
+    "lastHarvestedAt": "2026-12-18T03:37:19.516Z",
     "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b"
   },
   "hf-poseljacob-inkling-2-mini-tweet-v5": {
