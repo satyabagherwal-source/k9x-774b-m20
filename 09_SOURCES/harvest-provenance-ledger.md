@@ -19947,3 +19947,7 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `d5e90b81` | Multi-dimensional audit evidence | 2026-12-18T02:40:01.835Z |
 | `learn-github-rerun-io-rerun` | `https://github.com/rerun-io/rerun` | `803e54b1` | Multi-dimensional audit evidence | 2026-12-18T02:40:15.497Z |
 | `learn-dom-h-f72558df` | `project://falkordb-falkordb` | `d5e90b81` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md` | 2026-12-18T02:40:47.335Z |
+| `learn-huggingface-ccore-inkling-2-mini-3d-coder` | `https://huggingface.co/ccore/Inkling-2-Mini-3D-Coder` | `hf-ccore-i` | Multi-dimensional audit evidence | 2026-12-18T02:55:12.654Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `25c4fc45` | Multi-dimensional audit evidence | 2026-12-18T02:55:22.191Z |
+| `learn-github-shayanabbas1-dbdelve` | `https://github.com/ShayanAbbas1/dbdelve` | `c1e6678e` | Multi-dimensional audit evidence | 2026-12-18T02:55:26.429Z |
+| `learn-dom-d-8b027418` | `project://kumahq-kuma` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | 2026-12-18T02:56:13.657Z |

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T02:40:15.504Z",
-  "total_cycles_completed": 18731,
-  "total_learnings_persisted": 18731,
-  "total_rules_promoted": 15920,
+  "last_updated": "2026-12-18T02:55:26.442Z",
+  "total_cycles_completed": 18734,
+  "total_learnings_persisted": 18734,
+  "total_rules_promoted": 15921,
   "history": [
-    {
-      "timestamp": "2026-12-17T10:48:08.107Z",
-      "repository": "lysine-dev/okio",
-      "learningId": "learn-github-lysine-dev-okio",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T10:48:16.415Z",
-      "repository": "pixeltable/pixeltable",
-      "learningId": "learn-github-pixeltable-pixeltable",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T11:03:59.546Z",
-      "repository": "nex-agi/Nex-N2.6",
-      "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T11:04:00.636Z",
       "repository": "sqldelight/sqldelight",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T02:40:15.504Z",
       "repository": "rerun-io/rerun",
       "learningId": "learn-github-rerun-io-rerun",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:55:12.664Z",
+      "repository": "ccore/Inkling-2-Mini-3D-Coder",
+      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:55:22.199Z",
+      "repository": "kumahq/kuma",
+      "learningId": "learn-github-kumahq-kuma",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T02:55:26.442Z",
+      "repository": "ShayanAbbas1/dbdelve",
+      "learningId": "learn-github-shayanabbas1-dbdelve",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

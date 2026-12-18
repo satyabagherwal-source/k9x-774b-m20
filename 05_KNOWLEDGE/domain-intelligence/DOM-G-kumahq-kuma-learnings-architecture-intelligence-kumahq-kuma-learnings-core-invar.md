@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T21:02:34.341Z",
+  "timestamp": "2026-12-18T02:56:14.211Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kumahq-kuma-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kumahq-kuma-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T21:02:34.341Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T02:56:14.211Z`  
 > **Learning ID**: `LEARN-EVO-kumahq-kuma-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kumahq-kuma-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source**: github ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
-> **Source Version**: `99d8b270`  
+> **Source Version**: `25c4fc45`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T21:02:22.920Z  
+> **Timestamp**: 2026-12-18T02:55:21.020Z  
 > **Learning ID**: `learn-github-kumahq-kuma`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T21:02:22.915Z  
+> **Harvest Timestamp**: 2026-12-18T02:55:21.015Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🐻 The multi-zone service mesh for containers, Kubernetes and VMs. Built with Envoy. CNCF Sandbox Project.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 4025 stars
+- **Stars / Engagement**: 4026 stars
 
 ---
 
@@ -1026,11 +1026,11 @@ var DefaultEnabled = []string{
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #19546** (2026-12-11): **ci(e2e): read the Docker Hub pull credential from org secrets**
-  *Symptoms*: ## Motivation  The e2e jobs log in to Docker Hub only when the combined `user:token` secret `DOCKERHUB_PULL_CREDENTIAL` is set. Repositories in the Kong org get the pull user and token as two separate org secrets, and a secret can't reference another secret, so there the e2e jobs pull anonymously and fail with `429 Too Many Requests` on runners that share an egress address.  ## Implementation information  - `DOCKERHUB_PULL_CREDENTIAL` is now resolved once, as workflow-level `env` in `_test.yaml`, in place of the same line in each of the three e2e jobs. - When the combined secret is not set, it is built from `GHA_DOCKERHUB_PULL_USER` and `GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN`.  Nothing changes for this repository, which keeps using `DOCKERHUB_PULL_CREDENTIAL`, or for pull requests from forks, where no secret is set.  Unit tests still pull the postgres image without logging in. That is left for a follow-up.  Not tested end to end: `actionlint` passes, and the fallback only takes effect where the two org secrets exist.  ## Supporting documentation  > Changelog: skip
+- **Issue #19604** (2026-12-17): **feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert**
+  *Symptoms*: Reverts kumahq/kuma#19599
 
-- **Issue #19545** (2026-12-11): **chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---| | [golang.org/x/net](https://pkg.go.dev/golang.org/x/net) | indirect | [`v0.63.0` → `v0.64.0`](https://cs.opensource.google/go/x/net/+/refs/tags/v0.63.0...refs/tags/v0.64.0) | ![age](https://developer.mend.io/api/mc/badges/age/go/golang.org%2fx%2fnet/v0.64.0?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/go/golang.org%2fx%2fnet/v0.64.0?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/12547) for more information.  ---  ### Excessive CPU consumption in IDNA processing in net/http [CVE-2026-97044](https://nvd.nist.gov/vuln/detail/CVE-2026-97044) / [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)  <details> <summary>More information</summary>  #### Details Conversion of Unicode hostnames to ASCII did not limit the maximum size of DNS labels, resulting in potential excessive CPU consumption while processing a long, invalid hostname. IDNA processing now checks the length of labels for validity before conversion.  #### Severity Unknown  #### References - [https://go.dev/cl/851666](https://go.dev/cl/851666) - [https://go.dev/cl/851765](https://go.dev/cl/851765) - [https://go.dev/cl/868821](https://go.dev/cl/868821) - [https://go.dev/cl/868822](https://go.dev/cl/868822) - [https://
+- **Issue #19603** (2026-12-17): **docs(agents): upgrade notes ship to master**
+  *Symptoms*: ## Motivation  kuma.io renders the upgrade notes for every docs version from master's `UPGRADE.md`, and the docs workflow copies that file into the site only when the branch is `master`. A note added only on a release branch therefore never reaches the site, so the users of that release cannot see it. The existing rule tells agents where the section goes on the branch they work on, with nothing tying a release-branch note back to master.  Before this change:  - the `UPGRADE.md` rule named only the next minor on the current branch - a note that shipped on a release branch stayed off kuma.io  After this change:  - the rule states that the site reads master's `UPGRADE.md`, so a release-branch note also lands on master under that branch's next patch release  > Changelog: skip  ## Implementation information  One bullet added to the Gotchas list in `AGENTS.md`, next to the existing `UPGRADE.md` sections rule, naming `.github/workflows/update-docs.yaml` as the reason.  ## Supporting documentation  `Fixes #19602`, which records the docs-side gap: the upgrade-notes page embeds `UPGRADE.md` without a version segment. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1047,58 +1047,477 @@ var DefaultEnabled = []string{
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99d8b270` (2026-12-11)
-**Commit Message**: ci(e2e): read the Docker Hub pull credential from org secrets (#19546)
+### Incident Patch 1: `25c4fc45` (2026-12-17)
+**Commit Message**: feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (#19604)
 
-Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/_test.yaml` (modified, +5/-3)
+**File**: `.claude/rules/testing.md` (modified, +0/-5)
 ```diff
-@@ -21,6 +21,11 @@ env:
-   K8S_MIN_VERSION: v1.34.11-k3s1
-   K8S_MAX_VERSION: v1.37.0-k3s1
-   MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
-+  DOCKERHUB_PULL_CREDENTIAL: >-
-+    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
-+    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
-+    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
-+    || '' }}
- jobs:
-   test_unit:
-     timeout-minutes: ${{ fromJSON(vars.KUMA_CI_UNIT_TEST_TIMEOUT || '30') }}
-@@ -205,7 +210,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -233,7 +237,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
-@@ -261,7 +264,6 @@ jobs:
-       fail-fast: false
-     env:
-       MISE_DISABLE_TOOLS: "golangci-lint,skaffold,aqua:stackrox/kube-linter"
--      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with:
+@@ -26,11 +26,6 @@ Use dot imports for Ginkgo/Gomega:
+ 
+ Update all golden files: `UPDATE_GOLDEN_FILES=true make test`
+ 
+-E2E goldens under `test/e2e_env/**/testdata/` are generated, never hand-written: regenerate them with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`.
+-Each one carries a generated `diff` patch next to the xDS content, so a hand edit is lost on the next regeneration.
+-An update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`.
+-Check that a shadow-policy spec still carries a non-empty `diff` before committing a batch: with an empty one the spec passes while asserting nothing.
+-
+ ## Table-driven tests
+ 
+ Use `DescribeTable`/`Entry` for parameterized tests:
+```
+
+**File**: `AGENTS.md` (modified, +0/-3)
+```diff
+@@ -146,9 +146,6 @@ Uses `mise` (config: `mise.toml`). Install via `make install`. Includes: buf, gi
+ 
+ ## Gotchas
+ 
+-- **e2e goldens**: regenerate `test/e2e_env/**/testdata/*.golden.json` only with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`, never by hand - the `diff` array is generated.
+-- **e2e goldens, shadow policies**: an update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`; check that a shadow-policy spec still carries a non-empty `diff` before committing a batch, because the spec then passes while asserting nothing.
+-- **Stale `GOROOT`**: with `GOROOT` exported to an older mise Go, every `make` build dies with `compile: version "goX" does not match go tool version "goY"`; run `env -u GOROOT make ...`.
+ - **RBAC gate**: if `deployments/` RBAC manifests change, `UPGRADE.md` must also be updated or `make check` fails
+ - **`UPGRADE.md` sections**: never add notes to a released version's section (check `git tag -l 'v*'`). On `master`, use the next minor as `## Upgrade to \`X.Y.x\`` (e.g. `3.1.x` after `3.0.0` ships), creating it above the newest section if missing
+ - **`UPGRADE.md` reaches the site from `master` only**: kuma.io renders the upgrade notes for every docs version from master's `UPGRADE.md` (`.github/workflows/update-docs.yaml` copies it into the site only when the branch is `master`), so a note that ships on a release branch also goes on `master`, under that branch's next patch release (e.g. `## Upgrade to \`2.14.8\``), or the users of that release never see it
+```
+
+**File**: `UPGRADE.md` (modified, +0/-14)
+```diff
+@@ -37,20 +37,6 @@ Check your `ContainerPatch` resources and custom probes or hooks, and switch the
+ With native sidecars, the injected `preStop` hook now runs `/usr/bin/kuma-dp drain` instead of `killall -USR2 kuma-dp`, so a custom sidecar image must be at least this version.
+ `cni.delayStartupSeconds` must be a whole number of seconds, values like `10s` or `1.5` are rejected when rendering the chart.
+ 
+-### FedRAMP cipher suites for mesh mTLS and the control plane
+-
+-Every mesh mTLS context and every Kuma server now lists the four ECDHE AES-GCM suites, without ChaCha20-Poly1305 and without the `TLS_RSA_*` suites.
+-The version range does not change: no minimum moves above `TLSv1_2`, so a peer that has not restarted yet keeps connecting.
+-`general.tlsCipherSuites` stays `[]`, so a per-server list keeps applying.
+-TLS 1.3 suites cannot be pinned in Envoy or in Go, so ChaCha20-Poly1305 stays negotiable at TLS 1.3 unless the crypto module is a FIPS one.
+-
+-**Action required**
+-
+-- A TLS 1.2 client limited to a CBC or `TLS_RSA_*` suite no longer reaches the Kuma servers: set that server's `tlsCipherSuites` back.
+-- A Prometheus scraping a meshmetric listener with `tls.mode: ProvidedTLS` at TLS 1.2 has to offer one of the four suites: that listener has no `tlsCipherSuites` to set back.
+-- A `MeshTLS` policy that lists only suites outside the list cannot reach a peer whose policy leaves `tlsCiphers` unset: add a FedRAMP suite to that policy.
+-- A `general.tlsMinVersion` above a per-server `tlsMaxVersion` stops the control plane at startup instead of leaving a range no handshake can satisfy.
+-
+ ## Upgrade to `3.0.0`
+ 
+ ### System namespace is labeled on every Helm upgrade
+```
+
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +0/-12)
+```diff
+@@ -109,15 +109,3 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
+ }
+-
+-// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
+-// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
+-// no TLS_RSA_* suites. They are the default for every mesh mTLS connection,
+-// and a MeshTLS policy can override them. TLS 1.3 negotiates its own suites
+-// and is unaffected.
+-var FedRAMPCiphers = []TlsCipher{
+-	EcdheEcdsaAes128GcmSha256,
+-	EcdheRsaAes128GcmSha256,
+-	EcdheEcdsaAes256GcmSha384,
+-	EcdheRsaAes256GcmSha384,
+-}
+```
+
+**File**: `api/common/v1alpha1/tls/tls_test.go` (removed, +0/-22)
+```diff
+@@ -1,22 +0,0 @@
+-package tls_test
+-
+-import (
+-	"testing"
+-
+-	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
+-)
+-
+-func TestFedRAMPCiphersAreSelectable(t *testing.T) {
+-	if len(common_tls.FedRAMPCiphers) != 4 {
+-		t.Fatalf("expected 4 FedRAMP cipher suites, got %d", len(common_tls.FedRAMPCiphers))
+-	}
+-	all := map[string]bool{}
+-	for _, cipher := range common_tls.AllCiphers {
+-		all[cipher] = true
+-	}
+-	for _, name := range common_tls.FedRAMPCiphers {
+-		if !all[string(name)] {
+-			t.Errorf("cipher %q is not part of AllCiphers, a MeshTLS policy could not select it", name)
+-		}
+-	}
+-}
+```
+
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +6/-40)
+```diff
+@@ -134,11 +134,7 @@ monitoringAssignmentServer:
+   # Maximum TLS version for the MADS server, overridden by general.tlsMaxVersion when non-empty.
+   tlsMaxVersion: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_MAX_VERSION
+   # TLS cipher suites for the MADS server, overridden by general.tlsCipherSuites when non-empty.
+-  tlsCipherSuites: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
+-    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
++  tlsCipherSuites: [] # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
+ # Envoy XDS server configuration
+ xdsServer:
+   # Interval for re-generating configuration for Dataplanes connected to the Control Plane
+@@ -184,11 +180,7 @@ apiServer:
+     # Maximum TLS version for the HTTPS API server, overridden by general.tlsMaxVersion when non-empty.
+     tlsMaxVersion: # ENV: KUMA_API_SERVER_HTTPS_TLS_MAX_VERSION
+     # TLS cipher suites for the HTTPS API server, overridden by general.tlsCipherSuites when non-empty.
+-    tlsCipherSuites: # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
+-      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
++    tlsCipherSuites: [] # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
+     # If true, then HTTPS connection will require client cert.
+     requireClientCert: false # ENV: KUMA_API_SERVER_HTTPS_REQUIRE_CLIENT_CERT
+   # Api Server Authentication configuration
+@@ -268,16 +260,6 @@ runtime:
+       # TLS certificate file must be named `tls.crt`.
+       # TLS key file must be named `tls.key`.
+       certDir: # ENV: kuma_runtime_kubernetes_admission_server_cert_dir
+-      # TlsMinVersion defines the minimum TLS version to be used, overridden by general.tlsMinVersion when non-empty.
+-      tlsMinVersion: "TLSv1_2" # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MIN_VERSION
+-      # TlsMaxVersion defines the maximum TLS version to be used, overridden by general.tlsMaxVersion when non-empty.
+-      tlsMaxVersion: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MAX_VERSION
+-      # TlsCipherSuites defines the list of ciphers to use, overridden by general.tlsCipherSuites when non-empty.
+-      tlsCipherSuites: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_CIPHER_SUITES
+-        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+     # Injector defines configuration of a Kuma Sidecar Injector.
+     injector:
+       # if true runs kuma-cp in CNI compatible mode
+@@ -594,11 +576,7 @@ multizone:
+       # TlsMaxVersion the maximum version of TLS
+       tlsMaxVersion: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_MAX_VERSION
+       # TlsCipherSuites the list of cipher suites
+-      tlsCipherSuites: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
+-        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
++      tlsCipherSuites: [] # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
+       # MaxMsgSize defines a maximum size of the message in bytes that is exchanged using KDS.
+       # In practice this means a limit on full list of one resource type.
+       maxMsgSize: 10485760 # ENV: KUMA_MULTIZONE_GLOBAL_KDS_MAX_MSG_SIZE
+@@ -701,11 +679,7 @@ diagnostics:
+   # TlsMaxVersion the maximum version of TLS
+   tlsMaxVersion: # ENV: KUMA_DIAGNOSTICS_TLS_MAX_VERSION
+   # TlsCipherSuites the list of cipher suites
+-  tlsCipherSuites: # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
+-    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
++  tlsCipherSuites: [] # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
+ # Dataplane Server configuration that servers API like Bootstrap/XDS for the Dataplane.
+ dpServer:
+   # Port of the DP Server
+@@ -719,11 +693,7 @@ dpServer:
+   # TlsMaxVersion the maximum version of TLS
+   tlsMaxVersion: # ENV: KUMA_DP_SERVER_TLS_MAX_VERSION
+   # TlsCipherSuites the list of cipher suites
+-  tlsCipherSuites: # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
+-    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+-    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+-    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
++  tlsCipherSuites: [] # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
+   # ReadHeaderTimeout defines the amount of time DP server will be allowed
+   # to read request headers. The connection's read deadline is reset
+   # after reading the headers and the Handler can decide what is considered
+@@ -809,11 +779,7 @@ interCp:
+     # TlsMaxVersion the maximum version
+```
+
+**File**: `pkg/config/api-server/config.go` (modified, +1/-4)
+```diff
+@@ -131,9 +131,6 @@ func (a *ApiServerHTTPSConfig) Validate() error {
+ 	if _, err := config_types.TLSVersion(a.TlsMaxVersion); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
+ 	}
+-	if err := config_types.ValidateTLSVersionRange(a.TlsMinVersion, a.TlsMaxVersion); err != nil {
+-		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
+-	}
+ 	if _, err := config_types.TLSCiphers(a.TlsCipherSuites); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
+ 	}
+@@ -252,7 +249,7 @@ func DefaultApiServerConfig() *ApiServerConfig {
+ 			TlsCertFile:     "", // autoconfigured
+ 			TlsKeyFile:      "", // autoconfigured
+ 			TlsMinVersion:   "TLSv1_2",
+-			TlsCipherSuites: config_types.FedRAMPCiphers,
++			TlsCipherSuites: []string{},
+ 		},
+ 		Authn: ApiServerAuthn{
+ 			Type:             "tokens",
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +0/-3)
+```diff
+@@ -431,9 +431,6 @@ func (g *GeneralConfig) Validate() error {
+ 	if _, err := config_types.TLSVersion(g.TlsMaxVersion); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
+ 	}
+-	if err := config_types.ValidateTLSVersionRange(g.TlsMinVersion, g.TlsMaxVersion); err != nil {
+-		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
+-	}
+ 	if _, err := config_types.TLSCiphers(g.TlsCipherSuites); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
+ 	}
+```
+
+---
+
+### Incident Patch 2: `b1f270e4` (2026-12-17)
+**Commit Message**: feat(tls): pin TLS 1.3 and FedRAMP mTLS suites (#19599)
+
+Signed-off-by: slonka <[REDACTED_EMAIL]>
+
+**File**: `.claude/rules/testing.md` (modified, +5/-0)
+```diff
+@@ -26,6 +26,11 @@ Use dot imports for Ginkgo/Gomega:
+ 
+ Update all golden files: `UPDATE_GOLDEN_FILES=true make test`
+ 
++E2E goldens under `test/e2e_env/**/testdata/` are generated, never hand-written: regenerate them with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`.
++Each one carries a generated `diff` patch next to the xDS content, so a hand edit is lost on the next regeneration.
++An update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`.
++Check that a shadow-policy spec still carries a non-empty `diff` before committing a batch: with an empty one the spec passes while asserting nothing.
++
+ ## Table-driven tests
+ 
+ Use `DescribeTable`/`Entry` for parameterized tests:
+```
+
+**File**: `AGENTS.md` (modified, +3/-0)
+```diff
+@@ -146,6 +146,9 @@ Uses `mise` (config: `mise.toml`). Install via `make install`. Includes: buf, gi
+ 
+ ## Gotchas
+ 
++- **e2e goldens**: regenerate `test/e2e_env/**/testdata/*.golden.json` only with `make test/e2e-golden-files-universal UPDATE_GOLDEN_FILES=true GINKGO_E2E_TEST_FLAGS="--focus-file=<suite>"`, never by hand - the `diff` array is generated.
++- **e2e goldens, shadow policies**: an update run that writes a golden before the control plane has seen the `kuma.io/effect: shadow` policy pins the pre-policy state, with `"diff": []`; check that a shadow-policy spec still carries a non-empty `diff` before committing a batch, because the spec then passes while asserting nothing.
++- **Stale `GOROOT`**: with `GOROOT` exported to an older mise Go, every `make` build dies with `compile: version "goX" does not match go tool version "goY"`; run `env -u GOROOT make ...`.
+ - **RBAC gate**: if `deployments/` RBAC manifests change, `UPGRADE.md` must also be updated or `make check` fails
+ - **`UPGRADE.md` sections**: never add notes to a released version's section (check `git tag -l 'v*'`). On `master`, use the next minor as `## Upgrade to \`X.Y.x\`` (e.g. `3.1.x` after `3.0.0` ships), creating it above the newest section if missing
+ - **Import aliases required**: `.golangci.yml` enforces `core_mesh`, `mesh_proto`, `core_model`, `common_api`, etc. See `.claude/rules/linting.md`
+```
+
+**File**: `UPGRADE.md` (modified, +14/-0)
+```diff
+@@ -37,6 +37,20 @@ Check your `ContainerPatch` resources and custom probes or hooks, and switch the
+ With native sidecars, the injected `preStop` hook now runs `/usr/bin/kuma-dp drain` instead of `killall -USR2 kuma-dp`, so a custom sidecar image must be at least this version.
+ `cni.delayStartupSeconds` must be a whole number of seconds, values like `10s` or `1.5` are rejected when rendering the chart.
+ 
++### FedRAMP cipher suites for mesh mTLS and the control plane
++
++Every mesh mTLS context and every Kuma server now lists the four ECDHE AES-GCM suites, without ChaCha20-Poly1305 and without the `TLS_RSA_*` suites.
++The version range does not change: no minimum moves above `TLSv1_2`, so a peer that has not restarted yet keeps connecting.
++`general.tlsCipherSuites` stays `[]`, so a per-server list keeps applying.
++TLS 1.3 suites cannot be pinned in Envoy or in Go, so ChaCha20-Poly1305 stays negotiable at TLS 1.3 unless the crypto module is a FIPS one.
++
++**Action required**
++
++- A TLS 1.2 client limited to a CBC or `TLS_RSA_*` suite no longer reaches the Kuma servers: set that server's `tlsCipherSuites` back.
++- A Prometheus scraping a meshmetric listener with `tls.mode: ProvidedTLS` at TLS 1.2 has to offer one of the four suites: that listener has no `tlsCipherSuites` to set back.
++- A `MeshTLS` policy that lists only suites outside the list cannot reach a peer whose policy leaves `tlsCiphers` unset: add a FedRAMP suite to that policy.
++- A `general.tlsMinVersion` above a per-server `tlsMaxVersion` stops the control plane at startup instead of leaving a range no handshake can satisfy.
++
+ ## Upgrade to `3.0.0`
+ 
+ ### System namespace is labeled on every Helm upgrade
+```
+
+**File**: `api/common/v1alpha1/tls/tls.go` (modified, +12/-0)
+```diff
+@@ -109,3 +109,15 @@ var AllCiphers = []string{
+ 	string(EcdheRsaAes256GcmSha384),
+ 	string(EcdheRsaChacha20Poly1305),
+ }
++
++// FedRAMPCiphers are the TLS 1.2 cipher suites the FedRAMP cryptography
++// baseline allows: ECDHE key exchange with AES-GCM, no ChaCha20-Poly1305 and
++// no TLS_RSA_* suites. They are the default for every mesh mTLS connection,
++// and a MeshTLS policy can override them. TLS 1.3 negotiates its own suites
++// and is unaffected.
++var FedRAMPCiphers = []TlsCipher{
++	EcdheEcdsaAes128GcmSha256,
++	EcdheRsaAes128GcmSha256,
++	EcdheEcdsaAes256GcmSha384,
++	EcdheRsaAes256GcmSha384,
++}
+```
+
+**File**: `api/common/v1alpha1/tls/tls_test.go` (added, +22/-0)
+```diff
+@@ -0,0 +1,22 @@
++package tls_test
++
++import (
++	"testing"
++
++	common_tls "github.com/kumahq/kuma/v3/api/common/v1alpha1/tls"
++)
++
++func TestFedRAMPCiphersAreSelectable(t *testing.T) {
++	if len(common_tls.FedRAMPCiphers) != 4 {
++		t.Fatalf("expected 4 FedRAMP cipher suites, got %d", len(common_tls.FedRAMPCiphers))
++	}
++	all := map[string]bool{}
++	for _, cipher := range common_tls.AllCiphers {
++		all[cipher] = true
++	}
++	for _, name := range common_tls.FedRAMPCiphers {
++		if !all[string(name)] {
++			t.Errorf("cipher %q is not part of AllCiphers, a MeshTLS policy could not select it", name)
++		}
++	}
++}
+```
+
+**File**: `docs/generated/raw/kuma-cp.yaml` (modified, +40/-6)
+```diff
+@@ -134,7 +134,11 @@ monitoringAssignmentServer:
+   # Maximum TLS version for the MADS server, overridden by general.tlsMaxVersion when non-empty.
+   tlsMaxVersion: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_MAX_VERSION
+   # TLS cipher suites for the MADS server, overridden by general.tlsCipherSuites when non-empty.
+-  tlsCipherSuites: [] # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
++  tlsCipherSuites: # ENV: KUMA_MONITORING_ASSIGNMENT_SERVER_TLS_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ # Envoy XDS server configuration
+ xdsServer:
+   # Interval for re-generating configuration for Dataplanes connected to the Control Plane
+@@ -180,7 +184,11 @@ apiServer:
+     # Maximum TLS version for the HTTPS API server, overridden by general.tlsMaxVersion when non-empty.
+     tlsMaxVersion: # ENV: KUMA_API_SERVER_HTTPS_TLS_MAX_VERSION
+     # TLS cipher suites for the HTTPS API server, overridden by general.tlsCipherSuites when non-empty.
+-    tlsCipherSuites: [] # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
++    tlsCipherSuites: # ENV: KUMA_API_SERVER_HTTPS_TLS_CIPHER_SUITES
++      - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++      - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++      - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++      - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+     # If true, then HTTPS connection will require client cert.
+     requireClientCert: false # ENV: KUMA_API_SERVER_HTTPS_REQUIRE_CLIENT_CERT
+   # Api Server Authentication configuration
+@@ -260,6 +268,16 @@ runtime:
+       # TLS certificate file must be named `tls.crt`.
+       # TLS key file must be named `tls.key`.
+       certDir: # ENV: kuma_runtime_kubernetes_admission_server_cert_dir
++      # TlsMinVersion defines the minimum TLS version to be used, overridden by general.tlsMinVersion when non-empty.
++      tlsMinVersion: "TLSv1_2" # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MIN_VERSION
++      # TlsMaxVersion defines the maximum TLS version to be used, overridden by general.tlsMaxVersion when non-empty.
++      tlsMaxVersion: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_MAX_VERSION
++      # TlsCipherSuites defines the list of ciphers to use, overridden by general.tlsCipherSuites when non-empty.
++      tlsCipherSuites: # ENV: KUMA_RUNTIME_KUBERNETES_ADMISSION_SERVER_TLS_CIPHER_SUITES
++        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+     # Injector defines configuration of a Kuma Sidecar Injector.
+     injector:
+       # if true runs kuma-cp in CNI compatible mode
+@@ -576,7 +594,11 @@ multizone:
+       # TlsMaxVersion the maximum version of TLS
+       tlsMaxVersion: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_MAX_VERSION
+       # TlsCipherSuites the list of cipher suites
+-      tlsCipherSuites: [] # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
++      tlsCipherSuites: # ENV: KUMA_MULTIZONE_GLOBAL_KDS_TLS_CIPHER_SUITES
++        - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++        - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++        - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++        - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+       # MaxMsgSize defines a maximum size of the message in bytes that is exchanged using KDS.
+       # In practice this means a limit on full list of one resource type.
+       maxMsgSize: 10485760 # ENV: KUMA_MULTIZONE_GLOBAL_KDS_MAX_MSG_SIZE
+@@ -679,7 +701,11 @@ diagnostics:
+   # TlsMaxVersion the maximum version of TLS
+   tlsMaxVersion: # ENV: KUMA_DIAGNOSTICS_TLS_MAX_VERSION
+   # TlsCipherSuites the list of cipher suites
+-  tlsCipherSuites: [] # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
++  tlsCipherSuites: # ENV: KUMA_DIAGNOSTICS_TLS_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ # Dataplane Server configuration that servers API like Bootstrap/XDS for the Dataplane.
+ dpServer:
+   # Port of the DP Server
+@@ -693,7 +719,11 @@ dpServer:
+   # TlsMaxVersion the maximum version of TLS
+   tlsMaxVersion: # ENV: KUMA_DP_SERVER_TLS_MAX_VERSION
+   # TlsCipherSuites the list of cipher suites
+-  tlsCipherSuites: [] # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
++  tlsCipherSuites: # ENV: KUMA_DP_SERVER_TLS_CIPHER_SUITES
++    - TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
++    - TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
++    - TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+   # ReadHeaderTimeout defines the amount of time DP server will be allowed
+   # to read request headers. The connection's read deadline is reset
+   # after reading the headers and the Handler can decide what is considered
+@@ -779,7 +809,11 @@ interCp:
+     # TlsMaxVersion the maximum version
+```
+
+**File**: `pkg/config/api-server/config.go` (modified, +4/-1)
+```diff
+@@ -131,6 +131,9 @@ func (a *ApiServerHTTPSConfig) Validate() error {
+ 	if _, err := config_types.TLSVersion(a.TlsMaxVersion); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
+ 	}
++	if err := config_types.ValidateTLSVersionRange(a.TlsMinVersion, a.TlsMaxVersion); err != nil {
++		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
++	}
+ 	if _, err := config_types.TLSCiphers(a.TlsCipherSuites); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
+ 	}
+@@ -249,7 +252,7 @@ func DefaultApiServerConfig() *ApiServerConfig {
+ 			TlsCertFile:     "", // autoconfigured
+ 			TlsKeyFile:      "", // autoconfigured
+ 			TlsMinVersion:   "TLSv1_2",
+-			TlsCipherSuites: []string{},
++			TlsCipherSuites: config_types.FedRAMPCiphers,
+ 		},
+ 		Authn: ApiServerAuthn{
+ 			Type:             "tokens",
+```
+
+**File**: `pkg/config/app/kuma-cp/config.go` (modified, +3/-0)
+```diff
+@@ -431,6 +431,9 @@ func (g *GeneralConfig) Validate() error {
+ 	if _, err := config_types.TLSVersion(g.TlsMaxVersion); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsMaxVersion"+err.Error()))
+ 	}
++	if err := config_types.ValidateTLSVersionRange(g.TlsMinVersion, g.TlsMaxVersion); err != nil {
++		errs = multierr.Append(errs, errors.Wrap(err, ".TlsMinVersion and .TlsMaxVersion"))
++	}
+ 	if _, err := config_types.TLSCiphers(g.TlsCipherSuites); err != nil {
+ 		errs = multierr.Append(errs, errors.New(".TlsCipherSuites"+err.Error()))
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #19546** (2026-12-11): ci(e2e): read the Docker Hub pull credential from org secrets (@lobkovilya)
-- **PR #19545** (2026-12-11): chore(deps): bump golang.org/x/net from 0.63.0 to 0.64.0 (@renovate[bot])
-- **PR #19544** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19543** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19542** (2026-12-11): chore(deps): bump golang.org/x/net from 0.62.0 to 0.64.0 (@renovate[bot])
-- **PR #19541** (2026-12-11): ci(check): put npm global bin on PATH (backport of #19538) (@kumahq[bot])
+- **PR #19604** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites - revert (@slonka)
+- **PR #19603** (2026-12-17): docs(agents): upgrade notes ship to master (@slonka)
+- **PR #19601** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
+- **PR #19600** (2026-12-17): chore(mise): drop removed ubi backend (@lukidzi)
+- **PR #19599** (2026-12-17): feat(tls): pin TLS 1.3 and FedRAMP mTLS suites (@slonka)
+- **PR #19598** (2026-12-15): fix(kds): nack upstream updates the store rejects (backport of #19597) (@kumahq[bot])
 
 ---
 
@@ -1112,43 +1531,6 @@ Signed-off-by: Ilya Lobkov <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. ci(e2e): read the Docker Hub pull credential from org secrets
-
-**RULE**:
-When implementing operations in `.github/workflows/_test.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kumahq/kuma. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `99d8b270`: ci(e2e): read the Docker Hub pull credential from org secrets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/_test.yaml`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-  DOCKERHUB_PULL_CREDENTIAL: >-
-    ${{ secrets.DOCKERHUB_PULL_CREDENTIAL
-    || (secrets.GHA_DOCKERHUB_PULL_USER && secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN
-    && format('{0}:{1}', secrets.GHA_DOCKERHUB_PULL_USER, secrets.GHA_KONG_ORG_DOCKERHUB_PUBLIC_TOKEN))
-    || '' }}
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-      DOCKERHUB_PULL_CREDENTIAL: ${{ secrets.DOCKERHUB_PULL_CREDENTIAL }}
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99d8b270` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

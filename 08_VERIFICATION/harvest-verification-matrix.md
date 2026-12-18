@@ -19914,3 +19914,7 @@
 | `CYCLE-20261218-RKTI` | `2026-12-18T02:40:01.830Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14711` | Yes (`32991324...`) |
 | `CYCLE-20261218-RVD0` | `2026-12-18T02:40:15.492Z` | `rerun-io/rerun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14712` | Yes (`21d3dd22...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T02:40:47.335Z` | `falkordb-falkordb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-F72558DF` [Domain H] | Yes (`0b6942e3...`) |
+| `CYCLE-20261218-B3LY` | `2026-12-18T02:55:12.646Z` | `ccore/Inkling-2-Mini-3D-Coder` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | Yes (`5fc5a89c...`) |
+| `CYCLE-20261218-BAYW` | `2026-12-18T02:55:22.184Z` | `kumahq/kuma` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kumahq-kuma-learnings.md` | Yes (`03e61fa6...`) |
+| `CYCLE-20261218-BE8M` | `2026-12-18T02:55:26.422Z` | `ShayanAbbas1/dbdelve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14713` | Yes (`a5dbab5f...`) |
+| `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T02:56:13.657Z` | `kumahq-kuma` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8B027418` [Domain D] | Yes (`99440472...`) |

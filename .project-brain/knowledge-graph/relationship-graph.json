@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-18T02:40:47.330Z",
+  "updated_at": "2026-12-18T02:56:13.650Z",
   "statistics": {
-    "total_nodes": 1063,
+    "total_nodes": 1064,
     "total_edges": 379,
     "domain_distribution": {
-      "D": 520,
+      "D": 521,
       "M": 1,
       "H": 282,
       "J": 33,
@@ -23693,6 +23693,28 @@
       ],
       "created_at": "2026-12-18T02:40:47.330Z",
       "updated_at": "2026-12-18T02:40:47.330Z"
+    },
+    "DOM-D-8B027418": {
+      "id": "DOM-D-8B027418",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): kumahq/kuma",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  \n> **Source**: github ([https://github.com/kumahq/kuma](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  \n> **Source**: github ([https://github.com/kumahq/kuma](h",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://kumahq-kuma/kumahq-kuma-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T02:55:32.044Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kumahq-kuma)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-18T02:56:13.650Z",
+      "updated_at": "2026-12-18T02:56:13.650Z"
     }
   },
   "edges": [

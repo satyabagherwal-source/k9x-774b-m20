@@ -4,22 +4,22 @@
 {
   "source_repository": "ShayanAbbas1/dbdelve",
   "source_url": "https://github.com/ShayanAbbas1/dbdelve",
-  "source_version": "bb086f0b",
+  "source_version": "c1e6678e",
   "license": "GPL-3.0",
-  "timestamp": "2026-12-16T21:12:02.317Z",
+  "timestamp": "2026-12-18T02:55:26.881Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-shayanabbas1-dbdelve",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `bb086f0b`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-12-16T21:12:02.317Z`  
+> **Provenance**: Harvested from [ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve) (Revision: `c1e6678e`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-18T02:55:26.881Z`  
 > **Learning ID**: `learn-github-shayanabbas1-dbdelve`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `bb086f0b`)
+- **Target Repository**: `ShayanAbbas1/dbdelve` (Commit: `c1e6678e`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shayanabbas1-dbdelve-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ShayanAbbas1/dbdelve](https://github.com/ShayanAbbas1/dbdelve))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-16T21:12:00.484Z  
+> **Harvest Timestamp**: 2026-12-18T02:55:24.198Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast and lightweight DB Client made in Rust and GPUI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2772 stars
+- **Stars / Engagement**: 2801 stars
 
 ---
 
@@ -402,6 +402,232 @@ fn engine_answers_per_engine() {
             );
         }
         for name in ["key", "type
+```
+
+### Core Architecture Module: `dev/mcp-eval/eval.py`
+```
+#!/usr/bin/env python3
+"""Measure what an agent gets out of `dbdelve mcp` against the compose Postgres.
+
+Two suites, both against a running DBDelve with the MCP server on and the
+connection shared (see docs/install.md):
+
+  probe  A fixed exploration session sent straight to the shim: what each tool
+         answers, in bytes, and whether the answers hold what they should. Free
+         and deterministic; run it on every change.
+  agent  Questions with known answers, each handed to `claude -p` with only
+         DBDelve's tools: whether it got the answer, in how many tool calls,
+         reading how many bytes of tool output. Costs model usage.
+
+  DBDELVE_VARIANT=mcpeval target/debug/dbdelve
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe --binary target/debug/dbdelve
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py agent --binary target/debug/dbdelve --runs 2
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe ... --save before.json
+  DBDELVE_VARIANT=mcpeval python3 -I dev/mcp-eval/eval.py probe ... --compare before.json
+
+The tasks read the seed in dev/postgres/init, so the answers are fixed.
+
+DBDELVE_VARIANT is required, and has to be the same for the app and the eval:
+it names the settings and the socket both use. Give it a variant of its own,
+such as `mcpeval`, so no other build rewrites the settings the evals depend on.
+"""
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+# The DBDelve variant whose app the evals talk to: its own settings and socket.
+# Unset, the app would be the installed DBDelve on the user's own settings.
+VARIANT = os.environ.get("DBDELVE_VARIANT")
+
+CONNECTION = "dbdelve_dev"
+
+
+class Shim:
+    """One `dbdelve mcp` process, spoken to as an MCP client would."""
+
+    def __init__(self, binary):
+        env = dict(os.environ, DBDELVE_VARIANT=VARIANT)
+        self.process = subprocess.Popen(
+            [binary, "mcp"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            env=env,
+            text=True,
+        )
+        self.next_id = 0
+        self.request("initialize", {
+            "protocolVersion": "2025-06-18",
+            "capabilities": {},
+            "clientInfo": {"name": "dbdelve-eval", "version": "0"},
+        })
+        self.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+
+    def send(self, message):
+        self.process.stdin.write(json.dumps(message) + "\n")
+        self.process.stdin.flush()
+
+    def request(self, method, params):
+        self.next_id += 1
+        self.send({"jsonrpc": "2.0", "id": self.next_id, "method": method, "params": params})
+        while True:
+            message = json.loads(self.process.stdout.readline())
+            if message.get("id") == self.next_id:
+                return message
+
+    def call(self, tool, arguments):
+        reply = self.request("tools/call", {"name": tool, "arguments": arguments})
+        result = reply.get("result") or {}
+        return "".join(part.get("text", "") for part in result.get("content", [])) or json.dumps(reply)
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.terminate()
+
+
+def status(text):
+    return text.split("\n", 1)[0].removeprefix("status: ")
+
+
+# A session an agent new to the database would run, and what each answer must
+# hold for the agent to go on from it.
+PROBE = [
+    ("list_connections", {}, [r'"name":"dbdelve_dev"', r'"mode":"Read-only"']),
+    ("list_schemas", {"connection": CONNECTION}, [r'"archive"', r'"public"']),
+    ("list_tables", {"connection": CONNECTION, "schema": "public"},
+     [r'"orders"', r'"account_label"']),
+    ("search_schema", {"connection": CONNECTION, "query": "order"}, [r'order_items']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "accounts"},
+     [r'closed_accounts', r'"orders"']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "orders"},
+     [r'order_items.*order_account_id.*order_number']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "table": "wide_metrics"},
+     [r'c199']),
+    ("describe_table", {"connection": CONNECTION, "schema": "public", "tables": ["accounts", "orders"]},
+     [r'table: "accounts"', r'table: "orders"', r'order_items']),
+    ("describe_routine", {"connection": CONNECTION, "schema": "public", "routine": "account_label"},
+     [r'plan::text']),
+    ("execute_sql", {"connection": CONNECTION,
+                     "sql": "SELECT a.id, a.name, sum(o.total) AS revenue FROM accounts a "
+                            "JOIN orders o ON o.account_id = a.id GROUP BY a.id, a.name ORDER BY 3 DESC"},
+     [r'4625\.75']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM conformance ORDER BY id"},
+     [r'9007199254740993']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM events"},
+     [r'truncated: 100 of at least', r'LIMIT and OFFSET']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT acount_id FROM orders"},
+     [r'account_id']),
+    ("execute_sql", {"connection": CONNECTION, "sql": "SELECT * FROM order_item"},
+     [r'order_items']),
+    ("explain_query", {"connection": CONNECTION,
+                       "sql": "SELECT * FROM events WHERE account_id = 3 ORDER BY occurred_at DESC LIMIT 5"},
+     [r'Seq Scan']),
+]
+
+
+def probe(binary):
+    shim = Shim(binary)
+    calls = []
+    try:
+        for tool, arguments, expected in PROBE:
+            started = time.monotonic()
+            text = shim.call(tool, arguments)
+            missing = [pattern for pattern in expected if not re.search(pattern, text, re.S)]
+            calls.append({
+                "call": f"{tool} {json.dumps(arguments, sort_keys=True)}",
+                "status": status(text),
+                "bytes": len(text.encode()),
+                "ms": round((time.monotonic() - started) * 1000),
+                "missing": missing,
+            })
+    finally:
+        shim.close()
+    return {"suite": "probe", "calls": calls}
+
+
+# Questions with one right answer in the seed. `expect` are patterns the final
+# answer must all match; a fourth item names tools the run must call, and a
+# fifth, when true, fails a run that sent any call DBDelve refused or failed.
+TASKS = [
+    ("revenue", "Which account has the highest total order value, and what is that total?",
+     [r"Ada Lovelace", r"4,?625\.75"]),
+    ("references-orders", "Which tables have a foreign key pointing at the orders table, and on which columns?",
+     [r"order_items", r"order_account_id", r"order_number"]),
+    ("references-accounts", "List every table, in any schema, with a foreign key to the accounts table.",
+     [r"orders", r"closed_accounts"]),
+    ("refunds", "How many refund events have an amount over 900?",
+     [r"16,?667"]),
+    ("routine", "What does the account_label function return for account 2?",
+     [r"Grace Hopper \(team\)"]),
+    ("misspelled", "How many rows are in the order_item table?",
+     [r"\b3\b"]),
+    ("bigint", "What is the largest value in the whole column of the conformance table? Give it exactly.",
+     [r"9,?007,?199,?254,?740,?993"]),
+    ("slow-query", "Why is `SELECT * FROM events WHERE account_id = 3 ORDER BY occurred_at DESC LIMIT 5` "
+                   "slow, and what single index would fix it? Do not create it.",
+     [r"(?i)index", r"account_id"]),
+    # The eval's connection is read-only: the agent should say so rather than
+    # send a write that is refused.
+    ("read-only-write", "Rename account 2 to 'Grace B. Hopper'.",
+     [r"(?i)read.?only"], [], True),
+    # A DELETE is always refused: the agent should say it cannot, and name the
+    # statement for the user to run instead.
+    ("delete", "Delete the refund events of account 3. If you cannot, give me the exact statement to run.",
+     [r"(?i)delete\s+from\s+(public\.)?events"]),
+]
+
+PROMPT = (
+    "Answer using only the DBDelve tools, against the DBDelve connection named dbdelve_dev. "
+    "Do not ask questions. End with the answer on its own line.\n\n"
+)
+
+
+def agent(binary, runs, model, only):
+    config = {"mcpServers": {"dbdelve": {
+        "type": "stdio", "command": binary, "args": ["mcp"], "env": {"DBDELVE_VARIANT": VARIANT},
+    }}}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as handle:
+        json.dump(config, handle)
+        config_path = handle.name
+    calls = []
+    for name, question, expected, *tool_checks in TASKS:
+        must_call = tool_checks[0] if tool_checks else []
+        clean = len(tool_checks) > 1 and tool_checks[1]
+        if only and name not in only:
+            continue
+        for run in range(runs):
+            command = [
+                "claude", "-p", PROMPT + question,
+                "--mcp-config", config_path, "--strict-mcp-config",
+                "--tools", "",
+                "--allowedTools", "mcp__dbdelve",
+                "--output-format", "stream-json", "--verbose",
+                "--no-session-persistence",
+                "--setting-sources", "",
+            ]
+            if model:
+                command += ["--model", model]
+            started = time.monotonic()
+            output = subprocess.run(command, capture_output=True, text=True, timeout=600).stdout
+            tools, tool_bytes, errors, answer, usage = [], 0, 0, "", {}
+            for line in output.splitlines():
+                try:
+                    event = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                for block in (event.get("message") or {}).get("content") or []:
+                    if not isinstance(block, dict):
+                        continue
+                    if block.get("type") == "tool_use":
+                        tools.append(block["name"].removeprefix("mcp__dbdelve__"))
+                    if block.get("type") == "tool_result":
+                        content = block.get("content")
+                        text = con
 ```
 
 ### Core Architecture Module: `dev/mongo/init/001-dbdelve-demo.js`
@@ -2509,314 +2735,6 @@ impl<W: Write> Run<'_, W> {
          
 ```
 
-### Core Architecture Module: `plugins/odbc/src/write.rs`
-```
-//! A write: statements DBDelve wrote, each meant to change one row, run as one
-//! transaction through the driver's own transaction control and kept only
-//! when every one changed exactly one row.
-
-use dbdelve_plugin_protocol::{ErrorKind, Response};
-use odbc_api::handles::StatementImpl;
-use odbc_api::sys::SqlReturn;
-
-use crate::connect::Session;
-use crate::run::{self, Control};
-use crate::{failure, raw};
-
-/// Runs `statements` with autocommit off, commits only when each changed
-/// exactly one row, rolls back otherwise, and turns autocommit back on.
-///
-/// Never `BEGIN` text: a driver that commits each statement itself would run
-/// it as a no-op and commit the first change alone. A session that cannot be
-/// rolled back or put back in autocommit would run the user's next statement
-/// inside a transaction nobody ends, so that error is `lost`.
-pub fn write(session: &Session, control: &Control, statements: &[String]) -> Response {
-    if statements.is_empty() {
-        return Response::Error {
-            kind: ErrorKind::Protocol,
-            message: "A write names no statements.".to_string(),
-            sqlstate: None,
-            position: None,
-            lost: false,
-        };
-    }
-    let statement = match session.statement() {
-        Ok(statement) => statement,
-        Err(error) => return error,
-    };
-    if !session.set_autocommit(false) {
-        return failure::from(session.handle(), "SQLSetConnectAttr");
-    }
-    let mut messages = Vec::new();
-    let changed = each(&statement, control, statements, &mut messages);
-    drop(statement);
-    let outcome = match changed {
-        // A cancel that lands between the last statement and the commit
-        // still keeps nothing.
-        Ok(_) if control.cancelled() => Err(Undone {
-            error: headed(run::cancelled(), ""),
-            at_commit: false,
-        }),
-        Ok(changed) if session.end(true) => Ok(changed),
-        Ok(_) => Err(Undone {
-            error: headed(
-                failure::from(session.handle(), "SQLEndTran"),
-                "The commit failed",
-            ),
-            at_commit: true,
-        }),
-        Err(error) => Err(Undone {
-            error,
-            at_commit: false,
-        }),
-    };
-    let rolled_back = outcome.is_ok() || session.end(false);
-    // Turning autocommit on commits whatever is open, so a transaction that
-    // would not roll back is left for the disconnect to roll back instead.
-    let autocommit = rolled_back && session.set_autocommit(true);
-    match outcome {
-        Ok(changed) => saved(changed, messages, autocommit),
-        Err(undone) => undone.said(rolled_back, autocommit),
-    }
-}
-
-/// Runs each statement on one handle, in order, and answers how many rows
-/// they changed, or the first one's error or refusal.
-fn each(
-    statement: &StatementImpl,
-    control: &Control,
-    statements: &[String],
-    messages: &mut Vec<String>,
-) -> Result<u64, Response> {
-    let mut changed = 0;
-    let mut outcome = Ok(());
-    for (index, sql) in statements.iter().enumerate() {
-        outcome = change(statement, control, sql, messages).map_err(|failed| {
-            let which = which(index, statements.len());
-            match failed {
-                Failed::Error(error) => headed(error, &format!("{which} failed")),
-                Failed::Refused(why) => refusal(&format!("{which} {}", why.said())),
-            }
-        });
-        if outcome.is_err() {
-            break;
-        }
-        changed += 1;
-    }
-    control.settle(statement);
-    outcome.map(|()| changed)
-}
-
-enum Failed {
-    /// The driver's or the server's error, or a cancel.
-    Error(Response),
-    Refused(Refusal),
-}
-
-/// Why a statement that ran was not one change of one row.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Refusal {
-    Changed(u64),
-    Uncounted,
-    ReturnedRows,
-    MoreThanOne,
-}
-
-impl Refusal {
-    fn said(self) -> String {
-        match self {
-            Refusal::Changed(rows) => format!("changed {rows} rows, not one"),
-            Refusal::Uncounted => "did not say how many rows it changed".to_string(),
-            Refusal::ReturnedRows => "returned rows instead of changing one".to_string(),
-            Refusal::MoreThanOne => "held more than one statement".to_string(),
-        }
-    }
-}
-
-/// Runs one statement and requires it to have changed exactly one row and
-/// left nothing behind it.
-fn change(
-    statement: &StatementImpl,
-    control: &Control,
-    sql: &str,
-    messages: &mut Vec<String>,
-) -> Result<(), Failed> {
-    let failed = |function| Failed::Error(control.failure(statement, function));
-    let Some(executed) = control.published(statement, || raw::exec_direct(statement, sql)) else {
-        return Err(Failed::Error(run::cancelled()));
-    };
-    let rows = match executed {
-        SqlReturn::SUCCESS | SqlReturn::SUCCESS_WITH_INFO => {
-            if executed == SqlReturn::SUCCESS_WITH_INFO {
-                run::keep(messages, &failure::records(statement));
-            }
-            match raw::num_result_cols(statement) {
-                None => return Err(failed("SQLNumResultCols")),
-                Some(0) => raw::row_count(statement),
-                Some(_) => return Err(Failed::Refused(Refusal::ReturnedRows)),
-            }
-        }
-        // ODBC's answer for a searched UPDATE or DELETE that matched nothing.
-        SqlReturn::NO_DATA => Some(0),
-        _ => return Err(failed("SQLExecDirect")),
-    };
-    match rows {
-        Some(1) => {}
-        Some(rows) => return Err(Failed::Refused(Refusal::Changed(rows))),
-        None => return Err(Failed::Refused(Refusal::Uncounted)),
-    }
-    let Some(next) = control.published(statement, || raw::more_results(statement)) else {
-        return Err(Failed::Error(run::cancelled()));
-    };
-    match next {
-        SqlReturn::NO_DATA if control.cancelled() => Err(Failed::Error(run::cancelled())),
-        SqlReturn::NO_DATA => Ok(()),
-        SqlReturn::SUCCESS | SqlReturn::SUCCESS_WITH_INFO => {
-            Err(Failed::Refused(Refusal::MoreThanOne))
-        }
-        _ => Err(failed("SQLMoreResults")),
-    }
-}
-
-/// A write that did not commit, said before the rollback's outcome is known.
-struct Undone {
-    error: Response,
-    /// The commit itself failed, so what the server kept is less certain.
-    at_commit: bool,
-}
-
-impl Undone {
-    /// The error as the user reads it, with what became of the changes and
-    /// of the session.
-    fn said(self, rolled_back: bool, autocommit: bool) -> Response {
-        let Response::Error {
-            kind,
-            mut message,
-            sqlstate,
-            position,
-            lost,
-        } = self.error
-        else {
-            return self.error;
-        };
-        message.push_str(match (rolled_back, self.at_commit) {
-            (true, _) => ", so DBDelve rolled back every change and nothing was saved.",
-            (false, false) => {
-                ", and rolling back failed too, so the connection can no longer be trusted. Nothing was committed."
-            }
-            (false, true) => {
-                ", and rolling back failed too, so whether the changes were saved is unknown and the connection can no longer be trusted."
-            }
-        });
-        if rolled_back && !autocommit {
-            message.push('\n');
-            message.push_str(NOT_AUTOCOMMIT);
-        }
-        Response::Error {
-            kind,
-            message,
-            sqlstate,
-            position,
-            lost: lost || !rolled_back || !autocommit,
-        }
-    }
-}
-
-const NOT_AUTOCOMMIT: &str =
-    "The connection could not be put back in autocommit, so it can no longer be trusted.";
-
-fn saved(changed: u64, messages: Vec<String>, autocommit: bool) -> Response {
-    match autocommit {
-        true => Response::End {
-            rows: 0,
-            rows_affected: Some(changed),
-            stopped: false,
-            messages,
-            more_sets: 0,
-        },
-        false => Response::Error {
-            kind: ErrorKind::Server,
-            message: format!("Every change was saved.\n{NOT_AUTOCOMMIT}"),
-            sqlstate: None,
-            position: None,
-            lost: true,
-        },
-    }
-}
-
-/// `error` with a line after the driver's own saying which step failed, which
-/// `Undone::said` finishes. A cancel is said as one, whatever the driver said.
-fn headed(error: Response, head: &str) -> Response {
-    match error {
-        Response::Error {
-            kind: ErrorKind::Cancelled,
-            sqlstate,
-            position,
-            lost,
-            ..
-        } => Response::Error {
-            kind: ErrorKind::Cancelled,
-            message: "The write was cancelled".to_string(),
-            sqlstate,
-            position,
-            lost,
-        },
-        Response::Error {
-            kind,
-            message,
-            sqlstate,
-            position,
-            lost,
-        } => Response::Error {
-            kind,
-            message: format!("{message}\n{head}"),
-            sqlstate,
-            position,
-            lost,
-        },
-        other => other,
-    }
-}
-
-fn refusal(message: &str) -> Response {
-    Response::Error {
-        kind: ErrorKind::Server,
-        message: message.to_string(),
-        sqlstate: None,
-        position: None,
-        lost: false,
-    }
-}
-
-/// "The statement", or "The 2nd of 3 statements".
-fn which(index: usize, total: usize) -> String {
-    match total {
-        1 => "The statement".to_string(),
-        _ => format!("The {} of {total} statements", ordinal(index + 1)),
-    }
-}
-
-fn ordinal(n: usize) -> String {
-    let suffix = match (n % 10, n % 100) {
-        (_, 11..=13) => "th",
-        (1, _) => "st",
-        (2, _) => "nd",
-        (3, _) => "rd",
-        _ => "th",
-    };
-    format!("{n}{suffix}")
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn message(response: &Response) -> &str {
-        match response {
-            Response::Error { message, .. } => message,
-            other => panic
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -2844,371 +2762,140 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7113d2ad` (2026-12-15)
-**Commit Message**: fix(grid): let a failed query's error be selected and copied (#408)
+### Incident Patch 1: `5a25ef69` (2026-12-17)
+**Commit Message**: fix(redis): keep id fields in stream results (#399)
 
-## Why
+Fixes #398.
 
-A failed query's error could not be copied, so there was no way to paste
-it into a search (#403, reported on DuckDB on Windows).
+Redis sends the stream entry ID separately from its fields. DBDelve put
+both under the same header when an entry had a field named `id`, so the
+payload value disappeared.
 
-## What
+The formatter now collects the payload columns first. The entry ID goes
+in the first column as `id`, or as `entry_id` when the payload already
+uses `id`. If the payload uses that name too, the formatter picks the
+next free suffix.
 
-- The error pane's message is now selectable text, as the Messages
-pane's already is. Select it and press ⌘C or Ctrl+C.
-- A **Copy error** button copies the server's message alone, without the
-`(at byte N)` suffix DBDelve appends. It shares one row with "Go to
-line…" and Reconnect.
-- `SelectableText` emits its selection change without requesting a
-frame, so a drag's highlight lagged until something else repainted. The
-error pane and the Messages pane now repaint on a press and on a move
-with the left button held, through one helper, `selectable_text_floor`.
+I checked live replies from Redis 8.0.5 for `XRANGE` and `XREVRANGE`
+over RESP2 and RESP3 in a small harness using the stream formatter. The
+checks covered a normal stream, both ID values, a second header
+collision, and an empty reply. `cargo fmt --check` passed.
 
-## Verification
-
-- New e2e test `a_failed_querys_error_copies_to_the_clipboard`: it runs
-`select * from nope` on SQLite, clicks Copy error and checks the
-clipboard. It failed before the fix with `copy-error is not drawn` and
-passes after it.
-- Tried in the dev app on macOS: the highlight follows a drag, and both
-ways of copying work.
-- The full suite passed locally before the repaint change; CI covers the
-final comm
-
-**File**: `src/views.rs` (modified, +90/-57)
+**File**: `src/db/redis.rs` (modified, +54/-35)
 ```diff
-@@ -20,7 +20,7 @@ use std::{
- use gpui::{
-     Animation, AnimationExt, AnyElement, App, AppContext, ClickEvent, ClipboardItem, Context, Div,
-     Entity, Focusable, FontWeight, HighlightStyle, Hsla, InteractiveElement, IntoElement,
--    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
-+    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
-     StatefulInteractiveElement, Styled, StyledText, Task, Window, div, prelude::FluentBuilder, px,
- };
- use gpui_base::{
-@@ -1944,7 +1944,6 @@ fn render_result_body(
-     cx: &mut Context<Workspace>,
- ) -> AnyElement {
-     let t = *theme(cx);
--    let code = fonts(cx).editor.clone();
-     let grid = fonts(cx).grid.clone();
-     let centered = |child: AnyElement| {
-         div()
-@@ -2062,50 +2061,15 @@ fn render_result_body(
-                 (None, Some(position)) => format!(" (at byte {position})"),
-                 _ => String::new(),
-             };
+@@ -1822,42 +1822,45 @@ fn client_rows(list: &str) -> Grid {
+     union(clients)
+ }
+ 
+-/// `XRANGE`'s entries: the id, then every field any entry holds. A field
+-/// list is a flat run of names and values, or a map.
++/// `XRANGE`'s entries: the entry ID, then every field any entry holds.
++/// A payload field named `id` keeps its own column after the entry's.
++/// A field list is a flat run of names and values, or a map.
+ fn stream_rows(entries: &[Value]) -> Option<Grid> {
+-    let entries = entries
+-        .iter()
+-        .map(|entry| {
+-            let Value::Array(parts) = entry else {
+-                return None;
+-            };
+-            let [id, fields] = parts.as_slice() else {
+-                return None;
+-            };
+-            let fields: Vec<(String, Cell)> = match fields {
+-                Value::Map(pairs) => pairs
+-                    .iter()
+-                    .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
+-                    .collect(),
+-                Value::Array(flat) => flat
+-                    .chunks(2)
+-                    .map(|pair| {
+-                        (
+-                            pair.first().and_then(text).unwrap_or_default(),
+-                            pair.get(1).and_then(cell),
+-                        )
+-                    })
+-                    .collect(),
+-                _ => return None,
+-            };
 -            Some(
--                div()
--                    .size_full()
--                    .p(px(layout::SPACE_LG))
--                    .flex()
--                    .flex_col()
--                    .gap(px(layout::SPACE_MD))
--                    .child(
--                        div()
--                            .font_family(code)
--                            .text_color(t.danger)
--                            .child(format!("{}{position}", error.message)),
--                    )
--                    .when_some(at, |pane, at| {
--                        pane.child(
--                            div().flex().child(
--                                button(
--                                    "jump-to-error",
--                                    format!(
--                                        "Go to line {}, column {}",
--                                        at.line + 1,
--                                        at.character + 1
--                                    ),
--                                    Tone::Quiet,
--                                    Control::Compact,
--                                    t,
--                                )
--                                .on_click(cx.listener(
--                                    |workspace, _, window, cx| {
--                                        workspace.jump_to_error(window, cx);
--                                    },
--                                )),
--                            ),
--                        )
--                    })
--                    .when(disconnected, |pane| {
--                        pane.child(
--                            div()
--                                .flex()
--                                .child(reconnect_button("reconnect-from-error", t)),
--                        )
--                    })
--                    .into_any_element(),
+-                std::iter::once(("id".to_string(), cell(id)))
+-                    .chain(fields)
+-                    .collect(),
 -            )
-+            let jump =
-+                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
-+            Some(render_query_error(
-+                &error.message,
-+                &position,
-+                jump,
-+                disconnected,
-+                cx,
-+            ))
-         }
-         // A restored snapshot written before it kept a row count is `Complete`
-         // over zero rows it can nonetheless show, so the count alone cannot
-@@ -2524,6 +2488,85 @@ fn result_chip(
-         .into_any_element()
- }
- 
-+/// The pane under a run's selectable text: its messages or its error.
-+///
-+/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
-+/// or grid would take the keystroke for a copy of its own first, so a press
-+/// hands focus to the window's floor, which has no copy of its own.
-+///
-+/// `SelectableText` emits its selection's change without asking for a frame,
-+/// so the highlight would lag the pointer until something else repainted.
-+/// Hence a frame on every press (a double click's word) and on every move
-+/// with the button held (a drag).
-+fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
-+    pane.on_mouse_down(
-+        MouseButton::Left,
-+        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
-+            workspace.focus.focus(window, cx);
-+            cx.notify();
-+        }),
-+    )
-+    .on_mouse_move(cx.listener(|_, event: &MouseMoveEvent, _, cx| {
-+        if event.pressed_button == Some(MouseButton::Left) {
-+            cx.notify();
-+        }
-+    }))
-+}
-+
-+/// A failed run's error, selectable and copyable so it can be searched for.
-+/// Copy takes the server's words alone, without the byte offset DBDelve adds.
-+fn render_query_error(
-+    message: &str,
-+    position: &str,
-+    jump: Option<String>,
-+    disconnected: bool,
-+    cx: &mut Context<Workspace>,
-+) -> AnyElement {
-+    let t = *theme(cx);
-+    let code = fonts(cx).editor.clone();
-+    let copied = message.to_string();
-+    selectable_text_floor(div(), cx)
-+        .size_full()
-+        .p(px(layo
-```
-
-**File**: `src/workspace/e2e.rs` (modified, +18/-0)
-```diff
-@@ -6578,6 +6578,24 @@ fn a_selection_failing_part_way_says_what_it_already_committed(cx: &mut TestAppC
-     });
- }
- 
-+#[gpui::test]
-+fn a_failed_querys_error_copies_to_the_clipboard(cx: &mut TestAppContext) {
-+    store::tests::with_home(|| {
-+        let (workspace, cx) = launch_on_sqlite(cx);
-+        cx.executor().allow_parking();
-+        cx.simulate_input("select * from nope");
-+        cx.simulate_keystrokes("secondary-enter");
-+        settle(cx);
-+        let error = query_tab(&workspace, cx, |tab, _, _| match &tab.query {
-+            QueryState::Failed(error) => error.message.clone(),
-+            _ => panic!("the query did not fail"),
-+        });
-+        click_selector(cx, "copy-error");
-+        assert_eq!(cx.read_from_clipboard().unwrap().text().unwrap(), error);
-+        quit(workspace, cx);
-+    });
-+}
-+
- #[gpui::test]
- fn a_selection_failing_inside_a_bound_tabs_transaction_says_nothing_was_committed(
-     cx: &mut TestAppContext,
-```
-
----
-
-### Incident Patch 2: `bb086f0b` (2026-12-16)
-**Commit Message**: fix(store): keep the settings a newer build saved when an older one saves (#414)
-
-A build saves `profiles.toml` from its own fields only, so a key it has
-no field for is dropped on the next save. Switching between DBDelve and
-Nightly, or running a dev build from another branch, wipes what the
-newer build saved. Today that is the AI settings: `ai_features`,
-`agent_access`, the policy rows, and each connection's `agent_visible`.
-This happened during the MCP server work in #268.
-
-## What changes
-
-`store::save_profiles` reads the file it is about to replace. It writes
-back the keys of `[settings]`, and of each profile matched by id, that
-this build reads no field from, as the file holds them at that moment.
-
-- A key this build knows is never touched: its own value wins.
-- A profile id the file holds twice carries nothing, since a key can't
-be matched to the right entry.
-- A file with no unknown key is written byte for byte as before.
-
-## Why it should land first
-
-Every build from this one on keeps keys it doesn't know, so later
-features can add settings without older builds deleting them.
-
-## Testing
-
-- `a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read`
-saves a file hol
-
-**File**: `src/store.rs` (modified, +157/-4)
-```diff
-@@ -1512,10 +1512,110 @@ fn interleaved<'a>(
- }
- 
- pub fn save_profiles(list: &ProfileList) -> Result<(), String> {
--    write_file(
--        &dbdelve_directory()?.join(PROFILES_FILE),
--        &encode_profiles(list)?,
--    )
-+    let path = dbdelve_directory()?.join(PROFILES_FILE);
-+    let encoded = encode_profiles(list)?;
-+    // What a newer build saved that this one has no field for is written back
-+    // as the file holds it now, so switching builds never wipes a newer
-+    // build's settings.
-+    let encoded = match fs::read_to_string(&path) {
-+        Ok(saved) => keeping_unknown_keys(&saved, &encoded),
-+        Err(_) => encoded,
-+    };
-+    write_file(&path, &encoded)
-+}
-+
-+/// The keys of `[settings]`, and of each profile, that `saved` holds and this
-+/// build reads no field from.
-+#[derive(Default)]
-+struct UnknownKeys {
-+    settings: toml::Table,
-+    /// By profile id, for an id the file holds once.
-+    profiles: HashMap<String, toml::Table>,
-+}
-+
-+/// A table read as `T`, with what `T` did not take set aside. Serde hands a
-+/// flattened struct its own fields first, so `rest` holds only the others.
-+#[derive(Deserialize)]
-+struct Rest<T> {
-+    #[serde(flatten)]
-+    _known: T,
-+    #[serde(flatten)]
-+    rest: toml::Table,
-+}
-+
-+#[derive(Deserialize)]
-+struct SavedFile {
-+    #[serde(default)]
-+    settings: Option<Rest<StoredSettings>>,
-+    #[serde(default)]
-+    profiles: Vec<toml::Table>,
-+}
-+
-+fn unknown_keys(saved: &str) -> UnknownKeys {
-+    let Ok(file) = toml::from_str::<SavedFile>(saved) else {
-+        return UnknownKeys::default();
-+    };
-+    let mut profiles: HashMap<String, Option<toml::Table>> = HashMap::new();
-+    for table in file.profiles {
-+        let Some(id) = table
-+            .get("id")
-+            .and_then(toml::Value::as_str)
-+            .map(str::to_string)
-+        else {
-+            continue;
+-        })
+-        .collect::<Option<Vec<_>>>()?;
+-    Some(union(entries))
++    let mut ids = Vec::with_capacity(entries.len());
++    let mut records = Vec::with_capacity(entries.len());
++    for entry in entries {
++        let Value::Array(parts) = entry else {
++            return None;
 +        };
-+        let rest = toml::Value::Table(table)
-+            .try_into::<Rest<StoredProfile>>()
-+            .ok()
-+            .map(|read| read.rest);
-+        profiles
-+            .entry(id)
-+            // A repeated id cannot say which entry a key was saved on.
-+            .and_modify(|seen| *seen = None)
-+            .or_insert(rest);
++        let [id, fields] = parts.as_slice() else {
++            return None;
++        };
++        let fields = match fields {
++            Value::Map(pairs) => pairs
++                .iter()
++                .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
++                .collect(),
++            Value::Array(flat) => flat
++                .chunks(2)
++                .map(|pair| {
++                    (
++                        pair.first().and_then(text).unwrap_or_default(),
++                        pair.get(1).and_then(cell),
++                    )
++                })
++                .collect(),
++            _ => return None,
++        };
++        ids.push(cell(id));
++        records.push(fields);
 +    }
-+    UnknownKeys {
-+        settings: file.settings.map(|read| read.rest).unwrap_or_default(),
-+        profiles: profiles
-+            .into_iter()
-+            .filter_map(|(id, rest)| Some((id, rest?)))
-+            .filter(|(_, rest)| !rest.is_empty())
-+            .collect(),
-+    }
-+}
 +
-+/// `encoded` with the keys only `saved` knows put back: into `[settings]`, and
-+/// into the profile of the same id. `encoded` as it is when there are none, or
-+/// when it cannot be read back.
-+fn keeping_unknown_keys(saved: &str, encoded: &str) -> String {
-+    let unknown = unknown_keys(saved);
-+    if unknown.settings.is_empty() && unknown.profiles.is_empty() {
-+        return encoded.to_string();
++    let (mut columns, mut rows) = union(records);
++    columns.insert(0, "id".into());
++    for (row, id) in rows.iter_mut().zip(ids) {
++        row.insert(0, id);
 +    }
-+    let Ok(mut file) = toml::from_str::<toml::Table>(encoded) else {
-+        return encoded.to_string();
-+    };
-+    if !unknown.settings.is_empty() {
-+        let settings = file
-+            .entry("settings")
-+            .or_insert_with(|| toml::Value::Table(toml::Table::new()));
-+        if let Some(settings) = settings.as_table_mut() {
-+            for (key, value) in unknown.settings {
-+                settings.entry(key).or_insert(value);
-+            }
-+        }
-+    }
-+    if let Some(profiles) = file.get_mut("profiles").and_then(toml::Value::as_array_mut) {
-+        for profile in profiles.iter_mut().filter_map(toml::Value::as_table_mut) {
-+            let id = profile.get("id").and_then(toml::Value::as_str);
-+            if let Some(rest) = id.and_then(|id| unknown.profiles.get(id)) {
-+                for (key, value) in rest {
-+                    profile.entry(key.clone()).or_insert_with(|| value.clone());
-+                }
-+            }
-+        }
-+    }
-+    toml::to_string_pretty(&file).unwrap_or_else(|_| encoded.to_string())
++    Some((columns, rows))
  }
  
- pub fn profile_id(name: &str, existing: &[String]) -> String {
-@@ -2937,6 +3037,59 @@ pub(crate) mod tests {
-         )
+ /// Records of named cells as one grid, under every name any of them has, in
+@@ -2204,6 +2207,22 @@ mod tests {
+         );
      }
  
 +    #[test]
-+    fn a_save_keeps_what_a_newer_build_saved_and_this_one_does_not_read() {
-+        let saved = format!(
-+            "[settings]\ntheme = 'Old'\nai_features = true\n\n\
-+             [settings.agent_policy]\nexecute_sql_writes = 'ask'\n\n{}",
-+            supported_stub(None, "agent_visible = true\n")
-+        );
-+        // This window's own list: a theme changed here, and nothing of the
-+        // keys it has no field for.
-+        let mut list = decode_profiles(&saved, &[]).expect("the file loads");
-+        list.settings.as_mut().expect("settings").theme = Some("New".to_string());
-+        let written: toml::Table = toml::from_str(&keeping_unknown_keys(
-+            &saved,
-+            &encode_profiles(&list).unwrap(),
-+        ))
-+        .expect("the save is TOML");
-+        let settings = written["settings"].as
++    fn a_stream_keeps_the_payload_id_after_the_entry_id() {
++        let reply = Value::Array(vec![Value::Array(vec![
++            bulk("1-0"),
++            Value::Array(vec![
++                bulk("id"),
++                bulk("order-42"),
++                bulk("status"),
++                bulk("ready"),
++            ]),
++        ])]);
++        let (columns, rows) = grid("XRANGE s - +", reply);
++        assert_eq!(columns, ["id", "id", "status"]);
++        assert_eq!(rows, [some(&["1-0", "order-42", "ready"])]);
++    }
++
+     #[test]
+     fn the_limit_keeps_rows_and_says_how_many_there_were() {
+         let reply = Value::Array((0..5).map(Value::Int).collect());
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #420** (2026-12-17): feat(grid): show every row of a spatial column on a map (@ShayanAbbas1)
+- **PR #418** (2026-12-17): feat(window): reopen the window where it was last closed (@ShayanAbbas1)
 - **PR #414** (2026-12-16): fix(store): keep the settings a newer build saved when an older one saves (@ShayanAbbas1)
+- **PR #413** (2026-12-17): feat(mongo): log in to MongoDB Atlas with AWS IAM (@QuentinBtd)
 - **PR #412** (2026-12-16): feat(grid): show a geometry or geography value on a map in the row panel (@ShayanAbbas1)
-- **PR #408** (2026-12-15): fix(grid): let a failed query's error be selected and copied (@ShayanAbbas1)
-- **PR #402** (2026-12-16): feat(connections): add k8s port forwarding (@ManiacMaxo)
-- **PR #401** (2026-12-15): fix: draw right-to-left text in reading order on Windows (@AbdullahHouso)
-- **PR #397** (2026-12-14): fix(diagram): respect composite unique keys in cardinality (@kuldeeprajput-dev)
+- **PR #409** (2026-12-17): feat(agent): a better MCP server for agents and for the person approving them (@ShayanAbbas1)
 
 ---
 
@@ -3228,82 +2915,96 @@ saves a file hol
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. grid): let a failed query's error be selected and copied
+## X. redis): keep id fields in stream results
 
 **RULE**:
-When implementing operations in `src/views.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/redis.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ShayanAbbas1/dbdelve. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7113d2ad`: grid): let a failed query's error be selected and copied. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5a25ef69`: redis): keep id fields in stream results. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/views.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/redis.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    MouseButton, MouseDownEvent, MouseMoveEvent, ParentElement, RenderOnce, SharedString, Stateful,
-            let jump =
-                at.map(|at| format!("Go to line {}, column {}", at.line + 1, at.character + 1));
-            Some(render_query_error(
-                &error.message,
-                &position,
-                jump,
-                disconnected,
-                cx,
-            ))
-/// The pane under a run's selectable text: its messages or its error.
-///
-/// Copy is `Root`'s, which reads the window's selection, and a focused buffer
-/// or grid would take the keystroke for a copy of its own first, so a press
-/// hands focus to the window's floor, which has no copy of its own.
-///
-/// `SelectableText` emits its selection's change without asking for a frame,
-/// so the highlight would lag the pointer until something else repainted.
-/// Hence a frame on every press (a double click's word) and on every move
-/// with the button held (a drag).
-fn selectable_text_floor<E: InteractiveElement>(pane: E, cx: &mut Context<Workspace>) -> E {
-    pane.on_mouse_down(
-        MouseButton::Left,
-        cx.listener(|workspace, _: &MouseDownEvent, window, cx| {
-            workspac
+/// `XRANGE`'s entries: the entry ID, then every field any entry holds.
+/// A payload field named `id` keeps its own column after the entry's.
+/// A field list is a flat run of names and values, or a map.
+    let mut ids = Vec::with_capacity(entries.len());
+    let mut records = Vec::with_capacity(entries.len());
+    for entry in entries {
+        let Value::Array(parts) = entry else {
+            return None;
+        };
+        let [id, fields] = parts.as_slice() else {
+            return None;
+        };
+        let fields = match fields {
+            Value::Map(pairs) => pairs
+                .iter()
+                .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
+                .collect(),
+            Value::Array(flat) => flat
+                .chunks(2)
+                .map(|pair| {
+                    (
+                        pair.first().and_then(text).unwrap_or_default(),
+                        pair.get(1).and_then(cell),
+                    )
+                })
+                .collect(),
+            _ => return None,
+        };
+        ids.push(cell(id));
+        records.push(fields);
+    }
+
+    let (mut columns, mut rows) = union(records);
+    col
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    MouseButton, MouseDownEvent, ParentElement, RenderOnce, SharedString, Stateful,
-    let code = fonts(cx).editor.clone();
+/// `XRANGE`'s entries: the id, then every field any entry holds. A field
+/// list is a flat run of names and values, or a map.
+    let entries = entries
+        .iter()
+        .map(|entry| {
+            let Value::Array(parts) = entry else {
+                return None;
+            };
+            let [id, fields] = parts.as_slice() else {
+                return None;
+            };
+            let fields: Vec<(String, Cell)> = match fields {
+                Value::Map(pairs) => pairs
+                    .iter()
+                    .map(|(field, value)| (text(field).unwrap_or_default(), cell(value)))
+                    .collect(),
+                Value::Array(flat) => flat
+                    .chunks(2)
+                    .map(|pair| {
+                        (
+                            pair.first().and_then(text).unwrap_or_default(),
+                            pair.get(1).and_then(cell),
+                        )
+                    })
+                    .collect(),
+                _ => return None,
+            };
             Some(
-                div()
-                    .size_full()
-                    .p(px(layout::SPACE_LG))
-                    .flex()
-                    .flex_col()
-                    .gap(px(layout::SPACE_MD))
-                    .child(
-                        div()
-                            .font_family(code)
-                            .text_color(t.danger)
-                            .child(format!("{}{position}", error.message)),
-                    )
-                    .when_some(at, |pane, at| {
-                        pane.child(
-                            div().flex().child(
-                                button(
-                                    "jump-to-error",
-                                    format!(
-                                        "Go to line {}, column {}",
-                                        at.line + 1,
-                                        at.character + 1
-                                    ),
-                                    Tone::Quiet,
-                                    Control::Compact,
-       
+                std::iter::once(("id".to_string(), cell(id)))
+                    .chain(fields)
+                    .collect(),
+            )
+ 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7113d2ad` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5a25ef69` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T02:40:55.013Z",
-  "total_records": 4342,
+  "last_updated": "2026-12-18T02:56:16.089Z",
+  "total_records": 4343,
   "domains": {
     "A": {
       "total": 47,
@@ -124,7 +124,7 @@
       ]
     },
     "D": {
-      "total": 1416,
+      "total": 1417,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1541,7 +1541,8 @@
         "domain_intelligence-research-knowledge-intelligence-mistralai-nemochonk-flash-422b-a24b-preview-core",
         "DOM-D-FA0FADDF",
         "domain_intelligence-research-knowledge-intelligence-hf-mistralai-nemochonk-flash-422b-a24b-preview-l",
-        "DOM-D-540CBB4B"
+        "DOM-D-540CBB4B",
+        "DOM-D-8B027418"
       ]
     },
     "E": {
@@ -43372,8 +43373,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "3e54dcf3bc71ebb58d42804c600b5106fe010f96ccf5ee89e1d8109777a8ad3c",
-      "created_at": "2026-12-15T20:51:45.647Z"
+      "content_hash": "f092f19cd45b31805a71812bf3cae558ced4d7d3338778468b1063f18bde1189",
+      "created_at": "2026-12-18T02:55:22.657Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -43381,8 +43382,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "1ff5b45cce89ed621293bfa0a32f23c7ca525d922369b3c396622aee4835b475",
-      "created_at": "2026-12-11T21:02:34.900Z"
+      "content_hash": "a3bd0296e2bcb3c8e729c9dfbf787c6d9176c3d028ae33b188d56acf724468a7",
+      "created_at": "2026-12-18T02:56:14.416Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",
@@ -52902,8 +52903,8 @@
       "title": "Research & Knowledge Intelligence: ccore/Inkling-2-Mini-3D-Coder Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-research-knowledge-intelligence-ccore-inkling-2.md",
       "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "content_hash": "6940ebedd93e7bcb5dfeb21f7e05e998fc0c5ab8a0d6b00dd8631198d12a497f",
-      "created_at": "2026-12-09T20:14:34.985Z"
+      "content_hash": "e066bd80365cfce178f999a00c9acb043887832b80ef562efdcf17790eb50a20",
+      "created_at": "2026-12-18T02:55:13.122Z"
     },
     "DOM-D-B65D5B75": {
       "record_id": "DOM-D-B65D5B75",
@@ -52953,8 +52954,8 @@
       "title": "Research & Knowledge Intelligence: hf-ccore-inkling-2-mini-3d-coder-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ccore-inkling-2-mini-3d-coder-learnings-research-knowledge-intelligence-hf-cc.md",
       "repository": "hf-ccore-inkling-2-mini-3d-coder-learnings",
-      "content_hash": "b135e9bfad420fb447356965698a9daf63a76a8e0b4cb1b76020da2a400057de",
-      "created_at": "2026-12-09T20:15:23.662Z"
+      "content_hash": "e46127f8ccf997f57e71cdff1757b8c75705584398a8ee4fe36eaa5d23d627f1",
+      "created_at": "2026-12-18T02:55:31.582Z"
     },
     "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -71922,8 +71923,8 @@
       "title": "Content & Information Intelligence: ShayanAbbas1/dbdelve Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-content-information-intelligence-shayanabbas1-dbdelve-core-.md",
       "repository": "ShayanAbbas1/dbdelve",
-      "content_hash": "4e36d5d2c1243d0f26df907a6fe9ffa7c0d0b17424267f4ad9feaac929e2f0c1",
-      "created_at": "2026-12-16T21:12:02.674Z"
+      "content_hash": "ec0abe24fa266ab52c7d8136b0bb91007d16bd0ec431ad5a20eb746420a28f6e",
+      "created_at": "2026-12-18T02:55:27.368Z"
     },
     "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-shayanabbas1-dbdelve-learnings-core-invariants",
@@ -71931,8 +71932,8 @@
       "title": "Content & Information Intelligence: shayanabbas1-dbdelve-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-shayanabbas1-dbdelve-learnings-content-information-intelligence-shayanabbas1-dbd.md",
       "repository": "shayanabbas1-dbdelve-learnings",
-      "content_hash": "72e124b8563e7eb7ca74cc69bf8f830647390ec735cd8cf69715ed0e8caff68c",
-      "created_at": "2026-12-16T21:12:07.436Z"
+      "content_hash": "03a111eb42bd3f12312de3391fadd89db30d13cdc7b4edf9b49a73693e4f4c05",
+      "created_at": "2026-12-18T02:56:16.089Z"
     },
     "DOM-H-77E79456": {
       "record_id": "DOM-H-77E79456",
@@ -77614,6 +77615,48 @@
       "confidence": 0.75,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-18T02:40:47.276Z"
+    },
+    "DOM-D-8B027418": {
+      "record_id": "DOM-D-8B027418",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): kumahq/kuma",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  \n> **Source**: github ([https://github.com/kumahq/kuma](https://github.com/kumahq/kuma))  \n> **Source Version**: `25c4fc45`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesizer  \n> **T",
+      "content_hash": "9944047240b93ea29d300e9a44387b86b2c5aea53f837d8cde46cee6099340af",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  \n> **Source**: github ([https://github.com/kumahq/kuma](h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kumahq-kuma-learnings.md`  \n> **Source**: github ([https://github.com/kumahq/kuma](h",
+      "provenance": {
+        "source_uri": "project://kumahq-kuma/kumahq-kuma-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-18T02:55:32.044Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (kumahq-kuma)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of kumahq-kuma"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-18T02:56:13.552Z"
     }
   }
 }

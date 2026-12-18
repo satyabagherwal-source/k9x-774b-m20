@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T02:40:15.507Z",
+  "last_updated": "2026-12-18T02:55:26.447Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5121,14 +5121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kumahq-kuma",
-      "content_hash": "4ea960f76440103becdfea7b48ae47ab8e16f4243a105469c48483f0a090fbca",
-      "verified_at": "2026-12-15T20:51:44.773Z",
+      "content_hash": "03e61fa60ba8aa62e94d7e6df409c9df0f66c9bd3a3b87f4350ae06dbcdd3135",
+      "verified_at": "2026-12-18T02:55:22.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T20:51:44.773Z"
+      "last_updated": "2026-12-18T02:55:22.211Z"
     },
     "cilium/cilium": {
       "repository": "cilium/cilium",
@@ -20751,14 +20751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "content_hash": "c0211f72ee474b259c1dba5848b4589818fae79fd4acbf8b1f0717f4d6d18fe6",
-      "verified_at": "2026-12-09T20:14:34.703Z",
+      "content_hash": "5fc5a89c485da1f5d81ef4d0d55c7321a503323e3f8339e0a90728d57f0ec435",
+      "verified_at": "2026-12-18T02:55:12.678Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-09T20:14:34.703Z"
+      "last_updated": "2026-12-18T02:55:12.678Z"
     },
     "sliderforthewin/Looped-Qwen3.8-27B": {
       "repository": "sliderforthewin/Looped-Qwen3.8-27B",
@@ -22371,14 +22371,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-shayanabbas1-dbdelve",
-      "content_hash": "3df8fb2bcdf79ffdee11c5b61f49979a6c8c023843361faf7e81961de6716c46",
-      "verified_at": "2026-12-16T21:12:01.967Z",
+      "content_hash": "a5dbab5f286ccb42f19c18baf808113208ac4687b22e90cf886774b9993c0dc5",
+      "verified_at": "2026-12-18T02:55:26.446Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-16T21:12:01.967Z"
+      "last_updated": "2026-12-18T02:55:26.446Z"
     },
     "SteelmanLabs/Dexter-1-0.8B": {
       "repository": "SteelmanLabs/Dexter-1-0.8B",
