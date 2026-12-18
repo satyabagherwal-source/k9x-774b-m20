@@ -20066,3 +20066,7 @@
 | `CYCLE-20261218-YWCV` | `2026-12-18T16:17:32.239Z` | `Nanbeige/Nanbeige4.3-3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nanbeige-nanbeige4.3-3b-learnings.md` | Yes (`b37b5821...`) |
 | `CYCLE-20261218-Z37X` | `2026-12-18T16:17:41.133Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14808` | Yes (`98fcf5bc...`) |
 | `CYCLE-2026-12-18-PROJ-EVOLVE` | `2026-12-18T16:18:20.642Z` | `doobidoo-mcp-memory-service` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-E404788F` [Domain H] | Yes (`7f1ddc32...`) |
+| `CYCLE-20261218-H8Q5` | `2026-12-18T16:31:48.077Z` | `ideogram-ai/Ideogram-4.6-dev-Comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md` | Yes (`5b793ce3...`) |
+| `CYCLE-20261218-HGWW` | `2026-12-18T16:31:58.688Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 12237` | Yes (`21fdc01a...`) |
+| `CYCLE-20261218-HJ97` | `2026-12-18T16:32:01.723Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14809` | Yes (`61a5a678...`) |
+| `CYCLE-20261218-HN65` | `2026-12-18T16:32:06.797Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14810` | Yes (`291e7820...`) |

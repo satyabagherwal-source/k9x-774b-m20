@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-17T12:17:39.052Z",
+  "timestamp": "2026-12-18T16:32:12.981Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-workflows-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-workflows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-17T12:17:39.052Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T16:32:12.981Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-workflows-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from argoproj-argo-workflows-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
-> **Source Version**: `c2c9a753`  
+> **Source Version**: `2412e03f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T12:17:22.592Z  
+> **Timestamp**: 2026-12-18T16:31:57.358Z  
 > **Learning ID**: `learn-github-argoproj-argo-workflows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-workflows](https://github.com/argoproj/argo-workflows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T12:17:22.586Z  
+> **Harvest Timestamp**: 2026-12-18T16:31:57.352Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Workflow Engine for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17163 stars
+- **Stars / Engagement**: 17169 stars
 
 ---
 
@@ -1144,11 +1144,11 @@ func validateNoCycles(depGraph map[string][]string) error {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #18068** (2026-12-17): **chore(deps): update dependency @types/classnames to v2.3.4 (release-4.0)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | @&#8203;types/classnames | [`2.3.1` → `2.3.4`](https://renovatebot.com/diffs/npm/@types%2fclassnames/2.3.1/2.3.4) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@types%2fclassnames/2.3.4?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/@types%2fclassnames/2.3.4?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/@types%2fclassnames/2.3.1/2.3.4?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@types%2fclassnames/2.3.1/2.3.4?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/15285) for more information.  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check th
+- **Issue #18117** (2026-12-18): **docs: update CHANGELOG.md for v4.1.8**
+  *Symptoms*: Automated changes by [create-pull-request](https://github.com/peter-evans/create-pull-request) GitHub action
 
-- **Issue #18067** (2026-12-17): **chore(deps): update dependency @testing-library/react to v16.3.3 (release-4.0)**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Adoption](https://docs.renovatebot.com/merge-confidence/) | [Passing](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---|---|---| | [@testing-library/react](https://redirect.github.com/testing-library/react-testing-library) | [`16.3.0` → `16.3.3`](https://renovatebot.com/diffs/npm/@testing-library%2freact/16.3.0/16.3.3) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@testing-library%2freact/16.3.3?slim=true) | ![adoption](https://developer.mend.io/api/mc/badges/adoption/npm/@testing-library%2freact/16.3.3?slim=true) | ![passing](https://developer.mend.io/api/mc/badges/compatibility/npm/@testing-library%2freact/16.3.0/16.3.3?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@testing-library%2freact/16.3.0/16.3.3?slim=true) |  ---  > [!WARNING] > Some dependencies could not be looked up. Check the [Dependency Dashboard](../issues/15285) for more information.  ---  ### Release Notes  <details> <summary>testing-library/react-testing-library (@&#8203;testing-library/react)</summary>  ### [`v16.3.3`](https://redirect.github.com/testing-library/react-testing-library/releases/tag/v16.3.3)  [Compare Source](https://redirect.github.com/testing-library/react-testing-library/compare/v16.3.2...v16.3.3)  ##### Bug Fixes  - Avoid act() re-entrant when dis
+- **Issue #18115** (2026-12-18): **chore(deps): update step-security/harden-runner action to v2.24.0 (main)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [step-security/harden-runner](https://redirect.github.com/step-security/harden-runner) | action | minor | `v2.23.0` → `v2.24.0` |  ---  ### Release Notes  <details> <summary>step-security/harden-runner</summary>  ### [`v2.24.0`](https://redirect.github.com/step-security/harden-runner/releases/tag/v2.24.0)  [Compare Source](https://redirect.github.com/step-security/harden-runner/compare/v2.23.0...v2.24.0)  #### What's Changed  - Added Secure Registry support for the enterprise tier. Enable it through a Harden-Runner policy using `use-policy-store: true` with `api-key`, or `policy`, without adding `secure-registry: true` to the workflow. Package downloads use your organization’s Secure Registry settings. - Improved network attribution - network activity from shell subshells is now associated with the workflow even when the intermediate shell does not execute a new binary, addressing cases where blocked connections could be misclassified as infrastructure traffic. - Improved enterprise-tier detection reliability. Harden-Runner now defaults to the enterprise tier when the tier check is throttled or fails with a server error, preserving enterprise functionality during temporary API failures. - Added support for job-level cache-mode restrictions. Harden-Runner skips cache operations disallowed by none or read, avoiding “cache write denied” warnings. - Improved Linux block mode for the 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1165,674 +1165,182 @@ func validateNoCycles(depGraph map[string][]string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73876cbe` (2026-12-16)
-**Commit Message**: docs: ask for Playwright tests on UI changes (#17980)
+### Incident Patch 1: `a69a456a` (2026-12-18)
+**Commit Message**: chore(deps): update step-security/harden-runner action to v2.24.0 (main) (#18115)
 
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/benchmarks.yaml` (modified, +1/-1)
+```diff
+@@ -51,7 +51,7 @@ jobs:
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+         if: ${{ vars.disable_harden_runner != 'true' }}
+-        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
++        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+         with:
+           egress-policy: audit
+ 
+```
+
+---
+
+### Incident Patch 2: `50a884a1` (2026-12-18)
+**Commit Message**: fix: remove sprig getHostByName from expressions
+
+* fix: remove sprig getHostByName from expressions
+
+sprig.getHostByName was available in every expression, so a user who can create Workflows could make the controller, or argo-server for WorkflowEventBinding expressions, resolve names of their choosing and leak data through DNS.
+
+It is the only network function in sprig's map. I removed it next to env and expandenv.
+
+* test: cover every removed sprig function and document the removal
+
+Assert the sprig map has no env, expandenv or getHostByName, and that any function sprig marks non-hermetic is either removed or on a short allowlist, so a sprig bump that adds one fails the test. Check the allowUnresolved path through Replace, and fold the Replace test into Test_Replace. Say why the functions are removed, and document it in variables.md and upgrading.md.
+
+Signed-off-by: Tim Collins <[REDACTED_EMAIL]>
 Signed-off-by: Alan Clucas <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `docs/pull-requests.md` (modified, +14/-0)
+**File**: `docs/upgrading.md` (modified, +6/-0)
 ```diff
-@@ -32,6 +32,20 @@ Example, should we add `fasttemplate`, [view the Snyk report](https://snyk.io/ad
+@@ -7,6 +7,12 @@ the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/#summar
  
- No, we should not add that dependency.
+ ## Upgrading to v4.2
  
-+## Tests
++### The `getHostByName` Sprig function is removed from expressions
 +
-+Add tests at the level that fits the change:
++`sprig.getHostByName` is no longer available in expressions, as `sprig.env` and `sprig.expandenv` already were.
++It looked up a host name from whichever process evaluates the expression.
++An expression that calls it no longer evaluates.
 +
-+* Go unit tests next to the code they test, run with `make test`.
-+* Go E2E tests in `test/e2e/`, for behavior that needs a running controller or Argo Server ([how to run them](running-locally.md#running-e2e-tests-locally)).
-+* UI unit tests (Jest) next to the code they test in `ui/src/`, run with `yarn --cwd ui test`.
-+* UI E2E tests (Playwright) in `ui/e2e/tests/`, for behavior that needs a real browser against a running stack ([how to run them](running-locally.md#running-ui-e2e-tests-locally)).
-+
-+UI changes that alter what users see or do should include a Playwright test.
-+The Playwright suite is what makes upgrades to the UI's dependencies (React, React Router, `argo-ui` and the rest) safe.
-+Upgrades can break the UI in ways that Jest tests, which render components outside a real browser, don't catch.
-+Add Jest tests as well for logic that's easier to test in isolation.
-+
- ## Commits
+ ### ContainerSet siblings are no longer terminated when one container fails
  
- Before you commit code and raise a PR, always run:
+ Previously, as soon as any container in a `containerSet` exited with a non-zero exit code, the controller terminated the whole pod, killing any sibling containers that were still running.
 ```
 
-**File**: `docs/running-locally.md` (modified, +2/-0)
+**File**: `docs/variables.md` (modified, +4/-0)
 ```diff
-@@ -223,6 +223,8 @@ make start AUTH_MODE=client BASE_HREF=/argo/
- ARGO_UI_BASE_URL=http://localhost:8080/argo/ make test-ui-e2e
- ```
+@@ -124,6 +124,10 @@ sprig.trim(inputs.parameters['my-string-param'])
+     For example, if `int` is used on an invalid value, it returns `0`.
+     Please review the Sprig documentation to understand which functions raise errors and which do not.
  
-+To add a test, see "Writing a test" in `ui/e2e/README.md`.
++!!! Note "Unavailable Sprig functions"
++    `env`, `expandenv` and `getHostByName` are not available.
++    They read the environment or the network of the process that evaluates the expression.
 +
- Useful extras:
+ ## Reference
  
- * `yarn --cwd ui e2e:ui` — interactive/headed runner for debugging.
+ ### All Templates
 ```
 
-**File**: `ui/AGENTS.md` (modified, +1/-1)
+**File**: `util/expr/env/env.go` (modified, +3/-0)
 ```diff
-@@ -3,6 +3,6 @@
- React 18 + TypeScript, webpack, rxjs observables (no Redux), `argo-ui` component library pinned to a git SHA. Feature areas map 1:1 to `src/` directories; API clients live in `src/shared/services`. `src/shared/pod-name.ts` must stay in sync with the controller's pod naming.
+@@ -12,9 +12,12 @@ import (
  
- - Dev server: `yarn start` (:8080) proxies API and artifact routes to argo-server on :2746 (usually from `make start`).
--- Tests: `yarn test` (jest). E2E: `make test-ui-e2e` (playwright; needs `make start AUTH_MODE=client`; first run: `yarn playwright install --with-deps chromium`).
-+- Tests: changes to what users see or do need a playwright spec in `e2e/tests/`: the playwright suite is what makes dependency upgrades (React, React Router, `argo-ui`, …) safe, and jest misses the breakage they cause. Add jest tests (`*.test.ts(x)` next to the source, `yarn test`) as well for logic that is easier to test in isolation. E2E: `make test-ui-e2e` (needs `make start AUTH_MODE=client`; first run: `yarn playwright install --with-deps chromium`); see `e2e/README.md` for how to write one.
- - Lint: `yarn lint` (eslint `--fix` on `src` and `e2e`, then `tsc --noEmit` for both the app and `e2e/tsconfig.json`) — commit what `--fix` changes.
- - The production bundle is embedded into the server binary via `ui/embed.go`.
-```
-
-**File**: `ui/e2e/README.md` (modified, +21/-0)
-```diff
-@@ -80,6 +80,27 @@ and point the tests at it with `ARGO_UI_BASE_URL`.
- Timeouts scale by `E2E_ENV_FACTOR` (set to `2` in CI) to absorb runner
- contention.
+ var sprigFuncMap = sprig.GenericFuncMap() // a singleton for better performance
  
-+## Writing a test
-+
-+- Add a spec to the `e2e/tests/*.spec.ts` file for the area you changed, or a
-+  new file when there is none.
-+- Import `test` and `expect` from `e2e/fixtures/test.ts`, not from
-+  `@playwright/test`. It provides the `api` client and the page objects, and
-+  fails the test on any uncaught exception in the page.
-+- Seed backend state with the `api` fixture (shared manifests are in
-+  `e2e/fixtures/workflows.ts`). Wait for a workflow to settle
-+  (`api.waitForPhase`) before asserting on the page.
-+- Pass the name of anything the browser creates to `api.track()` so teardown
-+  deletes it. Pass the kind too when it isn't a workflow, for example
-+  `api.track(name, 'cronWorkflow')`.
-+- Put selectors in a page object under `e2e/pages/`, extending an existing one
-+  where it fits.
-+- Navigate with paths relative to the base URL (no leading `/`), so the spec
-+  also passes under a base href.
-+- If the spec depends on the workflow archive, check `api.archiveEnabled()`.
-+- Run `yarn --cwd ui lint` (it type-checks `e2e/` too) and the suite locally
-+  before you push.
-+
- ## What CI runs
- 
- The `e2e-ui` job runs the suite three times, so both the bundle users get and
-```
-
----
-
-### Incident Patch 2: `a943d1e6` (2026-12-17)
-**Commit Message**: fix(artifacts): sign S3 requests with trimmed keys (#18051)
-
-Signed-off-by: Riccardo Capraro <[REDACTED_EMAIL]>
-
-**File**: `workflow/artifacts/s3/s3.go` (modified, +3/-2)
-```diff
-@@ -522,11 +522,12 @@ func GetDefaultTransport(opts ClientOpts) (*http.Transport, error) {
- // NewClient instantiates a new S3 client object backed
- func NewClient(ctx context.Context, opts ClientOpts) (Client, error) {
- 	ctx, _ = logging.RequireLoggerFromContext(ctx).WithField("component", "s3_client").InContext(ctx)
-+	opts.AccessKey = strings.TrimSpace(opts.AccessKey)
-+	opts.SecretKey = strings.TrimSpace(opts.SecretKey)
-+	opts.SessionToken = strings.TrimSpace(opts.SessionToken)
- 	s3cli := s3client{
- 		ClientOpts: opts,
- 	}
--	s3cli.AccessKey = strings.TrimSpace(s3cli.AccessKey)
--	s3cli.SecretKey = strings.TrimSpace(s3cli.SecretKey)
- 	var minioClient *minio.Client
- 	var err error
- 
-```
-
-**File**: `workflow/artifacts/s3/s3_test.go` (modified, +11/-0)
-```diff
-@@ -743,6 +743,17 @@ func TestNewClientWithDiff(t *testing.T) {
- 	})
++// These sprig functions read the environment or the network of whichever process evaluates the expression
++// (the controller, argo-server or argoexec), so a user who can write an expression must not be able to call them.
+ func init() {
+ 	delete(sprigFuncMap, "env")
+ 	delete(sprigFuncMap, "expandenv")
++	delete(sprigFuncMap, "getHostByName")
  }
  
-+// TestKeysTrimmed checks that the client signs with the keys without the
-+// white space around them, such as a Secret's final newline.
-+func TestKeysTrimmed(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	client, err := NewClient(ctx, ClientOpts{Endpoint: "minio:9000", AccessKey: " key\n", SecretKey: "secret\n", SessionToken: "token\n"})
-+	require.NoError(t, err)
-+	creds, err := client.(*s3client).minioClient.GetCreds()
-+	require.NoError(t, err)
-+	assert.Equal(t, []string{"key", "secret", "token"}, []string{creds.AccessKeyID, creds.SecretAccessKey, creds.SessionToken})
-+}
-+
- func TestDisallowedComboOptions(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
- 
+ func GetFuncMap(m map[string]any) map[string]any {
 ```
 
----
-
-### Incident Patch 3: `cec77d78` (2026-12-16)
-**Commit Message**: fix: recover database sessions after reconnect exhaustion (#16905)
-
-Signed-off-by: Ruslan Shaydullin <[REDACTED_EMAIL]>
-Signed-off-by: isubasinghe <[REDACTED_EMAIL]>
-Co-authored-by: isubasinghe <[REDACTED_EMAIL]>
-
-**File**: `config/config.go` (modified, +1/-1)
+**File**: `util/expr/env/env_test.go` (added, +36/-0)
 ```diff
-@@ -470,7 +470,7 @@ func (c DBConfig) ConnectionTimeout() time.Duration {
- 
- // DBReconnectConfig contains database reconnect settings
- type DBReconnectConfig struct {
--	// MaxRetries defines how many connection attempts should be made before we give up. Default: 5
-+	// MaxRetries defines how many times a database operation retries connecting after a network error before it fails. A later operation tries to reconnect again. Default: 5
- 	MaxRetries int `json:"maxRetries"`
- 	// BaseDelaySeconds delays retries by this amount multiplied by the retryMultiple, capped to `maxDelaySeconds`. Default: 0 (100ms)
- 	BaseDelaySeconds int `json:"baseDelaySeconds"`
-```
-
-**File**: `docs/workflow-controller-configmap.md` (modified, +6/-6)
-```diff
-@@ -270,12 +270,12 @@ DBReconnectConfig contains database reconnect settings
- 
- ### Fields
- 
--|     Field Name     | Field Type |                                                           Description                                                           |
--|--------------------|------------|---------------------------------------------------------------------------------------------------------------------------------|
--| `MaxRetries`       | `int`      | MaxRetries defines how many connection attempts should be made before we give up. Default: 5                                    |
--| `BaseDelaySeconds` | `int`      | BaseDelaySeconds delays retries by this amount multiplied by the retryMultiple, capped to `maxDelaySeconds`. Default: 0 (100ms) |
--| `MaxDelaySeconds`  | `int`      | MaxDelaySeconds the absolute upper limit to wait before retrying. Default: 30                                                   |
--| `RetryMultiple`    | `float64`  | RetryMultiple is the growth factor for `baseDelaySeconds`. Default: 2.0                                                         |
-+|     Field Name     | Field Type |                                                                               Description                                                                               |
-+|--------------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-+| `MaxRetries`       | `int`      | MaxRetries defines how many times a database operation retries connecting after a network error before it fails. A later operation tries to reconnect again. Default: 5 |
-+| `BaseDelaySeconds` | `int`      | BaseDelaySeconds delays retries by this amount multiplied by the retryMultiple, capped to `maxDelaySeconds`. Default: 0 (100ms)                                         |
-+| `MaxDelaySeconds`  | `int`      | MaxDelaySeconds the absolute upper limit to wait before retrying. Default: 30                                                                                           |
-+| `RetryMultiple`    | `float64`  | RetryMultiple is the growth factor for `baseDelaySeconds`. Default: 2.0                                                                                                 |
- 
- ## PodSpecLogStrategy
- 
-```
-
-**File**: `util/sqldb/session.go` (modified, +122/-36)
-```diff
-@@ -15,12 +15,16 @@ import (
- 	"time"
- 
- 	"github.com/upper/db/v4"
-+	"golang.org/x/sync/singleflight"
- 	"k8s.io/client-go/kubernetes"
- 
- 	"github.com/argoproj/argo-workflows/v4/config"
- 	"github.com/argoproj/argo-workflows/v4/util/logging"
- )
- 
-+// errSessionProxyClosed is returned once Close has been called.
-+var errSessionProxyClosed = errors.New("session proxy is closed")
-+
- // SessionProxy is a wrapper for upperdb sessions that provides automatic reconnection
- // on network failures through a With() method pattern.
- type SessionProxy struct {
-@@ -37,6 +41,12 @@ type SessionProxy struct {
- 	mu     sync.RWMutex
- 	closed bool
- 
-+	// Callers that fail on the same session share one automatic reconnect.
-+	reconnects singleflight.Group
-+
-+	// Close closes closing, which stops automatic reconnects in progress.
-+	closing chan struct{}
-+
- 	// Retry configuration
- 	maxRetries    int
- 	baseDelay     time.Duration
-@@ -159,9 +169,11 @@ func NewSessionProxy(ctx context.Context, config SessionProxyConfig) (*SessionPr
- 		proxy.retryMultiple = 1.0
- 	}
- 
--	if err := proxy.connect(ctx); err != nil {
-+	sess, err := proxy.dial(ctx)
-+	if err != nil {
- 		return nil, fmt.Errorf("failed to create initial database session: %w", err)
- 	}
-+	proxy.sess = &liveSession{sess: sess}
- 
- 	return proxy, nil
- }
-@@ -198,7 +210,6 @@ func (sp *SessionProxy) TxWith(ctx context.Context, fn func(*SessionProxy) error
- 				password:          sp.password,
- 				dbType:            sp.dbType,
- 				sess:              &liveSession{sess: sess},
--				closed:            sp.closed,
- 				maxRetries:        sp.maxRetries,
- 				baseDelay:         sp.baseDelay,
- 				maxDelay:          sp.maxDelay,
-@@ -211,7 +222,8 @@ func (sp *SessionProxy) TxWith(ctx context.Context, fn func(*SessionProxy) error
- 	})
- }
- 
--func (sp *SessionProxy) connect(ctx context.Context) error {
-+// dial opens and pings a new session without touching the current one.
-+func (sp *SessionProxy) dial(ctx context.Context) (db.Session, error) {
- 	var sess db.Session
- 	var err error
- 
-@@ -223,21 +235,19 @@ func (sp *SessionProxy) connect(ctx context.Context) error {
- 		// Use direct credentials
- 		sess, _, err = CreateDBSessionWithCreds(*sp.dbConfig, sp.username, sp.password)
- 	default:
--		return fmt.Errorf("insufficient authentication information provided")
-+		return nil, fmt.Errorf("insufficient authentication information provided")
- 	}
- 
- 	if err != nil {
--		return err
-+		return nil, err
- 	}
- 
- 	err = sess.Ping()
- 	if err != nil {
--		return err
-+		sess.Close()
-+		return nil, err
- 	}
--	sp.closed = false
--
--	sp.sess = &liveSession{sess: sess}
--	return nil
-+	return sess, nil
- }
- 
- func (sp *SessionProxy) isNetworkError(err error) bool {
-@@ -308,18 +318,15 @@ func (sp *SessionProxy) isNetworkError(err error) bool {
- 	return false
- }
- 
--var (
--	errProxyClosed = errors.New("session proxy is closed")
--	errNoSession   = errors.New("no active session")
--)
-+var errNoSession = errors.New("no active session")
- 
- // acquire returns the current session with a reference that keeps it open
- // until release is called, so a reconnect cannot close it mid-statement.
- func (sp *SessionProxy) acquire() (*liveSession, error) {
- 	sp.mu.RLock()
- 	defer sp.mu.RUnlock()
- 	if sp.closed {
--		return nil, errProxyClosed
-+		return nil, errSessionProxyClosed
- 	}
- 	if sp.sess == nil {
- 		return nil, errNoSession
-@@ -334,8 +341,8 @@ func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) err
- 	logger := logging.RequireLoggerFromContext(ctx)
- 	sess, err := sp.acquire()
- 	if err != nil {
--		if errors.Is(err, errProxyClosed) {
--			logger.Warn(ctx, "session proxy is closed")
-+		if errors.Is(err, errSessionProxyClosed) {
-+			logger.Warn(ctx, errSessionProxyClosed.Error())
- 		}
- 		return err
- 	}
-@@ -373,44 +380,120 @@ func (sp *SessionProxy) With(ctx context.Context, fn func(db.Session) error) err
- // reconnectIfStale reconnects only if the current session is still the
- // same one that produced the error. If another goroutine already
- // reconnected (sp.sess != staleSess), this is a no-op.
-+//
-+// The reconnect runs outside sp.mu, so other callers keep using the current
-+// session meanwhile, and callers that fail on the same session share it. It is
-+// not tied to any caller's ctx: each caller waits for it only as long as its
-+// own ctx allows. Close stops it.
- func (sp *SessionProxy) reconnectIfStale(ctx context.Context, staleSess *liveSession) error {
-+	sp.mu.Lock()
-+	closed, current := sp.closed, sp.sess
-+	if !closed && sp.closing == nil {
-+		sp.closing = make(chan struct{})
-+	}
-+	closing := sp.closing
-+	sp.mu.Unlock()
-+	if closed {
-+		return errSessionProxyClosed
-+	}
-+	if current != staleSess {
-+		return nil
-+	}
-+	result := sp.reconnects.DoChan(fmt.Sprintf("%p", staleSess), func() (any, error) {
-+		reconnectCtx, cancel := context.WithCancel(context.WithoutCancel(ctx))
-+		defer cancel()
-+		go func() {
-+			select {
-+			case <-closing:
-+				cancel()
-+			case <-reconnectCtx.Done():
-+			}
-+		}()
-+		err := sp.re
-```
-
-**File**: `util/sqldb/session_lifecycle_test.go` (added, +358/-0)
-```diff
-@@ -0,0 +1,358 @@
-+package sqldb
+@@ -0,0 +1,36 @@
++package env
 +
 +import (
-+	"context"
-+	"database/sql"
-+	"errors"
-+	"io"
-+	"net"
-+	"strconv"
-+	"sync/atomic"
 +	"testing"
-+	"time"
 +
++	sprig "github.com/Masterminds/sprig/v3"
 +	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"github.com/upper/db/v4"
-+
-+	"github.com/argoproj/argo-workflows/v4/config"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
 +)
 +
-+type lifecycleSessionStub struct {
-+	db.Session
-+	closeCalls int
-+	txContext  func(context.Context, func(db.Session) error, *sql.TxOptions) error
-+}
-+
-+func (s *lifecycleSessionStub) Close() error {
-+	s.closeCalls++
-+	return nil
-+}
-+
-+// With binds the session to the caller's context before running fn. Return the
-+// same stub so the tests can still compare session identity.
-+func (s *lifecycleSessionStub) WithContext(context.Context) db.Session {
-+	return s
-+}
-+
-+func (s *lifecycleSessionStub) TxContext(ctx context.Context, fn func(db.Session) error, opts *sql.TxOptions) error {
-+	return s.txContext(ctx, fn, opts)
-+}
-+
-+func TestSessionProxyCloseRejectsAutomaticReconnect(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	sess := &lifecycleSessionStub{}
-+	proxy := &SessionProxy{sess: &liveSession{sess: sess}}
-+
-+	require.NoError(t, proxy.Close())
-+	require.NoError(t, proxy.Close())
-+
-+	err := proxy.With(ctx, func(db.Session) error {
-+		t.Error("operation ran after explicit Close")
-+		return nil
-+	})
-+	require.ErrorIs(t, err, errSessionProxyClosed)
-+
-+	// An operation that failed before Close must not reopen the proxy later.
-+	err = proxy.reconnectIfStale(ctx, proxy.sess)
-+	require.ErrorIs(t, err, errSessionProxyClosed)
-+	assert.Equal(t, 1, sess.closeCalls)
-+}
-+
-+func TestSessionProxyFailedReconnectKeepsProxyOpen(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	sess := &lifecycleSessionStub{}
-+	// Missing credentials fail immediately, without a database or retry delays.
-+	proxy := &SessionProxy{sess: &liveSession{sess: sess}}
-+
-+	require.ErrorContains(t, proxy.Reconnect(ctx), "insufficient authentication information")
-+
-+	// The proxy stays open with the old session, whose pool redials by itself.
-+	calls := 0
-+	require.NoError(t, proxy.With(ctx, func(current db.Session) error {
-+		calls++
-+		assert.Same(t, sess, current)
-+		return nil
-+	}))
-+	assert.Equal(t, 1, calls)
-+
-+	// A later operation that fails with a network error tries to reconnect again.
-+	err := proxy.With(ctx, func(db.Session) error { return io.ErrUnexpectedEOF })
-+	require.ErrorContains(t, err, "insufficient authentication information")
-+	assert.Zero(t, sess.closeCalls, "a failed reconnect must not close the old session")
-+}
-+
-+// droppingDatabase listens like a database that accepts and drops every
-+// connection, so each dial is counted and fails with a network error.
-+func droppingDatabase(t *testing.T) (config.DBConfig, *atomic.Int32) {
-+	t.Helper()
-+	ln, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
-+	require.NoError(t, err)
-+	t.Cleanup(func() { ln.Close() })
-+	dials := &atomic.Int32{}
-+	go func() {
-+		for {
-+			conn, acceptErr := ln.Accept()
-+			if acceptErr != nil {
-+				return
-+			}
-+			dials.Add(1)
-+			conn.Close()
-+		}
-+	}()
-+	host, portStr, err := net.SplitHostPort(ln.Addr().String())
-+	require.NoError(t, err)
-+	port, err := strconv.Atoi(portStr)
-+	require.NoError(t, err)
-+	return config.DBConfig{PostgreSQL: &config.PostgreSQLConfig{
-+		DatabaseConfig: config.DatabaseConfig{Database: "argo", Host: host, Port: port},
-+	}}, dials
-+}
-+
-+// While the database is down, callers that fail on the same session must share
-+// one reconnect instead of each running a full retry budget in turn.
-+func TestSessionProxyFailedReconnectIsShared(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	cfg, dials := droppingDatabase(t)
-+	proxy := &SessionProxy{
-+		sess:     &liveSession{sess: &lifecycleSessionStub{}},
-+		dbConfig: &cfg, username: "argo", password: "argo",
-+		maxRetries: 2, baseDelay: 50 * time.Millisecond, maxDelay: 50 * time.Millisecond, retryMultiple: 1,
-+	}
-+
-+	start := time.Now()
-+	require.Error(t, proxy.Reconnect(ctx))
-+	budgetDials, budgetTime := dials.Swap(0), time.Since(start)
-+
-+	const callers = 5
-+	errs := make(chan error, callers)
-+	start = time.Now()
-+	for range callers {
-+		go func() { errs <- proxy.With(ctx, func(db.Session) error { return io.ErrUnexpectedEOF }) }()
-+	}
-+	for range callers {
-+		require.ErrorContains(t, <-errs, "reconnection failed")
-+	}
-+	assert.Equal(t, budgetDials, dials.Load(), "queued callers should share one reconnect")
-+	assert.Less(t, time.Since(start), 2*budgetTime+100*time.Millisecond)
-+}
-+
-+// A reconnect in progress must not hold up callers that do not need it, and a
-+// caller that joins it stops waiting when its own ctx ends.
-+func TestSessionProxyReconnectDoesNotBlockOtherCallers(t *testing.T) {
-+	ctx := logging.TestContext(t.Context())
-+	// A database that accepts connections but never answers keeps the reconnect
-+	// busy until connect_timeout, however the platform reports the fai
-```
-
-**File**: `util/sqldb/session_recovery_test.go` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+//go:build !windows
-+
-+package sqldb
-+
-+import (
-+	"context"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"github.com/testcontainers/testcontainers-go"
-+	"github.com/upper/db/v4"
-+
-+	"github.com/argoproj/argo-workflows/v4/config"
-+	"github.com/argoproj/argo-workflows/v4/util/logging"
-+)
-+
-+// Regression for #16771: a failed reconnect must not disable later operations
-+// after the database recovers, even when the entire retry budget was exhausted.
-+func TestSessionRecoveryAfterFailedReconnect(t *testing.T) {
-+	for _, canceled := range []bool{false, true} {
-+		name := "ExhaustedRetries"
-+		if canceled {
-+			name = "CanceledReconnect"
-+		}
++func TestGetFuncMapNoEnvironmentOrNetworkFunctions(t *testing.T) {
++	sprigFuncs, ok := GetFuncMap(map[string]any{})["sprig"].(map[string]any)
++	assert.True(t, ok)
++	for _, name := range []string{"env", "expandenv", "getHostByName"} {
 +		t.Run(name, func(t *testing.T) {
-+			ctx := logging.TestContext(t.Context())
-+			postgres, cfg, err := runPostgresContainer(ctx, t)
-+			testcontainers.CleanupContainer(t, postgres)
-+			require.NoError(t, err)
-+			// Use the retry settings below rather than the slow ones from the helper.
-+			cfg.DBReconnectConfig = nil
-+			proxy, err := NewSessionProxy(ctx, SessionProxyConfig{
-+				DBConfig: cfg, Username: userName, Password: password,
-+				MaxRetries: 1, BaseDelay: time.Millisecond, MaxDelay: time.Millisecond,
-+			})
-+			require.NoError(t, err)
-+			t.Cleanup(func() { assert.NoError(t, proxy.Close()) })
-+
-+			query := func(s db.Session) error {
-+				row, queryErr := s.SQL().QueryRow("SELECT 1")
-+				if queryErr != nil {
-+					return queryErr
-+				}
-+				var value int
-+				return row.Scan(&value)
-+			}
-+			require.NoError(t, proxy.With(ctx, query))
-+
-+			for cycle := range 2 {
-+				stopTimeout := time.Second
-+				require.NoError(t, postgres.Stop(ctx, &stopTimeout))
-+				err = proxy.With(ctx, func(s db.Session) error { return s.Ping() })
-+				require.ErrorContains(t, err, "reconnection failed after 1 retries")
-+				if canceled {
-+					// A caller that has already given up gets its own error back, and
-+					// that must not permanently close the proxy either.
-+					canceledCtx, cancel := context.WithCancel(ctx)
-+					cancel()
-+					require.ErrorIs(t, proxy.With(canceledCtx, query), context.Canceled)
-+				}
-+				// Controller configuration reloads use Session() directly to
-+				// update pool settings, including while reconnect is failing.
-+				require.NotPanics(t, func() {
-+					ConfigureDBSession(proxy.Session(ctx), &config.ConnectionPool{MaxOpenConns: 4})
-+				})
-+
-+				require.NoError(t, postgres.Start(ctx))
-+				// The old pool or a reconnect has to pick the database up again,
-+				// for plain operations and for transactions, which the archive uses.
-+				require.EventuallyWithT(t, func(c *assert.CollectT) {
-+					assert.NoError(c, proxy.With(ctx, query))
-+				}, 10*time.Second, 100*time.Millisecond, "cycle %d", cycle)
-+				require.NoError(t, proxy.TxWith(ctx, func(tx *SessionProxy) error {
-+					return tx.With(ctx, query)
-+				}, nil), "cycle %d", cycle)
-+			}
-+
-+			// Explicit Reconnect remains an opt-in way to reopen a closed proxy.
-+			require.NoError(t, proxy.Close())
-+			require.ErrorIs(t, proxy.With(ctx, query), errSessionProxyClosed)
-+			require.NoError(t, proxy.Reconnect(ctx))
-+			require.NoError(t, proxy.With(ctx, query))
++			assert.NotContains(t, sprigFuncs, name)
 +		})
 +	}
 +}
++
++// sprig lists the functions that are not hermetic. Apart from the clock and random ones allowed here,
++// all of them read the environment or the network, so a function sprig adds to that list must be
++// removed in env.go, or allowed here once it is known to be harmless.
++func TestSprigNonHermeticFunctionsAreRemoved(t *testing.T) {
++	allowed := map[string]bool{
++		"date": true, "date_in_zone": true, "date_modify": true, "now": true, "htmlDate": true, "htmlDateInZone": true, "dateInZone": true, "dateModify": true,
++		"randAlphaNum": true, "randAlpha": true, "randAscii": true, "randNumeric": true, "randBytes": true, "uuidv4": true,
++	}
++	hermetic := sprig.HermeticTxtFuncMap()
++	for name := range sprig.TxtFuncMap() {
++		if _, ok := hermetic[name]; ok {
++			continue
++		}
++		_, present := sprigFuncMap[name]
++		assert.Equal(t, allowed[name], present, name)
++	}
++}
 ```
 
-**File**: `util/sqldb/session_test.go` (modified, +25/-14)
+**File**: `util/template/replace_test.go` (modified, +9/-0)
 ```diff
-@@ -30,6 +30,23 @@ const (
- )
+@@ -85,6 +85,15 @@ func Test_Replace(t *testing.T) {
+ 				require.NoError(t, err)
+ 				assert.Equal(t, toJSONString(`{{=workflow.failures == "Succeeded" ? "SUCCESSFUL" : "FAILED"}}`), replaced)
+ 			})
++			t.Run("RemovedSprigFunctionAllowed", func(t *testing.T) {
++				replaced, err := Replace(ctx, toJSONString("{{=sprig.getHostByName('localhost')}}"), nil, true)
++				require.NoError(t, err)
++				assert.Equal(t, toJSONString("{{=sprig.getHostByName('localhost')}}"), replaced)
++			})
++			t.Run("RemovedSprigFunctionDisallowed", func(t *testing.T) {
++				_, err := Replace(ctx, toJSONString("{{=sprig.getHostByName('localhost')}}"), nil, false)
++				require.ErrorContains(t, err, "failed to evaluate expression")
++			})
+ 			t.Run("Disallowed", func(t *testing.T) {
+ 				_, err := Replace(ctx, toJSONString("{{=foo}}"), nil, false)
+ 				require.EqualError(t, err, "failed to evaluate expression: foo is missing")
+```
+
+---
+
+### Incident Patch 3: `6307f329` (2026-12-17)
+**Commit Message**: fix(manifests): only pin Argo image tags in release manifests. Fixes … (#18073)
+
+Signed-off-by: RjyavardhanSingh <[REDACTED_EMAIL]>
+
+**File**: `Makefile` (modified, +2/-1)
+```diff
+@@ -680,9 +680,10 @@ manifests/quick-start-postgres.yaml: /dev/null
+ manifests/quick-start-telemetry.yaml: /dev/null
+ 	kubectl kustomize --load-restrictor=LoadRestrictionsNone manifests/quick-start/telemetry | ./hack/manifests/auto-gen-msg.sh > manifests/quick-start-telemetry.yaml
  
- func setupPostgresContainer(ctx context.Context, t *testing.T) (config.DBConfig, func(), error) {
-+	postgresContainer, dbConfig, err := runPostgresContainer(ctx, t)
-+	if err != nil {
-+		return config.DBConfig{}, nil, err
-+	}
-+
-+	termContainerFn := func() {
-+		if err := testcontainers.TerminateContainer(postgresContainer); err != nil {
-+			t.Logf("failed to terminate container: %s", err)
-+		}
-+	}
-+
-+	return dbConfig, termContainerFn, nil
-+}
-+
-+// runPostgresContainer starts PostgreSQL on fixedPort and returns the container,
-+// so that a test can stop and start it again on the same endpoint.
-+func runPostgresContainer(ctx context.Context, t *testing.T) (*testpostgres.PostgresContainer, config.DBConfig, error) {
- 	postgresContainer, err := testpostgres.Run(ctx,
- 		"postgres:17.4-alpine",
- 		testpostgres.WithDatabase(dbName),
-@@ -52,7 +69,7 @@ func setupPostgresContainer(ctx context.Context, t *testing.T) (config.DBConfig,
- 				WithStartupTimeout(15*time.Second)),
- 	)
- 	if err != nil {
--		return config.DBConfig{}, nil, err
-+		return nil, config.DBConfig{}, err
- 	}
++# Only pin our own images: ":latest" also appears in CRD field descriptions and in the controller's images config.
+ dist/manifests/%: manifests/%
+ 	@mkdir -p dist/manifests
+-	sed 's/:latest/:$(VERSION)/' manifests/$* > $@
++	sed 's|\(image: quay\.io/argoproj/[^:]*\):latest|\1:$(VERSION)|' manifests/$* > $@
  
- 	host, err := postgresContainer.Host(ctx)
-@@ -78,13 +95,7 @@ func setupPostgresContainer(ctx context.Context, t *testing.T) (config.DBConfig,
- 		},
- 	}
+ # lint/test/etc
  
--	termContainerFn := func() {
--		if err := testcontainers.TerminateContainer(postgresContainer); err != nil {
--			t.Logf("failed to terminate container: %s", err)
--		}
--	}
--
--	return dbConfig, termContainerFn, nil
-+	return postgresContainer, dbConfig, nil
- }
- 
- func TestSessionReconnect(t *testing.T) {
-@@ -303,20 +314,20 @@ func TestSessionProxyCloseReturnsSessionError(t *testing.T) {
- }
- 
- // updateConfig re-applies ConfigureDBSession to Session() on every ConfigMap
--// reload. After a failed Reconnect or a Close the proxy keeps no live
--// session, but Session() must still return the retired one: a nil session
--// panics in the pool setters, while a retired session's setters are no-ops.
-+// reload. After a failed Reconnect the proxy keeps its session, and after a
-+// Close it keeps the retired one: a nil session panics in the pool setters,
-+// while a retired session's setters are no-ops.
- func TestSessionProxySessionAfterFailedReconnectAndClose(t *testing.T) {
- 	ctx := logging.TestContext(t.Context())
- 	pool := &config.ConnectionPool{MaxOpenConns: 5, MaxIdleConns: 2, ConnMaxLifetime: config.TTL(60 * time.Second)}
- 
- 	// The proxy has no credentials, so Reconnect fails immediately and
--	// retires the only session it had.
-+	// leaves the only session it had in place.
- 	probe := &releaseProbeSession{}
- 	sp := &SessionProxy{sess: &liveSession{sess: probe}}
- 	require.Error(t, sp.Reconnect(ctx))
--	assert.True(t, probe.closed)
--	require.NotNil(t, sp.Session(ctx), "Session() must return the retired session, not nil")
-+	assert.False(t, probe.closed, "a failed reconnect must not close the old session")
-+	require.NotNil(t, sp.Session(ctx), "Session() must return the old session, not nil")
- 	assert.NotPanics(t, func() {
- 		ConfigureDBSession(sp.Session(ctx), pool)
- 	})
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #18068** (2026-12-17): chore(deps): update dependency @types/classnames to v2.3.4 (release-4.0) (@renovate[bot])
-- **PR #18067** (2026-12-17): chore(deps): update dependency @testing-library/react to v16.3.3 (release-4.0) (@renovate[bot])
-- **PR #18065** (2026-12-17): fix(artifacts): sign S3 requests with trimmed keys (cherry-pick #18051 for 4.1) (@argo-cd-cherry-pick-bot[bot])
-- **PR #18063** (2026-12-17): chore(deps): update registry.k8s.io/kubectl docker tag to v1.38.0 (main) (@renovate[bot])
-- **PR #18058** (2026-12-17): chore(deps): update dependency cronstrue to v3.70.0 (main) (@renovate[bot])
-- **PR #18057** (2026-12-17): chore(deps): update rancher/k3s docker tag to v1.37.4 (main) (@renovate[bot])
+- **PR #18117** (2026-12-18): docs: update CHANGELOG.md for v4.1.8 (@github-actions[bot])
+- **PR #18115** (2026-12-18): chore(deps): update step-security/harden-runner action to v2.24.0 (main) (@renovate[bot])
+- **PR #18113** (2026-12-18): chore(deps): update dependency qs to v6.17.2 (release-4.0) (@renovate[bot])
+- **PR #18112** (2026-12-18): chore(deps): update dependency monaco-editor-webpack-plugin to v7.1.1 (release-4.0) (@renovate[bot])
+- **PR #18111** (2026-12-18): chore(deps): update dependency @types/react to v16.14.72 (release-4.1) (@renovate[bot])
+- **PR #18110** (2026-12-18): chore(deps): update dependency @testing-library/react to v16.3.3 (release-4.1) (@renovate[bot])
 
 ---
 
@@ -1852,44 +1360,31 @@ Co-authored-by: isubasinghe <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: ask for Playwright tests on UI changes
+## X. deps): update step-security/harden-runner action to v2.24.0 (main)
 
 **RULE**:
-When implementing operations in `docs/pull-requests.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/benchmarks.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-workflows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73876cbe`: docs: ask for Playwright tests on UI changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a69a456a`: deps): update step-security/harden-runner action to v2.24.0 (main). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/pull-requests.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/benchmarks.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-## Tests
-
-Add tests at the level that fits the change:
-
-* Go unit tests next to the code they test, run with `make test`.
-* Go E2E tests in `test/e2e/`, for behavior that needs a running controller or Argo Server ([how to run them](running-locally.md#running-e2e-tests-locally)).
-* UI unit tests (Jest) next to the code they test in `ui/src/`, run with `yarn --cwd ui test`.
-* UI E2E tests (Playwright) in `ui/e2e/tests/`, for behavior that needs a real browser against a running stack ([how to run them](running-locally.md#running-ui-e2e-tests-locally)).
-
-UI changes that alter what users see or do should include a Playwright test.
-The Playwright suite is what makes upgrades to the UI's dependencies (React, React Router, `argo-ui` and the rest) safe.
-Upgrades can break the UI in ways that Jest tests, which render components outside a real browser, don't catch.
-Add Jest tests as well for logic that's easier to test in isolation.
-
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73876cbe` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a69a456a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

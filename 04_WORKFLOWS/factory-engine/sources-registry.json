@@ -39,8 +39,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T16:17:45.723Z",
-    "lastVerified": "2026-12-18T16:17:45.723Z",
+    "lastChecked": "2026-12-18T16:32:10.752Z",
+    "lastVerified": "2026-12-18T16:32:10.752Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -319,22 +319,21 @@
     "lastVerified": "2026-12-18T03:49:55.910Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T15:32:03.691Z",
-    "lastVerified": "2026-12-18T15:32:03.691Z",
+    "lastChecked": "2026-12-18T16:32:04.865Z",
+    "lastVerified": "2026-12-18T16:32:04.865Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
+    "contentHash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "b2677f71"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce/lapce",
@@ -995,22 +994,21 @@
     "revisionIdentifier": "7e58e334"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-18T07:34:17.096Z",
-    "lastVerified": "2026-12-18T07:34:17.096Z",
+    "lastChecked": "2026-12-18T16:31:59.798Z",
+    "lastVerified": "2026-12-18T16:31:59.798Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+    "contentHash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "8f38b3d3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -3726,8 +3724,8 @@
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-17T08:31:29.313Z",
-    "lastVerified": "2026-12-17T08:31:29.313Z",
+    "lastChecked": "2026-12-18T16:31:56.817Z",
+    "lastVerified": "2026-12-18T16:31:56.817Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-seekstorm-seekstorm",
@@ -4832,9 +4830,9 @@
   "smol-rs-smol": {
     "name": "smol",
     "officialUrl": "https://github.com/smol-rs/smol",
-    "lastChecked": "2026-12-17T00:38:53.699Z",
+    "lastChecked": "2026-12-18T16:31:44.386Z",
     "revisionIdentifier": "41579301",
-    "lastVerified": "2026-12-17T00:38:53.699Z"
+    "lastVerified": "2026-12-18T16:31:44.386Z"
   },
   "hf-openai-gpt-oss-20b": {
     "name": "openai/gpt-oss-20b",
@@ -6431,14 +6429,14 @@
     "officialUrl": "https://github.com/argoproj/argo-workflows",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T12:17:22.586Z",
-    "lastVerified": "2026-12-17T12:17:22.586Z",
+    "lastChecked": "2026-12-18T16:31:57.352Z",
+    "lastVerified": "2026-12-18T16:31:57.352Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-argoproj-argo-workflows",
-    "contentHash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 5,
+    "contentHash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -10288,9 +10286,9 @@
   "icerockdev-moko-mvvm": {
     "name": "moko-mvvm",
     "officialUrl": "https://github.com/icerockdev/moko-mvvm",
-    "lastChecked": "2026-12-15T06:24:17.686Z",
+    "lastChecked": "2026-12-18T16:31:49.721Z",
     "revisionIdentifier": "ad0f844e",
-    "lastVerified": "2026-12-15T06:24:17.686Z"
+    "lastVerified": "2026-12-18T16:31:49.721Z"
   },
   "melihandic-deep-in-gsc": {
     "name": "deep-in-gsc",
@@ -16648,6 +16646,23 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-nanbeige-nanbeige4-3-3b",
     "contentHash": "b37b58213afefda6c1a1ed3a5dc76922ec93745d3f383974946d5e9675426f7b",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-ideogram-ai-ideogram-4.6-dev-comfy": {
+    "name": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "officialUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-18T16:31:46.979Z",
+    "lastVerified": "2026-12-18T16:31:46.979Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+    "contentHash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,

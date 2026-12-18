@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T16:17:41.145Z",
-  "total_cycles_completed": 18866,
-  "total_learnings_persisted": 18866,
-  "total_rules_promoted": 16022,
+  "last_updated": "2026-12-18T16:32:06.810Z",
+  "total_cycles_completed": 18870,
+  "total_learnings_persisted": 18870,
+  "total_rules_promoted": 16025,
   "history": [
-    {
-      "timestamp": "2026-12-17T21:19:34.366Z",
-      "repository": "loft-sh/vcluster",
-      "learningId": "learn-github-loft-sh-vcluster",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:19:37.829Z",
-      "repository": "projectdiscovery/nuclei",
-      "learningId": "learn-github-projectdiscovery-nuclei",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:19:40.133Z",
-      "repository": "StarTrail-org/LEANN",
-      "learningId": "learn-github-startrail-org-leann",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-17T21:35:26.452Z",
-      "repository": "Aleph-Alpha/Bienenelfe-1.1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-17T21:35:28.178Z",
       "repository": "NeuralNomadsAI/CodeNomad",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-18T16:17:41.145Z",
       "repository": "doobidoo/mcp-memory-service",
       "learningId": "learn-github-doobidoo-mcp-memory-service",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:31:48.090Z",
+      "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
+      "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:31:58.702Z",
+      "repository": "argoproj/argo-workflows",
+      "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:32:01.736Z",
+      "repository": "rustls/rustls",
+      "learningId": "learn-github-rustls-rustls",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T16:32:06.810Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

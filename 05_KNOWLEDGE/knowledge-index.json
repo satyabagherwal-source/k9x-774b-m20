@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T16:18:25.176Z",
+  "last_updated": "2026-12-18T16:32:16.390Z",
   "total_verified_learnings": 9357,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37855,
+  "total_items": 37859,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212405,8 +212405,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "c2c9a753",
-      "content_hash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
+      "source_version": "2412e03f",
+      "content_hash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212493,7 +212493,7 @@
         {
           "number": 12237,
           "title": "update step-security/harden-runner action to v2.24.0 (main)",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 12441,
@@ -212546,7 +212546,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T12:17:23.109Z",
+      "verified_at": "2026-12-18T16:31:58.284Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212600,10 +212600,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "c2c9a753",
-      "content_hash": "dbbc2c2a83db83a48bfd4f7c792b362bfbf82859ebf84b0ce6a623a0d6e8fac2",
+      "source_version": "2412e03f",
+      "content_hash": "d5815f59f7a799e0bebac3fc5cda9e1ea5ba028e5738f0b44c317db216a491ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:17:25.001Z"
+      "persisted_at": "2026-12-18T16:31:59.941Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212649,9 +212649,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "8956457ce75bd081abd6d27aa7134a2b2e1e9729cf38609913746b9d46e9a881",
+      "content_hash": "1f07ceeb6b8ef7c58843bf9f7d77b8e5253007d1be743ff1d50a08b53174ceb8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T12:17:39.892Z"
+      "persisted_at": "2026-12-18T16:32:13.898Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -237752,8 +237752,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "b2677f71",
-      "content_hash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
+      "source_version": "54b6d2a6",
+      "content_hash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -238426,6 +238426,11 @@
           "number": 14793,
           "title": "Draft NUC 232 First and Last Descriptions",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14810,
+          "title": "Draft NUC 233 Reactive Common Divisors and Multiples",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238433,7 +238438,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-18T13:01:20.164Z",
+      "verified_at": "2026-12-18T16:32:06.335Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238487,10 +238492,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b2677f71",
-      "content_hash": "1225299a2a64c7d9bb18eddedbddbd92a5687e80dddd3af74dad381432b20b6b",
+      "source_version": "54b6d2a6",
+      "content_hash": "ce2d6ab8048f15e14e170bf79908c7d19c558fb65e959dd8823a69f02194906a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-18T13:01:21.521Z"
+      "persisted_at": "2026-12-18T16:32:07.957Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -240616,10 +240621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "cf258172",
-      "content_hash": "3df288568ba663979e97b0ef5920ec67c1710dc7f5e0ae38b8f9a6573b34f02c",
+      "source_version": "54b6d2a6",
+      "content_hash": "401fa4f3461f6299b2d90aac09e51c434607be48fb3639064c961b42127feea6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-17T11:43:46.656Z"
+      "persisted_at": "2026-12-18T16:32:07.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -278205,8 +278210,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "8f38b3d3",
-      "content_hash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
+      "source_version": "91993666",
+      "content_hash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -278359,6 +278364,11 @@
           "number": 14190,
           "title": "seal records by appending onto `out`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14809,
+          "title": "Introduce 0.23 -> 0.24 porting guide",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278366,7 +278376,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T16:05:25.083Z",
+      "verified_at": "2026-12-18T16:32:01.337Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278408,10 +278418,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "8f38b3d3",
-      "content_hash": "902e73262cec2376e506cd5e23f8b92b36a42cf8d2b257fdc9fffe4dc0efb161",
+      "source_version": "91993666",
+      "content_hash": "f6beac3d46aa0683fffa85a28ece1c093f78c88a93802f87b5dbf18604e10df6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:05:26.775Z"
+      "persisted_at": "2026-12-18T16:32:02.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -278420,10 +278430,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "8f38b3d3",
-      "content_hash": "2aa926359ded8226a00e7effa7f18263e68d82c2df32eab6417d515546873a9f",
+      "source_version": "91993666",
+      "content_hash": "b46070cbafb10cfde4f2fe45d0fa133d12a6e0151f6841f557720be32f44827d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:05:27.131Z"
+      "persisted_at": "2026-12-18T16:32:02.846Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -278483,9 +278493,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc21490eb4c8e0acc2095a99c25dd557314d579b3ce66186253333f9ca73333e",
+      "content_hash": "4075c65c62879be790a3f88d2add598ab7cff9cbc8047d26bf3493c538fd639f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T16:05:44.931Z"
+      "persisted_at": "2026-12-18T16:32:16.035Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -278495,9 +278505,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "3eb7b7caedfeb9999385f379460a06ebee7b48d15771bebc634b33c23a89ef58",
+      "content_hash": "96a6c1154c90097b33f00f6734fdc2295ab67e016b22b6bfd32a7b4771eecd32",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T16:05:45.242Z"
+      "persisted_at": "2026-12-18T16:32:16.390Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -349287,10 +349297,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "c2c9a753",
-      "content_hash": "7fab4aecdfff1fdd07bb6679235bb85bd0bf4dbdd548a7d851b6963bf7a9b18c",
+      "source_version": "2412e03f",
+      "content_hash": "c693ed89b08d0e30e6cfd37a946a187909e0b973fa70af10ea55f3ff3c715d75",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:17:24.554Z"
+      "persisted_at": "2026-12-18T16:31:59.582Z"
     },
     "candidate_directive-resource-ignore-unspecified-container-timestamps": {
       "item_id": "candidate_directive-resource-ignore-unspecified-container-timestamps",
@@ -349312,9 +349322,9 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4cfa4aa563f0b3dc48174fdab1636acdbcb1535eadfd5abe484b453eda6d1c1",
+      "content_hash": "f12eef0c67c955e1e202fcc3780c41cfa07f819966bb99bb44eec3423d14782a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-17T12:17:39.575Z"
+      "persisted_at": "2026-12-18T16:32:13.575Z"
     },
     "rule-10064": {
       "learning_id": "rule-10064",
@@ -432991,25 +433001,25 @@
       "rule_number": 12237,
       "title": "update step-security/harden-runner action to v2.24.0 (main)",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "abec6cc6",
+      "source_version": "2412e03f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-04T15:41:58.555Z"
+      "verified_at": "2026-12-18T16:31:58.284Z"
     },
     "candidate_directive-update-step-security-harden-runner-action-to-v2-24-0-main": {
       "item_id": "candidate_directive-update-step-security-harden-runner-action-to-v2-24-0-main",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-J978-update-step-security-harden-runner-action-to-v2-24-0-main.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HH93-update-step-security-harden-runner-action-to-v2-24-0-main.md",
       "title": "update step-security/harden-runner action to v2.24.0 (main)",
       "repository": "argoproj/argo-workflows",
-      "source_version": "abec6cc6",
-      "content_hash": "3baf8f3291cf700e10f13e3204ad79551bdf6ba2fba5efadc36450219c23e530",
+      "source_version": "2412e03f",
+      "content_hash": "ebd71f7635ca8683de0a5ced405d4282fd11f4fab3bb0a8adf5524e3b94906e8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T15:41:59.253Z"
+      "persisted_at": "2026-12-18T16:31:59.128Z"
     },
     "rule-12238": {
       "learning_id": "rule-12238",
@@ -433179,13 +433189,13 @@
       "item_id": "candidate_directive-deps-update-step-security-harden-runner-action-to-v2-24-0-main",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q4K2-deps-update-step-security-harden-runner-action-to-v2-24-0-main.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HS3I-deps-update-step-security-harden-runner-action-to-v2-24-0-main.md",
       "title": "deps): update step-security/harden-runner action to v2.24.0 (main)",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "f41b7130967063bbfd53dad5d47701211c44218b86cb2977a681e52b111f3827",
+      "content_hash": "ec67e28cba346f85393a1daf6f8a9dc4461b326e797f62c8fd07753a706ac7b8",
       "domain_letter": "G",
-      "persisted_at": "2026-12-04T15:47:19.826Z"
+      "persisted_at": "2026-12-18T16:32:13.183Z"
     },
     "rule-12242": {
       "learning_id": "rule-12242",
@@ -476230,7 +476240,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
       "source_version": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
-      "content_hash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
+      "content_hash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
       "dossier_path": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md",
       "promoted_rules": [],
@@ -476239,7 +476249,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-11T01:58:49.608Z",
+      "verified_at": "2026-12-18T16:31:47.666Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -476256,9 +476266,9 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev-Comfy Core Invariants",
       "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
       "source_version": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
-      "content_hash": "fbab6f9bf99b4f7c450b5be9eb186c2768a59adc6625885945b4d3990d7ed273",
+      "content_hash": "54c31ccf59f1deeffb98f4c23d6668cf3c2380b4c78e1968e892abb31d578664",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T01:58:50.400Z"
+      "persisted_at": "2026-12-18T16:31:48.504Z"
     },
     "learn-huggingface-google-magenta-realtime-3": {
       "learning_id": "learn-huggingface-google-magenta-realtime-3",
@@ -476333,9 +476343,9 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings Core Invariants",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "73aa549c985850064cb2e27950162640d7d1a5534fc787da1f5adba1d4a6b874",
+      "content_hash": "44ac82d7fc29b6b8a2f34f19776d0104bb4c506ea2a1bcd5ac541bfdd024c94b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-11T01:59:39.847Z"
+      "persisted_at": "2026-12-18T16:32:11.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-magenta-realtime-3-learnings-core-inva",
@@ -530921,6 +530931,58 @@
       "content_hash": "cab89991c38ec16504453c5d7b5eb2f15a05d108113cc5b5b4ac8e3e95cdacad",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T16:18:21.398Z"
+    },
+    "rule-14809": {
+      "learning_id": "rule-14809",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14809,
+      "title": "Introduce 0.23 -> 0.24 porting guide",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "91993666",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T16:32:01.337Z"
+    },
+    "candidate_directive-introduce-0-23-0-24-porting-guide": {
+      "item_id": "candidate_directive-introduce-0-23-0-24-porting-guide",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HU1C-introduce-0-23-0-24-porting-guide.md",
+      "title": "Introduce 0.23 -> 0.24 porting guide",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ff8309f2673e1d9a033332bccb2f703e5295ef37dd8265a7253b5ac3324dffbe",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-18T16:32:15.697Z"
+    },
+    "rule-14810": {
+      "learning_id": "rule-14810",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14810,
+      "title": "Draft NUC 233 Reactive Common Divisors and Multiples",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "54b6d2a6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T16:32:06.335Z"
+    },
+    "candidate_directive-draft-nuc-233-reactive-common-divisors-and-multiples": {
+      "item_id": "candidate_directive-draft-nuc-233-reactive-common-divisors-and-multiples",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HNH5-draft-nuc-233-reactive-common-divisors-and-multiples.md",
+      "title": "Draft NUC 233 Reactive Common Divisors and Multiples",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "54b6d2a6",
+      "content_hash": "d4fd53165149f9fc448d1a307c8e0130e2922af95574aaa0279fdecefb927b1e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T16:32:07.194Z"
     }
   },
   "ai-builder-brain": {

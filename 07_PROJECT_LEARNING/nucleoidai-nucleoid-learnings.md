@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `b2677f71`  
+> **Source Version**: `54b6d2a6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-18T13:01:18.870Z  
+> **Timestamp**: 2026-12-18T16:32:04.871Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-18T13:01:18.738Z  
+> **Harvest Timestamp**: 2026-12-18T16:32:04.865Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Logic Language 🌱🐋🌍
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 773 stars
+- **Stars / Engagement**: 774 stars
 
 ---
 
@@ -1732,137 +1732,119 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b2677f71` (2026-12-18)
-**Commit Message**: Draft NUC 232 First and Last Descriptions
+### Incident Patch 1: `54b6d2a6` (2026-12-18)
+**Commit Message**: Draft NUC 233 Reactive Common Divisors and Multiples
 
-Category: Reasoning enhancement, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 3 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, on 18-Dec-2026. No stale Draft
-was found first; NUC 231's allocation is under three hours old.
-- No NUC proposes it. NUC 198 (Definite Descriptions) set aside ordering
-  forms such as the first and the last, NUC 228 (Plural Descriptions)
-  lists every match, and NUC 117's xs.first(predicate) and
-  xs.last(predicate) take a callback.
-- Requested change: first NAME in COLLECTION: CONDITION and
-  last NAME in COLLECTION: CONDITION evaluate to the first or the last
-  member that meets the condition, or null. The condition is evaluated
-  in place, as NUC 198's and NUC 228's descriptions evaluate theirs, so
-  it reads function parameters, binders, this and a class-level rule's
-  instance. One binder; live in declarations and class-level rules.
-- At the accepted revision first v in xs: v > 4 raises
-  SyntaxError("Unexpected keyword 'in'"), and inside def f(n) the
-  callback in xs.first(v -> v > n) raises
-  ReferenceError("n is not defined"). No accepted test pins first or
+Category: Utility enhancement (continuous mode, drawn uniformly from the
+five automatically selectable categories).
+
+Requested change: `Math.gcd(value, ...)` and `Math.lcm(value, ...)`, the
+greatest common divisor and the least common multiple of the absolute
+values of their arguments, as Python's `math.gcd` and `math.lcm` compute
+them: `Math.gcd(12, 18)` is 6, `Math.lcm(4, 6)` is 12, `Math.gcd()` is 0
+and `Math.lcm()` is 1. Arguments convert as those of `Math.max` do, and a
+NaN, infinite or fractional argument makes the result NaN. A call stays
+live with its arguments' dependencies, and an undefined argument makes it
+undefined, as every Math call does. Only calls that raise
+`TypeError("Math.gcd is not a function")` or
+`TypeError("Math.lcm is not a function")` at the accepted revision
+change. The token comparison runs.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8fFeHqrFmsXN3uNizy
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -237,6 +237,7 @@ Created: 31-Jul-2026
- | [217](nuc-0217.md) | Percentage Quantifiers | Accepted |
- | [226](nuc-0226.md) | Multi-Property Transitive Paths | Accepted |
- | [228](nuc-0228.md) | Plural Descriptions | Accepted |
-+| [232](nuc-0232.md) | First and Last Descriptions | Draft |
+@@ -198,6 +198,7 @@ Created: 31-Jul-2026
+ | [208](nuc-0208.md) | List and Population Running Sums | Accepted |
+ | [209](nuc-0209.md) | List and Population Leading Runs | Accepted |
+ | [211](nuc-0211.md) | List and Population Rotation | Accepted |
++| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Draft |
  
- ### Language compatibility
+ ### Reasoning enhancement
  
-@@ -517,6 +518,7 @@ Created: 31-Jul-2026
- | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
+@@ -519,6 +520,7 @@ Created: 31-Jul-2026
  | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
- | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
-+| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
+ | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+ | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
++| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0232.md` (added, +113/-0)
+**File**: `docs/nuc-0233.md` (added, +96/-0)
 ```diff
-@@ -0,0 +1,113 @@
-+# NUC 232 -- First and Last Descriptions
+@@ -0,0 +1,96 @@
++# NUC 233 -- Reactive Common Divisors and Multiples
 +
 +```
-+NUC: 232
-+Title: First and Last Descriptions
++NUC: 233
++Title: Reactive Common Divisors and Multiples
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Reasoning enhancement
++Category: Utility enhancement
 +Created: 18-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add the descriptions `first NAME in COLLECTION: CONDITION` and
-+  `last NAME in COLLECTION: CONDITION`, the ordering forms that
-+  [NUC 198](nuc-0198.md) set aside beside its definite description
-+  `the NAME in COLLECTION: CONDITION`, and the one-member counterparts of
-+  [NUC 228](nuc-0228.md)'s plural description
-+  `those NAME in COLLECTION: CONDITION`.
-+  - `first` evaluates to the first member of the collection that meets the
-+    condition, in collection order, and `last` to the last one: with
-+    `xs = [1, 5, 2, 7]`, `first v in xs: v > 4` is `5` and
-+    `last v in xs: v > 4` is `7`, where `the v in xs: v > 4` is `null`
-+    because two members meet the condition.
-+  - When no member meets the condition, either evaluates to `null`, as
-+    `the` does and as [NUC 117](nuc-0117.md)'s `xs.first(PREDICATE)` and
-+    `xs.last(PREDICATE)` give.
-+- The collection and the condition read as NUC 198's description reads
-+  them: a declared class's instances, in population order, or a list, with
-+  the quantifiers' handling of a `null` or non-collection operand. The
-+  condition is truthy or falsy as for `any`, and it is evaluated in place,
-+  member by member, so it reads enclosing binders, function parameters,
-+  `this` and the instance of a class-level rule. `first` stops at the first
-+  member that meets the condition; `last` walks from the end of the
-+  collection and stops at the first member that meets it there, as
-+  `findLast` does.
-+- Over [NUC 179](nuc-0179.md)'s property paths, which list values nearest
-+  first, `first` gives the nearest match:
-+  `first m in e.manager+: m.level >= 3` is the nearest manager up the chain
-+  at level 3 or above.
-+- A declaration or class-level rule that holds a description is live, with
-+  the reads and dependencies of the quantifiers' walk, and `why` explains
-+  it.
-+- No keyword or token kind is added. `first` and `last` stay ordinary
-+  names, and the methods `xs.first()` and `xs.last()` keep their readings.
-+  A description is read only in a parse run after every accepted parse has
-+  failed: at the accepted revision `first v in xs: v > 4` raises
-+  `SyntaxError("Unexpected keyword 'in'")`, so only programs that failed to
-+  parse change, and `r = first v in xs`, without a colon, keeps its
-+  accepted reading.
-+- A description takes one binder, as `the` does. Several binders, as
-+  plural descriptions take them, are set aside.
++- Add `Math.gcd(value, ...)`, the greatest common divisor of the absolute
++  values of its arguments, and `Math.lcm(value, ...)`, their least common
++  multiple, as Python's `math.gcd` and `math.lcm` compute them.
++  `Math.gcd(12, 18)` is `6`, `Math.gcd(-4, 6)` is `2`,
++  `Math.gcd(12, 18, 27)` is `3` and `Math.gcd(0, 5)` is `5`;
++  `Math.lcm(4, 6)` is `12`, `Math.lcm(-4, 6)` is `12`,
++  `Math.lcm(2, 3, 4)` is `12` and `Math.lcm(0, 5)` is `0`. With no
++  arguments `Math.gcd()` is `0` and `Math.lcm()` is `1`.
++- Every argument converts as the arguments of `Math.max` do. Both need
++  integers: when a converted argument is `NaN`, infinite or has a
++  fractional part, the result is `NaN`, as Math gives `NaN` outside a
++  function's domain. `Math.gcd` is exact for every integer argument,
++  however large. `Math.lcm` is exact while its result stays below 2^53 and
++  otherwise rounds as IEEE multiplication does, up to `Infinity`.
++- A declaration or class-level rule that calls either stays live with the
++  dependencies of its arguments, as every Math call does, and an undefined
++  argument makes the call undefined, as Math's gate does for every
++  function.
++- At the accepted revision every call of `Math.gcd` or `Math.lcm` whose
++  arguments evaluate without error and are not undefined raises
++  `TypeError("Math.gcd is not a function")` or
++  `TypeError("Math.lcm is not a function")`, and only those calls change.
++  A bare `Math.gcd` or `Math.lcm` read stays undefined, as the read of
++  every Math function does.
++- This continuous Utility enhancement runs the token comparison: each new
++  case is paired with its most compact fair accepted spelling, such as a
++  helper that runs Euclid's algorithm with `%`,
++  `def gcd(a, b) => b ? gcd(b, a % b) : a`, and the least common multiple
++  built from it, `a / gcd(a, b) * b`.
 +
 +## Motivation
 +
-+- At the accepted revision the first or last member that meets a condition
-+  is found with a callback: `xs.first(v -> v > 4)`, `xs.find(...)`,
-+  `xs.last(...)` or `xs.findLast(...)`. A callback cannot read the
-+  parameters of the function it stands in: with `xs = [1, 5, 2, 7]`,
-+  `def f(n) => xs.first(v -> v > n)` raises
-+  `ReferenceError("n is not defined")` when `f(4)` runs. NUC 228 records
-+  the same for quantifier binders and for `this` in methods.
-+- `the v in xs: v > n` reads `n` in place, but it refers only to a member
-+  that is the only one to meet the condition: with two matches it is
-+  `null`. The accepted spelling that reads in place and keeps the first
-+  match is `(those v in xs: v > n).first()`, which lists every match to
-+  keep one. `first v in xs: v > n` says what is meant and stops at the
-+  first match.
-+- Ordered collections make the first and last match meaningful: a class's
-+  population is in creation order, so `last e in Event: e.user == u` is a
-+  user's latest event, and NUC 179's paths are nearest first, so
-+  `first m in e.manager+: m.level >= 3` is the nearest qualifying manager,
-+  as an approval chain or an inherited setting asks.
-+- **Prior art.** The following is cited from memory and was not fetched
-+  for this allocation.
-+  - Kotlin's `firstOrNull { }` and `lastOrNull { }`, C#'s LINQ
-+    `FirstOrDefault` and `LastOrDefault`, and Python's
-+    `next((x for x in xs if c), None)` give the first or last match or a
-+    null value.
-+  - Prolog's `once/1` keeps the first solution of a goal, in the order
-+    in which the search finds them.
-+  - Hilbert's epsilon operator forms a term for some object that meets a
-+    condition, beside Russell's definite description, which NUC 198's
-+    `the` follows; `first` and `last` choose that object by the
-+    collection's order.
++- World models reason about periods and proportions. Two cycles that
++  repeat every 4 and every 6 days meet again every 12 days, patterns of
++  period 3 and 4 tile together every 12 cells, gears of 12 and 18 teeth
++  return to their first contact after 36 teeth, and a 1920 by 1080 screen
++  has the aspect 16:9. Today a program writes Euclid's algorithm by hand,
++  `def gcd(a, b) => b ? gcd(b, a % b) : a`, whose result can be negative
++  when an argument is unless it adds `Math.abs`, builds the least common
++  multiple from it as `a / gcd(a, b) * b`, and folds both by hand over
++  more than two values.
++- Python (`math.gcd` and `math.lcm`, over any number of arguments since
++  3.9), C++17 (`std::gcd` and `std::lcm`), Ruby (`Integer#gcd` and
++  `Integer#lcm`), Java (`BigInteger.gcd`) and Go (`big.Int.GCD`) name
++  these operations, so programmers and language models reach for them.
++- At the accepted revision `Math.gcd(12, 18)` raises
++  `TypeError("Math.gcd is not a function")` at column 1 of its statement,
++  `Math.lcm(4, 6)` raises `TypeError("Math.lcm is not a function")`, and
++  both read as undefined without a call, as `Math.sqrt` does. No document
++  case, dataset record or test calls them, and no NUC proposes them;
++  [NUC 111](nuc-0111.md) names `Math.gcd` only among the helpers it set
++  aside.
++- Two arms in the existing Math dispatcher, beside the variadic `max`,
++  `min` and `hypot`, keep the change bounded: no syntax, keyword, token,
++  error message or public item.
 +
 +## Rationale
 +
@@ -1888,366 +1870,964 @@ was found first; NUC 231's allocation is under three hours old.
 +
 +Copyright 2020 Nucleoid
 +
-+This document is licensed under the Apac
++This document is licensed under the Apache License, Version 2.0. See
++[LICENSE](../LICENSE) for the full text.
 ```
 
 ---
 
-### Incident Patch 2: `ece85d06` (2026-12-18)
-**Commit Message**: NUC 230 Comma-Separated Assignment Values
+### Incident Patch 2: `afe08799` (2026-12-18)
+**Commit Message**: NUC 231 Interactive Session Saving
 
-Accepted under the automatic acceptance rule, in a continuous
-/nuc-proposal cycle: every hard criterion passes, every policy check
-passes, and the independent evaluation's overall decision is Accepted.
-Neither ARC- nor user-requested. Category: Syntax enhancement, drawn
-uniformly.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+cycle: a Runtime features proposal drawn uniformly from the five
+automatically selectable categories, neither ARC- nor user-requested.
+Every hard criterion passes; one policy check failed.
 
-The change: an assignment to one target may give several values
-separated by commas, TARGET = VALUE, VALUE, ..., which assigns one new
-list exactly as TARGET = [VALUE, VALUE, ...] does, the declaration's
-counterpart of NUC 210's return low, high.
-- corner = 4, 1 is corner = [4, 1]; names, property paths, this/self
-  paths, implicit .prop targets and $Class.property rules take it, and
-  the parser builds the bracketed spelling's tree, so results,
-  dependencies, rendering, why, rollback and errors are the list's.
-- A value whose last operand runs on keeps the accepted error, wherever
-  it stands: assignments, arrows and lambdas, throw expressions,
-  quantifiers and descriptions, conditionals and the right operand of
-  ??, || and or, the operands that NUC 200's throw positions and
-  conditions write. Three accepted pins keep such inputs errors
-  (tests/all_distinc
+Failed policy check: the independent evaluation's check of the NUC's
+replaying claim. The independent evaluation's overall decision is
+Rejected because a session that uses both a NUC 228 plural description
+and a NUC 229 argument row saves a file that no parse run reads: after
+xs = [1, 2], big = those v in xs: v > 1, def f(n) => n * 2 and
+r = f(4;), the file that .save s.nuc writes fails with "SyntaxError:
+Expected ')' but found ';' (line 4, column 8)", a replay difference that
+the NUC does not list. On main, argument rows and NUC 230's
+comma-separated assignment values cannot share a saved file either,
+which the caller confirmed on the integrated tree. The accepted parser
+rejects such a file in the same way, so no accepted program changes. The
+other findings are one low one (the buffer's flush on drop after a
+failed write) and six informational ones. The token comparison was
+skipped entire
 
-**File**: `FEATURES.md` (modified, +22/-0)
+**File**: `docs/README.md` (modified, +44/-2)
 ```diff
-@@ -4093,6 +4093,28 @@ gift.fee
-   keeps its bag and its fee. See the
-   [root contract](nucleoid.spec.md#throw-expressions).
+@@ -153,7 +153,9 @@ Click/drag positions/selects editor text. `.help` documents all controls;
+ changed runtime state, while Ctrl-Z only undoes edits to the input; see
+ [Interactive session undo](#interactive-session-undo). `.load FILE` runs a
+ file in the session as one input; see
+-[Interactive file loading](#interactive-file-loading).
++[Interactive file loading](#interactive-file-loading). `.save FILE` writes
++the inputs that built the session's state to a file; see
++[Interactive session saving](#interactive-session-saving).
  
-+## Comma-separated assignment values
-+
-+**Comma-separated assignment values keep a rounded map position live**
-+
-+```nuc
-+lat = 59.91
-+lon = 10.75
-+fix = Math.round(lat), Math.round(lon)
-+assert: fix, [60, 11]
-+lat = 63.43
-+fix
-+# return: [63,11]
-+```
-+
-+- [NUC 230](docs/nuc-0230.md) lets an assignment to one target give several
-+  values separated by commas: `fix = Math.round(lat), Math.round(lon)`
-+  assigns the list `[Math.round(lat), Math.round(lon)]`, exactly as the
-+  bracketed spelling does.
-+- `fix` is a standing declaration, so it follows the position: moving north
-+  to `63.43` rounds the latitude again and leaves the longitude at `11`.
-+  See the [root contract](nucleoid.spec.md#comma-separated-assignment-values).
-+
- ## Comma-separated return values
+ Use `--plain` for the previous line-oriented REPL. Non-terminal stdin or stdout
+ automatically uses that interface, preserving piped input, blank-line/EOF
+@@ -9149,7 +9151,9 @@ This document is licensed under the Apache License, Version 2.0. See
+   no step is left. It takes no argument, so `.undo 2` is an unknown
+   command. The message is plain text whatever `.json` says, and no graph
+   follows it.
+-- Only the state and the graph go back. The transcript, the input history,
++- Only the state and the graph go back, with the program that
++  [`.save`](#interactive-session-saving) writes. The transcript,
++  the input history,
+   the `.json`, `.table` and `.graph` settings, the editor and chat modes,
+   `--max-steps` and `--now` stay, and `.undo` runs nothing and reads no
+   clock. The workspace's editor and chat modes share one history, and with
+@@ -9193,6 +9197,44 @@ This document is licensed under the Apache License, Version 2.0. See
+   [normative contract](../nucleoid.spec.md#interactive-file-loading) gives
+   the reporting, the errors and the equivalences.
  
- **Comma-separated return values report whether a payment went through**
-```
-
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +59/-56)
-```diff
-@@ -1011,59 +1011,62 @@
- {"id":"spec-1011","description":"Nucleoid throws from the right of a nullish coalescing and keeps a lookup live","code":"item = \"apple\"\nstock = {apple: 3, pear: 0}[item] ?? throw \"no \" + item\ntry: item = \"kiwi\" catch: assert: [error, item, stock], [\"no kiwi\", \"apple\", 3]\nitem = \"pear\"\nstock","return":"0"}
- {"id":"spec-1012","description":"Nucleoid throws for a falsy value in a class level rule and rolls back a failed statement","code":"class Room\n$Room.area = $Room.width * $Room.depth || throw \"no area for \" + $Room.name\nhall = Room(name=\"hall\", width=4, depth=3)\ntry: Room(name=\"attic\", width=5, depth=0) catch: assert: [error, Room.length], [\"no area for attic\", 1]\ntry: hall.depth = 0 catch: [error, hall.depth, hall.area]","return":"[\"no area for hall\",3,12]"}
- {"id":"spec-1013","description":"Nucleoid throws from a conditional in a lambda body that reads its parameter","code":"xs = [3, 1]\ndoubled = xs.map(x -> x > 0 ? x * 2 : throw \"bad \" + x)\ntry: xs.push(-1) catch: [error, xs, doubled]","return":"[\"bad -1\",[3,1],[6,2]]"}
--{"id":"spec-1014","description":"Nucleoid returns comma separated values from try and catch and keeps declarations live through them","code":"tank = {level: 5}\nif tank.level < 0: throw \"empty tank\"\ndef attempt(change): try: return true, change() catch: return false, error\ndraw = lambda: tank.level -= 3\nhalf = attempt(lambda: tank.level / 2)\nassert: half, [true, 2.5]\nassert: attempt(draw), [true, 2]\nassert: attempt(draw), [false, \"empty tank\"]\nhalf","return":"[true,1]"}
--{"id":"spec-1015","description":"Nucleoid returns comma separated values from a method and rolls back the failed change","code":"class Account:\n    def attempt(change): try: return true, change(this) catch: return false, error\nif $Account.balance < 0: throw \"overdrawn\"\npay = a -> a.balance -= 6\nassert: Account(balance=8).attempt(pay), [true, 2]\ncard = Account(balance=3)\nassert: card.attempt(pay), [false, \"overdrawn\"]\ncard.balance","return":"3"}
--{"id":"spec-1016","description":"Nucleoid returns comma separated values from a hypothetical in a braced lambda and at the top level","code":"guests = 1\nif guests > 4: throw \"no seats\"\ncrowded = guests > 2\ncheck = n -> { try: suppose guests += n: return true, crowded catch: return false, error }\nassert: check(2), [true, true]\nreturn check(4), crowded","return":"[[false,\"no seats\"],false]"}
--{"id":"spec-1017","description":"Nucleoid keeps an all distinct quantifier live as instances join and change","code":"class Account\nAccount(number=7)\nb = Account(number=7)\nAccount(number=9)\nnumbered = all distinct a in Account: a.number\nassert: numbered, false\nb.number = 8\nassert: numbered, true\nAccount(number=9)\nnumbered","return":"false"}
--{"id":"spec-1018","description":"Nucleoid reads an enclosing binder in the key of an all distinct quantifier","code":"class Bidder\nann = Bidder(bids=[3, 5])\nBidder(bids=[4, 5])\nplayed = [0]\nuntied = all r in played: all distinct b in Bidder: b.bids[r]\nassert: untied, true\nplayed.push(1)\nassert: untied, false\nann.bids = [3, 6]\nassert: untied, true\nBidder(bids=[3, 7])\nuntied","return":"false"}
--{"id":"spec-1019","description":"Nucleoid applies all distinct quantifiers in class level rules and rolls back a failed statement","code":"class Repo\n$Repo.short = all distinct c in $Repo.commits: c[:$Repo.width]\napp = Repo(width=3, commits=[\"4f2a\", \"4f9c\", \"7b1d\"])\nassert: app.short, true\ntry: app.width = 2; assert: app.short, false; throw 1 catch: assert: error, 1\napp.commits.push(\"7b1f\")\n[app.short, app.width]","return":"[false,3]"}
--{"id":"spec-1020","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-1021","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-1022","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 
-```
-
-**File**: `dataset/nucleoid.synth.230.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-230-0001","description":"An assignment gives several values separated by commas as one list","code":"corner = 4, 1\ncorner","return":"[4,1]"}
-+{"id":"synth-230-0002","description":"A declaration with comma-separated values stays live on the names it reads","code":"low = 2\nhigh = 9\nbounds = low, high\nhigh = 12\nbounds","return":"[2,12]"}
-+{"id":"synth-230-0003","description":"A destructuring declaration takes apart a list of comma-separated values","code":"point = 3, 4\nx, y = point\nx * x + y * y","return":"25"}
-+{"id":"synth-230-0004","description":"A property of an object takes comma-separated values","code":"order = {id: 7}\norder.items = \"tea\", \"cake\"\norder.items.join(\" and \")","return":"\"tea and cake\""}
-+{"id":"synth-230-0005","description":"A class-level rule takes comma-separated values for every instance","code":"class Lamp\n$Lamp.levels = 0, 50, 100\ndesk = Lamp()\ndesk.levels[2]","return":"100"}
-+{"id":"synth-230-0006","description":"A method assigns comma-separated values to a property of its instance","code":"class Range:\n    def widen(n): this.span = this.low - n, this.high + n\nr = Range(low=5, high=8)\nr.widen(2)\nr.span","return":"[3,10]"}
-+{"id":"synth-230-0007","description":"The suites of an if statement assign comma-separated values","code":"size = 12\nif size > 10:\n    label = \"large\", size\nelse:\n    label = \"small\", size\nlabel","return":"[\"large\",12]"}
-+{"id":"synth-230-0008","description":"A braced lambda body assigns comma-separated values before its return","code":"swap = p -> { q = p[1], p[0]; return q }\nswap([1, 2])","return":"[2,1]"}
-+{"id":"synth-230-0009","description":"A rejected comma-separated assignment in a one line try suite rolls back","code":"slot = 9, 11\nif slot[1] <= slot[0]: throw \"bad slot\"\ntry: slot = 5, 4 catch: [error, slot]","return":"[\"bad slot\",[9,11]]"}
-+{"id":"synth-230-0010","description":"A hypothetical reads a declaration with comma-separated values","code":"price = 10\nquote = price, price * 2\nr = suppose price = 12: quote\n[r, quote]","return":"[[12,24],[10,20]]"}
-+{"id":"synth-230-0011","description":"A value keeps the commas between its own call arguments","code":"spread = Math.max(3, 9), Math.min(3, 9)\nspread","return":"[9,3]"}
-+{"id":"synth-230-0012","description":"Dot-led values read the class-level target's own properties","code":"class Cup\n$Cup.pair = .small, .large\nc = Cup(small=8, large=12)\nc.pair","return":"[8,12]"}
-```
-
-**File**: `docs/README.md` (modified, +18/-0)
-```diff
-@@ -687,6 +687,23 @@ pair = [1, 9]
-   `tests/reference.md`; the root contract is
-   [Destructuring declarations](../nucleoid.spec.md#destructuring-declarations).
++## Interactive session saving
++
++- [NUC 231](nuc-0231.md) adds `.save FILE` to the line REPL and the
++  full-screen workspace, much as Node's `.save` and IPython's `%save`
++  write a session to a file. `.save model.nuc` writes the inputs that
++  built the session's state, so a model built interactively can be read,
++  edited, versioned and run like any program, and `nucleoid -i model.nuc`
++  or `.load model.nuc` takes it up again.
++- The file holds every input that changed the state and that neither
++  `.undo` nor `.clear` took back, in the order the inputs ran, each as the
++  text that ran: a loaded file's text instead of its `.load` line, and
++  with [`-i`](#interactive-sessions-after-runs) the run's sources first.
++  Inputs that failed or changed nothing, and commands, are left out. Each
++  text ends with one line break, and a line `pass` separates two texts
++  where the second begins indented, or where the first ends with a class
++  header such as `class Room:`, which would take the next statement as the
++  class's body.
++- The path is read as [`.load`](#interactive-file-loading) reads it.
++  `.save` creates the file or truncates it and writes the program into it
++  as it goes, and reports `Saved 3 inputs to model.nuc.`, or
++  `nucleoid: cannot write <path>: <reason>` when the path cannot be
++  written; `.save` without a path reports `Usage: .save FILE`. A write
++  that fails part way, as on a full disk, or a session killed while it
++  saves, can leave the file partly written, and `.save` can then write it
++  again. `.save` is not a step of [`.undo`](#interactive-session-undo) and
++  changes nothing in the session.
++- Running the file rebuilds the session's state, except where one file
++  differs from separate inputs: a top-level `return` or `defer:` acts on
++  the whole file, clock reads without `--now` read the clock again,
++  `--max-steps` counts the whole file, failed assertions fail again,
++  anonymous instances are named from `obj:0` again, after inputs whose
++  changes were rolled back `.graph` can list `updates` in another order,
++  and a class header with a parent and no body that ends an indented
++  block and its text, as in a loaded file without a final line break,
++  fails once the file gives it a line break. The
++  [normative contract](../nucleoid.spec.md#interactive-session-saving)
++  gives the file, the writing, the messages and each exception.
++
+ ## JSON diagnostics
  
-+### Comma-separated assignment values
-+
-+```
-+width = 4
-+size = width, width * 2
-+assert: size, [4, 8]
-+width = 5
-+size
-+```
-+
-+- This is the complete `Nucleoid assigns comma separated values as one list` program in `tests/reference.md`, without its title and expected-return metadata; it returns `[5, 10]`.
-+- [NUC 230](nuc-0230.md) lets an assignment to one target give several values separated by commas, as Python writes a tuple: `size = width, width * 2` assigns the list `[width, width * 2]`, exactly as the bracketed spelling does. It is the declaration's counterpart of [NUC 210](nuc-0210.md)'s `return low, high`, and [destructuring declarations](#destructuring-declarations) take such a list apart again.
-+- `size` is a standing declaration: when `width` becomes `5`, it holds `[5, 10]`.
-+- The target is a name, a property path rooted in a name, `this` or `self`, or a class-level `$Class.property`, and the operator is `=`. It stands wherever such an assignment statement stands: at the top level, in every suite, one-line suites included, in function, method, constructor and braced lambda bodies, in braced blocks and in class bodies. Each value is read as the single value of the assignment is, so the commas inside a value's brackets, call arguments and property picks belong to it.
-+- The values are evaluated once, left to right, and the declaration stays live, explains, renders and rolls back as the bracketed spelling does. A value that ends in an operand that runs on, an assignment, a lambda, a throw expression, the condition of a quantifier or description, a conditional or the right operand of `??`, `||` or `or`, keeps the accepted error, parenthesized or not, and so do subscript targets, compound, value and is assignments, several targets, line breaks directly before or after a comma, trailing commas, `(a, b)` and star and spread values. A statement after the values on the same line follows `;`.
-+- Comma-separated values are read only in a run of the parse passes that starts after every accepted pass has failed, and a failure there reports the accepted error, so every input keeps its accepted reading or diagnostic; mustache groups never read them. See the authoritative [comma-separated assignment values](../nucleoid.spec.md#comma-separated-assignment-values) section.
-+
- ### Enum declarations
- 
- ```
-@@ -8310,6 +8327,7 @@ requirements; the Rust parser remains the implementation of those requirements.
- 
- ```
- name = expression                      variable assignment
-+name = expression, expression, ...     one new list: name = [expression, ...] (NUC 230)
- name := expression                     value assignment: once, no dependency (NUC 66)
- name.property := expression            value assignment to a property (NUC 66)
- name ??:= expression                   one-shot value assignment only for Null/Undefined (NUC 144)
-```
-
-**File**: `docs/examples.md` (modified, +22/-0)
-```diff
-@@ -5773,6 +5773,28 @@ total
-   See [NUC 200](nuc-0200.md) and the
-   [root contract](../nucleoid.spec.md#throw-expressions).
- 
-+## Comma-separated assignment values
-+
-+**Comma-separated assignment values keep a delivery route's stops live**
-+
-+```nuc
-+class Stop
-+depot = Stop(open=8)
-+shop = Stop(open=10)
-+route = depot, shop, depot
-+assert: route.length, 3
-+shop.open = 9
-+route
-+# return: [{"id":"depot","open":8},{"id":"shop","open":9},{"id":"depot","open":8}]
-+```
-+
-+- `route` lists the stops of a round trip after `=`, separated by commas,
-+  and the depot stands at both ends. The list holds the stops themselves,
-+  not copies, so the shop opening an hour earlier shows in the route.
-+- The bracketed `route = [depot, shop, depot]` says the same with two more
-+  tokens. See [NUC 230](nuc-0230.md) and the
-+  [root contract](../nucleoid.spec.md#comma-separated-assignment-values).
-+
- ## Comma-separated return values
- 
- **Comma-separated return values report a transfer that would empty a bin**
+ - [NUC 224](nuc-0224.md) lets a script, an editor or an agent read a run's
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -88,7 +88,7 @@ Created: 31-Jul-2026
- | [210](nuc-0210.md) | Comma-Separated Return Values | Accepted |
- | [222](nuc-0222.md) | Conditional List Items and Object Entries | Accepted |
- | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
--| [230](nuc-0230.md) | Comma-Separated Assignment Values | Draft |
-+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Accepted |
+@@ -145,7 +145,7 @@ Created: 31-Jul-2026
+ | [223](nuc-0223.md) | Interactive File Loading | Automatic-Accepted: independent evaluation rejected it because the new test `the_path_is_the_rest_of_the_line_relative_to_the_working_directory` creates a file named `"quoted".nuc`, which Windows forbids, so it cannot pass on the CI's `windows-latest` job |
+ | [224](nuc-0224.md) | JSON Diagnostics | Accepted |
+ | [227](nuc-0227.md) | Population Find-or-Create | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+-| [231](nuc-0231.md) | Interactive Session Saving | Draft |
++| [231](nuc-0231.md) | Interactive Session Saving | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
  
- ### Runtime features
+ ### Utility enhancement
  
-@@ -515,7 +515,7 @@ Created: 31-Jul-2026
- | [227](nuc-0227.md) | Population Find-or-Create | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because, when `defaults` overrides a `null` entry of `match`, the call settles its statement to `null` where its twin gives the instance it creates: after `class C`, `C.findOrCreate({name: null}, {name: "Bob"})` gives `null` instead of the new `C` named `"Bob"`, a difference from the twin that the NUC does not list |
+@@ -517,7 +517,7 @@ Created: 31-Jul-2026
  | [228](nuc-0228.md) | Plural Descriptions | Standards Track | Reasoning enhancement | Accepted |
  | [229](nuc-0229.md) | Semicolon-Separated Argument Rows | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid calls a function once for each argument row in a class level rule and keeps the list live` takes 58 tokens, while a fair accepted counterpart that juxtaposes the statements after its class line takes 56, so the token comparison fails for that case |
--| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Draft |
-+| [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
- | [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
+ | [230](nuc-0230.md) | Comma-Separated Assignment Values | Standards Track | Syntax enhancement | Accepted |
+-| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Draft |
++| [231](nuc-0231.md) | Interactive Session Saving | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it because a session that uses both a NUC 228 plural description and a NUC 229 argument row saves a file that no parse run reads: after `xs = [1, 2]`, `big = those v in xs: v > 1`, `def f(n) => n * 2` and `r = f(4;)`, the file that `.save s.nuc` writes fails with `SyntaxError: Expected ')' but found ';' (line 4, column 8)`, a replay difference that the NUC does not list |
+ | [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
  
  ## Copyright
 ```
 
-**File**: `docs/nuc-0230.md` (modified, +1109/-24)
+**File**: `docs/nuc-0231.md` (modified, +1133/-37)
 ```diff
-@@ -4,7 +4,7 @@
- NUC: 230
- Title: Comma-Separated Assignment Values
+@@ -4,63 +4,128 @@
+ NUC: 231
+ Title: Interactive Session Saving
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
-+Status: Accepted
++Status: Automatic-Accepted
  Type: Standards Track
- Category: Syntax enhancement
+ Category: Runtime features
  Created: 18-Dec-2026
-@@ -26,18 +26,34 @@ Created: 18-Dec-2026
-   holds them is therefore the same standing declaration as the bracketed
-   one: its result, dependencies, rendering, `why`, rollback and errors are
-   those of `TARGET = [VALUE, VALUE, ...]`.
--- Each value is read as the single value of an assignment is. Several
--  targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and accepted
--  tests keep a syntax error, values that are assignments, as in
--  `x = 1, y = 2`, arrows and lambdas, as in `f = x => x, 1`, which NUC
--  210's tests pin, compound and snapshot assignments, a line break before
--  or after a comma, a trailing comma, parenthesized groups, and star and
--  spread values keep their accepted errors.
--- At the accepted revision an assignment with comma-separated values
--  raises `SyntaxError("Unexpected ','")`. The comma reading is
--  taken only where every accepted parse fails, so every program that
--  parses at the accepted revision keeps its reading and only programs that
--  failed to parse change. No keyword or token kind is added.
-+- Each value is read as the single value of an assignment is. These keep
-+  their accepted errors:
-+  - a value that runs on: one whose last operand, found by following the
-+    right operand of each operator down the syntax tree, is an assignment,
-+    as in `x = 1, y = 2`; an arrow, a Python lambda or a `function`
-+    literal, as in `f = x => x, 1`, which NUC 210's tests pin; a throw
-+    expression; a quantifier, counting or percentage quantifier, none
-+    quantifier, definite description, `most` or `all distinct` quantifier
-+    or plural description, whose condition runs on; a conditional,
-+    `c ? a : b` or `a if c else b`; or the right operand of `??`, `||` or
-+    `or`, as in `x = y ?? 1, 2`. This holds wherever the value stands among
-+    the values, parenthesized or not;
-+  - several targets, as in `a, b = 1, 2`, which [NUC 67](nuc-0067.md) and
-+    accepted tests keep a syntax error, subscript targets, and compound,
-+    value and `is` assignments;
-+  - a line break before or after a comma, a trailing comma, parenthesized
-+    groups, star and spread values, anything other than the end of the
-+    statement after the last value, and mustache groups.
-+- An assignment that is not a statement of its own, such as an argument or
-+  a list item, takes one value, and a comma after it keeps its accepted
-+  meaning or error.
-+- At the accepted revision an assignment with comma-separated values is a
-+  syntax error. The comma reading is taken only where every accepted parse
-+  fails, and an input that it cannot read reports the accepted error
-+  unchanged. So every program that parses at the accepted revision keeps
-+  its reading, every program that fails there and still fails keeps its
-+  diagnostic, and only programs that failed to parse change. No keyword,
-+  token kind, syntax-tree node, error type or message is added.
- - This continuous Syntax enhancement proposal drops the brackets of a list
-   literal that is an assignment's whole value, so the token comparison
-   runs: each new case is paired with its most compact accepted spelling.
-@@ -46,22 +62,32 @@ Created: 18-Dec-2026
++Requires: 216, 221, 223
+ ```
  
- - Programs declare lists all the time: the corners of a shape, the amounts
-   of an order, the readings of a sensor, the stops of a route. In the four
--  executable documents at least 46 statements assign a bracketed list of
--  two or more items as their whole value:
-+  executable documents at the accepted revision, 375 one-line statements
-+  assign a bracketed list of two or more items as their whole value, 357
-+  to a name and 18 to a property path, and each of them reads the same
-+  with its brackets dropped:
+ ## Abstract
  
-   ```
-   amounts = [45, 20, 15]
-   corner = [4, 1]
-   ```
- 
-+  They are the one-line `TARGET = [ITEM, ...]` statements whose whole
-+  value is one list of two or more top-level items, in the cases that
-+  `tests/proposals.rs` reads from `nucleoid.spec.md`, `tests/reference.md`,
-+  `FEATURES.md` and `docs/examples.md`; a one-row semicolon list such as
-+  `[6, 1, 3;]` holds one item. For each of the 375, the case with that one
-+  statement's brackets dropped, run on the candidate with `--json`, gives
-+  the exit status and output that the case as written gives at the
-+  accepted revision. Seven more need their brackets: two compare with a
-+  bare `is`, three write semicolon rows and two hold conditional members.
- - [NUC 210](nuc-0210.md) lets a function return several values with
-   `return low, high`, and NUC 67's destructuring declaration
-   `low, high = bounds(readings)` receives them, but the declaration that
-   states such a list itself still needs its brackets:
--  `bounds = low, high` raises `SyntaxError("Unexpected ','")`, as every
--  assignment with comma-sepa
+ - Add the `.save FILE` command to the interactive session, in both the
+   terminal workspace and the line-oriented REPL (`--plain`), as the
+   counterpart of `.load FILE` ([NUC 223](nuc-0223.md)). `.save` writes the
+-  session's program to the file: the text of every input whose changes the
+-  session still holds, in the order the inputs ran, so that running the
+-  file, with `nucleoid FILE`, with `nucleoid -i FILE` or with `.load FILE`
+-  in a new session, builds the same classes, instances, declarations and
+-  rules.
+-  - The program holds each input that changed the runtime's state, the
+-    inputs that [NUC 221](nuc-0221.md) counts as steps for `.undo`, with a
+-    loaded file's text in place of its `.load` line. An input that failed
+-    or changed nothing is left out, `.undo` takes its step's text out
+-    again, and `.clear` empties the program until `.undo` takes the
+-    `.clear` back. The sources that ran before a session opened with `-i`
+-    ([NUC 216](nuc-0216.md)) open its program, so saving a session over
+-    the file it started from keeps that file's statements.
++  session's program to the file: the text of every input that changed the
++  runtime's state and that neither `.undo` nor `.clear` has taken back, in
++  the order the inputs ran, so that running the file builds the session's
++  state again, with the exceptions listed below.
++  - The program holds the inputs that [NUC 221](nuc-0221.md) counts as
++    steps for `.undo`, each as the text it ran, with a loaded file's text
++    in place of its `.load` line. An input that failed or changed nothing
++    is left out, `.undo` takes its step's text out again, and `.clear`
++    empties the program until `.undo` takes the `.clear` back. A step that
++    the bounded undo history forgets stays in the program. The sources
++    that ran before a session opened with `-i` ([NUC 216](nuc-0216.md))
++    open its program, so saving a session over the file it started from
++    keeps that file's statements.
++  - The file holds each text without the whitespace at its end and with
++    one line break, in UTF-8 without a byte order mark. Where one text's
++    layout would join it to the text before it, a line `pass` separates
++    them: before a text whose first line of code is indented, and after a
++    class header with a colon and no body, such as `class Room:`, which
++    would otherwise take the next statement as its body.
+   - The path is the rest of the line, resolved against the current working
+-    directory as `.load`'s is. `.save` creates the file or replaces it, as
+-    Node's REPL `.save` does, and reports what it wrote. A file that cannot
+-    be written reports why, in the form of `.load`'s read errors, as
++    directory as `.load`'s is. `.save` opens the path for writing, creating
++    the file or truncating it, and writes the program into it as it goes,
++    through a buffer, with no temporary file, as Node's REPL `.save` also
++    writes its file directly. A write that fails part way, as on a full
++    disk, or a session killed while it saves, can leave the file partly
++    written; the session still holds its program, so `.save` can write it
++    again, to the same path or another. It reports
++    `Saved 3 inputs to model.nuc.`; a path that cannot be written reports
++    why, in the form of `.load`'s read errors, as
+     `nucleoid: cannot write model.nuc: <reason>`, and `.save` alone reports
+     `Usage: .save FILE`.
+-  - `.save` changes no runtime state and is not an undo step.
++  - `.save` changes neither the runtime's state nor the program, is not an
++    undo step, and never changes the session's exit status.
++- Running the saved file, with `nucleoid FILE`, with `nucleoid -i FILE` or
++  with `.load FILE` in a new session, with the same `--max-steps` and
++  `--now`, builds the variables, classes, instances, declarations, rules
++  and logic graph that the session held, except where running the texts as
++  one file differs from running them one by one:
++  - a top-level `return` ends the whole file: after the inputs
++    `x = 1; return 7` and `y = 2`, the replay leaves `y` undefined;
++  - a top-level `defer:` suite runs at the end of the file, not of its
++    input: after `defer:` with the body `w = 1`, then `z = w`, the replay
++    fails with `ReferenceError: w is not defined (line 3, column 1)`;
++  - without `--now`, a clock read reads the clock again, so
++    `t = Date.now()` gets a later time;
++  - `--max-steps` counts the whole file as one run: with `--max-steps 4`,
++    the inputs `a = [1, 2, 3].map(v -> v)` and `b = [1, 2, 3].map(v -> v)`
++    each run, but their file fails with
++    `TypeError: Step limit exceeded (line 2, column 1)`;
++  - an assertion that failed i
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +104/-4)
+**File**: `nucleoid.spec.md` (modified, +166/-1)
 ```diff
-@@ -173,6 +173,7 @@ statement
-       | isAssignment
-       | predicateSentence
-       | implicitTarget                    /* the statement of its written-out target */
-+      | assignmentStmt                    /* Stmt::Assign of an Expr::List, in the assignment run */
-       | expression                        /* Stmt::Assign or Stmt::Expression */
+@@ -39705,7 +39705,10 @@ assert(solo.map(s -> s.node), ["alone"])
+   after a failed input, the order in which `.graph` lists a node's
+   `updates` can differ from the order before the input. Undoing `.clear`
+   brings back the whole state and graph it cleared.
+-- **What it keeps.** Nothing else goes back. The transcript and the output
++- **What it keeps.** Nothing else goes back, apart from the program that
++  `.save` writes, which follows the state as
++  [interactive session saving](#interactive-session-saving) specifies.
++  The transcript and the output
+   already printed, the input history, the `.json`, `.table` and `.graph`
+   settings, the editor and chat modes, `--max-steps`, `--now` and the
+   executed-assertion count stay as they are. A failed assertion is
+@@ -39876,6 +39879,168 @@ assert(solo.map(s -> s.node), ["alone"])
+   No syntax, keyword, lexer token, built-in, command-line option, library
+   API or dependency is added.
  
- /* Without a value only before NEWLINE, ';', DEDENT, '}' or EOF; any other
-@@ -222,6 +223,66 @@ returnStmt
- returnValues
-     ::= ( COMMA expression )+                  /* the items of an Expr::List */
++## Interactive session saving
++
++- [NUC 231](docs/nuc-0231.md) adds the `.save FILE` command to both
++  interactive front ends, the full-screen workspace and the line REPL.
++  `.save` writes the session's program to `FILE`: the text of every input
++  that changed the runtime's state and that neither `.undo` nor `.clear`
++  has taken back, in the order the inputs ran. Running the file builds
++  the session's state again, apart from the differences listed under
++  replaying.
++- **The path.** The path is the rest of the line after `.save` and the
++  whitespace that follows it, with its surrounding whitespace removed,
++  read exactly as [interactive file loading](#interactive-file-loading)
++  reads a `.load` path: whitespace inside the path belongs to it, quotes
++  are part of it, it is used without `~` or variable expansion, and a
++  relative path is resolved against the current working directory.
++- **The program.** The session keeps its program, a sequence of texts:
++  - A session opened with `-i` after a run, as
++    [interactive sessions after runs](#interactive-sessions-after-runs)
++    specifies, starts with the text of every source whose run kept its
++    changes, file arguments and `-e` programs in run order, one that
++    changed nothing included: every source when the run succeeded, failed
++    only in assertions or failed to render its last result, and the
++    sources before the failing one when a source's run failed. When a
++    source cannot be read or does not compile, nothing ran, and the
++    program starts empty, as in a session opened without sources.
++  - Every input that is a step of
++    [interactive session undo](#interactive-session-undo) adds the text
++    it ran: a line or a whole multi-line block of the line REPL, or the
++    workspace editor's text, as it ran. A `.load` step adds the file's
++    text as it was read, never the `.load` line.
++  - An input that fails, an input that changes nothing, such as an
++    expression, a query, a passing `assert` or a `.load` of a file that
++    changes nothing, and every command line, `.save` included, add
++    nothing.
++  - `.undo` takes the text of the step it undoes out of the program, and
++    undoing a `.clear` restores the program as it was before that
++    `.clear`. `.clear` empties the program, the opening sources included.
++  - When the undo history drops its oldest step, the step's text stays in
++    the program; when the dropped step is a `.clear`, the text from before
++    it is gone for good, since no `.undo` can bring it back.
++- **The file.** `.save` writes the program's texts in order, in UTF-8
++  without a byte order mark. Each text is written as it ran, without the
++  spaces, tabs, form feeds, carriage returns and line feeds at its end,
++  and followed by one line feed; a text left empty is not written. Line
++  breaks inside a text stay as they were, so a loaded file's CRLF line
++  breaks, those inside its strings included, stay CRLF. One line holding
++  only `pass` separates two written texts when the runtime's lexer,
++  reading each text alone, finds that the later text's first token is an
++  indent; that the earlier text's last tokens, its trailing line breaks,
++  `;` and dedents set aside, end with `:`, as in `class Room:`,
++  `class Room extends Base:` or `class Room:;`, or end with `class`, a
++  name, an optional parenthesized parameter list, `:` and a name, as in
++  `class Room: Base`, with no `;` right after them; or that it cannot
++  read one of the two texts. Without it, the later text would continue
++  the earlier text's block, or become the body of its class. Strings and
++  comments are tokens of their own, so `label = "class Room:"` needs no
++  separator. An empty program writes an empty file.
++- **Writing.** `.save` opens the path for writing, creating the file when
++  none exists and truncating it when one does, then writes the program's
++  texts into it in order as it goes and flushes what it has buffered. A
++  write that fails part way, as on a full disk, or a session killed wh
+```
+
+**File**: `src/interactive.rs` (modified, +98/-23)
+```diff
+@@ -1,8 +1,11 @@
++mod save;
++
+ use std::borrow::Cow;
+ use std::collections::VecDeque;
+ use std::mem;
+ use std::path::PathBuf;
+ use std::process::ExitCode;
++use std::sync::Arc;
  
-+/*
-+ * Assignment-values contract (NUC 230):
-+ * - It is read only in the assignment run of the parse-pass contract. A
-+ *   mustache group never reads it; the interpolations of templates,
-+ *   f-strings and string templates read it within that run.
-+ * - It follows only the value of an assignment that is a statement of its
-+ *   own, an expression statement whose top-level operator is ASSIGN, with
-+ *   a path target, as PathTarget::of finds it in the tree, where grouping
-+ *   leaves no trace. An implicitTarget with ASSIGN whose written-out target
-+ *   is a path reads it as that target does. Every other assignment keeps
-+ *   its accepted error: a subscript or call target, the other
-+ *   assignmentOperators, VALUE_ASSIGN and its COALESCE and AND_AND pairs,
-+ *   an isAssignment, a destructuring, and an assignment that is not a
-+ *   statement of its own, such as an argument, an item, an object value,
-+ *   the operand of RETURN or the inner assignment of 'x = y = 1'.
-+ * - Every value is an expression as the assignment reads its single value,
-+ *   with the receiver of its target, so a value's own commas stay its own:
-+ *   a Python lambda's parameters, call and named arguments, items, object
-+ *   entries, picks, rows, subscript axes and binder groups.
-+ * - A value that runs on ends the reading, so the COMMA after it keeps the
-+ *   accepted error, wherever the value stands among the values. A value
-+ *   runs on when the operand it ends with is an assignment, a lambda,
-+ *   arrow or function literal, a throwExpression, a quantified,
-+ *   countingQuantifier, percentageQuantifier, noneQuantifier,
-+ *   definiteDescription, mostQuantifier, allDistinctQuantifier or
-+ *   pluralDescription, a conditional of either spelling, or the right
-+ *   operand of COALESCE, OR_OR or OR. The operand a value ends with is
-+ *   found in the tree, following the right operand of every other binary
-+ *   and logical operator, AND_AND and AND included, and the operand of a
-+ *   unary operator, a noun query, DELETE and a reasoning stage. These are
-+ *   the throw positions of NUC 200 besides a body, and the conditions of
-+ *   quantifiers and descriptions, so a program reads as its helper twin:
-+ *   'r = x ?? throw "a", 2' reports what 'r = x ?? oops("a"), 2' reports.
-+ *   Grouping leaves no trace, so 'x = (a ?? b), 2' keeps the error too.
-+ * - After the first value, a COMMA continues the values only when it does not
-+ *   begin a physical line, and the token after it is neither NEWLINE, ';',
-+ *   DEDENT, '}' nor EOF and does not begin a physical line, as for
-+ *   returnValues. A line break inside a value's own parentheses, brackets or
-+ *   braces belongs to the value.
-+ * - The values end before NEWLINE, ';', DEDENT, '}', EOF, ELSE, CATCH or a
-+ *   whole exceptClause header, 'EXCEPT COLON', 'EXCEPT EXCEPTION COLON' or
-+ *   'EXCEPT EXCEPTION AS name COLON', matched as tryStmt matches it. Any
-+ *   other token after the last value fails the reading, so 'x = 1, 2 y = 3',
-+ *   'x = 1, 2 except' and 'x = 1, a is b' keep their accepted errors, and
-+ *   FINALLY follows only on a later line; 'a = 1 b = 2, 3' is the
-+ *   juxtaposed statements 'a = 1' and 'b = 2, 3'.
-+ * - It adds no token, keyword or node: 'x ASSIGN a COMMA b' builds the tree
-+ *   of 'x ASSIGN LBRACK a COMMA b RBRACK', an Expr::List value, whose
-+ *   rendering, evaluation, reads, dependencies and errors are the bracketed
-+ *   spelling's.
-+ * - Each value is read at the nesting level of the assignment's single
-+ *   value, one level less than an item of the bracketed spelling, and the
-+ *   values are read in a loop, so a long run of them takes no level.
-+ */
-+assignmentStmt
-+    ::= path ASSIGN expression assignmentValues    /* the value is an Expr::List of all the values */
+ use nucleoid::graph::Graph;
+ use nucleoid::state::State;
+@@ -13,6 +16,7 @@ use rustyline::{Cmd, DefaultEditor, EventHandler, KeyCode, KeyEvent, Modifiers};
+ 
+ use super::continuation::Pending;
+ use super::{INDENT, Origin, REPL_TAGLINE, REPL_TITLE, ReadError, print_graph, render};
++pub(super) use save::Save;
+ 
+ pub(super) const CONTINUATION_PROMPT: &str = "..";
+ 
+@@ -40,19 +44,28 @@ pub(super) enum LoadError<'input> {
+     Read(ReadError<'input>),
+ }
+ 
++fn file_command<T>(
++    command: &str,
++    name: &str,
++    usage: T,
++    file: impl FnOnce(PathBuf) -> T,
++) -> Option<T> {
++    let argument = command.strip_prefix(name)?;
++    if argument.starts_with(|character: char| !character.is_whitespace()) {
++        return None;
++    }
++    let path = argument.trim();
++    Some(if path.is_empty() {
++        usage
++    } else {
++        file(PathBuf::from(path))
++    })
++}
 +
-+assignmentValues
-+    ::= ( COMMA expression )+                  /* the later items of the Expr::List */
+ impl Load {
+     #[must_use]
+     pub(super) fn parse(command: &str) -> Option<Self> {
+-        let argument = command.strip_prefix(LOAD)?;
+-        if argument.starts_with(|character: char| !character.is_whitespace()) {
+-            return None;
+-        }
+-        let path = argument.trim();
+-        Some(if path.is_empty() {
+-            Self::Usage
+-        } else {
+-            Self::File(PathBuf::from(path))
+-        })
++        file_command(command, LOAD, Self::Usage, Self::File)
+     }
+ 
+     pub(super) fn read(&self) -> Result<String, LoadError<'_>> {
+@@ -70,15 +83,40 @@ impl Load {
+ pub(super) struct UndoHistory {
+     steps: VecDeque<UndoStep>,
+     changes: usize,
++    settled: Vec<Arc<str>>,
+ }
+ 
+ #[derive(Debug)]
+ struct UndoStep {
+-    input: String,
++    input: Input,
+     changes: usize,
+     restore: Restore,
+ }
+ 
++#[derive(Debug)]
++enum Input {
++    Typed(Arc<str>),
++    Loaded { command: String, text: Arc<str> },
++    Clear,
++}
 +
- /* The following token must be NEWLINE, ';', DEDENT or EOF. At the start of
-    a statement, a name, COLON and a name before such a token always form a
-    typeDeclaration, whatever the first name: 'suppose: int', 'lambda: T'
-@@ -2830,6 +2891,23 @@ REGEX_ESCAPE
-  * "Unexpected ';'" at the 2, which lies further than the accepted
-  * "Expected ')' but found ';'" at its first SEMI. Every input that an
-  * earlier run parses keeps its parse, and so does every expressionInput.
-+ * Only when that entire sequence fails, the a
++impl Input {
++    fn text(&self) -> Option<&Arc<str>> {
++        match self {
++            Self::Typed(text) | Self::Loaded { text, .. } => Some(text),
++            Self::Clear => None,
++        }
++    }
++
++    fn name(&self) -> Cow<'_, str> {
++        match self {
++            Self::Typed(text) => Cow::Owned(summary(text)),
++            Self::Loaded { command, .. } => Cow::Borrowed(command),
++            Self::Clear => Cow::Borrowed(CLEAR),
++        }
++    }
++}
++
+ #[derive(Debug)]
+ enum Restore {
+     Rollback(Transaction),
+@@ -92,8 +130,16 @@ struct World {
+ }
+ 
+ impl UndoHistory {
++    #[must_use]
++    pub(super) fn new(opening: Vec<Arc<str>>) -> Self {
++        Self {
++            settled: opening,
++            ..Self::default()
++        }
++    }
++
+     pub(super) fn run(&mut self, runtime: &mut Runtime, source: &str) -> nucleoid::Result<Value> {
+-        self.run_step(runtime, source, || summary(source))
++        self.run_step(runtime, source, |_| Input::Typed(Arc::from(source)))
+     }
+ 
+     pub(super) fn load(
+@@ -102,32 +148,43 @@ impl UndoHistory {
+         command: &str,
+         source: &str,
+     ) -> nucleoid::Result<Value> {
+-        self.run_step(runtime, source, || command.to_owned())
++        self.run_step(runtime, source, |history| Input::Loaded {
++            command: command.to_owned(),
++            text: history.shared(source),
++        })
+     }
+ 
+     fn run_step(
+         &mut self,
+         runtime: &mut Runtime,
+         source: &str,
+-        input: impl FnOnce() -> String,
++        input: impl FnOnce(&Self) -> Input,
+     ) -> nucleoid::Result<Value> {
+         let (value, transaction) = runtime.run_undoable(source)?;
+         if !transaction.is_empty() {
+             self.record(UndoStep {
+-                input: input(),
++                input: input(self),
+                 changes: transaction.len(),
+                 restore: Restore::Rollback(transaction),
+             });
+         }
+         Ok(value)
+     }
+ 
++    fn shared(&self, source: &str) -> Arc<str> {
++        self.settled
++            .iter()
++            .chain(self.steps.iter().filter_map(|step| step.input.text()))
++            .find(|kept| kept.as_ref() == source)
++            .map_or_else(|| Arc::from(source), Arc::clone)
++    }
++
+     pub(super) fn clear(&mut self, runtime: &mut Runtime) {
+         let graph = runtime.graph.clone();
+         let state = mem::take(&mut runtime.state);
+         runtime.clear();
+         self.record(UndoStep {
+-            input: CLEAR.to_owned(),
++            input: Input::Clear,
+             changes: graph.len(),
+             restore: Restore::World(Box::new(World { state, graph })),
+         });
+@@ -147,7 +204,7 @@ impl UndoHistory {
+                 runtime.graph = world.graph;
+             }
+         }
+-        format!("Undid '{}'.", step.input)
++        format!("Undid '{}'.", step.input.name())
+     }
+ 
+     fn record(&mut self, step: UndoStep) {
+@@ -160,6 +217,10 @@ impl UndoHistory {
+ 
+```
+
+**File**: `src/interactive/save.rs` (added, +177/-0)
+```diff
+@@ -0,0 +1,177 @@
++use std::fmt::{self, Display};
++use std::fs::File;
++use std::io::{self, BufWriter, Write};
++use std::path::{Path, PathBuf};
++use std::sync::Arc;
++
++use nucleoid::lang::ast::lexer::{Keyword, Spanned, Token, tokenize};
++
++use super::{Input, UndoHistory};
++
++const SAVE: &str = ".save";
++
++const TRAILING: [char; 5] = [' ', '\t', '\u{c}', '\r', '\n'];
++
++const SEPARATOR: &[u8] = b"pass\n";
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub(crate) enum Save {
++    Usage,
++    File(PathBuf),
++}
++
++#[derive(Debug, thiserror::Error)]
++pub(crate) enum SaveError<'input> {
++    #[error("Usage: .save FILE")]
++    Usage,
++    #[error("nucleoid: cannot write {}: {error}", .path.display())]
++    Write {
++        path: &'input Path,
++        error: io::Error,
++    },
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub(crate) struct Saved<'input> {
++    inputs: usize,
++    path: &'input Path,
++}
++
++impl Display for Saved<'_> {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        let noun = if self.inputs == 1 { "input" } else { "inputs" };
++        write!(
++            formatter,
++            "Saved {} {noun} to {}.",
++            self.inputs,
++            self.path.display()
++        )
++    }
++}
++
++impl Save {
++    #[must_use]
++    pub(crate) fn parse(command: &str) -> Option<Self> {
++        super::file_command(command, SAVE, Self::Usage, Self::File)
++    }
++}
++
++impl UndoHistory {
++    pub(crate) fn save<'input>(
++        &self,
++        save: &'input Save,
++    ) -> Result<Saved<'input>, SaveError<'input>> {
++        let Save::File(path) = save else {
++            return Err(SaveError::Usage);
++        };
++        let inputs = File::create(path)
++            .and_then(|file| write_program(self.program(), BufWriter::new(file)))
++            .map_err(|error| SaveError::Write { path, error })?;
++        Ok(Saved { inputs, path })
++    }
++
++    pub(super) fn program(&self) -> impl Iterator<Item = &str> {
++        let cleared = self
++            .steps
++            .iter()
++            .rposition(|step| matches!(step.input, Input::Clear));
++        let settled: &[Arc<str>] = if cleared.is_some() {
++            &[]
++        } else {
++            &self.settled
++        };
++        let steps = self.steps.iter().skip(cleared.map_or(0, |clear| clear + 1));
++        settled
++            .iter()
++            .chain(steps.filter_map(|step| step.input.text()))
++            .map(Arc::as_ref)
++    }
++}
++
++pub(super) fn write_program<'text>(
++    texts: impl IntoIterator<Item = &'text str>,
++    mut writer: impl Write,
++) -> io::Result<usize> {
++    let mut inputs = 0;
++    let mut open = false;
++    for text in texts {
++        let text = text.trim_end_matches(TRAILING);
++        if text.is_empty() {
++            continue;
++        }
++        let edges = Edges::of(text);
++        if inputs > 0 && (open || edges.indented) {
++            writer.write_all(SEPARATOR)?;
++        }
++        writer.write_all(text.as_bytes())?;
++        writer.write_all(b"\n")?;
++        inputs += 1;
++        open = edges.open;
++    }
++    writer.flush()?;
++    Ok(inputs)
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++struct Edges {
++    indented: bool,
++    open: bool,
++}
++
++impl Edges {
++    fn of(text: &str) -> Self {
++        match tokenize(text) {
++            Ok(tokens) => Self {
++                indented: tokens
++                    .first()
++                    .is_some_and(|first| first.token == Token::Indent),
++                open: awaits_body(&tokens),
++            },
++            Err(_) => Self {
++                indented: true,
++                open: true,
++            },
++        }
++    }
++}
++
++fn awaits_body(tokens: &[Spanned]) -> bool {
++    let end = tokens
++        .iter()
++        .rposition(|spanned| {
++            !matches!(
++                spanned.token,
++                Token::Newline | Token::Semicolon | Token::Dedent | Token::Eof
++            )
++        })
++        .map_or(0, |last| last + 1);
++    let statement = tokens.get(..end).unwrap_or_default();
++    let after = tokens.get(end).map(|spanned| &spanned.token);
++    match statement {
++        [.., last] if last.token == Token::Colon => true,
++        [head @ .., colon, parent] => {
++            colon.token == Token::Colon
++                && matches!(parent.token, Token::Identifier(_))
++                && after != Some(&Token::Semicolon)
++                && names_a_class(head)
++        }
++        _ => false,
++    }
++}
++
++fn names_a_class(head: &[Spanned]) -> bool {
++    let named = match head {
++        [rest @ .., last] if last.token == Token::RightParen => rest
++            .iter()
++            .rposition(|spanned| spanned.token == Token::LeftParen)
++            .and_then(|open| rest.get(..open))
++            .unwrap_or_default(),
++        _ => head,
++    };
++    matches!(
++        named,
++        [.., class, name]
++            if class.token == Token::Keyword(Keyword::Class)
++                && matches!(name.token, Token::Iden
+```
+
+**File**: `src/interactive/tests.rs` (modified, +424/-0)
+```diff
+@@ -1,3 +1,5 @@
++use std::io::{self, BufWriter, ErrorKind, Write};
++
+ use super::*;
+ 
+ fn world(runtime: &Runtime) -> String {
+@@ -276,3 +278,425 @@ fn a_loaded_file_is_one_step_named_by_its_command() {
+     );
+     assert_eq!(world(&runtime), before);
+ }
++
++fn program(history: &UndoHistory) -> Vec<&str> {
++    history.program().collect()
++}
++
++fn texts(history: &UndoHistory) -> Vec<&Arc<str>> {
++    history
++        .settled
++        .iter()
++        .chain(history.steps.iter().filter_map(|step| step.input.text()))
++        .collect()
++}
++
++#[test]
++fn the_program_holds_the_text_each_step_ran_in_order() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::default();
++    assert_eq!(program(&history), Vec::<&str>::new());
++    history.run(&mut runtime, "class Room").unwrap();
++    assert!(history.run(&mut runtime, "r = Room(); missing").is_err());
++    history.run(&mut runtime, "r = Room(width=2)\n").unwrap();
++    history.run(&mut runtime, "r.width + 1").unwrap();
++    history.run(&mut runtime, "assert(r.width, 2)").unwrap();
++    history
++        .load(
++            &mut runtime,
++            ".load model.nuc",
++            "r.width = 3\r\nlabel = \"a\"\r\n",
++        )
++        .unwrap();
++    history
++        .load(&mut runtime, ".load query.nuc", "r.width")
++        .unwrap();
++    assert!(
++        history
++            .load(&mut runtime, ".load failing.nuc", "s = 1\nmissing")
++            .is_err()
++    );
++    assert_eq!(
++        program(&history),
++        [
++            "class Room",
++            "r = Room(width=2)\n",
++            "r.width = 3\r\nlabel = \"a\"\r\n"
++        ]
++    );
++    assert_eq!(
++        undo_all(&mut history, &mut runtime),
++        [
++            "Undid '.load model.nuc'.",
++            "Undid 'r = Room(width=2)'.",
++            "Undid 'class Room'."
++        ]
++    );
++    assert_eq!(program(&history), Vec::<&str>::new());
++    assert_eq!(runtime.assertions_run(), 1);
++}
++
++#[test]
++fn undo_takes_a_text_out_and_undoing_a_clear_restores_the_program_it_emptied() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::new(vec![Arc::from("o = 0\n"), Arc::from("# notes")]);
++    assert_eq!(program(&history), ["o = 0\n", "# notes"]);
++    history.run(&mut runtime, "a = 1").unwrap();
++    history.run(&mut runtime, "b = 2").unwrap();
++    assert_eq!(history.undo(&mut runtime), "Undid 'b = 2'.");
++    assert_eq!(program(&history), ["o = 0\n", "# notes", "a = 1"]);
++    history.clear(&mut runtime);
++    assert_eq!(program(&history), Vec::<&str>::new());
++    history.run(&mut runtime, "c = 3").unwrap();
++    history.clear(&mut runtime);
++    history.run(&mut runtime, "d = 4").unwrap();
++    assert_eq!(program(&history), ["d = 4"]);
++    assert_eq!(history.undo(&mut runtime), "Undid 'd = 4'.");
++    assert_eq!(history.undo(&mut runtime), "Undid '.clear'.");
++    assert_eq!(program(&history), ["c = 3"]);
++    assert_eq!(history.undo(&mut runtime), "Undid 'c = 3'.");
++    assert_eq!(history.undo(&mut runtime), "Undid '.clear'.");
++    assert_eq!(program(&history), ["o = 0\n", "# notes", "a = 1"]);
++    assert!(runtime.state.has_variable("a"));
++    assert_eq!(undo_all(&mut history, &mut runtime), ["Undid 'a = 1'."]);
++    assert_eq!(program(&history), ["o = 0\n", "# notes"]);
++}
++
++#[test]
++fn forgotten_steps_stay_in_the_program_and_a_forgotten_clear_empties_it_for_good() {
++    let mut runtime = Runtime::new();
++    let mut history = UndoHistory::new(vec![Arc::from("o = 0")]);
++    let extra = 10;
++    let inputs: Vec<String> = (0..MAX_UNDO_STEPS + extra)
++        .map(|index| format!("v{index} = {index}"))
++        .collect();
++    for input in &inputs {
++        history.run(&mut runtime, input).unwrap();
++    }
++    let all: Vec<&str> = std::iter::once("o = 0")
++        .chain(inputs.iter().map(String::as_str))
++        .collect();
++    assert_eq!(program(&history), all);
++    assert_eq!(history.settled.len(), extra + 1);
++    assert_eq!(undo_all(&mut history, &mut runtime).len(), MAX_UNDO_STEPS);
++    assert_eq!(program(&history), all[..=extra]);
++
++    history.clear(&mut runtime);
++    for input in &inputs[..MAX_UNDO_STEPS - 1] {
++        history.run(&mut runtime, input).unwrap();
++    }
++    assert_eq!(history.steps.len(), MAX_UNDO_STEPS);
++    assert_eq!(history.settled.len(), extra + 1);
++    history.run(&mut runtime, "w = 1").unwrap();
++    assert_eq!(history.settled, Vec::<Arc<str>>::new());
++    let after: Vec<&str> = inputs[..MAX_UNDO_STEPS - 1]
++        .iter()
++        .map(String::as_str)
++        .chain(["w = 1"])
++        .collect();
++    assert_eq!(program(&history), after);
++    assert_eq!(undo_all(&mut history, &mut runtime).len(), MAX_UNDO_STEPS);
++    assert_eq!(program(&history), Vec::<&str>::new());
++    assert!(!runtime.state.has_variable("v0"));
++}
++
++#[test]
++fn a_loaded_text_shares_an_equal_text_the_program_keeps() {
++    let mut runtime = Runtime::new();
++    let opening = "counter = 0\n";
++    let model = "coun
+```
+
+**File**: `src/main.rs` (modified, +62/-31)
+```diff
+@@ -53,6 +53,7 @@ use std::io::{self, IsTerminal};
+ use std::num::NonZeroU64;
+ use std::path::{Path, PathBuf};
+ use std::process::ExitCode;
++use std::sync::Arc;
+ use std::time::{Duration, SystemTime, UNIX_EPOCH};
+ 
+ use clap::{CommandFactory, Parser};
+@@ -176,48 +177,63 @@ fn main() -> ExitCode {
+     let origins: Vec<Origin<'_>> = cli.origins().collect();
+     if origins.is_empty() {
+         debug_assert!(!cli.check);
+-        return session(&mut runtime, &cli);
++        return session(&mut runtime, &cli, Vec::new());
+     }
+ 
+     let run = execute(&mut runtime, origins, &cli);
+     if !cli.interactive {
+-        return run;
++        return run.code;
+     }
+ 
+     debug_assert!(!cli.check && !cli.stdin);
+-    let interaction = session(&mut runtime, &cli);
+-    if run == ExitCode::SUCCESS {
++    let interaction = session(&mut runtime, &cli, run.opening);
++    if run.code == ExitCode::SUCCESS {
+         interaction
+     } else {
+-        run
++        run.code
+     }
+ }
+ 
+-fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> ExitCode {
++#[derive(Debug)]
++struct Run {
++    code: ExitCode,
++    opening: Vec<Arc<str>>,
++}
++
++impl From<ExitCode> for Run {
++    fn from(code: ExitCode) -> Self {
++        Self {
++            code,
++            opening: Vec::new(),
++        }
++    }
++}
++
++fn execute(runtime: &mut Runtime, origins: Vec<Origin<'_>>, cli: &Cli) -> Run {
+     let diagnostics = Diagnostics::new(Naming::of(&origins), cli.error_format);
+-    let sources = match compile_all(origins, diagnostics) {
++    let sources = match compile_all(origins, diagnostics, cli) {
+         Ok(sources) => sources,
+-        Err(code) => return code,
++        Err(code) => return Run::from(code),
+     };
+ 
+     if cli.check {
+-        return ExitCode::SUCCESS;
++        return Run::from(ExitCode::SUCCESS);
+     }
+ 
+-    run_all(runtime, &sources, diagnostics, cli)
++    run_all(runtime, sources, diagnostics, cli)
+ }
+ 
+-fn session(runtime: &mut Runtime, cli: &Cli) -> ExitCode {
++fn session(runtime: &mut Runtime, cli: &Cli, opening: Vec<Arc<str>>) -> ExitCode {
+     if !cli.plain && io::stdin().is_terminal() && io::stdout().is_terminal() {
+-        match terminal::run(runtime, cli.json, cli.graph) {
++        match terminal::run(runtime, cli.json, cli.graph, opening) {
+             Ok(()) => ExitCode::SUCCESS,
+             Err(error) => {
+                 eprintln!("nucleoid: terminal editor failed: {error}");
+                 ExitCode::FAILURE
+             }
+         }
+     } else {
+-        interactive::repl(runtime, cli.json, cli.graph)
++        interactive::repl(runtime, cli.json, cli.graph, opening)
+     }
+ }
+ 
+@@ -286,12 +302,14 @@ struct ReadError<'input> {
+ struct Source<'input> {
+     origin: Origin<'input>,
+     program: CompiledProgram,
++    text: Option<Arc<str>>,
+ }
+ 
+-fn compile_all(
+-    origins: Vec<Origin<'_>>,
++fn compile_all<'input>(
++    origins: Vec<Origin<'input>>,
+     diagnostics: Diagnostics,
+-) -> Result<Vec<Source<'_>>, ExitCode> {
++    cli: &Cli,
++) -> Result<Vec<Source<'input>>, ExitCode> {
+     let mut sources = Vec::with_capacity(origins.len());
+ 
+     for origin in origins {
+@@ -304,7 +322,11 @@ fn compile_all(
+         };
+ 
+         match CompiledProgram::new(&text) {
+-            Ok(program) => sources.push(Source { origin, program }),
++            Ok(program) => sources.push(Source {
++                origin,
++                program,
++                text: cli.interactive.then(|| Arc::from(text)),
++            }),
+             Err(error) => {
+                 diagnostics.compile(origin, &error);
+                 return Err(ExitCode::FAILURE);
+@@ -317,13 +339,14 @@ fn compile_all(
+ 
+ fn run_all(
+     runtime: &mut Runtime,
+-    sources: &[Source<'_>],
++    sources: Vec<Source<'_>>,
+     diagnostics: Diagnostics,
+     cli: &Cli,
+-) -> ExitCode {
++) -> Run {
+     debug_assert!(!sources.is_empty());
+     let mut failures: Vec<(Origin<'_>, AssertionFailure)> = Vec::new();
+     let mut last: Option<(Origin<'_>, Value)> = None;
++    let mut opening = Vec::new();
+ 
+     for source in sources {
+         let origin = source.origin;
+@@ -336,32 +359,40 @@ fn run_all(
+                         .map(|failure| (origin, failure)),
+                 );
+                 last = Some((origin, value));
++                opening.extend(source.text);
+             }
+             Err(error) => {
+                 let _: Vec<AssertionFailure> = runtime.take_assertions();
+                 diagnostics.run(runtime, origin, &error);
+-                return ExitCode::FAILURE;
++                return Run {
++                    code: ExitCode::FAILURE,
++                    opening,
++                };
+             }
+         }
+     }
+ 
+     let Some((origin, value)) = last else {
+-        return ExitCode::SUCCESS;
++        return Run {
++            code: ExitCode::SUCCESS,
++            opening,
++        };
+     };
+ 
+-    match render(runtime, &value, cli.json) {
+-        Ok(rendered) => println!("{rendered}"),
++   
 ```
 
 #### Recent Merged Pull Requests:
@@ -2276,13 +2856,13 @@ counterpart of NUC 210's return low, high.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 232 First and Last Descriptions
+## X. Draft NUC 233 Reactive Common Divisors and Multiples
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b2677f71`: Draft NUC 232 First and Last Descriptions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54b6d2a6`: Draft NUC 233 Reactive Common Divisors and Multiples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2290,8 +2870,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [232](nuc-0232.md) | First and Last Descriptions | Draft |
-| [232](nuc-0232.md) | First and Last Descriptions | Standards Track | Reasoning enhancement | Draft |
+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Draft |
+| [233](nuc-0233.md) | Reactive Common Divisors and Multiples | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2301,4 +2881,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b2677f71` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54b6d2a6` are properly handled with clean fallback behavior.

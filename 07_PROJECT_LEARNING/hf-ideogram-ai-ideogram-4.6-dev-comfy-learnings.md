@@ -3,7 +3,7 @@
 > **Source Version**: `hf-ideogram-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T01:58:49.173Z  
+> **Timestamp**: 2026-12-18T16:31:47.136Z  
 > **Learning ID**: `learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:58:49.027Z  
+> **Harvest Timestamp**: 2026-12-18T16:31:46.979Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 28623 downloads | 406 likes
+- **Stars / Engagement**: 451787 downloads | 1263 likes
 
 ---
 

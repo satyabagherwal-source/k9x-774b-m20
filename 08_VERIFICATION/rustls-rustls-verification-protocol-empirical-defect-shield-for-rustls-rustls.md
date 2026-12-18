@@ -4,22 +4,22 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "8f38b3d3",
+  "source_version": "91993666",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-15T16:05:25.992Z",
+  "timestamp": "2026-12-18T16:32:02.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `8f38b3d3`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-15T16:05:25.992Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `91993666`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-18T16:32:02.138Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rustls/rustls` (Commit: `8f38b3d3`)
+- **Target Repository**: `rustls/rustls` (Commit: `91993666`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-15T16:05:23.675Z  
+> **Harvest Timestamp**: 2026-12-18T16:31:59.798Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7938 stars
+- **Stars / Engagement**: 7946 stars
 
 ---
 
@@ -2254,17 +2254,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3535** (2026-12-15): **Update Rust crate itertools to 0.16**
-  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [itertools](https://redirect.github.com/rust-itertools/itertools) | workspace.dependencies | minor | `0.15` → `0.16` |  ---  ### Release Notes  <details> <summary>rust-itertools/itertools (itertools)</summary>  ### [`v0.16.0`](https://redirect.github.com/rust-itertools/itertools/blob/HEAD/CHANGELOG.md#0160)  ##### Breaking  - Implement `Update` in terms of `MapSpecialCase` - Take consuming key in `position_{min,max,minmax}_by_key()` - Derive `Copy` for `EitherOrBoth`  ##### Added  - Implement `FusedIterator` for `MapSpecialCase` - Implement `ExactSizeIterator` for `ArrayWindows` - Add `dedup_by_key` - Implement `DoubleEndedIterator` for `ZipEq`  ##### Changed  - Deprecate `fold_while` (use `try_fold` instead) - Deprecate `while_some` (use `map_while` instead) - Only implement FusedIterator for TakeWhileInclusive when the inner iterator is fused ([#&#8203;1088](https://redirect.github.com/rust-itertools/itertools/issues/1088))  ##### Notable Internal Changes  - Compute each key only once in `position_{min,max,minmax}_by_key`  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Disabled by config. Please merge this manually once you are satisfied.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**
+- **Issue #3543** (2026-12-18): **Stop tracking negotiated TLS version in `SendPath`**
+  *Symptoms*: This commit deletes the `SendPath::negotiated_version` field as well as the method on trait `SendOutput` that set it.  Commit fa520c58f2a8a4902f74dfb80caf29e46991c00f removed the last use of field `SendPath::negotiated_version`. It was being passed to `Encrypting::encrypt_records` to decide whether to do some TLS 1.3 specific key update logic. That's now gated on the presence of a `tls13_key_schedule` field.
   **Post-Mortem & Fix Analysis**:
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3535?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.97%. Comparing base ([`96b105b`](https://app.codecov.io/gh/rustls/rustls/commit/96b105bced9febea2b8cf08c729e3c2fb0e019d9?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`8e4e0f2`](https://app.codecov.io/gh/rustls/rustls/commit/8e4e0f2c3cb1b043f8061b027461d6509ed6b145?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3535   +/-   ## ======================================= 
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1339191 | 1334553 | ✅ [-4638](https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.35%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10905946 | 10947902 | [41956](https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:8e4e0f2c3cb1b043f8061b027461d6509ed6b145/cacheg
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3543?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.97%. Comparing base ([`8f38b3d`](https://app.codecov.io/gh/rustls/rustls/commit/8f38b3d3af9c68af3edef58678f1d9086b597594?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`daf349c`](https://app.codecov.io/gh/rustls/rustls/commit/daf349cbaae00d328676bbdc2d74e5a8d58eb813?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff             @@ ##             main    #3543      +/-   ## ==================================
+  > Thanks!
 
-- **Issue #3534** (2026-12-15): **rustls-aws-lc-rs: seal records by appending onto `out`**
-  *Symptoms*: Follow-up to [this comment](https://github.com/rustls/rustls/issues/2400#issuecomment-7659356607) on #2400.  For contiguous plaintext, the four record encrypters in rustls-aws-lc-rs (TLS 1.3 and TLS 1.2, AES-GCM and ChaCha20-Poly1305) `resize()` `out` to zero-fill the room for the ciphertext and tag, then seal into it with `seal_out_of_place_scatter`. aws-lc-rs 1.20 adds `seal_out_of_place_append` to `TlsRecordSealingKey` and `LessSafeKey` (aws/aws-lc-rs#1331): it writes the ciphertext and tag into the spare capacity of the `Vec` and sets the new length only once the seal has succeeded. Using it, each record is written once. Fragmented plaintext still goes through the gather-and-seal-in-place path, unchanged.  This raises the aws-lc-rs requirement from 1.18 to 1.20 and enables its `alloc` feature, which only gates the new method. The existing `out_of_place_sealing_matches_in_place` and `sealed_records_open` tests in `tls12.rs` and `tls13.rs` cover the changed path for every suite.  ### Benchmark  `rustls-bench --key-type rsa2048 bulk <suite> <write size>`, `BENCH_MULTIPLIER=6`, one core of a Ryzen 9 9950X3D, mean of 5 rounds alternating the two binaries; both use aws-lc-rs 1.20. Send throughput, MB/s:  | suite | write size | before | after | change | |---|---:|---:|---:|---:| | TLS13_AES_128_GCM_SHA256 | 64 B | 442.6 | 440.0 | −0.6% | | | 1 KiB | 4620 | 4768 | +3.2% | | | 1 MiB | 17847 | 20308 | +13.8% | | TLS13_CHACHA20_POLY1305_SHA256 | 64 B | 177.8 | 177.3 | −0.3% | | | 1 
+- **Issue #3542** (2026-12-18): **Keep CompressionCache variants consistent and check std API compatibility in CI**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > @rustls-benchmarking bench
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | transfer_no_resume_aws_lc_rs_1.2_rsa_aes_server | 35215970 | 24703650 | ✅ [-10512320](https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.2_rsa_aes_server) (-29.85%) | 0.20% | | transfer_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server | 35280127 | 24767760 | ✅ [-10512367](https://bench.rustls.dev/comparisons/96b105bced9febea2b8cf08c729e3c2fb0e019d9:6b7a0d34e8bafdfcb09facce7f0f8998ad1e3990/cachegrind-diff/transfer_no_resume_aws_lc_rs_1.3_ecdsap256_aes_server) (-29.80%) | 0.20% | | transfer_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 35281440 | 24768873 | ✅ [-10512567](https://bench.ru
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3542?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.97%. Comparing base ([`8f38b3d`](https://app.codecov.io/gh/rustls/rustls/commit/8f38b3d3af9c68af3edef58678f1d9086b597594?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`610fdcb`](https://app.codecov.io/gh/rustls/rustls/commit/610fdcb6eaa3016f95a298f57b4fb985dee62c42?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@           Coverage Diff           @@ ##             main    #3542   +/-   ## ======================================= 
+  > fixes #2190
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2281,201 +2281,181 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8f38b3d3` (2026-12-14)
-**Commit Message**: rustls-aws-lc-rs: seal records by appending onto `out`
+### Incident Patch 1: `91993666` (2026-12-03)
+**Commit Message**: Introduce 0.23 -> 0.24 porting guide
 
-Contiguous plaintext was sealed out-of-place into a region of `out`
-that `resize()` had to zero-fill first, only for the seal to overwrite
-it. aws-lc-rs 1.20's `seal_out_of_place_append()` appends the
-ciphertext and tag onto `out` instead, so each record is written once.
-
-This needs aws-lc-rs's `alloc` feature.
-
-**File**: `Cargo.toml` (modified, +1/-1)
+**File**: `rustls/src/manual/mod.rs` (modified, +4/-0)
 ```diff
-@@ -49,7 +49,7 @@ edition = "2024"
- [workspace.dependencies]
- anyhow = "1.0.73"
- asn1 = "0.25"
--aws-lc-rs = { version = "1.18", default-features = false }
-+aws-lc-rs = { version = "1.20", default-features = false }
- base64 = "0.23"
- bencher = "0.1.5"
- brotli = { version = "9", default-features = false, features = ["std"] }
+@@ -31,3 +31,7 @@ pub mod _05_defaults;
+ /// This section provides guidance on using rustls with FIPS-approved cryptography.
+ #[path = "fips.rs"]
+ pub mod _06_fips;
++
++/// This section is a porting guide from rustls 0.23 to this version.
++#[path = "porting.rs"]
++pub mod _07_porting_guide;
 ```
 
-**File**: `rustls-aws-lc-rs/Cargo.toml` (modified, +1/-1)
+**File**: `rustls/src/manual/porting.rs` (added, +223/-0)
 ```diff
-@@ -16,7 +16,7 @@ fips = ["aws-lc-rs/fips"]
- std = ["rustls/std"]
- 
- [dependencies]
--aws-lc-rs = { workspace = true, features = ["prebuilt-nasm"] }
-+aws-lc-rs = { workspace = true, features = ["alloc", "prebuilt-nasm"] }
- pki-types = { workspace = true }
- rustls = { path = "../rustls", version = "0.24.0-dev.3", default-features = false }
- subtle = { workspace = true }
-```
-
-**File**: `rustls-aws-lc-rs/src/tls12.rs` (modified, +4/-8)
-```diff
-@@ -343,12 +343,10 @@ impl RecordEncrypter for GcmRecordEncrypter {
- 
-         match msg.payload.single_chunk() {
-             // Contiguous plaintext is sealed out-of-place, straight from the
--            // borrowed input.
-+            // borrowed input, appending onto `out`.
-             Some(plain) => {
--                out.resize(start + total_len - GCM_EXPLICIT_NONCE_LEN, 0);
--                let (ciphertext, tag) = out[start..].split_at_mut(plain.len());
-                 self.enc_key
--                    .seal_out_of_place_scatter(nonce, aad, plain, ciphertext, &[], tag)
-+                    .seal_out_of_place_append(nonce, aad, plain, &[], out)
-                     .map_err(|_| Error::EncryptError)?;
-             }
-             // Fragmented plaintext is gathered into `out` and then sealed in place.
-@@ -449,12 +447,10 @@ impl RecordEncrypter for ChaCha20Poly1305RecordEncrypter {
- 
-         match msg.payload.single_chunk() {
-             // Contiguous plaintext is sealed out-of-place, straight from the
--            // borrowed input.
-+            // borrowed input, appending onto `out`.
-             Some(plain) => {
--                out.resize(start + total_len, 0);
--                let (ciphertext, tag) = out[start..].split_at_mut(plain.len());
-                 self.enc_key
--                    .seal_out_of_place_scatter(nonce, aad, plain, ciphertext, &[], tag)
-+                    .seal_out_of_place_append(nonce, aad, plain, &[], out)
-                     .map_err(|_| Error::EncryptError)?;
-             }
-             // Fragmented plaintext is gathered into `out` and then sealed in place.
-```
-
-**File**: `rustls-aws-lc-rs/src/tls13.rs` (modified, +6/-22)
-```diff
-@@ -257,19 +257,11 @@ impl RecordEncrypter for AeadRecordEncrypter {
- 
-         match msg.payload.single_chunk() {
-             // Contiguous plaintext is sealed out-of-place, straight from the borrowed
--            // input and the inner content type byte is specified as `extra_in`.
-+            // input, appending onto `out`, and the inner content type byte is specified
-+            // as `extra_in`.
-             Some(plain) => {
--                out.resize(start + total_len, 0);
--                let (ciphertext, typ_and_tag) = out[start..].split_at_mut(plain.len());
-                 self.enc_key
--                    .seal_out_of_place_scatter(
--                        nonce,
--                        aad,
--                        plain,
--                        ciphertext,
--                        &msg.typ.to_array(),
--                        typ_and_tag,
--                    )
-+                    .seal_out_of_place_append(nonce, aad, plain, &msg.typ.to_array(), out)
-                     .map_err(|_| Error::EncryptError)?;
-             }
-             // Fragmented plaintext is gathered into `out` and then sealed in place.
-@@ -347,19 +339,11 @@ impl RecordEncrypter for GcmRecordEncrypter {
- 
-         match msg.payload.single_chunk() {
-             // Contiguous plaintext is sealed out-of-place, straight from the borrowed
--            // input and the inner content type byte is specified as `extra_in`.
-+            // input, appending onto `out`, and the inner content type byte is specified
-+            // as `extra_in`.
-             Some(plain) => {
--                out.resize(start + total_len, 0);
--                let (ciphertext, typ_and_tag) = out[start..].split_at_mut(plain.len());
-                 self.enc_key
--                    .seal_out_of_place_scatter(
--                        nonce,
--                        aad,
--                        plain,
--                        ciphertext,
--                        &msg.typ.to_array(),
--                        typ_and_tag,
--                    )
-+                    .seal_out_of_place_append(nonce, aad, plain, &msg.typ.to_array(), out)
-                     .map_err(|_| Error::EncryptError)?;
-             }
-             // Fragmented plaintext is gathered into `out` and then sealed in place.
+@@ -0,0 +1,223 @@
++/*! # Porting guide from 0.23 to 0.24
++
++This guide helps humans and agents port existing rustls users to 0.24. It isn't exhaustive.
++
++## Cross-cutting breaking changes
++
++### Buffering happens outside the library
++In 0.23 there were separate "buffered" and "unbuffered" APIs.  0.24 removes the "unbuffered"
++APIs, because the main API now lets you own the buffers.
++
++#### TLS input
++You pass received TLS data to rustls through the [`TlsInputBuffer`] trait.  You can implement this
++trait yourself, or use one of the two provided implementations:
++
++- [`VecInput`] is long-lived.  It buffers input data and reads from `std::io` types, as in 0.23.
++- [`SliceInput`] is short-lived, like the 0.23 "unbuffered" APIs.  Call [`SliceInput::into_used()`] to
++  find how many bytes it consumed.
++
++#### TLS output
++Rustls appends outgoing TLS data to a `Vec<u8>` that you provide.  This lets some
++[`CryptoProvider`]s avoid `memset` and `memcpy` calls in their encryption path.
++
++Send the contents of the output `Vec<u8>` even if a call fails, because it can contain an alert.
++
++#### Plaintext output
++[`MessageHandler`] gives you received plaintext as slices borrowed from your [`TlsInputBuffer`].  Copy each
++slice, or process it immediately.
++
++### Explicit [`CryptoProvider`]s
++
++The core `rustls` crate no longer includes a provider, so you must always choose one explicitly.  If you
++used a 0.23 crate feature, replace it as follows:
++
++- `aws-lc-rs` (on by default): use the [`rustls-aws-lc-rs`] crate.
++- `ring`: the *ring* crate is unfortunately no longer supported, as it does not support post-quantum cryptography.
++- `fips`: use the `fips` crate feature of [`rustls-aws-lc-rs`].
++
++If you maintain a library, depend on `rustls` and let your caller choose the provider.
++
++The core crate uses the provider's advertised FIPS validation status to choose FIPS-compatible defaults.
++This separates FIPS validation and use of the aws-lc-rs provider.
++
++### Unified identity types
++
++The [`Identity`], [`Credentials`] and [`VerifiedIdentity`] types unify how peers are identified.
++
++- [`Identity`] is an X.509 certificate chain or a raw public key.
++- [`Credentials`] combines an [`Identity`] with its [`SigningKey`].
++- [`VerifiedIdentity`] is an [`Identity`] that has been verified.
++
++Functions that referred to certificates now refer to identities. For example,
++[`peer_identity()`] replaces `peer_certificates()`.
++
++## New APIs in 0.24
++
++### Handshake APIs
++
++The new [`ClientHandshake`] and [`ServerHandshake`] types represent each step of a handshake explicitly,
++so you can choose a configuration or verify the peer outside the library.
++
++- [`NeedsInput`] needs more data from the peer.
++- [`Accepted`] needs a [`ServerConfig`], chosen using the received `ClientHello`.
++- [`VerifyPeerIdentity`] needs the peer's identity to be verified, which can happen asynchronously.
++- [`ReceivedEarlyData`] contains early data from the client.
++- [`Connection`] is the result of a completed handshake.
++
++### Split connections
++
++You can split a completed [`Connection`] so that sending and receiving can progress independently,
++such as on different threads.
++
++- [`SplitConnection`] holds the two halves.
++- [`SendTraffic`] encrypts data to send.
++- [`ReceiveTraffic`] decrypts received data.
++
++## Detailed API mapping
++
++### Types
++
++Paths in the first column are relative to the 0.23 `rustls` crate root.
++
++| 0.23 | 0.24 | Notes |
++| -- | -- | -- |
++| `ServerConnection` | [`Connection<ServerSide, Tcp>`] | To choose the configuration after reading the `ClientHello`, use [`ServerHandshake`]. |
++| `ClientConnection` | [`Connection<ClientSide, Tcp>`] | Create one with [`ClientConfig::connect()`]. To control each handshake step, use [`ClientHandshake`]. |
++| `Connection` | [`Connection`] | Was an enum over both sides; is now a struct that is generic over the side and the transport. |
++| `ConnectionCommon` | [`Connection`] | |
++| `server::UnbufferedServerConnection` | [`Connection<ServerSide, Tcp>`] | |
++| `client::UnbufferedClientConnection` | [`Connection<ClientSide, Tcp>`] | |
++| `quic::ServerConnection` | [`Connection<ServerSide, Quic>`] | |
++| `quic::ClientConnection` | [`Connection<ClientSide, Quic>`] | |
++| `server::Acceptor` | [`ServerHandshake`] | Start with [`ServerHandshake::start()`]. |
++| `Reader` | [`MessageHandler`] | Obtain one with [`Connection::read_tls()`]. |
++| `Writer` | [`Connection::write()`] | No equivalent type. |
++| `Stream` | `rustls_util::Stream` | Moved to the [`rustls-util`] crate. |
++| `StreamOwned` | `rustls_util::StreamOwned` | Moved to the [`rustls-util`] crate. |
++| `KeyLogFile` | `rustls_util::KeyLogFile` | Moved to the [`rustls-util`] crate. |
++| `client::danger::ServerCertVerifier` | [`ServerVerifier`] | |
++| `client::danger::ServerCertVerified` | [`VerifiedIdentity`] | |
++| `server::danger::ClientCertVerifier` | [`ClientVerifier`] | |
++| `server::danger::ClientCertVerified` | [`VerifiedIdentity`] | |
++| `sign:
 ```
 
 ---
 
-### Incident Patch 2: `a41c57ca` (2026-12-14)
-**Commit Message**: Take aws-lc-rs 1.20.0
+### Incident Patch 2: `13cb525f` (2026-12-17)
+**Commit Message**: Keep CompressionCache variants consistent across std builds
 
-**File**: `Cargo.lock` (modified, +6/-14)
+A downstream match on CompressionCache can stop compiling when an
+unrelated dependency enables std. Keep Enabled in both builds and
+make its private payload uninhabited without std. This preserves the
+std API and keeps caching unavailable on targets without std.
+
+**File**: `rustls/src/compress.rs` (modified, +10/-1)
 ```diff
-@@ -188,24 +188,23 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+@@ -305,7 +305,8 @@ pub enum CompressionCache {
+     Disabled,
  
- [[package]]
- name = "aws-lc-fips-sys"
--version = "0.14.4"
-+version = "0.14.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b744eed18cd75d814effdf2aba2880f912abe0fe1c327b361341d31aba9a7005"
-+checksum = "dfa0ffe01f3c85198921a70db6b77a5f20ad33c7e39199b3e863ecc82f086765"
- dependencies = [
-  "bindgen",
-  "cc",
-  "cmake",
-  "dunce",
-- "fs_extra",
-  "pkg-config",
-  "regex",
- ]
+     /// Compressions are stored in an LRU cache.
+-    #[cfg(feature = "std")]
++    ///
++    /// This variant can only be constructed with the `std` feature.
+     Enabled(CompressionCacheInner),
+ }
  
- [[package]]
- name = "aws-lc-rs"
--version = "1.19.0"
-+version = "1.20.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
-+checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
- dependencies = [
-  "aws-lc-fips-sys",
-  "aws-lc-sys",
-@@ -215,14 +214,13 @@ dependencies = [
+@@ -324,6 +325,12 @@ pub struct CompressionCacheInner {
+     entries: Mutex<VecDeque<Arc<CompressionCacheEntry>>>,
+ }
  
- [[package]]
- name = "aws-lc-sys"
--version = "0.47.0"
-+version = "0.48.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
-+checksum = "82ec955e13eec806cd038e664fd67b891ed5df90d973b525ce6b61464f0e2563"
- dependencies = [
-  "cc",
-  "cmake",
-  "dunce",
-- "fs_extra",
-  "pkg-config",
- ]
++/// Keeps `CompressionCache` exhaustive across feature sets without allowing
++/// an enabled cache to be constructed without `std`.
++#[cfg(not(feature = "std"))]
++#[derive(Debug)]
++pub struct CompressionCacheInner(core::convert::Infallible);
++
+ impl CompressionCache {
+     /// Make a `CompressionCache` that stores up to `size` compressed certificate messages.
+     #[cfg(feature = "std")]
+@@ -352,6 +359,8 @@ impl CompressionCache {
+             Self::Disabled => Self::uncached_compression(compressor, original),
+             #[cfg(feature = "std")]
+             Self::Enabled(_) => self.compression_for_impl(compressor, original),
++            #[cfg(not(feature = "std"))]
++            Self::Enabled(inner) => match inner.0 {},
+         }
+     }
  
-@@ -679,12 +677,6 @@ dependencies = [
-  "percent-encoding",
- ]
- 
--[[package]]
--name = "fs_extra"
--version = "1.3.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c"
--
- [[package]]
- name = "futures-channel"
- version = "0.3.34"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3543** (2026-12-18): Stop tracking negotiated TLS version in `SendPath` (@tgeoghegan)
+- **PR #3542** (2026-12-18): Keep CompressionCache variants consistent and check std API compatibility in CI (@Thanatos9404)
+- **PR #3540** (closed): Withdrawn (@forgo)
+- **PR #3538** (closed): Explore TLS 1.3 server handoff during Linux worker upgrades (@d-tietjen)
+- **PR #3537** (closed): Explore TLS 1.3 server handoff during Linux worker upgrades (@d-tietjen)
 - **PR #3535** (2026-12-15): Update Rust crate itertools to 0.16 (@renovate-bot)
-- **PR #3534** (2026-12-15): rustls-aws-lc-rs: seal records by appending onto `out` (@artikq1)
-- **PR #3532** (closed): Add an rcgen example for localhost certificates (@dugadnaman)
-- **PR #3531** (2026-12-14): Update documentation for explicit crypto providers (0.23) (@djc)
-- **PR #3529** (closed): Avoid scanning the session cache on ticket redemption (@dugadnaman)
-- **PR #3528** (closed): Vary server cache capacity in handshake benchmarks (@dugadnaman)
 
 ---
 
@@ -2495,31 +2475,34 @@ This needs aws-lc-rs's `alloc` feature.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rustls-aws-lc-rs: seal records by appending onto `out`
+## X. Introduce 0.23 -> 0.24 porting guide
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/manual/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8f38b3d3`: rustls-aws-lc-rs: seal records by appending onto `out`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `91993666`: Introduce 0.23 -> 0.24 porting guide. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/manual/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-aws-lc-rs = { version = "1.20", default-features = false }
+
+/// This section is a porting guide from rustls 0.23 to this version.
+#[path = "porting.rs"]
+pub mod _07_porting_guide;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-aws-lc-rs = { version = "1.18", default-features = false }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8f38b3d3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `91993666` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

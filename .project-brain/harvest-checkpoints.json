@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T16:17:41.149Z",
+  "last_updated": "2026-12-18T16:32:06.814Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
-      "verified_at": "2026-12-18T13:01:20.528Z",
+      "content_hash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
+      "verified_at": "2026-12-18T16:32:06.813Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-18T13:01:20.528Z"
+      "last_updated": "2026-12-18T16:32:06.813Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4176,14 +4176,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustls-rustls",
-      "content_hash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
-      "verified_at": "2026-12-15T16:05:25.596Z",
+      "content_hash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
+      "verified_at": "2026-12-18T16:32:01.739Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T16:05:25.596Z"
+      "last_updated": "2026-12-18T16:32:01.739Z"
     },
     "liyupi/yu-ai-agent": {
       "repository": "liyupi/yu-ai-agent",
@@ -8991,14 +8991,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-workflows",
-      "content_hash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
-      "verified_at": "2026-12-17T12:17:23.734Z",
+      "content_hash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
+      "verified_at": "2026-12-18T16:31:58.705Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T12:17:23.734Z"
+      "last_updated": "2026-12-18T16:31:58.705Z"
     },
     "postgresml/postgresml": {
       "repository": "postgresml/postgresml",
@@ -22161,14 +22161,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy",
-      "content_hash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
-      "verified_at": "2026-12-11T01:58:50.047Z",
+      "content_hash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
+      "verified_at": "2026-12-18T16:31:48.101Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-11T01:58:50.047Z"
+      "last_updated": "2026-12-18T16:31:48.101Z"
     },
     "google/magenta-realtime-3": {
       "repository": "google/magenta-realtime-3",

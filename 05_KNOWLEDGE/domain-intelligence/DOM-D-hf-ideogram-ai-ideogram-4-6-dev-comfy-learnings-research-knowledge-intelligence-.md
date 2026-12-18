@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-11T01:59:39.699Z",
+  "timestamp": "2026-12-18T16:32:11.289Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-11T01:59:39.699Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-18T16:32:11.289Z`  
 > **Learning ID**: `LEARN-EVO-hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Source Version**: `hf-ideogram-`  
 > **License**: Open-Source  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-11T01:58:49.173Z  
+> **Timestamp**: 2026-12-18T16:31:47.136Z  
 > **Learning ID**: `learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-11T01:58:49.027Z  
+> **Harvest Timestamp**: 2026-12-18T16:31:46.979Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 28623 downloads | 406 likes
+- **Stars / Engagement**: 451787 downloads | 1263 likes
 
 ---
 

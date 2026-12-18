@@ -20099,3 +20099,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-nanbeige-nanbeige4-3-3b` | `https://huggingface.co/Nanbeige/Nanbeige4.3-3B` | `hf-nanbeig` | Multi-dimensional audit evidence | 2026-12-18T16:17:32.245Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `967e35c1` | Multi-dimensional audit evidence | 2026-12-18T16:17:41.139Z |
 | `learn-dom-h-e404788f` | `project://doobidoo-mcp-memory-service` | `967e35c1` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md` | 2026-12-18T16:18:20.642Z |
+| `learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy` | `https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy` | `hf-ideogra` | Multi-dimensional audit evidence | 2026-12-18T16:31:48.083Z |
+| `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `2412e03f` | Multi-dimensional audit evidence | 2026-12-18T16:31:58.695Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `91993666` | Multi-dimensional audit evidence | 2026-12-18T16:32:01.729Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `54b6d2a6` | Multi-dimensional audit evidence | 2026-12-18T16:32:06.803Z |

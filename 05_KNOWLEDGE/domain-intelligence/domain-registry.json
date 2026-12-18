@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T16:18:24.736Z",
+  "last_updated": "2026-12-18T16:32:16.035Z",
   "total_records": 4391,
   "domains": {
     "A": {
@@ -18154,8 +18154,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "3df288568ba663979e97b0ef5920ec67c1710dc7f5e0ae38b8f9a6573b34f02c",
-      "created_at": "2026-12-17T11:43:46.656Z"
+      "content_hash": "401fa4f3461f6299b2d90aac09e51c434607be48fb3639064c961b42127feea6",
+      "created_at": "2026-12-18T16:32:07.590Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -26649,8 +26649,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "902e73262cec2376e506cd5e23f8b92b36a42cf8d2b257fdc9fffe4dc0efb161",
-      "created_at": "2026-12-15T16:05:26.775Z"
+      "content_hash": "f6beac3d46aa0683fffa85a28ece1c093f78c88a93802f87b5dbf18604e10df6",
+      "created_at": "2026-12-18T16:32:02.484Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -26667,8 +26667,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "bc21490eb4c8e0acc2095a99c25dd557314d579b3ce66186253333f9ca73333e",
-      "created_at": "2026-12-15T16:05:44.931Z"
+      "content_hash": "4075c65c62879be790a3f88d2add598ab7cff9cbc8047d26bf3493c538fd639f",
+      "created_at": "2026-12-18T16:32:16.035Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",
@@ -42734,8 +42734,8 @@
       "title": "Architecture Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-architecture-intelligence-argoproj-argo-workflows-core-i.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "7fab4aecdfff1fdd07bb6679235bb85bd0bf4dbdd548a7d851b6963bf7a9b18c",
-      "created_at": "2026-12-17T12:17:24.554Z"
+      "content_hash": "c693ed89b08d0e30e6cfd37a946a187909e0b973fa70af10ea55f3ff3c715d75",
+      "created_at": "2026-12-18T16:31:59.582Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -42743,8 +42743,8 @@
       "title": "Architecture Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-workflows-learnings-architecture-intelligence-argoproj-argo-workfl.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "b4cfa4aa563f0b3dc48174fdab1636acdbcb1535eadfd5abe484b453eda6d1c1",
-      "created_at": "2026-12-17T12:17:39.575Z"
+      "content_hash": "f12eef0c67c955e1e202fcc3780c41cfa07f819966bb99bb44eec3423d14782a",
+      "created_at": "2026-12-18T16:32:13.575Z"
     },
     "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duongductrong-snapzy-core-invariants",
@@ -66872,8 +66872,8 @@
       "title": "Research & Knowledge Intelligence: ideogram-ai/Ideogram-4.6-dev-Comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-research-knowledge-intelligence-ideogram-a.md",
       "repository": "ideogram-ai/Ideogram-4.6-dev-Comfy",
-      "content_hash": "fbab6f9bf99b4f7c450b5be9eb186c2768a59adc6625885945b4d3990d7ed273",
-      "created_at": "2026-12-11T01:58:50.400Z"
+      "content_hash": "54c31ccf59f1deeffb98f4c23d6668cf3c2380b4c78e1968e892abb31d578664",
+      "created_at": "2026-12-18T16:31:48.504Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-magenta-realtime-3-core-invariants",
@@ -66932,8 +66932,8 @@
       "title": "Research & Knowledge Intelligence: hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ideogram-ai-ideogram-4-6-dev-comfy-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-ideogram-ai-ideogram-4.6-dev-comfy-learnings",
-      "content_hash": "73aa549c985850064cb2e27950162640d7d1a5534fc787da1f5adba1d4a6b874",
-      "created_at": "2026-12-11T01:59:39.847Z"
+      "content_hash": "44ac82d7fc29b6b8a2f34f19776d0104bb4c506ea2a1bcd5ac541bfdd024c94b",
+      "created_at": "2026-12-18T16:32:11.482Z"
     },
     "DOM-D-228D0FAC": {
       "record_id": "DOM-D-228D0FAC",

@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "b2677f71",
+    "sourceVersion": "54b6d2a6",
     "license": "Apache-2.0",
-    "contentHash": "cf6cd53367321e2ee7efd6c6735537122c17f893bb73a30c02486bbe065d99be",
-    "lastHarvestedAt": "2026-12-18T13:01:20.520Z",
+    "contentHash": "291e7820bcaecf25ea5612bee0a139c349006c84b23e1dfd28ccbb5a325b060e",
+    "lastHarvestedAt": "2026-12-18T16:32:06.803Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "8f38b3d3",
+    "sourceVersion": "91993666",
     "license": "NOASSERTION",
-    "contentHash": "260b644949712e1beab2f6829b7f8a51cef2493e1a1a586b50471a79263e95db",
-    "lastHarvestedAt": "2026-12-15T16:05:25.583Z",
+    "contentHash": "61a5a678ac1e672c9c093abab965c4d8a8b808cad7aedcf122011c3de11dcf34",
+    "lastHarvestedAt": "2026-12-18T16:32:01.729Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {
@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "c2c9a753",
+    "sourceVersion": "2412e03f",
     "license": "Apache-2.0",
-    "contentHash": "dfe39d577f46dbd12107c069c0e506d151dfc8cd89e7a3740f4122ff1d404f28",
-    "lastHarvestedAt": "2026-12-17T12:17:23.627Z",
+    "contentHash": "21fdc01a7f3e39350fa149a486ceaf2ae6ae8feff7565c6aa12d1d11208cedf9",
+    "lastHarvestedAt": "2026-12-18T16:31:58.695Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
@@ -14635,8 +14635,8 @@
     "sourceUrl": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy",
     "sourceVersion": "hf-ideogram-ai-ideogram-4.6-dev-comfy",
     "license": "Open-Source",
-    "contentHash": "6bf78b4520342d74b14c951ec6a833379105fdf26552705b686a95401c6a09b9",
-    "lastHarvestedAt": "2026-12-11T01:58:50.038Z",
+    "contentHash": "5b793ce3929f4a768d6737584b0f08b4ced8536b6985e500f13018001adaf087",
+    "lastHarvestedAt": "2026-12-18T16:31:48.083Z",
     "learningId": "learn-huggingface-ideogram-ai-ideogram-4-6-dev-comfy"
   },
   "hf-google-magenta-realtime-3": {
