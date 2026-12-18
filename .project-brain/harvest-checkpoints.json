@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-18T22:17:20.225Z",
+  "last_updated": "2026-12-18T22:31:30.944Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
-      "verified_at": "2026-12-13T10:05:15.236Z",
+      "content_hash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
+      "verified_at": "2026-12-18T22:31:18.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-13T10:05:15.236Z"
+      "last_updated": "2026-12-18T22:31:18.955Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -10401,14 +10401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gardener-gardener",
-      "content_hash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
-      "verified_at": "2026-12-17T18:42:44.088Z",
+      "content_hash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
+      "verified_at": "2026-12-18T22:31:30.943Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-17T18:42:44.088Z"
+      "last_updated": "2026-12-18T22:31:30.943Z"
     },
     "NirDiamant/RAG_Techniques": {
       "repository": "NirDiamant/RAG_Techniques",
@@ -14001,14 +14001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-louis-cfm-coucou",
-      "content_hash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
-      "verified_at": "2026-12-15T13:27:34.749Z",
+      "content_hash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
+      "verified_at": "2026-12-18T22:31:26.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-15T13:27:34.749Z"
+      "last_updated": "2026-12-18T22:31:26.911Z"
     },
     "lxml/lxml": {
       "repository": "lxml/lxml",

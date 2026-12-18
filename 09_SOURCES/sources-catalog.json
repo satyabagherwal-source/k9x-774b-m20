@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
-    "lastHarvestedAt": "2026-12-13T10:05:15.225Z",
+    "contentHash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
+    "lastHarvestedAt": "2026-12-18T22:31:18.934Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -6893,10 +6893,10 @@
     "repository": "gardener/gardener",
     "platform": "github",
     "sourceUrl": "https://github.com/gardener/gardener",
-    "sourceVersion": "81e8b5a7",
+    "sourceVersion": "1514ec7f",
     "license": "Apache-2.0",
-    "contentHash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
-    "lastHarvestedAt": "2026-12-17T18:42:44.075Z",
+    "contentHash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
+    "lastHarvestedAt": "2026-12-18T22:31:30.931Z",
     "learningId": "learn-github-gardener-gardener"
   },
   "nirdiamant-rag_techniques": {
@@ -9303,10 +9303,10 @@
     "repository": "Louis-CFM/coucou",
     "platform": "github",
     "sourceUrl": "https://github.com/Louis-CFM/coucou",
-    "sourceVersion": "da154ac9",
+    "sourceVersion": "ae5312ae",
     "license": "MIT",
-    "contentHash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
-    "lastHarvestedAt": "2026-12-15T13:27:34.635Z",
+    "contentHash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
+    "lastHarvestedAt": "2026-12-18T22:31:26.775Z",
     "learningId": "learn-github-louis-cfm-coucou"
   },
   "lxml-lxml": {

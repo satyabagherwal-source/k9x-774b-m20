@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-18T22:17:33.255Z",
+  "last_updated": "2026-12-18T22:31:43.223Z",
   "total_verified_learnings": 9358,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 37974,
+  "total_items": 37977,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223517,8 +223517,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "81e8b5a7",
-      "content_hash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
+      "source_version": "1514ec7f",
+      "content_hash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -223676,6 +223676,11 @@
           "number": 14646,
           "title": "nil pointer in CheckPodCIDRsInNodes for single-stack shoots",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 14852,
+          "title": "Upgrade `etcd-druid` to `v0.40.1`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223683,7 +223688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-17T18:42:43.585Z",
+      "verified_at": "2026-12-18T22:31:30.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223725,10 +223730,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "81e8b5a7",
-      "content_hash": "aeef10b4beed0549f11bfdaf151ddab816e8d8670bad10587f3a24a74371cc19",
+      "source_version": "1514ec7f",
+      "content_hash": "16cbf490d226f6128d577227973efb301d8d48872fdcefa33ea594952d3f4a79",
       "domain_letter": "L",
-      "persisted_at": "2026-12-17T18:42:44.869Z"
+      "persisted_at": "2026-12-18T22:31:31.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -223737,10 +223742,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "81e8b5a7",
-      "content_hash": "e7c30cbcffcac55ddd0f6495fd3ff91a74f0d158192dc85a3c542cd560e7df91",
+      "source_version": "1514ec7f",
+      "content_hash": "c6842aace518583656b503d8c48128e0e6a4012287e339081ed40d5fae1d904f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-17T18:42:45.218Z"
+      "persisted_at": "2026-12-18T22:31:32.237Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -223914,9 +223919,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b00426e9650a3e8650b019a11018b231395bbf81e6abc1468e170d83bff62d1",
+      "content_hash": "18f335f12311bfafdf79dccb0cc9cb3ba4fd0a4769e802e1d4f52991ea9d6259",
       "domain_letter": "L",
-      "persisted_at": "2026-12-16T15:52:40.937Z"
+      "persisted_at": "2026-12-18T22:31:42.842Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -223926,9 +223931,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "6293027df475529aefa5d0914ed07a93474cd52560b968e5a72c1a3c5efaa5a4",
+      "content_hash": "d831c218af1bd87f6708dc71df90d9347e46a28b9246db957c1c398e8228f906",
       "domain_letter": "K",
-      "persisted_at": "2026-12-16T15:52:41.229Z"
+      "persisted_at": "2026-12-18T22:31:43.223Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -277125,8 +277130,8 @@
       "slug": "louis-cfm-coucou",
       "platform": "github",
       "source_url": "https://github.com/Louis-CFM/coucou",
-      "source_version": "da154ac9",
-      "content_hash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
+      "source_version": "ae5312ae",
+      "content_hash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
       "dossier_path": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md",
       "promoted_rules": [
@@ -277151,7 +277156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-15T13:27:34.223Z",
+      "verified_at": "2026-12-18T22:31:26.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277179,10 +277184,10 @@
       "relative_path": "12_DECISIONS/ADR-louis-cfm-coucou-adr-subsystem-boundary-modular-decoupling-in-louis-cfm-coucou.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "da154ac9",
-      "content_hash": "37df7bd420617dc2358030c2ac89fcaa5424b8fa05b0f8af8141f98d2b95d4f9",
+      "source_version": "ae5312ae",
+      "content_hash": "4541b6fbbb4c2be29cf24f4d6a084c28f8bb97920b79804b74fbd7e7bedaafd5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:27:35.882Z"
+      "persisted_at": "2026-12-18T22:31:28.306Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou",
@@ -277191,10 +277196,10 @@
       "relative_path": "08_VERIFICATION/louis-cfm-coucou-verification-protocol-empirical-defect-shield-for-louis-cfm-cou.md",
       "title": "Verification Protocol: Empirical Defect Shield for Louis-CFM/coucou",
       "repository": "Louis-CFM/coucou",
-      "source_version": "da154ac9",
-      "content_hash": "dcfe06e76d3543a8cbeaab740c7e3c906bafbf607a0ef30048542e3f8551f404",
+      "source_version": "ae5312ae",
+      "content_hash": "1f02e6e6b4c5a5e3d3dfdb45662ea5341c843b7d960058f73fb7ab01eac4fd1d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:27:36.193Z"
+      "persisted_at": "2026-12-18T22:31:28.643Z"
     },
     "rule-8757": {
       "learning_id": "rule-8757",
@@ -277319,9 +277324,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "f512db599bf2faa2510319bf216b8e7ac90e081763e99caf289110d330bb0360",
+      "content_hash": "f215a7b2022e8e48c367904083a4f87ee9af19e76280a5e8431c4eeacd0bdf96",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:28:29.157Z"
+      "persisted_at": "2026-12-18T22:31:39.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-louis-cfm-coucou-learnings",
@@ -277331,9 +277336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for louis-cfm-coucou-learnings",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "ee2cfeaa612d0544a2f0f3bca128e205f4dcbc34e7daedbf0b6b03791185a357",
+      "content_hash": "ef3b7603585a32f8d1d72094d532c7552f4f89bb4d7bfe979261dddafda1b1f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-15T13:28:29.486Z"
+      "persisted_at": "2026-12-18T22:31:39.450Z"
     },
     "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql": {
       "item_id": "candidate_directive-web-ui-align-literal-and-duration-keyword-parsing-with-promql",
@@ -303447,7 +303452,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
+      "content_hash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -303456,7 +303461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-13T10:05:14.811Z",
+      "verified_at": "2026-12-18T22:31:18.467Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -303473,9 +303478,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "cdac9b32fa30599e381c6a24ce0906412a48e52720b9e3f748b5289661d428a0",
+      "content_hash": "0db7c58f05b09f3f6ec5070b6df296d2f4e2db7086de44c000cc1cc5deb830fb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T10:05:15.675Z"
+      "persisted_at": "2026-12-18T22:31:19.470Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -303511,9 +303516,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "f998e66fe477cb007b6e220ccbed6faddd3229cc760300ba5502e43042f45b7f",
+      "content_hash": "369b683b0e650109791514c8220780b258b5b750acf58cd402240b51baa9d35b",
       "domain_letter": "D",
-      "persisted_at": "2026-12-13T10:05:37.365Z"
+      "persisted_at": "2026-12-18T22:31:35.994Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -507092,10 +507097,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-louis-cfm-coucou-technical-construction-intelligence-louis-cfm-coucou-core-invar.md",
       "title": "Technical Construction Intelligence: Louis-CFM/coucou Core Invariants",
       "repository": "Louis-CFM/coucou",
-      "source_version": "da154ac9",
-      "content_hash": "9d1ef77f79da431cb7e8385cf7466beb0adaed8e703f7d43463a1667f6e096e4",
+      "source_version": "ae5312ae",
+      "content_hash": "885ce6ee7650e7dca5f2d3b7f6d2ae0122a7533e2638c424d942bd7b69748830",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:27:35.555Z"
+      "persisted_at": "2026-12-18T22:31:27.917Z"
     },
     "candidate_directive-bump-github-codeql-action-from-4-39-5-to-4-39-6": {
       "item_id": "candidate_directive-bump-github-codeql-action-from-4-39-5-to-4-39-6",
@@ -507117,9 +507122,9 @@
       "title": "Technical Construction Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "repository": "louis-cfm-coucou-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4eb7fee80cb23d7cf6b4b25b8f748d699b2dd64044f5e3707ea3e33ac21f2fd",
+      "content_hash": "61f78a8eb4e97b6482e17c7467b4781a6f4160feace82bf22fd55ae2ae5851b9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-15T13:28:28.792Z"
+      "persisted_at": "2026-12-18T22:31:38.738Z"
     },
     "candidate_directive-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6": {
       "item_id": "candidate_directive-deps-bump-github-codeql-action-from-4-39-5-to-4-39-6",
@@ -532664,6 +532669,44 @@
       "content_hash": "75c1841260711ae5944dc66722d9a46db5dee4be78cddd03cfb9ec946ab378d1",
       "domain_letter": "H",
       "persisted_at": "2026-12-18T22:17:30.413Z"
+    },
+    "candidate_directive-windows-and-linux-0-8-4-coucou-brain-0-16-1-the-claude-limit-connect-on-windo": {
+      "item_id": "candidate_directive-windows-and-linux-0-8-4-coucou-brain-0-16-1-the-claude-limit-connect-on-windo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZVB-windows-and-linux-0-8-4-coucou-brain-0-16-1-the-claude-limit-connect-on-windo.md",
+      "title": "Windows and Linux 0.8.4, coucou-brain 0.16.1: the Claude limit, Connect on Windo",
+      "repository": "louis-cfm-coucou-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6549147adc738c2ce2c08c3ddddd418b88fb54e2231221667ef092beb69e02fe",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-18T22:31:38.328Z"
+    },
+    "rule-14852": {
+      "learning_id": "rule-14852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 14852,
+      "title": "Upgrade `etcd-druid` to `v0.40.1`",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "1514ec7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-18T22:31:30.407Z"
+    },
+    "candidate_directive-upgrade-etcd-druid-to-v0-40-1": {
+      "item_id": "candidate_directive-upgrade-etcd-druid-to-v0-40-1",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C30R-upgrade-etcd-druid-to-v0-40-1.md",
+      "title": "Upgrade `etcd-druid` to `v0.40.1`",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cbd203907437a4a3e89def88b2521df8245396bf80108bc3d18c84eecdc84df",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-18T22:31:42.411Z"
     }
   },
   "ai-builder-brain": {

@@ -20176,3 +20176,6 @@ Every entry in this ledger must capture:
 | `learn-github-bitterbot-ai-bitterbot-desktop` | `https://github.com/Bitterbot-AI/bitterbot-desktop` | `76b41457` | Multi-dimensional audit evidence | 2026-12-18T22:03:06.126Z |
 | `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-18T22:17:13.012Z |
 | `learn-github-0xcub3-wblock` | `https://github.com/0xCUB3/wBlock` | `f23c6139` | Multi-dimensional audit evidence | 2026-12-18T22:17:20.213Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-18T22:31:18.934Z |
+| `learn-github-louis-cfm-coucou` | `https://github.com/Louis-CFM/coucou` | `ae5312ae` | Multi-dimensional audit evidence | 2026-12-18T22:31:26.775Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `1514ec7f` | Multi-dimensional audit evidence | 2026-12-18T22:31:30.931Z |

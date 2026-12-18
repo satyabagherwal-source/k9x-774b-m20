@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T22:17:20.220Z",
-  "total_cycles_completed": 18939,
-  "total_learnings_persisted": 18939,
-  "total_rules_promoted": 16072,
+  "last_updated": "2026-12-18T22:31:30.939Z",
+  "total_cycles_completed": 18942,
+  "total_learnings_persisted": 18942,
+  "total_rules_promoted": 16073,
   "history": [
-    {
-      "timestamp": "2026-12-18T03:22:30.340Z",
-      "repository": "ibm-granite/granite-docling-v2-2b",
-      "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T03:22:33.536Z",
-      "repository": "unhappychoice/gitlogue",
-      "learningId": "learn-github-unhappychoice-gitlogue",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-18T03:22:46.280Z",
-      "repository": "Mintplex-Labs/anything-llm",
-      "learningId": "learn-github-mintplex-labs-anything-llm",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-18T03:37:19.522Z",
       "repository": "mistralai/Mistral-Multimodal-Embed-1B",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-18T22:17:20.220Z",
       "repository": "0xCUB3/wBlock",
       "learningId": "learn-github-0xcub3-wblock",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T22:31:18.942Z",
+      "repository": "Contrastive-LM/CLM-v0.1-8B",
+      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T22:31:26.907Z",
+      "repository": "Louis-CFM/coucou",
+      "learningId": "learn-github-louis-cfm-coucou",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-18T22:31:30.939Z",
+      "repository": "gardener/gardener",
+      "learningId": "learn-github-gardener-gardener",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

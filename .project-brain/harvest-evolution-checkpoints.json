@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-18T22:17:33.567Z",
+  "last_updated": "2026-12-18T22:31:43.559Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-18T16:01:23.527Z",
@@ -358,7 +358,7 @@
       "staged_for_review": 1
     },
     "gardener-gardener-learnings.md": {
-      "processed_at": "2026-12-16T15:52:39.978Z",
+      "processed_at": "2026-12-18T22:31:39.871Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1513,9 +1513,9 @@
       "staged_for_review": 0
     },
     "louis-cfm-coucou-learnings.md": {
-      "processed_at": "2026-12-15T13:28:25.016Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-18T22:31:36.452Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "hf-nvidia-nvidia-nemotron-labs-dory1.0-4b-bf16-learnings.md": {
       "processed_at": "2026-12-16T07:14:03.136Z",
@@ -1828,7 +1828,7 @@
       "staged_for_review": 1
     },
     "hf-contrastive-lm-clm-v0.1-8b-learnings.md": {
-      "processed_at": "2026-12-13T10:05:36.849Z",
+      "processed_at": "2026-12-18T22:31:35.418Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -5058,7 +5058,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 11961,
+  "total_dossiers_evaluated": 11964,
   "total_canonical_promoted": 1071,
-  "total_staged_for_review": 8840
+  "total_staged_for_review": 8842
 }

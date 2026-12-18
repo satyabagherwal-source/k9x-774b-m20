@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261217-2P0B",
-    "timestamp": "2026-12-17T02:05:00.827Z",
-    "repository": "alibaba/zvec",
-    "learningId": "learn-github-alibaba-zvec",
-    "contentHash": "8a40ac189f272c8bf4539fc9f08497125c41ea18df434f2a4f4fb7c4cc98e6f1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-JZ95",
-    "timestamp": "2026-12-17T02:18:27.257Z",
-    "repository": "PrunaAI/P-Image-OSS",
-    "learningId": "learn-huggingface-prunaai-p-h3-image",
-    "contentHash": "e010e11d8eccc9c820aa7f5bc5643f657270d4504ac751d8876511da70713025",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261217-K71I",
-    "timestamp": "2026-12-17T02:18:37.350Z",
-    "repository": "krakend/krakend-ce",
-    "learningId": "learn-github-krakend-krakend-ce",
-    "contentHash": "fa4c47ff17c7031cb90f03502260987786676672ed557c0d4d7d96066d0e03ad",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261217-KAQC",
     "timestamp": "2026-12-17T02:18:42.132Z",
     "repository": "langchain4j/langchain4j",
@@ -7490,6 +7445,51 @@
     "repository": "0xCUB3/wBlock",
     "learningId": "learn-github-0xcub3-wblock",
     "contentHash": "761c5d39629e2fe9d7415592f7a00eee51c0136d0ab77480c63ac28bd36ecf9f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BKWG",
+    "timestamp": "2026-12-18T22:31:18.928Z",
+    "repository": "Contrastive-LM/CLM-v0.1-8B",
+    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+    "contentHash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BQY9",
+    "timestamp": "2026-12-18T22:31:26.769Z",
+    "repository": "Louis-CFM/coucou",
+    "learningId": "learn-github-louis-cfm-coucou",
+    "contentHash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261218-BU5P",
+    "timestamp": "2026-12-18T22:31:30.925Z",
+    "repository": "gardener/gardener",
+    "learningId": "learn-github-gardener-gardener",
+    "contentHash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

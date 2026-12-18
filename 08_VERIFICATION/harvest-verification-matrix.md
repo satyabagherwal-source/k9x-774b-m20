@@ -20143,3 +20143,6 @@
 | `CYCLE-20261218-BAPZ` | `2026-12-18T22:03:06.119Z` | `Bitterbot-AI/bitterbot-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8413` | Yes (`133ec08b...`) |
 | `CYCLE-20261218-TG6N` | `2026-12-18T22:17:13.007Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`54c8b854...`) |
 | `CYCLE-20261218-TLQO` | `2026-12-18T22:17:20.208Z` | `0xCUB3/wBlock` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14851` | Yes (`761c5d39...`) |
+| `CYCLE-20261218-BKWG` | `2026-12-18T22:31:18.928Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`3a080fe4...`) |
+| `CYCLE-20261218-BQY9` | `2026-12-18T22:31:26.769Z` | `Louis-CFM/coucou` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/louis-cfm-coucou-learnings.md` | Yes (`49a57fe2...`) |
+| `CYCLE-20261218-BU5P` | `2026-12-18T22:31:30.925Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 14852` | Yes (`703ad3c9...`) |

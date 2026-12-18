@@ -38,8 +38,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-18T22:17:24.413Z",
-    "lastVerified": "2026-12-18T22:17:24.413Z",
+    "lastChecked": "2026-12-18T22:31:35.156Z",
+    "lastVerified": "2026-12-18T22:31:35.156Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -240,9 +240,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-18T21:32:29.606Z",
+    "lastChecked": "2026-12-18T22:31:30.427Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-18T21:32:29.606Z"
+    "lastVerified": "2026-12-18T22:31:30.427Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -685,9 +685,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-18T15:15:48.383Z",
+    "lastChecked": "2026-12-18T22:31:25.230Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-18T15:15:48.383Z"
+    "lastVerified": "2026-12-18T22:31:25.230Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -867,14 +867,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-17T18:42:42.169Z",
-    "lastVerified": "2026-12-17T18:42:42.169Z",
+    "lastChecked": "2026-12-18T22:31:28.733Z",
+    "lastVerified": "2026-12-18T22:31:28.733Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "643e37facb3126f4a7c8295547062855b975d587ce438e066187fa2f56c2d674",
+    "contentHash": "703ad3c970a9684f3e39a4e8501a3e034965bf3f7fdd38082c495771e8d82ec1",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1309,12 +1309,12 @@
     "officialUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceType": "hugging face",
     "technology": "ai-model",
-    "lastChecked": "2026-12-13T10:05:13.989Z",
-    "lastVerified": "2026-12-13T10:05:13.989Z",
+    "lastChecked": "2026-12-18T22:31:17.802Z",
+    "lastVerified": "2026-12-18T22:31:17.802Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "2f81893d357cdb3d71d5275cf9f31cace825e7141d4af4d4e2e0f87ac71c9bc4",
+    "contentHash": "3a080fe4d0af7b09bab29982ebbb2f7588bed26591c820bdaa6dc8cc97ef9c23",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
     "closedIssuesCount": 0,
@@ -5155,9 +5155,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-12-17T15:58:34.557Z",
+    "lastChecked": "2026-12-18T22:31:27.954Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-12-17T15:58:34.557Z"
+    "lastVerified": "2026-12-18T22:31:27.954Z"
   },
   "datadog-glommio": {
     "name": "glommio",
@@ -6323,9 +6323,9 @@
   "vercel-labs-opensrc": {
     "name": "opensrc",
     "officialUrl": "https://github.com/vercel-labs/opensrc",
-    "lastChecked": "2026-12-17T05:55:07.574Z",
+    "lastChecked": "2026-12-18T22:31:15.216Z",
     "revisionIdentifier": "b51de608",
-    "lastVerified": "2026-12-17T05:55:07.574Z"
+    "lastVerified": "2026-12-18T22:31:15.216Z"
   },
   "hf-intfloat-multilingual-e5-small": {
     "name": "intfloat/multilingual-e5-small",
@@ -10820,14 +10820,14 @@
     "officialUrl": "https://github.com/Louis-CFM/coucou",
     "sourceType": "github",
     "technology": "Swift",
-    "lastChecked": "2026-12-15T13:27:33.646Z",
-    "lastVerified": "2026-12-15T13:27:33.646Z",
+    "lastChecked": "2026-12-18T22:31:25.679Z",
+    "lastVerified": "2026-12-18T22:31:25.679Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-louis-cfm-coucou",
-    "contentHash": "4ab69ece02a3af99d887c3e6642910d9aef631ea3c6f2713d21792fffabfebf2",
+    "contentHash": "49a57fe2709485ffc0d7c4300a4d354d6705eb44f960256a8986f6368a4dcbc1",
     "promotedRulesCount": 0,
-    "recentFixesCount": 9,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

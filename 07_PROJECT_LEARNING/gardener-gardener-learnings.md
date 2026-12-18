@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `81e8b5a7`  
+> **Source Version**: `1514ec7f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-17T18:42:42.175Z  
+> **Timestamp**: 2026-12-18T22:31:28.741Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-17T18:42:42.169Z  
+> **Harvest Timestamp**: 2026-12-18T22:31:28.733Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3497 stars
+- **Stars / Engagement**: 3496 stars
 
 ---
 
@@ -726,11 +726,16 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16597** (2026-12-17): **Update module github.com/perses/perses to v0.55.2**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [github.com/perses/perses](https://redirect.github.com/perses/perses) | `v0.55.1` → `v0.55.2` | ![age](https://developer.mend.io/api/mc/badges/age/go/github.com%2fperses%2fperses/v0.55.2?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/go/github.com%2fperses%2fperses/v0.55.1/v0.55.2?slim=true) |  ---  ### Release Notes  <details> <summary>perses/perses (github.com/perses/perses)</summary>  ### [`v0.55.2`](https://redirect.github.com/perses/perses/releases/tag/v0.55.2): 0.55.2 / 2026-12-16  [Compare Source](https://redirect.github.com/perses/perses/compare/v0.55.1...v0.55.2)  This patch release fixes three vulnerabilities, and comes with the shared libraries v0.55.2, which fix a fourth one. We recommend upgrading.  - With the native authorization, a role binding grants its role to a user name, even when no user has this name yet or   when the user has been deleted. Anyone could then sign up with this name and get the role. The sign-up is now refused   when a role binding names the user, and it is disabled when the authentication is enabled without the native   provider. When the native provider is enabled together with an OAuth or OIDC provider, we recommend setting   `security.authentication.disable_sign_up: true`: see   [Sign-up and role bindings](h
+- **Issue #16609** (2026-12-18): **Update golang.org/x/exp digest to e646087**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [golang.org/x/exp](https://pkg.go.dev/golang.org/x/exp) | require | digest | `b7a3c82` → `e646087` |  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At any time (no schedule defined)  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR becomes conflicted, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR and you won't be reminded about this update again.  ---   - [ ] <!-- rebase-check -->If you want to rebase/retry this PR, check this box  ---  **Release note**: ```other dependency NONE ``` <!--renovate-debug:eyJjcmVhdGVkSW5WZXIiOiI0NS4zNi4wIiwibGFiZWxzIjpbImtpbmQvZW5oYW5jZW1lbnQiXSwidGFyZ2V0QnJhbmNoIjoibWFzdGVyIiwidXBkYXRlZEluVmVyIjoiNDUuMzYuMCJ9--> 
+  **Post-Mortem & Fix Analysis**:
+  > /label skip-review
+  > [APPROVALNOTIFIER] This PR is **NOT APPROVED**  This pull-request has been approved by: **Once this PR has been reviewed and has the lgtm label**, please assign [scheererj](https://github.com/scheererj) for approval. For more information see [the Code Review Process](https://gardener.cloud/docs/contribute/#pull-request-checklist).  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  <details open> Needs approval from an approver in each of these files:  - **[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)**  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":["scheererj"]} -->
 
-- **Issue #16596** (2026-12-17): **Restart containerd when the registry CA certificate changes**
-  *Symptoms*: <!-- Please ensure that you do not include company internal information. -->  **How to categorize this PR?** <!-- Please select area, kind, and priority for this pull request. This helps the community categorizing it. Replace below TODOs or exchange the existing identifiers with those that fit best in your opinion. If multiple identifiers make sense you can also state the commands multiple times, e.g.   /area control-plane   /area auto-scaling   ...  If the PR affects cryptography or security mechanisms (encryption, keys, ciphers, hashes, signatures, etc.), mark it as crypto relevant. /label crypto  "/area" identifiers:     audit-logging|auto-scaling|backup|compliance|control-plane-migration|control-plane|cost|delivery|dev-productivity|disaster-recovery|documentation|high-availability|logging|metering|monitoring|networking|open-source|ops-productivity|os|performance|quality|robustness|scalability|security|storage|testing|usability|user-management "/kind" identifiers:     api-change|bug|cleanup|discussion|enhancement|epic|flake|impediment|poc|post-mortem|question|regression|task|technical-debt|test --> /area usability /kind bug  **What this PR does / why we need it**: `containerd.service` already lists `/var/lib/ca-certificates-local/ROOTcerts.crt` in its `FilePaths`, so gardener-node-agent restarts containerd when the root CA bundle changes in the OSC. The registry CA file (`/var/lib/ca-certificates-local/registry-ca.crt`, written by the `rootcertificates` component) was not 
+- **Issue #16608** (2026-12-18): **Update dependency gardener/alpine-iptables to v3.25.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Update | Change | |---|---|---| | [gardener/alpine-iptables](https://redirect.github.com/gardener/alpine-iptables) | minor | `3.24.4` → `3.25.0` |  ---  ### Release Notes  <details> <summary>gardener/alpine-iptables</summary>  ### [`v3.25.0`](https://redirect.github.com/gardener/alpine-iptables/releases/tag/3.25.0)  [Compare Source](https://redirect.github.com/gardener/alpine-iptables/compare/3.24.4...3.25.0)  #### application/spdx+json  - alpine-iptables-sbom-ref: `europe-docker.pkg.dev/gardener-project/releases/gardener/alpine-iptables@sha256:a4240878c39e6471e486288ea45238618f384152033e16301d5af8a3baae911a` - alpine-iptables-sbom-ref: `europe-docker.pkg.dev/gardener-project/releases/gardener/alpine-iptables@sha256:c618b0d1ec057db88de2513285e280ac6ec2be652b12a9942aa0385fd1713346`  #### application/vnd.cyclonedx+json  - alpine-iptables-sbom-ref: `europe-docker.pkg.dev/gardener-project/releases/gardener/alpine-iptables@sha256:19ebd4ba762e76fc370af8eec8ec08a469a7c9388b96ef25ee83b1901b00b035` - alpine-iptables-sbom-ref: `europe-docker.pkg.dev/gardener-project/releases/gardener/alpine-iptables@sha256:301c849a9faffb622ac13017124299546b012a0ad0bd07575fa28feb53577eb2`  #### Container (OCI) Images  - alpine-iptables: `europe-docker.pkg.dev/gardener-project/releases/gardener/alpine-iptables:3.25.0`  </details>  ---  ### Configuration  📅 **Schedule**: (UTC)  - Branch creation   - At any time (no schedule defined) - Automerge   - At 
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16608#pullrequestreview-6408343963" title="Approved">oliver-goetz</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/master/OWNERS)~~ [oliver-goetz]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -747,222 +752,346 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2e037c16` (2026-12-17)
-**Commit Message**: Fix nil pointer in CheckPodCIDRsInNodes for single-stack shoots (#16589)
+### Incident Patch 1: `7091296f` (2026-12-18)
+**Commit Message**: Upgrade `etcd-druid` to `v0.40.1` (#16599)
 
-Infrastructure .status.networking is only populated by providers supporting
-dual-stack. Only require it when migrating to dual-stack, so that a stale
-DualStackNodesMigrationReady constraint on single-stack shoots can be removed.
+* Upgrade `etcd-druid` to `v0.40.1`
 
-Signed-off-by: Sebastian Stauch <[REDACTED_EMAIL]>
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
 
-**File**: `pkg/gardenlet/operation/botanist/dualstackmigration.go` (modified, +7/-3)
+* Switch to `.spec.etcd.externallyManagedMembers.addresses` in `Etcd`
+
+`.spec.externallyManagedMemberAddresses` is deprecated since `etcd-druid@v0.40.0`.
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
+
+* Enable dynamic endpoint handling in `Etcd` API
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+
+* Specify generic kubeconfig for `backup-restore` via `Etcd` API
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
+
+* Restrict `node-agent-restriction` webhook to `gardener-node-agent` requests via `matchConditions`
+
+The webhook only acts on requests from `gardener-node-agent` users. Without `matchConditions`, `kube-apiserver` called it for all `Node` updates and `CertificateSigningRequest` creations, e.g., by `kubelet`s.
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+Assisted-by: Claude <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: rfranzke <[REDACTED_EMAIL]>
+
+**File**: `docs/concepts/gardenlet.md` (modified, +1/-1)
 ```diff
-@@ -164,9 +164,13 @@ func (b *Botanist) CheckPodCIDRsInNodes(ctx context.Context) error {
- 		return fmt.Errorf("failed getting Infrastructure resource: %w", err)
- 	}
+@@ -569,7 +569,7 @@ This reconciler watches for the `extensionsv1alpha1.Worker` resource in the cont
+ This controller only runs if `gardenlet` is responsible for a self-hosted `Shoot` with managed infrastructure.
+ It manages the lifecycle of control-plane `Machine`s as externally managed ETCD members.
  
--	infrastructureReadyForDualStackMigration := len(infrastructure.Status.Networking.Nodes) == 2
--	if !infrastructureReadyForDualStackMigration {
--		return nil
-+	// Only migrations to dual-stack require the infrastructure to provide node CIDRs for both IP families. Not all
-+	// providers populate .status.networking (it is only set when dual-stack is supported), hence it might be nil.
-+	if len(b.Shoot.GetInfo().Spec.Networking.IPFamilies) > 1 {
-+		infrastructureReadyForDualStackMigration := infrastructure.Status.Networking != nil && len(infrastructure.Status.Networking.Nodes) == 2
-+		if !infrastructureReadyForDualStackMigration {
-+			return nil
-+		}
- 	}
+-When a control-plane `Machine` reports an address in `.status.addresses[]`, the controller adds a finalizer (`gardenlet.gardener.cloud/etcd-member`) and appends the machine's preferred IP address to `.spec.externallyManagedMemberAddresses[]` (and increments `.spec.replicas`) on both `etcd-main` and `etcd-events` `Etcd` objects.
++When a control-plane `Machine` reports an address in `.status.addresses[]`, the controller adds a finalizer (`gardenlet.gardener.cloud/etcd-member`) and appends the machine's preferred IP address to `.spec.etcd.externallyManagedMembers.addresses[]` (and increments `.spec.replicas`) on both `etcd-main` and `etcd-events` `Etcd` objects.
+ This registers the machine with `etcd-druid` as an externally managed ETCD member.
  
- 	network, err := b.Shoot.Components.Extensions.Network.Get(ctx)
+ When the machine is being deleted, MCM first drains the node and then suspends instance deletion by setting the `InstanceDeletionSuspended` condition to `True` on the machine (via the `node.machine.sapcloud.io.suspend-instance-deletion/remove-etcd-member` annotation, which the worker extension sets on the control-plane pool's `MachineDeployment` template so that it is present on all control-plane machines at creation time).
 ```
 
-**File**: `pkg/gardenlet/operation/botanist/dualstackmigration_test.go` (modified, +84/-0)
+**File**: `docs/concepts/resource-manager.md` (modified, +3/-0)
 ```diff
-@@ -5,16 +5,25 @@
- package botanist_test
+@@ -1204,6 +1204,9 @@ This prevents a compromised `gardener-node-agent` from requesting a client certi
+ > [!NOTE]
+ > `Lease` `create` requests are deliberately not hardened by this webhook. The `node-agent-authorizer` derives the allowed `Lease` names from `Node` labels (made immutable above) and the operating system config secret annotation, never from existing `Lease`s. It already restricts `get`/`update`/`patch` by name, and `create` can neither seize an existing leader-election `Lease` (it already exists) nor feed any authorization input.
  
- import (
-+	"context"
- 	"time"
++The webhook only acts on requests from `gardener-node-agent` users, hence its `matchConditions` select requests whose username starts with `gardener.cloud:node-agent:machine:` and whose groups contain `gardener.cloud:node-agents`.
++This way, the `kube-apiserver` does not call it for requests from other users, e.g., `CertificateSigningRequest`s created by `kubelet`s.
++
+ Its `failurePolicy` is `Fail`: the webhook enforces a security boundary, so an `Ignore` policy would let a compromised `gardener-node-agent` widen its authorization scope during any `gardener-resource-manager` downtime, defeating the hardening.
  
- 	. "github.com/onsi/ginkgo/v2"
- 	. "github.com/onsi/gomega"
-+	"go.uber.org/mock/gomock"
- 	corev1 "k8s.io/api/core/v1"
+ ### Authorization Webhooks
+```
+
+**File**: `extensions/pkg/webhook/controlplane/genericmutator/mutator_test.go` (modified, +2/-2)
+```diff
+@@ -361,8 +361,8 @@ var _ = Describe("Mutator", func() {
+ 				return &druidcorev1alpha1.Etcd{
+ 					ObjectMeta: metav1.ObjectMeta{Name: "etcd-main", Namespace: namespace},
+ 					Spec: druidcorev1alpha1.EtcdSpec{
+-						ExternallyManagedMemberAddresses: []string{"10.0.0.1"},
+-						StorageClass:                     storageClass,
++						Etcd:         druidcorev1alpha1.EtcdConfig{ExternallyManagedMembers: &druidcorev1alpha1.ExternallyManagedMembersConfig{Addresses: []string{"10.0.0.1"}}},
++						StorageClass: storageClass,
+ 					},
+ 				}
+ 			}
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@ require (
+ 	github.com/fluent/fluent-operator/v3 v3.11.0
+ 	github.com/gardener/cert-management/pkg/apis v0.29.0
+ 	github.com/gardener/dependency-watchdog v1.9.0
+-	github.com/gardener/etcd-druid/api v0.39.2
++	github.com/gardener/etcd-druid/api v0.40.1
+ 	github.com/gardener/gardener/pkg/apis v1.154.0
+ 	github.com/gardener/machine-controller-manager v0.64.0
+ 	github.com/gardener/pvc-autoscaler v0.3.3
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -271,8 +271,8 @@ github.com/gardener/cert-management/pkg/apis v0.29.0 h1:gm4zsEPlw+kOTn/FN6cbm28o
+ github.com/gardener/cert-management/pkg/apis v0.29.0/go.mod h1:25ZuChwdC7Yz//kfuTaD8zV6bwSFCWccT/PkjzvshBc=
+ github.com/gardener/dependency-watchdog v1.9.0 h1:RXUgu3j3hSx4X/U3jBz4fRkTdRnNmoTAEcKAsiTGUEk=
+ github.com/gardener/dependency-watchdog v1.9.0/go.mod h1:X+zBNiczDhSvwFS177WK0S9ZzpHNA1Zt+1mussW4EQk=
+-github.com/gardener/etcd-druid/api v0.39.2 h1:zP4WQdrhh09YGjamoBqss8gmjyT6c1BGwN2wXCvkKJY=
+-github.com/gardener/etcd-druid/api v0.39.2/go.mod h1:HsqEM/h4XuxPC4cFDm20V9TPAUqv0tjtnzds/nZ5p7Y=
++github.com/gardener/etcd-druid/api v0.40.1 h1:n4JLjg8oZPUI7GWTqKELgu3o1KI2ow3ebTPQbXg7eCA=
++github.com/gardener/etcd-druid/api v0.40.1/go.mod h1:HsqEM/h4XuxPC4cFDm20V9TPAUqv0tjtnzds/nZ5p7Y=
+ github.com/gardener/machine-controller-manager v0.64.0 h1:Ly+KhVof6fW2wPMrPViQmUX3uKht/G3wPztOKRhIMnU=
+ github.com/gardener/machine-controller-manager v0.64.0/go.mod h1:z54SdnuULKGaxf5XJhKgq9mjwQKIXYxwjgMVJzq2lY4=
+ github.com/gardener/pvc-autoscaler v0.3.3 h1:lmTseqHOZnvyb3O0plv5Yv9idhgJG473Ba4IwvWxhqI=
+```
+
+**File**: `imagevector/containers.yaml` (modified, +2/-2)
+```diff
+@@ -73,15 +73,15 @@ images:
+   - name: etcd-druid
+     sourceRepository: github.com/gardener/etcd-druid
+     repository: europe-docker.pkg.dev/gardener-project/releases/gardener/etcd-druid
+-    tag: "v0.39.2"
++    tag: "v0.40.1"
+   - name: etcd
+     sourceRepository: github.com/etcd-io/etcd
+     repository: gcr.io/etcd-development/etcd
+     tag: "v3.5.27"
+   - name: etcd-backup-restore
+     sourceRepository: github.com/gardener/etcd-backup-restore
+     repository: europe-docker.pkg.dev/gardener-project/releases/gardener/etcdbrctl
+-    tag: "v0.45.3"
++    tag: "v0.46.0"
+     resourceId:
+       name: etcdbrctl
+   - name: dependency-watchdog
+```
+
+**File**: `pkg/component/etcd/etcd/etcd.go` (modified, +33/-14)
+```diff
+@@ -29,7 +29,6 @@ import (
+ 	"k8s.io/apimachinery/pkg/api/resource"
  	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/utils/clock/testing"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
-+	fakeclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+-	"k8s.io/apimachinery/pkg/util/rand"
+ 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
+ 	vpaautoscalingv1 "k8s.io/autoscaler/vertical-pod-autoscaler/pkg/apis/autoscaling.k8s.io/v1"
+ 	"k8s.io/client-go/rest"
+@@ -490,21 +489,45 @@ func (e *etcd) Deploy(ctx context.Context) error {
+ 		}
  
- 	v1beta1helper "github.com/gardener/gardener/pkg/api/core/v1beta1/helper"
- 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
-+	extensionsv1alpha1 "github.com/gardener/gardener/pkg/apis/extensions/v1alpha1"
-+	"github.com/gardener/gardener/pkg/client/kubernetes"
-+	fakekubernetes "github.com/gardener/gardener/pkg/client/kubernetes/fake"
-+	mockinfrastructure "github.com/gardener/gardener/pkg/component/extensions/infrastructure/mock"
-+	mocknetwork "github.com/gardener/gardener/pkg/component/extensions/network/mock"
- 	"github.com/gardener/gardener/pkg/gardenlet/operation"
- 	. "github.com/gardener/gardener/pkg/gardenlet/operation/botanist"
- 	shootpkg "github.com/gardener/gardener/pkg/gardenlet/operation/shoot"
-@@ -214,4 +223,79 @@ var _ = Describe("DualStackMigration", func() {
- 		})
- 
- 	})
-+
-+	Describe("#CheckPodCIDRsInNodes", func() {
-+		var (
-+			ctx              = context.Background()
-+			ctrl             *gomock.Controller
-+			infrastructure   *mockinfrastructure.MockInterface
-+			network          *mocknetwork.MockInterface
-+			gardenFakeClient client.Client
-+			shootFakeClient  client.Client
-+			shoot            *gardencorev1beta1.Shoot
-+		)
-+
-+		BeforeEach(func() {
-+			ctrl = gomock.NewController(GinkgoT())
-+			infrastructure = mockinfrastructure.NewMockInterface(ctrl)
-+			network = mocknetwork.NewMockInterface(ctrl)
-+			botanist.Shoot.Components.Extensions.Infrastructure = infrastructure
-+			botanist.Shoot.Components.Extensions.Network = network
-+
-+			shoot = &gardencorev1beta1.Shoot{
-+				ObjectMeta: metav1.ObjectMeta{Name: "test-shoot", Namespace: "test-namespace"},
-+				Spec: gardencorev1beta1.ShootSpec{
-+					Networking: &gardencorev1beta1.Networking{
-+						IPFamilies: []gardencorev1beta1.IPFamily{gardencorev1beta1.IPFamilyIPv4},
-+					},
-+				},
-+				Status: gardencorev1beta1.ShootStatus{
-+					Constraints: []gardencorev1beta1.Condition{
-+						v1beta1helper.InitConditionWithClock(mockClock, gardencorev1beta1.ShootDualStackNodesMigrationReady),
-+					},
+ 		if e.values.StaticPodConfig != nil {
++			e.etcd.Spec.Etcd.ExternallyManagedMembers = &druidcorev1alpha1.ExternallyManagedMembersConfig{
++				EndpointsDiscovery: druidcorev1alpha1.EndpointsDiscoveryConfig{
++					EndpointsFilePath: v1beta1constants.OperatingSystemConfigFilePathControlPlaneNodesEndpoints,
 +				},
 +			}
 +
-+			gardenFakeClient = fakeclient.NewClientBuilder().
-+				WithScheme(kubernetes.GardenScheme).
-+				WithStatusSubresource(&gardencorev1beta1.Shoot{}).
-+				Build()
-+			Expect(gardenFakeClient.Create(ctx, shoot.DeepCopy())).To(Succeed())
-+			botanist.GardenClient = gardenFakeClient
++			if e.values.Role == v1beta1constants.ETCDRoleMain {
++				e.etcd.Spec.Etcd.ExternallyManagedMembers.EndpointsDiscovery.RefreshEnabled = true
++				e.etcd.Spec.Etcd.ExternallyManagedMembers.EndpointsDiscovery.RefreshInterval = &metav1.Duration{Duration: 30 * time.Second}
++			}
 +
-+			shootFakeClient = fakeclient.NewClientBuilder().WithScheme(kubernetes.ShootScheme).Build()
-+			Expect(shootFakeClient.Create(ctx, &corev1.Node{
-+				ObjectMeta: metav1.ObjectMeta{Name: "node1"},
-+				Spec:       corev1.NodeSpec{PodCIDRs: []string{"10.0.0.0/24"}},
-+			})).To(Succeed())
-+			botanist.ShootClientSet = fakekubernetes.NewClientSetBuilder().WithClient(shootFakeClient).Build()
-+		})
+ 			if existingEtcd != nil {
+-				e.etcd.Spec.ExternallyManagedMemberAddresses = slices.Clone(existingEtcd.Spec.ExternallyManagedMemberAddresses)
++				if existingEtcd.Spec.Etcd.ExternallyManagedMembers != nil {
++					e.etcd.Spec.Etcd.ExternallyManagedMembers.Addresses = slices.Clone(existingEtcd.Spec.Etcd.ExternallyManagedMembers.Addresses)
++				}
+ 				e.etcd.Spec.Replicas = existingEtcd.Spec.Replicas
+ 			}
+-			if ip := e.values.StaticPodConfig.FirstControlPlaneMachineIP; ip != nil && !slices.Contains(e.etcd.Spec.ExternallyManagedMemberAddresses, ip.String()) {
+-				e.etcd.Spec.ExternallyManagedMemberAddresses = append(e.etcd.Spec.ExternallyManagedMemberAddresses, ip.String())
++			if ip := e.values.StaticPodConfig.FirstControlPlaneMachineIP; ip != nil && !slices.Contains(e.etcd.Spec.Etcd.ExternallyManagedMembers.Addresses, ip.String()) {
++				e.etcd.Spec.Etcd.ExternallyManagedMembers.Addresses = append(e.etcd.Spec.Etcd.ExternallyManagedMembers.Addresses, ip.String())
+ 				e.etcd.Spec.Replicas++
+ 			}
+ 
+ 			e.etcd.Spec.RunAsRoot = new(true)
+ 
+-			if err := gardenerutils.NewShootAccessSecret(e.etcd.Name, e.namespace).Reconcile(ctx, e.client); err != nil {
++			shootAccessSecret := gardenerutils.NewShootAccessSecret(e.etcd.Name, e.namespace)
++			if err := shootAccessSecret.Reconcile(ctx, e.client); err != nil {
+ 				return err
+ 			}
+ 
++			genericTokenKubeconfigSecret, found := e.secretsManager.Get(v1beta1constants.SecretNameGenericTokenKubeconfig)
++			if !found {
++				return fmt.Errorf("secret %q not found", v1beta1constants.SecretNameGenericTokenKubeconfig)
++			}
 +
-+		It("should do nothing if the constraint is not present", func() {
-+			shoot.Status.Constraints = nil
-+			botanist.Shoot.SetInfo(shoot)
++			const volumeNameGenericKubeconfig = "kubeconfig"
++			e.etcd.Spec.Volumes = []corev1.Volume{gardenerutils.GenerateGenericKubeconfigVolume(genericTokenKubeconfigSecret.Name, shootAccessSecret.Secret.Name, volumeNameGenericKubeconfig)}
++			e.etcd.Spec.Backup.VolumeMounts = []corev1.VolumeMount{gardenerutils.GenerateGenericKubeconfigVolumeMount(volumeNameGenericKubeconfig, gardenerutils.VolumeMountPathGenericKubeconfig)}
++			e.etcd.Spec.Backup.EnvVar = []corev1.EnvVar{{Name: "KUBECONFIG", Value: gardenerutils.PathGenericKubeconfig}}
 +
-+			Expect(botanist.CheckPodCIDRsInNodes(ctx)).To(Succeed())
-+		})
-+
-+		It("should remove a stale constraint for a single-stack shoot whose infrastructure does not report networking status", func() {
-+			botanist.Shoot.SetInfo(shoot)
-+			infrastructure.EXPECT().Get(ctx).Return(&extensionsv1alpha1.Infrastructure{}, nil)
-+			network.EXPECT().Get(ctx).Return(&extensionsv1alpha1.Network{
-+				Status: extensionsv1alpha1.NetworkStatus{IPFamilies: []extensionsv1alpha1.IPFamily{extensionsv1alpha1.IPFamilyIPv4}},
-+			}, nil)
-+
-+			Expect(botanist.CheckPodCIDRsInNodes(ctx)).To(Succeed())
-+			Expect(v1beta1helper.GetCondition(botanist.Shoot.GetInfo().Status.Constraints, gardencorev1beta1.ShootDualStackNodesMigrationReady)).To(BeNil())
-+		})
-+
-+		It("should not fail for a dual-stack shoot whose infrastructure does not report networking status", func() {
-+			shoot.Spec.Networking.IPFamilies = []gardencorev1beta1.IPFamily{gardencorev1beta1.IPFamilyIPv4, gardencorev1beta1.IPFamilyIPv6}
-+			botanist.Shoot.SetInfo(shoot)
-+			infrastructure.EXPECT().Get(ctx).Return(&extensionsv1alpha1.Infrastructure{}, nil)
-+
-+			Expect(botanist.CheckPodCIDRsInNodes(ctx)).To(Succeed())
-+			Expect(v1beta1helper.GetCondition(botanist.Shoot.GetInfo().Status.Constraints, gardencorev1beta1.ShootDualStackNodesMigrationReady)).NotTo(BeNil())
-+		})
-+	})
- })
+ 			e.etcd.Spec.Labels = utils.MergeStringMaps(e.etcd.Spec.Labels, map[string]string{
+ 				v1beta1constants.LabelIsCriticalStaticPod: "true",
+ 			})
+@@ -951,16 +974,12 @@ func (e *etcd) Snapshot(ctx context.Context, httpClient rest.HTTPClient) error {
+ 		return fmt.Errorf("no backup is configured for this etcd, cannot make a snapshot")
+ 	}
+ 
+-	address := fmt.Sprintf("%s%s.%s", e.values.NamePrefix, etcdconstants.ServiceName(e.values.Role), e.namespace)
+-	if e.values.StaticPodConfig != nil {
+-		etcdObj, err := e.Get(ctx)
+-		if err != nil {
+-			return fmt.Errorf("failed to get etcd object %s: %w", client.ObjectKeyFromObject(e.etcd), err)
+-		}
+-		address = etcdObj.Spec.ExternallyManagedMemberAddresses[rand.Intn(len(etcdObj.Spec.ExternallyManagedMemberAddresses))]
++	etcdObj, err := e.Get(ctx)
++	if err != nil {
++		return fmt.Errorf("failed to get etcd object %s: %w", client.ObjectKeyFromObject(e.etcd), err)
+ 	}
+ 
+-	request, err := http.NewRequestWithContext(ctx, http.MethodGet, fmt.Sprintf("https://%s:%d/snapshot/full?final=true", address, etcdconstants.PortBackupRestore), nil)
++	request, err := http.NewRequestWithContext(ctx, http.MethodGet, fmt.Sprintf("https://%s:%d/snapshot/full?final=true", druidcorev1alpha1.GetClientHostname(etcdObj), etcdconstants.PortBackupRestore), nil)
+ 	if err != nil {
+ 		return err
+ 	}
+@@ -1171,7 +1190,7 @@ func (e *etcd) computeCompactionJobContainerResources() *corev1.ResourceRequirem
+ 
+ func (e *etcd) computeReplicas(existingEtcd *druidcorev1alpha1.Etcd) int32 {
+ 	if e.values.StaticPodConfig != nil {
+-		// In static pod mode, replicas should be derived from spec.externallyManagedMemberAddresses, not from
++		// In static pod mode, replicas should be derived from spec.etcd.externallyManagedMembers.addresses, not from
+ 		// values.Replicas.
+ 		if existingEtcd != nil
 ```
 
----
-
-### Incident Patch 2: `5517a2ae` (2026-12-16)
-**Commit Message**: fix: replace hard-coded ssh key in bastion test (#16576)
-
-Signed-off-by: Dominik Froehlich <[REDACTED_EMAIL]>
-
-**File**: `pkg/component/extensions/bastion/bastion_test.go` (modified, +21/-5)
+**File**: `pkg/component/etcd/etcd/etcd_test.go` (modified, +74/-24)
 ```diff
-@@ -6,7 +6,9 @@ package bastion_test
+@@ -358,7 +358,50 @@ var _ = Describe("Etcd", func() {
+ 					"shoot.gardener.cloud/is-critical-static-pod": "true",
+ 				})
  
- import (
- 	"context"
-+	"crypto/rsa"
- 	"fmt"
-+	"io"
- 	"time"
- 
- 	"github.com/go-logr/logr"
-@@ -25,6 +27,7 @@ import (
- 	extensionsv1alpha1 "github.com/gardener/gardener/pkg/apis/extensions/v1alpha1"
- 	"github.com/gardener/gardener/pkg/client/kubernetes"
- 	. "github.com/gardener/gardener/pkg/component/extensions/bastion"
-+	"github.com/gardener/gardener/pkg/utils"
- 	secretsutils "github.com/gardener/gardener/pkg/utils/secrets"
- 	secretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager"
- 	fakesecretsmanager "github.com/gardener/gardener/pkg/utils/secrets/manager/fake"
-@@ -60,7 +63,10 @@ var _ = Describe("Bastion", func() {
- 		fakeSecretManager = fakesecretsmanager.New(fakeClient, namespace)
- 		k = komega.New(fakeClient)
- 
--		DeferCleanup(test.WithVar(&secretsutils.GenerateKey, secretsutils.FakeGenerateKey))
-+		// Generate real keys on-the-fly, but smaller than production to keep the tests fast.
-+		DeferCleanup(test.WithVar(&secretsutils.GenerateKey, func(r io.Reader, _ int) (*rsa.PrivateKey, error) {
-+			return rsa.GenerateKey(r, 2048)
-+		}))
- 
- 		b = New(logr.Discard(), fakeClient, fakeSecretManager, &Values{
- 			Name:      name,
-@@ -115,18 +121,28 @@ var _ = Describe("Bastion", func() {
- 					IPBlock: networkingv1.IPBlock{CIDR: "::/0"},
- 				},
- 			))
--			Expect(string(bastion.Spec.UserData)).To(Equal(`#!/bin/bash -eu
-+			sshKeypairList := &corev1.SecretList{}
-+			Expect(fakeClient.List(ctx, sshKeypairList, client.InNamespace(namespace), client.MatchingLabels{"name": "bastion-" + name + "-ssh-keypair"})).To(Succeed())
-+			Expect(sshKeypairList.Items).To(HaveLen(1))
-+			sshHostKeypairList := &corev1.SecretList{}
-+			Expect(fakeClient.List(ctx, sshHostKeypairList, client.InNamespace(namespace), client.MatchingLabels{"name": "bastion-" + name + "-ssh-host-keypair"})).To(Succeed())
-+			Expect(sshHostKeypairList.Items).To(HaveLen(1))
+-				obj.Spec.Replicas = int32(len(obj.Spec.ExternallyManagedMemberAddresses))
++				obj.Spec.Etcd.ExternallyManagedMembers = &druidcorev1alpha1.ExternallyManagedMembersConfig{
++					EndpointsDiscovery: druidcorev1alpha1.EndpointsDiscoveryConfig{
++						EndpointsFilePath: "/var/lib/etcd/control-plane-nodes-endpoints",
++					},
++				}
++				if role == "main" {
++					obj.Spec.Etcd.ExternallyManagedMembers.EndpointsDiscovery.RefreshEnabled = true
++					obj.Spec.Etcd.ExternallyManagedMembers.EndpointsDiscovery.RefreshInterval = &metav1.Duration{Duration: 30 * time.Second}
++				}
++				obj.Spec.Replicas = int32(len(obj.Spec.Etcd.ExternallyManagedMembers.Addresses))
 +
-+			Expect(string(bastion.Spec.UserData)).To(Equal(fmt.Sprintf(`#!/bin/bash -eu
++				obj.Spec.Volumes = []corev1.Volume{{
++					Name: "kubeconfig",
++					VolumeSource: corev1.VolumeSource{
++						Projected: &corev1.ProjectedVolumeSource{
++							DefaultMode: new(int32(420)),
++							Sources: []corev1.VolumeProjection{
++								{
++									Secret: &corev1.SecretProjection{
++										LocalObjectReference: corev1.LocalObjectReference{Name: "generic-token-kubeconfig"},
++										Items:                []corev1.KeyToPath{{Key: "kubeconfig", Path: "kubeconfig"}},
++										Optional:             new(false),
++									},
++								},
++								{
++									Secret: &corev1.SecretProjection{
++										LocalObjectReference: corev1.LocalObjectReference{Name: "shoot-access-etcd-" + role},
++										Items:                []corev1.KeyToPath{{Key: "token", Path: "token"}},
++										Optional:             new(false),
++									},
++								},
++							},
++						},
++					},
++				}}
++				obj.Spec.Backup.VolumeMounts = []corev1.VolumeMount{{
++					Name:      "kubeconfig",
++					MountPath: "/var/run/secrets/gardener.cloud/shoot/generic-kubeconfig",
++					ReadOnly:  true,
++				}}
++				obj.Spec.Backup.EnvVar = []corev1.EnvVar{{
++					Name:  "KUBECONFIG",
++					Value: "/var/run/secrets/gardener.cloud/shoot/generic-kubeconfig/kubeconfig",
++				}}
  
- id gardener || useradd gardener -mU
- mkdir -p /home/gardener/.ssh
--echo "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDJXpm5HiBLMIX/M7TrES/pEaYNSdc4cBlVyTilWFj8h3yPbOOtWUFmnWSUBEr8y3UE86ZEpC2DvndQJ7BiOlF1OHLOyJwrPgWWDibvannttaz/CL6PY3lFzR4X3xHL/8VjoZuzlUlWLPtZJ8ShdpIURgiS/4IooBD0nSSSJjO2LLP6n+5IPuwg4BWSyPgzn8P7gZW2olX7hpJ1Si2i556EnV/CZz9lOxzMxcCctxXoE/03QZfltQFb6z8dIwud0TL4ZLJ7Up2AtmKXMCh2a161B0tgI5dmyK990J4XyWwuMtX+i4Az4XDAzlBtTWL6JhGpWTwCnLOz1Yy+4CnyarlR" > /home/gardener/.ssh/authorized_keys
-+echo "%s" > /home/gardener/.ssh/authorized_keys
- chown gardener:gardener /home/gardener/.ssh/authorized_keys
- cat << 'EOF' | base64 -d > /etc/ssh/ssh_host_rsa_key
--LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFb2dJQkFBS0NBUUVBeVY2WnVSNGdTekNGL3pPMDZ4RXY2UkdtRFVuWE9IQVpWY2s0cFZoWS9JZDhqMnpqCnJWbEJacDFrbEFSSy9NdDFCUE9tUktRdGc3NTNVQ2V3WWpwUmRUaHl6c2ljS3o0RmxnNG03MnA1N2JXcy93aSsKajJONVJjMGVGOThSeS8vRlk2R2JzNVZKVml6N1dTZkVvWGFTRkVZSWt2K0NLS0FROUowa2tpWXp0aXl6K3AvdQpTRDdzSU9BVmtzajRNNS9EKzRHVnRxSlYrNGFTZFVvdG91ZWVoSjFmd21jL1pUc2N6TVhBbkxjVjZCUDlOMEdYCjViVUJXK3MvSFNNTG5kRXkrR1N5ZTFLZGdMWmlsekFvZG10ZXRRZExZQ09YWnNpdmZkQ2VGOGxzTGpMVi9vdUEKTStGd3dNNVFiVTFpK2lZUnFWazhBcHl6czlXTXZ1QXA4bXE1VVFJREFRQUJBb0gvTzhmWjJ4c1dlenZzaTliTgozdnM3UGZYL1ZmS1Y4aXRWV2lKaXJyT0x0MnlCamhMRmhMRDZ1WHdBWC9EbVVpWVVsMk85K0tMRTRGZXJGQ0MwClBIVVR1YmtJWEZzeUFhUm9CQ1F2YXVReFRtQ2creFdkZlBRTERLM1lRVDM0Q3Bma0FhLzRpVmZJYmN6czBZcjgKMVBKZWE2WmU1VVQxWHhvbDduaTRZcXIwcnlBUGJKQm4rMThPaWZjU3hoMkgrZDcrQUVGby9WZzJMVkZUaXVoVwprcGcyeHZrbVNGak9jSVdHVVlPbHd3bmFPamxoaUFtQ250Q0FYYnoyTHk0NHJmSmxCTHpmQUFCNUNxR3pEczJCClowWUdab0ZQUXVyeGt6TkdoMmQ5c1YwYUhjeWY0WndTYnZjc2Q0Z3ZCaHBTcDIvUS9tdmZkbDRhdjVjS25zbGkKV0pXeEFvR0JBT3FkV2NFNDJJL2JvdEdFSWZxeHNzSEt5eHFRbGQ4UmlYakF5cFBsaHg4dVJIOTQ5c1RvZXZacwpCVkNnTElkOG1QSnh1VFN2YmdiZEh5WjE0ZHpjK2NJY0RTTm5XOGFuVVRXOThsbXdUV0lKTi9hd09UU2xncFYyCjR3QmRWQ0x4bHV0c0U2ZkVRVElKUmtRK1hlVlYwbjhoT2l6NEdKUVdMVjFwcDFyell5NzNBb0dCQU51NWZLUjcKOEZYV0FmQzV6bUpBa2lzSzAybDdGZVJRb0hVZmdBQ0xFNzRWdDNCRVpoTEpIcFlUSlpyWWk5ci9idU1zaTUyZworUmd6NHBJdGd5ODVpYmUyMSs1RzZ5UXRRUDY4bWpuZWNNRWpTWklhOEc2Um9ZMTNLaTQrVU95c0dXdWw0OHJSCkx3cTc1Q3YrMEFIVVMwQTlOeFlyWStYMlE5Y0xzZzZNbTUvM0FvR0JBT2UzOFdYOWx5YStidGt2Lzc5eXNuTGsKc0NUVW1MRnd5SzRTL0FHR3VTWDZ0SHlTSkdmbWxVdTg5S0xsRUJYZzRjN1NzM0Z0c3VYa2oxZVZKamJWcVhnbAo3SFFES1luU3gwcWxDQys5Q1REQ21odHpnWXlWeTV1RGlFQmI3VFYyRnZEK0ZZdWxNaDhST2UwOUM4L3VLN0NVClNMa1JjSFVTVWt2b2hmbzJXTWVSQW9HQWEwaEsyb2tGVlBQVUtMU2dWNHJOazZTS2l5TWxFa0JueUNna09KK3YKZVExamJyYUczRDlFNXVQY1pabTcxNmNHZm5kZWlBMXo4bVJMQ1RLZHJlNDdGdTk0eVFmcGdkVnl1YTVlNDBoLwo1MTJTYTNzcHorTGRiWlEwalRXeUQ0ME1NR3BrS2NBdlp0OU16a3B4UjZOZlJyTmM5VDhrWE1EOGFNQjJKUEowCmZnc0NnWUVBekJqTTVMNGtLY3lGNW1DMXY2TnlFYVFCOEN2ZTNnZkZhdExmRnJqTndIYnZkWTVQRWEveDBOcVMKNHFKcy8wSWVsdW85alJvNXBQZDBPMXU5aERWZVNoMnNTczlmek90akh6Ym5aN284cFRZM2R6TUJoTzdmeFBCVQppL1d5RzVkb2tNb3dFSlN2cENCd0hiQVlNTGxOSzdvTVVwWGxxY1JvWW8yNFU2TXdqNjg9Ci0tLS0tRU5EIFJTQSBQUklWQVRFIEtFWS0tLS0tCg==
-+%s
- EOF
- chmod 0600 /etc/ssh/ssh_host_rsa_key
- systemctl restart sshd || systemctl restart ssh
--`))
-+`,
-+	
+ 				if role == "events" {
+ 					obj.Spec.Backup.Port = new(int32(8081))
+@@ -1333,6 +1376,7 @@ var _ = Describe("Etcd", func() {
+ 			BeforeEach(func() {
+ 				staticPodConfig = &StaticPodConfig{}
+ 				Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "ca-etcd-peer", Namespace: testNamespace}})).To(Succeed())
++				Expect(c.Create(ctx, &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Name: "generic-token-kubeconfig", Namespace: testNamespace}})).To(Succeed())
+ 			})
+ 
+ 			Describe("main etcd", func() {
+@@ -1398,15 +1442,15 @@ var _ = Describe("Etcd", func() {
+ 					})
+ 				})
+ 
+-				It("should set ExternallyManagedMemberAddresses and derive Replicas from controlPlaneNodeIP", func() {
++				It("should set externally managed member addresses and derive Replicas from controlPlaneNodeIP", func() {
+ 					nodeIP := net.ParseIP("1.2.3.4")
+ 					etcd.SetStaticPodFirstControlPlaneMachineIP(nodeIP)
+ 
+ 					Expect(etcd.Deploy(ctx)).To(Succeed())
+ 
+ 					etcdObj := &druidcorev1alpha1.Etcd{}
+ 					Expect(c.Get(ctx, client.ObjectKey{Namespace: testNamespace, Name: etcdName}, etcdObj)).To(Succeed())
+-					Expect(etcdObj.Spec.ExternallyManagedMemberAddresses).To(ConsistOf("1.2.3.4"))
++					Expect(etcdObj.Spec.Etcd.ExternallyManagedMembers.Addresses).To(ConsistOf("1.2.3.4"))
+ 					Expect(etcdObj.Spec.Replicas).To(Equal(int32(1)))
+ 				})
+ 
+@@ -1423,7 +1467,7 @@ var _ = Describe("Etcd", func() {
+ 
+ 					etcdObj := &druidcorev1alpha1.Etcd{}
+ 					Expect(c.Get(ctx, client.ObjectKey{Namespace: testNamespace, Name: etcdName}, etcdObj)).To(Succeed())
+-					Expect(etcdObj.Spec.ExternallyManagedMemberAddresses).To(BeEmpty())
++					Expect(etcdObj.Spec.Etcd.ExternallyManagedMembers.Addresses).To(BeEmpty())
+ 					Expect(etcdObj.Spec.Replicas).To(Equal(int32(0)))
+ 				})
+ 
+@@ -1436,7 +1480,7 @@ var _ = Describe("Etcd", func() {
+ 
+ 					etcdObj := &druidcorev1alpha1.Etcd{}
+ 					Expect(c.Get(ctx, client.ObjectKey{Namespace: testNamespace, Name: etcdName}, etcdObj)).To(Succeed())
+-					Expect(etcdObj.Spec.ExternallyManagedMemberAddresses).To(ConsistOf("1.2.3.4"))
++					Expect(etcdObj.Spec.Etcd.ExternallyManagedMembers.Addresses).To(ConsistOf("1.2.3.4"))
+ 					Expect(etcdObj.Spec.Replicas).To(Equal(int32(1)))
+ 				})
+ 
+@@ -1463,7 +1507,7 @@ var _ = Describe("Etcd", func() {
+ 
+ 					etcdObj := &druidcorev1alpha1.Etcd{}
+ 					Expect(c.Get(ctx, client.ObjectKey{Namespace: testNamespace, Name: etcdName}, etcdObj)).To(Succeed())
+-					Expect(etcdObj.Spec.ExternallyManagedMemberAddresses).To(ConsistOf("1.2.3.4", "5.6.7.8"))
++					Expect(etcdObj.Spec.Etcd.ExternallyManagedMembers.Addresses).To(ConsistOf("1.2.3.4", "5.6.7.8"))
+ 					Expect(etcdObj.Spec.Replicas).To(Equal(int32(2)))
+ 				})
+ 			})
+@@ -1933,24 +1977,34 @@ var _ = Describe("Etcd", func() {
+ 				backupConfig = &BackupConfig{}
+ 			})
+ 
+-			It("should successfully execute the full snapshot command", func() {
+-				url := fmt.Sprintf("https://etcd-%s-cli
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16597** (2026-12-17): Update module github.com/perses/perses to v0.55.2 (@renovate[bot])
-- **PR #16596** (2026-12-17): Restart containerd when the registry CA certificate changes (@shafeeqes)
-- **PR #16595** (2026-12-17): Update prometheus-operator to v0.96.0 (@vicwicker)
-- **PR #16594** (2026-12-17): Update dependency perses/perses to v0.55.2 (@renovate[bot])
-- **PR #16593** (2026-12-17): Update golang.org/x/exp digest to b7a3c82 (@renovate[bot])
-- **PR #16590** (2026-12-17): Update module go.etcd.io/etcd/client/pkg/v3 to v3.7.5 (@renovate[bot])
+- **PR #16609** (2026-12-18): Update golang.org/x/exp digest to e646087 (@renovate[bot])
+- **PR #16608** (2026-12-18): Update dependency gardener/alpine-iptables to v3.25.0 (@renovate[bot])
+- **PR #16607** (2026-12-17): Update quay.io/kiwigrid/k8s-sidecar Docker tag to v2.14.7 (@renovate[bot])
+- **PR #16606** (2026-12-18): Update istio to v1.32.2 (@renovate[bot])
+- **PR #16605** (2026-12-18): [release-v1.154] Restart containerd when the registry CA certificate changes (@gardener-prow-cherrypicker[bot])
+- **PR #16604** (2026-12-18): [release-v1.155] Restart containerd when the registry CA certificate changes (@gardener-prow-cherrypicker[bot])
 
 ---
 
@@ -982,36 +1111,28 @@ Signed-off-by: Dominik Froehlich <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. nil pointer in CheckPodCIDRsInNodes for single-stack shoots
+## X. Upgrade `etcd-druid` to `v0.40.1`
 
 **RULE**:
-When implementing operations in `pkg/gardenlet/operation/botanist/dualstackmigration.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/concepts/gardenlet.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2e037c16`: nil pointer in CheckPodCIDRsInNodes for single-stack shoots. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7091296f`: Upgrade `etcd-druid` to `v0.40.1`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/gardenlet/operation/botanist/dualstackmigration.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/gardenlet.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Only migrations to dual-stack require the infrastructure to provide node CIDRs for both IP families. Not all
-	// providers populate .status.networking (it is only set when dual-stack is supported), hence it might be nil.
-	if len(b.Shoot.GetInfo().Spec.Networking.IPFamilies) > 1 {
-		infrastructureReadyForDualStackMigration := infrastructure.Status.Networking != nil && len(infrastructure.Status.Networking.Nodes) == 2
-		if !infrastructureReadyForDualStackMigration {
-			return nil
-		}
+When a control-plane `Machine` reports an address in `.status.addresses[]`, the controller adds a finalizer (`gardenlet.gardener.cloud/etcd-member`) and appends the machine's preferred IP address to `.spec.etcd.externallyManagedMembers.addresses[]` (and increments `.spec.replicas`) on both `etcd-main` and `etcd-events` `Etcd` objects.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	infrastructureReadyForDualStackMigration := len(infrastructure.Status.Networking.Nodes) == 2
-	if !infrastructureReadyForDualStackMigration {
-		return nil
+When a control-plane `Machine` reports an address in `.status.addresses[]`, the controller adds a finalizer (`gardenlet.gardener.cloud/etcd-member`) and appends the machine's preferred IP address to `.spec.externallyManagedMemberAddresses[]` (and increments `.spec.replicas`) on both `etcd-main` and `etcd-events` `Etcd` objects.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2e037c16` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7091296f` are properly handled with clean fallback behavior.

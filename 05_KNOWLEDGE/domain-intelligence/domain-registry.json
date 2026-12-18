@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-18T22:17:32.935Z",
+  "last_updated": "2026-12-18T22:31:42.842Z",
   "total_records": 4405,
   "domains": {
     "A": {
@@ -13994,8 +13994,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "aeef10b4beed0549f11bfdaf151ddab816e8d8670bad10587f3a24a74371cc19",
-      "created_at": "2026-12-17T18:42:44.869Z"
+      "content_hash": "16cbf490d226f6128d577227973efb301d8d48872fdcefa33ea594952d3f4a79",
+      "created_at": "2026-12-18T22:31:31.845Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -14089,8 +14089,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "6b00426e9650a3e8650b019a11018b231395bbf81e6abc1468e170d83bff62d1",
-      "created_at": "2026-12-16T15:52:40.937Z"
+      "content_hash": "18f335f12311bfafdf79dccb0cc9cb3ba4fd0a4769e802e1d4f52991ea9d6259",
+      "created_at": "2026-12-18T22:31:42.842Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -31646,8 +31646,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "cdac9b32fa30599e381c6a24ce0906412a48e52720b9e3f748b5289661d428a0",
-      "created_at": "2026-12-13T10:05:15.675Z"
+      "content_hash": "0db7c58f05b09f3f6ec5070b6df296d2f4e2db7086de44c000cc1cc5deb830fb",
+      "created_at": "2026-12-18T22:31:19.470Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -31655,8 +31655,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "f998e66fe477cb007b6e220ccbed6faddd3229cc760300ba5502e43042f45b7f",
-      "created_at": "2026-12-13T10:05:37.365Z"
+      "content_hash": "369b683b0e650109791514c8220780b258b5b750acf58cd402240b51baa9d35b",
+      "created_at": "2026-12-18T22:31:35.994Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",
@@ -73513,8 +73513,8 @@
       "title": "Technical Construction Intelligence: Louis-CFM/coucou Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-louis-cfm-coucou-technical-construction-intelligence-louis-cfm-coucou-core-invar.md",
       "repository": "Louis-CFM/coucou",
-      "content_hash": "9d1ef77f79da431cb7e8385cf7466beb0adaed8e703f7d43463a1667f6e096e4",
-      "created_at": "2026-12-15T13:27:35.555Z"
+      "content_hash": "885ce6ee7650e7dca5f2d3b7f6d2ae0122a7533e2638c424d942bd7b69748830",
+      "created_at": "2026-12-18T22:31:27.917Z"
     },
     "DOM-H-C9913E5E": {
       "record_id": "DOM-H-C9913E5E",
@@ -73564,8 +73564,8 @@
       "title": "Technical Construction Intelligence: louis-cfm-coucou-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-louis-cfm-coucou-learnings-technical-construction-intelligence-louis-cfm-coucou-.md",
       "repository": "louis-cfm-coucou-learnings",
-      "content_hash": "c4eb7fee80cb23d7cf6b4b25b8f748d699b2dd64044f5e3707ea3e33ac21f2fd",
-      "created_at": "2026-12-15T13:28:28.792Z"
+      "content_hash": "61f78a8eb4e97b6482e17c7467b4781a6f4160feace82bf22fd55ae2ae5851b9",
+      "created_at": "2026-12-18T22:31:38.738Z"
     },
     "DOM-D-1C608839": {
       "record_id": "DOM-D-1C608839",
